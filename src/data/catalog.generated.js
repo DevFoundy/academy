@@ -725,6 +725,188 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "educational-app-usability-testing",
+  "status": "published",
+  "code": "DFA-0787",
+  "track": "Educational Technology",
+  "title": "Educational App Usability Testing",
+  "subtitle": "Plan, run and report ethical usability studies of learning tools",
+  "summary": "Learn to test educational apps with learners, teachers and parents: plan ethical studies, write fair tasks, run sessions, compute SUS and task metrics in code, and turn findings into prioritised fixes.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "usability testing",
+   "ux research",
+   "edtech",
+   "research ethics",
+   "informed consent",
+   "think-aloud",
+   "system usability scale",
+   "task success",
+   "confidence intervals",
+   "severity ratings",
+   "affinity mapping",
+   "accessibility"
+  ],
+  "skills": [
+   "Plan an educational usability study with research questions, methods and participant criteria",
+   "Apply consent, assent, safeguarding and data minimisation when testing with learners",
+   "Write realistic, non-leading task scenarios, a test script and a moderator guide",
+   "Facilitate think-aloud sessions neutrally and respond well when participants struggle",
+   "Compute SUS scores, task metrics and confidence intervals in JavaScript",
+   "Synthesise observations into severity-rated, prioritised findings and a report that leads to fixes"
+  ],
+  "prerequisites": [
+   "digital-classroom-accessibility"
+  ],
+  "updated": "2026-12",
+  "hours": 13.5,
+  "minutes": 801,
+  "lessons": 24,
+  "modules": [
+   {
+    "id": "edtech-ux-foundations",
+    "title": "Why educational UX research is different",
+    "lessons": [
+     {
+      "id": "who-uses-educational-apps",
+      "title": "Who uses an educational app"
+     },
+     {
+      "id": "usability-versus-learning",
+      "title": "Usability is not learning effectiveness"
+     },
+     {
+      "id": "classroom-constraints",
+      "title": "Classroom constraints: devices, bandwidth and the lesson clock"
+     }
+    ]
+   },
+   {
+    "id": "research-ethics",
+    "title": "Research ethics with learners",
+    "lessons": [
+     {
+      "id": "consent-assent-and-withdrawal",
+      "title": "Informed consent, assent and the right to withdraw"
+     },
+     {
+      "id": "safeguarding-and-data-minimisation",
+      "title": "Safeguarding and data minimisation in recordings"
+     },
+     {
+      "id": "working-with-schools",
+      "title": "Working with schools and the legal context"
+     }
+    ]
+   },
+   {
+    "id": "planning-a-study",
+    "title": "Planning a study",
+    "lessons": [
+     {
+      "id": "research-questions-and-plans",
+      "title": "Research questions and the study plan"
+     },
+     {
+      "id": "choosing-methods",
+      "title": "Choosing methods"
+     },
+     {
+      "id": "participants-and-sample-size",
+      "title": "Participant criteria and sample size"
+     },
+     {
+      "id": "recruitment-and-incentives",
+      "title": "Recruitment, screening and incentives"
+     }
+    ]
+   },
+   {
+    "id": "tasks-scripts-and-pilots",
+    "title": "Tasks, scripts and pilot sessions",
+    "lessons": [
+     {
+      "id": "writing-task-scenarios",
+      "title": "Writing realistic, non-leading task scenarios"
+     },
+     {
+      "id": "test-script-and-moderator-guide",
+      "title": "The test script and moderator guide"
+     },
+     {
+      "id": "pilot-sessions",
+      "title": "Pilot sessions"
+     }
+    ]
+   },
+   {
+    "id": "running-sessions",
+    "title": "Running sessions",
+    "lessons": [
+     {
+      "id": "neutral-facilitation-and-think-aloud",
+      "title": "Neutral facilitation and think-aloud"
+     },
+     {
+      "id": "observation-notes-and-logging",
+      "title": "Observation notes and session logs"
+     },
+     {
+      "id": "when-participants-struggle",
+      "title": "When a participant gets stuck or upset"
+     }
+    ]
+   },
+   {
+    "id": "measuring-usability",
+    "title": "Measuring usability",
+    "lessons": [
+     {
+      "id": "task-success-time-and-errors",
+      "title": "Task success, time on task and errors"
+     },
+     {
+      "id": "seq-and-sus",
+      "title": "The Single Ease Question and the System Usability Scale"
+     },
+     {
+      "id": "confidence-intervals-small-samples",
+      "title": "Means, confidence intervals and small samples"
+     }
+    ]
+   },
+   {
+    "id": "analysis-accessibility-and-reporting",
+    "title": "Analysis, accessibility and reporting",
+    "lessons": [
+     {
+      "id": "affinity-mapping-and-coding",
+      "title": "Affinity mapping and coding observations"
+     },
+     {
+      "id": "severity-and-prioritisation",
+      "title": "Severity ratings and prioritising findings"
+     },
+     {
+      "id": "accessibility-in-usability-testing",
+      "title": "Accessibility in usability testing"
+     },
+     {
+      "id": "reporting-and-acting",
+      "title": "Reporting findings, highlight clips and retesting"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Plan, run and report a usability study of an educational app",
+  "outline": null
+ },
+ {
   "id": "git-and-github",
   "status": "published",
   "code": null,
