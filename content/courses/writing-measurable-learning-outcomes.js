@@ -300,10 +300,10 @@ Instructional designers do this sorting job on almost every project. Subject exp
               scenario: "A cyber security lead sends you a plan for a staff course: \"Topics: password managers, multi-factor authentication, phishing.\" Their manager asks whether these can go on the course page as the learning outcomes.",
               prompt: "What is the best response?",
               options: [
-                "Yes, as long as each topic is followed by the word \"awareness\".",
-                "No. Outcomes should be written only after the course is finished, once you know what was taught.",
-                "They are topics. Ask what staff must be able to do with each one, for example \"turn on multi-factor authentication for their work account\", and write those as outcomes.",
-                "Yes. Topics are the standard way to state outcomes on a course page.",
+                "Yes, as long as each topic is followed by the word \"awareness\", for example \"phishing awareness\".",
+                "No. Outcomes should be written only after the course is finished and delivered, once you know exactly what was taught and what learners found hard.",
+                "They are topics. Ask what staff must be able to do with each one, such as \"turn on multi-factor authentication\", and write those as outcomes.",
+                "Yes. Topics are the standard way to state outcomes on a course page, and staff can see at a glance what the course covers.",
               ],
               answer: 2,
               feedback: [
@@ -320,7 +320,7 @@ Instructional designers do this sorting job on almost every project. Subject exp
               options: [
                 "Session 1: the booking system",
                 "Set up a new customer account in the booking system without help",
-                "To give new receptionists an overview of the booking system",
+                "To give new receptionists a clear overview of the booking system and its main screens",
                 "Receptionists will feel confident using technology",
               ],
               answer: 1,
@@ -472,10 +472,10 @@ Learner-centred outcomes appear wherever learning is promised to someone: on cou
               scenario: "A bootcamp's draft says: \"Students will pair-program a to-do app.\" The lead instructor insists this is the most important part of the week and must stay.",
               prompt: "How should you handle it?",
               options: [
-                "Delete it, because activities do not belong in a course plan.",
-                "Keep it as an outcome, because it names something students do.",
-                "Change it to \"You will pair-program a to-do app\" so that it is learner-centred.",
-                "Keep the pairing as an activity, and write the outcome it serves, such as \"Resolve a merge conflict in a shared repository without losing either person's changes\".",
+                "Delete it, because activities do not belong in a course plan and the instructor can run pairing informally.",
+                "Keep it as an outcome as written, because it names something students actively do and the instructor says it matters most.",
+                "Change it to \"You will pair-program a to-do app\" so that it is learner-centred and speaks directly to the students.",
+                "Keep the pairing as an activity, and write the outcome it serves, such as \"Resolve a merge conflict without losing either person's changes\".",
               ],
               answer: 3,
               feedback: [
@@ -492,7 +492,7 @@ Learner-centred outcomes appear wherever learning is promised to someone: on cou
               options: [
                 "Label the parts of a plant cell on an unlabelled diagram",
                 "Be introduced to plant cells",
-                "Watch an animation of a plant cell dividing",
+                "Watch an animation of a plant cell dividing into two new cells",
                 "Plant cells and animal cells",
               ],
               answer: 0,
@@ -609,9 +609,9 @@ Designers often share a one-page stage 1 with the sponsor and subject expert bef
               scenario: "A sponsor wants a new course on handling customer complaints and says: \"Let's start by building the slides so we have something to show the board next week.\"",
               prompt: "What would a backward-design approach suggest instead?",
               options: [
-                "Start with a list of engaging activities, then choose outcomes to fit them.",
-                "Agree a one-page stage 1 first: the long-term goal and the outcomes, then the evidence, before any slides are built.",
-                "Build the slides, then write outcomes that match what the slides cover.",
+                "Start with a list of engaging activities for the board to see, then choose outcomes that fit those activities.",
+                "Agree a one-page stage 1 first: the long-term goal and outcomes, then the evidence, before building slides.",
+                "Build the slides first so the board has something to see, then write outcomes that match what the slides cover.",
                 "Write the final quiz first and build slides that cover its answers.",
               ],
               answer: 1,
@@ -669,7 +669,7 @@ Designers often share a one-page stage 1 with the sponsor and subject expert bef
             prompt: "A charity's volunteer training plan contains these lines. Which one is a learning outcome?",
             options: [
               "Session 2: data protection and donor records",
-              "The coordinator will explain how donations are processed",
+              "The coordinator will explain how donations are processed and recorded in the database",
               "Record a donation in the donor database, including consent, without help",
               "Volunteers feel part of the charity's mission",
             ],
@@ -686,7 +686,7 @@ Designers often share a one-page stage 1 with the sponsor and subject expert bef
             type: "multi",
             prompt: "A draft outcome reads: \"Learners will participate in a workshop on safeguarding.\" Which problems does it have? Select all that apply.",
             options: [
-              "It is teacher-centred because it names the facilitator",
+              "It is teacher-centred, because it names the facilitator running it",
               "It cannot be assessed except by checking attendance",
               "Nobody could tell from it what a learner should be able to do differently",
               "It describes an activity during the course, not a capability afterwards",
@@ -705,10 +705,10 @@ Designers often share a one-page stage 1 with the sponsor and subject expert bef
             scenario: "A university lecturer writes the module outline in this order: (1) list the twelve weekly topics, (2) prepare lectures, (3) write the exam in week 10, (4) add learning outcomes to the module handbook at the end, copied from the lecture titles.",
             prompt: "Which change would best apply backward design?",
             options: [
-              "Keep the order but write the exam earlier, in week 1.",
-              "Keep the order but reword the outcomes to start with action verbs.",
-              "Reduce the number of weekly topics from twelve to ten.",
-              "Write the module's goal and outcomes first, decide what evidence would show each outcome, then plan the weekly topics and lectures.",
+              "Keep the order but write the exam earlier, in week 1, so that students know from the start what it covers.",
+              "Keep the order but reword the outcomes in the handbook so that each one starts with an observable action verb from Bloom's list.",
+              "Reduce the number of weekly topics from twelve to ten so that each lecture has more time for practice.",
+              "Write the goal and outcomes first, decide what evidence would show each one, then plan the weekly topics and lectures.",
             ],
             answer: 3,
             feedback: [
@@ -911,7 +911,7 @@ Designers use the six processes when they write outcomes, when they check that a
               options: [
                 "Comprehension was split into Remember and Understand",
                 "Synthesis was renamed Create and placed above Evaluate",
-                "Application was removed and replaced by Analyse",
+                "Application was removed and replaced by a new Analyse category",
                 "Evaluation was moved to the bottom of the hierarchy",
               ],
               answer: 1,
@@ -1082,10 +1082,10 @@ Designers use the taxonomy table to audit outcome sets before building content, 
               type: "single",
               prompt: "A course's ten outcomes all sit in the Factual row under Remember. What does the taxonomy table most clearly suggest?",
               options: [
-                "The outcomes must be wrong, because every course needs all 24 cells",
+                "The outcomes must be wrong, because a well-designed course needs at least one outcome in all 24 cells",
                 "The knowledge dimension is not relevant to this course",
                 "The course may only ask learners to recall facts, so check whether the real need requires more",
-                "The course is well balanced because it covers one cell thoroughly",
+                "The course is well balanced, because it covers one cell thoroughly rather than spreading itself thinly",
               ],
               answer: 2,
               feedback: [
@@ -1213,10 +1213,10 @@ Designers usually confirm levels with the people who see the real performance: l
               scenario: "A retail manager reviews your outcome \"Process a standard refund on the till with no errors\" and says: \"This sounds too basic. Can we say 'Evaluate the refund process' so it looks more rigorous?\"",
               prompt: "What is the best response?",
               options: [
-                "Use both verbs in one outcome: \"Evaluate and process a refund\".",
-                "Lower it to \"List the steps of a refund\" so that it is easier to assess.",
-                "Keep the Apply outcome, because associates need to perform refunds; add an Evaluate outcome only if their job includes judging the process.",
-                "Change it to Evaluate, because higher levels make a course more rigorous.",
+                "Use both verbs in one outcome, \"Evaluate and process a refund\", so that it covers the basic task and looks rigorous.",
+                "Lower it to \"List the steps of a refund\" so that it is easier to assess reliably in a short written quiz.",
+                "Keep the Apply outcome, because associates perform refunds; add an Evaluate outcome only if their job includes judging the process.",
+                "Change it to Evaluate, because higher taxonomy levels make a course look more rigorous and the manager is more likely to approve it.",
               ],
               answer: 2,
               feedback: [
@@ -1268,10 +1268,10 @@ Designers usually confirm levels with the people who see the real performance: l
             type: "multi",
             prompt: "Which of these outcomes sit mainly at the Apply level? Select all that apply.",
             options: [
-              "Design a backup schedule for a small charity's files",
+              "Design a new backup schedule for a small charity's shared and personal files",
               "Run the end-of-day backup procedure on the office server",
-              "Recall the three steps of the backup procedure",
-              "Convert a recipe for four people into a recipe for ten using the scaling method practised in class",
+              "Recall the three steps of the end-of-day backup procedure on the office server",
+              "Convert a recipe for four into a recipe for ten using the scaling method practised in class",
             ],
             answers: [1, 3],
             feedback: [
@@ -1287,9 +1287,9 @@ Designers usually confirm levels with the people who see the real performance: l
             scenario: "You plot a software tutorial's eight outcomes on the taxonomy table. Six sit at Procedural knowledge and Remember (for example \"List the steps to export a report\"), and two at Factual knowledge and Remember. Users will need to export reports in their daily work.",
             prompt: "What is the most useful conclusion?",
             options: [
-              "The set is balanced, because it uses two knowledge types.",
-              "The tutorial should add Create outcomes so that every column is used.",
-              "Procedural knowledge cannot be assessed, so these outcomes should be removed.",
+              "The set is balanced, because it uses two different knowledge types and stays focused on core content.",
+              "The tutorial should add Create outcomes so that every column of the table is used at least once.",
+              "Procedural knowledge cannot be assessed reliably in a software tutorial, so these six outcomes should be removed.",
               "The outcomes only ask users to recall procedures they will need to perform, so most should move to Apply.",
             ],
             answer: 3,
@@ -1320,7 +1320,7 @@ Designers usually confirm levels with the people who see the real performance: l
             options: [
               "Use new line graphs that learners have not seen, on familiar kinds of data.",
               "Use the same graphs but give learners less time.",
-              "Change the verb in the outcome from \"interpret\" to \"evaluate\".",
+              "Change the verb in the outcome from \"interpret\" to \"evaluate\" so that the test feels harder.",
               "Ask learners to copy the graphs accurately.",
             ],
             answer: 0,
@@ -1468,9 +1468,9 @@ Many course approval panels, accrediting bodies and quality reviewers ask for ou
               scenario: "A sponsor insists on keeping the outcome \"Staff will understand our complaints policy\" because \"understanding is what we really want, not box-ticking\".",
               prompt: "What is the most helpful next step?",
               options: [
-                "Add \"fully\" so it reads \"fully understand\", which raises the standard.",
+                "Add \"fully\" so that it reads \"Staff will fully understand our complaints policy\", which raises the standard.",
                 "Ask what staff who understand the policy actually do, and write those performances as outcomes.",
-                "Keep the outcome, because the sponsor's intent is reasonable.",
+                "Keep the outcome as written, because the sponsor's intent is reasonable and understanding does matter.",
                 "Replace \"understand\" with \"know\", which is more precise.",
               ],
               answer: 1,
@@ -1660,10 +1660,10 @@ Designers rarely publish all four parts on every learner-facing outcome, because
               scenario: "A café's outcome reads: \"New baristas will make a flat white with 80% accuracy.\" The head barista says a drink is either made to the café's standard or remade.",
               prompt: "How should the degree be improved?",
               options: [
-                "Raise it to 95% accuracy so that it is more rigorous.",
-                "Remove the degree, because drink-making cannot be measured.",
-                "Add a condition, \"using the café's espresso machine\", and keep the percentage.",
-                "Replace the percentage with the real standard, for example \"meeting every point on the café's drink checklist on three consecutive orders\".",
+                "Raise it to 95% accuracy so that it is more rigorous and closer to the standard the head barista expects from experienced staff.",
+                "Remove the degree, because drink-making is a practical skill that cannot be measured with any precision.",
+                "Add a condition, \"using the café's espresso machine during a normal shift\", and keep the 80% figure as the degree.",
+                "Replace the percentage with the café's real standard, such as \"meets every point on the drink checklist on three consecutive orders\".",
               ],
               answer: 3,
               feedback: [
@@ -1788,10 +1788,10 @@ Designers rewrite outcomes in conversation with the people who own them, not alo
               scenario: "A health and safety manager's draft says: \"Staff will understand the importance of reporting near misses.\" A colleague rewrites it as \"Explain the importance of reporting near misses.\"",
               prompt: "What is the main problem with the rewrite?",
               options: [
-                "It is too high on the taxonomy for staff.",
-                "It needs a percentage to be measurable.",
+                "It is too high on the taxonomy for staff, who only need to recall the reporting procedure.",
+                "It needs a percentage or time limit to be measurable, such as explaining in under two minutes.",
                 "It is measurable but probably misses the intent, which is for staff to report near misses.",
-                "It still uses an unobservable verb.",
+                "It still uses an unobservable verb, so nobody could tell whether staff had achieved it.",
               ],
               answer: 2,
               feedback: [
@@ -1808,8 +1808,8 @@ Designers rewrite outcomes in conversation with the people who own them, not alo
               options: [
                 "Write a cover letter, update your CV and prepare for a mock interview",
                 "Measure and record a patient's blood pressure",
-                "Calculate the total cost of an order including delivery",
-                "Locate and open a customer's account in the system",
+                "Calculate the total cost of a customer's order including delivery and VAT",
+                "Locate and open a customer's account in the system from their reference number",
               ],
               answer: 0,
               feedback: [
@@ -1835,9 +1835,9 @@ Designers rewrite outcomes in conversation with the people who own them, not alo
             type: "single",
             prompt: "Which outcome is measurable as written?",
             options: [
-              "Be familiar with the complaint categories",
-              "Appreciate why complaint categories matter",
-              "Know the complaint categories well",
+              "Be familiar with the complaint categories and the types of email that belong in each",
+              "Appreciate why accurate complaint categories matter to the team, to managers and to customers",
+              "Know the complaint categories well enough to use them confidently in daily work",
               "Sort ten customer emails into the correct complaint categories using the category guide",
             ],
             answer: 3,
@@ -1867,10 +1867,10 @@ Designers rewrite outcomes in conversation with the people who own them, not alo
             scenario: "A secondary-school department's scheme of work contains: \"Pupils will understand how to use a microscope and appreciate its importance in biology.\"",
             prompt: "Which rewrite is best?",
             options: [
-              "Use a microscope and appreciate its importance.",
-              "Focus a light microscope on a prepared slide and draw the cells visible at two magnifications, labelling the magnification used.",
-              "Understand how to use a microscope correctly.",
-              "Explain the importance of microscopes in biology.",
+              "Use a microscope to look at a range of prepared slides and appreciate its importance in biology.",
+              "Focus a light microscope on a prepared slide and draw the cells at two magnifications, labelling each magnification.",
+              "Understand how to set up and use a light microscope correctly and safely when looking at prepared slides in class.",
+              "Explain the importance of microscopes in biology, using examples of discoveries they made possible.",
             ],
             answer: 1,
             feedback: [
@@ -2047,9 +2047,9 @@ Skill outcomes underpin apprenticeships, clinical skills training, trades qualif
               prompt: "What change to the outcome and evidence would best address this?",
               options: [
                 "State the outcome as performing safe lifts of typical loads, and assess it by observing staff against a process checklist.",
-                "Make the written test longer, with ten steps instead of five.",
-                "Raise the pass mark on the written test to 100%.",
-                "Add a video of a safe lift to the course before the test.",
+                "Make the written test longer and more detailed, asking staff to describe ten steps of a safe lift instead of five.",
+                "Raise the pass mark on the written test to 100%, so that staff must describe each of the five steps correctly.",
+                "Add a short video demonstrating a safe lift to the course before the test, so that staff can see each of the five steps in action.",
               ],
               answer: 0,
               feedback: [
@@ -2203,9 +2203,9 @@ Affective outcomes are common in health and social care, safeguarding, ethics, e
               prompt: "What is the most honest way to handle this aim?",
               options: [
                 "Remove the aim, because attitudes cannot be written as outcomes.",
-                "Keep the outcome as written and ask staff to rate how much they value safety.",
-                "Assess the safety behaviours the job requires as performance outcomes, and gather evidence of choices like reporting hazards over time rather than grading values in the exam.",
-                "Add an exam question asking staff to explain why safety culture matters, and treat a correct answer as evidence of valuing safety.",
+                "Keep the outcome as written and ask staff to rate, on a five-point scale at the end of the exam, how much they personally value safety.",
+                "Assess the safety behaviours the job requires, and gather evidence over time of choices such as reporting hazards, rather than grading values in the exam.",
+                "Add an exam question asking staff to explain why a safety culture matters, and treat a full, correct answer as evidence that they value safety.",
               ],
               answer: 2,
               feedback: [
@@ -2335,10 +2335,10 @@ Designers apply this check during outcome reviews, usually with one question on 
               scenario: "An academic writing module for first-year students has the outcome: \"Write a 1,500-word argumentative essay with a clear thesis, supported by referenced evidence.\" A colleague suggests allowing a recorded presentation instead, to make it more inclusive.",
               prompt: "What is the best response?",
               options: [
-                "Remove the word count and the referencing requirement to make it easier.",
-                "Replace \"write\" with \"understand\" so that the means is not specified.",
-                "Keep the written essay, because writing is the goal of this module, and check that other details such as time limits do not add needless barriers.",
-                "Allow the presentation, because every outcome should offer a choice of means.",
+                "Remove the word count and the referencing requirement, so that the essay is easier to complete for first-year students who find writing hard.",
+                "Replace \"write\" with \"understand\" so that the outcome no longer specifies the means and any format can be accepted.",
+                "Keep the essay, because writing is the goal of this module, and check that details such as time limits do not add needless barriers.",
+                "Allow the presentation, because every outcome should offer a choice of means and students can still argue a clear thesis.",
               ],
               answer: 2,
               feedback: [
@@ -2353,10 +2353,10 @@ Designers apply this check during outcome reviews, usually with one question on 
               type: "single",
               prompt: "Which question best tests whether a means belongs in an outcome?",
               options: [
-                "Do most learners prefer this means?",
+                "Do most learners prefer this means to the other options we could offer?",
                 "If a learner achieved the goal in a different way, would we accept it?",
-                "Is this the way the course has always been assessed?",
-                "Is this means the quickest to mark?",
+                "Is this the way the course has always been assessed in previous years?",
+                "Is this means the quickest and cheapest for tutors to mark?",
               ],
               answer: 1,
               feedback: [
@@ -2409,9 +2409,9 @@ Designers apply this check during outcome reviews, usually with one question on 
             prompt: "Which of these are honest ways to handle an affective aim such as \"volunteers respect clients' privacy\"? Select all that apply.",
             options: [
               "Gather evidence from supervision over time about whether privacy concerns are raised",
-              "Grade volunteers on how strongly they say they value privacy in a questionnaire",
-              "Assess the required behaviour, such as never discussing a client by name in public areas, through observation",
-              "Ask volunteers to reflect on a situation where they protected a client's privacy, and discuss it without grading",
+              "Grade volunteers on how strongly they say they value privacy in a questionnaire at the end of the course",
+              "Assess the required behaviour, such as never discussing a client by name in public areas, by observation",
+              "Ask volunteers to reflect on a time they protected a client's privacy, and discuss it without grading",
             ],
             answers: [0, 2, 3],
             feedback: [
@@ -2428,9 +2428,9 @@ Designers apply this check during outcome reviews, usually with one question on 
             prompt: "Which revision best separates goal from means?",
             options: [
               "Complete the five core tasks in the product's test account, such as creating a project and inviting a teammate.",
-              "Watch the demo video twice and answer twenty questions about it.",
-              "Understand the product's core features.",
-              "Answer ten questions about the product in under five minutes.",
+              "Watch the 20-minute demo video twice, with captions or a transcript if needed, and answer twenty questions about it.",
+              "Understand the product's core features and how they help customers in their daily work.",
+              "Answer ten questions about the product's core features in under five minutes, in writing or aloud.",
             ],
             answer: 0,
             feedback: [
@@ -2458,10 +2458,10 @@ Designers apply this check during outcome reviews, usually with one question on 
             scenario: "A forklift operator course has the outcome: \"Safely move a loaded pallet from the bay to the racking, using a counterbalance forklift in the training yard, meeting every point on the operator checklist.\" An adviser suggests offering a written alternative for learners who find driving stressful.",
             prompt: "What is the best response?",
             options: [
-              "Remove the operator checklist so that the assessment feels less stressful.",
-              "Keep the practical outcome, because operating the forklift is the goal; offer support such as extra practice time instead of a written alternative.",
-              "Offer the written alternative, because every outcome should allow a choice of means.",
-              "Change the outcome to \"Describe how to move a pallet safely\" so that everyone can complete it.",
+              "Remove the operator checklist so that the assessment feels less stressful and learners can focus on driving.",
+              "Keep the practical outcome, because operating the forklift is the goal, and offer support such as extra practice time rather than a written test.",
+              "Offer the written alternative, because every outcome should allow a choice of means and stress is a real barrier.",
+              "Change the outcome to \"Describe how to move a loaded pallet safely\" so that everyone can complete it, whatever their confidence behind the wheel.",
             ],
             answer: 1,
             feedback: [
@@ -2594,7 +2594,7 @@ Designers usually draft course outcomes first, then module outcomes, then lesson
               scenario: "A subject expert asks to add a lesson called \"The history of our company\" to a sales induction. None of the course or module outcomes mentions company history.",
               prompt: "What does the outcome hierarchy suggest you do?",
               options: [
-                "Add the lesson, because more content makes the course more complete.",
+                "Add the lesson, because more content makes the course more complete and the subject expert knows the material well.",
                 "Add a new course outcome, \"Appreciate the company's history\", so that the lesson has something to support.",
                 "Add the lesson and give it no outcomes, since it is only background.",
                 "Ask which outcome the lesson would support; if none, offer it as optional background rather than a core lesson.",
@@ -2790,10 +2790,10 @@ function findVagueVerbs(outcome) {
               scenario: "A colleague's outcome reads: \"Write a two-page report evaluating the new rota system.\" The job requires team leaders to recommend changes to the rota in a short team meeting.",
               prompt: "Which checklist item gives the most useful comment?",
               options: [
-                "Item 10: the outcome is not traceable.",
-                "Item 3: the outcome contains two performances.",
-                "Item 8: the written report locks in a means; the real goal is to evaluate the rota and recommend changes, which team leaders do aloud.",
-                "Item 2: \"evaluating\" is not an observable verb.",
+                "Item 10: the outcome is not traceable, because it does not clearly support a higher module or course outcome.",
+                "Item 3: the outcome contains two performances, writing a report and evaluating a rota, so it should be split.",
+                "Item 8: the two-page report locks in a means, but team leaders recommend rota changes aloud in a meeting.",
+                "Item 2: \"evaluating\" is not an observable verb, so it should be replaced with one that names a visible action.",
               ],
               answer: 2,
               feedback: [
@@ -2808,10 +2808,10 @@ function findVagueVerbs(outcome) {
               type: "multi",
               prompt: "Which checklist items could a simple script check reliably? Select all that apply.",
               options: [
-                "Whether the level matches the real need",
-                "Whether the means is part of the goal",
+                "Whether the level matches the real need that the course is meant to meet",
+                "Whether the means is part of the goal or just one way of showing it",
                 "Whether an outcome contains a word from a list of vague verbs",
-                "Whether an outcome joins several clauses with \"and\" (as a flag for a human to review)",
+                "Whether an outcome joins several clauses with \"and\", as a flag for human review",
               ],
               answers: [2, 3],
               feedback: [
@@ -2938,9 +2938,9 @@ Designers keep the worksheet as a shared spreadsheet or table in the design docu
               scenario: "While filling in a worksheet, you cannot think of any evidence idea for the outcome \"Develop a professional mindset\".",
               prompt: "What does that most likely tell you?",
               options: [
-                "The evidence column is optional, so leave it blank.",
-                "The outcome is at a high level, so it does not need evidence.",
-                "You should design the final assessment now so that the column can be filled.",
+                "The evidence column is optional, so leave it blank and come back to it once the course is running.",
+                "The outcome is at a high level, so it does not need evidence in the way that lower-level outcomes do.",
+                "You should design the final assessment now, so that the evidence column can be filled in from whatever it ends up testing.",
                 "The outcome is not yet measurable; use the observer test to find the behaviours that show a professional mindset.",
               ],
               answer: 3,
@@ -3089,10 +3089,10 @@ After those, the Builder courses, beginning with [Microlearning Production](#/co
               scenario: "After piloting your course, you find that learners cannot reach the degree in outcome M2.3 (\"correct decision on every case in a set of ten\") within the time available, although they improve steadily.",
               prompt: "What is the best response?",
               options: [
-                "Lower the degree to 50% without checking the real standard.",
-                "Investigate whether the degree, the time or the practice needs to change, revise the outcome or the plan if justified, and record why in the worksheet.",
-                "Never change an outcome once the course has started.",
-                "Delete the outcome so that learners are not failed.",
+                "Lower the degree to 50% so that most learners pass, without checking what standard the job actually requires.",
+                "Investigate whether the degree, time or practice needs to change, revise the outcome or plan if justified, and record why.",
+                "Keep the outcome exactly as it is, because changing an outcome once a course has started would undermine the whole design.",
+                "Delete the outcome so that learners are not failed, and cover the topic in an optional extra lesson instead.",
               ],
               answer: 1,
               feedback: [
@@ -3137,9 +3137,9 @@ After those, the Builder courses, beginning with [Microlearning Production](#/co
             prompt: "A module outcome copies its course outcome word for word, and the module's three lesson outcomes do the same. Which hierarchy rule does this break?",
             options: [
               "Every lesson outcome must support a module outcome",
-              "Course outcomes must be vaguer than lesson outcomes",
+              "Course outcomes must be vaguer and more general than lesson outcomes",
               "Lower levels should add precision, not just repeat the level above",
-              "Every course outcome must be supported",
+              "Every course outcome must be supported by at least one lesson outcome",
             ],
             answer: 2,
             feedback: [
@@ -3154,10 +3154,10 @@ After those, the Builder courses, beginning with [Microlearning Production](#/co
             type: "multi",
             prompt: "Which of these are useful peer review comments on outcomes? Select all that apply.",
             options: [
-              "These outcomes need more work.",
+              "These outcomes need more work before the course goes ahead, so please take another look at them.",
               "Item 7: where does \"within 90 seconds\" come from? The call-handling standard says three minutes.",
               "Item 3: \"set up the account and train the customer\" is two performances; consider splitting.",
-              "I would have written this differently.",
+              "I would have written this differently, but it is your course, so it is up to you in the end.",
             ],
             answers: [1, 2],
             feedback: [
@@ -3173,10 +3173,10 @@ After those, the Builder courses, beginning with [Microlearning Production](#/co
             scenario: "You have finished the worksheet for a short course. The Supports column is complete, but the Level column shows every outcome at Remember, and the long-term goal is \"resolve customer billing queries on the first call\".",
             prompt: "What should you do next?",
             options: [
-              "Move the long-term goal down to Remember so that it matches.",
-              "Revisit the outcomes, because resolving queries needs Apply and Evaluate outcomes such as calculating refunds and deciding on escalation.",
-              "Nothing: the hierarchy is complete, so the set is fine.",
-              "Add a Create outcome to make the set look balanced.",
+              "Move the long-term goal down to Remember so that it matches the outcomes, and simplify the course to fit.",
+              "Revisit the outcomes: resolving queries needs Apply and Evaluate outcomes, such as calculating refunds and deciding when to escalate.",
+              "Nothing: the Supports column is complete, so the hierarchy is sound and the outcome set is fine as it is.",
+              "Add a Create outcome, such as designing a new billing letter for customers, so that the set looks balanced across the levels.",
             ],
             answer: 1,
             feedback: [
@@ -3395,10 +3395,10 @@ You are writing for two readers: the service manager, who will approve the outco
         scenario: "A university library asks you to design a research-skills workshop. The brief reads: \"Aims: develop confident researchers. Content: databases, referencing, evaluating sources. Students will understand how to search effectively.\"",
         prompt: "Which response best sorts the brief?",
         options: [
-          "All three lines are learning outcomes and can be used as written.",
-          "The content list is the set of outcomes; the other lines can be deleted.",
-          "\"Understand how to search effectively\" is the only measurable statement in the brief.",
-          "\"Develop confident researchers\" is a goal, the content list is topics, and \"understand how to search effectively\" is a vague outcome to rewrite with the observer test.",
+          "All three lines are learning outcomes and can be used as written, because together they cover the aim, the content and the result.",
+          "The content list is the set of outcomes, because it names what students will learn; the other lines can be deleted.",
+          "\"Understand how to search effectively\" is the only measurable statement in the brief, so the aim and the content list can be set aside.",
+          "\"Develop confident researchers\" is a goal, the content list is topics, and \"understand how to search effectively\" is a vague outcome to rewrite.",
         ],
         answer: 3,
         feedback: [
@@ -3415,9 +3415,9 @@ You are writing for two readers: the service manager, who will approve the outco
         prompt: "What is the most accurate reply?",
         options: [
           "Not quite: backward design starts with the outcomes, then chooses evidence that shows them, and only then plans lessons.",
-          "Yes: writing any test first is backward design.",
-          "No: backward design means planning lessons first and assessment last.",
-          "Yes, as long as the quiz has at least twenty questions.",
+          "Yes: writing any test first is backward design, because the lessons are then built to cover what is assessed.",
+          "No: backward design means planning the lessons first, then working backwards to write the assessment at the very end of the process.",
+          "Yes, as long as the quiz has at least twenty questions so that it covers all of the week's content.",
         ],
         answer: 0,
         feedback: [
@@ -3465,9 +3465,9 @@ You are writing for two readers: the service manager, who will approve the outco
         scenario: "A course's worksheet has three course outcomes. C3 is \"Plan a weekly menu that meets a client's dietary needs\". No module or lesson outcome mentions menus or planning.",
         prompt: "What is the problem, and what should happen?",
         options: [
-          "C3 is an orphan; delete it because it supports nothing above it.",
-          "There is no problem, because course outcomes do not need support.",
-          "C3 should be rewritten as \"Understand menu planning\" to make it easier to support.",
+          "C3 is an orphan; delete it, because it supports nothing above it and no lesson currently teaches menu planning.",
+          "There is no problem, because course outcomes do not need support from module or lesson outcomes.",
+          "C3 should be rewritten as \"Understand menu planning\" to make it easier to support with the existing modules and lessons.",
           "C3 is unsupported; add module and lesson outcomes that build towards it, or remove it if the course cannot teach it.",
         ],
         answer: 3,
@@ -3484,10 +3484,10 @@ You are writing for two readers: the service manager, who will approve the outco
         scenario: "A charity's draft outcome for volunteer drivers reads: \"Volunteers will be familiar with the vehicle safety checks.\" The transport manager says drivers must do the checks before every journey.",
         prompt: "Which rewrite is best?",
         options: [
-          "Be aware of the importance of vehicle safety checks.",
-          "Understand all the vehicle safety checks thoroughly.",
-          "Carry out the pre-journey safety checks on the charity's minibus using the checklist, recording any fault before driving.",
-          "Describe the vehicle safety checks.",
+          "Be aware of the importance of carrying out vehicle safety checks before each journey.",
+          "Understand all the vehicle safety checks thoroughly, including why each one matters for passengers' safety.",
+          "Carry out the pre-journey checks on the minibus using the checklist, recording any fault before driving.",
+          "Describe the pre-journey vehicle safety checks in order, explaining what each one is for.",
         ],
         answer: 2,
         feedback: [
@@ -3527,10 +3527,10 @@ You are writing for two readers: the service manager, who will approve the outco
         scenario: "A first aid course ends with a written test: \"List the steps of putting someone in the recovery position.\" The course outcome is \"Place an unresponsive, breathing casualty in the recovery position.\"",
         prompt: "What is the main problem?",
         options: [
-          "The outcome is unmeasurable because physical skills cannot be observed.",
-          "The test is fine, because listing the steps proves the learner can do them.",
-          "The outcome should be rewritten as \"List the steps of the recovery position\" to match the test.",
-          "The test measures knowledge about the skill, not the skill; the evidence should be an observed performance on a training partner or mannequin against a checklist.",
+          "The outcome is unmeasurable, because physical skills such as positioning a casualty cannot be observed reliably.",
+          "The test is fine, because a learner who can list the steps in the correct order has shown that they could carry them out.",
+          "The outcome should be rewritten as \"List the steps of putting someone in the recovery position\" so that it matches the test.",
+          "The test measures knowledge about the skill, not the skill; the evidence should be an observed performance on a mannequin against a checklist.",
         ],
         answer: 3,
         feedback: [
@@ -3546,10 +3546,10 @@ You are writing for two readers: the service manager, who will approve the outco
         scenario: "A council wants its housing officers to \"value tenants' dignity\". The designer proposes three outcomes: an assessed behaviour (introduce themselves and explain the purpose of every home visit), an ungraded reflective log, and supervisor feedback over six months.",
         prompt: "How would you judge this approach?",
         options: [
-          "Weak: the outcomes should use \"appreciate\" because they are about attitudes.",
-          "Sound: it assesses a required behaviour, supports valuing through reflection, and gathers evidence of choices over time without grading values.",
-          "Weak: values should be graded in a final exam like any other outcome.",
-          "Weak: affective aims cannot be written as outcomes, so all three should be removed.",
+          "Weak: the outcomes should use \"appreciate\" instead, because they are about attitudes and feelings rather than skills.",
+          "Sound: it assesses a required behaviour, supports valuing through reflection, and gathers evidence over time without grading values.",
+          "Weak: values should be graded in a final exam like any other outcome, so that officers take the aim seriously.",
+          "Weak: affective aims cannot be written as outcomes, so all three should be removed and replaced with a short briefing on the council's dignity policy.",
         ],
         answer: 1,
         feedback: [
@@ -3566,9 +3566,9 @@ You are writing for two readers: the service manager, who will approve the outco
         prompt: "What is the best revision?",
         options: [
           "Explain why the reaction rate increased with temperature, using the experiment's data, in writing, aloud or as an annotated graph.",
-          "Keep it as written, because written reports are always the most rigorous evidence.",
-          "Understand why reaction rates increase with temperature.",
-          "Write a longer lab report of at least 1,000 words.",
+          "Keep it as written, because written reports are always the most rigorous evidence and students need the extra writing practice.",
+          "Understand why reaction rates increase with temperature, using the data from the class experiment.",
+          "Write a longer lab report of at least 1,000 words, so that students have room to explain the change in reaction rate in more depth.",
         ],
         answer: 0,
         feedback: [
