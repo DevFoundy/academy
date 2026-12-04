@@ -264,7 +264,7 @@ Legend: `[x]` done and verified, `[ ]` not yet.
 - [x] Pathway "Lead a Learning Community" added to `src/data/pathways.js` (shows 10 of 10 available, about 137 h)
 - [x] Latest `origin/main` merged (through `e4d9890`), conflicts resolved without losing other tracks' entries (EdTech roster block and pathway kept)
 - [x] `npm run check` passes on the merged branch (34 course files valid, 58/58 tests, catalogue up to date)
-- [ ] Pull request opened against `main`
+- [x] Pull request opened against `main`: https://github.com/DevFoundy/academy/pull/4
 - [ ] Merged (only with the owner's explicit go-ahead)
 - [ ] Production deployment verified, and previously published courses still load
 
