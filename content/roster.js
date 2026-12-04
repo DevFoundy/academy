@@ -21,4 +21,5 @@ export const ROSTER = [
   // Instructional Design (DFA-0761–0770)
   "writing-measurable-learning-outcomes",
   "lesson-storyboarding",
+  "aligning-practice-and-assessment",
 ];

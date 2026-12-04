@@ -315,6 +315,147 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "aligning-practice-and-assessment",
+  "status": "published",
+  "code": "DFA-0763",
+  "track": "Instructional Design",
+  "title": "Aligning Practice and Assessment",
+  "subtitle": "Make practice and assessment target the outcomes you wrote",
+  "summary": "Use constructive alignment and an assessment alignment matrix to design practice, formative checks, test items, performance tasks and rubrics that all aim at the same outcomes, and audit them for validity, reliability, fairness and access.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "instructional design",
+   "constructive alignment",
+   "assessment design",
+   "alignment matrix",
+   "formative assessment",
+   "summative assessment",
+   "validity",
+   "reliability",
+   "multiple choice",
+   "rubrics",
+   "retrieval practice",
+   "scaffolding",
+   "udl"
+  ],
+  "skills": [
+   "Apply constructive alignment to outcomes, practice and assessment",
+   "Build and audit an assessment alignment matrix",
+   "Distinguish formative and summative uses of assessment",
+   "Check assessments for validity, reliability and fairness",
+   "Design practice using retrieval, spacing, scaffolding and fading",
+   "Write multiple-choice items with plausible, misconception-based distractors",
+   "Design performance tasks and analytic or holistic rubrics",
+   "Remove construct-irrelevant barriers using UDL principles"
+  ],
+  "prerequisites": [
+   "writing-measurable-learning-outcomes"
+  ],
+  "updated": "2026-12",
+  "hours": 7.5,
+  "minutes": 456,
+  "lessons": 16,
+  "modules": [
+   {
+    "id": "constructive-alignment",
+    "title": "Constructive alignment",
+    "lessons": [
+     {
+      "id": "what-alignment-means",
+      "title": "What constructive alignment means"
+     },
+     {
+      "id": "symptoms-of-misalignment",
+      "title": "Symptoms of misalignment"
+     },
+     {
+      "id": "evidence-and-the-alignment-matrix",
+      "title": "Acceptable evidence and the alignment matrix"
+     }
+    ]
+   },
+   {
+    "id": "purposes-of-assessment",
+    "title": "Purposes of assessment",
+    "lessons": [
+     {
+      "id": "formative-and-summative",
+      "title": "Formative and summative purposes"
+     },
+     {
+      "id": "validity",
+      "title": "Validity: does it measure the outcome?"
+     },
+     {
+      "id": "reliability-and-fairness",
+      "title": "Reliability and fairness"
+     }
+    ]
+   },
+   {
+    "id": "designing-practice",
+    "title": "Designing practice",
+    "lessons": [
+     {
+      "id": "matching-practice-to-the-outcome",
+      "title": "Matching practice to the outcome"
+     },
+     {
+      "id": "retrieval-and-spacing",
+      "title": "Retrieval and spaced practice"
+     },
+     {
+      "id": "scaffolding-and-fading",
+      "title": "Scaffolding and fading"
+     }
+    ]
+   },
+   {
+    "id": "writing-assessment-items",
+    "title": "Writing assessment items",
+    "lessons": [
+     {
+      "id": "selected-response-items",
+      "title": "Writing selected-response items"
+     },
+     {
+      "id": "performance-tasks",
+      "title": "Designing performance tasks"
+     },
+     {
+      "id": "rubrics",
+      "title": "Rubrics: analytic and holistic"
+     }
+    ]
+   },
+   {
+    "id": "auditing-alignment",
+    "title": "Auditing alignment",
+    "lessons": [
+     {
+      "id": "building-the-matrix",
+      "title": "Building an assessment alignment matrix"
+     },
+     {
+      "id": "finding-and-fixing-gaps",
+      "title": "Finding and fixing alignment gaps"
+     },
+     {
+      "id": "accessible-and-inclusive-assessment",
+      "title": "Accessible and inclusive assessment"
+     },
+     {
+      "id": "course-review",
+      "title": "Course review and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Aligned practice and assessment for Wheelhouse Bike Workshop's safety module",
+  "outline": null
+ },
+ {
   "id": "cybersecurity-fundamentals",
   "status": "published",
   "code": null,
