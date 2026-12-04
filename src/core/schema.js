@@ -5,7 +5,7 @@
  * (scripts/validate-content.mjs, tests). See docs/CONTENT_SCHEMA.md.
  */
 
-export const SCHOOLS = ["ai", "programming", "cs", "creative", "professional"];
+export const SCHOOLS = ["ai", "programming", "cs", "creative", "professional", "education"];
 export const LEVELS = ["beginner", "intermediate", "advanced"];
 export const STATUSES = ["published", "draft"];
 export const QUESTION_TYPES = ["single", "multi", "fill", "code", "debug", "scenario", "short", "order"];
@@ -16,6 +16,8 @@ export const LAB_IDS = ["prompt", "tokens", "context", "temperature", "neural", 
 export const CALLOUTS = ["note", "tip", "warning", "example", "key"];
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+/** Optional catalogue course code from the DevFoundy Academy course map, e.g. "DFA-0751". */
+export const COURSE_CODE = /^DFA-\d{4}$/;
 const isStr = (v) => typeof v === "string" && v.trim().length > 0;
 const isArr = (v) => Array.isArray(v);
 const isInt = (v) => Number.isInteger(v);
@@ -215,6 +217,8 @@ export function validateCourse(course, { knownCourseIds } = {}) {
   if (!STATUSES.includes(c.status)) errors.push(`status must be one of ${STATUSES.join(", ")}`);
   for (const f of ["title", "subtitle", "summary", "description", "audience"]) if (!isStr(c[f])) errors.push(`${f} is required`);
   if (!SCHOOLS.includes(c.school)) errors.push(`school must be one of ${SCHOOLS.join(", ")}`);
+  if (c.code !== undefined && !COURSE_CODE.test(c.code)) errors.push(`code "${c.code}" must look like "DFA-0751"`);
+  if (c.track !== undefined && !isStr(c.track)) errors.push("track must be a non-empty string when present");
   if (!LEVELS.includes(c.level)) errors.push(`level must be one of ${LEVELS.join(", ")}`);
   if (!/^\d{4}-\d{2}$/.test(c.updated || "")) errors.push(`updated must be "YYYY-MM"`);
   checkStrings(c.objectives, "objectives", errors, 3);

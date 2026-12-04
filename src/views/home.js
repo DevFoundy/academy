@@ -76,7 +76,7 @@ export default function home({ main, store, setTitle }) {
   </section>
 
   <section class="section wrap" aria-labelledby="schools-h">
-    <div class="section-head"><div><p class="label">Five schools</p><h2 id="schools-h">Explore by subject<span class="dot">.</span></h2></div><p>The catalogue is organised into five schools, from AI fundamentals to professional practice.</p></div>
+    <div class="section-head"><div><p class="label">${SCHOOLS.length} schools</p><h2 id="schools-h">Explore by subject<span class="dot">.</span></h2></div><p>The catalogue is organised into ${SCHOOLS.length} schools, from AI fundamentals to learning design.</p></div>
     <div class="school-grid">${SCHOOLS.map((s) => {
       const list = CATALOG.filter((c) => c.school === s.id);
       const pub = list.filter((c) => c.status === "published").length;

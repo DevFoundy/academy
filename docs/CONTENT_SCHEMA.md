@@ -29,7 +29,9 @@ export default {
   subtitle: "Write real programs from your first line of code",   // ≤ 70 chars
   summary: "One or two sentences for course cards and search results.",
   description: "Markdown. 2–4 short paragraphs: what, why, how you'll learn.",
-  school: "programming",               // ai | programming | cs | creative | professional
+  school: "programming",               // ai | programming | cs | creative | professional | education
+  code: "DFA-0751",                    // optional: catalogue code from the course map (unique, /^DFA-\d{4}$/)
+  track: "Learning Science",           // optional: named track within the school (filterable in the catalogue)
   level: "beginner",                   // beginner | intermediate | advanced
   audience: "Who this is for, in one sentence.",
   updated: "2026-12",
