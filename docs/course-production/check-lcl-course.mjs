@@ -98,6 +98,16 @@ const multiFirst = [...modules.flatMap((m) => m.assessment.questions), ...fq].fi
 const firstCorrect = multiFirst.filter((q) => q.answers.includes(0)).length;
 if (multiFirst.length >= 4 && firstCorrect / multiFirst.length > 0.6) notes.push(`${firstCorrect}/${multiFirst.length} multi-select questions have option 1 correct`);
 
+// Options are not shuffled on screen (only order items are), so the correct
+// position must vary: no single position may hold more than 45% of answers.
+{
+  const all = [...modules.flatMap((m) => [...(m.lessons || []).flatMap((l) => l.check || []), ...(m.assessment?.questions || [])]), ...fq];
+  const pos = {};
+  all.filter((q) => q.type === "single" || q.type === "scenario").forEach((q) => (pos[q.answer] = (pos[q.answer] || 0) + 1));
+  const total = Object.values(pos).reduce((a, b) => a + b, 0);
+  if (total >= 8 && Math.max(...Object.values(pos)) / total > 0.45) errors.push(`correct-answer positions are predictable: ${JSON.stringify(pos)}`);
+}
+
 const p = c.project || {};
 if ((p.requirements || []).length < 5) errors.push("project.requirements ≥ 5");
 if ((p.milestones || []).length < 4) errors.push("project.milestones ≥ 4");
