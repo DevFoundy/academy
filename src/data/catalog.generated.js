@@ -4231,6 +4231,160 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "spaced-practice-planning",
+  "status": "published",
+  "code": "DFA-0756",
+  "track": "Learning Science",
+  "title": "Spaced Practice Planning",
+  "subtitle": "Plan, run and test revision schedules that make learning last",
+  "summary": "Go deep on the spacing effect: why it works, how to choose gaps, how Leitner boxes and adaptive algorithms schedule reviews, how to plan revision back from a test date, how to build spacing into teaching and training, and how to check whether a schedule actually worked.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "learning science",
+   "spacing effect",
+   "distributed practice",
+   "spaced repetition",
+   "retrieval practice",
+   "revision planning",
+   "leitner system",
+   "flashcards",
+   "successive relearning",
+   "cumulative quizzes",
+   "study habits",
+   "cramming"
+  ],
+  "skills": [
+   "Explain the spacing effect and the competing accounts of why it works",
+   "Choose review gaps that fit how long material must be remembered",
+   "Compare uniform, expanding, Leitner and adaptive review schedules",
+   "Write small programs that schedule reviews from simple rules",
+   "Plan multi-subject revision back from a test date within a time budget",
+   "Build spacing into lessons, homework and workplace training",
+   "Recover a schedule after missed sessions without abandoning it",
+   "Evaluate a schedule with delayed tests and a fair personal experiment"
+  ],
+  "prerequisites": [
+   "memory-and-retrieval-basics"
+  ],
+  "updated": "2026-12",
+  "hours": 11,
+  "minutes": 667,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "the-spacing-effect",
+    "title": "The spacing effect",
+    "lessons": [
+     {
+      "id": "what-the-spacing-effect-is",
+      "title": "What the spacing effect is"
+     },
+     {
+      "id": "why-spacing-works",
+      "title": "Why spacing works: competing accounts"
+     },
+     {
+      "id": "gaps-and-retention-intervals",
+      "title": "Gaps and retention intervals"
+     }
+    ]
+   },
+   {
+    "id": "scheduling-models",
+    "title": "Scheduling models",
+    "lessons": [
+     {
+      "id": "expanding-vs-uniform-intervals",
+      "title": "Expanding versus uniform intervals"
+     },
+     {
+      "id": "the-leitner-system",
+      "title": "The Leitner system"
+     },
+     {
+      "id": "algorithmic-spaced-repetition",
+      "title": "Algorithmic spaced repetition"
+     }
+    ]
+   },
+   {
+    "id": "planning-revision",
+    "title": "Planning revision",
+    "lessons": [
+     {
+      "id": "working-back-from-a-test-date",
+      "title": "Working back from a test date"
+     },
+     {
+      "id": "workload-across-subjects",
+      "title": "Workload across several subjects"
+     },
+     {
+      "id": "what-to-space",
+      "title": "What to space: facts, concepts and skills"
+     }
+    ]
+   },
+   {
+    "id": "spacing-in-teaching",
+    "title": "Spacing in teaching",
+    "lessons": [
+     {
+      "id": "spiral-curricula-and-cumulative-quizzes",
+      "title": "Spiral curricula and cumulative quizzes"
+     },
+     {
+      "id": "spacing-in-class-routines",
+      "title": "Spacing inside class routines"
+     },
+     {
+      "id": "spacing-in-workplace-training",
+      "title": "Spacing in workplace training"
+     }
+    ]
+   },
+   {
+    "id": "obstacles",
+    "title": "Obstacles",
+    "lessons": [
+     {
+      "id": "why-learners-cram",
+      "title": "Why learners cram"
+     },
+     {
+      "id": "habits-and-planning",
+      "title": "Habits and planning"
+     },
+     {
+      "id": "handling-missed-sessions",
+      "title": "Handling missed sessions and backlogs"
+     }
+    ]
+   },
+   {
+    "id": "evaluating-a-schedule",
+    "title": "Evaluating a schedule",
+    "lessons": [
+     {
+      "id": "measuring-retention-with-delayed-tests",
+      "title": "Measuring retention with delayed tests"
+     },
+     {
+      "id": "a-personal-spacing-experiment",
+      "title": "A personal spacing experiment"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Design, run and evaluate a spaced revision plan",
+  "outline": null
+ },
+ {
   "id": "technical-documentation",
   "status": "published",
   "code": null,
