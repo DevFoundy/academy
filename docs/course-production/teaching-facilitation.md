@@ -12,7 +12,7 @@ Shared infrastructure: `origin/infra/education-school` @ `6bab798` (Learning Sci
 |---|---|---|---|---|
 | DFA-0771 | Explaining Concepts with Examples | Foundation | ready, awaiting deploy | — |
 | DFA-0772 | Asking Better Teaching Questions | Foundation | not started | — |
-| DFA-0773 | Running a Beginner Workshop | Foundation | not started | — |
+| DFA-0773 | Running a Beginner Workshop | Foundation | ready, awaiting deploy | — |
 | DFA-0774 | Peer Instruction Techniques | Builder | not started | — |
 | DFA-0775 | Supporting Struggling Learners | Builder | not started | — |
 | DFA-0776 | Online Classroom Facilitation | Builder | not started | — |
@@ -69,23 +69,23 @@ The same 18 items apply to every course.
 
 ### DFA-0773 — Running a Beginner Workshop (`running-a-beginner-workshop`)
 
-- [ ] Course metadata completed
-- [ ] Curriculum and module structure completed
-- [ ] All lessons fully written
-- [ ] Examples and exercises completed
-- [ ] Knowledge checks completed
-- [ ] Module assessments completed
-- [ ] Final assessment completed
-- [ ] Answer explanations completed
-- [ ] Capstone project completed
-- [ ] References verified
-- [ ] Course registered in Academy
-- [ ] Navigation and routing verified
-- [ ] Progress tracking tested
-- [ ] Responsive layout tested
-- [ ] Content quality reviewed
-- [ ] Build and validation passed
-- [ ] Course ready for release
+- [x] Course metadata completed
+- [x] Curriculum and module structure completed
+- [x] All lessons fully written
+- [x] Examples and exercises completed
+- [x] Knowledge checks completed
+- [x] Module assessments completed
+- [x] Final assessment completed
+- [x] Answer explanations completed
+- [x] Capstone project completed
+- [x] References verified
+- [x] Course registered in Academy
+- [x] Navigation and routing verified
+- [x] Progress tracking tested
+- [x] Responsive layout tested
+- [x] Content quality reviewed
+- [x] Build and validation passed
+- [x] Course ready for release
 - [ ] Deployed and verified on the live site
 
 ### DFA-0774 — Peer Instruction Techniques (`peer-instruction-techniques`)
@@ -258,6 +258,17 @@ Each further-reading URL is fetched (GET, redirects followed) and must return HT
 | DFA-0771 | https://en.wikipedia.org/wiki/Curse_of_knowledge | 200 · Curse of knowledge - Wikipedia | 2026-12-04 |
 | DFA-0771 | https://en.wikipedia.org/wiki/Worked-example_effect | 200 · Worked-example effect - Wikipedia | 2026-12-04 |
 | DFA-0771 | https://en.wikipedia.org/wiki/Expertise_reversal_effect | 200 · Expertise reversal effect - Wikipedia | 2026-12-04 |
+| DFA-0773 | https://carpentries.github.io/instructor-training/ | 200 · Instructor Training: Summary and Setup | 2026-12-04 |
+| DFA-0773 | https://carpentries.github.io/instructor-training/17-live.html | 200 · Instructor Training: Live Coding is a Skill | 2026-12-04 |
+| DFA-0773 | https://carpentries.github.io/instructor-training/18-preparation.html | 200 · Instructor Training: Preparing to Teach | 2026-12-04 |
+| DFA-0773 | https://carpentries.github.io/instructor-training/21-management.html | 200 · Instructor Training: Working With Your Team | 2026-12-04 |
+| DFA-0773 | https://carpentries.github.io/instructor-training/06-feedback.html | 200 · Instructor Training: Building Skill With Feedback | 2026-12-04 |
+| DFA-0773 | https://docs.carpentries.org/resources/workshops/checklists.html | 200 · Workshop Checklists &#8212; The Carpentries Handbook | 2026-12-04 |
+| DFA-0773 | https://docs.carpentries.org/policies/coc/ | 200 · The Carpentries Code of Conduct &#8212; The Carpentries Handbook | 2026-12-04 |
+| DFA-0773 | https://www.w3.org/WAI/teach-advocate/accessible-presentations/ | 200 · Making Events Accessible - Checklist for meetings, conferences, training, and presentations that are remote/virtual, in-person, or hybrid | 2026-12-04 |
+| DFA-0773 | https://udlguidelines.cast.org/ | 200 · CAST Universal Design for Learning Guidelines | 2026-12-04 |
+| DFA-0773 | https://www.cmu.edu/teaching/assessment/assesslearning/CATs.html | 200 · Using Classroom Assessment Techniques - Eberly Center - Carnegie Mellon University | 2026-12-04 |
+| DFA-0773 | https://en.wikipedia.org/wiki/Code_of_conduct | 200 · Code of conduct - Wikipedia | 2026-12-04 |
 
 ## Resume notes
 

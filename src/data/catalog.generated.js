@@ -1772,6 +1772,120 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "running-a-beginner-workshop",
+  "status": "published",
+  "code": "DFA-0773",
+  "track": "Teaching & Facilitation",
+  "title": "Running a Beginner Workshop",
+  "subtitle": "Plan, run and improve a hands-on session for complete beginners",
+  "summary": "Plan and run a practical workshop for people who are new to a topic: set one clear outcome, build a session plan that is mostly practice, open with a code of conduct, demonstrate live, handle the room safely, and improve the session from feedback.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "workshops",
+   "facilitation",
+   "session planning",
+   "live coding",
+   "code of conduct",
+   "safeguarding",
+   "accessibility",
+   "evaluation",
+   "volunteer teaching"
+  ],
+  "skills": [
+   "Write an observable outcome and audience profile for a beginner workshop",
+   "Build a minute-by-minute session plan weighted towards hands-on practice",
+   "Prepare a setup checklist, run sheet and contingency plan, including accessibility arrangements",
+   "Open a session with clear expectations and a code of conduct",
+   "Demonstrate live in a way beginners can follow, and run practice with helpers and stuck signals",
+   "Respond to mixed pace, difficult moments and conduct or safeguarding concerns within the limits of your role",
+   "Collect feedback and evaluate a workshop against its stated outcome"
+  ],
+  "prerequisites": [
+   "explaining-concepts-with-examples"
+  ],
+  "updated": "2026-12",
+  "hours": 8,
+  "minutes": 486,
+  "lessons": 12,
+  "modules": [
+   {
+    "id": "planning-the-workshop",
+    "title": "Planning the workshop",
+    "lessons": [
+     {
+      "id": "audience-and-outcome",
+      "title": "Audience and one clear outcome"
+     },
+     {
+      "id": "designing-the-session-arc",
+      "title": "Designing the session arc"
+     },
+     {
+      "id": "logistics-setup-and-accessibility",
+      "title": "Logistics, setup and accessibility"
+     }
+    ]
+   },
+   {
+    "id": "opening-and-teaching",
+    "title": "Opening and teaching",
+    "lessons": [
+     {
+      "id": "opening-the-workshop",
+      "title": "Opening with expectations and a code of conduct"
+     },
+     {
+      "id": "live-demonstration",
+      "title": "Live demonstration and participatory live coding"
+     },
+     {
+      "id": "running-hands-on-practice",
+      "title": "Running hands-on practice"
+     }
+    ]
+   },
+   {
+    "id": "handling-the-room-safely",
+    "title": "Handling the room safely",
+    "lessons": [
+     {
+      "id": "managing-mixed-pace",
+      "title": "Managing mixed pace"
+     },
+     {
+      "id": "difficult-moments",
+      "title": "Difficult moments"
+     },
+     {
+      "id": "conduct-boundaries-and-safeguarding",
+      "title": "Conduct, boundaries and safeguarding basics"
+     }
+    ]
+   },
+   {
+    "id": "closing-and-improving",
+    "title": "Closing and improving",
+    "lessons": [
+     {
+      "id": "closing-the-workshop",
+      "title": "Closing with recap and next steps"
+     },
+     {
+      "id": "feedback-and-evaluation",
+      "title": "Collecting feedback and evaluating"
+     },
+     {
+      "id": "course-summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Plan, run and evaluate a beginner workshop",
+  "outline": null
+ },
+ {
   "id": "technical-documentation",
   "status": "published",
   "code": null,

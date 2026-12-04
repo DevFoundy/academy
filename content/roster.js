@@ -20,4 +20,5 @@ export const ROSTER = [
   // School F — Education & Learning Design (DFA-0751–0800; each track appends its own IDs below)
   // Teaching & Facilitation (DFA-0771–0780)
   "explaining-concepts-with-examples",
+  "running-a-beginner-workshop",
 ];
