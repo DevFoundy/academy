@@ -1,22 +1,93 @@
-# DevFoundy Academy — AI-Assisted Software Development
+# DevFoundy Academy
 
-**From Prompt to Production** is a free, English-language interactive course. It has six modules, 18 lessons, one activity and knowledge check per lesson, six four-question quizzes, a browser code playground, a prompt lab, and a guided TaskFlow Lite project.
+**Learn the technology. Build the future.**
 
-Open `index.html` in a browser or serve the directory with any static HTTP server. There are no package dependencies, accounts, API keys, or build steps. All links within the course use hash routes so direct links work on GitHub Pages project sites. To publish, enable Pages from the `main` branch and repository root in **Settings → Pages**. The expected URL is `https://devfoundy.github.io/academy/`.
+DevFoundy Academy is a free, open learning platform from [DevFoundy](https://devfoundy.github.io/DevFoundy/). It offers practical courses in artificial intelligence, software development, computer science, creative technology and professional practice. Every published course comes with interactive exercises, assessments with explanations, and a capstone project.
 
-Progress, bookmarks, project checks, and reflection are saved in browser `localStorage`. Clearing site data erases them. The Academy does not inspect a student's external project; the final project checklist and completion record are self-reported. The prompt analyzer is a transparent keyword checklist, not a live AI model or an objective quality score. Code in the playground runs in a sandboxed iframe with a restrictive content security policy; still, do not enter secrets or untrusted third-party code.
+Live site: <https://devfoundy.github.io/academy/>
 
-## Structure
+## What's inside
 
-- `index.html` — semantic shell and navigation
-- `style.css` — responsive light and dark interface
-- `course.js` — curriculum, glossary, and reference content
-- `app.js` — routing, activities, quizzes, progress, and playground
+| | |
+|---|---|
+| **Courses** | 14 published courses (226 lessons, roughly 159 hours estimated from content) across five schools, plus 19 planned courses shown as syllabus outlines. See `content/`. |
+| **Learning interface** | A three-pane lesson reader (curriculum, lesson, notes and tools) with bookmarks, notes, resume, recently viewed lessons, practice history and a dashboard |
+| **Assessments** | Eight question types: multiple choice, multi-select, scenario, fill in the blank, code completion, find-the-bug, ordering, and self-assessed short answers. Every wrong option gets feedback, and retries are unlimited. |
+| **Labs** | Code (JS, Python, web), Prompt, AI Concepts (tokens, context, temperature, neural networks, RAG), SQL, Algorithms, Debugging and Architecture |
+| **Certificates** | Issued once all completion criteria are met. They are clearly labelled as self-issued completion records; verification is designed in (see the docs) |
+| **Accounts** | Optional Google sign-in with Firestore sync. Guest mode is the default, and you can merge, export, import or delete your data. Accounts are inactive until a Firebase project is configured. |
 
-## Testing
+## Run locally
 
-Run `node --check course.js` and `node --check app.js`. Manually check lesson navigation, quiz pass/retry, local progress after refresh, the code preview, copy actions, keyboard navigation, and a narrow viewport. No automated browser test suite is bundled.
+The app uses native ES modules, so it must be served over HTTP. Opening `index.html` as a `file://` URL won't work.
+
+```bash
+python3 -m http.server 8080
+```
+
+Then open <http://localhost:8080/>. There is no build step and no npm dependencies.
+
+## Checks
+
+Requires Node.js 22.13 or later. Python 3 is optional; it lets the validator execute Python exercises.
+
+```bash
+npm run check
+```
+
+This runs three things, the same as CI (`.github/workflows/ci.yml`):
+
+1. `node scripts/build-catalog.mjs --check` confirms the generated catalogue matches the content.
+2. `node scripts/validate-content.mjs` validates every course against the schema and **executes every code exercise**. JavaScript runs in `vm`, Python in `python3` and SQL in `node:sqlite`, so it fails if any solution doesn't pass its own tests.
+3. `node --test tests/` runs unit tests for routing, scoring, progress, persistence, legacy migration, cross-device merge, Markdown safety, search, certificates and the lab algorithms.
+
+After adding or editing a course, run `npm run build:catalog`.
+
+## Deploy (GitHub Pages)
+
+Publish the repository root from the `main` branch: **Settings → Pages → Deploy from a branch → main / root**.
+
+- Routing uses hash URLs (`#/course/...`). Deep links therefore work under the `/academy/` base path without 404 rewrites.
+- All asset paths are relative.
+- `.nojekyll` stops Jekyll from processing the site.
+
+## Project structure
+
+```
+index.html                 app shell (header/footer render before JS)
+assets/css/                tokens · base · components · views · learn · labs · print
+src/main.js                bootstrap, routes, theme, header, migration
+src/core/                  pure logic: schema, markdown, highlight, harness, state, store,
+                           progress, scoring, search, router, certificate, dom helpers
+src/data/                  catalog.generated.js, schools, pathways, covers, sql-datasets, loader
+src/components/            editor, questions, exercises, palette, ui fragments
+src/views/                 home, catalog, course, learn, dashboard, paths, labs, account,
+                           certificate, about
+src/labs/                  lab UIs + pure lab algorithms (ai-concepts, algorithms, prompt-analysis)
+src/runners/               sandboxed JS worker, Pyodide worker, sql.js worker, web preview
+src/services/account.js    optional Firebase Auth + Firestore sync
+content/courses/*.js       one file per published course (pure data)
+content/drafts.js          outlines of planned courses
+content/roster.js          every planned course id
+scripts/                   build-catalog, validate-content
+tests/                     node --test suites
+firestore.rules            per-user security rules
+docs/                      architecture, content schema, accounts & certificates
+```
+
+## Documentation
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): design decisions, data flow, security model and performance
+- [docs/CONTENT_SCHEMA.md](docs/CONTENT_SCHEMA.md): how to write a course, plus the full schema and quality bar
+- [docs/ACCOUNTS_AND_CERTIFICATES.md](docs/ACCOUNTS_AND_CERTIFICATES.md): enabling Google sign-in, the Firestore rules, and the certificate trust model
+
+## Honesty commitments
+
+- No fabricated student numbers, reviews, testimonials, partnerships or accreditation.
+- Courses still being written appear as **in development**, with an outline only and never placeholder lessons.
+- The Prompt Lab's analysis is a transparent local checklist, not an AI model.
+- Certificates are completion records. They are not independently verified, and they are not academic or professional qualifications.
 
 ## Contributing
 
-Issues and focused pull requests are welcome. Keep explanations accurate, activities genuinely interactive, and the core course accessible without sign-in or payment. This repository is separate from the main DevFoundy portfolio site.
+Corrections and new courses are welcome. Read the content guide, then validate your course and run the tests before opening a pull request. (The repository doesn't yet declare a licence; the maintainer should add one before accepting outside contributions.)

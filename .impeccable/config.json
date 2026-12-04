@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-04T14:30:09.444Z",
+        "reason": "Claude: the clip-path is the DevFoundy brand's geometric asterisk (.tiny-star), copied verbatim from devfoundy.github.io/DevFoundy assets/studio-home.css; a straight-edged star, not an organic contour"
+      }
+    ]
+  }
+}

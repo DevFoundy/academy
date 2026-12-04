@@ -1,0 +1,32 @@
+rules_version = '2';
+
+// DevFoundy Academy — Cloud Firestore security rules.
+// Deploy with:  firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // One private document per learner. Only the signed-in owner can read or
+    // write it; the shape is checked so a client can't store arbitrary data.
+    match /users/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['schema', 'updatedAt', 'state'])
+        && request.resource.data.schema == 2
+        && request.resource.data.state is map;
+    }
+
+    // Server-verified certificates. Written ONLY by a trusted backend using the
+    // Admin SDK (which bypasses these rules); never by browsers. Public read so
+    // anyone with an ID can verify it.
+    match /certificates/{certId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

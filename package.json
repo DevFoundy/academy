@@ -1,0 +1,15 @@
+{
+  "name": "devfoundy-academy",
+  "version": "2.0.0",
+  "private": true,
+  "description": "DevFoundy Academy: free, practical courses in AI, software development, computer science and creative technology.",
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate-content.mjs",
+    "build:catalog": "node scripts/build-catalog.mjs",
+    "test": "node --test tests/",
+    "check": "node scripts/build-catalog.mjs --check && node scripts/validate-content.mjs && node --test tests/",
+    "serve": "python3 -m http.server 8080"
+  },
+  "engines": { "node": ">=22.13" }
+}
