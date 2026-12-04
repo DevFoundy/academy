@@ -2210,6 +2210,160 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "study-group-conflict-resolution",
+  "status": "published",
+  "code": "DFA-0796",
+  "track": "Learning Community Leadership",
+  "title": "Conflict Resolution for Study Groups",
+  "subtitle": "Handle disagreement, repair trust and moderate fairly",
+  "summary": "Learn to prevent, de-escalate and resolve everyday conflict in study groups and learning communities, moderate fairly and consistently, repair trust afterwards, and recognise when a problem must be escalated instead.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "conflict resolution",
+   "study groups",
+   "moderation",
+   "de-escalation",
+   "nonviolent communication",
+   "active listening",
+   "mediation",
+   "restorative practice",
+   "psychological safety",
+   "bystander effect",
+   "escalation",
+   "safeguarding",
+   "dfa-0796",
+   "learning community leadership"
+  ],
+  "skills": [
+   "Diagnose task, process and relationship conflict in a learning group",
+   "Prevent common study-group conflicts with agreements, roles, check-ins and early action",
+   "De-escalate tense moments and hold honest one-to-one conversations using active listening and nonviolent communication",
+   "Facilitate a structured conversation between two peers and agree a repair",
+   "Apply a proportionate moderation ladder consistently and document decisions",
+   "Recognise conduct and safeguarding concerns and escalate them to a designated contact"
+  ],
+  "prerequisites": [
+   "study-group-agreements"
+  ],
+  "updated": "2026-12",
+  "hours": 11.5,
+  "minutes": 701,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "understanding-conflict",
+    "title": "Understanding conflict",
+    "lessons": [
+     {
+      "id": "what-conflict-is",
+      "title": "What conflict is, and why study groups have it"
+     },
+     {
+      "id": "healthy-disagreement",
+      "title": "Healthy disagreement and when it turns harmful"
+     },
+     {
+      "id": "common-study-group-conflicts",
+      "title": "Common study-group conflicts and what lies beneath them"
+     }
+    ]
+   },
+   {
+    "id": "preventing-conflict",
+    "title": "Preventing conflict",
+    "lessons": [
+     {
+      "id": "agreements-that-prevent-conflict",
+      "title": "Agreements that prevent conflict"
+     },
+     {
+      "id": "roles-structures-and-check-ins",
+      "title": "Roles, structures and regular check-ins"
+     },
+     {
+      "id": "noticing-early-signals",
+      "title": "Noticing early signals and acting lightly"
+     }
+    ]
+   },
+   {
+    "id": "de-escalation-and-conversations",
+    "title": "De-escalation and difficult conversations",
+    "lessons": [
+     {
+      "id": "de-escalating-in-the-moment",
+      "title": "De-escalating in the moment"
+     },
+     {
+      "id": "active-listening-and-nonviolent-communication",
+      "title": "Active listening and nonviolent communication"
+     },
+     {
+      "id": "one-to-one-conversations",
+      "title": "Holding a one-to-one conversation"
+     }
+    ]
+   },
+   {
+    "id": "mediation-and-restorative-approaches",
+    "title": "Facilitated conversations and restorative approaches",
+    "lessons": [
+     {
+      "id": "when-to-facilitate",
+      "title": "When to facilitate a conversation between two people"
+     },
+     {
+      "id": "running-a-facilitated-conversation",
+      "title": "Running a facilitated conversation"
+     },
+     {
+      "id": "restorative-questions-and-repair",
+      "title": "Restorative questions, repair and rebuilding safety"
+     }
+    ]
+   },
+   {
+    "id": "community-moderation",
+    "title": "Community moderation",
+    "lessons": [
+     {
+      "id": "the-moderation-ladder",
+      "title": "The moderation ladder"
+     },
+     {
+      "id": "consistency-and-documentation",
+      "title": "Consistency, transparency and documentation"
+     },
+     {
+      "id": "bystanders-and-moderator-wellbeing",
+      "title": "Bystanders and moderator wellbeing"
+     }
+    ]
+   },
+   {
+    "id": "knowing-your-limits",
+    "title": "Knowing your limits",
+    "lessons": [
+     {
+      "id": "conflict-conduct-or-safeguarding",
+      "title": "Conflict, conduct or safeguarding?"
+     },
+     {
+      "id": "escalation-and-confidentiality",
+      "title": "Escalation paths, disclosures and confidentiality"
+     },
+     {
+      "id": "review-and-next-steps",
+      "title": "Review: your conflict and moderation toolkit"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A conflict and moderation playbook",
+  "outline": null
+ },
+ {
   "id": "technical-documentation",
   "status": "published",
   "code": null,
