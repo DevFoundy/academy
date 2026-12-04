@@ -4007,6 +4007,217 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "scaling-mentor-communities",
+  "status": "published",
+  "code": "DFA-0799",
+  "track": "Learning Community Leadership",
+  "title": "Scaling a Mentor Community",
+  "subtitle": "Grow a mentoring programme without losing safety, quality or people",
+  "summary": "Take a peer mentoring programme from a handful of pairs to a community of many, with sound programme design, fair matching, real support for mentors, safeguarding policy at scale, sustainable volunteering, shared governance and planned succession.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "mentoring",
+   "peer mentoring",
+   "scaling",
+   "mentor training",
+   "matching",
+   "group mentoring",
+   "mentor circles",
+   "safeguarding policy",
+   "volunteer burnout",
+   "volunteer sustainability",
+   "governance",
+   "distributed leadership",
+   "delegation",
+   "succession planning",
+   "bus factor",
+   "dfa-0799",
+   "learning community leadership"
+  ],
+  "skills": [
+   "Diagnose what breaks when a mentoring programme grows and decide what to standardise",
+   "Design a tiered version 2 programme using cohorts, group mentoring and mentor circles",
+   "Write mentor role descriptions, run fair selection and outline a mentor training curriculum",
+   "Build a fair matching process with capacity limits, waitlists and no-fault rematching",
+   "Outline a safeguarding policy for a growing programme with designated contacts, reporting and record keeping",
+   "Plan for volunteer sustainability, distributed governance and leadership succession"
+  ],
+  "prerequisites": [
+   "peer-mentor-program-basics"
+  ],
+  "updated": "2026-12",
+  "hours": 22,
+  "minutes": 1322,
+  "lessons": 27,
+  "modules": [
+   {
+    "id": "what-changes-at-scale",
+    "title": "What changes at scale",
+    "lessons": [
+     {
+      "id": "from-personal-to-systematic",
+      "title": "From personal to systematic"
+     },
+     {
+      "id": "group-size-and-dunbar",
+      "title": "Group size, relationships and Dunbar's number"
+     },
+     {
+      "id": "standardise-or-keep-human",
+      "title": "What to standardise and what to keep human"
+     }
+    ]
+   },
+   {
+    "id": "programme-design-at-scale",
+    "title": "Programme design at scale",
+    "lessons": [
+     {
+      "id": "tiers-and-pathways",
+      "title": "Tiers of support and pathways"
+     },
+     {
+      "id": "cohorts-and-group-mentoring",
+      "title": "Cohorts, group mentoring and mentor circles"
+     },
+     {
+      "id": "version-two-design",
+      "title": "Designing version 2 from what you have"
+     }
+    ]
+   },
+   {
+    "id": "recruiting-and-onboarding-mentors",
+    "title": "Recruiting and onboarding mentors",
+    "lessons": [
+     {
+      "id": "mentor-role-descriptions",
+      "title": "Writing mentor role descriptions"
+     },
+     {
+      "id": "selecting-mentors-fairly",
+      "title": "Selecting mentors fairly"
+     },
+     {
+      "id": "mentor-training-curriculum",
+      "title": "Onboarding and training mentors at scale"
+     }
+    ]
+   },
+   {
+    "id": "matching-systems",
+    "title": "Matching systems",
+    "lessons": [
+     {
+      "id": "matching-criteria-and-preferences",
+      "title": "Matching criteria and preferences"
+     },
+     {
+      "id": "fair-matching-and-capacity",
+      "title": "Fair matching with capacity limits"
+     },
+     {
+      "id": "waitlists-and-rematching",
+      "title": "Waitlists and no-fault rematching"
+     }
+    ]
+   },
+   {
+    "id": "quality-and-support",
+    "title": "Quality and support",
+    "lessons": [
+     {
+      "id": "mentor-supervision",
+      "title": "Mentor supervision without surveillance"
+     },
+     {
+      "id": "mentor-circles-and-peer-support",
+      "title": "Mentor circles and peer support"
+     },
+     {
+      "id": "quality-standards-and-feedback-loops",
+      "title": "Quality standards and feedback loops"
+     }
+    ]
+   },
+   {
+    "id": "safeguarding-at-scale",
+    "title": "Safeguarding and policy at scale",
+    "lessons": [
+     {
+      "id": "written-safeguarding-policy",
+      "title": "Why a written policy, and what it contains"
+     },
+     {
+      "id": "contacts-vetting-and-records",
+      "title": "Designated contacts, vetting, reporting and records"
+     },
+     {
+      "id": "refreshers-and-policy-review",
+      "title": "Refreshers, culture and keeping policy alive"
+     }
+    ]
+   },
+   {
+    "id": "volunteer-sustainability",
+    "title": "Volunteer sustainability",
+    "lessons": [
+     {
+      "id": "burnout-in-volunteer-mentors",
+      "title": "Burnout in volunteer mentors"
+     },
+     {
+      "id": "workload-limits",
+      "title": "Workload limits and noticing overload"
+     },
+     {
+      "id": "recognition-rest-and-rotation",
+      "title": "Recognition, saying no, rest and rotation"
+     }
+    ]
+   },
+   {
+    "id": "governance-and-distributed-leadership",
+    "title": "Governance and distributed leadership",
+    "lessons": [
+     {
+      "id": "roles-and-decision-rights",
+      "title": "Roles and decision rights"
+     },
+     {
+      "id": "transparency-and-accountability",
+      "title": "Transparency and accountability"
+     },
+     {
+      "id": "delegation-and-distributed-leadership",
+      "title": "Delegation and distributed leadership"
+     }
+    ]
+   },
+   {
+    "id": "succession-and-continuity",
+    "title": "Leadership succession and continuity",
+    "lessons": [
+     {
+      "id": "bus-factor-and-single-points",
+      "title": "Bus factor and single points of failure"
+     },
+     {
+      "id": "succession-and-handover",
+      "title": "Succession plans, handover documents and stepping back well"
+     },
+     {
+      "id": "review-scaling-with-care",
+      "title": "Review: scaling with care"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A scaling plan for a mentor community",
+  "outline": null
+ },
+ {
   "id": "study-group-agreements",
   "status": "published",
   "code": "DFA-0792",
