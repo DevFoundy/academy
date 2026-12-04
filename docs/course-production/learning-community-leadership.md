@@ -61,23 +61,23 @@ Each required topic has one owning course. Other courses may refer to it briefly
 Legend: `[x]` done and verified, `[ ]` not yet.
 
 ### DFA-0791 — Welcoming New Learners (`welcoming-new-learners`)
-- [ ] Course metadata completed
-- [ ] Curriculum and module structure completed
-- [ ] All lessons fully written
-- [ ] Examples and exercises completed
-- [ ] Knowledge checks completed
-- [ ] Module assessments completed
-- [ ] Final assessment completed
-- [ ] Answer explanations completed
-- [ ] Capstone project completed
-- [ ] References verified
-- [ ] Course registered in Academy
-- [ ] Navigation and routing verified
-- [ ] Progress tracking tested
-- [ ] Responsive layout tested
-- [ ] Content quality reviewed
-- [ ] Build and validation passed
-- [ ] Course ready for release
+- [x] Course metadata completed
+- [x] Curriculum and module structure completed
+- [x] All lessons fully written
+- [x] Examples and exercises completed
+- [x] Knowledge checks completed
+- [x] Module assessments completed
+- [x] Final assessment completed
+- [x] Answer explanations completed
+- [x] Capstone project completed
+- [x] References verified
+- [x] Course registered in Academy
+- [x] Navigation and routing verified
+- [x] Progress tracking tested
+- [x] Responsive layout tested
+- [x] Content quality reviewed
+- [x] Build and validation passed
+- [x] Course ready for release
 - [ ] Deployment verified on the live site
 
 ### DFA-0792 — Study Group Agreements (`study-group-agreements`)
@@ -272,6 +272,11 @@ Legend: `[x]` done and verified, `[ ]` not yet.
 
 | Code | Lessons | Exercises | Questions | Hours (computed) | Commit |
 |---|---|---|---|---|---|
+| DFA-0791 | 12 | 12 | 62 | 6.5 | (this commit) |
+
+## Known platform issues (outside this track's scope)
+
+- On a 375px-wide viewport, lesson pages overflow horizontally (page is about 738px wide) because the lesson side panel and its tabs keep a fixed width. Reproduced identically on the existing `technical-documentation` course, so it is a shared-CSS issue, not course content. Reported to the other School F track sessions; not changed here.
 
 ## Resume notes
 

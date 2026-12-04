@@ -1925,6 +1925,122 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "welcoming-new-learners",
+  "status": "published",
+  "code": "DFA-0791",
+  "track": "Learning Community Leadership",
+  "title": "Welcoming New Learners",
+  "subtitle": "Help newcomers find their feet, take part and stay",
+  "summary": "Design the first weeks of a learning community so that newcomers feel they belong, know what to do first, make a small real contribution and get the follow-up they need.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "onboarding",
+   "welcoming",
+   "newcomers",
+   "belonging",
+   "impostor feelings",
+   "legitimate peripheral participation",
+   "psychological safety",
+   "first contribution",
+   "buddy system",
+   "inclusive welcome",
+   "accessibility",
+   "newcomer feedback",
+   "dfa-0791",
+   "learning community leadership"
+  ],
+  "skills": [
+   "Describe the newcomer experience and the signals that shape belonging",
+   "Write clear, warm welcome messages, orientation plans and newcomer FAQs",
+   "Design welcomes that work across time zones, languages, access needs and low bandwidth",
+   "Offer low-risk first contributions and run a buddy or greeter role",
+   "Set norms that make asking for help normal and safe",
+   "Check in with newcomers and gather their feedback respectfully, then improve the welcome"
+  ],
+  "prerequisites": [],
+  "updated": "2026-12",
+  "hours": 6.5,
+  "minutes": 376,
+  "lessons": 12,
+  "modules": [
+   {
+    "id": "why-first-weeks-matter",
+    "title": "Why the first weeks matter",
+    "lessons": [
+     {
+      "id": "what-it-feels-like-to-be-new",
+      "title": "What it feels like to be new"
+     },
+     {
+      "id": "belonging-and-impostor-feelings",
+      "title": "Belonging and impostor feelings"
+     },
+     {
+      "id": "starting-at-the-edge",
+      "title": "Starting at the edge: legitimate peripheral participation"
+     }
+    ]
+   },
+   {
+    "id": "designing-the-welcome",
+    "title": "Designing the welcome",
+    "lessons": [
+     {
+      "id": "writing-a-welcome-message",
+      "title": "Writing a welcome message that helps"
+     },
+     {
+      "id": "orientation-and-newcomer-faq",
+      "title": "Orientation and a newcomer FAQ"
+     },
+     {
+      "id": "accessible-inclusive-welcomes",
+      "title": "Accessible and inclusive welcomes"
+     }
+    ]
+   },
+   {
+    "id": "the-first-contribution",
+    "title": "The first contribution",
+    "lessons": [
+     {
+      "id": "low-risk-first-tasks",
+      "title": "Low-risk first tasks"
+     },
+     {
+      "id": "buddies-and-greeters",
+      "title": "Buddies and greeters"
+     },
+     {
+      "id": "asking-for-help-and-psychological-safety",
+      "title": "Asking for help and psychological safety"
+     }
+    ]
+   },
+   {
+    "id": "following-up",
+    "title": "Following up and improving",
+    "lessons": [
+     {
+      "id": "check-ins-and-quiet-newcomers",
+      "title": "Check-ins and quiet newcomers"
+     },
+     {
+      "id": "newcomer-feedback-and-improving",
+      "title": "Gathering newcomer feedback and improving the welcome"
+     },
+     {
+      "id": "review-and-next-steps",
+      "title": "Review: bringing the welcome together"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A newcomer welcome kit",
+  "outline": null
+ },
+ {
   "id": "generative-ai-fundamentals",
   "status": "draft",
   "code": null,
