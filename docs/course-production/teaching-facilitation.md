@@ -10,16 +10,16 @@ Shared infrastructure: `origin/infra/education-school` @ `6bab798` (Learning Sci
 
 | Code | Course | Level | Status | Commit |
 |---|---|---|---|---|
-| DFA-0771 | Explaining Concepts with Examples | Foundation | ready, awaiting deploy | — |
-| DFA-0772 | Asking Better Teaching Questions | Foundation | ready, awaiting deploy | — |
-| DFA-0773 | Running a Beginner Workshop | Foundation | ready, awaiting deploy | — |
-| DFA-0774 | Peer Instruction Techniques | Builder | ready, awaiting deploy | — |
-| DFA-0775 | Supporting Struggling Learners | Builder | ready, awaiting deploy | — |
-| DFA-0776 | Online Classroom Facilitation | Builder | ready, awaiting deploy | — |
-| DFA-0777 | Inclusive Group Learning | Builder | ready, awaiting deploy | — |
-| DFA-0778 | Mentor Feedback Calibration | Advanced | ready, awaiting deploy | — |
-| DFA-0779 | Facilitator Training Program Design | Advanced | ready, awaiting deploy | — |
-| DFA-0780 | Lead a Project Based Learning Session | Advanced | ready, awaiting deploy | — |
+| DFA-0771 | Explaining Concepts with Examples | Foundation | ready, awaiting deploy | `ea08d27` |
+| DFA-0772 | Asking Better Teaching Questions | Foundation | ready, awaiting deploy | `d54f366` |
+| DFA-0773 | Running a Beginner Workshop | Foundation | ready, awaiting deploy | `165f182` |
+| DFA-0774 | Peer Instruction Techniques | Builder | ready, awaiting deploy | `ef2f8d3` |
+| DFA-0775 | Supporting Struggling Learners | Builder | ready, awaiting deploy | `9e84ae3` |
+| DFA-0776 | Online Classroom Facilitation | Builder | ready, awaiting deploy | `1e872d5` |
+| DFA-0777 | Inclusive Group Learning | Builder | ready, awaiting deploy | `7b29edd` |
+| DFA-0778 | Mentor Feedback Calibration | Advanced | ready, awaiting deploy | `1f7b53a` |
+| DFA-0779 | Facilitator Training Program Design | Advanced | ready, awaiting deploy | `d0bbb19` |
+| DFA-0780 | Lead a Project Based Learning Session | Advanced | ready, awaiting deploy | `693f261` |
 
 ## Per-course checklist
 
