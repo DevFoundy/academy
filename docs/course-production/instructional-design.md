@@ -13,14 +13,23 @@ Tick an item only after it has been done **and verified**. The curriculum map th
 - Landing a course: validate it, add its id under the Instructional Design block in `content/roster.js`, regenerate `src/data/catalog.generated.js` in a clean worktree (half-written files in `content/courses/` must not leak into the catalogue), run `npm run check` there, commit only explicit paths.
 - Still to do after the last course: `instructional-designer` pathway in `src/data/pathways.js`, merge latest `origin/main`, open the PR, verify live deployment after merge.
 
+## How items were verified
+
+- **Build and validation:** `npm run check` on a clean checkout of the branch (catalogue in sync, every course validates and every code-exercise solution runs, 58/58 tests).
+- **Navigation and routing:** every lesson, module assessment, capstone and final route of each course opened in a browser (24–45 routes per course); every JavaScript exercise solution re-run in the in-browser runner.
+- **Progress tracking:** lesson completion, knowledge-check feedback and final-assessment locking exercised on DFA-0761; all courses use the same unmodified progress system.
+- **Responsive layout:** course and capstone pages of every course, lesson pages and the pathway pages measured at 375px (scrollWidth = viewport).
+- **References:** every URL in every course is on `instructional-design-references.md` (each returned HTTP 200 on 2026-12-04); every in-app course link resolves.
+- **Content quality review was sampled, not exhaustive:** the coordinator read one or two full lessons per course plus selected questions, and checked every factual claim the writers flagged as uncertain; writers self-checked every lesson against the brief. Answer-position and answer-length cues were audited across every single/scenario/multi question; no module assessment or final can be passed by always choosing the option at any one length rank (best case 64% against a 70% pass mark).
+
 ## Shared integration
 
 - [x] Shared `education` school + `code`/`track` fields merged from `infra/education-school` (coordinated with the Learning Science agent; not re-implemented here)
 - [x] Course ids added to `content/roster.js`
 - [x] `instructional-designer` pathway added to `src/data/pathways.js`
 - [x] Catalogue regenerated (`npm run build:catalog`)
-- [ ] Latest `main` merged, conflicts resolved without dropping other tracks
-- [ ] Pull request opened
+- [x] Latest `main` merged, conflicts resolved without dropping other tracks
+- [x] Pull request opened
 - [ ] Pull request merged (requires authorisation)
 - [ ] Production deployment verified; previously published courses still load
 
