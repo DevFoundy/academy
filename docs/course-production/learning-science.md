@@ -37,7 +37,7 @@ Tick an item only after it has actually been done **and** verified. A landing pa
 | DFA-0754 | designing-practice-activities | Builder | ready for release (~10.5 h, 18 lessons) |
 | DFA-0755 | feedback-that-improves-learning | Builder | ready for release (~10.5 h, 18 lessons) |
 | DFA-0756 | spaced-practice-planning | Builder | not started |
-| DFA-0757 | misconception-diagnosis | Builder | not started |
+| DFA-0757 | misconception-diagnosis | Builder | ready for release (~11.5 h, 18 lessons) |
 | DFA-0758 | learning-transfer-research | Advanced | not started |
 | DFA-0759 | evaluating-learning-interventions | Advanced | not started |
 | DFA-0760 | design-an-evidence-informed-lesson | Advanced | not started |
@@ -186,24 +186,26 @@ QA notes (2026-12-04): independent accuracy review (15 findings: Locke & Latham 
 - [ ] Deployment verified on the live website
 
 ### DFA-0757 — Misconception Diagnosis (`misconception-diagnosis`)
-- [ ] Course metadata completed
-- [ ] Curriculum and module structure completed
-- [ ] All lessons fully written
-- [ ] Examples and exercises completed
-- [ ] Knowledge checks completed
-- [ ] Module assessments completed
-- [ ] Final assessment completed
-- [ ] Answer explanations completed
-- [ ] Capstone project completed
-- [ ] References verified
-- [ ] Course registered in Academy
-- [ ] Navigation and routing verified
-- [ ] Progress tracking tested
-- [ ] Responsive layout tested
-- [ ] Content quality reviewed
-- [ ] Build and validation passed
-- [ ] Course ready for release
+- [x] Course metadata completed
+- [x] Curriculum and module structure completed
+- [x] All lessons fully written
+- [x] Examples and exercises completed
+- [x] Knowledge checks completed
+- [x] Module assessments completed
+- [x] Final assessment completed
+- [x] Answer explanations completed
+- [x] Capstone project completed
+- [x] References verified
+- [x] Course registered in Academy
+- [x] Navigation and routing verified
+- [x] Progress tracking tested
+- [x] Responsive layout tested
+- [x] Content quality reviewed
+- [x] Build and validation passed
+- [x] Course ready for release
 - [ ] Deployment verified on the live website
+
+QA notes (2026-12-04): independent accuracy review (11 findings: 'difference' and multiplication domain errors, current-as-substance physics, Posner framed as a finding, a final fill question with two equal totals, a slip example that was really the misconception, mismapped tracing outputs, transfer mislabelled as far) all fixed; answer positions permuted; all 26 routes and the course page render at 375px with no overflow; module 1 assessment 0/6 then 6/6; progress persists across reload (10%); tallyMisconceptions exercise passes 5/5 in the browser.
 
 ### DFA-0758 — Learning Transfer Research (`learning-transfer-research`)
 - [ ] Course metadata completed

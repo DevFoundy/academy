@@ -3344,6 +3344,161 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "misconception-diagnosis",
+  "status": "published",
+  "code": "DFA-0757",
+  "track": "Learning Science",
+  "title": "Misconception Diagnosis",
+  "subtitle": "Find, analyse and fix the wrong ideas that block learning",
+  "summary": "Learn to tell misconceptions from gaps and slips, write diagnostic questions whose wrong answers reveal specific wrong ideas, analyse responses, and design and check interventions that make conceptual change last.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "learning science",
+   "misconceptions",
+   "conceptual change",
+   "diagnostic assessment",
+   "hinge questions",
+   "distractor analysis",
+   "formative assessment",
+   "refutation text",
+   "predict-observe-explain",
+   "think-aloud",
+   "procedural bugs",
+   "science education",
+   "mathematics education",
+   "computing education"
+  ],
+  "skills": [
+   "Distinguish misconceptions from knowledge gaps and slips",
+   "Explain where misconceptions come from and why they persist",
+   "Write diagnostic and hinge questions with misconception-mapped distractors",
+   "Analyse response patterns, confidence ratings and interview evidence",
+   "Design refutation texts, predict-observe-explain tasks and bridging analogies",
+   "Plan delayed re-checks and transfer items to test whether change lasts",
+   "Build and maintain a misconception inventory for a topic"
+  ],
+  "prerequisites": [
+   "memory-and-retrieval-basics"
+  ],
+  "updated": "2026-12",
+  "hours": 11.5,
+  "minutes": 678,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "what-misconceptions-are",
+    "title": "What misconceptions are",
+    "lessons": [
+     {
+      "id": "misconceptions-gaps-and-slips",
+      "title": "Misconceptions, gaps and slips"
+     },
+     {
+      "id": "where-misconceptions-come-from",
+      "title": "Where misconceptions come from"
+     },
+     {
+      "id": "why-misconceptions-persist",
+      "title": "Why misconceptions persist"
+     }
+    ]
+   },
+   {
+    "id": "finding-misconceptions",
+    "title": "Finding them",
+    "lessons": [
+     {
+      "id": "diagnostic-and-hinge-questions",
+      "title": "Diagnostic and hinge questions"
+     },
+     {
+      "id": "distractors-from-known-errors",
+      "title": "Writing distractors from known errors"
+     },
+     {
+      "id": "two-tier-items-and-confidence",
+      "title": "Two-tier items and confidence ratings"
+     }
+    ]
+   },
+   {
+    "id": "analysing-responses",
+    "title": "Analysing responses",
+    "lessons": [
+     {
+      "id": "distractor-analysis",
+      "title": "Distractor analysis"
+     },
+     {
+      "id": "interviews-and-think-alouds",
+      "title": "Diagnostic interviews and think-alouds"
+     },
+     {
+      "id": "error-patterns-and-procedural-bugs",
+      "title": "Error patterns in written work"
+     }
+    ]
+   },
+   {
+    "id": "addressing-misconceptions",
+    "title": "Addressing them",
+    "lessons": [
+     {
+      "id": "refutation-texts",
+      "title": "Refutation texts"
+     },
+     {
+      "id": "cognitive-conflict-and-poe",
+      "title": "Cognitive conflict and predict-observe-explain"
+     },
+     {
+      "id": "bridging-analogies-and-contrasting-cases",
+      "title": "Bridging analogies and contrasting cases"
+     }
+    ]
+   },
+   {
+    "id": "domain-cases",
+    "title": "Domain cases",
+    "lessons": [
+     {
+      "id": "science-misconceptions",
+      "title": "Science: seasons, falling objects and heat"
+     },
+     {
+      "id": "mathematics-misconceptions",
+      "title": "Mathematics: multiplication, decimals and the equals sign"
+     },
+     {
+      "id": "programming-misconceptions",
+      "title": "Programming: variables, assignment and order"
+     }
+    ]
+   },
+   {
+    "id": "diagnostic-practice",
+    "title": "A diagnostic practice",
+    "lessons": [
+     {
+      "id": "building-a-misconception-inventory",
+      "title": "Building a misconception inventory"
+     },
+     {
+      "id": "checking-that-change-lasts",
+      "title": "Checking that change lasts"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A diagnostic assessment and follow-up intervention for one topic",
+  "outline": null
+ },
+ {
   "id": "motivation-and-learner-agency",
   "status": "published",
   "code": "DFA-0753",
