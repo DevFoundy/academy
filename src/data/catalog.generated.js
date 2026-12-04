@@ -1138,6 +1138,160 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "designing-practice-activities",
+  "status": "published",
+  "code": "DFA-0754",
+  "track": "Learning Science",
+  "title": "Designing Practice Activities",
+  "subtitle": "Build practice that turns understanding into durable, usable skill",
+  "summary": "Learn how to design practice that works: aligned tasks, the right level of difficulty, retrieval and generative activities, worked examples that fade into independence, interleaved and varied sets, hints and feedback loops, and a piloted practice plan for a whole unit.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "learning science",
+   "practice design",
+   "deliberate practice",
+   "retrieval practice",
+   "flashcards",
+   "worked examples",
+   "fading",
+   "interleaving",
+   "varied practice",
+   "hints",
+   "scaffolding",
+   "feedback",
+   "item analysis"
+  ],
+  "skills": [
+   "Align practice tasks with the performance a course is meant to build",
+   "Set and monitor practice difficulty using success rates and learner effort",
+   "Write retrieval prompts, flashcards and low-stakes quizzes that teach",
+   "Design worked examples, completion problems and faded sequences",
+   "Build interleaved and varied practice sets, and judge when they help",
+   "Design progressive hints, feedback timing and self-checking routines",
+   "Pilot practice activities and revise them using item difficulty and observation"
+  ],
+  "prerequisites": [
+   "memory-and-retrieval-basics"
+  ],
+  "updated": "2026-12",
+  "hours": 10.5,
+  "minutes": 634,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "what-makes-practice-work",
+    "title": "What makes practice work",
+    "lessons": [
+     {
+      "id": "practice-versus-exposure",
+      "title": "Practice versus exposure"
+     },
+     {
+      "id": "aligning-practice-with-the-target",
+      "title": "Aligning practice with the target performance"
+     },
+     {
+      "id": "difficulty-and-success-rate",
+      "title": "Difficulty and success rate"
+     }
+    ]
+   },
+   {
+    "id": "retrieval-based-activities",
+    "title": "Retrieval-based activities",
+    "lessons": [
+     {
+      "id": "quizzes-that-teach",
+      "title": "Quizzes that teach"
+     },
+     {
+      "id": "writing-recall-prompts-and-flashcards",
+      "title": "Writing recall prompts and flashcards"
+     },
+     {
+      "id": "generative-activities",
+      "title": "Generative activities: self-explanation, teach-back and elaboration"
+     }
+    ]
+   },
+   {
+    "id": "examples-to-independence",
+    "title": "From examples to independence",
+    "lessons": [
+     {
+      "id": "designing-worked-examples",
+      "title": "Designing worked examples"
+     },
+     {
+      "id": "completion-problems-and-fading",
+      "title": "Completion problems and backward fading"
+     },
+     {
+      "id": "variation-and-contrasting-cases",
+      "title": "Variation and contrasting cases"
+     }
+    ]
+   },
+   {
+    "id": "mixing-practice",
+    "title": "Mixing practice",
+    "lessons": [
+     {
+      "id": "blocked-versus-interleaved",
+      "title": "Blocked versus interleaved practice"
+     },
+     {
+      "id": "building-an-interleaved-set",
+      "title": "Building an interleaved problem set"
+     },
+     {
+      "id": "varied-practice-for-transfer",
+      "title": "Varied practice for transfer"
+     }
+    ]
+   },
+   {
+    "id": "practice-with-feedback-loops",
+    "title": "Practice with feedback loops",
+    "lessons": [
+     {
+      "id": "feedback-timing-during-practice",
+      "title": "Feedback timing during practice"
+     },
+     {
+      "id": "progressive-hints-and-scaffolds",
+      "title": "Progressive hints and scaffolds"
+     },
+     {
+      "id": "self-checking-and-answer-keys",
+      "title": "Self-checking and answer keys"
+     }
+    ]
+   },
+   {
+    "id": "sequencing-a-practice-plan",
+    "title": "Sequencing a practice plan",
+    "lessons": [
+     {
+      "id": "designing-a-unit-practice-sequence",
+      "title": "Designing a practice sequence for a unit"
+     },
+     {
+      "id": "piloting-and-evaluating-activities",
+      "title": "Piloting and evaluating practice activities"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A piloted practice-activity set for one unit",
+  "outline": null
+ },
+ {
   "id": "digital-classroom-accessibility",
   "status": "published",
   "code": "DFA-0782",
