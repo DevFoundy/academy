@@ -276,7 +276,7 @@ Legend: `[x]` done and verified, `[ ]` not yet.
 
 ## Known platform issues (outside this track's scope)
 
-- On a 375px-wide viewport, lesson pages overflow horizontally (page is about 738px wide) because the lesson side panel and its tabs keep a fixed width. Reproduced identically on the existing `technical-documentation` course, so it is a shared-CSS issue, not course content. Reported to the other School F track sessions; not changed here.
+- ~~On a 375px-wide viewport, lesson pages overflowed horizontally (about 738px wide) because the closed lesson drawer still counted towards scroll width.~~ Fixed by the shared School F commit `ccef387` (`origin/infra/mobile-overflow`), merged into this branch. Re-measured 2026-12-04: at 375px, scroll width equals viewport width on `welcoming-new-learners` (course page and lesson) and on the existing `technical-documentation` lesson.
 
 ## Resume notes
 
