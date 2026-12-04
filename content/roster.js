@@ -28,6 +28,7 @@ export const ROSTER = [
   "spaced-practice-planning",
   "design-an-evidence-informed-lesson",
   "learning-transfer-research",
+  "evaluating-learning-interventions",
   // Educational Technology (DFA-0781–0790)
   "learning-platform-basics",
   "digital-classroom-accessibility",

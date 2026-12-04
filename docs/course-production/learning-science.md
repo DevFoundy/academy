@@ -39,7 +39,7 @@ Tick an item only after it has actually been done **and** verified. A landing pa
 | DFA-0756 | spaced-practice-planning | Builder | ready for release (~11 h, 18 lessons) |
 | DFA-0757 | misconception-diagnosis | Builder | ready for release (~11.5 h, 18 lessons) |
 | DFA-0758 | learning-transfer-research | Advanced | ready for release (~20 h, 24 lessons) |
-| DFA-0759 | evaluating-learning-interventions | Advanced | not started |
+| DFA-0759 | evaluating-learning-interventions | Advanced | ready for release (~20 h, 24 lessons) |
 | DFA-0760 | design-an-evidence-informed-lesson | Advanced | ready for release (~20.5 h, 24 lessons) |
 
 ## Track-level tasks
@@ -232,24 +232,26 @@ QA notes (2026-12-04): independent accuracy review (11 findings: 'difference' an
 QA notes (2026-12-04): independent accuracy review (20 findings: 'Contested' used for untested advice, references wording, a counterbalancing key that ignored the control group, overclaimed regression-to-the-mean wording, Cohen's d and scoreTransfer test gaps, design flaws in four worked examples) all fixed; answer positions permuted; all 34 routes and the course page render at 375px with no overflow; module 1 assessment 0/5 then 5/5; progress persists across reload (8%); all three code exercises pass in the browser, including Python via Pyodide (5/5, 5/5, 4/4).
 
 ### DFA-0759 — Evaluating Learning Interventions (`evaluating-learning-interventions`)
-- [ ] Course metadata completed
-- [ ] Curriculum and module structure completed
-- [ ] All lessons fully written
-- [ ] Examples and exercises completed
-- [ ] Knowledge checks completed
-- [ ] Module assessments completed
-- [ ] Final assessment completed
-- [ ] Answer explanations completed
-- [ ] Capstone project completed
-- [ ] References verified
-- [ ] Course registered in Academy
-- [ ] Navigation and routing verified
-- [ ] Progress tracking tested
-- [ ] Responsive layout tested
-- [ ] Content quality reviewed
-- [ ] Build and validation passed
-- [ ] Course ready for release
+- [x] Course metadata completed
+- [x] Curriculum and module structure completed
+- [x] All lessons fully written
+- [x] Examples and exercises completed
+- [x] Knowledge checks completed
+- [x] Module assessments completed
+- [x] Final assessment completed
+- [x] Answer explanations completed
+- [x] Capstone project completed
+- [x] References verified
+- [x] Course registered in Academy
+- [x] Navigation and routing verified
+- [x] Progress tracking tested
+- [x] Responsive layout tested
+- [x] Content quality reviewed
+- [x] Build and validation passed
+- [x] Course ready for release
 - [ ] Deployment verified on the live website
+
+QA notes (2026-12-04): independent statistics and methods review (17 findings: a reversed regression-to-the-mean claim, an over-broad unmeasured-confounder claim, class-level confounding in two examples, an interval computed with the wrong n, a mismatched selection scenario, pooled-SD test gaps in two exercises, labels on definitions, no auto-scored final items for modules 7 and 8) all fixed and every number recomputed in node; answer positions permuted; all 34 routes and the course page render at 375px with no overflow; module 1 assessment 0/6 then 6/6; progress persists across reload (8%); all three JavaScript exercises pass 5/5 in the browser.
 
 ### DFA-0760 — Design an Evidence Informed Lesson (`design-an-evidence-informed-lesson`)
 - [x] Course metadata completed

@@ -1800,6 +1800,196 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "evaluating-learning-interventions",
+  "status": "published",
+  "code": "DFA-0759",
+  "track": "Learning Science",
+  "title": "Evaluating Learning Interventions",
+  "subtitle": "Design, measure and judge whether teaching changes really work",
+  "summary": "Learn to ask sharp evaluation questions, choose designs that support causal claims, measure outcomes well, compute and interpret effect sizes with their uncertainty, read research critically, and turn a small evaluation into a decision.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "learning science",
+   "evaluation",
+   "effect size",
+   "randomised controlled trial",
+   "quasi-experiment",
+   "logic model",
+   "statistical power",
+   "meta-analysis",
+   "validity",
+   "evidence-informed practice",
+   "cost-effectiveness",
+   "tutoring"
+  ],
+  "skills": [
+   "Frame evaluation questions and logic models for learning interventions",
+   "Choose research designs that support causal claims",
+   "Select and judge outcome measures for reliability and validity",
+   "Compute and interpret standardised effect sizes with their uncertainty",
+   "Estimate sample sizes and recognise underpowered studies",
+   "Critically appraise trials, meta-analyses and evidence summaries",
+   "Weigh implementation, cost and scalability alongside impact",
+   "Plan, analyse and report a small, ethical evaluation"
+  ],
+  "prerequisites": [
+   "memory-and-retrieval-basics"
+  ],
+  "updated": "2026-12",
+  "hours": 20,
+  "minutes": 1212,
+  "lessons": 24,
+  "modules": [
+   {
+    "id": "what-evaluation-is",
+    "title": "What evaluation is",
+    "lessons": [
+     {
+      "id": "evaluation-questions",
+      "title": "Evaluation questions: does it work, for whom, at what cost?"
+     },
+     {
+      "id": "logic-models-and-theory-of-change",
+      "title": "Logic models and theory of change"
+     },
+     {
+      "id": "levels-of-outcome",
+      "title": "Levels of outcome: from satisfaction to results"
+     }
+    ]
+   },
+   {
+    "id": "designs-for-causal-claims",
+    "title": "Designs for causal claims",
+    "lessons": [
+     {
+      "id": "counterfactuals-and-causal-inference",
+      "title": "Counterfactuals and causal inference"
+     },
+     {
+      "id": "randomised-controlled-trials",
+      "title": "Randomised controlled trials"
+     },
+     {
+      "id": "quasi-experimental-designs",
+      "title": "Quasi-experimental designs"
+     }
+    ]
+   },
+   {
+    "id": "measuring-outcomes",
+    "title": "Measuring outcomes",
+    "lessons": [
+     {
+      "id": "choosing-outcome-measures",
+      "title": "Choosing outcome measures"
+     },
+     {
+      "id": "reliability-and-validity",
+      "title": "Reliability and validity"
+     },
+     {
+      "id": "gain-scores-and-regression-to-the-mean",
+      "title": "Gain scores, pre/post designs and regression to the mean"
+     }
+    ]
+   },
+   {
+    "id": "effect-sizes",
+    "title": "Effect sizes",
+    "lessons": [
+     {
+      "id": "standardised-mean-differences",
+      "title": "Standardised mean differences: Cohen's d and Hedges' g"
+     },
+     {
+      "id": "interpreting-effect-sizes",
+      "title": "Interpreting effect sizes"
+     },
+     {
+      "id": "uncertainty-power-and-sample-size",
+      "title": "Uncertainty, power and sample size"
+     }
+    ]
+   },
+   {
+    "id": "reading-research-critically",
+    "title": "Reading research critically",
+    "lessons": [
+     {
+      "id": "threats-to-validity",
+      "title": "Threats to validity"
+     },
+     {
+      "id": "meta-analysis-pitfalls",
+      "title": "Meta-analysis pitfalls"
+     },
+     {
+      "id": "evidence-summaries-uses-and-limits",
+      "title": "Evidence summaries: uses and limits"
+     }
+    ]
+   },
+   {
+    "id": "implementation",
+    "title": "Implementation, cost and scale",
+    "lessons": [
+     {
+      "id": "fidelity-and-adaptation",
+      "title": "Fidelity and adaptation"
+     },
+     {
+      "id": "cost-and-cost-effectiveness",
+      "title": "Cost and cost-effectiveness"
+     },
+     {
+      "id": "scaling-and-heterogeneity",
+      "title": "Scaling, heterogeneity and the tutoring case"
+     }
+    ]
+   },
+   {
+    "id": "running-an-evaluation",
+    "title": "Running an evaluation",
+    "lessons": [
+     {
+      "id": "designing-a-small-scale-evaluation",
+      "title": "Designing a small-scale evaluation in your setting"
+     },
+     {
+      "id": "ethics-and-consent",
+      "title": "Ethics and consent in educational evaluation"
+     },
+     {
+      "id": "analysis-and-reporting",
+      "title": "Analysis and reporting"
+     }
+    ]
+   },
+   {
+    "id": "synthesis",
+    "title": "Synthesis",
+    "lessons": [
+     {
+      "id": "case-study-reading-tutoring-pilot",
+      "title": "Case study: a reading-tutoring pilot (synthetic data)"
+     },
+     {
+      "id": "decisions-under-uncertainty",
+      "title": "Decisions under uncertainty: what to conclude, what to try next"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Evaluation plan and report: from logic model to decision",
+  "outline": null
+ },
+ {
   "id": "feedback-that-improves-learning",
   "status": "published",
   "code": "DFA-0755",
