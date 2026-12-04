@@ -987,6 +987,142 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "interactive-quiz-authoring",
+  "status": "published",
+  "code": "DFA-0783",
+  "track": "Educational Technology",
+  "title": "Interactive Quiz Authoring",
+  "subtitle": "Write fair questions and build the engine that scores them",
+  "summary": "Learn to write quiz questions that measure what you intend, give feedback that teaches, and build an accessible, testable quiz engine in JavaScript with scoring, seeded shuffling and item analysis.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "assessment",
+   "quiz",
+   "formative assessment",
+   "retrieval practice",
+   "item writing",
+   "distractors",
+   "feedback",
+   "scoring",
+   "partial credit",
+   "randomisation",
+   "fisher-yates",
+   "accessibility",
+   "item analysis",
+   "javascript",
+   "qti"
+  ],
+  "skills": [
+   "Align quiz questions to measurable learning objectives with a blueprint",
+   "Choose question types that fit what you want to measure",
+   "Write clear stems, misconception-based distractors and feedback that teaches",
+   "Model and validate quiz questions as JSON",
+   "Implement and test scoring for choice, multiple-response, fill-in, numeric and ordering questions",
+   "Build an accessible, reproducibly shuffled browser quiz with an engine separate from its UI",
+   "Calculate and interpret item difficulty and discrimination on response data"
+  ],
+  "prerequisites": [],
+  "updated": "2026-12",
+  "hours": 7.5,
+  "minutes": 461,
+  "lessons": 15,
+  "modules": [
+   {
+    "id": "purposes-and-alignment",
+    "title": "Why we quiz: purposes and alignment",
+    "lessons": [
+     {
+      "id": "purposes-of-assessment",
+      "title": "Diagnostic, formative and summative assessment"
+     },
+     {
+      "id": "aligning-to-objectives",
+      "title": "Aligning questions to measurable objectives"
+     },
+     {
+      "id": "choosing-question-types",
+      "title": "Question types and when to use each"
+     }
+    ]
+   },
+   {
+    "id": "writing-good-items",
+    "title": "Writing good items",
+    "lessons": [
+     {
+      "id": "stems-and-distractors",
+      "title": "Clear stems and plausible distractors"
+     },
+     {
+      "id": "avoiding-cueing",
+      "title": "Avoiding cueing and test-wiseness"
+     },
+     {
+      "id": "feedback-that-teaches",
+      "title": "Feedback, hints and worked solutions"
+     }
+    ]
+   },
+   {
+    "id": "data-and-scoring",
+    "title": "Quiz data and scoring logic",
+    "lessons": [
+     {
+      "id": "quiz-data-model",
+      "title": "A JSON data model for questions"
+     },
+     {
+      "id": "scoring-choice-questions",
+      "title": "Scoring single choice and multiple response"
+     },
+     {
+      "id": "scoring-typed-answers",
+      "title": "Scoring fill-in, numeric and ordering answers"
+     }
+    ]
+   },
+   {
+    "id": "randomisation-and-delivery",
+    "title": "Randomisation and the browser quiz",
+    "lessons": [
+     {
+      "id": "seeded-shuffling",
+      "title": "Shuffling options with Fisher-Yates and a seed"
+     },
+     {
+      "id": "pools-and-fairness",
+      "title": "Item pools, item banks and fairness"
+     },
+     {
+      "id": "accessible-quiz-form",
+      "title": "An accessible quiz form with a separate engine"
+     }
+    ]
+   },
+   {
+    "id": "attempts-integrity-and-improvement",
+    "title": "Attempts, integrity and improving quizzes with data",
+    "lessons": [
+     {
+      "id": "attempts-timing-integrity",
+      "title": "Attempts, time limits and proportionate integrity"
+     },
+     {
+      "id": "item-analysis",
+      "title": "Item difficulty and discrimination"
+     },
+     {
+      "id": "course-summary",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "An accessible interactive quiz with its own engine",
+  "outline": null
+ },
+ {
   "id": "intro-to-ai",
   "status": "published",
   "code": null,

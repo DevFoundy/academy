@@ -21,4 +21,5 @@ export const ROSTER = [
   // Educational Technology (DFA-0781–0790)
   "learning-platform-basics",
   "digital-classroom-accessibility",
+  "interactive-quiz-authoring",
 ];
