@@ -6,7 +6,7 @@ Tick an item only after it has been done **and verified**. The curriculum map th
 
 ## Shared integration
 
-- [ ] Shared `education` school + `code`/`track` fields merged from `infra/education-school` (coordinated with the Learning Science agent; not re-implemented here)
+- [x] Shared `education` school + `code`/`track` fields merged from `infra/education-school` (coordinated with the Learning Science agent; not re-implemented here)
 - [ ] Course ids added to `content/roster.js`
 - [ ] `instructional-designer` pathway added to `src/data/pathways.js`
 - [ ] Catalogue regenerated (`npm run build:catalog`)
@@ -21,23 +21,23 @@ Tick an item only after it has been done **and verified**. The curriculum map th
 
 Foundation · `content/courses/writing-measurable-learning-outcomes.js` · route `#/course/writing-measurable-learning-outcomes`
 
-- [ ] Course metadata completed
-- [ ] Curriculum and module structure completed
-- [ ] All lessons fully written
-- [ ] Examples and exercises completed
-- [ ] Knowledge checks completed
-- [ ] Module assessments completed
-- [ ] Final assessment completed
-- [ ] Answer explanations completed
-- [ ] Capstone project completed
-- [ ] References verified
-- [ ] Course registered in Academy
-- [ ] Navigation and routing verified
-- [ ] Progress tracking tested
-- [ ] Responsive layout tested
-- [ ] Content quality reviewed
-- [ ] Build and validation passed
-- [ ] Course ready for release
+- [x] Course metadata completed
+- [x] Curriculum and module structure completed
+- [x] All lessons fully written
+- [x] Examples and exercises completed
+- [x] Knowledge checks completed
+- [x] Module assessments completed
+- [x] Final assessment completed
+- [x] Answer explanations completed
+- [x] Capstone project completed
+- [x] References verified
+- [x] Course registered in Academy
+- [x] Navigation and routing verified
+- [x] Progress tracking tested
+- [x] Responsive layout tested
+- [x] Content quality reviewed
+- [x] Build and validation passed
+- [x] Course ready for release
 - [ ] Deployment verified on live site
 
 ### DFA-0762 — Lesson Storyboarding
