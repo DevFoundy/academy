@@ -1063,6 +1063,223 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "curriculum-mapping-studio",
+  "status": "published",
+  "code": "DFA-0768",
+  "track": "Instructional Design",
+  "title": "Curriculum Mapping Studio",
+  "subtitle": "Map a programme, find its gaps and plan evidence-based change",
+  "summary": "Build a programme curriculum map with I/R/M coding, analyse it for gaps, sequence and assessment problems, and use it with colleagues to review and improve a whole programme.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "instructional design",
+   "curriculum mapping",
+   "curriculum design",
+   "programme outcomes",
+   "graduate attributes",
+   "irm coding",
+   "alignment",
+   "assessment mapping",
+   "programme review",
+   "accreditation",
+   "prerequisites",
+   "curriculum analysis"
+  ],
+  "skills": [
+   "Write compact programme outcomes and trace them through course and module outcomes",
+   "Build a course-by-outcome curriculum map with Introduced, Reinforced and Mastered codes",
+   "Set decision rules and evidence standards so that colleagues code a map consistently",
+   "Analyse a map for gaps, redundancy, overload, sequence errors and prerequisite problems",
+   "Map where outcomes are assessed and identify assessment bunching across a term",
+   "Audit a programme map for inclusion and accessibility",
+   "Facilitate mapping work with course leads, students and other stakeholders",
+   "Turn map findings into prioritised, evidence-based curriculum recommendations"
+  ],
+  "prerequisites": [
+   "writing-measurable-learning-outcomes",
+   "aligning-practice-and-assessment"
+  ],
+  "updated": "2026-12",
+  "hours": 22.5,
+  "minutes": 1346,
+  "lessons": 29,
+  "modules": [
+   {
+    "id": "what-mapping-is-for",
+    "title": "What curriculum mapping is for",
+    "lessons": [
+     {
+      "id": "why-map-a-curriculum",
+      "title": "Why programmes map their curriculum"
+     },
+     {
+      "id": "levels-of-a-map",
+      "title": "Programme, course and module maps"
+     },
+     {
+      "id": "horizontal-and-vertical-alignment",
+      "title": "Horizontal and vertical alignment"
+     }
+    ]
+   },
+   {
+    "id": "programme-outcomes",
+    "title": "Programme outcomes",
+    "lessons": [
+     {
+      "id": "programme-outcomes-and-graduate-attributes",
+      "title": "Writing programme outcomes and graduate attributes"
+     },
+     {
+      "id": "the-outcome-hierarchy",
+      "title": "The outcome hierarchy from programme to module"
+     },
+     {
+      "id": "mappable-sets-and-reference-points",
+      "title": "A mappable outcome set and external reference points"
+     }
+    ]
+   },
+   {
+    "id": "building-the-map",
+    "title": "Building the map",
+    "lessons": [
+     {
+      "id": "course-by-outcome-matrix",
+      "title": "The course-by-outcome matrix"
+     },
+     {
+      "id": "irm-coding",
+      "title": "Introduced, Reinforced, Mastered"
+     },
+     {
+      "id": "collecting-map-data",
+      "title": "Collecting data and setting evidence standards"
+     }
+    ]
+   },
+   {
+    "id": "analysing-coverage-and-sequence",
+    "title": "Analysing coverage and sequence",
+    "lessons": [
+     {
+      "id": "gaps-redundancy-overload",
+      "title": "Reading a map for gaps, redundancy and overload"
+     },
+     {
+      "id": "map-data-coverage-and-gaps",
+      "title": "From matrix to data: coverage and gaps"
+     },
+     {
+      "id": "mastery-before-introduction",
+      "title": "Sequence: mastery before introduction"
+     },
+     {
+      "id": "prerequisite-chains",
+      "title": "Prerequisite chains as a dependency graph"
+     }
+    ]
+   },
+   {
+    "id": "mapping-assessment",
+    "title": "Mapping assessment",
+    "lessons": [
+     {
+      "id": "assessment-map",
+      "title": "Taught versus assessed: the assessment map"
+     },
+     {
+      "id": "assessment-load-and-bunching",
+      "title": "Assessment load and bunching across a term"
+     },
+     {
+      "id": "signature-and-capstone-assessments",
+      "title": "Signature and capstone assessments"
+     }
+    ]
+   },
+   {
+    "id": "mapping-inclusion-and-accessibility",
+    "title": "Mapping inclusion and accessibility",
+    "lessons": [
+     {
+      "id": "udl-across-a-programme",
+      "title": "Auditing a programme for Universal Design for Learning"
+     },
+     {
+      "id": "programme-level-accessibility",
+      "title": "Accessibility of materials and platforms across a programme"
+     },
+     {
+      "id": "inclusive-content-and-flexible-assessment",
+      "title": "Inclusive content, accommodations and flexible assessment"
+     }
+    ]
+   },
+   {
+    "id": "working-with-stakeholders",
+    "title": "Working with stakeholders",
+    "lessons": [
+     {
+      "id": "stakeholders-in-mapping",
+      "title": "Who has a stake in the map"
+     },
+     {
+      "id": "running-mapping-workshops",
+      "title": "Running mapping workshops and building consensus"
+     },
+     {
+      "id": "student-facing-maps-and-change",
+      "title": "Student-facing maps and managing curriculum change"
+     }
+    ]
+   },
+   {
+    "id": "tools-data-and-visualisation",
+    "title": "Tools, data and visualisation",
+    "lessons": [
+     {
+      "id": "tools-for-a-living-map",
+      "title": "Choosing tools and keeping map data clean"
+     },
+     {
+      "id": "heat-maps-and-coverage-charts",
+      "title": "Heat maps and coverage charts"
+     },
+     {
+      "id": "prerequisite-diagrams-and-choosing-visuals",
+      "title": "Prerequisite diagrams and choosing the right visual"
+     }
+    ]
+   },
+   {
+    "id": "using-maps-for-review-and-change",
+    "title": "Using maps for review and change",
+    "lessons": [
+     {
+      "id": "programme-review-cycles",
+      "title": "Review cycles and prioritising map findings"
+     },
+     {
+      "id": "writing-the-review-report",
+      "title": "Writing a curriculum review report"
+     },
+     {
+      "id": "case-study-from-map-to-monitored-change",
+      "title": "Case study: from map to monitored change"
+     },
+     {
+      "id": "course-review",
+      "title": "Course review and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A full programme curriculum map with analysis report and recommendations",
+  "outline": null
+ },
+ {
   "id": "cybersecurity-fundamentals",
   "status": "published",
   "code": null,

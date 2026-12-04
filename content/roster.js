@@ -26,6 +26,7 @@ export const ROSTER = [
   "microlearning-production",
   "scenario-based-learning-design",
   "interactive-tutorial-authoring",
+  "curriculum-mapping-studio",
   // Educational Technology (DFA-0781–0790)
   "learning-platform-basics",
   "digital-classroom-accessibility",
