@@ -19,7 +19,7 @@ Shared infrastructure: `origin/infra/education-school` @ `6bab798` (Learning Sci
 | DFA-0777 | Inclusive Group Learning | Builder | ready, awaiting deploy | — |
 | DFA-0778 | Mentor Feedback Calibration | Advanced | ready, awaiting deploy | — |
 | DFA-0779 | Facilitator Training Program Design | Advanced | ready, awaiting deploy | — |
-| DFA-0780 | Lead a Project Based Learning Session | Advanced | not started | — |
+| DFA-0780 | Lead a Project Based Learning Session | Advanced | ready, awaiting deploy | — |
 
 ## Per-course checklist
 
@@ -216,23 +216,23 @@ The same 18 items apply to every course.
 
 ### DFA-0780 — Lead a Project Based Learning Session (`lead-a-project-based-learning-session`)
 
-- [ ] Course metadata completed
-- [ ] Curriculum and module structure completed
-- [ ] All lessons fully written
-- [ ] Examples and exercises completed
-- [ ] Knowledge checks completed
-- [ ] Module assessments completed
-- [ ] Final assessment completed
-- [ ] Answer explanations completed
-- [ ] Capstone project completed
-- [ ] References verified
-- [ ] Course registered in Academy
-- [ ] Navigation and routing verified
-- [ ] Progress tracking tested
-- [ ] Responsive layout tested
-- [ ] Content quality reviewed
-- [ ] Build and validation passed
-- [ ] Course ready for release
+- [x] Course metadata completed
+- [x] Curriculum and module structure completed
+- [x] All lessons fully written
+- [x] Examples and exercises completed
+- [x] Knowledge checks completed
+- [x] Module assessments completed
+- [x] Final assessment completed
+- [x] Answer explanations completed
+- [x] Capstone project completed
+- [x] References verified
+- [x] Course registered in Academy
+- [x] Navigation and routing verified
+- [x] Progress tracking tested
+- [x] Responsive layout tested
+- [x] Content quality reviewed
+- [x] Build and validation passed
+- [x] Course ready for release
 - [ ] Deployed and verified on the live site
 
 ## Integration
@@ -348,6 +348,16 @@ Each further-reading URL is fetched (GET, redirects followed) and must return HT
 | DFA-0778 | https://en.wikipedia.org/wiki/Halo_effect | 200 · Halo effect - Wikipedia | 2026-12-04 |
 | DFA-0778 | https://en.wikipedia.org/wiki/Formative_assessment | 200 · Formative assessment - Wikipedia | 2026-12-04 |
 | DFA-0778 | https://en.wikipedia.org/wiki/Dual_relationship | 200 · Dual relationship - Wikipedia | 2026-12-04 |
+| DFA-0780 | https://www.pblworks.org/gold-standard/pbl-project-design | 200 · Gold Standard: Project Design Elements | 2026-12-04 |
+| DFA-0780 | https://www.pblworks.org/gold-standard/pbl-teaching-practices | 200 · Gold Standard: Teaching Practices | 2026-12-04 |
+| DFA-0780 | https://www.pblworks.org/gold-standard/what-is-pbl | 200 · What is Project Based Learning? | 2026-12-04 |
+| DFA-0780 | https://www.pblworks.org/blog/how-we-use-need-know-questions-guide-sustained-inquiry | 200 · How We Use “Need to Know” Questions to Guide Sustained Inquiry | 2026-12-04 |
+| DFA-0780 | https://teaching.cornell.edu/teaching-resources/active-collaborative-learning/problem-based-learning | 200 · Problem-Based Learning | 2026-12-04 |
+| DFA-0780 | https://teaching.cornell.edu/teaching-resources/assessing-student-learning/using-rubrics | 200 · Using rubrics | 2026-12-04 |
+| DFA-0780 | https://en.wikipedia.org/wiki/Project-based_learning | 200 · Project-based learning - Wikipedia | 2026-12-04 |
+| DFA-0780 | https://en.wikipedia.org/wiki/Problem-based_learning | 200 · Problem-based learning - Wikipedia | 2026-12-04 |
+| DFA-0780 | https://en.wikipedia.org/wiki/Instructional_scaffolding | 200 · Instructional scaffolding - Wikipedia | 2026-12-04 |
+| DFA-0780 | https://en.wikipedia.org/wiki/Gallery_walk | 200 · Gallery walk - Wikipedia | 2026-12-04 |
 
 ## Resume notes
 

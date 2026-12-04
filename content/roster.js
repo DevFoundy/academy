@@ -39,4 +39,5 @@ export const ROSTER = [
   "supporting-struggling-learners",
   "facilitator-training-program-design",
   "mentor-feedback-calibration",
+  "lead-a-project-based-learning-session",
 ];

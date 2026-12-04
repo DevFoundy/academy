@@ -2738,6 +2738,192 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "lead-a-project-based-learning-session",
+  "status": "published",
+  "code": "DFA-0780",
+  "track": "Teaching & Facilitation",
+  "title": "Lead a Project Based Learning Session",
+  "subtitle": "Plan, facilitate and evaluate a complete project-based session",
+  "summary": "Design a project around a driving question and an authentic product, plan its milestones, scaffolds and risks, launch it, coach teams through inquiry and critique, host a public showing, and evaluate what learners actually learned.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "project-based learning",
+   "PBL",
+   "driving question",
+   "facilitation",
+   "critique and revision",
+   "rubrics",
+   "team learning",
+   "evaluation",
+   "teaching"
+  ],
+  "skills": [
+   "Design a project around a driving question, an authentic product and explicit learning goals",
+   "Plan milestones, point-of-need scaffolds and a risk assessment for a project",
+   "Launch a project with an entry event, a need-to-know list and team agreements",
+   "Coach project teams through inquiry, including stuck and conflicted teams",
+   "Assess team projects fairly with checkpoints, critique protocols, rubrics and individual evidence",
+   "Evaluate a project-based session from evidence and redesign it"
+  ],
+  "prerequisites": [
+   "running-a-beginner-workshop",
+   "peer-instruction-techniques"
+  ],
+  "updated": "2026-12",
+  "hours": 21,
+  "minutes": 1246,
+  "lessons": 24,
+  "modules": [
+   {
+    "id": "what-pbl-is",
+    "title": "What project-based learning is",
+    "lessons": [
+     {
+      "id": "project-as-the-vehicle",
+      "title": "The project as the vehicle for learning"
+     },
+     {
+      "id": "pbl-and-its-relatives",
+      "title": "Project-based, problem-based and other relatives"
+     },
+     {
+      "id": "when-pbl-fits",
+      "title": "When project-based learning fits, and when it does not"
+     }
+    ]
+   },
+   {
+    "id": "designing-the-project",
+    "title": "Designing the project",
+    "lessons": [
+     {
+      "id": "writing-a-driving-question",
+      "title": "Writing a driving question"
+     },
+     {
+      "id": "authentic-products-and-audiences",
+      "title": "Authentic products and audiences"
+     },
+     {
+      "id": "goals-criteria-and-scope",
+      "title": "Learning goals, success criteria and scope"
+     }
+    ]
+   },
+   {
+    "id": "planning-the-project",
+    "title": "Planning the project",
+    "lessons": [
+     {
+      "id": "milestones-and-run-sheet",
+      "title": "Milestones and the project run sheet"
+     },
+     {
+      "id": "scaffolds-and-mini-lessons",
+      "title": "Scaffolds and mini-lessons at the point of need"
+     },
+     {
+      "id": "resources-and-risk-assessment",
+      "title": "Resources and risk assessment"
+     }
+    ]
+   },
+   {
+    "id": "launching-the-project",
+    "title": "Launching the project",
+    "lessons": [
+     {
+      "id": "entry-events",
+      "title": "Entry events that create a need to know"
+     },
+     {
+      "id": "need-to-know-list",
+      "title": "The need-to-know list"
+     },
+     {
+      "id": "teams-and-agreements",
+      "title": "Forming teams and writing team agreements"
+     }
+    ]
+   },
+   {
+    "id": "facilitating-inquiry",
+    "title": "Facilitating inquiry",
+    "lessons": [
+     {
+      "id": "facilitator-stance",
+      "title": "The facilitator's stance"
+     },
+     {
+      "id": "team-conferences",
+      "title": "Conferencing with teams"
+     },
+     {
+      "id": "stuck-and-conflicted-teams",
+      "title": "Stuck, stalled and conflicted teams"
+     }
+    ]
+   },
+   {
+    "id": "assessment-in-pbl",
+    "title": "Assessment in project-based learning",
+    "lessons": [
+     {
+      "id": "formative-checkpoints",
+      "title": "Formative checkpoints"
+     },
+     {
+      "id": "critique-protocols",
+      "title": "Critique protocols: kind, specific, helpful"
+     },
+     {
+      "id": "rubrics-and-individual-accountability",
+      "title": "Rubrics and individual accountability"
+     }
+    ]
+   },
+   {
+    "id": "public-product-and-reflection",
+    "title": "Public product and reflection",
+    "lessons": [
+     {
+      "id": "preparing-the-public-showing",
+      "title": "Preparing the public showing"
+     },
+     {
+      "id": "running-the-showing",
+      "title": "Running the exhibition or showing"
+     },
+     {
+      "id": "reflection",
+      "title": "Reflection that consolidates learning"
+     }
+    ]
+   },
+   {
+    "id": "evaluating-and-iterating",
+    "title": "Evaluating the session and iterating",
+    "lessons": [
+     {
+      "id": "evidence-of-learning",
+      "title": "Gathering evidence of learning"
+     },
+     {
+      "id": "feedback-and-evaluation-report",
+      "title": "Feedback, the evaluation report and redesign"
+     },
+     {
+      "id": "course-summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Plan, facilitate and evaluate a project-based learning session",
+  "outline": null
+ },
+ {
   "id": "learning-content-interoperability",
   "status": "published",
   "code": "DFA-0786",
