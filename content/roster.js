@@ -23,6 +23,7 @@ export const ROSTER = [
   "attention-and-cognitive-load",
   "motivation-and-learner-agency",
   "designing-practice-activities",
+  "feedback-that-improves-learning",
   // Educational Technology (DFA-0781–0790)
   "learning-platform-basics",
   "digital-classroom-accessibility",

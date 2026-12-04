@@ -1607,6 +1607,160 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "feedback-that-improves-learning",
+  "status": "published",
+  "code": "DFA-0755",
+  "track": "Learning Science",
+  "title": "Feedback that Improves Learning",
+  "subtitle": "Design feedback that learners understand, trust and act on",
+  "summary": "Learn what feedback is, why its effects vary so much, and how to design messages, timing, peer and self feedback, and whole-class and automated systems that learners actually use to improve.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "learning science",
+   "feedback",
+   "formative assessment",
+   "feed forward",
+   "feedback literacy",
+   "peer feedback",
+   "self-assessment",
+   "calibration",
+   "rubrics",
+   "exemplars",
+   "whole-class feedback",
+   "automated feedback"
+  ],
+  "skills": [
+   "Explain feedback as information that is used to close a gap",
+   "Classify feedback comments by level and by actionability",
+   "Write feedback that answers where am I going, how am I going and where to next",
+   "Choose the timing and form of feedback to suit the task and the learner",
+   "Design revision cycles and action steps that make learners use feedback",
+   "Structure peer feedback, self-assessment, rubrics and exemplars",
+   "Build whole-class and rule-based automated feedback for common errors",
+   "Distinguish established findings about feedback from contested claims and myths"
+  ],
+  "prerequisites": [
+   "memory-and-retrieval-basics"
+  ],
+  "updated": "2026-12",
+  "hours": 10.5,
+  "minutes": 644,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "what-feedback-is",
+    "title": "What feedback is",
+    "lessons": [
+     {
+      "id": "feedback-closes-a-gap",
+      "title": "Feedback closes a gap"
+     },
+     {
+      "id": "what-the-research-says",
+      "title": "What the research says about feedback"
+     },
+     {
+      "id": "four-levels-of-feedback",
+      "title": "Four levels of feedback"
+     }
+    ]
+   },
+   {
+    "id": "designing-feedback-messages",
+    "title": "Designing feedback messages",
+    "lessons": [
+     {
+      "id": "feed-up-feed-back-feed-forward",
+      "title": "Feed up, feed back, feed forward"
+     },
+     {
+      "id": "specific-and-actionable-feedback",
+      "title": "Specific and actionable feedback"
+     },
+     {
+      "id": "grades-and-comments",
+      "title": "Grades and comments"
+     }
+    ]
+   },
+   {
+    "id": "timing-and-form",
+    "title": "Timing and form",
+    "lessons": [
+     {
+      "id": "immediate-or-delayed",
+      "title": "Immediate or delayed feedback"
+     },
+     {
+      "id": "written-spoken-and-automated",
+      "title": "Written, spoken and automated feedback"
+     },
+     {
+      "id": "novices-and-experts",
+      "title": "Feedback for novices and experts"
+     }
+    ]
+   },
+   {
+    "id": "feedback-learners-use",
+    "title": "Feedback learners use",
+    "lessons": [
+     {
+      "id": "feedback-literacy",
+      "title": "Feedback literacy"
+     },
+     {
+      "id": "designing-for-uptake",
+      "title": "Designing for uptake"
+     },
+     {
+      "id": "emotion-trust-and-the-self",
+      "title": "Emotion, trust and the self"
+     }
+    ]
+   },
+   {
+    "id": "peer-and-self-feedback",
+    "title": "Peer and self feedback",
+    "lessons": [
+     {
+      "id": "designing-peer-feedback",
+      "title": "Designing peer feedback"
+     },
+     {
+      "id": "self-assessment-and-calibration",
+      "title": "Self-assessment and calibration"
+     },
+     {
+      "id": "rubrics-and-exemplars",
+      "title": "Rubrics and exemplars"
+     }
+    ]
+   },
+   {
+    "id": "feedback-systems",
+    "title": "Feedback systems",
+    "lessons": [
+     {
+      "id": "whole-class-feedback",
+      "title": "Whole-class feedback"
+     },
+     {
+      "id": "automated-feedback-rules",
+      "title": "Automated feedback rules"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Feedback audit, redesign and pilot",
+  "outline": null
+ },
+ {
   "id": "git-and-github",
   "status": "published",
   "code": null,
