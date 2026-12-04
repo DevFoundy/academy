@@ -39,7 +39,7 @@ This runs three things, the same as CI (`.github/workflows/ci.yml`):
 
 1. `node scripts/build-catalog.mjs --check` confirms the generated catalogue matches the content.
 2. `node scripts/validate-content.mjs` validates every course against the schema and **executes every code exercise**. JavaScript runs in `vm`, Python in `python3` and SQL in `node:sqlite`, so it fails if any solution doesn't pass its own tests.
-3. `node --test tests/` runs unit tests for routing, scoring, progress, persistence, legacy migration, cross-device merge, Markdown safety, search, certificates and the lab algorithms.
+3. `node --test "tests/*.test.mjs"` runs unit tests for routing, scoring, progress, persistence, legacy migration, cross-device merge, Markdown safety, search, certificates and the lab algorithms.
 
 After adding or editing a course, run `npm run build:catalog`.
 

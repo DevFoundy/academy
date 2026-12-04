@@ -21,4 +21,4 @@ jobs:
       - name: Validate content (schema + execute every exercise solution)
         run: node scripts/validate-content.mjs
       - name: Unit tests
-        run: node --test tests/
+        run: node --test "tests/*.test.mjs"
