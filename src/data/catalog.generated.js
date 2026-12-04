@@ -1958,6 +1958,220 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "healthy-participation-metrics",
+  "status": "published",
+  "code": "DFA-0798",
+  "track": "Learning Community Leadership",
+  "title": "Healthy Participation Metrics",
+  "subtitle": "Measure what matters in a learning community, responsibly",
+  "summary": "Judge a learning community by the learning and wellbeing it supports, not by screen time. Choose meaningful indicators, collect data ethically, analyse it soundly, spot unhealthy participation and report honestly to the people it describes.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "community analytics",
+   "metrics",
+   "evaluation",
+   "logic model",
+   "theory of change",
+   "goodhart's law",
+   "indicators",
+   "data ethics",
+   "privacy",
+   "survey design",
+   "cohort analysis",
+   "simpson's paradox",
+   "survivorship bias",
+   "burnout",
+   "sustainable participation",
+   "javascript",
+   "dfa-0798",
+   "learning community leadership"
+  ],
+  "skills": [
+   "Define success for a learning community in terms of learning and wellbeing outcomes, using a logic model",
+   "Recognise how engagement metrics mislead, and apply Goodhart's law to your own measures",
+   "Choose and precisely define a balanced set of participation indicators",
+   "Plan consent, data minimisation and small-group suppression before collecting data",
+   "Design surveys and interviews and combine them in a mixed-methods approach",
+   "Analyse cohorts, rates, distributions and concentration in JavaScript while avoiding Simpson's paradox and survivorship bias",
+   "Spot signals of burnout, overload and silent drop-off and respond humanely",
+   "Report findings honestly, with uncertainty, and share them back with the community"
+  ],
+  "prerequisites": [
+   "community-challenge-design"
+  ],
+  "updated": "2026-12",
+  "hours": 22.5,
+  "minutes": 1351,
+  "lessons": 27,
+  "modules": [
+   {
+    "id": "what-success-means",
+    "title": "What success means for a learning community",
+    "lessons": [
+     {
+      "id": "outcomes-not-activity",
+      "title": "Outcomes, not activity"
+     },
+     {
+      "id": "logic-models",
+      "title": "Logic models: from resources to outcomes"
+     },
+     {
+      "id": "theory-of-change",
+      "title": "Theory of change and the assumptions you test"
+     }
+    ]
+   },
+   {
+    "id": "trouble-with-engagement",
+    "title": "The trouble with engagement metrics",
+    "lessons": [
+     {
+      "id": "goodharts-law",
+      "title": "Goodhart's law: when measures become targets"
+     },
+     {
+      "id": "vanity-metrics",
+      "title": "Vanity metrics and the attention economy"
+     },
+     {
+      "id": "measurement-dark-patterns",
+      "title": "When measurement turns into pressure"
+     }
+    ]
+   },
+   {
+    "id": "meaningful-indicators",
+    "title": "Choosing meaningful indicators",
+    "lessons": [
+     {
+      "id": "balanced-indicator-set",
+      "title": "A balanced indicator set"
+     },
+     {
+      "id": "defining-indicators",
+      "title": "Defining an indicator precisely"
+     },
+     {
+      "id": "leading-lagging-qualitative",
+      "title": "Leading signals, lagging outcomes and qualitative evidence"
+     }
+    ]
+   },
+   {
+    "id": "ethics-and-privacy",
+    "title": "Ethics and privacy",
+    "lessons": [
+     {
+      "id": "consent-and-transparency",
+      "title": "Consent and transparency"
+     },
+     {
+      "id": "minimisation-and-anonymity",
+      "title": "Data minimisation and anonymity"
+     },
+     {
+      "id": "aggregation-thresholds",
+      "title": "Aggregation thresholds and who sees what"
+     }
+    ]
+   },
+   {
+    "id": "collecting-data-well",
+    "title": "Collecting data well",
+    "lessons": [
+     {
+      "id": "survey-design",
+      "title": "Designing surveys people can answer honestly"
+     },
+     {
+      "id": "bias-and-response-rates",
+      "title": "Bias, response rates and who is missing"
+     },
+     {
+      "id": "interviews-and-mixed-methods",
+      "title": "Interviews and mixed methods"
+     }
+    ]
+   },
+   {
+    "id": "analysing-participation",
+    "title": "Analysing participation data",
+    "lessons": [
+     {
+      "id": "cohort-analysis",
+      "title": "Cohort analysis: following groups over time"
+     },
+     {
+      "id": "rates-counts-simpson",
+      "title": "Rates, counts and Simpson's paradox"
+     },
+     {
+      "id": "distributions-survivorship",
+      "title": "Distributions, medians and survivorship bias"
+     }
+    ]
+   },
+   {
+    "id": "unhealthy-participation",
+    "title": "Signals of unhealthy participation",
+    "lessons": [
+     {
+      "id": "burnout-and-overload",
+      "title": "Burnout and overload"
+     },
+     {
+      "id": "contribution-concentration",
+      "title": "Concentration: when a few carry the load"
+     },
+     {
+      "id": "silent-drop-off",
+      "title": "Silent drop-off and humane responses"
+     }
+    ]
+   },
+   {
+    "id": "reporting-honestly",
+    "title": "Reporting honestly",
+    "lessons": [
+     {
+      "id": "dashboards-that-dont-mislead",
+      "title": "Dashboards and charts that don't mislead"
+     },
+     {
+      "id": "uncertainty-small-numbers",
+      "title": "Uncertainty, small numbers and honest claims"
+     },
+     {
+      "id": "sharing-back",
+      "title": "Sharing findings back with the community"
+     }
+    ]
+   },
+   {
+    "id": "acting-on-evidence",
+    "title": "Acting on evidence and review",
+    "lessons": [
+     {
+      "id": "pilots-and-experiments",
+      "title": "Pilots and small experiments"
+     },
+     {
+      "id": "deciding-what-to-change",
+      "title": "Deciding what to change, and what to stop measuring"
+     },
+     {
+      "id": "review-and-next-steps",
+      "title": "Review: measuring what matters, responsibly"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A community measurement framework and pilot analysis",
+  "outline": null
+ },
+ {
   "id": "html-css-foundations",
   "status": "published",
   "code": null,
