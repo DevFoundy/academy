@@ -262,8 +262,8 @@ Legend: `[x]` done and verified, `[ ]` not yet.
 
 ## Track integration
 - [x] Pathway "Lead a Learning Community" added to `src/data/pathways.js` (shows 10 of 10 available, about 137 h)
-- [ ] Latest `origin/main` merged, conflicts resolved without losing other tracks' entries
-- [ ] `npm run check` passes on the merged branch
+- [x] Latest `origin/main` merged (through `e4d9890`), conflicts resolved without losing other tracks' entries (EdTech roster block and pathway kept)
+- [x] `npm run check` passes on the merged branch (34 course files valid, 58/58 tests, catalogue up to date)
 - [ ] Pull request opened against `main`
 - [ ] Merged (only with the owner's explicit go-ahead)
 - [ ] Production deployment verified, and previously published courses still load
