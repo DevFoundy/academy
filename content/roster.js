@@ -23,4 +23,5 @@ export const ROSTER = [
   "digital-classroom-accessibility",
   "interactive-quiz-authoring",
   "educational-app-usability-testing",
+  "gradebook-workflow-design",
 ];

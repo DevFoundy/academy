@@ -1038,6 +1038,184 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "gradebook-workflow-design",
+  "status": "published",
+  "code": "DFA-0785",
+  "track": "Educational Technology",
+  "title": "Gradebook Workflow Design",
+  "subtitle": "Model, calculate, release and audit grades learners can trust",
+  "summary": "Design a gradebook from the data model up: a tested calculation engine for weights, drop-lowest, late penalties and excused work, a guarded grading workflow with an audit trail, moderation, accessible release and clean exports.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "gradebook",
+   "grading",
+   "assessment",
+   "weighted grades",
+   "state machine",
+   "audit trail",
+   "rubrics",
+   "moderation",
+   "anonymous marking",
+   "feedback",
+   "lti",
+   "assignment and grade services",
+   "sis export",
+   "csv",
+   "learning management system",
+   "edtech"
+  ],
+  "skills": [
+   "Model gradebook data with items, categories, scores and status flags in JSON and SQL",
+   "Implement and test a grade calculation engine with weights, drop-lowest, late penalties and excused work",
+   "Avoid floating-point and rounding errors at letter-grade boundaries",
+   "Implement a guarded grading workflow as a state machine with an append-only audit log",
+   "Design rubrics, second marking and anonymous marking workflows",
+   "Publish grades accessibly and export them safely to other systems"
+  ],
+  "prerequisites": [
+   "learning-platform-basics"
+  ],
+  "updated": "2026-12",
+  "hours": 13.5,
+  "minutes": 808,
+  "lessons": 22,
+  "modules": [
+   {
+    "id": "gradebook-purposes",
+    "title": "What a gradebook is for",
+    "lessons": [
+     {
+      "id": "four-jobs-of-a-gradebook",
+      "title": "The four jobs of a gradebook"
+     },
+     {
+      "id": "stakeholders-and-their-needs",
+      "title": "Stakeholders and what they need"
+     }
+    ]
+   },
+   {
+    "id": "gradebook-data-model",
+    "title": "Modelling gradebook data",
+    "lessons": [
+     {
+      "id": "items-categories-entries",
+      "title": "Items, categories and entries"
+     },
+     {
+      "id": "status-flags-and-meaning",
+      "title": "Status flags: missing, excused, exempt, late and incomplete"
+     },
+     {
+      "id": "querying-missing-vs-ungraded",
+      "title": "Querying missing and ungraded work in SQL"
+     }
+    ]
+   },
+   {
+    "id": "calculation-engine",
+    "title": "Building the calculation engine",
+    "lessons": [
+     {
+      "id": "points-versus-weighted",
+      "title": "Points-based and weighted calculations"
+     },
+     {
+      "id": "drop-lowest-and-extra-credit",
+      "title": "Drop-lowest and extra credit"
+     },
+     {
+      "id": "late-penalties",
+      "title": "Late penalties that are fair and bounded"
+     },
+     {
+      "id": "rounding-and-boundaries",
+      "title": "Rounding, floating point and grade boundaries"
+     }
+    ]
+   },
+   {
+    "id": "workflow-and-audit",
+    "title": "Grade workflow, audit and concurrency",
+    "lessons": [
+     {
+      "id": "grade-lifecycle-states",
+      "title": "The grade lifecycle as a state machine"
+     },
+     {
+      "id": "guarded-transitions",
+      "title": "Implementing guarded transitions"
+     },
+     {
+      "id": "append-only-audit-log",
+      "title": "An append-only audit trail"
+     },
+     {
+      "id": "concurrent-markers",
+      "title": "Two markers, one mark: handling concurrency"
+     }
+    ]
+   },
+   {
+    "id": "rubrics-and-moderation",
+    "title": "Rubrics, moderation and anonymous marking",
+    "lessons": [
+     {
+      "id": "analytic-and-holistic-rubrics",
+      "title": "Analytic and holistic rubrics"
+     },
+     {
+      "id": "calibration-and-second-marking",
+      "title": "Calibration, second marking and discrepancy thresholds"
+     },
+     {
+      "id": "anonymous-marking",
+      "title": "Anonymous marking as a bias-reduction workflow"
+     }
+    ]
+   },
+   {
+    "id": "feedback-and-integrations",
+    "title": "Feedback, release and integrations",
+    "lessons": [
+     {
+      "id": "feedback-release-and-presentation",
+      "title": "Timely feedback, release scheduling and accessible presentation"
+     },
+     {
+      "id": "lti-grade-passback",
+      "title": "Grade passback with LTI Assignment and Grade Services"
+     },
+     {
+      "id": "sis-csv-export",
+      "title": "Exporting grades to a student information system"
+     }
+    ]
+   },
+   {
+    "id": "policy-fairness-privacy",
+    "title": "Policy, fairness and privacy",
+    "lessons": [
+     {
+      "id": "transparent-grading-policy",
+      "title": "Writing a transparent grading policy"
+     },
+     {
+      "id": "need-to-know-access",
+      "title": "Need-to-know access and avoiding public ranking"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Gradebook prototype with a tested engine, workflow and audit log",
+  "outline": null
+ },
+ {
   "id": "html-css-foundations",
   "status": "published",
   "code": null,
