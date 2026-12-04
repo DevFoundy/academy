@@ -315,6 +315,162 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "community-knowledge-sharing",
+  "status": "published",
+  "code": "DFA-0797",
+  "track": "Learning Community Leadership",
+  "title": "Community Knowledge Sharing",
+  "subtitle": "Capture, organise and keep alive what your community knows",
+  "summary": "Stop answering the same questions forever. Capture what your learning community knows, organise it so people can find it, invite members to contribute, keep it current and use it to learn together.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "knowledge management",
+   "knowledge base",
+   "faq",
+   "documentation",
+   "diataxis",
+   "bus factor",
+   "tacit knowledge",
+   "community of practice",
+   "decision log",
+   "session notes",
+   "contribution guide",
+   "curation",
+   "wiki",
+   "retrieval practice",
+   "dfa-0797",
+   "learning community leadership"
+  ],
+  "skills": [
+   "Diagnose how and where a community is losing knowledge",
+   "Capture knowledge through session notes, decision logs and FAQ entries",
+   "Structure community documentation with Diátaxis and task-based information architecture",
+   "Design low-barrier contribution paths with fair credit and kind review",
+   "Set up ownership, review cycles and archiving so content stays trustworthy",
+   "Turn shared knowledge into study guides and retrieval practice"
+  ],
+  "prerequisites": [
+   "welcoming-new-learners"
+  ],
+  "updated": "2026-12",
+  "hours": 12,
+  "minutes": 719,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "why-communities-lose-knowledge",
+    "title": "Why communities lose knowledge",
+    "lessons": [
+     {
+      "id": "the-repeated-question-problem",
+      "title": "When the same question keeps coming back"
+     },
+     {
+      "id": "bus-factor-and-knowledge-concentration",
+      "title": "Bus factor: when knowledge lives in one person"
+     },
+     {
+      "id": "tacit-and-explicit-knowledge",
+      "title": "Tacit knowledge, explicit knowledge and communities of practice"
+     }
+    ]
+   },
+   {
+    "id": "capturing-knowledge",
+    "title": "Capturing knowledge",
+    "lessons": [
+     {
+      "id": "session-notes-people-use",
+      "title": "Session notes people actually use"
+     },
+     {
+      "id": "decision-logs",
+      "title": "Decision logs: remembering why"
+     },
+     {
+      "id": "from-answer-to-faq-entry",
+      "title": "From answer to FAQ entry"
+     }
+    ]
+   },
+   {
+    "id": "structuring-knowledge",
+    "title": "Structuring knowledge",
+    "lessons": [
+     {
+      "id": "diataxis-for-community-knowledge",
+      "title": "Diátaxis for community knowledge"
+     },
+     {
+      "id": "information-architecture-for-communities",
+      "title": "Information architecture for a community knowledge base"
+     },
+     {
+      "id": "naming-and-findability",
+      "title": "Naming, tagging and findability"
+     }
+    ]
+   },
+   {
+    "id": "encouraging-contributions",
+    "title": "Encouraging contributions",
+    "lessons": [
+     {
+      "id": "low-barrier-contribution-paths",
+      "title": "Low-barrier contribution paths"
+     },
+     {
+      "id": "attribution-and-credit",
+      "title": "Attribution and credit"
+     },
+     {
+      "id": "reviewing-kindly-and-curation",
+      "title": "Reviewing contributions kindly, and curation as moderation"
+     }
+    ]
+   },
+   {
+    "id": "keeping-knowledge-alive",
+    "title": "Keeping knowledge alive",
+    "lessons": [
+     {
+      "id": "ownership-and-stewardship",
+      "title": "Ownership and stewardship"
+     },
+     {
+      "id": "review-cycles-and-stale-content",
+      "title": "Review cycles and spotting stale content"
+     },
+     {
+      "id": "archiving-and-change-notes",
+      "title": "Archiving, retiring and change notes"
+     }
+    ]
+   },
+   {
+    "id": "learning-together-from-knowledge",
+    "title": "Learning together from shared knowledge",
+    "lessons": [
+     {
+      "id": "study-guides-from-shared-knowledge",
+      "title": "Turning shared knowledge into study guides"
+     },
+     {
+      "id": "peer-explanations-and-retrieval-practice",
+      "title": "Peer explanations and retrieval practice"
+     },
+     {
+      "id": "review-and-next-steps",
+      "title": "Review: a knowledge base that stays alive"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A community knowledge base plan with seed content",
+  "outline": null
+ },
+ {
   "id": "cybersecurity-fundamentals",
   "status": "published",
   "code": null,
