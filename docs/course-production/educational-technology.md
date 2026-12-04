@@ -7,7 +7,7 @@ Each box is ticked only after the item has been completed **and** verified. A co
 ## Shared setup
 
 - [x] Isolated worktree and feature branch created from latest `origin/main`
-- [ ] Shared `education` school / DFA `code` / `track` infra merged (`origin/infra/education-school`, coordinated with the other four School 16 agents)
+- [x] Shared `education` school / DFA `code` / `track` infra merged (`origin/infra/education-school`, coordinated with the other four School 16 agents)
 - [ ] Course ids added to `content/roster.js`
 - [ ] *Educational Technology* learning path added to `src/data/pathways.js`
 - [ ] Latest `origin/main` integrated before PR
