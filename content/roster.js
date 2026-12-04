@@ -21,4 +21,5 @@ export const ROSTER = [
   // Learning Community Leadership (DFA-0791–0800)
   "welcoming-new-learners",
   "study-group-agreements",
+  "peer-mentor-program-basics",
 ];

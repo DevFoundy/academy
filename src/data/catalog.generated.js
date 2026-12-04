@@ -1261,6 +1261,124 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "peer-mentor-program-basics",
+  "status": "published",
+  "code": "DFA-0793",
+  "track": "Learning Community Leadership",
+  "title": "Peer Mentor Program Basics",
+  "subtitle": "Set up small, safe peer mentoring that helps both sides learn",
+  "summary": "Design and run a small peer mentoring programme for a learning community: clear roles and boundaries, safe one-to-one practice, good mentoring conversations, simple matching, and a planned ending with feedback.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "peer mentoring",
+   "mentorship",
+   "mentor agreement",
+   "boundaries",
+   "confidentiality",
+   "safeguarding",
+   "zone of proximal development",
+   "scaffolding",
+   "active listening",
+   "goal setting",
+   "feedback",
+   "matching",
+   "dfa-0793",
+   "learning community leadership"
+  ],
+  "skills": [
+   "Distinguish peer mentoring from tutoring, coaching and counselling, and recognise where mentoring stops",
+   "Write a mentoring agreement with clear expectations, time limits and confidentiality limits",
+   "Respond to a safeguarding concern in a one-to-one setting by following policy and escalating to a designated contact",
+   "Hold mentee-led conversations using goal setting, active listening, open questions and useful feedback",
+   "Structure mentoring sessions so that each one ends with agreed next steps",
+   "Recruit, match, support and close peer mentoring pairs in a small programme, and gather feedback responsibly"
+  ],
+  "prerequisites": [
+   "welcoming-new-learners"
+  ],
+  "updated": "2026-12",
+  "hours": 6.5,
+  "minutes": 376,
+  "lessons": 12,
+  "modules": [
+   {
+    "id": "what-peer-mentoring-is",
+    "title": "What peer mentoring is and is not",
+    "lessons": [
+     {
+      "id": "mentoring-and-other-helping-roles",
+      "title": "Mentoring, tutoring, coaching and counselling"
+     },
+     {
+      "id": "benefits-for-both-sides",
+      "title": "Why peer mentoring helps both sides"
+     },
+     {
+      "id": "zone-of-proximal-development",
+      "title": "Working in the zone of proximal development"
+     }
+    ]
+   },
+   {
+    "id": "roles-expectations-boundaries",
+    "title": "Roles, expectations and boundaries",
+    "lessons": [
+     {
+      "id": "mentoring-agreements",
+      "title": "Mentoring agreements and expectations"
+     },
+     {
+      "id": "confidentiality-and-its-limits",
+      "title": "Confidentiality and its limits"
+     },
+     {
+      "id": "safeguarding-and-escalation",
+      "title": "Safeguarding basics: when and how to escalate"
+     }
+    ]
+   },
+   {
+    "id": "mentoring-conversations",
+    "title": "Mentoring conversations",
+    "lessons": [
+     {
+      "id": "setting-goals-together",
+      "title": "Setting goals together"
+     },
+     {
+      "id": "listening-and-asking",
+      "title": "Active listening and asking rather than telling"
+     },
+     {
+      "id": "feedback-and-session-structure",
+      "title": "Giving feedback and structuring a session"
+     }
+    ]
+   },
+   {
+    "id": "running-a-small-programme",
+    "title": "Running a small programme",
+    "lessons": [
+     {
+      "id": "recruiting-and-matching",
+      "title": "Recruiting mentors and making simple matches"
+     },
+     {
+      "id": "check-ins-endings-feedback",
+      "title": "Check-ins, ending well and gathering feedback"
+     },
+     {
+      "id": "review-and-next-steps",
+      "title": "Review: your peer mentoring programme on a page"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Design a small peer mentoring programme",
+  "outline": null
+ },
+ {
   "id": "programming-fundamentals",
   "status": "published",
   "code": null,
