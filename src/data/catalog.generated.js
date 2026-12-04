@@ -592,6 +592,117 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "explaining-concepts-with-examples",
+  "status": "published",
+  "code": "DFA-0771",
+  "track": "Teaching & Facilitation",
+  "title": "Explaining Concepts with Examples",
+  "subtitle": "Make ideas land with well-chosen examples, analogies and models",
+  "summary": "Learn to explain a concept so that a newcomer can actually use it: find its core, choose examples and non-examples, build analogies with stated limits, write worked examples, and check understanding with explain-back.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "explaining",
+   "examples",
+   "analogies",
+   "worked examples",
+   "cognitive load",
+   "scaffolding",
+   "misconceptions",
+   "peer mentoring",
+   "teaching"
+  ],
+  "skills": [
+   "Analyse a concept into its essential and incidental features",
+   "Plan explanations that build on learners' prior knowledge and respect working memory",
+   "Build example sets with non-examples and near misses",
+   "Use analogies with stated limits and move from concrete to abstract",
+   "Write worked examples and faded completion problems, and model expert thinking aloud",
+   "Check understanding with explain-back and repair misconceptions your explanation caused"
+  ],
+  "prerequisites": [],
+  "updated": "2026-12",
+  "hours": 6.5,
+  "minutes": 376,
+  "lessons": 12,
+  "modules": [
+   {
+    "id": "how-explanations-work",
+    "title": "How explanations work",
+    "lessons": [
+     {
+      "id": "what-makes-explanations-land",
+      "title": "What makes an explanation land"
+     },
+     {
+      "id": "finding-the-core",
+      "title": "Finding the core of a concept"
+     },
+     {
+      "id": "cognitive-load-in-explanations",
+      "title": "Cognitive load in explanations"
+     }
+    ]
+   },
+   {
+    "id": "examples-and-analogies",
+    "title": "Examples, non-examples and analogies",
+    "lessons": [
+     {
+      "id": "examples-non-examples-near-misses",
+      "title": "Choosing examples, non-examples and near misses"
+     },
+     {
+      "id": "analogies-and-where-they-break",
+      "title": "Analogies and where they break"
+     },
+     {
+      "id": "concrete-to-abstract",
+      "title": "Moving from concrete to abstract"
+     }
+    ]
+   },
+   {
+    "id": "worked-examples-and-scaffolding",
+    "title": "Worked examples and scaffolding",
+    "lessons": [
+     {
+      "id": "why-worked-examples-help",
+      "title": "Why worked examples help novices"
+     },
+     {
+      "id": "fading-and-completion-problems",
+      "title": "Fading and completion problems"
+     },
+     {
+      "id": "thinking-aloud",
+      "title": "Modelling expert thinking aloud"
+     }
+    ]
+   },
+   {
+    "id": "checking-and-repairing-understanding",
+    "title": "Checking and repairing understanding",
+    "lessons": [
+     {
+      "id": "asking-learners-to-explain-back",
+      "title": "Asking learners to explain back"
+     },
+     {
+      "id": "repairing-misconceptions",
+      "title": "Diagnosing and repairing misconceptions"
+     },
+     {
+      "id": "course-summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "An explanation pack for a concept from your field",
+  "outline": null
+ },
+ {
   "id": "git-and-github",
   "status": "published",
   "code": null,

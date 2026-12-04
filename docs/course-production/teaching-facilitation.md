@@ -10,7 +10,7 @@ Shared infrastructure: `origin/infra/education-school` @ `6bab798` (Learning Sci
 
 | Code | Course | Level | Status | Commit |
 |---|---|---|---|---|
-| DFA-0771 | Explaining Concepts with Examples | Foundation | not started | — |
+| DFA-0771 | Explaining Concepts with Examples | Foundation | ready, awaiting deploy | — |
 | DFA-0772 | Asking Better Teaching Questions | Foundation | not started | — |
 | DFA-0773 | Running a Beginner Workshop | Foundation | not started | — |
 | DFA-0774 | Peer Instruction Techniques | Builder | not started | — |
@@ -27,23 +27,23 @@ The same 18 items apply to every course.
 
 ### DFA-0771 — Explaining Concepts with Examples (`explaining-concepts-with-examples`)
 
-- [ ] Course metadata completed
-- [ ] Curriculum and module structure completed
-- [ ] All lessons fully written
-- [ ] Examples and exercises completed
-- [ ] Knowledge checks completed
-- [ ] Module assessments completed
-- [ ] Final assessment completed
-- [ ] Answer explanations completed
-- [ ] Capstone project completed
-- [ ] References verified
-- [ ] Course registered in Academy
-- [ ] Navigation and routing verified
-- [ ] Progress tracking tested
-- [ ] Responsive layout tested
-- [ ] Content quality reviewed
-- [ ] Build and validation passed
-- [ ] Course ready for release
+- [x] Course metadata completed
+- [x] Curriculum and module structure completed
+- [x] All lessons fully written
+- [x] Examples and exercises completed
+- [x] Knowledge checks completed
+- [x] Module assessments completed
+- [x] Final assessment completed
+- [x] Answer explanations completed
+- [x] Capstone project completed
+- [x] References verified
+- [x] Course registered in Academy
+- [x] Navigation and routing verified
+- [x] Progress tracking tested
+- [x] Responsive layout tested
+- [x] Content quality reviewed
+- [x] Build and validation passed
+- [x] Course ready for release
 - [ ] Deployed and verified on the live site
 
 ### DFA-0772 — Asking Better Teaching Questions (`asking-better-teaching-questions`)
@@ -249,6 +249,15 @@ Each further-reading URL is fetched (GET, redirects followed) and must return HT
 
 | Course | URL | Result | Date |
 |---|---|---|---|
+| DFA-0771 | https://carpentries.github.io/instructor-training/ | 200 · Instructor Training: Summary and Setup | 2026-12-04 |
+| DFA-0771 | https://carpentries.github.io/instructor-training/04-expertise.html | 200 · Instructor Training: Expertise and Instruction | 2026-12-04 |
+| DFA-0771 | https://carpentries.github.io/instructor-training/05-memory.html | 200 · Instructor Training: Memory and Cognitive Load | 2026-12-04 |
+| DFA-0771 | https://www.deansforimpact.org/tools-and-resources/the-science-of-learning | 200 · The Science of Learning | 2026-12-04 |
+| DFA-0771 | https://www.cmu.edu/teaching/principles/learning.html | 200 · Learning Principles - Eberly Center - Carnegie Mellon University | 2026-12-04 |
+| DFA-0771 | https://www.cmu.edu/teaching/designteach/teach/priorknowledge.html | 200 · Assessing Prior Knowledge - Eberly Center - Carnegie Mellon University | 2026-12-04 |
+| DFA-0771 | https://en.wikipedia.org/wiki/Curse_of_knowledge | 200 · Curse of knowledge - Wikipedia | 2026-12-04 |
+| DFA-0771 | https://en.wikipedia.org/wiki/Worked-example_effect | 200 · Worked-example effect - Wikipedia | 2026-12-04 |
+| DFA-0771 | https://en.wikipedia.org/wiki/Expertise_reversal_effect | 200 · Expertise reversal effect - Wikipedia | 2026-12-04 |
 
 ## Resume notes
 
