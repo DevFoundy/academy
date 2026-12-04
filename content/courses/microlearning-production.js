@@ -8,15 +8,13 @@ export default {
   level: "intermediate",
   title: "Microlearning Production",
   subtitle: "Design, script and release short units that change what people do",
-  summary:
-    "Decide when short units are the right answer with action mapping, then design, script, produce and release accessible, mobile-friendly microlearning series and measure whether behaviour changes.",
+  summary: "Decide when short units are the right answer with action mapping, then design, script, produce and release accessible, mobile-friendly microlearning series and measure whether behaviour changes.",
   description: `Microlearning is one of the most requested formats in workplace and educational learning, and one of the most misused. Long courses get cut into clips, tips get pushed to phones with no practice, and success is reported as views. This course teaches you to produce short units that are worth a learner's few minutes and that change what people do.
 
 You will start with a working definition of microlearning and a clear sense of when it fits and when it fails. You will then use Cathy Moore's action mapping to work from a business goal to the actions people need to take, separate training problems from environment, process and motivation problems, and choose job aids where training is not the answer. From there you will design single-objective units with a hook, core, practice and takeaway, and write plain, concise text for small screens.
 
 The second half is production and release. You will write two-column video scripts and shot lists, record narration, edit captions and transcripts, and design units that work on a phone, on a poor connection and for disabled learners. Finally, you will plan a series with spacing and retrieval, and measure it by behaviour and results rather than completions. The capstone asks you to produce a three-unit series, with one unit fully made, for a fictional home-care agency.`,
-  audience:
-    "Instructional designers, learning and development practitioners, teachers and subject experts who can already write outcomes and align practice, and now need to produce short, mobile-friendly learning units.",
+  audience: "Instructional designers, learning and development practitioners, teachers and subject experts who can already write outcomes and align practice, and now need to produce short, mobile-friendly learning units.",
   updated: "2026-12",
   tags: [
     "instructional design",
@@ -54,7 +52,11 @@ The second half is production and release. You will write two-column video scrip
     "Plan a spaced release schedule and a measurement approach that tracks behaviour and results as well as completions",
   ],
   prerequisites: {
-    courses: ["writing-measurable-learning-outcomes", "aligning-practice-and-assessment", "lesson-storyboarding"],
+    courses: [
+      "writing-measurable-learning-outcomes",
+      "aligning-practice-and-assessment",
+      "lesson-storyboarding",
+    ],
     knowledge: [
       "Able to write measurable learning outcomes with observable verbs",
       "Familiar with aligning practice and assessment to outcomes, and with basic storyboards",
@@ -63,41 +65,150 @@ The second half is production and release. You will write two-column video scrip
     ],
   },
   resources: [
-    { title: "Microlearning (Wikipedia)", url: "https://en.wikipedia.org/wiki/Microlearning", note: "Overview of the term, its formats and the debates around it" },
-    { title: "Job aid (Wikipedia)", url: "https://en.wikipedia.org/wiki/Job_aid", note: "Background on job aids as performance support" },
-    { title: "Federal plain language guidelines (plainlanguage.gov)", url: "https://www.plainlanguage.gov/guidelines/", note: "Practical guidance on writing for your reader in plain language" },
-    { title: "Writing for GOV.UK (GOV.UK content design)", url: "https://www.gov.uk/guidance/content-design/writing-for-gov-uk", note: "The UK government's guidance on writing clear content for screens" },
-    { title: "Making audio and video media accessible (W3C WAI)", url: "https://www.w3.org/WAI/media/av/", note: "Planning, producing and publishing accessible media, including captions and transcripts" },
-    { title: "Web Content Accessibility Guidelines (WCAG) 2.2 (W3C)", url: "https://www.w3.org/TR/WCAG22/", note: "The full standard referred to throughout the delivery module" },
-    { title: "Universal Design for Learning Guidelines (CAST)", url: "https://udlguidelines.cast.org/", note: "CAST's guidelines for engagement, representation, and action and expression" },
-    { title: "Spaced repetition (Wikipedia)", url: "https://en.wikipedia.org/wiki/Spaced_repetition", note: "Background on spacing practice over time" },
-    { title: "Testing effect (Wikipedia)", url: "https://en.wikipedia.org/wiki/Testing_effect", note: "Background on retrieval practice and why recalling strengthens memory" },
-    { title: "Donald Kirkpatrick (Wikipedia)", url: "https://en.wikipedia.org/wiki/Donald_Kirkpatrick", note: "The originator of the four-level training evaluation model" },
+    {
+      title: "Microlearning (Wikipedia)",
+      url: "https://en.wikipedia.org/wiki/Microlearning",
+      note: "Overview of the term, its formats and the debates around it",
+    },
+    {
+      title: "Job aid (Wikipedia)",
+      url: "https://en.wikipedia.org/wiki/Job_aid",
+      note: "Background on job aids as performance support",
+    },
+    {
+      title: "Federal plain language guidelines (plainlanguage.gov)",
+      url: "https://www.plainlanguage.gov/guidelines/",
+      note: "Practical guidance on writing for your reader in plain language",
+    },
+    {
+      title: "Writing for GOV.UK (GOV.UK content design)",
+      url: "https://www.gov.uk/guidance/content-design/writing-for-gov-uk",
+      note: "The UK government's guidance on writing clear content for screens",
+    },
+    {
+      title: "Making audio and video media accessible (W3C WAI)",
+      url: "https://www.w3.org/WAI/media/av/",
+      note: "Planning, producing and publishing accessible media, including captions and transcripts",
+    },
+    {
+      title: "Web Content Accessibility Guidelines (WCAG) 2.2 (W3C)",
+      url: "https://www.w3.org/TR/WCAG22/",
+      note: "The full standard referred to throughout the delivery module",
+    },
+    {
+      title: "Universal Design for Learning Guidelines (CAST)",
+      url: "https://udlguidelines.cast.org/",
+      note: "CAST's guidelines for engagement, representation, and action and expression",
+    },
+    {
+      title: "Spaced repetition (Wikipedia)",
+      url: "https://en.wikipedia.org/wiki/Spaced_repetition",
+      note: "Background on spacing practice over time",
+    },
+    {
+      title: "Testing effect (Wikipedia)",
+      url: "https://en.wikipedia.org/wiki/Testing_effect",
+      note: "Background on retrieval practice and why recalling strengthens memory",
+    },
+    {
+      title: "Donald Kirkpatrick (Wikipedia)",
+      url: "https://en.wikipedia.org/wiki/Donald_Kirkpatrick",
+      note: "The originator of the four-level training evaluation model",
+    },
   ],
   glossary: [
-    { term: "Microlearning unit", definition: "A short, self-contained piece of learning built around one objective, which a learner can start, finish and use without needing anything else first." },
-    { term: "Microlearning series", definition: "A set of microlearning units, each of which stands alone, released in a planned order to build towards a larger performance goal." },
-    { term: "Chopping", definition: "Cutting a long course or recording into short pieces at regular intervals without redesigning it. The pieces depend on each other and rarely have their own objectives." },
-    { term: "Action mapping", definition: "Cathy Moore's design process that starts from a measurable business goal, lists what people need to do to reach it, asks why they are not doing it, and designs practice and only the information that practice needs." },
-    { term: "Business goal", definition: "A measurable improvement the organisation wants, such as fewer repeat repair visits, that training or other changes are meant to support." },
-    { term: "Performance problem", definition: "A gap between what people do on the job and what the organisation needs them to do. It may come from knowledge or skill, the environment, the process or motivation." },
-    { term: "Job aid", definition: "A tool that supports performance at the moment of doing a task, such as a checklist, step list, decision table or flowchart, so that people do not have to remember everything." },
-    { term: "Hook", definition: "The opening seconds of a unit, which show learners a problem, consequence or decision that makes the unit worth their time." },
-    { term: "Takeaway", definition: "The closing element of a unit: a short rule, job aid or next step that learners carry back to the job." },
-    { term: "Plain language", definition: "Writing that the intended reader can find, understand and use the first time they read or hear it." },
-    { term: "Front-loading", definition: "Putting the most important words at the start of a heading, sentence or paragraph so that people who scan still get the point." },
-    { term: "Two-column script", definition: "A video script with the visuals in one column and the audio (narration, dialogue and sound) in the other, aligned row by row." },
-    { term: "Shot list", definition: "A table listing every shot to be recorded, with its content, type, location and any props or demo data needed." },
-    { term: "Room tone", definition: "A short recording of the recording space in silence, used to fill gaps and smooth edits in narration." },
-    { term: "Captions", definition: "Synchronised text of the speech and important sounds in a video, for people who cannot hear the audio or are watching with the sound off." },
-    { term: "Transcript", definition: "A text version of the speech and important sounds in audio or video. A descriptive transcript also describes important visual information." },
-    { term: "Audio description", definition: "Narration that describes important visual information in a video that is not available from the soundtrack alone." },
-    { term: "Mobile-first design", definition: "Designing a unit for a small touch screen and interrupted use first, then adapting it for larger screens." },
-    { term: "Low-bandwidth design", definition: "Designing units so that they load and work on slow or expensive connections, for example by choosing light formats and offering downloads." },
-    { term: "Spacing", definition: "Spreading practice of the same material over time rather than concentrating it in one session." },
-    { term: "Retrieval practice", definition: "Practice that asks learners to recall or use what they have learned, rather than re-reading it. It strengthens memory." },
-    { term: "Kirkpatrick's four levels", definition: "A training evaluation model with four levels: Reaction, Learning, Behaviour and Results." },
-    { term: "Vanity metric", definition: "A number that looks impressive, such as views or completions, but says little about whether performance improved." },
+    {
+      term: "Microlearning unit",
+      definition: "A short, self-contained piece of learning built around one objective, which a learner can start, finish and use without needing anything else first.",
+    },
+    {
+      term: "Microlearning series",
+      definition: "A set of microlearning units, each of which stands alone, released in a planned order to build towards a larger performance goal.",
+    },
+    {
+      term: "Chopping",
+      definition: "Cutting a long course or recording into short pieces at regular intervals without redesigning it. The pieces depend on each other and rarely have their own objectives.",
+    },
+    {
+      term: "Action mapping",
+      definition: "Cathy Moore's design process that starts from a measurable business goal, lists what people need to do to reach it, asks why they are not doing it, and designs practice and only the information that practice needs.",
+    },
+    {
+      term: "Business goal",
+      definition: "A measurable improvement the organisation wants, such as fewer repeat repair visits, that training or other changes are meant to support.",
+    },
+    {
+      term: "Performance problem",
+      definition: "A gap between what people do on the job and what the organisation needs them to do. It may come from knowledge or skill, the environment, the process or motivation.",
+    },
+    {
+      term: "Job aid",
+      definition: "A tool that supports performance at the moment of doing a task, such as a checklist, step list, decision table or flowchart, so that people do not have to remember everything.",
+    },
+    {
+      term: "Hook",
+      definition: "The opening seconds of a unit, which show learners a problem, consequence or decision that makes the unit worth their time.",
+    },
+    {
+      term: "Takeaway",
+      definition: "The closing element of a unit: a short rule, job aid or next step that learners carry back to the job.",
+    },
+    {
+      term: "Plain language",
+      definition: "Writing that the intended reader can find, understand and use the first time they read or hear it.",
+    },
+    {
+      term: "Front-loading",
+      definition: "Putting the most important words at the start of a heading, sentence or paragraph so that people who scan still get the point.",
+    },
+    {
+      term: "Two-column script",
+      definition: "A video script with the visuals in one column and the audio (narration, dialogue and sound) in the other, aligned row by row.",
+    },
+    {
+      term: "Shot list",
+      definition: "A table listing every shot to be recorded, with its content, type, location and any props or demo data needed.",
+    },
+    {
+      term: "Room tone",
+      definition: "A short recording of the recording space in silence, used to fill gaps and smooth edits in narration.",
+    },
+    {
+      term: "Captions",
+      definition: "Synchronised text of the speech and important sounds in a video, for people who cannot hear the audio or are watching with the sound off.",
+    },
+    {
+      term: "Transcript",
+      definition: "A text version of the speech and important sounds in audio or video. A descriptive transcript also describes important visual information.",
+    },
+    {
+      term: "Audio description",
+      definition: "Narration that describes important visual information in a video that is not available from the soundtrack alone.",
+    },
+    {
+      term: "Mobile-first design",
+      definition: "Designing a unit for a small touch screen and interrupted use first, then adapting it for larger screens.",
+    },
+    {
+      term: "Low-bandwidth design",
+      definition: "Designing units so that they load and work on slow or expensive connections, for example by choosing light formats and offering downloads.",
+    },
+    {
+      term: "Spacing",
+      definition: "Spreading practice of the same material over time rather than concentrating it in one session.",
+    },
+    {
+      term: "Retrieval practice",
+      definition: "Practice that asks learners to recall or use what they have learned, rather than re-reading it. It strengthens memory.",
+    },
+    {
+      term: "Kirkpatrick's four levels",
+      definition: "A training evaluation model with four levels: Reaction, Learning, Behaviour and Results.",
+    },
+    {
+      term: "Vanity metric",
+      definition: "A number that looks impressive, such as views or completions, but says little about whether performance improved.",
+    },
   ],
   modules: [
     {
@@ -155,34 +266,72 @@ Duration is the easiest property to measure, so teams often define microlearning
 
 Teams use microlearning in a few recurring ways: onboarding new staff in small steps, rolling out a change to a procedure or system, reinforcing a longer course with follow-up practice, and supporting tasks at the moment of need. Experienced designers write each unit's objective on a card before choosing a format. If they cannot write it in one sentence, they know the unit is not ready to produce.`,
           keyTerms: [
-            { term: "Microlearning unit", definition: "A short, self-contained piece of learning built around one objective." },
-            { term: "Microlearning series", definition: "A planned set of standalone units that together build towards a larger performance goal." },
-            { term: "Self-contained", definition: "Able to be understood and used without first completing another unit." },
+            {
+              term: "Microlearning unit",
+              definition: "A short, self-contained piece of learning built around one objective.",
+            },
+            {
+              term: "Microlearning series",
+              definition: "A planned set of standalone units that together build towards a larger performance goal.",
+            },
+            {
+              term: "Self-contained",
+              definition: "Able to be understood and used without first completing another unit.",
+            },
           ],
           exercise: {
             type: "classify",
             title: "Unit, short course or fragment?",
             prompt: "Sort each draft using the working definition: is it a microlearning unit, a short course or long content, or a fragment that depends on other parts?",
-            categories: ["Microlearning unit", "Short course or long content", "Fragment that depends on other parts"],
-            items: [
-              { text: "A three-minute video showing how to log a near miss in the safety app, ending with two practice cases", category: "Microlearning unit" },
-              { text: "A card with a worked example and a checklist for setting up a new starter's email account, plus one practice task", category: "Microlearning unit" },
-              { text: "A quiz question sent a week after a workshop, asking learners to choose the right response to a new case, with feedback", category: "Microlearning unit" },
-              { text: "A 12-minute video covering the company's history, values, holiday policy and IT systems", category: "Short course or long content" },
-              { text: "A webinar recording called \"Everything about the new CRM\", split only by a table of contents", category: "Short course or long content" },
-              { text: "A 20-slide deck on data protection law with no practice", category: "Short course or long content" },
-              { text: "Clip 5 of 8, which opens: \"Continuing from the last clip, we now finish the form\"", category: "Fragment that depends on other parts" },
-              { text: "A two-minute video that stops mid-procedure with \"Find out what happens next in part 3\"", category: "Fragment that depends on other parts" },
-              { text: "A quiz that uses terms defined only in an earlier unit, without explaining them", category: "Fragment that depends on other parts" },
+            categories: [
+              "Microlearning unit",
+              "Short course or long content",
+              "Fragment that depends on other parts",
             ],
-            explain:
-              "A microlearning unit has one objective, stands alone and is short because it contains nothing extra. Content with several objectives is a short course however it is labelled. Pieces that open or close by pointing to other parts, or rely on terms defined elsewhere, are fragments.",
+            items: [
+              {
+                text: "A three-minute video showing how to log a near miss in the safety app, ending with two practice cases",
+                category: "Microlearning unit",
+              },
+              {
+                text: "A card with a worked example and a checklist for setting up a new starter's email account, plus one practice task",
+                category: "Microlearning unit",
+              },
+              {
+                text: "A quiz question sent a week after a workshop, asking learners to choose the right response to a new case, with feedback",
+                category: "Microlearning unit",
+              },
+              {
+                text: "A 12-minute video covering the company's history, values, holiday policy and IT systems",
+                category: "Short course or long content",
+              },
+              {
+                text: "A webinar recording called \"Everything about the new CRM\", split only by a table of contents",
+                category: "Short course or long content",
+              },
+              {
+                text: "A 20-slide deck on data protection law with no practice",
+                category: "Short course or long content",
+              },
+              {
+                text: "Clip 5 of 8, which opens: \"Continuing from the last clip, we now finish the form\"",
+                category: "Fragment that depends on other parts",
+              },
+              {
+                text: "A two-minute video that stops mid-procedure with \"Find out what happens next in part 3\"",
+                category: "Fragment that depends on other parts",
+              },
+              {
+                text: "A quiz that uses terms defined only in an earlier unit, without explaining them",
+                category: "Fragment that depends on other parts",
+              },
+            ],
+            explain: "A microlearning unit has one objective, stands alone and is short because it contains nothing extra. Content with several objectives is a short course however it is labelled. Pieces that open or close by pointing to other parts, or rely on terms defined elsewhere, are fragments.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A hospital's learning team says: \"We converted our 40-minute moving-and-handling e-learning into eight five-minute clips, so it's microlearning now.\" Each clip starts where the previous one stopped, and the only practice is a quiz in clip 8.",
+              scenario: "A hospital's learning team says: \"We converted our 40-minute moving-and-handling e-learning into eight five-minute clips, so it's microlearning now.\" Each clip starts where the previous one stopped, and the only practice is a quiz in clip 8.",
               prompt: "Which judgement is most accurate?",
               options: [
                 "It is microlearning, because every clip is under five minutes and easy to fit into a shift.",
@@ -224,7 +373,11 @@ Teams use microlearning in a few recurring ways: onboarding new staff in small s
             "Test the objective and self-containment first; a sensible length follows from them.",
           ],
           resources: [
-            { title: "Microlearning (Wikipedia)", url: "https://en.wikipedia.org/wiki/Microlearning", note: "Overview of the term and its uses" },
+            {
+              title: "Microlearning (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Microlearning",
+              note: "Overview of the term and its uses",
+            },
           ],
         },
         {
@@ -287,9 +440,18 @@ You will hear that people can no longer concentrate for more than a few minutes,
 
 Designers often sort a training request into three groups: needs that microlearning can meet on its own, larger skills where microlearning supports a longer format, and needs that are not learning problems at all. Showing a sponsor this sort early sets realistic expectations. It also protects microlearning's reputation, which suffers whenever it is asked to do a job it was never suited to.`,
           keyTerms: [
-            { term: "Integrated skill", definition: "A performance that requires learners to coordinate knowledge, judgement and actions at the same time, such as leading a difficult conversation." },
-            { term: "Reinforcement", definition: "Follow-up practice after initial learning that helps people retain and use it." },
-            { term: "Point-of-need support", definition: "Help that learners use just before or during a task, rather than in advance." },
+            {
+              term: "Integrated skill",
+              definition: "A performance that requires learners to coordinate knowledge, judgement and actions at the same time, such as leading a difficult conversation.",
+            },
+            {
+              term: "Reinforcement",
+              definition: "Follow-up practice after initial learning that helps people retain and use it.",
+            },
+            {
+              term: "Point-of-need support",
+              definition: "Help that learners use just before or during a task, rather than in advance.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -297,24 +459,49 @@ Designers often sort a training request into three groups: needs that microlearn
             prompt: "Sort each need by whether microlearning would be a good fit as the main approach.",
             categories: ["Good fit for microlearning", "Poor fit as the main approach"],
             items: [
-              { text: "Scanning a patient's wristband with the ward's new handheld scanner", category: "Good fit for microlearning" },
-              { text: "Applying a revised rule on which receipts are needed for expense claims", category: "Good fit for microlearning" },
-              { text: "Choosing the right bin for each type of laboratory waste", category: "Good fit for microlearning" },
-              { text: "Refreshing the key decisions from a first-aid course three months later", category: "Good fit for microlearning" },
-              { text: "Using the new \"schedule send\" button in the team's email tool", category: "Good fit for microlearning" },
-              { text: "Leading a redundancy conversation with an employee", category: "Poor fit as the main approach" },
-              { text: "Diagnosing faults in an unfamiliar industrial control system", category: "Poor fit as the main approach" },
-              { text: "Learning double-entry bookkeeping from scratch as a complete beginner", category: "Poor fit as the main approach" },
-              { text: "Staff skip hand washing at one station because its sink has been broken for weeks", category: "Poor fit as the main approach" },
+              {
+                text: "Scanning a patient's wristband with the ward's new handheld scanner",
+                category: "Good fit for microlearning",
+              },
+              {
+                text: "Applying a revised rule on which receipts are needed for expense claims",
+                category: "Good fit for microlearning",
+              },
+              {
+                text: "Choosing the right bin for each type of laboratory waste",
+                category: "Good fit for microlearning",
+              },
+              {
+                text: "Refreshing the key decisions from a first-aid course three months later",
+                category: "Good fit for microlearning",
+              },
+              {
+                text: "Using the new \"schedule send\" button in the team's email tool",
+                category: "Good fit for microlearning",
+              },
+              {
+                text: "Leading a redundancy conversation with an employee",
+                category: "Poor fit as the main approach",
+              },
+              {
+                text: "Diagnosing faults in an unfamiliar industrial control system",
+                category: "Poor fit as the main approach",
+              },
+              {
+                text: "Learning double-entry bookkeeping from scratch as a complete beginner",
+                category: "Poor fit as the main approach",
+              },
+              {
+                text: "Staff skip hand washing at one station because its sink has been broken for weeks",
+                category: "Poor fit as the main approach",
+              },
             ],
-            explain:
-              "Narrow procedures, rule changes, single decisions and reinforcement suit microlearning. Integrated skills and novice foundations need longer, connected practice, though short units can support them. A broken sink is not a learning problem, so no unit will fix it.",
+            explain: "Narrow procedures, rule changes, single decisions and reinforcement suit microlearning. Integrated skills and novice foundations need longer, connected practice, though short units can support them. A broken sink is not a learning problem, so no unit will fix it.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A software company wants new sales managers to learn to coach underperforming team members. The sponsor asks for \"a set of two-minute videos, nothing else\".",
+              scenario: "A software company wants new sales managers to learn to coach underperforming team members. The sponsor asks for \"a set of two-minute videos, nothing else\".",
               prompt: "What is the best advice?",
               options: [
                 "Agree: coaching is mostly a set of tips and good questions, which suits a library of short videos.",
@@ -416,8 +603,14 @@ Splitting content does not change what it asks of learners. If the original cour
 
 When asked to "make it micro", experienced designers often reply with a short performance analysis rather than a production estimate. They show the sponsor which parts of the existing course support real tasks and become units, which become job aids, and which can go. That conversation usually saves more production time than any editing technique, and it gives the sponsor a clearer picture of what the new series will change.`,
           keyTerms: [
-            { term: "Chopping", definition: "Cutting a long course into short pieces at intervals, without redesigning it." },
-            { term: "Chunking", definition: "Grouping content into manageable pieces that follow the structure of the task and the learner's needs." },
+            {
+              term: "Chopping",
+              definition: "Cutting a long course into short pieces at intervals, without redesigning it.",
+            },
+            {
+              term: "Chunking",
+              definition: "Grouping content into manageable pieces that follow the structure of the task and the learner's needs.",
+            },
           ],
           exercise: {
             type: "order",
@@ -431,14 +624,12 @@ When asked to "make it micro", experienced designers often reply with a short pe
               "Select only the content each unit's practice needs, mining the original course",
               "Make each unit stand alone and plan the release order",
             ],
-            explain:
-              "Redesign starts from performance, not from the existing material. Objectives come before practice, practice comes before content, and each unit is made self-contained before the series is sequenced.",
+            explain: "Redesign starts from performance, not from the existing material. Objectives come before practice, practice comes before content, and each unit is made self-contained before the series is sequenced.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A contact centre's training team plans to cut a 30-minute recorded induction into six five-minute clips, each ending with \"Coming up next…\". The sponsor asks whether they can call it microlearning.",
+              scenario: "A contact centre's training team plans to cut a 30-minute recorded induction into six five-minute clips, each ending with \"Coming up next…\". The sponsor asks whether they can call it microlearning.",
               prompt: "What is the best response?",
               options: [
                 "Yes: the clips are short enough, and advisers can watch one between calls.",
@@ -501,24 +692,23 @@ When asked to "make it micro", experienced designers often reply with a short pe
             type: "multi",
             prompt: "A charity's draft unit, \"Volunteer essentials\", runs for eleven minutes and covers safeguarding, expense claims, the rota app and the charity's history. Which statements are true? Select all that apply.",
             options: [
-              "It has several objectives, so it is a short course rather than a unit",
               "Its length is the root problem, so cutting it to five minutes would fix it",
-              "Volunteers who need only the expenses procedure must sit through unrelated content",
+              "It has several objectives, so it is a short course rather than a unit",
               "It could be redesigned as several units, each with its own objective and practice",
+              "Volunteers who need only the expenses procedure must sit through unrelated content",
             ],
-            answers: [0, 2, 3],
+            answers: [1, 2, 3],
             feedback: [
-              "Yes: four topics means at least four objectives.",
               "No: a five-minute version would still mix several objectives, with even less room for practice.",
-              "Yes: mixing objectives makes the content hard to use at the point of need.",
+              "Yes: four topics means at least four objectives.",
               "Yes: separate units with their own practice would meet the definition.",
+              "Yes: mixing objectives makes the content hard to use at the point of need.",
             ],
             explain: "The root problem is the number of objectives, not the running time. Redesign into separate units.",
           },
           {
             type: "scenario",
-            scenario:
-              "A secondary school wants to teach Year 9 pupils to plan and write a persuasive essay, using only 90-second videos watched on phones.",
+            scenario: "A secondary school wants to teach Year 9 pupils to plan and write a persuasive essay, using only 90-second videos watched on phones.",
             prompt: "What is the best judgement?",
             options: [
               "Good fit: pupils prefer short videos, so they will pay more attention and learn more.",
@@ -556,8 +746,7 @@ When asked to "make it micro", experienced designers often reply with a short pe
           {
             type: "short",
             prompt: "A manager says: \"Let's put the whole compliance course into three-minute videos, because attention spans are short.\" Write a reply of two or three sentences.",
-            modelAnswer:
-              "Short videos only help if each one teaches one thing learners can practise and use on its own, so cutting the course into three-minute pieces would just give us fragments. Claims about shrinking attention spans are not well supported; the better question is which parts of the compliance course are narrow tasks or rules that suit short units. Let's identify those, and keep a longer format or job aids for the rest.",
+            modelAnswer: "Short videos only help if each one teaches one thing learners can practise and use on its own, so cutting the course into three-minute pieces would just give us fragments. Claims about shrinking attention spans are not well supported; the better question is which parts of the compliance course are narrow tasks or rules that suit short units. Let's identify those, and keep a longer format or job aids for the rest.",
             keyPoints: [
               "Explains that microlearning depends on single objectives and self-contained units, not length",
               "Questions the attention-span claim or says fit to the task is the real test",
@@ -627,9 +816,18 @@ Action mapping does cut content, often a great deal, but that is a side effect. 
 
 Designers often run action mapping as a short workshop with the sponsor and one or two people who do the job. The map shows the sponsor what will change, gives subject experts a reason to let go of nice-to-know content, and gives the designer a direct line from each unit to a business measure. That line matters later, when the time comes to evaluate whether the series worked.`,
           keyTerms: [
-            { term: "Action mapping", definition: "Cathy Moore's process: business goal, actions, why not, practice, then minimum information." },
-            { term: "Business goal", definition: "A measurable improvement the organisation already tracks, with a direction, amount and date." },
-            { term: "Action", definition: "A specific, observable thing people do on the job, often a decision, that contributes to the business goal." },
+            {
+              term: "Action mapping",
+              definition: "Cathy Moore's process: business goal, actions, why not, practice, then minimum information.",
+            },
+            {
+              term: "Business goal",
+              definition: "A measurable improvement the organisation already tracks, with a direction, amount and date.",
+            },
+            {
+              term: "Action",
+              definition: "A specific, observable thing people do on the job, often a decision, that contributes to the business goal.",
+            },
           ],
           exercise: {
             type: "order",
@@ -642,14 +840,12 @@ Designers often run action mapping as a short workshop with the sponsor and one 
               "Design practice activities for the actions where knowledge or skill is the gap",
               "Identify the minimum information people need to complete each practice activity",
             ],
-            explain:
-              "Action mapping runs from the business goal, to on-the-job actions, to a diagnosis of why they aren't happening, to practice, and only then to information. Putting information last keeps content tied to what people must do.",
+            explain: "Action mapping runs from the business goal, to on-the-job actions, to a diagnosis of why they aren't happening, to practice, and only then to information. Putting information last keeps content tied to what people must do.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A sponsor gives you this goal for a new series: \"Staff will be aware of the new data protection rules.\" You want a business goal you can use for an action map.",
+              scenario: "A sponsor gives you this goal for a new series: \"Staff will be aware of the new data protection rules.\" You want a business goal you can use for an action map.",
               prompt: "Which is the best business goal?",
               options: [
                 "All staff complete the data protection module by the end of March.",
@@ -691,7 +887,11 @@ Designers often run action mapping as a short workshop with the sponsor and one 
             "The \"why not?\" step finds actions that training cannot fix, which is often the most valuable result.",
           ],
           resources: [
-            { title: "Needs assessment (Wikipedia)", url: "https://en.wikipedia.org/wiki/Needs_assessment", note: "Background on analysing gaps before designing solutions" },
+            {
+              title: "Needs assessment (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Needs_assessment",
+              note: "Background on analysing gaps before designing solutions",
+            },
           ],
         },
         {
@@ -751,33 +951,69 @@ Training that misses the real cause is not harmless. It costs people's time, it 
 
 Designers record the diagnosis in the action map and share it with the sponsor before agreeing to build anything. Non-training fixes go to the people who own them: IT for the system, operations for the process, managers for targets. Designers often offer practical help, such as drafting a job aid or rewording a procedure, which keeps the conversation constructive rather than a refusal.`,
           keyTerms: [
-            { term: "Performance problem", definition: "A gap between what people do and what the organisation needs, with causes in knowledge, skill, environment, process or motivation." },
-            { term: "Environment cause", definition: "A gap caused by tools, information, time or setting rather than by what people know." },
-            { term: "Motivation cause", definition: "A gap caused by incentives, consequences or priorities that make the right action less attractive." },
+            {
+              term: "Performance problem",
+              definition: "A gap between what people do and what the organisation needs, with causes in knowledge, skill, environment, process or motivation.",
+            },
+            {
+              term: "Environment cause",
+              definition: "A gap caused by tools, information, time or setting rather than by what people know.",
+            },
+            {
+              term: "Motivation cause",
+              definition: "A gap caused by incentives, consequences or priorities that make the right action less attractive.",
+            },
           ],
           exercise: {
             type: "classify",
             title: "Training or something else?",
             prompt: "Each finding comes from a performance analysis. Sort it by the fix most likely to close the gap.",
-            categories: ["Training with practice", "Job aid", "Process or environment fix", "Motivation or management fix"],
-            items: [
-              { text: "New pharmacy assistants cannot yet tell which customer questions must be referred to the pharmacist", category: "Training with practice" },
-              { text: "Contact-centre advisers struggle to calm angry callers while still following the complaints procedure", category: "Training with practice" },
-              { text: "Engineers forget the 14-step shutdown sequence for a machine they service twice a year", category: "Job aid" },
-              { text: "Receptionists mix up the booking codes for three rarely used appointment types", category: "Job aid" },
-              { text: "Laboratory staff skip labelling samples because the only label printer is in another building", category: "Process or environment fix" },
-              { text: "Teachers enter grades late because two handbooks state different deadlines", category: "Process or environment fix" },
-              { text: "Warehouse pickers skip the double-check because their bonus depends on items picked per hour", category: "Motivation or management fix" },
-              { text: "Experienced nurses stopped completing a form after learning that nobody ever reads it", category: "Motivation or management fix" },
+            categories: [
+              "Training with practice",
+              "Job aid",
+              "Process or environment fix",
+              "Motivation or management fix",
             ],
-            explain:
-              "Training helps when people cannot yet do the task. Job aids help with rare, detailed tasks. Missing tools and contradictory procedures need process or environment fixes. When people can do the task but have reasons not to, the fix is in incentives, feedback or expectations.",
+            items: [
+              {
+                text: "New pharmacy assistants cannot yet tell which customer questions must be referred to the pharmacist",
+                category: "Training with practice",
+              },
+              {
+                text: "Contact-centre advisers struggle to calm angry callers while still following the complaints procedure",
+                category: "Training with practice",
+              },
+              {
+                text: "Engineers forget the 14-step shutdown sequence for a machine they service twice a year",
+                category: "Job aid",
+              },
+              {
+                text: "Receptionists mix up the booking codes for three rarely used appointment types",
+                category: "Job aid",
+              },
+              {
+                text: "Laboratory staff skip labelling samples because the only label printer is in another building",
+                category: "Process or environment fix",
+              },
+              {
+                text: "Teachers enter grades late because two handbooks state different deadlines",
+                category: "Process or environment fix",
+              },
+              {
+                text: "Warehouse pickers skip the double-check because their bonus depends on items picked per hour",
+                category: "Motivation or management fix",
+              },
+              {
+                text: "Experienced nurses stopped completing a form after learning that nobody ever reads it",
+                category: "Motivation or management fix",
+              },
+            ],
+            explain: "Training helps when people cannot yet do the task. Job aids help with rare, detailed tasks. Missing tools and contradictory procedures need process or environment fixes. When people can do the task but have reasons not to, the fix is in incentives, feedback or expectations.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "Garden-centre staff rarely give customers the free plant-care leaflet. Every staff member you ask can explain what the leaflet covers and when to offer it. The leaflets are kept in a locked cupboard in the manager's office.",
+              scenario: "Garden-centre staff rarely give customers the free plant-care leaflet. Every staff member you ask can explain what the leaflet covers and when to offer it. The leaflets are kept in a locked cupboard in the manager's office.",
               prompt: "What is the most likely main cause, and the best first step?",
               options: [
                 "A knowledge gap: produce a short unit explaining what the leaflet covers.",
@@ -798,17 +1034,17 @@ Designers record the diagnosis in the action map and share it with the sponsor b
               type: "multi",
               prompt: "Which findings suggest that a gap is NOT mainly about knowledge or skill? Select all that apply.",
               options: [
-                "Staff did the task correctly until a system update",
-                "Staff could do the task if their job depended on it",
-                "New staff cannot yet perform the task even with help",
                 "Doing the task correctly makes staff miss a speed target",
+                "Staff did the task correctly until a system update",
+                "New staff cannot yet perform the task even with help",
+                "Staff could do the task if their job depended on it",
               ],
               answers: [0, 1, 3],
               feedback: [
-                "Yes: they could do it before, so look at what the update changed.",
-                "Yes: if they can do it under pressure, the gap lies elsewhere.",
-                "No: this is a genuine skill gap that training could address.",
                 "Yes: the target makes the right action costly, which is a motivation cause.",
+                "Yes: they could do it before, so look at what the update changed.",
+                "No: this is a genuine skill gap that training could address.",
+                "Yes: if they can do it under pressure, the gap lies elsewhere.",
               ],
               explain: "Past success, ability under pressure and conflicting targets all point away from a knowledge or skill gap.",
             },
@@ -882,30 +1118,46 @@ Some managers see job aids as a crutch, a sign of incomplete training. In fields
 
 Designers often produce the job aid first and test it with a few people doing the real task. If they perform correctly with the aid alone, the training may shrink to a short unit that introduces it. If they cannot, watching where they struggle shows exactly what the unit needs to teach.`,
           keyTerms: [
-            { term: "Job aid", definition: "A tool used during a task, such as a checklist or decision table, that holds information so people do not have to remember it." },
-            { term: "Decision table", definition: "A job aid that shows which action to take for each combination of a few conditions." },
-            { term: "Performance support", definition: "Help built into the workflow at the moment of need, of which job aids are the simplest form." },
+            {
+              term: "Job aid",
+              definition: "A tool used during a task, such as a checklist or decision table, that holds information so people do not have to remember it.",
+            },
+            {
+              term: "Decision table",
+              definition: "A job aid that shows which action to take for each combination of a few conditions.",
+            },
+            {
+              term: "Performance support",
+              definition: "Help built into the workflow at the moment of need, of which job aids are the simplest form.",
+            },
           ],
           exercise: {
             type: "match",
             title: "Pick the job aid type",
             prompt: "Match each task to the type of job aid that would support it best.",
             pairs: [
-              ["Making sure none of twelve safety checks is missed before opening a climbing wall", "Checklist"],
+              [
+                "Making sure none of twelve safety checks is missed before opening a climbing wall",
+                "Checklist",
+              ],
               ["Restarting a till terminal in a fixed sequence of steps", "Step list"],
-              ["Choosing a delivery service from parcel weight, destination and urgency", "Decision table"],
-              ["Deciding through a series of yes/no questions whether a safeguarding concern must be reported today", "Flowchart"],
+              [
+                "Choosing a delivery service from parcel weight, destination and urgency",
+                "Decision table",
+              ],
+              [
+                "Deciding through a series of yes/no questions whether a safeguarding concern must be reported today",
+                "Flowchart",
+              ],
               ["Working out holiday entitlement for a part-time employee", "Worksheet"],
               ["Looking up the opening hours of every branch library", "Reference sheet"],
             ],
-            explain:
-              "Checklists stop steps being skipped, step lists hold a fixed sequence, decision tables combine a few conditions, flowcharts handle branching decisions in order, worksheets structure calculations, and reference sheets hold facts to look up.",
+            explain: "Checklists stop steps being skipped, step lists hold a fixed sequence, decision tables combine a few conditions, flowcharts handle branching decisions in order, worksheets structure calculations, and reference sheets hold facts to look up.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "Staff at a climbing centre set up the automatic belay devices once a month. An audit finds that they often miss one of the nine set-up steps.",
+              scenario: "Staff at a climbing centre set up the automatic belay devices once a month. An audit finds that they often miss one of the nine set-up steps.",
               prompt: "What is the best solution?",
               options: [
                 "A 20-minute refresher video for staff to watch before each monthly set-up session",
@@ -947,7 +1199,11 @@ Designers often produce the job aid first and test it with a few people doing th
             "A short unit that introduces a job aid and gives practice with it is often all the training a task needs.",
           ],
           resources: [
-            { title: "Job aid (Wikipedia)", url: "https://en.wikipedia.org/wiki/Job_aid", note: "Overview of job aids and performance support" },
+            {
+              title: "Job aid (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Job_aid",
+              note: "Overview of job aids and performance support",
+            },
           ],
         },
       ],
@@ -986,8 +1242,7 @@ Designers often produce the job aid first and test it with a few people doing th
           },
           {
             type: "scenario",
-            scenario:
-              "Delivery drivers often fail to photograph parcels left with neighbours. In interviews, every driver knows the rule. The app needs four taps and a mobile signal to save a photo, many streets have poor signal, and missing photos have never been followed up.",
+            scenario: "Delivery drivers often fail to photograph parcels left with neighbours. In interviews, every driver knows the rule. The app needs four taps and a mobile signal to save a photo, many streets have poor signal, and missing photos have never been followed up.",
             prompt: "What should you recommend?",
             options: [
               "A short unit reminding drivers of the photo rule, sent to their phones at the start of every week",
@@ -1009,16 +1264,16 @@ Designers often produce the job aid first and test it with a few people doing th
             prompt: "Which signals favour a job aid over relying on memory? Select all that apply.",
             options: [
               "The task is performed only a few times a year",
-              "The task has many steps and details",
-              "The task must be done instantly, with no time to look anything up",
               "The information changes several times a year",
+              "The task must be done instantly, with no time to look anything up",
+              "The task has many steps and details",
             ],
             answers: [0, 1, 3],
             feedback: [
               "Yes: people forget rare tasks between occasions.",
-              "Yes: lists are more reliable than memory for detail.",
-              "No: with no time to look, people need trained responses.",
               "Yes: updating one aid is easier than retraining everyone.",
+              "No: with no time to look, people need trained responses.",
+              "Yes: lists are more reliable than memory for detail.",
             ],
             explain: "Job aids suit rare, detailed and changing tasks where people can pause to consult them.",
           },
@@ -1030,8 +1285,7 @@ Designers often produce the job aid first and test it with a few people doing th
           },
           {
             type: "scenario",
-            scenario:
-              "Your analysis shows that nurses skip a discharge checklist mainly because the electronic form crashes. The sponsor still wants \"a proper training course\" so that the board can see action being taken.",
+            scenario: "Your analysis shows that nurses skip a discharge checklist mainly because the electronic form crashes. The sponsor still wants \"a proper training course\" so that the board can see action being taken.",
             prompt: "What is the best response?",
             options: [
               "Build the course as requested, because the sponsor decides what training is needed.",
@@ -1124,9 +1378,18 @@ Single-objective units are sometimes read as "teach one fact". A unit built arou
 
 Designers keep a library of unit briefs alongside the action map. Reviewers sign off the briefs before any scripting, which is the cheapest moment to catch an oversized objective. The briefs then become the specification for production and the index of the finished series.`,
           keyTerms: [
-            { term: "Unit brief", definition: "A one-page specification of a unit: title, action, objective, audience, assumed knowledge, practice, information, takeaway and format." },
-            { term: "One-verb test", definition: "Checking that a unit's objective can be written with one observable verb and one object." },
-            { term: "Use-it-today test", definition: "Checking that a learner could finish the unit and apply it on their next shift without other units." },
+            {
+              term: "Unit brief",
+              definition: "A one-page specification of a unit: title, action, objective, audience, assumed knowledge, practice, information, takeaway and format.",
+            },
+            {
+              term: "One-verb test",
+              definition: "Checking that a unit's objective can be written with one observable verb and one object.",
+            },
+            {
+              term: "Use-it-today test",
+              definition: "Checking that a learner could finish the unit and apply it on their next shift without other units.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -1134,24 +1397,49 @@ Designers keep a library of unit briefs alongside the action map. Reviewers sign
             prompt: "Sort each draft unit objective.",
             categories: ["Fits one unit", "Too broad: split it", "Not a performance objective"],
             items: [
-              { text: "Approve a timesheet that includes overtime in the payroll app", category: "Fits one unit" },
-              { text: "Choose the right fire extinguisher for a described fire", category: "Fits one unit" },
-              { text: "Reply to a negative online review using the three-part reply guide", category: "Fits one unit" },
-              { text: "Manage the whole recruitment process from advert to contract", category: "Too broad: split it" },
-              { text: "Set up the till, cash up, handle refunds and order stock", category: "Too broad: split it" },
-              { text: "Diagnose and repair any fault on the production line", category: "Too broad: split it" },
-              { text: "The store's returns window is 28 days", category: "Not a performance objective" },
-              { text: "Understand the data protection policy", category: "Not a performance objective" },
-              { text: "Watch the welcome video from the chief executive", category: "Not a performance objective" },
+              {
+                text: "Approve a timesheet that includes overtime in the payroll app",
+                category: "Fits one unit",
+              },
+              {
+                text: "Choose the right fire extinguisher for a described fire",
+                category: "Fits one unit",
+              },
+              {
+                text: "Reply to a negative online review using the three-part reply guide",
+                category: "Fits one unit",
+              },
+              {
+                text: "Manage the whole recruitment process from advert to contract",
+                category: "Too broad: split it",
+              },
+              {
+                text: "Set up the till, cash up, handle refunds and order stock",
+                category: "Too broad: split it",
+              },
+              {
+                text: "Diagnose and repair any fault on the production line",
+                category: "Too broad: split it",
+              },
+              {
+                text: "The store's returns window is 28 days",
+                category: "Not a performance objective",
+              },
+              {
+                text: "Understand the data protection policy",
+                category: "Not a performance objective",
+              },
+              {
+                text: "Watch the welcome video from the chief executive",
+                category: "Not a performance objective",
+              },
             ],
-            explain:
-              "A unit objective names one observable performance that can be practised in a few minutes. Several performances, or a whole job, need splitting. Facts, unobservable verbs and activities are not performance objectives at all.",
+            explain: "A unit objective names one observable performance that can be practised in a few minutes. Several performances, or a whole job, need splitting. Facts, unobservable verbs and activities are not performance objectives at all.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A care home's unit brief gives this objective for staff: \"Use the new rota app.\" The action map lists swapping shifts, booking leave and checking next week's hours as separate actions.",
+              scenario: "A care home's unit brief gives this objective for staff: \"Use the new rota app.\" The action map lists swapping shifts, booking leave and checking next week's hours as separate actions.",
               prompt: "What is the most useful revision?",
               options: [
                 "Split it by action, for example \"Swap a shift with a colleague in the rota app\".",
@@ -1245,9 +1533,18 @@ Hooks are sometimes treated as entertainment: a joke, dramatic music, stock foot
 
 Designers often write the four parts as four lines of the unit brief before scripting, then check the balance: if the core is longer than the practice, they look for content to cut. Reviewers can test a draft quickly with two questions. Does the hook show a real situation? Does the practice ask learners to do what the job asks?`,
           keyTerms: [
-            { term: "Hook", definition: "The opening of a unit, which shows a real problem, consequence or decision that makes the unit worth the learner's time." },
-            { term: "Core", definition: "The minimum information or demonstration that learners need in order to do the practice." },
-            { term: "Takeaway", definition: "The closing rule, job aid or next step that learners carry back to the job." },
+            {
+              term: "Hook",
+              definition: "The opening of a unit, which shows a real problem, consequence or decision that makes the unit worth the learner's time.",
+            },
+            {
+              term: "Core",
+              definition: "The minimum information or demonstration that learners need in order to do the practice.",
+            },
+            {
+              term: "Takeaway",
+              definition: "The closing rule, job aid or next step that learners carry back to the job.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -1255,23 +1552,45 @@ Designers often write the four parts as four lines of the unit brief before scri
             prompt: "These segments come from a unit called \"Report a near miss in the safety app\". Sort each one into the part of the unit it belongs to.",
             categories: ["Hook", "Core", "Practice", "Takeaway"],
             items: [
-              { text: "A still of a forklift narrowly missing a pallet, with the question: \"Nobody was hurt. Does this need reporting?\"", category: "Hook" },
-              { text: "\"Five minutes left on shift and you've just seen a near miss. Here's how to log it before you go.\"", category: "Hook" },
-              { text: "A 40-second screen recording of the three screens in the safety app", category: "Core" },
-              { text: "The rule: report any event that could have caused injury, even if nobody was hurt", category: "Core" },
-              { text: "Four short descriptions of events: decide which ones count as near misses", category: "Practice" },
-              { text: "Complete the report screen for a described event in a practice version of the app", category: "Practice" },
-              { text: "\"Could it have hurt someone? Report it before you leave.\"", category: "Takeaway" },
-              { text: "A link to the near-miss checklist pinned in the app's menu", category: "Takeaway" },
+              {
+                text: "A still of a forklift narrowly missing a pallet, with the question: \"Nobody was hurt. Does this need reporting?\"",
+                category: "Hook",
+              },
+              {
+                text: "\"Five minutes left on shift and you've just seen a near miss. Here's how to log it before you go.\"",
+                category: "Hook",
+              },
+              {
+                text: "A 40-second screen recording of the three screens in the safety app",
+                category: "Core",
+              },
+              {
+                text: "The rule: report any event that could have caused injury, even if nobody was hurt",
+                category: "Core",
+              },
+              {
+                text: "Four short descriptions of events: decide which ones count as near misses",
+                category: "Practice",
+              },
+              {
+                text: "Complete the report screen for a described event in a practice version of the app",
+                category: "Practice",
+              },
+              {
+                text: "\"Could it have hurt someone? Report it before you leave.\"",
+                category: "Takeaway",
+              },
+              {
+                text: "A link to the near-miss checklist pinned in the app's menu",
+                category: "Takeaway",
+              },
             ],
-            explain:
-              "Hooks open with a real situation or challenge. The core gives the rule and the demonstration. Practice asks learners to decide or do the task. The takeaway leaves them with a rule and a job aid for the job.",
+            explain: "Hooks open with a real situation or challenge. The core gives the rule and the demonstration. Practice asks learners to decide or do the task. The takeaway leaves them with a rule and a job aid for the job.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A draft safety unit opens with a 45-second animated logo and welcome. It follows with three minutes of explanation, one recall question (\"What does PPE stand for?\") and a recap of everything said.",
+              scenario: "A draft safety unit opens with a 45-second animated logo and welcome. It follows with three minutes of explanation, one recall question (\"What does PPE stand for?\") and a recap of everything said.",
               prompt: "Which revision would improve it most?",
               options: [
                 "Add upbeat background music to the welcome to make the opening more engaging.",
@@ -1374,29 +1693,51 @@ Many units end with three multiple-choice questions about what was just said. Th
 
 Designers collect real cases from the people who do the job: tricky calls, forms that were sent back, near misses. A small bank of realistic cases is reusable. Some go into the unit's practice; others are held back for retrieval prompts later in the series, which module 7 covers.`,
           keyTerms: [
-            { term: "Decision case", definition: "A short, realistic situation in which learners choose what to do, followed by feedback." },
-            { term: "Sandbox", definition: "A safe copy of a real system where learners can practise without affecting real data." },
-            { term: "Explanatory feedback", definition: "Feedback that says whether an answer was right and explains why in terms of the job." },
+            {
+              term: "Decision case",
+              definition: "A short, realistic situation in which learners choose what to do, followed by feedback.",
+            },
+            {
+              term: "Sandbox",
+              definition: "A safe copy of a real system where learners can practise without affecting real data.",
+            },
+            {
+              term: "Explanatory feedback",
+              definition: "Feedback that says whether an answer was right and explains why in terms of the job.",
+            },
           ],
           exercise: {
             type: "match",
             title: "Match the practice to the objective",
             prompt: "Match each unit objective to the practice activity that fits it best.",
             pairs: [
-              ["Choose the correct waste stream for laboratory items", "Sort photos of twelve items into the laboratory's waste bins, with feedback on each"],
-              ["Check a completed expense claim against the policy", "Find the three errors in a sample claim and explain each one"],
-              ["Turn on two-step sign-in for your work account", "Turn it on in a practice account, following prompts in the real interface"],
-              ["Calculate pro-rata holiday entitlement", "Work out entitlement for three part-time contracts, then compare with worked answers"],
-              ["Decide whether a customer complaint needs escalating", "Read four short complaints and choose escalate or resolve, with feedback explaining each"],
+              [
+                "Choose the correct waste stream for laboratory items",
+                "Sort photos of twelve items into the laboratory's waste bins, with feedback on each",
+              ],
+              [
+                "Check a completed expense claim against the policy",
+                "Find the three errors in a sample claim and explain each one",
+              ],
+              [
+                "Turn on two-step sign-in for your work account",
+                "Turn it on in a practice account, following prompts in the real interface",
+              ],
+              [
+                "Calculate pro-rata holiday entitlement",
+                "Work out entitlement for three part-time contracts, then compare with worked answers",
+              ],
+              [
+                "Decide whether a customer complaint needs escalating",
+                "Read four short complaints and choose escalate or resolve, with feedback explaining each",
+              ],
             ],
-            explain:
-              "Each activity asks learners to do what the objective says: classify, check, carry out, calculate or decide. That is what makes practice aligned rather than a test of recall.",
+            explain: "Each activity asks learners to do what the objective says: classify, check, carry out, calculate or decide. That is what makes practice aligned rather than a test of recall.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A unit's objective is \"Spot a phishing email in your work inbox.\" The draft practice asks: \"What does 'phishing' mean?\" with four definitions to choose from.",
+              scenario: "A unit's objective is \"Spot a phishing email in your work inbox.\" The draft practice asks: \"What does 'phishing' mean?\" with four definitions to choose from.",
               prompt: "Which practice would fit the objective better?",
               options: [
                 "Ask learners to write a definition of phishing, then compare it with a model answer.",
@@ -1444,8 +1785,7 @@ Designers collect real cases from the people who do the job: tricky calls, forms
         questions: [
           {
             type: "scenario",
-            scenario:
-              "A unit brief for a garden centre reads: \"Objective: handle all customer queries about plants, including watering, pests, returns and delivery.\" The format target is a three-minute video.",
+            scenario: "A unit brief for a garden centre reads: \"Objective: handle all customer queries about plants, including watering, pests, returns and delivery.\" The format target is a three-minute video.",
             prompt: "What is the best advice?",
             options: [
               "Keep the brief as it is, and ask the narrator to speak faster so that everything fits in.",
@@ -1467,15 +1807,15 @@ Designers collect real cases from the people who do the job: tricky calls, forms
             prompt: "Which of these make a unit more self-contained? Select all that apply.",
             options: [
               "A title that names the task, such as \"Swap a shift in the rota app\"",
-              "An opening line: \"Picking up where unit 2 left off…\"",
               "A one-line note of what learners need before starting, with a link",
+              "An opening line: \"Picking up where unit 2 left off…\"",
               "A brief definition of a term the unit uses",
             ],
-            answers: [0, 2, 3],
+            answers: [0, 1, 3],
             feedback: [
               "Yes: a task title lets people find and use the unit on its own.",
-              "No: this creates a dependency on another unit.",
               "Yes: stating assumptions with a link avoids a hidden dependency.",
+              "No: this creates a dependency on another unit.",
               "Yes: learners do not have to look elsewhere for the meaning.",
             ],
             explain: "Self-contained units name their task, state assumptions and explain their own terms.",
@@ -1512,8 +1852,7 @@ Designers collect real cases from the people who do the job: tricky calls, forms
           },
           {
             type: "scenario",
-            scenario:
-              "A designer wants to open a unit with: \"One in three customers never return after a slow refund.\" Nobody on the project can find where the figure came from.",
+            scenario: "A designer wants to open a unit with: \"One in three customers never return after a slow refund.\" Nobody on the project can find where the figure came from.",
             prompt: "What should the designer do?",
             options: [
               "Use it: hooks are meant to be dramatic, and the figure sounds plausible.",
@@ -1591,9 +1930,18 @@ Experts sometimes worry that plain language makes content childish or imprecise.
 
 Many teams keep a short house style for learning content based on the plainlanguage.gov or GOV.UK guidance, with a list of preferred words for their organisation. Editing is quicker when everyone uses the same rules, and subject experts accept edits more readily when they can see the rule behind each change.`,
           keyTerms: [
-            { term: "Plain language", definition: "Writing that the intended reader can find, understand and use the first time." },
-            { term: "Active voice", definition: "A sentence in which the subject does the action: \"Your supervisor signs the form.\"" },
-            { term: "Nominalisation", definition: "A noun made from a verb, such as \"verification\" from \"verify\", which often makes sentences longer and vaguer." },
+            {
+              term: "Plain language",
+              definition: "Writing that the intended reader can find, understand and use the first time.",
+            },
+            {
+              term: "Active voice",
+              definition: "A sentence in which the subject does the action: \"Your supervisor signs the form.\"",
+            },
+            {
+              term: "Nominalisation",
+              definition: "A noun made from a verb, such as \"verification\" from \"verify\", which often makes sentences longer and vaguer.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -1601,23 +1949,45 @@ Many teams keep a short house style for learning content based on the plainlangu
             prompt: "Sort each script line by whether it follows or breaks the plain-language rules in this lesson.",
             categories: ["Follows the rules", "Breaks the rules"],
             items: [
-              { text: "Check the patient's name and date of birth against the wristband.", category: "Follows the rules" },
-              { text: "If the alarm sounds, leave by the nearest exit.", category: "Follows the rules" },
-              { text: "Your manager approves the request within two working days.", category: "Follows the rules" },
-              { text: "Scan the barcode, then tap Confirm.", category: "Follows the rules" },
-              { text: "Verification of the customer's identity should be undertaken prior to the processing of the refund.", category: "Breaks the rules" },
-              { text: "Utilise the portal in order to facilitate submission of your timesheet.", category: "Breaks the rules" },
-              { text: "Staff members are reminded that it is their responsibility to ensure compliance with the policy at all times.", category: "Breaks the rules" },
-              { text: "Complete the DPIA before the CAB meets unless the SRO has granted a waiver.", category: "Breaks the rules" },
+              {
+                text: "Check the patient's name and date of birth against the wristband.",
+                category: "Follows the rules",
+              },
+              {
+                text: "If the alarm sounds, leave by the nearest exit.",
+                category: "Follows the rules",
+              },
+              {
+                text: "Your manager approves the request within two working days.",
+                category: "Follows the rules",
+              },
+              {
+                text: "Scan the barcode, then tap Confirm.",
+                category: "Follows the rules",
+              },
+              {
+                text: "Verification of the customer's identity should be undertaken prior to the processing of the refund.",
+                category: "Breaks the rules",
+              },
+              {
+                text: "Utilise the portal in order to facilitate submission of your timesheet.",
+                category: "Breaks the rules",
+              },
+              {
+                text: "Staff members are reminded that it is their responsibility to ensure compliance with the policy at all times.",
+                category: "Breaks the rules",
+              },
+              {
+                text: "Complete the DPIA before the CAB meets unless the SRO has granted a waiver.",
+                category: "Breaks the rules",
+              },
             ],
-            explain:
-              "The lines that follow the rules are short, active, addressed to the reader and use common words. The others use passive voice and nouns made from verbs, inflated words such as \"utilise\" and \"facilitate\", indirect address, or unexplained abbreviations.",
+            explain: "The lines that follow the rules are short, active, addressed to the reader and use common words. The others use passive voice and nouns made from verbs, inflated words such as \"utilise\" and \"facilitate\", indirect address, or unexplained abbreviations.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "You rewrite \"Hand hygiene must be performed by all personnel prior to patient contact\" as \"Clean your hands before you touch a patient.\" The infection-control lead says the new version is \"too simple for clinical staff\".",
+              scenario: "You rewrite \"Hand hygiene must be performed by all personnel prior to patient contact\" as \"Clean your hands before you touch a patient.\" The infection-control lead says the new version is \"too simple for clinical staff\".",
               prompt: "What is the best response?",
               options: [
                 "Agree and restore the original, because experts know their audience best.",
@@ -1659,9 +2029,21 @@ Many teams keep a short house style for learning content based on the plainlangu
             "Narration is heard once, so read it aloud and remove anything that does not work when spoken.",
           ],
           resources: [
-            { title: "Federal plain language guidelines (plainlanguage.gov)", url: "https://www.plainlanguage.gov/guidelines/", note: "Guidance on writing for your reader" },
-            { title: "Writing for GOV.UK", url: "https://www.gov.uk/guidance/content-design/writing-for-gov-uk", note: "UK government guidance on clear writing for screens" },
-            { title: "Plain language (Wikipedia)", url: "https://en.wikipedia.org/wiki/Plain_language", note: "Background on the plain language movement" },
+            {
+              title: "Federal plain language guidelines (plainlanguage.gov)",
+              url: "https://www.plainlanguage.gov/guidelines/",
+              note: "Guidance on writing for your reader",
+            },
+            {
+              title: "Writing for GOV.UK",
+              url: "https://www.gov.uk/guidance/content-design/writing-for-gov-uk",
+              note: "UK government guidance on clear writing for screens",
+            },
+            {
+              title: "Plain language (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Plain_language",
+              note: "Background on the plain language movement",
+            },
           ],
         },
         {
@@ -1712,30 +2094,55 @@ Cutting words is not the goal; usefulness is. Removing a needed step, the reason
 
 Designers preview every unit on at least one small phone before review, and often hand it to someone from the audience with a task: "Find out what to do if the chiller is too warm." Watching where they scroll, hesitate or give up shows which structure problems remain, and it is far more convincing to a sponsor than a style guide.`,
           keyTerms: [
-            { term: "Front-loading", definition: "Putting the most important words at the start of a heading, sentence, list item or link." },
-            { term: "Scanning", definition: "Reading by skimming for headings and key words rather than word by word, which is how most people read screens." },
-            { term: "Meaningful link text", definition: "Link wording that names its destination, such as \"Read the returns policy\", rather than \"click here\"." },
+            {
+              term: "Front-loading",
+              definition: "Putting the most important words at the start of a heading, sentence, list item or link.",
+            },
+            {
+              term: "Scanning",
+              definition: "Reading by skimming for headings and key words rather than word by word, which is how most people read screens.",
+            },
+            {
+              term: "Meaningful link text",
+              definition: "Link wording that names its destination, such as \"Read the returns policy\", rather than \"click here\".",
+            },
           ],
           exercise: {
             type: "match",
             title: "Fix the screen",
             prompt: "Match each structure problem to the fix that addresses it.",
             pairs: [
-              ["The key instruction is the last sentence of a long paragraph", "Front-load: move the instruction to the start"],
-              ["A link reads \"Click here for more\"", "Rewrite the link text to name its destination"],
-              ["Seven steps that must be done in order are written as one paragraph", "Use a numbered list"],
-              ["A ten-column table is unreadable on a phone", "Replace it with a short list, cards or a job aid, then test on a real phone"],
-              ["One screen explains a rule, tells a story and asks a question", "Split it so that each screen has one job"],
-              ["A section heading says \"Introduction\"", "Rename it to say what the section helps the learner do"],
+              [
+                "The key instruction is the last sentence of a long paragraph",
+                "Front-load: move the instruction to the start",
+              ],
+              [
+                "A link reads \"Click here for more\"",
+                "Rewrite the link text to name its destination",
+              ],
+              [
+                "Seven steps that must be done in order are written as one paragraph",
+                "Use a numbered list",
+              ],
+              [
+                "A ten-column table is unreadable on a phone",
+                "Replace it with a short list, cards or a job aid, then test on a real phone",
+              ],
+              [
+                "One screen explains a rule, tells a story and asks a question",
+                "Split it so that each screen has one job",
+              ],
+              [
+                "A section heading says \"Introduction\"",
+                "Rename it to say what the section helps the learner do",
+              ],
             ],
-            explain:
-              "Each fix targets how people scan small screens: important words first, links that say where they go, numbers for sequences, layouts that fit the screen, one job per screen and headings that work as labels.",
+            explain: "Each fix targets how people scan small screens: important words first, links that say where they go, numbers for sequences, layouts that fit the screen, one job per screen and headings that work as labels.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A unit screen reads: \"Our organisation takes security extremely seriously and has a number of procedures in place to protect staff, visitors and property, one of which concerns lost ID badges, which should be reported to security on extension 4400 within one hour.\"",
+              scenario: "A unit screen reads: \"Our organisation takes security extremely seriously and has a number of procedures in place to protect staff, visitors and property, one of which concerns lost ID badges, which should be reported to security on extension 4400 within one hour.\"",
               prompt: "Which rewrite works best on a phone?",
               options: [
                 "\"Lost your badge? Call security on 4400 within one hour.\"",
@@ -1777,7 +2184,11 @@ Designers preview every unit on at least one small phone before review, and ofte
             "Test units on a real phone with a task, and edit for usefulness rather than shortness.",
           ],
           resources: [
-            { title: "Writing for GOV.UK", url: "https://www.gov.uk/guidance/content-design/writing-for-gov-uk", note: "How people read online and how to write for it" },
+            {
+              title: "Writing for GOV.UK",
+              url: "https://www.gov.uk/guidance/content-design/writing-for-gov-uk",
+              note: "How people read online and how to write for it",
+            },
           ],
         },
         {
@@ -1842,9 +2253,18 @@ Subject experts often feel that cutting is disrespectful to their field. It help
 
 Designers often run the first passes with the subject expert, sorting content cards into the three groups together. Working side by side is quicker than defending each cut by email, and experts frequently spot nice-to-know content themselves once they see the practice the unit is built around.`,
           keyTerms: [
-            { term: "Need to know", definition: "Content without which learners cannot complete the practice or the job action." },
-            { term: "Nice to know", definition: "Interesting content that the practice and the job do not depend on." },
-            { term: "Editing pass", definition: "A read-through of a draft that looks for one kind of problem at a time." },
+            {
+              term: "Need to know",
+              definition: "Content without which learners cannot complete the practice or the job action.",
+            },
+            {
+              term: "Nice to know",
+              definition: "Interesting content that the practice and the job do not depend on.",
+            },
+            {
+              term: "Editing pass",
+              definition: "A read-through of a draft that looks for one kind of problem at a time.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -1852,24 +2272,49 @@ Designers often run the first passes with the subject expert, sorting content ca
             prompt: "A dental practice's unit for receptionists teaches: \"Rebook a cancelled appointment in the booking system.\" Sort each piece of draft content.",
             categories: ["Keep in the unit", "Move to a job aid or link", "Cut"],
             items: [
-              { text: "The three screens used to rebook an appointment", category: "Keep in the unit" },
-              { text: "The rule that patients in pain are offered the first free urgent slot", category: "Keep in the unit" },
-              { text: "Why you confirm the patient's mobile number every time: reminders go to the number on file", category: "Keep in the unit" },
-              { text: "The full list of 24 appointment type codes", category: "Move to a job aid or link" },
-              { text: "What to do in the rare event that the booking system is offline", category: "Move to a job aid or link" },
-              { text: "Opening hours for each of the group's five practices", category: "Move to a job aid or link" },
-              { text: "The history of the practice's move from paper diaries to the current system", category: "Cut" },
-              { text: "\"In today's busy world, patients expect great service.\"", category: "Cut" },
-              { text: "A recap that repeats every step from the core", category: "Cut" },
+              {
+                text: "The three screens used to rebook an appointment",
+                category: "Keep in the unit",
+              },
+              {
+                text: "The rule that patients in pain are offered the first free urgent slot",
+                category: "Keep in the unit",
+              },
+              {
+                text: "Why you confirm the patient's mobile number every time: reminders go to the number on file",
+                category: "Keep in the unit",
+              },
+              {
+                text: "The full list of 24 appointment type codes",
+                category: "Move to a job aid or link",
+              },
+              {
+                text: "What to do in the rare event that the booking system is offline",
+                category: "Move to a job aid or link",
+              },
+              {
+                text: "Opening hours for each of the group's five practices",
+                category: "Move to a job aid or link",
+              },
+              {
+                text: "The history of the practice's move from paper diaries to the current system",
+                category: "Cut",
+              },
+              {
+                text: "\"In today's busy world, patients expect great service.\"",
+                category: "Cut",
+              },
+              {
+                text: "A recap that repeats every step from the core",
+                category: "Cut",
+              },
             ],
-            explain:
-              "Keep what the practice needs, including a reason that changes behaviour. Move rare cases and reference detail to job aids. Cut history, throat-clearing and duplication.",
+            explain: "Keep what the practice needs, including a reason that changes behaviour. Move rare cases and reference detail to job aids. Cut history, throat-clearing and duplication.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A food-safety expert insists that the unit \"Record a chiller temperature\" includes a page on the history of food hygiene law.",
+              scenario: "A food-safety expert insists that the unit \"Record a chiller temperature\" includes a page on the history of food hygiene law.",
               prompt: "What is the best response?",
               options: [
                 "Include it in full, because the subject expert is the one who decides what the unit covers.",
@@ -1937,24 +2382,23 @@ Designers often run the first passes with the subject expert, sorting content ca
             type: "multi",
             prompt: "Which changes would make a unit's screen easier to use on a phone? Select all that apply.",
             options: [
-              "Front-loading each heading with the key words",
               "Replacing \"click here\" with link text that names the destination",
               "Adding a twelve-column table of product codes",
+              "Front-loading each heading with the key words",
               "Using a numbered list for steps that must be done in order",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 2, 3],
             feedback: [
-              "Yes: scanners see the key words first.",
               "Yes: link text should make sense on its own.",
               "No: wide tables are hard to read on small screens; move the codes to a job aid.",
+              "Yes: scanners see the key words first.",
               "Yes: numbers signal that order matters.",
             ],
             explain: "Front-loading, meaningful links and numbered lists support scanning; wide tables work against it.",
           },
           {
             type: "scenario",
-            scenario:
-              "A narration line reads: \"Select the icon (top right, see fig. 3) & confirm w/ PIN.\"",
+            scenario: "A narration line reads: \"Select the icon (top right, see fig. 3) & confirm w/ PIN.\"",
             prompt: "Which rewrite is best for narration?",
             options: [
               "\"Select the icon at the top right, then confirm with your PIN.\"",
@@ -1991,8 +2435,7 @@ Designers often run the first passes with the subject expert, sorting content ca
           },
           {
             type: "scenario",
-            scenario:
-              "A draft unit on processing parcel returns includes the full list of 40 return reason codes, which staff choose from a drop-down menu while serving a customer.",
+            scenario: "A draft unit on processing parcel returns includes the full list of 40 return reason codes, which staff choose from a drop-down menu while serving a customer.",
             prompt: "What should happen to the list?",
             options: [
               "Keep it in the unit so that staff can memorise all 40 codes before they start serving customers.",
@@ -2072,29 +2515,51 @@ Writers often draft the narration alone, then hand it to someone to "add visuals
 
 Teams usually review the two-column script with the subject expert line by line, reading the audio aloud while someone points to each visual. Changes at this stage cost minutes; the same change after recording can mean a reshoot. Many teams freeze the script once it is signed off, and treat later requests as a new version.`,
           keyTerms: [
-            { term: "Two-column script", definition: "A script with visuals in one column and audio in the other, aligned row by row." },
-            { term: "Redundancy principle", definition: "Mayer's finding that learners generally do better with graphics and narration than with graphics, narration and identical on-screen text." },
-            { term: "Planning rate", definition: "An assumed narration speed, such as 150 words per minute, used to estimate running time before recording." },
+            {
+              term: "Two-column script",
+              definition: "A script with visuals in one column and audio in the other, aligned row by row.",
+            },
+            {
+              term: "Redundancy principle",
+              definition: "Mayer's finding that learners generally do better with graphics and narration than with graphics, narration and identical on-screen text.",
+            },
+            {
+              term: "Planning rate",
+              definition: "An assumed narration speed, such as 150 words per minute, used to estimate running time before recording.",
+            },
           ],
           exercise: {
             type: "match",
             title: "Match the columns",
             prompt: "These audio lines come from a short software tutorial on sharing a calendar. Match each one to the visual that should appear with it.",
             pairs: [
-              ["Open your calendar and select the three dots next to its name.", "Screen recording: the cursor moves to the three-dot menu beside \"Team rota\""],
-              ["Choose Share, then type your colleague's name.", "Close-up of the Share dialog with a name being typed"],
-              ["Pick \"Can view\" unless they need to make changes.", "The permission drop-down open, with \"Can view\" highlighted"],
-              ["Select Send. They'll get an email straight away.", "The Send button is clicked and an \"Invitation sent\" message appears"],
-              ["Shared calendars show this icon in your list.", "Zoom on the calendar list with the shared-calendar icon circled"],
+              [
+                "Open your calendar and select the three dots next to its name.",
+                "Screen recording: the cursor moves to the three-dot menu beside \"Team rota\"",
+              ],
+              [
+                "Choose Share, then type your colleague's name.",
+                "Close-up of the Share dialog with a name being typed",
+              ],
+              [
+                "Pick \"Can view\" unless they need to make changes.",
+                "The permission drop-down open, with \"Can view\" highlighted",
+              ],
+              [
+                "Select Send. They'll get an email straight away.",
+                "The Send button is clicked and an \"Invitation sent\" message appears",
+              ],
+              [
+                "Shared calendars show this icon in your list.",
+                "Zoom on the calendar list with the shared-calendar icon circled",
+              ],
             ],
-            explain:
-              "In a two-column script, each visual shows exactly what the audio is talking about at that moment. That is what makes a procedure easy to follow and the mismatch easy to spot in review.",
+            explain: "In a two-column script, each visual shows exactly what the audio is talking about at that moment. That is what makes a procedure easy to follow and the mismatch easy to spot in review.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A draft script row reads: Visual: \"Narrator smiling at camera.\" Audio: \"Tap the second icon from the left, the one that turns green when it's ready, then hold it for three seconds.\"",
+              scenario: "A draft script row reads: Visual: \"Narrator smiling at camera.\" Audio: \"Tap the second icon from the left, the one that turns green when it's ready, then hold it for three seconds.\"",
               prompt: "What is the main problem with this row?",
               options: [
                 "Nothing: showing the narrator's face on camera builds rapport and keeps learners watching.",
@@ -2136,7 +2601,11 @@ Teams usually review the two-column script with the subject expert line by line,
             "Estimate length at about 150 words per minute as a planning assumption, then time a real read-through.",
           ],
           resources: [
-            { title: "Multimedia learning (Wikipedia)", url: "https://en.wikipedia.org/wiki/Multimedia_learning", note: "Background on Mayer's principles, including redundancy" },
+            {
+              title: "Multimedia learning (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Multimedia_learning",
+              note: "Background on Mayer's principles, including redundancy",
+            },
           ],
         },
         {
@@ -2197,9 +2666,18 @@ Polished animation, professional actors and studio lighting can make a unit look
 
 Teams keep a reusable production kit: a demo account, a set of fictional names and records, a simple graphic template in the organisation's fonts and colours, and a checklist for cleaning the screen. With the kit in place, a new unit can often be recorded in a single session, and updated just as quickly when something changes.`,
           keyTerms: [
-            { term: "Shot list", definition: "A table of every shot to record, with its script row, type, content, location, props and notes." },
-            { term: "Demo data", definition: "Realistic but fictional records used in recordings so that no real personal data is shown." },
-            { term: "Alternative text", definition: "A text description of an informative image, read by screen readers and shown when images do not load." },
+            {
+              term: "Shot list",
+              definition: "A table of every shot to record, with its script row, type, content, location, props and notes.",
+            },
+            {
+              term: "Demo data",
+              definition: "Realistic but fictional records used in recordings so that no real personal data is shown.",
+            },
+            {
+              term: "Alternative text",
+              definition: "A text description of an informative image, read by screen readers and shown when images do not load.",
+            },
           ],
           exercise: {
             type: "order",
@@ -2213,14 +2691,12 @@ Teams keep a reusable production kit: a demo account, a set of fictional names a
               "Assemble the takes in script order as a rough cut",
               "Review the rough cut against the script before final edits",
             ],
-            explain:
-              "Production follows the signed-off script: plan the shots, prepare what they need, record in short takes, assemble a rough cut, and check it against the script before polishing.",
+            explain: "Production follows the signed-off script: plan the shots, prepare what they need, record in short takes, assemble a rough cut, and check it against the script before polishing.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A designer plans to screen-record the customer database using a real customer's account, \"because it looks more realistic than demo data\".",
+              scenario: "A designer plans to screen-record the customer database using a real customer's account, \"because it looks more realistic than demo data\".",
               prompt: "What is the best advice?",
               options: [
                 "That's fine, as long as the finished video is only ever shared internally with staff who need it.",
@@ -2262,8 +2738,16 @@ Teams keep a reusable production kit: a demo account, a set of fictional names a
             "Simple graphics do one job, are labelled directly and never rely on colour alone.",
           ],
           resources: [
-            { title: "Images tutorial (W3C WAI)", url: "https://www.w3.org/WAI/tutorials/images/", note: "How to decide what alternative text an image needs" },
-            { title: "Understanding Use of Color (W3C)", url: "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html", note: "Why information must not rely on colour alone" },
+            {
+              title: "Images tutorial (W3C WAI)",
+              url: "https://www.w3.org/WAI/tutorials/images/",
+              note: "How to decide what alternative text an image needs",
+            },
+            {
+              title: "Understanding Use of Color (W3C)",
+              url: "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+              note: "Why information must not rely on colour alone",
+            },
           ],
         },
         {
@@ -2332,10 +2816,22 @@ Captions help a much wider group: anyone in a noisy staff room, on a bus with th
 
 Teams build captions from the signed-off audio column, which is faster and more accurate than relying on automatic captions alone. They publish the transcript with the unit, linked beneath the video, and check captions in the same review as the final edit.`,
           keyTerms: [
-            { term: "Captions", definition: "Synchronised text of the speech and important sounds in a video." },
-            { term: "Descriptive transcript", definition: "A transcript that also describes important visual information." },
-            { term: "Audio description", definition: "Narration describing important visual information that the soundtrack does not convey." },
-            { term: "Room tone", definition: "A short recording of the room's silence, used to fill gaps in edited narration." },
+            {
+              term: "Captions",
+              definition: "Synchronised text of the speech and important sounds in a video.",
+            },
+            {
+              term: "Descriptive transcript",
+              definition: "A transcript that also describes important visual information.",
+            },
+            {
+              term: "Audio description",
+              definition: "Narration describing important visual information that the soundtrack does not convey.",
+            },
+            {
+              term: "Room tone",
+              definition: "A short recording of the room's silence, used to fill gaps in edited narration.",
+            },
           ],
           exercise: {
             type: "code",
@@ -2372,13 +2868,34 @@ function wordsPerMinuteCheck(script, maxSeconds) {
   return { words, seconds, fits: seconds <= maxSeconds };
 }`,
             tests: [
-              { name: "counts words separated by single spaces", check: "wordsPerMinuteCheck('Scan the barcode as usual.', 30).words === 5" },
-              { name: "ignores extra spaces and line breaks", check: "wordsPerMinuteCheck('  Scan the  barcode.\\nThen tap   Damage. ', 30).words === 6" },
-              { name: "150 words take 60 seconds", check: "wordsPerMinuteCheck(Array(150).fill('word').join(' '), 60).seconds === 60" },
-              { name: "rounds part-seconds up", check: "wordsPerMinuteCheck(Array(151).fill('word').join(' '), 90).seconds === 61" },
-              { name: "fits at exactly the limit", check: "wordsPerMinuteCheck(Array(150).fill('word').join(' '), 60).fits === true" },
-              { name: "does not fit over the limit", check: "wordsPerMinuteCheck(Array(151).fill('word').join(' '), 60).fits === false" },
-              { name: "handles a blank script", check: "(function () { const r = wordsPerMinuteCheck('   ', 10); return r.words === 0 && r.seconds === 0 && r.fits === true; })()" },
+              {
+                name: "counts words separated by single spaces",
+                check: "wordsPerMinuteCheck('Scan the barcode as usual.', 30).words === 5",
+              },
+              {
+                name: "ignores extra spaces and line breaks",
+                check: "wordsPerMinuteCheck('  Scan the  barcode.\\nThen tap   Damage. ', 30).words === 6",
+              },
+              {
+                name: "150 words take 60 seconds",
+                check: "wordsPerMinuteCheck(Array(150).fill('word').join(' '), 60).seconds === 60",
+              },
+              {
+                name: "rounds part-seconds up",
+                check: "wordsPerMinuteCheck(Array(151).fill('word').join(' '), 90).seconds === 61",
+              },
+              {
+                name: "fits at exactly the limit",
+                check: "wordsPerMinuteCheck(Array(150).fill('word').join(' '), 60).fits === true",
+              },
+              {
+                name: "does not fit over the limit",
+                check: "wordsPerMinuteCheck(Array(151).fill('word').join(' '), 60).fits === false",
+              },
+              {
+                name: "handles a blank script",
+                check: "(function () { const r = wordsPerMinuteCheck('   ', 10); return r.words === 0 && r.seconds === 0 && r.fits === true; })()",
+              },
             ],
             hints: [
               "Start with const trimmed = script.trim(); a blank script trims to the empty string \"\", which has 0 words.",
@@ -2390,8 +2907,7 @@ function wordsPerMinuteCheck(script, maxSeconds) {
           check: [
             {
               type: "scenario",
-              scenario:
-                "In a video, a dial is turned to the number 4 while the narrator says, \"Set it here.\" A learner who is blind uses the unit with a screen reader.",
+              scenario: "In a video, a dial is turned to the number 4 while the narrator says, \"Set it here.\" A learner who is blind uses the unit with a screen reader.",
               prompt: "What is the best fix?",
               options: [
                 "Add captions so the narration is also available as text.",
@@ -2413,16 +2929,16 @@ function wordsPerMinuteCheck(script, maxSeconds) {
               prompt: "Which of these belong in good captions? Select all that apply.",
               options: [
                 "The words spoken, matching the narration",
-                "Important sounds, such as \"[alarm beeps]\"",
-                "Speaker identification when it isn't obvious who is talking",
                 "A shorter summary of the narration instead of the full words",
+                "Speaker identification when it isn't obvious who is talking",
+                "Important sounds, such as \"[alarm beeps]\"",
               ],
-              answers: [0, 1, 2],
+              answers: [0, 2, 3],
               feedback: [
                 "Yes: captions should match what is said.",
-                "Yes: sounds that carry meaning must be captioned.",
-                "Yes: viewers need to know who is speaking.",
                 "No: captions should give the words spoken, not a summary.",
+                "Yes: viewers need to know who is speaking.",
+                "Yes: sounds that carry meaning must be captioned.",
               ],
               explain: "Captions give the words spoken, important sounds and speaker identification, timed with the audio.",
             },
@@ -2433,9 +2949,21 @@ function wordsPerMinuteCheck(script, maxSeconds) {
             "Put important visual information into the narration where you can; otherwise provide audio description or a descriptive transcript.",
           ],
           resources: [
-            { title: "Captions/Subtitles (W3C WAI)", url: "https://www.w3.org/WAI/media/av/captions/", note: "What good captions include and how to create them" },
-            { title: "Transcripts (W3C WAI)", url: "https://www.w3.org/WAI/media/av/transcripts/", note: "Basic and descriptive transcripts" },
-            { title: "JavaScript Guide (MDN)", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide", note: "For the optional code exercise" },
+            {
+              title: "Captions/Subtitles (W3C WAI)",
+              url: "https://www.w3.org/WAI/media/av/captions/",
+              note: "What good captions include and how to create them",
+            },
+            {
+              title: "Transcripts (W3C WAI)",
+              url: "https://www.w3.org/WAI/media/av/transcripts/",
+              note: "Basic and descriptive transcripts",
+            },
+            {
+              title: "JavaScript Guide (MDN)",
+              url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+              note: "For the optional code exercise",
+            },
           ],
         },
       ],
@@ -2462,8 +2990,7 @@ function wordsPerMinuteCheck(script, maxSeconds) {
           },
           {
             type: "scenario",
-            scenario:
-              "The narration for a unit with a two-minute limit has 450 words. The unit also includes short pauses while actions happen on screen.",
+            scenario: "The narration for a unit with a two-minute limit has 450 words. The unit also includes short pauses while actions happen on screen.",
             prompt: "Using the 150 words per minute planning assumption, what should you conclude?",
             options: [
               "It fits comfortably, leaving plenty of time for pauses between actions.",
@@ -2518,8 +3045,7 @@ function wordsPerMinuteCheck(script, maxSeconds) {
           },
           {
             type: "scenario",
-            scenario:
-              "Automatic captions for a new unit spell the product name three different ways and caption \"MFA\" as \"them FA\". The sponsor wants to publish today: \"Captions are there, that's what matters.\"",
+            scenario: "Automatic captions for a new unit spell the product name three different ways and caption \"MFA\" as \"them FA\". The sponsor wants to publish today: \"Captions are there, that's what matters.\"",
             prompt: "What should you do?",
             options: [
               "Publish today; automatic captions meet the requirement and can be fixed later.",
@@ -2593,9 +3119,18 @@ Many authoring tools produce responsive output that rearranges itself for smalle
 
 Designers test on the devices learners actually use, including an older, cheaper phone, not only the newest model on the design team's desks. Many keep a short mobile checklist, covering sound off, one hand, interruptions and a small screen, and walk every unit through it before review.`,
           keyTerms: [
-            { term: "Mobile-first design", definition: "Designing for a small touch screen and interrupted use first, then adapting for larger screens." },
-            { term: "Context of use", definition: "The device, place, time, interruptions and conditions in which learners actually use a unit." },
-            { term: "Touch target", definition: "The area of a screen that responds to a tap, such as a button or answer option." },
+            {
+              term: "Mobile-first design",
+              definition: "Designing for a small touch screen and interrupted use first, then adapting for larger screens.",
+            },
+            {
+              term: "Context of use",
+              definition: "The device, place, time, interruptions and conditions in which learners actually use a unit.",
+            },
+            {
+              term: "Touch target",
+              definition: "The area of a screen that responds to a tap, such as a button or answer option.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -2603,24 +3138,49 @@ Designers test on the devices learners actually use, including an older, cheaper
             prompt: "Sort each design decision by whether it is likely to work for learners using phones in real conditions.",
             categories: ["Likely to work", "Likely to fail"],
             items: [
-              { text: "Captions shown by default on every video", category: "Likely to work" },
-              { text: "Practice answers chosen by tapping large buttons", category: "Likely to work" },
-              { text: "Progress saved after every screen", category: "Likely to work" },
-              { text: "Each practice case fits on one screen", category: "Likely to work" },
-              { text: "Key information given only in narration, with no captions", category: "Likely to fail" },
-              { text: "Steps put in order only by precise drag-and-drop", category: "Likely to fail" },
-              { text: "Hovering over a term to reveal its meaning", category: "Likely to fail" },
-              { text: "Content locked to landscape orientation", category: "Likely to fail" },
-              { text: "A twelve-column table as the main content", category: "Likely to fail" },
+              {
+                text: "Captions shown by default on every video",
+                category: "Likely to work",
+              },
+              {
+                text: "Practice answers chosen by tapping large buttons",
+                category: "Likely to work",
+              },
+              {
+                text: "Progress saved after every screen",
+                category: "Likely to work",
+              },
+              {
+                text: "Each practice case fits on one screen",
+                category: "Likely to work",
+              },
+              {
+                text: "Key information given only in narration, with no captions",
+                category: "Likely to fail",
+              },
+              {
+                text: "Steps put in order only by precise drag-and-drop",
+                category: "Likely to fail",
+              },
+              {
+                text: "Hovering over a term to reveal its meaning",
+                category: "Likely to fail",
+              },
+              {
+                text: "Content locked to landscape orientation",
+                category: "Likely to fail",
+              },
+              {
+                text: "A twelve-column table as the main content",
+                category: "Likely to fail",
+              },
             ],
-            explain:
-              "Phones are often used with the sound off, one-handed, with interruptions and without hover. Captions, large tap targets, saved progress and one-screen cases suit those conditions; sound-only information, precise dragging, hover, locked orientation and wide tables do not.",
+            explain: "Phones are often used with the sound off, one-handed, with interruptions and without hover. Captions, large tap targets, saved progress and one-screen cases suit those conditions; sound-only information, precise dragging, hover, locked orientation and wide tables do not.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "Warehouse staff will use shared, rugged phones while wearing gloves in a loud environment, in short gaps between deliveries.",
+              scenario: "Warehouse staff will use shared, rugged phones while wearing gloves in a loud environment, in short gaps between deliveries.",
               prompt: "Which design fits best?",
               options: [
                 "Captioned visual units with large tap targets and saved progress",
@@ -2662,7 +3222,11 @@ Designers test on the devices learners actually use, including an older, cheaper
             "Responsive output is not the same as mobile-first design; test on learners' actual devices.",
           ],
           resources: [
-            { title: "Understanding Dragging Movements (W3C)", url: "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html", note: "Why drag interactions need a single-pointer alternative" },
+            {
+              title: "Understanding Dragging Movements (W3C)",
+              url: "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
+              note: "Why drag interactions need a single-pointer alternative",
+            },
           ],
         },
         {
@@ -2723,29 +3287,51 @@ Designers often work in offices with fast, free connections and test on recent p
 
 Teams add a bandwidth line to every unit brief, stating the expected connection and a size budget, and include a slow-connection test in their review checklist. A text or audio alternative is usually cheap to produce from a script you already have, and it serves low-bandwidth learners, screen reader users and people who simply prefer to read.`,
           keyTerms: [
-            { term: "Low-bandwidth design", definition: "Designing units to load and work on slow or costly connections." },
-            { term: "Compression", definition: "Reducing a file's size, for example by lowering video bit rate or image resolution, ideally without losing what learners need to see." },
-            { term: "Offline access", definition: "Being able to download a unit on a good connection and use it later without a signal." },
+            {
+              term: "Low-bandwidth design",
+              definition: "Designing units to load and work on slow or costly connections.",
+            },
+            {
+              term: "Compression",
+              definition: "Reducing a file's size, for example by lowering video bit rate or image resolution, ideally without losing what learners need to see.",
+            },
+            {
+              term: "Offline access",
+              definition: "Being able to download a unit on a good connection and use it later without a signal.",
+            },
           ],
           exercise: {
             type: "match",
             title: "Match the constraint to the response",
             prompt: "Match each delivery constraint to the design response that addresses it.",
             pairs: [
-              ["Learners pay for their own mobile data", "No autoplay, and show the file size before large downloads"],
-              ["Learners often work where there is no signal at all", "Let units be downloaded on Wi-Fi and used offline"],
-              ["The unit shows where a setting is on a screen", "Use an annotated screenshot instead of a video"],
-              ["The skill is the correct hand movement for taking a sample", "Keep one short, compressed video for the movement"],
-              ["Some learners prefer reading or use screen readers", "Offer a transcript or a text version of the unit"],
+              [
+                "Learners pay for their own mobile data",
+                "No autoplay, and show the file size before large downloads",
+              ],
+              [
+                "Learners often work where there is no signal at all",
+                "Let units be downloaded on Wi-Fi and used offline",
+              ],
+              [
+                "The unit shows where a setting is on a screen",
+                "Use an annotated screenshot instead of a video",
+              ],
+              [
+                "The skill is the correct hand movement for taking a sample",
+                "Keep one short, compressed video for the movement",
+              ],
+              [
+                "Some learners prefer reading or use screen readers",
+                "Offer a transcript or a text version of the unit",
+              ],
             ],
-            explain:
-              "Each response targets the constraint directly: respect data costs, allow offline use, use the lightest format that shows what is needed, keep video for movement, and provide text alternatives.",
+            explain: "Each response targets the constraint directly: respect data costs, allow offline use, use the lightest format that shows what is needed, keep video for movement, and provide text alternatives.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A charity's volunteers live in rural areas and mostly use pay-as-you-go phones. The sponsor wants a ten-minute, high-definition welcome video that plays automatically when the unit opens.",
+              scenario: "A charity's volunteers live in rural areas and mostly use pay-as-you-go phones. The sponsor wants a ten-minute, high-definition welcome video that plays automatically when the unit opens.",
               prompt: "What should you advise?",
               options: [
                 "Upgrade the video to an even higher resolution so that it looks professional on every device.",
@@ -2787,7 +3373,11 @@ Teams add a bandwidth line to every unit brief, stating the expected connection 
             "Ask about learners' connections and devices instead of assuming fast internet, and test on a slow connection.",
           ],
           resources: [
-            { title: "Making audio and video media accessible (W3C WAI)", url: "https://www.w3.org/WAI/media/av/", note: "Planning media, including alternatives such as transcripts" },
+            {
+              title: "Making audio and video media accessible (W3C WAI)",
+              url: "https://www.w3.org/WAI/media/av/",
+              note: "Planning media, including alternatives such as transcripts",
+            },
           ],
         },
         {
@@ -2851,9 +3441,18 @@ Treating accessibility as a launch-day audit means problems are found when they 
 
 Teams add an accessibility line to every unit brief and review checklist, and test at least one unit in each series with a keyboard and a screen reader. Where they can, they involve disabled learners in testing. The W3C's easy checks are a practical starting point for a first review by someone who is not an accessibility specialist.`,
           keyTerms: [
-            { term: "WCAG 2.2", definition: "The W3C's Web Content Accessibility Guidelines, a set of testable requirements for accessible web content." },
-            { term: "Universal Design for Learning (UDL)", definition: "CAST's framework for designing learning with multiple means of engagement, representation, and action and expression." },
-            { term: "Timing adjustable", definition: "The WCAG requirement that users can turn off, adjust or extend time limits unless the limit is essential." },
+            {
+              term: "WCAG 2.2",
+              definition: "The W3C's Web Content Accessibility Guidelines, a set of testable requirements for accessible web content.",
+            },
+            {
+              term: "Universal Design for Learning (UDL)",
+              definition: "CAST's framework for designing learning with multiple means of engagement, representation, and action and expression.",
+            },
+            {
+              term: "Timing adjustable",
+              definition: "The WCAG requirement that users can turn off, adjust or extend time limits unless the limit is essential.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -2868,23 +3467,45 @@ Teams add an accessibility line to every unit brief and review checklist, and te
               "Remove or extend the time limit",
             ],
             items: [
-              { text: "A learner watches on the bus with the sound off", category: "Captions" },
-              { text: "A Deaf learner needs the narration as it plays", category: "Captions" },
-              { text: "A learner on a slow connection wants to read the content instead of streaming the video", category: "Transcript" },
-              { text: "A blind learner cannot see which dial setting the video shows", category: "Audio description or descriptive narration" },
-              { text: "A screen reader user meets an informative photo of the fire assembly point", category: "Alternative text" },
-              { text: "A learner with a tremor cannot complete a drag-and-drop ordering task", category: "Tap or keyboard alternative" },
-              { text: "A screen reader user cannot finish practice questions before a countdown ends", category: "Remove or extend the time limit" },
-              { text: "A learner reading in a second language runs out of time on each question", category: "Remove or extend the time limit" },
+              {
+                text: "A learner watches on the bus with the sound off",
+                category: "Captions",
+              },
+              {
+                text: "A Deaf learner needs the narration as it plays",
+                category: "Captions",
+              },
+              {
+                text: "A learner on a slow connection wants to read the content instead of streaming the video",
+                category: "Transcript",
+              },
+              {
+                text: "A blind learner cannot see which dial setting the video shows",
+                category: "Audio description or descriptive narration",
+              },
+              {
+                text: "A screen reader user meets an informative photo of the fire assembly point",
+                category: "Alternative text",
+              },
+              {
+                text: "A learner with a tremor cannot complete a drag-and-drop ordering task",
+                category: "Tap or keyboard alternative",
+              },
+              {
+                text: "A screen reader user cannot finish practice questions before a countdown ends",
+                category: "Remove or extend the time limit",
+              },
+              {
+                text: "A learner reading in a second language runs out of time on each question",
+                category: "Remove or extend the time limit",
+              },
             ],
-            explain:
-              "Captions serve people who cannot hear the audio as it plays; transcripts give a readable, lightweight version; audio description or descriptive narration conveys visual information; alt text describes informative images; tap and keyboard alternatives replace drag-only interactions; and adjustable timing removes barriers created by countdowns.",
+            explain: "Captions serve people who cannot hear the audio as it plays; transcripts give a readable, lightweight version; audio description or descriptive narration conveys visual information; alt text describes informative images; tap and keyboard alternatives replace drag-only interactions; and adjustable timing removes barriers created by countdowns.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A sponsor wants a ten-second countdown on every practice question \"to make it more exciting\". The unit teaches staff to choose the right waste bin.",
+              scenario: "A sponsor wants a ten-second countdown on every practice question \"to make it more exciting\". The unit teaches staff to choose the right waste bin.",
               prompt: "What is the best response?",
               options: [
                 "Remove the timer, as speed isn't part of the skill, and use a realistic hook for interest.",
@@ -2926,10 +3547,26 @@ Teams add an accessibility line to every unit brief and review checklist, and te
             "Use UDL to offer low-cost choices, and make accessibility decisions in the brief and script, not at launch.",
           ],
           resources: [
-            { title: "Understanding Timing Adjustable (W3C)", url: "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html", note: "Why time limits must be adjustable" },
-            { title: "Understanding Keyboard (W3C)", url: "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html", note: "Making every interaction work with a keyboard" },
-            { title: "Easy checks: a first review of web accessibility (W3C WAI)", url: "https://www.w3.org/WAI/test-evaluate/preliminary/", note: "Simple checks anyone can run" },
-            { title: "Universal Design for Learning Guidelines (CAST)", url: "https://udlguidelines.cast.org/", note: "The UDL framework" },
+            {
+              title: "Understanding Timing Adjustable (W3C)",
+              url: "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html",
+              note: "Why time limits must be adjustable",
+            },
+            {
+              title: "Understanding Keyboard (W3C)",
+              url: "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html",
+              note: "Making every interaction work with a keyboard",
+            },
+            {
+              title: "Easy checks: a first review of web accessibility (W3C WAI)",
+              url: "https://www.w3.org/WAI/test-evaluate/preliminary/",
+              note: "Simple checks anyone can run",
+            },
+            {
+              title: "Universal Design for Learning Guidelines (CAST)",
+              url: "https://udlguidelines.cast.org/",
+              note: "The UDL framework",
+            },
           ],
         },
       ],
@@ -2938,8 +3575,7 @@ Teams add an accessibility line to every unit brief and review checklist, and te
         questions: [
           {
             type: "scenario",
-            scenario:
-              "Care workers will open units on their own phones in their cars between visits, often with the sound off and with only a few minutes before the next visit.",
+            scenario: "Care workers will open units on their own phones in their cars between visits, often with the sound off and with only a few minutes before the next visit.",
             prompt: "Which change should come first in your design?",
             options: [
               "Add background music so that the units feel more polished and professional to carers.",
@@ -2960,17 +3596,17 @@ Teams add an accessibility line to every unit brief and review checklist, and te
             type: "multi",
             prompt: "Which choices reduce the data a unit uses? Select all that apply.",
             options: [
-              "Turning off autoplay",
-              "Replacing a video tour of a screen with annotated screenshots",
               "Adding a looping background video to the hook",
               "Letting learners download the unit on Wi-Fi",
+              "Replacing a video tour of a screen with annotated screenshots",
+              "Turning off autoplay",
             ],
-            answers: [0, 1, 3],
+            answers: [1, 2, 3],
             feedback: [
-              "Yes: learners choose when to spend data.",
-              "Yes: screenshots are far lighter than video.",
               "No: background video adds weight without teaching anything.",
               "Yes: learners avoid using mobile data later.",
+              "Yes: screenshots are far lighter than video.",
+              "Yes: learners choose when to spend data.",
             ],
             explain: "Light formats, learner control and offline access all reduce data use.",
           },
@@ -3007,8 +3643,7 @@ Teams add an accessibility line to every unit brief and review checklist, and te
           },
           {
             type: "scenario",
-            scenario:
-              "An authoring tool vendor says your unit is \"mobile-ready\" because the output is responsive. The unit is a nine-minute narrated video without captions, followed by a drag-and-drop quiz with a timer.",
+            scenario: "An authoring tool vendor says your unit is \"mobile-ready\" because the output is responsive. The unit is a nine-minute narrated video without captions, followed by a drag-and-drop quiz with a timer.",
             prompt: "What is the most accurate judgement?",
             options: [
               "It is mobile-ready, because responsive output automatically adapts to any size of screen.",
@@ -3092,10 +3727,22 @@ A message that says "Remember the priority rules!" is a reminder, not retrieval 
 
 Designers keep the series map alongside the action map and unit briefs, and agree release dates with managers so that units arrive when people can use them rather than in peak periods. Many teams hold a bank of spare cases for retrieval prompts, which keeps the series fresh when it runs again for new starters.`,
           keyTerms: [
-            { term: "Series map", definition: "A plan that links each unit to its action, release date, trigger and retrieval prompts." },
-            { term: "Spacing effect", definition: "The finding that practice spread over time tends to produce longer-lasting learning than the same practice crammed together." },
-            { term: "Retrieval practice", definition: "Practice that asks learners to recall or use what they learned, which strengthens memory more than re-reading." },
-            { term: "Push and pull", definition: "Pushed units arrive at a planned time; pulled units are found by learners when they need them." },
+            {
+              term: "Series map",
+              definition: "A plan that links each unit to its action, release date, trigger and retrieval prompts.",
+            },
+            {
+              term: "Spacing effect",
+              definition: "The finding that practice spread over time tends to produce longer-lasting learning than the same practice crammed together.",
+            },
+            {
+              term: "Retrieval practice",
+              definition: "Practice that asks learners to recall or use what they learned, which strengthens memory more than re-reading.",
+            },
+            {
+              term: "Push and pull",
+              definition: "Pushed units arrive at a planned time; pulled units are found by learners when they need them.",
+            },
           ],
           exercise: {
             type: "reflect",
@@ -3117,8 +3764,7 @@ Designers keep the series map alongside the action map and unit briefs, and agre
           check: [
             {
               type: "scenario",
-              scenario:
-                "A team plans to release all six units of a series on the first day and then send a monthly email saying \"Remember what you learned!\". The goal is lasting change in how staff log safety incidents.",
+              scenario: "A team plans to release all six units of a series on the first day and then send a monthly email saying \"Remember what you learned!\". The goal is lasting change in how staff log safety incidents.",
               prompt: "Which plan is better?",
               options: [
                 "Keep the plan, but send the reminder email weekly so that the rules stay fresh in mind.",
@@ -3160,8 +3806,16 @@ Designers keep the series map alongside the action map and unit briefs, and agre
             "Push units at release, but make every unit easy to pull at the point of need.",
           ],
           resources: [
-            { title: "Spaced repetition (Wikipedia)", url: "https://en.wikipedia.org/wiki/Spaced_repetition", note: "Background on spacing practice" },
-            { title: "Testing effect (Wikipedia)", url: "https://en.wikipedia.org/wiki/Testing_effect", note: "Background on retrieval practice" },
+            {
+              title: "Spaced repetition (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Spaced_repetition",
+              note: "Background on spacing practice",
+            },
+            {
+              title: "Testing effect (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Testing_effect",
+              note: "Background on retrieval practice",
+            },
           ],
         },
         {
@@ -3224,36 +3878,82 @@ Firm evidence at Level 4 is often hard to get. That does not mean you measure no
 
 Designers agree the measurement plan with the sponsor at the same time as the action map, because the business goal and the behaviours are already on it. Asking "what data do you already collect about this?" in the first meeting often finds the measures, and makes the eventual report far more convincing than a chart of completions.`,
           keyTerms: [
-            { term: "Vanity metric", definition: "A figure, such as views or completions, that looks impressive but says little about performance." },
-            { term: "Kirkpatrick's four levels", definition: "Reaction, Learning, Behaviour and Results: a framework for evaluating training." },
-            { term: "Baseline", definition: "A measurement taken before release, used as the point of comparison for later results." },
-            { term: "Attribution", definition: "The question of how much of an observed change was caused by the training rather than other factors." },
+            {
+              term: "Vanity metric",
+              definition: "A figure, such as views or completions, that looks impressive but says little about performance.",
+            },
+            {
+              term: "Kirkpatrick's four levels",
+              definition: "Reaction, Learning, Behaviour and Results: a framework for evaluating training.",
+            },
+            {
+              term: "Baseline",
+              definition: "A measurement taken before release, used as the point of comparison for later results.",
+            },
+            {
+              term: "Attribution",
+              definition: "The question of how much of an observed change was caused by the training rather than other factors.",
+            },
           ],
           exercise: {
             type: "classify",
             title: "Which level is it?",
             prompt: "Sort each measure from a microlearning report. Some are activity data rather than one of Kirkpatrick's four levels.",
-            categories: ["Activity data, not a Kirkpatrick level", "Level 1: Reaction", "Level 2: Learning", "Level 3: Behaviour", "Level 4: Results"],
-            items: [
-              { text: "Number of times unit 2 was opened", category: "Activity data, not a Kirkpatrick level" },
-              { text: "Percentage of staff who completed all three units", category: "Activity data, not a Kirkpatrick level" },
-              { text: "Average star rating at the end of each unit", category: "Level 1: Reaction" },
-              { text: "Comments in the \"Was this useful?\" box", category: "Level 1: Reaction" },
-              { text: "Accuracy on new cases in retrieval prompts two weeks later", category: "Level 2: Learning" },
-              { text: "Scores on the practice cases inside each unit", category: "Level 2: Learning" },
-              { text: "How often staff press the \"ID checked\" button at the till", category: "Level 3: Behaviour" },
-              { text: "Supervisors' spot checks of handover notes", category: "Level 3: Behaviour" },
-              { text: "Repeat repair visits per month", category: "Level 4: Results" },
-              { text: "Test-purchase pass rate across the chain", category: "Level 4: Results" },
+            categories: [
+              "Activity data, not a Kirkpatrick level",
+              "Level 1: Reaction",
+              "Level 2: Learning",
+              "Level 3: Behaviour",
+              "Level 4: Results",
             ],
-            explain:
-              "Opens and completions record activity. Ratings and comments are reactions. Practice and retrieval accuracy show learning. Data on what people do at work shows behaviour. The business measures from the action map show results.",
+            items: [
+              {
+                text: "Number of times unit 2 was opened",
+                category: "Activity data, not a Kirkpatrick level",
+              },
+              {
+                text: "Percentage of staff who completed all three units",
+                category: "Activity data, not a Kirkpatrick level",
+              },
+              {
+                text: "Average star rating at the end of each unit",
+                category: "Level 1: Reaction",
+              },
+              {
+                text: "Comments in the \"Was this useful?\" box",
+                category: "Level 1: Reaction",
+              },
+              {
+                text: "Accuracy on new cases in retrieval prompts two weeks later",
+                category: "Level 2: Learning",
+              },
+              {
+                text: "Scores on the practice cases inside each unit",
+                category: "Level 2: Learning",
+              },
+              {
+                text: "How often staff press the \"ID checked\" button at the till",
+                category: "Level 3: Behaviour",
+              },
+              {
+                text: "Supervisors' spot checks of handover notes",
+                category: "Level 3: Behaviour",
+              },
+              {
+                text: "Repeat repair visits per month",
+                category: "Level 4: Results",
+              },
+              {
+                text: "Test-purchase pass rate across the chain",
+                category: "Level 4: Results",
+              },
+            ],
+            explain: "Opens and completions record activity. Ratings and comments are reactions. Practice and retrieval accuracy show learning. Data on what people do at work shows behaviour. The business measures from the action map show results.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A sponsor's report on a series about sorting clinical waste says: \"Nearly every member of staff completed it and ratings are excellent, so it worked.\" The action map's goal was to reduce contamination charges from the waste contractor.",
+              scenario: "A sponsor's report on a series about sorting clinical waste says: \"Nearly every member of staff completed it and ratings are excellent, so it worked.\" The action map's goal was to reduce contamination charges from the waste contractor.",
               prompt: "What is the best response?",
               options: [
                 "Agree: high completion and excellent ratings prove that the series worked.",
@@ -3295,8 +3995,16 @@ Designers agree the measurement plan with the sponsor at the same time as the ac
             "Write a measurement plan before release, collect a baseline, and report changes with honest caution about attribution.",
           ],
           resources: [
-            { title: "Donald Kirkpatrick (Wikipedia)", url: "https://en.wikipedia.org/wiki/Donald_Kirkpatrick", note: "The originator of the four-level model" },
-            { title: "Program evaluation (Wikipedia)", url: "https://en.wikipedia.org/wiki/Program_evaluation", note: "Wider background on evaluating programmes" },
+            {
+              title: "Donald Kirkpatrick (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Donald_Kirkpatrick",
+              note: "The originator of the four-level model",
+            },
+            {
+              title: "Program evaluation (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Program_evaluation",
+              note: "Wider background on evaluating programmes",
+            },
           ],
         },
         {
@@ -3377,30 +4085,55 @@ These skills apply to any short-form learning you produce. The natural next step
 
 Later, [Instructional Quality Reviews](#/course/instructional-quality-reviews) covers evaluation models, including Kirkpatrick's, in depth.`,
           keyTerms: [
-            { term: "Revision checklist", definition: "A list of \"I can…\" statements for checking your own readiness, linked to where each was taught." },
-            { term: "Performance-first", definition: "An approach that starts from what people need to do on the job, not from the content available." },
+            {
+              term: "Revision checklist",
+              definition: "A list of \"I can…\" statements for checking your own readiness, linked to where each was taught.",
+            },
+            {
+              term: "Performance-first",
+              definition: "An approach that starts from what people need to do on the job, not from the content available.",
+            },
           ],
           exercise: {
             type: "match",
             title: "Match each problem to the tool that fixes it",
             prompt: "Each problem comes from a real microlearning project. Match it to the tool or decision from this course that addresses it best.",
             pairs: [
-              ["A sponsor asks for \"a course on the new system\"", "Build an action map from a measurable business goal"],
-              ["Staff know the rule, but the form is kept in another building", "Recommend an environment fix instead of training"],
-              ["A rare, 14-step task keeps going wrong", "Provide a job aid and a short unit introducing it"],
-              ["A unit's objective covers four separate tasks", "Split it into single-objective units"],
-              ["The narration says \"tap here\" over a screen recording", "Describe the important visual in the narration"],
-              ["Learners pay for their own mobile data", "Use light formats, no autoplay and offline downloads"],
-              ["The report shows only completions and ratings", "Add behaviour and results measures against a baseline"],
+              [
+                "A sponsor asks for \"a course on the new system\"",
+                "Build an action map from a measurable business goal",
+              ],
+              [
+                "Staff know the rule, but the form is kept in another building",
+                "Recommend an environment fix instead of training",
+              ],
+              [
+                "A rare, 14-step task keeps going wrong",
+                "Provide a job aid and a short unit introducing it",
+              ],
+              [
+                "A unit's objective covers four separate tasks",
+                "Split it into single-objective units",
+              ],
+              [
+                "The narration says \"tap here\" over a screen recording",
+                "Describe the important visual in the narration",
+              ],
+              [
+                "Learners pay for their own mobile data",
+                "Use light formats, no autoplay and offline downloads",
+              ],
+              [
+                "The report shows only completions and ratings",
+                "Add behaviour and results measures against a baseline",
+              ],
             ],
-            explain:
-              "Each tool targets one kind of problem: action mapping for solution-first requests, diagnosis for non-training causes, job aids for rare detailed tasks, scoping for oversized units, descriptive narration for visual information, light delivery for data costs, and measurement plans for vanity metrics.",
+            explain: "Each tool targets one kind of problem: action mapping for solution-first requests, diagnosis for non-training causes, job aids for rare detailed tasks, scoping for oversized units, descriptive narration for visual information, light delivery for data costs, and measurement plans for vanity metrics.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A manager asks you to \"turn our two-hour health and safety induction into microlearning by Friday\".",
+              scenario: "A manager asks you to \"turn our two-hour health and safety induction into microlearning by Friday\".",
               prompt: "What is the best first step?",
               options: [
                 "Cut the recording into twenty-four five-minute clips and publish them.",
@@ -3448,8 +4181,7 @@ Later, [Instructional Quality Reviews](#/course/instructional-quality-reviews) c
         questions: [
           {
             type: "scenario",
-            scenario:
-              "New contact-centre advisers must keep applying a complaints procedure correctly for months after their induction series.",
+            scenario: "New contact-centre advisers must keep applying a complaints procedure correctly for months after their induction series.",
             prompt: "Which follow-up plan is strongest?",
             options: [
               "Send a monthly link inviting advisers to re-watch whichever units they found hardest.",
@@ -3471,16 +4203,16 @@ Later, [Instructional Quality Reviews](#/course/instructional-quality-reviews) c
             prompt: "Which statements about measuring microlearning are accurate? Select all that apply.",
             options: [
               "Completion shows that people reached the end, not that they can or do perform the task",
-              "Activity data can reveal technical faults and confusing screens",
               "A rise in the business measure after release proves the series caused it",
               "A baseline collected before release makes later comparisons more meaningful",
+              "Activity data can reveal technical faults and confusing screens",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 2, 3],
             feedback: [
               "Yes: completion is activity, not performance.",
-              "Yes: drop-off and low completion can point to fixable problems.",
               "No: other factors change too, so report changes with caution about attribution.",
               "Yes: without a baseline, there is nothing to compare against.",
+              "Yes: drop-off and low completion can point to fixable problems.",
             ],
             explain: "Use activity data to improve units, measure behaviour and results against a baseline, and be careful about attribution.",
           },
@@ -3517,8 +4249,7 @@ Later, [Instructional Quality Reviews](#/course/instructional-quality-reviews) c
           {
             type: "short",
             prompt: "Write a note of two or three sentences to a sponsor explaining why completion rates alone cannot show that a series worked, and what you will measure instead.",
-            modelAnswer:
-              "Completion tells us that people reached the end of the units, not that they can do the task or that they now do it on the job. Alongside completion, we'll track whether the behaviour from the action map is happening, using data from the system staff already use, and whether the business measure has moved compared with the months before release. We'll report any change with care, because other things may change at the same time.",
+            modelAnswer: "Completion tells us that people reached the end of the units, not that they can do the task or that they now do it on the job. Alongside completion, we'll track whether the behaviour from the action map is happening, using data from the system staff already use, and whether the business measure has moved compared with the months before release. We'll report any change with care, because other things may change at the same time.",
             keyPoints: [
               "States that completion is activity data, not evidence of performance",
               "Names a behaviour measure and a business results measure linked to the action map",
@@ -3721,8 +4452,7 @@ Your job is to design a **three-unit microlearning series**, fully produce **one
     questions: [
       {
         type: "scenario",
-        scenario:
-          "A company launches a \"microlearning\" chat channel that posts one productivity tip a day. The tips have no stated objective, no practice and no link to any problem the business is trying to solve.",
+        scenario: "A company launches a \"microlearning\" chat channel that posts one productivity tip a day. The tips have no stated objective, no practice and no link to any problem the business is trying to solve.",
         prompt: "How would you describe the channel, using this course's working definition?",
         options: [
           "It is microlearning, because each tip is short and arrives at the same time daily.",
@@ -3741,8 +4471,7 @@ Your job is to design a **three-unit microlearning series**, fully produce **one
       },
       {
         type: "scenario",
-        scenario:
-          "A hospital wants newly qualified nurses to recognise and manage a deteriorating patient. The sponsor proposes a set of three-minute units as the only training.",
+        scenario: "A hospital wants newly qualified nurses to recognise and manage a deteriorating patient. The sponsor proposes a set of three-minute units as the only training.",
         prompt: "What is the best recommendation?",
         options: [
           "Simulation or supervised practice for the whole skill, with short units for key decisions.",
@@ -3761,8 +4490,7 @@ Your job is to design a **three-unit microlearning series**, fully produce **one
       },
       {
         type: "scenario",
-        scenario:
-          "A grocery delivery company's sponsor says: \"Customers keep complaining about missed delivery slots. Make a course for the drivers.\"",
+        scenario: "A grocery delivery company's sponsor says: \"Customers keep complaining about missed delivery slots. Make a course for the drivers.\"",
         prompt: "Using action mapping, what should you do first?",
         options: [
           "Write a course outline covering everything that drivers do on a shift.",
@@ -3781,8 +4509,7 @@ Your job is to design a **three-unit microlearning series**, fully produce **one
       },
       {
         type: "scenario",
-        scenario:
-          "Field technicians can calibrate meters correctly when asked to demonstrate. They rarely do it on visits, because their job sheet counts only repairs completed per day and calibration takes extra time.",
+        scenario: "Field technicians can calibrate meters correctly when asked to demonstrate. They rarely do it on visits, because their job sheet counts only repairs completed per day and calibration takes extra time.",
         prompt: "What is the main cause, and what should be done?",
         options: [
           "A knowledge gap: produce a short series of units on how to calibrate the meters correctly.",
@@ -3819,8 +4546,7 @@ Your job is to design a **three-unit microlearning series**, fully produce **one
       },
       {
         type: "scenario",
-        scenario:
-          "A draft unit is titled \"Part 2: continuing the setup\". It opens with \"Now that your profile is ready…\", uses two terms defined only in part 1, and has no practice of its own.",
+        scenario: "A draft unit is titled \"Part 2: continuing the setup\". It opens with \"Now that your profile is ready…\", uses two terms defined only in part 1, and has no practice of its own.",
         prompt: "What is the best revision?",
         options: [
           "Make it stand alone: task title, stated prerequisites, own terms and practice.",
@@ -3842,23 +4568,22 @@ Your job is to design a **three-unit microlearning series**, fully produce **one
         prompt: "A draft unit opens with \"Welcome to unit 4\", explains for three minutes, asks \"What does RIDDOR stand for?\" and closes with \"Stay safe!\". Which weaknesses does it have? Select all that apply.",
         options: [
           "The hook does not show a real situation from the learner's job",
-          "The core is probably longer than the practice needs",
           "The practice tests recall of an acronym rather than a job decision",
+          "The core is probably longer than the practice needs",
           "The unit contains too much realistic practice",
         ],
         answers: [0, 1, 2],
         feedback: [
           "Yes: a welcome gives no reason why the unit matters now.",
-          "Yes: three minutes of explanation with one question suggests the core is not driven by the practice.",
           "Yes: knowing an acronym is not the same as deciding what to report.",
+          "Yes: three minutes of explanation with one question suggests the core is not driven by the practice.",
           "No: the problem is the opposite; there is almost no realistic practice.",
         ],
         explain: "A strong unit has a real hook, a lean core, realistic practice with feedback and a usable takeaway.",
       },
       {
         type: "scenario",
-        scenario:
-          "A warehouse unit's core text reads: \"Prior to the commencement of lifting operations, an assessment of the weight of the load should be undertaken by the operative.\"",
+        scenario: "A warehouse unit's core text reads: \"Prior to the commencement of lifting operations, an assessment of the weight of the load should be undertaken by the operative.\"",
         prompt: "Which rewrite best follows plain-language rules?",
         options: [
           "\"Load weight assessment must be undertaken prior to lifting.\"",
@@ -3878,7 +4603,12 @@ Your job is to design a **three-unit microlearning series**, fully produce **one
       {
         type: "single",
         prompt: "Which link text works best in a microlearning unit read on a phone?",
-        options: ["Click here to read more", "More information on this", "Read the lone-working policy", "Find out more about this topic"],
+        options: [
+          "Click here to read more",
+          "More information on this",
+          "Read the lone-working policy",
+          "Find out more about this topic",
+        ],
         answer: 2,
         feedback: [
           "It says nothing about where the link goes.",
@@ -3890,8 +4620,7 @@ Your job is to design a **three-unit microlearning series**, fully produce **one
       },
       {
         type: "scenario",
-        scenario:
-          "In a two-column script, the visual column says \"Stock footage of a smiling team\" while the audio explains which three fields to complete on the incident form.",
+        scenario: "In a two-column script, the visual column says \"Stock footage of a smiling team\" while the audio explains which three fields to complete on the incident form.",
         prompt: "What is the best fix?",
         options: [
           "Keep the footage; seeing a friendly team makes the unit feel more welcoming to new staff.",
@@ -3910,8 +4639,7 @@ Your job is to design a **three-unit microlearning series**, fully produce **one
       },
       {
         type: "scenario",
-        scenario:
-          "A video shows a warning light turning amber while the narrator says, \"When you see this, stop the machine.\" The captions are accurate. A learner who is blind cannot tell when to stop.",
+        scenario: "A video shows a warning light turning amber while the narrator says, \"When you see this, stop the machine.\" The captions are accurate. A learner who is blind cannot tell when to stop.",
         prompt: "What is the best fix?",
         options: [
           "Add a second set of captions in a larger font.",
@@ -3930,8 +4658,7 @@ Your job is to design a **three-unit microlearning series**, fully produce **one
       },
       {
         type: "scenario",
-        scenario:
-          "A charity's volunteers mostly use pay-as-you-go phones and often have poor signal. Each unit opens with a large video that plays automatically and includes a tour of the volunteer app's screens.",
+        scenario: "A charity's volunteers mostly use pay-as-you-go phones and often have poor signal. Each unit opens with a large video that plays automatically and includes a tour of the volunteer app's screens.",
         prompt: "Which changes would help most?",
         options: [
           "Increase the video resolution so that the app's screens look sharper on phones.",
@@ -3962,8 +4689,7 @@ Your job is to design a **three-unit microlearning series**, fully produce **one
       },
       {
         type: "scenario",
-        scenario:
-          "A report on a series about logging customer complaints says: \"All 400 staff completed it and the average rating was 4.7 out of 5.\" The sponsor says this proves the series worked.",
+        scenario: "A report on a series about logging customer complaints says: \"All 400 staff completed it and the average rating was 4.7 out of 5.\" The sponsor says this proves the series worked.",
         prompt: "What is the most accurate response?",
         options: [
           "Agree: high completion and ratings are the best evidence of impact you can get.",

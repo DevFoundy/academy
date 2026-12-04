@@ -8,15 +8,13 @@ export default {
   level: "intermediate",
   title: "Blended Learning Journeys",
   subtitle: "Design blends where every mode has a job and learners have a path",
-  summary:
-    "Design blended programmes that combine live and online learning on purpose: choose a model, map the learner journey, allocate outcomes to modes, plan live sessions and online weeks, include everyone, and run and improve the blend.",
+  summary: "Design blended programmes that combine live and online learning on purpose: choose a model, map the learner journey, allocate outcomes to modes, plan live sessions and online weeks, include everyone, and run and improve the blend.",
   description: `Many programmes called "blended" are really one mode copied into another: a lecture recorded, then the same lecture given live. A designed blend is different. Each mode does a job the others cannot do as well, learners carry work from one mode into the next, and the whole programme fits the lives of the people taking it.
 
 This course teaches you to design that kind of blend. You will use the Christensen Institute's blended-learning models as a shared vocabulary, weigh synchronous and asynchronous options honestly, and build learner personas, constraint inventories and learning journey maps from evidence. You will then allocate outcomes to modes, design flipped pre-work that learners actually do, write facilitation plans for live sessions in person and online, and build an online path with a steady weekly rhythm and the three presences of the Community of Inquiry framework.
 
 The last two modules cover what makes blends work in practice: inclusion across every mode, including captions, time-zone fairness and the privacy of recordings, and the facilitator guides, learner support, early-warning signs and evaluation that keep a blend improving. The capstone asks you to design a complete blended learning journey for a fictional software company's five-week team-lead programme.`,
-  audience:
-    "Instructional designers, trainers, teachers and learning leads who already write outcomes and aligned assessments and now need to design programmes that combine live sessions with online learning.",
+  audience: "Instructional designers, trainers, teachers and learning leads who already write outcomes and aligned assessments and now need to design programmes that combine live sessions with online learning.",
   updated: "2026-12",
   tags: [
     "instructional design",
@@ -62,40 +60,143 @@ The last two modules cover what makes blends work in practice: inclusion across 
     ],
   },
   resources: [
-    { title: "Blended learning (Wikipedia)", url: "https://en.wikipedia.org/wiki/Blended_learning", note: "Overview of definitions, models, advantages and criticisms" },
-    { title: "Flipped classroom (Wikipedia)", url: "https://en.wikipedia.org/wiki/Flipped_classroom", note: "Background on flipped designs and common variations" },
-    { title: "Community of inquiry (Wikipedia)", url: "https://en.wikipedia.org/wiki/Community_of_inquiry", note: "Garrison, Anderson and Archer's framework of social, cognitive and teaching presence" },
-    { title: "Synchronous learning (Wikipedia)", url: "https://en.wikipedia.org/wiki/Synchronous_learning", note: "Synchronous and asynchronous learning compared" },
-    { title: "Universal Design for Learning Guidelines (CAST)", url: "https://udlguidelines.cast.org/", note: "CAST's guidelines for engagement, representation, and action and expression" },
-    { title: "Making presentations accessible (W3C WAI)", url: "https://www.w3.org/WAI/teach-advocate/accessible-presentations/", note: "Practical guidance for accessible live sessions, in person and online" },
-    { title: "Captions and subtitles (W3C WAI)", url: "https://www.w3.org/WAI/media/av/captions/", note: "What captions are, who needs them and how to provide them" },
+    {
+      title: "Blended learning (Wikipedia)",
+      url: "https://en.wikipedia.org/wiki/Blended_learning",
+      note: "Overview of definitions, models, advantages and criticisms",
+    },
+    {
+      title: "Flipped classroom (Wikipedia)",
+      url: "https://en.wikipedia.org/wiki/Flipped_classroom",
+      note: "Background on flipped designs and common variations",
+    },
+    {
+      title: "Community of inquiry (Wikipedia)",
+      url: "https://en.wikipedia.org/wiki/Community_of_inquiry",
+      note: "Garrison, Anderson and Archer's framework of social, cognitive and teaching presence",
+    },
+    {
+      title: "Synchronous learning (Wikipedia)",
+      url: "https://en.wikipedia.org/wiki/Synchronous_learning",
+      note: "Synchronous and asynchronous learning compared",
+    },
+    {
+      title: "Universal Design for Learning Guidelines (CAST)",
+      url: "https://udlguidelines.cast.org/",
+      note: "CAST's guidelines for engagement, representation, and action and expression",
+    },
+    {
+      title: "Making presentations accessible (W3C WAI)",
+      url: "https://www.w3.org/WAI/teach-advocate/accessible-presentations/",
+      note: "Practical guidance for accessible live sessions, in person and online",
+    },
+    {
+      title: "Captions and subtitles (W3C WAI)",
+      url: "https://www.w3.org/WAI/media/av/captions/",
+      note: "What captions are, who needs them and how to provide them",
+    },
   ],
   glossary: [
-    { term: "Blended learning", definition: "Learning that combines online and in-person (or live) modes by design, with some learner control over time, place, path or pace, and with the modes connected into one experience." },
-    { term: "Mode", definition: "A way of delivering learning, defined by time (same or different) and place (same or different), such as an in-person workshop, a live virtual session or a self-paced online activity." },
-    { term: "Synchronous", definition: "Happening at the same time for everyone involved, whether in the same room or online." },
-    { term: "Asynchronous", definition: "Happening at different times for different learners, such as an online module, a discussion forum or a reflection log." },
-    { term: "Rotation model", definition: "A Christensen Institute model in which learners rotate between modes, at least one of them online, on a fixed schedule or at the teacher's discretion. It has four sub-models: station rotation, lab rotation, flipped classroom and individual rotation." },
-    { term: "Flipped classroom", definition: "A rotation sub-model in which the main delivery of content happens online before the session, and in-person time is used for guided practice, application or projects." },
-    { term: "Individual rotation", definition: "A rotation sub-model in which each learner follows a personal schedule or playlist and does not necessarily visit every station." },
-    { term: "Flex model", definition: "A Christensen Institute model in which online learning is the backbone, learners move on individually customised, fluid schedules, and staff on site give face-to-face support as needed." },
-    { term: "À la carte model", definition: "A Christensen Institute model in which a learner takes one course entirely online alongside an otherwise in-person programme; the online teacher is the teacher of record." },
-    { term: "Enriched virtual model", definition: "A Christensen Institute model in which learners attend required face-to-face sessions with their teacher and complete the rest of the course remotely, without attending every day." },
-    { term: "Learner persona", definition: "A short, evidence-based profile of a typical learner group, describing goals, context, constraints and needs, used to test design decisions." },
-    { term: "Constraint inventory", definition: "A list of the practical limits on learners' participation, such as time, devices, bandwidth, shift patterns, time zones and caring responsibilities." },
-    { term: "Learning journey map", definition: "A table or diagram that follows a learner through a programme stage by stage, recording touchpoints, actions, emotions, pain points and support." },
-    { term: "Touchpoint", definition: "Any point at which a learner meets the programme, such as an invitation email, a login, a live session or a message from a facilitator." },
-    { term: "Mode allocation table", definition: "A table that assigns each outcome or activity to a mode and records the rationale and the link to the next mode." },
-    { term: "Facilitation plan", definition: "A timed plan for a live session that states, for each segment, what the facilitator does, what learners do, the materials and the tools." },
-    { term: "Producer", definition: "In a virtual classroom, a second person who manages the technology, breakout rooms, chat and access needs so that the facilitator can focus on learners." },
-    { term: "Community of Inquiry", definition: "Garrison, Anderson and Archer's framework describing a worthwhile online educational experience as the overlap of social, cognitive and teaching presence." },
-    { term: "Social presence", definition: "The degree to which participants can present themselves as real people and build trust, so that open, purposeful communication is possible." },
-    { term: "Cognitive presence", definition: "The degree to which learners construct and confirm meaning through sustained reflection and discourse, often described as moving from a triggering event through exploration and integration to resolution." },
-    { term: "Teaching presence", definition: "The design, facilitation and direction of learning by the teacher or designer, which supports social and cognitive presence." },
-    { term: "Universal Design for Learning (UDL)", definition: "CAST's framework for designing learning that offers multiple means of engagement, representation, and action and expression." },
-    { term: "Live captions", definition: "Text versions of speech produced during a live session, by a human captioner or automatic speech recognition, shown in time with the audio." },
-    { term: "Facilitator guide", definition: "A document that lets someone other than the designer run a programme: the purpose, timings, scripts, decision points, support routes and known issues." },
-    { term: "Early-warning sign", definition: "An observable signal, such as missed pre-work or no login for a week, that a learner may be struggling and could benefit from contact." },
+    {
+      term: "Blended learning",
+      definition: "Learning that combines online and in-person (or live) modes by design, with some learner control over time, place, path or pace, and with the modes connected into one experience.",
+    },
+    {
+      term: "Mode",
+      definition: "A way of delivering learning, defined by time (same or different) and place (same or different), such as an in-person workshop, a live virtual session or a self-paced online activity.",
+    },
+    {
+      term: "Synchronous",
+      definition: "Happening at the same time for everyone involved, whether in the same room or online.",
+    },
+    {
+      term: "Asynchronous",
+      definition: "Happening at different times for different learners, such as an online module, a discussion forum or a reflection log.",
+    },
+    {
+      term: "Rotation model",
+      definition: "A Christensen Institute model in which learners rotate between modes, at least one of them online, on a fixed schedule or at the teacher's discretion. It has four sub-models: station rotation, lab rotation, flipped classroom and individual rotation.",
+    },
+    {
+      term: "Flipped classroom",
+      definition: "A rotation sub-model in which the main delivery of content happens online before the session, and in-person time is used for guided practice, application or projects.",
+    },
+    {
+      term: "Individual rotation",
+      definition: "A rotation sub-model in which each learner follows a personal schedule or playlist and does not necessarily visit every station.",
+    },
+    {
+      term: "Flex model",
+      definition: "A Christensen Institute model in which online learning is the backbone, learners move on individually customised, fluid schedules, and staff on site give face-to-face support as needed.",
+    },
+    {
+      term: "À la carte model",
+      definition: "A Christensen Institute model in which a learner takes one course entirely online alongside an otherwise in-person programme; the online teacher is the teacher of record.",
+    },
+    {
+      term: "Enriched virtual model",
+      definition: "A Christensen Institute model in which learners attend required face-to-face sessions with their teacher and complete the rest of the course remotely, without attending every day.",
+    },
+    {
+      term: "Learner persona",
+      definition: "A short, evidence-based profile of a typical learner group, describing goals, context, constraints and needs, used to test design decisions.",
+    },
+    {
+      term: "Constraint inventory",
+      definition: "A list of the practical limits on learners' participation, such as time, devices, bandwidth, shift patterns, time zones and caring responsibilities.",
+    },
+    {
+      term: "Learning journey map",
+      definition: "A table or diagram that follows a learner through a programme stage by stage, recording touchpoints, actions, emotions, pain points and support.",
+    },
+    {
+      term: "Touchpoint",
+      definition: "Any point at which a learner meets the programme, such as an invitation email, a login, a live session or a message from a facilitator.",
+    },
+    {
+      term: "Mode allocation table",
+      definition: "A table that assigns each outcome or activity to a mode and records the rationale and the link to the next mode.",
+    },
+    {
+      term: "Facilitation plan",
+      definition: "A timed plan for a live session that states, for each segment, what the facilitator does, what learners do, the materials and the tools.",
+    },
+    {
+      term: "Producer",
+      definition: "In a virtual classroom, a second person who manages the technology, breakout rooms, chat and access needs so that the facilitator can focus on learners.",
+    },
+    {
+      term: "Community of Inquiry",
+      definition: "Garrison, Anderson and Archer's framework describing a worthwhile online educational experience as the overlap of social, cognitive and teaching presence.",
+    },
+    {
+      term: "Social presence",
+      definition: "The degree to which participants can present themselves as real people and build trust, so that open, purposeful communication is possible.",
+    },
+    {
+      term: "Cognitive presence",
+      definition: "The degree to which learners construct and confirm meaning through sustained reflection and discourse, often described as moving from a triggering event through exploration and integration to resolution.",
+    },
+    {
+      term: "Teaching presence",
+      definition: "The design, facilitation and direction of learning by the teacher or designer, which supports social and cognitive presence.",
+    },
+    {
+      term: "Universal Design for Learning (UDL)",
+      definition: "CAST's framework for designing learning that offers multiple means of engagement, representation, and action and expression.",
+    },
+    {
+      term: "Live captions",
+      definition: "Text versions of speech produced during a live session, by a human captioner or automatic speech recognition, shown in time with the audio.",
+    },
+    {
+      term: "Facilitator guide",
+      definition: "A document that lets someone other than the designer run a programme: the purpose, timings, scripts, decision points, support routes and known issues.",
+    },
+    {
+      term: "Early-warning sign",
+      definition: "An observable signal, such as missed pre-work or no login for a week, that a learner may be struggling and could benefit from contact.",
+    },
   ],
   modules: [
     {
@@ -163,9 +264,18 @@ There is no correct ratio. A blend is defined by purpose and connection, not by 
 
 Designers are often asked to "make it blended" after a cut in classroom time. The first useful move is to ask what each existing part of the programme is for, then run the three tests. Sponsors usually accept a redesign more readily when you show which job each mode now does, rather than arguing about the label.`,
           keyTerms: [
-            { term: "Blended learning", definition: "Learning that combines online and in-person modes on purpose, with some learner control and connected modes." },
-            { term: "Designed blend", definition: "A blend in which each mode does a distinct job and work flows from one mode into the next." },
-            { term: "Technology-rich instruction", definition: "Teaching that uses digital tools in the room but gives learners no control over time, place, path or pace; not blended learning in the Christensen sense." },
+            {
+              term: "Blended learning",
+              definition: "Learning that combines online and in-person modes on purpose, with some learner control and connected modes.",
+            },
+            {
+              term: "Designed blend",
+              definition: "A blend in which each mode does a distinct job and work flows from one mode into the next.",
+            },
+            {
+              term: "Technology-rich instruction",
+              definition: "Teaching that uses digital tools in the room but gives learners no control over time, place, path or pace; not blended learning in the Christensen sense.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -173,23 +283,45 @@ Designers are often asked to "make it blended" after a cut in classroom time. Th
             prompt: "Sort each programme description. Use the purpose, connection and control tests.",
             categories: ["Designed blend", "Not a designed blend"],
             items: [
-              { text: "A sales course records its live lectures and posts them online; the live lectures continue unchanged", category: "Not a designed blend" },
-              { text: "Apprentices complete online wiring theory at their own pace, then practise the same circuits on rigs in the workshop, where the tutor starts with the questions they got wrong online", category: "Designed blend" },
-              { text: "Every pupil uses a laptop in lessons, working through the same slides at the teacher's pace", category: "Not a designed blend" },
-              { text: "A university module adds a reading list to its virtual learning environment but never refers to it in seminars", category: "Not a designed blend" },
-              { text: "Volunteers read short case studies online, post a first response, then discuss the hardest case in a monthly in-person meeting that opens with their posts", category: "Designed blend" },
-              { text: "New call-centre staff watch a product video at home and then sit through the same video in the training room", category: "Not a designed blend" },
-              { text: "Store managers complete an online scheduling simulation in their own time, and the regional workshop uses their schedules as the material for a peer critique", category: "Designed blend" },
-              { text: "A coding school gives each learner a personal online playlist and books one-to-one sessions with a mentor when the platform shows they are stuck", category: "Designed blend" },
+              {
+                text: "A sales course records its live lectures and posts them online; the live lectures continue unchanged",
+                category: "Not a designed blend",
+              },
+              {
+                text: "Apprentices complete online wiring theory at their own pace, then practise the same circuits on rigs in the workshop, where the tutor starts with the questions they got wrong online",
+                category: "Designed blend",
+              },
+              {
+                text: "Every pupil uses a laptop in lessons, working through the same slides at the teacher's pace",
+                category: "Not a designed blend",
+              },
+              {
+                text: "A university module adds a reading list to its virtual learning environment but never refers to it in seminars",
+                category: "Not a designed blend",
+              },
+              {
+                text: "Volunteers read short case studies online, post a first response, then discuss the hardest case in a monthly in-person meeting that opens with their posts",
+                category: "Designed blend",
+              },
+              {
+                text: "New call-centre staff watch a product video at home and then sit through the same video in the training room",
+                category: "Not a designed blend",
+              },
+              {
+                text: "Store managers complete an online scheduling simulation in their own time, and the regional workshop uses their schedules as the material for a peer critique",
+                category: "Designed blend",
+              },
+              {
+                text: "A coding school gives each learner a personal online playlist and books one-to-one sessions with a mentor when the platform shows they are stuck",
+                category: "Designed blend",
+              },
             ],
-            explain:
-              "Designed blends give each mode a distinct job and connect them: online work feeds the live session, and the live session builds on it. Duplicated lectures, technology in a lockstep classroom and unused resources fail the purpose or connection test.",
+            explain: "Designed blends give each mode a distinct job and connect them: online work feeds the live session, and the live session builds on it. Duplicated lectures, technology in a lockstep classroom and unused resources fail the purpose or connection test.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A council's finance team tells you its budgeting course is already blended: the trainer's slides and a recording of last year's session are on the intranet, and the one-day workshop runs as before.",
+              scenario: "A council's finance team tells you its budgeting course is already blended: the trainer's slides and a recording of last year's session are on the intranet, and the one-day workshop runs as before.",
               prompt: "Which response best applies this lesson?",
               options: [
                 "Explain that the online part duplicates the workshop, then ask what job each mode should do.",
@@ -232,7 +364,11 @@ Designers are often asked to "make it blended" after a cut in classroom time. Th
             "There is no correct ratio of online to in-person time; the outcomes decide.",
           ],
           resources: [
-            { title: "Blended learning (Wikipedia)", url: "https://en.wikipedia.org/wiki/Blended_learning", note: "Overview of blended learning, its history and common models" },
+            {
+              title: "Blended learning (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Blended_learning",
+              note: "Overview of blended learning, its history and common models",
+            },
           ],
         },
         {
@@ -295,34 +431,76 @@ The models are not ranked. Flex is not more advanced than station rotation, and 
 
 Designers use the model names early, in scoping conversations, to check that everyone means the same thing. "Blended" can hide very different expectations; "enriched virtual with a required workshop each month" does not.`,
           keyTerms: [
-            { term: "Rotation model", definition: "Learners rotate between modes, at least one online, on a schedule or at the teacher's discretion." },
-            { term: "Flex model", definition: "Online learning is the backbone, schedules are individual and fluid, and face-to-face support is given as needed." },
-            { term: "À la carte model", definition: "One course taken entirely online alongside an otherwise in-person programme." },
-            { term: "Enriched virtual model", definition: "Required face-to-face sessions, with the rest of the course completed remotely." },
+            {
+              term: "Rotation model",
+              definition: "Learners rotate between modes, at least one online, on a schedule or at the teacher's discretion.",
+            },
+            {
+              term: "Flex model",
+              definition: "Online learning is the backbone, schedules are individual and fluid, and face-to-face support is given as needed.",
+            },
+            {
+              term: "À la carte model",
+              definition: "One course taken entirely online alongside an otherwise in-person programme.",
+            },
+            {
+              term: "Enriched virtual model",
+              definition: "Required face-to-face sessions, with the rest of the course completed remotely.",
+            },
           ],
           exercise: {
             type: "classify",
             title: "Name the model",
             prompt: "Sort each programme description by the Christensen Institute model or rotation sub-model it best fits.",
-            categories: ["Station rotation", "Lab rotation", "Flipped classroom", "Individual rotation", "Flex", "À la carte", "Enriched virtual"],
-            items: [
-              { text: "In a primary maths lesson, groups move every 15 minutes between the teacher's table, tablets running a practice app and a hands-on puzzle table", category: "Station rotation" },
-              { text: "Twice a week, a Year 8 class leaves its classroom for the computer suite to work through online reading practice, supervised by a teaching assistant", category: "Lab rotation" },
-              { text: "Nursing students watch short demonstrations and complete a quiz before each skills session, then spend the session practising the procedures", category: "Flipped classroom" },
-              { text: "Each learner in an adult literacy centre gets a daily list of activities chosen for them, so on a given day some never visit the tutor group", category: "Individual rotation" },
-              { text: "A further-education centre's learners work through online courses at their own pace all day, and tutors in the room run small groups for whoever needs them", category: "Flex" },
-              { text: "A sixth-former takes an online Mandarin course, taught by an online teacher, alongside her other lessons at school", category: "À la carte" },
-              { text: "A part-time master's degree requires students on campus one weekend a month and runs the rest of the course online", category: "Enriched virtual" },
-              { text: "A college's catering students rotate between the training kitchen, a theory group and online hygiene modules, all visiting every station each morning", category: "Station rotation" },
+            categories: [
+              "Station rotation",
+              "Lab rotation",
+              "Flipped classroom",
+              "Individual rotation",
+              "Flex",
+              "À la carte",
+              "Enriched virtual",
             ],
-            explain:
-              "Station rotation: everyone visits every station in the room. Lab rotation: the online part happens in a separate lab. Flipped: content delivery moves online and class time is for practice. Individual rotation: personal schedules. Flex: online backbone with as-needed support. À la carte: one whole course online. Enriched virtual: required sessions, otherwise remote.",
+            items: [
+              {
+                text: "In a primary maths lesson, groups move every 15 minutes between the teacher's table, tablets running a practice app and a hands-on puzzle table",
+                category: "Station rotation",
+              },
+              {
+                text: "Twice a week, a Year 8 class leaves its classroom for the computer suite to work through online reading practice, supervised by a teaching assistant",
+                category: "Lab rotation",
+              },
+              {
+                text: "Nursing students watch short demonstrations and complete a quiz before each skills session, then spend the session practising the procedures",
+                category: "Flipped classroom",
+              },
+              {
+                text: "Each learner in an adult literacy centre gets a daily list of activities chosen for them, so on a given day some never visit the tutor group",
+                category: "Individual rotation",
+              },
+              {
+                text: "A further-education centre's learners work through online courses at their own pace all day, and tutors in the room run small groups for whoever needs them",
+                category: "Flex",
+              },
+              {
+                text: "A sixth-former takes an online Mandarin course, taught by an online teacher, alongside her other lessons at school",
+                category: "À la carte",
+              },
+              {
+                text: "A part-time master's degree requires students on campus one weekend a month and runs the rest of the course online",
+                category: "Enriched virtual",
+              },
+              {
+                text: "A college's catering students rotate between the training kitchen, a theory group and online hygiene modules, all visiting every station each morning",
+                category: "Station rotation",
+              },
+            ],
+            explain: "Station rotation: everyone visits every station in the room. Lab rotation: the online part happens in a separate lab. Flipped: content delivery moves online and class time is for practice. Individual rotation: personal schedules. Flex: online backbone with as-needed support. À la carte: one whole course online. Enriched virtual: required sessions, otherwise remote.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A college maths department says it has \"flipped\" its course: lectures continue as before, and students now complete their homework questions on an online platform that marks them instantly.",
+              scenario: "A college maths department says it has \"flipped\" its course: lectures continue as before, and students now complete their homework questions on an online platform that marks them instantly.",
               prompt: "Is this a flipped classroom in the Christensen sense?",
               options: [
                 "No: the lecture still delivers the content, so it is online homework.",
@@ -342,12 +520,7 @@ Designers use the model names early, in scoping conversations, to check that eve
             {
               type: "single",
               prompt: "A university runs a professional diploma with a required two-day residential at the start of each term, and all other learning online. Which model does this most resemble?",
-              options: [
-                "Flipped classroom",
-                "Flex",
-                "Enriched virtual",
-                "À la carte",
-              ],
+              options: ["Flipped classroom", "Flex", "Enriched virtual", "À la carte"],
               answer: 2,
               feedback: [
                 "Flipped learners attend the physical location every scheduled day, not just at the start of each term.",
@@ -364,8 +537,16 @@ Designers use the model names early, in scoping conversations, to check that eve
             "The models were developed for schools; when you borrow one, call it an adaptation and describe what you mean.",
           ],
           resources: [
-            { title: "Blended learning (Wikipedia)", url: "https://en.wikipedia.org/wiki/Blended_learning", note: "Overview of blended learning, its history and common models" },
-            { title: "Flipped classroom (Wikipedia)", url: "https://en.wikipedia.org/wiki/Flipped_classroom", note: "Background on flipped designs" },
+            {
+              title: "Blended learning (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Blended_learning",
+              note: "Overview of blended learning, its history and common models",
+            },
+            {
+              title: "Flipped classroom (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Flipped_classroom",
+              note: "Background on flipped designs",
+            },
           ],
         },
         {
@@ -423,9 +604,18 @@ Engagement comes from what learners are asked to do, not from the clock. A live 
 
 Many teams use a simple rule: **synchronous by exception**. They list the activities that genuinely need people at the same time, usually practice with live feedback, fast discussion and complex judgement, and make everything else asynchronous so that it fits learners' lives. Module 3 turns that rule into a method for allocating outcomes to modes. The rule protects live time, which is scarce for both learners and facilitators, for the work that needs it most.`,
           keyTerms: [
-            { term: "Synchronous", definition: "At the same time for everyone involved, in person or online." },
-            { term: "Asynchronous", definition: "At different times for different learners." },
-            { term: "Synchronous by exception", definition: "A design rule that keeps live time for activities that genuinely need it and makes everything else asynchronous." },
+            {
+              term: "Synchronous",
+              definition: "At the same time for everyone involved, in person or online.",
+            },
+            {
+              term: "Asynchronous",
+              definition: "At different times for different learners.",
+            },
+            {
+              term: "Synchronous by exception",
+              definition: "A design rule that keeps live time for activities that genuinely need it and makes everything else asynchronous.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -433,23 +623,45 @@ Many teams use a simple rule: **synchronous by exception**. They list the activi
             prompt: "Sort each statement by whether it describes a typical strength of synchronous or asynchronous modes.",
             categories: ["Strength of synchronous modes", "Strength of asynchronous modes"],
             items: [
-              { text: "A facilitator notices hesitation in a learner's voice and asks a follow-up question", category: "Strength of synchronous modes" },
-              { text: "A night-shift worker completes the week's activity at 4 a.m.", category: "Strength of asynchronous modes" },
-              { text: "A learner replays a demonstration three times until they can see the step they missed", category: "Strength of asynchronous modes" },
-              { text: "A group builds an idea together in a fast exchange, each person adding to the last", category: "Strength of synchronous modes" },
-              { text: "A learner who prefers to think before speaking writes a careful post the next morning", category: "Strength of asynchronous modes" },
-              { text: "A role-play is paused at the critical moment so the observer can give feedback", category: "Strength of synchronous modes" },
-              { text: "Every cohort meets exactly the same accurate account of a policy", category: "Strength of asynchronous modes" },
-              { text: "The shared sense of an event makes learners more likely to turn up prepared", category: "Strength of synchronous modes" },
+              {
+                text: "A facilitator notices hesitation in a learner's voice and asks a follow-up question",
+                category: "Strength of synchronous modes",
+              },
+              {
+                text: "A night-shift worker completes the week's activity at 4 a.m.",
+                category: "Strength of asynchronous modes",
+              },
+              {
+                text: "A learner replays a demonstration three times until they can see the step they missed",
+                category: "Strength of asynchronous modes",
+              },
+              {
+                text: "A group builds an idea together in a fast exchange, each person adding to the last",
+                category: "Strength of synchronous modes",
+              },
+              {
+                text: "A learner who prefers to think before speaking writes a careful post the next morning",
+                category: "Strength of asynchronous modes",
+              },
+              {
+                text: "A role-play is paused at the critical moment so the observer can give feedback",
+                category: "Strength of synchronous modes",
+              },
+              {
+                text: "Every cohort meets exactly the same accurate account of a policy",
+                category: "Strength of asynchronous modes",
+              },
+              {
+                text: "The shared sense of an event makes learners more likely to turn up prepared",
+                category: "Strength of synchronous modes",
+              },
             ],
-            explain:
-              "Synchronous modes are strong where responsiveness matters: reading learners in the moment, fast exchange, live feedback and a shared event. Asynchronous modes are strong where flexibility, consistency, repetition and thinking time matter. Either mode can be weak if badly designed: a live session with no interaction loses its advantages.",
+            explain: "Synchronous modes are strong where responsiveness matters: reading learners in the moment, fast exchange, live feedback and a shared event. Asynchronous modes are strong where flexibility, consistency, repetition and thinking time matter. Either mode can be weak if badly designed: a live session with no interaction loses its advantages.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A software company's customer-success team spans Vancouver, Dublin and Singapore. The training lead proposes a weekly two-hour live lecture on new product features, held at 9 a.m. Dublin time.",
+              scenario: "A software company's customer-success team spans Vancouver, Dublin and Singapore. The training lead proposes a weekly two-hour live lecture on new product features, held at 9 a.m. Dublin time.",
               prompt: "What is the strongest objection based on this lesson?",
               options: [
                 "Live sessions are never appropriate for product training, because features change too often to teach live.",
@@ -492,7 +704,11 @@ Many teams use a simple rule: **synchronous by exception**. They list the activi
             "Keep live time for what genuinely needs it: synchronous by exception.",
           ],
           resources: [
-            { title: "Synchronous learning (Wikipedia)", url: "https://en.wikipedia.org/wiki/Synchronous_learning", note: "Synchronous and asynchronous learning compared" },
+            {
+              title: "Synchronous learning (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Synchronous_learning",
+              note: "Synchronous and asynchronous learning compared",
+            },
           ],
         },
       ],
@@ -521,24 +737,23 @@ Many teams use a simple rule: **synchronous by exception**. They list the activi
             type: "multi",
             prompt: "Which statements about the Christensen Institute's models are accurate? Select all that apply.",
             options: [
+              "In an individual rotation, learners do not necessarily visit every station",
+              "Flex is the most advanced model and should be the goal of every blend",
               "In a flipped classroom, the main delivery of content happens online away from the classroom",
               "Enriched virtual learners attend required face-to-face sessions but do not attend every day",
-              "Flex is the most advanced model and should be the goal of every blend",
-              "In an individual rotation, learners do not necessarily visit every station",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 2, 3],
             feedback: [
+              "Yes: each learner follows a personal schedule.",
+              "No: the models are not ranked; each fits different constraints.",
               "Yes: moving content delivery online is what defines a flip.",
               "Yes: required sessions plus remote learning distinguishes enriched virtual from both flipped and fully online.",
-              "No: the models are not ranked; each fits different constraints.",
-              "Yes: each learner follows a personal schedule.",
             ],
             explain: "The models describe structure. They are not a ladder of quality.",
           },
           {
             type: "scenario",
-            scenario:
-              "A law firm's trainee programme has trainees attend a required in-person workshop on the first Friday of each month. Between workshops they complete online modules and assignments wherever they are working.",
+            scenario: "A law firm's trainee programme has trainees attend a required in-person workshop on the first Friday of each month. Between workshops they complete online modules and assignments wherever they are working.",
             prompt: "Which model does this programme most resemble, and why?",
             options: [
               "Enriched virtual: required face-to-face sessions, remote learning between them",
@@ -575,8 +790,7 @@ Many teams use a simple rule: **synchronous by exception**. They list the activi
           {
             type: "short",
             prompt: "A manager says: \"Our onboarding is blended: we film the welcome talk and also give it live on day one.\" In two or three sentences, explain why this is not a designed blend and suggest one change that would make it one.",
-            modelAnswer:
-              "Filming the talk and giving it live duplicates one mode, exposition, so neither mode does a distinct job and nothing connects them. A better design would put the welcome content online before day one with a few questions for new starters to answer, then use the live session to discuss their answers and meet the team.",
+            modelAnswer: "Filming the talk and giving it live duplicates one mode, exposition, so neither mode does a distinct job and nothing connects them. A better design would put the welcome content online before day one with a few questions for new starters to answer, then use the live session to discuss their answers and meet the team.",
             keyPoints: [
               "Identifies the duplication: both modes deliver the same content",
               "Notes the missing connection or missing distinct purpose",
@@ -655,9 +869,18 @@ Watch, too, for stereotypes dressed as evidence. "Older staff will avoid the app
 
 Teams print personas and keep them in sight during design reviews, asking of every decision: "Could Grace do this on a Tuesday, in her store, on that connection?" After the first cohort, update the personas with what you learned. A persona that never changes was probably never tested.`,
           keyTerms: [
-            { term: "Learner persona", definition: "A short, evidence-based profile of a typical learner group, used to test design decisions." },
-            { term: "Assumption", definition: "A persona detail you have not yet checked against evidence, labelled so that it can be tested." },
-            { term: "Learning styles myth", definition: "The unsupported belief that learning improves when teaching matches a learner's preferred sensory style." },
+            {
+              term: "Learner persona",
+              definition: "A short, evidence-based profile of a typical learner group, used to test design decisions.",
+            },
+            {
+              term: "Assumption",
+              definition: "A persona detail you have not yet checked against evidence, labelled so that it can be tested.",
+            },
+            {
+              term: "Learning styles myth",
+              definition: "The unsupported belief that learning improves when teaching matches a learner's preferred sensory style.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -665,24 +888,49 @@ Teams print personas and keep them in sight during design reviews, asking of eve
             prompt: "Sort each line from a draft persona by whether it is useful design evidence or a stereotype, myth or irrelevant detail.",
             categories: ["Useful design evidence", "Stereotype, myth or irrelevant"],
             items: [
-              { text: "Works rotating twelve-hour shifts: four days on, four off", category: "Useful design evidence" },
-              { text: "Shares a laptop with two teenagers in the evenings", category: "Useful design evidence" },
-              { text: "Is a visual learner, so needs everything presented as diagrams", category: "Stereotype, myth or irrelevant" },
-              { text: "Older staff will not use a learning app", category: "Stereotype, myth or irrelevant" },
-              { text: "Has completed the induction but has never written a staff rota", category: "Useful design evidence" },
-              { text: "The store's only computer is in the back office and is often in use", category: "Useful design evidence" },
-              { text: "Favourite colour is blue", category: "Stereotype, myth or irrelevant" },
-              { text: "Worries about managing people who used to be peers", category: "Useful design evidence" },
-              { text: "Younger staff need everything turned into a game", category: "Stereotype, myth or irrelevant" },
+              {
+                text: "Works rotating twelve-hour shifts: four days on, four off",
+                category: "Useful design evidence",
+              },
+              {
+                text: "Shares a laptop with two teenagers in the evenings",
+                category: "Useful design evidence",
+              },
+              {
+                text: "Is a visual learner, so needs everything presented as diagrams",
+                category: "Stereotype, myth or irrelevant",
+              },
+              {
+                text: "Older staff will not use a learning app",
+                category: "Stereotype, myth or irrelevant",
+              },
+              {
+                text: "Has completed the induction but has never written a staff rota",
+                category: "Useful design evidence",
+              },
+              {
+                text: "The store's only computer is in the back office and is often in use",
+                category: "Useful design evidence",
+              },
+              {
+                text: "Favourite colour is blue",
+                category: "Stereotype, myth or irrelevant",
+              },
+              {
+                text: "Worries about managing people who used to be peers",
+                category: "Useful design evidence",
+              },
+              {
+                text: "Younger staff need everything turned into a game",
+                category: "Stereotype, myth or irrelevant",
+              },
             ],
-            explain:
-              "Useful evidence changes a design decision: shift patterns, device access, starting point and worries all do. Learning styles are a myth, generational claims are stereotypes unless your evidence shows a pattern, and personal trivia changes nothing.",
+            explain: "Useful evidence changes a design decision: shift patterns, device access, starting point and worries all do. Learning styles are a myth, generational claims are stereotypes unless your evidence shows a pattern, and personal trivia changes nothing.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A colleague builds four personas for a warehouse safety programme from a single conversation with the head of operations at head office. No warehouse staff were consulted.",
+              scenario: "A colleague builds four personas for a warehouse safety programme from a single conversation with the head of operations at head office. No warehouse staff were consulted.",
               prompt: "What is the main weakness, and what would you do?",
               options: [
                 "There are too many personas; merge them into one average learner so the design team has a single, clear target.",
@@ -724,8 +972,16 @@ Teams print personas and keep them in sight during design reviews, asking of eve
             "Record what changes design, such as time, devices, place, starting point and worries, never learning styles.",
           ],
           resources: [
-            { title: "Persona (user experience) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Persona_(user_experience)", note: "Where personas come from and how they are used" },
-            { title: "Learning styles (Wikipedia)", url: "https://en.wikipedia.org/wiki/Learning_styles", note: "Summary of the evidence against matching teaching to learning styles" },
+            {
+              title: "Persona (user experience) (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Persona_(user_experience)",
+              note: "Where personas come from and how they are used",
+            },
+            {
+              title: "Learning styles (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Learning_styles",
+              note: "Summary of the evidence against matching teaching to learning styles",
+            },
           ],
         },
         {
@@ -780,31 +1036,59 @@ Motivation cannot create bandwidth, cover a night shift or collect a child from 
 
 The single biggest lever in workplace blends is often protected time: an agreement with managers that learners get, say, two hours a week in work time. Designers raise it with sponsors early, put the weekly load in writing, and record the inventory in the design document so that later changes, such as adding a live session, can be checked against it.`,
           keyTerms: [
-            { term: "Constraint inventory", definition: "A list of the practical limits on learners' participation, with design responses." },
-            { term: "Hard constraint", definition: "A limit that makes participation impossible, such as a shift that clashes with the only live slot." },
-            { term: "Soft constraint", definition: "A limit that makes participation harder or less pleasant but not impossible." },
-            { term: "Protected time", definition: "Study time agreed with managers as part of the working week." },
+            {
+              term: "Constraint inventory",
+              definition: "A list of the practical limits on learners' participation, with design responses.",
+            },
+            {
+              term: "Hard constraint",
+              definition: "A limit that makes participation impossible, such as a shift that clashes with the only live slot.",
+            },
+            {
+              term: "Soft constraint",
+              definition: "A limit that makes participation harder or less pleasant but not impossible.",
+            },
+            {
+              term: "Protected time",
+              definition: "Study time agreed with managers as part of the working week.",
+            },
           ],
           exercise: {
             type: "match",
             title: "Match the constraint to the response",
             prompt: "Match each constraint from a constraint inventory to the design response that best addresses it.",
             pairs: [
-              ["Learners work rotating night shifts", "Run each live session twice and provide an asynchronous equivalent"],
-              ["Learners are spread from Mexico City to Manila", "Rotate live session times and keep the core asynchronous"],
-              ["Many learners rely on expensive mobile data", "Offer audio-only and downloadable versions with transcripts"],
-              ["Several learners care for young children after school", "Use deadline windows and avoid compulsory early-evening sessions"],
-              ["Learners will study on the shop floor during quiet periods", "Break activities into short units that make sense on their own, with captions"],
-              ["Managers expect learning to happen in personal time", "Agree protected study time with managers and state the weekly load in writing"],
+              [
+                "Learners work rotating night shifts",
+                "Run each live session twice and provide an asynchronous equivalent",
+              ],
+              [
+                "Learners are spread from Mexico City to Manila",
+                "Rotate live session times and keep the core asynchronous",
+              ],
+              [
+                "Many learners rely on expensive mobile data",
+                "Offer audio-only and downloadable versions with transcripts",
+              ],
+              [
+                "Several learners care for young children after school",
+                "Use deadline windows and avoid compulsory early-evening sessions",
+              ],
+              [
+                "Learners will study on the shop floor during quiet periods",
+                "Break activities into short units that make sense on their own, with captions",
+              ],
+              [
+                "Managers expect learning to happen in personal time",
+                "Agree protected study time with managers and state the weekly load in writing",
+              ],
             ],
-            explain:
-              "Each response targets the specific limit: repeated sessions for shifts, rotation and an asynchronous core for time zones, low-data formats for data costs, flexible windows for caring, short captioned units for busy places, and protected time for workload.",
+            explain: "Each response targets the specific limit: repeated sessions for shifts, rotation and an asynchronous core for time zones, low-data formats for data costs, flexible windows for caring, short captioned units for busy places, and protected time for workload.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A community health service plans a blended course for district nurses. The inventory shows that most nurses cannot leave patients during a fixed one-hour window each weekday, but a third say they would rather not study on Fridays.",
+              scenario: "A community health service plans a blended course for district nurses. The inventory shows that most nurses cannot leave patients during a fixed one-hour window each weekday, but a third say they would rather not study on Fridays.",
               prompt: "Which constraint should shape the structure of the blend?",
               options: [
                 "Neither; nurses should rearrange their visits.",
@@ -911,10 +1195,22 @@ A timetable shows what the programme does and when. A journey map shows what the
 
 Designers often build first drafts of maps with learners in a short workshop, using sticky notes on a wall or a shared board, then tidy them into the template. The finished map briefs facilitators, shows sponsors where support costs time, and becomes a checklist for evaluation: did the pain points you predicted actually happen?`,
           keyTerms: [
-            { term: "Learning journey map", definition: "A stage-by-stage account of one persona's experience of a programme, with touchpoints, actions, feelings, pain points and support." },
-            { term: "Touchpoint", definition: "Any point at which a learner meets the programme." },
-            { term: "Pain point", definition: "A moment in the journey that is confusing, effortful or likely to go wrong." },
-            { term: "Handover", definition: "The move from one mode to another, such as leaving a live session to start online work alone." },
+            {
+              term: "Learning journey map",
+              definition: "A stage-by-stage account of one persona's experience of a programme, with touchpoints, actions, feelings, pain points and support.",
+            },
+            {
+              term: "Touchpoint",
+              definition: "Any point at which a learner meets the programme.",
+            },
+            {
+              term: "Pain point",
+              definition: "A moment in the journey that is confusing, effortful or likely to go wrong.",
+            },
+            {
+              term: "Handover",
+              definition: "The move from one mode to another, such as leaving a live session to start online work alone.",
+            },
           ],
           exercise: {
             type: "order",
@@ -929,14 +1225,12 @@ Designers often build first drafts of maps with learners in a short workshop, us
               "Mark pain points, especially at handovers between modes",
               "Add support and design responses, then test the map with learners",
             ],
-            explain:
-              "A map follows one persona across stages. Touchpoints and actions come before feelings, because feelings attach to specific moments. Pain points then show where support is needed, and testing with learners checks that the map reflects reality rather than the designer's guesses.",
+            explain: "A map follows one persona across stages. Touchpoints and actions come before feelings, because feelings attach to specific moments. Pain points then show where support is needed, and testing with learners checks that the map reflects reality rather than the designer's guesses.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A designer shares a journey map for an apprenticeship. It lists every session, module and deadline by week, with dates and locations, but has no other lanes.",
+              scenario: "A designer shares a journey map for an apprenticeship. It lists every session, module and deadline by week, with dates and locations, but has no other lanes.",
               prompt: "What feedback is most useful?",
               options: [
                 "It is a timetable: add actions, feelings, pain points and support.",
@@ -978,7 +1272,11 @@ Designers often build first drafts of maps with learners in a short workshop, us
             "Take feelings and pain points from evidence, mark assumptions, and test the map with learners.",
           ],
           resources: [
-            { title: "Customer journey (Wikipedia)", url: "https://en.wikipedia.org/wiki/Customer_journey", note: "The service-design idea that learning journey maps adapt" },
+            {
+              title: "Customer journey (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Customer_journey",
+              note: "The service-design idea that learning journey maps adapt",
+            },
           ],
         },
       ],
@@ -1007,24 +1305,23 @@ Designers often build first drafts of maps with learners in a short workshop, us
             type: "multi",
             prompt: "A constraint inventory for a global customer-support team shows learners in five time zones, many on rotating shifts. Which design responses fit? Select all that apply.",
             options: [
-              "Keep the core content asynchronous",
+              "Provide an asynchronous route for anyone who cannot attend a live session",
               "Run each live session at two or more times, or rotate the time",
               "Hold one compulsory live session at a time convenient for head office",
-              "Provide an asynchronous route for anyone who cannot attend a live session",
+              "Keep the core content asynchronous",
             ],
             answers: [0, 1, 3],
             feedback: [
-              "Yes: an asynchronous core fits every time zone and shift pattern.",
+              "Yes: an asynchronous route means a missed session does not mean missed learning.",
               "Yes: repeated or rotating slots share the inconvenience fairly.",
               "No: a single compulsory slot creates a hard barrier for some regions and shifts.",
-              "Yes: an asynchronous route means a missed session does not mean missed learning.",
+              "Yes: an asynchronous core fits every time zone and shift pattern.",
             ],
             explain: "Time zones and shifts are hard constraints. They call for an asynchronous core, repeated or rotating live times, and alternative routes.",
           },
           {
             type: "scenario",
-            scenario:
-              "A journey map for a nursing preceptorship shows a pain point in week 3: newly qualified nurses finish an online module on medication errors, then go straight onto a busy ward with no chance to ask questions until a live session in week 6.",
+            scenario: "A journey map for a nursing preceptorship shows a pain point in week 3: newly qualified nurses finish an online module on medication errors, then go straight onto a busy ward with no chance to ask questions until a live session in week 6.",
             prompt: "Which design response best addresses this pain point?",
             options: [
               "Add a week-3 check-in with a preceptor, linked to the week 6 session.",
@@ -1062,8 +1359,7 @@ Designers often build first drafts of maps with learners in a short workshop, us
           {
             type: "short",
             prompt: "Explain why a persona that says \"auditory learner: prefers podcasts\" is a problem, and say what you would record instead.",
-            modelAnswer:
-              "Matching teaching to a learning style is not supported by evidence, so the line could lead to designing one format for one group. I would record details that change design decisions, such as when and where the learner can study, what device and connection they have, and what they can already do. All learners would then get well-chosen formats, for example audio with transcripts.",
+            modelAnswer: "Matching teaching to a learning style is not supported by evidence, so the line could lead to designing one format for one group. I would record details that change design decisions, such as when and where the learner can study, what device and connection they have, and what they can already do. All learners would then get well-chosen formats, for example audio with transcripts.",
             keyPoints: [
               "States that learning styles are a myth or unsupported by evidence",
               "Explains the risk of designing a single format for a group",
@@ -1135,9 +1431,18 @@ It feels natural to keep difficult material for the live session, where an exper
 
 Subject experts often want everything live, because live teaching is what they know and trust. The four questions give you a neutral basis for the conversation. Run them together, activity by activity, and record the answers. Experts usually agree to move exposition online once they see that it buys more live time for the practice and discussion they care about most.`,
           keyTerms: [
-            { term: "Four questions", definition: "Live feedback, fast exchange, complex judgement, and shared place or equipment: tests for whether an activity needs people together." },
-            { term: "Exposition", definition: "Explaining content such as concepts, policies or procedures." },
-            { term: "Practice with feedback", definition: "Learners perform a task and receive comments that help them improve." },
+            {
+              term: "Four questions",
+              definition: "Live feedback, fast exchange, complex judgement, and shared place or equipment: tests for whether an activity needs people together.",
+            },
+            {
+              term: "Exposition",
+              definition: "Explaining content such as concepts, policies or procedures.",
+            },
+            {
+              term: "Practice with feedback",
+              definition: "Learners perform a task and receive comments that help them improve.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -1145,23 +1450,45 @@ Subject experts often want everything live, because live teaching is what they k
             prompt: "Sort each activity by the mode it usually suits best. Use the four questions, and read the explanation afterwards for the cases that can go either way.",
             categories: ["Usually best live", "Usually best asynchronous"],
             items: [
-              { text: "Practising how to break bad news to a customer, with an observer giving feedback on tone", category: "Usually best live" },
-              { text: "Learning the steps of the new expenses policy", category: "Usually best asynchronous" },
-              { text: "Debating which of three ambiguous safeguarding cases needs escalation", category: "Usually best live" },
-              { text: "Stepping through a worked example of a pivot table", category: "Usually best asynchronous" },
-              { text: "Practising a manual-handling technique with a hoist and a trainer watching", category: "Usually best live" },
-              { text: "Answering ten practice questions with automatic feedback", category: "Usually best asynchronous" },
-              { text: "Writing a reflection on how the first week of the new role went", category: "Usually best asynchronous" },
-              { text: "Meeting the cohort and agreeing ways of working at the start of a programme", category: "Usually best live" },
+              {
+                text: "Practising how to break bad news to a customer, with an observer giving feedback on tone",
+                category: "Usually best live",
+              },
+              {
+                text: "Learning the steps of the new expenses policy",
+                category: "Usually best asynchronous",
+              },
+              {
+                text: "Debating which of three ambiguous safeguarding cases needs escalation",
+                category: "Usually best live",
+              },
+              {
+                text: "Stepping through a worked example of a pivot table",
+                category: "Usually best asynchronous",
+              },
+              {
+                text: "Practising a manual-handling technique with a hoist and a trainer watching",
+                category: "Usually best live",
+              },
+              {
+                text: "Answering ten practice questions with automatic feedback",
+                category: "Usually best asynchronous",
+              },
+              {
+                text: "Writing a reflection on how the first week of the new role went",
+                category: "Usually best asynchronous",
+              },
+              {
+                text: "Meeting the cohort and agreeing ways of working at the start of a programme",
+                category: "Usually best live",
+              },
             ],
-            explain:
-              "Live time suits activities that need feedback in the moment, fast exchange, complex judgement or shared equipment. Exposition, worked examples, auto-marked practice and reflection usually work better asynchronously, where learners control pace. Some cases can move: a debate on ambiguous cases can start with asynchronous posts, and a reflection can be discussed live afterwards. Write down the reason for each choice.",
+            explain: "Live time suits activities that need feedback in the moment, fast exchange, complex judgement or shared equipment. Exposition, worked examples, auto-marked practice and reflection usually work better asynchronously, where learners control pace. Some cases can move: a debate on ambiguous cases can start with asynchronous posts, and a reflection can be discussed live afterwards. Write down the reason for each choice.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A cyber security lead wants to spend the whole of a three-hour live session explaining how phishing attacks work, \"because it's complicated\". The outcome is \"Decide whether an unfamiliar email is a phishing attempt and report it correctly.\"",
+              scenario: "A cyber security lead wants to spend the whole of a three-hour live session explaining how phishing attacks work, \"because it's complicated\". The outcome is \"Decide whether an unfamiliar email is a phishing attempt and report it correctly.\"",
               prompt: "What would you suggest?",
               options: [
                 "Keep the session as planned: complicated content needs an expert.",
@@ -1203,7 +1530,11 @@ Subject experts often want everything live, because live teaching is what they k
             "Difficult practice and judgement earn live time; difficult explanation often works better asynchronously.",
           ],
           resources: [
-            { title: "Active learning (Wikipedia)", url: "https://en.wikipedia.org/wiki/Active_learning", note: "Background on learner activity in teaching" },
+            {
+              title: "Active learning (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Active_learning",
+              note: "Background on learner activity in teaching",
+            },
           ],
         },
         {
@@ -1268,9 +1599,18 @@ A tempting shortcut is to split by type: all the theory in the online weeks, all
 
 The table often lives in a spreadsheet during design and is pasted into the design document for sign-off. Reviewers read across each row and down the **Feeds into** column. An empty connection, a live row with no reason, or a total that breaks the constraint inventory is the first thing they will ask about.`,
           keyTerms: [
-            { term: "Mode allocation table", definition: "A table that records each activity's outcome, mode, rationale, connection to the next mode, evidence and time." },
-            { term: "Feeds into", definition: "The column recording what a learner carries from one activity into the next mode; an empty cell signals a broken connection." },
-            { term: "Interleaving modes", definition: "Alternating preparation, live practice and application for each outcome, rather than separating all theory from all practice." },
+            {
+              term: "Mode allocation table",
+              definition: "A table that records each activity's outcome, mode, rationale, connection to the next mode, evidence and time.",
+            },
+            {
+              term: "Feeds into",
+              definition: "The column recording what a learner carries from one activity into the next mode; an empty cell signals a broken connection.",
+            },
+            {
+              term: "Interleaving modes",
+              definition: "Alternating preparation, live practice and application for each outcome, rather than separating all theory from all practice.",
+            },
           ],
           exercise: {
             type: "reflect",
@@ -1293,8 +1633,7 @@ The table often lives in a spreadsheet during design and is pasted into the desi
           check: [
             {
               type: "scenario",
-              scenario:
-                "Reviewing a colleague's mode allocation table, you find that the Feeds into column is empty for every live row.",
+              scenario: "Reviewing a colleague's mode allocation table, you find that the Feeds into column is empty for every live row.",
               prompt: "What does this most likely tell you?",
               options: [
                 "Live sessions do not need a Feeds into entry, only asynchronous rows do.",
@@ -1389,9 +1728,18 @@ Re-teaching feels kind, but it teaches everyone that the pre-work is optional, a
 
 Designers piloting a flip often watch two numbers: how many learners complete the pre-work, and how much session time goes on application rather than explanation. If completion falls, the pre-work is usually too long, too passive or not visibly used. If application time shrinks, facilitators may need a facilitation plan that protects it, which is the subject of module 4.`,
           keyTerms: [
-            { term: "Pre-work", definition: "The asynchronous preparation learners complete before a flipped session." },
-            { term: "Pre-work check", definition: "A short, usually auto-marked task that gives learners feedback and the facilitator data before a session." },
-            { term: "Catch-up route", definition: "A short, separate activity for learners who missed pre-work, so the session does not re-teach it to everyone." },
+            {
+              term: "Pre-work",
+              definition: "The asynchronous preparation learners complete before a flipped session.",
+            },
+            {
+              term: "Pre-work check",
+              definition: "A short, usually auto-marked task that gives learners feedback and the facilitator data before a session.",
+            },
+            {
+              term: "Catch-up route",
+              definition: "A short, separate activity for learners who missed pre-work, so the session does not re-teach it to everyone.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -1399,23 +1747,45 @@ Designers piloting a flip often watch two numbers: how many learners complete th
             prompt: "Sort each design choice by its likely effect on a flipped design.",
             categories: ["Strengthens the flip", "Weakens the flip"],
             items: [
-              { text: "Pre-work is a 45-minute recorded lecture with no questions", category: "Weakens the flip" },
-              { text: "The session opens with the pre-work question most learners got wrong", category: "Strengthens the flip" },
-              { text: "The facilitator re-teaches the pre-work for anyone who missed it, at the start of the session", category: "Weakens the flip" },
-              { text: "Learners see an estimated time for the pre-work, based on what they told you they can give", category: "Strengthens the flip" },
-              { text: "Most session time goes on cases harder than the pre-work, with feedback on reasoning", category: "Strengthens the flip" },
-              { text: "Pre-work results are collected but nobody looks at them before the session", category: "Weakens the flip" },
-              { text: "Learners who missed pre-work spend ten minutes on a summary card, then join a group", category: "Strengthens the flip" },
-              { text: "The session repeats the pre-work examples so that everyone is on the same page", category: "Weakens the flip" },
+              {
+                text: "Pre-work is a 45-minute recorded lecture with no questions",
+                category: "Weakens the flip",
+              },
+              {
+                text: "The session opens with the pre-work question most learners got wrong",
+                category: "Strengthens the flip",
+              },
+              {
+                text: "The facilitator re-teaches the pre-work for anyone who missed it, at the start of the session",
+                category: "Weakens the flip",
+              },
+              {
+                text: "Learners see an estimated time for the pre-work, based on what they told you they can give",
+                category: "Strengthens the flip",
+              },
+              {
+                text: "Most session time goes on cases harder than the pre-work, with feedback on reasoning",
+                category: "Strengthens the flip",
+              },
+              {
+                text: "Pre-work results are collected but nobody looks at them before the session",
+                category: "Weakens the flip",
+              },
+              {
+                text: "Learners who missed pre-work spend ten minutes on a summary card, then join a group",
+                category: "Strengthens the flip",
+              },
+              {
+                text: "The session repeats the pre-work examples so that everyone is on the same page",
+                category: "Weakens the flip",
+              },
             ],
-            explain:
-              "A strong flip has short, active, checked pre-work that the session visibly uses, and spends session time on application with feedback. Re-teaching, unused results and passive or overlong pre-work teach learners that the pre-work does not matter.",
+            explain: "A strong flip has short, active, checked pre-work that the session visibly uses, and spends session time on application with feedback. Re-teaching, unused results and passive or overlong pre-work teach learners that the pre-work does not matter.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "In the third week of a flipped course for new project managers, only about a third of learners complete the pre-work. The pre-work is a 30-minute video. The facilitator spends the first half of each session summarising it.",
+              scenario: "In the third week of a flipped course for new project managers, only about a third of learners complete the pre-work. The pre-work is a 30-minute video. The facilitator spends the first half of each session summarising it.",
               prompt: "Which change is most likely to help?",
               options: [
                 "Make the video longer so it covers more.",
@@ -1457,7 +1827,11 @@ Designers piloting a flip often watch two numbers: how many learners complete th
             "Do not re-teach missed pre-work to everyone; offer a short catch-up route and treat repeated misses as an early-warning sign.",
           ],
           resources: [
-            { title: "Flipped classroom (Wikipedia)", url: "https://en.wikipedia.org/wiki/Flipped_classroom", note: "Background on flipped designs and their variations" },
+            {
+              title: "Flipped classroom (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Flipped_classroom",
+              note: "Background on flipped designs and their variations",
+            },
           ],
         },
       ],
@@ -1487,23 +1861,22 @@ Designers piloting a flip often watch two numbers: how many learners complete th
             prompt: "Which entries would a reviewer flag in a mode allocation table? Select all that apply.",
             options: [
               "A live row whose Why this mode cell says \"more engaging\"",
+              "Weekly asynchronous totals well above the time learners said they have",
               "A live row with an empty Feeds into cell",
               "An asynchronous worked example with the reason \"own pace\"",
-              "Weekly asynchronous totals well above the time learners said they have",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 1, 2],
             feedback: [
               "Yes: \"more engaging\" names none of the four questions and could justify anything.",
+              "Yes: totals must fit the constraint inventory.",
               "Yes: an empty connection means live work is not carried forward.",
               "No: this is a sound reason for an asynchronous worked example.",
-              "Yes: totals must fit the constraint inventory.",
             ],
             explain: "Reviewers look for vague reasons, broken connections and totals that break the constraint inventory.",
           },
           {
             type: "scenario",
-            scenario:
-              "A secondary-school history department has flipped Year 10 lessons. Pre-work is a ten-minute video with three questions. Results show most pupils misread one source. The teacher's plan for the lesson begins with a 20-minute recap of the whole video.",
+            scenario: "A secondary-school history department has flipped Year 10 lessons. Pre-work is a ten-minute video with three questions. Results show most pupils misread one source. The teacher's plan for the lesson begins with a 20-minute recap of the whole video.",
             prompt: "How should the lesson plan change?",
             options: [
               "Keep the recap so that everyone starts equal.",
@@ -1541,8 +1914,7 @@ Designers piloting a flip often watch two numbers: how many learners complete th
           {
             type: "short",
             prompt: "A subject expert insists that the most difficult topic in a course must be taught live \"because it's hard\". Explain how you would respond, using the ideas in this module.",
-            modelAnswer:
-              "I would agree that the topic deserves the expert's time, but suggest that the explanation itself may work better asynchronously, where learners can pause and replay it. Live time is most valuable for practising and applying the difficult idea with feedback and for discussing ambiguous cases. Running the four questions together on each activity would show which parts need the expert in the room.",
+            modelAnswer: "I would agree that the topic deserves the expert's time, but suggest that the explanation itself may work better asynchronously, where learners can pause and replay it. Live time is most valuable for practising and applying the difficult idea with feedback and for discussing ambiguous cases. Running the four questions together on each activity would show which parts need the expert in the room.",
             keyPoints: [
               "Distinguishes difficult explanation from difficult practice or judgement",
               "Notes that asynchronous explanation lets learners control pace",
@@ -1618,9 +1990,18 @@ Experienced facilitators adapt constantly, but they adapt from a plan. A plan ma
 
 Teams rehearse new sessions with the plan in hand and adjust the timings afterwards. The producer gets a copy annotated with technical cues, such as when to open breakout rooms. The finished plan goes into the facilitator guide, which module 7 covers.`,
           keyTerms: [
-            { term: "Facilitation plan", definition: "A timed plan stating, for each segment, the purpose, what the facilitator and learners do, materials and flex options." },
-            { term: "Flex segment", definition: "A part of a session marked in advance as one that can shrink or grow without losing the outcome." },
-            { term: "Buffer", definition: "Unallocated minutes, usually at the end, that absorb late starts and overruns." },
+            {
+              term: "Facilitation plan",
+              definition: "A timed plan stating, for each segment, the purpose, what the facilitator and learners do, materials and flex options.",
+            },
+            {
+              term: "Flex segment",
+              definition: "A part of a session marked in advance as one that can shrink or grow without losing the outcome.",
+            },
+            {
+              term: "Buffer",
+              definition: "Unallocated minutes, usually at the end, that absorb late starts and overruns.",
+            },
           ],
           exercise: {
             type: "order",
@@ -1635,14 +2016,12 @@ Teams rehearse new sessions with the plan in hand and adjust the timings afterwa
               "Add start times, a buffer and flex segments",
               "Rehearse the session and adjust the timings",
             ],
-            explain:
-              "Start from outcomes and pre-work, then protect time for the core application activities before building the opening and close around them. Actions, materials and timings follow, and a rehearsal tests whether the timings are realistic.",
+            explain: "Start from outcomes and pre-work, then protect time for the core application activities before building the opening and close around them. Actions, materials and timings follow, and a rehearsal tests whether the timings are realistic.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A draft facilitation plan for a two-hour live session has a Learners do entry of \"listen and take notes\" for the first 75 minutes, followed by 30 minutes of group work and 15 minutes of questions.",
+              scenario: "A draft facilitation plan for a two-hour live session has a Learners do entry of \"listen and take notes\" for the first 75 minutes, followed by 30 minutes of group work and 15 minutes of questions.",
               prompt: "What is the most useful feedback?",
               options: [
                 "The plan is fine: 30 minutes of group work is enough.",
@@ -1734,10 +2113,22 @@ Activity is not the same as learning. A lively game that has nothing to do with 
 
 Facilitators build a small personal repertoire of techniques they can run confidently in person and online, and they reuse them across sessions so that learners know the routine. A familiar structure, such as "think, pair, then share", cuts the time spent on instructions and leaves more for the work itself.`,
           keyTerms: [
-            { term: "Active learning", definition: "Teaching in which learners do something with the material, such as answer, explain, decide or practise." },
-            { term: "Think-pair-share", definition: "Learners think alone, discuss with a partner, then share with the group." },
-            { term: "Peer instruction", definition: "Learners vote on a conceptual question, discuss with peers, then vote again." },
-            { term: "Jigsaw", definition: "Groups master one part each, then regroup so that each new group contains an expert on every part." },
+            {
+              term: "Active learning",
+              definition: "Teaching in which learners do something with the material, such as answer, explain, decide or practise.",
+            },
+            {
+              term: "Think-pair-share",
+              definition: "Learners think alone, discuss with a partner, then share with the group.",
+            },
+            {
+              term: "Peer instruction",
+              definition: "Learners vote on a conceptual question, discuss with peers, then vote again.",
+            },
+            {
+              term: "Jigsaw",
+              definition: "Groups master one part each, then regroup so that each new group contains an expert on every part.",
+            },
           ],
           exercise: {
             type: "match",
@@ -1746,19 +2137,29 @@ Facilitators build a small personal repertoire of techniques they can run confid
             pairs: [
               ["Several confident voices dominate every discussion", "Structured rounds"],
               ["Many learners hold the same misconception about a concept", "Peer instruction"],
-              ["Learners must practise a difficult conversation and get feedback", "Triad role-play with an observer checklist"],
-              ["Four related policies must be covered in limited time, and everyone should explain one", "Jigsaw"],
-              ["You want every learner to commit to an answer before hearing others", "Think-pair-share"],
-              ["You need evidence of what learners took away, to shape the next online task", "Exit question"],
+              [
+                "Learners must practise a difficult conversation and get feedback",
+                "Triad role-play with an observer checklist",
+              ],
+              [
+                "Four related policies must be covered in limited time, and everyone should explain one",
+                "Jigsaw",
+              ],
+              [
+                "You want every learner to commit to an answer before hearing others",
+                "Think-pair-share",
+              ],
+              [
+                "You need evidence of what learners took away, to shape the next online task",
+                "Exit question",
+              ],
             ],
-            explain:
-              "Each technique solves a specific problem: rounds share airtime, peer instruction exposes and fixes misconceptions, triads give practice with feedback, jigsaws spread coverage and teaching, think-pair-share secures individual commitment, and exit questions produce evidence for the next mode.",
+            explain: "Each technique solves a specific problem: rounds share airtime, peer instruction exposes and fixes misconceptions, triads give practice with feedback, jigsaws spread coverage and teaching, think-pair-share secures individual commitment, and exit questions produce evidence for the next mode.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A live session's outcome is \"Prioritise five competing customer complaints and justify the order.\" The facilitator plans a 15-minute energiser game about favourite holidays, then a lecture on prioritisation.",
+              scenario: "A live session's outcome is \"Prioritise five competing customer complaints and justify the order.\" The facilitator plans a 15-minute energiser game about favourite holidays, then a lecture on prioritisation.",
               prompt: "Which plan better fits the outcome?",
               options: [
                 "Keep the game, because active learning needs energy, and shorten the lecture to fit it in.",
@@ -1800,7 +2201,11 @@ Facilitators build a small personal repertoire of techniques they can run confid
             "Activity that does not engage learners with the outcome wastes live time, however lively it looks.",
           ],
           resources: [
-            { title: "Active learning (Wikipedia)", url: "https://en.wikipedia.org/wiki/Active_learning", note: "Overview of active learning and common techniques" },
+            {
+              title: "Active learning (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Active_learning",
+              note: "Overview of active learning and common techniques",
+            },
           ],
         },
         {
@@ -1862,9 +2267,18 @@ A camera shows that someone is in front of a screen, not that they are thinking 
 
 Teams run a short technical rehearsal before each new session and keep a plan B: a backup link, a dial-in number, and an agreement that the producer takes over if the facilitator drops. The producer's annotated copy of the facilitation plan lists every room opening, poll and document link in order.`,
           keyTerms: [
-            { term: "Producer", definition: "A second person in a virtual session who manages technology, rooms, chat and access needs." },
-            { term: "Waterfall chat", definition: "Everyone types an answer and sends it at the same moment, so answers arrive together." },
-            { term: "Cameras-optional norm", definition: "An agreement that cameras are welcome but never required, with other ways to show presence." },
+            {
+              term: "Producer",
+              definition: "A second person in a virtual session who manages technology, rooms, chat and access needs.",
+            },
+            {
+              term: "Waterfall chat",
+              definition: "Everyone types an answer and sends it at the same moment, so answers arrive together.",
+            },
+            {
+              term: "Cameras-optional norm",
+              definition: "An agreement that cameras are welcome but never required, with other ways to show presence.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -1872,23 +2286,45 @@ Teams run a short technical rehearsal before each new session and keep a plan B:
             prompt: "Sort each facilitation choice by its likely effect on a live virtual session.",
             categories: ["Helps the session work", "Likely to stall the session"],
             items: [
-              { text: "Sending groups to breakout rooms and then explaining the task in the main room", category: "Likely to stall the session" },
-              { text: "Putting the task, roles and time in a shared document every room can open", category: "Helps the session work" },
-              { text: "Asking each breakout group to record a decision in the shared document", category: "Helps the session work" },
-              { text: "Telling groups to \"have a chat about it\" for 20 minutes", category: "Likely to stall the session" },
-              { text: "A producer reads chat questions aloud at two planned points", category: "Helps the session work" },
-              { text: "The facilitator manages rooms, chat, polls and technical problems alone for 40 people", category: "Likely to stall the session" },
-              { text: "Using a waterfall chat so every learner commits to an answer", category: "Helps the session work" },
-              { text: "Having no backup plan if the facilitator's connection drops", category: "Likely to stall the session" },
+              {
+                text: "Sending groups to breakout rooms and then explaining the task in the main room",
+                category: "Likely to stall the session",
+              },
+              {
+                text: "Putting the task, roles and time in a shared document every room can open",
+                category: "Helps the session work",
+              },
+              {
+                text: "Asking each breakout group to record a decision in the shared document",
+                category: "Helps the session work",
+              },
+              {
+                text: "Telling groups to \"have a chat about it\" for 20 minutes",
+                category: "Likely to stall the session",
+              },
+              {
+                text: "A producer reads chat questions aloud at two planned points",
+                category: "Helps the session work",
+              },
+              {
+                text: "The facilitator manages rooms, chat, polls and technical problems alone for 40 people",
+                category: "Likely to stall the session",
+              },
+              {
+                text: "Using a waterfall chat so every learner commits to an answer",
+                category: "Helps the session work",
+              },
+              {
+                text: "Having no backup plan if the facilitator's connection drops",
+                category: "Likely to stall the session",
+              },
             ],
-            explain:
-              "Clear instructions that travel with the group, roles, a product, a producer and deliberate use of chat keep a virtual session working. Explaining after sending people away, product-free discussion, a facilitator doing everything alone and no plan B are common causes of stalled sessions.",
+            explain: "Clear instructions that travel with the group, roles, a product, a producer and deliberate use of chat keep a virtual session working. Explaining after sending people away, product-free discussion, a facilitator doing everything alone and no plan B are common causes of stalled sessions.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "In a virtual workshop for school governors, the facilitator notices that about half the cameras are off and announces: \"Cameras on, please, so I know you're engaged.\"",
+              scenario: "In a virtual workshop for school governors, the facilitator notices that about half the cameras are off and announces: \"Cameras on, please, so I know you're engaged.\"",
               prompt: "What would you advise instead?",
               options: [
                 "Support the facilitator: cameras are the only way to see engagement.",
@@ -1930,7 +2366,11 @@ Teams run a short technical rehearsal before each new session and keep a plan B:
             "Use chat deliberately, and set cameras-optional norms with other ways to show presence.",
           ],
           resources: [
-            { title: "Making presentations accessible (W3C WAI)", url: "https://www.w3.org/WAI/teach-advocate/accessible-presentations/", note: "Guidance that applies to live virtual sessions" },
+            {
+              title: "Making presentations accessible (W3C WAI)",
+              url: "https://www.w3.org/WAI/teach-advocate/accessible-presentations/",
+              note: "Guidance that applies to live virtual sessions",
+            },
           ],
         },
       ],
@@ -1940,12 +2380,7 @@ Teams run a short technical rehearsal before each new session and keep a plan B:
           {
             type: "single",
             prompt: "In a facilitation plan, which column most directly exposes a session that is really a lecture?",
-            options: [
-              "Materials and tools",
-              "Start time",
-              "Facilitator does",
-              "Learners do",
-            ],
+            options: ["Materials and tools", "Start time", "Facilitator does", "Learners do"],
             answer: 3,
             feedback: [
               "Materials show what is used, not whether learners are active.",
@@ -1959,24 +2394,23 @@ Teams run a short technical rehearsal before each new session and keep a plan B:
             type: "multi",
             prompt: "Which choices improve breakout rooms in a virtual session? Select all that apply.",
             options: [
-              "Putting instructions in a shared document each room can open",
-              "Assigning roles such as timekeeper and recorder",
               "Asking each room for a specific product",
+              "Assigning roles such as timekeeper and recorder",
               "Explaining the task only after people have arrived in their rooms",
+              "Putting instructions in a shared document each room can open",
             ],
-            answers: [0, 1, 2],
+            answers: [0, 1, 3],
             feedback: [
-              "Yes: learners cannot see the main screen once they are in rooms.",
-              "Yes: roles keep groups organised and ready to report.",
               "Yes: a product turns discussion into work you can use.",
+              "Yes: roles keep groups organised and ready to report.",
               "No: people in rooms cannot see or hear the main room.",
+              "Yes: learners cannot see the main screen once they are in rooms.",
             ],
             explain: "Instructions that travel with the group, roles and a product make breakout rooms work.",
           },
           {
             type: "scenario",
-            scenario:
-              "A 60-minute live virtual session on handling customer refunds runs 15 minutes late every time, and the triad practice is always the part that gets cut.",
+            scenario: "A 60-minute live virtual session on handling customer refunds runs 15 minutes late every time, and the triad practice is always the part that gets cut.",
             prompt: "What change to the facilitation plan would best protect the practice?",
             options: [
               "Move explanation into pre-work, add a buffer, flex something else.",
@@ -2013,8 +2447,7 @@ Teams run a short technical rehearsal before each new session and keep a plan B:
           {
             type: "short",
             prompt: "Explain why a cameras-optional norm is fairer than requiring cameras, and name two other ways learners can show they are present and engaged.",
-            modelAnswer:
-              "Requiring cameras can exclude learners with poor bandwidth, those who do not want to show their home, disabled learners for whom cameras are difficult, and people caring for someone off-screen; and a camera is weak evidence of engagement anyway. Learners can show presence through chat contributions, poll responses, reactions or their entries in a shared document.",
+            modelAnswer: "Requiring cameras can exclude learners with poor bandwidth, those who do not want to show their home, disabled learners for whom cameras are difficult, and people caring for someone off-screen; and a camera is weak evidence of engagement anyway. Learners can show presence through chat contributions, poll responses, reactions or their entries in a shared document.",
             keyPoints: [
               "Names at least two reasons cameras can exclude, such as bandwidth, privacy, disability, fatigue or caring",
               "Notes that camera state is weak evidence of engagement",
@@ -2097,9 +2530,18 @@ Self-pacing gives each learner maximum freedom, but it removes the shared rhythm
 
 Designers publish the weekly rhythm and each week's estimated time in the welcome information, then check the estimates against what learners report in the first cohort. Some teams keep the workload table in a spreadsheet and check it whenever an activity is added. The optional exercise below asks you to automate that check.`,
           keyTerms: [
-            { term: "Cohort-paced", definition: "Everyone works on the same material at the same time." },
-            { term: "Windowed pacing", definition: "Each week's work opens and closes on set dates, with freedom within the window." },
-            { term: "Weekly rhythm", definition: "A predictable pattern of online activities, checkpoints and live sessions that repeats each week." },
+            {
+              term: "Cohort-paced",
+              definition: "Everyone works on the same material at the same time.",
+            },
+            {
+              term: "Windowed pacing",
+              definition: "Each week's work opens and closes on set dates, with freedom within the window.",
+            },
+            {
+              term: "Weekly rhythm",
+              definition: "A predictable pattern of online activities, checkpoints and live sessions that repeats each week.",
+            },
           ],
           exercise: {
             type: "code",
@@ -2144,13 +2586,34 @@ Return an empty array if there are no activities.`,
   return weeks;
 }`,
             tests: [
-              { name: "returns an empty array when there are no activities", check: "Array.isArray(weeklyLoad([], 120)) && weeklyLoad([], 120).length === 0" },
-              { name: "adds up the minutes in one week", check: "weeklyLoad([{ week: 1, minutes: 30, mode: 'async' }, { week: 1, minutes: 60, mode: 'live' }], 120)[0].minutes === 90" },
-              { name: "counts live minutes separately", check: "weeklyLoad([{ week: 1, minutes: 30, mode: 'async' }, { week: 1, minutes: 60, mode: 'live' }], 120)[0].liveMinutes === 60" },
-              { name: "sorts weeks from lowest to highest", check: "weeklyLoad([{ week: 3, minutes: 10, mode: 'async' }, { week: 1, minutes: 10, mode: 'async' }, { week: 2, minutes: 10, mode: 'live' }], 120).map(w => w.week).join(',') === '1,2,3'" },
-              { name: "flags a week above the limit", check: "weeklyLoad([{ week: 2, minutes: 100, mode: 'async' }, { week: 2, minutes: 30, mode: 'live' }], 120)[0].overLimit === true" },
-              { name: "does not flag a week exactly at the limit", check: "weeklyLoad([{ week: 1, minutes: 60, mode: 'async' }, { week: 1, minutes: 60, mode: 'live' }], 120)[0].overLimit === false" },
-              { name: "includes only weeks that have activities", check: "weeklyLoad([{ week: 1, minutes: 20, mode: 'async' }, { week: 4, minutes: 20, mode: 'async' }], 120).length === 2" },
+              {
+                name: "returns an empty array when there are no activities",
+                check: "Array.isArray(weeklyLoad([], 120)) && weeklyLoad([], 120).length === 0",
+              },
+              {
+                name: "adds up the minutes in one week",
+                check: "weeklyLoad([{ week: 1, minutes: 30, mode: 'async' }, { week: 1, minutes: 60, mode: 'live' }], 120)[0].minutes === 90",
+              },
+              {
+                name: "counts live minutes separately",
+                check: "weeklyLoad([{ week: 1, minutes: 30, mode: 'async' }, { week: 1, minutes: 60, mode: 'live' }], 120)[0].liveMinutes === 60",
+              },
+              {
+                name: "sorts weeks from lowest to highest",
+                check: "weeklyLoad([{ week: 3, minutes: 10, mode: 'async' }, { week: 1, minutes: 10, mode: 'async' }, { week: 2, minutes: 10, mode: 'live' }], 120).map(w => w.week).join(',') === '1,2,3'",
+              },
+              {
+                name: "flags a week above the limit",
+                check: "weeklyLoad([{ week: 2, minutes: 100, mode: 'async' }, { week: 2, minutes: 30, mode: 'live' }], 120)[0].overLimit === true",
+              },
+              {
+                name: "does not flag a week exactly at the limit",
+                check: "weeklyLoad([{ week: 1, minutes: 60, mode: 'async' }, { week: 1, minutes: 60, mode: 'live' }], 120)[0].overLimit === false",
+              },
+              {
+                name: "includes only weeks that have activities",
+                check: "weeklyLoad([{ week: 1, minutes: 20, mode: 'async' }, { week: 4, minutes: 20, mode: 'async' }], 120).length === 2",
+              },
             ],
             hints: [
               "Use an object as a lookup: totals[activity.week] holds the running total for that week. If it is undefined, create it first.",
@@ -2162,8 +2625,7 @@ Return an empty array if there are no activities.`,
           check: [
             {
               type: "scenario",
-              scenario:
-                "A blended programme has a live session every Thursday that builds on the week's online case. The sponsor proposes making the online part fully self-paced \"for flexibility\".",
+              scenario: "A blended programme has a live session every Thursday that builds on the week's online case. The sponsor proposes making the online part fully self-paced \"for flexibility\".",
               prompt: "What is the main risk of this change?",
               options: [
                 "Learners will finish too quickly.",
@@ -2258,11 +2720,26 @@ A coffee-break channel nobody uses does not create social presence. Social prese
 
 Designers use the three presences as a checklist when reviewing an online week: Where will learners meet each other as people? Where will they have to think together and reach a conclusion? Where does the structure or the facilitator guide them? A week with no answer to one of these questions is a week to redesign.`,
           keyTerms: [
-            { term: "Community of Inquiry", definition: "Garrison, Anderson and Archer's framework of social, cognitive and teaching presence." },
-            { term: "Social presence", definition: "Participants present themselves as real people and trust each other enough to communicate openly." },
-            { term: "Cognitive presence", definition: "Learners construct and confirm meaning through sustained reflection and discussion." },
-            { term: "Teaching presence", definition: "The design, facilitation and direction that support social and cognitive presence." },
-            { term: "Practical inquiry", definition: "The cycle of triggering event, exploration, integration and resolution." },
+            {
+              term: "Community of Inquiry",
+              definition: "Garrison, Anderson and Archer's framework of social, cognitive and teaching presence.",
+            },
+            {
+              term: "Social presence",
+              definition: "Participants present themselves as real people and trust each other enough to communicate openly.",
+            },
+            {
+              term: "Cognitive presence",
+              definition: "Learners construct and confirm meaning through sustained reflection and discussion.",
+            },
+            {
+              term: "Teaching presence",
+              definition: "The design, facilitation and direction that support social and cognitive presence.",
+            },
+            {
+              term: "Practical inquiry",
+              definition: "The cycle of triggering event, exploration, integration and resolution.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -2270,24 +2747,49 @@ Designers use the three presences as a checklist when reviewing an online week: 
             prompt: "Sort each designer or facilitator action by the Community of Inquiry presence it mainly supports.",
             categories: ["Social presence", "Cognitive presence", "Teaching presence"],
             items: [
-              { text: "Keeping learners in the same small group for the whole programme", category: "Social presence" },
-              { text: "Asking learners to introduce themselves through a real challenge they face at work", category: "Social presence" },
-              { text: "Agreeing norms for disagreeing respectfully in discussions", category: "Social presence" },
-              { text: "Setting a case that requires the group to agree a recommendation with reasons", category: "Cognitive presence" },
-              { text: "Asking each learner to test a colleague's proposed solution against new evidence", category: "Cognitive presence" },
-              { text: "Starting a discussion with a genuine puzzle that has no obvious answer", category: "Cognitive presence" },
-              { text: "Posting a weekly summary that pulls threads together and corrects a misconception", category: "Teaching presence" },
-              { text: "Publishing a clear weekly structure with dates and time estimates", category: "Teaching presence" },
-              { text: "Stepping in when a discussion stalls, with a question that redirects it", category: "Teaching presence" },
+              {
+                text: "Keeping learners in the same small group for the whole programme",
+                category: "Social presence",
+              },
+              {
+                text: "Asking learners to introduce themselves through a real challenge they face at work",
+                category: "Social presence",
+              },
+              {
+                text: "Agreeing norms for disagreeing respectfully in discussions",
+                category: "Social presence",
+              },
+              {
+                text: "Setting a case that requires the group to agree a recommendation with reasons",
+                category: "Cognitive presence",
+              },
+              {
+                text: "Asking each learner to test a colleague's proposed solution against new evidence",
+                category: "Cognitive presence",
+              },
+              {
+                text: "Starting a discussion with a genuine puzzle that has no obvious answer",
+                category: "Cognitive presence",
+              },
+              {
+                text: "Posting a weekly summary that pulls threads together and corrects a misconception",
+                category: "Teaching presence",
+              },
+              {
+                text: "Publishing a clear weekly structure with dates and time estimates",
+                category: "Teaching presence",
+              },
+              {
+                text: "Stepping in when a discussion stalls, with a question that redirects it",
+                category: "Teaching presence",
+              },
             ],
-            explain:
-              "Social presence comes from stable groups, purposeful introductions and trust. Cognitive presence comes from genuine problems and tasks that require integration and resolution. Teaching presence comes from design, structure, summaries and timely facilitation. Many actions support more than one presence; sort by the main one.",
+            explain: "Social presence comes from stable groups, purposeful introductions and trust. Cognitive presence comes from genuine problems and tasks that require integration and resolution. Teaching presence comes from design, structure, summaries and timely facilitation. Many actions support more than one presence; sort by the main one.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "In an online course for school business managers, each week's discussion produces many posts sharing experiences, but nobody responds to anyone else and no conclusions are reached.",
+              scenario: "In an online course for school business managers, each week's discussion produces many posts sharing experiences, but nobody responds to anyone else and no conclusions are reached.",
               prompt: "In Community of Inquiry terms, what is happening, and what would help?",
               options: [
                 "Teaching presence is too high; the facilitator should stop posting.",
@@ -2329,7 +2831,11 @@ Designers use the three presences as a checklist when reviewing an online week: 
             "Social presence grows from meaningful work in stable groups, not from chat channels; teaching presence is designed in as well as facilitated.",
           ],
           resources: [
-            { title: "Community of inquiry (Wikipedia)", url: "https://en.wikipedia.org/wiki/Community_of_inquiry", note: "Overview of the framework and its three presences" },
+            {
+              title: "Community of inquiry (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Community_of_inquiry",
+              note: "Overview of the framework and its three presences",
+            },
           ],
         },
         {
@@ -2388,9 +2894,18 @@ Learners in a blend already receive messages from their employer or college, the
 
 Designers draft the key messages as part of the design, not the week before launch, and put them in the facilitator guide as templates. Facilitators then personalise them, which keeps the human voice that builds social presence while keeping the timing and content reliable across cohorts.`,
           keyTerms: [
-            { term: "Communication plan", definition: "A schedule of messages stating when, what, why, through which channel, from whom and what learners should do." },
-            { term: "Joining instructions", definition: "The first practical message: dates, time commitment, technology, a test link and an access-needs contact." },
-            { term: "Response-time promise", definition: "A published commitment to answer learners' questions within a stated time." },
+            {
+              term: "Communication plan",
+              definition: "A schedule of messages stating when, what, why, through which channel, from whom and what learners should do.",
+            },
+            {
+              term: "Joining instructions",
+              definition: "The first practical message: dates, time commitment, technology, a test link and an access-needs contact.",
+            },
+            {
+              term: "Response-time promise",
+              definition: "A published commitment to answer learners' questions within a stated time.",
+            },
           ],
           exercise: {
             type: "order",
@@ -2404,14 +2919,12 @@ Designers draft the key messages as part of the design, not the week before laun
               "Summary after the first live session, with the next online task",
               "End-of-week check-in asking how the first week went",
             ],
-            explain:
-              "Practical joining instructions come first so learners can remove technical barriers early. A personal welcome starts social presence before the programme begins. Then the weekly rhythm takes over: opening message, pre-session reminder with materials, post-session summary, and a check-in to catch early problems.",
+            explain: "Practical joining instructions come first so learners can remove technical barriers early. A personal welcome starts social presence before the programme begins. Then the weekly rhythm takes over: opening message, pre-session reminder with materials, post-session summary, and a check-in to catch early problems.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "Learners on a blended leadership programme say they \"never know what's happening\". The team sends messages by email, team chat and platform announcements, often repeating the same information at different times.",
+              scenario: "Learners on a blended leadership programme say they \"never know what's happening\". The team sends messages by email, team chat and platform announcements, often repeating the same information at different times.",
               prompt: "What would most improve communication?",
               options: [
                 "Send every message on all three channels twice.",
@@ -2431,12 +2944,7 @@ Designers draft the key messages as part of the design, not the week before laun
             {
               type: "single",
               prompt: "Which column of a communication plan best tests whether a message is worth sending?",
-              options: [
-                "From (the sender)",
-                "Channel used",
-                "Learner action",
-                "When it is sent",
-              ],
+              options: ["From (the sender)", "Channel used", "Learner action", "When it is sent"],
               answer: 2,
               feedback: [
                 "The sender matters for tone and trust but does not test whether the message is needed.",
@@ -2479,24 +2987,23 @@ Designers draft the key messages as part of the design, not the week before laun
             type: "multi",
             prompt: "Which actions mainly build cognitive presence in an online discussion? Select all that apply.",
             options: [
-              "Starting from a genuine problem with no obvious answer",
-              "Requiring the group to agree a recommendation with reasons",
-              "Asking learners to share their favourite film",
               "Asking learners to test a peer's proposal against new information",
+              "Starting from a genuine problem with no obvious answer",
+              "Asking learners to share their favourite film",
+              "Requiring the group to agree a recommendation with reasons",
             ],
             answers: [0, 1, 3],
             feedback: [
-              "Yes: a real problem is a triggering event.",
-              "Yes: an agreed recommendation pushes the group to integration and resolution.",
-              "No: this might build a little social presence but not cognitive presence.",
               "Yes: testing ideas moves inquiry towards resolution.",
+              "Yes: a real problem is a triggering event.",
+              "No: this might build a little social presence but not cognitive presence.",
+              "Yes: an agreed recommendation pushes the group to integration and resolution.",
             ],
             explain: "Cognitive presence grows from genuine problems and tasks that require integration and resolution.",
           },
           {
             type: "scenario",
-            scenario:
-              "A six-week blended course for pharmacy assistants has a weekly load agreed at 100 minutes. The workload table shows weeks of 80, 95, 150, 70, 90 and 100 minutes.",
+            scenario: "A six-week blended course for pharmacy assistants has a weekly load agreed at 100 minutes. The workload table shows weeks of 80, 95, 150, 70, 90 and 100 minutes.",
             prompt: "What should the designer do?",
             options: [
               "Leave it: the average is close to 100 minutes.",
@@ -2516,12 +3023,7 @@ Designers draft the key messages as part of the design, not the week before laun
           {
             type: "order",
             prompt: "Put the phases of practical inquiry, the cycle that describes cognitive presence, in order.",
-            items: [
-              "Triggering event",
-              "Exploration",
-              "Integration",
-              "Resolution",
-            ],
+            items: ["Triggering event", "Exploration", "Integration", "Resolution"],
             explain: "Inquiry starts with a problem, explores ideas, integrates them into a possible solution, then applies or tests it. Online discussions often stall at exploration.",
           },
           {
@@ -2533,8 +3035,7 @@ Designers draft the key messages as part of the design, not the week before laun
           {
             type: "short",
             prompt: "Write one week-opening message for a blended programme (three to five sentences) and explain which features make it effective.",
-            modelAnswer:
-              "\"Hi everyone, welcome to week 3. This week is about handling escalated complaints. Please work through the two short cases and post your recommended response by Wednesday evening; it should take about 70 minutes. Thursday's live session at 2 p.m. starts from your recommendations. Any questions, reply here and I'll answer within one working day. Sam\" It works because it is from a named person, states the purpose, the tasks, the time and the deadline, links the online work to the live session, and gives one clear action plus a response-time promise.",
+            modelAnswer: "\"Hi everyone, welcome to week 3. This week is about handling escalated complaints. Please work through the two short cases and post your recommended response by Wednesday evening; it should take about 70 minutes. Thursday's live session at 2 p.m. starts from your recommendations. Any questions, reply here and I'll answer within one working day. Sam\" It works because it is from a named person, states the purpose, the tasks, the time and the deadline, links the online work to the live session, and gives one clear action plus a response-time promise.",
             keyPoints: [
               "The message states the week's purpose, the tasks, a time estimate and a deadline",
               "It links the online work to the live session",
@@ -2601,9 +3102,18 @@ UDL does not ask you to triple your content. It asks you to anticipate likely ba
 
 Designers often run a short UDL review on each week of a blend, using the three principles as questions: How might someone not engage? What might someone fail to perceive or understand? How might someone be unable to show what they can do? CAST's guidelines give more detailed checkpoints when you need them.`,
           keyTerms: [
-            { term: "Universal Design for Learning (UDL)", definition: "CAST's framework for designing learning with multiple means of engagement, representation, and action and expression." },
-            { term: "Multiple means of representation", definition: "Presenting information in ways everyone can perceive and understand." },
-            { term: "Multiple means of action and expression", definition: "Offering learners different ways to act on learning and show what they can do." },
+            {
+              term: "Universal Design for Learning (UDL)",
+              definition: "CAST's framework for designing learning with multiple means of engagement, representation, and action and expression.",
+            },
+            {
+              term: "Multiple means of representation",
+              definition: "Presenting information in ways everyone can perceive and understand.",
+            },
+            {
+              term: "Multiple means of action and expression",
+              definition: "Offering learners different ways to act on learning and show what they can do.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -2611,24 +3121,49 @@ Designers often run a short UDL review on each week of a blend, using the three 
             prompt: "Sort each design option by the UDL principle it mainly serves.",
             categories: ["Engagement", "Representation", "Action and expression"],
             items: [
-              { text: "Letting learners choose which of three real cases to work on", category: "Engagement" },
-              { text: "Showing each learner's progress through the week's tasks", category: "Engagement" },
-              { text: "Using examples drawn from learners' own workplaces", category: "Engagement" },
-              { text: "Providing a transcript for every video", category: "Representation" },
-              { text: "Describing a chart aloud during a live session", category: "Representation" },
-              { text: "Adding a glossary of specialist terms", category: "Representation" },
-              { text: "Accepting a reflection as writing, an audio note or a short video", category: "Action and expression" },
-              { text: "Letting learners contribute by chat, poll or voice in a live session", category: "Action and expression" },
-              { text: "Offering a template that breaks a planning task into steps", category: "Action and expression" },
+              {
+                text: "Letting learners choose which of three real cases to work on",
+                category: "Engagement",
+              },
+              {
+                text: "Showing each learner's progress through the week's tasks",
+                category: "Engagement",
+              },
+              {
+                text: "Using examples drawn from learners' own workplaces",
+                category: "Engagement",
+              },
+              {
+                text: "Providing a transcript for every video",
+                category: "Representation",
+              },
+              {
+                text: "Describing a chart aloud during a live session",
+                category: "Representation",
+              },
+              {
+                text: "Adding a glossary of specialist terms",
+                category: "Representation",
+              },
+              {
+                text: "Accepting a reflection as writing, an audio note or a short video",
+                category: "Action and expression",
+              },
+              {
+                text: "Letting learners contribute by chat, poll or voice in a live session",
+                category: "Action and expression",
+              },
+              {
+                text: "Offering a template that breaks a planning task into steps",
+                category: "Action and expression",
+              },
             ],
-            explain:
-              "Engagement options affect why and how much learners invest: choice, relevance and visible progress. Representation options affect how information reaches learners: transcripts, described visuals and glossaries. Action and expression options affect how learners act and show what they can do: different contribution and submission formats, and supports such as templates.",
+            explain: "Engagement options affect why and how much learners invest: choice, relevance and visible progress. Representation options affect how information reaches learners: transcripts, described visuals and glossaries. Action and expression options affect how learners act and show what they can do: different contribution and submission formats, and supports such as templates.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "An outcome in a blended customer-service programme reads: \"Evaluate three complaint responses and recommend the best one, with reasons.\" The current task requires a 500-word essay.",
+              scenario: "An outcome in a blended customer-service programme reads: \"Evaluate three complaint responses and recommend the best one, with reasons.\" The current task requires a 500-word essay.",
               prompt: "Which UDL-informed change fits best?",
               options: [
                 "Keep the essay: written work is more rigorous and easier to mark consistently across learners.",
@@ -2670,8 +3205,16 @@ Designers often run a short UDL review on each week of a blend, using the three 
             "Offer purposeful options that remove real barriers; do not simply triple your content.",
           ],
           resources: [
-            { title: "Universal Design for Learning Guidelines (CAST)", url: "https://udlguidelines.cast.org/", note: "The guidelines and their checkpoints" },
-            { title: "Universal Design for Learning (Wikipedia)", url: "https://en.wikipedia.org/wiki/Universal_Design_for_Learning", note: "Background on the framework" },
+            {
+              title: "Universal Design for Learning Guidelines (CAST)",
+              url: "https://udlguidelines.cast.org/",
+              note: "The guidelines and their checkpoints",
+            },
+            {
+              title: "Universal Design for Learning (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Universal_Design_for_Learning",
+              note: "Background on the framework",
+            },
           ],
         },
         {
@@ -2730,9 +3273,18 @@ Waiting for requests puts the burden on learners to disclose needs, often to peo
 
 Teams add an accessibility line to every segment of the facilitation plan and a checklist to the producer's copy. W3C's guidance on accessible presentations is a practical starting point for both in-person and online sessions.`,
           keyTerms: [
-            { term: "Live captions", definition: "Text versions of speech shown in time with a live session's audio." },
-            { term: "Equitable participation", definition: "Structures that give every learner a fair chance to contribute, not only the most confident." },
-            { term: "Warm calling", definition: "Telling learners in advance that you will ask them to contribute, and on what, instead of calling on them without warning." },
+            {
+              term: "Live captions",
+              definition: "Text versions of speech shown in time with a live session's audio.",
+            },
+            {
+              term: "Equitable participation",
+              definition: "Structures that give every learner a fair chance to contribute, not only the most confident.",
+            },
+            {
+              term: "Warm calling",
+              definition: "Telling learners in advance that you will ask them to contribute, and on what, instead of calling on them without warning.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -2740,24 +3292,49 @@ Teams add an accessibility line to every segment of the facilitation plan and a 
             prompt: "Sort each facilitation choice by whether it makes a live session more inclusive or less.",
             categories: ["Inclusive", "Not inclusive"],
             items: [
-              { text: "Sharing slides and case material two days before the session", category: "Inclusive" },
-              { text: "Saying \"as you can see from this chart\" and moving on", category: "Not inclusive" },
-              { text: "Turning captions on by default for everyone", category: "Inclusive" },
-              { text: "Calling on a quiet learner without warning to \"get them involved\"", category: "Not inclusive" },
-              { text: "Giving a minute of silent thinking time before discussion", category: "Inclusive" },
-              { text: "Using red and green labels alone to show right and wrong answers", category: "Not inclusive" },
-              { text: "Running a round in which everyone may speak briefly or pass", category: "Inclusive" },
-              { text: "Waiting for learners to request captions before arranging them", category: "Not inclusive" },
-              { text: "Keeping an interpreter in the same breakout room as the learner they support", category: "Inclusive" },
+              {
+                text: "Sharing slides and case material two days before the session",
+                category: "Inclusive",
+              },
+              {
+                text: "Saying \"as you can see from this chart\" and moving on",
+                category: "Not inclusive",
+              },
+              {
+                text: "Turning captions on by default for everyone",
+                category: "Inclusive",
+              },
+              {
+                text: "Calling on a quiet learner without warning to \"get them involved\"",
+                category: "Not inclusive",
+              },
+              {
+                text: "Giving a minute of silent thinking time before discussion",
+                category: "Inclusive",
+              },
+              {
+                text: "Using red and green labels alone to show right and wrong answers",
+                category: "Not inclusive",
+              },
+              {
+                text: "Running a round in which everyone may speak briefly or pass",
+                category: "Inclusive",
+              },
+              {
+                text: "Waiting for learners to request captions before arranging them",
+                category: "Not inclusive",
+              },
+              {
+                text: "Keeping an interpreter in the same breakout room as the learner they support",
+                category: "Inclusive",
+              },
             ],
-            explain:
-              "Inclusive choices remove barriers by default: materials in advance, captions on, described visuals, think time, structured rounds and planned group membership. Undescribed visuals, colour-only meaning, cold calling and access-on-request leave some learners out.",
+            explain: "Inclusive choices remove barriers by default: materials in advance, captions on, described visuals, think time, structured rounds and planned group membership. Undescribed visuals, colour-only meaning, cold calling and access-on-request leave some learners out.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "In a live virtual session for a hospital's ward managers, the same three managers answer every question within seconds. Others stay silent.",
+              scenario: "In a live virtual session for a hospital's ward managers, the same three managers answer every question within seconds. Others stay silent.",
               prompt: "Which change is most likely to share participation more fairly?",
               options: [
                 "Ask the three managers to stop talking.",
@@ -2799,8 +3376,16 @@ Teams add an accessibility line to every segment of the facilitation plan and a 
             "Make accessible practice the default rather than waiting for requests.",
           ],
           resources: [
-            { title: "Making presentations accessible (W3C WAI)", url: "https://www.w3.org/WAI/teach-advocate/accessible-presentations/", note: "Practical guidance for accessible sessions" },
-            { title: "Web Content Accessibility Guidelines (WCAG) 2.2 (W3C)", url: "https://www.w3.org/TR/WCAG22/", note: "Includes the success criteria for live and prerecorded captions" },
+            {
+              title: "Making presentations accessible (W3C WAI)",
+              url: "https://www.w3.org/WAI/teach-advocate/accessible-presentations/",
+              note: "Practical guidance for accessible sessions",
+            },
+            {
+              title: "Web Content Accessibility Guidelines (WCAG) 2.2 (W3C)",
+              url: "https://www.w3.org/TR/WCAG22/",
+              note: "Includes the success criteria for live and prerecorded captions",
+            },
           ],
         },
         {
@@ -2864,30 +3449,55 @@ A recording lets people see what happened. It does not let them take part. For a
 
 Teams keep the time-zone table and the recording plan in the design document, and include the recording notice in the joining instructions and the facilitation plan's opening segment. When a programme spans many time zones, it is often a sign to make the core even more asynchronous and to keep live sessions small, frequent and repeated.`,
           keyTerms: [
-            { term: "Time-zone fairness", definition: "Scheduling live sessions so that inconvenience is shared and everyone has a reasonable option." },
-            { term: "Asynchronous equivalent", definition: "An activity at a different time that serves the same outcome as a live session, such as a recorded practice attempt with feedback." },
-            { term: "Retention period", definition: "How long a recording or record is kept before it is deleted." },
+            {
+              term: "Time-zone fairness",
+              definition: "Scheduling live sessions so that inconvenience is shared and everyone has a reasonable option.",
+            },
+            {
+              term: "Asynchronous equivalent",
+              definition: "An activity at a different time that serves the same outcome as a live session, such as a recorded practice attempt with feedback.",
+            },
+            {
+              term: "Retention period",
+              definition: "How long a recording or record is kept before it is deleted.",
+            },
           ],
           exercise: {
             type: "match",
             title: "Fair responses",
             prompt: "Match each situation in a multi-time-zone blend to the fairest response.",
             pairs: [
-              ["Every live session is at 9 a.m. head office time, which is midnight for one region", "Rotate the slot or run each session twice"],
-              ["A learner on nights cannot attend the live triad practice", "Arrange a practice pair or a recorded attempt with written feedback"],
-              ["A learner wants to take part but not appear in the recording", "Allow cameras off, chat-only participation or a changed display name"],
-              ["A group begins discussing a personal experience of bereavement", "Pause the recording for the sensitive discussion"],
-              ["Recordings from last year's cohort are still on a shared drive", "Delete them in line with the agreed retention period"],
-              ["A recording will be used by learners working in a second language", "Provide captions and a transcript"],
+              [
+                "Every live session is at 9 a.m. head office time, which is midnight for one region",
+                "Rotate the slot or run each session twice",
+              ],
+              [
+                "A learner on nights cannot attend the live triad practice",
+                "Arrange a practice pair or a recorded attempt with written feedback",
+              ],
+              [
+                "A learner wants to take part but not appear in the recording",
+                "Allow cameras off, chat-only participation or a changed display name",
+              ],
+              [
+                "A group begins discussing a personal experience of bereavement",
+                "Pause the recording for the sensitive discussion",
+              ],
+              [
+                "Recordings from last year's cohort are still on a shared drive",
+                "Delete them in line with the agreed retention period",
+              ],
+              [
+                "A recording will be used by learners working in a second language",
+                "Provide captions and a transcript",
+              ],
             ],
-            explain:
-              "Fairness across time zones means sharing inconvenience and offering real asynchronous equivalents. Recording fairly means letting people opt out of appearing, pausing for sensitive moments, keeping recordings only as long as agreed, and making them accessible.",
+            explain: "Fairness across time zones means sharing inconvenience and offering real asynchronous equivalents. Recording fairly means letting people opt out of appearing, pausing for sensitive moments, keeping recordings only as long as agreed, and making them accessible.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A software company's onboarding has a weekly live code review at 10 a.m. San Francisco time, which is 2 a.m. for its new engineers in Taipei. The plan says Taipei engineers \"can watch the recording\".",
+              scenario: "A software company's onboarding has a weekly live code review at 10 a.m. San Francisco time, which is 2 a.m. for its new engineers in Taipei. The plan says Taipei engineers \"can watch the recording\".",
               prompt: "What is the main problem with this plan?",
               options: [
                 "Recordings are never acceptable in onboarding.",
@@ -2929,8 +3539,16 @@ Teams keep the time-zone table and the recording plan in the design document, an
             "Plan recordings for notice, opting out, sensitive moments, access, retention and captions.",
           ],
           resources: [
-            { title: "Captions and subtitles (W3C WAI)", url: "https://www.w3.org/WAI/media/av/captions/", note: "Providing captions for recorded and live media" },
-            { title: "Transcripts (W3C WAI)", url: "https://www.w3.org/WAI/media/av/transcripts/", note: "How and why to provide transcripts" },
+            {
+              title: "Captions and subtitles (W3C WAI)",
+              url: "https://www.w3.org/WAI/media/av/captions/",
+              note: "Providing captions for recorded and live media",
+            },
+            {
+              title: "Transcripts (W3C WAI)",
+              url: "https://www.w3.org/WAI/media/av/transcripts/",
+              note: "How and why to provide transcripts",
+            },
           ],
         },
       ],
@@ -2959,24 +3577,23 @@ Teams keep the time-zone table and the recording plan in the design document, an
             type: "multi",
             prompt: "Which practices should be defaults in a live virtual session? Select all that apply.",
             options: [
-              "Captions turned on",
               "Materials shared in advance",
-              "Visuals described aloud",
               "Cameras required so the facilitator can see everyone",
+              "Captions turned on",
+              "Visuals described aloud",
             ],
-            answers: [0, 1, 2],
+            answers: [0, 2, 3],
             feedback: [
-              "Yes: captions help many learners and are expected for live media.",
               "Yes: advance materials help screen-reader users, second-language speakers and anyone who prepares by reading.",
-              "Yes: describing visuals helps blind and low-vision learners and anyone on audio only.",
               "No: requiring cameras can exclude people; a cameras-optional norm is fairer.",
+              "Yes: captions help many learners and are expected for live media.",
+              "Yes: describing visuals helps blind and low-vision learners and anyone on audio only.",
             ],
             explain: "Accessible defaults remove barriers before anyone has to ask.",
           },
           {
             type: "scenario",
-            scenario:
-              "A global retailer's blended programme has learners in Sydney, Johannesburg and Chicago. All live sessions run at 3 p.m. Johannesburg time, the head office location, which is late at night in Sydney and early morning in Chicago.",
+            scenario: "A global retailer's blended programme has learners in Sydney, Johannesburg and Chicago. All live sessions run at 3 p.m. Johannesburg time, the head office location, which is late at night in Sydney and early morning in Chicago.",
             prompt: "Which plan is fairest?",
             options: [
               "Keep the slot and record every session.",
@@ -3014,8 +3631,7 @@ Teams keep the time-zone table and the recording plan in the design document, an
           {
             type: "short",
             prompt: "A facilitator says: \"We don't need captions by default; anyone who needs them can ask.\" Give two reasons to make captions a default.",
-            modelAnswer:
-              "First, waiting for requests puts the burden on learners to disclose a need, often to strangers, and many never ask, so they are left out. Second, captions help many people who would not request them, such as people in noisy places, people working in a second language and anyone with poor audio. WCAG also treats captions for live media as an expected standard at Level AA.",
+            modelAnswer: "First, waiting for requests puts the burden on learners to disclose a need, often to strangers, and many never ask, so they are left out. Second, captions help many people who would not request them, such as people in noisy places, people working in a second language and anyone with poor audio. WCAG also treats captions for live media as an expected standard at Level AA.",
             keyPoints: [
               "Explains that relying on requests puts the burden on learners or leaves out those who do not ask",
               "Names learners beyond those with a declared need who benefit, such as second-language speakers or people in noisy places",
@@ -3087,9 +3703,18 @@ Slide notes describe content: what each slide says. A facilitator guide describe
 
 Designers test a guide by asking someone who has not seen the programme to run part of it from the guide alone, then noting where they hesitated or asked a question. Those moments become new decision rules or clearer instructions. Facilitators add to the known-issues section after each cohort, which keeps the guide alive.`,
           keyTerms: [
-            { term: "Facilitator guide", definition: "A document that lets someone other than the designer run a programme across all its modes." },
-            { term: "Decision rule", definition: "An \"if this happens, do that\" instruction that captures the designer's judgement for facilitators." },
-            { term: "Change log", definition: "A dated record of changes made to a programme and the reasons for them." },
+            {
+              term: "Facilitator guide",
+              definition: "A document that lets someone other than the designer run a programme across all its modes.",
+            },
+            {
+              term: "Decision rule",
+              definition: "An \"if this happens, do that\" instruction that captures the designer's judgement for facilitators.",
+            },
+            {
+              term: "Change log",
+              definition: "A dated record of changes made to a programme and the reasons for them.",
+            },
           ],
           exercise: {
             type: "reflect",
@@ -3114,8 +3739,7 @@ Designers test a guide by asking someone who has not seen the programme to run p
           check: [
             {
               type: "scenario",
-              scenario:
-                "A new facilitator running week 3 of a blend finds that only a third of learners completed the pre-work. The guide contains the session slides and notes but nothing else.",
+              scenario: "A new facilitator running week 3 of a blend finds that only a third of learners completed the pre-work. The guide contains the session slides and notes but nothing else.",
               prompt: "What is missing from the guide?",
               options: [
                 "More slides covering the pre-work content so it can be presented again",
@@ -3226,9 +3850,18 @@ Silence usually has a cause: a shift change, a caring crisis, a broken laptop, a
 
 Facilitators keep a simple weekly tracker of signs and responses, reviewed in a short team meeting. The tracker also feeds evaluation: patterns of missed pre-work in week 4 across several cohorts point to a design change.`,
           keyTerms: [
-            { term: "Early-warning sign", definition: "An observable signal, such as repeated missed pre-work, that a learner may be struggling." },
-            { term: "Response ladder", definition: "A sequence of proportionate responses from a light reminder to a referral or agreed pause." },
-            { term: "Support layer", definition: "A source of help for learners, from self-help and peers to facilitators and specialist services." },
+            {
+              term: "Early-warning sign",
+              definition: "An observable signal, such as repeated missed pre-work, that a learner may be struggling.",
+            },
+            {
+              term: "Response ladder",
+              definition: "A sequence of proportionate responses from a light reminder to a referral or agreed pause.",
+            },
+            {
+              term: "Support layer",
+              definition: "A source of help for learners, from self-help and peers to facilitators and specialist services.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -3236,23 +3869,45 @@ Facilitators keep a simple weekly tracker of signs and responses, reviewed in a 
             prompt: "Sort each observation from a blended programme by whether it is an early-warning pattern that calls for a personal check-in, or normal variation to keep an eye on.",
             categories: ["Early-warning pattern: reach out", "Normal variation: keep watching"],
             items: [
-              { text: "No first login a week after the programme started", category: "Early-warning pattern: reach out" },
-              { text: "Pre-work missed in two consecutive weeks", category: "Early-warning pattern: reach out" },
-              { text: "One discussion post submitted a day late", category: "Normal variation: keep watching" },
-              { text: "Quiet when speaking in live sessions but active in chat and the shared document", category: "Normal variation: keep watching" },
-              { text: "Steady participation for three weeks, then nothing at all", category: "Early-warning pattern: reach out" },
-              { text: "Downloads all materials on Monday, with little platform activity afterwards", category: "Normal variation: keep watching" },
-              { text: "A message saying \"I'm drowning this week and can't see how to catch up\"", category: "Early-warning pattern: reach out" },
-              { text: "Missed one live session with notice and completed the asynchronous equivalent", category: "Normal variation: keep watching" },
+              {
+                text: "No first login a week after the programme started",
+                category: "Early-warning pattern: reach out",
+              },
+              {
+                text: "Pre-work missed in two consecutive weeks",
+                category: "Early-warning pattern: reach out",
+              },
+              {
+                text: "One discussion post submitted a day late",
+                category: "Normal variation: keep watching",
+              },
+              {
+                text: "Quiet when speaking in live sessions but active in chat and the shared document",
+                category: "Normal variation: keep watching",
+              },
+              {
+                text: "Steady participation for three weeks, then nothing at all",
+                category: "Early-warning pattern: reach out",
+              },
+              {
+                text: "Downloads all materials on Monday, with little platform activity afterwards",
+                category: "Normal variation: keep watching",
+              },
+              {
+                text: "A message saying \"I'm drowning this week and can't see how to catch up\"",
+                category: "Early-warning pattern: reach out",
+              },
+              {
+                text: "Missed one live session with notice and completed the asynchronous equivalent",
+                category: "Normal variation: keep watching",
+              },
             ],
-            explain:
-              "Early-warning patterns are repeated or sudden changes, or direct signs of distress: no start, repeated misses, an abrupt stop, a message about overload. Single lapses, different ways of participating and offline working are normal variation. Reach out with curiosity, not criticism.",
+            explain: "Early-warning patterns are repeated or sudden changes, or direct signs of distress: no start, repeated misses, an abrupt stop, a message about overload. Single lapses, different ways of participating and offline working are normal variation. Reach out with curiosity, not criticism.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "In week 4 of a blended programme, eleven of eighteen learners miss the pre-work check. In earlier weeks, almost everyone completed it.",
+              scenario: "In week 4 of a blended programme, eleven of eighteen learners miss the pre-work check. In earlier weeks, almost everyone completed it.",
               prompt: "What is the best first response?",
               options: [
                 "Send all eleven learners a formal warning about their commitment to the programme.",
@@ -3360,9 +4015,18 @@ An end-of-programme survey measures reaction, at one moment, after it is too lat
 
 Teams hold a short review within a fortnight of each cohort ending, using the evaluation plan as the agenda and the journey map as the frame. The output is a prioritised change list, an updated facilitator guide, and a change log entry for every change.`,
           keyTerms: [
-            { term: "Evaluation plan", definition: "A table of evaluation questions with their evidence, source, timing, owner and the decision each informs." },
-            { term: "Iteration", definition: "Improving a programme in repeated cycles of evidence, review, change and checking." },
-            { term: "Kirkpatrick's four levels", definition: "A widely used evaluation model: reaction, learning, behaviour and results." },
+            {
+              term: "Evaluation plan",
+              definition: "A table of evaluation questions with their evidence, source, timing, owner and the decision each informs.",
+            },
+            {
+              term: "Iteration",
+              definition: "Improving a programme in repeated cycles of evidence, review, change and checking.",
+            },
+            {
+              term: "Kirkpatrick's four levels",
+              definition: "A widely used evaluation model: reaction, learning, behaviour and results.",
+            },
           ],
           exercise: {
             type: "order",
@@ -3376,14 +4040,12 @@ Teams hold a short review within a fortnight of each cohort ending, using the ev
               "Record each change and its reason in the change log",
               "Check the effect of the changes in the next cohort",
             ],
-            explain:
-              "Evidence comes first, then a review that brings in facilitators' and learners' views. Prioritising stops the team trying to change everything. Changing one significant thing at a time and logging it makes it possible to tell, in the next cohort, which change helped.",
+            explain: "Evidence comes first, then a review that brings in facilitators' and learners' views. Prioritising stops the team trying to change everything. Changing one significant thing at a time and logging it makes it possible to tell, in the next cohort, which change helped.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A blended programme's end-of-course survey shows high satisfaction. But pre-work completion fell every week, and facilitators report re-teaching pre-work in most live sessions.",
+              scenario: "A blended programme's end-of-course survey shows high satisfaction. But pre-work completion fell every week, and facilitators report re-teaching pre-work in most live sessions.",
               prompt: "What should the team conclude?",
               options: [
                 "The programme is working, because learners are satisfied and satisfaction predicts success.",
@@ -3425,8 +4087,16 @@ Teams hold a short review within a fortnight of each cohort ending, using the ev
             "Iterate: collect, review, prioritise, change, record and check, one significant change at a time.",
           ],
           resources: [
-            { title: "Program evaluation (Wikipedia)", url: "https://en.wikipedia.org/wiki/Program_evaluation", note: "Overview of programme evaluation approaches" },
-            { title: "Donald Kirkpatrick (Wikipedia)", url: "https://en.wikipedia.org/wiki/Donald_Kirkpatrick", note: "Background on the four-level evaluation model" },
+            {
+              title: "Program evaluation (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Program_evaluation",
+              note: "Overview of programme evaluation approaches",
+            },
+            {
+              title: "Donald Kirkpatrick (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Donald_Kirkpatrick",
+              note: "Background on the four-level evaluation model",
+            },
           ],
         },
         {
@@ -3507,31 +4177,59 @@ These tools travel together on real projects: personas and journey maps in the f
 - [Instructional Quality Reviews](#/course/instructional-quality-reviews), to review a blend formally, including evaluation models and review processes.
 - [Create a Complete Mini Course](#/course/create-a-complete-mini-course), to take a course of your own from needs analysis to a piloted launch, where you can apply blended design end to end.`,
           keyTerms: [
-            { term: "Revision checklist", definition: "A list of \"I can…\" statements for checking your own readiness, linked to where each was taught." },
-            { term: "Designed blend", definition: "A blend in which every mode has a distinct job and the modes are connected." },
+            {
+              term: "Revision checklist",
+              definition: "A list of \"I can…\" statements for checking your own readiness, linked to where each was taught.",
+            },
+            {
+              term: "Designed blend",
+              definition: "A blend in which every mode has a distinct job and the modes are connected.",
+            },
           ],
           exercise: {
             type: "match",
             title: "Match the problem to the tool",
             prompt: "Each problem comes from a real blended programme. Match it to the tool from this course that addresses it best.",
             pairs: [
-              ["A recorded lecture and a live lecture cover the same content", "The purpose, connection and control tests"],
-              ["Nobody knows how night-shift learners will reach the live sessions", "A constraint inventory"],
-              ["Learners stall after the live session with nobody to ask", "A learning journey map"],
-              ["A subject expert wants every topic taught live", "The four questions for what needs people together"],
-              ["A live session runs out of time for practice every week", "A facilitation plan with a buffer and flex segments"],
-              ["Online discussions are polite but never reach a conclusion", "The Community of Inquiry's practical inquiry cycle"],
-              ["Sessions always run at head office time", "Rotating or repeated slots for time-zone fairness"],
-              ["A new facilitator does not know what to do when pre-work completion is low", "Decision rules in the facilitator guide"],
+              [
+                "A recorded lecture and a live lecture cover the same content",
+                "The purpose, connection and control tests",
+              ],
+              [
+                "Nobody knows how night-shift learners will reach the live sessions",
+                "A constraint inventory",
+              ],
+              [
+                "Learners stall after the live session with nobody to ask",
+                "A learning journey map",
+              ],
+              [
+                "A subject expert wants every topic taught live",
+                "The four questions for what needs people together",
+              ],
+              [
+                "A live session runs out of time for practice every week",
+                "A facilitation plan with a buffer and flex segments",
+              ],
+              [
+                "Online discussions are polite but never reach a conclusion",
+                "The Community of Inquiry's practical inquiry cycle",
+              ],
+              [
+                "Sessions always run at head office time",
+                "Rotating or repeated slots for time-zone fairness",
+              ],
+              [
+                "A new facilitator does not know what to do when pre-work completion is low",
+                "Decision rules in the facilitator guide",
+              ],
             ],
-            explain:
-              "Each tool targets one kind of problem: the three tests for duplicated modes, the constraint inventory for access, the journey map for handovers, the four questions for allocation, the facilitation plan for live time, the inquiry cycle for stalled discussion, fair slots for time zones, and decision rules for running a programme consistently.",
+            explain: "Each tool targets one kind of problem: the three tests for duplicated modes, the constraint inventory for access, the journey map for handovers, the four questions for allocation, the facilitation plan for live time, the inquiry cycle for stalled discussion, fair slots for time zones, and decision rules for running a programme consistently.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "After two cohorts, a blended programme's evaluation shows that learners on early shifts complete far less of the online path than others, although their live-session work is strong.",
+              scenario: "After two cohorts, a blended programme's evaluation shows that learners on early shifts complete far less of the online path than others, although their live-session work is strong.",
               prompt: "Which response draws best on the whole course?",
               options: [
                 "Revisit their persona, constraints and journey map, adjust, and check next cohort.",
@@ -3599,24 +4297,23 @@ These tools travel together on real projects: personas and journey maps in the f
             type: "multi",
             prompt: "Which observations are early-warning patterns that justify a personal check-in? Select all that apply.",
             options: [
-              "No first login a week after the start",
               "Pre-work missed in two consecutive weeks",
               "One forum post a day late",
               "Steady participation followed by a sudden stop",
+              "No first login a week after the start",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 2, 3],
             feedback: [
-              "Yes: not starting at all is a strong signal.",
               "Yes: repeated misses form a pattern.",
               "No: a single late post is normal variation.",
               "Yes: an abrupt change often signals a change in circumstances.",
+              "Yes: not starting at all is a strong signal.",
             ],
             explain: "Patterns and sudden changes matter; single lapses usually do not.",
           },
           {
             type: "scenario",
-            scenario:
-              "A team is planning the evaluation of its new blend. A draft survey has 40 questions, including several about the colour scheme of the platform, and no plan for what will be done with the answers.",
+            scenario: "A team is planning the evaluation of its new blend. A draft survey has 40 questions, including several about the colour scheme of the platform, and no plan for what will be done with the answers.",
             prompt: "What is the most useful advice?",
             options: [
               "Send the survey as it is; more data is always better, and you can decide later what to use.",
@@ -3654,8 +4351,7 @@ These tools travel together on real projects: personas and journey maps in the f
           {
             type: "short",
             prompt: "Name two evaluation questions that are specific to a blended programme (not just any course) and the evidence you would use for each.",
-            modelAnswer:
-              "\"Are the connections between modes working?\" Evidence: whether each live session started from the pre-work results, and whether learners' outputs from live sessions were used in the following online task. \"Is the blend fair across groups?\" Evidence: completion and live attendance compared across time zones or shift patterns, using aggregated data.",
+            modelAnswer: "\"Are the connections between modes working?\" Evidence: whether each live session started from the pre-work results, and whether learners' outputs from live sessions were used in the following online task. \"Is the blend fair across groups?\" Evidence: completion and live attendance compared across time zones or shift patterns, using aggregated data.",
             keyPoints: [
               "Each question concerns modes, connections, workload, handovers or fairness across groups",
               "Each question is paired with specific, collectable evidence",
@@ -3868,8 +4564,7 @@ Your task is to design the **complete blended learning journey**: personas and c
     questions: [
       {
         type: "scenario",
-        scenario:
-          "A bank's compliance training team says its anti-money-laundering course is \"fully blended\": the annual classroom lecture is filmed and posted online, and staff can choose to attend the lecture or watch the film.",
+        scenario: "A bank's compliance training team says its anti-money-laundering course is \"fully blended\": the annual classroom lecture is filmed and posted online, and staff can choose to attend the lecture or watch the film.",
         prompt: "Which assessment is most accurate?",
         options: [
           "It is a flipped classroom, because the content is online.",
@@ -3889,12 +4584,7 @@ Your task is to design the **complete blended learning journey**: personas and c
       {
         type: "single",
         prompt: "Nursing associates on an in-person apprenticeship take one accredited research-methods module entirely online, taught by a university's online tutor. Which Christensen model does this resemble?",
-        options: [
-          "Station rotation",
-          "Flex",
-          "Flipped classroom",
-          "À la carte",
-        ],
+        options: ["Station rotation", "Flex", "Flipped classroom", "À la carte"],
         answer: 3,
         feedback: [
           "Station rotation moves learners between stations within a classroom.",
@@ -3921,24 +4611,23 @@ Your task is to design the **complete blended learning journey**: personas and c
         type: "multi",
         prompt: "Which persona details are likely to change the design of a blended programme for hotel housekeeping supervisors? Select all that apply.",
         options: [
-          "Most work split shifts with a gap in the early afternoon",
           "Many use a work phone but have no computer access during shifts",
-          "Several are described as visual learners",
+          "Most work split shifts with a gap in the early afternoon",
           "Some are working in their second language",
+          "Several are described as visual learners",
         ],
-        answers: [0, 1, 3],
+        answers: [0, 1, 2],
         feedback: [
-          "Yes: shift patterns decide when live sessions and online work can happen.",
           "Yes: device access shapes what the online activities can ask for.",
-          "No: learning styles are a myth and should not drive design.",
+          "Yes: shift patterns decide when live sessions and online work can happen.",
           "Yes: language affects pace, materials in advance, plain language and captions.",
+          "No: learning styles are a myth and should not drive design.",
         ],
         explain: "Personas should record what changes design, such as time, devices and language, never learning styles.",
       },
       {
         type: "scenario",
-        scenario:
-          "A journey map for a graduate engineering programme shows graduates complete a lively in-person workshop on design reviews, then return to project sites where nobody asks about it for six weeks. Many say they \"forgot it all\".",
+        scenario: "A journey map for a graduate engineering programme shows graduates complete a lively in-person workshop on design reviews, then return to project sites where nobody asks about it for six weeks. Many say they \"forgot it all\".",
         prompt: "Which change best addresses the pain point?",
         options: [
           "Make the workshop longer so that it sticks.",
@@ -3957,8 +4646,7 @@ Your task is to design the **complete blended learning journey**: personas and c
       },
       {
         type: "scenario",
-        scenario:
-          "You are allocating activities for an outcome: \"Decide whether a borderline insurance claim should be paid, referred or refused, and justify the decision.\" A subject expert wants a two-hour live lecture on the claims rules.",
+        scenario: "You are allocating activities for an outcome: \"Decide whether a borderline insurance claim should be paid, referred or refused, and justify the decision.\" A subject expert wants a two-hour live lecture on the claims rules.",
         prompt: "Which allocation best fits the four questions?",
         options: [
           "Rules asynchronously; live time on borderline claims in small groups.",
@@ -3977,8 +4665,7 @@ Your task is to design the **complete blended learning journey**: personas and c
       },
       {
         type: "scenario",
-        scenario:
-          "In a flipped course for new sales staff, pre-work is a 35-minute video. Completion has fallen to under half, and each session begins with a 20-minute recap.",
+        scenario: "In a flipped course for new sales staff, pre-work is a 35-minute video. Completion has fallen to under half, and each session begins with a 20-minute recap.",
         prompt: "Which redesign is most likely to work?",
         options: [
           "Make the pre-work compulsory and report anyone who does not complete it to their manager.",
@@ -3997,8 +4684,7 @@ Your task is to design the **complete blended learning journey**: personas and c
       },
       {
         type: "scenario",
-        scenario:
-          "A 75-minute live virtual session on handling difficult customers always runs out of time before the role-play practice. The plan has no buffer, and the facilitator spends 30 minutes on slides about the complaints policy.",
+        scenario: "A 75-minute live virtual session on handling difficult customers always runs out of time before the role-play practice. The plan has no buffer, and the facilitator spends 30 minutes on slides about the complaints policy.",
         prompt: "What is the best revision of the facilitation plan?",
         options: [
           "Move the policy into pre-work, add buffer and flex, protect the role-play.",
@@ -4035,8 +4721,7 @@ Your task is to design the **complete blended learning journey**: personas and c
       },
       {
         type: "scenario",
-        scenario:
-          "An online course for school data managers has a weekly forum prompt: \"Share your thoughts on this week's topic.\" Posts are polite and brief, and nobody replies to anyone else.",
+        scenario: "An online course for school data managers has a weekly forum prompt: \"Share your thoughts on this week's topic.\" Posts are polite and brief, and nobody replies to anyone else.",
         prompt: "Which redesign best uses the Community of Inquiry framework?",
         options: [
           "Add a social chat channel.",
@@ -4063,15 +4748,15 @@ Your task is to design the **complete blended learning journey**: personas and c
         type: "multi",
         prompt: "A live virtual session will include participants who are deaf, participants working in a second language, and participants on unreliable connections. Which practices should be planned? Select all that apply.",
         options: [
-          "Captions on by default, with specialist terms checked",
           "Slides, cases and a glossary shared in advance, including with any interpreter",
+          "Captions on by default, with specialist terms checked",
           "Requiring cameras on so the facilitator can check understanding",
           "Group work recorded in a shared document so anyone who drops can catch up",
         ],
         answers: [0, 1, 3],
         feedback: [
-          "Yes: captions are expected for live media and help many participants; automatic captions need checking.",
           "Yes: advance materials help interpreters, second-language speakers and screen-reader users.",
+          "Yes: captions are expected for live media and help many participants; automatic captions need checking.",
           "No: requiring cameras excludes people with poor connections and others, and is weak evidence of understanding.",
           "Yes: a shared record lets people rejoin without losing the group's work.",
         ],
@@ -4079,8 +4764,7 @@ Your task is to design the **complete blended learning journey**: personas and c
       },
       {
         type: "scenario",
-        scenario:
-          "A charity records all its live volunteer-training sessions, including breakout rooms where volunteers discuss personal experiences of grief. The recordings are kept on a shared drive with no end date, and volunteers are not told.",
+        scenario: "A charity records all its live volunteer-training sessions, including breakout rooms where volunteers discuss personal experiences of grief. The recordings are kept on a shared drive with no end date, and volunteers are not told.",
         prompt: "Which change is most important?",
         options: [
           "Stop recording entirely, so no one can ever catch up.",
@@ -4099,8 +4783,7 @@ Your task is to design the **complete blended learning journey**: personas and c
       },
       {
         type: "scenario",
-        scenario:
-          "In week 4 of a blended programme, most learners on the late shift miss the pre-work and the live session, while others continue as normal. The end-of-course survey from the previous cohort showed high satisfaction.",
+        scenario: "In week 4 of a blended programme, most learners on the late shift miss the pre-work and the live session, while others continue as normal. The end-of-course survey from the previous cohort showed high satisfaction.",
         prompt: "What should the team do?",
         options: [
           "Treat it as a design problem: check week 4, contact learners, adjust and log it.",
