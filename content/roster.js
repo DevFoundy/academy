@@ -27,4 +27,5 @@ export const ROSTER = [
   "learning-event-data-models",
   "learning-content-interoperability",
   "privacy-aware-learning-analytics",
+  "adaptive-learning-prototype-design",
 ];
