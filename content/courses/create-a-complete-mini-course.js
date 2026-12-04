@@ -243,7 +243,7 @@ Experienced designers run a similar check when a request first arrives, often in
               prompt: "A designer plans a mini-course for new parents on safe infant sleep. She has an expert midwife as reviewer but no way to contact any parents before launch. Which criterion does the project fail?",
               options: [
                 "A performance, not a topic, to improve",
-                "Access to subject expertise for review",
+                "Access to subject expertise for content review",
                 "A size of 45 to 90 minutes of learning",
                 "A real audience you can reach for testing",
               ],
@@ -528,7 +528,7 @@ Learning teams in companies, agencies and universities all use some version of t
               type: "single",
               prompt: "Which is the best mitigation for the risk \"the subject expert may be on leave during the content review weeks\"?",
               options: [
-                "Monitor the expert's calendar during the project",
+                "Monitor the expert's calendar each week during the project",
                 "Remove the content review stage from the schedule",
                 "Accept the risk and deal with it if it happens",
                 "Book the review sessions now and agree a deputy reviewer",
@@ -603,7 +603,7 @@ Learning teams in companies, agencies and universities all use some version of t
               "Agree immediately and start on the team-leader content, because the sponsor has final authority over the project.",
               "Show what a second audience would cost, using the scope statement, and let the sponsor choose: swap, extend or defer.",
               "Ignore the request, because team leaders are already listed as out of scope and the scope is agreed.",
-              "Add a short team-leader section to the end of every lesson, keeping the schedule and pilot date the same.",
+              "Add a short team-leader section to the end of every lesson, keeping the schedule, budget and pilot date the same as planned.",
             ],
             answer: 1,
             feedback: [
@@ -773,7 +773,7 @@ Learning teams often run a short needs analysis before agreeing to build anythin
               prompt: "Which statement describes current performance rather than guessing at a cause?",
               options: [
                 "Staff leave completed customer forms on the counter after customers leave",
-                "Staff lack awareness of data protection and why it matters to customers",
+                "Staff lack awareness of data protection law and why it matters to customers",
                 "Staff do not know the privacy policy well enough to follow it at work",
                 "Staff need more confidence with technology and with the forms system",
               ],
@@ -894,7 +894,7 @@ Workplace designers often have days for learner analysis, not weeks. They lean o
               prompt: "A survey shows that most learners describe themselves as \"visual learners\". What should the designer do with this finding?",
               options: [
                 "Convert every lesson into diagrams and remove most of the text, so the course matches what learners said.",
-                "Build separate visual, auditory and hands-on versions of every lesson, and let learners pick their style.",
+                "Build separate visual, auditory and hands-on versions of every lesson, and let learners pick their own style.",
                 "Ignore the finding and all other learner preferences, since preferences never affect how people learn.",
                 "Treat it as a preference, not a basis for design; use visuals where content needs them, with alternatives.",
               ],
@@ -1016,7 +1016,7 @@ Rules differ between organisations. Universities often require ethics approval f
               options: [
                 "Give the names, because the manager is responsible for the staff and needs to deal with the problem.",
                 "Give the names, but ask the manager not to mention where the information came from when she acts.",
-                "Refuse to discuss the interviews at all, since everything said in them is confidential to the designer.",
+                "Refuse to discuss the interviews at all, since everything said in them was given in confidence to the designer.",
                 "Explain her promise of anonymity, share the pattern without names, and point to the policy and training.",
               ],
               answer: 3,
@@ -1503,7 +1503,7 @@ Many organisations ask for an alignment matrix, sometimes called an assessment m
                 "A matrix row reads: Outcome: \"Respond to a customer who insists 'just do it for me' in a way that keeps them in control\" (Apply). Practice: \"Read a page explaining why guiding matters.\" Summative evidence: \"Two decisions in the final scenario.\"",
               prompt: "What is the main alignment problem?",
               options: [
-                "The summative evidence is at a higher Bloom level than the outcome, so it is unfair to learners.",
+                "The summative evidence is at a higher Bloom level than the stated outcome, so it is unfair to the learners.",
                 "The outcome should be classified at Remember, because it is really about knowing a policy.",
                 "Nothing; reading about why guiding matters is enough preparation for the scenario decisions.",
                 "Learners are assessed on responding but never practise it; practice should be decisions with feedback.",
@@ -1692,7 +1692,7 @@ Trace tables are common in regulated and safety-critical training, where auditor
             prompt: "Which is the best lesson outcome for a mini-course that helps bike-share mechanics carry out the daily brake check?",
             options: [
               "Understand the importance of brake safety for riders and the company\'s reputation",
-              "Watch the brake-check demonstration video and discuss it with an experienced mechanic",
+              "Watch the brake-check demonstration video and then discuss it with an experienced workshop mechanic",
               "Carry out the daily brake check on a bike using the checklist card, recording every item",
               "Brake systems, their components and the daily checks the company requires",
             ],
@@ -1771,7 +1771,7 @@ Trace tables are common in regulated and safety-critical training, where auditor
             options: [
               "Leave it as it is, because a well-written scenario is realistic enough to show behaviour at work.",
               "Remove the final scenario from the matrix, because a simulation can never show behaviour at work.",
-              "Replace the scenario with a multiple-choice quiz on the guiding approach, which is easier to score and report.",
+              "Replace the scenario with a multiple-choice quiz on the guiding approach, which is easier to score, report and update.",
               "Keep the scenario as course evidence, and add a workplace observation to the evaluation plan for behaviour at work.",
             ],
             answer: 3,
@@ -1992,7 +1992,7 @@ Larger projects often keep a separate decision log, but on a mini-course the des
               options: [
                 "Make the change at once, because the manager now owns the course and reporting matters most.",
                 "Refuse to discuss it, because the design document was signed off and so cannot now be changed.",
-                "Delete the old rationale from the document so that the manager is not confused by out-of-date reasons.",
+                "Delete the old rationale from the design document so that the new manager is not confused by out-of-date reasons.",
                 "Share the recorded rationale, explain what recall questions cannot show, and log any change that is agreed.",
               ],
               answer: 3,
@@ -2180,7 +2180,7 @@ Many teams keep the design document in a shared, version-controlled space so tha
               options: [
                 "Do you have any comments on any part of the document at all?",
                 "Do you like the overall design, and would you be happy to approve it?",
-                "Please read every section carefully and let me know if anything seems wrong.",
+                "Please read every section of the document carefully and let me know if anything seems wrong.",
                 "Is eight out of ten the right pass mark for staff who can retry as often as they like?",
               ],
               answer: 3,
@@ -2249,7 +2249,7 @@ Many teams keep the design document in a shared, version-controlled space so tha
             options: [
               "Some evaluation data must be gathered before launch, so the plan belongs in the design document.",
               "Complaint figures are never useful evidence, so the plan should simply drop them altogether.",
-              "Evaluation should only begin once the pilot has ended and the course has been fully launched.",
+              "Evaluation should only begin once the pilot has ended and the course has been fully launched to all staff.",
               "Evaluation plans belong in the final evaluation report, not in the design document.",
             ],
             answer: 0,
@@ -2411,7 +2411,7 @@ Teams using iterative models such as SAM build prototypes early and repeatedly, 
                 "The colour scheme, fonts and organisation's logo",
                 "The illustrations and photographs on each screen",
                 "The words, interactions and feedback learners will use",
-                "The certificate learners receive when they finish",
+                "The certificate learners receive when they finish the course",
               ],
               answer: 2,
               feedback: [
@@ -2644,7 +2644,7 @@ Teams usually hold a short triage meeting after testing, where findings are grou
               prompt: "How should this finding be handled?",
               options: [
                 "Rate it critical and fix it before building more, because it blocks a learner in a repeated format.",
-                "Rate it minor, because only one of the three testers was affected and the others finished easily.",
+                "Rate it minor, because only one of the three testers was affected and the other two finished easily.",
                 "Watch it in the pilot, to see whether more learners are affected before spending time on a fix.",
                 "Make no change, because most learners on the course do not use screen readers at all.",
               ],
@@ -3352,7 +3352,7 @@ Assessment developers in professional bodies and awarding organisations work fro
               prompt: "What is the best revision?",
               options: [
                 "Present several described calls and ask learners to decide which to deal with first, and why.",
-                "Keep the definitions, but add five more terms so that the assessment covers the whole guide.",
+                "Keep the definitions, but add five more terms so that the assessment covers the whole urgency guide.",
                 "Replace the definitions with true-or-false statements about the guide's urgency categories.",
                 "Ask learners to write an essay about why prioritising calls matters to animal welfare.",
               ],
@@ -3858,7 +3858,7 @@ Many organisations require a documented quality review before any course is publ
               prompt: "In a self-review, which criterion can the designer not judge reliably alone?",
               options: [
                 "Whether each lesson fits its time budget",
-                "Whether terms match the style guide's term list",
+                "Whether terms match the term list in the style guide",
                 "Whether policy wording and contacts are accurate",
                 "Whether each outcome has practice with feedback",
               ],
@@ -4331,7 +4331,7 @@ Pilots of this kind are standard before rolling out training across an organisat
                 "A dog-rescue charity is piloting a mini-course for new foster carers. The volunteer coordinator suggests using the five most experienced foster carers, \"because they'll get through it quickly and won't complain\".",
               prompt: "How should the designer respond?",
               options: [
-                "Agree, because experienced carers will finish quickly and give useful expert comments.",
+                "Agree, because experienced carers will finish quickly and give useful expert comments on the content.",
                 "Agree, but add a sixth person who is new to fostering for some balance.",
                 "Recruit across the range, including new and less confident carers and each main device.",
                 "Skip the pilot and launch to all carers, using their questions as feedback.",
