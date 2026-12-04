@@ -40,7 +40,7 @@ Tick an item only after it has actually been done **and** verified. A landing pa
 | DFA-0757 | misconception-diagnosis | Builder | ready for release (~11.5 h, 18 lessons) |
 | DFA-0758 | learning-transfer-research | Advanced | not started |
 | DFA-0759 | evaluating-learning-interventions | Advanced | not started |
-| DFA-0760 | design-an-evidence-informed-lesson | Advanced | not started |
+| DFA-0760 | design-an-evidence-informed-lesson | Advanced | ready for release (~20.5 h, 24 lessons) |
 
 ## Track-level tasks
 
@@ -250,28 +250,30 @@ QA notes (2026-12-04): independent accuracy review (11 findings: 'difference' an
 - [ ] Deployment verified on the live website
 
 ### DFA-0760 — Design an Evidence Informed Lesson (`design-an-evidence-informed-lesson`)
-- [ ] Course metadata completed
-- [ ] Curriculum and module structure completed
-- [ ] All lessons fully written
-- [ ] Examples and exercises completed
-- [ ] Knowledge checks completed
-- [ ] Module assessments completed
-- [ ] Final assessment completed
-- [ ] Answer explanations completed
-- [ ] Capstone project completed
-- [ ] References verified
-- [ ] Course registered in Academy
-- [ ] Navigation and routing verified
-- [ ] Progress tracking tested
-- [ ] Responsive layout tested
-- [ ] Content quality reviewed
-- [ ] Build and validation passed
-- [ ] Course ready for release
+- [x] Course metadata completed
+- [x] Curriculum and module structure completed
+- [x] All lessons fully written
+- [x] Examples and exercises completed
+- [x] Knowledge checks completed
+- [x] Module assessments completed
+- [x] Final assessment completed
+- [x] Answer explanations completed
+- [x] Capstone project completed
+- [x] References verified
+- [x] Course registered in Academy
+- [x] Navigation and routing verified
+- [x] Progress tracking tested
+- [x] Responsive layout tested
+- [x] Content quality reviewed
+- [x] Build and validation passed
+- [x] Course ready for release
 - [ ] Deployment verified on the live website
 
 ## Appendix: course outlines
 
 These outlines show the planned structure. Lesson ids are given in brackets. Every course ends with `course-summary-and-revision`.
+
+QA notes (2026-12-04): independent accuracy review (18 findings: a check question that taught the labelling rule backwards, 'Contested' used for untested techniques, Hulleman/Chi/Kluger citation over-reach, a wrong percentage in feedback, mis-keyed load items, an analyseResults test gap, consent and safeguarding gaps for minors, inconsistent worked examples) all fixed; answer positions permuted; all 34 routes and the course page render at 375px with no overflow; module 1 assessment 0/5 then 5/5; progress persists across reload (8%); analyseResults exercise passes 5/5 in the browser.
 
 ### DFA-0751 Memory and Retrieval Basics (Foundation, 4 modules)
 1. **How memory works**: working memory and long-term memory; encoding through meaning; forgetting and retrieval failure

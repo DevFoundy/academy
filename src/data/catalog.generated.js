@@ -1138,6 +1138,199 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "design-an-evidence-informed-lesson",
+  "status": "published",
+  "code": "DFA-0760",
+  "track": "Learning Science",
+  "title": "Design an Evidence Informed Lesson",
+  "subtitle": "Plan, teach and evaluate one lesson using the best evidence you have",
+  "summary": "The capstone of the Learning Science track: design one lesson from learner analysis to evaluation, justify every choice with labelled evidence, teach it to real learners and find out what they actually learned.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "learning science",
+   "lesson design",
+   "evidence-informed practice",
+   "instructional design",
+   "success criteria",
+   "constructive alignment",
+   "cognitive load",
+   "worked examples",
+   "retrieval practice",
+   "feedback",
+   "inclusive design",
+   "lesson study",
+   "evaluation",
+   "capstone"
+  ],
+  "skills": [
+   "Distinguish evidence-informed practice from weak claims and neuromyths",
+   "Analyse learners' prior knowledge with a short diagnostic",
+   "Write aligned objectives, success criteria and assessment tasks",
+   "Design explanations, worked examples and checks for understanding that respect cognitive load",
+   "Plan retrieval, spaced review, guided practice and transfer tasks within a lesson sequence",
+   "Plan feedback, motivation support and accessible materials for a whole group",
+   "Collect and analyse immediate and delayed evidence of learning",
+   "Write an evidence rationale with honest strength labels"
+  ],
+  "prerequisites": [
+   "designing-practice-activities",
+   "feedback-that-improves-learning"
+  ],
+  "updated": "2026-12",
+  "hours": 20.5,
+  "minutes": 1242,
+  "lessons": 24,
+  "modules": [
+   {
+    "id": "evidence-informed-practice",
+    "title": "Evidence-informed practice",
+    "lessons": [
+     {
+      "id": "evidence-informed-not-evidence-based",
+      "title": "Evidence-informed, not evidence-based"
+     },
+     {
+      "id": "sources-of-evidence",
+      "title": "Sources of evidence"
+     },
+     {
+      "id": "spotting-weak-claims-and-neuromyths",
+      "title": "Spotting weak claims and neuromyths"
+     }
+    ]
+   },
+   {
+    "id": "defining-the-lesson",
+    "title": "Defining the lesson",
+    "lessons": [
+     {
+      "id": "learner-analysis-and-diagnostics",
+      "title": "Learner analysis and a quick diagnostic"
+     },
+     {
+      "id": "objectives-and-success-criteria",
+      "title": "Objectives and success criteria"
+     },
+     {
+      "id": "aligning-objectives-activities-assessment",
+      "title": "Aligning objectives, activities and assessment"
+     }
+    ]
+   },
+   {
+    "id": "explanation",
+    "title": "Explanation",
+    "lessons": [
+     {
+      "id": "managing-load-in-explanations",
+      "title": "Managing cognitive load in explanations"
+     },
+     {
+      "id": "modelling-and-worked-examples",
+      "title": "Modelling and worked examples"
+     },
+     {
+      "id": "checking-understanding-during-instruction",
+      "title": "Checking understanding during instruction"
+     }
+    ]
+   },
+   {
+    "id": "practice-and-retrieval",
+    "title": "Practice and retrieval",
+    "lessons": [
+     {
+      "id": "retrieval-starters-and-spaced-review",
+      "title": "Retrieval starters and spaced review"
+     },
+     {
+      "id": "guided-to-independent-practice",
+      "title": "From guided to independent practice"
+     },
+     {
+      "id": "designing-transfer-tasks",
+      "title": "Designing transfer tasks"
+     }
+    ]
+   },
+   {
+    "id": "feedback-motivation-inclusion",
+    "title": "Feedback, motivation and inclusion",
+    "lessons": [
+     {
+      "id": "planning-feedback",
+      "title": "A feedback plan"
+     },
+     {
+      "id": "motivation-and-agency-in-the-lesson",
+      "title": "Motivation and agency in the lesson"
+     },
+     {
+      "id": "inclusive-and-accessible-design",
+      "title": "Inclusive and accessible design"
+     }
+    ]
+   },
+   {
+    "id": "implementation",
+    "title": "Implementation",
+    "lessons": [
+     {
+      "id": "lesson-plan-and-rehearsal",
+      "title": "The lesson plan and rehearsal"
+     },
+     {
+      "id": "delivering-and-observing",
+      "title": "Delivering and observing the lesson"
+     },
+     {
+      "id": "collecting-evidence-during-the-lesson",
+      "title": "Collecting evidence during the lesson"
+     }
+    ]
+   },
+   {
+    "id": "evaluation",
+    "title": "Evaluation",
+    "lessons": [
+     {
+      "id": "measuring-learning-not-performance",
+      "title": "Measuring learning, not just performance"
+     },
+     {
+      "id": "analysing-results",
+      "title": "Analysing results"
+     },
+     {
+      "id": "reflection-and-iteration",
+      "title": "Reflection and iteration"
+     }
+    ]
+   },
+   {
+    "id": "synthesis",
+    "title": "Synthesis",
+    "lessons": [
+     {
+      "id": "writing-the-evidence-rationale",
+      "title": "Writing the evidence rationale"
+     },
+     {
+      "id": "peer-reviewing-a-lesson-design",
+      "title": "Peer review of a lesson design"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Design, teach and evaluate one evidence-informed lesson",
+  "outline": null
+ },
+ {
   "id": "designing-practice-activities",
   "status": "published",
   "code": "DFA-0754",

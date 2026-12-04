@@ -26,6 +26,7 @@ export const ROSTER = [
   "feedback-that-improves-learning",
   "misconception-diagnosis",
   "spaced-practice-planning",
+  "design-an-evidence-informed-lesson",
   // Educational Technology (DFA-0781–0790)
   "learning-platform-basics",
   "digital-classroom-accessibility",
