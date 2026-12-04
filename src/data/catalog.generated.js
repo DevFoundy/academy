@@ -1120,6 +1120,145 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "lesson-storyboarding",
+  "status": "published",
+  "code": "DFA-0762",
+  "track": "Instructional Design",
+  "title": "Lesson Storyboarding",
+  "subtitle": "Plan every screen, word and interaction before anyone builds it",
+  "summary": "Turn learning outcomes into a structured lesson plan and a frame-by-frame storyboard, using Gagné, Merrill, cognitive load theory and Mayer's multimedia principles, with interactions, accessibility notes and a recorded SME review.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "instructional design",
+   "storyboarding",
+   "storyboard template",
+   "lesson planning",
+   "gagne's nine events",
+   "merrill's first principles",
+   "cognitive load",
+   "mayer's multimedia principles",
+   "e-learning",
+   "branching",
+   "accessibility",
+   "sme review"
+  ],
+  "skills": [
+   "Choose the right planning document and storyboard fidelity for a project",
+   "Structure lessons with Gagné's nine events and Merrill's First Principles",
+   "Chunk and sequence content to manage cognitive load",
+   "Write narration, on-screen text and visuals using Mayer's multimedia principles",
+   "Specify interactions, feedback and branching for developers",
+   "Annotate storyboards for accessibility",
+   "Run SME review rounds with comment logs and version control"
+  ],
+  "prerequisites": [
+   "writing-measurable-learning-outcomes"
+  ],
+  "updated": "2026-12",
+  "hours": 7.5,
+  "minutes": 440,
+  "lessons": 16,
+  "modules": [
+   {
+    "id": "what-a-storyboard-is-for",
+    "title": "What a storyboard is for",
+    "lessons": [
+     {
+      "id": "storyboards-scripts-plans",
+      "title": "Storyboards, scripts, lesson plans and design documents"
+     },
+     {
+      "id": "storyboard-audiences",
+      "title": "Who reads a storyboard"
+     },
+     {
+      "id": "choosing-fidelity",
+      "title": "Choosing fidelity"
+     }
+    ]
+   },
+   {
+    "id": "structuring-a-lesson",
+    "title": "Structuring a lesson",
+    "lessons": [
+     {
+      "id": "gagne-and-merrill",
+      "title": "Gagné's nine events and Merrill's First Principles"
+     },
+     {
+      "id": "chunking-and-sequencing",
+      "title": "Chunking and sequencing"
+     },
+     {
+      "id": "cognitive-load-in-practice",
+      "title": "Cognitive load in practice"
+     }
+    ]
+   },
+   {
+    "id": "writing-the-screens",
+    "title": "Writing the screens",
+    "lessons": [
+     {
+      "id": "narration-and-on-screen-text",
+      "title": "Narration and on-screen text"
+     },
+     {
+      "id": "conversational-writing",
+      "title": "Writing in a conversational voice"
+     },
+     {
+      "id": "visuals-with-a-purpose",
+      "title": "Visuals with a purpose"
+     }
+    ]
+   },
+   {
+    "id": "interactions-and-feedback",
+    "title": "Interactions and feedback on paper",
+    "lessons": [
+     {
+      "id": "specifying-interactions",
+      "title": "Specifying interactions"
+     },
+     {
+      "id": "writing-feedback",
+      "title": "Writing feedback in the storyboard"
+     },
+     {
+      "id": "branching-notation",
+      "title": "Branching notation"
+     }
+    ]
+   },
+   {
+    "id": "accessibility-and-handoff",
+    "title": "Accessibility and handoff",
+    "lessons": [
+     {
+      "id": "accessibility-annotations",
+      "title": "Accessibility annotations"
+     },
+     {
+      "id": "lesson-plan-and-storyboard-templates",
+      "title": "Lesson plan and storyboard templates"
+     },
+     {
+      "id": "sme-review-and-versioning",
+      "title": "SME review cycles and version control"
+     },
+     {
+      "id": "course-review",
+      "title": "Course review and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A ten-minute storyboard for Brackenford Community Food Bank",
+  "outline": null
+ },
+ {
   "id": "llms-explained",
   "status": "published",
   "code": null,

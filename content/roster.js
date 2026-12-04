@@ -20,4 +20,5 @@ export const ROSTER = [
   // School F — Education & Learning Design (DFA-0751–0800; each track appends its own IDs below)
   // Instructional Design (DFA-0761–0770)
   "writing-measurable-learning-outcomes",
+  "lesson-storyboarding",
 ];
