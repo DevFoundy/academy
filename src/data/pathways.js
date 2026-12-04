@@ -38,5 +38,23 @@ export const PATHWAYS = [
     outcome: "You can reason about efficiency, data and security from first principles.",
     courses: ["programming-fundamentals", "python-for-beginners", "algorithms-data-structures", "databases-sql", "cybersecurity-fundamentals", "cs-fundamentals", "computer-networks"],
   },
+  {
+    id: "educational-technology",
+    title: "Build Educational Technology",
+    tagline: "Learning platforms, accessible content, learning data, standards and responsible adaptive tools.",
+    outcome: "You can design, build, test and evaluate an accessible, privacy-aware educational tool and run an ethical pilot with it.",
+    courses: [
+      "learning-platform-basics",
+      "digital-classroom-accessibility",
+      "interactive-quiz-authoring",
+      "learning-event-data-models",
+      "gradebook-workflow-design",
+      "learning-content-interoperability",
+      "educational-app-usability-testing",
+      "adaptive-learning-prototype-design",
+      "privacy-aware-learning-analytics",
+      "build-an-educational-tool-pilot",
+    ],
+  },
 ];
 export const PATHWAY_BY_ID = new Map(PATHWAYS.map((p) => [p.id, p]));
