@@ -3364,6 +3364,193 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "mentor-feedback-calibration",
+  "status": "published",
+  "code": "DFA-0778",
+  "track": "Teaching & Facilitation",
+  "title": "Mentor Feedback Calibration",
+  "subtitle": "Give feedback that helps, and score work the way your team does",
+  "summary": "Learn to write constructive, criteria-referenced feedback, build rubrics with anchor samples, recognise why mentors score the same work differently, and run calibration sessions that measure and improve agreement.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "feedback",
+   "mentoring",
+   "calibration",
+   "rubrics",
+   "inter-rater reliability",
+   "assessment",
+   "feedback literacy",
+   "professional boundaries",
+   "quality assurance"
+  ],
+  "skills": [
+   "Write specific, criteria-referenced and forward-looking feedback",
+   "Design analytic and holistic rubrics with quality-based level descriptors",
+   "Select and annotate anchor samples for each level of a rubric",
+   "Recognise and reduce common rater effects in your own and others' judgements",
+   "Facilitate a calibration session and keep a calibration log",
+   "Calculate exact agreement, adjacent agreement and Cohen's kappa",
+   "Hold feedback conversations that build learners' feedback literacy",
+   "Maintain professional boundaries and respond appropriately to safeguarding concerns in mentoring"
+  ],
+  "prerequisites": [
+   "supporting-struggling-learners"
+  ],
+  "updated": "2026-12",
+  "hours": 18,
+  "minutes": 1081,
+  "lessons": 24,
+  "modules": [
+   {
+    "id": "what-feedback-is-for",
+    "title": "What feedback is for",
+    "lessons": [
+     {
+      "id": "feedback-grading-praise",
+      "title": "Feedback, grading and praise"
+     },
+     {
+      "id": "three-questions-four-levels",
+      "title": "Three questions and four levels"
+     },
+     {
+      "id": "feedback-that-gets-used",
+      "title": "Feedback that gets used: timing, quantity and the loop"
+     }
+    ]
+   },
+   {
+    "id": "constructive-feedback-craft",
+    "title": "Constructive feedback craft",
+    "lessons": [
+     {
+      "id": "specific-criteria-referenced-actionable",
+      "title": "Specific, criteria-referenced, actionable"
+     },
+     {
+      "id": "writing-feedforward",
+      "title": "Writing feedforward"
+     },
+     {
+      "id": "delivering-hard-messages",
+      "title": "Delivering hard messages"
+     }
+    ]
+   },
+   {
+    "id": "criteria-rubrics-anchors",
+    "title": "Criteria, rubrics and anchor examples",
+    "lessons": [
+     {
+      "id": "analytic-holistic-rubrics",
+      "title": "Analytic and holistic rubrics"
+     },
+     {
+      "id": "writing-level-descriptors",
+      "title": "Writing level descriptors that describe quality"
+     },
+     {
+      "id": "anchor-samples",
+      "title": "Anchor samples"
+     }
+    ]
+   },
+   {
+    "id": "why-mentors-disagree",
+    "title": "Why mentors disagree",
+    "lessons": [
+     {
+      "id": "severity-leniency-central-tendency",
+      "title": "Severity, leniency and central tendency"
+     },
+     {
+      "id": "halo-order-similarity",
+      "title": "Halo, order and contrast, and similarity bias"
+     },
+     {
+      "id": "rater-drift",
+      "title": "Drift over time"
+     }
+    ]
+   },
+   {
+    "id": "calibration-and-agreement",
+    "title": "Running calibration sessions and measuring agreement",
+    "lessons": [
+     {
+      "id": "calibration-protocol",
+      "title": "A calibration protocol"
+     },
+     {
+      "id": "exact-adjacent-agreement",
+      "title": "Exact and adjacent agreement"
+     },
+     {
+      "id": "cohens-kappa",
+      "title": "Cohen's kappa, conceptually"
+     }
+    ]
+   },
+   {
+    "id": "feedback-conversations",
+    "title": "Feedback conversations and feedback literacy",
+    "lessons": [
+     {
+      "id": "feedback-as-dialogue",
+      "title": "Feedback as dialogue"
+     },
+     {
+      "id": "pushback-and-emotion",
+      "title": "Handling pushback and emotion"
+     },
+     {
+      "id": "feedback-literacy",
+      "title": "Building learners' feedback literacy"
+     }
+    ]
+   },
+   {
+    "id": "boundaries-and-ethics",
+    "title": "Boundaries and ethics in mentoring",
+    "lessons": [
+     {
+      "id": "power-dual-relationships",
+      "title": "Power, dual relationships and conflicts of interest"
+     },
+     {
+      "id": "confidentiality-and-contact",
+      "title": "Confidentiality and contact boundaries"
+     },
+     {
+      "id": "safeguarding-and-wellbeing",
+      "title": "Safeguarding concerns and mentor wellbeing"
+     }
+    ]
+   },
+   {
+    "id": "calibration-programme",
+    "title": "Calibration as an ongoing programme",
+    "lessons": [
+     {
+      "id": "onboarding-and-recalibration",
+      "title": "Onboarding new mentors and recalibrating"
+     },
+     {
+      "id": "monitoring-and-quality-assurance",
+      "title": "Monitoring drift and quality-assurance sampling"
+     },
+     {
+      "id": "summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Run a calibration exercise with a mentor team",
+  "outline": null
+ },
+ {
   "id": "online-classroom-facilitation",
   "status": "published",
   "code": "DFA-0776",
