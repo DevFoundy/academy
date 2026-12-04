@@ -31,7 +31,7 @@ Tick an item only after it has actually been done **and** verified. A landing pa
 
 | Code | Course id | Level | Status |
 |---|---|---|---|
-| DFA-0751 | memory-and-retrieval-basics | Foundation | written, reviewed, validated (~6 h, 12 lessons); browser QA pending |
+| DFA-0751 | memory-and-retrieval-basics | Foundation | ready for release (~6 h, 12 lessons) |
 | DFA-0752 | attention-and-cognitive-load | Foundation | not started |
 | DFA-0753 | motivation-and-learner-agency | Foundation | not started |
 | DFA-0754 | designing-practice-activities | Builder | not started |
@@ -48,7 +48,7 @@ Tick an item only after it has actually been done **and** verified. A landing pa
 - [x] Isolated worktree and branch `courses/learning-science` created from latest `main`
 - [x] Verified citation list written (`learning-science-references.md`)
 - [ ] "Learning Science" pathway added to `src/data/pathways.js`
-- [ ] Latest `main` merged in, conflicts resolved without dropping other agents' work
+- [ ] Latest `main` merged in, conflicts resolved without dropping other agents' work (merged e20542a / EdTech track at d4949ce; repeat before PR)
 - [ ] Final branch pushed, PR opened against `main`
 - [ ] PR merged (only with authorisation and green checks)
 - [ ] Production deployment verified; previously published courses still load
@@ -67,13 +67,15 @@ Tick an item only after it has actually been done **and** verified. A landing pa
 - [x] Capstone project completed
 - [x] References verified
 - [x] Course registered in Academy
-- [ ] Navigation and routing verified
-- [ ] Progress tracking tested
-- [ ] Responsive layout tested
+- [x] Navigation and routing verified
+- [x] Progress tracking tested
+- [x] Responsive layout tested
 - [x] Content quality reviewed
 - [x] Build and validation passed
-- [ ] Course ready for release
+- [x] Course ready for release
 - [ ] Deployment verified on the live website
+
+QA notes (2026-12-04): all 18 routes render (12 lessons, 4 module assessments, capstone, final) at 375px with no horizontal overflow; the catalogue card shows DFA-0751 and the Track filter works; module 1 assessment fails with 0/5 and per-question feedback, then passes with 5/5 and the result persists; lesson completion, a capstone milestone and the in-browser JavaScript exercise (starter fails, solution passes 6/6) all work; progress survives a reload (1/12 lessons, 1/5 assessments); desktop 1400px three-pane layout checked in the dark theme.
 
 ### DFA-0752 — Attention and Cognitive Load (`attention-and-cognitive-load`)
 - [ ] Course metadata completed
