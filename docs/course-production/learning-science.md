@@ -47,11 +47,22 @@ Tick an item only after it has actually been done **and** verified. A landing pa
 - [x] Shared infra (education school, DFA codes, tracks, track filter) pushed as `infra/education-school` and agreed with the four other School F agents
 - [x] Isolated worktree and branch `courses/learning-science` created from latest `main`
 - [x] Verified citation list written (`learning-science-references.md`)
-- [ ] "Learning Science" pathway added to `src/data/pathways.js`
-- [ ] Latest `main` merged in, conflicts resolved without dropping other agents' work (merged e20542a / EdTech track at d4949ce; repeat before PR)
-- [ ] Final branch pushed, PR opened against `main`
+- [x] "Learning Science" pathway added to `src/data/pathways.js` ("Apply the Science of Learning", 10 courses in DFA order; renders at #/paths/learning-science)
+- [x] Latest `main` merged in, conflicts resolved without dropping other agents' work (main e4d9890 included; roster keeps the EdTech block; catalogue regenerated, never hand-merged)
+- [x] Final branch pushed, PR opened against `main`
 - [ ] PR merged (only with authorisation and green checks)
 - [ ] Production deployment verified; previously published courses still load
+
+## Shared infrastructure landed by this track (merged unchanged by all School F tracks)
+
+- `6bab798`: Education & Learning Design school, optional `code`/`track` fields, track filter, duplicate-code guard
+- `ccef387`: phone overflow on lesson pages (closed drawers) and the header
+- `9940cc6`: phone overflow on course overview pages
+- `3dd126c`: phone overflow on the pathways page
+
+## Track totals (computed from content)
+
+10 courses · 60 modules · 180 lessons · ~148,000 words of lesson prose · 864 questions · 70 assessments (60 module, 10 final) · 180 exercises (23 executed code exercises) · ~122 estimated hours
 
 ## Per-course checklists
 
