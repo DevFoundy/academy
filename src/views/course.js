@@ -27,7 +27,7 @@ function draftPage(entry, main, state) {
   </div>
   <div class="wrap course-hero">
     <div>
-      <div class="chips">${schoolChip(entry.school)}${levelChip(entry.level)}<span class="badge badge-draft">In development</span></div>
+      <div class="chips">${schoolChip(entry.school)}${entry.track ? `<a class="chip" href="#/courses?track=${encodeURIComponent(entry.track)}">Track: ${esc(entry.track)}</a>` : ""}${levelChip(entry.level)}<span class="badge badge-draft">In development</span></div>
       <h1>${esc(entry.title)}</h1>
       <p class="lead">${esc(entry.summary)}</p>
       <div class="notice warn" role="note"><p><strong>This course is being written.</strong> Its planned syllabus is shown below so you can see where it fits. Lessons, assessments and certificates become available only once the full course is published — we don't release placeholder lessons.</p></div>
@@ -72,7 +72,7 @@ export default async function coursePage({ main, params, store, setTitle }) {
   </div>
   <div class="wrap course-hero">
     <div>
-      <div class="chips">${schoolChip(course.school)}${levelChip(course.level)}<span class="badge badge-published">Published</span><span class="chip">Updated ${esc(course.updated)}</span></div>
+      <div class="chips">${schoolChip(course.school)}${course.track ? `<a class="chip" href="#/courses?track=${encodeURIComponent(course.track)}">Track: ${esc(course.track)}</a>` : ""}${levelChip(course.level)}<span class="badge badge-published">Published</span><span class="chip">Updated ${esc(course.updated)}</span></div>
       <h1>${esc(course.title)}</h1>
       <p class="lead">${esc(course.subtitle)}</p>
       <div class="actions">

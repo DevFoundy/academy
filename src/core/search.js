@@ -22,6 +22,8 @@ export function scoreCourse(course, query) {
   if (!terms.length) return 1;
   const fields = [
     [tokenize(course.title), 8],
+    [tokenize(course.code), 8],
+    [tokenize(course.track), 5],
     [tokenize((course.tags || []).join(" ")), 5],
     [tokenize(course.subtitle), 3],
     [tokenize((course.skills || []).join(" ")), 3],
@@ -45,7 +47,7 @@ export function scoreCourse(course, query) {
 }
 
 /**
- * filters: { q, school, level, duration, status, path, prereq: "none" | "any" }
+ * filters: { q, school, track, level, duration, status, path, prereq: "none" | "any" }
  * pathways: [{ id, courses: [...] }] used by the `path` filter.
  */
 export function filterCatalog(catalog, filters = {}, pathways = []) {
@@ -56,6 +58,7 @@ export function filterCatalog(catalog, filters = {}, pathways = []) {
     .filter(({ c, score }) => {
       if (!score) return false;
       if (f.school && c.school !== f.school) return false;
+      if (f.track && c.track !== f.track) return false;
       if (f.level && c.level !== f.level) return false;
       if (f.status && c.status !== f.status) return false;
       if (f.duration) {
@@ -111,7 +114,7 @@ export function highlightTerms(escapedText, query) {
 }
 
 /** Read/write catalogue filters from the hash query string. */
-export const FILTER_KEYS = ["q", "school", "level", "duration", "status", "path", "prereq", "sort"];
+export const FILTER_KEYS = ["q", "school", "track", "level", "duration", "status", "path", "prereq", "sort"];
 export function filtersFromQuery(query) {
   const f = {};
   for (const k of FILTER_KEYS) if (query[k]) f[k] = String(query[k]);

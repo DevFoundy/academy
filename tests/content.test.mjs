@@ -64,3 +64,10 @@ test("time estimates come from content", () => {
     assert.ok(s.hours > 1 && s.hours < 40, `${c.id}: ${s.hours} h is implausible`);
   }
 });
+
+test("optional course code and track are validated only when present", async () => {
+  const { default: base } = await import("../content/courses/intro-to-ai.js");
+  assert.equal(validateCourse({ ...base, code: "DFA-0751", track: "Learning Science" }).errors.length, 0);
+  assert.ok(validateCourse({ ...base, code: "DFA-75" }).errors.some((e) => e.includes("code")));
+  assert.ok(validateCourse({ ...base, track: "" }).errors.some((e) => e.includes("track")));
+});

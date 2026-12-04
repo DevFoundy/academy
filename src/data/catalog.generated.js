@@ -3,6 +3,8 @@ export const CATALOG = [
  {
   "id": "ai-assisted-development",
   "status": "published",
+  "code": null,
+  "track": null,
   "title": "AI-Assisted Software Development",
   "subtitle": "From prompt to production, with judgement at every step",
   "summary": "Plan, specify, build, test, secure and ship real software with an AI coding assistant, while staying the engineer who understands and owns every decision.",
@@ -165,6 +167,8 @@ export const CATALOG = [
  {
   "id": "algorithms-data-structures",
   "status": "published",
+  "code": null,
+  "track": null,
   "title": "Algorithms and Data Structures",
   "subtitle": "Reason about efficiency and choose the right structure for the job",
   "summary": "Learn to measure how code scales, choose between lists, linked lists, stacks, queues, hash tables, trees and graphs, and implement classic searching, sorting and graph algorithms in Python.",
@@ -313,6 +317,8 @@ export const CATALOG = [
  {
   "id": "cybersecurity-fundamentals",
   "status": "published",
+  "code": null,
+  "track": null,
   "title": "Cybersecurity Fundamentals",
   "subtitle": "Think like a defender and build software that resists attack",
   "summary": "Learn how common attacks work at a conceptual level so you can prevent, spot and respond to them: risk and threat modelling, identity, phishing, web application security, cryptography basics and secure operations.",
@@ -452,6 +458,8 @@ export const CATALOG = [
  {
   "id": "databases-sql",
   "status": "published",
+  "code": null,
+  "track": null,
   "title": "Databases and SQL",
   "subtitle": "Store, query and protect data with SQLite and standard SQL",
   "summary": "Learn how relational databases organise data, write SQL to query, summarise and join tables, change data safely, and design schemas that stay correct as they grow.",
@@ -586,6 +594,8 @@ export const CATALOG = [
  {
   "id": "git-and-github",
   "status": "published",
+  "code": null,
+  "track": null,
   "title": "Git and GitHub",
   "subtitle": "Track, share and publish your work with version control",
   "summary": "Learn how Git records your project's history, how to branch, merge and undo safely, and how to collaborate and publish with GitHub pull requests, Pages and Actions.",
@@ -715,6 +725,8 @@ export const CATALOG = [
  {
   "id": "html-css-foundations",
   "status": "published",
+  "code": null,
+  "track": null,
   "title": "HTML and CSS Foundations",
   "subtitle": "Build accessible, responsive web pages from first principles",
   "summary": "Learn how browsers turn HTML and CSS into pages, write semantic and accessible markup, style it with confidence, and publish a responsive profile page that works for everyone.",
@@ -844,6 +856,8 @@ export const CATALOG = [
  {
   "id": "intro-to-ai",
   "status": "published",
+  "code": null,
+  "track": null,
   "title": "Introduction to Artificial Intelligence",
   "subtitle": "How AI systems learn, where they fail, and how to judge them",
   "summary": "An accurate, hands-on introduction to AI: how machines learn from data, how neural networks and language models work, how to measure a model honestly, and where AI goes wrong.",
@@ -971,6 +985,8 @@ export const CATALOG = [
  {
   "id": "javascript-fundamentals",
   "status": "published",
+  "code": null,
+  "track": null,
   "title": "JavaScript Fundamentals",
   "subtitle": "Understand the language and the browser, not just the syntax",
   "summary": "Go beyond basic syntax: scope, closures, data handling, the DOM, events, asynchronous code, modules and debugging, ending with an interactive quiz app you build yourself.",
@@ -1106,6 +1122,8 @@ export const CATALOG = [
  {
   "id": "llms-explained",
   "status": "published",
+  "code": null,
+  "track": null,
   "title": "Large Language Models Explained",
   "subtitle": "How LLMs turn text into numbers, predictions and answers",
   "summary": "Understand how large language models work, from tokens and attention to training, sampling, context windows and retrieval, so you can use them, build on them and judge their output.",
@@ -1245,6 +1263,8 @@ export const CATALOG = [
  {
   "id": "programming-fundamentals",
   "status": "published",
+  "code": null,
+  "track": null,
   "title": "Programming Fundamentals",
   "subtitle": "Think like a programmer and write your first real programs",
   "summary": "Learn how programs work, from values and decisions to loops, functions and collections, by writing and debugging real JavaScript in your browser.",
@@ -1379,6 +1399,8 @@ export const CATALOG = [
  {
   "id": "prompt-engineering-fundamentals",
   "status": "published",
+  "code": null,
+  "track": null,
   "title": "Prompt Engineering Fundamentals",
   "subtitle": "Write prompts you can explain, test and trust",
   "summary": "Learn how language models read prompts, how to write clear instructions with context, constraints, formats and examples, and how to test, refine and safely use what comes back.",
@@ -1510,6 +1532,8 @@ export const CATALOG = [
  {
   "id": "python-for-beginners",
   "status": "published",
+  "code": null,
+  "track": null,
   "title": "Python for Beginners",
   "subtitle": "Write real programs from your first line of code",
   "summary": "Learn Python 3 from scratch: values, strings, decisions, loops, functions, errors, lists and dictionaries, and turning raw text into useful summaries.",
@@ -1639,6 +1663,8 @@ export const CATALOG = [
  {
   "id": "technical-documentation",
   "status": "published",
+  "code": null,
+  "track": null,
   "title": "Technical Documentation",
   "subtitle": "Write docs that people can find, follow and trust",
   "summary": "Learn to plan, write and maintain READMEs, tutorials, how-to guides, reference pages, code comments and changelogs that serve real readers with real tasks.",
@@ -1769,6 +1795,8 @@ export const CATALOG = [
  {
   "id": "uiux-fundamentals",
   "status": "published",
+  "code": null,
+  "track": null,
   "title": "UI/UX Design Fundamentals",
   "subtitle": "Design interfaces people can understand, use and access",
   "summary": "Learn the core UX and UI practices: researching users, framing problems, structuring flows, visual and interaction design, accessibility and usability testing.",
@@ -1899,6 +1927,8 @@ export const CATALOG = [
  {
   "id": "generative-ai-fundamentals",
   "status": "draft",
+  "code": null,
+  "track": null,
   "title": "Generative AI Fundamentals",
   "subtitle": "",
   "summary": "How models generate text, images, audio and code — and how to judge, use and cite what they produce.",
@@ -1925,6 +1955,8 @@ export const CATALOG = [
  {
   "id": "advanced-prompt-engineering",
   "status": "draft",
+  "code": null,
+  "track": null,
   "title": "Advanced Prompt Engineering",
   "subtitle": "",
   "summary": "Decomposition, structured outputs, evaluation sets and prompt testing for dependable AI features.",
@@ -1952,6 +1984,8 @@ export const CATALOG = [
  {
   "id": "ai-agents-automation",
   "status": "draft",
+  "code": null,
+  "track": null,
   "title": "AI Agents and Automation",
   "subtitle": "",
   "summary": "How tool-using agents plan and act, where they fail, and how to keep humans in control.",
@@ -1979,6 +2013,8 @@ export const CATALOG = [
  {
   "id": "building-with-ai-apis",
   "status": "draft",
+  "code": null,
+  "track": null,
   "title": "Building Applications with AI APIs",
   "subtitle": "",
   "summary": "Call model APIs from a server safely: keys, streaming, cost, rate limits, evaluation and privacy.",
@@ -2007,6 +2043,8 @@ export const CATALOG = [
  {
   "id": "ai-safety-ethics",
   "status": "draft",
+  "code": null,
+  "track": null,
   "title": "AI Safety, Ethics and Responsible Development",
   "subtitle": "",
   "summary": "Fairness, privacy, transparency, misuse and accountability — practical frameworks for building responsibly.",
@@ -2034,6 +2072,8 @@ export const CATALOG = [
  {
   "id": "intermediate-python",
   "status": "draft",
+  "code": null,
+  "track": null,
   "title": "Intermediate Python",
   "subtitle": "",
   "summary": "Modules, classes, comprehensions, files, error handling, virtual environments and testing with pytest.",
@@ -2061,6 +2101,8 @@ export const CATALOG = [
  {
   "id": "typescript-app-development",
   "status": "draft",
+  "code": null,
+  "track": null,
   "title": "TypeScript for Application Development",
   "subtitle": "",
   "summary": "Types, interfaces, generics and strictness settings that catch bugs before they ship.",
@@ -2088,6 +2130,8 @@ export const CATALOG = [
  {
   "id": "modern-frontend",
   "status": "draft",
+  "code": null,
+  "track": null,
   "title": "Modern Frontend Development",
   "subtitle": "",
   "summary": "Components, state, routing, accessibility and performance in modern browser applications.",
@@ -2116,6 +2160,8 @@ export const CATALOG = [
  {
   "id": "backend-apis",
   "status": "draft",
+  "code": null,
+  "track": null,
   "title": "Backend Development and APIs",
   "subtitle": "",
   "summary": "HTTP, REST design, validation, authentication, persistence and testing for server applications.",
@@ -2144,6 +2190,8 @@ export const CATALOG = [
  {
   "id": "testing-debugging",
   "status": "draft",
+  "code": null,
+  "track": null,
   "title": "Software Testing and Debugging",
   "subtitle": "",
   "summary": "Unit, integration and end-to-end tests, test design, and a systematic approach to finding bugs.",
@@ -2171,6 +2219,8 @@ export const CATALOG = [
  {
   "id": "cs-fundamentals",
   "status": "draft",
+  "code": null,
+  "track": null,
   "title": "Computer Science Fundamentals",
   "subtitle": "",
   "summary": "Binary, logic, memory, operating systems and how a program becomes something a CPU runs.",
@@ -2198,6 +2248,8 @@ export const CATALOG = [
  {
   "id": "computer-networks",
   "status": "draft",
+  "code": null,
+  "track": null,
   "title": "Computer Networks",
   "subtitle": "",
   "summary": "Packets, addressing, TCP/IP, DNS, HTTP and TLS — what really happens when you load a page.",
@@ -2225,6 +2277,8 @@ export const CATALOG = [
  {
   "id": "cloud-deployment",
   "status": "draft",
+  "code": null,
+  "track": null,
   "title": "Cloud Computing and Deployment",
   "subtitle": "",
   "summary": "Static hosting, servers, containers, managed databases, CI/CD and the cost of running software.",
@@ -2252,6 +2306,8 @@ export const CATALOG = [
  {
   "id": "websites-from-scratch",
   "status": "draft",
+  "code": null,
+  "track": null,
   "title": "Building Websites from Scratch",
   "subtitle": "",
   "summary": "Plan, design, write and publish a personal website end to end.",
@@ -2278,6 +2334,8 @@ export const CATALOG = [
  {
   "id": "game-dev-fundamentals",
   "status": "draft",
+  "code": null,
+  "track": null,
   "title": "Game Development Fundamentals",
   "subtitle": "",
   "summary": "Game loops, input, collision, state and feel — building small games in the browser.",
@@ -2305,6 +2363,8 @@ export const CATALOG = [
  {
   "id": "digital-product-design",
   "status": "draft",
+  "code": null,
+  "track": null,
   "title": "Digital Product Design",
   "subtitle": "",
   "summary": "Discovery, prototyping, design systems and measuring whether a product works for people.",
@@ -2331,6 +2391,8 @@ export const CATALOG = [
  {
   "id": "career-foundations",
   "status": "draft",
+  "code": null,
+  "track": null,
   "title": "Software Engineering Career Foundations",
   "subtitle": "",
   "summary": "Roles, portfolios, interviews, learning plans and working effectively in a team.",
@@ -2355,6 +2417,8 @@ export const CATALOG = [
  {
   "id": "launching-software-products",
   "status": "draft",
+  "code": null,
+  "track": null,
   "title": "Building and Launching Real Software Products",
   "subtitle": "",
   "summary": "From idea validation to launch: scoping, feedback loops, analytics, support and iteration.",
@@ -2382,6 +2446,8 @@ export const CATALOG = [
  {
   "id": "open-source-collaboration",
   "status": "draft",
+  "code": null,
+  "track": null,
   "title": "Open-Source Development and Collaboration",
   "subtitle": "",
   "summary": "Finding projects, reading unfamiliar code, contributing pull requests and maintaining communities.",
