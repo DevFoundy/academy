@@ -25,7 +25,7 @@ Write **one** course file, `content/courses/<id>.js`. It must be a complete, gen
 
 ## Lessons
 
-Each module has 3 lessons. Lesson bodies are **550 to 850 words of prose** (the checker fails anything under 450). Write in plain UK English, address the reader as "you", keep sentences short, define jargon on first use, and use no emoji. Don't pad with lines like "In this lesson we will…".
+Each module has 3 lessons. Lesson bodies are **550 to 850 words**, measured by `countWords` in `src/core/schema.js`. That counter includes headings and table cells but not fenced code. The checker fails anything under 450 words and warns above 950. Write in plain UK English, address the reader as "you", keep sentences short, define jargon on first use, and use no emoji. Don't pad with lines like "In this lesson we will…".
 
 Every teaching lesson follows this shape:
 
@@ -34,6 +34,8 @@ Every teaching lesson follows this shape:
 3. `## Real-world applications`: two or three short, specific settings, such as a classroom, self-study, workplace training or an online course.
 4. `## Common misconceptions`: two or three misconceptions, each stated and then corrected.
 5. `## How strong is the evidence?`: label each main claim from the lesson in bold as **Established**, **Contested** or **Unsupported**, with one or two sentences on why. Keep established findings, contested theories and myths clearly apart. This is a core requirement of the track.
+
+Each required `##` heading must be on a line of its own, spelled exactly as shown.
 
 Callouts such as `:::key`, `:::tip`, `:::warning` and `:::example` are welcome, but use them sparingly.
 
@@ -61,7 +63,8 @@ The summary lesson still needs 2 checks, an exercise and at least 450 words.
 
 - A realistic project the learner can actually carry out alone with ordinary resources.
 - 4 to 6 testable `requirements`.
-- 4 to 6 `milestones`. Each `description` **must state "about N minutes"**, and the N values must add up exactly to `estimatedMinutes`. Make the estimates honest: they set the course duration.
+- 4 to 6 `milestones`. Each `description` must state its time estimate with the phrase "about N minutes". The checker reads the **last** such phrase in each description, so put the estimate at the end, e.g. "This takes about 40 minutes." The N values must add up exactly to `estimatedMinutes`. Make the estimates honest: they set the course duration.
+- If the capstone has a before/after test, the after-test must not reuse practice questions.
 - 3 to 5 `testCases`.
 - A `rubric` with 4 to 6 criteria, each with `excellent`, `proficient` and `developing` levels.
 - 2 or 3 `stretch` goals.
@@ -82,13 +85,18 @@ Never inflate. If a course falls short of its band, add real substance: a better
 - Don't state a specific statistic (an effect size, percentage, sample size or number of studies) unless the references file gives that figure.
 - No invented studies, quotes, dates, organisations or URLs. Every URL comes from the references file, or is an in-app `#/` link.
 - Flag contested areas honestly. Examples: germane load, ego depletion, mindset intervention size, the Hawthorne effect, expanding versus uniform spacing, "digital natives", learning styles (unsupported), "learning pyramid" retention percentages (unsupported).
+- Common-knowledge myths with no source in the references file ("we only use 10% of our brain", photographic memory, learning-pyramid percentages) are labelled **Unsupported**. Cite nothing for them, and for orientation link only the Wikipedia pages listed in the references file (e.g. Neuromyth, Learning pyramid).
+- Historical background, such as Ebbinghaus and the forgetting curve, may be described without a citation. Keep it general and link only the listed Wikipedia page.
 - Fictional examples are fine and encouraged, but they must read as illustrations ("Imagine a Year 9 class…"), never as real data.
 
 ## Technical rules
 
 - The file is `export default { ... };` with plain data only: no imports and no functions.
 - Bodies are template literals. Inside them, escape backticks as `` \` `` and `${` as `\${`.
-- Write the file in parts: the course header plus module 1 first, then append each module with an edit. Large single writes fail.
+- Write the file in parts. Large single writes fail. A method that works:
+  1. Write the course header, module 1, a stub `project` and a stub `final`, plus a marker comment `/* NEXT-MODULE */` where the next module goes. The file then always imports, and the scripts can run on it.
+  2. Write each further module to a scratch file, then splice it in at the marker with a short script or a targeted edit.
+  3. Replace the stubs with the real project and final last.
 - When you finish, run both checks from the repo root:
 
 ```bash
@@ -96,7 +104,7 @@ node scripts/validate-content.mjs content/courses/<id>.js
 node /private/tmp/claude-501/-Users-epikkenta-Claude-code/6647b0d9-6554-4e61-b879-c67097659b35/scratchpad/check-ls-course.mjs content/courses/<id>.js
 ```
 
-Both must report zero errors and zero warnings, or zero convention problems. Fix and re-run until they do.
+The validator must report zero errors. Its only acceptable warning is "not listed in content/roster.js", which the track owner fixes at registration. The checker must report "track conventions satisfied". It enforces the minimums in this brief (6 module-assessment questions, 12+ final questions, 10+ glossary terms, feedback on every option question, and URLs only from the references file), so treat it as a floor, not a target.
 
 ## Report back (keep it short)
 
