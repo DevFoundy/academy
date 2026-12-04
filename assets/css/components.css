@@ -145,3 +145,6 @@ mark { background: color-mix(in srgb, var(--orange) 28%, transparent); color: in
 .tok-type { color: var(--tok-type); }
 .tok-tag { color: var(--tok-tag); }
 .tok-attr { color: var(--tok-attr); }
+
+/* Long labels such as "Start with <course title>" must wrap on narrow screens instead of widening the page. */
+@media (max-width: 640px) { .actions .btn { white-space: normal; max-width: 100%; text-align: start; } }
