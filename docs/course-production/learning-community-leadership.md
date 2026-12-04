@@ -278,7 +278,7 @@ Legend: `[x]` done and verified, `[ ]` not yet.
 
 - ~~On a 375px-wide viewport, lesson pages overflowed horizontally (about 738px wide) because the closed lesson drawer still counted towards scroll width.~~ Fixed by the shared School F commit `ccef387` (`origin/infra/mobile-overflow`), merged into this branch. Re-measured 2026-12-04: at 375px, scroll width equals viewport width on `welcoming-new-learners` (course page and lesson) and on the existing `technical-documentation` lesson.
 
-- **Course overview pages overflow on phones (open, pre-existing).** At 375px, `#/course/<id>` pages are 650–830px wide because the single-column `.course-body` grid grows to its children's width. This is live on production today for existing courses (for example `technical-documentation` measures 727px), so it is shared course-view CSS, not track content. Reported to the School F infra owner on 2026-12-04; not changed here.
+- ~~**Course overview pages overflowed on phones (pre-existing).**~~ At 375px, `#/course/<id>` pages were 650–830px wide (live on production for existing courses, e.g. `technical-documentation` at 727px). Fixed by the shared School F commit `9940cc6` (`origin/infra/course-page-overflow`: `minmax(0, 1fr)` columns and wrapping skill chips), merged unchanged. Re-measured: every track course page, lesson and capstone page, and `technical-documentation`, now fit 375px.
 
 ## Verification log (local, integration worktree, 2026-12-04)
 
@@ -286,7 +286,8 @@ Legend: `[x]` done and verified, `[ ]` not yet.
 - **Assessments:** module assessment answers are graded and the attempt is saved (DFA-0791, 1 of 6 correct scored 17%).
 - **Code exercises:** reference solutions pass in the browser sandbox (DFA-0797 duplicate questions 8/8, DFA-0798 small-group suppression 6/6).
 - **Progress:** marking a lesson complete saves to `devfoundy-academy:v2` for all ten courses; the dashboard lists all ten.
-- **Responsive:** at 375px, a lesson page and the capstone page of every course fit the viewport; course overview pages have the pre-existing platform overflow described above.
+- **Responsive:** at 375px, the course page, a lesson page and the capstone page of every course fit the viewport (after merging `ccef387` and `9940cc6`).
+- **References:** all 84 cited URLs return HTTP 200; final URL and page `<title>` checked against each authored title; three mismatches in DFA-0798 corrected (`ad6a4f7`).
 - **Catalogue:** track filter lists all ten with DFA codes on covers; searching "DFA-0798" finds Healthy Participation Metrics; all 24 other published courses still load (course page and first lesson).
 
 ## Resume notes
