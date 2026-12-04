@@ -65,3 +65,6 @@ Write the file module by module: create the skeleton (metadata, glossary, first 
 - The app shows options in authored order. Spread correct answers across positions (A–D), and recheck that every `feedback` entry still matches its option after reordering.
 - The validator prints `warn: <slug> is not listed in content/roster.js` for a new course. That one warning is expected; the coordinator adds roster entries. Every other warning must be fixed.
 - Keep section headings consistent within your course (for example `## Worked example: …`, `## Misconception: …`, `## In practice`).
+- Use `predict` exercises ONLY for the real printed output of a code snippet: the app labels them "Predict the output" with the placeholder "Exactly what is printed". For "which principle / level / category is this?" use `classify`, `match` or `order`.
+- Length must not be a cue: the correct option should not be noticeably longer than the distractors. In `multi` questions, vary how many options are correct.
+- The scratchpad is shared between parallel writers: put your course code in every scratch filename.
