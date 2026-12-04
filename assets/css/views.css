@@ -16,7 +16,7 @@
 @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .hero-print { max-width: 560px; } }
 @media (max-width: 520px) { .hero-facts { grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; } }
 
-.school-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+.school-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .school-card { display: flex; flex-direction: column; text-decoration: none; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden; transition: transform 0.2s var(--ease), border-color 0.2s, box-shadow 0.2s; }
 .school-card:hover { transform: translateY(-3px); border-color: var(--line-strong); box-shadow: var(--shadow-lift); }
 .school-art { aspect-ratio: 4 / 3; border-bottom: 1px solid var(--line-strong); overflow: hidden; }

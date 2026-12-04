@@ -17,4 +17,5 @@ export const ROSTER = [
   "uiux-fundamentals", "websites-from-scratch", "game-dev-fundamentals", "digital-product-design",
   // School E — Professional Development
   "career-foundations", "launching-software-products", "technical-documentation", "open-source-collaboration",
+  // School F — Education & Learning Design (DFA-0751–0800; each track appends its own IDs below)
 ];

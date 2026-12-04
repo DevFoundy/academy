@@ -5,8 +5,9 @@ import { coverSvg } from "../data/covers.js";
 import { courseProgress } from "../core/progress.js";
 import { CATALOG } from "../data/loader.js";
 
-/** Stable short code like "B·05" — school letter + position within the school. */
+/** Course code: the authored catalogue code (e.g. "DFA-0751") when present, else a stable short code like "B·05" — school letter + position within the school. */
 export function courseCode(entry) {
+  if (entry.code) return entry.code; // catalogue code from the course map, e.g. "DFA-0751"
   const s = SCHOOL_BY_ID.get(entry.school);
   const inSchool = CATALOG.filter((c) => c.school === entry.school);
   const i = inSchool.findIndex((c) => c.id === entry.id);

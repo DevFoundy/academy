@@ -45,6 +45,15 @@ export const SCHOOLS = [
     color: "var(--school-professional)",
     hex: "#f2c36b",
   },
+  {
+    id: "education",
+    letter: "F",
+    name: "Education & Learning Design",
+    short: "Education",
+    blurb: "How people learn, and how to design, teach, support and evaluate learning that works.",
+    color: "var(--school-education)",
+    hex: "#7fd1b9",
+  },
 ];
 export const SCHOOL_BY_ID = new Map(SCHOOLS.map((s) => [s.id, s]));
 export const LEVEL_LABEL = { beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced" };
