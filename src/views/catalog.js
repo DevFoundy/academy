@@ -6,6 +6,9 @@ import { PATHWAYS } from "../data/pathways.js";
 import { filterCatalog, sortResults, filtersFromQuery, queryFromFilters, DURATION_BUCKETS } from "../core/search.js";
 import { courseCard, breadcrumbs, emptyState } from "../components/ui.js";
 
+/** Named tracks (sub-areas of a school), derived from the catalogue. */
+const TRACKS = [...new Set(CATALOG.map((c) => c.track).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+
 const select = (name, label, options, value, allLabel) => `
   <label class="field"><span>${label}</span>
     <select name="${name}"><option value="">${allLabel}</option>${options.map(([v, l]) => `<option value="${esc(v)}"${value === v ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>
@@ -22,7 +25,7 @@ export default function catalog({ main, query, store, setTitle }) {
     ${breadcrumbs([{ label: "Home", href: "#/" }, { label: "Courses" }])}
     <p class="label" style="margin-top:1.2rem"><span class="star" aria-hidden="true"></span>Catalogue</p>
     <h1>Find your next <em>course.</em></h1>
-    <p class="lead">${CATALOG.filter((c) => c.status === "published").length} published courses and ${CATALOG.filter((c) => c.status !== "published").length} in development across five schools. Courses in development show their planned syllabus only.</p>
+    <p class="lead">${CATALOG.filter((c) => c.status === "published").length} published courses and ${CATALOG.filter((c) => c.status !== "published").length} in development across ${SCHOOLS.length} schools. Courses in development show their planned syllabus only.</p>
   </div>
   <div class="wrap catalog">
     <form class="catalog-filters" role="search" aria-label="Filter courses" data-filters>
@@ -33,6 +36,7 @@ export default function catalog({ main, query, store, setTitle }) {
         <summary>Filters</summary>
         <div class="filter-stack">
           ${select("school", "Subject", SCHOOLS.map((s) => [s.id, s.name]), filters.school, "All subjects")}
+          ${TRACKS.length ? select("track", "Track", TRACKS.map((t) => [t, t]), filters.track, "All tracks") : ""}
           ${select("level", "Skill level", Object.entries(LEVEL_LABEL), filters.level, "All levels")}
           ${select("duration", "Estimated duration", DURATION_BUCKETS.map((d) => [d.id, d.label]), filters.duration, "Any length")}
           ${select("path", "Learning pathway", PATHWAYS.map((p) => [p.id, p.title]), filters.path, "Any pathway")}
@@ -70,6 +74,7 @@ export default function catalog({ main, query, store, setTitle }) {
       : emptyState("No courses match those filters", filters.q ? `Nothing matched “${filters.q}”. Try a broader search term or remove a filter.` : "Try removing a filter to see more courses.", `<button class="btn btn-outline" type="button" data-clear>Clear filters</button>`);
     const labels = {
       school: (v) => SCHOOL_BY_ID.get(v)?.short,
+      track: (v) => v,
       level: (v) => LEVEL_LABEL[v],
       duration: (v) => DURATION_BUCKETS.find((d) => d.id === v)?.label,
       path: (v) => PATHWAYS.find((p) => p.id === v)?.title,

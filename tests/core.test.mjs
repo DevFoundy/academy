@@ -159,3 +159,13 @@ test("certificate ids are well-formed and fingerprints detect edits", async () =
   assert.equal(await checkFingerprint(cert), true);
   assert.equal(await checkFingerprint({ ...cert, name: "Someone else" }), false);
 });
+
+test("track filter and course code search (catalogue codes from the course map)", () => {
+  const cat = [
+    { id: "x", code: "DFA-0751", track: "Learning Science", title: "Memory and Retrieval Basics", subtitle: "", summary: "", tags: [], skills: [], school: "education", level: "beginner", status: "published", hours: 5, prerequisites: [], modules: [] },
+    { id: "y", code: "DFA-0761", track: "Instructional Design", title: "Writing Measurable Learning Outcomes", subtitle: "", summary: "", tags: [], skills: [], school: "education", level: "beginner", status: "published", hours: 5, prerequisites: [], modules: [] },
+  ];
+  assert.deepEqual(filterCatalog(cat, { track: "Learning Science" }).map((r) => r.c.id), ["x"]);
+  assert.deepEqual(filterCatalog(cat, { q: "DFA-0761" }).map((r) => r.c.id), ["y"]);
+  assert.deepEqual(filterCatalog(cat, { q: "instructional design" }).map((r) => r.c.id), ["y"]);
+});
