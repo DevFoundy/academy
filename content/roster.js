@@ -32,4 +32,5 @@ export const ROSTER = [
   // Teaching & Facilitation (DFA-0771–0780)
   "explaining-concepts-with-examples",
   "running-a-beginner-workshop",
+  "asking-better-teaching-questions",
 ];

@@ -528,6 +528,118 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "asking-better-teaching-questions",
+  "status": "published",
+  "code": "DFA-0772",
+  "track": "Teaching & Facilitation",
+  "title": "Asking Better Teaching Questions",
+  "subtitle": "Plan, ask and respond to questions that make every learner think",
+  "summary": "Learn to ask questions with a clear purpose: give everyone time to think, hear from more than the fastest hand, find misconceptions with hinge questions, run respectful Socratic dialogue, and respond well to wrong answers.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "questioning",
+   "socratic questioning",
+   "wait time",
+   "cold calling",
+   "hinge questions",
+   "formative assessment",
+   "bloom's taxonomy",
+   "classroom dialogue",
+   "teaching"
+  ],
+  "skills": [
+   "Match each teaching question to a clear purpose: diagnose, deepen, retrieve or manage",
+   "Plan questions at a deliberate level of cognitive demand using the revised Bloom's taxonomy",
+   "Use wait time, hands-down questioning, careful cold calling and all-response methods to include every learner",
+   "Write hinge questions whose wrong options each reveal a specific misconception",
+   "Run a respectful Socratic dialogue using clarifying, assumption, evidence, viewpoint, implication and meta questions",
+   "Respond to wrong and partial answers in ways that keep learners thinking and protect their dignity",
+   "Plan, log and analyse the questions asked in a real session"
+  ],
+  "prerequisites": [],
+  "updated": "2026-12",
+  "hours": 6.5,
+  "minutes": 394,
+  "lessons": 12,
+  "modules": [
+   {
+    "id": "what-questions-are-for",
+    "title": "What questions are for",
+    "lessons": [
+     {
+      "id": "four-purposes",
+      "title": "The four purposes of teaching questions"
+     },
+     {
+      "id": "open-closed-and-demand",
+      "title": "Open, closed and cognitive demand"
+     },
+     {
+      "id": "habits-that-backfire",
+      "title": "Questioning habits that backfire"
+     }
+    ]
+   },
+   {
+    "id": "techniques-that-include-everyone",
+    "title": "Techniques that include everyone",
+    "lessons": [
+     {
+      "id": "wait-time-and-think-time",
+      "title": "Wait time and think time"
+     },
+     {
+      "id": "hands-down-and-cold-calling",
+      "title": "Hands-down, cold calling with care and all-response methods"
+     },
+     {
+      "id": "hinge-questions",
+      "title": "Hinge questions and diagnostic multiple choice"
+     }
+    ]
+   },
+   {
+    "id": "socratic-questioning",
+    "title": "Socratic questioning",
+    "lessons": [
+     {
+      "id": "what-socratic-questioning-is",
+      "title": "What Socratic questioning is, and what it is not"
+     },
+     {
+      "id": "socratic-question-families",
+      "title": "The families of Socratic questions"
+     },
+     {
+      "id": "running-a-respectful-dialogue",
+      "title": "Running a respectful Socratic dialogue"
+     }
+    ]
+   },
+   {
+    "id": "responding-and-planning",
+    "title": "Responding and planning",
+    "lessons": [
+     {
+      "id": "responding-to-answers",
+      "title": "Responding to wrong and partial answers"
+     },
+     {
+      "id": "planning-question-sequences",
+      "title": "Planning question sequences"
+     },
+     {
+      "id": "summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A questioning plan, delivered and analysed",
+  "outline": null
+ },
+ {
   "id": "build-an-educational-tool-pilot",
   "status": "published",
   "code": "DFA-0790",
