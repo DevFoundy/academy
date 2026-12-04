@@ -3036,6 +3036,121 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "motivation-and-learner-agency",
+  "status": "published",
+  "code": "DFA-0753",
+  "track": "Learning Science",
+  "title": "Motivation and Learner Agency",
+  "subtitle": "Why learners engage, persist and take charge of their own learning",
+  "summary": "Learn what drives motivation, how rewards, goals and mindset messages really work, how learners regulate their own study, and how to diagnose and support motivation in a real group or in your own learning.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "learning science",
+   "motivation",
+   "expectancy-value theory",
+   "self-determination theory",
+   "self-efficacy",
+   "rewards",
+   "goal setting",
+   "growth mindset",
+   "self-regulated learning",
+   "metacognition",
+   "learner agency",
+   "autonomy support"
+  ],
+  "skills": [
+   "Explain motivation using expectancy–value theory, self-determination theory and self-efficacy",
+   "Evaluate when rewards, goals and praise are likely to help or backfire",
+   "Weigh the evidence on growth mindset and other popular motivation claims",
+   "Coach learners through planning, monitoring and reflecting on their learning",
+   "Measure and improve the calibration of learners' judgements of their own knowledge",
+   "Offer meaningful choice with enough structure to support autonomy",
+   "Diagnose motivation problems and design targeted supports"
+  ],
+  "prerequisites": [],
+  "updated": "2026-12",
+  "hours": 6,
+  "minutes": 372,
+  "lessons": 12,
+  "modules": [
+   {
+    "id": "what-drives-motivation",
+    "title": "What drives motivation",
+    "lessons": [
+     {
+      "id": "expectancy-value-and-cost",
+      "title": "Expectancy, value and cost"
+     },
+     {
+      "id": "self-determination-theory",
+      "title": "Self-determination theory: autonomy, competence and relatedness"
+     },
+     {
+      "id": "self-efficacy-and-its-sources",
+      "title": "Self-efficacy and its four sources"
+     }
+    ]
+   },
+   {
+    "id": "rewards-goals-and-mindsets",
+    "title": "Rewards, goals and mindsets",
+    "lessons": [
+     {
+      "id": "rewards-and-overjustification",
+      "title": "Rewards and the overjustification effect"
+     },
+     {
+      "id": "goals-and-goal-structures",
+      "title": "Goals and classroom goal structures"
+     },
+     {
+      "id": "growth-mindset-claims-and-evidence",
+      "title": "Growth mindset: claims, evidence and hype"
+     }
+    ]
+   },
+   {
+    "id": "agency-and-self-regulation",
+    "title": "Agency and self-regulation",
+    "lessons": [
+     {
+      "id": "the-self-regulated-learning-cycle",
+      "title": "The self-regulated learning cycle"
+     },
+     {
+      "id": "metacognition-and-calibration",
+      "title": "Metacognition, monitoring and calibration"
+     },
+     {
+      "id": "choice-and-autonomy-support",
+      "title": "Meaningful choice and autonomy support"
+     }
+    ]
+   },
+   {
+    "id": "motivation-in-practice",
+    "title": "Motivation in practice",
+    "lessons": [
+     {
+      "id": "diagnosing-motivation-problems",
+      "title": "Diagnosing motivation problems"
+     },
+     {
+      "id": "motivation-myths",
+      "title": "Motivation myths"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Motivation diagnosis and support plan",
+  "outline": null
+ },
+ {
   "id": "privacy-aware-learning-analytics",
   "status": "published",
   "code": "DFA-0789",

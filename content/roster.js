@@ -21,6 +21,7 @@ export const ROSTER = [
   // Learning Science (DFA-0751–0760)
   "memory-and-retrieval-basics",
   "attention-and-cognitive-load",
+  "motivation-and-learner-agency",
   // Educational Technology (DFA-0781–0790)
   "learning-platform-basics",
   "digital-classroom-accessibility",

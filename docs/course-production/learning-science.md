@@ -33,7 +33,7 @@ Tick an item only after it has actually been done **and** verified. A landing pa
 |---|---|---|---|
 | DFA-0751 | memory-and-retrieval-basics | Foundation | ready for release (~6 h, 12 lessons) |
 | DFA-0752 | attention-and-cognitive-load | Foundation | ready for release (~6 h, 12 lessons) |
-| DFA-0753 | motivation-and-learner-agency | Foundation | not started |
+| DFA-0753 | motivation-and-learner-agency | Foundation | ready for release (~6 h, 12 lessons) |
 | DFA-0754 | designing-practice-activities | Builder | not started |
 | DFA-0755 | feedback-that-improves-learning | Builder | not started |
 | DFA-0756 | spaced-practice-planning | Builder | not started |
@@ -100,24 +100,26 @@ QA notes (2026-12-04): all 18 routes render (12 lessons, 4 module assessments, c
 QA notes (2026-12-04): independent accuracy review (about a dozen findings: overstated labels, unsupported citation details, ambiguous order/classify keys, weak switchCost tests, a ceiling-effect scenario) fixed; answer positions permuted (A–D spread); all 18 routes render at 375px with no overflow; module 1 assessment 0/6 then 6/6 and persisted; lesson completion, capstone milestone and progress persist across reload; switchCost exercise passes 6/6 in the browser (starter fails in the validator).
 
 ### DFA-0753 — Motivation and Learner Agency (`motivation-and-learner-agency`)
-- [ ] Course metadata completed
-- [ ] Curriculum and module structure completed
-- [ ] All lessons fully written
-- [ ] Examples and exercises completed
-- [ ] Knowledge checks completed
-- [ ] Module assessments completed
-- [ ] Final assessment completed
-- [ ] Answer explanations completed
-- [ ] Capstone project completed
-- [ ] References verified
-- [ ] Course registered in Academy
-- [ ] Navigation and routing verified
-- [ ] Progress tracking tested
-- [ ] Responsive layout tested
-- [ ] Content quality reviewed
-- [ ] Build and validation passed
-- [ ] Course ready for release
+- [x] Course metadata completed
+- [x] Curriculum and module structure completed
+- [x] All lessons fully written
+- [x] Examples and exercises completed
+- [x] Knowledge checks completed
+- [x] Module assessments completed
+- [x] Final assessment completed
+- [x] Answer explanations completed
+- [x] Capstone project completed
+- [x] References verified
+- [x] Course registered in Academy
+- [x] Navigation and routing verified
+- [x] Progress tracking tested
+- [x] Responsive layout tested
+- [x] Content quality reviewed
+- [x] Build and validation passed
+- [x] Course ready for release
 - [ ] Deployment verified on the live website
+
+QA notes (2026-12-04): independent accuracy review (8 findings: an over-reaching Bandura citation, Butler/Kerr/Alfieri misuse, label consistency, calibrationLabel boundary tests, autonomy missing from the diagnostic routine) fixed; answer positions permuted; all 18 routes render at 375px with no overflow; module 1 assessment 0/6 then 6/6; lesson, assessment and milestone progress persist across reload (13% complete); calibrationLabel exercise passes 10/10 in the browser.
 
 ### DFA-0754 — Designing Practice Activities (`designing-practice-activities`)
 - [ ] Course metadata completed
