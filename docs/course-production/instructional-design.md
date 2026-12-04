@@ -4,6 +4,15 @@ Agent 02 · branch `courses/instructional-design` · courses DFA-0761 to DFA-077
 
 Tick an item only after it has been done **and verified**. The curriculum map these courses are written against is in [instructional-design-outline.md](instructional-design-outline.md).
 
+## Resume notes (for another session)
+
+- Branch `courses/instructional-design`; worktree used: `academy-instructional-design` next to the main `academy` checkout.
+- Shared infra is merged unchanged from other tracks: `6bab798` (education school, `code`/`track`), `ccef387`, `9940cc6`, `3dd126c` (phone overflow fixes). Never rebase or cherry-pick these.
+- Writers follow `instructional-design-writer-brief.md`; the curriculum map and concept ownership are in `instructional-design-outline.md`; cite only URLs in `instructional-design-references.md`.
+- Advanced courses (0768–0770) are written in two parts: Part 1 = metadata + modules 1–5 with `status: "draft"` and a `// PART 2 ...` marker line; Part 2 = remaining modules, `project`, `final`, `status: "published"`.
+- Landing a course: validate it, add its id under the Instructional Design block in `content/roster.js`, regenerate `src/data/catalog.generated.js` in a clean worktree (half-written files in `content/courses/` must not leak into the catalogue), run `npm run check` there, commit only explicit paths.
+- Still to do after the last course: `instructional-designer` pathway in `src/data/pathways.js`, merge latest `origin/main`, open the PR, verify live deployment after merge.
+
 ## Shared integration
 
 - [x] Shared `education` school + `code`/`track` fields merged from `infra/education-school` (coordinated with the Learning Science agent; not re-implemented here)
