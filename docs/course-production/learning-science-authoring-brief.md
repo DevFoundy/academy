@@ -34,6 +34,12 @@ Every teaching lesson follows this shape:
 3. `## Real-world applications`: two or three short, specific settings, such as a classroom, self-study, workplace training or an online course.
 4. `## Common misconceptions`: two or three misconceptions, each stated and then corrected.
 5. `## How strong is the evidence?`: label each main claim from the lesson in bold as **Established**, **Contested** or **Unsupported**, with one or two sentences on why. Keep established findings, contested theories and myths clearly apart. This is a core requirement of the track.
+   Use the labels consistently:
+   - **Established** means the cited evidence is strong and consistent.
+   - **Contested** means credible evidence or researchers genuinely disagree, or results are mixed. It does not mean "our reading list doesn't cover it".
+   - **Unsupported** means the claim is asserted without good evidence, or the evidence contradicts it (myths).
+   - Design advice the course reasons towards but no cited source tested gets no label. Say so plainly, e.g. "This is reasoned design advice, not a tested finding."
+   - Learner-facing text never mentions "the reference list" or "this course's sources". Learners can't see them, so phrase everything as statements about the evidence.
 
 Each required `##` heading must be on a line of its own, spelled exactly as shown.
 
