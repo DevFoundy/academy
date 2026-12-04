@@ -68,3 +68,4 @@ Write the file module by module: create the skeleton (metadata, glossary, first 
 - Use `predict` exercises ONLY for the real printed output of a code snippet: the app labels them "Predict the output" with the placeholder "Exactly what is printed". For "which principle / level / category is this?" use `classify`, `match` or `order`.
 - Length must not be a cue: the correct option should not be noticeably longer than the distractors. In `multi` questions, vary how many options are correct.
 - The scratchpad is shared between parallel writers: put your course code in every scratch filename.
+- The app renders `single`, `scenario` and `multi` options in authored order (only `order` items are shuffled). For `multi`, option A must not be a correct answer in every question: vary which positions are correct, and how many.
