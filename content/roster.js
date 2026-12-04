@@ -23,6 +23,7 @@ export const ROSTER = [
   "lesson-storyboarding",
   "aligning-practice-and-assessment",
   "blended-learning-journeys",
+  "microlearning-production",
   // Educational Technology (DFA-0781–0790)
   "learning-platform-basics",
   "digital-classroom-accessibility",

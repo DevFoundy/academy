@@ -3262,6 +3262,182 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "microlearning-production",
+  "status": "published",
+  "code": "DFA-0764",
+  "track": "Instructional Design",
+  "title": "Microlearning Production",
+  "subtitle": "Design, script and release short units that change what people do",
+  "summary": "Decide when short units are the right answer with action mapping, then design, script, produce and release accessible, mobile-friendly microlearning series and measure whether behaviour changes.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "instructional design",
+   "microlearning",
+   "action mapping",
+   "job aids",
+   "performance analysis",
+   "video scripting",
+   "two-column script",
+   "captions",
+   "transcripts",
+   "mobile learning",
+   "plain language",
+   "spaced practice",
+   "retrieval practice",
+   "kirkpatrick"
+  ],
+  "skills": [
+   "Decide when microlearning fits a performance problem and when it does not",
+   "Build an action map from a business goal to practice and essential information",
+   "Distinguish training problems from environment, process and motivation problems",
+   "Design single-objective units with a hook, core, practice and takeaway",
+   "Write plain, concise text and two-column video scripts for small screens",
+   "Produce short media with shot lists, narration, captions and transcripts",
+   "Plan accessible, low-bandwidth delivery and a spaced release schedule",
+   "Measure microlearning by behaviour and results, not just completions"
+  ],
+  "prerequisites": [
+   "writing-measurable-learning-outcomes",
+   "aligning-practice-and-assessment",
+   "lesson-storyboarding"
+  ],
+  "updated": "2026-12",
+  "hours": 12,
+  "minutes": 712,
+  "lessons": 21,
+  "modules": [
+   {
+    "id": "what-microlearning-is",
+    "title": "What microlearning is",
+    "lessons": [
+     {
+      "id": "defining-microlearning",
+      "title": "A working definition of microlearning"
+     },
+     {
+      "id": "when-microlearning-fits",
+      "title": "When microlearning fits and when it fails"
+     },
+     {
+      "id": "chopping-is-not-design",
+      "title": "Why chopping up a course is not microlearning design"
+     }
+    ]
+   },
+   {
+    "id": "performance-first-analysis",
+    "title": "Performance-first analysis",
+    "lessons": [
+     {
+      "id": "action-mapping",
+      "title": "Action mapping: from business goal to practice"
+     },
+     {
+      "id": "is-it-a-training-problem",
+      "title": "Is it a training problem?"
+     },
+     {
+      "id": "job-aids-instead-of-training",
+      "title": "Job aids as an alternative to training"
+     }
+    ]
+   },
+   {
+    "id": "single-objective-unit",
+    "title": "Designing a single-objective unit",
+    "lessons": [
+     {
+      "id": "one-objective-per-unit",
+      "title": "One objective per unit"
+     },
+     {
+      "id": "hook-core-practice-takeaway",
+      "title": "Hook, core, practice, takeaway"
+     },
+     {
+      "id": "practice-in-small-units",
+      "title": "Practice that fits in a small unit"
+     }
+    ]
+   },
+   {
+    "id": "writing-for-small-screens",
+    "title": "Writing for small screens",
+    "lessons": [
+     {
+      "id": "plain-language-for-micro",
+      "title": "Plain language for microlearning"
+     },
+     {
+      "id": "screen-sized-structure",
+      "title": "Structuring text for small screens"
+     },
+     {
+      "id": "cutting-to-the-core",
+      "title": "Editing down to what people need"
+     }
+    ]
+   },
+   {
+    "id": "producing-media",
+    "title": "Producing media",
+    "lessons": [
+     {
+      "id": "two-column-scripts",
+      "title": "Scripting short video with a two-column script"
+     },
+     {
+      "id": "shot-lists-and-graphics",
+      "title": "Shot lists, screen recordings and simple graphics"
+     },
+     {
+      "id": "narration-and-captions",
+      "title": "Narration, captions and transcripts"
+     }
+    ]
+   },
+   {
+    "id": "mobile-accessible-delivery",
+    "title": "Mobile and accessible delivery",
+    "lessons": [
+     {
+      "id": "mobile-first-design",
+      "title": "Designing mobile first"
+     },
+     {
+      "id": "low-bandwidth-delivery",
+      "title": "Low-bandwidth and offline-friendly delivery"
+     },
+     {
+      "id": "accessible-micro-units",
+      "title": "Accessible microlearning units"
+     }
+    ]
+   },
+   {
+    "id": "series-spacing-measurement",
+    "title": "Series, spacing and measurement",
+    "lessons": [
+     {
+      "id": "designing-a-series",
+      "title": "Designing a series with spacing and retrieval"
+     },
+     {
+      "id": "measuring-microlearning",
+      "title": "Measuring what matters"
+     },
+     {
+      "id": "course-review",
+      "title": "Course review and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A three-unit microlearning series for Kestrel Home Care",
+  "outline": null
+ },
+ {
   "id": "privacy-aware-learning-analytics",
   "status": "published",
   "code": "DFA-0789",
