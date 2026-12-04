@@ -528,6 +528,222 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "build-an-educational-tool-pilot",
+  "status": "published",
+  "code": "DFA-0790",
+  "track": "Educational Technology",
+  "title": "Build an Educational Tool Pilot",
+  "subtitle": "Design, build, test and evaluate an edtech pilot, end to end",
+  "summary": "The capstone of the Educational Technology track: find a real teaching problem, design a bounded pilot with pre-registered success criteria, build and test a small tool responsibly, run it with schools, evaluate it honestly and make a go/no-go decision.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "edtech",
+   "pilot",
+   "logic model",
+   "theory of change",
+   "evaluation",
+   "effect size",
+   "cohen's d",
+   "dpia",
+   "wcag 2.2",
+   "safeguarding",
+   "feature flags",
+   "usability testing",
+   "mixed methods",
+   "go/no-go",
+   "pilot report"
+  ],
+  "skills": [
+   "Run discovery research with educators and learners and write an evidence-based problem statement",
+   "Design a pilot with a logic model, measurable indicators, a risk register and pre-registered go/no-go criteria",
+   "Produce a mini-DPIA, accessibility requirements and a safeguarding and consent plan for a school pilot",
+   "Build and test a lean pilot tool with minimal event logging and feature flags",
+   "Evaluate a pilot with mixed methods, effect sizes, fidelity measures and qualitative coding",
+   "Make and communicate an honest go, iterate or stop decision to different audiences"
+  ],
+  "prerequisites": [
+   "learning-platform-basics",
+   "digital-classroom-accessibility",
+   "learning-event-data-models",
+   "educational-app-usability-testing"
+  ],
+  "updated": "2026-12",
+  "hours": 27.5,
+  "minutes": 1638,
+  "lessons": 28,
+  "modules": [
+   {
+    "id": "discovery",
+    "title": "Discovery: find a real problem",
+    "lessons": [
+     {
+      "id": "start-with-the-problem",
+      "title": "Start with the problem, not the product"
+     },
+     {
+      "id": "discovery-interviews-and-observation",
+      "title": "Interviews, observation and job stories"
+     },
+     {
+      "id": "problem-statement-with-evidence",
+      "title": "Synthesise findings into a problem statement"
+     }
+    ]
+   },
+   {
+    "id": "pilot-design",
+    "title": "Pilot design",
+    "lessons": [
+     {
+      "id": "pilot-versus-product",
+      "title": "Pilot versus product: questions, scope and cut lines"
+     },
+     {
+      "id": "logic-model-and-indicators",
+      "title": "Logic models, indicators and success criteria"
+     },
+     {
+      "id": "risk-register-and-go-no-go",
+      "title": "Risk registers and go/no-go criteria"
+     }
+    ]
+   },
+   {
+    "id": "responsible-foundations",
+    "title": "Responsible foundations",
+    "lessons": [
+     {
+      "id": "privacy-by-design-mini-dpia",
+      "title": "Privacy by design and a mini-DPIA"
+     },
+     {
+      "id": "accessibility-requirements",
+      "title": "Accessibility requirements: WCAG 2.2 AA from day one"
+     },
+     {
+      "id": "safeguarding-consent-ethics-procurement",
+      "title": "Safeguarding, consent, ethics review and procurement"
+     }
+    ]
+   },
+   {
+    "id": "architecture-and-build",
+    "title": "Architecture and build",
+    "lessons": [
+     {
+      "id": "lean-pilot-architecture",
+      "title": "A lean architecture for a pilot"
+     },
+     {
+      "id": "data-model-and-event-logging",
+      "title": "A minimal data model and event-logging plan"
+     },
+     {
+      "id": "integration-and-feature-flags",
+      "title": "Integration choices and feature flags"
+     },
+     {
+      "id": "build-core-feature-with-tests",
+      "title": "Build the core feature with tests"
+     }
+    ]
+   },
+   {
+    "id": "quality-and-testing",
+    "title": "Quality and testing",
+    "lessons": [
+     {
+      "id": "unit-and-accessibility-testing",
+      "title": "A testing strategy: unit tests and accessibility checks"
+     },
+     {
+      "id": "usability-and-readiness",
+      "title": "Usability testing before launch and the readiness gate"
+     },
+     {
+      "id": "data-pipeline-and-failure-modes",
+      "title": "Validate the data pipeline and plan for failure"
+     }
+    ]
+   },
+   {
+    "id": "running-the-pilot",
+    "title": "Running the pilot",
+    "lessons": [
+     {
+      "id": "site-selection-and-timeline",
+      "title": "Site selection and timelines that fit school terms"
+     },
+     {
+      "id": "onboarding-training-and-support",
+      "title": "Onboarding teachers and running support"
+     },
+     {
+      "id": "monitoring-and-incidents",
+      "title": "Monitoring with minimal data and handling incidents"
+     }
+    ]
+   },
+   {
+    "id": "evaluation",
+    "title": "Evaluation",
+    "lessons": [
+     {
+      "id": "mixed-methods-and-fidelity",
+      "title": "A mixed-methods evaluation plan and implementation fidelity"
+     },
+     {
+      "id": "comparison-designs",
+      "title": "Comparison designs and their limits"
+     },
+     {
+      "id": "effect-sizes-carefully",
+      "title": "Effect sizes, explained carefully"
+     },
+     {
+      "id": "qualitative-coding-and-overclaiming",
+      "title": "Qualitative coding and avoiding overclaiming"
+     }
+    ]
+   },
+   {
+    "id": "decisions-and-iteration",
+    "title": "Decisions and iteration",
+    "lessons": [
+     {
+      "id": "synthesis-and-go-no-go",
+      "title": "Synthesising evidence and making the go/no-go decision"
+     },
+     {
+      "id": "iteration-sustainability-and-exit",
+      "title": "Iteration, sustainability and a clean exit"
+     }
+    ]
+   },
+   {
+    "id": "reporting-and-communication",
+    "title": "Reporting and communication",
+    "lessons": [
+     {
+      "id": "writing-the-pilot-report",
+      "title": "Writing the pilot report for different audiences"
+     },
+     {
+      "id": "limitations-and-ethical-sharing",
+      "title": "Honest limitations and sharing results ethically"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Educational tool pilot: from problem to decision",
+  "outline": null
+ },
+ {
   "id": "cybersecurity-fundamentals",
   "status": "published",
   "code": null,
