@@ -1925,6 +1925,141 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "writing-measurable-learning-outcomes",
+  "status": "published",
+  "code": "DFA-0761",
+  "track": "Instructional Design",
+  "title": "Writing Measurable Learning Outcomes",
+  "subtitle": "Write outcomes you can teach to, assess and defend",
+  "summary": "Turn vague aims into clear, observable learning outcomes using Bloom's revised taxonomy, the ABCD format and a reusable worksheet, then check whole outcome sets for quality.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "instructional design",
+   "learning outcomes",
+   "learning objectives",
+   "bloom's taxonomy",
+   "revised bloom's taxonomy",
+   "abcd objectives",
+   "backward design",
+   "measurable verbs",
+   "affective domain",
+   "udl",
+   "course design"
+  ],
+  "skills": [
+   "Write learner-centred outcomes with observable verbs",
+   "Classify outcomes with Bloom's revised taxonomy and the taxonomy table",
+   "Add audience, condition and degree using the ABCD format",
+   "Rewrite vague outcomes into measurable statements",
+   "Write skill, affective and inclusive outcomes",
+   "Build and quality-check linked course, module and lesson outcomes"
+  ],
+  "prerequisites": [],
+  "updated": "2026-12",
+  "hours": 7,
+  "minutes": 423,
+  "lessons": 16,
+  "modules": [
+   {
+    "id": "why-outcomes-come-first",
+    "title": "Why outcomes come first",
+    "lessons": [
+     {
+      "id": "goals-outcomes-objectives",
+      "title": "Goals, outcomes and objectives"
+     },
+     {
+      "id": "learner-centred-statements",
+      "title": "Writing learner-centred statements"
+     },
+     {
+      "id": "backward-design-on-one-page",
+      "title": "Backward design on one page"
+     }
+    ]
+   },
+   {
+    "id": "blooms-revised-taxonomy",
+    "title": "Bloom's revised taxonomy",
+    "lessons": [
+     {
+      "id": "cognitive-process-dimension",
+      "title": "The cognitive process dimension"
+     },
+     {
+      "id": "knowledge-dimension-taxonomy-table",
+      "title": "The knowledge dimension and the taxonomy table"
+     },
+     {
+      "id": "choosing-the-right-level",
+      "title": "Choosing the right level"
+     }
+    ]
+   },
+   {
+    "id": "anatomy-of-a-measurable-outcome",
+    "title": "Anatomy of a measurable outcome",
+    "lessons": [
+     {
+      "id": "observable-verbs",
+      "title": "Observable verbs and the \"understand\" problem"
+     },
+     {
+      "id": "abcd-conditions-criteria",
+      "title": "Audience, behaviour, condition and degree"
+     },
+     {
+      "id": "rewriting-vague-outcomes",
+      "title": "Rewriting vague outcomes"
+     }
+    ]
+   },
+   {
+    "id": "outcomes-beyond-recall",
+    "title": "Outcomes beyond knowledge recall",
+    "lessons": [
+     {
+      "id": "skill-and-performance-outcomes",
+      "title": "Skill and performance outcomes"
+     },
+     {
+      "id": "affective-domain-outcomes",
+      "title": "Attitudes and the affective domain"
+     },
+     {
+      "id": "inclusive-outcomes-udl",
+      "title": "Inclusive outcomes: separate the goal from the means"
+     }
+    ]
+   },
+   {
+    "id": "outcome-sets-and-quality-checks",
+    "title": "Outcome sets and quality checks",
+    "lessons": [
+     {
+      "id": "outcome-hierarchies",
+      "title": "Course, module and lesson outcomes"
+     },
+     {
+      "id": "outcome-quality-checklist",
+      "title": "The outcome quality checklist and peer review"
+     },
+     {
+      "id": "learning-outcome-worksheet",
+      "title": "The learning outcome worksheet"
+     },
+     {
+      "id": "course-review",
+      "title": "Course review and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "An outcome set for Fernhill Libraries' Digital Helpers course",
+  "outline": null
+ },
+ {
   "id": "generative-ai-fundamentals",
   "status": "draft",
   "code": null,

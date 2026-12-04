@@ -58,3 +58,10 @@ Required: zero errors, zero warnings, and `hours` within Foundation 4–8, Build
 ## How to work
 
 Write the file module by module: create the skeleton (metadata, glossary, first module), validate, then append each further module with an Edit and validate again, then the project and final. This keeps partial work durable. When finished, report: the stats JSON, the validator output, the list of module and lesson titles, and anything you were unsure about.
+
+## Lessons from the pilot (DFA-0761)
+
+- `content/courses/writing-measurable-learning-outcomes.js` is complete and reviewed: use it as the primary exemplar for structure, tone, question style and exercise design. Do not copy its examples or contexts; invent your own.
+- The app shows options in authored order. Spread correct answers across positions (A–D), and recheck that every `feedback` entry still matches its option after reordering.
+- The validator prints `warn: <slug> is not listed in content/roster.js` for a new course. That one warning is expected; the coordinator adds roster entries. Every other warning must be fixed.
+- Keep section headings consistent within your course (for example `## Worked example: …`, `## Misconception: …`, `## In practice`).
