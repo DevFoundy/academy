@@ -4055,6 +4055,182 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "scenario-based-learning-design",
+  "status": "published",
+  "code": "DFA-0766",
+  "track": "Instructional Design",
+  "title": "Scenario Based Learning Design",
+  "subtitle": "Design branching scenarios that let learners practise real decisions",
+  "summary": "Find the decisions that matter, then design, script, score and test scenarios, from one-question mini-scenarios to branching stories, that let learners practise those decisions and see the consequences.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "instructional design",
+   "scenario-based learning",
+   "branching scenarios",
+   "decision-making",
+   "critical incident technique",
+   "tacit knowledge",
+   "consequence-driven feedback",
+   "twine",
+   "situated learning",
+   "scenario-based assessment",
+   "playtesting",
+   "accessibility"
+  ],
+  "skills": [
+   "Decide when scenario-based learning fits a learning need",
+   "Interview experts to surface tacit knowledge, critical incidents and common mistakes",
+   "Write realistic, inclusive characters, dialogue and plausible options",
+   "Design and flowchart branching scenarios that stay manageable",
+   "Write consequence-driven feedback, endings and debriefs",
+   "Score scenario-based assessments with decision-quality rubrics",
+   "Playtest scenarios and review them for accessibility and cultural fit"
+  ],
+  "prerequisites": [
+   "writing-measurable-learning-outcomes",
+   "aligning-practice-and-assessment"
+  ],
+  "updated": "2026-12",
+  "hours": 13.5,
+  "minutes": 812,
+  "lessons": 22,
+  "modules": [
+   {
+    "id": "why-scenarios",
+    "title": "Why scenarios",
+    "lessons": [
+     {
+      "id": "practising-decisions",
+      "title": "Practising decisions, not recalling information"
+     },
+     {
+      "id": "when-scenarios-fit",
+      "title": "When scenarios fit and when they don't"
+     },
+     {
+      "id": "anatomy-of-a-scenario",
+      "title": "The anatomy of a scenario"
+     }
+    ]
+   },
+   {
+    "id": "finding-the-decisions",
+    "title": "Finding the decisions",
+    "lessons": [
+     {
+      "id": "interviewing-experts",
+      "title": "Interviewing experts for tacit knowledge"
+     },
+     {
+      "id": "critical-incident-technique",
+      "title": "The critical incident technique"
+     },
+     {
+      "id": "mistakes-and-consequences",
+      "title": "Collecting mistakes and their consequences"
+     }
+    ]
+   },
+   {
+    "id": "scenario-structures",
+    "title": "Scenario structures",
+    "lessons": [
+     {
+      "id": "mini-scenarios",
+      "title": "One-question mini-scenarios"
+     },
+     {
+      "id": "linear-and-branching",
+      "title": "Linear and branching scenarios"
+     },
+     {
+      "id": "consequence-driven-feedback",
+      "title": "Consequence-driven feedback: show, don't tell"
+     }
+    ]
+   },
+   {
+    "id": "characters-dialogue-options",
+    "title": "Characters, dialogue and options",
+    "lessons": [
+     {
+      "id": "believable-characters",
+      "title": "Writing believable, respectful characters"
+     },
+     {
+      "id": "realistic-dialogue",
+      "title": "Writing realistic dialogue"
+     },
+     {
+      "id": "plausible-options",
+      "title": "Writing plausible options"
+     }
+    ]
+   },
+   {
+    "id": "branching-architecture",
+    "title": "Branching architecture",
+    "lessons": [
+     {
+      "id": "flowcharting-nodes-edges",
+      "title": "Flowcharting nodes and edges"
+     },
+     {
+      "id": "controlling-branch-explosion",
+      "title": "Controlling branch explosion"
+     },
+     {
+      "id": "state-endings-debriefs",
+      "title": "Tracking state, endings and debriefs"
+     }
+    ]
+   },
+   {
+    "id": "scenario-assessment",
+    "title": "Scenario-based assessment",
+    "lessons": [
+     {
+      "id": "scoring-paths-and-outcomes",
+      "title": "Scoring paths and outcomes"
+     },
+     {
+      "id": "decision-quality-rubrics",
+      "title": "Rubrics for decision quality"
+     },
+     {
+      "id": "validity-and-the-debrief",
+      "title": "Validity of scenario assessment and the debrief"
+     }
+    ]
+   },
+   {
+    "id": "playtesting-accessibility-review",
+    "title": "Playtesting, accessibility and cultural review",
+    "lessons": [
+     {
+      "id": "playtesting-with-practitioners",
+      "title": "Playtesting with real practitioners"
+     },
+     {
+      "id": "accessible-branching",
+      "title": "Accessible branching scenarios"
+     },
+     {
+      "id": "cultural-sensitivity-review",
+      "title": "Cultural and sensitivity review"
+     },
+     {
+      "id": "course-review",
+      "title": "Course review and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A branching scenario for Northgate Homes' repairs line",
+  "outline": null
+ },
+ {
   "id": "technical-documentation",
   "status": "published",
   "code": null,
