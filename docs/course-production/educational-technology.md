@@ -12,23 +12,23 @@ Each box is ticked only after the item has been completed **and** verified. A co
 - [x] *Educational Technology* learning path added to `src/data/pathways.js`
 - [x] Latest `origin/main` integrated before PR (main unchanged at fa9b37e)
 - [x] Pull request opened
-- [ ] Merged after checks passed (only when authorised)
-- [ ] GitHub Pages deployment verified; previously published courses still load
+- [x] Merged after checks passed (only when authorised)
+- [x] GitHub Pages deployment verified; previously published courses still load
 
 ## Summary
 
 | Code | Course | Level | Target | Status |
 |---|---|---|---|---|
-| DFA-0781 | Learning Platform Basics | Foundation | 5 modules, 4–8 h | Ready for release; awaiting merge and live check |
-| DFA-0782 | Digital Classroom Accessibility | Foundation | 5 modules, 4–8 h | Ready for release; awaiting merge and live check |
-| DFA-0783 | Interactive Quiz Authoring | Foundation | 5 modules, 4–8 h | Ready for release; awaiting merge and live check |
-| DFA-0784 | Learning Event Data Models | Builder | 7 modules, 8–16 h | Ready for release; awaiting merge and live check |
-| DFA-0785 | Gradebook Workflow Design | Builder | 7 modules, 8–16 h | Ready for release; awaiting merge and live check |
-| DFA-0786 | Learning Content Interoperability | Builder | 7 modules, 8–16 h | Ready for release; awaiting merge and live check |
-| DFA-0787 | Educational App Usability Testing | Builder | 7 modules, 8–16 h | Ready for release; awaiting merge and live check |
-| DFA-0788 | Adaptive Learning Prototype Design | Advanced | 9 modules, 16–30 h | Ready for release; awaiting merge and live check |
-| DFA-0789 | Privacy Aware Learning Analytics | Advanced | 9 modules, 16–30 h | Ready for release; awaiting merge and live check |
-| DFA-0790 | Build an Educational Tool Pilot | Advanced | 9 modules, 16–30 h | Ready for release; awaiting merge and live check |
+| DFA-0781 | Learning Platform Basics | Foundation | 5 modules, 4–8 h | Live — verified on production |
+| DFA-0782 | Digital Classroom Accessibility | Foundation | 5 modules, 4–8 h | Live — verified on production |
+| DFA-0783 | Interactive Quiz Authoring | Foundation | 5 modules, 4–8 h | Live — verified on production |
+| DFA-0784 | Learning Event Data Models | Builder | 7 modules, 8–16 h | Live — verified on production |
+| DFA-0785 | Gradebook Workflow Design | Builder | 7 modules, 8–16 h | Live — verified on production |
+| DFA-0786 | Learning Content Interoperability | Builder | 7 modules, 8–16 h | Live — verified on production |
+| DFA-0787 | Educational App Usability Testing | Builder | 7 modules, 8–16 h | Live — verified on production |
+| DFA-0788 | Adaptive Learning Prototype Design | Advanced | 9 modules, 16–30 h | Live — verified on production |
+| DFA-0789 | Privacy Aware Learning Analytics | Advanced | 9 modules, 16–30 h | Live — verified on production |
+| DFA-0790 | Build an Educational Tool Pilot | Advanced | 9 modules, 16–30 h | Live — verified on production |
 
 ## DFA-0781 — Learning Platform Basics
 
@@ -51,7 +51,7 @@ File `content/courses/learning-platform-basics.js` · route `#/course/learning-p
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on live site
+- [x] Deployment verified on live site
 
 ## DFA-0782 — Digital Classroom Accessibility
 
@@ -74,7 +74,7 @@ File `content/courses/digital-classroom-accessibility.js` · route `#/course/dig
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on live site
+- [x] Deployment verified on live site
 
 ## DFA-0783 — Interactive Quiz Authoring
 
@@ -97,7 +97,7 @@ File `content/courses/interactive-quiz-authoring.js` · route `#/course/interact
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on live site
+- [x] Deployment verified on live site
 
 ## DFA-0784 — Learning Event Data Models
 
@@ -120,7 +120,7 @@ File `content/courses/learning-event-data-models.js` · route `#/course/learning
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on live site
+- [x] Deployment verified on live site
 
 ## DFA-0785 — Gradebook Workflow Design
 
@@ -143,7 +143,7 @@ File `content/courses/gradebook-workflow-design.js` · route `#/course/gradebook
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on live site
+- [x] Deployment verified on live site
 
 ## DFA-0786 — Learning Content Interoperability
 
@@ -166,7 +166,7 @@ File `content/courses/learning-content-interoperability.js` · route `#/course/l
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on live site
+- [x] Deployment verified on live site
 
 ## DFA-0787 — Educational App Usability Testing
 
@@ -189,7 +189,7 @@ File `content/courses/educational-app-usability-testing.js` · route `#/course/e
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on live site
+- [x] Deployment verified on live site
 
 ## DFA-0788 — Adaptive Learning Prototype Design
 
@@ -212,7 +212,7 @@ File `content/courses/adaptive-learning-prototype-design.js` · route `#/course/
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on live site
+- [x] Deployment verified on live site
 
 ## DFA-0789 — Privacy Aware Learning Analytics
 
@@ -235,7 +235,7 @@ File `content/courses/privacy-aware-learning-analytics.js` · route `#/course/pr
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on live site
+- [x] Deployment verified on live site
 
 ## DFA-0790 — Build an Educational Tool Pilot
 
@@ -258,7 +258,7 @@ File `content/courses/build-an-educational-tool-pilot.js` · route `#/course/bui
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on live site
+- [x] Deployment verified on live site
 
 ## Local browser QA (2026-12-04, branch build served locally)
 
@@ -270,6 +270,16 @@ File `content/courses/build-an-educational-tool-pilot.js` · route `#/course/bui
   - A module assessment graded "Passed — 4 of 5 correct" and saved best, attempts and passed to the store. This also confirms the answer keys match what is rendered.
   - Every other course uses the same progress code and shows the same sidebar progress UI.
 - Responsive: zero horizontal overflow at 375px across 309 course, lesson, assessment and project pages. Desktop and light/dark themes were checked visually. No console errors.
+
+## Production verification (2026-12-04)
+
+- [DevFoundy/academy#1](https://github.com/DevFoundy/academy/pull/1) merged as `e20542a` after CI passed. The GitHub Pages build for `e20542a` finished with status `built`.
+- All ten course files, `catalog.generated.js`, `pathways.js`, `roster.js`, `schools.js` and `learn.css` served by devfoundy.github.io/academy are byte-identical to `main`.
+- Live route sweep: 347 pages, 0 failures.
+  - All 24 published courses: course page, plus the first lesson of each of the 14 earlier courses.
+  - For all ten EdTech courses: course page with DFA code, all 219 lessons, all 70 module assessments, 10 finals and 10 project pages.
+  - The track filter lists all ten courses, and the *Build Educational Technology* path renders.
+- Live progress check: *Mark as complete* on DFA-0790 saved to the store, and the course page shows 2%.
 
 ## Resume notes
 
