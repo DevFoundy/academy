@@ -337,7 +337,7 @@ Many teams add a short reader guide to the front of a storyboard: one line per r
               type: "multi",
               prompt: "Which of these belong in a visuals description a graphic designer can work from? Select all that apply.",
               options: [
-                "The frame's full narration, word for word",
+                "The frame's full narration, word for word, so the image can follow the script",
                 "What the image must show, including the key detail learners should notice",
                 "A single mood word, such as \"friendly\", with no other detail",
                 "Anything that must not appear, such as real customer data",
@@ -502,7 +502,7 @@ Designers often agree fidelity with the project lead at the start: "text outline
             options: [
               "The SME's reasons for including the question",
               "The options, and which is correct",
-              "A high-fidelity mock-up of the frame",
+              "A high-fidelity mock-up of the frame, showing its final layout and colours",
               "What happens on a correct and an incorrect choice, and on each attempt",
             ],
             answers: [1, 3],
@@ -667,7 +667,7 @@ Designers use the nine events as a planning checklist and Merrill's principles a
               prompt: "Which change would most improve it, according to both Gagné and Merrill?",
               options: [
                 "Add a longer animated title sequence with sound effects to gain learners' attention",
-                "Split the ten content frames into twenty shorter frames so each one is quicker to read",
+                "Split the ten content frames into twenty shorter frames, so that each one is quicker to read and narrate",
                 "Open with a realistic alarm scenario, and turn some content frames into practice with feedback",
                 "Add three frames on the hotel's history before the procedure to stimulate recall",
               ],
@@ -794,7 +794,7 @@ Designers often chunk on paper or sticky notes before storyboarding: one note pe
               options: [
                 "The chunk is fine; a practice question after every chunk is optional",
                 "Move the chunk to the end of the lesson, when learners know more",
-                "Shorten the chunk's narration, but keep all five ideas in one chunk",
+                "Shorten the chunk's narration so it is quicker to hear, but keep all five ideas in one chunk",
                 "The chunk holds several ideas; split it into chunks that can each be practised",
               ],
               answer: 3,
@@ -917,9 +917,9 @@ A quick cognitive load review of a storyboard asks three questions of every fram
               prompt: "Which kind of load is the problem, and what is the fix?",
               options: [
                 "Extraneous load; show the delivery times on the question frame",
-                "Intrinsic load; remove the question",
+                "Intrinsic load; remove the question, as comparing the routes is too complex",
                 "Germane load; add a second question",
-                "No load problem; learners should remember the times",
+                "No load problem; learners should remember the times from the previous screen",
               ],
               answer: 0,
               feedback: [
@@ -934,10 +934,10 @@ A quick cognitive load review of a storyboard asks three questions of every fram
               type: "single",
               prompt: "An expert analyst finds a beginner's lesson, full of step-by-step guidance, slow and irritating, and performs worse with it than without it. Which idea explains this?",
               options: [
-                "Learning styles",
+                "The learning styles hypothesis",
                 "The modality principle",
                 "The expertise reversal effect",
-                "Seven plus or minus two",
+                "Miller's seven plus or minus two",
               ],
               answer: 2,
               feedback: [
@@ -999,9 +999,9 @@ A quick cognitive load review of a storyboard asks three questions of every fram
             type: "multi",
             prompt: "Which changes reduce extraneous load? Select all that apply.",
             options: [
-              "Starting with a simpler case before the real one",
+              "Starting with a simpler worked case before moving on to the real one",
               "Moving a diagram's labels from a separate key onto the diagram",
-              "Asking learners to explain why an answer is right",
+              "Asking learners to explain why the correct answer is right",
               "Showing the data on the same frame as the question about it",
             ],
             answers: [1, 3],
@@ -1172,7 +1172,7 @@ Storyboard writers apply these principles column by column. The narration column
                 "This breaks the modality principle, so the bullets must go",
                 "This breaks the segmenting principle, so the frame must be split",
                 "This is reasonable, because with no graphic there is nothing for reading to compete with",
-                "This breaks temporal contiguity, because the bullets appear before the narration",
+                "This breaks temporal contiguity, because the bullets appear on screen before the narration starts",
               ],
               answer: 2,
               feedback: [
@@ -1281,8 +1281,8 @@ Designers often agree a short voice guide with the sponsor: who "we" is, whether
                 "An SME rewrites your narration \"Check the patient's wristband before giving any medicine\" as \"Verification of patient identity via wristband inspection must be undertaken prior to medication administration.\"",
               prompt: "How should you respond?",
               options: [
-                "Accept it as written, because formal wording sounds more professional and the SME owns the content",
-                "Check whether the edit changed the meaning, then keep the conversational wording unless the formal one is required",
+                "Accept it as written, because formal wording sounds more professional and the SME owns the content of the lesson",
+                "Check whether the edit changed the meaning, then keep the conversational wording unless formal wording is needed",
                 "Replace both with a light-hearted line, so this safety step feels more engaging to learners",
                 "Put both versions on screen together, so learners can choose whichever style they prefer",
               ],
@@ -1476,7 +1476,7 @@ A strong visuals column says what the image shows, what learners should notice, 
             prompt: "Which of these should usually stay as on-screen text in a narrated frame? Select all that apply.",
             options: [
               "A reference number learners must type into a form",
-              "A full paragraph repeating the narration",
+              "A full paragraph repeating what the narration says",
               "A short label beside each part of a diagram",
               "A list of steps learners will follow later at work",
             ],
@@ -1496,7 +1496,7 @@ A strong visuals column says what the image shows, what learners should notice, 
               "\"The operator should ensure that the guard is closed.\"",
               "\"Close the guard before you start. If it's open, the machine won't run.\"",
               "\"Guard open? Not on my watch, buddy!\"",
-              "\"It is essential that guard closure is confirmed prior to start-up.\"",
+              "\"It is essential that guard closure is confirmed by the operator prior to machine start-up.\"",
             ],
             answer: 1,
             feedback: [
@@ -1539,10 +1539,10 @@ A strong visuals column says what the image shows, what learners should notice, 
               "A manager asks for every lesson to include a video, a podcast and a text version of each topic \"so that visual, auditory and reading learners are all catered for\".",
             prompt: "What is the most accurate advice?",
             options: [
-              "Agree: matching each topic's media to learners' preferred styles is well supported by research",
+              "Agree: matching each topic's media to learners' preferred styles is well supported by research and improves results",
               "Agree in part: provide extra video for visual learners, since they are the largest group",
-              "Refuse all alternative formats, because the redundancy principle rules out offering text as well",
-              "Explain that style-matching lacks evidence; choose media for the content and offer captions and transcripts for access",
+              "Refuse all alternative formats, because the redundancy principle rules out offering text as well as narration",
+              "Explain that style-matching lacks evidence; choose media for the content, with captions and transcripts for access",
             ],
             answer: 3,
             feedback: [
@@ -1670,7 +1670,7 @@ Many teams keep a library of interaction patterns with pre-agreed keyboard behav
                 "A way to complete it without dragging",
                 "A keyboard route",
                 "What happens after each attempt and how many attempts there are",
-                "A sound effect for every drop",
+                "A sound effect each time an item is dropped",
               ],
               answers: [0, 1, 2],
               feedback: [
@@ -1792,7 +1792,7 @@ Designers often write feedback with the SME, because the SME knows why people ma
               type: "single",
               prompt: "Which feedback for a wrong first attempt is best?",
               options: [
-                "\"Wrong. The correct answer is C: use the Report phishing button, then delete the email.\"",
+                "\"Wrong. The correct answer is C: use the Report phishing button in your mail app, then delete the email.\"",
                 "\"Not quite. Fake login pages can look identical to real ones. What could you do without the link?\"",
                 "\"Incorrect. Please read the question again carefully and choose a different option.\"",
                 "\"Oops! Never mind, everyone gets these wrong sometimes. Better luck next time!\"",
@@ -1916,7 +1916,7 @@ Designers trace paths with the SME in the review meeting, reading each path alou
                 "After SME review, a designer inserts a new frame between F04 and F05 and renumbers every frame after it. The SME's comments still refer to the old numbers.",
               prompt: "What should the designer have done?",
               options: [
-                "Renumbered the frames and asked the SME to rewrite every comment",
+                "Renumbered the later frames and asked the SME to update every comment to the new numbers",
                 "Given the new frame an ID such as F04.1 and kept all other IDs unchanged",
                 "Removed the frame numbers and used titles only",
                 "Put the new frame at the end of the storyboard",
@@ -1934,9 +1934,9 @@ Designers trace paths with the SME in the review meeting, reading each path alou
               type: "single",
               prompt: "In a branching table, frame F09B has two choices. One says \"Go to F10\". The other has nothing in the Go to column. What is this?",
               options: [
-                "A loop back to an earlier frame",
-                "A rejoin point on the main path",
-                "A debrief frame that ends the path",
+                "A loop that sends learners back to an earlier frame",
+                "A rejoin point that returns learners to the main path",
+                "A debrief frame that ends the path for that choice",
                 "A missing link that could become a dead end",
               ],
               answer: 3,
@@ -1966,9 +1966,9 @@ Designers trace paths with the SME in the review meeting, reading each path alou
             prompt: "What are the two most important gaps?",
             options: [
               "There is no non-drag alternative, and correctness is shown by colour alone",
-              "There are too many terms, and the definitions are too short",
+              "There are too many terms to match, and the definitions are too short to be useful",
               "There is no sound effect, and no animation",
-              "The terms are not in alphabetical order, and there is no timer",
+              "The terms are not in alphabetical order, and there is no timer to keep learners focused",
             ],
             answer: 0,
             feedback: [
@@ -1985,7 +1985,7 @@ Designers trace paths with the SME in the review meeting, reading each path alou
             options: [
               "The developer's preferred programming language",
               "Feedback text for each option",
-              "A sound effect for every wrong answer",
+              "A sound effect and a red cross for every wrong answer",
               "What changes on the second attempt, and where keyboard focus goes",
             ],
             answers: [1, 3],
@@ -2149,7 +2149,7 @@ Many teams make the accessibility notes column mandatory: a frame cannot go to r
               prompt: "What is the best revision?",
               options: [
                 "Short alt such as \"Energy use by month: winter is about double summer\", with a data table nearby",
-                "Mark the chart as decorative, because the narration already gives its main message",
+                "Mark the chart as decorative, because the narration already gives its main message about winter use",
                 "Put all twelve monthly figures into the alt text, one sentence for each month",
                 "Keep the alt text as it is, because it accurately describes what the chart looks like",
               ],
@@ -2317,7 +2317,7 @@ Teams usually keep templates in a shared word processor or spreadsheet, with the
               options: [
                 "Recording how long each frame will take the developer to build",
                 "Listing the frames that deliver each step, so plan and storyboard can be traced",
-                "Storing each frame's alt text so the accessibility reviewer can find it",
+                "Storing each frame's alt text, so the accessibility reviewer can find and check it quickly",
                 "Naming the developer and media producer responsible for each frame",
               ],
               answer: 1,
@@ -2613,7 +2613,7 @@ If you need to strengthen the outcomes your storyboards start from, revisit [Wri
             options: [
               "\"Cycle shelter: far end of the staff car park, by the side entrance\"",
               "\"Photo of the staff car park at the main office\"",
-              "\"A grey car park on a cloudy day with cars and a red arrow\"",
+              "\"A grey car park on a cloudy day, with parked cars and a red arrow on the left\"",
               "Mark the photo as decorative, because the arrow shows the way",
             ],
             answer: 0,
@@ -2925,10 +2925,10 @@ Where the brief does not tell you something, state your assumption in a short no
           "A bank is producing ten lessons in the same style. The sponsor must approve the look before production, and the SMEs have not yet checked any content.",
         prompt: "Which fidelity plan is most efficient?",
         options: [
-          "High-fidelity mock-ups of every frame of all ten lessons, so the sponsor and SMEs review the finished look together",
+          "High-fidelity mock-ups of every frame of all ten lessons, so the sponsor and SMEs review the finished look and the content together",
           "No storyboard; build the first lesson in the authoring tool and let the sponsor and SMEs review the build",
           "Low-fidelity sketches of every frame of all ten lessons, with the sponsor approving the look from the sketches",
-          "Text outlines for SME content review, sketches for tricky interactions, and one high-fidelity mock-up of a typical frame for the sponsor",
+          "Text outlines for SME review, sketches for tricky interactions, and one high-fidelity mock-up of a typical frame for the sponsor",
         ],
         answer: 3,
         feedback: [
@@ -3049,8 +3049,8 @@ Where the brief does not tell you something, state your assumption in a short no
         options: [
           "Add a non-drag alternative, remove or make the time limit adjustable, and add icons and words to the colours",
           "Shorten the time limit to 10 seconds to add challenge, and add a countdown sound for urgency",
-          "Change green to blue and red to orange, so the colours are easier for more people to tell apart",
-          "Keep dragging as the only method, but enlarge the boxes so items are easier to drop accurately",
+          "Change green to blue and red to orange, so that the two colours are easier for more learners to tell apart",
+          "Keep dragging as the only method, but enlarge the boxes and items so they are easier to pick up and drop accurately",
         ],
         answer: 0,
         feedback: [
@@ -3073,10 +3073,10 @@ Where the brief does not tell you something, state your assumption in a short no
           "A video in a lesson shows a technician pointing to a warning light on a machine, but the narration only says \"Watch carefully.\" A deaf learner and a blind learner will both take the lesson.",
         prompt: "What is the best storyboard change?",
         options: [
-          "Add captions only, because captions give both learners every piece of information in the video",
+          "Add captions only, because captions give both learners every piece of information in the video and its narration",
           "Mark the video as decorative, because the narration already tells learners to watch carefully",
           "Rewrite the narration to say what is shown, such as which light is flashing, and add captions and a transcript",
-          "Replace the video with a paragraph of text only, removing the demonstration for every learner",
+          "Replace the video with a paragraph of text only, removing the demonstration of the warning light for every learner",
         ],
         answer: 2,
         feedback: [
