@@ -3281,6 +3281,196 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "learning-transfer-research",
+  "status": "published",
+  "code": "DFA-0758",
+  "track": "Learning Science",
+  "title": "Learning Transfer Research",
+  "subtitle": "When learning carries over to new problems, and how to tell",
+  "summary": "An advanced look at learning transfer: what it is, the classic and modern research, the mechanisms that support it, how to design for it, how to measure it, and how to read and run transfer studies honestly.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "learning science",
+   "transfer of learning",
+   "far transfer",
+   "near transfer",
+   "analogical reasoning",
+   "brain training",
+   "expertise",
+   "preparation for future learning",
+   "interleaving",
+   "research methods",
+   "meta-analysis",
+   "replication",
+   "training transfer"
+  ],
+  "skills": [
+   "Classify transfer claims using near/far, low road/high road and a context taxonomy",
+   "Explain the classic evidence on analogical transfer, expertise and brain training",
+   "Design instruction that uses comparison, variation, bridging and concreteness fading",
+   "Write near and far transfer measures with a scoring guide",
+   "Plan transfer experiments with appropriate controls, delays and counterbalancing",
+   "Critically appraise transfer studies, meta-analyses and replication evidence",
+   "Run a small transfer pilot and report it with honest limitations"
+  ],
+  "prerequisites": [
+   "designing-practice-activities"
+  ],
+  "updated": "2026-12",
+  "hours": 20,
+  "minutes": 1211,
+  "lessons": 24,
+  "modules": [
+   {
+    "id": "what-transfer-is",
+    "title": "What transfer is",
+    "lessons": [
+     {
+      "id": "defining-transfer",
+      "title": "What counts as transfer"
+     },
+     {
+      "id": "a-taxonomy-of-transfer",
+      "title": "A taxonomy of transfer"
+     },
+     {
+      "id": "why-transfer-is-hard",
+      "title": "Why transfer is hard"
+     }
+    ]
+   },
+   {
+    "id": "classic-transfer-research",
+    "title": "Classic research",
+    "lessons": [
+     {
+      "id": "analogical-transfer",
+      "title": "Analogical transfer: the radiation problem"
+     },
+     {
+      "id": "formal-discipline-and-brain-training",
+      "title": "Formal discipline, identical elements and brain training"
+     },
+     {
+      "id": "expertise-and-deep-features",
+      "title": "Expertise and deep features"
+     }
+    ]
+   },
+   {
+    "id": "transfer-mechanisms",
+    "title": "Mechanisms",
+    "lessons": [
+     {
+      "id": "schema-abstraction-and-comparison",
+      "title": "Schema abstraction and comparison"
+     },
+     {
+      "id": "preparation-for-future-learning",
+      "title": "Preparation for future learning"
+     },
+     {
+      "id": "retrieval-practice-and-transfer",
+      "title": "Retrieval practice and transfer"
+     }
+    ]
+   },
+   {
+    "id": "designing-for-transfer",
+    "title": "Designing for transfer",
+    "lessons": [
+     {
+      "id": "varied-practice-and-interleaving",
+      "title": "Varied practice and interleaving"
+     },
+     {
+      "id": "bridging-abstraction-and-concreteness-fading",
+      "title": "Bridging, abstraction prompts and concreteness fading"
+     },
+     {
+      "id": "authentic-and-situated-tasks",
+      "title": "Authentic and situated tasks"
+     }
+    ]
+   },
+   {
+    "id": "measuring-transfer",
+    "title": "Measuring transfer",
+    "lessons": [
+     {
+      "id": "designing-transfer-measures",
+      "title": "Designing transfer measures"
+     },
+     {
+      "id": "experimental-designs-for-transfer",
+      "title": "Experimental designs for transfer"
+     },
+     {
+      "id": "threats-to-validity",
+      "title": "Threats to validity in transfer studies"
+     }
+    ]
+   },
+   {
+    "id": "reading-transfer-evidence",
+    "title": "Reading the evidence",
+    "lessons": [
+     {
+      "id": "meta-analyses-and-the-far-transfer-debate",
+      "title": "Meta-analyses and the far-transfer debate"
+     },
+     {
+      "id": "reading-a-transfer-study-critically",
+      "title": "Reading a transfer study critically"
+     },
+     {
+      "id": "replication-and-publication-bias",
+      "title": "Replication and publication bias"
+     }
+    ]
+   },
+   {
+    "id": "transfer-case-studies",
+    "title": "Case studies",
+    "lessons": [
+     {
+      "id": "programming-and-computational-thinking",
+      "title": "Case study: programming and computational thinking"
+     },
+     {
+      "id": "workplace-training-transfer",
+      "title": "Case study: workplace training transfer"
+     },
+     {
+      "id": "study-skills-transfer",
+      "title": "Case study: study-skills transfer"
+     }
+    ]
+   },
+   {
+    "id": "transfer-synthesis",
+    "title": "Synthesis",
+    "lessons": [
+     {
+      "id": "writing-a-transfer-study-proposal",
+      "title": "Writing a transfer study proposal"
+     },
+     {
+      "id": "communicating-findings-honestly",
+      "title": "Communicating findings honestly"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A transfer study proposal and pilot",
+  "outline": null
+ },
+ {
   "id": "llms-explained",
   "status": "published",
   "code": null,
