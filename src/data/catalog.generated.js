@@ -1749,6 +1749,181 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "learning-event-data-models",
+  "status": "published",
+  "code": "DFA-0784",
+  "track": "Educational Technology",
+  "title": "Learning Event Data Models",
+  "subtitle": "Design, validate, store and analyse learning events",
+  "summary": "Design append-only learning events, describe them with JSON Schema, map them to xAPI and Caliper, store them in SQL and derive honest metrics such as attempts, best score and completion.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "learning analytics",
+   "event sourcing",
+   "xapi",
+   "caliper",
+   "json schema",
+   "lrs",
+   "cmi5",
+   "sql",
+   "data modelling",
+   "data minimisation",
+   "data quality",
+   "edtech"
+  ],
+  "skills": [
+   "Model learning activity as append-only events and derive state from them",
+   "Write JSON Schemas for learning events and validate events at ingestion",
+   "Build and check xAPI statements and compare xAPI with Caliper Analytics",
+   "Convert internal learning events to xAPI in JavaScript with tests",
+   "Store events in SQL with idempotent, deduplicated ingestion",
+   "Derive attempts, best score, completion and active days in JavaScript and SQL",
+   "Document, govern and minimise learning data with a data dictionary and retention rules"
+  ],
+  "prerequisites": [
+   "learning-platform-basics"
+  ],
+  "updated": "2026-12",
+  "hours": 13.5,
+  "minutes": 822,
+  "lessons": 22,
+  "modules": [
+   {
+    "id": "events-and-state",
+    "title": "Events and state",
+    "lessons": [
+     {
+      "id": "facts-versus-state",
+      "title": "Facts versus state"
+     },
+     {
+      "id": "event-sourcing-in-practice",
+      "title": "Event sourcing in practice"
+     }
+    ]
+   },
+   {
+    "id": "designing-learning-events",
+    "title": "Designing a learning event",
+    "lessons": [
+     {
+      "id": "anatomy-of-a-learning-event",
+      "title": "The anatomy of a learning event"
+     },
+     {
+      "id": "choosing-granularity",
+      "title": "Choosing event granularity"
+     },
+     {
+      "id": "data-minimisation-by-design",
+      "title": "Data minimisation by design"
+     }
+    ]
+   },
+   {
+    "id": "schemas-and-validation",
+    "title": "Schemas and validation",
+    "lessons": [
+     {
+      "id": "json-schema-for-events",
+      "title": "Describing events with JSON Schema"
+     },
+     {
+      "id": "building-a-subset-validator",
+      "title": "Building a validator for a JSON Schema subset"
+     },
+     {
+      "id": "versioning-and-schema-evolution",
+      "title": "Versioning and schema evolution"
+     },
+     {
+      "id": "ingestion-and-dead-letters",
+      "title": "Validation at ingestion and dead-letter queues"
+     }
+    ]
+   },
+   {
+    "id": "xapi-in-depth",
+    "title": "xAPI in depth",
+    "lessons": [
+     {
+      "id": "xapi-actor-verb-object",
+      "title": "xAPI statements: actor, verb and object"
+     },
+     {
+      "id": "xapi-result-context-timestamps",
+      "title": "xAPI result, context and timestamps"
+     },
+     {
+      "id": "lrs-statements-and-voiding",
+      "title": "The LRS, the Statement Resource and voiding"
+     }
+    ]
+   },
+   {
+    "id": "caliper-and-translation",
+    "title": "Caliper and translating between models",
+    "lessons": [
+     {
+      "id": "caliper-analytics",
+      "title": "Caliper Analytics as an alternative model"
+     },
+     {
+      "id": "converting-events-to-xapi",
+      "title": "Converting internal events to xAPI in JavaScript"
+     }
+    ]
+   },
+   {
+    "id": "storing-events",
+    "title": "Storing events in SQL",
+    "lessons": [
+     {
+      "id": "append-only-event-tables",
+      "title": "Append-only event tables, JSON columns and indexes"
+     },
+     {
+      "id": "idempotency-and-deduplication",
+      "title": "Idempotent ingestion and deduplication"
+     },
+     {
+      "id": "late-events-clocks-and-time-zones",
+      "title": "Late events, clocks and time zones"
+     }
+    ]
+   },
+   {
+    "id": "metrics-and-governance",
+    "title": "Deriving metrics and governing the data",
+    "lessons": [
+     {
+      "id": "deriving-learner-metrics-in-js",
+      "title": "Deriving learner metrics in JavaScript"
+     },
+     {
+      "id": "deriving-metrics-in-sql",
+      "title": "Deriving metrics in SQL"
+     },
+     {
+      "id": "why-time-on-task-misleads",
+      "title": "Why naive time on task misleads"
+     },
+     {
+      "id": "data-dictionary-governance-retention",
+      "title": "Data dictionaries, governance and retention"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Design a learning event model for a fictional course platform",
+  "outline": null
+ },
+ {
   "id": "learning-platform-basics",
   "status": "published",
   "code": "DFA-0781",
