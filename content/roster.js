@@ -39,4 +39,5 @@ export const ROSTER = [
   "community-knowledge-sharing",
   "healthy-participation-metrics",
   "scaling-mentor-communities",
+  "launch-supportive-learning-club",
 ];

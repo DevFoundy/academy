@@ -2705,6 +2705,220 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "launch-supportive-learning-club",
+  "status": "published",
+  "code": "DFA-0800",
+  "track": "Learning Community Leadership",
+  "title": "Launch a Supportive Learning Club",
+  "subtitle": "Plan, pilot and launch a learning club built to last",
+  "summary": "Guide a learning club from first idea to steady running: listen to the people it will serve, design it, make it safe, welcome its first members, plan a term, pilot and improve it, launch it, and keep it healthy for the long term.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "learning club",
+   "needs assessment",
+   "club design",
+   "community guidelines",
+   "safeguarding plan",
+   "risk assessment",
+   "term plan",
+   "peer learning",
+   "pilot",
+   "retrospective",
+   "launch plan",
+   "sustainable community management",
+   "succession",
+   "stewardship",
+   "dfa-0800",
+   "learning community leadership"
+  ],
+  "skills": [
+   "Run a needs assessment by listening to prospective members and turning what you hear into design findings",
+   "Make and record design decisions about a club's mission, format, cadence, size, modality and access",
+   "Assemble a club's safety foundations: guidelines, a safeguarding plan with designated contacts, and a risk assessment",
+   "Plan onboarding, a first session and a full term of peer learning sessions",
+   "Build an organising team with clear roles and no single points of failure",
+   "Plan, run and learn from pilot sessions, and revise the club in response",
+   "Choose a small set of healthy indicators and protect members' and organisers' wellbeing",
+   "Plan a launch and write a sustainable community management strategy with a succession plan"
+  ],
+  "prerequisites": [
+   "welcoming-new-learners",
+   "study-group-agreements",
+   "peer-mentor-program-basics"
+  ],
+  "updated": "2026-12",
+  "hours": 25,
+  "minutes": 1503,
+  "lessons": 27,
+  "modules": [
+   {
+    "id": "purpose-and-people",
+    "title": "Purpose and people",
+    "lessons": [
+     {
+      "id": "start-with-a-need",
+      "title": "Start with a need, not a format"
+     },
+     {
+      "id": "listening-to-prospective-members",
+      "title": "Listening to prospective members"
+     },
+     {
+      "id": "making-sense-of-what-you-heard",
+      "title": "Making sense of what you heard"
+     }
+    ]
+   },
+   {
+    "id": "designing-the-club",
+    "title": "Designing the club",
+    "lessons": [
+     {
+      "id": "mission-and-charter",
+      "title": "Mission, scope and the club charter"
+     },
+     {
+      "id": "format-cadence-and-size",
+      "title": "Format, cadence and size"
+     },
+     {
+      "id": "modality-and-access",
+      "title": "Online, in person or hybrid, designed for access"
+     }
+    ]
+   },
+   {
+    "id": "foundations-of-safety",
+    "title": "Foundations of safety",
+    "lessons": [
+     {
+      "id": "guidelines-for-your-club",
+      "title": "Guidelines and a code of conduct for your club"
+     },
+     {
+      "id": "club-safeguarding-plan",
+      "title": "Your club safeguarding plan"
+     },
+     {
+      "id": "proportionate-risk-assessment",
+      "title": "A proportionate risk assessment"
+     }
+    ]
+   },
+   {
+    "id": "welcoming-first-members",
+    "title": "Welcoming and onboarding the first members",
+    "lessons": [
+     {
+      "id": "recruiting-founding-members",
+      "title": "Recruiting founding members fairly"
+     },
+     {
+      "id": "onboarding-when-everyone-is-new",
+      "title": "Onboarding when everyone is new"
+     },
+     {
+      "id": "the-first-session",
+      "title": "Designing the first session"
+     }
+    ]
+   },
+   {
+    "id": "session-design-and-term-plan",
+    "title": "Session design and the term plan",
+    "lessons": [
+     {
+      "id": "facilitating-peer-learning",
+      "title": "Facilitating peer learning sessions"
+     },
+     {
+      "id": "mentoring-challenges-and-showcases",
+      "title": "Weaving in mentoring, challenges and showcases"
+     },
+     {
+      "id": "building-a-term-plan",
+      "title": "Building a term plan"
+     }
+    ]
+   },
+   {
+    "id": "team-and-roles",
+    "title": "Team and roles",
+    "lessons": [
+     {
+      "id": "co-organisers-and-roles",
+      "title": "Co-organisers and roles"
+     },
+     {
+      "id": "volunteers-and-delegation",
+      "title": "Recruiting volunteers and delegating well"
+     },
+     {
+      "id": "no-single-points-of-failure",
+      "title": "Avoiding single points of failure"
+     }
+    ]
+   },
+   {
+    "id": "running-a-pilot",
+    "title": "Running a pilot",
+    "lessons": [
+     {
+      "id": "planning-a-pilot",
+      "title": "Planning a pilot"
+     },
+     {
+      "id": "running-pilot-sessions",
+      "title": "Running pilot sessions and gathering feedback"
+     },
+     {
+      "id": "iterating-from-feedback",
+      "title": "Iterating: from pilot feedback to revisions"
+     }
+    ]
+   },
+   {
+    "id": "measuring-and-sustaining",
+    "title": "Measuring what matters and sustaining participation",
+    "lessons": [
+     {
+      "id": "a-small-set-of-healthy-indicators",
+      "title": "A small set of healthy indicators"
+     },
+     {
+      "id": "sustainable-participation-for-members",
+      "title": "Sustainable participation for members"
+     },
+     {
+      "id": "sustaining-the-organisers",
+      "title": "Sustaining the organisers"
+     }
+    ]
+   },
+   {
+    "id": "launch-and-stewardship",
+    "title": "Launch and long-term stewardship",
+    "lessons": [
+     {
+      "id": "planning-the-launch",
+      "title": "Planning the launch"
+     },
+     {
+      "id": "sustainable-community-management-strategy",
+      "title": "A sustainable community management strategy"
+     },
+     {
+      "id": "review-from-idea-to-stewardship",
+      "title": "Review: from idea to stewardship"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Launch a supportive learning club",
+  "outline": null
+ },
+ {
   "id": "learner-showcase-organization",
   "status": "published",
   "code": "DFA-0795",
