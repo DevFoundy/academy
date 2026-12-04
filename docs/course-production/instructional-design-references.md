@@ -70,7 +70,6 @@ Each URL below returned HTTP 200 on 2026-12-04. Writers cite only from this list
 - https://en.wikipedia.org/wiki/Active_learning
 - https://en.wikipedia.org/wiki/Synchronous_learning
 - https://en.wikipedia.org/wiki/Educational_technology
-- https://www.christenseninstitute.org/blended-learning-definitions-and-models/
 - https://www.plainlanguage.gov/guidelines/
 - https://www.gov.uk/guidance/content-design/writing-for-gov-uk
 - https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/

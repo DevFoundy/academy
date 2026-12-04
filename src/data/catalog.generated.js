@@ -669,6 +669,184 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "blended-learning-journeys",
+  "status": "published",
+  "code": "DFA-0767",
+  "track": "Instructional Design",
+  "title": "Blended Learning Journeys",
+  "subtitle": "Design blends where every mode has a job and learners have a path",
+  "summary": "Design blended programmes that combine live and online learning on purpose: choose a model, map the learner journey, allocate outcomes to modes, plan live sessions and online weeks, include everyone, and run and improve the blend.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "instructional design",
+   "blended learning",
+   "flipped classroom",
+   "christensen institute",
+   "rotation model",
+   "synchronous learning",
+   "asynchronous learning",
+   "learner personas",
+   "learning journey map",
+   "facilitation",
+   "virtual classroom",
+   "community of inquiry",
+   "udl",
+   "programme evaluation"
+  ],
+  "skills": [
+   "Classify blended programmes using the Christensen Institute's models",
+   "Build learner personas, constraint inventories and learning journey maps",
+   "Allocate learning outcomes to live and asynchronous modes with a rationale",
+   "Write timed facilitation plans for in-person and virtual live sessions",
+   "Design paced online weeks with social, cognitive and teaching presence",
+   "Make every mode of a blend accessible and fair across time zones",
+   "Write facilitator guides, support plans and evaluation plans for a blend"
+  ],
+  "prerequisites": [
+   "writing-measurable-learning-outcomes",
+   "aligning-practice-and-assessment"
+  ],
+  "updated": "2026-12",
+  "hours": 13,
+  "minutes": 787,
+  "lessons": 22,
+  "modules": [
+   {
+    "id": "blended-learning-models",
+    "title": "Blended learning models",
+    "lessons": [
+     {
+      "id": "what-blended-learning-is",
+      "title": "What blended learning is, and is not"
+     },
+     {
+      "id": "christensen-models",
+      "title": "The Christensen Institute's blended models"
+     },
+     {
+      "id": "synchronous-and-asynchronous",
+      "title": "Synchronous and asynchronous trade-offs"
+     }
+    ]
+   },
+   {
+    "id": "learners-and-context",
+    "title": "Learners and context",
+    "lessons": [
+     {
+      "id": "learner-personas",
+      "title": "Learner personas built on evidence"
+     },
+     {
+      "id": "constraints-inventory",
+      "title": "Constraints: time, devices, bandwidth, shifts and care"
+     },
+     {
+      "id": "learning-journey-maps",
+      "title": "Learning journey maps"
+     }
+    ]
+   },
+   {
+    "id": "allocating-learning-to-modes",
+    "title": "Allocating learning to modes",
+    "lessons": [
+     {
+      "id": "what-needs-people-together",
+      "title": "What genuinely needs people together"
+     },
+     {
+      "id": "mode-allocation-table",
+      "title": "The mode allocation table"
+     },
+     {
+      "id": "flipped-design-done-well",
+      "title": "Flipped design done well"
+     }
+    ]
+   },
+   {
+    "id": "designing-live-sessions",
+    "title": "Designing live sessions",
+    "lessons": [
+     {
+      "id": "facilitation-plans",
+      "title": "Facilitation plans with timings"
+     },
+     {
+      "id": "active-learning-techniques",
+      "title": "Active learning techniques for live time"
+     },
+     {
+      "id": "virtual-classroom-practice",
+      "title": "Running a virtual classroom"
+     }
+    ]
+   },
+   {
+    "id": "designing-the-online-path",
+    "title": "Designing the online path",
+    "lessons": [
+     {
+      "id": "pacing-and-weekly-rhythms",
+      "title": "Pacing and weekly rhythms"
+     },
+     {
+      "id": "community-of-inquiry",
+      "title": "The Community of Inquiry framework"
+     },
+     {
+      "id": "communication-plans",
+      "title": "Communication plans and social presence"
+     }
+    ]
+   },
+   {
+    "id": "inclusion-across-modes",
+    "title": "Inclusion across modes",
+    "lessons": [
+     {
+      "id": "udl-across-modes",
+      "title": "Universal Design for Learning across modes"
+     },
+     {
+      "id": "accessible-live-sessions",
+      "title": "Accessible and equitable live sessions"
+     },
+     {
+      "id": "time-zones-and-recordings",
+      "title": "Time-zone fairness and recordings"
+     }
+    ]
+   },
+   {
+    "id": "running-and-improving-a-blend",
+    "title": "Running and improving a blend",
+    "lessons": [
+     {
+      "id": "facilitator-guides",
+      "title": "Facilitator guides"
+     },
+     {
+      "id": "learner-support-and-early-warning",
+      "title": "Learner support and early-warning signs"
+     },
+     {
+      "id": "evaluating-and-iterating",
+      "title": "Evaluating and iterating a blend"
+     },
+     {
+      "id": "course-review",
+      "title": "Course review and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A blended learning journey for Quillbridge Software's Lead the Shift programme",
+  "outline": null
+ },
+ {
   "id": "build-an-educational-tool-pilot",
   "status": "published",
   "code": "DFA-0790",

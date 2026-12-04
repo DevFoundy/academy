@@ -22,6 +22,7 @@ export const ROSTER = [
   "writing-measurable-learning-outcomes",
   "lesson-storyboarding",
   "aligning-practice-and-assessment",
+  "blended-learning-journeys",
   // Educational Technology (DFA-0781–0790)
   "learning-platform-basics",
   "digital-classroom-accessibility",
