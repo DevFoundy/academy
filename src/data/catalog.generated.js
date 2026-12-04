@@ -2312,6 +2312,234 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "instructional-quality-reviews",
+  "status": "published",
+  "code": "DFA-0769",
+  "track": "Instructional Design",
+  "title": "Instructional Quality Reviews",
+  "subtitle": "Judge, test and improve learning products with evidence",
+  "summary": "Plan and run quality reviews of courses and learning resources: define quality as fitness for purpose, place reviews in ADDIE, SAM and iterative projects, design calibrated rubrics, audit alignment, accuracy, accessibility and usability, evaluate impact and turn findings into improvements.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "instructional design",
+   "quality assurance",
+   "course review",
+   "addie",
+   "sam",
+   "iterative design",
+   "rubrics",
+   "reviewer calibration",
+   "alignment audit",
+   "sme review",
+   "wcag 2.2",
+   "udl",
+   "usability testing",
+   "kirkpatrick",
+   "evaluation",
+   "continuous improvement"
+  ],
+  "skills": [
+   "Define fitness for purpose and review learning products across seven quality dimensions",
+   "Place reviews in ADDIE, SAM and agile-style projects",
+   "Design review rubrics with observable descriptors and justified weighting",
+   "Calibrate reviewers and check inter-rater consistency",
+   "Audit alignment, accuracy, currency and terminology",
+   "Review learning content against WCAG 2.2 and the UDL guidelines",
+   "Plan usability tests and evaluations with Kirkpatrick's four levels",
+   "Run a review process with severity ratings, issue logs and actionable reports"
+  ],
+  "prerequisites": [
+   "aligning-practice-and-assessment",
+   "microlearning-production",
+   "interactive-tutorial-authoring",
+   "scenario-based-learning-design",
+   "blended-learning-journeys"
+  ],
+  "updated": "2026-12",
+  "hours": 23,
+  "minutes": 1378,
+  "lessons": 30,
+  "modules": [
+   {
+    "id": "what-quality-means",
+    "title": "What quality means",
+    "lessons": [
+     {
+      "id": "quality-as-fitness-for-purpose",
+      "title": "Quality as fitness for purpose"
+     },
+     {
+      "id": "seven-dimensions-of-quality",
+      "title": "Seven dimensions of quality"
+     },
+     {
+      "id": "internal-and-external-review",
+      "title": "Internal and external review"
+     }
+    ]
+   },
+   {
+    "id": "addie-sam-and-iterative-design",
+    "title": "ADDIE, SAM and iterative design",
+    "lessons": [
+     {
+      "id": "addie-five-phases",
+      "title": "ADDIE: five phases and a common misreading"
+     },
+     {
+      "id": "successive-approximation-model",
+      "title": "SAM: the Successive Approximation Model"
+     },
+     {
+      "id": "review-gates-and-continuous-review",
+      "title": "Review gates, continuous review and choosing a model"
+     }
+    ]
+   },
+   {
+    "id": "designing-review-rubrics",
+    "title": "Designing review rubrics",
+    "lessons": [
+     {
+      "id": "criteria-levels-descriptors",
+      "title": "Criteria, levels and observable descriptors"
+     },
+     {
+      "id": "checklists-rubrics-weighting",
+      "title": "Checklists, rubrics and weighting"
+     },
+     {
+      "id": "calibrating-reviewers",
+      "title": "Calibrating reviewers"
+     },
+     {
+      "id": "course-evaluation-rubric-template",
+      "title": "A reusable course evaluation rubric"
+     }
+    ]
+   },
+   {
+    "id": "alignment-and-accuracy-reviews",
+    "title": "Alignment and accuracy reviews",
+    "lessons": [
+     {
+      "id": "auditing-alignment",
+      "title": "Auditing alignment"
+     },
+     {
+      "id": "sme-accuracy-review",
+      "title": "Subject expert accuracy reviews and source checking"
+     },
+     {
+      "id": "consistency-and-review-checklist",
+      "title": "Consistency, terminology and a review checklist"
+     }
+    ]
+   },
+   {
+    "id": "accessibility-and-udl-reviews",
+    "title": "Accessibility and UDL reviews",
+    "lessons": [
+     {
+      "id": "reviewing-against-wcag",
+      "title": "WCAG 2.2 and what automated checkers can find"
+     },
+     {
+      "id": "manual-checks-and-findings",
+      "title": "Manual accessibility checks and actionable findings"
+     },
+     {
+      "id": "reviewing-against-udl",
+      "title": "Reviewing against the UDL guidelines"
+     }
+    ]
+   },
+   {
+    "id": "usability-and-learner-testing",
+    "title": "Usability and learner testing",
+    "lessons": [
+     {
+      "id": "planning-learner-tests",
+      "title": "Planning a learner test: tasks, scripts and participants"
+     },
+     {
+      "id": "running-test-sessions",
+      "title": "Running sessions: think-aloud and observing without leading"
+     },
+     {
+      "id": "heuristics-and-analytics",
+      "title": "Heuristic reviews and learning analytics"
+     }
+    ]
+   },
+   {
+    "id": "evaluation-models",
+    "title": "Evaluation models",
+    "lessons": [
+     {
+      "id": "kirkpatricks-four-levels",
+      "title": "Kirkpatrick's four levels"
+     },
+     {
+      "id": "planning-evaluation-backwards",
+      "title": "Planning evaluation backwards from results"
+     },
+     {
+      "id": "formative-and-summative-evaluation",
+      "title": "Formative and summative evaluation of a course"
+     }
+    ]
+   },
+   {
+    "id": "running-a-review-process",
+    "title": "Running a review process",
+    "lessons": [
+     {
+      "id": "review-roles-and-scope",
+      "title": "Reviewer roles and scoping a review"
+     },
+     {
+      "id": "severity-and-issue-logs",
+      "title": "Severity ratings and issue logs"
+     },
+     {
+      "id": "writing-feedback-and-disagreement",
+      "title": "Writing feedback and handling disagreement"
+     },
+     {
+      "id": "reports-sign-off-and-re-review",
+      "title": "Review reports, sign-off and re-review"
+     }
+    ]
+   },
+   {
+    "id": "case-studies-and-continuous-improvement",
+    "title": "Case studies and continuous improvement",
+    "lessons": [
+     {
+      "id": "case-study-site-induction",
+      "title": "Case study: a construction site induction"
+     },
+     {
+      "id": "case-studies-university-and-software",
+      "title": "Case studies: a university module and software tutorials"
+     },
+     {
+      "id": "building-a-quality-culture",
+      "title": "Building a quality culture"
+     },
+     {
+      "id": "course-review",
+      "title": "Course review and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A full quality review of a real lesson or course",
+  "outline": null
+ },
+ {
   "id": "interactive-quiz-authoring",
   "status": "published",
   "code": "DFA-0783",
