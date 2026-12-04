@@ -4206,6 +4206,156 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "supporting-struggling-learners",
+  "status": "published",
+  "code": "DFA-0775",
+  "track": "Teaching & Facilitation",
+  "title": "Supporting Struggling Learners",
+  "subtitle": "Diagnose difficulty, scaffold and differentiate, and know your limits",
+  "summary": "Learn to tell productive struggle from unproductive struggle, find out why a learner is stuck, plan scaffolds that fade, differentiate without lowering expectations, support learners with different needs, and stay within the boundaries of your role.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "struggling learners",
+   "diagnosis",
+   "error analysis",
+   "scaffolding",
+   "differentiation",
+   "self-regulation",
+   "accessibility",
+   "neurodiversity",
+   "safeguarding",
+   "boundaries"
+  ],
+  "skills": [
+   "Distinguish productive from unproductive struggle and form hypotheses about its causes",
+   "Diagnose difficulty through observation, diagnostic conversations and error analysis",
+   "Design scaffolds with a planned fading schedule and differentiate without lowering the goal",
+   "Strengthen learners' self-efficacy, attributions and metacognitive strategies",
+   "Agree adjustments with disabled, neurodivergent and language learners and handle disclosures with consent",
+   "Recognise the limits of your role, signpost to support services and respond to safeguarding concerns"
+  ],
+  "prerequisites": [
+   "explaining-concepts-with-examples"
+  ],
+  "updated": "2026-12",
+  "hours": 9.5,
+  "minutes": 569,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "understanding-struggle",
+    "title": "Understanding struggle",
+    "lessons": [
+     {
+      "id": "productive-and-unproductive-struggle",
+      "title": "Productive and unproductive struggle"
+     },
+     {
+      "id": "why-learners-struggle",
+      "title": "Why learners struggle"
+     },
+     {
+      "id": "avoiding-labels",
+      "title": "Describing difficulty without labels"
+     }
+    ]
+   },
+   {
+    "id": "diagnosing-difficulty",
+    "title": "Diagnosing difficulty",
+    "lessons": [
+     {
+      "id": "noticing-signals",
+      "title": "Noticing the signals"
+     },
+     {
+      "id": "diagnostic-conversations",
+      "title": "Diagnostic conversations"
+     },
+     {
+      "id": "error-analysis",
+      "title": "Error analysis: systematic errors and slips"
+     }
+    ]
+   },
+   {
+    "id": "scaffolding-and-differentiation",
+    "title": "Scaffolding and differentiation",
+    "lessons": [
+     {
+      "id": "scaffolds-that-fade",
+      "title": "Scaffolds that fade"
+     },
+     {
+      "id": "one-goal-several-routes",
+      "title": "One goal, several routes"
+     },
+     {
+      "id": "learning-styles-myth",
+      "title": "The learning-styles myth and what to do instead"
+     }
+    ]
+   },
+   {
+    "id": "motivation-and-self-regulation",
+    "title": "Motivation and self-regulation",
+    "lessons": [
+     {
+      "id": "attributions-and-self-efficacy",
+      "title": "Attributions and self-efficacy"
+     },
+     {
+      "id": "metacognitive-strategies",
+      "title": "Teaching metacognitive strategies"
+     },
+     {
+      "id": "study-planning",
+      "title": "Co-creating a study plan"
+     }
+    ]
+   },
+   {
+    "id": "learners-with-different-needs",
+    "title": "Learners with different needs",
+    "lessons": [
+     {
+      "id": "accessibility-adjustments-and-disclosure",
+      "title": "Accessibility, adjustments and disclosure"
+     },
+     {
+      "id": "neurodivergent-learners",
+      "title": "Supporting neurodivergent learners"
+     },
+     {
+      "id": "language-learners",
+      "title": "Supporting language learners"
+     }
+    ]
+   },
+   {
+    "id": "boundaries-wellbeing-and-safeguarding",
+    "title": "Boundaries, wellbeing and safeguarding",
+    "lessons": [
+     {
+      "id": "limits-of-your-role",
+      "title": "The limits of your role, and your own wellbeing"
+     },
+     {
+      "id": "safeguarding-concerns-and-disclosures",
+      "title": "Recognising and responding to safeguarding concerns"
+     },
+     {
+      "id": "course-summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A support case study for one struggling learner",
+  "outline": null
+ },
+ {
   "id": "technical-documentation",
   "status": "published",
   "code": null,

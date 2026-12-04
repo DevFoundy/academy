@@ -14,7 +14,7 @@ Shared infrastructure: `origin/infra/education-school` @ `6bab798` (Learning Sci
 | DFA-0772 | Asking Better Teaching Questions | Foundation | ready, awaiting deploy | — |
 | DFA-0773 | Running a Beginner Workshop | Foundation | ready, awaiting deploy | — |
 | DFA-0774 | Peer Instruction Techniques | Builder | ready, awaiting deploy | — |
-| DFA-0775 | Supporting Struggling Learners | Builder | not started | — |
+| DFA-0775 | Supporting Struggling Learners | Builder | ready, awaiting deploy | — |
 | DFA-0776 | Online Classroom Facilitation | Builder | ready, awaiting deploy | — |
 | DFA-0777 | Inclusive Group Learning | Builder | ready, awaiting deploy | — |
 | DFA-0778 | Mentor Feedback Calibration | Advanced | not started | — |
@@ -111,23 +111,23 @@ The same 18 items apply to every course.
 
 ### DFA-0775 — Supporting Struggling Learners (`supporting-struggling-learners`)
 
-- [ ] Course metadata completed
-- [ ] Curriculum and module structure completed
-- [ ] All lessons fully written
-- [ ] Examples and exercises completed
-- [ ] Knowledge checks completed
-- [ ] Module assessments completed
-- [ ] Final assessment completed
-- [ ] Answer explanations completed
-- [ ] Capstone project completed
-- [ ] References verified
-- [ ] Course registered in Academy
-- [ ] Navigation and routing verified
-- [ ] Progress tracking tested
-- [ ] Responsive layout tested
-- [ ] Content quality reviewed
-- [ ] Build and validation passed
-- [ ] Course ready for release
+- [x] Course metadata completed
+- [x] Curriculum and module structure completed
+- [x] All lessons fully written
+- [x] Examples and exercises completed
+- [x] Knowledge checks completed
+- [x] Module assessments completed
+- [x] Final assessment completed
+- [x] Answer explanations completed
+- [x] Capstone project completed
+- [x] References verified
+- [x] Course registered in Academy
+- [x] Navigation and routing verified
+- [x] Progress tracking tested
+- [x] Responsive layout tested
+- [x] Content quality reviewed
+- [x] Build and validation passed
+- [x] Course ready for release
 - [ ] Deployed and verified on the live site
 
 ### DFA-0776 — Online Classroom Facilitation (`online-classroom-facilitation`)
@@ -314,6 +314,16 @@ Each further-reading URL is fetched (GET, redirects followed) and must return HT
 | DFA-0774 | https://en.wikipedia.org/wiki/Jigsaw_(teaching_technique) | 200 · Jigsaw (teaching technique) - Wikipedia | 2026-12-04 |
 | DFA-0774 | https://en.wikipedia.org/wiki/Pair_programming | 200 · Pair programming - Wikipedia | 2026-12-04 |
 | DFA-0774 | https://en.wikipedia.org/wiki/Social_loafing | 200 · Social loafing - Wikipedia | 2026-12-04 |
+| DFA-0775 | https://en.wikipedia.org/wiki/Zone_of_proximal_development | 200 · Zone of proximal development - Wikipedia | 2026-12-04 |
+| DFA-0775 | https://en.wikipedia.org/wiki/Instructional_scaffolding | 200 · Instructional scaffolding - Wikipedia | 2026-12-04 |
+| DFA-0775 | https://en.wikipedia.org/wiki/Learning_styles | 200 · Learning styles - Wikipedia | 2026-12-04 |
+| DFA-0775 | https://www.cmu.edu/teaching/solveproblem/strat-lackmotivation/index.html | 200 · Students Lack Interest or Motivation - Eberly Center - Carnegie Mellon University | 2026-12-04 |
+| DFA-0775 | https://carpentries.github.io/instructor-training/08-motivation.html | 200 · Instructor Training: Motivation and Demotivation | 2026-12-04 |
+| DFA-0775 | https://udlguidelines.cast.org/ | 200 · CAST Universal Design for Learning Guidelines | 2026-12-04 |
+| DFA-0775 | https://www.w3.org/WAI/people-use-web/ | 200 · How People with Disabilities Use the Web | 2026-12-04 |
+| DFA-0775 | https://en.wikipedia.org/wiki/Self-efficacy | 200 · Self-efficacy - Wikipedia | 2026-12-04 |
+| DFA-0775 | https://en.wikipedia.org/wiki/Metacognition | 200 · Metacognition - Wikipedia | 2026-12-04 |
+| DFA-0775 | https://www.gov.uk/government/publications/keeping-children-safe-in-education--2 | 200 · Keeping children safe in education - GOV.UK | 2026-12-04 |
 
 ## Resume notes
 
