@@ -1,0 +1,350 @@
+# Learning Science track — course production checklist
+
+Track: **Learning Science** · School F: Education & Learning Design · Codes **DFA-0751 – DFA-0760**
+Branch: `courses/learning-science` · Shared infra: `infra/education-school` @ `6bab798`
+Owner: Agent 01 (Learning Science). Other School F tracks (DFA-0761 – 0800) belong to other agents; do not edit their files.
+
+Tick an item only after it has actually been done **and** verified. A landing page or metadata alone never completes a course.
+
+## How to resume this work
+
+1. `git fetch origin && git checkout courses/learning-science` (worktree used so far: `../academy-wt-learning-science`).
+2. Read this file top to bottom: the first unticked item is the next job.
+3. Course outlines are in the appendix below. Lesson-writing rules are in "Authoring conventions".
+4. Per course: write `content/courses/<id>.js`, add its id to `content/roster.js` (after the School F header), run `npm run build:catalog`, then `npm run check`, then commit that course alone.
+5. Never resolve a conflict in `src/data/catalog.generated.js` by picking a side: re-run `npm run build:catalog`.
+
+## Authoring conventions (all ten courses)
+
+- `school: "education"`, `code: "DFA-07xx"`, `track: "Learning Science"`. Level map: Foundation → `beginner`, Builder → `intermediate`, Advanced → `advanced`.
+- Every teaching lesson uses these `##` sections, in this order, plus any topic headings before them:
+  - `## Worked example`
+  - `## Real-world applications`
+  - `## Common misconceptions`
+  - `## How strong is the evidence?`, which labels each claim **Established**, **Contested** or **Unsupported** (myth).
+- The last lesson of every course is `course-summary-and-revision`. It has the sections `## Course summary`, `## Revision guide` and `## Recommended next courses`.
+- Research may be cited by author and year only if it appears in the verified citation list (`docs/course-production/learning-science-references.md`). Specific numbers (effect sizes, percentages, sample sizes) are given only where the figure has been checked against the source; otherwise the wording stays qualitative.
+- Links to sibling tracks use catalogue filters (e.g. `#/courses?track=Instructional%20Design`), never `#/course/<id>` for courses on other branches.
+- Durations come from the time model in `src/core/schema.js`. The capstone `estimatedMinutes` equals the sum of its milestone estimates, which are written in each milestone description.
+
+## Track summary
+
+| Code | Course id | Level | Status |
+|---|---|---|---|
+| DFA-0751 | memory-and-retrieval-basics | Foundation | not started |
+| DFA-0752 | attention-and-cognitive-load | Foundation | not started |
+| DFA-0753 | motivation-and-learner-agency | Foundation | not started |
+| DFA-0754 | designing-practice-activities | Builder | not started |
+| DFA-0755 | feedback-that-improves-learning | Builder | not started |
+| DFA-0756 | spaced-practice-planning | Builder | not started |
+| DFA-0757 | misconception-diagnosis | Builder | not started |
+| DFA-0758 | learning-transfer-research | Advanced | not started |
+| DFA-0759 | evaluating-learning-interventions | Advanced | not started |
+| DFA-0760 | design-an-evidence-informed-lesson | Advanced | not started |
+
+## Track-level tasks
+
+- [x] Shared infra (education school, DFA codes, tracks, track filter) pushed as `infra/education-school` and agreed with the four other School F agents
+- [x] Isolated worktree and branch `courses/learning-science` created from latest `main`
+- [ ] Verified citation list written (`learning-science-references.md`)
+- [ ] "Learning Science" pathway added to `src/data/pathways.js`
+- [ ] Latest `main` merged in, conflicts resolved without dropping other agents' work
+- [ ] Final branch pushed, PR opened against `main`
+- [ ] PR merged (only with authorisation and green checks)
+- [ ] Production deployment verified; previously published courses still load
+
+## Per-course checklists
+
+### DFA-0751 — Memory and Retrieval Basics (`memory-and-retrieval-basics`)
+- [ ] Course metadata completed
+- [ ] Curriculum and module structure completed
+- [ ] All lessons fully written
+- [ ] Examples and exercises completed
+- [ ] Knowledge checks completed
+- [ ] Module assessments completed
+- [ ] Final assessment completed
+- [ ] Answer explanations completed
+- [ ] Capstone project completed
+- [ ] References verified
+- [ ] Course registered in Academy
+- [ ] Navigation and routing verified
+- [ ] Progress tracking tested
+- [ ] Responsive layout tested
+- [ ] Content quality reviewed
+- [ ] Build and validation passed
+- [ ] Course ready for release
+- [ ] Deployment verified on the live website
+
+### DFA-0752 — Attention and Cognitive Load (`attention-and-cognitive-load`)
+- [ ] Course metadata completed
+- [ ] Curriculum and module structure completed
+- [ ] All lessons fully written
+- [ ] Examples and exercises completed
+- [ ] Knowledge checks completed
+- [ ] Module assessments completed
+- [ ] Final assessment completed
+- [ ] Answer explanations completed
+- [ ] Capstone project completed
+- [ ] References verified
+- [ ] Course registered in Academy
+- [ ] Navigation and routing verified
+- [ ] Progress tracking tested
+- [ ] Responsive layout tested
+- [ ] Content quality reviewed
+- [ ] Build and validation passed
+- [ ] Course ready for release
+- [ ] Deployment verified on the live website
+
+### DFA-0753 — Motivation and Learner Agency (`motivation-and-learner-agency`)
+- [ ] Course metadata completed
+- [ ] Curriculum and module structure completed
+- [ ] All lessons fully written
+- [ ] Examples and exercises completed
+- [ ] Knowledge checks completed
+- [ ] Module assessments completed
+- [ ] Final assessment completed
+- [ ] Answer explanations completed
+- [ ] Capstone project completed
+- [ ] References verified
+- [ ] Course registered in Academy
+- [ ] Navigation and routing verified
+- [ ] Progress tracking tested
+- [ ] Responsive layout tested
+- [ ] Content quality reviewed
+- [ ] Build and validation passed
+- [ ] Course ready for release
+- [ ] Deployment verified on the live website
+
+### DFA-0754 — Designing Practice Activities (`designing-practice-activities`)
+- [ ] Course metadata completed
+- [ ] Curriculum and module structure completed
+- [ ] All lessons fully written
+- [ ] Examples and exercises completed
+- [ ] Knowledge checks completed
+- [ ] Module assessments completed
+- [ ] Final assessment completed
+- [ ] Answer explanations completed
+- [ ] Capstone project completed
+- [ ] References verified
+- [ ] Course registered in Academy
+- [ ] Navigation and routing verified
+- [ ] Progress tracking tested
+- [ ] Responsive layout tested
+- [ ] Content quality reviewed
+- [ ] Build and validation passed
+- [ ] Course ready for release
+- [ ] Deployment verified on the live website
+
+### DFA-0755 — Feedback that Improves Learning (`feedback-that-improves-learning`)
+- [ ] Course metadata completed
+- [ ] Curriculum and module structure completed
+- [ ] All lessons fully written
+- [ ] Examples and exercises completed
+- [ ] Knowledge checks completed
+- [ ] Module assessments completed
+- [ ] Final assessment completed
+- [ ] Answer explanations completed
+- [ ] Capstone project completed
+- [ ] References verified
+- [ ] Course registered in Academy
+- [ ] Navigation and routing verified
+- [ ] Progress tracking tested
+- [ ] Responsive layout tested
+- [ ] Content quality reviewed
+- [ ] Build and validation passed
+- [ ] Course ready for release
+- [ ] Deployment verified on the live website
+
+### DFA-0756 — Spaced Practice Planning (`spaced-practice-planning`)
+- [ ] Course metadata completed
+- [ ] Curriculum and module structure completed
+- [ ] All lessons fully written
+- [ ] Examples and exercises completed
+- [ ] Knowledge checks completed
+- [ ] Module assessments completed
+- [ ] Final assessment completed
+- [ ] Answer explanations completed
+- [ ] Capstone project completed
+- [ ] References verified
+- [ ] Course registered in Academy
+- [ ] Navigation and routing verified
+- [ ] Progress tracking tested
+- [ ] Responsive layout tested
+- [ ] Content quality reviewed
+- [ ] Build and validation passed
+- [ ] Course ready for release
+- [ ] Deployment verified on the live website
+
+### DFA-0757 — Misconception Diagnosis (`misconception-diagnosis`)
+- [ ] Course metadata completed
+- [ ] Curriculum and module structure completed
+- [ ] All lessons fully written
+- [ ] Examples and exercises completed
+- [ ] Knowledge checks completed
+- [ ] Module assessments completed
+- [ ] Final assessment completed
+- [ ] Answer explanations completed
+- [ ] Capstone project completed
+- [ ] References verified
+- [ ] Course registered in Academy
+- [ ] Navigation and routing verified
+- [ ] Progress tracking tested
+- [ ] Responsive layout tested
+- [ ] Content quality reviewed
+- [ ] Build and validation passed
+- [ ] Course ready for release
+- [ ] Deployment verified on the live website
+
+### DFA-0758 — Learning Transfer Research (`learning-transfer-research`)
+- [ ] Course metadata completed
+- [ ] Curriculum and module structure completed
+- [ ] All lessons fully written
+- [ ] Examples and exercises completed
+- [ ] Knowledge checks completed
+- [ ] Module assessments completed
+- [ ] Final assessment completed
+- [ ] Answer explanations completed
+- [ ] Capstone project completed
+- [ ] References verified
+- [ ] Course registered in Academy
+- [ ] Navigation and routing verified
+- [ ] Progress tracking tested
+- [ ] Responsive layout tested
+- [ ] Content quality reviewed
+- [ ] Build and validation passed
+- [ ] Course ready for release
+- [ ] Deployment verified on the live website
+
+### DFA-0759 — Evaluating Learning Interventions (`evaluating-learning-interventions`)
+- [ ] Course metadata completed
+- [ ] Curriculum and module structure completed
+- [ ] All lessons fully written
+- [ ] Examples and exercises completed
+- [ ] Knowledge checks completed
+- [ ] Module assessments completed
+- [ ] Final assessment completed
+- [ ] Answer explanations completed
+- [ ] Capstone project completed
+- [ ] References verified
+- [ ] Course registered in Academy
+- [ ] Navigation and routing verified
+- [ ] Progress tracking tested
+- [ ] Responsive layout tested
+- [ ] Content quality reviewed
+- [ ] Build and validation passed
+- [ ] Course ready for release
+- [ ] Deployment verified on the live website
+
+### DFA-0760 — Design an Evidence Informed Lesson (`design-an-evidence-informed-lesson`)
+- [ ] Course metadata completed
+- [ ] Curriculum and module structure completed
+- [ ] All lessons fully written
+- [ ] Examples and exercises completed
+- [ ] Knowledge checks completed
+- [ ] Module assessments completed
+- [ ] Final assessment completed
+- [ ] Answer explanations completed
+- [ ] Capstone project completed
+- [ ] References verified
+- [ ] Course registered in Academy
+- [ ] Navigation and routing verified
+- [ ] Progress tracking tested
+- [ ] Responsive layout tested
+- [ ] Content quality reviewed
+- [ ] Build and validation passed
+- [ ] Course ready for release
+- [ ] Deployment verified on the live website
+
+## Appendix: course outlines
+
+These outlines show the planned structure. Lesson ids are given in brackets. Every course ends with `course-summary-and-revision`.
+
+### DFA-0751 Memory and Retrieval Basics (Foundation, 4 modules)
+1. **How memory works**: working memory and long-term memory; encoding through meaning; forgetting and retrieval failure
+2. **Retrieval practice**: the testing effect; forms of retrieval practice; retrieval with feedback and pretesting
+3. **Studying effectively**: why rereading feels effective (fluency illusions); elaboration and self-explanation; spacing and desirable difficulties
+4. **Myths and application**: memory myths (learning styles and others); building a personal retrieval routine; course summary and revision
+- Capstone: a two-week retrieval-based study plan, run and logged
+
+### DFA-0752 Attention and Cognitive Load (Foundation, 4 modules)
+1. **Attention and its limits**: selective attention; multitasking and task switching; attention in learning environments
+2. **Cognitive load theory**: working memory as the bottleneck and element interactivity; intrinsic and extraneous load; measuring load
+3. **Design that reduces load**: worked examples and completion problems; split attention, redundancy, modality and coherence; segmenting and pre-training
+4. **Expertise and limits**: expertise reversal and fading; critiques and boundaries of CLT; course summary and revision
+- Capstone: a cognitive load audit and redesign of real learning material
+
+### DFA-0753 Motivation and Learner Agency (Foundation, 4 modules)
+1. **What drives motivation**: expectancy–value theory; self-determination theory; self-efficacy
+2. **Rewards, goals and mindsets**: rewards and the overjustification effect; goals and achievement goal orientations; growth mindset evidence and limits
+3. **Agency and self-regulation**: the self-regulated learning cycle; metacognition and calibration; meaningful choice and autonomy support
+4. **Motivation in practice**: diagnosing motivation problems; motivation myths; course summary and revision
+- Capstone: a motivation diagnosis and support plan for a real learner group
+
+### DFA-0754 Designing Practice Activities (Builder, 6 modules)
+1. **What makes practice work**: practice vs exposure (deliberate practice and its limits); alignment; difficulty and success rate
+2. **Retrieval-based activities**: quizzes that teach; writing recall prompts; generative activities
+3. **From examples to independence**: worked example design; completion problems and fading; variation and contrasting cases
+4. **Mixing practice**: blocked vs interleaved; building interleaved sets (code exercise); varied practice
+5. **Practice with feedback loops**: feedback timing in practice; hints and scaffolds; self-checking
+6. **Sequencing a practice plan**: designing a unit practice sequence; piloting and evaluating activities; course summary and revision
+- Capstone: a complete practice-activity set for one unit, piloted
+
+### DFA-0755 Feedback that Improves Learning (Builder, 6 modules)
+1. **What feedback is**: closing a gap; what the research says (variable effects); levels of feedback
+2. **Designing messages**: feed up, feed back, feed forward; specificity and actionability; grades and comments
+3. **Timing and form**: immediate vs delayed; written, spoken and automated feedback; novices and experts
+4. **Feedback learners use**: feedback literacy; designing for uptake; emotion and trust
+5. **Peer and self feedback**: peer feedback design; self-assessment and calibration; rubrics and exemplars
+6. **Feedback systems**: whole-class feedback at scale; automated feedback rules (code exercise); course summary and revision
+- Capstone: a feedback audit, redesign and pilot
+
+### DFA-0756 Spaced Practice Planning (Builder, 6 modules)
+1. **The spacing effect**: what it is; why it works; gaps and retention intervals
+2. **Scheduling models**: expanding vs uniform intervals; the Leitner system (code exercise); algorithmic spaced repetition (code exercise)
+3. **Planning revision**: working back from a test date (code exercise); workload across subjects; what to space
+4. **Spacing in teaching**: spiral curricula and cumulative quizzes; spacing in class routines; spacing in workplace training
+5. **Obstacles**: why learners cram; habits and motivation; handling missed sessions
+6. **Evaluating a schedule**: measuring retention; a personal spacing experiment; course summary and revision
+- Capstone: design, run and evaluate a spaced revision plan
+
+### DFA-0757 Misconception Diagnosis (Builder, 6 modules)
+1. **What misconceptions are**: misconceptions, gaps and slips; where they come from; why they persist
+2. **Finding them**: diagnostic questions and hinge questions; distractors built from known errors; two-tier and confidence-weighted items
+3. **Analysing responses**: distractor analysis (code exercise); interviews and think-alouds; error patterns in written work
+4. **Addressing them**: refutation texts; cognitive conflict and predict-observe-explain; bridging analogies and contrasting cases
+5. **Domain cases**: science; mathematics; programming and computing
+6. **A diagnostic practice**: building a misconception inventory; checking that change lasts; course summary and revision
+- Capstone: a diagnostic assessment and follow-up intervention for one topic
+
+### DFA-0758 Learning Transfer Research (Advanced, 8 modules)
+1. **What transfer is**: definitions and kinds; a taxonomy of transfer; why transfer is hard
+2. **Classic research**: analogical transfer; formal discipline and brain training; expertise and deep features
+3. **Mechanisms**: schema abstraction and comparison; preparation for future learning; retrieval practice and transfer
+4. **Designing for transfer**: varied practice and interleaving; bridging and abstraction prompts; authentic tasks
+5. **Measuring transfer**: designing transfer measures; experimental designs; threats to validity
+6. **Reading the evidence**: meta-analyses and the far-transfer debate; reading a transfer study critically; replication and publication bias
+7. **Case studies**: programming and computational thinking; workplace training transfer; study-skills transfer
+8. **Synthesis**: writing a transfer study proposal; communicating findings honestly; course summary and revision
+- Capstone: a transfer study proposal plus a small pilot
+
+### DFA-0759 Evaluating Learning Interventions (Advanced, 8 modules)
+1. **What evaluation is**: evaluation questions; logic models; levels of outcome
+2. **Designs for causal claims**: counterfactuals; randomised trials; quasi-experimental designs
+3. **Measuring outcomes**: choosing measures; reliability and validity; gain scores and regression to the mean
+4. **Effect sizes**: standardised mean differences (code exercise); interpreting effect sizes; uncertainty, power and sample size (code exercise)
+5. **Reading research critically**: threats to validity; meta-analysis pitfalls; evidence summaries and their limits
+6. **Implementation**: fidelity and adaptation; cost and cost-effectiveness; scaling and heterogeneity
+7. **Running an evaluation**: a small-scale design; ethics and consent; analysis and reporting (code exercise)
+8. **Synthesis**: a worked case study with synthetic data; decisions under uncertainty; course summary and revision
+- Capstone: an evaluation plan, analysis of a provided synthetic dataset and a written report
+
+### DFA-0760 Design an Evidence Informed Lesson (Advanced, 8 modules)
+1. **Evidence-informed practice**: evidence-informed vs evidence-based; sources of evidence; spotting weak claims
+2. **Defining the lesson**: learner analysis and prior knowledge; objectives and success criteria; alignment
+3. **Explanation**: managing load in explanations; modelling and worked examples; checking understanding
+4. **Practice and retrieval**: retrieval starters and spaced review; guided to independent practice; transfer tasks
+5. **Feedback, motivation and inclusion**: a feedback plan; motivation and agency; inclusive and accessible design
+6. **Implementation**: the lesson plan and rehearsal; delivering and observing; collecting evidence during the lesson
+7. **Evaluation**: measuring learning; analysing results (code exercise); reflection and iteration
+8. **Synthesis**: writing the evidence rationale; peer review of a lesson design; course summary and revision
+- Capstone: design, teach and evaluate one evidence-informed lesson
