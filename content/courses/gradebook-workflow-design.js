@@ -6,8 +6,7 @@ export default {
   status: "published",
   title: "Gradebook Workflow Design",
   subtitle: "Model, calculate, release and audit grades learners can trust",
-  summary:
-    "Design a gradebook from the data model up: a tested calculation engine for weights, drop-lowest, late penalties and excused work, a guarded grading workflow with an audit trail, moderation, accessible release and clean exports.",
+  summary: "Design a gradebook from the data model up: a tested calculation engine for weights, drop-lowest, late penalties and excused work, a guarded grading workflow with an audit trail, moderation, accessible release and clean exports.",
   description: `A gradebook looks like a spreadsheet of numbers, but it is really a small, high-stakes system. It records evidence of learning, turns that evidence into a grade through rules that must be applied identically to every learner, tells people what the grade means, and feeds results to other systems such as a student information system (SIS). When any of those steps is vague, learners lose marks they earned, staff argue about whose number is right, and nobody can say who changed what.
 
 This course teaches you to design that system deliberately. You model grade items, categories, scores and status flags in JSON and SQL, then build a calculation engine in JavaScript with tests: weighted categories, renormalised weights, drop-lowest, capped late penalties, extra credit, and the crucial difference between *excused*, *missing* and *zero*. You learn why floating-point arithmetic quietly moves learners across grade boundaries, and how to stop it.
@@ -15,8 +14,7 @@ This course teaches you to design that system deliberately. You model grade item
 You then treat grading as a workflow: a state machine from draft to graded to released to amended, with role-based guards, an append-only audit log and protection against two markers overwriting each other. You design rubrics and moderation, anonymous marking, timely and accessible feedback, grade passback through LTI Assignment and Grade Services, and validated CSV exports. The capstone brings it all together in a tested gradebook prototype and a grading-policy document written for learners. All learner data in the course is synthetic.`,
   school: "education",
   level: "intermediate",
-  audience:
-    "Developers, learning technologists and technically minded educators who build, configure or integrate gradebooks in a learning platform and want grades that are correct, explainable and auditable.",
+  audience: "Developers, learning technologists and technically minded educators who build, configure or integrate gradebooks in a learning platform and want grades that are correct, explainable and auditable.",
   updated: "2026-12",
   tags: [
     "gradebook",
@@ -61,39 +59,141 @@ You then treat grading as a workflow: a state machine from draft to graded to re
     ],
   },
   resources: [
-    { title: "1EdTech Learning Tools Interoperability Assignment and Grade Services 2.0", url: "https://www.imsglobal.org/spec/lti-ags/v2p0", note: "The specification for line items, scores and results passed between tools and platforms" },
-    { title: "1EdTech LTI standard overview", url: "https://www.1edtech.org/standards/lti", note: "Where LTI and its services fit in the learning-platform ecosystem" },
-    { title: "Moodle Docs: Grade aggregation", url: "https://docs.moodle.org/en/Grade_aggregation", note: "How an open-source LMS aggregates grades, including Natural and weighted mean methods and extra credit" },
-    { title: "Moodle Docs: Rubrics", url: "https://docs.moodle.org/en/Rubrics", note: "Rubric scoring in an open-source LMS, including how a rubric total is normalised" },
-    { title: "Protecting Student Privacy: FERPA", url: "https://studentprivacy.ed.gov/ferpa", note: "US Department of Education guidance on education records and school-official access" },
-    { title: "WCAG 2.2 Understanding: Use of Color", url: "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html", note: "Why grade status must never be shown by colour alone" },
-    { title: "RFC 4180: Common Format for CSV Files", url: "https://www.rfc-editor.org/info/rfc4180/", note: "Quoting and line-ending rules for CSV exports" },
-    { title: "OWASP: CSV Injection", url: "https://community.owasp.org/attacks/CSV_Injection", note: "Why exported cells that start with = + - @ can be dangerous in spreadsheets" },
-    { title: "What Every Programmer Should Know About Floating-Point Arithmetic", url: "https://floating-point-gui.de/", note: "Plain-language explanation of why 0.1 + 0.2 is not 0.3" },
+    {
+      title: "1EdTech Learning Tools Interoperability Assignment and Grade Services 2.0",
+      url: "https://www.imsglobal.org/spec/lti-ags/v2p0",
+      note: "The specification for line items, scores and results passed between tools and platforms",
+    },
+    {
+      title: "1EdTech LTI standard overview",
+      url: "https://www.1edtech.org/standards/lti",
+      note: "Where LTI and its services fit in the learning-platform ecosystem",
+    },
+    {
+      title: "Moodle Docs: Grade aggregation",
+      url: "https://docs.moodle.org/en/Grade_aggregation",
+      note: "How an open-source LMS aggregates grades, including Natural and weighted mean methods and extra credit",
+    },
+    {
+      title: "Moodle Docs: Rubrics",
+      url: "https://docs.moodle.org/en/Rubrics",
+      note: "Rubric scoring in an open-source LMS, including how a rubric total is normalised",
+    },
+    {
+      title: "Protecting Student Privacy: FERPA",
+      url: "https://studentprivacy.ed.gov/ferpa",
+      note: "US Department of Education guidance on education records and school-official access",
+    },
+    {
+      title: "WCAG 2.2 Understanding: Use of Color",
+      url: "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+      note: "Why grade status must never be shown by colour alone",
+    },
+    {
+      title: "RFC 4180: Common Format for CSV Files",
+      url: "https://www.rfc-editor.org/info/rfc4180/",
+      note: "Quoting and line-ending rules for CSV exports",
+    },
+    {
+      title: "OWASP: CSV Injection",
+      url: "https://community.owasp.org/attacks/CSV_Injection",
+      note: "Why exported cells that start with = + - @ can be dangerous in spreadsheets",
+    },
+    {
+      title: "What Every Programmer Should Know About Floating-Point Arithmetic",
+      url: "https://floating-point-gui.de/",
+      note: "Plain-language explanation of why 0.1 + 0.2 is not 0.3",
+    },
   ],
   glossary: [
-    { term: "Grade item", definition: "One gradable piece of work, such as a quiz or essay, with its maximum points, category and due date. A gradebook column." },
-    { term: "Grade entry", definition: "One learner's result for one grade item: points, status, flags, feedback and a version number." },
-    { term: "Category", definition: "A group of grade items, such as Quizzes or Labs, that is weighted or aggregated as a unit." },
-    { term: "Weighted categories", definition: "A calculation in which each category's percentage contributes a fixed share of the final grade, regardless of how many points it holds." },
-    { term: "Renormalisation", definition: "Rescaling the remaining category weights so they sum to 100% when one or more categories have nothing to count yet." },
-    { term: "Excused", definition: "A status that removes an item from a learner's calculation entirely, so it affects neither the points earned nor the points possible." },
-    { term: "Missing", definition: "A status meaning work was due and not submitted. Policy decides whether it counts as zero; it must never be confused with ungraded." },
-    { term: "Exempt", definition: "A status meaning the learner was never required to complete an item, for example because of recognised prior learning or an approved adjustment." },
-    { term: "Drop-lowest", definition: "A rule that ignores a learner's lowest n scores in a category, compared as percentages, before the category is calculated." },
-    { term: "Late penalty", definition: "A deduction applied to late work, usually per day and capped, which must never take a score below zero." },
-    { term: "Extra credit", definition: "Points that can raise a grade but do not add to the points possible." },
-    { term: "Grade boundary", definition: "The cut-off percentage at which a letter or band changes, such as 70% for a B. Rounding policy decides what happens just below it." },
-    { term: "State machine", definition: "A model with a finite set of states and explicitly allowed transitions between them, each guarded by conditions." },
-    { term: "Guard", definition: "A condition checked before a state transition is allowed, such as the actor's role or whether a reason was given." },
-    { term: "Append-only log", definition: "A record that only ever gains new entries. Past entries are never edited or deleted, so history can be reconstructed." },
-    { term: "Optimistic concurrency", definition: "A technique where each write states the version it was based on and is rejected if someone else has changed the record since." },
-    { term: "Rubric", definition: "A scoring guide listing criteria and performance levels. Analytic rubrics score each criterion; holistic rubrics give one overall level." },
-    { term: "Moderation", definition: "Quality assurance in which marks are sampled, second-marked or reviewed to check that marking is consistent and fair." },
-    { term: "Anonymous marking", definition: "Marking with learner identities hidden from markers until marks are finalised, to reduce bias." },
-    { term: "LTI Assignment and Grade Services (AGS)", definition: "The 1EdTech specification that lets an external tool create gradebook columns and post scores back to a learning platform." },
-    { term: "Student information system (SIS)", definition: "The institution's system of record for enrolments and official final grades, often fed by a gradebook export." },
-    { term: "Need-to-know access", definition: "Giving each person access only to the grade records their role legitimately requires." },
+    {
+      term: "Grade item",
+      definition: "One gradable piece of work, such as a quiz or essay, with its maximum points, category and due date. A gradebook column.",
+    },
+    {
+      term: "Grade entry",
+      definition: "One learner's result for one grade item: points, status, flags, feedback and a version number.",
+    },
+    {
+      term: "Category",
+      definition: "A group of grade items, such as Quizzes or Labs, that is weighted or aggregated as a unit.",
+    },
+    {
+      term: "Weighted categories",
+      definition: "A calculation in which each category's percentage contributes a fixed share of the final grade, regardless of how many points it holds.",
+    },
+    {
+      term: "Renormalisation",
+      definition: "Rescaling the remaining category weights so they sum to 100% when one or more categories have nothing to count yet.",
+    },
+    {
+      term: "Excused",
+      definition: "A status that removes an item from a learner's calculation entirely, so it affects neither the points earned nor the points possible.",
+    },
+    {
+      term: "Missing",
+      definition: "A status meaning work was due and not submitted. Policy decides whether it counts as zero; it must never be confused with ungraded.",
+    },
+    {
+      term: "Exempt",
+      definition: "A status meaning the learner was never required to complete an item, for example because of recognised prior learning or an approved adjustment.",
+    },
+    {
+      term: "Drop-lowest",
+      definition: "A rule that ignores a learner's lowest n scores in a category, compared as percentages, before the category is calculated.",
+    },
+    {
+      term: "Late penalty",
+      definition: "A deduction applied to late work, usually per day and capped, which must never take a score below zero.",
+    },
+    {
+      term: "Extra credit",
+      definition: "Points that can raise a grade but do not add to the points possible.",
+    },
+    {
+      term: "Grade boundary",
+      definition: "The cut-off percentage at which a letter or band changes, such as 70% for a B. Rounding policy decides what happens just below it.",
+    },
+    {
+      term: "State machine",
+      definition: "A model with a finite set of states and explicitly allowed transitions between them, each guarded by conditions.",
+    },
+    {
+      term: "Guard",
+      definition: "A condition checked before a state transition is allowed, such as the actor's role or whether a reason was given.",
+    },
+    {
+      term: "Append-only log",
+      definition: "A record that only ever gains new entries. Past entries are never edited or deleted, so history can be reconstructed.",
+    },
+    {
+      term: "Optimistic concurrency",
+      definition: "A technique where each write states the version it was based on and is rejected if someone else has changed the record since.",
+    },
+    {
+      term: "Rubric",
+      definition: "A scoring guide listing criteria and performance levels. Analytic rubrics score each criterion; holistic rubrics give one overall level.",
+    },
+    {
+      term: "Moderation",
+      definition: "Quality assurance in which marks are sampled, second-marked or reviewed to check that marking is consistent and fair.",
+    },
+    {
+      term: "Anonymous marking",
+      definition: "Marking with learner identities hidden from markers until marks are finalised, to reduce bias.",
+    },
+    {
+      term: "LTI Assignment and Grade Services (AGS)",
+      definition: "The 1EdTech specification that lets an external tool create gradebook columns and post scores back to a learning platform.",
+    },
+    {
+      term: "Student information system (SIS)",
+      definition: "The institution's system of record for enrolments and official final grades, often fed by a gradebook export.",
+    },
+    {
+      term: "Need-to-know access",
+      definition: "Giving each person access only to the grade records their role legitimately requires.",
+    },
   ],
   modules: [
     {
@@ -166,9 +266,18 @@ Treating the course percentage as *the* output of the gradebook. The percentage 
 
 When institutions move between learning platforms, the hardest part of migrating grades is rarely the numbers. It is the meaning behind them: which blanks were excused, which zeros were penalties, which comments were released. A gradebook designed around all four jobs makes that meaning explicit, so it survives exports, audits and appeals.`,
           keyTerms: [
-            { term: "Deterministic calculation", definition: "A calculation that always produces the same output for the same inputs." },
-            { term: "Grade entry", definition: "One learner's result for one grade item, including status, feedback and metadata, not only points." },
-            { term: "Release", definition: "The moment a grade or its feedback becomes visible to the learner." },
+            {
+              term: "Deterministic calculation",
+              definition: "A calculation that always produces the same output for the same inputs.",
+            },
+            {
+              term: "Grade entry",
+              definition: "One learner's result for one grade item, including status, feedback and metadata, not only points.",
+            },
+            {
+              term: "Release",
+              definition: "The moment a grade or its feedback becomes visible to the learner.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -176,30 +285,58 @@ When institutions move between learning platforms, the hardest part of migrating
             prompt: "Sort each gradebook feature into the job it mainly serves.",
             categories: ["Recording", "Calculating", "Communicating", "Feeding back"],
             items: [
-              { text: "Storing that Lab 5 was excused after an approved absence", category: "Recording" },
-              { text: "Keeping the submission timestamp for each piece of work", category: "Recording" },
-              { text: "Applying category weights to produce a course percentage", category: "Calculating" },
-              { text: "Ignoring each learner's lowest quiz score", category: "Calculating" },
-              { text: "Showing the learner how many items are still unmarked next to their total", category: "Communicating" },
-              { text: "Sending final grades to the registry for the official transcript", category: "Communicating" },
-              { text: "Attaching rubric comments that explain how to improve the next essay", category: "Feeding back" },
-              { text: "Prompting the learner to read their feedback before viewing the mark", category: "Feeding back" },
+              {
+                text: "Storing that Lab 5 was excused after an approved absence",
+                category: "Recording",
+              },
+              {
+                text: "Keeping the submission timestamp for each piece of work",
+                category: "Recording",
+              },
+              {
+                text: "Applying category weights to produce a course percentage",
+                category: "Calculating",
+              },
+              {
+                text: "Ignoring each learner's lowest quiz score",
+                category: "Calculating",
+              },
+              {
+                text: "Showing the learner how many items are still unmarked next to their total",
+                category: "Communicating",
+              },
+              {
+                text: "Sending final grades to the registry for the official transcript",
+                category: "Communicating",
+              },
+              {
+                text: "Attaching rubric comments that explain how to improve the next essay",
+                category: "Feeding back",
+              },
+              {
+                text: "Prompting the learner to read their feedback before viewing the mark",
+                category: "Feeding back",
+              },
             ],
-            explain:
-              "Recording captures faithful evidence, calculating applies rules to it, communicating delivers results to people who make decisions, and feeding back helps learners improve. Many features touch more than one job, but each has a primary purpose.",
+            explain: "Recording captures faithful evidence, calculating applies rules to it, communicating delivers results to people who make decisions, and feeding back helps learners improve. Many features touch more than one job, but each has a primary purpose.",
           },
           check: [
             {
               type: "scenario",
               scenario: "A gradebook shows an empty cell for a learner's Lab 3. The tutor assumes it is unmarked. In fact the learner never submitted it, and the course total ignores it.",
               prompt: "Which job has failed first?",
-              options: ["Recording", "Calculating", "Feeding back", "None: an empty cell is a reasonable default"],
+              options: [
+                "Recording",
+                "Calculating",
+                "None: an empty cell is a reasonable default",
+                "Feeding back",
+              ],
               answer: 0,
               feedback: [
                 "Correct: the record does not distinguish 'not submitted' from 'not marked yet', so every later job inherits the ambiguity.",
                 "The calculation does fail, but only because the record gave it nothing to work with. Fix the record and the calculation can follow a clear rule.",
-                "Feedback cannot be given on work that was never submitted. The problem is upstream.",
                 "An empty cell is exactly the ambiguity that causes this failure. Status must be explicit.",
+                "Feedback cannot be given on work that was never submitted. The problem is upstream.",
               ],
               explain: "Recording must be faithful and explicit. An empty cell carries two different meanings, so calculation and communication cannot behave correctly.",
             },
@@ -207,17 +344,17 @@ When institutions move between learning platforms, the hardest part of migrating
               type: "single",
               prompt: "Why should a gradebook store individual grade entries rather than only each learner's running total?",
               options: [
-                "Entries are the evidence; without them a total cannot be explained, corrected or audited",
-                "Running totals take more storage space than entries",
                 "Databases cannot store totals",
+                "Entries are the evidence; without them a total cannot be explained, corrected or audited",
                 "Learners are not allowed to see totals",
+                "Running totals take more storage space than entries",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: the total is a derived view. Keep the evidence and you can always recompute and explain it.",
-                "Storage is not the issue: a total is one number. The issue is lost evidence.",
                 "Databases can store totals. The question is whether they should be the only thing stored.",
+                "Correct: the total is a derived view. Keep the evidence and you can always recompute and explain it.",
                 "Learners normally can see totals. This is about explainability and audit.",
+                "Storage is not the issue: a total is one number. The issue is lost evidence.",
               ],
               explain: "Derived values such as totals should be computed from stored evidence, so any grade can be recomputed, explained and audited.",
             },
@@ -283,10 +420,22 @@ When you gather requirements for a gradebook feature, write one line per stakeho
 
 You will turn these needs into code in later modules: role-based guards on workflow transitions, need-to-know filters on grade views, and exports that only include finalised grades.`,
           keyTerms: [
-            { term: "Moderator", definition: "A person who checks marking consistency by sampling, second-marking or reviewing marks before release." },
-            { term: "Registrar", definition: "The office responsible for official records, including final grades on a transcript." },
-            { term: "Eligible student (FERPA)", definition: "Under US FERPA, a student who has reached 18 or attends a postsecondary institution; parents' rights transfer to them." },
-            { term: "Projection", definition: "A role-specific view of stored data that shows only the fields that role needs." },
+            {
+              term: "Moderator",
+              definition: "A person who checks marking consistency by sampling, second-marking or reviewing marks before release.",
+            },
+            {
+              term: "Registrar",
+              definition: "The office responsible for official records, including final grades on a transcript.",
+            },
+            {
+              term: "Eligible student (FERPA)",
+              definition: "Under US FERPA, a student who has reached 18 or attends a postsecondary institution; parents' rights transfer to them.",
+            },
+            {
+              term: "Projection",
+              definition: "A role-specific view of stored data that shows only the fields that role needs.",
+            },
           ],
           exercise: {
             type: "match",
@@ -294,14 +443,19 @@ You will turn these needs into code in later modules: role-based guards on workf
             prompt: "Pair each stakeholder with the need that best describes their relationship with the gradebook.",
             pairs: [
               ["Learner", "See their own released grades and feedback to decide what to improve"],
-              ["Instructor", "Enter marks and feedback for their sections efficiently and consistently"],
-              ["Moderator", "Sample and second-mark work to confirm marking is fair before release"],
+              [
+                "Instructor",
+                "Enter marks and feedback for their sections efficiently and consistently",
+              ],
+              [
+                "Moderator",
+                "Sample and second-mark work to confirm marking is fair before release",
+              ],
               ["Registrar", "Receive final, validated grades for the official record"],
               ["Parent or guardian", "Follow a child's progress where law and policy allow"],
               ["Department head", "Review aggregate results without needing individual names"],
             ],
-            explain:
-              "Each stakeholder needs a different slice of the same data at a different time. Good gradebook design derives each view from one stored record and limits each view to what that role needs.",
+            explain: "Each stakeholder needs a different slice of the same data at a different time. Good gradebook design derives each view from one stored record and limits each view to what that role needs.",
           },
           check: [
             {
@@ -309,17 +463,17 @@ You will turn these needs into code in later modules: role-based guards on workf
               scenario: "A school keeps one gradebook for teachers and copies the final column into a separate spreadsheet for the exams office each Friday. A teacher corrects a grade on Monday. The transcript later shows the old grade.",
               prompt: "What is the underlying design problem?",
               options: [
-                "The same fact is stored in two places, so a correction in one does not reach the other",
-                "Teachers should not be allowed to correct grades",
-                "The exams office should export on Mondays instead of Fridays",
                 "Spreadsheets cannot store grades accurately",
+                "Teachers should not be allowed to correct grades",
+                "The same fact is stored in two places, so a correction in one does not reach the other",
+                "The exams office should export on Mondays instead of Fridays",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: duplicated data drifts. Derive the exams office's view from the same store, or make corrections flow through a controlled amendment process.",
-                "Corrections are legitimate. The problem is that they do not propagate.",
-                "Changing the copy schedule only moves the gap; any correction after the copy is still lost.",
                 "Spreadsheets store numbers fine. The issue is two unsynchronised copies.",
+                "Corrections are legitimate. The problem is that they do not propagate.",
+                "Correct: duplicated data drifts. Derive the exams office's view from the same store, or make corrections flow through a controlled amendment process.",
+                "Changing the copy schedule only moves the gap; any correction after the copy is still lost.",
               ],
               explain: "Store each fact once and derive role-specific views from it. Copies always drift.",
             },
@@ -327,17 +481,17 @@ You will turn these needs into code in later modules: role-based guards on workf
               type: "multi",
               prompt: "Which statements about parental access to grades are sound design principles? Select all that apply.",
               options: [
-                "Parental access should be configurable and driven by policy",
-                "Whether parents may see grades can depend on the learner's age and the jurisdiction",
                 "Every parent can always see every grade for their child, at any age",
+                "Parental access should be configurable and driven by policy",
                 "Under US FERPA, parents' rights transfer to the student once the student becomes an eligible student",
+                "Whether parents may see grades can depend on the learner's age and the jurisdiction",
               ],
-              answers: [0, 1, 3],
+              answers: [1, 2, 3],
               feedback: [
-                "Correct: rules differ between institutions and countries, so access must be configurable.",
-                "Correct: age and law both matter.",
                 "This hard-codes an assumption that is false in many settings, including higher education.",
+                "Correct: rules differ between institutions and countries, so access must be configurable.",
                 "Correct: FERPA defines an eligible student as one who has reached 18 or attends a postsecondary institution.",
+                "Correct: age and law both matter.",
               ],
               explain: "Model parental access as a policy-driven relationship, not a fixed rule, because age and law change who may see grades.",
             },
@@ -347,7 +501,13 @@ You will turn these needs into code in later modules: role-based guards on workf
             "Store each fact once and derive role-specific projections from it.",
             "Parental access depends on age, law and policy, so it must be configurable.",
           ],
-          resources: [{ title: "Protecting Student Privacy: FERPA", url: "https://studentprivacy.ed.gov/ferpa", note: "Definitions of education records and eligible students" }],
+          resources: [
+            {
+              title: "Protecting Student Privacy: FERPA",
+              url: "https://studentprivacy.ed.gov/ferpa",
+              note: "Definitions of education records and eligible students",
+            },
+          ],
         },
       ],
       assessment: {
@@ -356,26 +516,31 @@ You will turn these needs into code in later modules: role-based guards on workf
           {
             type: "single",
             prompt: "A learner sees '68%' and nothing else. Which gradebook job is being done poorly?",
-            options: ["Communicating", "Recording", "Calculating", "Exporting"],
-            answer: 0,
+            options: ["Recording", "Calculating", "Exporting", "Communicating"],
+            answer: 3,
             feedback: [
-              "Correct: the number may be right, but without context (what is still unmarked, what counts as zero) the learner cannot act on it.",
               "The record may be perfect. The problem is how it is presented.",
               "The calculation may be correct. The learner simply cannot interpret it.",
               "Exporting is a form of communicating with other systems, but the learner-facing gap is communication to people.",
+              "Correct: the number may be right, but without context (what is still unmarked, what counts as zero) the learner cannot act on it.",
             ],
             explain: "Communication means giving each audience enough context to understand and act on a result.",
           },
           {
             type: "multi",
             prompt: "Which fields mainly support the *feeding back* job? Select all that apply.",
-            options: ["Rubric comments linked to the entry", "The time feedback becomes visible", "The category weight", "The learner id"],
-            answers: [0, 1],
+            options: [
+              "The learner id",
+              "The category weight",
+              "Rubric comments linked to the entry",
+              "The time feedback becomes visible",
+            ],
+            answers: [2, 3],
             feedback: [
+              "The learner id serves recording; every job uses it, but it is not feedback.",
+              "Weights serve calculation.",
               "Correct: comments are the substance of feedback.",
               "Correct: feedback has to be released and found to be useful.",
-              "Weights serve calculation.",
-              "The learner id serves recording; every job uses it, but it is not feedback.",
             ],
             explain: "Feedback needs content (comments) and delivery (a controlled release time).",
           },
@@ -385,16 +550,16 @@ You will turn these needs into code in later modules: role-based guards on workf
             prompt: "Which design best satisfies both needs?",
             options: [
               "Separate 'marking finished' from 'released', so marking can complete while release waits for moderation",
-              "Release each grade as soon as it is entered and let the moderator correct it afterwards",
-              "Prevent instructors from marking until the moderator has finished",
               "Let the moderator mark everything instead",
+              "Prevent instructors from marking until the moderator has finished",
+              "Release each grade as soon as it is entered and let the moderator correct it afterwards",
             ],
             answer: 0,
             feedback: [
               "Correct: an explicit state between marking and release decouples the two activities.",
-              "Releasing first means learners may see grades that later change, which undermines trust.",
-              "The moderator needs marks to sample, so this deadlocks the process.",
               "That does not scale and removes the point of moderation as an independent check.",
+              "The moderator needs marks to sample, so this deadlocks the process.",
+              "Releasing first means learners may see grades that later change, which undermines trust.",
             ],
             explain: "Workflow states such as 'ready for release' let different stakeholders' timing needs coexist.",
           },
@@ -407,12 +572,17 @@ You will turn these needs into code in later modules: role-based guards on workf
           {
             type: "single",
             prompt: "Which stakeholder normally needs aggregate results rather than named individual grades?",
-            options: ["A department head reviewing pass rates", "A learner", "An instructor entering marks", "A moderator second-marking a script"],
-            answer: 0,
+            options: [
+              "An instructor entering marks",
+              "A department head reviewing pass rates",
+              "A learner",
+              "A moderator second-marking a script",
+            ],
+            answer: 1,
             feedback: [
+              "Instructors need individual grades to mark.",
               "Correct: pass rates and averages answer their questions without exposing individuals.",
               "Learners need their own individual grades.",
-              "Instructors need individual grades to mark.",
               "Second-marking requires the individual piece of work and mark.",
             ],
             explain: "Need-to-know access means giving aggregate data where aggregate data answers the question.",
@@ -420,9 +590,13 @@ You will turn these needs into code in later modules: role-based guards on workf
           {
             type: "short",
             prompt: "Explain, in two or three sentences, why storing one record and deriving views is better than keeping separate copies for learners, moderators and the registry.",
-            modelAnswer:
-              "Copies drift: a correction made in one place does not reach the others, so different audiences see different grades and nobody knows which is authoritative. Storing each fact once and deriving views means every correction appears everywhere at once, and the history needed for audit lives in one place.",
-            keyPoints: ["Copies drift apart after corrections", "One authoritative source", "Views stay consistent automatically", "Audit history lives in one place"],
+            modelAnswer: "Copies drift: a correction made in one place does not reach the others, so different audiences see different grades and nobody knows which is authoritative. Storing each fact once and deriving views means every correction appears everywhere at once, and the history needed for audit lives in one place.",
+            keyPoints: [
+              "Copies drift apart after corrections",
+              "One authoritative source",
+              "Views stay consistent automatically",
+              "Audit history lives in one place",
+            ],
           },
         ],
       },
@@ -525,10 +699,22 @@ Allowing fractional maximum points such as 7.5 "just this once". Fractions push 
 
 Open-source platforms such as Moodle use this same structure: grade items grouped into categories, with grades stored per user per item. When you integrate with any LMS, your first job is to map its items, categories and entries onto your own model, so these three concepts transfer directly.`,
           keyTerms: [
-            { term: "Grade item", definition: "One gradable piece of work with a maximum, a category and a due date; a gradebook column." },
-            { term: "Grade entry", definition: "One learner's result for one item; a gradebook cell." },
-            { term: "Basis points", definition: "Hundredths of a percent, so 10000 basis points is 100%. Storing weights this way keeps them as exact integers." },
-            { term: "Composite primary key", definition: "A primary key made of several columns, such as (item_id, learner_id), so each combination appears once." },
+            {
+              term: "Grade item",
+              definition: "One gradable piece of work with a maximum, a category and a due date; a gradebook column.",
+            },
+            {
+              term: "Grade entry",
+              definition: "One learner's result for one item; a gradebook cell.",
+            },
+            {
+              term: "Basis points",
+              definition: "Hundredths of a percent, so 10000 basis points is 100%. Storing weights this way keeps them as exact integers.",
+            },
+            {
+              term: "Composite primary key",
+              definition: "A primary key made of several columns, such as (item_id, learner_id), so each combination appears once.",
+            },
           ],
           exercise: {
             type: "code",
@@ -542,15 +728,40 @@ Open-source platforms such as Moodle use this same structure: grade items groupe
 - \`"categoryId"\`: the category id must appear in \`categoryIds\`.
 
 Report codes in that order.`,
-            starter: "function validateItem(item, categoryIds) {\n  const errors = [];\n  // Add one check per rule, pushing the matching error code.\n  return errors;\n}",
-            solution:
-              "function validateItem(item, categoryIds) {\n  const errors = [];\n  if (typeof item.id !== \"string\" || !/^[a-z0-9-]+$/.test(item.id)) errors.push(\"id\");\n  if (typeof item.title !== \"string\" || item.title.trim() === \"\") errors.push(\"title\");\n  if (!Number.isInteger(item.maxPoints) || item.maxPoints <= 0) errors.push(\"maxPoints\");\n  if (!categoryIds.includes(item.categoryId)) errors.push(\"categoryId\");\n  return errors;\n}",
+            starter: `function validateItem(item, categoryIds) {
+  const errors = [];
+  // Add one check per rule, pushing the matching error code.
+  return errors;
+}`,
+            solution: `function validateItem(item, categoryIds) {
+  const errors = [];
+  if (typeof item.id !== "string" || !/^[a-z0-9-]+$/.test(item.id)) errors.push("id");
+  if (typeof item.title !== "string" || item.title.trim() === "") errors.push("title");
+  if (!Number.isInteger(item.maxPoints) || item.maxPoints <= 0) errors.push("maxPoints");
+  if (!categoryIds.includes(item.categoryId)) errors.push("categoryId");
+  return errors;
+}`,
             tests: [
-              { name: "a valid item has no errors", check: "validateItem({ id: \"quiz-01\", title: \"Quiz 1\", categoryId: \"quizzes\", maxPoints: 10 }, [\"quizzes\", \"labs\"]).length === 0" },
-              { name: "zero maximum points is rejected", check: "JSON.stringify(validateItem({ id: \"quiz-02\", title: \"Quiz 2\", categoryId: \"quizzes\", maxPoints: 0 }, [\"quizzes\"])) === JSON.stringify([\"maxPoints\"])" },
-              { name: "fractional maximum points are rejected", check: "validateItem({ id: \"quiz-03\", title: \"Quiz 3\", categoryId: \"quizzes\", maxPoints: 7.5 }, [\"quizzes\"]).includes(\"maxPoints\")" },
-              { name: "unknown category is rejected", check: "JSON.stringify(validateItem({ id: \"essay-1\", title: \"Essay 1\", categoryId: \"essays\", maxPoints: 100 }, [\"quizzes\", \"labs\"])) === JSON.stringify([\"categoryId\"])" },
-              { name: "all problems are reported in order", check: "JSON.stringify(validateItem({ id: \"Quiz 4\", title: \"  \", categoryId: \"x\", maxPoints: -1 }, [\"quizzes\"])) === JSON.stringify([\"id\", \"title\", \"maxPoints\", \"categoryId\"])" },
+              {
+                name: "a valid item has no errors",
+                check: "validateItem({ id: \"quiz-01\", title: \"Quiz 1\", categoryId: \"quizzes\", maxPoints: 10 }, [\"quizzes\", \"labs\"]).length === 0",
+              },
+              {
+                name: "zero maximum points is rejected",
+                check: "JSON.stringify(validateItem({ id: \"quiz-02\", title: \"Quiz 2\", categoryId: \"quizzes\", maxPoints: 0 }, [\"quizzes\"])) === JSON.stringify([\"maxPoints\"])",
+              },
+              {
+                name: "fractional maximum points are rejected",
+                check: "validateItem({ id: \"quiz-03\", title: \"Quiz 3\", categoryId: \"quizzes\", maxPoints: 7.5 }, [\"quizzes\"]).includes(\"maxPoints\")",
+              },
+              {
+                name: "unknown category is rejected",
+                check: "JSON.stringify(validateItem({ id: \"essay-1\", title: \"Essay 1\", categoryId: \"essays\", maxPoints: 100 }, [\"quizzes\", \"labs\"])) === JSON.stringify([\"categoryId\"])",
+              },
+              {
+                name: "all problems are reported in order",
+                check: "JSON.stringify(validateItem({ id: \"Quiz 4\", title: \"  \", categoryId: \"x\", maxPoints: -1 }, [\"quizzes\"])) === JSON.stringify([\"id\", \"title\", \"maxPoints\", \"categoryId\"])",
+              },
             ],
             hints: [
               "A regular expression such as /^[a-z0-9-]+$/ checks the id format.",
@@ -563,16 +774,16 @@ Report codes in that order.`,
               type: "single",
               prompt: "Why does the model store 17 points out of a maximum of 20 rather than 85%?",
               options: [
-                "Points can always be converted to a percentage, but a percentage cannot be converted back to points",
                 "Percentages take more storage space",
                 "Learners prefer to see points",
+                "Points can always be converted to a percentage, but a percentage cannot be converted back to points",
                 "Databases cannot store decimal numbers",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: the raw numbers keep every option open, including points-based totals and audits.",
                 "Storage size is not the concern here.",
                 "Learner preference is a presentation choice; the stored model should keep the most information.",
+                "Correct: the raw numbers keep every option open, including points-based totals and audits.",
                 "Databases store decimals easily. The issue is information loss.",
               ],
               explain: "Store the most informative form of the data and derive percentages when needed.",
@@ -582,17 +793,17 @@ Report codes in that order.`,
               scenario: "A team proposes storing each entry as { learnerId, itemId, points, maxPoints } so a report can read everything from one row.",
               prompt: "What risk does copying maxPoints into each entry create?",
               options: [
-                "When the item's maximum is corrected, existing entries keep the old value and calculations disagree",
-                "None: duplicating data always makes reports faster and safer",
-                "Entries can no longer have a primary key",
                 "The learner id becomes ambiguous",
+                "Entries can no longer have a primary key",
+                "None: duplicating data always makes reports faster and safer",
+                "When the item's maximum is corrected, existing entries keep the old value and calculations disagree",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: the maximum is a fact about the item. Store it once, on the item.",
-                "Duplication may speed up a report, but it creates contradictory copies.",
-                "The composite key (item_id, learner_id) still works.",
                 "The learner id is unaffected.",
+                "The composite key (item_id, learner_id) still works.",
+                "Duplication may speed up a report, but it creates contradictory copies.",
+                "Correct: the maximum is a fact about the item. Store it once, on the item.",
               ],
               explain: "Facts belong to the entity they describe. Copying them invites drift.",
             },
@@ -602,7 +813,13 @@ Report codes in that order.`,
             "Store points, maximums and weights as integers, with stable ids and time-zoned timestamps.",
             "Constraints such as a composite key and a status-points CHECK make invalid entries impossible to store.",
           ],
-          resources: [{ title: "Moodle Docs: Grade aggregation", url: "https://docs.moodle.org/en/Grade_aggregation", note: "How one open-source LMS groups items into categories and aggregates them" }],
+          resources: [
+            {
+              title: "Moodle Docs: Grade aggregation",
+              url: "https://docs.moodle.org/en/Grade_aggregation",
+              note: "How one open-source LMS groups items into categories and aggregates them",
+            },
+          ],
         },
         {
           id: "status-flags-and-meaning",
@@ -665,10 +882,22 @@ A due date alone is not enough. Many institutions allow a grace period, extensio
 
 Gradebook products use different words for these ideas: "excluded", "exempt", "dropped", "not counted", "no submission". When you integrate two systems, build a mapping table between their statuses and yours, and check it against the calculation each system performs. Two systems can both say "exempt" and calculate it differently.`,
           keyTerms: [
-            { term: "Excused", definition: "Removed from a learner's calculation after an approved circumstance; affects neither earned nor possible points." },
-            { term: "Exempt", definition: "Never required of the learner, so it does not count." },
-            { term: "Missing", definition: "Due and not submitted; counts as zero under most policies, and stays distinguishable from a graded zero." },
-            { term: "Orthogonal flag", definition: "A property, such as late, that can combine with any status." },
+            {
+              term: "Excused",
+              definition: "Removed from a learner's calculation after an approved circumstance; affects neither earned nor possible points.",
+            },
+            {
+              term: "Exempt",
+              definition: "Never required of the learner, so it does not count.",
+            },
+            {
+              term: "Missing",
+              definition: "Due and not submitted; counts as zero under most policies, and stays distinguishable from a graded zero.",
+            },
+            {
+              term: "Orthogonal flag",
+              definition: "A property, such as late, that can combine with any status.",
+            },
           ],
           exercise: {
             type: "code",
@@ -682,15 +911,46 @@ Gradebook products use different words for these ideas: "excluded", "exempt", "d
 - \`ungraded\`: does not count; earned and possible are 0; \`pending\` is \`true\`.
 
 \`pending\` is \`false\` for every other status. Any other status must throw an \`Error\`.`,
-            starter: "function contribution(entry, maxPoints) {\n  // Every status currently counts as a zero. Fix this.\n  return { counts: true, earned: entry.points || 0, possible: maxPoints, pending: false };\n}",
-            solution:
-              "function contribution(entry, maxPoints) {\n  switch (entry.status) {\n    case \"graded\":\n      return { counts: true, earned: entry.points, possible: maxPoints, pending: false };\n    case \"missing\":\n      return { counts: true, earned: 0, possible: maxPoints, pending: false };\n    case \"excused\":\n    case \"exempt\":\n      return { counts: false, earned: 0, possible: 0, pending: false };\n    case \"ungraded\":\n      return { counts: false, earned: 0, possible: 0, pending: true };\n    default:\n      throw new Error(\"Unknown status: \" + entry.status);\n  }\n}",
+            starter: `function contribution(entry, maxPoints) {
+  // Every status currently counts as a zero. Fix this.
+  return { counts: true, earned: entry.points || 0, possible: maxPoints, pending: false };
+}`,
+            solution: `function contribution(entry, maxPoints) {
+  switch (entry.status) {
+    case "graded":
+      return { counts: true, earned: entry.points, possible: maxPoints, pending: false };
+    case "missing":
+      return { counts: true, earned: 0, possible: maxPoints, pending: false };
+    case "excused":
+    case "exempt":
+      return { counts: false, earned: 0, possible: 0, pending: false };
+    case "ungraded":
+      return { counts: false, earned: 0, possible: 0, pending: true };
+    default:
+      throw new Error("Unknown status: " + entry.status);
+  }
+}`,
             tests: [
-              { name: "graded counts its points", check: "(() => { const c = contribution({ status: \"graded\", points: 17 }, 20); return c.counts && c.earned === 17 && c.possible === 20 && !c.pending; })()" },
-              { name: "missing counts as zero out of the maximum", check: "(() => { const c = contribution({ status: \"missing\", points: null }, 20); return c.counts && c.earned === 0 && c.possible === 20; })()" },
-              { name: "excused and exempt are removed entirely", check: "[\"excused\", \"exempt\"].every((s) => { const c = contribution({ status: s, points: null }, 20); return !c.counts && c.earned === 0 && c.possible === 0 && !c.pending; })" },
-              { name: "ungraded is pending and does not count", check: "(() => { const c = contribution({ status: \"ungraded\", points: null }, 20); return !c.counts && c.possible === 0 && c.pending === true; })()" },
-              { name: "unknown statuses throw", check: "(() => { try { contribution({ status: \"absent\", points: null }, 20); return false; } catch (e) { return true; } })()" },
+              {
+                name: "graded counts its points",
+                check: "(() => { const c = contribution({ status: \"graded\", points: 17 }, 20); return c.counts && c.earned === 17 && c.possible === 20 && !c.pending; })()",
+              },
+              {
+                name: "missing counts as zero out of the maximum",
+                check: "(() => { const c = contribution({ status: \"missing\", points: null }, 20); return c.counts && c.earned === 0 && c.possible === 20; })()",
+              },
+              {
+                name: "excused and exempt are removed entirely",
+                check: "[\"excused\", \"exempt\"].every((s) => { const c = contribution({ status: s, points: null }, 20); return !c.counts && c.earned === 0 && c.possible === 0 && !c.pending; })",
+              },
+              {
+                name: "ungraded is pending and does not count",
+                check: "(() => { const c = contribution({ status: \"ungraded\", points: null }, 20); return !c.counts && c.possible === 0 && c.pending === true; })()",
+              },
+              {
+                name: "unknown statuses throw",
+                check: "(() => { try { contribution({ status: \"absent\", points: null }, 20); return false; } catch (e) { return true; } })()",
+              },
             ],
             hints: [
               "A switch statement on entry.status keeps one branch per meaning.",
@@ -702,12 +962,12 @@ Gradebook products use different words for these ideas: "excluded", "exempt", "d
             {
               type: "single",
               prompt: "A learner has 150 of 180 points on other work. A 20-point lab is excused. What is their percentage?",
-              options: ["83.3%", "75.0%", "81.1%", "It cannot be calculated until the lab is marked"],
+              options: ["83.3%", "81.1%", "75.0%", "It cannot be calculated until the lab is marked"],
               answer: 0,
               feedback: [
                 "Correct: 150 / 180. The excused lab leaves both the numerator and denominator.",
-                "That is 150 / 200, which treats the lab as a zero.",
                 "That figure does not follow from any standard rule here.",
+                "That is 150 / 200, which treats the lab as a zero.",
                 "Excused work is never marked; it is simply removed.",
               ],
               explain: "Excused removes the item from earned and possible points alike.",
@@ -715,13 +975,13 @@ Gradebook products use different words for these ideas: "excluded", "exempt", "d
             {
               type: "multi",
               prompt: "Which should be modelled as separate flags rather than values of the single status field? Select all that apply.",
-              options: ["Late", "Missing", "Excused", "Number of days late"],
+              options: ["Number of days late", "Excused", "Missing", "Late"],
               answers: [0, 3],
               feedback: [
-                "Correct: late work can also be graded, so lateness is orthogonal to status.",
-                "Missing excludes graded, ungraded and excused, so it belongs in status.",
-                "Excused is mutually exclusive with the other statuses.",
                 "Correct: the number of days late is extra data attached to the late flag.",
+                "Excused is mutually exclusive with the other statuses.",
+                "Missing excludes graded, ungraded and excused, so it belongs in status.",
+                "Correct: late work can also be graded, so lateness is orthogonal to status.",
               ],
               explain: "Mutually exclusive conditions belong in one status field; conditions that combine freely are separate flags.",
             },
@@ -818,9 +1078,18 @@ With a status column, "average of graded work" and "average with missing as zero
 
 When a department asks for "the pass rate", ask two questions back: *pass rate of whom* (graded, enrolled, or completed learners) and *what happens to blanks*. Then put the answer in the report heading: "Pass rate among graded learners (pass mark 70); 1 learner ungraded." This one habit prevents most arguments about whose number is right.`,
           keyTerms: [
-            { term: "NULL", definition: "SQL's marker for a missing or unknown value. It records that a value is absent, but not why." },
-            { term: "COUNT(column)", definition: "Counts only the rows where that column is not NULL, unlike COUNT(*), which counts all rows." },
-            { term: "Denominator", definition: "The group a rate is calculated over, such as graded learners or all enrolled learners." },
+            {
+              term: "NULL",
+              definition: "SQL's marker for a missing or unknown value. It records that a value is absent, but not why.",
+            },
+            {
+              term: "COUNT(column)",
+              definition: "Counts only the rows where that column is not NULL, unlike COUNT(*), which counts all rows.",
+            },
+            {
+              term: "Denominator",
+              definition: "The group a rate is calculated over, such as graded learners or all enrolled learners.",
+            },
           ],
           exercise: {
             type: "code",
@@ -837,10 +1106,28 @@ When a department asks for "the pass rate", ask two questions back: *pass rate o
 6. \`pass_rate\`: percentage of **graded** learners with a grade of 70 or more, rounded to 1 decimal place
 
 The starter runs but gets three columns wrong. Fix it.`,
-            starter:
-              "SELECT c.code,\n       COUNT(*) AS enrolled,\n       COUNT(*) AS graded,\n       0 AS ungraded,\n       ROUND(AVG(e.grade), 1) AS average,\n       100 * SUM(CASE WHEN e.grade >= 70 THEN 1 ELSE 0 END) / COUNT(*) AS pass_rate\nFROM enrollments e\nJOIN courses c ON c.id = e.course_id\nWHERE e.term = '2025-autumn'\nGROUP BY c.code\nORDER BY c.code;",
-            solution:
-              "SELECT c.code,\n       COUNT(*) AS enrolled,\n       COUNT(e.grade) AS graded,\n       COUNT(*) - COUNT(e.grade) AS ungraded,\n       ROUND(AVG(e.grade), 1) AS average,\n       ROUND(100.0 * SUM(CASE WHEN e.grade >= 70 THEN 1 ELSE 0 END) / COUNT(e.grade), 1) AS pass_rate\nFROM enrollments e\nJOIN courses c ON c.id = e.course_id\nWHERE e.term = '2025-autumn'\nGROUP BY c.code\nORDER BY c.code;",
+            starter: `SELECT c.code,
+       COUNT(*) AS enrolled,
+       COUNT(*) AS graded,
+       0 AS ungraded,
+       ROUND(AVG(e.grade), 1) AS average,
+       100 * SUM(CASE WHEN e.grade >= 70 THEN 1 ELSE 0 END) / COUNT(*) AS pass_rate
+FROM enrollments e
+JOIN courses c ON c.id = e.course_id
+WHERE e.term = '2025-autumn'
+GROUP BY c.code
+ORDER BY c.code;`,
+            solution: `SELECT c.code,
+       COUNT(*) AS enrolled,
+       COUNT(e.grade) AS graded,
+       COUNT(*) - COUNT(e.grade) AS ungraded,
+       ROUND(AVG(e.grade), 1) AS average,
+       ROUND(100.0 * SUM(CASE WHEN e.grade >= 70 THEN 1 ELSE 0 END) / COUNT(e.grade), 1) AS pass_rate
+FROM enrollments e
+JOIN courses c ON c.id = e.course_id
+WHERE e.term = '2025-autumn'
+GROUP BY c.code
+ORDER BY c.code;`,
             hints: [
               "COUNT(e.grade) skips NULL grades; COUNT(*) does not.",
               "Ungraded is the difference between the two counts.",
@@ -851,11 +1138,11 @@ The starter runs but gets three columns wrong. Fix it.`,
             {
               type: "single",
               prompt: "In SQLite, grades in a course are 80, NULL and 60. What does AVG(grade) return?",
-              options: ["70", "46.7", "NULL", "An error"],
-              answer: 0,
+              options: ["46.7", "70", "NULL", "An error"],
+              answer: 1,
               feedback: [
-                "Correct: AVG skips the NULL and averages 80 and 60.",
                 "That would treat NULL as 0, which AVG does not do.",
+                "Correct: AVG skips the NULL and averages 80 and 60.",
                 "AVG returns NULL only when every value is NULL.",
                 "NULLs in aggregates are normal and do not cause errors.",
               ],
@@ -865,7 +1152,9 @@ The starter runs but gets three columns wrong. Fix it.`,
               type: "code",
               language: "sql",
               prompt: "Complete the query so it lists enrolments that have no grade yet.",
-              code: "SELECT id, student_id, term\nFROM enrollments\nWHERE grade ____;",
+              code: `SELECT id, student_id, term
+FROM enrollments
+WHERE grade ____;`,
               accept: ["IS NULL", "is null"],
               explain: "Use IS NULL. A comparison such as grade = NULL is never true.",
             },
@@ -876,8 +1165,16 @@ The starter runs but gets three columns wrong. Fix it.`,
             "NULL cannot tell missing from ungraded; a status column can.",
           ],
           resources: [
-            { title: "SQLite: Aggregate functions", url: "https://www.sqlite.org/lang_aggfunc.html", note: "How AVG, COUNT and SUM treat NULL" },
-            { title: "SQLite: NULL handling", url: "https://www.sqlite.org/nulls.html", note: "How NULL behaves in comparisons and expressions" },
+            {
+              title: "SQLite: Aggregate functions",
+              url: "https://www.sqlite.org/lang_aggfunc.html",
+              note: "How AVG, COUNT and SUM treat NULL",
+            },
+            {
+              title: "SQLite: NULL handling",
+              url: "https://www.sqlite.org/nulls.html",
+              note: "How NULL behaves in comparisons and expressions",
+            },
           ],
         },
       ],
@@ -888,13 +1185,13 @@ The starter runs but gets three columns wrong. Fix it.`,
             type: "scenario",
             scenario: "A learner has 120 of 150 points on graded work. A 50-point essay is marked missing under a policy where missing counts as zero.",
             prompt: "What percentage should the gradebook show?",
-            options: ["60%", "80%", "75%", "It must show nothing until the essay is submitted"],
-            answer: 0,
+            options: ["80%", "It must show nothing until the essay is submitted", "60%", "75%"],
+            answer: 2,
             feedback: [
-              "Correct: 120 / 200. Missing work counts with zero earned out of its maximum.",
               "That is 120 / 150, which treats the essay as excused.",
-              "That figure does not correspond to this policy.",
               "A provisional total is normal; it must just show that the essay is missing.",
+              "Correct: 120 / 200. Missing work counts with zero earned out of its maximum.",
+              "That figure does not correspond to this policy.",
             ],
             explain: "Missing adds the item's maximum to the possible points and nothing to the earned points.",
           },
@@ -902,17 +1199,17 @@ The starter runs but gets three columns wrong. Fix it.`,
             type: "multi",
             prompt: "Which design choices make gradebook calculations safer? Select all that apply.",
             options: [
-              "Storing weights as integer basis points",
-              "Storing maximum points on the item rather than copying them into each entry",
-              "Storing only each learner's percentage for each item",
               "A CHECK constraint that requires points exactly when the status is graded",
+              "Storing weights as integer basis points",
+              "Storing only each learner's percentage for each item",
+              "Storing maximum points on the item rather than copying them into each entry",
             ],
             answers: [0, 1, 3],
             feedback: [
-              "Correct: integers add exactly.",
-              "Correct: one fact, one place.",
-              "Percentages lose the raw points needed for points-based totals and audits.",
               "Correct: this makes 'missing with 0 points' impossible to store.",
+              "Correct: integers add exactly.",
+              "Percentages lose the raw points needed for points-based totals and audits.",
+              "Correct: one fact, one place.",
             ],
             explain: "Exact integer storage, single sources of truth and database constraints prevent whole classes of calculation errors.",
           },
@@ -920,7 +1217,11 @@ The starter runs but gets three columns wrong. Fix it.`,
             type: "debug",
             language: "sql",
             prompt: "This query should count each course's ungraded enrolments. Click the line with the bug.",
-            code: "SELECT course_id,\n       COUNT(*) AS ungraded\nFROM enrollments\nWHERE grade = NULL\nGROUP BY course_id;",
+            code: `SELECT course_id,
+       COUNT(*) AS ungraded
+FROM enrollments
+WHERE grade = NULL
+GROUP BY course_id;`,
             answerLine: 4,
             fix: "WHERE grade IS NULL",
             explain: "Comparing with = NULL is never true, so the query returns no rows. Use IS NULL.",
@@ -929,17 +1230,17 @@ The starter runs but gets three columns wrong. Fix it.`,
             type: "single",
             prompt: "Why is it a mistake to record a missing assignment as 'graded' with 0 points?",
             options: [
-              "You can no longer tell 'never submitted' from 'submitted and scored zero', so follow-up and late replacement break",
-              "Zero is not a valid number of points",
               "It makes the learner's total higher than it should be",
+              "Zero is not a valid number of points",
               "SQL cannot store zero in an INTEGER column",
+              "You can no longer tell 'never submitted' from 'submitted and scored zero', so follow-up and late replacement break",
             ],
-            answer: 0,
+            answer: 3,
             feedback: [
-              "Correct: the totals may match, but the meaning is lost.",
-              "Zero is a perfectly valid score for submitted work.",
               "The total is the same as missing-as-zero; the problem is meaning, not the number.",
+              "Zero is a perfectly valid score for submitted work.",
               "SQL stores zero without any problem.",
+              "Correct: the totals may match, but the meaning is lost.",
             ],
             explain: "Status carries meaning that points alone cannot.",
           },
@@ -1048,9 +1349,18 @@ A renormalised grade answers "how am I doing on the work assessed so far?" It is
 
 Moodle documents several aggregation methods, including Natural (points) and weighted mean of grades, and lets course designers choose per category. Whatever your platform offers, write the chosen method into the course's grading policy, with a worked example like the one above. Learners can only check their own grade if they know the formula.`,
           keyTerms: [
-            { term: "Points-based calculation", definition: "Total earned divided by total possible; each item's influence is proportional to its maximum." },
-            { term: "Weighted categories", definition: "Each category's percentage contributes a fixed share of the grade." },
-            { term: "Renormalisation", definition: "Dividing by the sum of the weights actually used, so categories with nothing to count do not act as zeros." },
+            {
+              term: "Points-based calculation",
+              definition: "Total earned divided by total possible; each item's influence is proportional to its maximum.",
+            },
+            {
+              term: "Weighted categories",
+              definition: "Each category's percentage contributes a fixed share of the grade.",
+            },
+            {
+              term: "Renormalisation",
+              definition: "Dividing by the sum of the weights actually used, so categories with nothing to count do not act as zeros.",
+            },
           ],
           exercise: {
             type: "code",
@@ -1061,15 +1371,41 @@ Moodle documents several aggregation methods, including Natural (points) and wei
 - Skip categories whose \`possible\` is 0, and divide by the sum of the weights you actually used.
 - Return \`null\` if no category has anything possible.
 - Otherwise return the percentage as a number from 0 to 100 (do not round it).`,
-            starter:
-              "function weightedPercent(categories) {\n  let total = 0;\n  for (const c of categories) {\n    total += c.weightBp * c.earned / c.possible;\n  }\n  return total / 100;\n}",
-            solution:
-              "function weightedPercent(categories) {\n  let weighted = 0;\n  let usedWeight = 0;\n  for (const c of categories) {\n    if (c.possible === 0) continue;\n    weighted += c.weightBp * c.earned / c.possible;\n    usedWeight += c.weightBp;\n  }\n  if (usedWeight === 0) return null;\n  return 100 * weighted / usedWeight;\n}",
+            starter: `function weightedPercent(categories) {
+  let total = 0;
+  for (const c of categories) {
+    total += c.weightBp * c.earned / c.possible;
+  }
+  return total / 100;
+}`,
+            solution: `function weightedPercent(categories) {
+  let weighted = 0;
+  let usedWeight = 0;
+  for (const c of categories) {
+    if (c.possible === 0) continue;
+    weighted += c.weightBp * c.earned / c.possible;
+    usedWeight += c.weightBp;
+  }
+  if (usedWeight === 0) return null;
+  return 100 * weighted / usedWeight;
+}`,
             tests: [
-              { name: "full weighting gives 83.4", check: "Math.abs(weightedPercent([{ weightBp: 2000, earned: 24, possible: 30 }, { weightBp: 4000, earned: 70, possible: 80 }, { weightBp: 4000, earned: 81, possible: 100 }]) - 83.4) < 1e-9" },
-              { name: "an empty category is renormalised away", check: "Math.abs(weightedPercent([{ weightBp: 2000, earned: 24, possible: 30 }, { weightBp: 4000, earned: 70, possible: 80 }, { weightBp: 4000, earned: 0, possible: 0 }]) - 85) < 1e-9" },
-              { name: "no evidence returns null", check: "weightedPercent([{ weightBp: 5000, earned: 0, possible: 0 }, { weightBp: 5000, earned: 0, possible: 0 }]) === null" },
-              { name: "a category with zero earned still counts", check: "Math.abs(weightedPercent([{ weightBp: 5000, earned: 0, possible: 20 }, { weightBp: 5000, earned: 20, possible: 20 }]) - 50) < 1e-9" },
+              {
+                name: "full weighting gives 83.4",
+                check: "Math.abs(weightedPercent([{ weightBp: 2000, earned: 24, possible: 30 }, { weightBp: 4000, earned: 70, possible: 80 }, { weightBp: 4000, earned: 81, possible: 100 }]) - 83.4) < 1e-9",
+              },
+              {
+                name: "an empty category is renormalised away",
+                check: "Math.abs(weightedPercent([{ weightBp: 2000, earned: 24, possible: 30 }, { weightBp: 4000, earned: 70, possible: 80 }, { weightBp: 4000, earned: 0, possible: 0 }]) - 85) < 1e-9",
+              },
+              {
+                name: "no evidence returns null",
+                check: "weightedPercent([{ weightBp: 5000, earned: 0, possible: 0 }, { weightBp: 5000, earned: 0, possible: 0 }]) === null",
+              },
+              {
+                name: "a category with zero earned still counts",
+                check: "Math.abs(weightedPercent([{ weightBp: 5000, earned: 0, possible: 20 }, { weightBp: 5000, earned: 20, possible: 20 }]) - 50) < 1e-9",
+              },
             ],
             hints: [
               "Keep two running totals: the weighted sum and the weight actually used.",
@@ -1081,12 +1417,12 @@ Moodle documents several aggregation methods, including Natural (points) and wei
             {
               type: "single",
               prompt: "Labs are weighted 50% and Exams 50%. Only labs have been marked so far, at 70%. What should a renormalised current grade show?",
-              options: ["70%", "35%", "0%", "No grade until exams are marked"],
+              options: ["70%", "0%", "35%", "No grade until exams are marked"],
               answer: 0,
               feedback: [
                 "Correct: the empty Exams category is left out, so 0.5 × 70 / 0.5 = 70%.",
-                "That treats the empty Exams category as 0%, which punishes the learner for work not yet set.",
                 "Labs have been marked, so there is evidence to report.",
+                "That treats the empty Exams category as 0%, which punishes the learner for work not yet set.",
                 "A current grade is useful as long as it is labelled as based on the work assessed so far.",
               ],
               explain: "Renormalisation divides by the weights of categories that have something to count.",
@@ -1095,13 +1431,13 @@ Moodle documents several aggregation methods, including Natural (points) and wei
               type: "scenario",
               scenario: "A course uses points-based totals. It has ten quizzes worth 5 points each and one exam worth 150 points.",
               prompt: "What share of the course grade does the exam effectively carry?",
-              options: ["75%", "50%", "90%", "It depends on the weights set for each category"],
-              answer: 0,
+              options: ["50%", "75%", "It depends on the weights set for each category", "90%"],
+              answer: 1,
               feedback: [
-                "Correct: 150 of 200 total points.",
                 "That would be true only if the exam and the quizzes had equal points.",
-                "The quizzes hold 50 of the 200 points, so the exam is 75%.",
+                "Correct: 150 of 200 total points.",
                 "In a points-based course, item sizes set the influence; there are no separate category weights.",
+                "The quizzes hold 50 of the 200 points, so the exam is 75%.",
               ],
               explain: "In points-based grading, an item's influence equals its share of the total possible points.",
             },
@@ -1111,7 +1447,13 @@ Moodle documents several aggregation methods, including Natural (points) and wei
             "Renormalise only categories with nothing to count, never categories where work is missing.",
             "Return 'no grade yet' rather than 0% when there is no evidence, and label current grades as provisional.",
           ],
-          resources: [{ title: "Moodle Docs: Grade aggregation", url: "https://docs.moodle.org/en/Grade_aggregation", note: "Natural, weighted mean and other aggregation methods" }],
+          resources: [
+            {
+              title: "Moodle Docs: Grade aggregation",
+              url: "https://docs.moodle.org/en/Grade_aggregation",
+              note: "Natural, weighted mean and other aggregation methods",
+            },
+          ],
         },
         {
           id: "drop-lowest-and-extra-credit",
@@ -1183,9 +1525,18 @@ Sorting with \`a.earned - b.earned\`. It compiles, it runs and it passes a test 
 
 Drop-lowest interacts with fairness in subtle ways. A learner with an approved absence (excused) gets one fewer item, so their drop removes a *real* result, while a classmate with a missing quiz gets that zero dropped for free. Some institutions therefore apply drop rules before or after excusals deliberately, and say so in the policy. Whatever you choose, write the rule down and test it with both cases.`,
           keyTerms: [
-            { term: "Drop-lowest", definition: "Ignoring a learner's n worst results in a category, compared by percentage." },
-            { term: "Extra credit", definition: "Points that add to earned but not to possible." },
-            { term: "Tie-breaker", definition: "A documented rule that decides between equal values so results are deterministic." },
+            {
+              term: "Drop-lowest",
+              definition: "Ignoring a learner's n worst results in a category, compared by percentage.",
+            },
+            {
+              term: "Extra credit",
+              definition: "Points that add to earned but not to possible.",
+            },
+            {
+              term: "Tie-breaker",
+              definition: "A documented rule that decides between equal values so results are deterministic.",
+            },
           ],
           exercise: {
             type: "code",
@@ -1196,16 +1547,53 @@ Drop-lowest interacts with fairness in subtle ways. A learner with an approved a
 - Drop the \`dropLowest\` regular items with the lowest **percentage**, but always keep at least one regular item. Break ties by \`id\` (alphabetical first is dropped first).
 - Never drop extra-credit items. Their \`earned\` adds to the total; their \`possible\` does not.
 - Cap the result at 100. Return \`null\` if there are no regular points possible.`,
-            starter:
-              "function categoryPercent(items, dropLowest) {\n  const sorted = [...items].sort((a, b) => a.earned - b.earned);\n  const kept = sorted.slice(dropLowest);\n  let earned = 0;\n  let possible = 0;\n  for (const i of kept) {\n    earned += i.earned;\n    possible += i.possible;\n  }\n  return 100 * earned / possible;\n}",
-            solution:
-              "function categoryPercent(items, dropLowest) {\n  const regular = items.filter((i) => !i.extraCredit && i.possible > 0);\n  const extra = items.filter((i) => i.extraCredit);\n  regular.sort((a, b) => a.earned / a.possible - b.earned / b.possible || (a.id < b.id ? -1 : 1));\n  const k = Math.max(0, Math.min(dropLowest, regular.length - 1));\n  let earned = 0;\n  let possible = 0;\n  for (const i of regular.slice(k)) {\n    earned += i.earned;\n    possible += i.possible;\n  }\n  for (const i of extra) earned += i.earned;\n  if (possible === 0) return null;\n  return Math.min(100, 100 * earned / possible);\n}",
+            starter: `function categoryPercent(items, dropLowest) {
+  const sorted = [...items].sort((a, b) => a.earned - b.earned);
+  const kept = sorted.slice(dropLowest);
+  let earned = 0;
+  let possible = 0;
+  for (const i of kept) {
+    earned += i.earned;
+    possible += i.possible;
+  }
+  return 100 * earned / possible;
+}`,
+            solution: `function categoryPercent(items, dropLowest) {
+  const regular = items.filter((i) => !i.extraCredit && i.possible > 0);
+  const extra = items.filter((i) => i.extraCredit);
+  regular.sort((a, b) => a.earned / a.possible - b.earned / b.possible || (a.id < b.id ? -1 : 1));
+  const k = Math.max(0, Math.min(dropLowest, regular.length - 1));
+  let earned = 0;
+  let possible = 0;
+  for (const i of regular.slice(k)) {
+    earned += i.earned;
+    possible += i.possible;
+  }
+  for (const i of extra) earned += i.earned;
+  if (possible === 0) return null;
+  return Math.min(100, 100 * earned / possible);
+}`,
             tests: [
-              { name: "drops the lowest percentage, not the fewest points", check: "Math.abs(categoryPercent([{ id: \"a\", earned: 15, possible: 20 }, { id: \"b\", earned: 8, possible: 10 }, { id: \"c\", earned: 30, possible: 50 }], 1) - 76.66666666666667) < 1e-9" },
-              { name: "never drops every item", check: "Math.abs(categoryPercent([{ id: \"a\", earned: 6, possible: 10 }], 2) - 60) < 1e-9" },
-              { name: "extra credit adds to earned only", check: "Math.abs(categoryPercent([{ id: \"a\", earned: 18, possible: 20 }, { id: \"b\", earned: 16, possible: 20 }, { id: \"ec\", earned: 5, possible: 5, extraCredit: true }], 0) - 97.5) < 1e-9" },
-              { name: "the result is capped at 100", check: "categoryPercent([{ id: \"a\", earned: 20, possible: 20 }, { id: \"ec\", earned: 5, possible: 5, extraCredit: true }], 0) === 100" },
-              { name: "extra credit is never dropped", check: "categoryPercent([{ id: \"a\", earned: 10, possible: 10 }, { id: \"b\", earned: 9, possible: 10 }, { id: \"ec\", earned: 0, possible: 5, extraCredit: true }], 1) === 100" },
+              {
+                name: "drops the lowest percentage, not the fewest points",
+                check: "Math.abs(categoryPercent([{ id: \"a\", earned: 15, possible: 20 }, { id: \"b\", earned: 8, possible: 10 }, { id: \"c\", earned: 30, possible: 50 }], 1) - 76.66666666666667) < 1e-9",
+              },
+              {
+                name: "never drops every item",
+                check: "Math.abs(categoryPercent([{ id: \"a\", earned: 6, possible: 10 }], 2) - 60) < 1e-9",
+              },
+              {
+                name: "extra credit adds to earned only",
+                check: "Math.abs(categoryPercent([{ id: \"a\", earned: 18, possible: 20 }, { id: \"b\", earned: 16, possible: 20 }, { id: \"ec\", earned: 5, possible: 5, extraCredit: true }], 0) - 97.5) < 1e-9",
+              },
+              {
+                name: "the result is capped at 100",
+                check: "categoryPercent([{ id: \"a\", earned: 20, possible: 20 }, { id: \"ec\", earned: 5, possible: 5, extraCredit: true }], 0) === 100",
+              },
+              {
+                name: "extra credit is never dropped",
+                check: "categoryPercent([{ id: \"a\", earned: 10, possible: 10 }, { id: \"b\", earned: 9, possible: 10 }, { id: \"ec\", earned: 0, possible: 5, extraCredit: true }], 1) === 100",
+              },
             ],
             hints: [
               "Split the items into regular and extra-credit lists with filter before sorting.",
@@ -1217,13 +1605,13 @@ Drop-lowest interacts with fairness in subtle ways. A learner with an approved a
             {
               type: "single",
               prompt: "Quizzes: 9/10, 12/20 and 40/50. With 'drop the lowest one', which quiz is dropped?",
-              options: ["12/20", "9/10", "40/50", "None, because the maximums differ"],
-              answer: 0,
+              options: ["9/10", "None, because the maximums differ", "12/20", "40/50"],
+              answer: 2,
               feedback: [
-                "Correct: 12/20 is 60%, the lowest percentage.",
                 "9/10 is 90%, the best result, even though it has the fewest points.",
-                "40/50 is 80%; it is not the lowest percentage.",
                 "Comparing by percentage handles different maximums.",
+                "Correct: 12/20 is 60%, the lowest percentage.",
+                "40/50 is 80%; it is not the lowest percentage.",
               ],
               explain: "Drop-lowest compares percentages, so different maximums do not distort which result is worst.",
             },
@@ -1233,15 +1621,15 @@ Drop-lowest interacts with fairness in subtle ways. A learner with an approved a
               options: [
                 "Always keep at least one regular item",
                 "Never drop extra-credit items",
-                "Use a documented tie-breaker",
                 "Drop excused items first",
+                "Use a documented tie-breaker",
               ],
-              answers: [0, 1, 2],
+              answers: [0, 1, 3],
               feedback: [
                 "Correct: dropping everything leaves no evidence.",
                 "Correct: dropping a bonus item can only lower the grade.",
-                "Correct: ties must resolve the same way every time.",
                 "Excused items have already left the calculation, so there is nothing to drop.",
+                "Correct: ties must resolve the same way every time.",
               ],
               explain: "Drop rules apply to counting, regular items, keep at least one, and resolve ties deterministically.",
             },
@@ -1315,9 +1703,18 @@ Only graded work can be penalised. Excused and exempt items have no points to re
 
 Learners appeal late penalties more than almost anything else. An engine that stores raw points, submission time, deadline, extension and the policy version used can answer any appeal in one line: "Submitted 2 days 10 hours late; 3 days at 5% of 100 = 15 points; policy v2." Without those inputs, nobody can explain the number.`,
           keyTerms: [
-            { term: "Late penalty", definition: "A deduction for late work, usually per day and capped." },
-            { term: "Clamping", definition: "Limiting a value to a range, for example with Math.max(0, x) so a score cannot go below zero." },
-            { term: "ISO 8601", definition: "The international format for dates and times, such as 2026-10-09T23:59:00Z, where Z means UTC." },
+            {
+              term: "Late penalty",
+              definition: "A deduction for late work, usually per day and capped.",
+            },
+            {
+              term: "Clamping",
+              definition: "Limiting a value to a range, for example with Math.max(0, x) so a score cannot go below zero.",
+            },
+            {
+              term: "ISO 8601",
+              definition: "The international format for dates and times, such as 2026-10-09T23:59:00Z, where Z means UTC.",
+            },
           ],
           exercise: {
             type: "code",
@@ -1330,16 +1727,44 @@ Learners appeal late penalties more than almost anything else. An engine that st
 - The penalty percentage is \`days × perDayPercent\`, capped at \`capPercent\`.
 - The deduction is that percentage of \`maxPoints\`, **rounded down** to a whole number of points.
 - The result can never be below 0.`,
-            starter:
-              "const DAY = 24 * 60 * 60 * 1000;\n\nfunction latePoints(points, maxPoints, submittedAt, dueAt, policy) {\n  const days = Math.round((Date.parse(submittedAt) - Date.parse(dueAt)) / DAY);\n  const deduction = points * days * policy.perDayPercent / 100;\n  return points - deduction;\n}",
-            solution:
-              "const DAY = 24 * 60 * 60 * 1000;\n\nfunction latePoints(points, maxPoints, submittedAt, dueAt, policy) {\n  const due = Date.parse(dueAt) + (policy.extensionDays || 0) * DAY;\n  const diff = Date.parse(submittedAt) - due;\n  const days = diff <= 0 ? 0 : Math.ceil(diff / DAY);\n  const percent = Math.min(days * policy.perDayPercent, policy.capPercent);\n  const deduction = Math.floor(maxPoints * percent / 100);\n  return Math.max(0, points - deduction);\n}",
+            starter: `const DAY = 24 * 60 * 60 * 1000;
+
+function latePoints(points, maxPoints, submittedAt, dueAt, policy) {
+  const days = Math.round((Date.parse(submittedAt) - Date.parse(dueAt)) / DAY);
+  const deduction = points * days * policy.perDayPercent / 100;
+  return points - deduction;
+}`,
+            solution: `const DAY = 24 * 60 * 60 * 1000;
+
+function latePoints(points, maxPoints, submittedAt, dueAt, policy) {
+  const due = Date.parse(dueAt) + (policy.extensionDays || 0) * DAY;
+  const diff = Date.parse(submittedAt) - due;
+  const days = diff <= 0 ? 0 : Math.ceil(diff / DAY);
+  const percent = Math.min(days * policy.perDayPercent, policy.capPercent);
+  const deduction = Math.floor(maxPoints * percent / 100);
+  return Math.max(0, points - deduction);
+}`,
             tests: [
-              { name: "on-time work is not penalised", check: "latePoints(80, 100, \"2026-10-09T20:00:00Z\", \"2026-10-09T23:59:00Z\", { perDayPercent: 5, capPercent: 30 }) === 80" },
-              { name: "one minute late counts as one day", check: "latePoints(80, 100, \"2026-10-10T00:00:00Z\", \"2026-10-09T23:59:00Z\", { perDayPercent: 5, capPercent: 30 }) === 75" },
-              { name: "the penalty is capped", check: "latePoints(80, 100, \"2026-10-19T10:00:00Z\", \"2026-10-09T23:59:00Z\", { perDayPercent: 5, capPercent: 30 }) === 50" },
-              { name: "scores never go below zero", check: "latePoints(20, 100, \"2026-10-19T10:00:00Z\", \"2026-10-09T23:59:00Z\", { perDayPercent: 5, capPercent: 30 }) === 0" },
-              { name: "extensions move the deadline and deductions round down", check: "latePoints(80, 100, \"2026-10-11T12:00:00Z\", \"2026-10-09T23:59:00Z\", { perDayPercent: 5, capPercent: 30, extensionDays: 2 }) === 80 && latePoints(20, 25, \"2026-10-10T08:00:00Z\", \"2026-10-09T23:59:00Z\", { perDayPercent: 5, capPercent: 30 }) === 19" },
+              {
+                name: "on-time work is not penalised",
+                check: "latePoints(80, 100, \"2026-10-09T20:00:00Z\", \"2026-10-09T23:59:00Z\", { perDayPercent: 5, capPercent: 30 }) === 80",
+              },
+              {
+                name: "one minute late counts as one day",
+                check: "latePoints(80, 100, \"2026-10-10T00:00:00Z\", \"2026-10-09T23:59:00Z\", { perDayPercent: 5, capPercent: 30 }) === 75",
+              },
+              {
+                name: "the penalty is capped",
+                check: "latePoints(80, 100, \"2026-10-19T10:00:00Z\", \"2026-10-09T23:59:00Z\", { perDayPercent: 5, capPercent: 30 }) === 50",
+              },
+              {
+                name: "scores never go below zero",
+                check: "latePoints(20, 100, \"2026-10-19T10:00:00Z\", \"2026-10-09T23:59:00Z\", { perDayPercent: 5, capPercent: 30 }) === 0",
+              },
+              {
+                name: "extensions move the deadline and deductions round down",
+                check: "latePoints(80, 100, \"2026-10-11T12:00:00Z\", \"2026-10-09T23:59:00Z\", { perDayPercent: 5, capPercent: 30, extensionDays: 2 }) === 80 && latePoints(20, 25, \"2026-10-10T08:00:00Z\", \"2026-10-09T23:59:00Z\", { perDayPercent: 5, capPercent: 30 }) === 19",
+              },
             ],
             hints: [
               "Add policy.extensionDays * DAY to the parsed due date before measuring lateness.",
@@ -1351,13 +1776,13 @@ Learners appeal late penalties more than almost anything else. An engine that st
             {
               type: "single",
               prompt: "Policy: 10% of the maximum per day, capped at 50%. A 40-point item scored 15 is 7 days late. What is the penalised score?",
-              options: ["0", "-13", "8", "15"],
-              answer: 0,
+              options: ["-13", "8", "15", "0"],
+              answer: 3,
               feedback: [
-                "Correct: the penalty is capped at 50% of 40 = 20 points, and 15 - 20 is clamped to 0.",
                 "Scores must never go below zero.",
                 "That would be a 7-point deduction, which matches neither the uncapped (28) nor the capped (20) penalty.",
                 "The work was late, so a deduction applies.",
+                "Correct: the penalty is capped at 50% of 40 = 20 points, and 15 - 20 is clamped to 0.",
               ],
               explain: "Cap the percentage first, convert to points, subtract, then clamp at zero.",
             },
@@ -1367,15 +1792,15 @@ Learners appeal late penalties more than almost anything else. An engine that st
               prompt: "What should the gradebook do?",
               options: [
                 "Recalculate from the stored raw mark with the new deadline, removing the penalty, and log the change",
-                "Ask the marker to re-mark the work from scratch",
                 "Leave the penalty, because the extension came after submission",
+                "Ask the marker to re-mark the work from scratch",
                 "Add 10% to the penalised mark to compensate",
               ],
               answer: 0,
               feedback: [
                 "Correct: storing the raw mark makes the recalculation exact and auditable.",
-                "Re-marking is unnecessary if the raw mark is stored.",
                 "An approved extension moves the deadline, whenever it is approved.",
+                "Re-marking is unnecessary if the raw mark is stored.",
                 "Ad hoc compensation is not the same as removing the penalty and is not reproducible.",
               ],
               explain: "Store raw marks and policy inputs so penalties can be recalculated when circumstances change.",
@@ -1386,7 +1811,13 @@ Learners appeal late penalties more than almost anything else. An engine that st
             "Compare timestamps in UTC milliseconds and add extensions to the deadline first.",
             "Store the raw mark, timestamps and policy version so any penalty can be explained and recalculated.",
           ],
-          resources: [{ title: "MDN: Date.parse()", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse", note: "How JavaScript parses ISO 8601 timestamps" }],
+          resources: [
+            {
+              title: "MDN: Date.parse()",
+              url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse",
+              note: "How JavaScript parses ISO 8601 timestamps",
+            },
+          ],
         },
         {
           id: "rounding-and-boundaries",
@@ -1465,9 +1896,18 @@ Writing \`tenths > band.minTenths\`. The learner on exactly 90.0% gets a B, and 
 
 Boundary cases attract appeals and, in some institutions, discretionary review by an exam board. A system that stores the unrounded value, the rounding rule and the scale version can show exactly why a learner received a B on 89.94%. That transparency is what makes a boundary decision defensible.`,
           keyTerms: [
-            { term: "Floating point", definition: "The binary number format JavaScript uses, which cannot store most decimal fractions exactly." },
-            { term: "Round half up", definition: "Rounding where a value exactly halfway, such as 90.5, goes to the larger neighbour." },
-            { term: "Grade boundary", definition: "The lowest percentage that earns a given letter or band." },
+            {
+              term: "Floating point",
+              definition: "The binary number format JavaScript uses, which cannot store most decimal fractions exactly.",
+            },
+            {
+              term: "Round half up",
+              definition: "Rounding where a value exactly halfway, such as 90.5, goes to the larger neighbour.",
+            },
+            {
+              term: "Grade boundary",
+              definition: "The lowest percentage that earns a given letter or band.",
+            },
           ],
           exercise: {
             type: "code",
@@ -1479,16 +1919,63 @@ Boundary cases attract appeals and, in some institutions, discretionary review b
 2. \`letterFor(tenths, scale)\` returns the letter of the first band, checking from the top, whose \`minTenths\` the value reaches or exceeds.
 
 \`SCALE\` is provided in the starter.`,
-            starter:
-              "const SCALE = [\n  { letter: \"A\", minTenths: 900 },\n  { letter: \"B\", minTenths: 800 },\n  { letter: \"C\", minTenths: 700 },\n  { letter: \"D\", minTenths: 600 },\n  { letter: \"F\", minTenths: 0 },\n];\n\nfunction toTenths(earned, possible) {\n  return Math.round(earned / possible * 1000);\n}\n\nfunction letterFor(tenths, scale) {\n  for (const band of scale) {\n    if (tenths > band.minTenths) return band.letter;\n  }\n  return \"F\";\n}",
-            solution:
-              "const SCALE = [\n  { letter: \"A\", minTenths: 900 },\n  { letter: \"B\", minTenths: 800 },\n  { letter: \"C\", minTenths: 700 },\n  { letter: \"D\", minTenths: 600 },\n  { letter: \"F\", minTenths: 0 },\n];\n\nfunction toTenths(earned, possible) {\n  return Math.floor((earned * 2000 + possible) / (2 * possible));\n}\n\nfunction letterFor(tenths, scale) {\n  for (const band of scale) {\n    if (tenths >= band.minTenths) return band.letter;\n  }\n  throw new Error(\"No band for \" + tenths);\n}",
+            starter: `const SCALE = [
+  { letter: "A", minTenths: 900 },
+  { letter: "B", minTenths: 800 },
+  { letter: "C", minTenths: 700 },
+  { letter: "D", minTenths: 600 },
+  { letter: "F", minTenths: 0 },
+];
+
+function toTenths(earned, possible) {
+  return Math.round(earned / possible * 1000);
+}
+
+function letterFor(tenths, scale) {
+  for (const band of scale) {
+    if (tenths > band.minTenths) return band.letter;
+  }
+  return "F";
+}`,
+            solution: `const SCALE = [
+  { letter: "A", minTenths: 900 },
+  { letter: "B", minTenths: 800 },
+  { letter: "C", minTenths: 700 },
+  { letter: "D", minTenths: 600 },
+  { letter: "F", minTenths: 0 },
+];
+
+function toTenths(earned, possible) {
+  return Math.floor((earned * 2000 + possible) / (2 * possible));
+}
+
+function letterFor(tenths, scale) {
+  for (const band of scale) {
+    if (tenths >= band.minTenths) return band.letter;
+  }
+  throw new Error("No band for " + tenths);
+}`,
             tests: [
-              { name: "simple percentages", check: "toTenths(17, 20) === 850 && toTenths(1, 3) === 333 && toTenths(2, 3) === 667" },
-              { name: "exact halves round up despite floating point", check: "toTenths(201, 400) === 503 && toTenths(203, 400) === 508" },
-              { name: "a value exactly on a boundary earns that band", check: "letterFor(900, SCALE) === \"A\" && letterFor(800, SCALE) === \"B\" && letterFor(600, SCALE) === \"D\"" },
-              { name: "one step below a boundary falls to the next band", check: "letterFor(899, SCALE) === \"B\" && letterFor(599, SCALE) === \"F\" && letterFor(0, SCALE) === \"F\"" },
-              { name: "89.95% rounds to 90.0% and earns an A", check: "letterFor(toTenths(1799, 2000), SCALE) === \"A\" && letterFor(toTenths(17989, 20000), SCALE) === \"B\"" },
+              {
+                name: "simple percentages",
+                check: "toTenths(17, 20) === 850 && toTenths(1, 3) === 333 && toTenths(2, 3) === 667",
+              },
+              {
+                name: "exact halves round up despite floating point",
+                check: "toTenths(201, 400) === 503 && toTenths(203, 400) === 508",
+              },
+              {
+                name: "a value exactly on a boundary earns that band",
+                check: "letterFor(900, SCALE) === \"A\" && letterFor(800, SCALE) === \"B\" && letterFor(600, SCALE) === \"D\"",
+              },
+              {
+                name: "one step below a boundary falls to the next band",
+                check: "letterFor(899, SCALE) === \"B\" && letterFor(599, SCALE) === \"F\" && letterFor(0, SCALE) === \"F\"",
+              },
+              {
+                name: "89.95% rounds to 90.0% and earns an A",
+                check: "letterFor(toTenths(1799, 2000), SCALE) === \"A\" && letterFor(toTenths(17989, 20000), SCALE) === \"B\"",
+              },
             ],
             hints: [
               "Rounding x half up is Math.floor(x + 0.5). Here x is earned * 1000 / possible.",
@@ -1501,17 +1988,17 @@ Boundary cases attract appeals and, in some institutions, discretionary review b
               type: "single",
               prompt: "Why can Math.round(75 * 0.1 + 79 * 0.2 + 96 * 0.7) give 90 when the true weighted grade is 90.5?",
               options: [
+                "JavaScript cannot multiply decimals",
                 "Floating-point arithmetic makes the sum 90.49999999999999, which rounds down",
                 "Math.round always rounds halves down",
                 "The weights do not add up to 1",
-                "JavaScript cannot multiply decimals",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
+                "It can, but the results are binary approximations of decimal values.",
                 "Correct: decimal fractions such as 0.1 and 0.7 are stored approximately, so the sum lands just below 90.5.",
                 "Math.round(90.5) is 91. The problem is that the sum is not 90.5.",
                 "The weights 0.1, 0.2 and 0.7 add to 1 mathematically; the issue is representation.",
-                "It can, but the results are binary approximations of decimal values.",
               ],
               explain: "Use integers (basis points) and round once at the end with integer arithmetic.",
             },
@@ -1519,13 +2006,18 @@ Boundary cases attract appeals and, in some institutions, discretionary review b
               type: "scenario",
               scenario: "A policy says: 'Final percentages are rounded half up to one decimal place before letter grades are assigned. 80.0% and above is a B.' A learner's unrounded grade is 79.96%.",
               prompt: "Which letter should they receive?",
-              options: ["B, because 79.96% rounds to 80.0%", "C, because 79.96% is below 80%", "B only if the exam board approves", "It depends on the time zone of the server"],
-              answer: 0,
+              options: [
+                "It depends on the time zone of the server",
+                "B only if the exam board approves",
+                "B, because 79.96% rounds to 80.0%",
+                "C, because 79.96% is below 80%",
+              ],
+              answer: 2,
               feedback: [
+                "Time zones affect lateness, not rounding.",
+                "The policy is explicit, so no discretion is needed.",
                 "Correct: the policy rounds first, and 80.0% meets the B boundary.",
                 "That would follow a policy that compares the unrounded value, which this policy does not.",
-                "The policy is explicit, so no discretion is needed.",
-                "Time zones affect lateness, not rounding.",
               ],
               explain: "Apply the policy exactly as written: round, then compare with >=.",
             },
@@ -1536,8 +2028,16 @@ Boundary cases attract appeals and, in some institutions, discretionary review b
             "Boundaries are lower limits compared with >=; test on, just below and just above every boundary.",
           ],
           resources: [
-            { title: "What Every Programmer Should Know About Floating-Point Arithmetic", url: "https://floating-point-gui.de/", note: "Why 0.1 + 0.2 is not 0.3" },
-            { title: "MDN: Math.round()", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/round", note: "How JavaScript rounds, including halves and negative numbers" },
+            {
+              title: "What Every Programmer Should Know About Floating-Point Arithmetic",
+              url: "https://floating-point-gui.de/",
+              note: "Why 0.1 + 0.2 is not 0.3",
+            },
+            {
+              title: "MDN: Math.round()",
+              url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/round",
+              note: "How JavaScript rounds, including halves and negative numbers",
+            },
           ],
         },
       ],
@@ -1548,13 +2048,13 @@ Boundary cases attract appeals and, in some institutions, discretionary review b
             type: "scenario",
             scenario: "Weights: Homework 30%, Exams 70%. A learner has 90% on homework. No exam has been sat yet.",
             prompt: "What current grade should a renormalising engine show?",
-            options: ["90%", "27%", "63%", "0%"],
-            answer: 0,
+            options: ["63%", "27%", "0%", "90%"],
+            answer: 3,
             feedback: [
-              "Correct: the empty Exams category is excluded, so 0.3 × 90 / 0.3 = 90%.",
-              "That treats the empty exam category as 0%.",
               "That applies the 70% weight to the homework score, which is not any standard method.",
+              "That treats the empty exam category as 0%.",
               "There is evidence, so a current grade exists.",
+              "Correct: the empty Exams category is excluded, so 0.3 × 90 / 0.3 = 90%.",
             ],
             explain: "Renormalisation divides by the weights of categories that contain counting items.",
           },
@@ -1562,7 +2062,11 @@ Boundary cases attract appeals and, in some institutions, discretionary review b
             type: "debug",
             language: "javascript",
             prompt: "This late-penalty function sometimes returns negative scores. Click the line with the bug.",
-            code: "function latePoints(points, maxPoints, days, perDay, cap) {\n  const percent = Math.min(days * perDay, cap);\n  const deduction = Math.floor(maxPoints * percent / 100);\n  return points - deduction;\n}",
+            code: `function latePoints(points, maxPoints, days, perDay, cap) {
+  const percent = Math.min(days * perDay, cap);
+  const deduction = Math.floor(maxPoints * percent / 100);
+  return points - deduction;
+}`,
             answerLine: 4,
             fix: "  return Math.max(0, points - deduction);",
             explain: "Without clamping, a low score with a large deduction goes below zero. Math.max(0, ...) enforces the 'never below zero' rule.",
@@ -1578,13 +2082,13 @@ Boundary cases attract appeals and, in some institutions, discretionary review b
           {
             type: "single",
             prompt: "A category has 34 of 40 regular points and a 5-point extra-credit item scored 4. The category is not capped. What is the category percentage?",
-            options: ["95.0%", "84.4%", "85.0%", "97.8%"],
+            options: ["95.0%", "97.8%", "84.4%", "85.0%"],
             answer: 0,
             feedback: [
               "Correct: (34 + 4) / 40 = 95%. Extra credit adds to earned only.",
+              "That does not follow from any of the rules here.",
               "That is 38 / 45, which wrongly adds the bonus maximum to possible.",
               "That ignores the extra credit entirely.",
-              "That does not follow from any of the rules here.",
             ],
             explain: "Extra credit increases earned points without increasing possible points.",
           },
@@ -1592,17 +2096,17 @@ Boundary cases attract appeals and, in some institutions, discretionary review b
             type: "multi",
             prompt: "Which practices keep boundary decisions consistent? Select all that apply.",
             options: [
-              "Store weights as integer basis points",
-              "Round each category, then round the total again",
               "Round once at the end using a rule named in the policy",
+              "Round each category, then round the total again",
               "Compare the rounded value to each boundary with >=",
+              "Store weights as integer basis points",
             ],
             answers: [0, 2, 3],
             feedback: [
-              "Correct: integer arithmetic is exact.",
-              "Double rounding compounds errors and can disagree with the policy.",
               "Correct: one rounding step, documented, applied the same way for everyone.",
+              "Double rounding compounds errors and can disagree with the policy.",
               "Correct: boundaries are lower limits.",
+              "Correct: integer arithmetic is exact.",
             ],
             explain: "Exact arithmetic, a single named rounding step and >= comparisons make boundaries predictable.",
           },
@@ -1689,9 +2193,18 @@ Letting the interface decide what is allowed, for example by hiding the Release 
 
 A transition table is also a communication tool. Put it in front of an instructor, a moderator and someone from the registry and ask "is this how marking works here?" Disagreements surface in minutes, before any code is written. The table then becomes the specification your tests check, which you will implement in the next lesson.`,
           keyTerms: [
-            { term: "State machine", definition: "A model with a finite set of states and an explicit list of allowed transitions." },
-            { term: "Transition", definition: "A named move from one state to another, such as release: graded to released." },
-            { term: "Guard", definition: "A condition that must hold for a transition to be allowed." },
+            {
+              term: "State machine",
+              definition: "A model with a finite set of states and an explicit list of allowed transitions.",
+            },
+            {
+              term: "Transition",
+              definition: "A named move from one state to another, such as release: graded to released.",
+            },
+            {
+              term: "Guard",
+              definition: "A condition that must hold for a transition to be allowed.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -1699,34 +2212,57 @@ A transition table is also a communication tool. Put it in front of an instructo
             prompt: "Using the transition table from this lesson, decide whether each request should be allowed.",
             categories: ["Allowed", "Forbidden"],
             items: [
-              { text: "A marker submits a draft mark of 72, making it graded", category: "Allowed" },
-              { text: "An instructor reopens a graded mark that has not been released", category: "Allowed" },
-              { text: "An instructor amends a released mark with the reason 'Appeal upheld'", category: "Allowed" },
-              { text: "An instructor amends an already amended mark, giving a new reason", category: "Allowed" },
-              { text: "A marker releases a graded mark to the learner", category: "Forbidden" },
-              { text: "An instructor moves a released mark back to draft to fix a typo", category: "Forbidden" },
-              { text: "An instructor amends a released mark with an empty reason", category: "Forbidden" },
-              { text: "An instructor releases a mark that is still a draft", category: "Forbidden" },
+              {
+                text: "A marker submits a draft mark of 72, making it graded",
+                category: "Allowed",
+              },
+              {
+                text: "An instructor reopens a graded mark that has not been released",
+                category: "Allowed",
+              },
+              {
+                text: "An instructor amends a released mark with the reason 'Appeal upheld'",
+                category: "Allowed",
+              },
+              {
+                text: "An instructor amends an already amended mark, giving a new reason",
+                category: "Allowed",
+              },
+              {
+                text: "A marker releases a graded mark to the learner",
+                category: "Forbidden",
+              },
+              {
+                text: "An instructor moves a released mark back to draft to fix a typo",
+                category: "Forbidden",
+              },
+              {
+                text: "An instructor amends a released mark with an empty reason",
+                category: "Forbidden",
+              },
+              {
+                text: "An instructor releases a mark that is still a draft",
+                category: "Forbidden",
+              },
             ],
-            explain:
-              "Each transition has a from-state, a role and sometimes a reason guard. Released marks can only change through amend, which requires a reason; markers cannot release; drafts must be submitted before release.",
+            explain: "Each transition has a from-state, a role and sometimes a reason guard. Released marks can only change through amend, which requires a reason; markers cannot release; drafts must be submitted before release.",
           },
           check: [
             {
               type: "single",
               prompt: "Why does the lifecycle have no transition from released back to draft?",
               options: [
-                "So a mark the learner has seen can only change through a recorded, visible amendment",
-                "Because databases cannot change a value once it is written",
                 "Because released marks can never be corrected",
+                "So a mark the learner has seen can only change through a recorded, visible amendment",
                 "To make the state table shorter",
+                "Because databases cannot change a value once it is written",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: amendments carry a reason and a notification; a silent return to draft would not.",
-                "Databases change values all the time; this is a policy choice.",
                 "Released marks can be corrected, through amend.",
+                "Correct: amendments carry a reason and a notification; a silent return to draft would not.",
                 "Brevity is not the reason; preventing silent changes is.",
+                "Databases change values all the time; this is a policy choice.",
               ],
               explain: "Removing the backwards transition forces every post-release change through the amend path.",
             },
@@ -1735,17 +2271,17 @@ A transition table is also a communication tool. Put it in front of an instructo
               scenario: "A gradebook stores isDraft, isVisible and isFinal as separate booleans. A bug sets isVisible = true while isDraft is still true.",
               prompt: "What does replacing the booleans with a single state field achieve?",
               options: [
-                "Impossible combinations, such as visible but still a draft, can no longer be represented",
                 "It makes the database faster",
-                "It removes the need for any guards",
                 "It lets markers release marks",
+                "Impossible combinations, such as visible but still a draft, can no longer be represented",
+                "It removes the need for any guards",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: one field with a fixed set of values cannot hold contradictory combinations.",
                 "Performance is not the benefit.",
-                "Guards are still needed to control who can move between states.",
                 "Roles are a separate decision, enforced by guards.",
+                "Correct: one field with a fixed set of values cannot hold contradictory combinations.",
+                "Guards are still needed to control who can move between states.",
               ],
               explain: "Explicit states make invalid combinations unrepresentable, which removes a whole class of bugs.",
             },
@@ -1756,8 +2292,16 @@ A transition table is also a communication tool. Put it in front of an instructo
             "Once released, a mark changes only through amend, which requires a reason and notifies the learner.",
           ],
           resources: [
-            { title: "Finite-state machine (Wikipedia)", url: "https://en.wikipedia.org/wiki/Finite-state_machine", note: "Background on states, transitions and guards" },
-            { title: "Moodle Docs: assign:reviewgrades capability", url: "https://docs.moodle.org/503/en/Capabilities/mod/assign:reviewgrades", note: "The capability that controls the 'In review' and 'Ready for release' marking workflow states" },
+            {
+              title: "Finite-state machine (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Finite-state_machine",
+              note: "Background on states, transitions and guards",
+            },
+            {
+              title: "Moodle Docs: assign:reviewgrades capability",
+              url: "https://docs.moodle.org/503/en/Capabilities/mod/assign:reviewgrades",
+              note: "The capability that controls the 'In review' and 'Ready for release' marking workflow states",
+            },
           ],
         },
         {
@@ -1829,9 +2373,18 @@ Real guards often need more context than the record and the actor. "Release only
 
 Bulk actions such as "release all marks for Essay 1" are just loops over the same function. Run every transition first, collect the failures, and either apply none (if your policy is all-or-nothing) or apply the successes and report the rest. Never let a bulk action skip the guards for speed. Bulk operations are exactly where a missing guard does the most damage.`,
           keyTerms: [
-            { term: "Declarative table", definition: "Rules expressed as data that a single function interprets, rather than as scattered conditional code." },
-            { term: "Pure function", definition: "A function whose output depends only on its inputs and which changes nothing outside itself." },
-            { term: "Immutability", definition: "Producing a new value instead of modifying the existing one, so earlier versions remain available." },
+            {
+              term: "Declarative table",
+              definition: "Rules expressed as data that a single function interprets, rather than as scattered conditional code.",
+            },
+            {
+              term: "Pure function",
+              definition: "A function whose output depends only on its inputs and which changes nothing outside itself.",
+            },
+            {
+              term: "Immutability",
+              definition: "Producing a new value instead of modifying the existing one, so earlier versions remain available.",
+            },
           ],
           exercise: {
             type: "code",
@@ -1845,16 +2398,54 @@ Bulk actions such as "release all marks for Essay 1" are just loops over the sam
 4. if \`needsReason\` is set, \`reason\` is a string that is not blank.
 
 On success, return a **new** object with the rule's \`to\` state and \`version\` increased by 1. Never modify \`record\`.`,
-            starter:
-              "const TRANSITIONS = {\n  submit: { from: [\"draft\"], to: \"graded\", roles: [\"marker\", \"instructor\"] },\n  reopen: { from: [\"graded\"], to: \"draft\", roles: [\"instructor\"] },\n  release: { from: [\"graded\"], to: \"released\", roles: [\"instructor\"] },\n  amend: { from: [\"released\", \"amended\"], to: \"amended\", roles: [\"instructor\"], needsReason: true },\n};\n\nfunction applyTransition(record, action, actor, reason) {\n  const rule = TRANSITIONS[action];\n  record.state = rule.to;\n  return record;\n}",
-            solution:
-              "const TRANSITIONS = {\n  submit: { from: [\"draft\"], to: \"graded\", roles: [\"marker\", \"instructor\"] },\n  reopen: { from: [\"graded\"], to: \"draft\", roles: [\"instructor\"] },\n  release: { from: [\"graded\"], to: \"released\", roles: [\"instructor\"] },\n  amend: { from: [\"released\", \"amended\"], to: \"amended\", roles: [\"instructor\"], needsReason: true },\n};\n\nfunction applyTransition(record, action, actor, reason) {\n  const rule = TRANSITIONS[action];\n  if (!rule) throw new Error(\"Unknown action: \" + action);\n  if (!rule.from.includes(record.state)) throw new Error(\"Cannot \" + action + \" from \" + record.state);\n  if (!rule.roles.includes(actor.role)) throw new Error(actor.role + \" may not \" + action);\n  if (rule.needsReason && (typeof reason !== \"string\" || reason.trim() === \"\")) throw new Error(\"A reason is required to \" + action);\n  return { ...record, state: rule.to, version: record.version + 1 };\n}",
+            starter: `const TRANSITIONS = {
+  submit: { from: ["draft"], to: "graded", roles: ["marker", "instructor"] },
+  reopen: { from: ["graded"], to: "draft", roles: ["instructor"] },
+  release: { from: ["graded"], to: "released", roles: ["instructor"] },
+  amend: { from: ["released", "amended"], to: "amended", roles: ["instructor"], needsReason: true },
+};
+
+function applyTransition(record, action, actor, reason) {
+  const rule = TRANSITIONS[action];
+  record.state = rule.to;
+  return record;
+}`,
+            solution: `const TRANSITIONS = {
+  submit: { from: ["draft"], to: "graded", roles: ["marker", "instructor"] },
+  reopen: { from: ["graded"], to: "draft", roles: ["instructor"] },
+  release: { from: ["graded"], to: "released", roles: ["instructor"] },
+  amend: { from: ["released", "amended"], to: "amended", roles: ["instructor"], needsReason: true },
+};
+
+function applyTransition(record, action, actor, reason) {
+  const rule = TRANSITIONS[action];
+  if (!rule) throw new Error("Unknown action: " + action);
+  if (!rule.from.includes(record.state)) throw new Error("Cannot " + action + " from " + record.state);
+  if (!rule.roles.includes(actor.role)) throw new Error(actor.role + " may not " + action);
+  if (rule.needsReason && (typeof reason !== "string" || reason.trim() === "")) throw new Error("A reason is required to " + action);
+  return { ...record, state: rule.to, version: record.version + 1 };
+}`,
             tests: [
-              { name: "a marker can submit a draft, producing a new record", check: "(() => { const r = { id: \"x\", state: \"draft\", version: 1 }; const n = applyTransition(r, \"submit\", { role: \"marker\" }); return n.state === \"graded\" && n.version === 2 && r.state === \"draft\" && r.version === 1; })()" },
-              { name: "a marker cannot release", check: "(() => { try { applyTransition({ state: \"graded\", version: 2 }, \"release\", { role: \"marker\" }); return false; } catch (e) { return true; } })()" },
-              { name: "a draft cannot be released", check: "(() => { try { applyTransition({ state: \"draft\", version: 1 }, \"release\", { role: \"instructor\" }); return false; } catch (e) { return true; } })()" },
-              { name: "amend needs a non-blank reason", check: "(() => { try { applyTransition({ state: \"released\", version: 3 }, \"amend\", { role: \"instructor\" }, \"   \"); return false; } catch (e) { return true; } })()" },
-              { name: "amended marks can be amended again", check: "(() => { const a = applyTransition({ state: \"released\", version: 3 }, \"amend\", { role: \"instructor\" }, \"Marking error\"); const b = applyTransition(a, \"amend\", { role: \"instructor\" }, \"Appeal upheld\"); return b.state === \"amended\" && b.version === 5; })()" },
+              {
+                name: "a marker can submit a draft, producing a new record",
+                check: "(() => { const r = { id: \"x\", state: \"draft\", version: 1 }; const n = applyTransition(r, \"submit\", { role: \"marker\" }); return n.state === \"graded\" && n.version === 2 && r.state === \"draft\" && r.version === 1; })()",
+              },
+              {
+                name: "a marker cannot release",
+                check: "(() => { try { applyTransition({ state: \"graded\", version: 2 }, \"release\", { role: \"marker\" }); return false; } catch (e) { return true; } })()",
+              },
+              {
+                name: "a draft cannot be released",
+                check: "(() => { try { applyTransition({ state: \"draft\", version: 1 }, \"release\", { role: \"instructor\" }); return false; } catch (e) { return true; } })()",
+              },
+              {
+                name: "amend needs a non-blank reason",
+                check: "(() => { try { applyTransition({ state: \"released\", version: 3 }, \"amend\", { role: \"instructor\" }, \"   \"); return false; } catch (e) { return true; } })()",
+              },
+              {
+                name: "amended marks can be amended again",
+                check: "(() => { const a = applyTransition({ state: \"released\", version: 3 }, \"amend\", { role: \"instructor\" }, \"Marking error\"); const b = applyTransition(a, \"amend\", { role: \"instructor\" }, \"Appeal upheld\"); return b.state === \"amended\" && b.version === 5; })()",
+              },
             ],
             hints: [
               "Each guard is one if statement that throws. Check them in the order listed.",
@@ -1867,17 +2458,17 @@ On success, return a **new** object with the rule's \`to\` state and \`version\`
               type: "single",
               prompt: "An instructor calls applyTransition on a graded record with action 'amend' and a valid reason. What happens?",
               options: [
-                "It throws, because amend is only allowed from released or amended",
                 "It succeeds, because instructors may amend",
                 "It succeeds, because a reason was given",
                 "It silently does nothing",
+                "It throws, because amend is only allowed from released or amended",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: the from-state guard runs first and rejects it.",
                 "The role is permitted, but the from-state is not.",
                 "The reason guard is never reached.",
                 "Rejected transitions must throw so the caller is told.",
+                "Correct: the from-state guard runs first and rejects it.",
               ],
               explain: "Guards are checked in order; the from-state check fails before role or reason are considered.",
             },
@@ -1885,16 +2476,16 @@ On success, return a **new** object with the rule's \`to\` state and \`version\`
               type: "multi",
               prompt: "Why should a transition function return a new record instead of modifying the existing one? Select all that apply.",
               options: [
-                "The caller can log both the old and the new state",
-                "A failed transition leaves no partial changes",
                 "It makes transitions faster",
+                "A failed transition leaves no partial changes",
+                "The caller can log both the old and the new state",
                 "The version number can be compared to detect concurrent edits",
               ],
-              answers: [0, 1, 3],
+              answers: [1, 2, 3],
               feedback: [
-                "Correct: both versions are available for the audit log.",
-                "Correct: the function throws before anything is built.",
                 "Creating a new object is not faster; correctness is the point.",
+                "Correct: the function throws before anything is built.",
+                "Correct: both versions are available for the audit log.",
                 "Correct: an incrementing version supports optimistic concurrency.",
               ],
               explain: "Immutability preserves history, prevents half-applied changes and supports version checks.",
@@ -1996,9 +2587,18 @@ An append-only table stops accidental edits but not someone with direct database
 
 Audit logs contain personal data: who received which mark, and comments about their work. Apply the same need-to-know access to the log as to grades, and decide a retention period in line with your institution's records policy. An audit trail that anyone on staff can browse is itself a privacy problem.`,
           keyTerms: [
-            { term: "Audit trail", definition: "A chronological record of changes showing who did what, when and why." },
-            { term: "Append-only", definition: "A store where entries can be added but never edited or deleted." },
-            { term: "Silent overwrite", definition: "A change that replaces a value without leaving any record of the previous value." },
+            {
+              term: "Audit trail",
+              definition: "A chronological record of changes showing who did what, when and why.",
+            },
+            {
+              term: "Append-only",
+              definition: "A store where entries can be added but never edited or deleted.",
+            },
+            {
+              term: "Silent overwrite",
+              definition: "A change that replaces a value without leaving any record of the previous value.",
+            },
           ],
           exercise: {
             type: "code",
@@ -2008,16 +2608,52 @@ Audit logs contain personal data: who received which mark, and comments about th
 
 - \`currentValue(log, itemId, learnerId)\` returns the \`newValue\` of the latest entry for that item and learner, or \`null\` if there is none.
 - \`appendChange(log, change)\` returns a **new array** with one extra entry. \`change\` has \`at\`, \`actor\`, \`itemId\`, \`learnerId\`, \`newValue\` and optionally \`reason\`. Throw an \`Error\` if \`actor\` is missing, if \`newValue\` equals the current value, or if there is already a value and \`reason\` is missing or blank. The new entry must include \`seq\` (log length + 1), and \`oldValue\` taken from the current value.`,
-            starter:
-              "function currentValue(log, itemId, learnerId) {\n  const last = log[log.length - 1];\n  return last ? last.newValue : null;\n}\n\nfunction appendChange(log, change) {\n  log.push({ ...change });\n  return log;\n}",
-            solution:
-              "function currentValue(log, itemId, learnerId) {\n  let value = null;\n  for (const e of log) if (e.itemId === itemId && e.learnerId === learnerId) value = e.newValue;\n  return value;\n}\n\nfunction appendChange(log, change) {\n  if (!change.actor) throw new Error(\"actor is required\");\n  const oldValue = currentValue(log, change.itemId, change.learnerId);\n  if (oldValue === change.newValue) throw new Error(\"No change to record\");\n  if (oldValue !== null && (typeof change.reason !== \"string\" || change.reason.trim() === \"\")) {\n    throw new Error(\"A reason is required to change an existing mark\");\n  }\n  const entry = { seq: log.length + 1, at: change.at, actor: change.actor, itemId: change.itemId, learnerId: change.learnerId, oldValue, newValue: change.newValue, reason: change.reason || \"\" };\n  return [...log, entry];\n}",
+            starter: `function currentValue(log, itemId, learnerId) {
+  const last = log[log.length - 1];
+  return last ? last.newValue : null;
+}
+
+function appendChange(log, change) {
+  log.push({ ...change });
+  return log;
+}`,
+            solution: `function currentValue(log, itemId, learnerId) {
+  let value = null;
+  for (const e of log) if (e.itemId === itemId && e.learnerId === learnerId) value = e.newValue;
+  return value;
+}
+
+function appendChange(log, change) {
+  if (!change.actor) throw new Error("actor is required");
+  const oldValue = currentValue(log, change.itemId, change.learnerId);
+  if (oldValue === change.newValue) throw new Error("No change to record");
+  if (oldValue !== null && (typeof change.reason !== "string" || change.reason.trim() === "")) {
+    throw new Error("A reason is required to change an existing mark");
+  }
+  const entry = { seq: log.length + 1, at: change.at, actor: change.actor, itemId: change.itemId, learnerId: change.learnerId, oldValue, newValue: change.newValue, reason: change.reason || "" };
+  return [...log, entry];
+}`,
             tests: [
-              { name: "the first mark needs no reason and records oldValue null", check: "(() => { const log = appendChange([], { at: \"2026-10-20T09:14:03Z\", actor: \"staff-017\", itemId: \"essay-1\", learnerId: \"learner-0042\", newValue: 58 }); return log.length === 1 && log[0].seq === 1 && log[0].oldValue === null && log[0].newValue === 58; })()" },
-              { name: "changing a mark records the old value", check: "(() => { let log = appendChange([], { at: \"t1\", actor: \"staff-017\", itemId: \"essay-1\", learnerId: \"learner-0042\", newValue: 58 }); log = appendChange(log, { at: \"t2\", actor: \"staff-017\", itemId: \"essay-1\", learnerId: \"learner-0042\", newValue: 63, reason: \"Criterion 3 under-scored\" }); return log[1].oldValue === 58 && log[1].seq === 2 && currentValue(log, \"essay-1\", \"learner-0042\") === 63; })()" },
-              { name: "changing a mark without a reason is rejected", check: "(() => { const log = appendChange([], { at: \"t1\", actor: \"staff-017\", itemId: \"essay-1\", learnerId: \"learner-0042\", newValue: 58 }); try { appendChange(log, { at: \"t2\", actor: \"staff-017\", itemId: \"essay-1\", learnerId: \"learner-0042\", newValue: 63, reason: \" \" }); return false; } catch (e) { return true; } })()" },
-              { name: "the original log array is never modified", check: "(() => { const first = appendChange([], { at: \"t1\", actor: \"staff-017\", itemId: \"essay-1\", learnerId: \"learner-0042\", newValue: 58 }); appendChange(first, { at: \"t2\", actor: \"staff-017\", itemId: \"essay-1\", learnerId: \"learner-0042\", newValue: 63, reason: \"Appeal\" }); return first.length === 1; })()" },
-              { name: "current values are tracked per learner and item", check: "(() => { let log = appendChange([], { at: \"t1\", actor: \"s\", itemId: \"essay-1\", learnerId: \"learner-0042\", newValue: 58 }); log = appendChange(log, { at: \"t2\", actor: \"s\", itemId: \"essay-1\", learnerId: \"learner-0043\", newValue: 71 }); return currentValue(log, \"essay-1\", \"learner-0042\") === 58 && currentValue(log, \"lab-1\", \"learner-0042\") === null; })()" },
+              {
+                name: "the first mark needs no reason and records oldValue null",
+                check: "(() => { const log = appendChange([], { at: \"2026-10-20T09:14:03Z\", actor: \"staff-017\", itemId: \"essay-1\", learnerId: \"learner-0042\", newValue: 58 }); return log.length === 1 && log[0].seq === 1 && log[0].oldValue === null && log[0].newValue === 58; })()",
+              },
+              {
+                name: "changing a mark records the old value",
+                check: "(() => { let log = appendChange([], { at: \"t1\", actor: \"staff-017\", itemId: \"essay-1\", learnerId: \"learner-0042\", newValue: 58 }); log = appendChange(log, { at: \"t2\", actor: \"staff-017\", itemId: \"essay-1\", learnerId: \"learner-0042\", newValue: 63, reason: \"Criterion 3 under-scored\" }); return log[1].oldValue === 58 && log[1].seq === 2 && currentValue(log, \"essay-1\", \"learner-0042\") === 63; })()",
+              },
+              {
+                name: "changing a mark without a reason is rejected",
+                check: "(() => { const log = appendChange([], { at: \"t1\", actor: \"staff-017\", itemId: \"essay-1\", learnerId: \"learner-0042\", newValue: 58 }); try { appendChange(log, { at: \"t2\", actor: \"staff-017\", itemId: \"essay-1\", learnerId: \"learner-0042\", newValue: 63, reason: \" \" }); return false; } catch (e) { return true; } })()",
+              },
+              {
+                name: "the original log array is never modified",
+                check: "(() => { const first = appendChange([], { at: \"t1\", actor: \"staff-017\", itemId: \"essay-1\", learnerId: \"learner-0042\", newValue: 58 }); appendChange(first, { at: \"t2\", actor: \"staff-017\", itemId: \"essay-1\", learnerId: \"learner-0042\", newValue: 63, reason: \"Appeal\" }); return first.length === 1; })()",
+              },
+              {
+                name: "current values are tracked per learner and item",
+                check: "(() => { let log = appendChange([], { at: \"t1\", actor: \"s\", itemId: \"essay-1\", learnerId: \"learner-0042\", newValue: 58 }); log = appendChange(log, { at: \"t2\", actor: \"s\", itemId: \"essay-1\", learnerId: \"learner-0043\", newValue: 71 }); return currentValue(log, \"essay-1\", \"learner-0042\") === 58 && currentValue(log, \"lab-1\", \"learner-0042\") === null; })()",
+              },
             ],
             hints: [
               "currentValue must filter by both itemId and learnerId, keeping the last match.",
@@ -2031,16 +2667,16 @@ Audit logs contain personal data: who received which mark, and comments about th
               prompt: "Which fields does an audit entry need so a change can be understood on its own, without replaying earlier entries?",
               options: [
                 "Who, when, what it applied to, old value, new value and reason",
+                "The whole gradebook as it was before the change",
                 "Only the new value and the time",
                 "Only the learner id and the reason",
-                "The whole gradebook as it was before the change",
               ],
               answer: 0,
               feedback: [
                 "Correct: each entry is then self-explanatory.",
+                "A full snapshot per change is wasteful; old and new values are enough.",
                 "Without the old value and the actor, you cannot tell what was overwritten or by whom.",
                 "This omits the values and the actor.",
-                "A full snapshot per change is wasteful; old and new values are enough.",
               ],
               explain: "A good audit entry answers who, when, what, from what, to what and why.",
             },
@@ -2049,15 +2685,15 @@ Audit logs contain personal data: who received which mark, and comments about th
               scenario: "An administrator wants to delete an audit entry because it records a mistaken mark that was later corrected.",
               prompt: "What should the system do?",
               options: [
-                "Refuse; the correction is already recorded as a later entry, and history must stay intact",
                 "Allow it, because administrators are trusted",
+                "Refuse; the correction is already recorded as a later entry, and history must stay intact",
                 "Allow it if the learner agrees",
                 "Edit the entry to show the correct mark instead",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: append-only means no deletions or edits for anyone.",
                 "Trust does not change the rule; deletion destroys evidence.",
+                "Correct: append-only means no deletions or edits for anyone.",
                 "Consent does not make destroying the record appropriate.",
                 "Editing history is exactly what an append-only log forbids.",
               ],
@@ -2126,9 +2762,18 @@ External tools that send scores through 1EdTech's LTI Assignment and Grade Servi
 
 Decide in advance how conflicts are resolved, and write it into your marking procedure: who wins when a moderator and a marker disagree, how the conflict is shown in the interface, and how it appears in the audit trail. Technology can detect a conflict reliably. Only people can resolve it fairly.`,
           keyTerms: [
-            { term: "Lost update", definition: "A change that silently disappears because another save, based on older data, overwrote it." },
-            { term: "Optimistic concurrency", definition: "Each write states the version it was based on and is rejected if the stored version has changed." },
-            { term: "Pessimistic locking", definition: "Preventing others from editing a record while one user holds a lock on it." },
+            {
+              term: "Lost update",
+              definition: "A change that silently disappears because another save, based on older data, overwrote it.",
+            },
+            {
+              term: "Optimistic concurrency",
+              definition: "Each write states the version it was based on and is rejected if the stored version has changed.",
+            },
+            {
+              term: "Pessimistic locking",
+              definition: "Preventing others from editing a record while one user holds a lock on it.",
+            },
           ],
           exercise: {
             type: "code",
@@ -2143,10 +2788,48 @@ Add **two** statements for tutor B:
 2. After reloading, B's save of **70**, based on **version 2**. It must succeed.
 
 Both must use the same guarded pattern as A's save. The script ends by selecting the entry; the result should be 70 points at version 3.`,
-            starter:
-              "CREATE TABLE grade_entries (\n  item_id TEXT NOT NULL,\n  learner_id TEXT NOT NULL,\n  points INTEGER,\n  version INTEGER NOT NULL,\n  PRIMARY KEY (item_id, learner_id)\n);\nINSERT INTO grade_entries VALUES ('essay-2', 'learner-0108', 60, 1);\n\n-- Tutor A's save, read at version 1\nUPDATE grade_entries SET points = 72, version = version + 1\nWHERE item_id = 'essay-2' AND learner_id = 'learner-0108' AND version = 1;\n\n-- Tutor B's first save, read at version 1 (should change nothing)\nUPDATE grade_entries SET points = 65, version = version + 1\nWHERE item_id = 'essay-2' AND learner_id = 'learner-0108';\n\n-- Tutor B's save after reloading at version 2\n\nSELECT learner_id, points, version FROM grade_entries;",
-            solution:
-              "CREATE TABLE grade_entries (\n  item_id TEXT NOT NULL,\n  learner_id TEXT NOT NULL,\n  points INTEGER,\n  version INTEGER NOT NULL,\n  PRIMARY KEY (item_id, learner_id)\n);\nINSERT INTO grade_entries VALUES ('essay-2', 'learner-0108', 60, 1);\n\n-- Tutor A's save, read at version 1\nUPDATE grade_entries SET points = 72, version = version + 1\nWHERE item_id = 'essay-2' AND learner_id = 'learner-0108' AND version = 1;\n\n-- Tutor B's first save, read at version 1 (changes nothing)\nUPDATE grade_entries SET points = 65, version = version + 1\nWHERE item_id = 'essay-2' AND learner_id = 'learner-0108' AND version = 1;\n\n-- Tutor B's save after reloading at version 2\nUPDATE grade_entries SET points = 70, version = version + 1\nWHERE item_id = 'essay-2' AND learner_id = 'learner-0108' AND version = 2;\n\nSELECT learner_id, points, version FROM grade_entries;",
+            starter: `CREATE TABLE grade_entries (
+  item_id TEXT NOT NULL,
+  learner_id TEXT NOT NULL,
+  points INTEGER,
+  version INTEGER NOT NULL,
+  PRIMARY KEY (item_id, learner_id)
+);
+INSERT INTO grade_entries VALUES ('essay-2', 'learner-0108', 60, 1);
+
+-- Tutor A's save, read at version 1
+UPDATE grade_entries SET points = 72, version = version + 1
+WHERE item_id = 'essay-2' AND learner_id = 'learner-0108' AND version = 1;
+
+-- Tutor B's first save, read at version 1 (should change nothing)
+UPDATE grade_entries SET points = 65, version = version + 1
+WHERE item_id = 'essay-2' AND learner_id = 'learner-0108';
+
+-- Tutor B's save after reloading at version 2
+
+SELECT learner_id, points, version FROM grade_entries;`,
+            solution: `CREATE TABLE grade_entries (
+  item_id TEXT NOT NULL,
+  learner_id TEXT NOT NULL,
+  points INTEGER,
+  version INTEGER NOT NULL,
+  PRIMARY KEY (item_id, learner_id)
+);
+INSERT INTO grade_entries VALUES ('essay-2', 'learner-0108', 60, 1);
+
+-- Tutor A's save, read at version 1
+UPDATE grade_entries SET points = 72, version = version + 1
+WHERE item_id = 'essay-2' AND learner_id = 'learner-0108' AND version = 1;
+
+-- Tutor B's first save, read at version 1 (changes nothing)
+UPDATE grade_entries SET points = 65, version = version + 1
+WHERE item_id = 'essay-2' AND learner_id = 'learner-0108' AND version = 1;
+
+-- Tutor B's save after reloading at version 2
+UPDATE grade_entries SET points = 70, version = version + 1
+WHERE item_id = 'essay-2' AND learner_id = 'learner-0108' AND version = 2;
+
+SELECT learner_id, points, version FROM grade_entries;`,
             verify: "SELECT learner_id, points, version FROM grade_entries",
             hints: [
               "B's first UPDATE is missing the version condition, so it overwrites A's work.",
@@ -2159,17 +2842,17 @@ Both must use the same guarded pattern as A's save. The script ends by selecting
               type: "single",
               prompt: "Tutor B sends UPDATE ... WHERE ... AND version = 4, but the stored version is 5. What happens?",
               options: [
-                "No rows change, and the application should tell B to reload",
-                "B's change overwrites the newer one",
                 "The database raises a syntax error",
                 "The version is reset to 4",
+                "No rows change, and the application should tell B to reload",
+                "B's change overwrites the newer one",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: the WHERE clause matches nothing, which signals a conflict.",
-                "That is the lost update the version check prevents.",
                 "The statement is valid; it simply matches zero rows.",
                 "Versions only ever increase on successful writes.",
+                "Correct: the WHERE clause matches nothing, which signals a conflict.",
+                "That is the lost update the version check prevents.",
               ],
               explain: "A version mismatch makes the guarded UPDATE a no-op, which the application reports as a conflict.",
             },
@@ -2178,17 +2861,17 @@ Both must use the same guarded pattern as A's save. The script ends by selecting
               scenario: "A developer writes: read the entry, compare its version in JavaScript, and if it matches, run an UPDATE without a version condition.",
               prompt: "What is wrong with this approach?",
               options: [
-                "Another save can happen between the check and the write, so updates can still be lost",
-                "Nothing, it is equivalent to a guarded UPDATE",
                 "JavaScript cannot compare integers reliably",
+                "Nothing, it is equivalent to a guarded UPDATE",
                 "It will lock the row for too long",
+                "Another save can happen between the check and the write, so updates can still be lost",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: the check and the write must be one atomic statement.",
-                "It is not equivalent: there is a gap between check and write.",
                 "Integer comparison is exact; the problem is timing.",
+                "It is not equivalent: there is a gap between check and write.",
                 "There is no lock in this approach, which is part of the problem.",
+                "Correct: the check and the write must be one atomic statement.",
               ],
               explain: "Put the version condition in the UPDATE's WHERE clause so the database checks and writes atomically.",
             },
@@ -2199,8 +2882,16 @@ Both must use the same guarded pattern as A's save. The script ends by selecting
             "LTI AGS applies the same principle with strictly increasing score timestamps.",
           ],
           resources: [
-            { title: "Optimistic concurrency control (Wikipedia)", url: "https://en.wikipedia.org/wiki/Optimistic_concurrency_control", note: "Background on version-checked writes" },
-            { title: "1EdTech LTI Assignment and Grade Services 2.0", url: "https://www.imsglobal.org/spec/lti-ags/v2p0", note: "See the score service rules on timestamps" },
+            {
+              title: "Optimistic concurrency control (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Optimistic_concurrency_control",
+              note: "Background on version-checked writes",
+            },
+            {
+              title: "1EdTech LTI Assignment and Grade Services 2.0",
+              url: "https://www.imsglobal.org/spec/lti-ags/v2p0",
+              note: "See the score service rules on timestamps",
+            },
           ],
         },
       ],
@@ -2213,16 +2904,16 @@ Both must use the same guarded pattern as A's save. The script ends by selecting
             prompt: "What should the workflow require instead?",
             options: [
               "An amend transition with a reason, which notifies the learner and is logged",
-              "Reopen to draft, fix it and release again",
-              "Edit the value directly in the database",
               "Leave it, because released marks cannot change",
+              "Edit the value directly in the database",
+              "Reopen to draft, fix it and release again",
             ],
             answer: 0,
             feedback: [
               "Correct: post-release changes go through amend, which leaves a visible trail.",
-              "There is deliberately no released-to-draft transition, because it would allow silent changes.",
-              "Direct edits bypass the guards and the audit log.",
               "Released marks can be corrected, through the amend path.",
+              "Direct edits bypass the guards and the audit log.",
+              "There is deliberately no released-to-draft transition, because it would allow silent changes.",
             ],
             explain: "Released marks change only through amend, with a reason, a notification and a log entry.",
           },
@@ -2230,7 +2921,13 @@ Both must use the same guarded pattern as A's save. The script ends by selecting
             type: "debug",
             language: "javascript",
             prompt: "This transition function lets markers release grades. Click the line with the bug.",
-            code: "function applyTransition(record, action, actor, reason) {\n  const rule = TRANSITIONS[action];\n  if (!rule) throw new Error(\"Unknown action\");\n  if (!rule.from.includes(record.state)) throw new Error(\"Bad state\");\n  if (rule.roles.includes(actor.id)) throw new Error(\"Role not allowed\");\n  return { ...record, state: rule.to, version: record.version + 1 };\n}",
+            code: `function applyTransition(record, action, actor, reason) {
+  const rule = TRANSITIONS[action];
+  if (!rule) throw new Error("Unknown action");
+  if (!rule.from.includes(record.state)) throw new Error("Bad state");
+  if (rule.roles.includes(actor.id)) throw new Error("Role not allowed");
+  return { ...record, state: rule.to, version: record.version + 1 };
+}`,
             answerLine: 5,
             fix: "  if (!rule.roles.includes(actor.role)) throw new Error(\"Role not allowed\");",
             explain: "The guard checks actor.id instead of actor.role and is missing the negation, so it never rejects unauthorised roles.",
@@ -2239,17 +2936,17 @@ Both must use the same guarded pattern as A's save. The script ends by selecting
             type: "multi",
             prompt: "Which are properties of a well-designed grade audit log? Select all that apply.",
             options: [
+              "Changing an existing mark requires a reason",
+              "Only changes made by administrators are logged",
               "Entries are never edited or deleted",
               "Each entry stores both the old and the new value",
-              "Only changes made by administrators are logged",
-              "Changing an existing mark requires a reason",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 2, 3],
             feedback: [
+              "Correct: this prevents silent, unexplained changes.",
+              "Every change, by anyone or any automated process, must be logged.",
               "Correct: append-only.",
               "Correct: each entry explains itself.",
-              "Every change, by anyone or any automated process, must be logged.",
-              "Correct: this prevents silent, unexplained changes.",
             ],
             explain: "Append-only, self-describing entries with mandatory reasons make every change accountable.",
           },
@@ -2263,17 +2960,17 @@ Both must use the same guarded pattern as A's save. The script ends by selecting
             type: "single",
             prompt: "According to LTI Assignment and Grade Services, what must a platform do with an incoming score whose timestamp is older than the last one on record for that user and line item?",
             options: [
+              "Delete the line item",
               "Not update the result with it",
               "Always apply it, because the tool is authoritative",
               "Average the old and new scores",
-              "Delete the line item",
             ],
-            answer: 0,
+            answer: 1,
             feedback: [
+              "Nothing in the rule involves deleting line items.",
               "Correct: the platform must not update a result if the last timestamp on record is later than the incoming score.",
               "Applying out-of-date scores would allow lost updates.",
               "The specification does not average scores.",
-              "Nothing in the rule involves deleting line items.",
             ],
             explain: "Strictly increasing timestamps play the same role as version numbers: stale writes must not win.",
           },
@@ -2369,10 +3066,22 @@ Letting a marker submit a rubric with a criterion left unselected, which the eng
 
 Publish the rubric with the assignment brief, not with the marks. Learners use it to plan and self-assess, which is where much of its value lies. Then link each released grade to the selected levels and their descriptors, so feedback says exactly which descriptor the work matched and what the next level up looks like.`,
           keyTerms: [
-            { term: "Analytic rubric", definition: "A rubric that scores each criterion separately." },
-            { term: "Holistic rubric", definition: "A rubric with a single scale applied to the work as a whole." },
-            { term: "Descriptor", definition: "The text describing what performance at a given level looks like for a criterion." },
-            { term: "Normalised rubric score", definition: "A score computed relative to the lowest and highest possible totals, so the lowest selections give 0%." },
+            {
+              term: "Analytic rubric",
+              definition: "A rubric that scores each criterion separately.",
+            },
+            {
+              term: "Holistic rubric",
+              definition: "A rubric with a single scale applied to the work as a whole.",
+            },
+            {
+              term: "Descriptor",
+              definition: "The text describing what performance at a given level looks like for a criterion.",
+            },
+            {
+              term: "Normalised rubric score",
+              definition: "A score computed relative to the lowest and highest possible totals, so the lowest selections give 0%.",
+            },
           ],
           exercise: {
             type: "code",
@@ -2382,16 +3091,50 @@ Publish the rubric with the assignment brief, not with the marks. Learners use i
 
 - Throw an \`Error\` if any criterion has no selection, or the selection is not one of its levels.
 - Return \`maxPoints × Σ(chosen − min) / Σ(max − min)\`, without rounding.`,
-            starter:
-              "function rubricScore(rubric, selections, maxPoints) {\n  let total = 0;\n  let possible = 0;\n  for (const criterion of rubric) {\n    total += selections[criterion.id] || 0;\n    possible += Math.max(...criterion.levels);\n  }\n  return maxPoints * total / possible;\n}",
-            solution:
-              "function rubricScore(rubric, selections, maxPoints) {\n  let gained = 0;\n  let range = 0;\n  for (const criterion of rubric) {\n    const chosen = selections[criterion.id];\n    if (chosen === undefined) throw new Error(\"No level selected for \" + criterion.id);\n    if (!criterion.levels.includes(chosen)) throw new Error(\"Invalid level for \" + criterion.id);\n    const min = Math.min(...criterion.levels);\n    const max = Math.max(...criterion.levels);\n    gained += chosen - min;\n    range += max - min;\n  }\n  return maxPoints * gained / range;\n}",
+            starter: `function rubricScore(rubric, selections, maxPoints) {
+  let total = 0;
+  let possible = 0;
+  for (const criterion of rubric) {
+    total += selections[criterion.id] || 0;
+    possible += Math.max(...criterion.levels);
+  }
+  return maxPoints * total / possible;
+}`,
+            solution: `function rubricScore(rubric, selections, maxPoints) {
+  let gained = 0;
+  let range = 0;
+  for (const criterion of rubric) {
+    const chosen = selections[criterion.id];
+    if (chosen === undefined) throw new Error("No level selected for " + criterion.id);
+    if (!criterion.levels.includes(chosen)) throw new Error("Invalid level for " + criterion.id);
+    const min = Math.min(...criterion.levels);
+    const max = Math.max(...criterion.levels);
+    gained += chosen - min;
+    range += max - min;
+  }
+  return maxPoints * gained / range;
+}`,
             tests: [
-              { name: "normalises against the minimum level", check: "Math.abs(rubricScore([{ id: \"argument\", levels: [1, 2, 3, 4] }, { id: \"evidence\", levels: [1, 2, 3, 4] }], { argument: 2, evidence: 3 }, 100) - 50) < 1e-9" },
-              { name: "lowest levels everywhere give 0", check: "rubricScore([{ id: \"argument\", levels: [1, 2, 3, 4] }, { id: \"evidence\", levels: [1, 2, 3, 4] }], { argument: 1, evidence: 1 }, 100) === 0" },
-              { name: "weighted criteria via level points", check: "Math.abs(rubricScore([{ id: \"argument\", levels: [0, 4, 8, 12] }, { id: \"evidence\", levels: [0, 2, 4, 6] }, { id: \"style\", levels: [0, 1, 2] }], { argument: 8, evidence: 6, style: 1 }, 40) - 30) < 1e-9" },
-              { name: "a missing selection is rejected", check: "(() => { try { rubricScore([{ id: \"argument\", levels: [0, 1, 2] }, { id: \"style\", levels: [0, 1, 2] }], { argument: 2 }, 10); return false; } catch (e) { return true; } })()" },
-              { name: "an invalid level is rejected", check: "(() => { try { rubricScore([{ id: \"argument\", levels: [0, 1, 2] }], { argument: 5 }, 10); return false; } catch (e) { return true; } })()" },
+              {
+                name: "normalises against the minimum level",
+                check: "Math.abs(rubricScore([{ id: \"argument\", levels: [1, 2, 3, 4] }, { id: \"evidence\", levels: [1, 2, 3, 4] }], { argument: 2, evidence: 3 }, 100) - 50) < 1e-9",
+              },
+              {
+                name: "lowest levels everywhere give 0",
+                check: "rubricScore([{ id: \"argument\", levels: [1, 2, 3, 4] }, { id: \"evidence\", levels: [1, 2, 3, 4] }], { argument: 1, evidence: 1 }, 100) === 0",
+              },
+              {
+                name: "weighted criteria via level points",
+                check: "Math.abs(rubricScore([{ id: \"argument\", levels: [0, 4, 8, 12] }, { id: \"evidence\", levels: [0, 2, 4, 6] }, { id: \"style\", levels: [0, 1, 2] }], { argument: 8, evidence: 6, style: 1 }, 40) - 30) < 1e-9",
+              },
+              {
+                name: "a missing selection is rejected",
+                check: "(() => { try { rubricScore([{ id: \"argument\", levels: [0, 1, 2] }, { id: \"style\", levels: [0, 1, 2] }], { argument: 2 }, 10); return false; } catch (e) { return true; } })()",
+              },
+              {
+                name: "an invalid level is rejected",
+                check: "(() => { try { rubricScore([{ id: \"argument\", levels: [0, 1, 2] }], { argument: 5 }, 10); return false; } catch (e) { return true; } })()",
+              },
             ],
             hints: [
               "Use Math.min(...criterion.levels) and Math.max(...criterion.levels) for each criterion.",
@@ -2404,17 +3147,17 @@ Publish the rubric with the assignment brief, not with the marks. Learners use i
               type: "single",
               prompt: "Which descriptor is most useful for the 'Use of evidence' criterion at the top level?",
               options: [
+                "Evidence is better than at the level below",
+                "Uses lots of sources",
                 "Supports every main claim with a relevant, cited source and explains how the source supports it",
                 "Excellent use of evidence",
-                "Uses lots of sources",
-                "Evidence is better than at the level below",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
+                "Relative wording cannot be applied without already knowing the level below.",
+                "Quantity is not quality; many irrelevant sources would satisfy it.",
                 "Correct: it describes observable features that a learner can aim for and a marker can check.",
                 "This repeats the level name and gives nothing to look for.",
-                "Quantity is not quality; many irrelevant sources would satisfy it.",
-                "Relative wording cannot be applied without already knowing the level below.",
               ],
               explain: "Good descriptors describe observable qualities of the work.",
             },
@@ -2422,13 +3165,13 @@ Publish the rubric with the assignment brief, not with the marks. Learners use i
               type: "scenario",
               scenario: "A creative portfolio is judged on how well its pieces work together as a coherent body of work. Splitting the judgement into separate criteria produces scores that markers feel misrepresent the portfolio.",
               prompt: "Which rubric type fits best?",
-              options: ["Holistic", "Analytic", "No rubric at all", "A checklist of required files"],
-              answer: 0,
+              options: ["Analytic", "A checklist of required files", "No rubric at all", "Holistic"],
+              answer: 3,
               feedback: [
-                "Correct: when the parts interact, a single overall judgement against calibrated descriptions can be more valid.",
                 "Analytic rubrics suit separable criteria, which this case lacks.",
-                "Without a rubric, consistency between markers depends entirely on individual judgement.",
                 "A checklist confirms completeness but not quality.",
+                "Without a rubric, consistency between markers depends entirely on individual judgement.",
+                "Correct: when the parts interact, a single overall judgement against calibrated descriptions can be more valid.",
               ],
               explain: "Choose holistic rubrics for integrated performances and analytic rubrics when learners need criterion-level feedback.",
             },
@@ -2439,8 +3182,16 @@ Publish the rubric with the assignment brief, not with the marks. Learners use i
             "Decide whether rubric totals are normalised against the minimum level, and show the method to learners.",
           ],
           resources: [
-            { title: "Moodle Docs: Rubrics", url: "https://docs.moodle.org/en/Rubrics", note: "Rubric scoring and its normalisation formula" },
-            { title: "Rubric (academic) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Rubric_(academic)", note: "General background on rubric types" },
+            {
+              title: "Moodle Docs: Rubrics",
+              url: "https://docs.moodle.org/en/Rubrics",
+              note: "Rubric scoring and its normalisation formula",
+            },
+            {
+              title: "Rubric (academic) (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Rubric_(academic)",
+              note: "General background on rubric types",
+            },
           ],
         },
         {
@@ -2509,9 +3260,18 @@ Second marking adds data: both marks, who gave each, whether the second was blin
 
 Moderation data is also a quality signal. If one marker's marks are consistently escalated, or one criterion produces most discrepancies, that tells the module team where to focus calibration next time. Report these patterns to the team in aggregate, as a development tool, not as a league table of markers.`,
           keyTerms: [
-            { term: "Calibration", definition: "Markers independently marking shared samples and discussing differences before main marking begins." },
-            { term: "Blind double marking", definition: "Second marking without seeing the first mark." },
-            { term: "Discrepancy threshold", definition: "The largest difference between two marks that can be reconciled without escalation." },
+            {
+              term: "Calibration",
+              definition: "Markers independently marking shared samples and discussing differences before main marking begins.",
+            },
+            {
+              term: "Blind double marking",
+              definition: "Second marking without seeing the first mark.",
+            },
+            {
+              term: "Discrepancy threshold",
+              definition: "The largest difference between two marks that can be reconciled without escalation.",
+            },
           ],
           exercise: {
             type: "code",
@@ -2522,15 +3282,37 @@ Moderation data is also a quality signal. If one marker's marks are consistently
 - If the marks differ by **more than** \`threshold\`, return \`{ status: "escalate", reason: "difference" }\`.
 - Otherwise, if one mark is below \`passMark\` and the other is at or above it, return \`{ status: "escalate", reason: "boundary" }\`.
 - Otherwise return \`{ status: "agreed", mark }\` where \`mark\` is the average rounded half up to a whole number.`,
-            starter: "function reconcile(markA, markB, policy) {\n  return { status: \"agreed\", mark: Math.round((markA + markB) / 2) };\n}",
-            solution:
-              "function reconcile(markA, markB, policy) {\n  if (Math.abs(markA - markB) > policy.threshold) return { status: \"escalate\", reason: \"difference\" };\n  const low = Math.min(markA, markB);\n  const high = Math.max(markA, markB);\n  if (low < policy.passMark && high >= policy.passMark) return { status: \"escalate\", reason: \"boundary\" };\n  return { status: \"agreed\", mark: Math.floor((markA + markB + 1) / 2) };\n}",
+            starter: `function reconcile(markA, markB, policy) {
+  return { status: "agreed", mark: Math.round((markA + markB) / 2) };
+}`,
+            solution: `function reconcile(markA, markB, policy) {
+  if (Math.abs(markA - markB) > policy.threshold) return { status: "escalate", reason: "difference" };
+  const low = Math.min(markA, markB);
+  const high = Math.max(markA, markB);
+  if (low < policy.passMark && high >= policy.passMark) return { status: "escalate", reason: "boundary" };
+  return { status: "agreed", mark: Math.floor((markA + markB + 1) / 2) };
+}`,
             tests: [
-              { name: "close marks are averaged", check: "(() => { const r = reconcile(62, 66, { threshold: 8, passMark: 40 }); return r.status === \"agreed\" && r.mark === 64; })()" },
-              { name: "halves round up", check: "reconcile(63, 66, { threshold: 8, passMark: 40 }).mark === 65" },
-              { name: "large differences escalate", check: "(() => { const r = reconcile(62, 71, { threshold: 8, passMark: 40 }); return r.status === \"escalate\" && r.reason === \"difference\"; })()" },
-              { name: "a difference equal to the threshold is agreed", check: "reconcile(60, 68, { threshold: 8, passMark: 40 }).status === \"agreed\"" },
-              { name: "marks straddling the pass mark escalate", check: "(() => { const r = reconcile(38, 43, { threshold: 8, passMark: 40 }); const s = reconcile(40, 39, { threshold: 8, passMark: 40 }); return r.reason === \"boundary\" && s.reason === \"boundary\" && reconcile(40, 42, { threshold: 8, passMark: 40 }).status === \"agreed\"; })()" },
+              {
+                name: "close marks are averaged",
+                check: "(() => { const r = reconcile(62, 66, { threshold: 8, passMark: 40 }); return r.status === \"agreed\" && r.mark === 64; })()",
+              },
+              {
+                name: "halves round up",
+                check: "reconcile(63, 66, { threshold: 8, passMark: 40 }).mark === 65",
+              },
+              {
+                name: "large differences escalate",
+                check: "(() => { const r = reconcile(62, 71, { threshold: 8, passMark: 40 }); return r.status === \"escalate\" && r.reason === \"difference\"; })()",
+              },
+              {
+                name: "a difference equal to the threshold is agreed",
+                check: "reconcile(60, 68, { threshold: 8, passMark: 40 }).status === \"agreed\"",
+              },
+              {
+                name: "marks straddling the pass mark escalate",
+                check: "(() => { const r = reconcile(38, 43, { threshold: 8, passMark: 40 }); const s = reconcile(40, 39, { threshold: 8, passMark: 40 }); return r.reason === \"boundary\" && s.reason === \"boundary\" && reconcile(40, 42, { threshold: 8, passMark: 40 }).status === \"agreed\"; })()",
+              },
             ],
             hints: [
               "Check the difference first with Math.abs(markA - markB) > policy.threshold.",
@@ -2544,15 +3326,15 @@ Moderation data is also a quality signal. If one marker's marks are consistently
               prompt: "Policy: threshold 10, pass mark 50. First mark 47, second mark 52. What happens?",
               options: [
                 "Escalate, because the marks straddle the pass mark",
-                "Agreed at 50, because the difference is within the threshold",
                 "Agreed at 47, because the first marker decides",
+                "Agreed at 50, because the difference is within the threshold",
                 "Escalate, because the difference exceeds the threshold",
               ],
               answer: 0,
               feedback: [
                 "Correct: a small difference still matters when it decides pass or fail.",
-                "The boundary rule overrides automatic averaging here.",
                 "The policy does not give the first marker priority.",
+                "The boundary rule overrides automatic averaging here.",
                 "The difference is 5, within the threshold of 10.",
               ],
               explain: "Pairs that straddle a critical boundary are escalated regardless of the size of the difference.",
@@ -2561,17 +3343,17 @@ Moderation data is also a quality signal. If one marker's marks are consistently
               type: "multi",
               prompt: "Which statements about calibration are accurate? Select all that apply.",
               options: [
-                "It happens before main marking begins",
-                "Markers independently mark the same samples, then discuss differences",
                 "It can reveal ambiguous rubric descriptors",
                 "It replaces the need for any moderation afterwards",
+                "It happens before main marking begins",
+                "Markers independently mark the same samples, then discuss differences",
               ],
-              answers: [0, 1, 2],
+              answers: [0, 2, 3],
               feedback: [
-                "Correct: calibration aligns interpretations up front.",
-                "Correct: independent marking first, then discussion.",
                 "Correct: descriptors that markers read differently show up quickly.",
                 "Calibration reduces inconsistency but does not remove the need for checks afterwards.",
+                "Correct: calibration aligns interpretations up front.",
+                "Correct: independent marking first, then discussion.",
               ],
               explain: "Calibration aligns markers early; moderation still checks the outcome.",
             },
@@ -2650,9 +3432,18 @@ Revealing identities before moderation is complete "to save time". Moderators th
 
 Anonymous marking reduces one source of bias. It does not fix ambiguous rubrics, inconsistent markers or assessment designs that disadvantage some learners. Treat it as one layer alongside calibration, clear descriptors and moderation, and monitor outcomes in aggregate to check whether the layers are working.`,
           keyTerms: [
-            { term: "Anonymous marking", definition: "Marking with learner identities hidden from markers until marks are finalised." },
-            { term: "Candidate number", definition: "A pseudonymous identifier used in place of a learner's identity during marking." },
-            { term: "Side channel", definition: "An indirect route by which hidden information leaks, such as a name in a file name." },
+            {
+              term: "Anonymous marking",
+              definition: "Marking with learner identities hidden from markers until marks are finalised.",
+            },
+            {
+              term: "Candidate number",
+              definition: "A pseudonymous identifier used in place of a learner's identity during marking.",
+            },
+            {
+              term: "Side channel",
+              definition: "An indirect route by which hidden information leaks, such as a name in a file name.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -2660,17 +3451,40 @@ Anonymous marking reduces one source of bias. It does not fix ambiguous rubrics,
             prompt: "Sort each piece of information by whether a marker should see it while marks are anonymous.",
             categories: ["Visible to markers", "Hidden until reveal"],
             items: [
-              { text: "The candidate number, such as candidate-7004", category: "Visible to markers" },
-              { text: "The submitted work, with names removed from the file and its metadata", category: "Visible to markers" },
-              { text: "The rubric and its level descriptors", category: "Visible to markers" },
-              { text: "The learner's name and email address", category: "Hidden until reveal" },
-              { text: "Details of an approved extension and its reason", category: "Hidden until reveal" },
-              { text: "The same learner's marks on earlier assignments", category: "Hidden until reveal" },
-              { text: "The learner's profile photo", category: "Hidden until reveal" },
-              { text: "The mapping between learner ids and candidate numbers", category: "Hidden until reveal" },
+              {
+                text: "The candidate number, such as candidate-7004",
+                category: "Visible to markers",
+              },
+              {
+                text: "The submitted work, with names removed from the file and its metadata",
+                category: "Visible to markers",
+              },
+              {
+                text: "The rubric and its level descriptors",
+                category: "Visible to markers",
+              },
+              {
+                text: "The learner's name and email address",
+                category: "Hidden until reveal",
+              },
+              {
+                text: "Details of an approved extension and its reason",
+                category: "Hidden until reveal",
+              },
+              {
+                text: "The same learner's marks on earlier assignments",
+                category: "Hidden until reveal",
+              },
+              {
+                text: "The learner's profile photo",
+                category: "Hidden until reveal",
+              },
+              {
+                text: "The mapping between learner ids and candidate numbers",
+                category: "Hidden until reveal",
+              },
             ],
-            explain:
-              "Markers need the work, the rubric and a stable pseudonym. Identity, personal circumstances and past performance are hidden, and adjustments are applied by the system rather than by the marker.",
+            explain: "Markers need the work, the rubric and a stable pseudonym. Identity, personal circumstances and past performance are hidden, and adjustments are applied by the system rather than by the marker.",
           },
           check: [
             {
@@ -2678,17 +3492,17 @@ Anonymous marking reduces one source of bias. It does not fix ambiguous rubrics,
               scenario: "Candidate numbers are assigned in class-list order: the first learner alphabetically is candidate-7001, the second candidate-7002, and so on.",
               prompt: "What is the problem?",
               options: [
-                "Anyone with the class list can reverse the mapping, so marking is not really anonymous",
-                "Candidate numbers must start at 1",
-                "Sequential numbers make the database slower",
                 "There is no problem as long as names are hidden",
+                "Anyone with the class list can reverse the mapping, so marking is not really anonymous",
+                "Sequential numbers make the database slower",
+                "Candidate numbers must start at 1",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: a predictable mapping is not anonymous. Shuffle with an unpredictable source.",
-                "The starting number is irrelevant.",
-                "Performance is not the issue.",
                 "Hiding names is pointless if the number reveals them.",
+                "Correct: a predictable mapping is not anonymous. Shuffle with an unpredictable source.",
+                "Performance is not the issue.",
+                "The starting number is irrelevant.",
               ],
               explain: "Candidate numbers must not be derivable from information markers can obtain.",
             },
@@ -2696,17 +3510,17 @@ Anonymous marking reduces one source of bias. It does not fix ambiguous rubrics,
               type: "single",
               prompt: "When should identities be revealed in an anonymous marking workflow?",
               options: [
-                "After marking and moderation are complete, as a logged transition by a named role",
                 "As soon as each first mark is entered",
-                "Before second marking, so the second marker has context",
                 "Never, even to administrators",
+                "After marking and moderation are complete, as a logged transition by a named role",
+                "Before second marking, so the second marker has context",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: the reveal comes after the stages anonymity protects.",
                 "Revealing early exposes second marking and moderation to bias.",
-                "Second marking benefits most from anonymity.",
                 "Marks must eventually be attached to learners for release and records.",
+                "Correct: the reveal comes after the stages anonymity protects.",
+                "Second marking benefits most from anonymity.",
               ],
               explain: "Reveal is a guarded, logged step after moderation and before release.",
             },
@@ -2716,7 +3530,13 @@ Anonymous marking reduces one source of bias. It does not fix ambiguous rubrics,
             "Side channels such as file names, visible extensions and previous marks break anonymity.",
             "Anonymity reduces one source of bias; combine it with calibration, clear rubrics and moderation.",
           ],
-          resources: [{ title: "MDN: Crypto.getRandomValues()", url: "https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues", note: "Unpredictable random values for assigning candidate numbers" }],
+          resources: [
+            {
+              title: "MDN: Crypto.getRandomValues()",
+              url: "https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues",
+              note: "Unpredictable random values for assigning candidate numbers",
+            },
+          ],
         },
       ],
       assessment: {
@@ -2725,13 +3545,13 @@ Anonymous marking reduces one source of bias. It does not fix ambiguous rubrics,
           {
             type: "single",
             prompt: "A rubric has two criteria with levels worth 1 to 4. A marker selects 3 and 4. Using Moodle-style normalisation against the minimum, what percentage is that?",
-            options: ["83.3%", "87.5%", "75.0%", "100%"],
-            answer: 0,
+            options: ["87.5%", "75.0%", "100%", "83.3%"],
+            answer: 3,
             feedback: [
-              "Correct: ((3 − 1) + (4 − 1)) / ((4 − 1) + (4 − 1)) = 5 / 6.",
               "That is the raw sum, 7 / 8, without normalisation.",
               "That does not follow from either method.",
               "Only the highest level on both criteria would give 100%.",
+              "Correct: ((3 − 1) + (4 − 1)) / ((4 − 1) + (4 − 1)) = 5 / 6.",
             ],
             explain: "Normalisation subtracts each criterion's minimum from both the selection and the maximum.",
           },
@@ -2739,7 +3559,12 @@ Anonymous marking reduces one source of bias. It does not fix ambiguous rubrics,
             type: "scenario",
             scenario: "Policy: threshold 6, pass mark 40. First mark 55, second mark 63.",
             prompt: "What should the system do?",
-            options: ["Escalate for discussion or third marking", "Agree at 59", "Agree at 55", "Agree at 63"],
+            options: [
+              "Escalate for discussion or third marking",
+              "Agree at 59",
+              "Agree at 55",
+              "Agree at 63",
+            ],
             answer: 0,
             feedback: [
               "Correct: the difference of 8 exceeds the threshold of 6.",
@@ -2753,16 +3578,16 @@ Anonymous marking reduces one source of bias. It does not fix ambiguous rubrics,
             type: "multi",
             prompt: "Which of these leak identity during anonymous marking? Select all that apply.",
             options: [
-              "A submission file named with the learner's full name",
               "A marker notification saying 'Amara has submitted'",
               "A shuffled candidate number",
+              "A submission file named with the learner's full name",
               "An extension reason visible on the marking screen",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 2, 3],
             feedback: [
-              "Correct: file names are a common side channel.",
               "Correct: notifications must use candidate numbers too.",
               "A shuffled pseudonym is the intended identifier.",
+              "Correct: file names are a common side channel.",
               "Correct: it reveals personal circumstances and can identify the learner.",
             ],
             explain: "Anonymity must hold across files, notifications and every screen markers use.",
@@ -2777,7 +3602,13 @@ Anonymous marking reduces one source of bias. It does not fix ambiguous rubrics,
             type: "debug",
             language: "javascript",
             prompt: "This reconciliation rule should escalate pairs that straddle the pass mark. Click the line with the bug.",
-            code: "function reconcile(a, b, policy) {\n  if (Math.abs(a - b) > policy.threshold) return { status: \"escalate\" };\n  const low = Math.min(a, b);\n  const high = Math.max(a, b);\n  if (low <= policy.passMark && high > policy.passMark) return { status: \"escalate\" };\n  return { status: \"agreed\", mark: Math.floor((a + b + 1) / 2) };\n}",
+            code: `function reconcile(a, b, policy) {
+  if (Math.abs(a - b) > policy.threshold) return { status: "escalate" };
+  const low = Math.min(a, b);
+  const high = Math.max(a, b);
+  if (low <= policy.passMark && high > policy.passMark) return { status: "escalate" };
+  return { status: "agreed", mark: Math.floor((a + b + 1) / 2) };
+}`,
             answerLine: 5,
             fix: "  if (low < policy.passMark && high >= policy.passMark) return { status: \"escalate\" };",
             explain: "A mark equal to the pass mark is a pass, so the straddle test is low < passMark and high >= passMark. The buggy version treats 40 as failing and misses a 39 and 40 pair.",
@@ -2785,9 +3616,13 @@ Anonymous marking reduces one source of bias. It does not fix ambiguous rubrics,
           {
             type: "short",
             prompt: "Explain when you would choose a holistic rubric over an analytic one, and what you would do to keep holistic marking consistent.",
-            modelAnswer:
-              "Choose a holistic rubric when the qualities being judged interact so strongly that scoring them separately would misrepresent the work, such as a portfolio judged as a coherent whole. Because a single judgement depends heavily on interpretation, keep it consistent through calibration on shared samples, clear level descriptions with exemplars, and moderation by sampling or second marking.",
-            keyPoints: ["Holistic suits integrated performances where parts interact", "Analytic gives criterion-level feedback", "Calibration on shared samples", "Moderation or second marking checks consistency"],
+            modelAnswer: "Choose a holistic rubric when the qualities being judged interact so strongly that scoring them separately would misrepresent the work, such as a portfolio judged as a coherent whole. Because a single judgement depends heavily on interpretation, keep it consistent through calibration on shared samples, clear level descriptions with exemplars, and moderation by sampling or second marking.",
+            keyPoints: [
+              "Holistic suits integrated performances where parts interact",
+              "Analytic gives criterion-level feedback",
+              "Calibration on shared samples",
+              "Moderation or second marking checks consistency",
+            ],
           },
         ],
       },
@@ -2863,9 +3698,18 @@ Showing an excused item as a blank cell. Sighted learners guess, screen-reader u
 
 Test the learner view with a screen reader and with colour removed (most operating systems have a greyscale display filter) before each term. Both take minutes, and they catch the most common failures. The [Digital Classroom Accessibility](#/course/digital-classroom-accessibility) course covers accessible design in depth.`,
           keyTerms: [
-            { term: "Actionable feedback", definition: "Feedback that names a specific next step the learner can take." },
-            { term: "Scheduled release", definition: "Making an item's results visible to all learners at one planned time, usually after moderation." },
-            { term: "Use of Color (WCAG 1.4.1)", definition: "The requirement that colour is not the only visual means of conveying information." },
+            {
+              term: "Actionable feedback",
+              definition: "Feedback that names a specific next step the learner can take.",
+            },
+            {
+              term: "Scheduled release",
+              definition: "Making an item's results visible to all learners at one planned time, usually after moderation.",
+            },
+            {
+              term: "Use of Color (WCAG 1.4.1)",
+              definition: "The requirement that colour is not the only visual means of conveying information.",
+            },
           ],
           exercise: {
             type: "code",
@@ -2877,16 +3721,52 @@ Test the learner view with a screen reader and with colour removed (most operati
 - a header row with at least four column headers using \`th scope="col"\` (Item, Status, Score, Feedback);
 - at least three rows whose first cell is a \`th scope="row"\` with the item name;
 - statuses written as text in \`td\` cells, including one row whose status is **Missing** and one whose status is **Excused**.`,
-            starter:
-              "<div class=\"grades\">\n  <div class=\"row\"><span>Lab 4</span><span class=\"dot red\"></span><span>0</span></div>\n  <div class=\"row\"><span>Lab 5</span><span class=\"dot grey\"></span><span></span></div>\n  <div class=\"row\"><span>Essay 1</span><span class=\"dot green\"></span><span>58</span></div>\n</div>",
-            solution:
-              "<table>\n  <caption>Amara's grades for CS101, autumn 2026</caption>\n  <thead>\n    <tr>\n      <th scope=\"col\">Item</th>\n      <th scope=\"col\">Status</th>\n      <th scope=\"col\">Score</th>\n      <th scope=\"col\">Feedback</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr><th scope=\"row\">Lab 4</th><td>Missing (counts as 0)</td><td>0 / 20</td><td>Not submitted</td></tr>\n    <tr><th scope=\"row\">Lab 5</th><td>Excused</td><td>Not counted</td><td>Approved absence</td></tr>\n    <tr><th scope=\"row\">Essay 1</th><td>Graded</td><td>58 / 100</td><td><a href=\"#essay-1-feedback\">Read feedback for Essay 1</a></td></tr>\n  </tbody>\n</table>",
+            starter: `<div class="grades">
+  <div class="row"><span>Lab 4</span><span class="dot red"></span><span>0</span></div>
+  <div class="row"><span>Lab 5</span><span class="dot grey"></span><span></span></div>
+  <div class="row"><span>Essay 1</span><span class="dot green"></span><span>58</span></div>
+</div>`,
+            solution: `<table>
+  <caption>Amara's grades for CS101, autumn 2026</caption>
+  <thead>
+    <tr>
+      <th scope="col">Item</th>
+      <th scope="col">Status</th>
+      <th scope="col">Score</th>
+      <th scope="col">Feedback</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Lab 4</th><td>Missing (counts as 0)</td><td>0 / 20</td><td>Not submitted</td></tr>
+    <tr><th scope="row">Lab 5</th><td>Excused</td><td>Not counted</td><td>Approved absence</td></tr>
+    <tr><th scope="row">Essay 1</th><td>Graded</td><td>58 / 100</td><td><a href="#essay-1-feedback">Read feedback for Essay 1</a></td></tr>
+  </tbody>
+</table>`,
             checks: [
-              { description: "The table has a caption", selector: "table caption" },
-              { description: "At least four column headers use scope=\"col\"", selector: "th[scope=\"col\"]", min: 4 },
-              { description: "At least three row headers use scope=\"row\"", selector: "tbody th[scope=\"row\"]", min: 3 },
-              { description: "A status cell says Missing in text", selector: "td", text: "Missing" },
-              { description: "A status cell says Excused in text", selector: "td", text: "Excused" },
+              {
+                description: "The table has a caption",
+                selector: "table caption",
+              },
+              {
+                description: "At least four column headers use scope=\"col\"",
+                selector: "th[scope=\"col\"]",
+                min: 4,
+              },
+              {
+                description: "At least three row headers use scope=\"row\"",
+                selector: "tbody th[scope=\"row\"]",
+                min: 3,
+              },
+              {
+                description: "A status cell says Missing in text",
+                selector: "td",
+                text: "Missing",
+              },
+              {
+                description: "A status cell says Excused in text",
+                selector: "td",
+                text: "Excused",
+              },
             ],
             hints: [
               "Start with <table>, then <caption> as its first child.",
@@ -2900,17 +3780,17 @@ Test the learner view with a screen reader and with colour removed (most operati
               scenario: "A gradebook shows each item's status only as a coloured dot: red for missing, amber for late, green for graded.",
               prompt: "Which change best addresses WCAG 2.2 Use of Color?",
               options: [
-                "Add the status as text in each row, keeping colour as reinforcement",
-                "Use brighter, more saturated colours",
                 "Add a colour legend at the bottom of the page",
+                "Add the status as text in each row, keeping colour as reinforcement",
                 "Remove the dots and show only the score",
+                "Use brighter, more saturated colours",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: colour is then no longer the only means of conveying status.",
-                "Brighter colours still rely on colour perception alone.",
                 "A legend still requires matching colours, which some users cannot do.",
+                "Correct: colour is then no longer the only means of conveying status.",
                 "This removes the status information entirely, including the difference between missing and excused.",
+                "Brighter colours still rely on colour perception alone.",
               ],
               explain: "Information conveyed by colour must also be available another way, such as text.",
             },
@@ -2918,16 +3798,16 @@ Test the learner view with a screen reader and with colour removed (most operati
               type: "single",
               prompt: "Why do many courses release an item's marks to all learners at one scheduled time?",
               options: [
-                "Marks can be moderated first, everyone hears at once, and support can be available",
                 "Databases can only update once a day",
                 "It is required by LTI",
+                "Marks can be moderated first, everyone hears at once, and support can be available",
                 "It hides the marks from instructors until release",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: scheduled release supports fairness, moderation and learner wellbeing.",
                 "Databases update continuously; this is a policy choice.",
                 "LTI does not set release policy.",
+                "Correct: scheduled release supports fairness, moderation and learner wellbeing.",
                 "Instructors see marks throughout; release controls learner visibility.",
               ],
               explain: "Scheduled release decouples finishing marking from publishing results.",
@@ -2939,8 +3819,16 @@ Test the learner view with a screen reader and with colour removed (most operati
             "Show status in words and use real table structure; never rely on colour alone.",
           ],
           resources: [
-            { title: "WCAG 2.2 Understanding: Use of Color", url: "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html", note: "Success Criterion 1.4.1 explained" },
-            { title: "W3C WAI Tables Tutorial", url: "https://www.w3.org/WAI/tutorials/tables/", note: "Captions, header cells and scope" },
+            {
+              title: "WCAG 2.2 Understanding: Use of Color",
+              url: "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+              note: "Success Criterion 1.4.1 explained",
+            },
+            {
+              title: "W3C WAI Tables Tutorial",
+              url: "https://www.w3.org/WAI/tutorials/tables/",
+              note: "Captions, header cells and scope",
+            },
           ],
         },
         {
@@ -3010,9 +3898,18 @@ Letting tool scores overwrite instructor overrides. If an instructor adjusts a m
 
 When you evaluate a tool for your platform, ask three questions. Does it use AGS, or a proprietary passback? Does it send \`gradingProgress\` honestly, so pending manual marking is not shown as zero? And how does it behave when the platform rejects or ignores a score? The answers decide how much manual reconciliation your staff will face at the end of term.`,
           keyTerms: [
-            { term: "Line item", definition: "In LTI AGS, a gradebook column that a tool can read or manage." },
-            { term: "Score service", definition: "The AGS service a tool uses to post a learner's score to a line item." },
-            { term: "gradingProgress", definition: "The AGS score field stating whether grading is complete, pending, pending manual marking, failed or not ready." },
+            {
+              term: "Line item",
+              definition: "In LTI AGS, a gradebook column that a tool can read or manage.",
+            },
+            {
+              term: "Score service",
+              definition: "The AGS service a tool uses to post a learner's score to a line item.",
+            },
+            {
+              term: "gradingProgress",
+              definition: "The AGS score field stating whether grading is complete, pending, pending manual marking, failed or not ready.",
+            },
           ],
           exercise: {
             type: "code",
@@ -3023,14 +3920,63 @@ When you evaluate a tool for your platform, ask three questions. Does it use AGS
 - Throw an \`Error\` if \`userId\` or \`timestamp\` is missing, if \`activityProgress\` or \`gradingProgress\` is not an allowed value, or if \`scoreGiven\` is present without a \`scoreMaximum\` greater than 0.
 - If \`current\` exists and its timestamp is the same as or later than the incoming one, return \`{ applied: false, entry: current }\`.
 - Otherwise return \`{ applied: true, entry }\`, where \`entry\` has \`userId\`, \`timestamp\`, and either \`status: "graded"\` with the score values (when \`gradingProgress\` is \`FullyGraded\` and \`scoreGiven\` is present) or \`status: "ungraded"\` with \`scoreGiven\` and \`scoreMaximum\` set to \`null\`.`,
-            starter: "const ACTIVITY = [\"Initialized\", \"Started\", \"InProgress\", \"Submitted\", \"Completed\"];\nconst GRADING = [\"FullyGraded\", \"Pending\", \"PendingManual\", \"Failed\", \"NotReady\"];\n\nfunction receiveScore(current, score) {\n  // Accepts everything and always overwrites. Add validation and the timestamp rule.\n  const entry = {\n    userId: score.userId,\n    scoreGiven: score.scoreGiven,\n    scoreMaximum: score.scoreMaximum,\n    status: \"graded\",\n    timestamp: score.timestamp,\n  };\n  return { applied: true, entry };\n}",
-            solution: "const ACTIVITY = [\"Initialized\", \"Started\", \"InProgress\", \"Submitted\", \"Completed\"];\nconst GRADING = [\"FullyGraded\", \"Pending\", \"PendingManual\", \"Failed\", \"NotReady\"];\n\nfunction receiveScore(current, score) {\n  if (!score.userId) throw new Error(\"userId is required\");\n  if (!score.timestamp) throw new Error(\"timestamp is required\");\n  if (!ACTIVITY.includes(score.activityProgress)) throw new Error(\"Invalid activityProgress\");\n  if (!GRADING.includes(score.gradingProgress)) throw new Error(\"Invalid gradingProgress\");\n  if (score.scoreGiven !== undefined && !(score.scoreMaximum > 0)) throw new Error(\"scoreMaximum is required with scoreGiven\");\n  if (current && Date.parse(current.timestamp) >= Date.parse(score.timestamp)) {\n    return { applied: false, entry: current };\n  }\n  const graded = score.gradingProgress === \"FullyGraded\" && score.scoreGiven !== undefined;\n  const entry = {\n    userId: score.userId,\n    scoreGiven: graded ? score.scoreGiven : null,\n    scoreMaximum: graded ? score.scoreMaximum : null,\n    status: graded ? \"graded\" : \"ungraded\",\n    timestamp: score.timestamp,\n  };\n  return { applied: true, entry };\n}",
+            starter: `const ACTIVITY = ["Initialized", "Started", "InProgress", "Submitted", "Completed"];
+const GRADING = ["FullyGraded", "Pending", "PendingManual", "Failed", "NotReady"];
+
+function receiveScore(current, score) {
+  // Accepts everything and always overwrites. Add validation and the timestamp rule.
+  const entry = {
+    userId: score.userId,
+    scoreGiven: score.scoreGiven,
+    scoreMaximum: score.scoreMaximum,
+    status: "graded",
+    timestamp: score.timestamp,
+  };
+  return { applied: true, entry };
+}`,
+            solution: `const ACTIVITY = ["Initialized", "Started", "InProgress", "Submitted", "Completed"];
+const GRADING = ["FullyGraded", "Pending", "PendingManual", "Failed", "NotReady"];
+
+function receiveScore(current, score) {
+  if (!score.userId) throw new Error("userId is required");
+  if (!score.timestamp) throw new Error("timestamp is required");
+  if (!ACTIVITY.includes(score.activityProgress)) throw new Error("Invalid activityProgress");
+  if (!GRADING.includes(score.gradingProgress)) throw new Error("Invalid gradingProgress");
+  if (score.scoreGiven !== undefined && !(score.scoreMaximum > 0)) throw new Error("scoreMaximum is required with scoreGiven");
+  if (current && Date.parse(current.timestamp) >= Date.parse(score.timestamp)) {
+    return { applied: false, entry: current };
+  }
+  const graded = score.gradingProgress === "FullyGraded" && score.scoreGiven !== undefined;
+  const entry = {
+    userId: score.userId,
+    scoreGiven: graded ? score.scoreGiven : null,
+    scoreMaximum: graded ? score.scoreMaximum : null,
+    status: graded ? "graded" : "ungraded",
+    timestamp: score.timestamp,
+  };
+  return { applied: true, entry };
+}`,
             tests: [
-              { name: "a fully graded score is applied", check: "(() => { const r = receiveScore(null, { userId: \"lti-user-9f3a\", scoreGiven: 8, scoreMaximum: 10, activityProgress: \"Completed\", gradingProgress: \"FullyGraded\", timestamp: \"2026-11-03T10:15:00.250Z\" }); return r.applied && r.entry.status === \"graded\" && r.entry.scoreGiven === 8; })()" },
-              { name: "a score awaiting manual marking is stored as ungraded", check: "(() => { const r = receiveScore(null, { userId: \"lti-user-9f3a\", activityProgress: \"Submitted\", gradingProgress: \"PendingManual\", timestamp: \"2026-11-03T10:15:00.250Z\" }); return r.applied && r.entry.status === \"ungraded\" && r.entry.scoreGiven === null; })()" },
-              { name: "an older timestamp does not overwrite a newer result", check: "(() => { const current = { userId: \"u\", scoreGiven: 9, scoreMaximum: 10, status: \"graded\", timestamp: \"2026-11-03T10:20:00.000Z\" }; const r = receiveScore(current, { userId: \"u\", scoreGiven: 6, scoreMaximum: 10, activityProgress: \"Completed\", gradingProgress: \"FullyGraded\", timestamp: \"2026-11-03T10:15:00.000Z\" }); return r.applied === false && r.entry.scoreGiven === 9; })()" },
-              { name: "invalid progress values are rejected", check: "(() => { try { receiveScore(null, { userId: \"u\", activityProgress: \"Done\", gradingProgress: \"FullyGraded\", timestamp: \"2026-11-03T10:15:00.000Z\" }); return false; } catch (e) { return true; } })()" },
-              { name: "scoreGiven without scoreMaximum is rejected", check: "(() => { try { receiveScore(null, { userId: \"u\", scoreGiven: 5, activityProgress: \"Completed\", gradingProgress: \"FullyGraded\", timestamp: \"2026-11-03T10:15:00.000Z\" }); return false; } catch (e) { return true; } })()" },
+              {
+                name: "a fully graded score is applied",
+                check: "(() => { const r = receiveScore(null, { userId: \"lti-user-9f3a\", scoreGiven: 8, scoreMaximum: 10, activityProgress: \"Completed\", gradingProgress: \"FullyGraded\", timestamp: \"2026-11-03T10:15:00.250Z\" }); return r.applied && r.entry.status === \"graded\" && r.entry.scoreGiven === 8; })()",
+              },
+              {
+                name: "a score awaiting manual marking is stored as ungraded",
+                check: "(() => { const r = receiveScore(null, { userId: \"lti-user-9f3a\", activityProgress: \"Submitted\", gradingProgress: \"PendingManual\", timestamp: \"2026-11-03T10:15:00.250Z\" }); return r.applied && r.entry.status === \"ungraded\" && r.entry.scoreGiven === null; })()",
+              },
+              {
+                name: "an older timestamp does not overwrite a newer result",
+                check: "(() => { const current = { userId: \"u\", scoreGiven: 9, scoreMaximum: 10, status: \"graded\", timestamp: \"2026-11-03T10:20:00.000Z\" }; const r = receiveScore(current, { userId: \"u\", scoreGiven: 6, scoreMaximum: 10, activityProgress: \"Completed\", gradingProgress: \"FullyGraded\", timestamp: \"2026-11-03T10:15:00.000Z\" }); return r.applied === false && r.entry.scoreGiven === 9; })()",
+              },
+              {
+                name: "invalid progress values are rejected",
+                check: "(() => { try { receiveScore(null, { userId: \"u\", activityProgress: \"Done\", gradingProgress: \"FullyGraded\", timestamp: \"2026-11-03T10:15:00.000Z\" }); return false; } catch (e) { return true; } })()",
+              },
+              {
+                name: "scoreGiven without scoreMaximum is rejected",
+                check: "(() => { try { receiveScore(null, { userId: \"u\", scoreGiven: 5, activityProgress: \"Completed\", gradingProgress: \"FullyGraded\", timestamp: \"2026-11-03T10:15:00.000Z\" }); return false; } catch (e) { return true; } })()",
+              },
             ],
             hints: [
               "Validate first: each failed check throws before anything is stored.",
@@ -3043,17 +3989,17 @@ When you evaluate a tool for your platform, ask three questions. Does it use AGS
               type: "single",
               prompt: "A tool posts a score with gradingProgress 'PendingManual' and no scoreGiven. How should the gradebook record it?",
               options: [
-                "As submitted and awaiting a human marker (ungraded), not as zero",
-                "As a zero until the marker updates it",
-                "As excused",
                 "It should reject the message as invalid",
+                "As excused",
+                "As a zero until the marker updates it",
+                "As submitted and awaiting a human marker (ungraded), not as zero",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: PendingManual means grading is not finished, so the entry is pending.",
-                "Recording zero would show a failing mark for work that has not been marked.",
-                "Excused means removed from the calculation permanently, which is not what is happening.",
                 "A score without scoreGiven is meaningful: it reports progress.",
+                "Excused means removed from the calculation permanently, which is not what is happening.",
+                "Recording zero would show a failing mark for work that has not been marked.",
+                "Correct: PendingManual means grading is not finished, so the entry is pending.",
               ],
               explain: "Map AGS progress fields onto gradebook statuses so pending work is never shown as zero.",
             },
@@ -3070,8 +4016,16 @@ When you evaluate a tool for your platform, ask three questions. Does it use AGS
             "Never let a score with an older timestamp overwrite a newer result, and decide how tool scores interact with manual overrides.",
           ],
           resources: [
-            { title: "1EdTech LTI Assignment and Grade Services 2.0", url: "https://www.imsglobal.org/spec/lti-ags/v2p0", note: "The specification, including the score and result services" },
-            { title: "1EdTech LTI overview", url: "https://www.1edtech.org/standards/lti", note: "How AGS fits into LTI Advantage" },
+            {
+              title: "1EdTech LTI Assignment and Grade Services 2.0",
+              url: "https://www.imsglobal.org/spec/lti-ags/v2p0",
+              note: "The specification, including the score and result services",
+            },
+            {
+              title: "1EdTech LTI overview",
+              url: "https://www.1edtech.org/standards/lti",
+              note: "How AGS fits into LTI Advantage",
+            },
           ],
         },
         {
@@ -3139,9 +4093,18 @@ Building CSV with \`row.join(",")\` and no escaping. It works in every test unti
 
 Treat the export as part of the workflow, not an afterthought. Log each export as an event (who ran it, when, how many rows, a checksum of the file), and lock the exported grades, or move them to a finalised state, so any later change must go through an amendment that the registry is told about. That closes the loop opened in the stakeholders lesson: the registrar receives one authoritative grade, and any change afterwards is visible.`,
           keyTerms: [
-            { term: "Student information system (SIS)", definition: "The institution's system of record for enrolments and official grades." },
-            { term: "RFC 4180", definition: "The document describing the common CSV format, including quoting and CRLF line endings." },
-            { term: "CSV injection", definition: "Text in an exported cell that a spreadsheet interprets as a formula, because it starts with a character such as =." },
+            {
+              term: "Student information system (SIS)",
+              definition: "The institution's system of record for enrolments and official grades.",
+            },
+            {
+              term: "RFC 4180",
+              definition: "The document describing the common CSV format, including quoting and CRLF line endings.",
+            },
+            {
+              term: "CSV injection",
+              definition: "Text in an exported cell that a spreadsheet interprets as a formula, because it starts with a character such as =.",
+            },
           ],
           exercise: {
             type: "code",
@@ -3152,14 +4115,64 @@ Treat the export as part of the workflow, not an afterthought. Log each export a
 \`csvField\`: convert \`null\`/\`undefined\` to an empty string; if the value starts with \`=\`, \`+\`, \`-\`, \`@\`, tab or carriage return, prefix a single quote; then, if it contains a comma, double quote, line feed or carriage return, wrap it in double quotes and double any inner quotes.
 
 \`exportCsv\`: throw an \`Error\` if a record's \`sisId\` is not \`S\` followed by exactly 7 digits, or its \`grade\` is not in \`GRADES\`. Return the header plus one line per record, every line ending in \`\\r\\n\`.`,
-            starter: "const COLUMNS = [\"sisId\", \"courseCode\", \"grade\", \"note\"];\nconst HEADER = \"sis_id,course_code,final_grade,note\";\nconst GRADES = [\"A\", \"B\", \"C\", \"D\", \"F\", \"I\"];\n\nfunction csvField(value) {\n  return String(value);\n}\n\nfunction exportCsv(records) {\n  const lines = [HEADER];\n  for (const r of records) {\n    lines.push(COLUMNS.map((c) => csvField(r[c])).join(\",\"));\n  }\n  return lines.join(\"\\n\");\n}",
-            solution: "const COLUMNS = [\"sisId\", \"courseCode\", \"grade\", \"note\"];\nconst HEADER = \"sis_id,course_code,final_grade,note\";\nconst GRADES = [\"A\", \"B\", \"C\", \"D\", \"F\", \"I\"];\n\nfunction csvField(value) {\n  let s = value === null || value === undefined ? \"\" : String(value);\n  if ([\"=\", \"+\", \"-\", \"@\", \"\\t\", \"\\r\"].includes(s.charAt(0))) s = \"'\" + s;\n  if (s.includes(\",\") || s.includes(\"\\\"\") || s.includes(\"\\n\") || s.includes(\"\\r\")) {\n    s = \"\\\"\" + s.split(\"\\\"\").join(\"\\\"\\\"\") + \"\\\"\";\n  }\n  return s;\n}\n\nfunction exportCsv(records) {\n  const lines = [HEADER];\n  for (const r of records) {\n    if (!/^S[0-9]{7}$/.test(r.sisId)) throw new Error(\"Invalid SIS id: \" + r.sisId);\n    if (!GRADES.includes(r.grade)) throw new Error(\"Invalid grade for \" + r.sisId);\n    lines.push(COLUMNS.map((c) => csvField(r[c])).join(\",\"));\n  }\n  return lines.join(\"\\r\\n\") + \"\\r\\n\";\n}",
+            starter: `const COLUMNS = ["sisId", "courseCode", "grade", "note"];
+const HEADER = "sis_id,course_code,final_grade,note";
+const GRADES = ["A", "B", "C", "D", "F", "I"];
+
+function csvField(value) {
+  return String(value);
+}
+
+function exportCsv(records) {
+  const lines = [HEADER];
+  for (const r of records) {
+    lines.push(COLUMNS.map((c) => csvField(r[c])).join(","));
+  }
+  return lines.join("\\n");
+}`,
+            solution: `const COLUMNS = ["sisId", "courseCode", "grade", "note"];
+const HEADER = "sis_id,course_code,final_grade,note";
+const GRADES = ["A", "B", "C", "D", "F", "I"];
+
+function csvField(value) {
+  let s = value === null || value === undefined ? "" : String(value);
+  if (["=", "+", "-", "@", "\\t", "\\r"].includes(s.charAt(0))) s = "'" + s;
+  if (s.includes(",") || s.includes("\\"") || s.includes("\\n") || s.includes("\\r")) {
+    s = "\\"" + s.split("\\"").join("\\"\\"") + "\\"";
+  }
+  return s;
+}
+
+function exportCsv(records) {
+  const lines = [HEADER];
+  for (const r of records) {
+    if (!/^S[0-9]{7}$/.test(r.sisId)) throw new Error("Invalid SIS id: " + r.sisId);
+    if (!GRADES.includes(r.grade)) throw new Error("Invalid grade for " + r.sisId);
+    lines.push(COLUMNS.map((c) => csvField(r[c])).join(","));
+  }
+  return lines.join("\\r\\n") + "\\r\\n";
+}`,
             tests: [
-              { name: "plain rows use a header and CRLF line endings", check: "exportCsv([{ sisId: \"S0000042\", courseCode: \"CS101\", grade: \"B\", note: \"\" }]) === \"sis_id,course_code,final_grade,note\\r\\nS0000042,CS101,B,\\r\\n\"" },
-              { name: "fields containing commas or quotes are quoted and quotes doubled", check: "csvField(\"Incomplete, agreed\") === \"\\\"Incomplete, agreed\\\"\" && csvField(\"Marked \\\"late\\\"\") === \"\\\"Marked \\\"\\\"late\\\"\\\"\\\"\"" },
-              { name: "cells starting with formula characters are neutralised", check: "csvField(\"=1+1\") === \"'=1+1\" && csvField(\"@SUM(A1)\") === \"'@SUM(A1)\" && csvField(\"-2\") === \"'-2\"" },
-              { name: "invalid SIS ids are rejected", check: "(() => { try { exportCsv([{ sisId: \"42\", courseCode: \"CS101\", grade: \"B\", note: \"\" }]); return false; } catch (e) { return true; } })()" },
-              { name: "grades outside the scale are rejected", check: "(() => { try { exportCsv([{ sisId: \"S0000042\", courseCode: \"CS101\", grade: \"B+\", note: \"\" }]); return false; } catch (e) { return true; } })()" },
+              {
+                name: "plain rows use a header and CRLF line endings",
+                check: "exportCsv([{ sisId: \"S0000042\", courseCode: \"CS101\", grade: \"B\", note: \"\" }]) === \"sis_id,course_code,final_grade,note\\r\\nS0000042,CS101,B,\\r\\n\"",
+              },
+              {
+                name: "fields containing commas or quotes are quoted and quotes doubled",
+                check: "csvField(\"Incomplete, agreed\") === \"\\\"Incomplete, agreed\\\"\" && csvField(\"Marked \\\"late\\\"\") === \"\\\"Marked \\\"\\\"late\\\"\\\"\\\"\"",
+              },
+              {
+                name: "cells starting with formula characters are neutralised",
+                check: "csvField(\"=1+1\") === \"'=1+1\" && csvField(\"@SUM(A1)\") === \"'@SUM(A1)\" && csvField(\"-2\") === \"'-2\"",
+              },
+              {
+                name: "invalid SIS ids are rejected",
+                check: "(() => { try { exportCsv([{ sisId: \"42\", courseCode: \"CS101\", grade: \"B\", note: \"\" }]); return false; } catch (e) { return true; } })()",
+              },
+              {
+                name: "grades outside the scale are rejected",
+                check: "(() => { try { exportCsv([{ sisId: \"S0000042\", courseCode: \"CS101\", grade: \"B+\", note: \"\" }]); return false; } catch (e) { return true; } })()",
+              },
             ],
             hints: [
               "Check s.charAt(0) against a list of dangerous first characters before quoting.",
@@ -3171,13 +4184,18 @@ Treat the export as part of the workflow, not an afterthought. Log each export a
             {
               type: "single",
               prompt: "Under RFC 4180, how is the field  She said \"no\"  written in a CSV file?",
-              options: ["\"She said \"\"no\"\"\"", "She said \\\"no\\\"", "'She said \"no\"'", "She said no"],
+              options: [
+                "\"She said \"\"no\"\"\"",
+                "She said no",
+                "She said \\\"no\\\"",
+                "'She said \"no\"'",
+              ],
               answer: 0,
               feedback: [
                 "Correct: the field is wrapped in double quotes and each inner quote is doubled.",
+                "Removing characters changes the data.",
                 "CSV does not use backslash escapes.",
                 "Single quotes have no quoting meaning in CSV.",
-                "Removing characters changes the data.",
               ],
               explain: "Fields containing double quotes are enclosed in double quotes, and inner quotes are doubled.",
             },
@@ -3185,16 +4203,16 @@ Treat the export as part of the workflow, not an afterthought. Log each export a
               type: "multi",
               prompt: "Which checks should run before final grades are exported to the SIS? Select all that apply.",
               options: [
-                "Every exported grade is in a final, released state",
-                "Every enrolled learner appears exactly once",
                 "Every grade is a value the SIS scale accepts",
+                "Every enrolled learner appears exactly once",
+                "Every exported grade is in a final, released state",
                 "Every rubric comment is included in case the registry needs it",
               ],
               answers: [0, 1, 2],
               feedback: [
-                "Correct: drafts and ungraded entries are exceptions, not exports.",
-                "Correct: compare against the SIS enrolment list for missing or duplicate learners.",
                 "Correct: off-scale values are rejected or misread.",
+                "Correct: compare against the SIS enrolment list for missing or duplicate learners.",
+                "Correct: drafts and ungraded entries are exceptions, not exports.",
                 "Export only what the SIS needs; comments are unnecessary personal data in this context.",
               ],
               explain: "Validate completeness, state and format, and minimise the data that leaves the gradebook.",
@@ -3206,8 +4224,16 @@ Treat the export as part of the workflow, not an afterthought. Log each export a
             "Neutralise cells starting with formula characters, export minimal data, and log and lock each export.",
           ],
           resources: [
-            { title: "RFC 4180: Common Format for CSV Files", url: "https://www.rfc-editor.org/info/rfc4180/", note: "Quoting and line-ending rules" },
-            { title: "OWASP: CSV Injection", url: "https://community.owasp.org/attacks/CSV_Injection", note: "Dangerous leading characters and mitigations" },
+            {
+              title: "RFC 4180: Common Format for CSV Files",
+              url: "https://www.rfc-editor.org/info/rfc4180/",
+              note: "Quoting and line-ending rules",
+            },
+            {
+              title: "OWASP: CSV Injection",
+              url: "https://community.owasp.org/attacks/CSV_Injection",
+              note: "Dangerous leading characters and mitigations",
+            },
           ],
         },
       ],
@@ -3219,43 +4245,43 @@ Treat the export as part of the workflow, not an afterthought. Log each export a
             scenario: "An item's marks are all released, but its releaseAt is set to Monday 09:00. A learner checks on Sunday evening.",
             prompt: "Using the visibility rule from this module, what does the learner see?",
             options: [
-              "No mark yet, because the release time has not been reached",
               "Their mark, because the state is released",
-              "A zero until Monday",
+              "No mark yet, because the release time has not been reached",
               "An error message",
+              "A zero until Monday",
             ],
-            answer: 0,
+            answer: 1,
             feedback: [
-              "Correct: visibility requires both a released state and the release time to have passed.",
               "State alone is not enough when a release time is scheduled.",
-              "Showing zero would misrepresent a marked piece of work.",
+              "Correct: visibility requires both a released state and the release time to have passed.",
               "Not yet visible is a normal state, not an error.",
+              "Showing zero would misrepresent a marked piece of work.",
             ],
             explain: "Learner visibility combines workflow state with the scheduled release time, checked on the server.",
           },
           {
             type: "multi",
             prompt: "Which are AGS 2.0 services? Select all that apply.",
-            options: ["Line item service", "Score service", "Result service", "Transcript service"],
-            answers: [0, 1, 2],
+            options: ["Line item service", "Result service", "Transcript service", "Score service"],
+            answers: [0, 1, 3],
             feedback: [
               "Correct: it manages gradebook columns.",
-              "Correct: tools post scores through it.",
               "Correct: tools read results through it.",
               "AGS has no transcript service; transcripts belong to the SIS.",
+              "Correct: tools post scores through it.",
             ],
             explain: "AGS 2.0 defines line item, score and result services.",
           },
           {
             type: "single",
             prompt: "Which gradingProgress value tells the platform that a human still needs to mark the work?",
-            options: ["PendingManual", "FullyGraded", "Completed", "NotReady"],
-            answer: 0,
+            options: ["NotReady", "Completed", "PendingManual", "FullyGraded"],
+            answer: 2,
             feedback: [
+              "NotReady means no grading process is happening; it does not specifically signal manual marking.",
+              "Completed is an activityProgress value, describing the learner's activity, not grading.",
               "Correct: PendingManual means grading requires manual intervention.",
               "FullyGraded means grading is complete.",
-              "Completed is an activityProgress value, describing the learner's activity, not grading.",
-              "NotReady means no grading process is happening; it does not specifically signal manual marking.",
             ],
             explain: "activityProgress describes the learner; gradingProgress describes the grading process.",
           },
@@ -3271,7 +4297,10 @@ Treat the export as part of the workflow, not an afterthought. Log each export a
             type: "debug",
             language: "javascript",
             prompt: "This export function produces broken CSV when a note contains a comma. Click the line with the bug.",
-            code: "function exportRow(r) {\n  const fields = [r.sisId, r.courseCode, r.grade, r.note];\n  return fields.join(\",\");\n}",
+            code: `function exportRow(r) {
+  const fields = [r.sisId, r.courseCode, r.grade, r.note];
+  return fields.join(",");
+}`,
             answerLine: 3,
             fix: "  return fields.map(csvField).join(\",\");",
             explain: "Fields are joined without escaping, so a comma inside the note splits it into two columns. Escape each field first.",
@@ -3344,15 +4373,23 @@ Writing the policy for staff and hoping learners understand it. Policies written
 
 Many grade complaints are not about marking judgement at all. They are about a rule the learner did not know or misunderstood. A clear policy with worked examples, matched by a visible calculation panel, turns many of those complaints into a self-service check, and makes the remaining ones faster to resolve because both sides are reading the same rules.`,
           keyTerms: [
-            { term: "Grading policy", definition: "The published rules that turn marks into grades, written so learners can verify their own grade." },
-            { term: "Policy version", definition: "An identifier for a specific edition of the grading rules, recorded with each calculation." },
-            { term: "Calculation panel", definition: "A learner-facing breakdown showing how each category contributes to the grade." },
+            {
+              term: "Grading policy",
+              definition: "The published rules that turn marks into grades, written so learners can verify their own grade.",
+            },
+            {
+              term: "Policy version",
+              definition: "An identifier for a specific edition of the grading rules, recorded with each calculation.",
+            },
+            {
+              term: "Calculation panel",
+              definition: "A learner-facing breakdown showing how each category contributes to the grade.",
+            },
           ],
           exercise: {
             type: "reflect",
             title: "Draft a learner-facing policy section",
-            prompt:
-              "Choose one rule from your own context or the course examples: missing versus excused work, drop-lowest, or rounding at grade boundaries. Write the section of a grading policy that explains it to learners, in 120 to 200 words, including one worked example with numbers a learner could check.",
+            prompt: "Choose one rule from your own context or the course examples: missing versus excused work, drop-lowest, or rounding at grade boundaries. Write the section of a grading policy that explains it to learners, in 120 to 200 words, including one worked example with numbers a learner could check.",
             guidance: `A strong answer:
 
 - addresses the learner as "you" in short, plain sentences, defining any term such as *excused* the first time it appears;
@@ -3366,17 +4403,17 @@ Many grade complaints are not about marking judgement at all. They are about a r
               type: "single",
               prompt: "What is the most useful test of whether a grading policy is transparent enough?",
               options: [
-                "A learner can calculate their own grade from their marks and get the same answer as the system",
                 "It cites the institution's regulations",
                 "It uses precise mathematical notation throughout",
                 "It is shorter than one page",
+                "A learner can calculate their own grade from their marks and get the same answer as the system",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: transparency means learners can verify their grade independently.",
                 "Citations help staff but do not make the rules usable for learners.",
                 "Notation alone is precise but inaccessible to many learners; pair it with examples.",
                 "Length matters less than whether every rule that affects the grade is explained.",
+                "Correct: transparency means learners can verify their grade independently.",
               ],
               explain: "If learners can reproduce the calculation, the policy and the system are aligned and understandable.",
             },
@@ -3386,16 +4423,16 @@ Many grade complaints are not about marking judgement at all. They are about a r
               prompt: "What is the fairest way to handle the change?",
               options: [
                 "Apply it only to work due after a stated future date, announce it, and record the policy version with each calculation",
-                "Apply it to all work submitted this term, including work already marked",
                 "Change the code quietly and update the policy at the end of term",
                 "Apply it only to learners who have been late before",
+                "Apply it to all work submitted this term, including work already marked",
               ],
               answer: 0,
               feedback: [
                 "Correct: prospective, announced and versioned.",
-                "Retrospective changes that disadvantage learners are unfair.",
                 "A silent change breaks the link between policy and code.",
                 "Targeting individuals breaks consistency.",
+                "Retrospective changes that disadvantage learners are unfair.",
               ],
               explain: "Policy changes should be prospective, communicated and recorded with each grade calculation.",
             },
@@ -3486,10 +4523,22 @@ Granting every staff member "teacher" access to the whole course site so they ca
 
 Log access to grade records, not just changes, and review the logs for unusual patterns, such as one account viewing hundreds of learners' grades outside its sections. Logging access is proportionate monitoring of *staff use of a sensitive system*. It is not monitoring of learners, and it should be disclosed in staff guidance. The [Privacy-Aware Learning Analytics](#/course/privacy-aware-learning-analytics) course goes deeper into proportionate data use.`,
           keyTerms: [
-            { term: "Need-to-know access", definition: "Giving each role access only to the records its job requires." },
-            { term: "Default deny", definition: "An access rule that returns nothing unless access is explicitly granted." },
-            { term: "Data minimisation", definition: "Processing only the personal data necessary for a purpose; a principle of the GDPR and UK GDPR." },
-            { term: "Suppression threshold", definition: "A minimum group size below which aggregates are not shown, so individuals cannot be identified." },
+            {
+              term: "Need-to-know access",
+              definition: "Giving each role access only to the records its job requires.",
+            },
+            {
+              term: "Default deny",
+              definition: "An access rule that returns nothing unless access is explicitly granted.",
+            },
+            {
+              term: "Data minimisation",
+              definition: "Processing only the personal data necessary for a purpose; a principle of the GDPR and UK GDPR.",
+            },
+            {
+              term: "Suppression threshold",
+              definition: "A minimum group size below which aggregates are not shown, so individuals cannot be identified.",
+            },
           ],
           exercise: {
             type: "code",
@@ -3499,14 +4548,72 @@ Log access to grade records, not just changes, and review the logs for unusual p
 
 - \`gradesFor(viewer, records)\`: learners see their own records in \`released\` or \`amended\` states; instructors see every record in their \`sectionIds\`; registrars see all \`released\` or \`amended\` records; any other role sees nothing.
 - \`sectionAverage(records, sectionId, minGroup)\`: the mean \`points\` of released or amended records in that section, or \`null\` if there are fewer than \`minGroup\` of them.`,
-            starter: "const RECORDS = [\n  { learnerId: \"learner-0042\", itemId: \"essay-1\", sectionId: \"cs101-a\", state: \"released\", points: 58 },\n  { learnerId: \"learner-0042\", itemId: \"essay-2\", sectionId: \"cs101-a\", state: \"draft\", points: 61 },\n  { learnerId: \"learner-0043\", itemId: \"essay-1\", sectionId: \"cs101-a\", state: \"amended\", points: 72 },\n  { learnerId: \"learner-0108\", itemId: \"essay-1\", sectionId: \"cs101-b\", state: \"released\", points: 80 },\n  { learnerId: \"learner-0115\", itemId: \"essay-1\", sectionId: \"cs101-b\", state: \"graded\", points: 66 },\n];\nconst VISIBLE_TO_LEARNERS = [\"released\", \"amended\"];\n\nfunction gradesFor(viewer, records) {\n  // Everyone currently sees everything.\n  return records;\n}\n\nfunction sectionAverage(records, sectionId, minGroup) {\n  const marks = records.filter((r) => r.sectionId === sectionId).map((r) => r.points);\n  return marks.reduce((a, b) => a + b, 0) / marks.length;\n}",
-            solution: "const RECORDS = [\n  { learnerId: \"learner-0042\", itemId: \"essay-1\", sectionId: \"cs101-a\", state: \"released\", points: 58 },\n  { learnerId: \"learner-0042\", itemId: \"essay-2\", sectionId: \"cs101-a\", state: \"draft\", points: 61 },\n  { learnerId: \"learner-0043\", itemId: \"essay-1\", sectionId: \"cs101-a\", state: \"amended\", points: 72 },\n  { learnerId: \"learner-0108\", itemId: \"essay-1\", sectionId: \"cs101-b\", state: \"released\", points: 80 },\n  { learnerId: \"learner-0115\", itemId: \"essay-1\", sectionId: \"cs101-b\", state: \"graded\", points: 66 },\n];\nconst VISIBLE_TO_LEARNERS = [\"released\", \"amended\"];\n\nfunction gradesFor(viewer, records) {\n  switch (viewer.role) {\n    case \"learner\":\n      return records.filter((r) => r.learnerId === viewer.id && VISIBLE_TO_LEARNERS.includes(r.state));\n    case \"instructor\":\n      return records.filter((r) => (viewer.sectionIds || []).includes(r.sectionId));\n    case \"registrar\":\n      return records.filter((r) => VISIBLE_TO_LEARNERS.includes(r.state));\n    default:\n      return [];\n  }\n}\n\nfunction sectionAverage(records, sectionId, minGroup) {\n  const marks = records.filter((r) => r.sectionId === sectionId && VISIBLE_TO_LEARNERS.includes(r.state)).map((r) => r.points);\n  if (marks.length < minGroup) return null;\n  return marks.reduce((a, b) => a + b, 0) / marks.length;\n}",
+            starter: `const RECORDS = [
+  { learnerId: "learner-0042", itemId: "essay-1", sectionId: "cs101-a", state: "released", points: 58 },
+  { learnerId: "learner-0042", itemId: "essay-2", sectionId: "cs101-a", state: "draft", points: 61 },
+  { learnerId: "learner-0043", itemId: "essay-1", sectionId: "cs101-a", state: "amended", points: 72 },
+  { learnerId: "learner-0108", itemId: "essay-1", sectionId: "cs101-b", state: "released", points: 80 },
+  { learnerId: "learner-0115", itemId: "essay-1", sectionId: "cs101-b", state: "graded", points: 66 },
+];
+const VISIBLE_TO_LEARNERS = ["released", "amended"];
+
+function gradesFor(viewer, records) {
+  // Everyone currently sees everything.
+  return records;
+}
+
+function sectionAverage(records, sectionId, minGroup) {
+  const marks = records.filter((r) => r.sectionId === sectionId).map((r) => r.points);
+  return marks.reduce((a, b) => a + b, 0) / marks.length;
+}`,
+            solution: `const RECORDS = [
+  { learnerId: "learner-0042", itemId: "essay-1", sectionId: "cs101-a", state: "released", points: 58 },
+  { learnerId: "learner-0042", itemId: "essay-2", sectionId: "cs101-a", state: "draft", points: 61 },
+  { learnerId: "learner-0043", itemId: "essay-1", sectionId: "cs101-a", state: "amended", points: 72 },
+  { learnerId: "learner-0108", itemId: "essay-1", sectionId: "cs101-b", state: "released", points: 80 },
+  { learnerId: "learner-0115", itemId: "essay-1", sectionId: "cs101-b", state: "graded", points: 66 },
+];
+const VISIBLE_TO_LEARNERS = ["released", "amended"];
+
+function gradesFor(viewer, records) {
+  switch (viewer.role) {
+    case "learner":
+      return records.filter((r) => r.learnerId === viewer.id && VISIBLE_TO_LEARNERS.includes(r.state));
+    case "instructor":
+      return records.filter((r) => (viewer.sectionIds || []).includes(r.sectionId));
+    case "registrar":
+      return records.filter((r) => VISIBLE_TO_LEARNERS.includes(r.state));
+    default:
+      return [];
+  }
+}
+
+function sectionAverage(records, sectionId, minGroup) {
+  const marks = records.filter((r) => r.sectionId === sectionId && VISIBLE_TO_LEARNERS.includes(r.state)).map((r) => r.points);
+  if (marks.length < minGroup) return null;
+  return marks.reduce((a, b) => a + b, 0) / marks.length;
+}`,
             tests: [
-              { name: "a learner sees only their own released grades", check: "(() => { const v = gradesFor({ id: \"learner-0042\", role: \"learner\" }, RECORDS); return v.length === 1 && v[0].learnerId === \"learner-0042\" && v[0].state === \"released\"; })()" },
-              { name: "an instructor sees every state, but only in their own sections", check: "(() => { const v = gradesFor({ id: \"staff-017\", role: \"instructor\", sectionIds: [\"cs101-a\"] }, RECORDS); return v.length === 3 && v.every((r) => r.sectionId === \"cs101-a\"); })()" },
-              { name: "the registrar sees released and amended grades only", check: "(() => { const v = gradesFor({ id: \"reg-02\", role: \"registrar\" }, RECORDS); return v.length === 3 && v.every((r) => r.state === \"released\" || r.state === \"amended\"); })()" },
-              { name: "unknown roles see nothing", check: "gradesFor({ id: \"x\", role: \"department-head\" }, RECORDS).length === 0" },
-              { name: "averages are suppressed for small groups", check: "sectionAverage(RECORDS, \"cs101-b\", 5) === null && Math.abs(sectionAverage(RECORDS, \"cs101-a\", 2) - 65) < 1e-9" },
+              {
+                name: "a learner sees only their own released grades",
+                check: "(() => { const v = gradesFor({ id: \"learner-0042\", role: \"learner\" }, RECORDS); return v.length === 1 && v[0].learnerId === \"learner-0042\" && v[0].state === \"released\"; })()",
+              },
+              {
+                name: "an instructor sees every state, but only in their own sections",
+                check: "(() => { const v = gradesFor({ id: \"staff-017\", role: \"instructor\", sectionIds: [\"cs101-a\"] }, RECORDS); return v.length === 3 && v.every((r) => r.sectionId === \"cs101-a\"); })()",
+              },
+              {
+                name: "the registrar sees released and amended grades only",
+                check: "(() => { const v = gradesFor({ id: \"reg-02\", role: \"registrar\" }, RECORDS); return v.length === 3 && v.every((r) => r.state === \"released\" || r.state === \"amended\"); })()",
+              },
+              {
+                name: "unknown roles see nothing",
+                check: "gradesFor({ id: \"x\", role: \"department-head\" }, RECORDS).length === 0",
+              },
+              {
+                name: "averages are suppressed for small groups",
+                check: "sectionAverage(RECORDS, \"cs101-b\", 5) === null && Math.abs(sectionAverage(RECORDS, \"cs101-a\", 2) - 65) < 1e-9",
+              },
             ],
             hints: [
               "A switch on viewer.role with a default that returns [] gives you default deny.",
@@ -3518,13 +4625,18 @@ Log access to grade records, not just changes, and review the logs for unusual p
             {
               type: "single",
               prompt: "A new 'teaching assistant' role is added to the system, but the grade filter has no case for it. What should the filter return for that role?",
-              options: ["Nothing, until access is explicitly configured", "Everything, so the assistant can help", "The same as an instructor", "Only aggregate statistics"],
-              answer: 0,
+              options: [
+                "Only aggregate statistics",
+                "Nothing, until access is explicitly configured",
+                "Everything, so the assistant can help",
+                "The same as an instructor",
+              ],
+              answer: 1,
               feedback: [
+                "Even aggregates should be granted deliberately.",
                 "Correct: default deny means unrecognised roles get no access.",
                 "Defaulting to everything is how accidental disclosures happen.",
                 "Guessing a role's access is not the same as configuring it.",
-                "Even aggregates should be granted deliberately.",
               ],
               explain: "Access must be granted explicitly; unknown roles see nothing.",
             },
@@ -3533,17 +4645,17 @@ Log access to grade records, not just changes, and review the logs for unusual p
               scenario: "A tutor wants to motivate a class of 12 by projecting a leaderboard of everyone's quiz scores at the start of each lesson.",
               prompt: "What is the best alternative?",
               options: [
-                "Show each learner their own progress against the rubric privately, and share only suppressed aggregate statistics with the class",
                 "Show the leaderboard but only the top five names",
-                "Show the leaderboard with learner ids instead of names",
                 "Email the leaderboard instead of projecting it",
+                "Show each learner their own progress against the rubric privately, and share only suppressed aggregate statistics with the class",
+                "Show the leaderboard with learner ids instead of names",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: criterion-referenced, private feedback avoids disclosure and is more actionable.",
                 "Showing the top five still publicly ranks and discloses grades.",
-                "In a class of 12, ids are easily linked to people.",
                 "Emailing still discloses every grade to every learner.",
+                "Correct: criterion-referenced, private feedback avoids disclosure and is more actionable.",
+                "In a class of 12, ids are easily linked to people.",
               ],
               explain: "Avoid public ranking; use private, criterion-referenced feedback and suppressed aggregates.",
             },
@@ -3553,7 +4665,13 @@ Log access to grade records, not just changes, and review the logs for unusual p
             "FERPA, the GDPR and the UK GDPR all point towards limited, purpose-bound access to grades.",
             "Replace public ranking with private, criterion-referenced feedback and suppressed aggregates.",
           ],
-          resources: [{ title: "Protecting Student Privacy: FERPA", url: "https://studentprivacy.ed.gov/ferpa", note: "Education records and school officials with legitimate educational interests" }],
+          resources: [
+            {
+              title: "Protecting Student Privacy: FERPA",
+              url: "https://studentprivacy.ed.gov/ferpa",
+              note: "Education records and school officials with legitimate educational interests",
+            },
+          ],
         },
         {
           id: "course-summary-and-revision",
@@ -3627,14 +4745,19 @@ Rereading your notes and mistaking familiarity for understanding. Recognising an
 - [Build an Educational Tool Pilot](#/course/build-an-educational-tool-pilot): take a prototype like your capstone into a real pilot.
 - [Databases and SQL](#/course/databases-sql): deepen the SQL behind gradebook reporting, constraints and transactions.`,
           keyTerms: [
-            { term: "Revision checklist", definition: "A list of capabilities to check honestly before moving on, each linked to the lesson that teaches it." },
-            { term: "Self-test", definition: "Answering questions from memory before checking, which shows what you can actually recall rather than what merely looks familiar." },
+            {
+              term: "Revision checklist",
+              definition: "A list of capabilities to check honestly before moving on, each linked to the lesson that teaches it.",
+            },
+            {
+              term: "Self-test",
+              definition: "Answering questions from memory before checking, which shows what you can actually recall rather than what merely looks familiar.",
+            },
           ],
           exercise: {
             type: "reflect",
             title: "Plan your capstone",
-            prompt:
-              "Before starting the capstone, write a short plan: which rules your gradebook prototype will support (weights, drop-lowest, late penalties, excused handling), the states and roles in your workflow, the three boundary or edge cases you expect to be hardest to get right, and how you will test each one.",
+            prompt: "Before starting the capstone, write a short plan: which rules your gradebook prototype will support (weights, drop-lowest, late penalties, excused handling), the states and roles in your workflow, the three boundary or edge cases you expect to be hardest to get right, and how you will test each one.",
             guidance: `A strong plan:
 
 - names concrete rules with numbers (for example, "Quizzes 20%, drop lowest 1; late penalty 5% per day capped at 30%; half-up rounding to one decimal");
@@ -3649,16 +4772,16 @@ Rereading your notes and mistaking familiarity for understanding. Recognising an
               prompt: "Which of these would you expect in a well-designed gradebook prototype? Select all that apply.",
               options: [
                 "One function that turns each status into a contribution",
-                "A transition table enforced by guarded functions",
-                "An append-only change log with reasons",
                 "A public leaderboard to motivate learners",
+                "An append-only change log with reasons",
+                "A transition table enforced by guarded functions",
               ],
-              answers: [0, 1, 2],
+              answers: [0, 2, 3],
               feedback: [
                 "Correct: status logic lives in one place.",
-                "Correct: workflow rules are data, enforced consistently.",
-                "Correct: every change is accountable.",
                 "Public ranking discloses grades and is avoided in favour of private, criterion-referenced feedback.",
+                "Correct: every change is accountable.",
+                "Correct: workflow rules are data, enforced consistently.",
               ],
               explain: "The course's design principles: explicit statuses, guarded workflows, auditable changes and need-to-know presentation.",
             },
@@ -3678,16 +4801,16 @@ Rereading your notes and mistaking familiarity for understanding. Recognising an
             prompt: "Which belong in a learner-facing grading policy? Select all that apply.",
             options: [
               "Category weights and how empty categories are handled",
-              "What missing, excused and exempt mean for the grade",
-              "The rounding rule and boundary table",
               "The names of learners with the highest marks last year",
+              "The rounding rule and boundary table",
+              "What missing, excused and exempt mean for the grade",
             ],
-            answers: [0, 1, 2],
+            answers: [0, 2, 3],
             feedback: [
               "Correct: learners need these to reproduce their grade.",
-              "Correct: status meanings change the arithmetic.",
-              "Correct: boundaries decide letters.",
               "Publishing other learners' results is a privacy breach and irrelevant to the rules.",
+              "Correct: boundaries decide letters.",
+              "Correct: status meanings change the arithmetic.",
             ],
             explain: "A policy must contain every rule that affects the grade, and nothing that discloses other people's data.",
           },
@@ -3696,17 +4819,17 @@ Rereading your notes and mistaking familiarity for understanding. Recognising an
             scenario: "A department head asks for every learner's named grades across all modules to 'get a feel for how things are going'.",
             prompt: "What is the need-to-know response?",
             options: [
-              "Provide aggregates such as pass rates and distributions with small groups suppressed, and named data only for a specific, justified case",
-              "Export all named grades, since the head is senior staff",
               "Refuse to provide any information",
               "Provide named grades but only for failing learners",
+              "Export all named grades, since the head is senior staff",
+              "Provide aggregates such as pass rates and distributions with small groups suppressed, and named data only for a specific, justified case",
             ],
-            answer: 0,
+            answer: 3,
             feedback: [
-              "Correct: aggregates answer the question without unnecessary disclosure.",
-              "Seniority does not by itself create a need for named data.",
               "Aggregate information is legitimate and useful for this role.",
               "Named failing grades are still sensitive and not needed to 'get a feel'.",
+              "Seniority does not by itself create a need for named data.",
+              "Correct: aggregates answer the question without unnecessary disclosure.",
             ],
             explain: "Match the data to the purpose: aggregates for oversight, named records only where a role genuinely needs them.",
           },
@@ -3715,16 +4838,16 @@ Rereading your notes and mistaking familiarity for understanding. Recognising an
             prompt: "Under US FERPA, what condition allows teachers and other school officials to access a learner's education records without consent?",
             options: [
               "The institution has determined they have a legitimate educational interest",
+              "The records are older than one year",
               "They work at the same institution",
               "The learner is under 18",
-              "The records are older than one year",
             ],
             answer: 0,
             feedback: [
               "Correct: FERPA allows disclosure to school officials with legitimate educational interests, with reasonable methods to limit access.",
+              "The age of a record is not the condition.",
               "Working at the institution is not enough on its own.",
               "Age affects who holds the rights, not whether officials need a legitimate interest.",
-              "The age of a record is not the condition.",
             ],
             explain: "FERPA ties school-official access to legitimate educational interest, which is need-to-know in legal form.",
           },
@@ -3732,7 +4855,12 @@ Rereading your notes and mistaking familiarity for understanding. Recognising an
             type: "debug",
             language: "javascript",
             prompt: "This access filter discloses grades to roles it does not recognise. Click the line with the bug.",
-            code: "function gradesFor(viewer, records) {\n  if (viewer.role === \"learner\") {\n    return records.filter((r) => r.learnerId === viewer.id && r.state === \"released\");\n  }\n  return records;\n}",
+            code: `function gradesFor(viewer, records) {
+  if (viewer.role === "learner") {
+    return records.filter((r) => r.learnerId === viewer.id && r.state === "released");
+  }
+  return records;
+}`,
             answerLine: 5,
             fix: "  return [];",
             explain: "Any non-learner role, including unrecognised ones, falls through to every record. Default deny means returning nothing unless access is explicitly granted.",
@@ -3746,9 +4874,14 @@ Rereading your notes and mistaking familiarity for understanding. Recognising an
           {
             type: "short",
             prompt: "A learner disputes their final grade. List what your gradebook should be able to show to resolve the dispute quickly.",
-            modelAnswer:
-              "It should show each item's raw mark and status, any late penalty with the submission time, deadline and extension, any dropped items, the category calculations and weights, the unrounded total, the rounding rule and boundary applied, the policy version in force, and the audit log of every change with who, when, old and new values and reasons.",
-            keyPoints: ["Raw marks and statuses per item", "Penalty inputs and drop decisions", "Category calculation, unrounded total and rounding rule", "Policy version", "Audit log of changes with reasons"],
+            modelAnswer: "It should show each item's raw mark and status, any late penalty with the submission time, deadline and extension, any dropped items, the category calculations and weights, the unrounded total, the rounding rule and boundary applied, the policy version in force, and the audit log of every change with who, when, old and new values and reasons.",
+            keyPoints: [
+              "Raw marks and statuses per item",
+              "Penalty inputs and drop decisions",
+              "Category calculation, unrounded total and rounding rule",
+              "Policy version",
+              "Audit log of changes with reasons",
+            ],
           },
         ],
       },
@@ -3929,13 +5062,13 @@ Build the prototype in JavaScript (Node.js, using \`node:test\` or plain asserti
       {
         type: "single",
         prompt: "Which gradebook job fails when a learner sees a correct total but cannot tell that two items are still unmarked?",
-        options: ["Communicating", "Recording", "Calculating", "Exporting"],
-        answer: 0,
+        options: ["Exporting", "Communicating", "Recording", "Calculating"],
+        answer: 1,
         feedback: [
+          "Exporting concerns other systems, not this learner's understanding.",
           "Correct: the number is right but lacks the context the learner needs.",
           "The record may be accurate; the problem is presentation.",
           "The calculation may be correct.",
-          "Exporting concerns other systems, not this learner's understanding.",
         ],
         explain: "Communicating means presenting results with the context each audience needs to act on them.",
       },
@@ -3943,13 +5076,13 @@ Build the prototype in JavaScript (Node.js, using \`node:test\` or plain asserti
         type: "scenario",
         scenario: "A learner has 90 of 120 points on graded work. A 30-point item is excused, and a 10-point quiz is missing under a missing-as-zero policy.",
         prompt: "What is the learner's points-based percentage?",
-        options: ["69.2%", "75.0%", "56.3%", "60.0%"],
-        answer: 0,
+        options: ["60.0%", "56.3%", "69.2%", "75.0%"],
+        answer: 2,
         feedback: [
+          "That does not correspond to any of the rules.",
+          "That treats the excused item as zero too: 90 / 160.",
           "Correct: 90 / (120 + 10) = 69.2%. The excused item leaves both sides; the missing quiz adds 10 possible points.",
           "That ignores the missing quiz.",
-          "That treats the excused item as zero too: 90 / 160.",
-          "That does not correspond to any of the rules.",
         ],
         explain: "Excused removes an item entirely; missing adds its maximum to possible points with nothing earned.",
       },
@@ -3957,7 +5090,9 @@ Build the prototype in JavaScript (Node.js, using \`node:test\` or plain asserti
         type: "code",
         language: "sql",
         prompt: "Complete the query so it counts only enrolments that have a grade.",
-        code: "SELECT course_id, COUNT(____) AS graded\nFROM enrollments\nGROUP BY course_id;",
+        code: `SELECT course_id, COUNT(____) AS graded
+FROM enrollments
+GROUP BY course_id;`,
         accept: ["grade"],
         explain: "COUNT(grade) counts non-NULL grades; COUNT(*) would count every enrolment.",
       },
@@ -3965,13 +5100,13 @@ Build the prototype in JavaScript (Node.js, using \`node:test\` or plain asserti
         type: "scenario",
         scenario: "Weights: Quizzes 25%, Labs 25%, Exam 50%. A learner has Quizzes 80% and Labs 60%. The exam has not been sat.",
         prompt: "What renormalised current grade should the gradebook show?",
-        options: ["70%", "35%", "50%", "No grade until the exam"],
-        answer: 0,
+        options: ["No grade until the exam", "35%", "50%", "70%"],
+        answer: 3,
         feedback: [
-          "Correct: (0.25 × 80 + 0.25 × 60) / 0.5 = 70%.",
+          "There is evidence, so a labelled current grade is appropriate.",
           "That treats the empty exam as 0%.",
           "That does not follow from the weights.",
-          "There is evidence, so a labelled current grade is appropriate.",
+          "Correct: (0.25 × 80 + 0.25 × 60) / 0.5 = 70%.",
         ],
         explain: "Divide by the weights of categories that have something to count.",
       },
@@ -3979,17 +5114,17 @@ Build the prototype in JavaScript (Node.js, using \`node:test\` or plain asserti
         type: "multi",
         prompt: "Which are correct for a drop-lowest rule? Select all that apply.",
         options: [
-          "Compare items by percentage, not raw points",
-          "Never drop extra-credit items",
-          "Keep at least one item even if the drop count is larger",
           "Drop excused items first",
+          "Compare items by percentage, not raw points",
+          "Keep at least one item even if the drop count is larger",
+          "Never drop extra-credit items",
         ],
-        answers: [0, 1, 2],
+        answers: [1, 2, 3],
         feedback: [
-          "Correct: maximums differ between items.",
-          "Correct: dropping a bonus can only lower the grade.",
-          "Correct: dropping everything leaves no evidence.",
           "Excused items have already left the calculation.",
+          "Correct: maximums differ between items.",
+          "Correct: dropping everything leaves no evidence.",
+          "Correct: dropping a bonus can only lower the grade.",
         ],
         explain: "Drop by percentage among regular counting items, keep at least one and leave extra credit alone.",
       },
@@ -3997,7 +5132,12 @@ Build the prototype in JavaScript (Node.js, using \`node:test\` or plain asserti
         type: "debug",
         language: "javascript",
         prompt: "This letter function gives a B to a learner on exactly 90.0%. Click the line with the bug.",
-        code: "function letterFor(tenths, scale) {\n  for (const band of scale) {\n    if (tenths > band.minTenths) return band.letter;\n  }\n  throw new Error(\"No band\");\n}",
+        code: `function letterFor(tenths, scale) {
+  for (const band of scale) {
+    if (tenths > band.minTenths) return band.letter;
+  }
+  throw new Error("No band");
+}`,
         answerLine: 3,
         fix: "    if (tenths >= band.minTenths) return band.letter;",
         explain: "Boundaries are lower limits, so the comparison must be >=.",
@@ -4008,15 +5148,15 @@ Build the prototype in JavaScript (Node.js, using \`node:test\` or plain asserti
         options: [
           "Floating-point sums such as 75 × 0.1 + 79 × 0.2 + 96 × 0.7 can land just below a half and round the wrong way",
           "Integers use less memory",
-          "JavaScript cannot represent decimals at all",
           "Rounding is not allowed by most policies",
+          "JavaScript cannot represent decimals at all",
         ],
         answer: 0,
         feedback: [
           "Correct: tiny representation errors can move a learner across a boundary.",
           "Memory is not the concern.",
-          "JavaScript represents decimals approximately, which is the problem.",
           "Policies almost always define rounding; the point is to do it once, exactly.",
+          "JavaScript represents decimals approximately, which is the problem.",
         ],
         explain: "Exact integer arithmetic and a single, named rounding step make boundary outcomes predictable.",
       },
@@ -4031,30 +5171,35 @@ Build the prototype in JavaScript (Node.js, using \`node:test\` or plain asserti
         scenario: "Two markers read the same entry at version 3. Marker A saves successfully. Marker B then sends UPDATE ... WHERE ... AND version = 3.",
         prompt: "What happens, and what should the application do?",
         options: [
-          "No rows change; the application tells B the mark changed and asks them to reload",
-          "B's save overwrites A's change",
           "The database locks the row until A logs out",
+          "No rows change; the application tells B the mark changed and asks them to reload",
           "Both marks are averaged automatically",
+          "B's save overwrites A's change",
         ],
-        answer: 0,
+        answer: 1,
         feedback: [
-          "Correct: the version is now 4, so the guarded update matches nothing.",
-          "That is the lost update the version check prevents.",
           "Optimistic concurrency does not hold locks.",
+          "Correct: the version is now 4, so the guarded update matches nothing.",
           "Concurrency control detects conflicts; it does not invent marks.",
+          "That is the lost update the version check prevents.",
         ],
         explain: "Optimistic concurrency turns a stale save into a detectable no-op that people then resolve.",
       },
       {
         type: "multi",
         prompt: "Which fields should every grade-change log entry contain? Select all that apply.",
-        options: ["Who made the change", "The old and new values", "The reason", "The learner's home address"],
-        answers: [0, 1, 2],
+        options: [
+          "The old and new values",
+          "The learner's home address",
+          "The reason",
+          "Who made the change",
+        ],
+        answers: [0, 2, 3],
         feedback: [
-          "Correct: accountability needs an actor.",
           "Correct: each entry should explain itself.",
-          "Correct: reasons are required for changes to existing marks.",
           "Unnecessary personal data has no place in a grade log.",
+          "Correct: reasons are required for changes to existing marks.",
+          "Correct: accountability needs an actor.",
         ],
         explain: "Who, when, what, old value, new value and reason, and nothing unnecessary.",
       },
@@ -4062,13 +5207,18 @@ Build the prototype in JavaScript (Node.js, using \`node:test\` or plain asserti
         type: "scenario",
         scenario: "Policy: discrepancy threshold 8, pass mark 40. First mark 37, second mark 41.",
         prompt: "What should happen?",
-        options: ["Escalate, because the marks straddle the pass mark", "Agree at 39", "Agree at 41", "Agree at 37"],
-        answer: 0,
+        options: [
+          "Agree at 41",
+          "Agree at 37",
+          "Escalate, because the marks straddle the pass mark",
+          "Agree at 39",
+        ],
+        answer: 2,
         feedback: [
-          "Correct: a small difference still decides pass or fail, so it needs a human decision.",
-          "Averaging would decide pass or fail automatically on a contested pair.",
           "The policy does not prefer the higher mark.",
           "The policy does not prefer the first mark.",
+          "Correct: a small difference still decides pass or fail, so it needs a human decision.",
+          "Averaging would decide pass or fail automatically on a contested pair.",
         ],
         explain: "Pairs that straddle a critical boundary are escalated regardless of the size of the difference.",
       },
@@ -4076,17 +5226,17 @@ Build the prototype in JavaScript (Node.js, using \`node:test\` or plain asserti
         type: "single",
         prompt: "In an anonymous marking workflow, when should learner identities be revealed?",
         options: [
-          "After marking and moderation are complete, as a logged step by a named role",
-          "When the first marker finishes",
-          "Before second marking",
           "Only if a learner asks",
+          "Before second marking",
+          "When the first marker finishes",
+          "After marking and moderation are complete, as a logged step by a named role",
         ],
-        answer: 0,
+        answer: 3,
         feedback: [
-          "Correct: anonymity must cover every stage that judges the work.",
-          "Second marking and moderation would then be exposed to bias.",
-          "Second marking benefits most from anonymity.",
           "Identities must be restored for release and records regardless of requests.",
+          "Second marking benefits most from anonymity.",
+          "Second marking and moderation would then be exposed to bias.",
+          "Correct: anonymity must cover every stage that judges the work.",
         ],
         explain: "The reveal is a guarded transition after moderation and before release.",
       },
@@ -4100,26 +5250,30 @@ Build the prototype in JavaScript (Node.js, using \`node:test\` or plain asserti
         type: "multi",
         prompt: "Which practices make an SIS CSV export safe and correct? Select all that apply.",
         options: [
-          "Quote fields containing commas, quotes or line breaks, doubling inner quotes",
           "Neutralise text cells that start with =, +, - or @",
-          "Export only released or amended final grades",
+          "Quote fields containing commas, quotes or line breaks, doubling inner quotes",
           "Include every rubric comment so the registry has full context",
+          "Export only released or amended final grades",
         ],
-        answers: [0, 1, 2],
+        answers: [0, 1, 3],
         feedback: [
-          "Correct: RFC 4180 quoting.",
           "Correct: OWASP's formula-injection guidance.",
-          "Correct: drafts must never reach the system of record.",
+          "Correct: RFC 4180 quoting.",
           "Comments are unnecessary personal data for the SIS.",
+          "Correct: drafts must never reach the system of record.",
         ],
         explain: "Validate, escape, neutralise and minimise what leaves the gradebook.",
       },
       {
         type: "short",
         prompt: "Explain how need-to-know access and the avoidance of public ranking work together to protect learners, giving one design example of each.",
-        modelAnswer:
-          "Need-to-know access limits who can see individual grades: learners see only their own released grades, instructors only their sections, and unknown roles nothing, enforced on the server with default deny. Avoiding public ranking limits what learners learn about each other: instead of a leaderboard, each learner sees their own performance against the rubric, and any class aggregate is suppressed below a minimum group size. Together they keep grades confidential while still giving useful, criterion-referenced feedback.",
-        keyPoints: ["Role-based, server-side filtering with default deny", "Learners see only their own released grades", "No leaderboards or sorted class lists", "Criterion-referenced feedback and suppressed aggregates"],
+        modelAnswer: "Need-to-know access limits who can see individual grades: learners see only their own released grades, instructors only their sections, and unknown roles nothing, enforced on the server with default deny. Avoiding public ranking limits what learners learn about each other: instead of a leaderboard, each learner sees their own performance against the rubric, and any class aggregate is suppressed below a minimum group size. Together they keep grades confidential while still giving useful, criterion-referenced feedback.",
+        keyPoints: [
+          "Role-based, server-side filtering with default deny",
+          "Learners see only their own released grades",
+          "No leaderboards or sorted class lists",
+          "Criterion-referenced feedback and suppressed aggregates",
+        ],
       },
     ],
   },
