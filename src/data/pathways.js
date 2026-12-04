@@ -56,5 +56,12 @@ export const PATHWAYS = [
       "build-an-educational-tool-pilot",
     ],
   },
+  {
+    id: "learning-science",
+    title: "Apply the Science of Learning",
+    tagline: "How memory, attention and motivation work, and how to design practice, feedback and lessons around them.",
+    outcome: "You can design, teach and evaluate a lesson whose choices rest on evidence you can name and judge.",
+    courses: ["memory-and-retrieval-basics", "attention-and-cognitive-load", "motivation-and-learner-agency", "designing-practice-activities", "feedback-that-improves-learning", "spaced-practice-planning", "misconception-diagnosis", "learning-transfer-research", "evaluating-learning-interventions", "design-an-evidence-informed-lesson"],
+  },
 ];
 export const PATHWAY_BY_ID = new Map(PATHWAYS.map((p) => [p.id, p]));
