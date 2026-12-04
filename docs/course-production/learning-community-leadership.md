@@ -1,0 +1,278 @@
+# Production checklist: Learning Community Leadership (DFA-0791–0800)
+
+- **Track:** Learning Community Leadership (curriculum catalogue, School 16 "Education & Learning Design")
+- **Platform school:** `education` (School F, shared infra commit `6bab798` on `origin/infra/education-school`)
+- **Branch:** `courses/learning-community-leadership` (worktree `../academy-lcl`)
+- **Course fields:** `school: "education"`, `code: "DFA-07xx"`, `track: "Learning Community Leadership"`
+- **Level mapping:** Foundation → `beginner`, Builder → `intermediate`, Advanced → `advanced`
+
+Tick an item only after it has actually been done and verified. Hours are computed by `courseStats` (`src/core/schema.js`), never written by hand.
+
+## Track plan
+
+| Code | Course id | Level | Modules × lessons | Target band |
+|---|---|---|---|---|
+| DFA-0791 | `welcoming-new-learners` | Foundation | 4 × 3 | 4–8 h |
+| DFA-0792 | `study-group-agreements` | Foundation | 4 × 3 | 4–8 h |
+| DFA-0793 | `peer-mentor-program-basics` | Foundation | 4 × 3 | 4–8 h |
+| DFA-0794 | `community-challenge-design` | Builder | 6 × 3 | 8–16 h |
+| DFA-0795 | `learner-showcase-organization` | Builder | 6 × 3 | 8–16 h |
+| DFA-0796 | `study-group-conflict-resolution` | Builder | 6 × 3 | 8–16 h |
+| DFA-0797 | `community-knowledge-sharing` | Builder | 6 × 3 | 8–16 h |
+| DFA-0798 | `healthy-participation-metrics` | Advanced | 9 × 3 | 16–30 h |
+| DFA-0799 | `scaling-mentor-communities` | Advanced | 9 × 3 | 16–30 h |
+| DFA-0800 | `launch-supportive-learning-club` | Advanced | 9 × 3 | 16–30 h |
+
+### Coverage map (who owns which topic)
+
+Each required topic has one owning course. Other courses may refer to it briefly and link back, but should not re-teach it.
+
+| Topic | Owner | Brief mentions |
+|---|---|---|
+| Community onboarding | 0791 | 0799 (onboarding mentors at scale), 0800 |
+| Learner engagement | 0791 (first contribution), 0794 (challenges) | 0798 (measuring it) |
+| Community guidelines | 0792 (**assignment: develop community guidelines**) | 0796, 0800 |
+| Psychological safety | 0791 (introduce), 0792 (norms that build it) | 0796 (repair it), 0800 |
+| Peer mentorship | 0793 (**assignment: design a mentorship program**, basic) | 0799 (at scale) |
+| Community challenges | 0794 | 0800 |
+| Educational event organisation | 0795 (**assignment: plan an educational event**) | 0800 |
+| Learner showcases | 0795 | 0794 (showcasing challenge work) |
+| Conflict resolution | 0796 | 0792 (agreements prevent conflict) |
+| Knowledge management | 0797 | 0799 (training materials) |
+| Community moderation | 0796 | 0797 (curating contributions), 0799 |
+| Safeguarding | 0793 (one-to-one boundaries), 0795 (events, photos, minors), 0796 (when conflict is a safeguarding concern), 0799 (policy at scale), 0800 (club plan) | |
+| Sustainable participation | 0798 (signals), 0799 (volunteer burnout) | 0800 (**assignment: sustainable community management strategy**) |
+| Responsible community analytics | 0798 | 0794, 0799, 0800 |
+| Scaling educational communities | 0799 | 0800 |
+| Leadership succession | 0799 | 0800 |
+
+### Conventions used in every course
+
+- **Common misconceptions:** each lesson has a `## Common mistakes` section.
+- **Worked examples:** `:::example` callouts; **realistic scenarios** are labelled as illustrative and fictional. No statistics, studies, quotes or named-organisation outcomes are invented.
+- **Safeguarding:** framed as "follow your organisation's policy and local law"; no specific legal duties or thresholds stated as fact.
+- **Outcomes over screen time:** success is judged by learning and wellbeing outcomes, never time-on-platform or streak pressure.
+- **Revision material:** the last lesson of the last module is a review lesson with a summary, revision prompts and recommended next courses (in-app `#/course/<id>` links).
+- **Templates:** practical templates appear as fenced `text` or Markdown blocks the learner can copy.
+- **References:** only links from the verified list in the writer brief (each checked to return HTTP 200 on 2026-12-04).
+
+## Per-course checklist
+
+Legend: `[x]` done and verified, `[ ]` not yet.
+
+### DFA-0791 — Welcoming New Learners (`welcoming-new-learners`)
+- [ ] Course metadata completed
+- [ ] Curriculum and module structure completed
+- [ ] All lessons fully written
+- [ ] Examples and exercises completed
+- [ ] Knowledge checks completed
+- [ ] Module assessments completed
+- [ ] Final assessment completed
+- [ ] Answer explanations completed
+- [ ] Capstone project completed
+- [ ] References verified
+- [ ] Course registered in Academy
+- [ ] Navigation and routing verified
+- [ ] Progress tracking tested
+- [ ] Responsive layout tested
+- [ ] Content quality reviewed
+- [ ] Build and validation passed
+- [ ] Course ready for release
+- [ ] Deployment verified on the live site
+
+### DFA-0792 — Study Group Agreements (`study-group-agreements`)
+- [ ] Course metadata completed
+- [ ] Curriculum and module structure completed
+- [ ] All lessons fully written
+- [ ] Examples and exercises completed
+- [ ] Knowledge checks completed
+- [ ] Module assessments completed
+- [ ] Final assessment completed
+- [ ] Answer explanations completed
+- [ ] Capstone project completed
+- [ ] References verified
+- [ ] Course registered in Academy
+- [ ] Navigation and routing verified
+- [ ] Progress tracking tested
+- [ ] Responsive layout tested
+- [ ] Content quality reviewed
+- [ ] Build and validation passed
+- [ ] Course ready for release
+- [ ] Deployment verified on the live site
+
+### DFA-0793 — Peer Mentor Program Basics (`peer-mentor-program-basics`)
+- [ ] Course metadata completed
+- [ ] Curriculum and module structure completed
+- [ ] All lessons fully written
+- [ ] Examples and exercises completed
+- [ ] Knowledge checks completed
+- [ ] Module assessments completed
+- [ ] Final assessment completed
+- [ ] Answer explanations completed
+- [ ] Capstone project completed
+- [ ] References verified
+- [ ] Course registered in Academy
+- [ ] Navigation and routing verified
+- [ ] Progress tracking tested
+- [ ] Responsive layout tested
+- [ ] Content quality reviewed
+- [ ] Build and validation passed
+- [ ] Course ready for release
+- [ ] Deployment verified on the live site
+
+### DFA-0794 — Community Challenge Design (`community-challenge-design`)
+- [ ] Course metadata completed
+- [ ] Curriculum and module structure completed
+- [ ] All lessons fully written
+- [ ] Examples and exercises completed
+- [ ] Knowledge checks completed
+- [ ] Module assessments completed
+- [ ] Final assessment completed
+- [ ] Answer explanations completed
+- [ ] Capstone project completed
+- [ ] References verified
+- [ ] Course registered in Academy
+- [ ] Navigation and routing verified
+- [ ] Progress tracking tested
+- [ ] Responsive layout tested
+- [ ] Content quality reviewed
+- [ ] Build and validation passed
+- [ ] Course ready for release
+- [ ] Deployment verified on the live site
+
+### DFA-0795 — Learner Showcase Organization (`learner-showcase-organization`)
+- [ ] Course metadata completed
+- [ ] Curriculum and module structure completed
+- [ ] All lessons fully written
+- [ ] Examples and exercises completed
+- [ ] Knowledge checks completed
+- [ ] Module assessments completed
+- [ ] Final assessment completed
+- [ ] Answer explanations completed
+- [ ] Capstone project completed
+- [ ] References verified
+- [ ] Course registered in Academy
+- [ ] Navigation and routing verified
+- [ ] Progress tracking tested
+- [ ] Responsive layout tested
+- [ ] Content quality reviewed
+- [ ] Build and validation passed
+- [ ] Course ready for release
+- [ ] Deployment verified on the live site
+
+### DFA-0796 — Conflict Resolution for Study Groups (`study-group-conflict-resolution`)
+- [ ] Course metadata completed
+- [ ] Curriculum and module structure completed
+- [ ] All lessons fully written
+- [ ] Examples and exercises completed
+- [ ] Knowledge checks completed
+- [ ] Module assessments completed
+- [ ] Final assessment completed
+- [ ] Answer explanations completed
+- [ ] Capstone project completed
+- [ ] References verified
+- [ ] Course registered in Academy
+- [ ] Navigation and routing verified
+- [ ] Progress tracking tested
+- [ ] Responsive layout tested
+- [ ] Content quality reviewed
+- [ ] Build and validation passed
+- [ ] Course ready for release
+- [ ] Deployment verified on the live site
+
+### DFA-0797 — Community Knowledge Sharing (`community-knowledge-sharing`)
+- [ ] Course metadata completed
+- [ ] Curriculum and module structure completed
+- [ ] All lessons fully written
+- [ ] Examples and exercises completed
+- [ ] Knowledge checks completed
+- [ ] Module assessments completed
+- [ ] Final assessment completed
+- [ ] Answer explanations completed
+- [ ] Capstone project completed
+- [ ] References verified
+- [ ] Course registered in Academy
+- [ ] Navigation and routing verified
+- [ ] Progress tracking tested
+- [ ] Responsive layout tested
+- [ ] Content quality reviewed
+- [ ] Build and validation passed
+- [ ] Course ready for release
+- [ ] Deployment verified on the live site
+
+### DFA-0798 — Healthy Participation Metrics (`healthy-participation-metrics`)
+- [ ] Course metadata completed
+- [ ] Curriculum and module structure completed
+- [ ] All lessons fully written
+- [ ] Examples and exercises completed
+- [ ] Knowledge checks completed
+- [ ] Module assessments completed
+- [ ] Final assessment completed
+- [ ] Answer explanations completed
+- [ ] Capstone project completed
+- [ ] References verified
+- [ ] Course registered in Academy
+- [ ] Navigation and routing verified
+- [ ] Progress tracking tested
+- [ ] Responsive layout tested
+- [ ] Content quality reviewed
+- [ ] Build and validation passed
+- [ ] Course ready for release
+- [ ] Deployment verified on the live site
+
+### DFA-0799 — Scaling a Mentor Community (`scaling-mentor-communities`)
+- [ ] Course metadata completed
+- [ ] Curriculum and module structure completed
+- [ ] All lessons fully written
+- [ ] Examples and exercises completed
+- [ ] Knowledge checks completed
+- [ ] Module assessments completed
+- [ ] Final assessment completed
+- [ ] Answer explanations completed
+- [ ] Capstone project completed
+- [ ] References verified
+- [ ] Course registered in Academy
+- [ ] Navigation and routing verified
+- [ ] Progress tracking tested
+- [ ] Responsive layout tested
+- [ ] Content quality reviewed
+- [ ] Build and validation passed
+- [ ] Course ready for release
+- [ ] Deployment verified on the live site
+
+### DFA-0800 — Launch a Supportive Learning Club (`launch-supportive-learning-club`)
+- [ ] Course metadata completed
+- [ ] Curriculum and module structure completed
+- [ ] All lessons fully written
+- [ ] Examples and exercises completed
+- [ ] Knowledge checks completed
+- [ ] Module assessments completed
+- [ ] Final assessment completed
+- [ ] Answer explanations completed
+- [ ] Capstone project completed
+- [ ] References verified
+- [ ] Course registered in Academy
+- [ ] Navigation and routing verified
+- [ ] Progress tracking tested
+- [ ] Responsive layout tested
+- [ ] Content quality reviewed
+- [ ] Build and validation passed
+- [ ] Course ready for release
+- [ ] Deployment verified on the live site
+
+## Track integration
+- [ ] Pathway "Lead a Learning Community" added to `src/data/pathways.js`
+- [ ] Latest `origin/main` merged, conflicts resolved without losing other tracks' entries
+- [ ] `npm run check` passes on the merged branch
+- [ ] Pull request opened against `main`
+- [ ] Merged (only with the owner's explicit go-ahead)
+- [ ] Production deployment verified, and previously published courses still load
+
+## Stats log
+
+| Code | Lessons | Exercises | Questions | Hours (computed) | Commit |
+|---|---|---|---|---|---|
+
+## Resume notes
+
+If a session ends mid-track, the next session should: open this file, check out `courses/learning-community-leadership` in `../academy-lcl`, run `npm run check`, and continue from the first course whose "Build and validation passed" box is unticked. The writer brief is in `docs/course-production/learning-community-leadership-brief.md`.
