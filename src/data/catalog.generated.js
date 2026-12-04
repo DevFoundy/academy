@@ -1749,6 +1749,183 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "learning-content-interoperability",
+  "status": "published",
+  "code": "DFA-0786",
+  "track": "Educational Technology",
+  "title": "Learning Content Interoperability",
+  "subtitle": "Make content, tools and data move between learning platforms",
+  "summary": "Learn how SCORM, xAPI, cmi5, LTI 1.3, QTI, Common Cartridge, OneRoster and Caliper let content, tools and data move between platforms, and build working prototypes of their key mechanisms.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "interoperability",
+   "scorm",
+   "scorm 2004",
+   "xapi",
+   "cmi5",
+   "lti",
+   "lti advantage",
+   "qti",
+   "common cartridge",
+   "oneroster",
+   "caliper",
+   "lms",
+   "edtech standards",
+   "procurement"
+  ],
+  "skills": [
+   "Read and construct SCORM content package manifests",
+   "Implement and test a SCORM runtime API that follows the specification's call order and error codes",
+   "Map tracking data between SCORM 1.2, SCORM 2004 and xAPI",
+   "Parse cmi5 launches and check statements against cmi5 rules",
+   "Validate LTI 1.3 launch claims and explain the security checks around them",
+   "Evaluate standards support and write interoperability requirements for procurement"
+  ],
+  "prerequisites": [
+   "learning-platform-basics",
+   "learning-event-data-models"
+  ],
+  "updated": "2026-12",
+  "hours": 13.5,
+  "minutes": 804,
+  "lessons": 22,
+  "modules": [
+   {
+    "id": "why-interoperability",
+    "title": "Why interoperability matters",
+    "lessons": [
+     {
+      "id": "interoperability-problem",
+      "title": "The interoperability problem: lock-in, reuse, integration and portability"
+     },
+     {
+      "id": "standards-map",
+      "title": "A map of the learning standards"
+     },
+     {
+      "id": "layers-and-versions",
+      "title": "Layers, versions and profiles: what \"compatible\" really means"
+     }
+    ]
+   },
+   {
+    "id": "scorm-packaging-and-runtime",
+    "title": "SCORM packaging and the 1.2 runtime",
+    "lessons": [
+     {
+      "id": "scorm-content-packaging",
+      "title": "SCORM content packaging: the manifest, organizations and resources"
+     },
+     {
+      "id": "scorm-api-discovery",
+      "title": "How SCORM content finds the LMS: the API discovery algorithm"
+     },
+     {
+      "id": "scorm-12-runtime",
+      "title": "The SCORM 1.2 runtime and data model"
+     }
+    ]
+   },
+   {
+    "id": "scorm-2004",
+    "title": "SCORM 2004: runtime, status model and sequencing",
+    "lessons": [
+     {
+      "id": "scorm-2004-runtime",
+      "title": "The SCORM 2004 runtime API and its state machine"
+     },
+     {
+      "id": "scorm-status-mapping",
+      "title": "Completion versus success: mapping SCORM 1.2 status to SCORM 2004"
+     },
+     {
+      "id": "scorm-sequencing-and-state",
+      "title": "Sequencing orientation and resumable state"
+     }
+    ]
+   },
+   {
+    "id": "xapi-and-cmi5",
+    "title": "xAPI and cmi5",
+    "lessons": [
+     {
+      "id": "xapi-decoupling",
+      "title": "xAPI: tracking without the browser frame"
+     },
+     {
+      "id": "cmi5-launch",
+      "title": "cmi5: launching xAPI content from an LMS"
+     },
+     {
+      "id": "cmi5-defined-statements",
+      "title": "cmi5 defined statements and completion rules"
+     }
+    ]
+   },
+   {
+    "id": "lti-13-advantage",
+    "title": "LTI 1.3 and LTI Advantage",
+    "lessons": [
+     {
+      "id": "lti-platforms-tools-login",
+      "title": "Platforms, tools and the OIDC launch flow"
+     },
+     {
+      "id": "lti-id-token-claims",
+      "title": "Inside the id_token: launch claims and how to validate them"
+     },
+     {
+      "id": "lti-security",
+      "title": "LTI security: signatures, keys, nonce and state"
+     },
+     {
+      "id": "lti-advantage-services",
+      "title": "LTI Advantage: Deep Linking, grades and rosters"
+     }
+    ]
+   },
+   {
+    "id": "assessment-course-and-roster-standards",
+    "title": "QTI, Common Cartridge, OneRoster and Caliper",
+    "lessons": [
+     {
+      "id": "qti-assessment-exchange",
+      "title": "QTI: exchanging assessment items and tests"
+     },
+     {
+      "id": "common-cartridge",
+      "title": "Common Cartridge: moving whole courses"
+     },
+     {
+      "id": "oneroster-and-caliper",
+      "title": "OneRoster for rostering, and Caliper in brief"
+     }
+    ]
+   },
+   {
+    "id": "choosing-and-testing-integrations",
+    "title": "Choosing and testing integrations",
+    "lessons": [
+     {
+      "id": "conformance-and-test-tools",
+      "title": "Conformance, certification and testing with open tools"
+     },
+     {
+      "id": "procurement-and-decision-matrix",
+      "title": "Interoperability requirements and a standards decision matrix"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Interoperability plan and prototype for Northfield Community College",
+  "outline": null
+ },
+ {
   "id": "learning-event-data-models",
   "status": "published",
   "code": "DFA-0784",

@@ -25,4 +25,5 @@ export const ROSTER = [
   "educational-app-usability-testing",
   "gradebook-workflow-design",
   "learning-event-data-models",
+  "learning-content-interoperability",
 ];

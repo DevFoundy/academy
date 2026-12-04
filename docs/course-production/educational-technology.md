@@ -24,7 +24,7 @@ Each box is ticked only after the item has been completed **and** verified. A co
 | DFA-0783 | Interactive Quiz Authoring | Foundation | 5 modules, 4–8 h | Written, validated, committed; browser QA pending |
 | DFA-0784 | Learning Event Data Models | Builder | 7 modules, 8–16 h | Written, validated, committed; browser QA pending |
 | DFA-0785 | Gradebook Workflow Design | Builder | 7 modules, 8–16 h | Written, validated, committed; browser QA pending |
-| DFA-0786 | Learning Content Interoperability | Builder | 7 modules, 8–16 h | Not started |
+| DFA-0786 | Learning Content Interoperability | Builder | 7 modules, 8–16 h | Written, validated, committed; browser QA pending |
 | DFA-0787 | Educational App Usability Testing | Builder | 7 modules, 8–16 h | Written, validated, committed; browser QA pending |
 | DFA-0788 | Adaptive Learning Prototype Design | Advanced | 9 modules, 16–30 h | Not started |
 | DFA-0789 | Privacy Aware Learning Analytics | Advanced | 9 modules, 16–30 h | Not started |
@@ -149,22 +149,22 @@ File `content/courses/gradebook-workflow-design.js` · route `#/course/gradebook
 
 File `content/courses/learning-content-interoperability.js` · route `#/course/learning-content-interoperability` · level `intermediate` (Builder) · target 7 modules, 8–16 h
 
-- [ ] Course metadata completed
-- [ ] Curriculum and module structure completed
-- [ ] All lessons fully written
-- [ ] Examples and exercises completed
-- [ ] Knowledge checks completed
-- [ ] Module assessments completed
-- [ ] Final assessment completed
-- [ ] Answer explanations completed
-- [ ] Capstone project completed
-- [ ] References verified
-- [ ] Course registered in Academy
+- [x] Course metadata completed
+- [x] Curriculum and module structure completed
+- [x] All lessons fully written
+- [x] Examples and exercises completed
+- [x] Knowledge checks completed
+- [x] Module assessments completed
+- [x] Final assessment completed
+- [x] Answer explanations completed
+- [x] Capstone project completed
+- [x] References verified
+- [x] Course registered in Academy
 - [ ] Navigation and routing verified
 - [ ] Progress tracking tested
 - [ ] Responsive layout tested
-- [ ] Content quality reviewed
-- [ ] Build and validation passed
+- [x] Content quality reviewed
+- [x] Build and validation passed
 - [ ] Course ready for release
 - [ ] Deployment verified on live site
 
