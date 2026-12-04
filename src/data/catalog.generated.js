@@ -3326,6 +3326,155 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "peer-instruction-techniques",
+  "status": "published",
+  "code": "DFA-0774",
+  "track": "Teaching & Facilitation",
+  "title": "Peer Instruction Techniques",
+  "subtitle": "Use votes, ConcepTests and structured peer talk to surface thinking",
+  "summary": "Learn to run Peer Instruction and other structured peer formats well: write ConcepTests from real misconceptions, read vote distributions and decide what to do next, and design discussion so that reasoning, not confidence, wins.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "peer instruction",
+   "ConcepTests",
+   "misconceptions",
+   "think-pair-share",
+   "jigsaw",
+   "pair programming",
+   "group discussion",
+   "facilitation",
+   "formative assessment"
+  ],
+  "skills": [
+   "Run the Peer Instruction cycle of question, individual vote, discussion, revote and explanation",
+   "Read vote distributions and decide whether to reteach, discuss or move on",
+   "Write ConcepTests whose distractors map to known misconceptions, and revise them from pilot data",
+   "Choose and run structured peer formats: think-pair-share, jigsaw, criteria-based peer review and pair programming roles",
+   "Form groups, listen in on discussion and counter status effects so that more learners' reasoning is heard",
+   "Design individual accountability into peer activities to counter domination, social loafing and confident wrong answers"
+  ],
+  "prerequisites": [
+   "asking-better-teaching-questions"
+  ],
+  "updated": "2026-12",
+  "hours": 9.5,
+  "minutes": 571,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "why-peer-learning-works",
+    "title": "Why peer learning works and when it fails",
+    "lessons": [
+     {
+      "id": "what-peers-add",
+      "title": "What peers add to learning"
+     },
+     {
+      "id": "when-peer-learning-fails",
+      "title": "When peer learning fails"
+     },
+     {
+      "id": "choosing-peer-instruction",
+      "title": "Choosing when to use peer instruction"
+     }
+    ]
+   },
+   {
+    "id": "the-peer-instruction-cycle",
+    "title": "The Peer Instruction cycle",
+    "lessons": [
+     {
+      "id": "the-cycle-step-by-step",
+      "title": "The cycle step by step"
+     },
+     {
+      "id": "voting-methods",
+      "title": "Voting methods with and without technology"
+     },
+     {
+      "id": "reading-vote-distributions",
+      "title": "Reading vote distributions and deciding what to do next"
+     }
+    ]
+   },
+   {
+    "id": "writing-conceptests",
+    "title": "Writing ConcepTests from misconceptions",
+    "lessons": [
+     {
+      "id": "anatomy-of-a-conceptest",
+      "title": "The anatomy of a good ConcepTest"
+     },
+     {
+      "id": "distractors-from-misconceptions",
+      "title": "Building distractors from real misconceptions"
+     },
+     {
+      "id": "piloting-and-revising",
+      "title": "Piloting and revising questions"
+     }
+    ]
+   },
+   {
+    "id": "structured-peer-formats",
+    "title": "Structured peer formats",
+    "lessons": [
+     {
+      "id": "think-pair-share",
+      "title": "Think-pair-share and its variants"
+     },
+     {
+      "id": "jigsaw",
+      "title": "The jigsaw"
+     },
+     {
+      "id": "peer-review-and-pair-programming",
+      "title": "Peer review and pair programming roles"
+     }
+    ]
+   },
+   {
+    "id": "facilitating-peer-discussion",
+    "title": "Facilitating peer discussion",
+    "lessons": [
+     {
+      "id": "forming-groups",
+      "title": "Forming pairs and groups"
+     },
+     {
+      "id": "listening-in",
+      "title": "Listening in and intervening lightly"
+     },
+     {
+      "id": "status-and-equity",
+      "title": "Status and equity: whose reasoning gets heard"
+     }
+    ]
+   },
+   {
+    "id": "accountability-scaling-next-steps",
+    "title": "Accountability, scaling, summary and next steps",
+    "lessons": [
+     {
+      "id": "designing-for-accountability",
+      "title": "Designing for individual accountability"
+     },
+     {
+      "id": "scaling-large-and-online",
+      "title": "Scaling up: large rooms and online groups"
+     },
+     {
+      "id": "course-summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Design, run and analyse a peer instruction sequence",
+  "outline": null
+ },
+ {
   "id": "privacy-aware-learning-analytics",
   "status": "published",
   "code": "DFA-0789",

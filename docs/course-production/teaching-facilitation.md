@@ -13,7 +13,7 @@ Shared infrastructure: `origin/infra/education-school` @ `6bab798` (Learning Sci
 | DFA-0771 | Explaining Concepts with Examples | Foundation | ready, awaiting deploy | — |
 | DFA-0772 | Asking Better Teaching Questions | Foundation | ready, awaiting deploy | — |
 | DFA-0773 | Running a Beginner Workshop | Foundation | ready, awaiting deploy | — |
-| DFA-0774 | Peer Instruction Techniques | Builder | not started | — |
+| DFA-0774 | Peer Instruction Techniques | Builder | ready, awaiting deploy | — |
 | DFA-0775 | Supporting Struggling Learners | Builder | not started | — |
 | DFA-0776 | Online Classroom Facilitation | Builder | ready, awaiting deploy | — |
 | DFA-0777 | Inclusive Group Learning | Builder | ready, awaiting deploy | — |
@@ -90,23 +90,23 @@ The same 18 items apply to every course.
 
 ### DFA-0774 — Peer Instruction Techniques (`peer-instruction-techniques`)
 
-- [ ] Course metadata completed
-- [ ] Curriculum and module structure completed
-- [ ] All lessons fully written
-- [ ] Examples and exercises completed
-- [ ] Knowledge checks completed
-- [ ] Module assessments completed
-- [ ] Final assessment completed
-- [ ] Answer explanations completed
-- [ ] Capstone project completed
-- [ ] References verified
-- [ ] Course registered in Academy
-- [ ] Navigation and routing verified
-- [ ] Progress tracking tested
-- [ ] Responsive layout tested
-- [ ] Content quality reviewed
-- [ ] Build and validation passed
-- [ ] Course ready for release
+- [x] Course metadata completed
+- [x] Curriculum and module structure completed
+- [x] All lessons fully written
+- [x] Examples and exercises completed
+- [x] Knowledge checks completed
+- [x] Module assessments completed
+- [x] Final assessment completed
+- [x] Answer explanations completed
+- [x] Capstone project completed
+- [x] References verified
+- [x] Course registered in Academy
+- [x] Navigation and routing verified
+- [x] Progress tracking tested
+- [x] Responsive layout tested
+- [x] Content quality reviewed
+- [x] Build and validation passed
+- [x] Course ready for release
 - [ ] Deployed and verified on the live site
 
 ### DFA-0775 — Supporting Struggling Learners (`supporting-struggling-learners`)
@@ -305,6 +305,15 @@ Each further-reading URL is fetched (GET, redirects followed) and must return HT
 | DFA-0776 | https://en.wikipedia.org/wiki/Synchronous_learning | 200 · Synchronous learning - Wikipedia | 2026-12-04 |
 | DFA-0776 | https://en.wikipedia.org/wiki/Asynchronous_learning | 200 · Asynchronous learning - Wikipedia | 2026-12-04 |
 | DFA-0776 | https://en.wikipedia.org/wiki/Blended_learning | 200 · Blended learning - Wikipedia | 2026-12-04 |
+| DFA-0774 | https://en.wikipedia.org/wiki/Peer_instruction | 200 · Peer instruction - Wikipedia | 2026-12-04 |
+| DFA-0774 | https://en.wikipedia.org/wiki/Concept_inventory | 200 · Concept inventory - Wikipedia | 2026-12-04 |
+| DFA-0774 | https://carpentries.github.io/instructor-training/02-practice-learning.html | 200 · Instructor Training: Building Skill With Practice | 2026-12-04 |
+| DFA-0774 | https://teaching.cornell.edu/teaching-resources/active-collaborative-learning/collaborative-learning | 200 · Collaborative Learning | 2026-12-04 |
+| DFA-0774 | https://www.cmu.edu/teaching/designteach/design/instructionalstrategies/groupprojects/index.html | 200 · Using Group Projects Effectively - Eberly Center - Carnegie Mellon University | 2026-12-04 |
+| DFA-0774 | https://en.wikipedia.org/wiki/Think-pair-share | 200 · Think-pair-share - Wikipedia | 2026-12-04 |
+| DFA-0774 | https://en.wikipedia.org/wiki/Jigsaw_(teaching_technique) | 200 · Jigsaw (teaching technique) - Wikipedia | 2026-12-04 |
+| DFA-0774 | https://en.wikipedia.org/wiki/Pair_programming | 200 · Pair programming - Wikipedia | 2026-12-04 |
+| DFA-0774 | https://en.wikipedia.org/wiki/Social_loafing | 200 · Social loafing - Wikipedia | 2026-12-04 |
 
 ## Resume notes
 

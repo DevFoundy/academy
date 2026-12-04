@@ -35,4 +35,5 @@ export const ROSTER = [
   "asking-better-teaching-questions",
   "inclusive-group-learning",
   "online-classroom-facilitation",
+  "peer-instruction-techniques",
 ];
