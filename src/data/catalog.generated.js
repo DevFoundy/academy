@@ -1120,6 +1120,139 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "learning-platform-basics",
+  "status": "published",
+  "code": "DFA-0781",
+  "track": "Educational Technology",
+  "title": "Learning Platform Basics",
+  "subtitle": "How learning management systems work, inside and out",
+  "summary": "Learn what learning platforms do, who uses them, how their data and architecture fit together, how completion and permissions work, and how to choose one with evidence instead of a sales demo.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "lms",
+   "learning management system",
+   "vle",
+   "lxp",
+   "edtech",
+   "domain model",
+   "architecture",
+   "completion",
+   "progress",
+   "rbac",
+   "permissions",
+   "moodle",
+   "platform evaluation"
+  ],
+  "skills": [
+   "Distinguish an LMS from a VLE, LXP, MOOC platform and SIS",
+   "Model courses, sections, enrolments, roles, submissions, grades and completion in JSON and SQL",
+   "Explain a learning platform's architecture and trace a request through it",
+   "Implement completion, progress and release-condition rules in JavaScript",
+   "Implement role-based permission checks scoped to courses",
+   "Evaluate learning platforms with requirements, total cost and a weighted scoring matrix"
+  ],
+  "prerequisites": [],
+  "updated": "2026-12",
+  "hours": 8,
+  "minutes": 468,
+  "lessons": 15,
+  "modules": [
+   {
+    "id": "platform-landscape",
+    "title": "Learning platforms and the people who use them",
+    "lessons": [
+     {
+      "id": "what-learning-platforms-do",
+      "title": "What learning platforms do"
+     },
+     {
+      "id": "people-and-their-jobs",
+      "title": "The people a platform serves"
+     }
+    ]
+   },
+   {
+    "id": "domain-model",
+    "title": "The core domain model",
+    "lessons": [
+     {
+      "id": "modelling-the-course-domain",
+      "title": "Modelling the course domain in JavaScript and JSON"
+     },
+     {
+      "id": "platform-data-in-sql",
+      "title": "The same model as SQL tables"
+     },
+     {
+      "id": "submissions-grades-completion",
+      "title": "Submissions, grades and completion"
+     }
+    ]
+   },
+   {
+    "id": "platform-architecture",
+    "title": "How a learning platform is built",
+    "lessons": [
+     {
+      "id": "inside-the-platform",
+      "title": "Inside a learning platform: the architecture"
+     },
+     {
+      "id": "opening-a-lesson",
+      "title": "What happens when a learner opens a lesson"
+     },
+     {
+      "id": "integrations-and-background-jobs",
+      "title": "Integrations and background jobs"
+     }
+    ]
+   },
+   {
+    "id": "platform-rules",
+    "title": "Progress, completion and permissions",
+    "lessons": [
+     {
+      "id": "completion-criteria",
+      "title": "Completion criteria: when is an activity done?"
+     },
+     {
+      "id": "progress-and-release-conditions",
+      "title": "Progress, prerequisites and release conditions"
+     },
+     {
+      "id": "roles-and-permissions",
+      "title": "Roles and permissions (RBAC)"
+     }
+    ]
+   },
+   {
+    "id": "designing-and-choosing",
+    "title": "Designing courses and choosing a platform",
+    "lessons": [
+     {
+      "id": "course-design-in-the-platform",
+      "title": "Designing a course inside the platform"
+     },
+     {
+      "id": "requirements-hosting-and-cost",
+      "title": "Requirements, hosting models and total cost"
+     },
+     {
+      "id": "weighted-evaluation-matrix",
+      "title": "Scoring platforms with a weighted evaluation matrix"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Riverbend platform report and course model prototype",
+  "outline": null
+ },
+ {
   "id": "llms-explained",
   "status": "published",
   "code": null,
