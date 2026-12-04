@@ -10,8 +10,8 @@ Each box is ticked only after the item has been completed **and** verified. A co
 - [x] Shared `education` school / DFA `code` / `track` infra merged (`origin/infra/education-school`, coordinated with the other four School 16 agents)
 - [x] Course ids added to `content/roster.js`
 - [x] *Educational Technology* learning path added to `src/data/pathways.js`
-- [ ] Latest `origin/main` integrated before PR
-- [ ] Pull request opened
+- [x] Latest `origin/main` integrated before PR (main unchanged at fa9b37e)
+- [x] Pull request opened
 - [ ] Merged after checks passed (only when authorised)
 - [ ] GitHub Pages deployment verified; previously published courses still load
 
@@ -263,7 +263,7 @@ File `content/courses/build-an-educational-tool-pilot.js` · route `#/course/bui
 ## Local browser QA (2026-12-04, branch build served locally)
 
 - Every course page shows its title, DFA code and *Educational Technology* track chip. The track filter lists all ten courses, and the *Build Educational Technology* learning path renders.
-- All 229 lessons, 70 module assessments, 10 final-assessment pages and 10 project pages load without errors (scripted sweep of every route).
+- All 219 lessons, 70 module assessments, 10 final-assessment pages and 10 project pages load without errors (scripted sweep of every route).
 - Progress tested end to end on DFA-0783:
   - *Mark as complete* saves the lesson and the course page shows 4%.
   - A knowledge check shows the correct verdict with its explanation and per-option feedback.
