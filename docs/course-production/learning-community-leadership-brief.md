@@ -140,6 +140,7 @@ Use only these URLs in `resources` (course-level, ≥ 4) and lesson `resources` 
 - https://en.wikipedia.org/wiki/Likert_scale
 - https://en.wikipedia.org/wiki/Net_promoter_score
 - https://en.wikipedia.org/wiki/Mixed_methods
+  (redirects to the article "Multimethodology"; cite it by that title)
 - https://en.wikipedia.org/wiki/Logic_model
 - https://en.wikipedia.org/wiki/Theory_of_change
 - https://en.wikipedia.org/wiki/Personal_data

@@ -77,8 +77,8 @@ The last part turns evidence into care and action: recognising burnout, overload
     { title: "Data minimization (Wikipedia)", url: "https://en.wikipedia.org/wiki/Data_minimization", note: "The principle of collecting and keeping only the personal data you need for a stated purpose" },
     { title: "Informed consent (Wikipedia)", url: "https://en.wikipedia.org/wiki/Informed_consent", note: "Background on what makes consent informed and voluntary, mainly from research and healthcare" },
     { title: "Likert scale (Wikipedia)", url: "https://en.wikipedia.org/wiki/Likert_scale", note: "How Likert items and scales work, and their common pitfalls" },
-    { title: "Mixed methods (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mixed_methods", note: "Combining quantitative and qualitative evidence in one study" },
-    { title: "Metrics (Open Source Guides)", url: "https://opensource.guide/metrics/", note: "Practical advice on what to measure in an open-source project and how to use it" },
+    { title: "Multimethodology, including mixed methods (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mixed_methods", note: "Combining quantitative and qualitative evidence in one study" },
+    { title: "Open Source Metrics (Open Source Guides)", url: "https://opensource.guide/metrics/", note: "Practical advice on what to measure in an open-source project and how to use it" },
     { title: "CHAOSS", url: "https://chaoss.community/", note: "A Linux Foundation project developing open metrics and models for open-source community health" },
     { title: "Occupational burnout (Wikipedia)", url: "https://en.wikipedia.org/wiki/Occupational_burnout", note: "Background on burnout, its common descriptions and how it is recognised" },
   ],
@@ -255,7 +255,7 @@ A learning community succeeds when people learn and thrive. Count activity as co
             "Define success as learning and wellbeing outcomes, and describe your community's contribution rather than claiming sole credit.",
           ],
           resources: [
-            { title: "Metrics (Open Source Guides)", url: "https://opensource.guide/metrics/", note: "Discusses choosing metrics that reflect a project's real goals" },
+            { title: "Open Source Metrics (Open Source Guides)", url: "https://opensource.guide/metrics/", note: "Discusses choosing metrics that reflect a project's real goals" },
           ],
         },
         {
@@ -1649,7 +1649,7 @@ Use leading signals to act in time, lagging measures to judge what worked, and q
             "Plan qualitative evidence with care, including people who left, to explain what the numbers mean.",
           ],
           resources: [
-            { title: "Mixed methods (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mixed_methods", note: "Combining quantitative and qualitative evidence" },
+            { title: "Multimethodology, including mixed methods (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mixed_methods", note: "Combining quantitative and qualitative evidence" },
           ],
         },
       ],
@@ -2742,7 +2742,7 @@ Use semi-structured interviews with a varied, ethically handled sample, analyse 
             "Analyse into themes checked against all the data, and use a deliberate mixed-methods design in which disagreement is a finding.",
           ],
           resources: [
-            { title: "Mixed methods (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mixed_methods", note: "Designs for combining quantitative and qualitative research" },
+            { title: "Multimethodology, including mixed methods (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mixed_methods", note: "Designs for combining quantitative and qualitative research" },
           ],
         },
       ],
@@ -4251,7 +4251,7 @@ Show only indicators you will act on, start bars at zero, put counts beside rate
           ],
           resources: [
             { title: "Introduction to Web Accessibility (W3C WAI)", url: "https://www.w3.org/WAI/fundamentals/accessibility-intro/", note: "Why accessibility matters and where to start" },
-            { title: "WCAG 2.2 quick reference (W3C)", url: "https://www.w3.org/WAI/WCAG22/quickref/", note: "Includes guidance on colour, contrast and text alternatives" },
+            { title: "How to Meet WCAG (Quick Reference) (W3C WAI)", url: "https://www.w3.org/WAI/WCAG22/quickref/", note: "Includes guidance on colour, contrast and text alternatives" },
           ],
         },
         {
