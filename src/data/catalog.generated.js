@@ -592,6 +592,139 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "digital-classroom-accessibility",
+  "status": "published",
+  "code": "DFA-0782",
+  "track": "Educational Technology",
+  "title": "Digital Classroom Accessibility",
+  "subtitle": "Design, check and fix online learning so every learner can take part",
+  "summary": "Learn how disabled learners use digital courses, apply WCAG 2.2 to course pages, media, quizzes and documents, calculate colour contrast in code, and audit and remediate a real course page.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "accessibility",
+   "a11y",
+   "wcag 2.2",
+   "edtech",
+   "assistive technology",
+   "alt text",
+   "captions",
+   "colour contrast",
+   "keyboard access",
+   "aria",
+   "semantic html",
+   "accessibility audit",
+   "udl"
+  ],
+  "skills": [
+   "Explain disability barriers in digital learning using the social model",
+   "Apply WCAG 2.2 success criteria to course pages, media, quizzes and documents",
+   "Write alt text, captions guidance and plain-language instructions for course content",
+   "Calculate colour contrast ratios with the WCAG relative-luminance formula",
+   "Build accessible quiz and assignment forms with semantic HTML and minimal ARIA",
+   "Audit a course page and write a prioritised remediation plan with WCAG references"
+  ],
+  "prerequisites": [],
+  "updated": "2026-12",
+  "hours": 7.5,
+  "minutes": 454,
+  "lessons": 15,
+  "modules": [
+   {
+    "id": "why-accessibility-matters",
+    "title": "Why accessibility matters in digital learning",
+    "lessons": [
+     {
+      "id": "barriers-in-digital-learning",
+      "title": "Disability, barriers and digital learning"
+     },
+     {
+      "id": "assistive-technology",
+      "title": "Assistive technology and how it reads your course"
+     },
+     {
+      "id": "wcag-structure-and-law",
+      "title": "WCAG 2.2: principles, levels and the law"
+     }
+    ]
+   },
+   {
+    "id": "perceivable-content",
+    "title": "Perceivable: images, media and colour",
+    "lessons": [
+     {
+      "id": "alt-text-for-learning-images",
+      "title": "Alt text for diagrams, charts and photos"
+     },
+     {
+      "id": "captions-transcripts-description",
+      "title": "Captions, transcripts and audio description for lectures"
+     },
+     {
+      "id": "colour-and-contrast",
+      "title": "Colour and contrast, calculated"
+     }
+    ]
+   },
+   {
+    "id": "operable-courses",
+    "title": "Operable: keyboard, focus, timing and motion",
+    "lessons": [
+     {
+      "id": "keyboard-focus-and-skip-links",
+      "title": "Keyboard access, focus and skip links"
+     },
+     {
+      "id": "timing-motion-and-flashing",
+      "title": "Timed quizzes, motion and flashing"
+     }
+    ]
+   },
+   {
+    "id": "understandable-and-robust",
+    "title": "Understandable and robust: language, forms and semantics",
+    "lessons": [
+     {
+      "id": "plain-language-and-consistency",
+      "title": "Plain language and consistent navigation"
+     },
+     {
+      "id": "accessible-quiz-forms",
+      "title": "Accessible quiz and assignment forms"
+     },
+     {
+      "id": "semantic-html-and-aria",
+      "title": "Semantic HTML, landmarks and ARIA basics"
+     }
+    ]
+   },
+   {
+    "id": "materials-and-auditing",
+    "title": "Course materials, auditing and inclusive design",
+    "lessons": [
+     {
+      "id": "accessible-documents-and-maths",
+      "title": "Accessible documents, slides, PDFs and maths"
+     },
+     {
+      "id": "auditing-a-course-page",
+      "title": "Auditing a course page and recording findings"
+     },
+     {
+      "id": "remediation-users-and-udl",
+      "title": "Remediation, disabled learners and UDL"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Audit and remediate a course page",
+  "outline": null
+ },
+ {
   "id": "git-and-github",
   "status": "published",
   "code": null,
