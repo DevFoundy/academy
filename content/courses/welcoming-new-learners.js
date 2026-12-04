@@ -1082,7 +1082,7 @@ Notice whose first experience you designed for. Build in flexibility for time zo
           ],
           resources: [
             { title: "Introduction to Web Accessibility (W3C WAI)", url: "https://www.w3.org/WAI/fundamentals/accessibility-intro/", note: "What accessibility means and who it helps" },
-            { title: "Accessible presentations and events (W3C WAI)", url: "https://www.w3.org/WAI/teach-advocate/accessible-presentations/", note: "Practical guidance for accessible presentations and meetings, online and in person" },
+            { title: "Making Events Accessible (W3C WAI)", url: "https://www.w3.org/WAI/teach-advocate/accessible-presentations/", note: "Practical guidance for accessible presentations and meetings, online and in person" },
             { title: "Universal Design for Learning (Wikipedia)", url: "https://en.wikipedia.org/wiki/Universal_Design_for_Learning", note: "Overview of the UDL framework" },
           ],
         },

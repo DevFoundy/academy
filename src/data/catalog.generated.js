@@ -1120,6 +1120,161 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "learner-showcase-organization",
+  "status": "published",
+  "code": "DFA-0795",
+  "track": "Learning Community Leadership",
+  "title": "Learner Showcase Organization",
+  "subtitle": "Plan safe, accessible events where learners share their work",
+  "summary": "Plan and run learner showcases and other educational events: set a clear purpose, choose a format, support presenters, make the event accessible, keep people safe, and follow up so the work and the learning last.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "events",
+   "learner showcase",
+   "educational events",
+   "demo day",
+   "poster session",
+   "lightning talks",
+   "online gallery",
+   "presenter support",
+   "accessible events",
+   "safeguarding",
+   "photo consent",
+   "risk assessment",
+   "run-of-show",
+   "dfa-0795",
+   "learning community leadership"
+  ],
+  "skills": [
+   "Define the purpose, audience and success measures of a learner showcase or educational event",
+   "Choose a format, budget, venue or platform and communications timeline that fit the event's goals",
+   "Write an open call for presenters, select fairly and coach presenters through rehearsal",
+   "Plan accessible in-person and online events, materials and schedules",
+   "Write an event risk and safeguarding plan covering conduct, photo consent, minors and incident roles",
+   "Run the day from a run-of-show, foster constructive feedback and follow up with a survey and an archive"
+  ],
+  "prerequisites": [
+   "welcoming-new-learners"
+  ],
+  "updated": "2026-12",
+  "hours": 12,
+  "minutes": 705,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "why-showcases-matter",
+    "title": "Why showcases and educational events matter",
+    "lessons": [
+     {
+      "id": "learning-by-explaining",
+      "title": "Learning by explaining and showing"
+     },
+     {
+      "id": "recognition-that-builds-belonging",
+      "title": "Recognition that builds belonging"
+     },
+     {
+      "id": "purpose-and-audience",
+      "title": "Purpose, audience and what success means"
+     }
+    ]
+   },
+   {
+    "id": "planning-the-event",
+    "title": "Planning the event",
+    "lessons": [
+     {
+      "id": "goals-and-formats",
+      "title": "Setting goals and choosing a format"
+     },
+     {
+      "id": "budget-venue-platform",
+      "title": "Budget, venue and platform"
+     },
+     {
+      "id": "timeline-and-comms",
+      "title": "Timeline and communications plan"
+     }
+    ]
+   },
+   {
+    "id": "supporting-presenters",
+    "title": "Curating and supporting presenters",
+    "lessons": [
+     {
+      "id": "writing-an-open-call",
+      "title": "Writing an open call for presenters"
+     },
+     {
+      "id": "selecting-without-gatekeeping",
+      "title": "Selecting without gatekeeping"
+     },
+     {
+      "id": "rehearsal-and-nerves",
+      "title": "Rehearsal, coaching and nerves"
+     }
+    ]
+   },
+   {
+    "id": "accessible-inclusive-events",
+    "title": "Accessibility and inclusion",
+    "lessons": [
+     {
+      "id": "accessible-venues-and-online-events",
+      "title": "Accessible venues and online events"
+     },
+     {
+      "id": "accessible-presentations-and-materials",
+      "title": "Accessible presentations, posters and galleries"
+     },
+     {
+      "id": "scheduling-quiet-spaces-inclusion",
+      "title": "Scheduling, quiet spaces and inclusive participation"
+     }
+    ]
+   },
+   {
+    "id": "event-safety-safeguarding",
+    "title": "Safety and safeguarding at events",
+    "lessons": [
+     {
+      "id": "code-of-conduct-at-events",
+      "title": "A code of conduct for the event"
+     },
+     {
+      "id": "photo-consent-and-minors",
+      "title": "Photo and recording consent, and minors"
+     },
+     {
+      "id": "risk-assessment-and-incident-roles",
+      "title": "Risk assessment and incident roles"
+     }
+    ]
+   },
+   {
+    "id": "running-and-following-up",
+    "title": "Running the day and following up",
+    "lessons": [
+     {
+      "id": "run-of-show-and-roles",
+      "title": "Run-of-show, roles and the dry run"
+     },
+     {
+      "id": "feedback-survey-and-archive",
+      "title": "Feedback culture, surveys and archiving"
+     },
+     {
+      "id": "review-and-next-steps",
+      "title": "Review: planning your educational event"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Plan an educational event",
+  "outline": null
+ },
+ {
   "id": "llms-explained",
   "status": "published",
   "code": null,

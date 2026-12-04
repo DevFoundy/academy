@@ -166,6 +166,7 @@ Use only these URLs in `resources` (course-level, ≥ 4) and lesson `resources` 
 - https://docs.github.com/en/discussions
 - https://www.w3.org/WAI/fundamentals/accessibility-intro/
 - https://www.w3.org/WAI/teach-advocate/accessible-presentations/
+  (page title: "Making Events Accessible"; cite it by that title)
 - https://www.w3.org/WAI/WCAG22/quickref/
 
 ## In-app course links you may use

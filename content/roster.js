@@ -22,4 +22,5 @@ export const ROSTER = [
   "welcoming-new-learners",
   "study-group-agreements",
   "peer-mentor-program-basics",
+  "learner-showcase-organization",
 ];
