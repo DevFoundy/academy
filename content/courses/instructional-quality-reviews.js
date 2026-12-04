@@ -214,8 +214,8 @@ Experienced review leads agree the purpose statement with the sponsor before any
                 "A subject expert says a new data protection course is \"top quality\" because it covers every clause of the organisation's policy. The course is for call-centre staff who must handle subject access requests correctly on the phone.",
               prompt: "Which response best applies the idea of fitness for purpose?",
               options: [
-                "Agree, because complete coverage of the policy is the main test of quality.",
-                "Ask what staff must be able to do on calls, and check whether the course prepares and tests them for that.",
+                "Agree, because complete coverage of the policy is the main test of quality for a compliance course like this.",
+                "Ask what staff must do on calls, and check whether the course prepares and tests them for that.",
                 "Ask the expert to add the clauses that are missing, so coverage is beyond question.",
                 "Disagree, because the course should be judged mainly by how polished it looks.",
               ],
@@ -469,10 +469,10 @@ Organisations scale review to risk. A safety-critical or regulated course with a
                 "A university's online statistics module has just passed a formal review against a published peer-review rubric for online course design. The head of department plans to announce that the module is \"proven to improve student results\".",
               prompt: "What should you advise?",
               options: [
-                "Go ahead, because a formal external review is the strongest evidence of effectiveness available.",
+                "Go ahead, because a formal external review against a published rubric is the strongest evidence of effectiveness available.",
                 "Delay the announcement until the module has been reviewed against a second published rubric.",
-                "Remove the rubric review from the announcement and rely on student satisfaction scores instead.",
-                "Describe the result as evidence of good course design, and plan to collect evidence of learning before claiming better results.",
+                "Remove the rubric review from the announcement and rely on end-of-module student satisfaction scores instead.",
+                "Describe it as evidence of good course design, and gather evidence of learning before claiming better results.",
               ],
               answer: 3,
               feedback: [
@@ -488,9 +488,9 @@ Organisations scale review to risk. A safety-critical or regulated course with a
               prompt: "Which statement best describes the trade-off between internal and external review?",
               options: [
                 "Internal reviewers are always more accurate because they wrote the content.",
-                "External reviewers bring more independence but usually know less about the local learners and context.",
-                "External review is only needed when internal reviewers disagree with each other.",
-                "Internal and external reviews find the same problems, so one of them is enough.",
+                "External reviewers are more independent but usually know less about the local learners and context.",
+                "External review is only needed when internal reviewers disagree with each other about a rating.",
+                "Internal and external reviews tend to find the same problems, so one of them is enough for most products.",
               ],
               answer: 1,
               feedback: [
@@ -518,7 +518,7 @@ Organisations scale review to risk. A safety-critical or regulated course with a
             prompt: "Which definition of quality is most useful as the basis for reviewing a learning product?",
             options: [
               "The product uses current visual design, professional media and high production values throughout",
-              "The product covers everything the subject expert considers important about the topic",
+              "The product covers everything the subject expert considers important about the topic and its background",
               "It does the job it exists to do, for its learners, in their real conditions, at a sustainable cost",
               "The product receives high satisfaction ratings from the first group of learners who take it",
             ],
@@ -536,7 +536,7 @@ Organisations scale review to risk. A safety-critical or regulated course with a
             prompt: "A review of a call-centre complaints course produced these comments. Which are fitness-for-purpose findings? Select all that apply.",
             options: [
               "Agents take the course between calls in two-minute gaps, but each lesson needs twelve uninterrupted minutes",
-              "I would like the course to use a friendlier font",
+              "I would like the course to use a friendlier and more modern font, like the one on our intranet",
               "The course teaches the old complaints process, which was replaced in March",
               "The practice calls never include an angry customer, which is the situation agents struggle with most",
             ],
@@ -577,7 +577,7 @@ Organisations scale review to risk. A safety-critical or regulated course with a
             options: [
               "Rely on the external audit alone, because it is the most independent review.",
               "Ask the author to self-review carefully, then launch, because the deadline is tight.",
-              "Run a stakeholder review with senior managers, then launch, because they know the regulations best.",
+              "Run a stakeholder review with senior managers, then launch, because they know the regulations and risks best.",
               "Combine self-review, subject expert and peer review, and a small learner test before the external audit.",
             ],
             answer: 3,
@@ -813,7 +813,7 @@ SAM suits projects where requirements are uncertain, where stakeholders find it 
               prompt: "What is the best response?",
               options: [
                 "Explain that finding problems is the alpha's purpose; the team will fix them and produce a beta for validation.",
-                "Agree that the project is failing, and restart the iterative design phase from the beginning.",
+                "Agree that the project is failing, and restart the iterative design phase from the beginning with new prototypes.",
                 "Skip the beta and fix the problems directly in the gold release to save time.",
                 "Ask the reviewers to log only the most serious problems so the numbers look better.",
               ],
@@ -832,7 +832,7 @@ SAM suits projects where requirements are uncertain, where stakeholders find it 
               options: [
                 "To approve a detailed design document before any prototype is made",
                 "To train subject experts in how to write content for the developers",
-                "To launch the finished product to a pilot group of learners for feedback",
+                "To launch the finished product to a small pilot group of learners and collect their feedback",
                 "To bring decision makers and learners together early to test ideas on rough prototypes",
               ],
               answer: 3,
@@ -964,9 +964,9 @@ Choose the model for the project, not out of habit. Write the review points into
               prompt: "What is the main risk of relying only on continuous review in short cycles?",
               options: [
                 "Without written criteria, cycles drift towards different ideas of good, and nobody owns the final call",
-                "Problems are found later than in a gated process, so they cost much more to fix",
+                "Problems are found later than in a gated process with phase reviews, so they cost much more to fix",
                 "Reviews take longer because each one has to cover a much larger amount of work",
-                "Stakeholders see working versions too early in the project and lose interest in it",
+                "Stakeholders see rough working versions too early in the project and lose interest in it before launch",
               ],
               answer: 0,
               feedback: [
@@ -1025,10 +1025,10 @@ Choose the model for the project, not out of habit. Write the review points into
             type: "multi",
             prompt: "Which statements about Michael Allen's Successive Approximation Model are accurate? Select all that apply.",
             options: [
-              "It skips analysis so that development can start on the first day",
+              "It skips the analysis phase so that development can start on the first day of the project",
               "The extended version has preparation, iterative design and iterative development phases",
-              "Iteration continues until every stakeholder has no further suggestions",
-              "The alpha is a complete version built for review, and the beta is the corrected version used for validation",
+              "Iteration continues until every stakeholder has no further suggestions to make about the design",
+              "The alpha is a complete version built for review; the beta is the corrected version used for validation",
             ],
             answers: [1, 3],
             feedback: [
@@ -1050,7 +1050,7 @@ Choose the model for the project, not out of habit. Write the review points into
             prompt: "What distinguishes a SAM design proof from an alpha?",
             options: [
               "The design proof tests the design with real content and technology; the alpha is the first complete version",
-              "The design proof is a paper sketch; the alpha is the first build that uses any real content",
+              "The design proof is a rough paper sketch for discussion; the alpha is the first build that uses any real content",
               "The design proof is reviewed by learners only; the alpha is reviewed by the sponsor only",
               "There is no real difference; they are two different names for the same release",
             ],
@@ -1072,7 +1072,7 @@ Choose the model for the project, not out of habit. Write the review points into
               "Move the full-draft gate closer to launch, so reviewers see a more finished product",
               "Add a design gate where activities and assessments are reviewed against the outcomes before development",
               "Remove the analysis gate to give the team more time for redesign",
-              "Ask the sponsor to sign the full-draft gate without detailed review to protect the deadline",
+              "Ask the sponsor to sign the full-draft gate without a detailed review, so that the launch deadline is protected",
             ],
             answer: 1,
             feedback: [
@@ -1354,7 +1354,7 @@ The Fenmoor Council example from the lesson is \`weightedScore([4, 3, 2, 3, 2], 
                 "A module scores 3.4 out of 4 overall. Accessibility is a critical criterion in the rubric, and the module is rated 1 on it because its quizzes cannot be completed with a keyboard. The sponsor wants to pass it because the total is high.",
               prompt: "What should the review lead say?",
               options: [
-                "Pass it, because the weighted total is well above the pass threshold the team agreed.",
+                "Pass it, because the weighted total is well above the pass threshold that the team agreed at the start.",
                 "Pass it with a note asking the team to fix accessibility in next year's update.",
                 "It cannot pass while a critical criterion is below Met; fix the quizzes and re-review that criterion.",
                 "Remove accessibility from the rubric for this one module so that it is able to pass.",
@@ -1482,7 +1482,7 @@ Run calibration before every large review and whenever a rubric changes or a new
               options: [
                 "Replace one of the two reviewers with someone who has more review experience.",
                 "Examine the evidence for those two criteria and rewrite their descriptors in observable terms.",
-                "Drop the two criteria from the rubric, because they cannot be rated consistently.",
+                "Drop the two criteria from the rubric, because different reviewers cannot rate them consistently.",
                 "Average the two reviewers' ratings on every criterion in all future reviews.",
               ],
               answer: 1,
@@ -1721,8 +1721,8 @@ Teams keep a master template and a short record of each adaptation. Over time, t
             prompt: "What is the correct outcome of the review?",
             options: [
               "The module does not pass until the procedure is corrected and that criterion is re-reviewed.",
-              "The module passes, because its total is well above the pass mark.",
-              "The module passes, and the out-of-date procedure is logged for next year.",
+              "The module passes, because its weighted total is well above the agreed pass mark.",
+              "The module passes, and the out-of-date procedure is logged as a priority fix for next year's update.",
               "The whole review is repeated from the beginning by different reviewers.",
             ],
             answer: 0,
@@ -1841,7 +1841,7 @@ Reviewers build an audit table even when the design team supplied a matrix, beca
                 "An outcome in a purchasing course reads: \"Evaluate three supplier quotes against the purchasing policy and recommend one.\" The only assessment item for it asks: \"Which section of the purchasing policy covers quotes?\"",
               prompt: "What should the audit record?",
               options: [
-                "Aligned, because the outcome already has an assessment item clearly linked to it.",
+                "Aligned, because the outcome already has an assessment item that is clearly linked to it in the map.",
                 "An orphan, because this assessment item does not belong anywhere in the course.",
                 "A performance and level mismatch; suggest a task comparing real quotes and justifying a choice.",
                 "A gap, because the outcome is not assessed anywhere in the course at all.",
@@ -1974,8 +1974,8 @@ Many teams keep a **source register** alongside each course: one row per claim a
               prompt: "What is the best next step?",
               options: [
                 "Send a written brief asking them to check each procedure against the current version of the named source.",
-                "Accept the review, because the expert has signed it off and that confirms accuracy.",
-                "Fix the commas, publish the module, and ask learners to report any errors they notice.",
+                "Accept the review, because the expert has signed it off and that is enough to confirm the module is accurate.",
+                "Fix the commas, publish the module, and ask learners to report any errors they notice in the procedures.",
                 "Find a different expert, because this one has not reviewed properly.",
               ],
               answer: 0,
@@ -2183,7 +2183,7 @@ Start the term list at design and keep it with the source register. Most authori
             type: "multi",
             prompt: "During a backward trace, which of these would you record as orphans? Select all that apply.",
             options: [
-              "An outcome that learners practise but are never assessed on",
+              "An outcome that learners practise in a workshop activity but are never assessed on",
               "A practice task at a lower level than its outcome's verb",
               "A quiz question about the company's founding date, when no outcome mentions it",
               "A five-minute video on the history of the regulation that links to no outcome",
@@ -2239,7 +2239,7 @@ Start the term list at design and keep it with the source register. Most authori
             prompt: "How should the reviewer classify and prioritise this finding?",
             options: [
               "A low-priority style issue for the copy-editor, because it only concerns word choice.",
-              "A currency issue, because the roles must have changed since the course was written.",
+              "A currency issue, because the roles must have changed at some point since the course was first written.",
               "An alignment issue, because the outcomes do not mention tours.",
               "A consistency issue that is also an accuracy problem, with the same priority as other accuracy errors.",
             ],
@@ -2356,7 +2356,7 @@ Run the automated scan on every build, because it is cheap and catches regressio
               prompt: "What should the reviewer advise?",
               options: [
                 "Agree, because a clean automated scan is the standard evidence of AA conformance.",
-                "Agree, as long as the scan is repeated on a second automated tool for confirmation.",
+                "Agree, as long as the scan is repeated on a second automated tool from a different supplier for confirmation.",
                 "Disagree, and recommend removing all images and video so there is less to check.",
                 "Explain that a clean scan rules out only detectable errors, and plan manual checks before any claim.",
               ],
@@ -2491,7 +2491,7 @@ Record the browser, device and assistive technology used for every check, becaus
               type: "single",
               prompt: "A reviewer's finding reads: \"Lesson 4 is broken for keyboard users.\" Which addition would help the developer most?",
               options: [
-                "A note that the issue is urgent and should be fixed before launch",
+                "A note that the issue is urgent and should be fixed by the developer before launch",
                 "The exact control, the steps to reproduce, what happens and what was expected",
                 "A link to the full text of WCAG 2.2 so the developer can look it up",
                 "The reviewer's view on whether the lesson design is engaging overall",
@@ -2636,7 +2636,7 @@ Prioritise UDL recommendations by how many learners face the barrier and how clo
               type: "single",
               prompt: "Which of these is a UDL review recommendation rather than a WCAG conformance finding?",
               options: [
-                "A training video has no captions, so it fails success criterion 1.2.2 at level A",
+                "A training video has no captions, so it fails success criterion 1.2.2 at level A of WCAG 2.2",
                 "All examples come from one type of workplace, so many learners see little link to their job",
                 "A button has no accessible name, so screen readers announce it only as \"button\"",
                 "Body text has a contrast ratio of 3:1, below the 4.5:1 required for normal text",
@@ -2708,8 +2708,8 @@ Prioritise UDL recommendations by how many learners face the barrier and how clo
               "A reviewer has found that quiz feedback in module 2 marks answers only with green ticks and red crosses in coloured circles, with no text.",
             prompt: "Which version of the finding is most actionable?",
             options: [
-              "\"The colours in the quizzes are a problem for some people and should be looked at.\"",
-              "\"Module 2 quizzes fail WCAG. Please fix all accessibility problems before launch.\"",
+              "\"The colours in the quizzes are a problem for some people with colour vision deficiency and should be looked at.\"",
+              "\"Module 2 quizzes fail WCAG. Please fix all of the accessibility problems in them before the launch.\"",
               "\"Quiz feedback is not inclusive, and the whole quiz design should be reconsidered.\"",
               "\"Module 2 quiz feedback shows results by colour alone (1.4.1). Expected: add Correct or Incorrect text.\"",
             ],
@@ -3146,7 +3146,7 @@ Reviewers combine the three sources. Analytics show where to look, a heuristic r
                 "Agree, because completion is the most reliable measure of course quality.",
                 "Explain that completion shows learners finished, not that they learned or apply it.",
                 "Suggest removing the completion requirement to get a more honest rate.",
-                "Agree, but ask the platform team to also report average time on page.",
+                "Agree, but ask the platform team to also report the average time learners spend on each page.",
               ],
               answer: 1,
               feedback: [
@@ -3365,7 +3365,7 @@ Evaluation leads label every piece of evidence with its level in reports, so tha
               options: [
                 "Level 1 evidence: participants valued it, but it says nothing yet about learning or behaviour.",
                 "Level 2 evidence: high ratings show that participants learned the content well.",
-                "Level 3 evidence: positive comments show that leaders are now managing differently.",
+                "Level 3 evidence: positive comments show that the leaders are now managing their teams differently.",
                 "Level 4 evidence: the ratings show the course has improved the organisation.",
               ],
               answer: 0,
@@ -3691,7 +3691,7 @@ Evaluation leads involve the people who will act on the findings when they write
               "A sponsor wants to know whether a new course for dental reception teams has reduced missed appointments. The evaluation so far consists of an end-of-course survey and a final quiz, both with high scores.",
             prompt: "What is the most accurate summary for the sponsor?",
             options: [
-              "The course has reduced missed appointments, because both scores are high.",
+              "The course has reduced missed appointments, because both the survey and quiz scores are high.",
               "Nothing useful has been learned, so the evaluation should start again.",
               "The quiz proves staff now confirm appointments correctly at work.",
               "Staff liked it and passed the quiz; missed appointments have not been measured yet.",
@@ -3876,7 +3876,7 @@ Review leads hold a short kick-off meeting to walk through the plan, the rubric 
               type: "single",
               prompt: "Which item belongs in the out-of-scope section of a review plan?",
               options: [
-                "The purpose statement that the product is judged against",
+                "The purpose statement that the product will be judged against",
                 "The devices and assistive technologies in the sample",
                 "The criteria that must be met for sign-off",
                 "The platform's own login pages, owned by another supplier",
@@ -3989,7 +3989,7 @@ Review leads check the severity of every finding before the log goes to authors,
               prompt: "What should the review lead do?",
               options: [
                 "Agree, because the rating should reflect how hard the fix is.",
-                "Agree, and add a note that the rating will be raised again after release.",
+                "Agree, and add a note to the log that the rating will be raised again after the release date.",
                 "Keep it Major and ask the sign-off owner to accept the risk in writing, with a fix date.",
                 "Delete the finding from the log and raise it informally with the designer.",
               ],
@@ -4347,7 +4347,7 @@ function triage(issues) {
             type: "single",
             prompt: "A course for new care workers shows the wrong order for steps in a moving-and-handling procedure, which could injure a client. Using this course's scale, what severity is this finding?",
             options: [
-              "Major, because learners can still finish the course",
+              "Major, because learners can still finish the course and pass the quiz",
               "Minor, because only one procedure is affected",
               "Critical, because it teaches something that could cause harm",
               "None yet, until learner testing confirms it",
@@ -5016,7 +5016,7 @@ Use the course evaluation rubric, issue log and evaluation plan templates in you
               "The induction is working well, because completion and satisfaction are both high.",
               "The induction is too long, because learners finish it so quickly.",
               "Learners are clicking through; it is not changing behaviour and needs investigating.",
-              "Supervisors are not observing properly, because learners clearly liked the course.",
+              "Supervisors are not observing properly, because learners clearly liked the course and rated it highly.",
             ],
             answer: 2,
             feedback: [
@@ -5329,7 +5329,7 @@ You will produce:
         prompt: "What should the review lead do first?",
         options: [
           "Average the two sets of ratings and report the result.",
-          "Ask a third reviewer and use the majority rating for each criterion.",
+          "Ask a third reviewer to rate the course and use the majority rating for each criterion.",
           "Replace the rubric with a yes-or-no checklist for every criterion.",
           "Rewrite the vague descriptors and run a calibration session on shared samples.",
         ],
@@ -5471,7 +5471,7 @@ You will produce:
         prompt: "Using this course's scale, what severity is this finding?",
         options: [
           "Critical: it would lead to a breach of a legal duty.",
-          "Major: learners can still reach the other outcomes.",
+          "Major: learners can still reach the other outcomes in the course.",
           "Minor: only one date in the whole course is wrong.",
           "Cosmetic: dates are quick and easy to update.",
         ],
@@ -5499,7 +5499,7 @@ You will produce:
         type: "multi",
         prompt: "A product is due for sign-off under typical criteria. Which of these situations would prevent sign-off? Select all that apply.",
         options: [
-          "Several Cosmetic findings are scheduled for the next update",
+          "Several Cosmetic findings are scheduled for the next planned update of the course",
           "One Critical finding is marked Fixed but not yet verified",
           "A Minor finding is closed as Won't fix, with a reason",
           "A Major finding is open, and the sign-off owner has not accepted the risk",
@@ -5521,7 +5521,7 @@ You will produce:
         options: [
           "Keep fixing each course as reviews find the problem.",
           "Rate colour-only feedback as Cosmetic to save review time.",
-          "Remind authors in a team meeting to avoid colour-only feedback.",
+          "Remind authors at the next team meeting to avoid colour-only feedback.",
           "Fix the quiz template and add a check to the authors' checklist.",
         ],
         answer: 3,
@@ -5539,7 +5539,7 @@ You will produce:
           "For your capstone, you want to review a colleague's online course and test it with three learners from its target group. The colleague is happy for you to look at it informally.",
         prompt: "Which plan meets the ethical requirements of a review?",
         options: [
-          "Start reviewing now, and ask the learners for consent only if you quote them.",
+          "Start reviewing now, and ask the learners for their consent later, if you decide to quote them.",
           "Review the course, but test it with friends so no consent is needed.",
           "Get written permission and agree who sees the report; get consent; use participant codes.",
           "Publish the report openly, because transparency improves quality.",
