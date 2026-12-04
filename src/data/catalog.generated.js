@@ -2375,6 +2375,223 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "privacy-aware-learning-analytics",
+  "status": "published",
+  "code": "DFA-0789",
+  "track": "Educational Technology",
+  "title": "Privacy Aware Learning Analytics",
+  "subtitle": "Turn learner data into support without turning school into surveillance",
+  "summary": "Design learning analytics that help learners while protecting them: map and minimise data, run a DPIA, pseudonymise, suppress small groups, add differential privacy, govern access and retention, and review predictive models for bias.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "learning analytics",
+   "privacy",
+   "data protection",
+   "FERPA",
+   "COPPA",
+   "GDPR",
+   "UK GDPR",
+   "DPIA",
+   "pseudonymisation",
+   "k-anonymity",
+   "differential privacy",
+   "small-cell suppression",
+   "data minimisation",
+   "retention",
+   "dashboards",
+   "algorithmic bias",
+   "educational technology"
+  ],
+  "skills": [
+   "Map learner data to declared purposes and remove fields that have none",
+   "Carry out a data protection impact assessment with scored risks and mitigations",
+   "Pseudonymise identifiers with keyed hashing and explain why plain hashes fail",
+   "Measure k-anonymity and apply generalisation and suppression",
+   "Suppress small cells, including complementary suppression, in dashboards and SQL",
+   "Add Laplace noise to counts and manage a differential privacy budget",
+   "Design access control, audit logging and retention rules for analytics data",
+   "Audit an at-risk prediction model for unequal error rates across groups"
+  ],
+  "prerequisites": [
+   "learning-event-data-models"
+  ],
+  "updated": "2026-12",
+  "hours": 21.5,
+  "minutes": 1276,
+  "lessons": 28,
+  "modules": [
+   {
+    "id": "purposes-and-harms",
+    "title": "Learning analytics: purposes, power and harms",
+    "lessons": [
+     {
+      "id": "what-learning-analytics-is",
+      "title": "What learning analytics is and what it is for"
+     },
+     {
+      "id": "harms-of-learning-analytics",
+      "title": "How learning analytics can harm learners"
+     },
+     {
+      "id": "power-minors-proportionality",
+      "title": "Power, minors and proportionate analytics"
+     }
+    ]
+   },
+   {
+    "id": "principles-to-requirements",
+    "title": "From principles to engineering requirements",
+    "lessons": [
+     {
+      "id": "data-protection-principles",
+      "title": "Data protection principles for analytics"
+     },
+     {
+      "id": "testable-privacy-requirements",
+      "title": "Writing privacy requirements that code can test"
+     }
+    ]
+   },
+   {
+    "id": "legal-landscape",
+    "title": "The legal landscape: an engineer's orientation",
+    "lessons": [
+     {
+      "id": "ferpa-orientation",
+      "title": "FERPA: student records in the United States"
+     },
+     {
+      "id": "coppa-orientation",
+      "title": "COPPA: children under 13 online"
+     },
+     {
+      "id": "gdpr-roles-and-lawful-basis",
+      "title": "GDPR and UK GDPR: roles, lawful basis and children"
+     }
+    ]
+   },
+   {
+    "id": "data-inventory-and-mapping",
+    "title": "Data inventory and mapping",
+    "lessons": [
+     {
+      "id": "classifying-learning-data",
+      "title": "Classifying learner data"
+     },
+     {
+      "id": "data-flow-diagrams",
+      "title": "Data-flow diagrams and trust boundaries"
+     },
+     {
+      "id": "purpose-to-field-mapping",
+      "title": "Mapping every field to a purpose"
+     }
+    ]
+   },
+   {
+    "id": "impact-assessment",
+    "title": "Data protection impact assessment",
+    "lessons": [
+     {
+      "id": "dpia-structure",
+      "title": "When you need a DPIA and what goes in it"
+     },
+     {
+      "id": "risk-scoring-and-mitigation",
+      "title": "Scoring risks and planning mitigations"
+     },
+     {
+      "id": "worked-dpia-early-warning",
+      "title": "Worked example: a DPIA for an early-warning dashboard"
+     }
+    ]
+   },
+   {
+    "id": "de-identification",
+    "title": "De-identification: pseudonymisation, anonymisation and k-anonymity",
+    "lessons": [
+     {
+      "id": "keyed-pseudonymisation",
+      "title": "Pseudonymisation with keyed hashing"
+     },
+     {
+      "id": "reidentification-and-k-anonymity",
+      "title": "Re-identification risk and k-anonymity"
+     },
+     {
+      "id": "generalisation-and-suppression",
+      "title": "Generalisation and suppression"
+     }
+    ]
+   },
+   {
+    "id": "safe-aggregates",
+    "title": "Safe aggregates: small cells and differential privacy",
+    "lessons": [
+     {
+      "id": "small-cell-suppression",
+      "title": "Small-cell and complementary suppression"
+     },
+     {
+      "id": "thresholds-in-sql",
+      "title": "Enforcing thresholds in SQL"
+     },
+     {
+      "id": "differential-privacy-intuition",
+      "title": "Differential privacy: the idea, epsilon and sensitivity"
+     },
+     {
+      "id": "laplace-mechanism-and-budget",
+      "title": "The Laplace mechanism in code and the privacy budget"
+     }
+    ]
+   },
+   {
+    "id": "security-and-governance",
+    "title": "Security and governance",
+    "lessons": [
+     {
+      "id": "access-control-and-audit",
+      "title": "Least privilege, pseudonymised views and audit logs"
+     },
+     {
+      "id": "encryption-retention-deletion",
+      "title": "Encryption, retention schedules and deletion"
+     },
+     {
+      "id": "vendors-and-incidents",
+      "title": "Vendor assessment and incident response"
+     }
+    ]
+   },
+   {
+    "id": "transparency-and-dashboards",
+    "title": "Transparency, learner agency and privacy-aware dashboards",
+    "lessons": [
+     {
+      "id": "notices-agency-contestability",
+      "title": "Notices, learner agency and contestability"
+     },
+     {
+      "id": "privacy-aware-dashboard-design",
+      "title": "Designing a privacy-aware analytics dashboard"
+     },
+     {
+      "id": "ethics-review-at-risk-models",
+      "title": "Ethics review and bias auditing for at-risk models"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Privacy-aware analytics dashboard for a fictional course",
+  "outline": null
+ },
+ {
   "id": "programming-fundamentals",
   "status": "published",
   "code": null,

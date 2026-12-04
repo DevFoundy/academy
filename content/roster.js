@@ -26,4 +26,5 @@ export const ROSTER = [
   "gradebook-workflow-design",
   "learning-event-data-models",
   "learning-content-interoperability",
+  "privacy-aware-learning-analytics",
 ];
