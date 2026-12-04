@@ -2231,6 +2231,186 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "interactive-tutorial-authoring",
+  "status": "published",
+  "code": "DFA-0765",
+  "track": "Instructional Design",
+  "title": "Interactive Tutorial Authoring",
+  "subtitle": "Design interactions, feedback and logic that make learners think",
+  "summary": "Design self-paced interactive tutorials in which every interaction does learning work: choose interaction types by outcome, use worked examples and fading, write feedback that teaches, build the logic, make it accessible and test it with real learners.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "instructional design",
+   "e-learning",
+   "interactive tutorials",
+   "icap",
+   "worked examples",
+   "faded guidance",
+   "feedback design",
+   "interaction design",
+   "branching",
+   "accessibility",
+   "wcag",
+   "usability testing",
+   "think-aloud",
+   "javascript",
+   "h5p"
+  ],
+  "skills": [
+   "Judge the engagement an interaction invites using the ICAP framework",
+   "Sequence worked examples, completion problems and self-explanation prompts, and fade them",
+   "Choose interaction types that match the performance an outcome describes",
+   "Write verification, elaborated and misconception-specific feedback",
+   "Specify and code tutorial logic with state, conditions, triggers and attempt counts",
+   "Build keyboard-operable, screen-reader-friendly interactions with alternatives to dragging and timing",
+   "Prototype tutorials and run think-aloud tests that lead to evidence-based revisions"
+  ],
+  "prerequisites": [
+   "writing-measurable-learning-outcomes",
+   "aligning-practice-and-assessment",
+   "lesson-storyboarding"
+  ],
+  "updated": "2026-12",
+  "hours": 13.5,
+  "minutes": 815,
+  "lessons": 22,
+  "modules": [
+   {
+    "id": "interactivity-with-a-purpose",
+    "title": "Interactivity with a purpose",
+    "lessons": [
+     {
+      "id": "purposeful-vs-decorative",
+      "title": "Purposeful interactivity versus decorative clicking"
+     },
+     {
+      "id": "icap-framework",
+      "title": "The ICAP framework: four modes of engagement"
+     },
+     {
+      "id": "from-outcome-to-interaction",
+      "title": "From outcome to interaction"
+     }
+    ]
+   },
+   {
+    "id": "worked-examples-and-fading",
+    "title": "Worked examples and faded guidance",
+    "lessons": [
+     {
+      "id": "worked-example-effect",
+      "title": "The worked-example effect"
+     },
+     {
+      "id": "faded-worked-examples",
+      "title": "Fading: from worked examples to completion problems"
+     },
+     {
+      "id": "self-explanation-and-expertise-reversal",
+      "title": "Self-explanation prompts and the expertise reversal effect"
+     }
+    ]
+   },
+   {
+    "id": "choosing-interaction-types",
+    "title": "Choosing interaction types",
+    "lessons": [
+     {
+      "id": "interaction-types-catalogue",
+      "title": "A catalogue of interaction types"
+     },
+     {
+      "id": "matching-type-to-outcome",
+      "title": "Matching the interaction to the outcome"
+     },
+     {
+      "id": "simulations-and-branching",
+      "title": "Simulations and branching: when fidelity pays"
+     }
+    ]
+   },
+   {
+    "id": "feedback-that-teaches",
+    "title": "Feedback that teaches",
+    "lessons": [
+     {
+      "id": "verification-and-elaborated-feedback",
+      "title": "Verification and elaborated feedback"
+     },
+     {
+      "id": "feedback-for-each-option",
+      "title": "Writing feedback for each wrong option"
+     },
+     {
+      "id": "timing-attempts-and-scoring",
+      "title": "Timing, attempts and scoring"
+     }
+    ]
+   },
+   {
+    "id": "tutorial-logic",
+    "title": "Tutorial logic",
+    "lessons": [
+     {
+      "id": "state-and-variables",
+      "title": "State and variables: what a tutorial remembers"
+     },
+     {
+      "id": "conditions-and-triggers",
+      "title": "Conditions and triggers"
+     },
+     {
+      "id": "attempts-and-branching",
+      "title": "Attempt counts and branching"
+     }
+    ]
+   },
+   {
+    "id": "accessible-interactions",
+    "title": "Accessible interactions",
+    "lessons": [
+     {
+      "id": "keyboard-and-focus",
+      "title": "Keyboard operability and focus order"
+     },
+     {
+      "id": "names-and-live-feedback",
+      "title": "Accessible names and live feedback announcements"
+     },
+     {
+      "id": "dragging-timing-and-colour",
+      "title": "Dragging, timing and colour"
+     }
+    ]
+   },
+   {
+    "id": "testing-with-learners",
+    "title": "Testing with learners",
+    "lessons": [
+     {
+      "id": "prototyping-and-tools",
+      "title": "Prototyping and choosing a tool"
+     },
+     {
+      "id": "think-aloud-sessions",
+      "title": "Running think-aloud sessions"
+     },
+     {
+      "id": "analysing-and-iterating",
+      "title": "From observations to fixes"
+     },
+     {
+      "id": "course-review",
+      "title": "Course review and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A concession membership tutorial for Copperfield Leisure Trust",
+  "outline": null
+ },
+ {
   "id": "intro-to-ai",
   "status": "published",
   "code": null,

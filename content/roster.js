@@ -25,6 +25,7 @@ export const ROSTER = [
   "blended-learning-journeys",
   "microlearning-production",
   "scenario-based-learning-design",
+  "interactive-tutorial-authoring",
   // Educational Technology (DFA-0781–0790)
   "learning-platform-basics",
   "digital-classroom-accessibility",
