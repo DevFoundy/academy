@@ -1261,6 +1261,121 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "memory-and-retrieval-basics",
+  "status": "published",
+  "code": "DFA-0751",
+  "track": "Learning Science",
+  "title": "Memory and Retrieval Basics",
+  "subtitle": "How memory works and how to study so that learning lasts",
+  "summary": "Learn how working and long-term memory work, why retrieval practice beats rereading, how to spot fluency illusions and common myths, and how to build a personal retrieval routine you can actually keep.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "learning science",
+   "memory",
+   "working memory",
+   "long-term memory",
+   "retrieval practice",
+   "testing effect",
+   "study skills",
+   "flashcards",
+   "spacing",
+   "desirable difficulties",
+   "self-explanation",
+   "learning myths"
+  ],
+  "skills": [
+   "Explain how working memory and long-term memory shape learning",
+   "Design retrieval practice activities in several formats",
+   "Use feedback, error correction and pretesting during study",
+   "Recognise fluency illusions and calibrate judgements of learning",
+   "Apply elaboration, self-explanation and dual coding to study material",
+   "Distinguish established findings from contested theories and myths",
+   "Plan, run and log a two-week retrieval-based study routine"
+  ],
+  "prerequisites": [],
+  "updated": "2026-12",
+  "hours": 6,
+  "minutes": 370,
+  "lessons": 12,
+  "modules": [
+   {
+    "id": "how-memory-works",
+    "title": "How memory works",
+    "lessons": [
+     {
+      "id": "working-and-long-term-memory",
+      "title": "Working memory and long-term memory"
+     },
+     {
+      "id": "encoding-through-meaning",
+      "title": "Encoding through meaning"
+     },
+     {
+      "id": "forgetting-and-retrieval-failure",
+      "title": "Forgetting and retrieval failure"
+     }
+    ]
+   },
+   {
+    "id": "retrieval-practice",
+    "title": "Retrieval practice",
+    "lessons": [
+     {
+      "id": "the-testing-effect",
+      "title": "The testing effect"
+     },
+     {
+      "id": "forms-of-retrieval-practice",
+      "title": "Forms of retrieval practice"
+     },
+     {
+      "id": "feedback-errors-and-pretesting",
+      "title": "Retrieval with feedback, errors and pretesting"
+     }
+    ]
+   },
+   {
+    "id": "studying-effectively",
+    "title": "Studying effectively",
+    "lessons": [
+     {
+      "id": "fluency-illusions",
+      "title": "Why rereading feels effective: fluency illusions"
+     },
+     {
+      "id": "elaboration-and-self-explanation",
+      "title": "Elaboration, self-explanation and dual coding"
+     },
+     {
+      "id": "spacing-and-desirable-difficulties",
+      "title": "A first look at spacing and desirable difficulties"
+     }
+    ]
+   },
+   {
+    "id": "myths-and-application",
+    "title": "Myths and application",
+    "lessons": [
+     {
+      "id": "memory-and-learning-myths",
+      "title": "Memory and learning myths"
+     },
+     {
+      "id": "building-a-retrieval-routine",
+      "title": "Building a personal retrieval routine"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A two-week retrieval-based study plan, run and logged",
+  "outline": null
+ },
+ {
   "id": "programming-fundamentals",
   "status": "published",
   "code": null,

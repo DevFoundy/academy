@@ -31,7 +31,7 @@ Tick an item only after it has actually been done **and** verified. A landing pa
 
 | Code | Course id | Level | Status |
 |---|---|---|---|
-| DFA-0751 | memory-and-retrieval-basics | Foundation | not started |
+| DFA-0751 | memory-and-retrieval-basics | Foundation | written, reviewed, validated (~6 h, 12 lessons); browser QA pending |
 | DFA-0752 | attention-and-cognitive-load | Foundation | not started |
 | DFA-0753 | motivation-and-learner-agency | Foundation | not started |
 | DFA-0754 | designing-practice-activities | Builder | not started |
@@ -46,7 +46,7 @@ Tick an item only after it has actually been done **and** verified. A landing pa
 
 - [x] Shared infra (education school, DFA codes, tracks, track filter) pushed as `infra/education-school` and agreed with the four other School F agents
 - [x] Isolated worktree and branch `courses/learning-science` created from latest `main`
-- [ ] Verified citation list written (`learning-science-references.md`)
+- [x] Verified citation list written (`learning-science-references.md`)
 - [ ] "Learning Science" pathway added to `src/data/pathways.js`
 - [ ] Latest `main` merged in, conflicts resolved without dropping other agents' work
 - [ ] Final branch pushed, PR opened against `main`
@@ -56,22 +56,22 @@ Tick an item only after it has actually been done **and** verified. A landing pa
 ## Per-course checklists
 
 ### DFA-0751 — Memory and Retrieval Basics (`memory-and-retrieval-basics`)
-- [ ] Course metadata completed
-- [ ] Curriculum and module structure completed
-- [ ] All lessons fully written
-- [ ] Examples and exercises completed
-- [ ] Knowledge checks completed
-- [ ] Module assessments completed
-- [ ] Final assessment completed
-- [ ] Answer explanations completed
-- [ ] Capstone project completed
-- [ ] References verified
-- [ ] Course registered in Academy
+- [x] Course metadata completed
+- [x] Curriculum and module structure completed
+- [x] All lessons fully written
+- [x] Examples and exercises completed
+- [x] Knowledge checks completed
+- [x] Module assessments completed
+- [x] Final assessment completed
+- [x] Answer explanations completed
+- [x] Capstone project completed
+- [x] References verified
+- [x] Course registered in Academy
 - [ ] Navigation and routing verified
 - [ ] Progress tracking tested
 - [ ] Responsive layout tested
-- [ ] Content quality reviewed
-- [ ] Build and validation passed
+- [x] Content quality reviewed
+- [x] Build and validation passed
 - [ ] Course ready for release
 - [ ] Deployment verified on the live website
 
