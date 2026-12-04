@@ -345,7 +345,7 @@ Programme maps usually appear in programme approval documents, review submission
               prompt: "A journalism degree's programme map codes \"Write for a professional audience\" as I in year 1 and M in year 3, with every year-2 cell blank. What should the team do next?",
               options: [
                 "Build course maps for the year-2 courses to see whether writing is practised there but not coded",
-                "Map every lesson in the degree against the writing outcome to find where it is taught",
+                "Map every lesson in every year of the degree against the writing outcome to find where it is taught",
                 "Recode the year-2 courses as R, since students must practise writing somewhere",
                 "Remove the year-3 M, since nothing in year 2 prepares students for it",
               ],
@@ -491,7 +491,7 @@ Programme teams usually check vertical alignment by reading each outcome column 
             options: [
               "Record every lesson outcome with a reference to its evidence",
               "Use plain language and a visual journey from first course to final placement",
-              "Include only the outcomes that the professional body checks at its visit",
+              "Include only the outcomes that the professional body checks at its accreditation visit",
               "Keep the map private to the programme team to avoid confusing students",
             ],
             answer: 1,
@@ -665,7 +665,7 @@ Programme outcomes appear in programme specifications, approval documents and th
               prompt: "What is the main problem with this outcome for mapping?",
               options: [
                 "Sustainability should be a course outcome, not a programme outcome.",
-                "It is too long and detailed to fit in a programme specification.",
+                "It is too long and detailed to fit in the programme specification alongside the other outcomes.",
                 "Nobody can agree what achieving it looks like, so every course will claim it.",
                 "Programme outcomes must always name the tools graduates will use.",
               ],
@@ -786,7 +786,7 @@ Traceability tables are often required in programme approval and accreditation, 
               options: [
                 "Link it to every programme outcome, since finding sources supports all of them.",
                 "Delete the course outcome, since anything without a link has no place in the course.",
-                "Add a new programme outcome about using library catalogues so the orphan has a parent.",
+                "Add a new programme outcome about using library catalogues so that the orphan has a parent to link to.",
                 "Decide whether it serves an existing outcome or is a minor skill that belongs at module level.",
               ],
               answer: 3,
@@ -805,7 +805,7 @@ Traceability tables are often required in programme approval and accreditation, 
                 "Interpret telemetry trends to spot abnormal pressure or flow",
                 "Write a planned-interruption notice for customers",
                 "Describe the history of the water industry",
-                "Complete the company's health and safety induction",
+                "Complete the company's health and safety induction before working on site",
               ],
               answer: 0,
               feedback: [
@@ -935,7 +935,7 @@ Finish with two sentences: is your revised set between six and ten outcomes, and
               type: "single",
               prompt: "What does a crosswalk let a programme show an accreditation panel?",
               options: [
-                "That every course in the programme assesses every competence statement",
+                "That every course in the programme assesses every competence statement in the standard",
                 "That the programme's outcomes are identical to the external standard",
                 "That learners and employers rate the programme highly in surveys",
                 "That each clause of the standard is addressed by at least one programme outcome",
@@ -988,7 +988,7 @@ Finish with two sentences: is your revised set between six and ten outcomes, and
             prompt: "Which is the best-written programme outcome for a three-year software engineering degree?",
             options: [
               "Understand software engineering principles and their importance in industry",
-              "Use Java, Git and agile methods confidently in a range of team projects",
+              "Use Java, Git and agile methods confidently across a wide range of individual and team projects",
               "Specify, build, test and deploy software that meets a client's documented requirements",
               "Complete the second-year group project and the final-year individual project",
             ],
@@ -1045,7 +1045,7 @@ Finish with two sentences: is your revised set between six and ten outcomes, and
             options: [
               "Accept all five links, because each one can be defended on its own.",
               "Remove all the links, because report writing is not really chemistry.",
-              "Ask the other course leads to link their outcomes to five programme outcomes too.",
+              "Ask the other course leads to link their own outcomes to five programme outcomes too, for consistency.",
               "Apply the contribution test and keep only the one or two outcomes it most directly builds.",
             ],
             answer: 3,
@@ -1381,7 +1381,7 @@ Designers often run mapping data collection as a small project with a timeline: 
               prompt: "Which plan is most likely to give an accurate map in the time available?",
               options: [
                 "Send the form without the decision rules, to keep it short and simple for busy staff.",
-                "Code the whole map herself from memory, since she knows the programme better than anyone.",
+                "Code the whole map herself from memory, since she knows the programme and its courses better than anyone.",
                 "Wait until after the review, then map the whole programme properly next year.",
                 "Pre-fill from assessment briefs, have leads check their rows, then resolve disputes in a workshop.",
               ],
@@ -1448,7 +1448,7 @@ Designers often run mapping data collection as a small project with a timeline: 
             prompt: "Under the lesson's decision rules, how should the cell be coded?",
             options: [
               "I, because there is only one teaching session before the role-play",
-              "R, because learners practise negotiating in a role-play with a rubric",
+              "R, because learners practise negotiating in a role-play that is marked with a rubric",
               "Blank, because a single session is too little teaching to count",
               "M, because the summative role-play requires the outcome at programme standard",
             ],
@@ -1613,7 +1613,7 @@ Teams usually present analysis as a short list of findings, each with the patter
               options: [
                 "Check which outcomes the presentation really evidences, recode the rest, then reread the columns.",
                 "Accept the codes, because capstones are meant to integrate every programme outcome.",
-                "Remove the capstone from the map, because one course with eight Ms distorts the analysis.",
+                "Remove the capstone from the map, because one course with eight Ms distorts the coverage analysis.",
                 "Add more M codes in other courses so that the capstone is not the only one.",
               ],
               answer: 0,
@@ -1821,7 +1821,7 @@ console.log(findGaps(MAP, OUTCOMES));`,
               prompt: "An automated check reports full coverage: every outcome has I, R and M somewhere. What is the best next step?",
               options: [
                 "Spot-check the evidence behind the M codes and look for overloaded rows",
-                "Report to the programme team that the programme has no problems",
+                "Report to the programme team that the programme has no gaps or other problems",
                 "Delete the I codes, since mastery is all that matters in the end",
                 "Run the same check again on the same data to be sure",
               ],
@@ -2147,7 +2147,7 @@ Prerequisite rules usually live in a student records system or course catalogue,
               options: [
                 "Part-time learners are exempt from most prerequisite rules",
                 "A long chain can stretch their slower route beyond the time available",
-                "The longest chain decides the fees that part-time learners pay",
+                "The longest chain decides the tuition fees that part-time learners pay",
                 "Part-time routes rarely include the final course in a chain",
               ],
               answer: 1,
@@ -2181,7 +2181,7 @@ Prerequisite rules usually live in a student records system or course catalogue,
             prompt: "Which finding best describes this column?",
             options: [
               "Redundancy and no reinforcement: two introductions, then nothing until M.",
-              "A sequence error, because the M appears above one of the Is.",
+              "A sequence error, because the M appears above one of the Is in the column.",
               "Overload, because too many courses address this one outcome.",
               "No problem, because the column contains both I and M in order.",
             ],
@@ -2221,7 +2221,7 @@ Prerequisite rules usually live in a student records system or course catalogue,
               "The full list of programme outcomes, including any with no codes",
               "The number of credits each course carries in the programme",
               "The names of the course leads who supplied each row",
-              "The order in which learners take the courses, stage by stage",
+              "The order in which learners take the courses, stage by stage and term by term",
             ],
             answer: 0,
             feedback: [
@@ -2384,7 +2384,7 @@ Assessment maps are often requested in programme approval and accreditation, and
               type: "single",
               prompt: "When building an assessment map, why should each cell name a rubric criterion rather than simply say \"yes\"?",
               options: [
-                "Because external examiners require every criterion to be numbered",
+                "Because external examiners require every criterion to be numbered and cross-referenced",
                 "Because it shows the outcome is actually judged, and anyone can check it",
                 "Because criteria are shorter to type than full course names",
                 "Because a \"yes\" would count as a tick, which software cannot store",
@@ -2514,7 +2514,7 @@ Many programmes now publish an assessment calendar for each stage and review it 
               type: "single",
               prompt: "Why does bunching weaken the evidence an assessment provides, not just learners' wellbeing?",
               options: [
-                "Because markers cannot read so much work submitted in the same week",
+                "Because markers cannot read so much work submitted in the same week of term",
                 "Because bunched tasks are always shorter and less demanding",
                 "Because learners are given the wrong rubric for some tasks",
                 "Because rationed effort shows what learners managed, not what they can do",
@@ -2630,7 +2630,7 @@ Then answer in two or three sentences: could strength elsewhere in this task hid
                 "Five tutors teach parallel groups of a year-2 research methods course. Each sets their own final task. The programme leader cannot say how the year group is doing on the research outcome.",
               prompt: "What would most directly solve this problem?",
               options: [
-                "Ask each tutor to report the average grade for their own group",
+                "Ask each tutor to report the average grade for their own group each year",
                 "Replace the course with one online module that all groups take",
                 "Add a capstone in year 3 that assesses the research outcome",
                 "Introduce a common task with a shared, calibrated rubric for all groups",
@@ -2736,7 +2736,7 @@ Then answer in two or three sentences: could strength elsewhere in this task hid
             options: [
               "\"Yes: covered in weeks 3 to 5 of the lectures and the seminar\"",
               "\"Criterion 3: interprets the child's development from the observation\"",
-              "\"Important for employability, according to our employer panel\"",
+              "\"Important for graduate employability, according to our employer panel\"",
               "\"Assessed somewhere in the course, probably in the final task\"",
             ],
             answer: 1,
@@ -2862,7 +2862,7 @@ Programme teams usually run this audit during periodic review or when an institu
               prompt: "What is the strongest response?",
               options: [
                 "Agree, because analytical outcomes are best assessed by timed exams.",
-                "Replace every exam with a portfolio so that no learner faces a time limit.",
+                "Replace every exam with a coursework portfolio so that no learner faces a time limit.",
                 "Ask, outcome by outcome, whether timed unaided writing is part of the promise.",
                 "Give every learner extra time in every exam as a standard adjustment.",
               ],
@@ -2879,7 +2879,7 @@ Programme teams usually run this audit during periodic review or when an institu
               type: "single",
               prompt: "Which finding is a UDL concern that only a programme-level map can reveal?",
               options: [
-                "The lecture slides in one course have no text descriptions for their diagrams",
+                "The lecture slides in one year-1 course have no text descriptions for their diagrams or charts",
                 "Every course in years 1 and 2 assesses by essay, though two outcomes are about speaking",
                 "One weekly quiz in one course uses a timer that learners cannot extend",
                 "A video in week 3 of one course has automatic captions that nobody checked",
@@ -2987,7 +2987,7 @@ Many organisations set an accessibility policy that names a WCAG level and assig
                 "Leave the workarounds in place, since each course has solved its own problem.",
                 "Log the platform as a shared element, raise it with the supplier and agree one accessible alternative.",
                 "Remove all set reading from the affected courses until the platform is replaced.",
-                "Ask each course lead to run a screen-by-screen review of the publisher's platform.",
+                "Ask each course lead to run a screen-by-screen review of the publisher's platform for their own learners.",
               ],
               answer: 1,
               feedback: [
@@ -3004,7 +3004,7 @@ Many organisations set an accessibility policy that names a WCAG level and assig
               options: [
                 "Because WCAG covers templates but does not cover video content",
                 "Because a single video can never be a serious barrier for a learner",
-                "Because video barriers belong to the course lead, not the programme",
+                "Because video barriers belong to the individual course lead, not the programme",
                 "Because a template barrier repeats in every course, so one fix reaches all",
               ],
               answer: 3,
@@ -3102,7 +3102,7 @@ Programme teams do this work with the inclusion service and student representati
               options: [
                 "Whether working within the time limit is part of what each examined outcome promises",
                 "Whether other universities still use timed exams in this subject area",
-                "Whether the inclusion service could process the same requests more quickly",
+                "Whether the inclusion service could process the same volume of requests more quickly",
                 "Whether learners would rather sit more exams with shorter time limits",
               ],
               answer: 0,
@@ -3150,7 +3150,7 @@ Programme teams do this work with the inclusion service and student representati
               "A product design degree has 24 summative tasks; 20 are individual essays. One programme outcome reads: \"Work in a team to take a product from brief to tested prototype.\" It is coded M in the final year, where the summative task is an individual essay about teamwork.",
             prompt: "What is the most accurate finding?",
             options: [
-              "The outcome is a gap, because it is never introduced before the final year.",
+              "The outcome is a gap, because no earlier course introduces it before learners reach the final year.",
               "There is no problem, because the essay is summative and in the final year.",
               "The outcome is overloaded, because it combines teamwork with prototyping.",
               "The format does not match the outcome: an essay about teamwork is not evidence of doing it.",
@@ -3168,10 +3168,10 @@ Programme teams do this work with the inclusion service and student representati
             type: "multi",
             prompt: "Which of these are programme-level accessibility actions rather than screen-by-screen review tasks? Select all that apply.",
             options: [
-              "Checking the alt text on every image in one course's third lesson",
+              "Checking the alt text on every image in one course's third lesson for accuracy",
               "Asking the online exam system's supplier for adjustable time limits",
               "Revising the shared slide template so headings meet contrast requirements",
-              "Testing the tab order on one interactive page in one course",
+              "Testing the tab order on one interactive page in one course for keyboard users",
               "Agreeing that all lecture recordings have checked captions before release",
             ],
             answers: [1, 2, 4],
@@ -3633,7 +3633,7 @@ Programmes publish student-facing maps in handbooks, on the learning platform an
               "Course leads: \"Which of you teaches sustainability at the moment?\"",
               "Employers: \"What does sustainable practice look like in a graduate's first year?\"",
               "Students: \"Should sustainability be added as a programme outcome?\"",
-              "The quality office: \"Is sustainability allowed as a programme outcome?\"",
+              "The quality office: \"Is sustainability allowed as a programme outcome under the regulations?\"",
             ],
             answer: 1,
             feedback: [
@@ -3808,7 +3808,7 @@ Most programmes name one data steward, often the programme administrator, who ho
               options: [
                 "Submit the copy with more M codes, since it shows stronger coverage.",
                 "Name one copy the source of truth and reconcile each difference with the evidence.",
-                "Average the two copies so that each disputed cell gets a compromise code.",
+                "Average the two copies so that each disputed cell gets a compromise code between the two.",
                 "Ask the review panel to decide which copy they would prefer to see.",
               ],
               answer: 1,
@@ -4005,7 +4005,7 @@ console.log(outcomeTotals(MAP, OUTCOMES));`,
                 "An outcome coverage chart with one bar per outcome, split into I, R and M",
                 "The full heat map of all 36 courses, printed on a single page",
                 "A prerequisite diagram showing every link between the 36 courses",
-                "The raw spreadsheet of codes, so members can filter it themselves",
+                "The raw spreadsheet of codes, so members can filter and sort it themselves",
               ],
               answer: 0,
               feedback: [
@@ -4020,7 +4020,7 @@ console.log(outcomeTotals(MAP, OUTCOMES));`,
               type: "single",
               prompt: "Which design makes a curriculum heat map accessible?",
               options: [
-                "Red for I, amber for R and green for M, with a legend",
+                "Red for I, amber for R and green for M, with a legend beside the chart",
                 "Shading only, with no letters, to keep the chart uncluttered",
                 "A rainbow scale, so that each code has a very distinct colour",
                 "A single-colour light-to-dark scale with the letter in every cell",
@@ -4260,7 +4260,7 @@ Prerequisite diagrams can be drawn by hand for a workshop, in diagramming softwa
             prompt: "What is the best interpretation?",
             options: [
               "It is a bottleneck: failing it blocks six courses, so support and resit timing deserve attention.",
-              "It is a cycle, so the prerequisites are impossible to satisfy and must be removed.",
+              "It is a cycle, so the prerequisites are impossible to satisfy and some must be removed from the chain.",
               "It is redundant, because six courses all cover the same outcome as this one.",
               "It is overloaded, because the course claims to master too many outcomes.",
             ],
@@ -4396,7 +4396,7 @@ Many quality offices provide templates for annual monitoring and periodic review
               type: "single",
               prompt: "Which is a well-formed recommendation?",
               options: [
-                "\"Teamwork should be assessed more effectively across the whole programme from now on.\"",
+                "\"Teamwork should be assessed more effectively and more consistently across the whole programme.\"",
                 "\"The team should consider looking again at teamwork assessment in due course.\"",
                 "\"Capstone lead adds an individual-contribution criterion next year; results reviewed annually.\"",
                 "\"Teamwork assessment is weak, as several colleagues have noticed during this year.\"",
@@ -4521,7 +4521,7 @@ Then write a one-paragraph strengths statement for the same programme, and rewri
               prompt: "What is the most important problem with this row?",
               options: [
                 "The priority should be medium, because the problem is not yet urgent.",
-                "Year 2 should not appear in a report, because it singles out one stage.",
+                "Year 2 should not appear in a report, because naming it singles out one stage and its staff.",
                 "The row is too short, so it should be expanded with more background.",
                 "Nothing in it can be checked or acted on: no cited evidence, specific action or owner.",
               ],
@@ -4781,7 +4781,7 @@ The best next step is a real one. Pick one programme and one question its team g
                 "Buy a curriculum management system before any mapping begins.",
                 "Ask every course lead to code all 30 courses by the end of the month.",
                 "Agree the map's purpose and one real question, then map the courses that answer it.",
-                "Wait until the year before the review, when the template will be issued.",
+                "Wait until the year before the review, when the official mapping template will be issued.",
               ],
               answer: 2,
               feedback: [
@@ -4845,11 +4845,11 @@ The best next step is a real one. Pick one programme and one question its team g
             type: "multi",
             prompt: "A programme moved its statistics course earlier to fix a sequence error. Which of these are effect evidence that the change worked? Select all that apply.",
             options: [
-              "The statistics course now appears in year 1 of the handbook",
-              "The year-1 timetable has been updated and published",
+              "The statistics course now appears in year 1 of the handbook and course listings",
+              "The year-1 timetable has been updated and published to all students",
               "Year-2 research project marks on the analysis criterion rise above the baseline",
               "Fewer students say in feedback that they met statistics with no preparation",
-              "The map now shows statistics coded I in year 1",
+              "The map now shows statistics coded I in year 1, before the project",
             ],
             answers: [2, 3],
             feedback: [
@@ -4885,7 +4885,7 @@ The best next step is a real one. Pick one programme and one question its team g
             prompt: "Which findings table row is best written?",
             options: [
               "Finding: teamwork is weak. Evidence: staff feel this. Recommendation: improve it. Owner: the team.",
-              "Finding: Dr Shah's course ignores teamwork. Evidence: her rubric. Recommendation: she should fix it.",
+              "Finding: Dr Shah's course ignores teamwork. Evidence: her rubric. Recommendation: she should fix it before next year.",
               "Finding: PO5 has no M. Evidence: PO5 column. Action: add a capstone criterion next year. Owner: capstone lead.",
               "Finding: there may be issues with PO5. Evidence: to be confirmed. Recommendation: consider options.",
             ],
@@ -4904,7 +4904,7 @@ The best next step is a real one. Pick one programme and one question its team g
               "A review lead's draft report contains 47 findings in one list, in the order they were found. The summary page is a paragraph about the method. There is no section on strengths.",
             prompt: "What would improve the report most?",
             options: [
-              "Adding more findings so the panel can see the review was thorough",
+              "Adding more findings and appendices so the panel can see how thorough the review was",
               "Moving the method to an appendix and leaving the rest as it is",
               "Rewriting every finding as a question so it sounds less critical",
               "Grouping findings, leading with top priorities, and adding evidenced strengths",
@@ -5159,7 +5159,7 @@ Your readers are the programme leader and her course team. They need a map they 
         prompt: "Which revision is most suitable as a mappable programme outcome?",
         options: [
           "Appreciate the importance of sustainability in all engineering work",
-          "Know the key principles of sustainable engineering in real depth",
+          "Know the key principles of sustainable engineering in real depth and breadth",
           "Evaluate design options against sustainability criteria and justify a choice",
           "Attend lectures on sustainable engineering principles in every year",
         ],
@@ -5246,7 +5246,7 @@ Your readers are the programme leader and her course team. They need a map they 
         options: [
           "It is taught but not assessed: add a safety criterion to a suitable summative task.",
           "It is assessed but not taught: add safety teaching to the year-1 courses.",
-          "It is over-assessed: remove the safety outcome from three of the five courses.",
+          "It is over-assessed: remove the safety outcome from three of the five courses that cover it.",
           "There is no problem: being taught in five courses is evidence enough.",
         ],
         answer: 0,
@@ -5264,7 +5264,7 @@ Your readers are the programme leader and her course team. They need a map they 
           "A computing degree assesses 26 of its 30 summative tasks by timed written exam. One programme outcome is \"Build and test a working software application in a team.\"",
         prompt: "What is the strongest recommendation?",
         options: [
-          "Keep the exams, because computing outcomes are mostly about technical knowledge.",
+          "Keep the exams, because computing outcomes are mostly about technical knowledge and recall.",
           "Give all learners extra time in every exam to reduce the barrier they create.",
           "Assess the team outcome with a team project, and vary formats where exams are habit.",
           "Let every learner choose any format for every task across the programme.",
@@ -5282,7 +5282,7 @@ Your readers are the programme leader and her course team. They need a map they 
         type: "single",
         prompt: "Which task belongs in a programme-level accessibility check rather than a screen-by-screen review?",
         options: [
-          "Checking the alt text of every image in one course's fourth lesson",
+          "Checking the alt text of every image in one course's fourth lesson for accuracy and length",
           "Checking whether the shared online exam system allows time limits to be extended",
           "Testing the tab order on one interactive page in a single course",
           "Reviewing the heading levels on one module's welcome page",
@@ -5304,8 +5304,8 @@ Your readers are the programme leader and her course team. They need a map they 
         options: [
           "A second vote among the course leads on whether the sequence works",
           "An employer survey on which research skills graduates use at work",
-          "The quality office's view on how other programmes sequence research",
-          "A student focus group on when they first had to use research skills in assessed work",
+          "The quality office's view on how other programmes in the faculty sequence research skills",
+          "A student focus group on when research skills were first needed in assessed work",
         ],
         answer: 3,
         feedback: [
@@ -5345,7 +5345,7 @@ Your readers are the programme leader and her course team. They need a map they 
           "Email the copies earlier, so that there is time to merge the returns",
           "Keep one shared source of truth with stable IDs, and have leads propose changes to it",
           "Ask an administrator to retype all the returned copies into one file",
-          "Allow combined codes such as \"R/M\" so that leads can show uncertainty",
+          "Allow combined codes such as \"R/M\" so that leads can show uncertainty about a disputed cell",
         ],
         answer: 1,
         feedback: [
@@ -5395,7 +5395,7 @@ Your readers are the programme leader and her course team. They need a map they 
         prompt: "Which evidence answers that question best?",
         options: [
           "Criterion results on the outcome compared with the previous cohort's baseline",
-          "Confirmation that the new year-2 activities appear in the course handbook",
+          "Confirmation that the new year-2 activities appear in the course handbook and timetable",
           "The updated map showing the outcome now coded R in year 2",
           "A note that every course lead attended the briefing on the change",
         ],
