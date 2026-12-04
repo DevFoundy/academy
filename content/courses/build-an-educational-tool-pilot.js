@@ -6,8 +6,7 @@ export default {
   status: "published",
   title: "Build an Educational Tool Pilot",
   subtitle: "Design, build, test and evaluate an edtech pilot, end to end",
-  summary:
-    "The capstone of the Educational Technology track: find a real teaching problem, design a bounded pilot with pre-registered success criteria, build and test a small tool responsibly, run it with schools, evaluate it honestly and make a go/no-go decision.",
+  summary: "The capstone of the Educational Technology track: find a real teaching problem, design a bounded pilot with pre-registered success criteria, build and test a small tool responsibly, run it with schools, evaluate it honestly and make a go/no-go decision.",
   description: `Most educational technology is never evaluated properly. A tool gets built because someone was excited about it, a few enthusiastic teachers try it, everyone agrees it "went well", and nobody can say whether learners benefited, what it cost, or whether it should continue. This course teaches the alternative: a **pilot**, a small, time-boxed, ethically run trial designed to answer specific questions and end in a clear decision.
 
 You will work through the whole life cycle. You start with discovery, finding a real teaching or learning problem with teachers and learners instead of starting from a solution. You then design the pilot with a logic model, measurable indicators, a risk register and go/no-go criteria written *before* any data arrives. You lay responsible foundations (a mini data protection impact assessment, WCAG 2.2 AA accessibility requirements, safeguarding, consent and procurement), then build a lean, tested tool with a minimal event-logging plan and feature flags. You run the pilot in real school timetables, evaluate it with mixed methods (including effect sizes computed carefully and qualitative coding), decide against your pre-registered criteria, and report honestly to teachers, leaders and funders.
@@ -17,8 +16,7 @@ The course integrates the whole Educational Technology track and links back to s
 The capstone is the largest project in the track. You design, build, test and evaluate a small educational tool pilot (with real participants only where you have ethical approval, otherwise as a rigorous simulation with synthetic data) and finish with a pilot report and a go/no-go recommendation.`,
   school: "education",
   level: "advanced",
-  audience:
-    "Developers, learning technologists, teachers who code and edtech founders who want to take a small educational tool from idea to an honest, evidence-based decision.",
+  audience: "Developers, learning technologists, teachers who code and edtech founders who want to take a small educational tool from idea to an honest, evidence-based decision.",
   updated: "2026-12",
   tags: [
     "edtech",
@@ -68,42 +66,154 @@ The capstone is the largest project in the track. You design, build, test and ev
     ],
   },
   resources: [
-    { title: "Web Content Accessibility Guidelines (WCAG) 2.2", url: "https://www.w3.org/TR/WCAG22/", note: "W3C Recommendation; the AA level is the usual target for a school pilot" },
-    { title: "What's new in WCAG 2.2", url: "https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/", note: "W3C WAI summary of the nine success criteria added in 2.2" },
-    { title: "Data protection impact assessments (ICO)", url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/", note: "UK regulator's guidance on when and how to carry out a DPIA" },
-    { title: "GDPR Article 35: Data protection impact assessment", url: "https://gdpr-info.eu/art-35-gdpr/", note: "The legal text behind DPIAs" },
-    { title: "Student Privacy Policy Office (US Department of Education)", url: "https://studentprivacy.ed.gov/", note: "FERPA guidance and resources for schools and vendors" },
-    { title: "Learning Tools Interoperability (1EdTech)", url: "https://www.1edtech.org/standards/lti", note: "The LTI standard for launching tools from a learning platform" },
-    { title: "Feature Toggles (aka Feature Flags)", url: "https://martinfowler.com/articles/feature-toggles.html", note: "Pete Hodgson's article on toggle types and managing toggle debt" },
-    { title: "What Works Clearinghouse", url: "https://ies.ed.gov/ncee/wwc/", note: "US Institute of Education Sciences reviews of education research and its evidence standards" },
-    { title: "Preregistration (Center for Open Science)", url: "https://www.cos.io/initiatives/prereg", note: "Why and how to register analysis plans before seeing data" },
-    { title: "BERA Ethical Guidelines for Educational Research (fifth edition, 2024)", url: "https://www.bera.ac.uk/publication/ethical-guidelines-for-educational-research-fifth-edition-2024", note: "British Educational Research Association guidance on consent, children and harm" },
+    {
+      title: "Web Content Accessibility Guidelines (WCAG) 2.2",
+      url: "https://www.w3.org/TR/WCAG22/",
+      note: "W3C Recommendation; the AA level is the usual target for a school pilot",
+    },
+    {
+      title: "What's new in WCAG 2.2",
+      url: "https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/",
+      note: "W3C WAI summary of the nine success criteria added in 2.2",
+    },
+    {
+      title: "Data protection impact assessments (ICO)",
+      url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/",
+      note: "UK regulator's guidance on when and how to carry out a DPIA",
+    },
+    {
+      title: "GDPR Article 35: Data protection impact assessment",
+      url: "https://gdpr-info.eu/art-35-gdpr/",
+      note: "The legal text behind DPIAs",
+    },
+    {
+      title: "Student Privacy Policy Office (US Department of Education)",
+      url: "https://studentprivacy.ed.gov/",
+      note: "FERPA guidance and resources for schools and vendors",
+    },
+    {
+      title: "Learning Tools Interoperability (1EdTech)",
+      url: "https://www.1edtech.org/standards/lti",
+      note: "The LTI standard for launching tools from a learning platform",
+    },
+    {
+      title: "Feature Toggles (aka Feature Flags)",
+      url: "https://martinfowler.com/articles/feature-toggles.html",
+      note: "Pete Hodgson's article on toggle types and managing toggle debt",
+    },
+    {
+      title: "What Works Clearinghouse",
+      url: "https://ies.ed.gov/ncee/wwc/",
+      note: "US Institute of Education Sciences reviews of education research and its evidence standards",
+    },
+    {
+      title: "Preregistration (Center for Open Science)",
+      url: "https://www.cos.io/initiatives/prereg",
+      note: "Why and how to register analysis plans before seeing data",
+    },
+    {
+      title: "BERA Ethical Guidelines for Educational Research (fifth edition, 2024)",
+      url: "https://www.bera.ac.uk/publication/ethical-guidelines-for-educational-research-fifth-edition-2024",
+      note: "British Educational Research Association guidance on consent, children and harm",
+    },
   ],
   glossary: [
-    { term: "Pilot", definition: "A small, time-boxed trial of a tool in real settings, designed to answer specific questions and end in a decision." },
-    { term: "Solutionism", definition: "Starting from a technology and looking for a problem it can solve, instead of starting from a real, evidenced need." },
-    { term: "Job story", definition: "A need written as \"When [situation], I want to [motivation], so I can [outcome]\", focused on context rather than personas." },
-    { term: "Problem statement", definition: "A concise description of who has a problem, when it happens, what it costs and what evidence supports it." },
-    { term: "Logic model", definition: "A diagram or table linking a programme's inputs, activities, outputs and outcomes, with the assumptions between them." },
-    { term: "Theory of change", definition: "An explanation of how and why an intervention is expected to lead to its intended outcomes." },
-    { term: "Indicator", definition: "A measurable signal, with a data source and a threshold, that shows whether an outcome or output has been reached." },
-    { term: "Risk register", definition: "A list of risks with likelihood, impact, owner, mitigation and a trigger for action." },
-    { term: "Go/no-go criteria", definition: "Decision rules, written before data collection, that say what results lead to continuing, iterating or stopping." },
-    { term: "DPIA", definition: "Data protection impact assessment: a structured process to identify and reduce the privacy risks of processing personal data." },
-    { term: "Data minimisation", definition: "Collecting only the personal data that is adequate, relevant and necessary for a stated purpose." },
-    { term: "Pseudonymous identifier", definition: "An identifier such as learner-0042 that replaces a name, with the lookup key held separately and securely." },
-    { term: "Feature flag", definition: "A configuration switch that turns a feature on or off for some users or sites without deploying new code." },
-    { term: "Kill switch", definition: "A feature flag that disables a feature everywhere immediately when something goes wrong." },
-    { term: "Small-cell suppression", definition: "Hiding counts below a threshold (for example fewer than 5) so that individuals cannot be identified from aggregate reports." },
-    { term: "Implementation fidelity", definition: "The degree to which a pilot was delivered as intended, including adherence, dosage, quality and participant responsiveness." },
-    { term: "Effect size", definition: "A standardised measure of the size of a difference, such as Cohen's d, that does not depend on sample size." },
-    { term: "Cohen's d", definition: "The difference between two group means divided by their pooled standard deviation." },
-    { term: "Hedges' g", definition: "Cohen's d multiplied by a small-sample correction factor that reduces its upward bias." },
-    { term: "Design effect", definition: "The factor, 1 + (m - 1) x ICC, by which clustering inflates variance and shrinks the effective sample size." },
-    { term: "Cohen's kappa", definition: "A measure of agreement between two coders that corrects for the agreement expected by chance." },
-    { term: "Novelty effect", definition: "A temporary boost in engagement or performance caused by something being new rather than by its lasting value." },
-    { term: "Pre-registration", definition: "Publicly or internally recording hypotheses, measures and decision rules before seeing outcome data." },
-    { term: "Total cost of ownership", definition: "All the costs of running a tool over its life, including licences, hosting, support, training and staff time." },
+    {
+      term: "Pilot",
+      definition: "A small, time-boxed trial of a tool in real settings, designed to answer specific questions and end in a decision.",
+    },
+    {
+      term: "Solutionism",
+      definition: "Starting from a technology and looking for a problem it can solve, instead of starting from a real, evidenced need.",
+    },
+    {
+      term: "Job story",
+      definition: "A need written as \"When [situation], I want to [motivation], so I can [outcome]\", focused on context rather than personas.",
+    },
+    {
+      term: "Problem statement",
+      definition: "A concise description of who has a problem, when it happens, what it costs and what evidence supports it.",
+    },
+    {
+      term: "Logic model",
+      definition: "A diagram or table linking a programme's inputs, activities, outputs and outcomes, with the assumptions between them.",
+    },
+    {
+      term: "Theory of change",
+      definition: "An explanation of how and why an intervention is expected to lead to its intended outcomes.",
+    },
+    {
+      term: "Indicator",
+      definition: "A measurable signal, with a data source and a threshold, that shows whether an outcome or output has been reached.",
+    },
+    {
+      term: "Risk register",
+      definition: "A list of risks with likelihood, impact, owner, mitigation and a trigger for action.",
+    },
+    {
+      term: "Go/no-go criteria",
+      definition: "Decision rules, written before data collection, that say what results lead to continuing, iterating or stopping.",
+    },
+    {
+      term: "DPIA",
+      definition: "Data protection impact assessment: a structured process to identify and reduce the privacy risks of processing personal data.",
+    },
+    {
+      term: "Data minimisation",
+      definition: "Collecting only the personal data that is adequate, relevant and necessary for a stated purpose.",
+    },
+    {
+      term: "Pseudonymous identifier",
+      definition: "An identifier such as learner-0042 that replaces a name, with the lookup key held separately and securely.",
+    },
+    {
+      term: "Feature flag",
+      definition: "A configuration switch that turns a feature on or off for some users or sites without deploying new code.",
+    },
+    {
+      term: "Kill switch",
+      definition: "A feature flag that disables a feature everywhere immediately when something goes wrong.",
+    },
+    {
+      term: "Small-cell suppression",
+      definition: "Hiding counts below a threshold (for example fewer than 5) so that individuals cannot be identified from aggregate reports.",
+    },
+    {
+      term: "Implementation fidelity",
+      definition: "The degree to which a pilot was delivered as intended, including adherence, dosage, quality and participant responsiveness.",
+    },
+    {
+      term: "Effect size",
+      definition: "A standardised measure of the size of a difference, such as Cohen's d, that does not depend on sample size.",
+    },
+    {
+      term: "Cohen's d",
+      definition: "The difference between two group means divided by their pooled standard deviation.",
+    },
+    {
+      term: "Hedges' g",
+      definition: "Cohen's d multiplied by a small-sample correction factor that reduces its upward bias.",
+    },
+    {
+      term: "Design effect",
+      definition: "The factor, 1 + (m - 1) x ICC, by which clustering inflates variance and shrinks the effective sample size.",
+    },
+    {
+      term: "Cohen's kappa",
+      definition: "A measure of agreement between two coders that corrects for the agreement expected by chance.",
+    },
+    {
+      term: "Novelty effect",
+      definition: "A temporary boost in engagement or performance caused by something being new rather than by its lasting value.",
+    },
+    {
+      term: "Pre-registration",
+      definition: "Publicly or internally recording hypotheses, measures and decision rules before seeing outcome data.",
+    },
+    {
+      term: "Total cost of ownership",
+      definition: "All the costs of running a tool over its life, including licences, hosting, support, training and staff time.",
+    },
   ],
   modules: [
     {
@@ -164,9 +274,18 @@ Asking people whether they like your idea is not discovery. "Would you use an ap
 
 Many school districts and academy trusts now ask edtech suppliers to state the problem a product addresses and the evidence for it before they will consider a pilot. A team that can show a clear, evidenced problem statement, written with teachers rather than for them, starts its approval conversations with far more credibility than one that arrives with a feature list. The rest of this course builds on that problem statement: the pilot goals, the indicators, the logging plan and the final go/no-go decision all trace back to it.`,
           keyTerms: [
-            { term: "Solutionism", definition: "Starting from a technology and searching for a problem it might solve, instead of starting from an evidenced need." },
-            { term: "Stakeholder", definition: "Anyone who is affected by, or can affect, the pilot: learners, teachers, leaders, families, IT and data protection staff." },
-            { term: "Assumption", definition: "A belief the design depends on that has not yet been checked against evidence." },
+            {
+              term: "Solutionism",
+              definition: "Starting from a technology and searching for a problem it might solve, instead of starting from an evidenced need.",
+            },
+            {
+              term: "Stakeholder",
+              definition: "Anyone who is affected by, or can affect, the pilot: learners, teachers, leaders, families, IT and data protection staff.",
+            },
+            {
+              term: "Assumption",
+              definition: "A belief the design depends on that has not yet been checked against evidence.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -174,12 +293,30 @@ Many school districts and academy trusts now ask edtech suppliers to state the p
             prompt: "A discovery team has written these notes about Year 7 fractions teaching. Sort each note into evidence about the problem or an untested assumption about a solution.",
             categories: ["Evidence about the problem", "Untested assumption"],
             items: [
-              { text: "In 3 of 4 observed lessons, homework was returned at least a week after it was set", category: "Evidence about the problem" },
-              { text: "Two teachers described finding the same misconception in the end-of-unit test for several pupils", category: "Evidence about the problem" },
-              { text: "Pupils will practise more if they earn badges", category: "Untested assumption" },
-              { text: "Teachers will check a dashboard every evening", category: "Untested assumption" },
-              { text: "A pupil said she stopped asking questions in class because she did not want to look slow", category: "Evidence about the problem" },
-              { text: "An app will be quicker than mini whiteboards", category: "Untested assumption" },
+              {
+                text: "In 3 of 4 observed lessons, homework was returned at least a week after it was set",
+                category: "Evidence about the problem",
+              },
+              {
+                text: "Two teachers described finding the same misconception in the end-of-unit test for several pupils",
+                category: "Evidence about the problem",
+              },
+              {
+                text: "Pupils will practise more if they earn badges",
+                category: "Untested assumption",
+              },
+              {
+                text: "Teachers will check a dashboard every evening",
+                category: "Untested assumption",
+              },
+              {
+                text: "A pupil said she stopped asking questions in class because she did not want to look slow",
+                category: "Evidence about the problem",
+              },
+              {
+                text: "An app will be quicker than mini whiteboards",
+                category: "Untested assumption",
+              },
             ],
             explain: "Evidence comes from observation or first-hand accounts of what actually happens. Statements about how people will behave with a tool that does not yet exist are assumptions, which the pilot should test rather than take for granted.",
           },
@@ -189,16 +326,16 @@ Many school districts and academy trusts now ask edtech suppliers to state the p
               prompt: "Which discovery question is most likely to produce useful evidence?",
               options: [
                 "Tell me about the last time you discovered a class had misunderstood a topic. What happened next?",
+                "How much would your school pay for a feedback tool?",
                 "Would you use an app that shows you which pupils are struggling?",
                 "Do you think technology could help with marking?",
-                "How much would your school pay for a feedback tool?",
               ],
               answer: 0,
               feedback: [
                 "Correct: it asks about a specific past event, which reveals real behaviour and constraints.",
+                "Pricing comes much later. It also assumes a tool is the answer.",
                 "This is a leading, hypothetical question. People tend to say yes to be polite.",
                 "This asks for an opinion about a solution, not for evidence about the problem.",
-                "Pricing comes much later. It also assumes a tool is the answer.",
               ],
               explain: "Questions about specific past behaviour reveal what actually happens. Hypothetical questions about your idea mostly reveal politeness.",
             },
@@ -207,17 +344,17 @@ Many school districts and academy trusts now ask edtech suppliers to state the p
               scenario: "A founder says: \"We already know the problem. Students are bored, so we are building a game. We just need schools to pilot it.\"",
               prompt: "What is the most useful response?",
               options: [
+                "Build a smaller game first and see if teachers like it",
                 "Treat \"students are bored\" as an assumption, and find out when, where and why disengagement happens before committing to a game",
                 "Start the pilot immediately, because enthusiasm from schools will confirm the problem",
                 "Survey students asking whether they would like a game",
-                "Build a smaller game first and see if teachers like it",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
+                "Building a smaller version still starts from the solution rather than the problem.",
                 "Correct: the claimed problem is untested, and the solution may not match its real cause.",
                 "A pilot of an unvalidated idea mostly measures novelty and politeness.",
                 "Students saying they would like a game is not evidence that boredom is the cause of poor learning.",
-                "Building a smaller version still starts from the solution rather than the problem.",
               ],
               explain: "\"Students are bored\" may be true, but its causes and contexts are unknown. Discovery tests the problem before the team commits to a solution.",
             },
@@ -304,10 +441,22 @@ Recording a lesson "just in case" collects far more personal data than discovery
 
 Discovery is not a statistical survey. You are looking for patterns, not percentages. Interviewing five to eight teachers across at least two or three schools, plus a few lesson observations and some small-group conversations with learners, usually reveals the main patterns. Stop when new sessions mostly repeat what you have heard, and make sure you have deliberately included sceptical teachers and schools with weaker infrastructure, not only the enthusiasts who volunteered first.`,
           keyTerms: [
-            { term: "Discovery interview", definition: "A conversation about recent, concrete experiences that reveals behaviour, workarounds and constraints." },
-            { term: "Field notes", definition: "Written, de-identified records of what was observed, with times, instead of recordings." },
-            { term: "Job story", definition: "A need written as \"When [situation], I want to [motivation], so I can [outcome]\"." },
-            { term: "Leading question", definition: "A question that suggests the answer the interviewer wants, such as \"Wouldn't it be useful if...?\"." },
+            {
+              term: "Discovery interview",
+              definition: "A conversation about recent, concrete experiences that reveals behaviour, workarounds and constraints.",
+            },
+            {
+              term: "Field notes",
+              definition: "Written, de-identified records of what was observed, with times, instead of recordings.",
+            },
+            {
+              term: "Job story",
+              definition: "A need written as \"When [situation], I want to [motivation], so I can [outcome]\".",
+            },
+            {
+              term: "Leading question",
+              definition: "A question that suggests the answer the interviewer wants, such as \"Wouldn't it be useful if...?\".",
+            },
           ],
           exercise: {
             type: "classify",
@@ -315,12 +464,30 @@ Discovery is not a statistical survey. You are looking for patterns, not percent
             prompt: "Sort each interview question into a strong discovery question or a weak one (leading, hypothetical or double-barrelled).",
             categories: ["Strong discovery question", "Weak question"],
             items: [
-              { text: "When did you last change a lesson plan because of what pupils got wrong? What did you change?", category: "Strong discovery question" },
-              { text: "Wouldn't instant feedback save you a lot of time?", category: "Weak question" },
-              { text: "Walk me through what happens between setting homework and returning it.", category: "Strong discovery question" },
-              { text: "Is the current marking process slow and frustrating?", category: "Weak question" },
-              { text: "If we built an app, how often would your class use it?", category: "Weak question" },
-              { text: "What have you already tried to find out about misconceptions earlier? What happened?", category: "Strong discovery question" },
+              {
+                text: "When did you last change a lesson plan because of what pupils got wrong? What did you change?",
+                category: "Strong discovery question",
+              },
+              {
+                text: "Wouldn't instant feedback save you a lot of time?",
+                category: "Weak question",
+              },
+              {
+                text: "Walk me through what happens between setting homework and returning it.",
+                category: "Strong discovery question",
+              },
+              {
+                text: "Is the current marking process slow and frustrating?",
+                category: "Weak question",
+              },
+              {
+                text: "If we built an app, how often would your class use it?",
+                category: "Weak question",
+              },
+              {
+                text: "What have you already tried to find out about misconceptions earlier? What happened?",
+                category: "Strong discovery question",
+              },
             ],
             explain: "Strong questions ask about specific past behaviour and workarounds. Weak questions lead the answer, ask about two things at once, or ask people to predict how they would use something that does not exist.",
           },
@@ -329,17 +496,17 @@ Discovery is not a statistical survey. You are looking for patterns, not percent
               type: "multi",
               prompt: "You are planning a classroom observation for discovery. Which practices are appropriate? Select all that apply.",
               options: [
-                "Agree the purpose with the teacher and follow the school's visitor procedures",
-                "Use neutral labels such as \"pupil A\" instead of names",
                 "Video the lesson in case something interesting happens",
+                "Agree the purpose with the teacher and follow the school's visitor procedures",
                 "Record times for routine tasks such as logging in",
+                "Use neutral labels such as \"pupil A\" instead of names",
               ],
-              answers: [0, 1, 3],
+              answers: [1, 2, 3],
               feedback: [
-                "Yes: observation depends on the teacher's agreement and the school's safeguarding rules.",
-                "Yes: discovery does not need names, so do not collect them.",
                 "No: a recording \"just in case\" collects images of children without a specific purpose or consent.",
+                "Yes: observation depends on the teacher's agreement and the school's safeguarding rules.",
                 "Yes: timings are useful, non-personal evidence about classroom constraints.",
+                "Yes: discovery does not need names, so do not collect them.",
               ],
               explain: "Collect the least data that answers your discovery questions, with consent and the school's procedures, and avoid recordings unless they are necessary and agreed.",
             },
@@ -347,17 +514,17 @@ Discovery is not a statistical survey. You are looking for patterns, not percent
               type: "single",
               prompt: "Which is a well-formed job story?",
               options: [
-                "When I start the second lesson of a new topic, I want to see which misconceptions are common, so I can reteach them before they harden",
-                "As a teacher, I want a dashboard with charts",
                 "Ms Okafor is a 34-year-old maths teacher who likes technology",
                 "The app must send push notifications to pupils",
+                "When I start the second lesson of a new topic, I want to see which misconceptions are common, so I can reteach them before they harden",
+                "As a teacher, I want a dashboard with charts",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: it names a situation, a motivation and an outcome, without prescribing a solution.",
-                "This names a feature, not the situation or the outcome the teacher needs.",
                 "This is a persona description, not a need.",
                 "This is a requirement for a particular solution.",
+                "Correct: it names a situation, a motivation and an outcome, without prescribing a solution.",
+                "This names a feature, not the situation or the outcome the teacher needs.",
               ],
               explain: "Job stories describe the situation, motivation and outcome, which leaves room for different solutions.",
             },
@@ -440,10 +607,22 @@ Sneaking the solution into the problem statement: "Teachers lack an adaptive pra
 
 Before moving on, take the draft statement back to a few of the teachers you interviewed. Ask: "Is this accurate? What is missing? What is overstated?" This step, sometimes called member checking, catches misreadings and builds the trust you will need when you ask the same teachers to join a pilot. Record what changed and why. A problem statement that teachers recognise as their own is the foundation for everything in the next module.`,
           keyTerms: [
-            { term: "Affinity mapping", definition: "Grouping small observations from research into themes based on their similarity." },
-            { term: "Triangulation", definition: "Checking a finding against several independent sources and, ideally, several types of evidence." },
-            { term: "Problem statement", definition: "A short claim about who has a problem, when, what it costs, the evidence for it and what is still unknown." },
-            { term: "Member checking", definition: "Sharing a draft finding with participants to check that it represents their experience accurately." },
+            {
+              term: "Affinity mapping",
+              definition: "Grouping small observations from research into themes based on their similarity.",
+            },
+            {
+              term: "Triangulation",
+              definition: "Checking a finding against several independent sources and, ideally, several types of evidence.",
+            },
+            {
+              term: "Problem statement",
+              definition: "A short claim about who has a problem, when, what it costs, the evidence for it and what is still unknown.",
+            },
+            {
+              term: "Member checking",
+              definition: "Sharing a draft finding with participants to check that it represents their experience accurately.",
+            },
           ],
           exercise: {
             type: "code",
@@ -504,11 +683,26 @@ function triangulate(notes, minSources) {
   return result;
 }`,
             tests: [
-              { name: "two themes meet the rules with minSources 3", check: "triangulate(notes, 3).length === 2" },
-              { name: "strongest theme first, with 4 distinct sources and 3 types", check: "triangulate(notes, 3)[0].theme === 'feedback arrives too late' && triangulate(notes, 3)[0].sources === 4 && triangulate(notes, 3)[0].types === 3" },
-              { name: "repeated mentions from one source count once", check: "triangulate([{source:'a',sourceType:'interview',theme:'x'},{source:'a',sourceType:'interview',theme:'x'},{source:'b',sourceType:'observation',theme:'x'}], 2)[0].sources === 2" },
-              { name: "themes from a single source type are excluded", check: "triangulate([{source:'a',sourceType:'interview',theme:'y'},{source:'b',sourceType:'interview',theme:'y'},{source:'c',sourceType:'interview',theme:'y'}], 2).length === 0" },
-              { name: "ties are sorted alphabetically", check: "triangulate([{source:'a',sourceType:'interview',theme:'zeta'},{source:'b',sourceType:'artefact',theme:'zeta'},{source:'c',sourceType:'interview',theme:'alpha'},{source:'d',sourceType:'artefact',theme:'alpha'}], 2).map(t => t.theme).join(',') === 'alpha,zeta'" },
+              {
+                name: "two themes meet the rules with minSources 3",
+                check: "triangulate(notes, 3).length === 2",
+              },
+              {
+                name: "strongest theme first, with 4 distinct sources and 3 types",
+                check: "triangulate(notes, 3)[0].theme === 'feedback arrives too late' && triangulate(notes, 3)[0].sources === 4 && triangulate(notes, 3)[0].types === 3",
+              },
+              {
+                name: "repeated mentions from one source count once",
+                check: "triangulate([{source:'a',sourceType:'interview',theme:'x'},{source:'a',sourceType:'interview',theme:'x'},{source:'b',sourceType:'observation',theme:'x'}], 2)[0].sources === 2",
+              },
+              {
+                name: "themes from a single source type are excluded",
+                check: "triangulate([{source:'a',sourceType:'interview',theme:'y'},{source:'b',sourceType:'interview',theme:'y'},{source:'c',sourceType:'interview',theme:'y'}], 2).length === 0",
+              },
+              {
+                name: "ties are sorted alphabetically",
+                check: "triangulate([{source:'a',sourceType:'interview',theme:'zeta'},{source:'b',sourceType:'artefact',theme:'zeta'},{source:'c',sourceType:'interview',theme:'alpha'},{source:'d',sourceType:'artefact',theme:'alpha'}], 2).map(t => t.theme).join(',') === 'alpha,zeta'",
+              },
             ],
             hints: [
               "Use one Set for sources and one Set for source types per theme; a Set ignores duplicates.",
@@ -521,17 +715,17 @@ function triangulate(notes, minSources) {
               type: "single",
               prompt: "One teacher mentions \"pupils forget their passwords\" eleven times in a 40-minute interview. No other source mentions it. How strong is this theme?",
               options: [
-                "A lead worth checking, supported by one source",
-                "Very strong, because it was mentioned eleven times",
                 "Proven, because teachers are the experts",
+                "Very strong, because it was mentioned eleven times",
                 "Irrelevant, because it is about logins rather than learning",
+                "A lead worth checking, supported by one source",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: count distinct sources. One source is a lead to check in other interviews or observations.",
-                "Mentions are not independent evidence; they all come from one person.",
                 "Teachers are experts in their classrooms, but one account still needs corroboration before you act on it.",
+                "Mentions are not independent evidence; they all come from one person.",
                 "Logins can matter a great deal for classroom feasibility, so do not dismiss it; check it.",
+                "Correct: count distinct sources. One source is a lead to check in other interviews or observations.",
               ],
               explain: "Triangulation counts independent sources and types of evidence, not the number of times something is said.",
             },
@@ -570,16 +764,16 @@ function triangulate(notes, minSources) {
             type: "multi",
             prompt: "Which of these make a discovery interview with learners more ethical and more useful? Select all that apply.",
             options: [
-              "Talking with pupils in pairs or small groups in a familiar space",
-              "Making it easy to decline any question",
               "Asking \"You'd like an app for this, wouldn't you?\"",
+              "Making it easy to decline any question",
+              "Talking with pupils in pairs or small groups in a familiar space",
               "Making sure a member of school staff knows the session is happening",
             ],
-            answers: [0, 1, 3],
+            answers: [1, 2, 3],
             feedback: [
-              "Yes: groups in a familiar space reduce the power imbalance and pressure on each child.",
-              "Yes: a genuine option to decline respects the child and improves honesty.",
               "No: this is a leading question about a solution.",
+              "Yes: a genuine option to decline respects the child and improves honesty.",
+              "Yes: groups in a familiar space reduce the power imbalance and pressure on each child.",
               "Yes: sessions with children should follow the school's safeguarding procedures.",
             ],
             explain: "Learner interviews need care for power imbalance and safeguarding, and should avoid leading questions just like teacher interviews.",
@@ -606,25 +800,24 @@ function triangulate(notes, minSources) {
             type: "single",
             prompt: "Which problem statement leaves room for a non-technical solution?",
             options: [
-              "Teachers find out about common fractions misconceptions one to two weeks after they appear",
-              "Teachers lack an adaptive fractions app",
-              "The school has no learning analytics dashboard",
               "Pupils need gamified practice on their phones",
+              "Teachers find out about common fractions misconceptions one to two weeks after they appear",
+              "The school has no learning analytics dashboard",
+              "Teachers lack an adaptive fractions app",
             ],
-            answer: 0,
+            answer: 1,
             feedback: [
-              "Correct: it describes the problem, which could be addressed by an app, a new routine or an exit ticket.",
-              "This names a missing product, so it presumes the solution.",
-              "This also names a missing product.",
               "This prescribes a solution and a device.",
+              "Correct: it describes the problem, which could be addressed by an app, a new routine or an exit ticket.",
+              "This also names a missing product.",
+              "This names a missing product, so it presumes the solution.",
             ],
             explain: "A problem statement describes the need. A statement about a missing product has already chosen the answer.",
           },
           {
             type: "short",
             prompt: "Explain why classroom observation and teacher interviews should be used together in discovery.",
-            modelAnswer:
-              "Interviews tell you what teachers believe, remember and care about, including reasons and constraints you cannot see. Observation shows what actually happens, such as how long routines take, which people often misjudge. Each corrects the other's blind spots, and agreement between them is stronger evidence.",
+            modelAnswer: "Interviews tell you what teachers believe, remember and care about, including reasons and constraints you cannot see. Observation shows what actually happens, such as how long routines take, which people often misjudge. Each corrects the other's blind spots, and agreement between them is stronger evidence.",
             keyPoints: [
               "Interviews reveal beliefs, reasons and constraints",
               "Observation reveals actual behaviour and timings",
@@ -696,10 +889,22 @@ Cutting accessibility, privacy or safeguarding features "because it is only a pi
 
 Funders and school leaders increasingly ask for a one-page pilot charter: the problem, pilot questions, sites, dates, scope and cut line, and who decides at the end. Writing it forces the team to agree what success means before anyone is emotionally invested in the result. It also gives teachers a clear promise about how long the pilot will take and what will happen to their data afterwards. The next lessons fill in the rest of the charter: the logic model, indicators, risks and decision criteria.`,
           keyTerms: [
-            { term: "Pilot", definition: "A small, time-boxed trial in real settings, designed to answer specific questions and end in a decision." },
-            { term: "Feasibility", definition: "Whether a tool can actually be run in real conditions, with the time, devices and staff available." },
-            { term: "Minimum viable product (MVP)", definition: "The smallest version of a tool that can answer the pilot questions safely." },
-            { term: "Cut line", definition: "An explicit boundary in a prioritised feature list; features below it are left out of the pilot." },
+            {
+              term: "Pilot",
+              definition: "A small, time-boxed trial in real settings, designed to answer specific questions and end in a decision.",
+            },
+            {
+              term: "Feasibility",
+              definition: "Whether a tool can actually be run in real conditions, with the time, devices and staff available.",
+            },
+            {
+              term: "Minimum viable product (MVP)",
+              definition: "The smallest version of a tool that can answer the pilot questions safely.",
+            },
+            {
+              term: "Cut line",
+              definition: "An explicit boundary in a prioritised feature list; features below it are left out of the pilot.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -707,13 +912,34 @@ Funders and school leaders increasingly ask for a one-page pilot charter: the pr
             prompt: "The fractions pilot will run for six weeks in eight classes. Its questions are about feasibility, teacher use of misconception summaries, pupil independence and early signals of promise. Sort each proposed feature.",
             categories: ["Above the line (in the pilot)", "Below the line (cut for now)"],
             items: [
-              { text: "Five-question practice check with immediate feedback", category: "Above the line (in the pilot)" },
-              { text: "Keyboard operation and screen-reader labels for every question", category: "Above the line (in the pilot)" },
-              { text: "Class summary of the most common wrong answers", category: "Above the line (in the pilot)" },
-              { text: "Leaderboard comparing pupils across schools", category: "Below the line (cut for now)" },
-              { text: "Parent mobile app with push notifications", category: "Below the line (cut for now)" },
-              { text: "Way for teachers to withdraw a pupil and delete their data", category: "Above the line (in the pilot)" },
-              { text: "Automated termly PDF reports for governors", category: "Below the line (cut for now)" },
+              {
+                text: "Five-question practice check with immediate feedback",
+                category: "Above the line (in the pilot)",
+              },
+              {
+                text: "Keyboard operation and screen-reader labels for every question",
+                category: "Above the line (in the pilot)",
+              },
+              {
+                text: "Class summary of the most common wrong answers",
+                category: "Above the line (in the pilot)",
+              },
+              {
+                text: "Leaderboard comparing pupils across schools",
+                category: "Below the line (cut for now)",
+              },
+              {
+                text: "Parent mobile app with push notifications",
+                category: "Below the line (cut for now)",
+              },
+              {
+                text: "Way for teachers to withdraw a pupil and delete their data",
+                category: "Above the line (in the pilot)",
+              },
+              {
+                text: "Automated termly PDF reports for governors",
+                category: "Below the line (cut for now)",
+              },
             ],
             explain: "Features stay above the line when a pilot question, safety, legal duty or basic classroom operation needs them. Leaderboards, parent apps and governor reports may matter later, but none is needed to answer this pilot's questions.",
           },
@@ -722,17 +948,17 @@ Funders and school leaders increasingly ask for a one-page pilot charter: the pr
               type: "single",
               prompt: "Which question is a six-week, eight-class pilot best placed to answer?",
               options: [
-                "Can teachers run the practice check, including login, in most planned lessons?",
-                "Does the tool raise national exam results?",
                 "Will the tool work in every school in the country?",
                 "Is the tool better than every competing product?",
+                "Can teachers run the practice check, including login, in most planned lessons?",
+                "Does the tool raise national exam results?",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: feasibility in real lessons is exactly what a small pilot can establish.",
-                "Exam outcomes are distant and need much larger, longer studies.",
                 "A few schools cannot represent every context; that needs staged scale-up.",
                 "A pilot of one tool does not compare it with every alternative.",
+                "Correct: feasibility in real lessons is exactly what a small pilot can establish.",
+                "Exam outcomes are distant and need much larger, longer studies.",
               ],
               explain: "Small pilots answer feasibility, acceptability, usability and early-promise questions. Claims about attainment or generalisation need bigger designs.",
             },
@@ -741,17 +967,17 @@ Funders and school leaders increasingly ask for a one-page pilot charter: the pr
               scenario: "The team is behind schedule. Someone suggests dropping alt text, keyboard support and the data-deletion feature, \"because it's only a pilot with eight classes\".",
               prompt: "What should the team do?",
               options: [
-                "Keep them, and cut convenience features such as theming or extra question types instead",
-                "Drop them and add them if the pilot is successful",
-                "Drop them but ask teachers not to include disabled pupils",
                 "Delay the pilot until every feature in the backlog is built",
+                "Drop them but ask teachers not to include disabled pupils",
+                "Drop them and add them if the pilot is successful",
+                "Keep them, and cut convenience features such as theming or extra question types instead",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: legal, accessibility and privacy duties apply to real pupils from day one.",
-                "Real pupils would be excluded or put at risk during the pilot itself.",
-                "Excluding disabled pupils is discriminatory and would also bias the evidence.",
                 "Over-correction: the cut line exists to avoid building everything first.",
+                "Excluding disabled pupils is discriminatory and would also bias the evidence.",
+                "Real pupils would be excluded or put at risk during the pilot itself.",
+                "Correct: legal, accessibility and privacy duties apply to real pupils from day one.",
               ],
               explain: "The cut line removes polish and convenience, never protection or access.",
             },
@@ -834,10 +1060,22 @@ Measuring only outputs. "Pupils completed 4,312 questions" sounds impressive but
 
 A threshold should be set **before** the pilot from something meaningful: what teachers say would make the tool worth their time, what the current routine achieves, or what the next stage of rollout would require. "Set check use at 80% because below that, teachers say it is not a routine" is defensible. "Set it at whatever we got" is not, and the next lesson shows how to lock thresholds in a go/no-go document so they cannot quietly move.`,
           keyTerms: [
-            { term: "Theory of change", definition: "An explanation of how and why an intervention should lead to its intended outcomes." },
-            { term: "Logic model", definition: "A chain of inputs, activities, outputs and outcomes, with the assumptions between them." },
-            { term: "Indicator", definition: "A measurable signal with a data source, a good direction and a threshold." },
-            { term: "Amber margin", definition: "A band just short of a threshold meaning \"near\": not a pass, but worth investigating rather than failing outright." },
+            {
+              term: "Theory of change",
+              definition: "An explanation of how and why an intervention should lead to its intended outcomes.",
+            },
+            {
+              term: "Logic model",
+              definition: "A chain of inputs, activities, outputs and outcomes, with the assumptions between them.",
+            },
+            {
+              term: "Indicator",
+              definition: "A measurable signal with a data source, a good direction and a threshold.",
+            },
+            {
+              term: "Amber margin",
+              definition: "A band just short of a threshold meaning \"near\": not a pass, but worth investigating rather than failing outright.",
+            },
           ],
           exercise: {
             type: "code",
@@ -886,11 +1124,26 @@ function evaluateIndicators(indicators, observed) {
   return result;
 }`,
             tests: [
-              { name: "higher-is-better indicator above threshold is met", check: "evaluateIndicators(indicators, { 'lessons-with-check': 0.85 })['lessons-with-check'] === 'met'" },
-              { name: "value inside the amber margin is near", check: "evaluateIndicators(indicators, { 'lessons-with-check': 0.74 })['lessons-with-check'] === 'near'" },
-              { name: "lower-is-better indicator works in the opposite direction", check: "(() => { const r = evaluateIndicators(indicators, { 'median-setup-minutes': 4 }); const s = evaluateIndicators(indicators, { 'median-setup-minutes': 6.5 }); const t = evaluateIndicators(indicators, { 'median-setup-minutes': 9 }); return r['median-setup-minutes'] === 'met' && s['median-setup-minutes'] === 'near' && t['median-setup-minutes'] === 'not met'; })()" },
-              { name: "missing values report no data", check: "evaluateIndicators(indicators, { 'lessons-adapted': null })['lessons-adapted'] === 'no data' && evaluateIndicators(indicators, {})['lessons-with-check'] === 'no data'" },
-              { name: "a value of zero is data, not missing", check: "evaluateIndicators(indicators, { 'lessons-adapted': 0 })['lessons-adapted'] === 'not met'" },
+              {
+                name: "higher-is-better indicator above threshold is met",
+                check: "evaluateIndicators(indicators, { 'lessons-with-check': 0.85 })['lessons-with-check'] === 'met'",
+              },
+              {
+                name: "value inside the amber margin is near",
+                check: "evaluateIndicators(indicators, { 'lessons-with-check': 0.74 })['lessons-with-check'] === 'near'",
+              },
+              {
+                name: "lower-is-better indicator works in the opposite direction",
+                check: "(() => { const r = evaluateIndicators(indicators, { 'median-setup-minutes': 4 }); const s = evaluateIndicators(indicators, { 'median-setup-minutes': 6.5 }); const t = evaluateIndicators(indicators, { 'median-setup-minutes': 9 }); return r['median-setup-minutes'] === 'met' && s['median-setup-minutes'] === 'near' && t['median-setup-minutes'] === 'not met'; })()",
+              },
+              {
+                name: "missing values report no data",
+                check: "evaluateIndicators(indicators, { 'lessons-adapted': null })['lessons-adapted'] === 'no data' && evaluateIndicators(indicators, {})['lessons-with-check'] === 'no data'",
+              },
+              {
+                name: "a value of zero is data, not missing",
+                check: "evaluateIndicators(indicators, { 'lessons-adapted': 0 })['lessons-adapted'] === 'not met'",
+              },
             ],
             hints: [
               "Check for null and undefined explicitly; a plain truthiness check would treat 0 as missing.",
@@ -903,16 +1156,16 @@ function evaluateIndicators(indicators, observed) {
               prompt: "In the logic model \"teachers read the misconception summary\" → \"teachers reteach misconceptions sooner\", what is the most important thing to write between the two?",
               options: [
                 "The assumption that reading the summary leads teachers to change their teaching, so it can be measured",
+                "The long-term goal of better exam results",
                 "The number of servers needed",
                 "The tool's brand name",
-                "The long-term goal of better exam results",
               ],
               answer: 0,
               feedback: [
                 "Correct: making the assumption explicit tells you what to measure to test the link.",
+                "Long-term goals belong at the end of the chain, not between these two links.",
                 "Infrastructure is an input detail, not the causal link between output and outcome.",
                 "Branding is irrelevant to the causal chain.",
-                "Long-term goals belong at the end of the chain, not between these two links.",
               ],
               explain: "Each arrow in a logic model hides an assumption. Writing it down turns it into something the pilot can test.",
             },
@@ -920,17 +1173,17 @@ function evaluateIndicators(indicators, observed) {
               type: "single",
               prompt: "Which set of success criteria best fits a six-week pilot?",
               options: [
+                "Every teacher says they love the tool",
                 "At least 80% of planned lessons include the check, and at least half of teachers report adapting a lesson from the summary",
                 "Pupils complete as many questions as possible",
                 "National exam results rise by one grade",
-                "Every teacher says they love the tool",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
+                "Enthusiasm is not the same as use or benefit, and \"every\" is an unrealistic threshold.",
                 "Correct: it combines a measurable output with a short-term outcome, both with thresholds.",
                 "An output with no threshold and no link to outcomes invites cherry-picking.",
                 "Too distant and too large for a six-week pilot.",
-                "Enthusiasm is not the same as use or benefit, and \"every\" is an unrealistic threshold.",
               ],
               explain: "Good pilot success criteria are measurable, have thresholds set in advance and include at least one outcome, not just usage.",
             },
@@ -1013,10 +1266,22 @@ Moving the goalposts. After seeing that check use reached 72%, a team argues tha
 
 Funders of education innovation often ask for exactly these artefacts in a grant application, and some research funders expect evaluation plans to be pre-registered. Even for an internal pilot, a dated go/no-go document protects teachers' time: they know their effort feeds a real decision, not a marketing case study.`,
           keyTerms: [
-            { term: "Risk register", definition: "A table of risks with likelihood, impact, score, owner, mitigation and trigger." },
-            { term: "Trigger", definition: "An observable signal that a risk is happening, which starts the contingency plan." },
-            { term: "Gate", definition: "A must-pass condition in a go/no-go document; failing any gate overrides other results." },
-            { term: "Go/no-go criteria", definition: "Decision rules written before the pilot that map results to continue, iterate or stop." },
+            {
+              term: "Risk register",
+              definition: "A table of risks with likelihood, impact, score, owner, mitigation and trigger.",
+            },
+            {
+              term: "Trigger",
+              definition: "An observable signal that a risk is happening, which starts the contingency plan.",
+            },
+            {
+              term: "Gate",
+              definition: "A must-pass condition in a go/no-go document; failing any gate overrides other results.",
+            },
+            {
+              term: "Go/no-go criteria",
+              definition: "Decision rules written before the pilot that map results to continue, iterate or stop.",
+            },
           ],
           exercise: {
             type: "code",
@@ -1060,11 +1325,26 @@ function scoreRisks(risks) {
   return scored.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
 }`,
             tests: [
-              { name: "ranks risks by score", check: "scoreRisks(register).map(r => r.id).join(',') === 'R1,R3,R2,R4'" },
-              { name: "computes score and rating bands", check: "(() => { const s = scoreRisks(register); return s[0].score === 16 && s[0].rating === 'high' && s[1].rating === 'medium' && s[3].rating === 'low'; })()" },
-              { name: "flags missing or blank owners", check: "scoreRisks(register).find(r => r.id === 'R4').needsOwner === true && scoreRisks([{ id: 'X', likelihood: 1, impact: 1, owner: '   ' }])[0].needsOwner === true && scoreRisks(register)[0].needsOwner === false" },
-              { name: "breaks ties by id", check: "scoreRisks([{ id: 'B', likelihood: 2, impact: 3, owner: 'a' }, { id: 'A', likelihood: 3, impact: 2, owner: 'a' }]).map(r => r.id).join(',') === 'A,B'" },
-              { name: "does not modify the input array", check: "(() => { const copy = register.map(r => r.id).join(','); scoreRisks(register); return register.map(r => r.id).join(',') === copy && register[0].score === undefined; })()" },
+              {
+                name: "ranks risks by score",
+                check: "scoreRisks(register).map(r => r.id).join(',') === 'R1,R3,R2,R4'",
+              },
+              {
+                name: "computes score and rating bands",
+                check: "(() => { const s = scoreRisks(register); return s[0].score === 16 && s[0].rating === 'high' && s[1].rating === 'medium' && s[3].rating === 'low'; })()",
+              },
+              {
+                name: "flags missing or blank owners",
+                check: "scoreRisks(register).find(r => r.id === 'R4').needsOwner === true && scoreRisks([{ id: 'X', likelihood: 1, impact: 1, owner: '   ' }])[0].needsOwner === true && scoreRisks(register)[0].needsOwner === false",
+              },
+              {
+                name: "breaks ties by id",
+                check: "scoreRisks([{ id: 'B', likelihood: 2, impact: 3, owner: 'a' }, { id: 'A', likelihood: 3, impact: 2, owner: 'a' }]).map(r => r.id).join(',') === 'A,B'",
+              },
+              {
+                name: "does not modify the input array",
+                check: "(() => { const copy = register.map(r => r.id).join(','); scoreRisks(register); return register.map(r => r.id).join(',') === copy && register[0].score === undefined; })()",
+              },
             ],
             hints: [
               "Use map to build new objects, then sort the new array; map never changes the original.",
@@ -1078,17 +1358,17 @@ function scoreRisks(risks) {
               scenario: "Halfway through the pilot, check use is at 70% against an 80% threshold. A team member proposes changing the threshold to 70% \"to be realistic\".",
               prompt: "What is the right response?",
               options: [
-                "Keep the original threshold, report the result against it, and discuss separately what a better threshold would be next time",
                 "Change it, because realistic targets are better",
-                "Delete the indicator from the report",
                 "Extend the pilot until 80% is reached",
+                "Keep the original threshold, report the result against it, and discuss separately what a better threshold would be next time",
+                "Delete the indicator from the report",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: changing thresholds after seeing the data removes the pilot's ability to fail.",
                 "Realism is a good argument before the pilot, not after the data is in.",
-                "Hiding unfavourable indicators is selective reporting.",
                 "Extending until the target is hit is another way of moving the goalposts.",
+                "Correct: changing thresholds after seeing the data removes the pilot's ability to fail.",
+                "Hiding unfavourable indicators is selective reporting.",
               ],
               explain: "Pre-registered thresholds only work if they stay fixed. Report honestly against them and learn for the next round.",
             },
@@ -1096,17 +1376,17 @@ function scoreRisks(risks) {
               type: "single",
               prompt: "A risk has likelihood 1 and impact 5 (pupil data stored outside the agreed region) and no owner. What should happen?",
               options: [
-                "Assign an owner, because an unowned risk is not being watched, even if its score is low",
+                "Raise its likelihood to make it high priority",
                 "Delete it, because a score of 5 is low",
                 "Leave it unowned until it happens",
-                "Raise its likelihood to make it high priority",
+                "Assign an owner, because an unowned risk is not being watched, even if its score is low",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: every risk needs an owner, and high-impact data risks deserve attention whatever their likelihood.",
+                "Scores should reflect honest estimates, not be inflated to get attention.",
                 "A low score does not make a severe-impact risk safe to ignore.",
                 "By the time it happens, nobody will be ready to act.",
-                "Scores should reflect honest estimates, not be inflated to get attention.",
+                "Correct: every risk needs an owner, and high-impact data risks deserve attention whatever their likelihood.",
               ],
               explain: "Ownership and triggers are what make a risk register work. Severe-impact risks need watching even when they are unlikely.",
             },
@@ -1145,16 +1425,16 @@ function scoreRisks(risks) {
             prompt: "Which are outcomes rather than outputs in the fractions pilot? Select all that apply.",
             options: [
               "Teachers reteach common misconceptions sooner",
+              "Number of times the summary page was opened",
               "Number of practice checks completed",
               "Fewer pupils show the add-the-denominators misconception in the unit test",
-              "Number of times the summary page was opened",
             ],
-            answers: [0, 2],
+            answers: [0, 3],
             feedback: [
               "Yes: a change in teacher practice is an outcome.",
+              "No: page views are an output (usage), not a change caused by it.",
               "No: completed checks are a direct, countable product of the activity, so an output.",
               "Yes: a change in pupils' understanding is an outcome.",
-              "No: page views are an output (usage), not a change caused by it.",
             ],
             explain: "Outputs count what was done. Outcomes are the changes those outputs are supposed to cause.",
           },
@@ -1162,7 +1442,9 @@ function scoreRisks(risks) {
             type: "code",
             prompt: "Complete the condition so a lower-is-better indicator is \"near\" when it is above the threshold but within the amber margin.",
             language: "javascript",
-            code: "if (value <= threshold) status = \"met\";\nelse if (value <= ____) status = \"near\";\nelse status = \"not met\";",
+            code: `if (value <= threshold) status = "met";
+else if (value <= ____) status = "near";
+else status = "not met";`,
             accept: ["threshold + amberMargin", "amberMargin + threshold", "threshold+amberMargin"],
             explain: "For lower-is-better indicators the amber band sits above the threshold, so the upper bound is threshold + amberMargin.",
           },
@@ -1170,7 +1452,11 @@ function scoreRisks(risks) {
             type: "debug",
             prompt: "This risk-scoring function ranks risks wrongly. Click the faulty line.",
             language: "javascript",
-            code: "function scoreRisks(risks) {\n  return risks\n    .map((r) => ({ id: r.id, score: r.likelihood + r.impact }))\n    .sort((a, b) => b.score - a.score);\n}",
+            code: `function scoreRisks(risks) {
+  return risks
+    .map((r) => ({ id: r.id, score: r.likelihood + r.impact }))
+    .sort((a, b) => b.score - a.score);
+}`,
             answerLine: 3,
             fix: "    .map((r) => ({ id: r.id, score: r.likelihood * r.impact }))",
             explain: "Risk score is likelihood multiplied by impact. Adding them makes a 1 x 5 risk equal to a 3 x 3 risk and compresses the scale.",
@@ -1179,13 +1465,13 @@ function scoreRisks(risks) {
             type: "scenario",
             scenario: "All gates pass. Of four success criteria, two are met, one is near and one is not met. The go/no-go document says: go if all criteria are met; no-go if any gate fails or fewer than half are met or near; otherwise iterate.",
             prompt: "What does the document say the decision should be?",
-            options: ["Iterate", "Go", "No-go", "Extend the pilot until all are met"],
-            answer: 0,
+            options: ["Extend the pilot until all are met", "Iterate", "No-go", "Go"],
+            answer: 1,
             feedback: [
-              "Correct: gates pass, three of four are met or near, but not all are met.",
-              "Go requires every criterion to be met.",
-              "No-go requires a gate failure or fewer than half met or near; neither applies.",
               "The document does not allow open-ended extension; that would be moving the goalposts.",
+              "Correct: gates pass, three of four are met or near, but not all are met.",
+              "No-go requires a gate failure or fewer than half met or near; neither applies.",
+              "Go requires every criterion to be met.",
             ],
             explain: "Applying the pre-registered rules mechanically gives \"iterate\". That is the point of writing them down first.",
           },
@@ -1198,8 +1484,7 @@ function scoreRisks(risks) {
           {
             type: "short",
             prompt: "Why should the go/no-go decision owner usually be someone outside the team that built the tool?",
-            modelAnswer:
-              "The building team has a conflict of interest: they are invested in the tool succeeding and may interpret ambiguous results favourably. Someone with authority but no stake in the tool, such as a school leader, can apply the pre-registered criteria more impartially and is able to say no.",
+            modelAnswer: "The building team has a conflict of interest: they are invested in the tool succeeding and may interpret ambiguous results favourably. Someone with authority but no stake in the tool, such as a school leader, can apply the pre-registered criteria more impartially and is able to say no.",
             keyPoints: [
               "The building team has a conflict of interest",
               "Ambiguous results tend to be read favourably by those invested",
@@ -1278,10 +1563,22 @@ Treating pseudonymous data as anonymous. If the school can link \`learner-0042\`
 
 The DPIA is a living document. Update it when the tool changes, for example when a feature flag turns on a new data field, and keep it with the pilot's other design records.`,
           keyTerms: [
-            { term: "Controller", definition: "The organisation that decides why and how personal data is processed; usually the school or trust in a pilot." },
-            { term: "Processor", definition: "An organisation that processes personal data on the controller's documented instructions, under a contract." },
-            { term: "Data inventory", definition: "A list of every stored field with its category, purpose and retention period." },
-            { term: "DPIA", definition: "Data protection impact assessment: describes processing, tests necessity and proportionality, assesses risks and records mitigations." },
+            {
+              term: "Controller",
+              definition: "The organisation that decides why and how personal data is processed; usually the school or trust in a pilot.",
+            },
+            {
+              term: "Processor",
+              definition: "An organisation that processes personal data on the controller's documented instructions, under a contract.",
+            },
+            {
+              term: "Data inventory",
+              definition: "A list of every stored field with its category, purpose and retention period.",
+            },
+            {
+              term: "DPIA",
+              definition: "Data protection impact assessment: describes processing, tests necessity and proportionality, assesses risks and records mitigations.",
+            },
           ],
           exercise: {
             type: "code",
@@ -1324,11 +1621,26 @@ function auditInventory(fields) {
   return issues;
 }`,
             tests: [
-              { name: "finds four issues in the sample inventory", check: "auditInventory(inventory).length === 4" },
-              { name: "email gets three issues in rule order", check: "auditInventory(inventory).filter(i => i.field === 'email').map(i => i.issue).join(',') === 'no-purpose,no-retention,remove-or-justify'" },
-              { name: "free text is flagged for safeguarding review", check: "auditInventory(inventory).some(i => i.field === 'comment' && i.issue === 'safeguarding-review')" },
-              { name: "zero or text retention is not valid", check: "auditInventory([{ name: 'a', category: 'learning', purpose: 'x', retentionDays: 0 }, { name: 'b', category: 'learning', purpose: 'x', retentionDays: '90' }]).length === 2" },
-              { name: "a clean inventory has no issues", check: "auditInventory(inventory.slice(0, 2)).length === 0" },
+              {
+                name: "finds four issues in the sample inventory",
+                check: "auditInventory(inventory).length === 4",
+              },
+              {
+                name: "email gets three issues in rule order",
+                check: "auditInventory(inventory).filter(i => i.field === 'email').map(i => i.issue).join(',') === 'no-purpose,no-retention,remove-or-justify'",
+              },
+              {
+                name: "free text is flagged for safeguarding review",
+                check: "auditInventory(inventory).some(i => i.field === 'comment' && i.issue === 'safeguarding-review')",
+              },
+              {
+                name: "zero or text retention is not valid",
+                check: "auditInventory([{ name: 'a', category: 'learning', purpose: 'x', retentionDays: 0 }, { name: 'b', category: 'learning', purpose: 'x', retentionDays: '90' }]).length === 2",
+              },
+              {
+                name: "a clean inventory has no issues",
+                check: "auditInventory(inventory.slice(0, 2)).length === 0",
+              },
             ],
             hints: [
               "Use four independent if statements, not else-if, so one field can collect several issues.",
@@ -1340,17 +1652,17 @@ function auditInventory(fields) {
               type: "single",
               prompt: "A tool stores learner-0042 instead of a name, and the teacher keeps a list linking ids to pupils. Is the stored data personal data?",
               options: [
-                "Yes: it is pseudonymous, and the school can re-identify pupils, so data protection law still applies",
-                "No: without names it is anonymous",
-                "Only if the tool also stores emails",
                 "Only after the pilot ends",
+                "No: without names it is anonymous",
+                "Yes: it is pseudonymous, and the school can re-identify pupils, so data protection law still applies",
+                "Only if the tool also stores emails",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: pseudonymisation reduces risk but the data remains personal data.",
-                "Anonymous data cannot be linked back to a person by anyone with reasonable means; here the school can.",
-                "Re-identification through the teacher's list is enough; emails are not required.",
                 "The data is personal throughout the pilot.",
+                "Anonymous data cannot be linked back to a person by anyone with reasonable means; here the school can.",
+                "Correct: pseudonymisation reduces risk but the data remains personal data.",
+                "Re-identification through the teacher's list is enough; emails are not required.",
               ],
               explain: "Pseudonymous data that can be linked back to individuals is still personal data, with all the duties that brings.",
             },
@@ -1358,17 +1670,17 @@ function auditInventory(fields) {
               type: "multi",
               prompt: "Which belong in a DPIA according to Article 35(7)? Select all that apply.",
               options: [
-                "A systematic description of the processing and its purposes",
-                "An assessment of necessity and proportionality",
-                "An assessment of risks to the people whose data is processed",
                 "The tool's marketing plan",
+                "A systematic description of the processing and its purposes",
+                "An assessment of risks to the people whose data is processed",
+                "An assessment of necessity and proportionality",
               ],
-              answers: [0, 1, 2],
+              answers: [1, 2, 3],
               feedback: [
-                "Yes: this is item (a).",
-                "Yes: this is item (b).",
-                "Yes: this is item (c); item (d) adds the measures to address the risks.",
                 "No: marketing is not part of a DPIA.",
+                "Yes: this is item (a).",
+                "Yes: this is item (c); item (d) adds the measures to address the risks.",
+                "Yes: this is item (b).",
               ],
               explain: "Article 35(7) requires a description, a necessity and proportionality assessment, a risk assessment and the measures to address those risks.",
             },
@@ -1380,8 +1692,16 @@ function auditInventory(fields) {
             "Pseudonymous data is still personal data.",
           ],
           resources: [
-            { title: "GDPR Article 25: Data protection by design and by default", url: "https://gdpr-info.eu/art-25-gdpr/", note: "Legal text" },
-            { title: "GDPR Article 28: Processor", url: "https://gdpr-info.eu/art-28-gdpr/", note: "What a controller-processor contract must cover" },
+            {
+              title: "GDPR Article 25: Data protection by design and by default",
+              url: "https://gdpr-info.eu/art-25-gdpr/",
+              note: "Legal text",
+            },
+            {
+              title: "GDPR Article 28: Processor",
+              url: "https://gdpr-info.eu/art-28-gdpr/",
+              note: "What a controller-processor contract must cover",
+            },
           ],
         },
         {
@@ -1449,10 +1769,22 @@ Automated checkers catch only part of WCAG. Combine them with keyboard-only test
 Planning to "fix accessibility after the pilot". Retrofitting is expensive, and in the meantime the pilot either excludes disabled pupils or embarrasses them in front of classmates. Excluding them also biases the evidence: you would be evaluating the tool only on learners it already suits.
 :::`,
           keyTerms: [
-            { term: "WCAG 2.2 AA", definition: "The Web Content Accessibility Guidelines version 2.2 at conformance level AA, the usual target for education services." },
-            { term: "Acceptance criteria", definition: "Testable conditions a feature must meet before it is considered done." },
-            { term: "Status message", definition: "A change in content, such as feedback, announced to assistive technology without moving focus (WCAG 4.1.3)." },
-            { term: "Accessibility statement", definition: "A public page stating the accessibility standard targeted, known limitations, alternatives and a contact." },
+            {
+              term: "WCAG 2.2 AA",
+              definition: "The Web Content Accessibility Guidelines version 2.2 at conformance level AA, the usual target for education services.",
+            },
+            {
+              term: "Acceptance criteria",
+              definition: "Testable conditions a feature must meet before it is considered done.",
+            },
+            {
+              term: "Status message",
+              definition: "A change in content, such as feedback, announced to assistive technology without moving focus (WCAG 4.1.3).",
+            },
+            {
+              term: "Accessibility statement",
+              definition: "A public page stating the accessibility standard targeted, known limitations, alternatives and a contact.",
+            },
           ],
           exercise: {
             type: "code",
@@ -1502,13 +1834,41 @@ Planning to "fix accessibility after the pilot". Retrofitting is expensive, and 
 </body>
 </html>`,
             checks: [
-              { description: "The html element declares a language", selector: "html", attr: { name: "lang", nonEmpty: true } },
-              { description: "The page has an h1 heading", selector: "h1" },
-              { description: "The question is a fieldset with a legend", selector: "fieldset > legend", text: "1/4" },
-              { description: "All three radio inputs have an id", selector: "input[type=radio][id]", min: 3 },
-              { description: "Three labels are associated with inputs", selector: "label[for]", min: 3 },
-              { description: "A status region will announce feedback", selector: "[role=status], [aria-live=polite]" },
-              { description: "The control is a real button", selector: "button" },
+              {
+                description: "The html element declares a language",
+                selector: "html",
+                attr: {
+                  name: "lang",
+                  nonEmpty: true,
+                },
+              },
+              {
+                description: "The page has an h1 heading",
+                selector: "h1",
+              },
+              {
+                description: "The question is a fieldset with a legend",
+                selector: "fieldset > legend",
+                text: "1/4",
+              },
+              {
+                description: "All three radio inputs have an id",
+                selector: "input[type=radio][id]",
+                min: 3,
+              },
+              {
+                description: "Three labels are associated with inputs",
+                selector: "label[for]",
+                min: 3,
+              },
+              {
+                description: "A status region will announce feedback",
+                selector: "[role=status], [aria-live=polite]",
+              },
+              {
+                description: "The control is a real button",
+                selector: "button",
+              },
             ],
             hints: [
               "Wrap the radios in <fieldset> and move the question text into <legend>.",
@@ -1521,17 +1881,17 @@ Planning to "fix accessibility after the pilot". Retrofitting is expensive, and 
               type: "single",
               prompt: "A fractions activity asks pupils to drag fraction cards onto a number line. Which WCAG 2.2 criterion is most directly at stake?",
               options: [
-                "2.5.7 Dragging Movements: the task must also be possible with single pointer actions",
                 "1.4.3 Contrast (Minimum)",
-                "3.2.6 Consistent Help",
                 "2.2.1 Timing Adjustable",
+                "3.2.6 Consistent Help",
+                "2.5.7 Dragging Movements: the task must also be possible with single pointer actions",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: dragging needs a single-pointer alternative such as tap-to-select, tap-to-place.",
                 "Contrast matters everywhere but is not specific to dragging.",
-                "Consistent Help is about where help appears, not interaction method.",
                 "Timing applies only if the task has a time limit.",
+                "Consistent Help is about where help appears, not interaction method.",
+                "Correct: dragging needs a single-pointer alternative such as tap-to-select, tap-to-place.",
               ],
               explain: "2.5.7, added in WCAG 2.2, requires an alternative to dragging for people who cannot perform precise drag gestures.",
             },
@@ -1540,15 +1900,15 @@ Planning to "fix accessibility after the pilot". Retrofitting is expensive, and 
               prompt: "Why is a status region with role=\"status\" better than moving focus to the feedback text?",
               options: [
                 "Screen readers announce the feedback while the learner stays in place in the form",
-                "It makes the text bold",
                 "It hides the feedback from sighted pupils",
+                "It makes the text bold",
                 "It is required for keyboard users to submit the form",
               ],
               answer: 0,
               feedback: [
                 "Correct: status messages are announced without disrupting the user's position (WCAG 4.1.3).",
-                "role=\"status\" has no visual effect.",
                 "The feedback remains visible to everyone.",
+                "role=\"status\" has no visual effect.",
                 "Submission works with a real button regardless of the status region.",
               ],
               explain: "Status messages inform assistive technology users of changes without moving focus, which keeps their place in the task.",
@@ -1561,9 +1921,21 @@ Planning to "fix accessibility after the pilot". Retrofitting is expensive, and 
             "Combine automated checks with keyboard, screen reader and learner testing, and publish an accessibility statement.",
           ],
           resources: [
-            { title: "Understanding SC 2.5.8 Target Size (Minimum)", url: "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html", note: "W3C WAI explanation and exceptions" },
-            { title: "Understanding SC 4.1.3 Status Messages", url: "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html", note: "How to announce feedback without moving focus" },
-            { title: "Developing an Accessibility Statement (W3C WAI)", url: "https://www.w3.org/WAI/planning/statements/", note: "Guidance and generator" },
+            {
+              title: "Understanding SC 2.5.8 Target Size (Minimum)",
+              url: "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+              note: "W3C WAI explanation and exceptions",
+            },
+            {
+              title: "Understanding SC 4.1.3 Status Messages",
+              url: "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+              note: "How to announce feedback without moving focus",
+            },
+            {
+              title: "Developing an Accessibility Statement (W3C WAI)",
+              url: "https://www.w3.org/WAI/planning/statements/",
+              note: "Guidance and generator",
+            },
           ],
         },
         {
@@ -1623,10 +1995,22 @@ Ask each school for its process at the first meeting and plan backwards from the
 Letting enthusiastic teachers bypass approval: "Just send me the link and I'll use it with my class." It feels faster, but it leaves the teacher exposed, the school unaware of its data obligations and your evidence tainted if the pilot is later stopped. Every site goes through the same approvals.
 :::`,
           keyTerms: [
-            { term: "Safeguarding", definition: "Protecting children from harm and acting on concerns through the school's procedures." },
-            { term: "Designated safeguarding lead", definition: "The staff member in an English school responsible for safeguarding; pilot concerns go to them." },
-            { term: "Assent", definition: "A child's own agreement to take part, given after an age-appropriate explanation, alongside parental consent." },
-            { term: "Ethics review", definition: "Independent review of a study's risks, consent and safeguards by a committee such as a research ethics committee or IRB." },
+            {
+              term: "Safeguarding",
+              definition: "Protecting children from harm and acting on concerns through the school's procedures.",
+            },
+            {
+              term: "Designated safeguarding lead",
+              definition: "The staff member in an English school responsible for safeguarding; pilot concerns go to them.",
+            },
+            {
+              term: "Assent",
+              definition: "A child's own agreement to take part, given after an age-appropriate explanation, alongside parental consent.",
+            },
+            {
+              term: "Ethics review",
+              definition: "Independent review of a study's risks, consent and safeguards by a committee such as a research ethics committee or IRB.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -1634,12 +2018,30 @@ Letting enthusiastic teachers bypass approval: "Just send me the link and I'll u
             prompt: "Sort each pilot situation into the area it mainly belongs to.",
             categories: ["Safeguarding", "Consent and ethics", "Procurement and IT"],
             items: [
-              { text: "A pupil types \"I don't feel safe at home\" into a feedback box", category: "Safeguarding" },
-              { text: "A parent asks how to withdraw their child from the pupil survey", category: "Consent and ethics" },
-              { text: "The school firewall blocks the tool's API domain", category: "Procurement and IT" },
-              { text: "A researcher wants to publish the pilot results in a journal", category: "Consent and ethics" },
-              { text: "A pilot volunteer offers to message pupils privately with study tips", category: "Safeguarding" },
-              { text: "The trust needs a security questionnaire and signed data processing agreement", category: "Procurement and IT" },
+              {
+                text: "A pupil types \"I don't feel safe at home\" into a feedback box",
+                category: "Safeguarding",
+              },
+              {
+                text: "A parent asks how to withdraw their child from the pupil survey",
+                category: "Consent and ethics",
+              },
+              {
+                text: "The school firewall blocks the tool's API domain",
+                category: "Procurement and IT",
+              },
+              {
+                text: "A researcher wants to publish the pilot results in a journal",
+                category: "Consent and ethics",
+              },
+              {
+                text: "A pilot volunteer offers to message pupils privately with study tips",
+                category: "Safeguarding",
+              },
+              {
+                text: "The trust needs a security questionnaire and signed data processing agreement",
+                category: "Procurement and IT",
+              },
             ],
             explain: "Disclosures and adult-child contact are safeguarding matters for the school's procedures. Withdrawal and publication raise consent and ethics review. Network access, security questionnaires and agreements are procurement and IT approval.",
           },
@@ -1649,17 +2051,17 @@ Letting enthusiastic teachers bypass approval: "Just send me the link and I'll u
               scenario: "During a pilot session, a pupil tells a member of your team something that suggests they may be at risk of harm.",
               prompt: "What should the team member do?",
               options: [
-                "Pass the concern immediately to the school's designated safeguarding lead, following the school's procedure",
-                "Ask the pupil detailed questions to find out what happened",
                 "Promise to keep it secret so the pupil keeps trusting the pilot team",
+                "Pass the concern immediately to the school's designated safeguarding lead, following the school's procedure",
                 "Note it in the pilot dataset for the evaluation",
+                "Ask the pupil detailed questions to find out what happened",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: concerns go straight to the designated safeguarding lead under the school's procedures.",
-                "Investigating is not the team's role and can harm any later process.",
                 "Never promise secrecy about safeguarding concerns.",
+                "Correct: concerns go straight to the designated safeguarding lead under the school's procedures.",
                 "A safeguarding concern is not evaluation data and must not be stored in the pilot dataset.",
+                "Investigating is not the team's role and can harm any later process.",
               ],
               explain: "Pilot teams do not investigate safeguarding concerns. They pass them on immediately through the school's procedure.",
             },
@@ -1667,16 +2069,16 @@ Letting enthusiastic teachers bypass approval: "Just send me the link and I'll u
               type: "single",
               prompt: "Which statement about consent in a school pilot is accurate?",
               options: [
-                "The lawful basis for processing data and consent to join evaluation activities are different things",
-                "Parental consent is always the lawful basis for any school data processing",
                 "Children cannot be asked for their views, only their parents",
+                "Parental consent is always the lawful basis for any school data processing",
+                "The lawful basis for processing data and consent to join evaluation activities are different things",
                 "Once given, consent cannot be withdrawn until the pilot ends",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: the school's lawful basis for using a tool in teaching is separate from ethical consent to research activities.",
-                "Schools often rely on other lawful bases for teaching tools; this is decided with the data protection officer.",
                 "Children's assent is an important part of ethical practice.",
+                "Schools often rely on other lawful bases for teaching tools; this is decided with the data protection officer.",
+                "Correct: the school's lawful basis for using a tool in teaching is separate from ethical consent to research activities.",
                 "Participants must be able to withdraw without penalty.",
               ],
               explain: "Keep the data protection lawful basis and research consent and assent separate, and make withdrawal genuinely possible.",
@@ -1689,7 +2091,11 @@ Letting enthusiastic teachers bypass approval: "Just send me the link and I'll u
             "Start procurement and IT approvals early; they take weeks and apply to every site.",
           ],
           resources: [
-            { title: "Keeping children safe in education (GOV.UK)", url: "https://www.gov.uk/government/publications/keeping-children-safe-in-education--2", note: "Statutory safeguarding guidance for schools in England" },
+            {
+              title: "Keeping children safe in education (GOV.UK)",
+              url: "https://www.gov.uk/government/publications/keeping-children-safe-in-education--2",
+              note: "Statutory safeguarding guidance for schools in England",
+            },
           ],
         },
       ],
@@ -1701,17 +2107,17 @@ Letting enthusiastic teachers bypass approval: "Just send me the link and I'll u
             scenario: "A pilot tool's data inventory includes pupils' dates of birth \"in case we want to analyse by age later\".",
             prompt: "What is the best action?",
             options: [
-              "Remove the field: it has no current purpose, and year group from the class already gives approximate age",
+              "Keep it and delete it after five years",
               "Keep it, because more data allows richer analysis",
               "Keep it but encrypt it",
-              "Keep it and delete it after five years",
+              "Remove the field: it has no current purpose, and year group from the class already gives approximate age",
             ],
-            answer: 0,
+            answer: 3,
             feedback: [
-              "Correct: data minimisation means not collecting data \"in case\". Year group is already known.",
+              "A long retention period makes the problem worse, not better.",
               "Collecting data for possible future analysis conflicts with data minimisation.",
               "Encryption reduces breach impact but does not justify collecting unnecessary data.",
-              "A long retention period makes the problem worse, not better.",
+              "Correct: data minimisation means not collecting data \"in case\". Year group is already known.",
             ],
             explain: "Under data protection by design, fields without a current, specific purpose should not be collected.",
           },
@@ -1719,16 +2125,16 @@ Letting enthusiastic teachers bypass approval: "Just send me the link and I'll u
             type: "multi",
             prompt: "Which are new success criteria introduced in WCAG 2.2 at level AA? Select all that apply.",
             options: [
-              "2.5.8 Target Size (Minimum)",
-              "2.5.7 Dragging Movements",
               "3.3.8 Accessible Authentication (Minimum)",
+              "2.5.7 Dragging Movements",
+              "2.5.8 Target Size (Minimum)",
               "1.4.3 Contrast (Minimum)",
             ],
             answers: [0, 1, 2],
             feedback: [
+              "Yes: new in 2.2, at AA.",
+              "Yes: new in 2.2, at AA.",
               "Yes: new in 2.2, at AA, with a 24 by 24 CSS pixel minimum.",
-              "Yes: new in 2.2, at AA.",
-              "Yes: new in 2.2, at AA.",
               "No: contrast minimum has been in WCAG since 2.0.",
             ],
             explain: "WCAG 2.2 added nine criteria; 2.5.7, 2.5.8, 2.4.11 and 3.3.8 are among those at level AA.",
@@ -1744,16 +2150,16 @@ Letting enthusiastic teachers bypass approval: "Just send me the link and I'll u
             prompt: "In a typical school pilot, who is the data controller?",
             options: [
               "The school or trust, which decides why and how pupils' data is processed",
-              "The hosting company",
-              "The pupils' parents",
               "Whoever wrote the code",
+              "The pupils' parents",
+              "The hosting company",
             ],
             answer: 0,
             feedback: [
               "Correct: the school decides the purpose and means; the tool provider usually acts as its processor.",
-              "Hosting providers are typically sub-processors.",
-              "Parents have rights over their children's data but do not control the processing.",
               "Developers act on the school's instructions as part of the processor.",
+              "Parents have rights over their children's data but do not control the processing.",
+              "Hosting providers are typically sub-processors.",
             ],
             explain: "The controller decides the purposes and means of processing. In school pilots that is normally the school or trust.",
           },
@@ -1772,8 +2178,7 @@ Letting enthusiastic teachers bypass approval: "Just send me the link and I'll u
           {
             type: "short",
             prompt: "Explain why excluding pupils who use assistive technology from a pilot is both an ethical problem and an evidence problem.",
-            modelAnswer:
-              "Ethically, it denies disabled pupils the same opportunity as their peers and may be discriminatory. For evidence, it biases the sample: the pilot only sees learners the tool already suits, so feasibility and outcome results overstate how well it would work for a whole class.",
+            modelAnswer: "Ethically, it denies disabled pupils the same opportunity as their peers and may be discriminatory. For evidence, it biases the sample: the pilot only sees learners the tool already suits, so feasibility and outcome results overstate how well it would work for a whole class.",
             keyPoints: [
               "Exclusion is unfair and may be discriminatory",
               "It biases the sample towards learners the tool suits",
@@ -1852,10 +2257,22 @@ Choosing the architecture you would want for a national product: microservices, 
 
 Wherever the API runs, confirm where data is stored and who can access it, because the school's DPIA and contract depend on it. Use a provider whose region and terms you can state precisely, encrypt data in transit and at rest, and keep production credentials out of the code repository. Keep the hosting bill visible too: the cost of running the pilot becomes evidence in the sustainability decision at the end.`,
           keyTerms: [
-            { term: "Local-first", definition: "An architecture where data lives primarily on the user's device and syncs to a server when possible." },
-            { term: "Architecture decision record (ADR)", definition: "A short document recording one significant decision: context, options, decision and consequences." },
-            { term: "Idempotent", definition: "An operation that has the same effect whether it is applied once or several times." },
-            { term: "Outbox", definition: "A local queue of events waiting to be sent to a server, removed only after the server confirms receipt." },
+            {
+              term: "Local-first",
+              definition: "An architecture where data lives primarily on the user's device and syncs to a server when possible.",
+            },
+            {
+              term: "Architecture decision record (ADR)",
+              definition: "A short document recording one significant decision: context, options, decision and consequences.",
+            },
+            {
+              term: "Idempotent",
+              definition: "An operation that has the same effect whether it is applied once or several times.",
+            },
+            {
+              term: "Outbox",
+              definition: "A local queue of events waiting to be sent to a server, removed only after the server confirms receipt.",
+            },
           ],
           exercise: {
             type: "code",
@@ -1903,11 +2320,26 @@ Wherever the API runs, confirm where data is stored and who can access it, becau
   };
 }`,
             tests: [
-              { name: "flushes all queued events when sending succeeds", check: "(() => { const o = createOutbox(); o.add({ id: 'e1' }); o.add({ id: 'e2' }); o.add({ id: 'e3' }); return o.flush(() => true) === 3 && o.pending() === 0; })()" },
-              { name: "ignores a duplicate id that is still queued", check: "(() => { const o = createOutbox(); o.add({ id: 'e1' }); o.add({ id: 'e1' }); return o.pending() === 1; })()" },
-              { name: "stops at the first failure and keeps the rest queued", check: "(() => { const o = createOutbox(); ['e1', 'e2', 'e3'].forEach(id => o.add({ id })); const n = o.flush(e => e.id !== 'e2'); return n === 1 && o.pending() === 2; })()" },
-              { name: "sends in order across retries", check: "(() => { const o = createOutbox(); const log = []; ['e1', 'e2', 'e3'].forEach(id => o.add({ id })); let online = false; o.flush(e => { if (online) log.push(e.id); return online; }); online = true; o.flush(e => { log.push(e.id); return true; }); return log.join(',') === 'e1,e2,e3'; })()" },
-              { name: "ignores an event that was already sent", check: "(() => { const o = createOutbox(); o.add({ id: 'e1' }); o.flush(() => true); o.add({ id: 'e1' }); return o.pending() === 0; })()" },
+              {
+                name: "flushes all queued events when sending succeeds",
+                check: "(() => { const o = createOutbox(); o.add({ id: 'e1' }); o.add({ id: 'e2' }); o.add({ id: 'e3' }); return o.flush(() => true) === 3 && o.pending() === 0; })()",
+              },
+              {
+                name: "ignores a duplicate id that is still queued",
+                check: "(() => { const o = createOutbox(); o.add({ id: 'e1' }); o.add({ id: 'e1' }); return o.pending() === 1; })()",
+              },
+              {
+                name: "stops at the first failure and keeps the rest queued",
+                check: "(() => { const o = createOutbox(); ['e1', 'e2', 'e3'].forEach(id => o.add({ id })); const n = o.flush(e => e.id !== 'e2'); return n === 1 && o.pending() === 2; })()",
+              },
+              {
+                name: "sends in order across retries",
+                check: "(() => { const o = createOutbox(); const log = []; ['e1', 'e2', 'e3'].forEach(id => o.add({ id })); let online = false; o.flush(e => { if (online) log.push(e.id); return online; }); online = true; o.flush(e => { log.push(e.id); return true; }); return log.join(',') === 'e1,e2,e3'; })()",
+              },
+              {
+                name: "ignores an event that was already sent",
+                check: "(() => { const o = createOutbox(); o.add({ id: 'e1' }); o.flush(() => true); o.add({ id: 'e1' }); return o.pending() === 0; })()",
+              },
             ],
             hints: [
               "Keep an array for the queue and a Set of ids that have been sent.",
@@ -1920,16 +2352,16 @@ Wherever the API runs, confirm where data is stored and who can access it, becau
               type: "single",
               prompt: "Why must the server ignore events whose id it has already stored?",
               options: [
+                "To save disk space only",
                 "Because retries after a lost reply can deliver the same event twice, which would double-count answers",
                 "Because ids are secret",
-                "To save disk space only",
                 "Because browsers never retry requests",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
+                "Storage is a minor benefit; correctness is the point.",
                 "Correct: idempotent handling makes retries safe.",
                 "Event ids are not secrets; they identify events.",
-                "Storage is a minor benefit; correctness is the point.",
                 "The outbox deliberately retries, so duplicates are expected.",
               ],
               explain: "When a reply is lost, the client cannot tell whether the event arrived, so it retries. Idempotent servers turn that into a harmless duplicate.",
@@ -1942,7 +2374,11 @@ Wherever the API runs, confirm where data is stored and who can access it, becau
             "Know where data is hosted; the DPIA and contracts depend on it.",
           ],
           resources: [
-            { title: "Offline and background operation (MDN)", url: "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation", note: "Browser techniques for working without a connection" },
+            {
+              title: "Offline and background operation (MDN)",
+              url: "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation",
+              note: "Browser techniques for working without a connection",
+            },
           ],
         },
         {
@@ -2010,9 +2446,18 @@ Collecting fine-grained behavioural data such as keystrokes, time on each screen
 
 Teams that write their event plan down early find later stages much easier. The DPIA can quote it. The data-pipeline tests in the next module can check against it. The evaluation can trust that each indicator has exactly one, documented source. And when the pilot ends, the plan tells you precisely what data exists to be returned or deleted.`,
           keyTerms: [
-            { term: "Event-logging plan", definition: "A specification of which events a tool records, their required fields and the indicators each serves." },
-            { term: "Allowed-field list", definition: "The complete set of fields any event may contain; anything else is rejected." },
-            { term: "Class code", definition: "A random code that groups learners without revealing a teacher's or class's name." },
+            {
+              term: "Event-logging plan",
+              definition: "A specification of which events a tool records, their required fields and the indicators each serves.",
+            },
+            {
+              term: "Allowed-field list",
+              definition: "The complete set of fields any event may contain; anything else is rejected.",
+            },
+            {
+              term: "Class code",
+              definition: "A random code that groups learners without revealing a teacher's or class's name.",
+            },
           ],
           exercise: {
             type: "code",
@@ -2060,11 +2505,26 @@ function validateEvent(event, plan) {
   return errors;
 }`,
             tests: [
-              { name: "a valid event has no errors", check: "validateEvent({ name: 'session.started', eventId: 'e1', learnerId: 'learner-0042', classCode: '7F-K2Q', sessionId: 's1', timestamp: '2026-11-03T09:05:00Z' }, plan).length === 0" },
-              { name: "unknown events are rejected on their own", check: "validateEvent({ name: 'mouse.moved', x: 3 }, plan).join(',') === 'unknown-event'" },
-              { name: "missing required fields are listed in plan order", check: "validateEvent({ name: 'session.started', eventId: 'e1', timestamp: '2026-11-03T09:05:00Z' }, plan).join(',') === 'missing:learnerId,missing:classCode,missing:sessionId'" },
-              { name: "fields outside the allowed list are forbidden", check: "validateEvent({ name: 'session.started', eventId: 'e1', learnerId: 'learner-0042', classCode: '7F-K2Q', sessionId: 's1', timestamp: '2026-11-03T09:05:00Z', pupilName: 'Amara' }, plan).join(',') === 'forbidden:pupilName'" },
-              { name: "timestamps must be valid UTC strings", check: "validateEvent({ name: 'session.started', eventId: 'e1', learnerId: 'l', classCode: 'c', sessionId: 's', timestamp: '03/11/2026 09:05' }, plan).includes('bad-timestamp') && validateEvent({ name: 'session.started', eventId: 'e1', learnerId: 'l', classCode: 'c', sessionId: 's', timestamp: 1762160700000 }, plan).includes('bad-timestamp')" },
+              {
+                name: "a valid event has no errors",
+                check: "validateEvent({ name: 'session.started', eventId: 'e1', learnerId: 'learner-0042', classCode: '7F-K2Q', sessionId: 's1', timestamp: '2026-11-03T09:05:00Z' }, plan).length === 0",
+              },
+              {
+                name: "unknown events are rejected on their own",
+                check: "validateEvent({ name: 'mouse.moved', x: 3 }, plan).join(',') === 'unknown-event'",
+              },
+              {
+                name: "missing required fields are listed in plan order",
+                check: "validateEvent({ name: 'session.started', eventId: 'e1', timestamp: '2026-11-03T09:05:00Z' }, plan).join(',') === 'missing:learnerId,missing:classCode,missing:sessionId'",
+              },
+              {
+                name: "fields outside the allowed list are forbidden",
+                check: "validateEvent({ name: 'session.started', eventId: 'e1', learnerId: 'learner-0042', classCode: '7F-K2Q', sessionId: 's1', timestamp: '2026-11-03T09:05:00Z', pupilName: 'Amara' }, plan).join(',') === 'forbidden:pupilName'",
+              },
+              {
+                name: "timestamps must be valid UTC strings",
+                check: "validateEvent({ name: 'session.started', eventId: 'e1', learnerId: 'l', classCode: 'c', sessionId: 's', timestamp: '03/11/2026 09:05' }, plan).includes('bad-timestamp') && validateEvent({ name: 'session.started', eventId: 'e1', learnerId: 'l', classCode: 'c', sessionId: 's', timestamp: 1762160700000 }, plan).includes('bad-timestamp')",
+              },
             ],
             hints: [
               "Look up the spec first and return [\"unknown-event\"] straight away if it is missing.",
@@ -2077,16 +2537,16 @@ function validateEvent(event, plan) {
               type: "single",
               prompt: "A developer wants to add a \"tab.switched\" event to measure whether pupils are distracted. What does the logging plan approach suggest?",
               options: [
-                "Only add it if it serves a pre-defined indicator and passes the privacy review; otherwise leave it out",
-                "Add it, because more data is always better",
                 "Add it silently and decide later whether to analyse it",
+                "Add it, because more data is always better",
+                "Only add it if it serves a pre-defined indicator and passes the privacy review; otherwise leave it out",
                 "Add it but call it something less intrusive",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: events must serve an indicator, and invasive tracking needs strong justification it is unlikely to have.",
-                "More data adds risk and rarely answers the pilot's questions.",
                 "Silent collection undermines trust and breaks data minimisation.",
+                "More data adds risk and rarely answers the pilot's questions.",
+                "Correct: events must serve an indicator, and invasive tracking needs strong justification it is unlikely to have.",
                 "Renaming does not change what is collected.",
               ],
               explain: "Every event should trace to an indicator. Behavioural tracking like tab switches is invasive and seldom tied to a pilot question.",
@@ -2095,17 +2555,17 @@ function validateEvent(event, plan) {
               type: "single",
               prompt: "Why validate events against an allowed-field list rather than only checking required fields?",
               options: [
-                "Required-field checks never catch extra fields such as a pupil's name added by mistake",
-                "Allowed-field lists make events smaller to send",
                 "Required fields are optional in JSON",
                 "It is the only way to check timestamps",
+                "Allowed-field lists make events smaller to send",
+                "Required-field checks never catch extra fields such as a pupil's name added by mistake",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: an allow-list blocks any field not in the plan, which is the privacy control.",
-                "Size is a side effect, not the reason.",
                 "JSON has no concept of required fields; the plan defines them.",
                 "Timestamp checks are separate.",
+                "Size is a side effect, not the reason.",
+                "Correct: an allow-list blocks any field not in the plan, which is the privacy control.",
               ],
               explain: "Required-field checks ensure completeness; an allow-list ensures nothing extra, such as personal data, slips in.",
             },
@@ -2181,10 +2641,22 @@ Leaving flags in place forever. Every flag doubles the number of states the code
 
 Flag states are part of your evidence. If the summary design changed in week 3 for some classes, the evaluation must know which classes saw what and when. Log flag assignments at class level, keep a dated record of every change, and include it in the pilot report.`,
           keyTerms: [
-            { term: "LTI", definition: "Learning Tools Interoperability: a 1EdTech standard for launching external tools from a learning platform." },
-            { term: "Feature flag", definition: "Configuration that switches behaviour on or off for some users or sites without deploying new code." },
-            { term: "Kill switch", definition: "An operational flag that disables a feature everywhere immediately." },
-            { term: "Deterministic bucketing", definition: "Assigning units to groups with a hash so the same unit always lands in the same group." },
+            {
+              term: "LTI",
+              definition: "Learning Tools Interoperability: a 1EdTech standard for launching external tools from a learning platform.",
+            },
+            {
+              term: "Feature flag",
+              definition: "Configuration that switches behaviour on or off for some users or sites without deploying new code.",
+            },
+            {
+              term: "Kill switch",
+              definition: "An operational flag that disables a feature everywhere immediately.",
+            },
+            {
+              term: "Deterministic bucketing",
+              definition: "Assigning units to groups with a hash so the same unit always lands in the same group.",
+            },
           ],
           exercise: {
             type: "code",
@@ -2221,11 +2693,26 @@ function isEnabled(flag, context) {
   return bucket < flag.percentage;
 }`,
             tests: [
-              { name: "100% rollout is on for an allowed site", check: "isEnabled({ name: 'summary-v2', enabled: true, sites: ['school-a'], percentage: 100 }, { site: 'school-a', classCode: 'class-001' }) === true" },
-              { name: "kill switch turns the feature off", check: "isEnabled({ name: 'summary-v2', enabled: false, sites: null, percentage: 100 }, { site: 'school-a', classCode: 'class-001' }) === false" },
-              { name: "sites not on the list are excluded", check: "isEnabled({ name: 'summary-v2', enabled: true, sites: ['school-a'], percentage: 100 }, { site: 'school-b', classCode: 'class-001' }) === false" },
-              { name: "bucketing is deterministic and uses the class code", check: "isEnabled({ name: 'summary-v2', enabled: true, sites: null, percentage: 13 }, { site: 'x', classCode: 'class-007' }) === true && isEnabled({ name: 'summary-v2', enabled: true, sites: null, percentage: 12 }, { site: 'x', classCode: 'class-007' }) === false" },
-              { name: "a 50% rollout splits 200 classes roughly in half", check: "(() => { let on = 0; for (let i = 0; i < 200; i++) { if (isEnabled({ name: 'summary-v2', enabled: true, sites: null, percentage: 50 }, { site: 'x', classCode: 'class-' + String(i).padStart(3, '0') })) on++; } return on > 70 && on < 130; })()" },
+              {
+                name: "100% rollout is on for an allowed site",
+                check: "isEnabled({ name: 'summary-v2', enabled: true, sites: ['school-a'], percentage: 100 }, { site: 'school-a', classCode: 'class-001' }) === true",
+              },
+              {
+                name: "kill switch turns the feature off",
+                check: "isEnabled({ name: 'summary-v2', enabled: false, sites: null, percentage: 100 }, { site: 'school-a', classCode: 'class-001' }) === false",
+              },
+              {
+                name: "sites not on the list are excluded",
+                check: "isEnabled({ name: 'summary-v2', enabled: true, sites: ['school-a'], percentage: 100 }, { site: 'school-b', classCode: 'class-001' }) === false",
+              },
+              {
+                name: "bucketing is deterministic and uses the class code",
+                check: "isEnabled({ name: 'summary-v2', enabled: true, sites: null, percentage: 13 }, { site: 'x', classCode: 'class-007' }) === true && isEnabled({ name: 'summary-v2', enabled: true, sites: null, percentage: 12 }, { site: 'x', classCode: 'class-007' }) === false",
+              },
+              {
+                name: "a 50% rollout splits 200 classes roughly in half",
+                check: "(() => { let on = 0; for (let i = 0; i < 200; i++) { if (isEnabled({ name: 'summary-v2', enabled: true, sites: null, percentage: 50 }, { site: 'x', classCode: 'class-' + String(i).padStart(3, '0') })) on++; } return on > 70 && on < 130; })()",
+              },
             ],
             hints: [
               "Check the kill switch first, then the site list, then the bucket.",
@@ -2240,16 +2727,16 @@ function isEnabled(flag, context) {
               prompt: "What is the main problem with pupil-level assignment here?",
               options: [
                 "Pupils in the same class see different versions, compare them and the teacher has to manage both, contaminating the comparison",
-                "Random assignment is never acceptable in schools",
                 "Pupil-level assignment needs more servers",
                 "It would make the hash function slower",
+                "Random assignment is never acceptable in schools",
               ],
               answer: 0,
               feedback: [
                 "Correct: in classrooms, contamination between conditions is a real risk, so whole classes are usually assigned together.",
-                "Randomisation can be appropriate with proper ethics and consent; the issue is the unit.",
                 "Infrastructure is not the concern.",
                 "Hashing cost is trivial either way.",
+                "Randomisation can be appropriate with proper ethics and consent; the issue is the unit.",
               ],
               explain: "Assigning at class level keeps each classroom consistent and avoids contamination, though it reduces the number of independent units.",
             },
@@ -2261,7 +2748,11 @@ function isEnabled(flag, context) {
             "Log flag changes as evidence, and remove flags when the decision is made.",
           ],
           resources: [
-            { title: "Learning Tools Interoperability (1EdTech)", url: "https://www.1edtech.org/standards/lti", note: "Overview of LTI and LTI Advantage" },
+            {
+              title: "Learning Tools Interoperability (1EdTech)",
+              url: "https://www.1edtech.org/standards/lti",
+              note: "Overview of LTI and LTI Advantage",
+            },
           ],
         },
         {
@@ -2348,9 +2839,18 @@ Testing only the happy path with the sample data you used while building. The bu
 
 Teams that test the core feature well can change it confidently during the pilot, behind a feature flag, when teachers ask for improvements. Teams that do not test it tend to freeze the code out of fear, or ship a fix that silently breaks the summary for half the classes. In the exercise you will build the summary itself and make it pass a set of tests based on the rules above.`,
           keyTerms: [
-            { term: "Pure function", definition: "A function whose output depends only on its inputs and which has no side effects." },
-            { term: "Distractor", definition: "A wrong option in a multiple-choice item, ideally designed to reveal a specific misconception." },
-            { term: "Unit test", definition: "An automated check of one small piece of code, such as a single function, against an expected result." },
+            {
+              term: "Pure function",
+              definition: "A function whose output depends only on its inputs and which has no side effects.",
+            },
+            {
+              term: "Distractor",
+              definition: "A wrong option in a multiple-choice item, ideally designed to reveal a specific misconception.",
+            },
+            {
+              term: "Unit test",
+              definition: "An automated check of one small piece of code, such as a single function, against an expected result.",
+            },
           ],
           exercise: {
             type: "code",
@@ -2409,11 +2909,26 @@ function summarise(attempts, items) {
     .sort((x, y) => y.learners - x.learners || x.misconception.localeCompare(y.misconception));
 }`,
             tests: [
-              { name: "returns three misconceptions for the sample class", check: "summarise(attempts, items).length === 3" },
-              { name: "counts distinct learners, not attempts", check: "summarise(attempts, items)[0].misconception === 'add-denominators' && summarise(attempts, items)[0].learners === 2" },
-              { name: "ties are sorted alphabetically", check: "summarise(attempts, items).slice(1).map(s => s.misconception).join(',') === 'ignore-denominators,multiply-instead'" },
-              { name: "correct, untagged and unknown-item answers are ignored", check: "summarise([{ learnerId: 'l1', itemId: 'f1', choice: 'b' }, { learnerId: 'l2', itemId: 'f2', choice: 'c' }, { learnerId: 'l3', itemId: 'nope', choice: 'a' }], items).length === 0" },
-              { name: "an empty class gives an empty summary", check: "Array.isArray(summarise([], items)) && summarise([], items).length === 0 && summarise([{ learnerId: 'l9', itemId: 'f1', choice: 'c' }], items)[0].learners === 1" },
+              {
+                name: "returns three misconceptions for the sample class",
+                check: "summarise(attempts, items).length === 3",
+              },
+              {
+                name: "counts distinct learners, not attempts",
+                check: "summarise(attempts, items)[0].misconception === 'add-denominators' && summarise(attempts, items)[0].learners === 2",
+              },
+              {
+                name: "ties are sorted alphabetically",
+                check: "summarise(attempts, items).slice(1).map(s => s.misconception).join(',') === 'ignore-denominators,multiply-instead'",
+              },
+              {
+                name: "correct, untagged and unknown-item answers are ignored",
+                check: "summarise([{ learnerId: 'l1', itemId: 'f1', choice: 'b' }, { learnerId: 'l2', itemId: 'f2', choice: 'c' }, { learnerId: 'l3', itemId: 'nope', choice: 'a' }], items).length === 0",
+              },
+              {
+                name: "an empty class gives an empty summary",
+                check: "Array.isArray(summarise([], items)) && summarise([], items).length === 0 && summarise([{ learnerId: 'l9', itemId: 'f1', choice: 'c' }], items)[0].learners === 1",
+              },
             ],
             hints: [
               "Keep a Set of learner ids per misconception tag.",
@@ -2426,17 +2941,17 @@ function summarise(attempts, items) {
               type: "single",
               prompt: "Why does the summary count distinct learners rather than attempts?",
               options: [
-                "One pupil repeating a mistake across items would otherwise look like many pupils needing reteaching",
-                "Counting attempts is slower",
                 "Attempts are personal data but learners are not",
+                "One pupil repeating a mistake across items would otherwise look like many pupils needing reteaching",
                 "Teachers prefer smaller numbers",
+                "Counting attempts is slower",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: the teacher's decision depends on how many pupils hold the misconception.",
-                "Performance is not the reason.",
                 "Both involve pseudonymous learner data.",
+                "Correct: the teacher's decision depends on how many pupils hold the misconception.",
                 "The aim is accuracy, not smaller numbers.",
+                "Performance is not the reason.",
               ],
               explain: "The summary informs a teaching decision about how many pupils need help, so it must count pupils, not attempts.",
             },
@@ -2444,17 +2959,17 @@ function summarise(attempts, items) {
               type: "multi",
               prompt: "Which make the core logic easier to test? Select all that apply.",
               options: [
+                "Adding a test each time the pilot finds a bug",
+                "Mixing the summary calculation into the button click handler",
                 "Keeping it in pure functions with no network or storage calls",
                 "Writing test cases from the feature's rules before coding",
-                "Mixing the summary calculation into the button click handler",
-                "Adding a test each time the pilot finds a bug",
               ],
-              answers: [0, 1, 3],
+              answers: [0, 2, 3],
               feedback: [
+                "Yes: regression tests stop the same bug coming back.",
+                "No: logic inside UI handlers is hard to test in isolation.",
                 "Yes: pure functions can be tested with plain data.",
                 "Yes: rules become tests and clarify what the code must do.",
-                "No: logic inside UI handlers is hard to test in isolation.",
-                "Yes: regression tests stop the same bug coming back.",
               ],
               explain: "Pure functions, rules written as tests and regression tests make the most important feature safe to change.",
             },
@@ -2475,17 +2990,17 @@ function summarise(attempts, items) {
             scenario: "A feasibility pilot will run in two schools for six weeks. Teachers need a class summary on their own laptops. Wi-Fi drops for a few minutes most lessons.",
             prompt: "Which architecture fits best?",
             options: [
+              "Require a live connection and ask teachers to restart lessons when it drops",
+              "A microservice platform with a real-time message bus",
               "A static front end and small API, with a local outbox that queues answers and syncs when online",
               "Fully local-first with no server at all",
-              "A microservice platform with a real-time message bus",
-              "Require a live connection and ask teachers to restart lessons when it drops",
             ],
-            answer: 0,
+            answer: 2,
             feedback: [
+              "Lost lesson time would undermine feasibility and frustrate pupils.",
+              "Far more complexity and cost than eight classes need.",
               "Correct: data reaches the teacher's device, and the outbox handles outages.",
               "Without a server, summaries cannot reach the teacher's own laptop easily.",
-              "Far more complexity and cost than eight classes need.",
-              "Lost lesson time would undermine feasibility and frustrate pupils.",
             ],
             explain: "Choose the simplest architecture that meets the pilot's needs: here, central summaries plus resilience to short outages.",
           },
@@ -2499,16 +3014,16 @@ function summarise(attempts, items) {
             type: "multi",
             prompt: "Which events or fields should a fractions practice pilot avoid logging? Select all that apply.",
             options: [
-              "Keystroke timings while pupils type",
               "The answer choice for each item",
               "Pupils' full names inside events",
+              "Keystroke timings while pupils type",
               "Tab switches and idle time",
             ],
-            answers: [0, 2, 3],
+            answers: [1, 2, 3],
             feedback: [
-              "Yes: invasive and not linked to any indicator.",
               "No: answer choices drive the misconception summary.",
               "Yes: names are unnecessary; use pseudonymous ids.",
+              "Yes: invasive and not linked to any indicator.",
               "Yes: behavioural monitoring without a pilot question behind it.",
             ],
             explain: "Log what serves an indicator. Answer choices do; keystrokes, names and tab switches do not.",
@@ -2517,7 +3032,12 @@ function summarise(attempts, items) {
             type: "debug",
             prompt: "This flag check should disable the feature when the kill switch is off, but the feature stays on. Click the faulty line.",
             language: "javascript",
-            code: "function isEnabled(flag, context) {\n  if (flag.enabled) return false;\n  if (Array.isArray(flag.sites) && !flag.sites.includes(context.site)) return false;\n  const bucket = fnv1a(flag.name + \":\" + context.classCode) % 100;\n  return bucket < flag.percentage;\n}",
+            code: `function isEnabled(flag, context) {
+  if (flag.enabled) return false;
+  if (Array.isArray(flag.sites) && !flag.sites.includes(context.site)) return false;
+  const bucket = fnv1a(flag.name + ":" + context.classCode) % 100;
+  return bucket < flag.percentage;
+}`,
             answerLine: 2,
             fix: "  if (!flag.enabled) return false;",
             explain: "The condition is inverted: it disables the feature when the switch is on. It should return false when enabled is false.",
@@ -2526,17 +3046,17 @@ function summarise(attempts, items) {
             type: "single",
             prompt: "Why do pilots usually assign feature-flag variants by class rather than by learner?",
             options: [
-              "To keep each classroom consistent and avoid contamination between conditions",
-              "Because hashing learner ids is illegal",
               "Because classes have shorter ids",
               "So that teachers cannot see the feature",
+              "Because hashing learner ids is illegal",
+              "To keep each classroom consistent and avoid contamination between conditions",
             ],
-            answer: 0,
+            answer: 3,
             feedback: [
-              "Correct: pupils in one room would otherwise compare versions and teachers would juggle both.",
-              "Hashing pseudonymous ids is not illegal.",
               "Id length is irrelevant.",
               "Teachers usually need to see what their class sees.",
+              "Hashing pseudonymous ids is not illegal.",
+              "Correct: pupils in one room would otherwise compare versions and teachers would juggle both.",
             ],
             explain: "Class-level assignment matches how teaching happens and keeps the comparison clean, at the cost of fewer independent units.",
           },
@@ -2545,24 +3065,23 @@ function summarise(attempts, items) {
             prompt: "For a first feasibility pilot, when is a standalone tool with class codes usually preferable to LTI integration?",
             options: [
               "When speed of build and approval matter more than seamless sign-in from the learning platform",
+              "When you want to collect more personal data",
               "Never; LTI is always required",
               "Only when the school has no internet",
-              "When you want to collect more personal data",
             ],
             answer: 0,
             feedback: [
               "Correct: standalone keeps the build small and avoids depending on each platform's configuration.",
+              "Neither choice should be driven by collecting more data.",
               "LTI is valuable, often at scale, but not always required for a first pilot.",
               "Both options need connectivity at some point.",
-              "Neither choice should be driven by collecting more data.",
             ],
             explain: "LTI adds weeks of work and per-site dependencies. A first pilot can often test feasibility without it and leave integration for the next stage.",
           },
           {
             type: "short",
             prompt: "Explain how an event-logging plan supports privacy and evaluation at the same time.",
-            modelAnswer:
-              "Each event in the plan names the indicator it serves, so the evaluation knows exactly where every measure comes from. Because events and fields are listed explicitly and enforced with validation and an allow-list, nothing outside the plan, such as names or behavioural tracking, can be collected by accident, which supports data minimisation and the DPIA.",
+            modelAnswer: "Each event in the plan names the indicator it serves, so the evaluation knows exactly where every measure comes from. Because events and fields are listed explicitly and enforced with validation and an allow-list, nothing outside the plan, such as names or behavioural tracking, can be collected by accident, which supports data minimisation and the DPIA.",
             keyPoints: [
               "Events trace to indicators, giving each measure a documented source",
               "Allow-lists and validation block unplanned fields",
@@ -2648,9 +3167,18 @@ Reading a clean automated report as "accessible". A page can pass every automate
 
 Before launch, run the full flow on the devices pupils will actually use, logged in as a pupil account with the school's restrictions. Managed devices often block pop-ups, third-party cookies, downloads or particular domains. Discovering that in the first live lesson costs the pilot a week of goodwill.`,
           keyTerms: [
-            { term: "Edge case", definition: "An input at the boundary of normal operation, such as an empty session or a skipped answer." },
-            { term: "Device matrix", definition: "The list of devices, browsers and assistive technologies a tool is tested on." },
-            { term: "Automated accessibility checker", definition: "A tool that scans pages for detectable WCAG failures; it finds only a subset of issues." },
+            {
+              term: "Edge case",
+              definition: "An input at the boundary of normal operation, such as an empty session or a skipped answer.",
+            },
+            {
+              term: "Device matrix",
+              definition: "The list of devices, browsers and assistive technologies a tool is tested on.",
+            },
+            {
+              term: "Automated accessibility checker",
+              definition: "A tool that scans pages for detectable WCAG failures; it finds only a subset of issues.",
+            },
           ],
           exercise: {
             type: "code",
@@ -2673,10 +3201,22 @@ Fix it so that:
   return { answered, correct, percent };
 }`,
             tests: [
-              { name: "normal session", check: "(() => { const s = sessionScore([{ choice: 'a', correct: true }, { choice: 'b', correct: false }, { choice: 'c', correct: true }, { choice: 'a', correct: true }]); return s.answered === 4 && s.correct === 3 && s.percent === 75; })()" },
-              { name: "skipped items are not counted as answered", check: "(() => { const s = sessionScore([{ choice: 'b', correct: true }, { choice: null, correct: false }]); return s.answered === 1 && s.percent === 100; })()" },
-              { name: "an empty session gives 0, not NaN", check: "(() => { const s = sessionScore([]); return s.answered === 0 && s.correct === 0 && s.percent === 0; })()" },
-              { name: "all skipped gives 0", check: "sessionScore([{ choice: null, correct: false }, { choice: null, correct: false }]).percent === 0" },
+              {
+                name: "normal session",
+                check: "(() => { const s = sessionScore([{ choice: 'a', correct: true }, { choice: 'b', correct: false }, { choice: 'c', correct: true }, { choice: 'a', correct: true }]); return s.answered === 4 && s.correct === 3 && s.percent === 75; })()",
+              },
+              {
+                name: "skipped items are not counted as answered",
+                check: "(() => { const s = sessionScore([{ choice: 'b', correct: true }, { choice: null, correct: false }]); return s.answered === 1 && s.percent === 100; })()",
+              },
+              {
+                name: "an empty session gives 0, not NaN",
+                check: "(() => { const s = sessionScore([]); return s.answered === 0 && s.correct === 0 && s.percent === 0; })()",
+              },
+              {
+                name: "all skipped gives 0",
+                check: "sessionScore([{ choice: null, correct: false }, { choice: null, correct: false }]).percent === 0",
+              },
             ],
             hints: [
               "Filter on a.choice !== null to count answered items.",
@@ -2688,17 +3228,17 @@ Fix it so that:
               type: "single",
               prompt: "An automated checker reports zero errors on the practice page. What can you conclude?",
               options: [
-                "Detectable issues are fixed, but manual keyboard and screen reader testing is still needed",
                 "The page meets WCAG 2.2 AA",
-                "No further accessibility work is needed for the pilot",
+                "Detectable issues are fixed, but manual keyboard and screen reader testing is still needed",
                 "Screen reader users will be able to complete the check",
+                "No further accessibility work is needed for the pilot",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: automated tools find only part of the issues; manual testing covers the rest.",
                 "Conformance needs manual evaluation of criteria tools cannot judge.",
-                "Real assistive technology testing is still required.",
+                "Correct: automated tools find only part of the issues; manual testing covers the rest.",
                 "Tools cannot judge announcement timing, meaningful labels or focus order.",
+                "Real assistive technology testing is still required.",
               ],
               explain: "Automated accessibility checks are a floor. Many WCAG criteria require human judgement.",
             },
@@ -2710,7 +3250,11 @@ Fix it so that:
             "Test on the school's own managed devices before the first live lesson.",
           ],
           resources: [
-            { title: "Evaluating Web Accessibility Overview (W3C WAI)", url: "https://www.w3.org/WAI/test-evaluate/", note: "Approaches and tools for accessibility evaluation" },
+            {
+              title: "Evaluating Web Accessibility Overview (W3C WAI)",
+              url: "https://www.w3.org/WAI/test-evaluate/",
+              note: "Approaches and tools for accessibility evaluation",
+            },
           ],
         },
         {
@@ -2777,9 +3321,18 @@ Launching on the planned date because "the school is expecting us", with a must 
 
 A readiness review meeting a week before launch, attended by the pilot lead, a teacher and the school's data protection or IT contact, walks through the checklist item by item. Writing the gate as code, as you will in the exercise, means the same rule is applied at every site and the launch decision is recorded with the evidence that supported it.`,
           keyTerms: [
-            { term: "Classroom rehearsal", definition: "A realistic run-through of a pilot lesson in a real room, with real devices and time pressure." },
-            { term: "Severity rating", definition: "A score for a usability problem combining frequency, impact and persistence, often on a 0 to 4 scale." },
-            { term: "Readiness gate", definition: "A checklist of must and should items; any open must item blocks launch." },
+            {
+              term: "Classroom rehearsal",
+              definition: "A realistic run-through of a pilot lesson in a real room, with real devices and time pressure.",
+            },
+            {
+              term: "Severity rating",
+              definition: "A score for a usability problem combining frequency, impact and persistence, often on a 0 to 4 scale.",
+            },
+            {
+              term: "Readiness gate",
+              definition: "A checklist of must and should items; any open must item blocks launch.",
+            },
           ],
           exercise: {
             type: "code",
@@ -2819,15 +3372,24 @@ function readinessGate(checklist) {
   return { ready: blockers.length === 0, blockers, warnings };
 }`,
             tests: [
-              { name: "an open must item blocks launch", check: "(() => { const r = readinessGate(checklist); return r.ready === false && r.blockers.join(',') === 'severity-3-4-fixed'; })()" },
-              { name: "open should items are warnings, not blockers", check: "readinessGate(checklist).warnings.join(',') === 'quick-start-printed'" },
-              { name: "ready when every must item is done", check: "(() => { const r = readinessGate(checklist.map(i => i.level === 'must' ? { ...i, done: true } : i)); return r.ready === true && r.blockers.length === 0 && r.warnings.length === 1; })()" },
-              { name: "an empty checklist is not ready", check: "(() => { const r = readinessGate([]); return r.ready === false && r.blockers[0] === 'empty-checklist'; })()" },
+              {
+                name: "an open must item blocks launch",
+                check: "(() => { const r = readinessGate(checklist); return r.ready === false && r.blockers.join(',') === 'severity-3-4-fixed'; })()",
+              },
+              {
+                name: "open should items are warnings, not blockers",
+                check: "readinessGate(checklist).warnings.join(',') === 'quick-start-printed'",
+              },
+              {
+                name: "ready when every must item is done",
+                check: "(() => { const r = readinessGate(checklist.map(i => i.level === 'must' ? { ...i, done: true } : i)); return r.ready === true && r.blockers.length === 0 && r.warnings.length === 1; })()",
+              },
+              {
+                name: "an empty checklist is not ready",
+                check: "(() => { const r = readinessGate([]); return r.ready === false && r.blockers[0] === 'empty-checklist'; })()",
+              },
             ],
-            hints: [
-              "Handle the empty checklist first.",
-              "Use filter then map to collect ids in order.",
-            ],
+            hints: ["Handle the empty checklist first.", "Use filter then map to collect ids in order."],
           },
           check: [
             {
@@ -2835,17 +3397,17 @@ function readinessGate(checklist) {
               scenario: "A rehearsal finds that the feedback is not announced to a pupil using a screen reader. Only one pupil in the pilot classes uses one.",
               prompt: "How should the team treat this finding?",
               options: [
-                "As a blocker: fix it before launch, because the pupil cannot use the core feature",
                 "As low severity, because it affects one pupil",
-                "Ask the pupil to sit the pilot out",
                 "Log it for after the pilot",
+                "As a blocker: fix it before launch, because the pupil cannot use the core feature",
+                "Ask the pupil to sit the pilot out",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: a failure that stops a learner using the core feature is a top-severity issue.",
                 "Severity reflects impact on the people affected, not just how many there are.",
-                "Excluding the pupil is unfair and biases the evidence.",
                 "Waiting means the pupil is excluded throughout the pilot.",
+                "Correct: a failure that stops a learner using the core feature is a top-severity issue.",
+                "Excluding the pupil is unfair and biases the evidence.",
               ],
               explain: "A problem that completely blocks some learners is a launch blocker, however few are affected.",
             },
@@ -2853,17 +3415,17 @@ function readinessGate(checklist) {
               type: "single",
               prompt: "What does a classroom rehearsal reveal that one-to-one usability sessions usually miss?",
               options: [
-                "Problems that only appear at class scale and time pressure, such as 30 simultaneous logins and the bell",
                 "Whether individual buttons are labelled",
-                "The tool's hosting costs",
                 "Which pupils are best at fractions",
+                "The tool's hosting costs",
+                "Problems that only appear at class scale and time pressure, such as 30 simultaneous logins and the bell",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: concurrency, noise, projection and timing problems show up only in a real lesson.",
                 "Labels can be checked in one-to-one sessions or automatically.",
-                "Hosting costs are not a usability finding.",
                 "Rehearsals test the tool, not the pupils.",
+                "Hosting costs are not a usability finding.",
+                "Correct: concurrency, noise, projection and timing problems show up only in a real lesson.",
               ],
               explain: "Classroom rehearsals expose system-level problems that individual sessions cannot.",
             },
@@ -2875,7 +3437,11 @@ function readinessGate(checklist) {
             "Agree with schools that the gate, not the calendar, decides the start date.",
           ],
           resources: [
-            { title: "Severity Ratings for Usability Problems (Nielsen Norman Group)", url: "https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/", note: "The 0 to 4 severity scale and how to apply it" },
+            {
+              title: "Severity Ratings for Usability Problems (Nielsen Norman Group)",
+              url: "https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/",
+              note: "The 0 to 4 severity scale and how to apply it",
+            },
           ],
         },
         {
@@ -2946,9 +3512,18 @@ Support routes should match the urgency: something in a live lesson needs an ans
 Deleting or "fixing" problem records before anyone has looked at them. Removing unclosed sessions makes completion look perfect and hides a real feasibility problem. Flag problems, count them, investigate them, and record any correction you make so the evaluation can account for it.
 :::`,
           keyTerms: [
-            { term: "Seeded random generator", definition: "A random number generator started from a fixed seed so it produces the same sequence every run." },
-            { term: "Data-quality check", definition: "An automated test on collected data for problems such as duplicates, unknown ids or impossible sequences." },
-            { term: "Failure mode", definition: "A specific way a part of the system can fail, listed with how it is detected and handled." },
+            {
+              term: "Seeded random generator",
+              definition: "A random number generator started from a fixed seed so it produces the same sequence every run.",
+            },
+            {
+              term: "Data-quality check",
+              definition: "An automated test on collected data for problems such as duplicates, unknown ids or impossible sequences.",
+            },
+            {
+              term: "Failure mode",
+              definition: "A specific way a part of the system can fail, listed with how it is detected and handled.",
+            },
           ],
           exercise: {
             type: "code",
@@ -3012,11 +3587,26 @@ def quality_report(events, roster):
     return report
 `,
             tests: [
-              { name: "counts the duplicate once", check: "quality_report(events, roster)['duplicates'] == 1" },
-              { name: "finds the unknown learner", check: "quality_report(events, roster)['unknown_learners'] == 1" },
-              { name: "finds the out-of-order event", check: "quality_report(events, roster)['out_of_order'] == 1" },
-              { name: "finds two unclosed sessions", check: "quality_report(events, roster)['unclosed_sessions'] == 2" },
-              { name: "a clean log reports all zeros", check: "quality_report(events[:2], roster) == {'duplicates': 0, 'unknown_learners': 0, 'out_of_order': 0, 'unclosed_sessions': 0}" },
+              {
+                name: "counts the duplicate once",
+                check: "quality_report(events, roster)['duplicates'] == 1",
+              },
+              {
+                name: "finds the unknown learner",
+                check: "quality_report(events, roster)['unknown_learners'] == 1",
+              },
+              {
+                name: "finds the out-of-order event",
+                check: "quality_report(events, roster)['out_of_order'] == 1",
+              },
+              {
+                name: "finds two unclosed sessions",
+                check: "quality_report(events, roster)['unclosed_sessions'] == 2",
+              },
+              {
+                name: "a clean log reports all zeros",
+                check: "quality_report(events[:2], roster) == {'duplicates': 0, 'unknown_learners': 0, 'out_of_order': 0, 'unclosed_sessions': 0}",
+              },
             ],
             hints: [
               "Keep a set of seen event ids and use continue to skip duplicates.",
@@ -3030,16 +3620,16 @@ def quality_report(events, roster):
               prompt: "Why seed the random generator when creating synthetic test data?",
               options: [
                 "So every run produces the same data and test results are reproducible",
-                "So the data looks more realistic",
                 "Because unseeded data counts as personal data",
                 "To make the pipeline run faster",
+                "So the data looks more realistic",
               ],
               answer: 0,
               feedback: [
                 "Correct: a fixed seed means a failing test fails the same way every time.",
-                "Realism comes from the generator's design, not the seed.",
                 "Synthetic data is not personal data, seeded or not.",
                 "Seeding does not change performance.",
+                "Realism comes from the generator's design, not the seed.",
               ],
               explain: "Reproducibility is what makes synthetic data useful for testing.",
             },
@@ -3048,15 +3638,15 @@ def quality_report(events, roster):
               scenario: "The daily quality report shows that 20% of sessions at one school were started but never completed.",
               prompt: "What is the best next step?",
               options: [
-                "Investigate with the teacher log and teacher, because it may be a feasibility finding",
                 "Delete the unclosed sessions so the completion rate is accurate",
+                "Investigate with the teacher log and teacher, because it may be a feasibility finding",
                 "Ignore it, because only completed sessions matter",
                 "Mark the sessions as completed",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: data problems are often evidence about how the pilot is running.",
                 "Deleting them hides a real problem and biases the completion indicator.",
+                "Correct: data problems are often evidence about how the pilot is running.",
                 "Unfinished sessions may reveal timing or usability problems.",
                 "Falsifying records corrupts the evidence.",
               ],
@@ -3079,16 +3669,16 @@ def quality_report(events, roster):
             prompt: "Which of these require manual accessibility testing because automated checkers cannot reliably judge them? Select all that apply.",
             options: [
               "Whether feedback is announced at the right moment by a screen reader",
-              "Whether focus order makes sense through the check",
-              "Whether an image has an alt attribute at all",
               "Whether a label actually describes its option meaningfully",
+              "Whether an image has an alt attribute at all",
+              "Whether focus order makes sense through the check",
             ],
             answers: [0, 1, 3],
             feedback: [
               "Yes: timing and clarity of announcements need a human with a screen reader.",
-              "Yes: logical focus order needs human judgement.",
-              "No: a missing alt attribute is easy for automated tools to detect.",
               "Yes: tools can check that a label exists, not that it is meaningful.",
+              "No: a missing alt attribute is easy for automated tools to detect.",
+              "Yes: logical focus order needs human judgement.",
             ],
             explain: "Automated tools detect presence and syntax. Humans judge meaning, order and timing.",
           },
@@ -3096,7 +3686,11 @@ def quality_report(events, roster):
             type: "debug",
             prompt: "This function should return 0 for an empty session, but it returns NaN. Click the faulty line.",
             language: "javascript",
-            code: "function percentCorrect(attempts) {\n  const answered = attempts.filter((a) => a.choice !== null);\n  const correct = answered.filter((a) => a.correct).length;\n  return Math.round((correct / answered.length) * 100);\n}",
+            code: `function percentCorrect(attempts) {
+  const answered = attempts.filter((a) => a.choice !== null);
+  const correct = answered.filter((a) => a.correct).length;
+  return Math.round((correct / answered.length) * 100);
+}`,
             answerLine: 4,
             fix: "  return answered.length === 0 ? 0 : Math.round((correct / answered.length) * 100);",
             explain: "Dividing 0 by 0 gives NaN. Guard the division when nothing was answered.",
@@ -3106,16 +3700,16 @@ def quality_report(events, roster):
             scenario: "One week before launch, every must item on the readiness checklist is done except the school's sign-off of the DPIA, which is promised \"next week\". The pilot is due to start on Monday.",
             prompt: "What should happen?",
             options: [
-              "Delay the start until the DPIA is signed off, as agreed in the readiness gate",
-              "Start on Monday and file the DPIA when it arrives",
               "Start with half the classes",
+              "Start on Monday and file the DPIA when it arrives",
+              "Delay the start until the DPIA is signed off, as agreed in the readiness gate",
               "Start but collect no data until it is signed",
             ],
-            answer: 0,
+            answer: 2,
             feedback: [
-              "Correct: an open must item blocks launch.",
-              "Processing children's data before the school has approved it is exactly what the gate prevents.",
               "Half the classes would still process data without approval.",
+              "Processing children's data before the school has approved it is exactly what the gate prevents.",
+              "Correct: an open must item blocks launch.",
               "The tool processes personal data as soon as pupils use it.",
             ],
             explain: "Must items are gates. The start date moves; the gate does not.",
@@ -3123,19 +3717,29 @@ def quality_report(events, roster):
           {
             type: "fill",
             prompt: "A random generator started from a fixed value so that it produces the same sequence every time is called ____.",
-            accept: ["seeded", "a seeded generator", "seeded random generator", "a seeded random generator"],
+            accept: [
+              "seeded",
+              "a seeded generator",
+              "seeded random generator",
+              "a seeded random generator",
+            ],
             explain: "Seeding makes synthetic test data reproducible.",
           },
           {
             type: "single",
             prompt: "On a 0 to 4 severity scale, how should a usability problem that stops some pupils completing the core task with no workaround be rated?",
-            options: ["4, a catastrophe that must be fixed before launch", "1, cosmetic", "2, minor", "0, not a problem"],
-            answer: 0,
+            options: [
+              "1, cosmetic",
+              "2, minor",
+              "0, not a problem",
+              "4, a catastrophe that must be fixed before launch",
+            ],
+            answer: 3,
             feedback: [
-              "Correct: blocking the core task with no workaround is the highest severity.",
               "Cosmetic problems do not stop task completion.",
               "Minor problems slow people down but do not stop them.",
               "It clearly is a problem.",
+              "Correct: blocking the core task with no workaround is the highest severity.",
             ],
             explain: "Severity combines frequency, impact and persistence; total blocking of the core task is the top of the scale.",
           },
@@ -3226,9 +3830,18 @@ console.log(next); // "2027-01-11", the next Monday
 Running every pilot class with the teacher who designed the tool alongside the team. The tool works because its champion makes it work, and nobody learns whether an ordinary teacher with a full timetable can use it. Include classes where the teacher received only the standard training, and treat the differences as evidence.
 :::`,
           keyTerms: [
-            { term: "Selection bias", definition: "Distortion in results caused by how participants or sites were chosen." },
-            { term: "Comparison class", definition: "A similar class that does not use the tool, providing context for the pilot classes' results." },
-            { term: "Baseline", definition: "A measurement taken before the pilot starts, used to judge change over time." },
+            {
+              term: "Selection bias",
+              definition: "Distortion in results caused by how participants or sites were chosen.",
+            },
+            {
+              term: "Comparison class",
+              definition: "A similar class that does not use the tool, providing context for the pilot classes' results.",
+            },
+            {
+              term: "Baseline",
+              definition: "A measurement taken before the pilot starts, used to judge change over time.",
+            },
           ],
           exercise: {
             type: "code",
@@ -3253,10 +3866,22 @@ Count the Mondays from \`start\` up to and including \`end\`, stepping 7 days at
   return count;
 }`,
             tests: [
-              { name: "12 Mondays in a term with no breaks", check: "teachingWeeks('2027-01-04', '2027-03-26', []) === 12" },
-              { name: "a half-term break removes a week", check: "teachingWeeks('2027-01-04', '2027-03-26', [{ from: '2027-02-15', to: '2027-02-19' }]) === 11" },
-              { name: "several breaks, including one covering the start", check: "teachingWeeks('2027-01-04', '2027-03-26', [{ from: '2027-01-01', to: '2027-01-08' }, { from: '2027-02-15', to: '2027-02-19' }]) === 10" },
-              { name: "end before start gives 0", check: "teachingWeeks('2027-03-01', '2027-02-01', []) === 0" },
+              {
+                name: "12 Mondays in a term with no breaks",
+                check: "teachingWeeks('2027-01-04', '2027-03-26', []) === 12",
+              },
+              {
+                name: "a half-term break removes a week",
+                check: "teachingWeeks('2027-01-04', '2027-03-26', [{ from: '2027-02-15', to: '2027-02-19' }]) === 11",
+              },
+              {
+                name: "several breaks, including one covering the start",
+                check: "teachingWeeks('2027-01-04', '2027-03-26', [{ from: '2027-01-01', to: '2027-01-08' }, { from: '2027-02-15', to: '2027-02-19' }]) === 10",
+              },
+              {
+                name: "end before start gives 0",
+                check: "teachingWeeks('2027-03-01', '2027-02-01', []) === 0",
+              },
             ],
             hints: [
               "Convert each date string to milliseconds with Date.parse(s + \"T00:00:00Z\").",
@@ -3271,16 +3896,16 @@ Count the Mondays from \`start\` up to and including \`end\`, stepping 7 days at
               prompt: "What is the main risk of running the pilot only in these schools?",
               options: [
                 "Selection bias: results may not transfer to schools with fewer devices, weaker networks or more sceptical staff",
-                "There is no risk; better-equipped schools give more accurate results",
-                "Six schools is too many for any pilot",
                 "Enthusiastic schools will refuse to collect data",
+                "Six schools is too many for any pilot",
+                "There is no risk; better-equipped schools give more accurate results",
               ],
               answer: 0,
               feedback: [
                 "Correct: the pilot would only show how the tool works in ideal conditions.",
-                "Results would be accurate for these schools but unrepresentative of others.",
-                "Six can be reasonable; the problem is their similarity.",
                 "Enthusiasm usually helps data collection.",
+                "Six can be reasonable; the problem is their similarity.",
+                "Results would be accurate for these schools but unrepresentative of others.",
               ],
               explain: "Deliberately include variety on the factors that matter, so the pilot reveals problems that wider rollout would meet.",
             },
@@ -3350,20 +3975,41 @@ Over-supporting the pilot. If the team fixes every problem within minutes, rewri
 
 Agree a predictable rhythm: weekly check-ins with teachers, a short fortnightly update to school leaders, and a note to families at the start and end. Tell participants what you have changed because of their feedback. Nothing builds trust faster than seeing a problem you reported fixed by the next week.`,
           keyTerms: [
-            { term: "First-lesson script", definition: "A short, ready-to-use script for introducing the tool and the pilot to pupils." },
-            { term: "Response target", definition: "The time within which a support request of a given urgency should receive a response." },
-            { term: "Champion", definition: "A teacher at a site who supports colleagues and relays problems to the pilot team." },
+            {
+              term: "First-lesson script",
+              definition: "A short, ready-to-use script for introducing the tool and the pilot to pupils.",
+            },
+            {
+              term: "Response target",
+              definition: "The time within which a support request of a given urgency should receive a response.",
+            },
+            {
+              term: "Champion",
+              definition: "A teacher at a site who supports colleagues and relays problems to the pilot team.",
+            },
           ],
           exercise: {
             type: "match",
             title: "Route each support request",
             prompt: "Match each situation reported during the pilot to the right route and response.",
             pairs: [
-              ["The class code is rejected and 28 pupils are waiting", "On-call phone or instant message; response in minutes"],
-              ["The summary shows a misconception no pupil seems to have", "Support form; investigate by the end of the next school day"],
+              [
+                "The class code is rejected and 28 pupils are waiting",
+                "On-call phone or instant message; response in minutes",
+              ],
+              [
+                "The summary shows a misconception no pupil seems to have",
+                "Support form; investigate by the end of the next school day",
+              ],
               ["A teacher asks how to print the summary", "Quick-start guide or weekly check-in"],
-              ["A pupil's answer suggests they may be at risk", "The school's designated safeguarding lead, immediately"],
-              ["A spreadsheet of pseudonym mappings was emailed to the wrong person", "Pilot lead and the school's data protection contact, same day"],
+              [
+                "A pupil's answer suggests they may be at risk",
+                "The school's designated safeguarding lead, immediately",
+              ],
+              [
+                "A spreadsheet of pseudonym mappings was emailed to the wrong person",
+                "Pilot lead and the school's data protection contact, same day",
+              ],
             ],
             explain: "Live-lesson failures need minutes; data accuracy problems need prompt investigation; how-to questions can wait for guides or check-ins. Safeguarding goes straight to the school's procedure, and possible data breaches go to the people responsible for incident handling the same day.",
           },
@@ -3372,17 +4018,17 @@ Agree a predictable rhythm: weekly check-ins with teachers, a short fortnightly 
               type: "single",
               prompt: "Why should the evaluation record the support the pilot team provided?",
               options: [
-                "Because support is part of the intervention, and a rollout would need to reproduce it",
                 "To show teachers how hard the team worked",
-                "Because support logs are required for LTI",
+                "Because support is part of the intervention, and a rollout would need to reproduce it",
                 "To identify which pupils needed help",
+                "Because support logs are required for LTI",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: results achieved with intensive support may not hold with the support available at scale.",
                 "The purpose is evidence, not credit.",
-                "LTI has nothing to do with support logs.",
+                "Correct: results achieved with intensive support may not hold with the support available at scale.",
                 "Support logs should avoid pupil details.",
+                "LTI has nothing to do with support logs.",
               ],
               explain: "If outcomes depend on support that cannot be sustained, the go/no-go decision must know that.",
             },
@@ -3390,16 +4036,16 @@ Agree a predictable rhythm: weekly check-ins with teachers, a short fortnightly 
               type: "multi",
               prompt: "Which belong in good teacher onboarding for a pilot? Select all that apply.",
               options: [
+                "A 90-page manual to read before the first lesson",
                 "A hands-on session on the teacher's own devices",
                 "A first-lesson script including how pupils can opt out of the evaluation",
-                "A 90-page manual to read before the first lesson",
                 "Clear expectations about how often to use the tool and what to log",
               ],
-              answers: [0, 1, 3],
+              answers: [1, 2, 3],
               feedback: [
+                "No: long manuals ignore teacher workload and are rarely read.",
                 "Yes: practising on real devices surfaces problems early.",
                 "Yes: it helps teachers explain the pilot honestly to pupils.",
-                "No: long manuals ignore teacher workload and are rarely read.",
                 "Yes: clear expectations make fidelity measurable and fair.",
               ],
               explain: "Onboarding should prepare the first lesson with minimal reading and clear, honest expectations.",
@@ -3473,9 +4119,18 @@ console.log(incident.id, "-", incident.type);
 Responding to a quiet week by adding more tracking. If usage drops, the answer is usually a conversation with the teacher, not keystroke logging or screen recording. Invasive monitoring rarely explains why a routine failed, and it damages the trust the pilot depends on.
 :::`,
           keyTerms: [
-            { term: "Proportionate monitoring", definition: "Monitoring that answers operational questions with the least personal data, usually at class level." },
-            { term: "Small-cell suppression", definition: "Hiding counts below a threshold k so that individuals cannot be identified from aggregate reports." },
-            { term: "Incident", definition: "An event that harms or could harm people, data or the pilot's ability to run." },
+            {
+              term: "Proportionate monitoring",
+              definition: "Monitoring that answers operational questions with the least personal data, usually at class level.",
+            },
+            {
+              term: "Small-cell suppression",
+              definition: "Hiding counts below a threshold k so that individuals cannot be identified from aggregate reports.",
+            },
+            {
+              term: "Incident",
+              definition: "An event that harms or could harm people, data or the pilot's ability to run.",
+            },
           ],
           exercise: {
             type: "code",
@@ -3530,10 +4185,22 @@ function weeklyUsage(sessions, k) {
   return rows.sort((a, b) => a.classCode.localeCompare(b.classCode) || a.week - b.week);
 }`,
             tests: [
-              { name: "one row per class and week, sorted", check: "weeklyUsage(sessions, 5).map(r => r.classCode + ':' + r.week).join(',') === '7F:2,7F:3,7G:3'" },
-              { name: "counts distinct learners", check: "weeklyUsage(sessions, 5)[1].learners === 5 && weeklyUsage(sessions, 5)[1].suppressed === false" },
-              { name: "small counts are suppressed", check: "(() => { const r = weeklyUsage(sessions, 5); return r[0].learners === null && r[0].suppressed === true && r[2].learners === null; })()" },
-              { name: "a lower k reveals small counts", check: "weeklyUsage(sessions, 2)[2].learners === 2 && weeklyUsage(sessions, 2)[0].suppressed === true" },
+              {
+                name: "one row per class and week, sorted",
+                check: "weeklyUsage(sessions, 5).map(r => r.classCode + ':' + r.week).join(',') === '7F:2,7F:3,7G:3'",
+              },
+              {
+                name: "counts distinct learners",
+                check: "weeklyUsage(sessions, 5)[1].learners === 5 && weeklyUsage(sessions, 5)[1].suppressed === false",
+              },
+              {
+                name: "small counts are suppressed",
+                check: "(() => { const r = weeklyUsage(sessions, 5); return r[0].learners === null && r[0].suppressed === true && r[2].learners === null; })()",
+              },
+              {
+                name: "a lower k reveals small counts",
+                check: "weeklyUsage(sessions, 2)[2].learners === 2 && weeklyUsage(sessions, 2)[0].suppressed === true",
+              },
             ],
             hints: [
               "Group by a combined key such as classCode + \"|\" + week, with a Set of learner ids per group.",
@@ -3546,17 +4213,17 @@ function weeklyUsage(sessions, k) {
               type: "single",
               prompt: "A school leader asks for a weekly list of the ten least active pupils in the pilot. What is the best response?",
               options: [
-                "Explain that the pilot monitors at class level for operational purposes, as agreed in the DPIA, and offer class-level usage instead",
-                "Send the list, since the leader is responsible for the school",
-                "Send the list without names but with learner ids",
                 "Add keystroke tracking to find out why they are inactive",
+                "Send the list, since the leader is responsible for the school",
+                "Explain that the pilot monitors at class level for operational purposes, as agreed in the DPIA, and offer class-level usage instead",
+                "Send the list without names but with learner ids",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: individual ranking was not a purpose of the pilot and invites misuse.",
-                "Authority does not change the agreed purpose of processing.",
-                "The school can re-identify learner ids, so this is still a list of named pupils.",
                 "Invasive tracking would make the problem worse.",
+                "Authority does not change the agreed purpose of processing.",
+                "Correct: individual ranking was not a purpose of the pilot and invites misuse.",
+                "The school can re-identify learner ids, so this is still a list of named pupils.",
               ],
               explain: "Stick to the purposes agreed in the DPIA. Pilot monitoring answers operational questions at class level.",
             },
@@ -3564,17 +4231,17 @@ function weeklyUsage(sessions, k) {
               type: "single",
               prompt: "Your team discovers that a file of pseudonym mappings was sent to the wrong person. In a school pilot where the school is the controller, what is your first duty?",
               options: [
-                "Contain the incident and tell the school without undue delay so it can assess whether to notify the regulator",
-                "Notify the regulator yourself within 72 hours without telling the school",
                 "Wait to see whether anyone complains",
+                "Notify the regulator yourself within 72 hours without telling the school",
                 "Email all families directly",
+                "Contain the incident and tell the school without undue delay so it can assess whether to notify the regulator",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: as processor you contain and notify the controller, who decides on regulator notification.",
-                "Regulator notification is the controller's decision and duty.",
                 "Delay breaks the requirement to notify without undue delay.",
+                "Regulator notification is the controller's decision and duty.",
                 "Communication with families is the school's decision.",
+                "Correct: as processor you contain and notify the controller, who decides on regulator notification.",
               ],
               explain: "Processors notify controllers without undue delay; controllers notify the supervisory authority within 72 hours where feasible if the breach poses a risk.",
             },
@@ -3586,7 +4253,11 @@ function weeklyUsage(sessions, k) {
             "In a school pilot, tell the school (the controller) about any possible breach immediately.",
           ],
           resources: [
-            { title: "GDPR Article 33: Notification of a personal data breach", url: "https://gdpr-info.eu/art-33-gdpr/", note: "Legal text on breach notification duties and the 72-hour timeline" },
+            {
+              title: "GDPR Article 33: Notification of a personal data breach",
+              url: "https://gdpr-info.eu/art-33-gdpr/",
+              note: "Legal text on breach notification duties and the 72-hour timeline",
+            },
           ],
         },
       ],
@@ -3599,15 +4270,15 @@ function weeklyUsage(sessions, k) {
             options: [
               "The last three weeks of a term, just before a long holiday",
               "Two weeks after the start of a spring term",
-              "After a half-term break with a clear run of weeks",
               "Early in a term, after routines are established",
+              "After a half-term break with a clear run of weeks",
             ],
             answer: 0,
             feedback: [
               "Correct: end-of-term disruption and approval stalls make it hard to start or learn anything.",
               "This can work well once routines settle.",
-              "A clear run of weeks is ideal.",
               "Established routines make adoption easier.",
+              "A clear run of weeks is ideal.",
             ],
             explain: "Pilots need an uninterrupted run of ordinary teaching weeks.",
           },
@@ -3615,17 +4286,17 @@ function weeklyUsage(sessions, k) {
             type: "multi",
             prompt: "Which practices help the pilot reveal problems that a wider rollout would face? Select all that apply.",
             options: [
-              "Including a school with weaker devices and network",
-              "Including a sceptical but willing teacher",
-              "Having the tool's designer co-teach every pilot lesson",
               "Recording all support actions the team provides",
+              "Including a school with weaker devices and network",
+              "Having the tool's designer co-teach every pilot lesson",
+              "Including a sceptical but willing teacher",
             ],
             answers: [0, 1, 3],
             feedback: [
-              "Yes: infrastructure variety exposes feasibility limits.",
-              "Yes: sceptics reveal what an ordinary adoption looks like.",
-              "No: the designer's presence makes the tool work in ways a rollout could not reproduce.",
               "Yes: support is part of the intervention and must be described.",
+              "Yes: infrastructure variety exposes feasibility limits.",
+              "No: the designer's presence makes the tool work in ways a rollout could not reproduce.",
+              "Yes: sceptics reveal what an ordinary adoption looks like.",
             ],
             explain: "Variety and honest accounting of support make pilot results transferable.",
           },
@@ -3645,7 +4316,8 @@ function weeklyUsage(sessions, k) {
             type: "code",
             prompt: "Complete the line so that counts below k are hidden.",
             language: "javascript",
-            code: "const suppressed = ____;\nconst learners = suppressed ? null : count;",
+            code: `const suppressed = ____;
+const learners = suppressed ? null : count;`,
             accept: ["count < k", "k > count"],
             explain: "A count is suppressed when it is below the threshold k.",
           },
@@ -3654,17 +4326,17 @@ function weeklyUsage(sessions, k) {
             scenario: "Week 4 usage at one school drops sharply. A developer suggests adding screen recording to see what pupils are doing.",
             prompt: "What should the team do first?",
             options: [
+              "Send pupils reminder notifications at home",
               "Talk to the teacher in the weekly check-in and look at class-level data and support logs",
               "Add screen recording for that school",
               "Remove the school from the pilot",
-              "Send pupils reminder notifications at home",
             ],
-            answer: 0,
+            answer: 1,
             feedback: [
+              "Home notifications are a new intervention and may not be appropriate.",
               "Correct: a conversation usually explains a routine breaking down, with no extra data collection.",
               "Screen recording is invasive, outside the DPIA and unlikely to explain the cause.",
               "Dropping sites with problems hides evidence and biases results.",
-              "Home notifications are a new intervention and may not be appropriate.",
             ],
             explain: "Proportionate monitoring escalates to conversation, not surveillance.",
           },
@@ -3733,10 +4405,22 @@ Analysing outcomes as if every class received the full intervention. Reporting "
 
 Funders and research organisations in education increasingly expect evaluations to include an implementation and process evaluation alongside impact measures, precisely because implementation explains so much of the variation in results. Even for a small pilot, a fidelity table by class is one of the most useful pages in the final report.`,
           keyTerms: [
-            { term: "Mixed methods", definition: "An evaluation design that deliberately combines quantitative and qualitative data to answer its questions." },
-            { term: "Evaluation matrix", definition: "A table mapping each evaluation question to the data sources that will answer it." },
-            { term: "Implementation fidelity", definition: "The degree to which an intervention was delivered as intended: adherence, dosage, quality and responsiveness." },
-            { term: "Dosage", definition: "How much of the intervention participants actually received, such as checks delivered divided by checks planned." },
+            {
+              term: "Mixed methods",
+              definition: "An evaluation design that deliberately combines quantitative and qualitative data to answer its questions.",
+            },
+            {
+              term: "Evaluation matrix",
+              definition: "A table mapping each evaluation question to the data sources that will answer it.",
+            },
+            {
+              term: "Implementation fidelity",
+              definition: "The degree to which an intervention was delivered as intended: adherence, dosage, quality and responsiveness.",
+            },
+            {
+              term: "Dosage",
+              definition: "How much of the intervention participants actually received, such as checks delivered divided by checks planned.",
+            },
           ],
           exercise: {
             type: "code",
@@ -3781,10 +4465,22 @@ function fidelity(classes) {
   return result;
 }`,
             tests: [
-              { name: "computes dosage per class", check: "fidelity(classes).rows.map(r => r.dosage).join(',') === '0.94,0.56,0.25,0.81'" },
-              { name: "assigns bands", check: "fidelity(classes).rows.map(r => r.band).join(',') === 'high,medium,low,high'" },
-              { name: "counts classes per band", check: "(() => { const f = fidelity(classes); return f.high === 2 && f.medium === 1 && f.low === 1; })()" },
-              { name: "caps dosage at 1 and handles planned 0", check: "(() => { const f = fidelity([{ classCode: 'X', planned: 10, delivered: 12 }, { classCode: 'Y', planned: 0, delivered: 0 }]); return f.rows[0].dosage === 1 && f.rows[1].dosage === 0 && f.rows[1].band === 'low'; })()" },
+              {
+                name: "computes dosage per class",
+                check: "fidelity(classes).rows.map(r => r.dosage).join(',') === '0.94,0.56,0.25,0.81'",
+              },
+              {
+                name: "assigns bands",
+                check: "fidelity(classes).rows.map(r => r.band).join(',') === 'high,medium,low,high'",
+              },
+              {
+                name: "counts classes per band",
+                check: "(() => { const f = fidelity(classes); return f.high === 2 && f.medium === 1 && f.low === 1; })()",
+              },
+              {
+                name: "caps dosage at 1 and handles planned 0",
+                check: "(() => { const f = fidelity([{ classCode: 'X', planned: 10, delivered: 12 }, { classCode: 'Y', planned: 0, delivered: 0 }]); return f.rows[0].dosage === 1 && f.rows[1].dosage === 0 && f.rows[1].band === 'low'; })()",
+              },
             ],
             hints: [
               "Guard against dividing by zero before rounding.",
@@ -3798,17 +4494,17 @@ function fidelity(classes) {
               scenario: "End-of-pilot quiz scores did not improve more in pilot classes than in comparison classes. Fidelity data shows that half the pilot classes received under a third of the planned checks.",
               prompt: "What is the most defensible conclusion?",
               options: [
-                "The pilot did not test the intended intervention in half the classes, so the outcome result is inconclusive about the tool's potential; investigate why delivery fell short",
-                "The tool does not work",
-                "The tool works, because high-fidelity classes probably improved",
                 "Fidelity data should be left out of the report because it complicates the message",
+                "The tool does not work",
+                "The pilot did not test the intended intervention in half the classes, so the outcome result is inconclusive about the tool's potential; investigate why delivery fell short",
+                "The tool works, because high-fidelity classes probably improved",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: low dosage means the theory of change was not properly tested, and the delivery problem is itself a key finding.",
-                "This confuses an implementation failure with a failure of the idea.",
-                "This claims a result that was not shown, and high-fidelity classes may differ in other ways.",
                 "Leaving it out would mislead readers.",
+                "This confuses an implementation failure with a failure of the idea.",
+                "Correct: low dosage means the theory of change was not properly tested, and the delivery problem is itself a key finding.",
+                "This claims a result that was not shown, and high-fidelity classes may differ in other ways.",
               ],
               explain: "Interpret outcomes in the light of fidelity. Low delivery makes outcome results uninformative about the intended intervention, and why delivery fell short is a feasibility finding.",
             },
@@ -3816,17 +4512,17 @@ function fidelity(classes) {
               type: "single",
               prompt: "Which pupil survey item is best written?",
               options: [
-                "I could start the fractions check without help",
                 "The fractions check was fun and helped me learn",
                 "Don't you agree the check was useful?",
                 "Rate the pedagogical efficacy of the formative assessment tool",
+                "I could start the fractions check without help",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: one idea, plain language, about the pupil's own experience.",
                 "Double-barrelled: fun and helpful are two different things.",
                 "Leading question.",
                 "Jargon pupils cannot reasonably answer.",
+                "Correct: one idea, plain language, about the pupil's own experience.",
               ],
               explain: "Survey items should express one idea in plain, age-appropriate language without suggesting an answer.",
             },
@@ -3900,10 +4596,22 @@ With eight classes, your pilot has the statistical information of a few dozen in
 Running a significance test on pupil-level data when classes were assigned to conditions. It treats 224 pupils as independent when they are really eight clusters, so standard errors are far too small and "significant" results appear from noise. If you analyse outcomes statistically, account for clustering, or report descriptive results and effect sizes with honest uncertainty.
 :::`,
           keyTerms: [
-            { term: "Threat to validity", definition: "A reason other than the intervention that could explain an observed change." },
-            { term: "Difference-in-differences", definition: "The change in the intervention group minus the change in the comparison group over the same period." },
-            { term: "Parallel trends", definition: "The assumption that, without the intervention, both groups would have changed by the same amount." },
-            { term: "Design effect", definition: "1 + (m - 1) x ICC: the factor by which clustering inflates variance and reduces effective sample size." },
+            {
+              term: "Threat to validity",
+              definition: "A reason other than the intervention that could explain an observed change.",
+            },
+            {
+              term: "Difference-in-differences",
+              definition: "The change in the intervention group minus the change in the comparison group over the same period.",
+            },
+            {
+              term: "Parallel trends",
+              definition: "The assumption that, without the intervention, both groups would have changed by the same amount.",
+            },
+            {
+              term: "Design effect",
+              definition: "1 + (m - 1) x ICC: the factor by which clustering inflates variance and reduces effective sample size.",
+            },
           ],
           exercise: {
             type: "code",
@@ -3937,10 +4645,22 @@ function effectiveN(n, m, icc) {
   return n / designEffect(m, icc);
 }`,
             tests: [
-              { name: "difference-in-differences for the worked example", check: "Math.abs(diffInDiff({ pre: 9.1, post: 13.5 }, { pre: 9.4, post: 11.8 }) - 2.0) < 1e-9" },
-              { name: "a comparison group that improved more gives a negative estimate", check: "diffInDiff({ pre: 10, post: 12 }, { pre: 10, post: 13 }) === -1" },
-              { name: "design effect for classes of 28 with ICC 0.2", check: "Math.abs(designEffect(28, 0.2) - 6.4) < 1e-9 && designEffect(28, 0) === 1" },
-              { name: "effective sample size shrinks with clustering", check: "Math.abs(effectiveN(224, 28, 0.2) - 35) < 1e-9 && effectiveN(100, 1, 0.5) === 100" },
+              {
+                name: "difference-in-differences for the worked example",
+                check: "Math.abs(diffInDiff({ pre: 9.1, post: 13.5 }, { pre: 9.4, post: 11.8 }) - 2.0) < 1e-9",
+              },
+              {
+                name: "a comparison group that improved more gives a negative estimate",
+                check: "diffInDiff({ pre: 10, post: 12 }, { pre: 10, post: 13 }) === -1",
+              },
+              {
+                name: "design effect for classes of 28 with ICC 0.2",
+                check: "Math.abs(designEffect(28, 0.2) - 6.4) < 1e-9 && designEffect(28, 0) === 1",
+              },
+              {
+                name: "effective sample size shrinks with clustering",
+                check: "Math.abs(effectiveN(224, 28, 0.2) - 35) < 1e-9 && effectiveN(100, 1, 0.5) === 100",
+              },
             ],
             hints: [
               "Compute each group's change first, then subtract.",
@@ -3952,30 +4672,30 @@ function effectiveN(n, m, icc) {
               type: "multi",
               prompt: "A pre/post design without a comparison group shows an average gain of 4 marks. Which could explain the gain without the tool? Select all that apply.",
               options: [
-                "Pupils were taught fractions during the unit anyway",
-                "Pupils had seen a similar quiz at baseline",
                 "Lower-attaining pupils were more often absent from the final quiz",
                 "The tool's code was well tested",
+                "Pupils were taught fractions during the unit anyway",
+                "Pupils had seen a similar quiz at baseline",
               ],
-              answers: [0, 1, 2],
+              answers: [0, 2, 3],
               feedback: [
-                "Yes: maturation and ordinary teaching.",
-                "Yes: testing effects.",
                 "Yes: attrition changes who is measured.",
                 "No: code quality does not explain a score change.",
+                "Yes: maturation and ordinary teaching.",
+                "Yes: testing effects.",
               ],
               explain: "Maturation, testing and attrition are classic threats to validity in uncontrolled pre/post designs.",
             },
             {
               type: "single",
               prompt: "Eight classes of 28 pupils, with an intraclass correlation of 0.2, have roughly how many pupils' worth of independent information?",
-              options: ["About 35", "224", "About 8", "About 1,434"],
+              options: ["About 35", "About 1,434", "About 8", "224"],
               answer: 0,
               feedback: [
                 "Correct: 224 / (1 + 27 x 0.2) = 224 / 6.4 = 35.",
-                "This ignores clustering entirely.",
-                "Each class carries more information than one pupil, though much less than 28.",
                 "This multiplies by the design effect instead of dividing.",
+                "Each class carries more information than one pupil, though much less than 28.",
+                "This ignores clustering entirely.",
               ],
               explain: "Effective sample size is the actual sample size divided by the design effect.",
             },
@@ -4045,10 +4765,22 @@ Cohen offered 0.2, 0.5 and 0.8 as rough labels for small, medium and large effec
 Writing "the tool had a large effect (d = 0.87)". The design was not randomised, the sample was tiny, the interval nearly reaches zero, the measure was a researcher-made quiz and the label comes from generic benchmarks. A defensible sentence is: "Pilot classes scored higher than comparison classes on the end quiz (d = 0.87, 95% interval roughly 0.03 to 1.71). The design and sample size do not allow us to estimate the tool's effect; the direction is encouraging enough to justify a larger evaluation."
 :::`,
           keyTerms: [
-            { term: "Cohen's d", definition: "The difference between two group means divided by their pooled standard deviation." },
-            { term: "Pooled standard deviation", definition: "A weighted combination of two groups' sample standard deviations, weighted by n - 1." },
-            { term: "Hedges' g", definition: "Cohen's d multiplied by a small-sample correction, approximately 1 - 3 / (4(n1 + n2) - 9)." },
-            { term: "Confidence interval", definition: "A range of values consistent with the data at a stated confidence level, showing the uncertainty of an estimate." },
+            {
+              term: "Cohen's d",
+              definition: "The difference between two group means divided by their pooled standard deviation.",
+            },
+            {
+              term: "Pooled standard deviation",
+              definition: "A weighted combination of two groups' sample standard deviations, weighted by n - 1.",
+            },
+            {
+              term: "Hedges' g",
+              definition: "Cohen's d multiplied by a small-sample correction, approximately 1 - 3 / (4(n1 + n2) - 9).",
+            },
+            {
+              term: "Confidence interval",
+              definition: "A range of values consistent with the data at a stated confidence level, showing the uncertainty of an estimate.",
+            },
           ],
           exercise: {
             type: "code",
@@ -4084,11 +4816,26 @@ def hedges_g(a, b):
     return cohens_d(a, b) * (1 - 3 / (4 * (len(a) + len(b)) - 9))
 `,
             tests: [
-              { name: "Cohen's d for the pilot data is about 0.87", check: "abs(cohens_d(pilot, comparison) - 0.8704) < 0.001" },
-              { name: "Hedges' g is slightly smaller, about 0.84", check: "abs(hedges_g(pilot, comparison) - 0.8404) < 0.001" },
-              { name: "identical groups give 0", check: "abs(cohens_d([1, 2, 3], [1, 2, 3])) < 1e-12" },
-              { name: "a one-SD shift gives d = 1", check: "abs(cohens_d([2, 3, 4], [1, 2, 3]) - 1.0) < 1e-12" },
-              { name: "swapping the groups flips the sign", check: "abs(cohens_d(comparison, pilot) + cohens_d(pilot, comparison)) < 1e-12" },
+              {
+                name: "Cohen's d for the pilot data is about 0.87",
+                check: "abs(cohens_d(pilot, comparison) - 0.8704) < 0.001",
+              },
+              {
+                name: "Hedges' g is slightly smaller, about 0.84",
+                check: "abs(hedges_g(pilot, comparison) - 0.8404) < 0.001",
+              },
+              {
+                name: "identical groups give 0",
+                check: "abs(cohens_d([1, 2, 3], [1, 2, 3])) < 1e-12",
+              },
+              {
+                name: "a one-SD shift gives d = 1",
+                check: "abs(cohens_d([2, 3, 4], [1, 2, 3]) - 1.0) < 1e-12",
+              },
+              {
+                name: "swapping the groups flips the sign",
+                check: "abs(cohens_d(comparison, pilot) + cohens_d(pilot, comparison)) < 1e-12",
+              },
             ],
             hints: [
               "Pooled SD: sqrt(((n1 - 1) * s1**2 + (n2 - 1) * s2**2) / (n1 + n2 - 2)).",
@@ -4100,16 +4847,16 @@ def hedges_g(a, b):
               type: "single",
               prompt: "A pilot reports d = 0.87 with a 95% interval of 0.03 to 1.71. What is the most accurate reading?",
               options: [
+                "The tool has no effect because the interval is wide",
                 "The direction is encouraging, but the size of any effect is very uncertain",
                 "The tool has a large effect",
-                "The tool has no effect because the interval is wide",
                 "The true effect is exactly 0.87",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
+                "A wide interval means uncertainty, not absence of an effect.",
                 "Correct: the interval spans tiny to enormous effects.",
                 "The label ignores the uncertainty, design and measure.",
-                "A wide interval means uncertainty, not absence of an effect.",
                 "A point estimate from 24 pupils is far from exact.",
               ],
               explain: "With small samples, the interval matters more than the point estimate.",
@@ -4118,17 +4865,17 @@ def hedges_g(a, b):
               type: "single",
               prompt: "Why is an effect size computed from the same pupils' baseline and end scores not \"the tool's effect size\"?",
               options: [
-                "It includes ordinary learning, testing effects and other changes over time, not just the tool",
                 "Because it is always negative",
-                "Because baseline scores are confidential",
                 "Because effect sizes cannot be computed on the same pupils",
+                "It includes ordinary learning, testing effects and other changes over time, not just the tool",
+                "Because baseline scores are confidential",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: without a comparison group, the change mixes many causes.",
                 "It is usually positive, which is part of why it misleads.",
-                "Confidentiality is not the issue.",
                 "They can be computed, but they measure something different.",
+                "Correct: without a comparison group, the change mixes many causes.",
+                "Confidentiality is not the issue.",
               ],
               explain: "Pre/post effect sizes describe change over time, which has many causes besides the tool.",
             },
@@ -4140,7 +4887,11 @@ def hedges_g(a, b):
             "Interpret effects in context (measure, design, cost), not with generic small/medium/large labels.",
           ],
           resources: [
-            { title: "Interpreting Effect Sizes of Education Interventions (Kraft, EdWorkingPaper)", url: "https://edworkingpapers.com/ai19-10", note: "Working-paper version of the 2020 Educational Researcher article" },
+            {
+              title: "Interpreting Effect Sizes of Education Interventions (Kraft, EdWorkingPaper)",
+              url: "https://edworkingpapers.com/ai19-10",
+              note: "Working-paper version of the 2020 Educational Researcher article",
+            },
           ],
         },
         {
@@ -4198,10 +4949,22 @@ Pilots are especially prone to looking better than they are:
 Using causal language the design cannot support. "The tool improved fractions scores" claims cause. With a non-randomised design of eight classes, write "Pilot classes improved more than comparison classes" and explain the limitations. Words such as *improved*, *led to*, *caused* and *raised* should be reserved for designs that can support them.
 :::`,
           keyTerms: [
-            { term: "Codebook", definition: "A list of codes with definitions, inclusion and exclusion rules and examples, used to label qualitative data consistently." },
-            { term: "Cohen's kappa", definition: "Agreement between two coders corrected for chance: (po - pe) / (1 - pe)." },
-            { term: "Negative case", definition: "Data that contradicts the emerging explanation and should be examined rather than ignored." },
-            { term: "Novelty effect", definition: "A temporary rise in engagement or performance because something is new." },
+            {
+              term: "Codebook",
+              definition: "A list of codes with definitions, inclusion and exclusion rules and examples, used to label qualitative data consistently.",
+            },
+            {
+              term: "Cohen's kappa",
+              definition: "Agreement between two coders corrected for chance: (po - pe) / (1 - pe).",
+            },
+            {
+              term: "Negative case",
+              definition: "Data that contradicts the emerging explanation and should be examined rather than ignored.",
+            },
+            {
+              term: "Novelty effect",
+              definition: "A temporary rise in engagement or performance because something is new.",
+            },
           ],
           exercise: {
             type: "code",
@@ -4241,10 +5004,22 @@ function cohensKappa(coderA, coderB) {
   return (po - pe) / (1 - pe);
 }`,
             tests: [
-              { name: "kappa for the two coders is about 0.71", check: "Math.abs(cohensKappa(coderA, coderB) - 0.7143) < 0.001" },
-              { name: "perfect agreement gives 1", check: "Math.abs(cohensKappa(['x', 'y', 'x', 'y'], ['x', 'y', 'x', 'y']) - 1) < 1e-9" },
-              { name: "agreement at chance level gives 0", check: "Math.abs(cohensKappa(['x', 'x', 'y', 'y'], ['x', 'y', 'x', 'y'])) < 1e-9" },
-              { name: "a single shared label throughout returns 1", check: "cohensKappa(['x', 'x'], ['x', 'x']) === 1" },
+              {
+                name: "kappa for the two coders is about 0.71",
+                check: "Math.abs(cohensKappa(coderA, coderB) - 0.7143) < 0.001",
+              },
+              {
+                name: "perfect agreement gives 1",
+                check: "Math.abs(cohensKappa(['x', 'y', 'x', 'y'], ['x', 'y', 'x', 'y']) - 1) < 1e-9",
+              },
+              {
+                name: "agreement at chance level gives 0",
+                check: "Math.abs(cohensKappa(['x', 'x', 'y', 'y'], ['x', 'y', 'x', 'y'])) < 1e-9",
+              },
+              {
+                name: "a single shared label throughout returns 1",
+                check: "cohensKappa(['x', 'x'], ['x', 'x']) === 1",
+              },
             ],
             hints: [
               "Compute po first, as the starter already does.",
@@ -4258,17 +5033,17 @@ function cohensKappa(coderA, coderB) {
               scenario: "Weekly sessions per class were high in weeks 1-2 and fell steadily to about half by week 8. Interviews in week 2 were very positive.",
               prompt: "What should the report do?",
               options: [
-                "Show usage by week, discuss a possible novelty effect, and weight later-week evidence and interviews when judging sustained use",
-                "Report average usage across all weeks and the week 2 quotes",
                 "Report only weeks 1-2 because they show the tool's potential",
+                "Report average usage across all weeks and the week 2 quotes",
                 "Leave usage out because it is declining",
+                "Show usage by week, discuss a possible novelty effect, and weight later-week evidence and interviews when judging sustained use",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: the trend matters for sustainability, and early enthusiasm may be novelty.",
-                "An average hides the decline, and early quotes may reflect novelty.",
                 "Cherry-picking the best weeks is selective reporting.",
+                "An average hides the decline, and early quotes may reflect novelty.",
                 "Hiding unfavourable data is overclaiming by omission.",
+                "Correct: the trend matters for sustainability, and early enthusiasm may be novelty.",
               ],
               explain: "Novelty effects show up as early peaks. Report trends, not just averages, and favour later evidence for sustained use.",
             },
@@ -4278,15 +5053,15 @@ function cohensKappa(coderA, coderB) {
               options: [
                 "Pilot classes improved more than comparison classes on the end quiz; the design cannot establish that the tool caused this",
                 "The tool raised fractions attainment",
-                "The tool caused a large improvement in learning",
                 "The tool is proven to work in schools",
+                "The tool caused a large improvement in learning",
               ],
               answer: 0,
               feedback: [
                 "Correct: descriptive language with an honest limitation.",
                 "Causal language the design cannot support.",
-                "Causal and overstated.",
                 "\"Proven\" is not justified by any single small study.",
+                "Causal and overstated.",
               ],
               explain: "Match the strength of the language to the strength of the design.",
             },
@@ -4306,15 +5081,15 @@ function cohensKappa(coderA, coderB) {
             type: "single",
             prompt: "Summary views are high, but no teacher can give an example of changing their teaching because of the summary. What does this disagreement between sources suggest?",
             options: [
-              "The output (views) is happening but the assumed link to the outcome may not be; investigate why",
               "The interview data must be wrong because logs are objective",
+              "The output (views) is happening but the assumed link to the outcome may not be; investigate why",
               "The summaries are working because they are viewed",
               "Nothing; sources often disagree",
             ],
-            answer: 0,
+            answer: 1,
             feedback: [
-              "Correct: this is exactly the assumption the logic model flagged as needing a test.",
               "Logs show views, not whether anything changed.",
+              "Correct: this is exactly the assumption the logic model flagged as needing a test.",
               "Views are an output, not evidence of changed teaching.",
               "Disagreement between sources is a finding worth investigating.",
             ],
@@ -4331,14 +5106,23 @@ function cohensKappa(coderA, coderB) {
           {
             type: "fill",
             prompt: "The design effect for clustered samples is 1 + (m - 1) x ____, where m is the cluster size.",
-            accept: ["ICC", "intraclass correlation", "the intraclass correlation", "rho", "intraclass correlation coefficient"],
+            accept: [
+              "ICC",
+              "intraclass correlation",
+              "the intraclass correlation",
+              "rho",
+              "intraclass correlation coefficient",
+            ],
             explain: "The intraclass correlation measures how similar members of the same cluster are.",
           },
           {
             type: "debug",
             prompt: "This function should compute Cohen's d with a pooled standard deviation, but the pooling is wrong. Click the faulty line.",
             language: "python",
-            code: "def cohens_d(a, b):\n    n1, n2 = len(a), len(b)\n    pooled = sqrt((stdev(a) ** 2 + stdev(b) ** 2) / (n1 + n2 - 2))\n    return (mean(a) - mean(b)) / pooled",
+            code: `def cohens_d(a, b):
+    n1, n2 = len(a), len(b)
+    pooled = sqrt((stdev(a) ** 2 + stdev(b) ** 2) / (n1 + n2 - 2))
+    return (mean(a) - mean(b)) / pooled`,
             answerLine: 3,
             fix: "    pooled = sqrt(((n1 - 1) * stdev(a) ** 2 + (n2 - 1) * stdev(b) ** 2) / (n1 + n2 - 2))",
             explain: "Each variance must be weighted by its degrees of freedom (n - 1) before dividing by n1 + n2 - 2.",
@@ -4347,16 +5131,16 @@ function cohensKappa(coderA, coderB) {
             type: "multi",
             prompt: "Which are reasons pilot results tend to look better than later rollouts? Select all that apply.",
             options: [
-              "Novelty effects in the first weeks",
               "Volunteer sites and enthusiastic champions",
               "Teachers being polite to a team they like",
+              "Novelty effects in the first weeks",
               "Pre-registered go/no-go criteria",
             ],
             answers: [0, 1, 2],
             feedback: [
-              "Yes: engagement often falls as novelty fades.",
               "Yes: selection makes pilot sites atypical.",
               "Yes: demand characteristics inflate interview positivity.",
+              "Yes: engagement often falls as novelty fades.",
               "No: pre-registration guards against overclaiming.",
             ],
             explain: "Novelty, selection and politeness inflate pilot results; pre-registration is one of the defences.",
@@ -4366,25 +5150,24 @@ function cohensKappa(coderA, coderB) {
             scenario: "A team computes d = 1.3 by comparing the same pupils' baseline and end quiz scores, with no comparison group, and wants to headline it as the tool's effect size.",
             prompt: "What is the best advice?",
             options: [
-              "Do not present it as the tool's effect: it includes ordinary learning and testing effects; describe the change and use a comparison group for effect estimates",
-              "Present it, because 1.3 is a large effect by Cohen's labels",
               "Divide it by two to be conservative",
               "Present it as Hedges' g instead",
+              "Do not present it as the tool's effect: it includes ordinary learning and testing effects; describe the change and use a comparison group for effect estimates",
+              "Present it, because 1.3 is a large effect by Cohen's labels",
             ],
-            answer: 0,
+            answer: 2,
             feedback: [
-              "Correct: a pre/post effect size describes change with many causes.",
-              "Generic labels do not fix a design problem.",
               "Arbitrary adjustments are not a method.",
               "The small-sample correction does not address the missing comparison.",
+              "Correct: a pre/post effect size describes change with many causes.",
+              "Generic labels do not fix a design problem.",
             ],
             explain: "Effect sizes estimate a tool's effect only when the comparison isolates the tool.",
           },
           {
             type: "short",
             prompt: "Explain why implementation fidelity must be reported alongside outcome results.",
-            modelAnswer:
-              "Outcomes can only be attributed to the intervention as designed if it was actually delivered. If dosage or adherence was low, poor outcomes may reflect implementation failure rather than a flaw in the idea, and good outcomes may come from adaptations. Fidelity also reveals feasibility problems and the conditions the tool needs.",
+            modelAnswer: "Outcomes can only be attributed to the intervention as designed if it was actually delivered. If dosage or adherence was low, poor outcomes may reflect implementation failure rather than a flaw in the idea, and good outcomes may come from adaptations. Fidelity also reveals feasibility problems and the conditions the tool needs.",
             keyPoints: [
               "Outcomes depend on what was actually delivered",
               "Low fidelity confuses implementation failure with idea failure",
@@ -4461,9 +5244,18 @@ The owner can depart from the rule-based result, but only openly: the record mus
 Treating "iterate" as a polite word for "go". If the next round changes nothing and asks no new questions, it is not iteration; it is an unplanned extension. Iteration must name what will change, which weak link it addresses and how the next pilot will tell whether the change worked.
 :::`,
           keyTerms: [
-            { term: "Evidence synthesis table", definition: "A table listing each criterion's threshold, result, status and evidence strength, used to make the decision." },
-            { term: "Evidence strength", definition: "A rating of how trustworthy the evidence behind a result is, separate from the result itself." },
-            { term: "Dissent", definition: "A recorded disagreement with the decision by a participant in the decision meeting." },
+            {
+              term: "Evidence synthesis table",
+              definition: "A table listing each criterion's threshold, result, status and evidence strength, used to make the decision.",
+            },
+            {
+              term: "Evidence strength",
+              definition: "A rating of how trustworthy the evidence behind a result is, separate from the result itself.",
+            },
+            {
+              term: "Dissent",
+              definition: "A recorded disagreement with the decision by a participant in the decision meeting.",
+            },
           ],
           exercise: {
             type: "code",
@@ -4503,11 +5295,26 @@ function decide(gates, statuses) {
   return { decision, failedGates, metOrNear, total };
 }`,
             tests: [
-              { name: "the worked example gives iterate", check: "decide(gates, ['near', 'met', 'met']).decision === 'iterate'" },
-              { name: "all met and gates pass gives go", check: "decide(gates, ['met', 'met', 'met']).decision === 'go'" },
-              { name: "a failed gate overrides everything", check: "(() => { const r = decide([{ id: 'g1', passed: true }, { id: 'no-data-breach', passed: false }], ['met', 'met']); return r.decision === 'no-go' && r.failedGates.join(',') === 'no-data-breach'; })()" },
-              { name: "no data counts against the criteria", check: "(() => { const r = decide(gates, ['no data', 'no data', 'near']); return r.decision === 'no-go' && r.metOrNear === 1 && r.total === 3; })()" },
-              { name: "exactly half met or near is iterate, and no statuses is no-go", check: "decide(gates, ['met', 'not met']).decision === 'iterate' && decide(gates, []).decision === 'no-go'" },
+              {
+                name: "the worked example gives iterate",
+                check: "decide(gates, ['near', 'met', 'met']).decision === 'iterate'",
+              },
+              {
+                name: "all met and gates pass gives go",
+                check: "decide(gates, ['met', 'met', 'met']).decision === 'go'",
+              },
+              {
+                name: "a failed gate overrides everything",
+                check: "(() => { const r = decide([{ id: 'g1', passed: true }, { id: 'no-data-breach', passed: false }], ['met', 'met']); return r.decision === 'no-go' && r.failedGates.join(',') === 'no-data-breach'; })()",
+              },
+              {
+                name: "no data counts against the criteria",
+                check: "(() => { const r = decide(gates, ['no data', 'no data', 'near']); return r.decision === 'no-go' && r.metOrNear === 1 && r.total === 3; })()",
+              },
+              {
+                name: "exactly half met or near is iterate, and no statuses is no-go",
+                check: "decide(gates, ['met', 'not met']).decision === 'iterate' && decide(gates, []).decision === 'no-go'",
+              },
             ],
             hints: [
               "Collect failed gate ids with filter and map.",
@@ -4521,17 +5328,17 @@ function decide(gates, statuses) {
               scenario: "The rules produce \"iterate\", but the funder would prefer a \"go\" headline. The decision owner is considering calling the near-miss criterion \"effectively met\".",
               prompt: "What is the honest way to handle this?",
               options: [
-                "Report the rule-based result; if the owner departs from it, record openly what the rules said, what was decided and why",
-                "Relabel the criterion as met, since 0.74 is close to 0.8",
                 "Drop the near criterion from the table",
+                "Relabel the criterion as met, since 0.74 is close to 0.8",
                 "Report only to the funder and skip the teachers",
+                "Report the rule-based result; if the owner departs from it, record openly what the rules said, what was decided and why",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: departures from pre-registered rules can happen, but only transparently.",
-                "This silently moves the goalposts.",
                 "Dropping inconvenient criteria is selective reporting.",
+                "This silently moves the goalposts.",
                 "Participants deserve the same honest account.",
+                "Correct: departures from pre-registered rules can happen, but only transparently.",
               ],
               explain: "The value of pre-registered rules comes from applying them openly, including recording any departure.",
             },
@@ -4610,9 +5417,18 @@ Every pilot ends, even successful ones, because the pilot version is replaced by
 Leaving a "stopped" pilot quietly running: the site still up, the database still holding pupils' pseudonymous records, a teacher still using it with a new class. Unmaintained tools become security risks and processing without a valid agreement. Shut down deliberately and confirm it.
 :::`,
           keyTerms: [
-            { term: "Total cost of ownership", definition: "All costs of running a tool over a period, including one-off, annual and staff-time costs." },
-            { term: "Exit plan", definition: "The planned steps to end a pilot: informing participants, returning or deleting data, closing access and confirming in writing." },
-            { term: "Data return", definition: "Handing personal data back to the controller at the end of a service, as required by the processor contract." },
+            {
+              term: "Total cost of ownership",
+              definition: "All costs of running a tool over a period, including one-off, annual and staff-time costs.",
+            },
+            {
+              term: "Exit plan",
+              definition: "The planned steps to end a pilot: informing participants, returning or deleting data, closing access and confirming in writing.",
+            },
+            {
+              term: "Data return",
+              definition: "Handing personal data back to the controller at the end of a service, as required by the processor contract.",
+            },
           ],
           exercise: {
             type: "code",
@@ -4649,10 +5465,22 @@ function costPerLearnerPerYear(plan) {
   return Math.round((tco / (plan.learners * plan.years)) * 100) / 100;
 }`,
             tests: [
-              { name: "worked example gives 71.82", check: "costPerLearnerPerYear(plan) === 71.82" },
-              { name: "teacher time is included", check: "costPerLearnerPerYear({ ...plan, teacherHoursPerYear: 0 }) === 28.18" },
-              { name: "any number of annual cost lines is summed", check: "costPerLearnerPerYear({ oneOff: 0, annual: { a: 100, b: 200, c: 700 }, teacherHoursPerYear: 0, hourlyCost: 0, learners: 10, years: 1 }) === 100" },
-              { name: "invalid learners or years give null", check: "costPerLearnerPerYear({ ...plan, learners: 0 }) === null && costPerLearnerPerYear({ ...plan, years: 0 }) === null" },
+              {
+                name: "worked example gives 71.82",
+                check: "costPerLearnerPerYear(plan) === 71.82",
+              },
+              {
+                name: "teacher time is included",
+                check: "costPerLearnerPerYear({ ...plan, teacherHoursPerYear: 0 }) === 28.18",
+              },
+              {
+                name: "any number of annual cost lines is summed",
+                check: "costPerLearnerPerYear({ oneOff: 0, annual: { a: 100, b: 200, c: 700 }, teacherHoursPerYear: 0, hourlyCost: 0, learners: 10, years: 1 }) === 100",
+              },
+              {
+                name: "invalid learners or years give null",
+                check: "costPerLearnerPerYear({ ...plan, learners: 0 }) === null && costPerLearnerPerYear({ ...plan, years: 0 }) === null",
+              },
             ],
             hints: [
               "Object.values(plan.annual).reduce((s, v) => s + v, 0) sums the annual lines.",
@@ -4666,15 +5494,15 @@ function costPerLearnerPerYear(plan) {
               options: [
                 "Returning or deleting personal data as the contract requires",
                 "Confirming in writing what was deleted, returned and retained",
-                "Keeping the database running in case the data is useful later",
                 "Revoking credentials and shutting down hosting",
+                "Keeping the database running in case the data is useful later",
               ],
-              answers: [0, 1, 3],
+              answers: [0, 1, 2],
               feedback: [
                 "Yes: Article 28 contracts cover return or deletion at the end of the service.",
                 "Yes: the school needs a record for its own accountability.",
-                "No: retaining data \"in case\" breaks the agreed purpose and retention.",
                 "Yes: abandoned systems become security risks.",
+                "No: retaining data \"in case\" breaks the agreed purpose and retention.",
               ],
               explain: "A clean exit informs people, returns or deletes data, closes access and confirms it in writing.",
             },
@@ -4683,16 +5511,16 @@ function costPerLearnerPerYear(plan) {
               prompt: "In the cost example, why does teacher time matter so much?",
               options: [
                 "It is often the largest cost and is invisible on invoices, so leaving it out makes the tool look far cheaper",
-                "Teachers must be paid extra for any pilot",
                 "Licence costs are always zero",
                 "It is required by WCAG",
+                "Teachers must be paid extra for any pilot",
               ],
               answer: 0,
               feedback: [
                 "Correct: staff time is a real opportunity cost that decision makers need to see.",
-                "Not necessarily extra pay, but time always has a cost.",
                 "Licences may or may not cost money.",
                 "WCAG has nothing to do with costing.",
+                "Not necessarily extra pay, but time always has a cost.",
               ],
               explain: "Total cost of ownership includes staff time, which is often the biggest and least visible cost.",
             },
@@ -4713,15 +5541,15 @@ function costPerLearnerPerYear(plan) {
             scenario: "All gates pass and all three success criteria are met. The exploratory end-quiz comparison shows d = 0.1 with an interval from -0.5 to 0.7.",
             prompt: "Under rules that use only the gates and success criteria, what is the decision, and what should the report say about the quiz?",
             options: [
-              "Go to the next stage; report the quiz result honestly as exploratory and inconclusive",
               "No-go, because the quiz shows no effect",
+              "Go to the next stage; report the quiz result honestly as exploratory and inconclusive",
               "Iterate, because the effect size is small",
               "Go, and leave the quiz result out to avoid confusion",
             ],
-            answer: 0,
+            answer: 1,
             feedback: [
-              "Correct: the rules give go, and exploratory results are reported without driving the decision.",
               "The quiz was not a decision criterion, and an inconclusive interval is not evidence of no effect.",
+              "Correct: the rules give go, and exploratory results are reported without driving the decision.",
               "The rules did not include the effect size.",
               "Omitting results is selective reporting.",
             ],
@@ -4731,17 +5559,17 @@ function costPerLearnerPerYear(plan) {
             type: "single",
             prompt: "What does a good iteration plan change?",
             options: [
-              "Only the parts linked to weak logic-model links, with a new pilot question to test each change",
               "Everything, to make the most of the next round",
-              "Nothing; it just extends the pilot",
               "Whatever teachers request most often",
+              "Only the parts linked to weak logic-model links, with a new pilot question to test each change",
+              "Nothing; it just extends the pilot",
             ],
-            answer: 0,
+            answer: 2,
             feedback: [
-              "Correct: targeted changes can be evaluated.",
               "Changing everything makes it impossible to tell what worked.",
-              "That is an extension, not an iteration.",
               "Requests matter, but changes should target the evidence of weak links.",
+              "Correct: targeted changes can be evaluated.",
+              "That is an extension, not an iteration.",
             ],
             explain: "Iteration targets weak links and keeps the rest stable so the next round is comparable.",
           },
@@ -4756,32 +5584,36 @@ function costPerLearnerPerYear(plan) {
             prompt: "Complete the condition so that a failed gate leads to no-go.",
             language: "javascript",
             code: "if (____ || metOrNear < total / 2) decision = \"no-go\";",
-            accept: ["failedGates.length > 0", "failedGates.length>0", "failedGates.length !== 0", "failedGates.length"],
+            accept: [
+              "failedGates.length > 0",
+              "failedGates.length>0",
+              "failedGates.length !== 0",
+              "failedGates.length",
+            ],
             explain: "Any failed gate overrides the success criteria.",
           },
           {
             type: "multi",
             prompt: "Which are signs that a tool is not yet sustainable? Select all that apply.",
             options: [
-              "Only the pilot team can run or fix it",
-              "It depends on one champion teacher setting it up for colleagues",
-              "There is a named owner with a support budget",
               "Its costs leave out teacher time",
+              "It depends on one champion teacher setting it up for colleagues",
+              "Only the pilot team can run or fix it",
+              "There is a named owner with a support budget",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 1, 2],
             feedback: [
-              "Yes: no owner beyond the pilot team means no future.",
-              "Yes: it will fail when that teacher moves on.",
-              "No: this is a sign of sustainability.",
               "Yes: hidden costs make the decision unreliable.",
+              "Yes: it will fail when that teacher moves on.",
+              "Yes: no owner beyond the pilot team means no future.",
+              "No: this is a sign of sustainability.",
             ],
             explain: "Sustainability needs an owner, a support model, a budget and honest costs, independent of individual enthusiasts.",
           },
           {
             type: "short",
             prompt: "Explain why a no-go decision can be a successful pilot outcome.",
-            modelAnswer:
-              "A pilot exists to answer questions and support a decision. If the evidence shows the tool does not fit real classrooms or does not deliver its intended benefits, stopping saves schools time and money and protects learners from an ineffective tool. The pilot has succeeded at its job of producing a trustworthy decision, and its findings can inform better alternatives.",
+            modelAnswer: "A pilot exists to answer questions and support a decision. If the evidence shows the tool does not fit real classrooms or does not deliver its intended benefits, stopping saves schools time and money and protects learners from an ineffective tool. The pilot has succeeded at its job of producing a trustworthy decision, and its findings can inform better alternatives.",
             keyPoints: [
               "A pilot's purpose is a trustworthy decision, not a positive result",
               "Stopping saves time, money and learners' time",
@@ -4856,20 +5688,44 @@ Leading with the most flattering statistic. "Pupils answered over 4,000 question
 
 Evidence-focused funders and repositories of education research generally expect reports to describe the intervention, implementation, methods and limitations in enough detail for others to judge and, ideally, repeat the work. A pilot report written to that standard, even for a small internal project, can be shared with other schools considering similar tools and becomes the starting point for any later, larger evaluation.`,
           keyTerms: [
-            { term: "Decision brief", definition: "A short document for leaders that leads with the decision, costs, risks and approvals needed." },
-            { term: "Spin", definition: "Presenting results more favourably than the evidence supports, through emphasis, omission or wording." },
-            { term: "Data dictionary", definition: "An appendix defining every field and measure in the pilot data, with sources and units." },
+            {
+              term: "Decision brief",
+              definition: "A short document for leaders that leads with the decision, costs, risks and approvals needed.",
+            },
+            {
+              term: "Spin",
+              definition: "Presenting results more favourably than the evidence supports, through emphasis, omission or wording.",
+            },
+            {
+              term: "Data dictionary",
+              definition: "An appendix defining every field and measure in the pilot data, with sources and units.",
+            },
           ],
           exercise: {
             type: "match",
             title: "Match the audience to what they need first",
             prompt: "Match each audience or reader to what the report version for them should lead with.",
             pairs: [
-              ["Pilot teachers", "What worked in their lessons, what changes next and what is asked of them"],
-              ["Head teacher deciding whether to continue", "The decision, costs including staff time, risks and approvals needed"],
-              ["Funder reviewing the grant", "Evidence quality, methods, limitations and value for money"],
-              ["A team planning a larger evaluation", "Logic model, instruments, fidelity data and effect size intervals"],
-              ["Families of participating pupils", "What happened, what data was kept and deleted, and thanks"],
+              [
+                "Pilot teachers",
+                "What worked in their lessons, what changes next and what is asked of them",
+              ],
+              [
+                "Head teacher deciding whether to continue",
+                "The decision, costs including staff time, risks and approvals needed",
+              ],
+              [
+                "Funder reviewing the grant",
+                "Evidence quality, methods, limitations and value for money",
+              ],
+              [
+                "A team planning a larger evaluation",
+                "Logic model, instruments, fidelity data and effect size intervals",
+              ],
+              [
+                "Families of participating pupils",
+                "What happened, what data was kept and deleted, and thanks",
+              ],
             ],
             explain: "The evidence base is the same, but each audience has a different first question. Lead with the answer to it, and keep the message consistent across versions.",
           },
@@ -4878,17 +5734,17 @@ Evidence-focused funders and repositories of education research generally expect
               type: "single",
               prompt: "Why organise findings by pilot question rather than by data source?",
               options: [
-                "It keeps the report focused on what the pilot set out to learn and makes unanswered questions visible",
                 "It makes the report shorter",
-                "Data sources are confidential",
                 "Funders forbid tables of data sources",
+                "Data sources are confidential",
+                "It keeps the report focused on what the pilot set out to learn and makes unanswered questions visible",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: each question gets an answer with its evidence and strength.",
                 "Length is not the main reason.",
-                "Sources are described openly in the methods.",
                 "No such rule exists.",
+                "Sources are described openly in the methods.",
+                "Correct: each question gets an answer with its evidence and strength.",
               ],
               explain: "Structuring by question links every finding to the pilot's purpose and exposes gaps.",
             },
@@ -4973,9 +5829,18 @@ Encoding this rule, as you will in the exercise, is a useful check on draft repo
 Publishing a case study that names the school and quotes a teacher's praise, months after a pilot whose consent covered only internal evaluation. Even if everyone was happy at the time, it breaks the agreement under which they took part. Ask again, in writing, for any new use.
 :::`,
           keyTerms: [
-            { term: "Limitation", definition: "A weakness in design, sample, measures or implementation, stated with its consequence for interpreting results." },
-            { term: "Null result", definition: "A finding of no detectable difference, which should be reported with the same care as a positive one." },
-            { term: "Indirect identification", definition: "Revealing who someone is through a combination of details rather than their name." },
+            {
+              term: "Limitation",
+              definition: "A weakness in design, sample, measures or implementation, stated with its consequence for interpreting results.",
+            },
+            {
+              term: "Null result",
+              definition: "A finding of no detectable difference, which should be reported with the same care as a positive one.",
+            },
+            {
+              term: "Indirect identification",
+              definition: "Revealing who someone is through a combination of details rather than their name.",
+            },
           ],
           exercise: {
             type: "code",
@@ -4996,11 +5861,26 @@ Return:
   return "descriptive";
 }`,
             tests: [
-              { name: "a non-randomised comparison excluding zero is associational", check: "claimStrength({ design: 'comparison', ciLow: 0.1, ciHigh: 1.2 }) === 'associational'" },
-              { name: "an interval including zero is inconclusive, even when randomised", check: "claimStrength({ design: 'randomised', ciLow: -0.3, ciHigh: 1.1 }) === 'inconclusive'" },
-              { name: "pre-post changes are descriptive only", check: "claimStrength({ design: 'pre-post', ciLow: 2.0, ciHigh: 4.5 }) === 'descriptive'" },
-              { name: "a randomised effect below zero is still causal (a harmful effect)", check: "claimStrength({ design: 'randomised', ciLow: -0.9, ciHigh: -0.2 }) === 'causal'" },
-              { name: "unknown designs default to descriptive", check: "claimStrength({ design: 'case study', ciLow: 1, ciHigh: 2 }) === 'descriptive'" },
+              {
+                name: "a non-randomised comparison excluding zero is associational",
+                check: "claimStrength({ design: 'comparison', ciLow: 0.1, ciHigh: 1.2 }) === 'associational'",
+              },
+              {
+                name: "an interval including zero is inconclusive, even when randomised",
+                check: "claimStrength({ design: 'randomised', ciLow: -0.3, ciHigh: 1.1 }) === 'inconclusive'",
+              },
+              {
+                name: "pre-post changes are descriptive only",
+                check: "claimStrength({ design: 'pre-post', ciLow: 2.0, ciHigh: 4.5 }) === 'descriptive'",
+              },
+              {
+                name: "a randomised effect below zero is still causal (a harmful effect)",
+                check: "claimStrength({ design: 'randomised', ciLow: -0.9, ciHigh: -0.2 }) === 'causal'",
+              },
+              {
+                name: "unknown designs default to descriptive",
+                check: "claimStrength({ design: 'case study', ciLow: 1, ciHigh: 2 }) === 'descriptive'",
+              },
             ],
             hints: [
               "Check the interval first: it overrides the design.",
@@ -5012,17 +5892,17 @@ Return:
               type: "single",
               prompt: "Which limitation statement is most useful to readers?",
               options: [
-                "The end quiz was written by the pilot team and aligned with the tool's items, so differences may overstate effects on broader fractions understanding",
                 "This study has some limitations",
-                "More research is needed",
+                "The end quiz was written by the pilot team and aligned with the tool's items, so differences may overstate effects on broader fractions understanding",
                 "The sample was small",
+                "More research is needed",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: it names the limitation and its consequence for interpretation.",
                 "Vague; readers cannot act on it.",
-                "A catch-all that says nothing specific.",
+                "Correct: it names the limitation and its consequence for interpretation.",
                 "True but missing the consequence.",
+                "A catch-all that says nothing specific.",
               ],
               explain: "Good limitations say what the weakness is and how it should change the reader's interpretation.",
             },
@@ -5031,17 +5911,17 @@ Return:
               scenario: "A marketing colleague wants to publish a case study naming one pilot school and quoting a teacher. The pilot consent covered internal evaluation only.",
               prompt: "What should happen?",
               options: [
+                "Publish after the data retention period ends",
+                "Publish without the school's name but with the quote and the trust's name",
                 "Ask the school and teacher for new, written consent for this specific use, and accept a refusal",
                 "Publish, because the teacher was positive",
-                "Publish without the school's name but with the quote and the trust's name",
-                "Publish after the data retention period ends",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
+                "Retention periods do not create consent for new uses.",
+                "The trust name plus a quote may still identify the school and teacher.",
                 "Correct: a new use needs new consent.",
                 "Positive feedback is not consent to publicity.",
-                "The trust name plus a quote may still identify the school and teacher.",
-                "Retention periods do not create consent for new uses.",
               ],
               explain: "Participants agreed to a specific use. Any new use, especially promotional, needs fresh, explicit consent.",
             },
@@ -5117,8 +5997,14 @@ Return:
 - [Technical Documentation](#/course/technical-documentation): write the guides, READMEs and decision records a sustainable tool needs.
 - [Cybersecurity Fundamentals](#/course/cybersecurity-fundamentals): strengthen the security side of running a service for schools.`,
           keyTerms: [
-            { term: "Pilot artefact", definition: "A document or component produced at one stage of the pilot that later stages depend on, such as the logic model or logging plan." },
-            { term: "Revision checklist", definition: "A list of capabilities to confirm before attempting the capstone." },
+            {
+              term: "Pilot artefact",
+              definition: "A document or component produced at one stage of the pilot that later stages depend on, such as the logic model or logging plan.",
+            },
+            {
+              term: "Revision checklist",
+              definition: "A list of capabilities to confirm before attempting the capstone.",
+            },
           ],
           exercise: {
             type: "reflect",
@@ -5162,17 +6048,17 @@ Return:
             type: "single",
             prompt: "Which statement belongs in the leadership brief rather than only in the funder report?",
             options: [
-              "The decision, the cost per pupil per year including teacher time, and the approvals needed",
+              "Every interview transcript",
               "The full codebook used for qualitative analysis",
               "The formula for the design effect",
-              "Every interview transcript",
+              "The decision, the cost per pupil per year including teacher time, and the approvals needed",
             ],
-            answer: 0,
+            answer: 3,
             feedback: [
-              "Correct: leaders need the decision, cost, risks and approvals.",
+              "Transcripts are not shared and would risk identification.",
               "Codebooks belong in appendices of the full report.",
               "Methods detail belongs in the full report.",
-              "Transcripts are not shared and would risk identification.",
+              "Correct: leaders need the decision, cost, risks and approvals.",
             ],
             explain: "Leadership briefs lead with what leaders must decide and what it will cost.",
           },
@@ -5181,16 +6067,16 @@ Return:
             prompt: "Which practices make charts in a pilot report honest? Select all that apply.",
             options: [
               "Starting bar chart axes at zero",
+              "Showing usage by week rather than only an average",
               "Showing intervals around estimates",
               "Showing only the three best classes",
-              "Showing usage by week rather than only an average",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 1, 2],
             feedback: [
               "Yes: truncated axes exaggerate differences.",
+              "Yes: trends reveal novelty effects.",
               "Yes: uncertainty is part of the result.",
               "No: cherry-picking classes misleads.",
-              "Yes: trends reveal novelty effects.",
             ],
             explain: "Honest charts avoid visual exaggeration, show uncertainty and include all the relevant data.",
           },
@@ -5200,16 +6086,16 @@ Return:
             prompt: "Which sentence fits the evidence?",
             options: [
               "The pilot could not tell whether the tool affected quiz scores",
-              "Pilot classes scored higher than comparison classes, showing the tool works",
-              "The tool improved quiz scores",
               "The tool had no effect on quiz scores",
+              "The tool improved quiz scores",
+              "Pilot classes scored higher than comparison classes, showing the tool works",
             ],
             answer: 0,
             feedback: [
               "Correct: an interval including zero is inconclusive.",
-              "This overclaims: the interval includes zero and the design is not randomised.",
-              "Causal language is not supported.",
               "Inconclusive is not the same as no effect.",
+              "Causal language is not supported.",
+              "This overclaims: the interval includes zero and the design is not randomised.",
             ],
             explain: "When an interval includes zero, the honest description is inconclusive, whatever the design.",
           },
@@ -5223,16 +6109,16 @@ Return:
             type: "single",
             prompt: "What should participants receive before results are presented at a public conference?",
             options: [
+              "The raw pupil-level dataset",
               "A clear account of the results in a form they can understand",
               "Nothing; academic audiences come first",
-              "The raw pupil-level dataset",
               "A marketing brochure",
             ],
-            answer: 0,
+            answer: 1,
             feedback: [
+              "Pupil-level data should not be distributed.",
               "Correct: participants should hear results first.",
               "Participants contributed their time and data and deserve to know first.",
-              "Pupil-level data should not be distributed.",
               "Marketing is not reporting.",
             ],
             explain: "Ethical sharing puts participants first and uses formats they can understand.",
@@ -5240,8 +6126,7 @@ Return:
           {
             type: "short",
             prompt: "Write one limitation for a pilot in which the team that built the tool also ran the evaluation, including its consequence and one mitigation.",
-            modelAnswer:
-              "The evaluation was carried out by the team that built the tool, so interpretation may be biased towards positive findings, and teachers may have been more positive in interviews with the people who made it. This was partly mitigated by pre-registered go/no-go criteria, an independent decision owner and anonymous surveys.",
+            modelAnswer: "The evaluation was carried out by the team that built the tool, so interpretation may be biased towards positive findings, and teachers may have been more positive in interviews with the people who made it. This was partly mitigated by pre-registered go/no-go criteria, an independent decision owner and anonymous surveys.",
             keyPoints: [
               "Names the conflict of interest",
               "States the consequence: possible bias in interpretation or responses",
@@ -5483,17 +6368,17 @@ Use synthetic identifiers such as \`learner-0042\` everywhere. Never collect rea
         scenario: "A founder asks you to \"pilot our AI essay-feedback tool in three schools to prove it raises grades\".",
         prompt: "Which response reflects the course?",
         options: [
+          "Agree, and choose the three schools most excited about AI",
+          "Decline, because AI tools should never be piloted",
           "Start with discovery to confirm the problem, frame pilot questions about feasibility and early promise, and explain that a small pilot cannot prove an effect on grades",
           "Agree, and measure grades before and after in the three schools",
-          "Decline, because AI tools should never be piloted",
-          "Agree, and choose the three schools most excited about AI",
         ],
-        answer: 0,
+        answer: 2,
         feedback: [
+          "Choosing only enthusiasts introduces selection bias.",
+          "AI tools can be piloted responsibly; the issue is framing and evidence.",
           "Correct: problem first, realistic pilot questions and honesty about what a pilot can show.",
           "An uncontrolled pre/post change cannot prove the tool raised grades.",
-          "AI tools can be piloted responsibly; the issue is framing and evidence.",
-          "Choosing only enthusiasts introduces selection bias.",
         ],
         explain: "Pilots answer feasibility and early-promise questions about an evidenced problem; proving impact needs larger, controlled designs.",
       },
@@ -5501,16 +6386,16 @@ Use synthetic identifiers such as \`learner-0042\` everywhere. Never collect rea
         type: "multi",
         prompt: "Which statements about triangulating discovery themes are correct? Select all that apply.",
         options: [
-          "Count distinct sources, not mentions",
           "Support from more than one type of evidence strengthens a theme",
           "A theme mentioned many times by one teacher is strongly supported",
+          "Count distinct sources, not mentions",
           "Themes should be checked with participants before designing the pilot",
         ],
-        answers: [0, 1, 3],
+        answers: [0, 2, 3],
         feedback: [
-          "Yes: repeated mentions from one source are not independent.",
           "Yes: for example interviews plus observation.",
           "No: that is one source, however often it is mentioned.",
+          "Yes: repeated mentions from one source are not independent.",
           "Yes: member checking catches misreadings.",
         ],
         explain: "Triangulation looks for independent support across sources and types, and member checking confirms the reading.",
@@ -5519,17 +6404,17 @@ Use synthetic identifiers such as \`learner-0042\` everywhere. Never collect rea
         type: "single",
         prompt: "In a logic model, which is an outcome?",
         options: [
-          "Teachers reteach common misconceptions sooner",
           "Number of practice checks completed",
           "Hours of teacher training delivered",
           "Number of summary page views",
+          "Teachers reteach common misconceptions sooner",
         ],
-        answer: 0,
+        answer: 3,
         feedback: [
-          "Correct: a change in practice caused by the outputs.",
           "An output: a countable product of the activities.",
           "An input or activity.",
           "An output measuring usage.",
+          "Correct: a change in practice caused by the outputs.",
         ],
         explain: "Outcomes are changes the outputs are meant to cause; outputs count what was done.",
       },
@@ -5547,16 +6432,16 @@ Use synthetic identifiers such as \`learner-0042\` everywhere. Never collect rea
         prompt: "What should happen?",
         options: [
           "Remove the field; it fails data minimisation and is not needed for any pilot question",
-          "Keep it but store it encrypted",
           "Keep it for five years in case it becomes useful",
           "Keep it but hash it",
+          "Keep it but store it encrypted",
         ],
         answer: 0,
         feedback: [
           "Correct: no current purpose means no collection.",
-          "Encryption does not justify collecting unnecessary data.",
           "Long retention makes the problem worse.",
           "Hashed postcodes can often be re-identified and still lack a purpose.",
+          "Encryption does not justify collecting unnecessary data.",
         ],
         explain: "Under data protection by design, collect only what serves a stated purpose.",
       },
@@ -5570,16 +6455,16 @@ Use synthetic identifiers such as \`learner-0042\` everywhere. Never collect rea
         type: "single",
         prompt: "Why does every event in the logging plan name the indicator it serves?",
         options: [
+          "To make events larger",
           "So the evaluation has a documented source for each measure and events with no purpose can be removed",
           "Because LTI requires it",
-          "To make events larger",
           "So teachers can be ranked by usage",
         ],
-        answer: 0,
+        answer: 1,
         feedback: [
+          "Size is irrelevant.",
           "Correct: traceability supports both evaluation and minimisation.",
           "LTI does not define your logging plan.",
-          "Size is irrelevant.",
           "Ranking teachers is exactly the misuse to avoid.",
         ],
         explain: "Indicator-to-event traceability serves evaluation and privacy at once.",
@@ -5588,7 +6473,11 @@ Use synthetic identifiers such as \`learner-0042\` everywhere. Never collect rea
         type: "debug",
         prompt: "This readiness gate should block launch if any must item is open, but it launches anyway. Click the faulty line.",
         language: "javascript",
-        code: "function readinessGate(items) {\n  const blockers = items.filter((i) => i.level === \"must\" && !i.done).map((i) => i.id);\n  const warnings = items.filter((i) => i.level === \"should\" && !i.done).map((i) => i.id);\n  return { ready: warnings.length === 0, blockers, warnings };\n}",
+        code: `function readinessGate(items) {
+  const blockers = items.filter((i) => i.level === "must" && !i.done).map((i) => i.id);
+  const warnings = items.filter((i) => i.level === "should" && !i.done).map((i) => i.id);
+  return { ready: warnings.length === 0, blockers, warnings };
+}`,
         answerLine: 4,
         fix: "  return { ready: blockers.length === 0, blockers, warnings };",
         explain: "Readiness depends on blockers (open must items), not warnings.",
@@ -5596,26 +6485,26 @@ Use synthetic identifiers such as \`learner-0042\` everywhere. Never collect rea
       {
         type: "single",
         prompt: "A weekly usage report shows class 7G with 2 active learners. With a suppression threshold of 5, what should it show?",
-        options: ["\"Fewer than 5\" instead of 2", "2", "0", "The two learner ids"],
-        answer: 0,
+        options: ["2", "The two learner ids", "\"Fewer than 5\" instead of 2", "0"],
+        answer: 2,
         feedback: [
-          "Correct: counts below k are suppressed.",
           "Small counts can identify individuals.",
-          "Showing 0 would be false.",
           "Listing ids defeats the purpose of aggregation.",
+          "Correct: counts below k are suppressed.",
+          "Showing 0 would be false.",
         ],
         explain: "Small-cell suppression hides counts below the threshold to protect individuals.",
       },
       {
         type: "single",
         prompt: "Ten classes of 30 pupils with an intraclass correlation of 0.1 have a design effect of about:",
-        options: ["3.9", "1.1", "30", "0.39"],
-        answer: 0,
+        options: ["1.1", "0.39", "30", "3.9"],
+        answer: 3,
         feedback: [
-          "Correct: 1 + 29 x 0.1 = 3.9.",
           "This forgets to multiply by m - 1.",
-          "This treats the class as a single pupil.",
           "The design effect is never below 1 for positive ICC.",
+          "This treats the class as a single pupil.",
+          "Correct: 1 + 29 x 0.1 = 3.9.",
         ],
         explain: "Design effect = 1 + (m - 1) x ICC = 1 + 29 x 0.1 = 3.9, so 300 pupils carry about 77 pupils' worth of information.",
       },
@@ -5623,17 +6512,17 @@ Use synthetic identifiers such as \`learner-0042\` everywhere. Never collect rea
         type: "multi",
         prompt: "Which are correct about Cohen's d and Hedges' g? Select all that apply.",
         options: [
-          "d divides the mean difference by a pooled sample standard deviation",
-          "g applies a small-sample correction that makes it slightly smaller than d",
           "A pre/post d without a comparison group estimates the tool's effect",
           "In pilot-sized samples, the interval around d is usually wide",
+          "d divides the mean difference by a pooled sample standard deviation",
+          "g applies a small-sample correction that makes it slightly smaller than d",
         ],
-        answers: [0, 1, 3],
+        answers: [1, 2, 3],
         feedback: [
-          "Yes: weighted by n - 1.",
-          "Yes: J = 1 - 3 / (4(n1 + n2) - 9).",
           "No: it mixes the tool with ordinary learning and testing effects.",
           "Yes: small samples give very uncertain estimates.",
+          "Yes: weighted by n - 1.",
+          "Yes: J = 1 - 3 / (4(n1 + n2) - 9).",
         ],
         explain: "Compute d and g correctly, report intervals, and do not treat pre/post changes as effects.",
       },
@@ -5672,15 +6561,15 @@ Use synthetic identifiers such as \`learner-0042\` everywhere. Never collect rea
         type: "single",
         prompt: "Which report sentence matches a non-randomised comparison whose interval excludes zero?",
         options: [
-          "Pilot classes scored higher than comparison classes; the design cannot show that the tool caused this",
           "The tool caused higher scores",
+          "Pilot classes scored higher than comparison classes; the design cannot show that the tool caused this",
           "The tool had no effect",
           "The pilot could not tell whether there was any difference",
         ],
-        answer: 0,
+        answer: 1,
         feedback: [
-          "Correct: associational language with an honest limitation.",
           "Causal language needs a randomised design.",
+          "Correct: associational language with an honest limitation.",
           "The interval excludes zero, so this is not supported.",
           "The difference was detected; its cause is what remains uncertain.",
         ],
@@ -5689,8 +6578,7 @@ Use synthetic identifiers such as \`learner-0042\` everywhere. Never collect rea
       {
         type: "short",
         prompt: "Explain how pre-registered go/no-go criteria protect teachers, learners and decision makers in a pilot.",
-        modelAnswer:
-          "Writing gates, thresholds and decision rules before data exists means results cannot be reinterpreted to fit what the team hopes. Teachers know their effort feeds a real decision, learners are protected by must-pass gates on safety, privacy and accessibility, and decision makers get a trustworthy, reproducible recommendation, including a genuine possibility of stopping.",
+        modelAnswer: "Writing gates, thresholds and decision rules before data exists means results cannot be reinterpreted to fit what the team hopes. Teachers know their effort feeds a real decision, learners are protected by must-pass gates on safety, privacy and accessibility, and decision makers get a trustworthy, reproducible recommendation, including a genuine possibility of stopping.",
         keyPoints: [
           "Criteria fixed before data prevent moving the goalposts",
           "Gates protect learners' safety, privacy and access",
