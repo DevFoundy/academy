@@ -20,4 +20,5 @@ export const ROSTER = [
   // School F — Education & Learning Design (DFA-0751–0800; each track appends its own IDs below)
   // Learning Community Leadership (DFA-0791–0800)
   "welcoming-new-learners",
+  "study-group-agreements",
 ];

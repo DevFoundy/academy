@@ -1661,6 +1661,126 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "study-group-agreements",
+  "status": "published",
+  "code": "DFA-0792",
+  "track": "Learning Community Leadership",
+  "title": "Study Group Agreements",
+  "subtitle": "Write the norms and guidelines your group will actually live by",
+  "summary": "Turn a study group's unwritten rules into a short agreement the members write together, add community guidelines with a clear reporting path, and keep both alive as the group changes.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "study groups",
+   "group agreements",
+   "community guidelines",
+   "code of conduct",
+   "norms",
+   "psychological safety",
+   "tuckman",
+   "facilitation",
+   "decision making",
+   "consent",
+   "consensus",
+   "reporting",
+   "contributor covenant",
+   "dfa-0792",
+   "learning community leadership"
+  ],
+  "skills": [
+   "Identify a group's implicit norms and turn the important ones into explicit agreements",
+   "Use Tuckman's stages to anticipate what a group needs from its agreement",
+   "Facilitate a session in which members draft an agreement together",
+   "Choose and explain a decision-making method: consent, consensus or majority",
+   "Write community guidelines with expected and unacceptable behaviour, scope, a reporting path and consequences",
+   "Adapt an existing code of conduct with attribution instead of inventing one",
+   "Introduce, review, amend and uphold an agreement over time"
+  ],
+  "prerequisites": [
+   "welcoming-new-learners"
+  ],
+  "updated": "2026-12",
+  "hours": 6.5,
+  "minutes": 378,
+  "lessons": 12,
+  "modules": [
+   {
+    "id": "why-agreements",
+    "title": "Why agreements matter",
+    "lessons": [
+     {
+      "id": "norms-nobody-wrote-down",
+      "title": "Norms: the rules nobody wrote down"
+     },
+     {
+      "id": "how-groups-form",
+      "title": "How groups form: Tuckman's stages"
+     },
+     {
+      "id": "agreements-and-psychological-safety",
+      "title": "Agreements that build psychological safety"
+     }
+    ]
+   },
+   {
+    "id": "drafting-together",
+    "title": "Drafting agreements together",
+    "lessons": [
+     {
+      "id": "goals-attendance-preparation",
+      "title": "Goals, attendance and preparation"
+     },
+     {
+      "id": "roles-and-channels",
+      "title": "Roles and channels that keep sessions running"
+     },
+     {
+      "id": "how-the-group-decides",
+      "title": "How the group decides"
+     }
+    ]
+   },
+   {
+    "id": "guidelines-and-codes",
+    "title": "Community guidelines and codes of conduct",
+    "lessons": [
+     {
+      "id": "agreements-to-guidelines",
+      "title": "From agreements to community guidelines"
+     },
+     {
+      "id": "reporting-and-consequences",
+      "title": "Reporting paths and a consequences ladder"
+     },
+     {
+      "id": "adapting-an-existing-code",
+      "title": "Adapt, don't invent: using an existing code"
+     }
+    ]
+   },
+   {
+    "id": "living-agreements",
+    "title": "Living agreements",
+    "lessons": [
+     {
+      "id": "newcomers-and-reviews",
+      "title": "Keeping the agreement alive: newcomers and reviews"
+     },
+     {
+      "id": "handling-breaches-early",
+      "title": "Handling breaches early and kindly"
+     },
+     {
+      "id": "review-agreements-that-last",
+      "title": "Review: agreements that last"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Develop community guidelines",
+  "outline": null
+ },
+ {
   "id": "technical-documentation",
   "status": "published",
   "code": null,
