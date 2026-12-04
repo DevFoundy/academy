@@ -28,6 +28,7 @@ export const ROSTER = [
   "interactive-tutorial-authoring",
   "curriculum-mapping-studio",
   "instructional-quality-reviews",
+  "create-a-complete-mini-course",
   // Educational Technology (DFA-0781–0790)
   "learning-platform-basics",
   "digital-classroom-accessibility",

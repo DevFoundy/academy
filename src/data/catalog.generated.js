@@ -1063,6 +1063,247 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "create-a-complete-mini-course",
+  "status": "published",
+  "code": "DFA-0770",
+  "track": "Instructional Design",
+  "title": "Create a Complete Mini Course",
+  "subtitle": "Plan, build, test and pilot one short course from start to finish",
+  "summary": "A guided studio in which you take one 45 to 90 minute mini-course from scoping and learner analysis through design, prototyping, development, review and a pilot to an evaluation report and launch plan.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "instructional design",
+   "course design",
+   "capstone",
+   "project planning",
+   "scope statement",
+   "needs analysis",
+   "learner analysis",
+   "task analysis",
+   "design document",
+   "alignment matrix",
+   "prototyping",
+   "user testing",
+   "pilot",
+   "evaluation",
+   "portfolio"
+  ],
+  "skills": [
+   "Scope and plan a short course project with a schedule and risk log",
+   "Conduct needs, learner and task analysis and decide when training is the answer",
+   "Write an aligned outcome set and alignment matrix for a mini-course",
+   "Write a course design document and secure sign-off",
+   "Prototype a lesson and test it with representative learners",
+   "Develop, review and pilot a complete mini-course",
+   "Evaluate a course and plan its launch and maintenance"
+  ],
+  "prerequisites": [
+   "writing-measurable-learning-outcomes",
+   "lesson-storyboarding",
+   "aligning-practice-and-assessment",
+   "microlearning-production",
+   "interactive-tutorial-authoring",
+   "instructional-quality-reviews"
+  ],
+  "updated": "2026-12",
+  "hours": 27.5,
+  "minutes": 1649,
+  "lessons": 32,
+  "modules": [
+   {
+    "id": "scoping-the-project",
+    "title": "Scoping the project",
+    "lessons": [
+     {
+      "id": "choosing-a-project",
+      "title": "Choosing a project you can finish"
+     },
+     {
+      "id": "scope-statements-and-constraints",
+      "title": "Scope statements and constraints"
+     },
+     {
+      "id": "plan-schedule-and-risk-log",
+      "title": "The project plan, working model and risk log"
+     }
+    ]
+   },
+   {
+    "id": "needs-and-learner-analysis",
+    "title": "Needs and learner analysis",
+    "lessons": [
+     {
+      "id": "needs-analysis",
+      "title": "Needs analysis: is training the answer?"
+     },
+     {
+      "id": "learner-analysis",
+      "title": "Learner analysis"
+     },
+     {
+      "id": "interviewing-ethically",
+      "title": "Interviewing learners and subject experts ethically"
+     },
+     {
+      "id": "learner-profile-and-task-analysis",
+      "title": "The learner profile and task analysis"
+     }
+    ]
+   },
+   {
+    "id": "outcomes-and-alignment",
+    "title": "Outcomes and alignment",
+    "lessons": [
+     {
+      "id": "writing-the-outcome-set",
+      "title": "Writing the mini-course outcome set"
+     },
+     {
+      "id": "building-the-alignment-matrix",
+      "title": "Building the alignment matrix"
+     },
+     {
+      "id": "trace-and-time-budget",
+      "title": "Tracing outcomes and checking the time budget"
+     }
+    ]
+   },
+   {
+    "id": "the-design-document",
+    "title": "The design document",
+    "lessons": [
+     {
+      "id": "design-document-contents",
+      "title": "What a course design document contains"
+     },
+     {
+      "id": "recording-design-decisions",
+      "title": "Recording design decisions with their rationale"
+     },
+     {
+      "id": "template-and-sign-off",
+      "title": "A reusable template and getting sign-off"
+     }
+    ]
+   },
+   {
+    "id": "prototype-and-early-test",
+    "title": "Prototype and early test",
+    "lessons": [
+     {
+      "id": "storyboard-to-prototype",
+      "title": "From storyboard to working prototype"
+     },
+     {
+      "id": "testing-with-learners",
+      "title": "Testing the prototype with two or three learners"
+     },
+     {
+      "id": "deciding-what-to-change",
+      "title": "Deciding what to change"
+     }
+    ]
+   },
+   {
+    "id": "developing-content",
+    "title": "Developing content",
+    "lessons": [
+     {
+      "id": "style-guide-and-writing-to-time",
+      "title": "A style guide, a production checklist and writing to time"
+     },
+     {
+      "id": "producing-media-within-constraints",
+      "title": "Producing media within constraints"
+     },
+     {
+      "id": "building-and-versioning",
+      "title": "Building in the platform and managing versions"
+     }
+    ]
+   },
+   {
+    "id": "developing-assessment",
+    "title": "Developing assessment",
+    "lessons": [
+     {
+      "id": "building-the-final-assessment",
+      "title": "Building the end-of-course assessment from the design document"
+     },
+     {
+      "id": "feedback-and-pass-marks",
+      "title": "Writing feedback and setting pass marks"
+     },
+     {
+      "id": "item-tryout-and-accessible-assessment",
+      "title": "Trying out items and making assessment accessible"
+     }
+    ]
+   },
+   {
+    "id": "quality-and-accessibility-review",
+    "title": "Quality and accessibility review",
+    "lessons": [
+     {
+      "id": "self-review-against-a-rubric",
+      "title": "Self-review against a quality rubric"
+     },
+     {
+      "id": "accessibility-spot-checks",
+      "title": "Accessibility spot checks: keyboard, screen reader, phone and captions"
+     },
+     {
+      "id": "expert-review-and-issue-log",
+      "title": "Expert and governance review, the issue log and what to fix before the pilot"
+     }
+    ]
+   },
+   {
+    "id": "pilot-and-evaluation",
+    "title": "Pilot and evaluation",
+    "lessons": [
+     {
+      "id": "planning-the-pilot",
+      "title": "Planning the pilot"
+     },
+     {
+      "id": "running-the-pilot-and-collecting-data",
+      "title": "Running the pilot and collecting data"
+     },
+     {
+      "id": "evaluation-report-and-launch-decision",
+      "title": "Analysing results, the evaluation report and the launch decision"
+     }
+    ]
+   },
+   {
+    "id": "launch-maintenance-and-portfolio",
+    "title": "Launch, maintenance and portfolio",
+    "lessons": [
+     {
+      "id": "launch-and-communication-plan",
+      "title": "Launch, communication and support"
+     },
+     {
+      "id": "maintenance-and-retirement",
+      "title": "Maintenance, review dates and retiring content"
+     },
+     {
+      "id": "portfolio-case-study",
+      "title": "Presenting the project as a portfolio case study"
+     },
+     {
+      "id": "course-review",
+      "title": "Course review and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A complete, piloted mini-course",
+  "outline": null
+ },
+ {
   "id": "curriculum-mapping-studio",
   "status": "published",
   "code": "DFA-0768",
