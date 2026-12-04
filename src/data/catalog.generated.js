@@ -528,6 +528,123 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "attention-and-cognitive-load",
+  "status": "published",
+  "code": "DFA-0752",
+  "track": "Learning Science",
+  "title": "Attention and Cognitive Load",
+  "subtitle": "Why attention is limited and how to design learning that respects it",
+  "summary": "Learn how selective attention and working memory limit what learners can take in, what cognitive load theory says about intrinsic and extraneous load, and how worked examples, integrated formats, segmenting and fading guidance reduce wasted effort.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "learning science",
+   "attention",
+   "selective attention",
+   "multitasking",
+   "task switching",
+   "cognitive load theory",
+   "working memory",
+   "element interactivity",
+   "worked examples",
+   "split attention",
+   "multimedia learning",
+   "expertise reversal",
+   "instructional design"
+  ],
+  "skills": [
+   "Explain why attention and working memory limit learning",
+   "Diagnose task switching, interruptions and seductive details in learning environments",
+   "Distinguish intrinsic from extraneous cognitive load in real material",
+   "Use worked examples, completion problems and fading guidance",
+   "Apply split-attention, redundancy, modality, coherence and signalling principles",
+   "Segment complex material and plan pre-training",
+   "Evaluate claims about attention and cognitive load as established, contested or unsupported",
+   "Audit and redesign learning material, then check the redesign with real learners"
+  ],
+  "prerequisites": [],
+  "updated": "2026-12",
+  "hours": 6,
+  "minutes": 372,
+  "lessons": 12,
+  "modules": [
+   {
+    "id": "attention-and-its-limits",
+    "title": "Attention and its limits",
+    "lessons": [
+     {
+      "id": "selective-attention",
+      "title": "Selective attention: a bottleneck, not a spotlight"
+     },
+     {
+      "id": "multitasking-and-task-switching",
+      "title": "Multitasking and task switching"
+     },
+     {
+      "id": "attention-in-learning-environments",
+      "title": "Attention in learning environments"
+     }
+    ]
+   },
+   {
+    "id": "cognitive-load-theory",
+    "title": "Cognitive load theory",
+    "lessons": [
+     {
+      "id": "working-memory-and-element-interactivity",
+      "title": "Working memory and element interactivity"
+     },
+     {
+      "id": "intrinsic-and-extraneous-load",
+      "title": "Intrinsic and extraneous load"
+     },
+     {
+      "id": "measuring-cognitive-load",
+      "title": "Measuring cognitive load"
+     }
+    ]
+   },
+   {
+    "id": "design-that-reduces-load",
+    "title": "Design that reduces load",
+    "lessons": [
+     {
+      "id": "worked-examples-and-completion-problems",
+      "title": "Worked examples and completion problems"
+     },
+     {
+      "id": "split-attention-redundancy-modality-coherence",
+      "title": "Split attention, redundancy, modality and coherence"
+     },
+     {
+      "id": "segmenting-and-pre-training",
+      "title": "Segmenting and pre-training"
+     }
+    ]
+   },
+   {
+    "id": "expertise-and-limits",
+    "title": "Expertise and limits",
+    "lessons": [
+     {
+      "id": "expertise-reversal-and-fading",
+      "title": "Expertise reversal and fading guidance"
+     },
+     {
+      "id": "critiques-and-boundaries-of-clt",
+      "title": "Critiques and boundaries of cognitive load theory"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Cognitive load audit and redesign",
+  "outline": null
+ },
+ {
   "id": "build-an-educational-tool-pilot",
   "status": "published",
   "code": "DFA-0790",

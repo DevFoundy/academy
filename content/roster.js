@@ -20,6 +20,7 @@ export const ROSTER = [
   // School F — Education & Learning Design (DFA-0751–0800; each track appends its own IDs below)
   // Learning Science (DFA-0751–0760)
   "memory-and-retrieval-basics",
+  "attention-and-cognitive-load",
   // Educational Technology (DFA-0781–0790)
   "learning-platform-basics",
   "digital-classroom-accessibility",

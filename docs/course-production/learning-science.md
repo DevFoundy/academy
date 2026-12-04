@@ -32,7 +32,7 @@ Tick an item only after it has actually been done **and** verified. A landing pa
 | Code | Course id | Level | Status |
 |---|---|---|---|
 | DFA-0751 | memory-and-retrieval-basics | Foundation | ready for release (~6 h, 12 lessons) |
-| DFA-0752 | attention-and-cognitive-load | Foundation | not started |
+| DFA-0752 | attention-and-cognitive-load | Foundation | ready for release (~6 h, 12 lessons) |
 | DFA-0753 | motivation-and-learner-agency | Foundation | not started |
 | DFA-0754 | designing-practice-activities | Builder | not started |
 | DFA-0755 | feedback-that-improves-learning | Builder | not started |
@@ -78,24 +78,26 @@ Tick an item only after it has actually been done **and** verified. A landing pa
 QA notes (2026-12-04): all 18 routes render (12 lessons, 4 module assessments, capstone, final) at 375px with no horizontal overflow; the catalogue card shows DFA-0751 and the Track filter works; module 1 assessment fails with 0/5 and per-question feedback, then passes with 5/5 and the result persists; lesson completion, a capstone milestone and the in-browser JavaScript exercise (starter fails, solution passes 6/6) all work; progress survives a reload (1/12 lessons, 1/5 assessments); desktop 1400px three-pane layout checked in the dark theme.
 
 ### DFA-0752 — Attention and Cognitive Load (`attention-and-cognitive-load`)
-- [ ] Course metadata completed
-- [ ] Curriculum and module structure completed
-- [ ] All lessons fully written
-- [ ] Examples and exercises completed
-- [ ] Knowledge checks completed
-- [ ] Module assessments completed
-- [ ] Final assessment completed
-- [ ] Answer explanations completed
-- [ ] Capstone project completed
-- [ ] References verified
-- [ ] Course registered in Academy
-- [ ] Navigation and routing verified
-- [ ] Progress tracking tested
-- [ ] Responsive layout tested
-- [ ] Content quality reviewed
-- [ ] Build and validation passed
-- [ ] Course ready for release
+- [x] Course metadata completed
+- [x] Curriculum and module structure completed
+- [x] All lessons fully written
+- [x] Examples and exercises completed
+- [x] Knowledge checks completed
+- [x] Module assessments completed
+- [x] Final assessment completed
+- [x] Answer explanations completed
+- [x] Capstone project completed
+- [x] References verified
+- [x] Course registered in Academy
+- [x] Navigation and routing verified
+- [x] Progress tracking tested
+- [x] Responsive layout tested
+- [x] Content quality reviewed
+- [x] Build and validation passed
+- [x] Course ready for release
 - [ ] Deployment verified on the live website
+
+QA notes (2026-12-04): independent accuracy review (about a dozen findings: overstated labels, unsupported citation details, ambiguous order/classify keys, weak switchCost tests, a ceiling-effect scenario) fixed; answer positions permuted (A–D spread); all 18 routes render at 375px with no overflow; module 1 assessment 0/6 then 6/6 and persisted; lesson completion, capstone milestone and progress persist across reload; switchCost exercise passes 6/6 in the browser (starter fails in the validator).
 
 ### DFA-0753 — Motivation and Learner Agency (`motivation-and-learner-agency`)
 - [ ] Course metadata completed
