@@ -33,4 +33,5 @@ export const ROSTER = [
   "explaining-concepts-with-examples",
   "running-a-beginner-workshop",
   "asking-better-teaching-questions",
+  "inclusive-group-learning",
 ];

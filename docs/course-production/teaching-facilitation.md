@@ -16,7 +16,7 @@ Shared infrastructure: `origin/infra/education-school` @ `6bab798` (Learning Sci
 | DFA-0774 | Peer Instruction Techniques | Builder | not started | — |
 | DFA-0775 | Supporting Struggling Learners | Builder | not started | — |
 | DFA-0776 | Online Classroom Facilitation | Builder | not started | — |
-| DFA-0777 | Inclusive Group Learning | Builder | not started | — |
+| DFA-0777 | Inclusive Group Learning | Builder | ready, awaiting deploy | — |
 | DFA-0778 | Mentor Feedback Calibration | Advanced | not started | — |
 | DFA-0779 | Facilitator Training Program Design | Advanced | not started | — |
 | DFA-0780 | Lead a Project Based Learning Session | Advanced | not started | — |
@@ -153,23 +153,23 @@ The same 18 items apply to every course.
 
 ### DFA-0777 — Inclusive Group Learning (`inclusive-group-learning`)
 
-- [ ] Course metadata completed
-- [ ] Curriculum and module structure completed
-- [ ] All lessons fully written
-- [ ] Examples and exercises completed
-- [ ] Knowledge checks completed
-- [ ] Module assessments completed
-- [ ] Final assessment completed
-- [ ] Answer explanations completed
-- [ ] Capstone project completed
-- [ ] References verified
-- [ ] Course registered in Academy
-- [ ] Navigation and routing verified
-- [ ] Progress tracking tested
-- [ ] Responsive layout tested
-- [ ] Content quality reviewed
-- [ ] Build and validation passed
-- [ ] Course ready for release
+- [x] Course metadata completed
+- [x] Curriculum and module structure completed
+- [x] All lessons fully written
+- [x] Examples and exercises completed
+- [x] Knowledge checks completed
+- [x] Module assessments completed
+- [x] Final assessment completed
+- [x] Answer explanations completed
+- [x] Capstone project completed
+- [x] References verified
+- [x] Course registered in Academy
+- [x] Navigation and routing verified
+- [x] Progress tracking tested
+- [x] Responsive layout tested
+- [x] Content quality reviewed
+- [x] Build and validation passed
+- [x] Course ready for release
 - [ ] Deployed and verified on the live site
 
 ### DFA-0778 — Mentor Feedback Calibration (`mentor-feedback-calibration`)
@@ -279,6 +279,21 @@ Each further-reading URL is fetched (GET, redirects followed) and must return HT
 | DFA-0772 | https://en.wikipedia.org/wiki/Socratic_method | 200 · Socratic method - Wikipedia | 2026-12-04 |
 | DFA-0772 | https://en.wikipedia.org/wiki/Formative_assessment | 200 · Formative assessment - Wikipedia | 2026-12-04 |
 | DFA-0772 | https://en.wikipedia.org/wiki/Psychological_safety | 200 · Psychological safety - Wikipedia | 2026-12-04 |
+| DFA-0777 | https://udlguidelines.cast.org/ | 200 · CAST Universal Design for Learning Guidelines | 2026-12-04 |
+| DFA-0777 | https://www.cast.org/what-we-do/universal-design-for-learning/ | 200 · Universal Design for Learning｜CAST | 2026-12-04 |
+| DFA-0777 | https://carpentries.github.io/instructor-training/09-eia.html | 200 · Instructor Training: Equity, Inclusion, and Accessibility | 2026-12-04 |
+| DFA-0777 | https://carpentries.github.io/instructor-training/08-motivation.html | 200 · Instructor Training: Motivation and Demotivation | 2026-12-04 |
+| DFA-0777 | https://www.w3.org/WAI/teach-advocate/accessible-presentations/ | 200 · Making Events Accessible - Checklist for meetings, conferences, training, and presentations that are remote/virtual, in-person, or hybrid | 2026-12-04 |
+| DFA-0777 | https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html | 200 · Understanding Success Criterion 1.4.3: Contrast (Minimum) | 2026-12-04 |
+| DFA-0777 | https://www.w3.org/WAI/tutorials/images/ | 200 · Images Tutorial | 2026-12-04 |
+| DFA-0777 | https://www.w3.org/WAI/media/av/ | 200 · Making Audio and Video Media Accessible | 2026-12-04 |
+| DFA-0777 | https://digital.gov/guides/plain-language | 200 · Plain language guide series | 2026-12-04 |
+| DFA-0777 | https://teaching.cornell.edu/teaching-resources/building-inclusive-classrooms | 200 · Building Inclusive Classrooms | 2026-12-04 |
+| DFA-0777 | https://ctl.columbia.edu/resources-and-technology/resources/inclusive-teaching-guide/ | 200 · Inclusive Teaching Guide | 2026-12-04 |
+| DFA-0777 | https://docs.carpentries.org/policies/coc/ | 200 · The Carpentries Code of Conduct &#8212; The Carpentries Handbook | 2026-12-04 |
+| DFA-0777 | https://en.wikipedia.org/wiki/Universal_Design_for_Learning | 200 · Universal Design for Learning - Wikipedia | 2026-12-04 |
+| DFA-0777 | https://en.wikipedia.org/wiki/Microaggression | 200 · Microaggression - Wikipedia | 2026-12-04 |
+| DFA-0777 | https://en.wikipedia.org/wiki/Expectation_states_theory | 200 · Expectation states theory - Wikipedia | 2026-12-04 |
 
 ## Resume notes
 

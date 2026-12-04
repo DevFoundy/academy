@@ -1999,6 +1999,155 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "inclusive-group-learning",
+  "status": "published",
+  "code": "DFA-0777",
+  "track": "Teaching & Facilitation",
+  "title": "Inclusive Group Learning",
+  "subtitle": "Design and run group sessions where every learner can take part",
+  "summary": "Learn practical ways to make group learning work for everyone: design with Universal Design for Learning, communicate inclusively, structure equitable participation, respond well when someone is excluded or harmed, and audit your own practice with evidence.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "inclusion",
+   "universal design for learning",
+   "accessibility",
+   "inclusive communication",
+   "equitable participation",
+   "group work",
+   "community agreements",
+   "facilitation",
+   "learner voice"
+  ],
+  "skills": [
+   "Explain inclusion, belonging, equality and equity in practical teaching terms",
+   "Apply the three UDL principles to redesign a session plan",
+   "Communicate in plain language and produce accessible session materials",
+   "Structure turn-taking, roles and groups so that participation is equitable",
+   "Respond to harmful or exclusionary remarks and repair after mistakes",
+   "Audit a session using participation data and anonymous learner voice"
+  ],
+  "prerequisites": [
+   "running-a-beginner-workshop"
+  ],
+  "updated": "2026-12",
+  "hours": 9.5,
+  "minutes": 565,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "what-inclusion-means",
+    "title": "What inclusion means",
+    "lessons": [
+     {
+      "id": "inclusion-and-belonging",
+      "title": "Inclusion, participation and belonging"
+     },
+     {
+      "id": "equality-and-equity",
+      "title": "Equality, equity and fairness"
+     },
+     {
+      "id": "assumptions-and-defaults",
+      "title": "Assumptions and the default learner"
+     }
+    ]
+   },
+   {
+    "id": "udl-in-practice",
+    "title": "Universal Design for Learning in practice",
+    "lessons": [
+     {
+      "id": "udl-framework",
+      "title": "The UDL framework: three principles"
+     },
+     {
+      "id": "udl-planning-a-session",
+      "title": "Applying UDL to a session plan"
+     },
+     {
+      "id": "choice-without-overload",
+      "title": "Options without overload, and UDL in assessment"
+     }
+    ]
+   },
+   {
+    "id": "inclusive-communication",
+    "title": "Inclusive communication",
+    "lessons": [
+     {
+      "id": "plain-language-international-groups",
+      "title": "Plain language for international and second-language groups"
+     },
+     {
+      "id": "names-and-pronouns",
+      "title": "Names, pronouns and how you address the group"
+     },
+     {
+      "id": "accessible-materials",
+      "title": "Accessible materials"
+     }
+    ]
+   },
+   {
+    "id": "equitable-participation",
+    "title": "Group dynamics and equitable participation",
+    "lessons": [
+     {
+      "id": "structured-participation",
+      "title": "Structures that share the floor"
+     },
+     {
+      "id": "status-and-roles",
+      "title": "Status, roles and multiple-ability tasks"
+     },
+     {
+      "id": "forming-groups",
+      "title": "Forming groups deliberately"
+     }
+    ]
+   },
+   {
+    "id": "responding-to-harm",
+    "title": "Responding to exclusion and harm",
+    "lessons": [
+     {
+      "id": "community-agreements",
+      "title": "Building community agreements with learners"
+     },
+     {
+      "id": "responding-in-the-moment",
+      "title": "Responding to harmful remarks in the moment"
+     },
+     {
+      "id": "repair-after-mistakes",
+      "title": "Repair after harm, including your own mistakes"
+     }
+    ]
+   },
+   {
+    "id": "auditing-and-improving",
+    "title": "Auditing and improving your practice",
+    "lessons": [
+     {
+      "id": "auditing-your-practice",
+      "title": "Auditing a session and tracking participation"
+     },
+     {
+      "id": "learner-voice-and-assessment-bias",
+      "title": "Learner voice, bias in assessment and continuous improvement"
+     },
+     {
+      "id": "course-summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Inclusion audit and redesign of a group session",
+  "outline": null
+ },
+ {
   "id": "interactive-quiz-authoring",
   "status": "published",
   "code": "DFA-0783",
