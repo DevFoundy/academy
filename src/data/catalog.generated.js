@@ -1559,6 +1559,194 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "facilitator-training-program-design",
+  "status": "published",
+  "code": "DFA-0779",
+  "track": "Teaching & Facilitation",
+  "title": "Facilitator Training Program Design",
+  "subtitle": "Design programmes that turn volunteers and experts into facilitators",
+  "summary": "Design, run and evaluate a programme that trains other people to facilitate: from needs analysis and a competency framework, through microteaching, observation and coaching, to readiness sign-off, ongoing support and evaluation across Kirkpatrick's four levels.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "facilitator training",
+   "train the trainer",
+   "competency framework",
+   "backward design",
+   "microteaching",
+   "observation and coaching",
+   "safeguarding",
+   "programme evaluation",
+   "Kirkpatrick",
+   "communities of practice"
+  ],
+  "skills": [
+   "Conduct a training needs analysis for a facilitator programme",
+   "Build a competency framework with observable behavioural indicators and levels",
+   "Design a facilitator training programme with backward design",
+   "Teach facilitation through modelling, microteaching, deliberate practice and rehearsal",
+   "Observe trainee facilitators with low-inference tools and coach them",
+   "Make and document fair readiness and sign-off decisions",
+   "Evaluate a training programme across reaction, learning, behaviour and results"
+  ],
+  "prerequisites": [
+   "running-a-beginner-workshop",
+   "inclusive-group-learning"
+  ],
+  "updated": "2026-12",
+  "hours": 19,
+  "minutes": 1129,
+  "lessons": 24,
+  "modules": [
+   {
+    "id": "needs-and-competencies",
+    "title": "Needs analysis and a facilitator competency framework",
+    "lessons": [
+     {
+      "id": "training-needs-analysis",
+      "title": "Starting with a training needs analysis"
+     },
+     {
+      "id": "competency-framework",
+      "title": "Building a facilitator competency framework"
+     },
+     {
+      "id": "levels-and-uses",
+      "title": "Levels, scope and putting the framework to work"
+     }
+    ]
+   },
+   {
+    "id": "outcomes-and-structure",
+    "title": "Outcomes and programme structure",
+    "lessons": [
+     {
+      "id": "backward-design",
+      "title": "Backward design for facilitator training"
+     },
+     {
+      "id": "outcomes-and-evidence",
+      "title": "Writing outcomes and planning the evidence"
+     },
+     {
+      "id": "programme-map",
+      "title": "Mapping the programme: sequence, spacing and format"
+     }
+    ]
+   },
+   {
+    "id": "teaching-facilitation-skills",
+    "title": "Teaching facilitation skills",
+    "lessons": [
+     {
+      "id": "modelling-with-commentary",
+      "title": "Modelling with commentary"
+     },
+     {
+      "id": "microteaching",
+      "title": "Microteaching and structured peer feedback"
+     },
+     {
+      "id": "deliberate-practice-and-rehearsal",
+      "title": "Deliberate practice and rehearsing difficult moments"
+     }
+    ]
+   },
+   {
+    "id": "observation-and-coaching",
+    "title": "Observation and coaching for trainee facilitators",
+    "lessons": [
+     {
+      "id": "observation-tools",
+      "title": "Observation tools: low-inference notes and look-fors"
+     },
+     {
+      "id": "coaching-cycles",
+      "title": "Running coaching cycles"
+     },
+     {
+      "id": "feedback-for-trainees",
+      "title": "Feedback that changes facilitation"
+     }
+    ]
+   },
+   {
+    "id": "safety-boundaries-inclusion",
+    "title": "Training facilitators on safety, boundaries and inclusion",
+    "lessons": [
+     {
+      "id": "conduct-and-escalation",
+      "title": "Codes of conduct, enforcement and escalation routes"
+     },
+     {
+      "id": "safeguarding-and-boundaries",
+      "title": "Safeguarding responsibilities and professional boundaries"
+     },
+     {
+      "id": "inclusive-facilitation",
+      "title": "Building inclusive facilitation into the programme"
+     }
+    ]
+   },
+   {
+    "id": "assessing-readiness",
+    "title": "Assessing readiness",
+    "lessons": [
+     {
+      "id": "readiness-criteria",
+      "title": "Readiness criteria and observed practice"
+     },
+     {
+      "id": "sign-off-decisions",
+      "title": "Making sign-off decisions"
+     },
+     {
+      "id": "not-yet-ready",
+      "title": "Supporting trainees who are not yet ready"
+     }
+    ]
+   },
+   {
+    "id": "ongoing-support",
+    "title": "Ongoing support after sign-off",
+    "lessons": [
+     {
+      "id": "shadowing-and-co-facilitation",
+      "title": "Shadowing and co-facilitation"
+     },
+     {
+      "id": "communities-of-practice",
+      "title": "Communities of practice"
+     },
+     {
+      "id": "refreshers",
+      "title": "Refreshers and keeping skills current"
+     }
+    ]
+   },
+   {
+    "id": "evaluating-the-programme",
+    "title": "Evaluating and improving the programme",
+    "lessons": [
+     {
+      "id": "kirkpatricks-four-levels",
+      "title": "Kirkpatrick's four levels, used critically"
+     },
+     {
+      "id": "collecting-data-and-iterating",
+      "title": "Collecting evaluation data and iterating the programme"
+     },
+     {
+      "id": "summary-and-next-steps",
+      "title": "Iterating the programme: course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Design and pilot a facilitator training programme",
+  "outline": null
+ },
+ {
   "id": "git-and-github",
   "status": "published",
   "code": null,

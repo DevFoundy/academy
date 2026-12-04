@@ -18,7 +18,7 @@ Shared infrastructure: `origin/infra/education-school` @ `6bab798` (Learning Sci
 | DFA-0776 | Online Classroom Facilitation | Builder | ready, awaiting deploy | — |
 | DFA-0777 | Inclusive Group Learning | Builder | ready, awaiting deploy | — |
 | DFA-0778 | Mentor Feedback Calibration | Advanced | not started | — |
-| DFA-0779 | Facilitator Training Program Design | Advanced | not started | — |
+| DFA-0779 | Facilitator Training Program Design | Advanced | ready, awaiting deploy | — |
 | DFA-0780 | Lead a Project Based Learning Session | Advanced | not started | — |
 
 ## Per-course checklist
@@ -195,23 +195,23 @@ The same 18 items apply to every course.
 
 ### DFA-0779 — Facilitator Training Program Design (`facilitator-training-program-design`)
 
-- [ ] Course metadata completed
-- [ ] Curriculum and module structure completed
-- [ ] All lessons fully written
-- [ ] Examples and exercises completed
-- [ ] Knowledge checks completed
-- [ ] Module assessments completed
-- [ ] Final assessment completed
-- [ ] Answer explanations completed
-- [ ] Capstone project completed
-- [ ] References verified
-- [ ] Course registered in Academy
-- [ ] Navigation and routing verified
-- [ ] Progress tracking tested
-- [ ] Responsive layout tested
-- [ ] Content quality reviewed
-- [ ] Build and validation passed
-- [ ] Course ready for release
+- [x] Course metadata completed
+- [x] Curriculum and module structure completed
+- [x] All lessons fully written
+- [x] Examples and exercises completed
+- [x] Knowledge checks completed
+- [x] Module assessments completed
+- [x] Final assessment completed
+- [x] Answer explanations completed
+- [x] Capstone project completed
+- [x] References verified
+- [x] Course registered in Academy
+- [x] Navigation and routing verified
+- [x] Progress tracking tested
+- [x] Responsive layout tested
+- [x] Content quality reviewed
+- [x] Build and validation passed
+- [x] Course ready for release
 - [ ] Deployed and verified on the live site
 
 ### DFA-0780 — Lead a Project Based Learning Session (`lead-a-project-based-learning-session`)
@@ -324,6 +324,19 @@ Each further-reading URL is fetched (GET, redirects followed) and must return HT
 | DFA-0775 | https://en.wikipedia.org/wiki/Self-efficacy | 200 · Self-efficacy - Wikipedia | 2026-12-04 |
 | DFA-0775 | https://en.wikipedia.org/wiki/Metacognition | 200 · Metacognition - Wikipedia | 2026-12-04 |
 | DFA-0775 | https://www.gov.uk/government/publications/keeping-children-safe-in-education--2 | 200 · Keeping children safe in education - GOV.UK | 2026-12-04 |
+| DFA-0779 | https://carpentries.github.io/instructor-training/ | 200 · Instructor Training: Summary and Setup | 2026-12-04 |
+| DFA-0779 | https://carpentries.github.io/instructor-training/11-practice-teaching.html | 200 · Instructor Training: Teaching is a Skill | 2026-12-04 |
+| DFA-0779 | https://carpentries.github.io/instructor-training/demos_rubric.html | 200 · Instructor Training: Suggested Rubric for Teaching Demonstrations | 2026-12-04 |
+| DFA-0779 | https://carpentries.github.io/instructor-training/02-practice-learning.html | 200 · Instructor Training: Building Skill With Practice | 2026-12-04 |
+| DFA-0779 | https://docs.carpentries.org/policies/coc/ | 200 · The Carpentries Code of Conduct &#8212; The Carpentries Handbook | 2026-12-04 |
+| DFA-0779 | https://docs.carpentries.org/policies/coc/enforcement-guidelines.html | 200 · Code of Conduct Incident Response Procedure and Enforcement Guidelines &#8212; The Carpentries Handbook | 2026-12-04 |
+| DFA-0779 | https://en.wikipedia.org/wiki/Understanding_by_Design | 200 · Understanding by Design - Wikipedia | 2026-12-04 |
+| DFA-0779 | https://en.wikipedia.org/wiki/Microteaching | 200 · Microteaching - Wikipedia | 2026-12-04 |
+| DFA-0779 | https://en.wikipedia.org/wiki/Community_of_practice | 200 · Community of practice - Wikipedia | 2026-12-04 |
+| DFA-0779 | https://en.wikipedia.org/wiki/Donald_Kirkpatrick | 200 · Donald Kirkpatrick - Wikipedia | 2026-12-04 |
+| DFA-0779 | https://en.wikipedia.org/wiki/Training_needs_analysis | 200 · Training needs analysis - Wikipedia | 2026-12-04 |
+| DFA-0779 | https://udlguidelines.cast.org/ | 200 · CAST Universal Design for Learning Guidelines | 2026-12-04 |
+| DFA-0779 | https://www.cmu.edu/teaching/assessment/assesslearning/rubrics.html | 200 · Creating and Using Rubrics - Eberly Center - Carnegie Mellon University | 2026-12-04 |
 
 ## Resume notes
 
