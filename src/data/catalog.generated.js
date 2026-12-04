@@ -3176,6 +3176,156 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "online-classroom-facilitation",
+  "status": "published",
+  "code": "DFA-0776",
+  "track": "Teaching & Facilitation",
+  "title": "Online Classroom Facilitation",
+  "subtitle": "Run live, asynchronous and hybrid sessions that people take part in",
+  "summary": "Learn to plan and facilitate online learning that works: choose live, asynchronous or hybrid formats, prepare roles and run sheets, use chat, polls and breakout rooms with purpose, include everyone, and handle recording, safety and technical failure calmly.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "online teaching",
+   "facilitation",
+   "breakout rooms",
+   "hybrid learning",
+   "asynchronous learning",
+   "online accessibility",
+   "online safeguarding",
+   "engagement",
+   "run sheet"
+  ],
+  "skills": [
+   "Choose synchronous, asynchronous or hybrid formats to fit each learning activity",
+   "Plan an online session with a timed run sheet, producer cues and shared roles",
+   "Use chat, polls, reactions and annotation to make thinking visible",
+   "Design and facilitate breakout rooms with visible instructions, roles and products",
+   "Build accessible and inclusive online sessions, including cameras-optional norms",
+   "Design asynchronous discussion and video, and give remote participants equal standing in hybrid rooms",
+   "Handle recording consent, online safeguarding, disruption and technical failure"
+  ],
+  "prerequisites": [
+   "running-a-beginner-workshop"
+  ],
+  "updated": "2026-12",
+  "hours": 9.5,
+  "minutes": 566,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "what-changes-online",
+    "title": "What changes online",
+    "lessons": [
+     {
+      "id": "synchronous-asynchronous-hybrid",
+      "title": "Synchronous, asynchronous and hybrid learning"
+     },
+     {
+      "id": "building-presence-online",
+      "title": "Building presence when you cannot see the room"
+     },
+     {
+      "id": "fatigue-and-load-online",
+      "title": "Video-call fatigue and split attention"
+     }
+    ]
+   },
+   {
+    "id": "preparing-to-teach-online",
+    "title": "Preparing to teach online",
+    "lessons": [
+     {
+      "id": "platform-features-and-roles",
+      "title": "Platform features and facilitation roles"
+     },
+     {
+      "id": "tech-checks-and-access",
+      "title": "Technology checks and accessibility preparation"
+     },
+     {
+      "id": "online-run-sheet",
+      "title": "Writing an online run sheet"
+     }
+    ]
+   },
+   {
+    "id": "engagement-techniques",
+    "title": "Engagement techniques",
+    "lessons": [
+     {
+      "id": "chat-as-a-teaching-tool",
+      "title": "Chat as a teaching tool"
+     },
+     {
+      "id": "polls-reactions-annotation",
+      "title": "Polls, reactions and annotation"
+     },
+     {
+      "id": "cameras-and-inclusive-communication",
+      "title": "Cameras-optional norms and inclusive communication online"
+     }
+    ]
+   },
+   {
+    "id": "discussion-and-breakout-rooms",
+    "title": "Discussion and breakout rooms",
+    "lessons": [
+     {
+      "id": "whole-group-discussion-online",
+      "title": "Whole-group discussion online"
+     },
+     {
+      "id": "designing-breakout-rooms",
+      "title": "Designing breakout rooms"
+     },
+     {
+      "id": "running-and-debriefing-breakouts",
+      "title": "Running and debriefing breakout rooms"
+     }
+    ]
+   },
+   {
+    "id": "asynchronous-and-hybrid-learning",
+    "title": "Asynchronous and hybrid learning",
+    "lessons": [
+     {
+      "id": "designing-discussion-forums",
+      "title": "Designing asynchronous discussion forums"
+     },
+     {
+      "id": "asynchronous-video-and-tasks",
+      "title": "Asynchronous video and tasks"
+     },
+     {
+      "id": "hybrid-equity",
+      "title": "Hybrid sessions: making remote participants first-class"
+     }
+    ]
+   },
+   {
+    "id": "safety-privacy-and-troubleshooting",
+    "title": "Safety, privacy and troubleshooting",
+    "lessons": [
+     {
+      "id": "recording-privacy-and-safeguarding",
+      "title": "Recording consent, privacy and online safeguarding"
+     },
+     {
+      "id": "disruption-and-failure-playbook",
+      "title": "Disruption and technical failure: a playbook"
+     },
+     {
+      "id": "course-summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Design, facilitate and evaluate a live online session with an asynchronous follow-up",
+  "outline": null
+ },
+ {
   "id": "privacy-aware-learning-analytics",
   "status": "published",
   "code": "DFA-0789",

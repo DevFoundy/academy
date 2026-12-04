@@ -15,7 +15,7 @@ Shared infrastructure: `origin/infra/education-school` @ `6bab798` (Learning Sci
 | DFA-0773 | Running a Beginner Workshop | Foundation | ready, awaiting deploy | — |
 | DFA-0774 | Peer Instruction Techniques | Builder | not started | — |
 | DFA-0775 | Supporting Struggling Learners | Builder | not started | — |
-| DFA-0776 | Online Classroom Facilitation | Builder | not started | — |
+| DFA-0776 | Online Classroom Facilitation | Builder | ready, awaiting deploy | — |
 | DFA-0777 | Inclusive Group Learning | Builder | ready, awaiting deploy | — |
 | DFA-0778 | Mentor Feedback Calibration | Advanced | not started | — |
 | DFA-0779 | Facilitator Training Program Design | Advanced | not started | — |
@@ -132,23 +132,23 @@ The same 18 items apply to every course.
 
 ### DFA-0776 — Online Classroom Facilitation (`online-classroom-facilitation`)
 
-- [ ] Course metadata completed
-- [ ] Curriculum and module structure completed
-- [ ] All lessons fully written
-- [ ] Examples and exercises completed
-- [ ] Knowledge checks completed
-- [ ] Module assessments completed
-- [ ] Final assessment completed
-- [ ] Answer explanations completed
-- [ ] Capstone project completed
-- [ ] References verified
-- [ ] Course registered in Academy
-- [ ] Navigation and routing verified
-- [ ] Progress tracking tested
-- [ ] Responsive layout tested
-- [ ] Content quality reviewed
-- [ ] Build and validation passed
-- [ ] Course ready for release
+- [x] Course metadata completed
+- [x] Curriculum and module structure completed
+- [x] All lessons fully written
+- [x] Examples and exercises completed
+- [x] Knowledge checks completed
+- [x] Module assessments completed
+- [x] Final assessment completed
+- [x] Answer explanations completed
+- [x] Capstone project completed
+- [x] References verified
+- [x] Course registered in Academy
+- [x] Navigation and routing verified
+- [x] Progress tracking tested
+- [x] Responsive layout tested
+- [x] Content quality reviewed
+- [x] Build and validation passed
+- [x] Course ready for release
 - [ ] Deployed and verified on the live site
 
 ### DFA-0777 — Inclusive Group Learning (`inclusive-group-learning`)
@@ -294,6 +294,17 @@ Each further-reading URL is fetched (GET, redirects followed) and must return HT
 | DFA-0777 | https://en.wikipedia.org/wiki/Universal_Design_for_Learning | 200 · Universal Design for Learning - Wikipedia | 2026-12-04 |
 | DFA-0777 | https://en.wikipedia.org/wiki/Microaggression | 200 · Microaggression - Wikipedia | 2026-12-04 |
 | DFA-0777 | https://en.wikipedia.org/wiki/Expectation_states_theory | 200 · Expectation states theory - Wikipedia | 2026-12-04 |
+| DFA-0776 | https://www.w3.org/TR/remote-meetings/ | 200 · Accessibility of Remote Meetings | 2026-12-04 |
+| DFA-0776 | https://www.w3.org/WAI/teach-advocate/accessible-presentations/ | 200 · Making Events Accessible - Checklist for meetings, conferences, training, and presentations that are remote/virtual, in-person, or hybrid | 2026-12-04 |
+| DFA-0776 | https://www.w3.org/WAI/media/av/captions/ | 200 · Captions/Subtitles | 2026-12-04 |
+| DFA-0776 | https://www.w3.org/WAI/media/av/ | 200 · Making Audio and Video Media Accessible | 2026-12-04 |
+| DFA-0776 | https://udlguidelines.cast.org/ | 200 · CAST Universal Design for Learning Guidelines | 2026-12-04 |
+| DFA-0776 | https://www.cmu.edu/teaching/online/index.html | 200 · Remote Teaching and Learning - Eberly Center - Carnegie Mellon University | 2026-12-04 |
+| DFA-0776 | https://www.cmu.edu/teaching/online/designteach/index.html | 200 · Design &amp; Teach Hybrid/Remote - Eberly Center - Carnegie Mellon University | 2026-12-04 |
+| DFA-0776 | https://carpentries.github.io/instructor-training/ | 200 · Instructor Training: Summary and Setup | 2026-12-04 |
+| DFA-0776 | https://en.wikipedia.org/wiki/Synchronous_learning | 200 · Synchronous learning - Wikipedia | 2026-12-04 |
+| DFA-0776 | https://en.wikipedia.org/wiki/Asynchronous_learning | 200 · Asynchronous learning - Wikipedia | 2026-12-04 |
+| DFA-0776 | https://en.wikipedia.org/wiki/Blended_learning | 200 · Blended learning - Wikipedia | 2026-12-04 |
 
 ## Resume notes
 
