@@ -281,6 +281,17 @@ File `content/courses/build-an-educational-tool-pilot.js` · route `#/course/bui
   - The track filter lists all ten courses, and the *Build Educational Technology* path renders.
 - Live progress check: *Mark as complete* on DFA-0790 saved to the store, and the course page shows 2%.
 
+## Post-release fix: answer-position balance (2026-12-04)
+
+The app shuffles only `order` items; `single`, `scenario` and `multi` options render in authored order. A peer agent found the correct answer was option A in nearly every question. Here, 9 of 10 courses had 100% of their single and scenario keys at A, and DFA-0782 was skewed towards B.
+- Options were reordered with a seeded, deterministic permutation. Each option's feedback moves with it, and `answer` and `answers` are remapped. Single and scenario keys are now spread evenly over positions A–D in every course.
+- Each file was verified automatically:
+  - it reloads identically after rewriting;
+  - nothing changed except option order and keys;
+  - every correct option's text and every option-to-feedback pairing is unchanged.
+- No option, feedback or explanation refers to a letter position. The "all of the above" mentions are questions *about* that item-writing flaw.
+- `npm run check` passes.
+
 ## Resume notes
 
 If a session ends mid-track, the next session should: check out `courses/educational-technology`, read this file, run `node scripts/validate-content.mjs content/courses/<id>.js` on any course marked in progress, and continue from the first unticked item.

@@ -6,8 +6,7 @@ export default {
   status: "published",
   title: "Learning Content Interoperability",
   subtitle: "Make content, tools and data move between learning platforms",
-  summary:
-    "Learn how SCORM, xAPI, cmi5, LTI 1.3, QTI, Common Cartridge, OneRoster and Caliper let content, tools and data move between platforms, and build working prototypes of their key mechanisms.",
+  summary: "Learn how SCORM, xAPI, cmi5, LTI 1.3, QTI, Common Cartridge, OneRoster and Caliper let content, tools and data move between platforms, and build working prototypes of their key mechanisms.",
   description: `A school or company rarely runs one learning system. Content comes from authoring tools and publishers, assessments come from specialist engines, rosters come from a student information system, and the whole set changes every few years. Interoperability standards are what let those pieces be swapped without rebuilding everything, and what stop an institution's content and data from being locked inside one vendor's product.
 
 This course takes the main standards apart and shows you how each one works on the wire. You will read a SCORM manifest, write a mock SCORM runtime that enforces the specification's call order and error codes, map SCORM 1.2 statuses to SCORM 2004, parse a cmi5 launch, validate an LTI 1.3 launch token's claims, build Assignment and Grade Services scores, and audit QTI items and OneRoster files for portability. Every exercise runs in your browser with synthetic data.
@@ -15,8 +14,7 @@ This course takes the main standards apart and shows you how each one works on t
 The last module turns that knowledge into decisions: how conformance and certification differ, which open test tools to use, how to handle version mismatches, and how to write interoperability requirements for procurement. The capstone asks you to deliver a working prototype and an integration plan, with a standards decision matrix, for a fictional college.`,
   school: "education",
   level: "intermediate",
-  audience:
-    "Developers, learning technologists and platform administrators who integrate or procure learning platforms, tools and content.",
+  audience: "Developers, learning technologists and platform administrators who integrate or procure learning platforms, tools and content.",
   updated: "2026-12",
   tags: [
     "interoperability",
@@ -59,39 +57,141 @@ The last module turns that knowledge into decisions: how conformance and certifi
     ],
   },
   resources: [
-    { title: "LTI Core Specification 1.3 (1EdTech)", url: "https://www.imsglobal.org/spec/lti/v1p3/", note: "The primary specification for LTI 1.3 launches, messages and claims" },
-    { title: "1EdTech Security Framework 1.0", url: "https://www.imsglobal.org/spec/security/v1p0/", note: "OIDC login, id_token validation and OAuth 2.0 client credentials used by LTI Advantage" },
-    { title: "cmi5 specification (AICC GitHub)", url: "https://github.com/AICC/CMI-5_Spec_Current", note: "The cmi5 specification: launch, course structure and cmi5 defined statements" },
-    { title: "xAPI specification 1.0.3 (ADL GitHub)", url: "https://github.com/adlnet/xAPI-Spec", note: "Statement data model and LRS communication; links to xAPI 2.0" },
-    { title: "SCORM Run-Time Reference (scorm.com)", url: "https://scorm.com/scorm-explained/technical-scorm/run-time/run-time-reference/", note: "Secondary source by Rustici Software: SCORM 1.2 and 2004 data model elements and error codes" },
-    { title: "SCORM 2004 4th Edition Test Suite (ADL GitHub)", url: "https://github.com/adlnet/SCORM-2004-4ed-Test-Suite", note: "ADL's conformance test suite source, including the data model reference implementation" },
-    { title: "QTI 3.0 overview (1EdTech)", url: "https://www.imsglobal.org/spec/qti/v3p0/oview", note: "Question and Test Interoperability 3.0 documents and conformance" },
-    { title: "OneRoster (1EdTech)", url: "https://www.1edtech.org/standards/oneroster", note: "Rostering, gradebook and resource exchange between systems" },
-    { title: "1EdTech Product Directory", url: "https://site.imsglobal.org/certifications", note: "Search for products certified against 1EdTech standards" },
+    {
+      title: "LTI Core Specification 1.3 (1EdTech)",
+      url: "https://www.imsglobal.org/spec/lti/v1p3/",
+      note: "The primary specification for LTI 1.3 launches, messages and claims",
+    },
+    {
+      title: "1EdTech Security Framework 1.0",
+      url: "https://www.imsglobal.org/spec/security/v1p0/",
+      note: "OIDC login, id_token validation and OAuth 2.0 client credentials used by LTI Advantage",
+    },
+    {
+      title: "cmi5 specification (AICC GitHub)",
+      url: "https://github.com/AICC/CMI-5_Spec_Current",
+      note: "The cmi5 specification: launch, course structure and cmi5 defined statements",
+    },
+    {
+      title: "xAPI specification 1.0.3 (ADL GitHub)",
+      url: "https://github.com/adlnet/xAPI-Spec",
+      note: "Statement data model and LRS communication; links to xAPI 2.0",
+    },
+    {
+      title: "SCORM Run-Time Reference (scorm.com)",
+      url: "https://scorm.com/scorm-explained/technical-scorm/run-time/run-time-reference/",
+      note: "Secondary source by Rustici Software: SCORM 1.2 and 2004 data model elements and error codes",
+    },
+    {
+      title: "SCORM 2004 4th Edition Test Suite (ADL GitHub)",
+      url: "https://github.com/adlnet/SCORM-2004-4ed-Test-Suite",
+      note: "ADL's conformance test suite source, including the data model reference implementation",
+    },
+    {
+      title: "QTI 3.0 overview (1EdTech)",
+      url: "https://www.imsglobal.org/spec/qti/v3p0/oview",
+      note: "Question and Test Interoperability 3.0 documents and conformance",
+    },
+    {
+      title: "OneRoster (1EdTech)",
+      url: "https://www.1edtech.org/standards/oneroster",
+      note: "Rostering, gradebook and resource exchange between systems",
+    },
+    {
+      title: "1EdTech Product Directory",
+      url: "https://site.imsglobal.org/certifications",
+      note: "Search for products certified against 1EdTech standards",
+    },
   ],
   glossary: [
-    { term: "Interoperability", definition: "The ability of systems from different vendors to exchange content, data or control and use it correctly without custom work for each pair." },
-    { term: "Vendor lock-in", definition: "A situation where switching supplier is so costly, because content or data only works in one product, that you are effectively stuck." },
-    { term: "SCORM", definition: "Sharable Content Object Reference Model: ADL's packaging and runtime standard for web content launched and tracked by an LMS. The main versions are 1.2 and 2004." },
-    { term: "SCO", definition: "Sharable Content Object: a launchable resource in a SCORM package that communicates with the LMS through the runtime API." },
-    { term: "Asset", definition: "A SCORM resource that the LMS can deliver but that does not call the runtime API, such as a static page or a PDF." },
-    { term: "imsmanifest.xml", definition: "The manifest at the root of a SCORM, Common Cartridge or QTI package that lists its organizations, resources and files." },
-    { term: "Runtime API", definition: "The JavaScript object an LMS exposes to SCORM content (API in 1.2, API_1484_11 in 2004) for reading and writing tracking data." },
-    { term: "xAPI", definition: "Experience API: a specification for recording learning activity as JSON statements sent to a Learning Record Store. Version 2.0 is IEEE 9274.1.1-2023." },
-    { term: "LRS", definition: "Learning Record Store: a service that receives, stores and returns xAPI statements." },
-    { term: "cmi5", definition: "A specification that defines how an LMS launches xAPI content, which statements that content must send and how completion is decided." },
-    { term: "AU", definition: "Assignable unit: in cmi5, a piece of content launched from an LMS that is the unit of tracking." },
-    { term: "LTI", definition: "Learning Tools Interoperability: 1EdTech's standard for securely launching an external tool from a platform. The current version is 1.3." },
-    { term: "Platform", definition: "In LTI, the system that launches tools, usually an LMS. Older LTI versions called it the tool consumer." },
-    { term: "Tool", definition: "In LTI, the external application that the platform launches. Older LTI versions called it the tool provider." },
-    { term: "id_token", definition: "The signed JSON Web Token a platform sends to a tool in an LTI 1.3 launch, carrying the launch claims." },
-    { term: "JWKS", definition: "JSON Web Key Set: a published list of public keys used to verify JWT signatures, selected by key ID (kid)." },
-    { term: "LTI Advantage", definition: "The package of three services built on LTI 1.3: Deep Linking, Assignment and Grade Services, and Names and Role Provisioning Services." },
-    { term: "QTI", definition: "Question and Test Interoperability: 1EdTech's standard for exchanging assessment items, tests and results." },
-    { term: "Common Cartridge", definition: "1EdTech's standard for packaging a course's content, links, assessments and LTI links so it can be imported into another platform." },
-    { term: "OneRoster", definition: "1EdTech's standard for exchanging rosters, and in version 1.2 gradebook and resource data, as CSV files or a REST API." },
-    { term: "Caliper Analytics", definition: "1EdTech's standard for describing learning activity as JSON-LD events grouped into profiles." },
-    { term: "Conformance", definition: "Meeting the requirements a specification states. Certification is a formal, independently tested claim of conformance." },
+    {
+      term: "Interoperability",
+      definition: "The ability of systems from different vendors to exchange content, data or control and use it correctly without custom work for each pair.",
+    },
+    {
+      term: "Vendor lock-in",
+      definition: "A situation where switching supplier is so costly, because content or data only works in one product, that you are effectively stuck.",
+    },
+    {
+      term: "SCORM",
+      definition: "Sharable Content Object Reference Model: ADL's packaging and runtime standard for web content launched and tracked by an LMS. The main versions are 1.2 and 2004.",
+    },
+    {
+      term: "SCO",
+      definition: "Sharable Content Object: a launchable resource in a SCORM package that communicates with the LMS through the runtime API.",
+    },
+    {
+      term: "Asset",
+      definition: "A SCORM resource that the LMS can deliver but that does not call the runtime API, such as a static page or a PDF.",
+    },
+    {
+      term: "imsmanifest.xml",
+      definition: "The manifest at the root of a SCORM, Common Cartridge or QTI package that lists its organizations, resources and files.",
+    },
+    {
+      term: "Runtime API",
+      definition: "The JavaScript object an LMS exposes to SCORM content (API in 1.2, API_1484_11 in 2004) for reading and writing tracking data.",
+    },
+    {
+      term: "xAPI",
+      definition: "Experience API: a specification for recording learning activity as JSON statements sent to a Learning Record Store. Version 2.0 is IEEE 9274.1.1-2023.",
+    },
+    {
+      term: "LRS",
+      definition: "Learning Record Store: a service that receives, stores and returns xAPI statements.",
+    },
+    {
+      term: "cmi5",
+      definition: "A specification that defines how an LMS launches xAPI content, which statements that content must send and how completion is decided.",
+    },
+    {
+      term: "AU",
+      definition: "Assignable unit: in cmi5, a piece of content launched from an LMS that is the unit of tracking.",
+    },
+    {
+      term: "LTI",
+      definition: "Learning Tools Interoperability: 1EdTech's standard for securely launching an external tool from a platform. The current version is 1.3.",
+    },
+    {
+      term: "Platform",
+      definition: "In LTI, the system that launches tools, usually an LMS. Older LTI versions called it the tool consumer.",
+    },
+    {
+      term: "Tool",
+      definition: "In LTI, the external application that the platform launches. Older LTI versions called it the tool provider.",
+    },
+    {
+      term: "id_token",
+      definition: "The signed JSON Web Token a platform sends to a tool in an LTI 1.3 launch, carrying the launch claims.",
+    },
+    {
+      term: "JWKS",
+      definition: "JSON Web Key Set: a published list of public keys used to verify JWT signatures, selected by key ID (kid).",
+    },
+    {
+      term: "LTI Advantage",
+      definition: "The package of three services built on LTI 1.3: Deep Linking, Assignment and Grade Services, and Names and Role Provisioning Services.",
+    },
+    {
+      term: "QTI",
+      definition: "Question and Test Interoperability: 1EdTech's standard for exchanging assessment items, tests and results.",
+    },
+    {
+      term: "Common Cartridge",
+      definition: "1EdTech's standard for packaging a course's content, links, assessments and LTI links so it can be imported into another platform.",
+    },
+    {
+      term: "OneRoster",
+      definition: "1EdTech's standard for exchanging rosters, and in version 1.2 gradebook and resource data, as CSV files or a REST API.",
+    },
+    {
+      term: "Caliper Analytics",
+      definition: "1EdTech's standard for describing learning activity as JSON-LD events grouped into profiles.",
+    },
+    {
+      term: "Conformance",
+      definition: "Meeting the requirements a specification states. Certification is a formal, independently tested claim of conformance.",
+    },
   ],
   modules: [
     {
@@ -156,10 +256,22 @@ The moment interoperability is tested is usually a migration. An institution mov
 
 Standards are not only an IT concern. When a learner transfers between programmes, their completion records should travel with them. When a teacher's favourite tool is replaced, their materials should survive. Treating content and records as portable assets, rather than as data trapped in a product, is part of treating learners' work with respect. Throughout this course, every example uses synthetic learners such as \`learner-0042\`; real learner data belongs only in properly governed systems.`,
           keyTerms: [
-            { term: "Interoperability", definition: "The ability of systems from different vendors to exchange content, data or control and use it correctly without pair-specific custom work." },
-            { term: "Vendor lock-in", definition: "Dependence on one supplier because content or data only works in its product, making switching very costly." },
-            { term: "Point-to-point integration", definition: "A custom connector between one specific pair of systems; the number of connectors grows as m × n." },
-            { term: "Data portability", definition: "The ability to move records such as results and activity history to another system in a usable form." },
+            {
+              term: "Interoperability",
+              definition: "The ability of systems from different vendors to exchange content, data or control and use it correctly without pair-specific custom work.",
+            },
+            {
+              term: "Vendor lock-in",
+              definition: "Dependence on one supplier because content or data only works in its product, making switching very costly.",
+            },
+            {
+              term: "Point-to-point integration",
+              definition: "A custom connector between one specific pair of systems; the number of connectors grows as m × n.",
+            },
+            {
+              term: "Data portability",
+              definition: "The ability to move records such as results and activity history to another system in a usable form.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -167,29 +279,52 @@ Standards are not only an IT concern. When a learner transfers between programme
             prompt: "Each situation describes a pain that a standard could reduce. Classify it by the main problem it shows.",
             categories: ["Vendor lock-in", "Content reuse", "Tool integration", "Data portability"],
             items: [
-              { text: "Leaving the current LMS would mean rebuilding 600 courses stored in its private quiz format.", category: "Vendor lock-in" },
-              { text: "The supplier raises its renewal price, knowing the college's content cannot run anywhere else.", category: "Vendor lock-in" },
-              { text: "A publisher wants one fire-safety module to run in every customer's LMS without separate builds.", category: "Content reuse" },
-              { text: "A faculty wants to share a statistics unit with a partner university that uses a different platform.", category: "Content reuse" },
-              { text: "Teachers want to add a coding sandbox to their courses, and the sandbox should know who is a teacher.", category: "Tool integration" },
-              { text: "Each new assessment tool currently needs IT to write a bespoke connector and single sign-on set-up.", category: "Tool integration" },
-              { text: "A learner transferring programmes needs their completion records to move to the new department's system.", category: "Data portability" },
-              { text: "The analytics team wants activity records from three platforms in one consistent format.", category: "Data portability" },
+              {
+                text: "Leaving the current LMS would mean rebuilding 600 courses stored in its private quiz format.",
+                category: "Vendor lock-in",
+              },
+              {
+                text: "The supplier raises its renewal price, knowing the college's content cannot run anywhere else.",
+                category: "Vendor lock-in",
+              },
+              {
+                text: "A publisher wants one fire-safety module to run in every customer's LMS without separate builds.",
+                category: "Content reuse",
+              },
+              {
+                text: "A faculty wants to share a statistics unit with a partner university that uses a different platform.",
+                category: "Content reuse",
+              },
+              {
+                text: "Teachers want to add a coding sandbox to their courses, and the sandbox should know who is a teacher.",
+                category: "Tool integration",
+              },
+              {
+                text: "Each new assessment tool currently needs IT to write a bespoke connector and single sign-on set-up.",
+                category: "Tool integration",
+              },
+              {
+                text: "A learner transferring programmes needs their completion records to move to the new department's system.",
+                category: "Data portability",
+              },
+              {
+                text: "The analytics team wants activity records from three platforms in one consistent format.",
+                category: "Data portability",
+              },
             ],
-            explain:
-              "Lock-in is about the cost of leaving a supplier. Reuse is about one piece of content running in many platforms. Tool integration is about launching external applications with identity and role. Portability is about records moving between systems in a usable form.",
+            explain: "Lock-in is about the cost of leaving a supplier. Reuse is about one piece of content running in many platforms. Tool integration is about launching external applications with identity and role. Portability is about records moving between systems in a usable form.",
           },
           check: [
             {
               type: "single",
               prompt: "A network of 4 platforms wants to use 10 tools. How many implementations are needed if every platform and tool implements one shared launch standard?",
-              options: ["14", "40", "10", "4"],
+              options: ["14", "10", "4", "40"],
               answer: 0,
               feedback: [
                 "Correct: each platform implements the standard once (4) and each tool implements it once (10).",
-                "40 is the number of point-to-point connectors without a standard (4 × 10).",
                 "10 counts only the tools; each platform must also implement the standard.",
                 "4 counts only the platforms; each tool must also implement the standard.",
+                "40 is the number of point-to-point connectors without a standard (4 × 10).",
               ],
               explain: "With a shared standard, the work grows as m + n rather than m × n.",
             },
@@ -198,15 +333,15 @@ Standards are not only an IT concern. When a learner transfers between programme
               scenario: "A vendor's datasheet says \"Fully LTI compliant\". Your college needs the tool to send grades back to the LMS gradebook.",
               prompt: "What is the best next step?",
               options: [
-                "Ask which LTI version and which services the tool supports, and ask for certification evidence or a test launch",
                 "Accept the claim, because LTI compliance includes grade passback",
+                "Ask which LTI version and which services the tool supports, and ask for certification evidence or a test launch",
                 "Reject the tool, because datasheet claims are always false",
                 "Build a custom grade connector to be safe",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: compliance claims need a version, the specific services and evidence.",
                 "Grade passback is a separate service (Assignment and Grade Services) that a tool may not implement.",
+                "Correct: compliance claims need a version, the specific services and evidence.",
                 "Claims are often true but incomplete; verify rather than dismiss.",
                 "Building custom code before checking the standard route throws away the benefit of the standard.",
               ],
@@ -272,37 +407,63 @@ xAPI does not replace LTI, and LTI does not replace SCORM. They solve different 
 
 When you evaluate a product, draw the arrows first: what content, data or control must move, from where to where? Then write the standard next to each arrow. The gaps, arrows with no standard or with mismatched versions, are your integration risks.`,
           keyTerms: [
-            { term: "ADL Initiative", definition: "Advanced Distributed Learning, a US Department of Defense programme that created SCORM and xAPI." },
-            { term: "1EdTech Consortium", definition: "The standards body (formerly IMS Global Learning Consortium, renamed in May 2022) that publishes LTI, QTI, Common Cartridge, OneRoster and Caliper." },
-            { term: "LRS", definition: "Learning Record Store: a service that receives, stores and returns xAPI statements." },
+            {
+              term: "ADL Initiative",
+              definition: "Advanced Distributed Learning, a US Department of Defense programme that created SCORM and xAPI.",
+            },
+            {
+              term: "1EdTech Consortium",
+              definition: "The standards body (formerly IMS Global Learning Consortium, renamed in May 2022) that publishes LTI, QTI, Common Cartridge, OneRoster and Caliper.",
+            },
+            {
+              term: "LRS",
+              definition: "Learning Record Store: a service that receives, stores and returns xAPI statements.",
+            },
           ],
           exercise: {
             type: "match",
             title: "Match each standard to the problem it solves",
             prompt: "Match each standard to the integration problem it was designed for.",
             pairs: [
-              ["SCORM", "Running packaged web content inside an LMS and reporting its completion and score"],
-              ["xAPI", "Recording learning activity from any software as statements in a Learning Record Store"],
-              ["cmi5", "Launching xAPI content from an LMS with defined enrolment, launch and completion rules"],
-              ["LTI 1.3", "Securely launching an external tool with the user's identity, role and course context"],
-              ["QTI", "Moving assessment items and tests between authoring, banking and delivery systems"],
-              ["OneRoster", "Exchanging class rosters and grades between a student information system and learning platforms"],
+              [
+                "SCORM",
+                "Running packaged web content inside an LMS and reporting its completion and score",
+              ],
+              [
+                "xAPI",
+                "Recording learning activity from any software as statements in a Learning Record Store",
+              ],
+              [
+                "cmi5",
+                "Launching xAPI content from an LMS with defined enrolment, launch and completion rules",
+              ],
+              [
+                "LTI 1.3",
+                "Securely launching an external tool with the user's identity, role and course context",
+              ],
+              [
+                "QTI",
+                "Moving assessment items and tests between authoring, banking and delivery systems",
+              ],
+              [
+                "OneRoster",
+                "Exchanging class rosters and grades between a student information system and learning platforms",
+              ],
             ],
-            explain:
-              "Each standard covers one kind of movement: SCORM packages and tracks content in the browser, xAPI records activity, cmi5 brings LMS launch rules to xAPI, LTI launches tools, QTI moves assessments and OneRoster moves rosters.",
+            explain: "Each standard covers one kind of movement: SCORM packages and tracks content in the browser, xAPI records activity, cmi5 brings LMS launch rules to xAPI, LTI launches tools, QTI moves assessments and OneRoster moves rosters.",
           },
           check: [
             {
               type: "multi",
               prompt: "Which of these standards are published by 1EdTech? Select all that apply.",
-              options: ["LTI", "QTI", "OneRoster", "SCORM", "xAPI"],
-              answers: [0, 1, 2],
+              options: ["LTI", "xAPI", "QTI", "OneRoster", "SCORM"],
+              answers: [0, 2, 3],
               feedback: [
                 "Yes: LTI is a 1EdTech standard.",
+                "No: xAPI comes from the ADL Initiative; version 2.0 is also an IEEE standard.",
                 "Yes: QTI is a 1EdTech standard.",
                 "Yes: OneRoster is a 1EdTech standard.",
                 "No: SCORM comes from the ADL Initiative.",
-                "No: xAPI comes from the ADL Initiative; version 2.0 is also an IEEE standard.",
               ],
               explain: "1EdTech publishes LTI, QTI, Common Cartridge, OneRoster and Caliper. ADL created SCORM and xAPI.",
             },
@@ -310,13 +471,13 @@ When you evaluate a product, draw the arrows first: what content, data or contro
               type: "scenario",
               scenario: "A teacher wants to add an external peer-review application to a course so that students sign in automatically and the teacher sees an instructor view.",
               prompt: "Which standard fits this arrow best?",
-              options: ["LTI 1.3", "SCORM 2004", "QTI", "Common Cartridge"],
-              answer: 0,
+              options: ["Common Cartridge", "SCORM 2004", "LTI 1.3", "QTI"],
+              answer: 2,
               feedback: [
-                "Correct: LTI launches an external tool with identity, role and context.",
-                "SCORM runs packaged content inside the LMS; it does not launch a separate application with roles.",
-                "QTI moves assessment items; it does not launch applications.",
                 "Common Cartridge packages a course for import. It can contain LTI links, but the launch itself is LTI.",
+                "SCORM runs packaged content inside the LMS; it does not launch a separate application with roles.",
+                "Correct: LTI launches an external tool with identity, role and context.",
+                "QTI moves assessment items; it does not launch applications.",
               ],
               explain: "Identity, role and context passed to an external application is exactly what LTI is for.",
             },
@@ -327,7 +488,11 @@ When you evaluate a product, draw the arrows first: what content, data or contro
             "Real platforms combine several standards, one per arrow in the system diagram.",
           ],
           resources: [
-            { title: "1EdTech: IMS Global becomes 1EdTech", url: "https://www.1edtech.org/article/ims-global-learning-consortium-becomes-1edtech-consortium", note: "Announcement of the name change" },
+            {
+              title: "1EdTech: IMS Global becomes 1EdTech",
+              url: "https://www.1edtech.org/article/ims-global-learning-consortium-becomes-1edtech-consortium",
+              note: "Announcement of the name change",
+            },
           ],
         },
         {
@@ -388,9 +553,18 @@ Treating a version as a minimum ("supports 1.2, so it supports later versions") 
 
 Interoperability requirements in a procurement document should name the standard, the version, the role and any profile or service, for example: "The platform MUST import SCORM 2004 4th Edition packages and track completion_status and success_status" rather than "MUST support SCORM". The exercise below is the core of a tool you will extend in the capstone.`,
           keyTerms: [
-            { term: "Binding", definition: "The concrete representation of a data model, such as XML, JSON, CSV or a set of API calls." },
-            { term: "Profile", definition: "A documented narrowing of a standard for a purpose, for example making optional fields required or limiting vocabularies." },
-            { term: "RFC 2119 keywords", definition: "MUST, SHOULD and MAY (and their negatives), used in specifications to mark required, recommended and optional behaviour." },
+            {
+              term: "Binding",
+              definition: "The concrete representation of a data model, such as XML, JSON, CSV or a set of API calls.",
+            },
+            {
+              term: "Profile",
+              definition: "A documented narrowing of a standard for a purpose, for example making optional fields required or limiting vocabularies.",
+            },
+            {
+              term: "RFC 2119 keywords",
+              definition: "MUST, SHOULD and MAY (and their negatives), used in specifications to mark required, recommended and optional behaviour.",
+            },
           ],
           exercise: {
             type: "code",
@@ -422,10 +596,22 @@ Interoperability requirements in a procurement document should name the standard
   return gaps;
 }`,
             tests: [
-              { name: "finds a wrong version and a missing standard", check: "JSON.stringify(compatibilityGaps([{standard:'scorm',version:'2004-4th'},{standard:'lti',version:'1.3'},{standard:'oneroster',version:'1.2'}], {scorm:['1.2'], lti:['1.3']})) === JSON.stringify(['scorm@2004-4th','oneroster@1.2'])" },
-              { name: "returns an empty array when everything is supported", check: "compatibilityGaps([{standard:'LTI',version:'1.3'}], {lti:['1.1','1.3']}).length === 0" },
-              { name: "matches names case-insensitively and trims", check: "compatibilityGaps([{standard:' QTI ',version:' 3.0 '}], {Qti:['3.0']}).length === 0" },
-              { name: "does not report the same gap twice", check: "JSON.stringify(compatibilityGaps([{standard:'cmi5',version:'1'},{standard:'CMI5',version:'1'}], {})) === JSON.stringify(['cmi5@1'])" },
+              {
+                name: "finds a wrong version and a missing standard",
+                check: "JSON.stringify(compatibilityGaps([{standard:'scorm',version:'2004-4th'},{standard:'lti',version:'1.3'},{standard:'oneroster',version:'1.2'}], {scorm:['1.2'], lti:['1.3']})) === JSON.stringify(['scorm@2004-4th','oneroster@1.2'])",
+              },
+              {
+                name: "returns an empty array when everything is supported",
+                check: "compatibilityGaps([{standard:'LTI',version:'1.3'}], {lti:['1.1','1.3']}).length === 0",
+              },
+              {
+                name: "matches names case-insensitively and trims",
+                check: "compatibilityGaps([{standard:' QTI ',version:' 3.0 '}], {Qti:['3.0']}).length === 0",
+              },
+              {
+                name: "does not report the same gap twice",
+                check: "JSON.stringify(compatibilityGaps([{standard:'cmi5',version:'1'},{standard:'CMI5',version:'1'}], {})) === JSON.stringify(['cmi5@1'])",
+              },
             ],
             hints: [
               "Build a lookup object with lower-cased, trimmed keys before you loop over the needs.",
@@ -438,17 +624,17 @@ Interoperability requirements in a procurement document should name the standard
               type: "single",
               prompt: "An LMS supports SCORM 1.2 only. What happens when you upload a SCORM 2004 package that looks for API_1484_11?",
               options: [
-                "The content cannot find the 2004 API, so tracking fails even if the pages display",
                 "The LMS automatically translates the calls to SCORM 1.2",
                 "It works, because 2004 is backward compatible with 1.2",
                 "The package is rejected because SCORM 2004 has no manifest",
+                "The content cannot find the 2004 API, so tracking fails even if the pages display",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: the versions use different API objects and functions, so the content finds nothing to talk to.",
                 "Some products add translation layers, but the standard does not require one; you cannot assume it.",
                 "Versions of SCORM are not backward compatible at the API level.",
                 "Both SCORM 1.2 and 2004 packages have an imsmanifest.xml.",
+                "Correct: the versions use different API objects and functions, so the content finds nothing to talk to.",
               ],
               explain: "SCORM 1.2 and 2004 expose different API objects, so version mismatches break tracking.",
             },
@@ -459,7 +645,11 @@ Interoperability requirements in a procurement document should name the standard
             "Write requirements as standard, version, role and profile, never just \"supports X\".",
           ],
           resources: [
-            { title: "LTI security announcement and deprecation schedule (1EdTech)", url: "https://www.1edtech.org/lti-security-announcement-and-deprecation-schedule", note: "End of support for LTI 1.0–1.2 and 2.0, and the deprecation of OAuth 1.0a" },
+            {
+              title: "LTI security announcement and deprecation schedule (1EdTech)",
+              url: "https://www.1edtech.org/lti-security-announcement-and-deprecation-schedule",
+              note: "End of support for LTI 1.0–1.2 and 2.0, and the deprecation of OAuth 1.0a",
+            },
           ],
         },
       ],
@@ -471,16 +661,16 @@ Interoperability requirements in a procurement document should name the standard
             prompt: "Which statement best describes interoperability, as distinct from integration?",
             options: [
               "Designing systems so that any conforming partner works, not only one specific pair",
+              "Exporting data to a spreadsheet",
               "Writing a custom connector between two systems",
               "Buying all products from one vendor so they work together",
-              "Exporting data to a spreadsheet",
             ],
             answer: 0,
             feedback: [
               "Correct: interoperability is a property that holds for any conforming partner.",
+              "A spreadsheet export may help portability but is not a shared standard.",
               "That is integration of one specific pair.",
               "Single-vendor suites can work together without being interoperable with anything else.",
-              "A spreadsheet export may help portability but is not a shared standard.",
             ],
             explain: "Interoperability means any conforming partner works; integration connects one pair.",
           },
@@ -494,16 +684,16 @@ Interoperability requirements in a procurement document should name the standard
             type: "multi",
             prompt: "Which questions should you ask before accepting a claim that a product \"supports QTI\"? Select all that apply.",
             options: [
-              "Which QTI version?",
-              "Can it import, export, author or deliver, or only some of these?",
               "Which conformance level or certification does it hold?",
+              "Can it import, export, author or deliver, or only some of these?",
+              "Which QTI version?",
               "What colour is the product's logo?",
             ],
             answers: [0, 1, 2],
             feedback: [
-              "Yes: QTI 2.x and 3.0 use different XML element names.",
-              "Yes: support for one role does not imply the others.",
               "Yes: QTI 3 conformance has Basic and Advanced levels.",
+              "Yes: support for one role does not imply the others.",
+              "Yes: QTI 2.x and 3.0 use different XML element names.",
               "No: branding has nothing to do with interoperability.",
             ],
             explain: "Version, role and conformance level together define what support really means.",
@@ -512,13 +702,13 @@ Interoperability requirements in a procurement document should name the standard
             type: "scenario",
             scenario: "A school district wants every learning tool to know which pupils are in which class, using data from the student information system, without teachers typing lists.",
             prompt: "Which standard addresses this most directly?",
-            options: ["OneRoster", "SCORM", "xAPI", "QTI"],
-            answer: 0,
+            options: ["QTI", "OneRoster", "SCORM", "xAPI"],
+            answer: 1,
             feedback: [
+              "QTI exchanges assessment items and tests.",
               "Correct: OneRoster exchanges rosters between a SIS and learning platforms.",
               "SCORM packages and tracks content; it does not deliver rosters.",
               "xAPI records activity; it does not define class membership.",
-              "QTI exchanges assessment items and tests.",
             ],
             explain: "Rostering between the SIS and platforms is OneRoster's purpose.",
           },
@@ -536,8 +726,7 @@ Interoperability requirements in a procurement document should name the standard
           {
             type: "short",
             prompt: "Your manager says: \"Our LMS supports SCORM 1.2, so it will run any SCORM course we buy.\" Explain why this is risky and what you would check.",
-            modelAnswer:
-              "SCORM 1.2 and SCORM 2004 are different versions with different API objects, functions and data models, so a 1.2-only LMS cannot track a 2004 package. I would ask each supplier which SCORM version and edition their packages use, test a sample package in our LMS, and write the exact version into the purchasing requirements.",
+            modelAnswer: "SCORM 1.2 and SCORM 2004 are different versions with different API objects, functions and data models, so a 1.2-only LMS cannot track a 2004 package. I would ask each supplier which SCORM version and edition their packages use, test a sample package in our LMS, and write the exact version into the purchasing requirements.",
             keyPoints: [
               "SCORM versions are not interchangeable (different API and data model)",
               "Check the version and edition of each package",
@@ -649,11 +838,26 @@ In production you parse the XML with a proper parser. Once parsed, the useful st
 
 LMS import errors are often manifest errors: an \`identifierref\` that points at a resource that does not exist, a \`default\` organization that is misspelled, or an \`href\` to a file that is not in the zip. Checking these before upload, in a build pipeline or a pre-flight script, saves a support ticket for every course you publish. The exercise below builds the core of such a check.`,
           keyTerms: [
-            { term: "imsmanifest.xml", definition: "The manifest file that must sit at the root of a SCORM package, describing its organizations and resources." },
-            { term: "Organization", definition: "A tree of items in the manifest describing the structure the learner sees." },
-            { term: "Resource", definition: "A manifest entry describing launchable or supporting files, with an identifier, href and SCORM type." },
-            { term: "SCO", definition: "Sharable Content Object: a resource that communicates with the LMS through the runtime API." },
-            { term: "Asset", definition: "A resource the LMS delivers that does not communicate with the runtime API." },
+            {
+              term: "imsmanifest.xml",
+              definition: "The manifest file that must sit at the root of a SCORM package, describing its organizations and resources.",
+            },
+            {
+              term: "Organization",
+              definition: "A tree of items in the manifest describing the structure the learner sees.",
+            },
+            {
+              term: "Resource",
+              definition: "A manifest entry describing launchable or supporting files, with an identifier, href and SCORM type.",
+            },
+            {
+              term: "SCO",
+              definition: "Sharable Content Object: a resource that communicates with the LMS through the runtime API.",
+            },
+            {
+              term: "Asset",
+              definition: "A resource the LMS delivers that does not communicate with the runtime API.",
+            },
           ],
           exercise: {
             type: "code",
@@ -691,10 +895,22 @@ LMS import errors are often manifest errors: an \`identifierref\` that points at
   return result;
 }`,
             tests: [
-              { name: "lists launchable items in order", check: "(function(){ const m={organizations:{default:'ORG-LAB',list:[{identifier:'ORG-LAB',title:'Lab',items:[{identifier:'I1',identifierref:'R1',title:'Intro'},{identifier:'I2',identifierref:'R2',title:'Quiz'}]}]},resources:[{identifier:'R1',scormType:'sco',href:'intro/index.html'},{identifier:'R2',scormType:'sco',href:'quiz/index.html'}]}; const r=launchList(m); return r.length===2 && r[0].href==='intro/index.html' && r[1].item==='I2' && r[1].title==='Quiz' && r[1].scormType==='sco'; })()" },
-              { name: "walks nested items and skips grouping items", check: "(function(){ const m={organizations:{default:'O',list:[{identifier:'O',items:[{identifier:'CH1',title:'Chapter',items:[{identifier:'A',identifierref:'RA',title:'A'},{identifier:'B',identifierref:'RB',title:'B'}]},{identifier:'C',identifierref:'RA',title:'C'}]}]},resources:[{identifier:'RA',scormType:'sco',href:'a.html'},{identifier:'RB',scormType:'asset',href:'b.pdf'}]}; const r=launchList(m); return r.map(function(x){return x.item;}).join(',')==='A,B,C' && r[1].scormType==='asset'; })()" },
-              { name: "uses the default organization, not the first one", check: "(function(){ const m={organizations:{default:'O2',list:[{identifier:'O1',items:[{identifier:'X',identifierref:'R',title:'X'}]},{identifier:'O2',items:[{identifier:'Y',identifierref:'R',title:'Y'}]}]},resources:[{identifier:'R',scormType:'sco',href:'r.html'}]}; const r=launchList(m); return r.length===1 && r[0].item==='Y'; })()" },
-              { name: "throws for a broken identifierref or missing default", check: "(function(){ let a=false,b=false; try { launchList({organizations:{default:'O',list:[{identifier:'O',items:[{identifier:'X',identifierref:'NOPE',title:'X'}]}]},resources:[]}); } catch(e){ a=true; } try { launchList({organizations:{default:'MISSING',list:[]},resources:[]}); } catch(e){ b=true; } return a && b; })()" },
+              {
+                name: "lists launchable items in order",
+                check: "(function(){ const m={organizations:{default:'ORG-LAB',list:[{identifier:'ORG-LAB',title:'Lab',items:[{identifier:'I1',identifierref:'R1',title:'Intro'},{identifier:'I2',identifierref:'R2',title:'Quiz'}]}]},resources:[{identifier:'R1',scormType:'sco',href:'intro/index.html'},{identifier:'R2',scormType:'sco',href:'quiz/index.html'}]}; const r=launchList(m); return r.length===2 && r[0].href==='intro/index.html' && r[1].item==='I2' && r[1].title==='Quiz' && r[1].scormType==='sco'; })()",
+              },
+              {
+                name: "walks nested items and skips grouping items",
+                check: "(function(){ const m={organizations:{default:'O',list:[{identifier:'O',items:[{identifier:'CH1',title:'Chapter',items:[{identifier:'A',identifierref:'RA',title:'A'},{identifier:'B',identifierref:'RB',title:'B'}]},{identifier:'C',identifierref:'RA',title:'C'}]}]},resources:[{identifier:'RA',scormType:'sco',href:'a.html'},{identifier:'RB',scormType:'asset',href:'b.pdf'}]}; const r=launchList(m); return r.map(function(x){return x.item;}).join(',')==='A,B,C' && r[1].scormType==='asset'; })()",
+              },
+              {
+                name: "uses the default organization, not the first one",
+                check: "(function(){ const m={organizations:{default:'O2',list:[{identifier:'O1',items:[{identifier:'X',identifierref:'R',title:'X'}]},{identifier:'O2',items:[{identifier:'Y',identifierref:'R',title:'Y'}]}]},resources:[{identifier:'R',scormType:'sco',href:'r.html'}]}; const r=launchList(m); return r.length===1 && r[0].item==='Y'; })()",
+              },
+              {
+                name: "throws for a broken identifierref or missing default",
+                check: "(function(){ let a=false,b=false; try { launchList({organizations:{default:'O',list:[{identifier:'O',items:[{identifier:'X',identifierref:'NOPE',title:'X'}]}]},resources:[]}); } catch(e){ a=true; } try { launchList({organizations:{default:'MISSING',list:[]},resources:[]}); } catch(e){ b=true; } return a && b; })()",
+              },
             ],
             hints: [
               "Use Array.prototype.find to get the default organization.",
@@ -707,17 +923,17 @@ LMS import errors are often manifest errors: an \`identifierref\` that points at
               type: "single",
               prompt: "In a SCORM manifest, what connects an item in an organization to the file that launches?",
               options: [
-                "The item's identifierref matches a resource's identifier, and the resource's href is the launch file",
                 "The item's title matches the file name",
-                "The order of items matches the order of files in the zip",
                 "The organization's default attribute names the launch file",
+                "The item's identifierref matches a resource's identifier, and the resource's href is the launch file",
+                "The order of items matches the order of files in the zip",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: identifierref points to a resource, and the resource names its launch file in href.",
                 "Titles are for display; they are never used to find files.",
-                "Zip order is irrelevant; the manifest defines all relationships.",
                 "The default attribute names an organization, not a file.",
+                "Correct: identifierref points to a resource, and the resource names its launch file in href.",
+                "Zip order is irrelevant; the manifest defines all relationships.",
               ],
               explain: "Items reference resources by identifier; resources hold the launch href.",
             },
@@ -727,15 +943,15 @@ LMS import errors are often manifest errors: an \`identifierref\` that points at
               options: [
                 "A PDF handout",
                 "A shared stylesheet used by every page",
-                "An interactive quiz page that reports a score to the LMS",
                 "A static glossary page that never calls the API",
+                "An interactive quiz page that reports a score to the LMS",
               ],
-              answers: [0, 1, 3],
+              answers: [0, 1, 2],
               feedback: [
                 "Yes: a PDF cannot call the runtime API.",
                 "Yes: shared support files are assets, often referenced through dependency elements.",
-                "No: a page that reports a score communicates with the LMS, so it is a SCO.",
                 "Yes: content that never calls the API is an asset.",
+                "No: a page that reports a score communicates with the LMS, so it is a SCO.",
               ],
               explain: "Only resources that communicate with the LMS through the runtime API are SCOs.",
             },
@@ -746,7 +962,11 @@ LMS import errors are often manifest errors: an \`identifierref\` that points at
             "SCOs talk to the LMS through the runtime API; assets do not. The attribute is adlcp:scormtype in 1.2 and adlcp:scormType in 2004.",
           ],
           resources: [
-            { title: "Manifest structure (scorm.com)", url: "https://scorm.com/scorm-explained/technical-scorm/content-packaging/manifest-structure/", note: "Secondary source by Rustici Software explaining each manifest element" },
+            {
+              title: "Manifest structure (scorm.com)",
+              url: "https://scorm.com/scorm-explained/technical-scorm/content-packaging/manifest-structure/",
+              note: "Secondary source by Rustici Software explaining each manifest element",
+            },
           ],
         },
         {
@@ -824,9 +1044,18 @@ Teams sometimes try to fix this with CORS headers. CORS controls HTTP requests m
 
 When a SCORM course "plays but does not track", work through the discovery chain: is the content launched in a frame or a pop-up? Is the content on the same origin as the LMS? Is it looking for the right object name for its version? Most tracking failures are found in those three questions, long before you need to read the data model.`,
           keyTerms: [
-            { term: "API discovery", definition: "The algorithm SCORM content uses to find the LMS's API object by searching parent windows and then the opener chain." },
-            { term: "API_1484_11", definition: "The name of the SCORM 2004 runtime API object; SCORM 1.2 uses API." },
-            { term: "Same-origin policy", definition: "The browser rule that a script may only access another window's properties when both share scheme, host and port." },
+            {
+              term: "API discovery",
+              definition: "The algorithm SCORM content uses to find the LMS's API object by searching parent windows and then the opener chain.",
+            },
+            {
+              term: "API_1484_11",
+              definition: "The name of the SCORM 2004 runtime API object; SCORM 1.2 uses API.",
+            },
+            {
+              term: "Same-origin policy",
+              definition: "The browser rule that a script may only access another window's properties when both share scheme, host and port.",
+            },
           ],
           exercise: {
             type: "code",
@@ -859,10 +1088,22 @@ When a SCORM course "plays but does not track", work through the discovery chain
   return null;
 }`,
             tests: [
-              { name: "finds the API two parents up", check: "(function(){ const api={id:'lms'}; const top={API_1484_11:api}; top.parent=top; const mid={parent:top}; const sco={parent:mid}; return findAPI(sco,'API_1484_11',500)===api; })()" },
-              { name: "follows the top window's opener for a pop-up launch", check: "(function(){ const api={id:'lms'}; const lms={API_1484_11:api}; lms.parent=lms; const popup={opener:lms}; popup.parent=popup; const frame={parent:popup}; return findAPI(frame,'API_1484_11',500)===api; })()" },
-              { name: "respects the search limit", check: "(function(){ const api={}; const top={API:api}; top.parent=top; let w=top; for (let i=0;i<10;i++){ w={parent:w}; } return findAPI(w,'API',7)===null && findAPI(w,'API',500)===api; })()" },
-              { name: "returns null when no API exists and uses the right name", check: "(function(){ const top={API:{}}; top.parent=top; const child={parent:top}; return findAPI(child,'API_1484_11',500)===null; })()" },
+              {
+                name: "finds the API two parents up",
+                check: "(function(){ const api={id:'lms'}; const top={API_1484_11:api}; top.parent=top; const mid={parent:top}; const sco={parent:mid}; return findAPI(sco,'API_1484_11',500)===api; })()",
+              },
+              {
+                name: "follows the top window's opener for a pop-up launch",
+                check: "(function(){ const api={id:'lms'}; const lms={API_1484_11:api}; lms.parent=lms; const popup={opener:lms}; popup.parent=popup; const frame={parent:popup}; return findAPI(frame,'API_1484_11',500)===api; })()",
+              },
+              {
+                name: "respects the search limit",
+                check: "(function(){ const api={}; const top={API:api}; top.parent=top; let w=top; for (let i=0;i<10;i++){ w={parent:w}; } return findAPI(w,'API',7)===null && findAPI(w,'API',500)===api; })()",
+              },
+              {
+                name: "returns null when no API exists and uses the right name",
+                check: "(function(){ const top={API:{}}; top.parent=top; const child={parent:top}; return findAPI(child,'API_1484_11',500)===null; })()",
+              },
             ],
             hints: [
               "Write a helper scan(start) that walks up the parents and returns both the API (or null) and the window where it stopped.",
@@ -876,17 +1117,17 @@ When a SCORM course "plays but does not track", work through the discovery chain
               scenario: "A SCORM 2004 course loads and displays correctly, but the LMS never records progress. The LMS is at lms.example.edu and the course files are served from media.vendor.example.",
               prompt: "What is the most likely cause?",
               options: [
-                "The same-origin policy stops the content from reading the API object on the LMS window",
                 "The manifest is missing, so the LMS cannot display the course",
                 "The content should be using the 1.2 object name API",
                 "SCORM 2004 does not support frames",
+                "The same-origin policy stops the content from reading the API object on the LMS window",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: scripts cannot access another origin's window properties, so discovery fails.",
                 "The course displays, so the LMS read the manifest and launched it.",
                 "A 2004 course must use API_1484_11; switching names would not help.",
                 "SCORM content is commonly launched in frames.",
+                "Correct: scripts cannot access another origin's window properties, so discovery fails.",
               ],
               explain: "Different origins mean the content cannot reach the LMS's API object, so nothing is tracked.",
             },
@@ -898,7 +1139,11 @@ When a SCORM course "plays but does not track", work through the discovery chain
             "Content and LMS must share an origin, or discovery fails with a security error.",
           ],
           resources: [
-            { title: "API discovery algorithms (scorm.com)", url: "https://scorm.com/scorm-explained/technical-scorm/run-time/api-discovery-algorithms/", note: "Secondary source: ADL-style discovery code for SCORM 1.2 and 2004" },
+            {
+              title: "API discovery algorithms (scorm.com)",
+              url: "https://scorm.com/scorm-explained/technical-scorm/run-time/api-discovery-algorithms/",
+              note: "Secondary source: ADL-style discovery code for SCORM 1.2 and 2004",
+            },
           ],
         },
         {
@@ -989,9 +1234,18 @@ Calling \`LMSFinish\` without first setting the final status, or only setting st
 
 You rarely control the LMS, but you can test content against a **mock API**: an object with the same functions that records every call and enforces the rules. A mock lets you run content tests in continuous integration, reproduce a learner's bug, and check that your content handles errors. The exercise asks you to build one. It deliberately covers a subset of elements; a full runtime validates every element and data type in the specification.`,
           keyTerms: [
-            { term: "cmi.core.lesson_status", definition: "The SCORM 1.2 element that holds one of passed, completed, failed, incomplete, browsed or not attempted." },
-            { term: "cmi.suspend_data", definition: "Free-form state that content saves for resuming; up to 4096 characters in SCORM 1.2." },
-            { term: "Mock API", definition: "A test double that implements the same functions as the real LMS API and records or checks calls." },
+            {
+              term: "cmi.core.lesson_status",
+              definition: "The SCORM 1.2 element that holds one of passed, completed, failed, incomplete, browsed or not attempted.",
+            },
+            {
+              term: "cmi.suspend_data",
+              definition: "Free-form state that content saves for resuming; up to 4096 characters in SCORM 1.2.",
+            },
+            {
+              term: "Mock API",
+              definition: "A test double that implements the same functions as the real LMS API and records or checks calls.",
+            },
           ],
           exercise: {
             type: "code",
@@ -1074,11 +1328,26 @@ function createScorm12Api(data) {
   };
 }`,
             tests: [
-              { name: "get and set fail with 301 before initialisation", check: "(function(){ const a=createScorm12Api({}); const g=a.LMSGetValue('cmi.core.lesson_status'); const e1=a.LMSGetLastError(); const s=a.LMSSetValue('cmi.core.lesson_status','passed'); return g==='' && e1==='301' && s==='false' && a.LMSGetLastError()==='301'; })()" },
-              { name: "a normal session stores values as strings", check: "(function(){ const a=createScorm12Api({'cmi.core.student_id':'learner-0042'}); return a.LMSInitialize('')==='true' && a.LMSGetValue('cmi.core.student_id')==='learner-0042' && a.LMSSetValue('cmi.core.score.raw',85)==='true' && a.LMSGetValue('cmi.core.score.raw')==='85' && a.LMSGetLastError()==='0' && a.LMSCommit('')==='true' && a.LMSFinish('')==='true'; })()" },
-              { name: "double initialise gives 101 and calls after finish give 301", check: "(function(){ const a=createScorm12Api({}); a.LMSInitialize(''); const d=a.LMSInitialize(''); const e=a.LMSGetLastError(); a.LMSFinish(''); const s=a.LMSSetValue('cmi.core.lesson_location','p1'); return d==='false' && e==='101' && s==='false' && a.LMSGetLastError()==='301'; })()" },
-              { name: "access rules: 403 read-only, 404 write-only, 201 unknown", check: "(function(){ const a=createScorm12Api({}); a.LMSInitialize(''); const r1=a.LMSSetValue('cmi.core.student_id','x'); const e1=a.LMSGetLastError(); a.LMSGetValue('cmi.core.exit'); const e2=a.LMSGetLastError(); a.LMSGetValue('cmi.core.favourite_colour'); const e3=a.LMSGetLastError(); return r1==='false' && e1==='403' && e2==='404' && e3==='201'; })()" },
-              { name: "lesson_status vocabulary is enforced with 405", check: "(function(){ const a=createScorm12Api({}); a.LMSInitialize(''); const bad=a.LMSSetValue('cmi.core.lesson_status','done'); const e=a.LMSGetLastError(); const good=a.LMSSetValue('cmi.core.lesson_status','incomplete'); return bad==='false' && e==='405' && good==='true' && a.LMSGetValue('cmi.core.lesson_status')==='incomplete'; })()" },
+              {
+                name: "get and set fail with 301 before initialisation",
+                check: "(function(){ const a=createScorm12Api({}); const g=a.LMSGetValue('cmi.core.lesson_status'); const e1=a.LMSGetLastError(); const s=a.LMSSetValue('cmi.core.lesson_status','passed'); return g==='' && e1==='301' && s==='false' && a.LMSGetLastError()==='301'; })()",
+              },
+              {
+                name: "a normal session stores values as strings",
+                check: "(function(){ const a=createScorm12Api({'cmi.core.student_id':'learner-0042'}); return a.LMSInitialize('')==='true' && a.LMSGetValue('cmi.core.student_id')==='learner-0042' && a.LMSSetValue('cmi.core.score.raw',85)==='true' && a.LMSGetValue('cmi.core.score.raw')==='85' && a.LMSGetLastError()==='0' && a.LMSCommit('')==='true' && a.LMSFinish('')==='true'; })()",
+              },
+              {
+                name: "double initialise gives 101 and calls after finish give 301",
+                check: "(function(){ const a=createScorm12Api({}); a.LMSInitialize(''); const d=a.LMSInitialize(''); const e=a.LMSGetLastError(); a.LMSFinish(''); const s=a.LMSSetValue('cmi.core.lesson_location','p1'); return d==='false' && e==='101' && s==='false' && a.LMSGetLastError()==='301'; })()",
+              },
+              {
+                name: "access rules: 403 read-only, 404 write-only, 201 unknown",
+                check: "(function(){ const a=createScorm12Api({}); a.LMSInitialize(''); const r1=a.LMSSetValue('cmi.core.student_id','x'); const e1=a.LMSGetLastError(); a.LMSGetValue('cmi.core.exit'); const e2=a.LMSGetLastError(); a.LMSGetValue('cmi.core.favourite_colour'); const e3=a.LMSGetLastError(); return r1==='false' && e1==='403' && e2==='404' && e3==='201'; })()",
+              },
+              {
+                name: "lesson_status vocabulary is enforced with 405",
+                check: "(function(){ const a=createScorm12Api({}); a.LMSInitialize(''); const bad=a.LMSSetValue('cmi.core.lesson_status','done'); const e=a.LMSGetLastError(); const good=a.LMSSetValue('cmi.core.lesson_status','incomplete'); return bad==='false' && e==='405' && good==='true' && a.LMSGetValue('cmi.core.lesson_status')==='incomplete'; })()",
+              },
             ],
             hints: [
               "Keep a state variable with three values: not-initialized, running and finished.",
@@ -1091,7 +1360,12 @@ function createScorm12Api(data) {
               type: "debug",
               prompt: "This SCO code always thinks the save succeeded, even when the LMS rejects the value. Click the faulty line.",
               language: "javascript",
-              code: "api.LMSInitialize(\"\");\nconst saved = api.LMSSetValue(\"cmi.core.lesson_status\", \"passed\");\nif (saved) {\n  showMessage(\"Progress saved\");\n}\napi.LMSFinish(\"\");",
+              code: `api.LMSInitialize("");
+const saved = api.LMSSetValue("cmi.core.lesson_status", "passed");
+if (saved) {
+  showMessage("Progress saved");
+}
+api.LMSFinish("");`,
               answerLine: 3,
               fix: "if (saved === \"true\") {",
               explain: "SCORM API functions return the strings \"true\" and \"false\". The string \"false\" is truthy, so the check must compare with === \"true\".",
@@ -1102,15 +1376,15 @@ function createScorm12Api(data) {
               options: [
                 "None: 1.2 has one status field, so \"failed\" records mastery but cannot also record completion separately",
                 "\"completed\"",
-                "\"incomplete\"",
                 "\"browsed\"",
+                "\"incomplete\"",
               ],
               answer: 0,
               feedback: [
                 "Correct: SCORM 1.2 merges completion and success into one field, which is why 2004 splits them.",
                 "\"completed\" hides the failure.",
-                "\"incomplete\" is untrue: the learner finished every page.",
                 "\"browsed\" describes browse mode, not a failed attempt.",
+                "\"incomplete\" is untrue: the learner finished every page.",
               ],
               explain: "SCORM 1.2's single lesson_status cannot express completion and success independently.",
             },
@@ -1122,7 +1396,11 @@ function createScorm12Api(data) {
             "A mock API that enforces call order and error codes lets you test content without an LMS.",
           ],
           resources: [
-            { title: "SCORM Run-Time Reference (scorm.com)", url: "https://scorm.com/scorm-explained/technical-scorm/run-time/run-time-reference/", note: "Secondary source: SCORM 1.2 and 2004 elements, access and error codes" },
+            {
+              title: "SCORM Run-Time Reference (scorm.com)",
+              url: "https://scorm.com/scorm-explained/technical-scorm/run-time/run-time-reference/",
+              note: "Secondary source: SCORM 1.2 and 2004 elements, access and error codes",
+            },
           ],
         },
       ],
@@ -1132,13 +1410,18 @@ function createScorm12Api(data) {
           {
             type: "single",
             prompt: "Where must imsmanifest.xml be placed in a SCORM package?",
-            options: ["At the root of the zip file", "In a folder named scorm", "Anywhere, as long as it is referenced by index.html", "Inside the first SCO's folder"],
-            answer: 0,
+            options: [
+              "Inside the first SCO's folder",
+              "At the root of the zip file",
+              "In a folder named scorm",
+              "Anywhere, as long as it is referenced by index.html",
+            ],
+            answer: 1,
             feedback: [
+              "SCO folders hold content files, not the manifest.",
               "Correct: the LMS looks for the manifest at the package root.",
               "There is no required scorm folder.",
               "The LMS reads the manifest first; nothing references it.",
-              "SCO folders hold content files, not the manifest.",
             ],
             explain: "The manifest must be at the root of the package so the LMS can find it.",
           },
@@ -1154,7 +1437,11 @@ function createScorm12Api(data) {
             type: "debug",
             prompt: "This SCORM 1.2 sequence fails on one line with error 301. Click the line that causes it.",
             language: "javascript",
-            code: "const api = findAPI(window, \"API\", 7);\napi.LMSSetValue(\"cmi.core.lesson_status\", \"incomplete\");\napi.LMSInitialize(\"\");\napi.LMSSetValue(\"cmi.core.score.raw\", \"72\");\napi.LMSFinish(\"\");",
+            code: `const api = findAPI(window, "API", 7);
+api.LMSSetValue("cmi.core.lesson_status", "incomplete");
+api.LMSInitialize("");
+api.LMSSetValue("cmi.core.score.raw", "72");
+api.LMSFinish("");`,
             answerLine: 2,
             fix: "api.LMSInitialize(\"\"); // must run before the first LMSSetValue",
             explain: "Error 301 means Not initialized: the first LMSSetValue runs before LMSInitialize.",
@@ -1162,13 +1449,18 @@ function createScorm12Api(data) {
           {
             type: "multi",
             prompt: "Which SCORM 1.2 elements are write-only, so LMSGetValue on them fails with error 404? Select all that apply.",
-            options: ["cmi.core.exit", "cmi.core.session_time", "cmi.core.lesson_status", "cmi.core.student_id"],
-            answers: [0, 1],
+            options: [
+              "cmi.core.lesson_status",
+              "cmi.core.session_time",
+              "cmi.core.student_id",
+              "cmi.core.exit",
+            ],
+            answers: [1, 3],
             feedback: [
-              "Yes: exit is write-only.",
-              "Yes: session_time is write-only; the LMS exposes accumulated time as total_time.",
               "No: lesson_status is read/write.",
+              "Yes: session_time is write-only; the LMS exposes accumulated time as total_time.",
               "No: student_id is read-only.",
+              "Yes: exit is write-only.",
             ],
             explain: "exit and session_time are written by content and never read back.",
           },
@@ -1177,17 +1469,17 @@ function createScorm12Api(data) {
             scenario: "A SCORM package imports successfully, but one menu item shows \"not attempted\" for ever. The item's resource is a static HTML page that never calls the API, and it is marked adlcp:scormType=\"sco\".",
             prompt: "What is the best fix?",
             options: [
-              "Mark the resource as an asset, because it does not communicate with the LMS",
-              "Add more files to the resource",
               "Rename the item's title",
               "Move the manifest into the page's folder",
+              "Mark the resource as an asset, because it does not communicate with the LMS",
+              "Add more files to the resource",
             ],
-            answer: 0,
+            answer: 2,
             feedback: [
-              "Correct: content that never calls the API should be an asset.",
-              "Extra files do not make the page call the API.",
               "Titles are only for display.",
               "The manifest must stay at the root.",
+              "Correct: content that never calls the API should be an asset.",
+              "Extra files do not make the page call the API.",
             ],
             explain: "SCOs are expected to communicate. A static page should be an asset.",
           },
@@ -1312,10 +1604,22 @@ Calling \`Terminate\` from the page's \`unload\` handler and also from a "Finish
 
 LMS support teams triage tracking problems from logs of API calls. A log that shows \`SetValue\` returning \`"false"\` with error 132 tells you the content wrote data before initialising, which is a content bug. Error 406 on \`cmi.completion_status\` tells you the content used a 1.2 value such as \`"passed"\` in a 2004 element, which is a version mix-up. Your mock in the exercise produces the same codes, so you can write tests that catch these bugs before release.`,
           keyTerms: [
-            { term: "Initialize / Terminate", definition: "The SCORM 2004 functions that start and end a communication session, replacing LMSInitialize and LMSFinish." },
-            { term: "cmi.completion_status", definition: "SCORM 2004 element recording whether the learner finished: completed, incomplete, not attempted or unknown." },
-            { term: "cmi.success_status", definition: "SCORM 2004 element recording mastery: passed, failed or unknown." },
-            { term: "cmi.score.scaled", definition: "SCORM 2004 score as a decimal from -1 to 1." },
+            {
+              term: "Initialize / Terminate",
+              definition: "The SCORM 2004 functions that start and end a communication session, replacing LMSInitialize and LMSFinish.",
+            },
+            {
+              term: "cmi.completion_status",
+              definition: "SCORM 2004 element recording whether the learner finished: completed, incomplete, not attempted or unknown.",
+            },
+            {
+              term: "cmi.success_status",
+              definition: "SCORM 2004 element recording mastery: passed, failed or unknown.",
+            },
+            {
+              term: "cmi.score.scaled",
+              definition: "SCORM 2004 score as a decimal from -1 to 1.",
+            },
           ],
           exercise: {
             type: "code",
@@ -1423,11 +1727,26 @@ function createScorm2004Api(data) {
   };
 }`,
             tests: [
-              { name: "state errors before initialisation: 122, 132, 142, 112", check: "(function(){ const a=createScorm2004Api({}); const codes=[]; a.GetValue('cmi.location'); codes.push(a.GetLastError()); a.SetValue('cmi.location','p1'); codes.push(a.GetLastError()); a.Commit(''); codes.push(a.GetLastError()); const t=a.Terminate(''); codes.push(a.GetLastError()); return codes.join(',')==='122,132,142,112' && t==='false'; })()" },
-              { name: "state errors after termination: 123, 133, 143, 113, 104", check: "(function(){ const a=createScorm2004Api({}); a.Initialize(''); a.Terminate(''); const codes=[]; a.GetValue('cmi.location'); codes.push(a.GetLastError()); a.SetValue('cmi.location','p1'); codes.push(a.GetLastError()); a.Commit(''); codes.push(a.GetLastError()); a.Terminate(''); codes.push(a.GetLastError()); a.Initialize(''); codes.push(a.GetLastError()); return codes.join(',')==='123,133,143,113,104'; })()" },
-              { name: "a normal session works and stores strings", check: "(function(){ const a=createScorm2004Api({'cmi.learner_id':'learner-0042'}); return a.Initialize('')==='true' && a.GetValue('cmi.learner_id')==='learner-0042' && a.GetValue('cmi.completion_status')==='unknown' && a.SetValue('cmi.score.scaled',0.85)==='true' && a.GetValue('cmi.score.scaled')==='0.85' && a.SetValue('cmi.success_status','passed')==='true' && a.Commit('')==='true' && a.Terminate('')==='true' && a.GetLastError()==='0'; })()" },
-              { name: "data model errors: 401, 403, 404, 405", check: "(function(){ const a=createScorm2004Api({}); a.Initialize(''); const codes=[]; a.GetValue('cmi.completionstatus'); codes.push(a.GetLastError()); const loc=a.GetValue('cmi.location'); codes.push(a.GetLastError()); a.SetValue('cmi.learner_id','x'); codes.push(a.GetLastError()); a.GetValue('cmi.exit'); codes.push(a.GetLastError()); return codes.join(',')==='401,403,404,405' && loc===''; })()" },
-              { name: "vocabulary and range: 406 and 407", check: "(function(){ const a=createScorm2004Api({}); a.Initialize(''); const codes=[]; a.SetValue('cmi.completion_status','passed'); codes.push(a.GetLastError()); a.SetValue('cmi.score.scaled','1.5'); codes.push(a.GetLastError()); a.SetValue('cmi.score.scaled','high'); codes.push(a.GetLastError()); a.SetValue('cmi.progress_measure','-0.1'); codes.push(a.GetLastError()); const ok=a.SetValue('cmi.score.scaled','-1'); return codes.join(',')==='406,407,406,407' && ok==='true'; })()" },
+              {
+                name: "state errors before initialisation: 122, 132, 142, 112",
+                check: "(function(){ const a=createScorm2004Api({}); const codes=[]; a.GetValue('cmi.location'); codes.push(a.GetLastError()); a.SetValue('cmi.location','p1'); codes.push(a.GetLastError()); a.Commit(''); codes.push(a.GetLastError()); const t=a.Terminate(''); codes.push(a.GetLastError()); return codes.join(',')==='122,132,142,112' && t==='false'; })()",
+              },
+              {
+                name: "state errors after termination: 123, 133, 143, 113, 104",
+                check: "(function(){ const a=createScorm2004Api({}); a.Initialize(''); a.Terminate(''); const codes=[]; a.GetValue('cmi.location'); codes.push(a.GetLastError()); a.SetValue('cmi.location','p1'); codes.push(a.GetLastError()); a.Commit(''); codes.push(a.GetLastError()); a.Terminate(''); codes.push(a.GetLastError()); a.Initialize(''); codes.push(a.GetLastError()); return codes.join(',')==='123,133,143,113,104'; })()",
+              },
+              {
+                name: "a normal session works and stores strings",
+                check: "(function(){ const a=createScorm2004Api({'cmi.learner_id':'learner-0042'}); return a.Initialize('')==='true' && a.GetValue('cmi.learner_id')==='learner-0042' && a.GetValue('cmi.completion_status')==='unknown' && a.SetValue('cmi.score.scaled',0.85)==='true' && a.GetValue('cmi.score.scaled')==='0.85' && a.SetValue('cmi.success_status','passed')==='true' && a.Commit('')==='true' && a.Terminate('')==='true' && a.GetLastError()==='0'; })()",
+              },
+              {
+                name: "data model errors: 401, 403, 404, 405",
+                check: "(function(){ const a=createScorm2004Api({}); a.Initialize(''); const codes=[]; a.GetValue('cmi.completionstatus'); codes.push(a.GetLastError()); const loc=a.GetValue('cmi.location'); codes.push(a.GetLastError()); a.SetValue('cmi.learner_id','x'); codes.push(a.GetLastError()); a.GetValue('cmi.exit'); codes.push(a.GetLastError()); return codes.join(',')==='401,403,404,405' && loc===''; })()",
+              },
+              {
+                name: "vocabulary and range: 406 and 407",
+                check: "(function(){ const a=createScorm2004Api({}); a.Initialize(''); const codes=[]; a.SetValue('cmi.completion_status','passed'); codes.push(a.GetLastError()); a.SetValue('cmi.score.scaled','1.5'); codes.push(a.GetLastError()); a.SetValue('cmi.score.scaled','high'); codes.push(a.GetLastError()); a.SetValue('cmi.progress_measure','-0.1'); codes.push(a.GetLastError()); const ok=a.SetValue('cmi.score.scaled','-1'); return codes.join(',')==='406,407,406,407' && ok==='true'; })()",
+              },
             ],
             hints: [
               "Every function starts with the same two state checks; only the codes differ.",
@@ -1440,30 +1759,35 @@ function createScorm2004Api(data) {
               type: "single",
               prompt: "A SCO calls Terminate(\"\") from a Finish button and again from the page's unload handler. What does the second call return?",
               options: [
-                "\"false\", with GetLastError() returning \"113\" (Termination After Termination)",
-                "\"true\", because Terminate can be repeated",
                 "\"false\", with error \"112\" (Termination Before Initialization)",
                 "\"false\", with error \"104\" (Content Instance Terminated)",
+                "\"true\", because Terminate can be repeated",
+                "\"false\", with GetLastError() returning \"113\" (Termination After Termination)",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: a second Terminate after termination gives 113.",
-                "The state machine does not allow terminating twice.",
                 "112 is for terminating before Initialize was ever called.",
                 "104 is returned when Initialize is called after termination.",
+                "The state machine does not allow terminating twice.",
+                "Correct: a second Terminate after termination gives 113.",
               ],
               explain: "SCORM 2004 distinguishes terminating before initialisation (112) from terminating twice (113).",
             },
             {
               type: "single",
               prompt: "Content written for SCORM 1.2 calls SetValue(\"cmi.completion_status\", \"passed\") on a 2004 runtime. Which error should it receive?",
-              options: ["406 Data Model Element Type Mismatch", "401 Undefined Data Model Element", "404 Data Model Element Is Read Only", "0 No Error"],
+              options: [
+                "406 Data Model Element Type Mismatch",
+                "401 Undefined Data Model Element",
+                "0 No Error",
+                "404 Data Model Element Is Read Only",
+              ],
               answer: 0,
               feedback: [
                 "Correct: \"passed\" is not in completion_status's vocabulary; in 2004 it belongs in success_status.",
                 "The element exists, so it is not undefined.",
-                "completion_status is read/write.",
                 "The value is invalid, so the call fails.",
+                "completion_status is read/write.",
               ],
               explain: "Vocabulary violations are type mismatches (406).",
             },
@@ -1474,7 +1798,11 @@ function createScorm2004Api(data) {
             "Data model errors distinguish undefined (401), not yet set (403), read-only (404), write-only (405), wrong type (406) and out of range (407).",
           ],
           resources: [
-            { title: "SCORM 2004 4th Edition Test Suite source (ADL GitHub)", url: "https://github.com/adlnet/SCORM-2004-4ed-Test-Suite", note: "ADL's reference code, including the 2004 data model definitions" },
+            {
+              title: "SCORM 2004 4th Edition Test Suite source (ADL GitHub)",
+              url: "https://github.com/adlnet/SCORM-2004-4ed-Test-Suite",
+              note: "ADL's reference code, including the 2004 data model definitions",
+            },
           ],
         },
         {
@@ -1544,9 +1872,18 @@ Mapping \`failed\` to \`incomplete\` "because they did not finish successfully" 
 
 When an institution moves from a 1.2-only LMS to a newer platform, historical completion records often need converting so that compliance reports still work. A documented, tested mapping function, like the one you write next, is what lets an auditor trust that "completed in 2019" means the same thing before and after the migration.`,
           keyTerms: [
-            { term: "Completion threshold", definition: "A manifest value from 0 to 1, exposed as cmi.completion_threshold, against which reported progress_measure can be compared to decide completion." },
-            { term: "Scaled passing score", definition: "The minimum cmi.score.scaled for success, exposed as cmi.scaled_passing_score and defined by the primary objective's minNormalizedMeasure." },
-            { term: "cmi.progress_measure", definition: "A SCORM 2004 value from 0 to 1 describing how much of the content the learner has completed." },
+            {
+              term: "Completion threshold",
+              definition: "A manifest value from 0 to 1, exposed as cmi.completion_threshold, against which reported progress_measure can be compared to decide completion.",
+            },
+            {
+              term: "Scaled passing score",
+              definition: "The minimum cmi.score.scaled for success, exposed as cmi.scaled_passing_score and defined by the primary objective's minNormalizedMeasure.",
+            },
+            {
+              term: "cmi.progress_measure",
+              definition: "A SCORM 2004 value from 0 to 1 describing how much of the content the learner has completed.",
+            },
           ],
           exercise: {
             type: "code",
@@ -1583,11 +1920,26 @@ function map12to2004(record) {
   return { completion_status: pair[0], success_status: pair[1], scaled: scaled };
 }`,
             tests: [
-              { name: "passed and failed map to completed plus success", check: "(function(){ const p=map12to2004({lesson_status:'passed'}); const f=map12to2004({lesson_status:'failed'}); return p.completion_status==='completed' && p.success_status==='passed' && f.completion_status==='completed' && f.success_status==='failed'; })()" },
-              { name: "completed, incomplete, browsed and not attempted follow the table", check: "(function(){ const r=['completed','incomplete','browsed','not attempted'].map(function(s){ const m=map12to2004({lesson_status:s}); return m.completion_status+'/'+m.success_status; }); return r.join(',')==='completed/unknown,incomplete/unknown,incomplete/unknown,not attempted/unknown'; })()" },
-              { name: "scales raw scores using min and max", check: "Math.abs(map12to2004({lesson_status:'failed',raw:'54',min:'0',max:'90'}).scaled - 0.6) < 1e-9 && Math.abs(map12to2004({lesson_status:'passed',raw:'72',min:'0',max:'80'}).scaled - 0.9) < 1e-9" },
-              { name: "returns null instead of guessing a range", check: "map12to2004({lesson_status:'passed',raw:'72'}).scaled === null && map12to2004({lesson_status:'passed',raw:'5',min:'5',max:'5'}).scaled === null && map12to2004({lesson_status:'passed',raw:'',min:'0',max:'100'}).scaled === null" },
-              { name: "rejects unknown statuses", check: "(function(){ try { map12to2004({lesson_status:'done'}); return false; } catch(e) { return true; } })()" },
+              {
+                name: "passed and failed map to completed plus success",
+                check: "(function(){ const p=map12to2004({lesson_status:'passed'}); const f=map12to2004({lesson_status:'failed'}); return p.completion_status==='completed' && p.success_status==='passed' && f.completion_status==='completed' && f.success_status==='failed'; })()",
+              },
+              {
+                name: "completed, incomplete, browsed and not attempted follow the table",
+                check: "(function(){ const r=['completed','incomplete','browsed','not attempted'].map(function(s){ const m=map12to2004({lesson_status:s}); return m.completion_status+'/'+m.success_status; }); return r.join(',')==='completed/unknown,incomplete/unknown,incomplete/unknown,not attempted/unknown'; })()",
+              },
+              {
+                name: "scales raw scores using min and max",
+                check: "Math.abs(map12to2004({lesson_status:'failed',raw:'54',min:'0',max:'90'}).scaled - 0.6) < 1e-9 && Math.abs(map12to2004({lesson_status:'passed',raw:'72',min:'0',max:'80'}).scaled - 0.9) < 1e-9",
+              },
+              {
+                name: "returns null instead of guessing a range",
+                check: "map12to2004({lesson_status:'passed',raw:'72'}).scaled === null && map12to2004({lesson_status:'passed',raw:'5',min:'5',max:'5'}).scaled === null && map12to2004({lesson_status:'passed',raw:'',min:'0',max:'100'}).scaled === null",
+              },
+              {
+                name: "rejects unknown statuses",
+                check: "(function(){ try { map12to2004({lesson_status:'done'}); return false; } catch(e) { return true; } })()",
+              },
             ],
             hints: [
               "Store the table as an object from 1.2 status to a [completion, success] pair.",
@@ -1601,17 +1953,17 @@ function map12to2004(record) {
               scenario: "A 1.2 package's manifest has adlcp:masteryscore set to 80. You are rebuilding it as SCORM 2004.",
               prompt: "Where should the mastery requirement go in the 2004 manifest?",
               options: [
+                "Nowhere: SCORM 2004 cannot express a pass mark",
                 "On the primary objective, as a minimum normalised measure with satisfiedByMeasure=\"true\"",
                 "In the completion threshold",
                 "In cmi.suspend_data",
-                "Nowhere: SCORM 2004 cannot express a pass mark",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
+                "SCORM 2004 expresses pass marks through objectives and the scaled passing score.",
                 "Correct: mastery maps to the primary objective's minNormalizedMeasure, on the scaled range.",
                 "The completion threshold is about progress, not mastery.",
                 "suspend_data is content state, not a manifest setting.",
-                "SCORM 2004 expresses pass marks through objectives and the scaled passing score.",
               ],
               explain: "1.2 masteryscore corresponds to a 2004 primary objective satisfied by measure.",
             },
@@ -1703,9 +2055,18 @@ Storing a full JSON object of every answer, with long keys, in suspend data work
 
 Before buying an authoring tool or an LMS, test sequencing with your real courses: does the LMS respect flow-only navigation? Does it honour attempt limits? Many products advertise "SCORM 2004 support" while implementing only the runtime, not the sequencing engine. And for every package, check the version you publish against the suspend data your content needs.`,
           keyTerms: [
-            { term: "Sequencing", definition: "SCORM 2004 rules, defined in the manifest, that control which activities a learner may launch and how results roll up." },
-            { term: "Activity tree", definition: "The tree of activities the LMS builds from the default organization's items." },
-            { term: "adl.nav.request", definition: "The SCORM 2004 element content sets to ask the LMS for navigation such as continue, previous or suspendAll." },
+            {
+              term: "Sequencing",
+              definition: "SCORM 2004 rules, defined in the manifest, that control which activities a learner may launch and how results roll up.",
+            },
+            {
+              term: "Activity tree",
+              definition: "The tree of activities the LMS builds from the default organization's items.",
+            },
+            {
+              term: "adl.nav.request",
+              definition: "The SCORM 2004 element content sets to ask the LMS for navigation such as continue, previous or suspendAll.",
+            },
           ],
           exercise: {
             type: "code",
@@ -1734,10 +2095,22 @@ function checkSuspendData(data, version) {
   return { ok: data.length <= limit, length: data.length, limit: limit };
 }`,
             tests: [
-              { name: "packs answers compactly in key order", check: "packAnswers({q2:'a',q1:'b',q10:'c'}) === 'q1=b;q10=c;q2=a' && packAnswers({}) === ''" },
-              { name: "applies the SCORM 1.2 limit", check: "(function(){ const big=new Array(4098).join('x'); const r=checkSuspendData(big,'1.2'); const r2=checkSuspendData(big.slice(0,4096),'1.2'); return big.length===4097 && r.ok===false && r.limit===4096 && r.length===4097 && r2.ok===true; })()" },
-              { name: "distinguishes 2004 editions", check: "(function(){ const s=new Array(4501).join('y'); return checkSuspendData(s,'2004-2nd').ok===false && checkSuspendData(s,'2004-3rd').ok===true && checkSuspendData(s,'2004-4th').limit===64000; })()" },
-              { name: "rejects unknown versions", check: "(function(){ try { checkSuspendData('x','2004'); return false; } catch(e){ return true; } })()" },
+              {
+                name: "packs answers compactly in key order",
+                check: "packAnswers({q2:'a',q1:'b',q10:'c'}) === 'q1=b;q10=c;q2=a' && packAnswers({}) === ''",
+              },
+              {
+                name: "applies the SCORM 1.2 limit",
+                check: "(function(){ const big=new Array(4098).join('x'); const r=checkSuspendData(big,'1.2'); const r2=checkSuspendData(big.slice(0,4096),'1.2'); return big.length===4097 && r.ok===false && r.limit===4096 && r.length===4097 && r2.ok===true; })()",
+              },
+              {
+                name: "distinguishes 2004 editions",
+                check: "(function(){ const s=new Array(4501).join('y'); return checkSuspendData(s,'2004-2nd').ok===false && checkSuspendData(s,'2004-3rd').ok===true && checkSuspendData(s,'2004-4th').limit===64000; })()",
+              },
+              {
+                name: "rejects unknown versions",
+                check: "(function(){ try { checkSuspendData('x','2004'); return false; } catch(e){ return true; } })()",
+              },
             ],
             hints: [
               "Object.keys(answers).sort() gives the keys in order; map them to \"key=value\" and join with \";\".",
@@ -1749,17 +2122,17 @@ function checkSuspendData(data, version) {
               type: "single",
               prompt: "Under SCORM 2004 sequencing, how should a SCO ask to move to the next activity?",
               options: [
-                "Set adl.nav.request to \"continue\" and then call Terminate",
                 "Change window.location to the next SCO's file",
-                "Call Initialize on the next SCO",
                 "Set cmi.location to the next item's identifier",
+                "Set adl.nav.request to \"continue\" and then call Terminate",
+                "Call Initialize on the next SCO",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: the LMS evaluates the request against the sequencing rules after termination.",
                 "Navigating directly bypasses the LMS and its sequencing rules.",
-                "Content never initialises another SCO; the LMS launches activities.",
                 "cmi.location is a bookmark inside the current SCO, not a navigation request.",
+                "Correct: the LMS evaluates the request against the sequencing rules after termination.",
+                "Content never initialises another SCO; the LMS launches activities.",
               ],
               explain: "Content requests navigation; the LMS decides, according to sequencing.",
             },
@@ -1777,13 +2150,13 @@ function checkSuspendData(data, version) {
           {
             type: "single",
             prompt: "Which SCORM 2004 call replaces SCORM 1.2's LMSFinish(\"\")?",
-            options: ["Terminate(\"\")", "Finish(\"\")", "Commit(\"\")", "Exit(\"\")"],
-            answer: 0,
+            options: ["Commit(\"\")", "Exit(\"\")", "Finish(\"\")", "Terminate(\"\")"],
+            answer: 3,
             feedback: [
-              "Correct: SCORM 2004 uses Terminate.",
-              "There is no Finish function in SCORM 2004.",
               "Commit persists data but does not end the session.",
               "There is no Exit function; cmi.exit is a data model element.",
+              "There is no Finish function in SCORM 2004.",
+              "Correct: SCORM 2004 uses Terminate.",
             ],
             explain: "LMSFinish became Terminate in SCORM 2004.",
           },
@@ -1796,14 +2169,14 @@ function checkSuspendData(data, version) {
           {
             type: "multi",
             prompt: "Which values can cmi.success_status hold? Select all that apply.",
-            options: ["passed", "failed", "unknown", "completed", "incomplete"],
+            options: ["failed", "passed", "unknown", "incomplete", "completed"],
             answers: [0, 1, 2],
             feedback: [
               "Yes.",
               "Yes.",
               "Yes: the default when mastery has not been judged.",
-              "No: completed belongs to cmi.completion_status.",
               "No: incomplete belongs to cmi.completion_status.",
+              "No: completed belongs to cmi.completion_status.",
             ],
             explain: "success_status is passed, failed or unknown; completion values belong to completion_status.",
           },
@@ -1813,16 +2186,16 @@ function checkSuspendData(data, version) {
             prompt: "What is the problem, and what should the converter do?",
             options: [
               "The assumption turns 90% into 36%; with no known range the converter should record scaled as unknown",
-              "Nothing: SCORM 1.2 raw scores are always out of 100",
               "The converter should divide by 36",
               "The converter should set scaled to 1 for every passed learner",
+              "Nothing: SCORM 1.2 raw scores are always out of 100",
             ],
             answer: 0,
             feedback: [
               "Correct: 36 out of 40 is 0.9, so the guess is badly wrong; unknown is safer than a wrong number.",
-              "SCORM 1.2 types raw as a decimal relative to min and max; there is no guaranteed range.",
               "Dividing by the score itself makes no sense.",
               "That would discard the real score information.",
+              "SCORM 1.2 types raw as a decimal relative to min and max; there is no guaranteed range.",
             ],
             explain: "Scaling requires the range. Without min and max, record the scaled score as unknown.",
           },
@@ -1830,7 +2203,11 @@ function checkSuspendData(data, version) {
             type: "debug",
             prompt: "This SCORM 2004 SCO tries to record a pass but one call always fails with error 406. Click the faulty line.",
             language: "javascript",
-            code: "api.Initialize(\"\");\napi.SetValue(\"cmi.score.scaled\", \"0.9\");\napi.SetValue(\"cmi.completion_status\", \"passed\");\napi.Commit(\"\");\napi.Terminate(\"\");",
+            code: `api.Initialize("");
+api.SetValue("cmi.score.scaled", "0.9");
+api.SetValue("cmi.completion_status", "passed");
+api.Commit("");
+api.Terminate("");`,
             answerLine: 3,
             fix: "api.SetValue(\"cmi.success_status\", \"passed\");",
             explain: "\"passed\" belongs to cmi.success_status. Setting it on completion_status is a type mismatch (406).",
@@ -1839,25 +2216,24 @@ function checkSuspendData(data, version) {
             type: "single",
             prompt: "A SCORM 2004 3rd Edition course stores 10000 characters of suspend data. What happens if the same content is published as SCORM 1.2?",
             options: [
+              "SCORM 1.2 compresses suspend data automatically",
               "It exceeds the 1.2 limit of 4096 characters, so the LMS may reject or truncate the data",
               "Nothing: all SCORM versions allow 64000 characters",
               "SCORM 1.2 has no suspend_data element",
-              "SCORM 1.2 compresses suspend data automatically",
             ],
-            answer: 0,
+            answer: 1,
             feedback: [
+              "There is no automatic compression in the specification.",
               "Correct: 1.2 allows 4096 characters.",
               "Only the 2004 3rd and 4th Editions allow 64000.",
               "SCORM 1.2 has cmi.suspend_data.",
-              "There is no automatic compression in the specification.",
             ],
             explain: "suspend_data limits differ by version; 1.2 is much smaller.",
           },
           {
             type: "short",
             prompt: "Explain why SCORM 2004 separates completion_status and success_status, using an example a teacher would care about.",
-            modelAnswer:
-              "Completion and success answer different questions: did the learner work through the content, and did they show mastery? A learner who finished every page but failed the quiz needs different support from one who skipped the content and passed a pre-test. SCORM 1.2's single lesson_status could only record one of those facts; 2004 records both independently.",
+            modelAnswer: "Completion and success answer different questions: did the learner work through the content, and did they show mastery? A learner who finished every page but failed the quiz needs different support from one who skipped the content and passed a pre-test. SCORM 1.2's single lesson_status could only record one of those facts; 2004 records both independently.",
             keyPoints: [
               "Completion is about progress, success about mastery",
               "A concrete case where the two differ (completed but failed, or passed without completing)",
@@ -1973,10 +2349,22 @@ isoDuration(3600); // "PT1H"
 
 xAPI is the right tool when learning happens outside a browser-based LMS, or when you need richer records than completion and score. It is not, on its own, a replacement for an LMS: plain xAPI says nothing about who may launch what, how content gets credentials, or when a course counts as complete. Those gaps are why cmi5 exists.`,
           keyTerms: [
-            { term: "Statement", definition: "An xAPI record of learning with a required actor, verb and object, and optional result, context and timestamp." },
-            { term: "LRS", definition: "Learning Record Store: the service that receives and stores xAPI statements at its Statements resource." },
-            { term: "IRI", definition: "Internationalized Resource Identifier, used in xAPI to identify verbs and activities unambiguously." },
-            { term: "ISO 8601 duration", definition: "A duration format such as PT12M34S, used for xAPI result.duration and SCORM 2004 session_time." },
+            {
+              term: "Statement",
+              definition: "An xAPI record of learning with a required actor, verb and object, and optional result, context and timestamp.",
+            },
+            {
+              term: "LRS",
+              definition: "Learning Record Store: the service that receives and stores xAPI statements at its Statements resource.",
+            },
+            {
+              term: "IRI",
+              definition: "Internationalized Resource Identifier, used in xAPI to identify verbs and activities unambiguously.",
+            },
+            {
+              term: "ISO 8601 duration",
+              definition: "A duration format such as PT12M34S, used for xAPI result.duration and SCORM 2004 session_time.",
+            },
           ],
           exercise: {
             type: "code",
@@ -2029,10 +2417,22 @@ function buildCompletionStatement(input) {
   };
 }`,
             tests: [
-              { name: "actor, verb and object follow the xAPI shape", check: "(function(){ const s=buildCompletionStatement({homePage:'https://lms.example.edu',learner:'learner-0042',activityId:'https://content.example.edu/activities/lab-safety',activityName:'Laboratory safety',scaled:0.85,seconds:754,timestamp:'2026-11-03T10:15:00Z'}); return s.actor.objectType==='Agent' && s.actor.account.name==='learner-0042' && s.actor.account.homePage==='https://lms.example.edu' && s.verb.id==='http://adlnet.gov/expapi/verbs/completed' && s.verb.display['en-US']==='completed' && s.object.objectType==='Activity' && s.object.definition.name['en-US']==='Laboratory safety' && s.timestamp==='2026-11-03T10:15:00Z'; })()" },
-              { name: "result has completion, score and duration", check: "(function(){ const s=buildCompletionStatement({homePage:'h',learner:'l',activityId:'a',activityName:'n',scaled:0.85,seconds:754,timestamp:'t'}); return s.result.completion===true && s.result.score.scaled===0.85 && s.result.duration==='PT12M34S'; })()" },
-              { name: "formats durations and omits an unknown score", check: "(function(){ const a=buildCompletionStatement({homePage:'h',learner:'l',activityId:'a',activityName:'n',scaled:null,seconds:3600,timestamp:'t'}); const b=buildCompletionStatement({homePage:'h',learner:'l',activityId:'a',activityName:'n',scaled:0,seconds:0,timestamp:'t'}); const c=buildCompletionStatement({homePage:'h',learner:'l',activityId:'a',activityName:'n',scaled:null,seconds:3725,timestamp:'t'}); return a.result.duration==='PT1H' && !('score' in a.result) && b.result.duration==='PT0S' && b.result.score.scaled===0 && c.result.duration==='PT1H2M5S'; })()" },
-              { name: "rejects scaled scores outside -1 to 1", check: "(function(){ try { buildCompletionStatement({homePage:'h',learner:'l',activityId:'a',activityName:'n',scaled:1.2,seconds:1,timestamp:'t'}); return false; } catch(e){ return true; } })()" },
+              {
+                name: "actor, verb and object follow the xAPI shape",
+                check: "(function(){ const s=buildCompletionStatement({homePage:'https://lms.example.edu',learner:'learner-0042',activityId:'https://content.example.edu/activities/lab-safety',activityName:'Laboratory safety',scaled:0.85,seconds:754,timestamp:'2026-11-03T10:15:00Z'}); return s.actor.objectType==='Agent' && s.actor.account.name==='learner-0042' && s.actor.account.homePage==='https://lms.example.edu' && s.verb.id==='http://adlnet.gov/expapi/verbs/completed' && s.verb.display['en-US']==='completed' && s.object.objectType==='Activity' && s.object.definition.name['en-US']==='Laboratory safety' && s.timestamp==='2026-11-03T10:15:00Z'; })()",
+              },
+              {
+                name: "result has completion, score and duration",
+                check: "(function(){ const s=buildCompletionStatement({homePage:'h',learner:'l',activityId:'a',activityName:'n',scaled:0.85,seconds:754,timestamp:'t'}); return s.result.completion===true && s.result.score.scaled===0.85 && s.result.duration==='PT12M34S'; })()",
+              },
+              {
+                name: "formats durations and omits an unknown score",
+                check: "(function(){ const a=buildCompletionStatement({homePage:'h',learner:'l',activityId:'a',activityName:'n',scaled:null,seconds:3600,timestamp:'t'}); const b=buildCompletionStatement({homePage:'h',learner:'l',activityId:'a',activityName:'n',scaled:0,seconds:0,timestamp:'t'}); const c=buildCompletionStatement({homePage:'h',learner:'l',activityId:'a',activityName:'n',scaled:null,seconds:3725,timestamp:'t'}); return a.result.duration==='PT1H' && !('score' in a.result) && b.result.duration==='PT0S' && b.result.score.scaled===0 && c.result.duration==='PT1H2M5S'; })()",
+              },
+              {
+                name: "rejects scaled scores outside -1 to 1",
+                check: "(function(){ try { buildCompletionStatement({homePage:'h',learner:'l',activityId:'a',activityName:'n',scaled:1.2,seconds:1,timestamp:'t'}); return false; } catch(e){ return true; } })()",
+              },
             ],
             hints: [
               "Write a small isoDuration(seconds) helper first and test it on 754, 3600 and 0.",
@@ -2044,13 +2444,13 @@ function buildCompletionStatement(input) {
             {
               type: "multi",
               prompt: "Which properties are required in every xAPI statement? Select all that apply.",
-              options: ["actor", "verb", "object", "result", "stored"],
-              answers: [0, 1, 2],
+              options: ["result", "object", "actor", "verb", "stored"],
+              answers: [1, 2, 3],
               feedback: [
+                "No: result is optional.",
+                "Yes: what they did it to.",
                 "Yes: who did it.",
                 "Yes: what they did, identified by an IRI.",
-                "Yes: what they did it to.",
-                "No: result is optional.",
                 "No: stored is set by the LRS, not by the sender.",
               ],
               explain: "Actor, verb and object are required; result, context and the rest are optional or set by the LRS.",
@@ -2060,17 +2460,17 @@ function buildCompletionStatement(input) {
               scenario: "A field-training app records nurses' practice sessions offline on tablets and uploads records when it reconnects. The organisation's LMS only supports SCORM 1.2.",
               prompt: "Why is SCORM a poor fit here, and what fits better?",
               options: [
-                "SCORM needs a live browser page inside the LMS calling a JavaScript API; xAPI statements can be queued offline and sent to an LRS later",
-                "SCORM cannot store scores, so xAPI is required",
                 "SCORM is fine as long as the tablets use a desktop browser",
                 "Neither works; offline learning cannot be recorded",
+                "SCORM needs a live browser page inside the LMS calling a JavaScript API; xAPI statements can be queued offline and sent to an LRS later",
+                "SCORM cannot store scores, so xAPI is required",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: xAPI decouples recording from the LMS window, so offline capture and later upload work.",
-                "SCORM stores scores; the problem is where the content must run.",
                 "The tablets are offline, so there is no LMS session to talk to.",
                 "Offline recording followed by upload is a classic xAPI pattern.",
+                "Correct: xAPI decouples recording from the LMS window, so offline capture and later upload work.",
+                "SCORM stores scores; the problem is where the content must run.",
               ],
               explain: "xAPI lets any software send statements over HTTP when it can, which suits offline apps.",
             },
@@ -2081,7 +2481,11 @@ function buildCompletionStatement(input) {
             "Plain xAPI does not define launch, credentials or completion rules for LMS-assigned content.",
           ],
           resources: [
-            { title: "xAPI specification (ADL GitHub)", url: "https://github.com/adlnet/xAPI-Spec", note: "Data model (xAPI-Data.md) and communication (xAPI-Communication.md) for xAPI 1.0.3" },
+            {
+              title: "xAPI specification (ADL GitHub)",
+              url: "https://github.com/adlnet/xAPI-Spec",
+              note: "Data model (xAPI-Data.md) and communication (xAPI-Communication.md) for xAPI 1.0.3",
+            },
           ],
         },
         {
@@ -2151,10 +2555,22 @@ The course structure gives each AU a publisher id. The \`activityId\` launch par
 
 A cmi5 launch failing in production usually comes down to one of three things: the AU did not decode the parameters (so \`actor\` is still a percent-encoded string), it fetched the token twice, or it used the publisher id instead of \`activityId\` in its statements. The parser you write next catches the first class of bug at the start of a session, with a clear error message.`,
           keyTerms: [
-            { term: "Assignable unit (AU)", definition: "In cmi5, a learning content presentation launched from an LMS; the unit of tracking." },
-            { term: "Registration", definition: "A UUID identifying a learner's enrolment in a cmi5 course, included in every statement's context." },
-            { term: "Fetch URL", definition: "A one-time URL the AU POSTs to in order to obtain its authorisation token." },
-            { term: "LMS.LaunchData", definition: "The state document the LMS writes before launch, holding the context template, launch mode, moveOn, mastery score and return URL." },
+            {
+              term: "Assignable unit (AU)",
+              definition: "In cmi5, a learning content presentation launched from an LMS; the unit of tracking.",
+            },
+            {
+              term: "Registration",
+              definition: "A UUID identifying a learner's enrolment in a cmi5 course, included in every statement's context.",
+            },
+            {
+              term: "Fetch URL",
+              definition: "A one-time URL the AU POSTs to in order to obtain its authorisation token.",
+            },
+            {
+              term: "LMS.LaunchData",
+              definition: "The state document the LMS writes before launch, holding the context template, launch mode, moveOn, mastery score and return URL.",
+            },
           ],
           exercise: {
             type: "code",
@@ -2199,10 +2615,22 @@ A cmi5 launch failing in production usually comes down to one of three things: t
   };
 }`,
             tests: [
-              { name: "decodes all five parameters and parses the actor", check: "(function(){ const actor={objectType:'Agent',account:{homePage:'https://lms.example.edu',name:'learner-0042'}}; const q='endpoint='+encodeURIComponent('https://lms.example.edu/lrs/')+'&fetch='+encodeURIComponent('https://lms.example.edu/cmi5/fetch/7f3a9c?x=1')+'&actor='+encodeURIComponent(JSON.stringify(actor))+'&registration=0e3a2c1b-5d8f-4a6e-9b7c-2f1d3e4a5b6c&activityId='+encodeURIComponent('https://lms.example.edu/activities/au/1'); const r=parseCmi5Launch(q); return r.endpoint==='https://lms.example.edu/lrs/' && r.fetch==='https://lms.example.edu/cmi5/fetch/7f3a9c?x=1' && r.actor.account.name==='learner-0042' && r.registration==='0e3a2c1b-5d8f-4a6e-9b7c-2f1d3e4a5b6c' && r.activityId==='https://lms.example.edu/activities/au/1'; })()" },
-              { name: "accepts parameters in any order and decodes + as a space", check: "(function(){ const q='activityId=urn%3Aau%3A1&registration=r1&actor='+encodeURIComponent('{\"objectType\":\"Agent\",\"name\":\"Amara Synthetic\",\"account\":{\"homePage\":\"h\",\"name\":\"n\"}}').replace(/%20/g,'+')+'&fetch=f&endpoint=e'; const r=parseCmi5Launch(q); return r.activityId==='urn:au:1' && r.endpoint==='e' && r.actor.name==='Amara Synthetic'; })()" },
-              { name: "throws when a parameter is missing", check: "(function(){ try { parseCmi5Launch('endpoint=e&fetch=f&actor='+encodeURIComponent('{\"objectType\":\"Agent\"}')+'&activityId=a'); return false; } catch(e){ return /registration/.test(e.message); } })()" },
-              { name: "throws when the actor is not an Agent", check: "(function(){ try { parseCmi5Launch('endpoint=e&fetch=f&registration=r&activityId=a&actor='+encodeURIComponent('{\"objectType\":\"Group\"}')); return false; } catch(e){ return true; } })()" },
+              {
+                name: "decodes all five parameters and parses the actor",
+                check: "(function(){ const actor={objectType:'Agent',account:{homePage:'https://lms.example.edu',name:'learner-0042'}}; const q='endpoint='+encodeURIComponent('https://lms.example.edu/lrs/')+'&fetch='+encodeURIComponent('https://lms.example.edu/cmi5/fetch/7f3a9c?x=1')+'&actor='+encodeURIComponent(JSON.stringify(actor))+'&registration=0e3a2c1b-5d8f-4a6e-9b7c-2f1d3e4a5b6c&activityId='+encodeURIComponent('https://lms.example.edu/activities/au/1'); const r=parseCmi5Launch(q); return r.endpoint==='https://lms.example.edu/lrs/' && r.fetch==='https://lms.example.edu/cmi5/fetch/7f3a9c?x=1' && r.actor.account.name==='learner-0042' && r.registration==='0e3a2c1b-5d8f-4a6e-9b7c-2f1d3e4a5b6c' && r.activityId==='https://lms.example.edu/activities/au/1'; })()",
+              },
+              {
+                name: "accepts parameters in any order and decodes + as a space",
+                check: "(function(){ const q='activityId=urn%3Aau%3A1&registration=r1&actor='+encodeURIComponent('{\"objectType\":\"Agent\",\"name\":\"Amara Synthetic\",\"account\":{\"homePage\":\"h\",\"name\":\"n\"}}').replace(/%20/g,'+')+'&fetch=f&endpoint=e'; const r=parseCmi5Launch(q); return r.activityId==='urn:au:1' && r.endpoint==='e' && r.actor.name==='Amara Synthetic'; })()",
+              },
+              {
+                name: "throws when a parameter is missing",
+                check: "(function(){ try { parseCmi5Launch('endpoint=e&fetch=f&actor='+encodeURIComponent('{\"objectType\":\"Agent\"}')+'&activityId=a'); return false; } catch(e){ return /registration/.test(e.message); } })()",
+              },
+              {
+                name: "throws when the actor is not an Agent",
+                check: "(function(){ try { parseCmi5Launch('endpoint=e&fetch=f&registration=r&activityId=a&actor='+encodeURIComponent('{\"objectType\":\"Group\"}')); return false; } catch(e){ return true; } })()",
+              },
             ],
             hints: [
               "Use indexOf(\"=\") and slice so that values containing \"=\" (like a fetch URL with its own query) stay intact.",
@@ -2215,30 +2643,30 @@ A cmi5 launch failing in production usually comes down to one of three things: t
               type: "single",
               prompt: "An AU reloads its page mid-session and calls the fetch URL again. What should it expect?",
               options: [
-                "An error, because the fetch URL is one-time use and must not issue the token twice",
+                "A redirect to the LMS login page",
                 "The same token again",
                 "A new token with a new registration",
-                "A redirect to the LMS login page",
+                "An error, because the fetch URL is one-time use and must not issue the token twice",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: the token is issued once per launch; the AU must keep it.",
+                "The fetch URL responds with JSON, not a login redirect.",
                 "Reissuing the token is exactly what the one-time rule prevents.",
                 "Registrations are created by the LMS at enrolment, not by the fetch URL.",
-                "The fetch URL responds with JSON, not a login redirect.",
+                "Correct: the token is issued once per launch; the AU must keep it.",
               ],
               explain: "The fetch URL is single-use, so the AU must store the token for the session.",
             },
             {
               type: "multi",
               prompt: "Which of these are cmi5 launch query parameters? Select all that apply.",
-              options: ["endpoint", "fetch", "registration", "activityId", "masteryScore"],
+              options: ["endpoint", "activityId", "fetch", "registration", "masteryScore"],
               answers: [0, 1, 2, 3],
               feedback: [
                 "Yes: the xAPI endpoint.",
+                "Yes: the LMS-generated activity IRI.",
                 "Yes: the one-time token URL.",
                 "Yes: the learner's registration UUID.",
-                "Yes: the LMS-generated activity IRI.",
                 "No: masteryScore is in the course structure and LMS.LaunchData, not the query string.",
               ],
               explain: "The five launch parameters are endpoint, fetch, actor, registration and activityId.",
@@ -2250,7 +2678,11 @@ A cmi5 launch failing in production usually comes down to one of three things: t
             "The launch passes endpoint, fetch, actor, registration and activityId; the fetch URL issues a token once.",
           ],
           resources: [
-            { title: "cmi5 specification (AICC GitHub)", url: "https://github.com/AICC/CMI-5_Spec_Current", note: "Sections on launch, the fetch URL, LMS.LaunchData and the course structure" },
+            {
+              title: "cmi5 specification (AICC GitHub)",
+              url: "https://github.com/AICC/CMI-5_Spec_Current",
+              note: "Sections on launch, the fetch URL, LMS.LaunchData and the course structure",
+            },
           ],
         },
         {
@@ -2319,9 +2751,18 @@ Content that sends Passed "to be safe" every time a learner finishes, or sends C
 
 When an LMS shows an AU as stuck at "in progress", look at the statement stream for the registration. Missing Terminated means abandoned sessions. A Passed with a score below the mastery score means the AU's own pass logic disagrees with the course structure. A checker like the one in the exercise turns those manual investigations into automated tests that run before content is released.`,
           keyTerms: [
-            { term: "cmi5 defined statement", definition: "A statement using one of the nine cmi5 verbs, sent according to cmi5's rules and used for completion decisions." },
-            { term: "moveOn", definition: "The cmi5 AU attribute that states what satisfies the AU: Passed, Completed, CompletedAndPassed, CompletedOrPassed or NotApplicable." },
-            { term: "Satisfied", definition: "The cmi5 verb the LMS sends when an AU's, block's or course's moveOn criteria are met." },
+            {
+              term: "cmi5 defined statement",
+              definition: "A statement using one of the nine cmi5 verbs, sent according to cmi5's rules and used for completion decisions.",
+            },
+            {
+              term: "moveOn",
+              definition: "The cmi5 AU attribute that states what satisfies the AU: Passed, Completed, CompletedAndPassed, CompletedOrPassed or NotApplicable.",
+            },
+            {
+              term: "Satisfied",
+              definition: "The cmi5 verb the LMS sends when an AU's, block's or course's moveOn criteria are met.",
+            },
           ],
           exercise: {
             type: "code",
@@ -2364,10 +2805,22 @@ Return an array of violation codes (an empty array if the session is valid). Che
   return problems;
 }`,
             tests: [
-              { name: "accepts a valid first session and a valid retry", check: "(function(){ const s1=[{verb:'initialized'},{verb:'completed'},{verb:'failed',scaled:0.65},{verb:'terminated'}]; const s2=[{verb:'initialized'},{verb:'passed',scaled:0.9},{verb:'terminated'}]; return checkSession(s1,{masteryScore:0.8}).length===0 && checkSession(s2,{masteryScore:0.8,alreadyCompleted:true}).length===0; })()" },
-              { name: "detects ordering, LMS-only verbs and duplicates", check: "JSON.stringify(checkSession([{verb:'launched'},{verb:'initialized'},{verb:'completed'},{verb:'completed'}],{})) === JSON.stringify(['LMS_ONLY_VERB','FIRST_NOT_INITIALIZED','LAST_NOT_TERMINATED','DUPLICATE_VERB'])" },
-              { name: "detects passed and failed together and registration repeats", check: "JSON.stringify(checkSession([{verb:'initialized'},{verb:'completed'},{verb:'passed'},{verb:'failed'},{verb:'terminated'}],{alreadyCompleted:true,alreadyPassed:true})) === JSON.stringify(['PASSED_AND_FAILED','REPEAT_COMPLETED','REPEAT_PASSED','FAILED_AFTER_PASSED'])" },
-              { name: "checks scores against the mastery score", check: "JSON.stringify(checkSession([{verb:'initialized'},{verb:'passed',scaled:0.75},{verb:'terminated'}],{masteryScore:0.8}))===JSON.stringify(['PASSED_BELOW_MASTERY']) && JSON.stringify(checkSession([{verb:'initialized'},{verb:'failed',scaled:0.8},{verb:'terminated'}],{masteryScore:0.8}))===JSON.stringify(['FAILED_AT_OR_ABOVE_MASTERY']) && checkSession([{verb:'initialized'},{verb:'passed',scaled:0.8},{verb:'terminated'}],{masteryScore:0.8}).length===0" },
+              {
+                name: "accepts a valid first session and a valid retry",
+                check: "(function(){ const s1=[{verb:'initialized'},{verb:'completed'},{verb:'failed',scaled:0.65},{verb:'terminated'}]; const s2=[{verb:'initialized'},{verb:'passed',scaled:0.9},{verb:'terminated'}]; return checkSession(s1,{masteryScore:0.8}).length===0 && checkSession(s2,{masteryScore:0.8,alreadyCompleted:true}).length===0; })()",
+              },
+              {
+                name: "detects ordering, LMS-only verbs and duplicates",
+                check: "JSON.stringify(checkSession([{verb:'launched'},{verb:'initialized'},{verb:'completed'},{verb:'completed'}],{})) === JSON.stringify(['LMS_ONLY_VERB','FIRST_NOT_INITIALIZED','LAST_NOT_TERMINATED','DUPLICATE_VERB'])",
+              },
+              {
+                name: "detects passed and failed together and registration repeats",
+                check: "JSON.stringify(checkSession([{verb:'initialized'},{verb:'completed'},{verb:'passed'},{verb:'failed'},{verb:'terminated'}],{alreadyCompleted:true,alreadyPassed:true})) === JSON.stringify(['PASSED_AND_FAILED','REPEAT_COMPLETED','REPEAT_PASSED','FAILED_AFTER_PASSED'])",
+              },
+              {
+                name: "checks scores against the mastery score",
+                check: "JSON.stringify(checkSession([{verb:'initialized'},{verb:'passed',scaled:0.75},{verb:'terminated'}],{masteryScore:0.8}))===JSON.stringify(['PASSED_BELOW_MASTERY']) && JSON.stringify(checkSession([{verb:'initialized'},{verb:'failed',scaled:0.8},{verb:'terminated'}],{masteryScore:0.8}))===JSON.stringify(['FAILED_AT_OR_ABOVE_MASTERY']) && checkSession([{verb:'initialized'},{verb:'passed',scaled:0.8},{verb:'terminated'}],{masteryScore:0.8}).length===0",
+              },
             ],
             hints: [
               "Map the statements to an array of verbs first; most rules are about that array.",
@@ -2379,13 +2832,13 @@ Return an array of violation codes (an empty array if the session is valid). Che
             {
               type: "single",
               prompt: "Which cmi5 verb does the LMS, not the AU, send when a session ends without a Terminated statement?",
-              options: ["Abandoned", "Failed", "Waived", "Satisfied"],
+              options: ["Abandoned", "Satisfied", "Waived", "Failed"],
               answer: 0,
               feedback: [
                 "Correct: the LMS records Abandoned for a session the AU never terminated.",
-                "Failed is sent by the AU about mastery.",
-                "Waived means the requirement was set aside, for example for prior learning.",
                 "Satisfied means moveOn criteria were met.",
+                "Waived means the requirement was set aside, for example for prior learning.",
+                "Failed is sent by the AU about mastery.",
               ],
               explain: "Abandoned is the LMS's record of a session that ended without Terminated.",
             },
@@ -2394,17 +2847,17 @@ Return an array of violation codes (an empty array if the session is valid). Che
               scenario: "An AU has masteryScore 0.7. In its second session a learner scores 0.72, and the AU sends Passed with that scaled score. In the first session it had sent Failed with 0.55.",
               prompt: "Is the second session's Passed statement valid under cmi5's rules?",
               options: [
-                "Yes: Failed may occur in earlier sessions, and 0.72 is at least the mastery score",
-                "No: once Failed has been sent, Passed is not allowed in the registration",
                 "No: Passed requires a scaled score of 1",
+                "Yes: Failed may occur in earlier sessions, and 0.72 is at least the mastery score",
                 "Yes, but only if the AU also re-sends Failed",
+                "No: once Failed has been sent, Passed is not allowed in the registration",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: retries are allowed; Failed is only forbidden after Passed.",
-                "The restriction runs the other way: Failed must not follow Passed.",
                 "Passed requires a score at or above the mastery score, not a perfect score.",
+                "Correct: retries are allowed; Failed is only forbidden after Passed.",
                 "Passed and Failed must not both appear in one session.",
+                "The restriction runs the other way: Failed must not follow Passed.",
               ],
               explain: "Failed can recur before a pass; Passed needs a scaled score of at least the masteryScore.",
             },
@@ -2423,17 +2876,17 @@ Return an array of violation codes (an empty array if the session is valid). Che
             type: "single",
             prompt: "What does xAPI remove that SCORM depends on?",
             options: [
-              "A browser window hierarchy containing an LMS-provided JavaScript API object",
               "The need for any identifier for the learner",
-              "Scores",
               "HTTP",
+              "A browser window hierarchy containing an LMS-provided JavaScript API object",
+              "Scores",
             ],
-            answer: 0,
+            answer: 2,
             feedback: [
-              "Correct: xAPI content sends HTTP requests to an LRS from anywhere.",
               "xAPI statements always identify an actor.",
-              "xAPI results can include scores.",
               "xAPI is built on HTTP.",
+              "Correct: xAPI content sends HTTP requests to an LRS from anywhere.",
+              "xAPI results can include scores.",
             ],
             explain: "xAPI decouples tracking from the LMS window by using HTTP requests to an LRS.",
           },
@@ -2458,14 +2911,14 @@ Return an array of violation codes (an empty array if the session is valid). Che
           {
             type: "multi",
             prompt: "Which verbs does a cmi5 AU send itself? Select all that apply.",
-            options: ["Initialized", "Completed", "Terminated", "Launched", "Satisfied"],
-            answers: [0, 1, 2],
+            options: ["Initialized", "Satisfied", "Completed", "Launched", "Terminated"],
+            answers: [0, 2, 4],
             feedback: [
               "Yes.",
-              "Yes.",
+              "No: the LMS sends Satisfied when moveOn criteria are met.",
               "Yes.",
               "No: the LMS sends Launched.",
-              "No: the LMS sends Satisfied when moveOn criteria are met.",
+              "Yes.",
             ],
             explain: "The AU sends Initialized, Completed, Passed, Failed and Terminated; the LMS sends the rest.",
           },
@@ -2474,17 +2927,17 @@ Return an array of violation codes (an empty array if the session is valid). Che
             scenario: "A vendor's AU sends statements using its own publisher AU id as the object, ignoring the activityId launch parameter. The same AU is used in two courses on one LMS.",
             prompt: "What problem does this create?",
             options: [
-              "Statements from the two courses share one activity IRI, so the LMS cannot tell them apart",
+              "The LMS rejects the course structure on import",
               "None: the publisher id is the correct object",
               "The fetch token stops working",
-              "The LMS rejects the course structure on import",
+              "Statements from the two courses share one activity IRI, so the LMS cannot tell them apart",
             ],
-            answer: 0,
+            answer: 3,
             feedback: [
-              "Correct: the LMS-generated activityId keeps each course's statements distinct.",
+              "Import succeeds; the problem appears in tracking.",
               "cmi5 requires the activityId from the launch, which must differ from the publisher id.",
               "The token is unaffected by which object id is used.",
-              "Import succeeds; the problem appears in tracking.",
+              "Correct: the LMS-generated activityId keeps each course's statements distinct.",
             ],
             explain: "cmi5 statements must use the LMS-generated activityId so the same AU can live in several courses.",
           },
@@ -2562,10 +3015,22 @@ Tools launched inside an iframe in the LMS can lose their state cookie when brow
 
 Most launch failures in production happen in this flow, not in your application code: an unregistered redirect URI, a deployment ID the tool has not been told about, a clock difference that makes tokens look expired, or a blocked cookie. Logging each step (without logging tokens themselves) lets you see exactly where a launch stopped.`,
           keyTerms: [
-            { term: "Platform", definition: "In LTI, the system that launches tools, usually an LMS; formerly the tool consumer." },
-            { term: "Tool", definition: "In LTI, the external application that is launched; formerly the tool provider." },
-            { term: "Deployment ID", definition: "An identifier for one installation of a tool within a platform, sent in every launch." },
-            { term: "Third-party-initiated login", definition: "An OIDC flow in which another party (the platform) asks the application (the tool) to start the login." },
+            {
+              term: "Platform",
+              definition: "In LTI, the system that launches tools, usually an LMS; formerly the tool consumer.",
+            },
+            {
+              term: "Tool",
+              definition: "In LTI, the external application that is launched; formerly the tool provider.",
+            },
+            {
+              term: "Deployment ID",
+              definition: "An identifier for one installation of a tool within a platform, sent in every launch.",
+            },
+            {
+              term: "Third-party-initiated login",
+              definition: "An OIDC flow in which another party (the platform) asks the application (the tool) to start the login.",
+            },
           ],
           exercise: {
             type: "order",
@@ -2579,8 +3044,7 @@ Most launch failures in production happen in this flow, not in your application 
               "The tool checks the state, verifies the signature with the platform's public key and validates the claims",
               "The tool shows the requested resource",
             ],
-            explain:
-              "The platform initiates, the tool starts the OIDC request with its own state and nonce, the platform answers with a signed id_token, and the tool verifies everything before showing the resource.",
+            explain: "The platform initiates, the tool starts the OIDC request with its own state and nonce, the platform answers with a signed id_token, and the tool verifies everything before showing the resource.",
           },
           check: [
             {
@@ -2589,29 +3053,29 @@ Most launch failures in production happen in this flow, not in your application 
               options: [
                 "So the tool can bind the response to this browser with state and to this request with a nonce",
                 "Because the platform cannot sign tokens until the tool asks",
-                "To let the user choose a password for the tool",
                 "Because LTI 1.3 forbids HTTP POST",
+                "To let the user choose a password for the tool",
               ],
               answer: 0,
               feedback: [
                 "Correct: state and nonce, created by the tool, protect against forged and replayed launches.",
                 "The platform can sign at any time; the issue is that the tool must have asked for this token.",
-                "LTI launches do not involve tool passwords.",
                 "The id_token is delivered with a form POST.",
+                "LTI launches do not involve tool passwords.",
               ],
               explain: "The tool-initiated round trip lets the tool create the state and nonce that tie the token to its request.",
             },
             {
               type: "multi",
               prompt: "Which parameters are required in the platform's login initiation request? Select all that apply.",
-              options: ["iss", "login_hint", "target_link_uri", "lti_deployment_id", "client_id"],
-              answers: [0, 1, 2],
+              options: ["login_hint", "client_id", "iss", "target_link_uri", "lti_deployment_id"],
+              answers: [0, 2, 3],
               feedback: [
-                "Yes: the tool needs to know which platform is asking.",
                 "Yes: an opaque hint the platform uses to identify the user's session.",
+                "No: optional, though useful when a platform has registered the tool more than once.",
+                "Yes: the tool needs to know which platform is asking.",
                 "Yes: where the user wants to end up.",
                 "No: optional, though useful when a tool has several deployments.",
-                "No: optional, though useful when a platform has registered the tool more than once.",
               ],
               explain: "iss, login_hint and target_link_uri are required; lti_message_hint, lti_deployment_id and client_id are optional.",
             },
@@ -2623,7 +3087,11 @@ Most launch failures in production happen in this flow, not in your application 
             "login_hint and lti_message_hint are hints, never identity.",
           ],
           resources: [
-            { title: "1EdTech Security Framework 1.0", url: "https://www.imsglobal.org/spec/security/v1p0/", note: "Section 5 describes the OIDC third-party-initiated login and id_token validation" },
+            {
+              title: "1EdTech Security Framework 1.0",
+              url: "https://www.imsglobal.org/spec/security/v1p0/",
+              note: "Section 5 describes the OIDC third-party-initiated login and id_token validation",
+            },
           ],
         },
         {
@@ -2707,10 +3175,22 @@ Checking that \`aud === clientId\` fails when the platform sends \`aud\` as an a
 
 The deployment check is where business rules meet security. A tool licensed to the biology department should reject a launch whose \`deployment_id\` it does not recognise, even though the issuer and signature are valid, because it might be the same LMS launching from a department that has not paid. Returning a clear message ("This tool has not been enabled for this course") is far better than a generic error.`,
           keyTerms: [
-            { term: "JWT", definition: "JSON Web Token: base64url-encoded header, payload and signature separated by dots." },
-            { term: "Claim", definition: "A name–value pair in a JWT payload, such as iss, aud or an LTI claim URI." },
-            { term: "LtiResourceLinkRequest", definition: "The message_type of a standard LTI 1.3 launch to a resource link." },
-            { term: "Nonce", definition: "A single-use random value the tool sends in the login request and checks in the id_token to prevent replay." },
+            {
+              term: "JWT",
+              definition: "JSON Web Token: base64url-encoded header, payload and signature separated by dots.",
+            },
+            {
+              term: "Claim",
+              definition: "A name–value pair in a JWT payload, such as iss, aud or an LTI claim URI.",
+            },
+            {
+              term: "LtiResourceLinkRequest",
+              definition: "The message_type of a standard LTI 1.3 launch to a resource link.",
+            },
+            {
+              term: "Nonce",
+              definition: "A single-use random value the tool sends in the login request and checks in the id_token to prevent replay.",
+            },
           ],
           exercise: {
             type: "code",
@@ -2757,10 +3237,22 @@ function validateLaunchClaims(claims, cfg, now, usedNonces) {
   return problems;
 }`,
             tests: [
-              { name: "accepts a valid launch", check: "(function(){ const c={iss:'https://lms.example.edu',aud:'tool-client-7731',sub:'u1',exp:1000,iat:900,nonce:'n-1'}; c[LTI+'message_type']='LtiResourceLinkRequest'; c[LTI+'version']='1.3.0'; c[LTI+'deployment_id']='dep-1'; c[LTI+'resource_link']={id:'rl-1'}; c[LTI+'roles']=[]; const cfg={issuer:'https://lms.example.edu',clientId:'tool-client-7731',deploymentIds:['dep-1'],skewSeconds:30}; return validateLaunchClaims(c,cfg,950,new Set()).length===0; })()" },
-              { name: "rejects a replayed nonce", check: "(function(){ const mk=function(){ const c={iss:'i',aud:['tool-client-7731'],exp:1000,iat:900,nonce:'same'}; c[LTI+'message_type']='LtiResourceLinkRequest'; c[LTI+'version']='1.3.0'; c[LTI+'deployment_id']='d'; c[LTI+'resource_link']={id:'r'}; c[LTI+'roles']=['http://purl.imsglobal.org/vocab/lis/v2/membership#Learner']; return c; }; const cfg={issuer:'i',clientId:'tool-client-7731',deploymentIds:['d'],skewSeconds:0}; const used=new Set(); const first=validateLaunchClaims(mk(),cfg,950,used); const second=validateLaunchClaims(mk(),cfg,950,used); return first.length===0 && JSON.stringify(second)===JSON.stringify(['nonce']); })()" },
-              { name: "checks audience arrays and azp", check: "(function(){ const base=function(aud,azp){ const c={iss:'i',aud:aud,exp:1000,iat:900,nonce:'n'+Math.random()}; if (azp!==undefined) c.azp=azp; c[LTI+'message_type']='LtiResourceLinkRequest'; c[LTI+'version']='1.3.0'; c[LTI+'deployment_id']='d'; c[LTI+'resource_link']={id:'r'}; c[LTI+'roles']=[]; return c; }; const cfg={issuer:'i',clientId:'me',deploymentIds:['d'],skewSeconds:0}; const a=validateLaunchClaims(base(['other','me']),cfg,950,new Set()); const b=validateLaunchClaims(base(['other','me'],'me'),cfg,950,new Set()); const c=validateLaunchClaims(base('someone-else'),cfg,950,new Set()); return JSON.stringify(a)===JSON.stringify(['azp']) && b.length===0 && JSON.stringify(c)===JSON.stringify(['aud']); })()" },
-              { name: "reports every failing check in order", check: "(function(){ const c={iss:'https://evil.example',aud:'me',exp:100,iat:5000,nonce:''}; c[LTI+'message_type']='LtiDeepLinkingRequest'; c[LTI+'version']='1.1'; c[LTI+'deployment_id']='unknown'; c[LTI+'resource_link']={}; const cfg={issuer:'https://lms.example.edu',clientId:'me',deploymentIds:['d'],skewSeconds:60}; return JSON.stringify(validateLaunchClaims(c,cfg,1000,new Set()))===JSON.stringify(['iss','exp','iat','nonce','message_type','version','deployment_id','resource_link','roles']); })()" },
+              {
+                name: "accepts a valid launch",
+                check: "(function(){ const c={iss:'https://lms.example.edu',aud:'tool-client-7731',sub:'u1',exp:1000,iat:900,nonce:'n-1'}; c[LTI+'message_type']='LtiResourceLinkRequest'; c[LTI+'version']='1.3.0'; c[LTI+'deployment_id']='dep-1'; c[LTI+'resource_link']={id:'rl-1'}; c[LTI+'roles']=[]; const cfg={issuer:'https://lms.example.edu',clientId:'tool-client-7731',deploymentIds:['dep-1'],skewSeconds:30}; return validateLaunchClaims(c,cfg,950,new Set()).length===0; })()",
+              },
+              {
+                name: "rejects a replayed nonce",
+                check: "(function(){ const mk=function(){ const c={iss:'i',aud:['tool-client-7731'],exp:1000,iat:900,nonce:'same'}; c[LTI+'message_type']='LtiResourceLinkRequest'; c[LTI+'version']='1.3.0'; c[LTI+'deployment_id']='d'; c[LTI+'resource_link']={id:'r'}; c[LTI+'roles']=['http://purl.imsglobal.org/vocab/lis/v2/membership#Learner']; return c; }; const cfg={issuer:'i',clientId:'tool-client-7731',deploymentIds:['d'],skewSeconds:0}; const used=new Set(); const first=validateLaunchClaims(mk(),cfg,950,used); const second=validateLaunchClaims(mk(),cfg,950,used); return first.length===0 && JSON.stringify(second)===JSON.stringify(['nonce']); })()",
+              },
+              {
+                name: "checks audience arrays and azp",
+                check: "(function(){ const base=function(aud,azp){ const c={iss:'i',aud:aud,exp:1000,iat:900,nonce:'n'+Math.random()}; if (azp!==undefined) c.azp=azp; c[LTI+'message_type']='LtiResourceLinkRequest'; c[LTI+'version']='1.3.0'; c[LTI+'deployment_id']='d'; c[LTI+'resource_link']={id:'r'}; c[LTI+'roles']=[]; return c; }; const cfg={issuer:'i',clientId:'me',deploymentIds:['d'],skewSeconds:0}; const a=validateLaunchClaims(base(['other','me']),cfg,950,new Set()); const b=validateLaunchClaims(base(['other','me'],'me'),cfg,950,new Set()); const c=validateLaunchClaims(base('someone-else'),cfg,950,new Set()); return JSON.stringify(a)===JSON.stringify(['azp']) && b.length===0 && JSON.stringify(c)===JSON.stringify(['aud']); })()",
+              },
+              {
+                name: "reports every failing check in order",
+                check: "(function(){ const c={iss:'https://evil.example',aud:'me',exp:100,iat:5000,nonce:''}; c[LTI+'message_type']='LtiDeepLinkingRequest'; c[LTI+'version']='1.1'; c[LTI+'deployment_id']='unknown'; c[LTI+'resource_link']={}; const cfg={issuer:'https://lms.example.edu',clientId:'me',deploymentIds:['d'],skewSeconds:60}; return JSON.stringify(validateLaunchClaims(c,cfg,1000,new Set()))===JSON.stringify(['iss','exp','iat','nonce','message_type','version','deployment_id','resource_link','roles']); })()",
+              },
             ],
             hints: [
               "Normalise aud to an array first: Array.isArray(x) ? x : [x].",
@@ -2773,15 +3265,15 @@ function validateLaunchClaims(claims, cfg, now, usedNonces) {
               type: "single",
               prompt: "A tool decodes an id_token's payload, sees the right iss and aud, and grants access, but never verifies the signature. What can an attacker do?",
               options: [
-                "Forge any claims, such as an Instructor role, because unsigned-checked data is just text anyone can write",
                 "Nothing, because the claims were checked",
+                "Forge any claims, such as an Instructor role, because unsigned-checked data is just text anyone can write",
                 "Only read the token, not change it",
                 "Only attack the platform, not the tool",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: without signature verification, anyone can create a token with any claims.",
                 "Claim checks on unverified data prove nothing about who created it.",
+                "Correct: without signature verification, anyone can create a token with any claims.",
                 "Base64url is an encoding, not protection; anyone can create a new payload.",
                 "The tool is the one trusting forged data.",
               ],
@@ -2790,13 +3282,13 @@ function validateLaunchClaims(claims, cfg, now, usedNonces) {
             {
               type: "single",
               prompt: "Which value is correct for the version claim of an LTI 1.3 launch?",
-              options: ["\"1.3.0\"", "\"1.3\"", "\"LTI-1p3\"", "1.3"],
-              answer: 0,
+              options: ["\"LTI-1p3\"", "1.3", "\"1.3.0\"", "\"1.3\""],
+              answer: 2,
               feedback: [
-                "Correct.",
-                "The claim value is the three-part string \"1.3.0\".",
                 "That format is not used in the version claim.",
                 "The value is a string, not a number.",
+                "Correct.",
+                "The claim value is the three-part string \"1.3.0\".",
               ],
               explain: "The https://purl.imsglobal.org/spec/lti/claim/version claim is the string \"1.3.0\".",
             },
@@ -2807,7 +3299,11 @@ function validateLaunchClaims(claims, cfg, now, usedNonces) {
             "Validate claims as a pure function with injected time and nonce store, after the signature check.",
           ],
           resources: [
-            { title: "LTI Core Specification 1.3 (1EdTech)", url: "https://www.imsglobal.org/spec/lti/v1p3/", note: "Section 5 defines the resource link launch claims" },
+            {
+              title: "LTI Core Specification 1.3 (1EdTech)",
+              url: "https://www.imsglobal.org/spec/lti/v1p3/",
+              note: "Section 5 defines the resource link launch claims",
+            },
           ],
         },
         {
@@ -2871,10 +3367,22 @@ An attacker captures a valid id_token for \`learner-0042\` from a shared compute
 
 Security reviews of LTI tools focus on these exact points. Write automated tests that send your launch endpoint a token with \`alg: none\`, an unknown \`kid\`, an expired \`exp\`, a reused nonce and a missing state, and confirm each is rejected. Test tools such as 1EdTech's reference implementation and saLTIre can also send deliberately invalid launches.`,
           keyTerms: [
-            { term: "JWKS", definition: "JSON Web Key Set: a published list of public keys, each with a kid, used to verify JWT signatures." },
-            { term: "kid", definition: "Key ID: the JWT header field and JWK field used to pick the right key from a key set." },
-            { term: "State", definition: "A random value the tool stores in the user's browser session before login and compares when the id_token arrives, to stop forged launches." },
-            { term: "Client credentials grant", definition: "An OAuth 2.0 flow in which a system obtains an access token using its own credentials; in LTI, a signed JWT assertion." },
+            {
+              term: "JWKS",
+              definition: "JSON Web Key Set: a published list of public keys, each with a kid, used to verify JWT signatures.",
+            },
+            {
+              term: "kid",
+              definition: "Key ID: the JWT header field and JWK field used to pick the right key from a key set.",
+            },
+            {
+              term: "State",
+              definition: "A random value the tool stores in the user's browser session before login and compares when the id_token arrives, to stop forged launches.",
+            },
+            {
+              term: "Client credentials grant",
+              definition: "An OAuth 2.0 flow in which a system obtains an access token using its own credentials; in LTI, a signed JWT assertion.",
+            },
           ],
           exercise: {
             type: "code",
@@ -2901,10 +3409,22 @@ Security reviews of LTI tools focus on these exact points. Write automated tests
   return key;
 }`,
             tests: [
-              { name: "returns the key matching kid", check: "(function(){ const jwks={keys:[{kty:'RSA',kid:'old',use:'sig',alg:'RS256'},{kty:'RSA',kid:'lms-2026-11',use:'sig',alg:'RS256'}]}; return selectVerificationKey({alg:'RS256',kid:'lms-2026-11'},jwks,['RS256']).kid==='lms-2026-11'; })()" },
-              { name: "rejects alg none and HS256", check: "(function(){ const jwks={keys:[{kty:'RSA',kid:'k'}]}; let a=false,b=false; try { selectVerificationKey({alg:'none',kid:'k'},jwks,['RS256']); } catch(e){ a=true; } try { selectVerificationKey({alg:'HS256',kid:'k'},jwks,['RS256']); } catch(e){ b=true; } return a && b; })()" },
-              { name: "rejects a missing or unknown kid", check: "(function(){ const jwks={keys:[{kty:'RSA',kid:'k'}]}; let a=false,b=false; try { selectVerificationKey({alg:'RS256'},jwks,['RS256']); } catch(e){ a=true; } try { selectVerificationKey({alg:'RS256',kid:'rotated'},jwks,['RS256']); } catch(e){ b=true; } return a && b; })()" },
-              { name: "rejects unsuitable keys", check: "(function(){ const bad=[{kty:'EC',kid:'k'},{kty:'RSA',kid:'k',alg:'RS512'},{kty:'RSA',kid:'k',use:'enc'}]; return bad.every(function(key){ try { selectVerificationKey({alg:'RS256',kid:'k'},{keys:[key]},['RS256']); return false; } catch(e){ return true; } }) && selectVerificationKey({alg:'RS256',kid:'k'},{keys:[{kty:'RSA',kid:'k'}]},['RS256']).kty==='RSA'; })()" },
+              {
+                name: "returns the key matching kid",
+                check: "(function(){ const jwks={keys:[{kty:'RSA',kid:'old',use:'sig',alg:'RS256'},{kty:'RSA',kid:'lms-2026-11',use:'sig',alg:'RS256'}]}; return selectVerificationKey({alg:'RS256',kid:'lms-2026-11'},jwks,['RS256']).kid==='lms-2026-11'; })()",
+              },
+              {
+                name: "rejects alg none and HS256",
+                check: "(function(){ const jwks={keys:[{kty:'RSA',kid:'k'}]}; let a=false,b=false; try { selectVerificationKey({alg:'none',kid:'k'},jwks,['RS256']); } catch(e){ a=true; } try { selectVerificationKey({alg:'HS256',kid:'k'},jwks,['RS256']); } catch(e){ b=true; } return a && b; })()",
+              },
+              {
+                name: "rejects a missing or unknown kid",
+                check: "(function(){ const jwks={keys:[{kty:'RSA',kid:'k'}]}; let a=false,b=false; try { selectVerificationKey({alg:'RS256'},jwks,['RS256']); } catch(e){ a=true; } try { selectVerificationKey({alg:'RS256',kid:'rotated'},jwks,['RS256']); } catch(e){ b=true; } return a && b; })()",
+              },
+              {
+                name: "rejects unsuitable keys",
+                check: "(function(){ const bad=[{kty:'EC',kid:'k'},{kty:'RSA',kid:'k',alg:'RS512'},{kty:'RSA',kid:'k',use:'enc'}]; return bad.every(function(key){ try { selectVerificationKey({alg:'RS256',kid:'k'},{keys:[key]},['RS256']); return false; } catch(e){ return true; } }) && selectVerificationKey({alg:'RS256',kid:'k'},{keys:[{kty:'RSA',kid:'k'}]},['RS256']).kty==='RSA'; })()",
+              },
             ],
             hints: [
               "Check the algorithm against your allow-list before anything else.",
@@ -2918,17 +3438,17 @@ Security reviews of LTI tools focus on these exact points. Write automated tests
               scenario: "A tool's launch handler uses the custom parameter role=admin from the query string to show an administration panel. The id_token's roles claim says Learner.",
               prompt: "What is wrong?",
               options: [
-                "The query string is unsigned and attacker-controlled; authorisation must use the signed roles claim",
-                "Nothing, as long as the id_token signature is valid",
                 "The tool should trust whichever role is higher",
                 "Query parameters are signed in LTI 1.3",
+                "Nothing, as long as the id_token signature is valid",
+                "The query string is unsigned and attacker-controlled; authorisation must use the signed roles claim",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: only data inside the verified id_token is trustworthy.",
-                "A valid token does not make other, unsigned inputs trustworthy.",
                 "Choosing the higher role lets any user escalate.",
                 "LTI 1.3 signs the id_token, not the URL.",
+                "A valid token does not make other, unsigned inputs trustworthy.",
+                "Correct: only data inside the verified id_token is trustworthy.",
               ],
               explain: "Never trust unsigned data for identity or authorisation.",
             },
@@ -2939,8 +3459,16 @@ Security reviews of LTI tools focus on these exact points. Write automated tests
             "Identify users by iss plus sub, and authorise only with signed claims.",
           ],
           resources: [
-            { title: "LTI 1.3 Reference Implementation (1EdTech)", url: "https://lti-ri.imsglobal.org/", note: "1EdTech's reference platform and tool for testing LTI 1.3 launches" },
-            { title: "saLTIre", url: "https://saltire.lti.app/", note: "Third-party LTI test platform and tool, including deliberately invalid messages" },
+            {
+              title: "LTI 1.3 Reference Implementation (1EdTech)",
+              url: "https://lti-ri.imsglobal.org/",
+              note: "1EdTech's reference platform and tool for testing LTI 1.3 launches",
+            },
+            {
+              title: "saLTIre",
+              url: "https://saltire.lti.app/",
+              note: "Third-party LTI test platform and tool, including deliberately invalid messages",
+            },
           ],
         },
         {
@@ -3006,10 +3534,22 @@ Amara (synthetic) launches the titration lab. The launch's AGS claim includes th
 
 When procuring a tool, "supports LTI 1.3" is not enough if teachers expect grades to sync: ask specifically for AGS, and for Deep Linking if teachers will choose content. The 1EdTech Product Directory shows which products are certified and for what, and a sandbox test in your own platform shows whether the configuration you will use actually works.`,
           keyTerms: [
-            { term: "Deep Linking", definition: "The LTI Advantage service that lets a user choose content in a tool and return links to the platform in a signed response." },
-            { term: "Line item", definition: "In AGS, a gradebook column to which scores are posted." },
-            { term: "Assignment and Grade Services (AGS)", definition: "The LTI Advantage service for managing line items and posting scores and reading results." },
-            { term: "Names and Role Provisioning Services (NRPS)", definition: "The LTI Advantage service that returns the membership of a context, such as a course." },
+            {
+              term: "Deep Linking",
+              definition: "The LTI Advantage service that lets a user choose content in a tool and return links to the platform in a signed response.",
+            },
+            {
+              term: "Line item",
+              definition: "In AGS, a gradebook column to which scores are posted.",
+            },
+            {
+              term: "Assignment and Grade Services (AGS)",
+              definition: "The LTI Advantage service for managing line items and posting scores and reading results.",
+            },
+            {
+              term: "Names and Role Provisioning Services (NRPS)",
+              definition: "The LTI Advantage service that returns the membership of a context, such as a course.",
+            },
           ],
           exercise: {
             type: "code",
@@ -3058,10 +3598,22 @@ function buildScore(input) {
   return score;
 }`,
             tests: [
-              { name: "adds /scores to the path and keeps the query", check: "scoresUrl('https://lms.example.edu/api/li/3?type=lab') === 'https://lms.example.edu/api/li/3/scores?type=lab' && scoresUrl('https://lms.example.edu/api/li/3') === 'https://lms.example.edu/api/li/3/scores'" },
-              { name: "builds a fully graded score", check: "(function(){ const s=buildScore({userId:'u-42',given:17,max:20,activity:'Completed',grading:'FullyGraded',timestamp:'2026-11-03T10:20:00.000Z',comment:'Good'}); return s.userId==='u-42' && s.scoreGiven===17 && s.scoreMaximum===20 && s.activityProgress==='Completed' && s.gradingProgress==='FullyGraded' && s.comment==='Good' && s.timestamp==='2026-11-03T10:20:00.000Z'; })()" },
-              { name: "allows a progress-only score without points", check: "(function(){ const s=buildScore({userId:'u-42',activity:'Submitted',grading:'PendingManual',timestamp:'t'}); return !('scoreGiven' in s) && !('scoreMaximum' in s) && !('comment' in s) && s.gradingProgress==='PendingManual'; })()" },
-              { name: "rejects invalid scores", check: "[{userId:'u',given:5,activity:'Completed',grading:'FullyGraded',timestamp:'t'},{userId:'u',given:5,max:10,activity:'Done',grading:'FullyGraded',timestamp:'t'},{userId:'u',given:5,max:10,activity:'Completed',grading:'Graded',timestamp:'t'},{given:5,max:10,activity:'Completed',grading:'FullyGraded',timestamp:'t'},{userId:'u',given:-1,max:10,activity:'Completed',grading:'FullyGraded',timestamp:'t'},{userId:'u',activity:'Completed',grading:'FullyGraded'}].every(function(inp){ try { buildScore(inp); return false; } catch(e){ return true; } })" },
+              {
+                name: "adds /scores to the path and keeps the query",
+                check: "scoresUrl('https://lms.example.edu/api/li/3?type=lab') === 'https://lms.example.edu/api/li/3/scores?type=lab' && scoresUrl('https://lms.example.edu/api/li/3') === 'https://lms.example.edu/api/li/3/scores'",
+              },
+              {
+                name: "builds a fully graded score",
+                check: "(function(){ const s=buildScore({userId:'u-42',given:17,max:20,activity:'Completed',grading:'FullyGraded',timestamp:'2026-11-03T10:20:00.000Z',comment:'Good'}); return s.userId==='u-42' && s.scoreGiven===17 && s.scoreMaximum===20 && s.activityProgress==='Completed' && s.gradingProgress==='FullyGraded' && s.comment==='Good' && s.timestamp==='2026-11-03T10:20:00.000Z'; })()",
+              },
+              {
+                name: "allows a progress-only score without points",
+                check: "(function(){ const s=buildScore({userId:'u-42',activity:'Submitted',grading:'PendingManual',timestamp:'t'}); return !('scoreGiven' in s) && !('scoreMaximum' in s) && !('comment' in s) && s.gradingProgress==='PendingManual'; })()",
+              },
+              {
+                name: "rejects invalid scores",
+                check: "[{userId:'u',given:5,activity:'Completed',grading:'FullyGraded',timestamp:'t'},{userId:'u',given:5,max:10,activity:'Done',grading:'FullyGraded',timestamp:'t'},{userId:'u',given:5,max:10,activity:'Completed',grading:'Graded',timestamp:'t'},{given:5,max:10,activity:'Completed',grading:'FullyGraded',timestamp:'t'},{userId:'u',given:-1,max:10,activity:'Completed',grading:'FullyGraded',timestamp:'t'},{userId:'u',activity:'Completed',grading:'FullyGraded'}].every(function(inp){ try { buildScore(inp); return false; } catch(e){ return true; } })",
+              },
             ],
             hints: [
               "Find the position of \"?\" with indexOf and insert \"/scores\" before it.",
@@ -3076,15 +3628,15 @@ function buildScore(input) {
               options: [
                 "The tool, with its own private key",
                 "The platform, with its private key",
-                "Nobody: it is a plain form post",
                 "The teacher's browser",
+                "Nobody: it is a plain form post",
               ],
               answer: 0,
               feedback: [
                 "Correct: the response is a JWT signed by the tool and verified by the platform with the tool's public key.",
                 "The platform signs launch messages, not the tool's response.",
-                "An unsigned response could be forged; the specification requires a signed JWT.",
                 "Browsers relay the form but do not sign it.",
+                "An unsigned response could be forged; the specification requires a signed JWT.",
               ],
               explain: "LtiDeepLinkingResponse is a tool-signed JWT posted as the JWT form parameter.",
             },
@@ -3092,17 +3644,17 @@ function buildScore(input) {
               type: "multi",
               prompt: "A tool only needs to post final grades. Which scopes should it request? Select all that apply.",
               options: [
-                "https://purl.imsglobal.org/spec/lti-ags/scope/score",
                 "https://purl.imsglobal.org/spec/lti-ags/scope/lineitem",
-                "https://purl.imsglobal.org/spec/lti-nrps/scope/contextmembership.readonly",
                 "https://purl.imsglobal.org/spec/lti-ags/scope/result.readonly",
+                "https://purl.imsglobal.org/spec/lti-nrps/scope/contextmembership.readonly",
+                "https://purl.imsglobal.org/spec/lti-ags/scope/score",
               ],
-              answers: [0],
+              answers: [3],
               feedback: [
-                "Yes: posting scores needs the score scope.",
                 "Not needed if the platform already provides the line item; request it only if the tool must create columns.",
-                "Not needed to post grades; requesting roster access without need breaks data minimisation.",
                 "Not needed unless the tool must read results back.",
+                "Not needed to post grades; requesting roster access without need breaks data minimisation.",
+                "Yes: posting scores needs the score scope.",
               ],
               explain: "Request the narrowest scopes that do the job: here, only score.",
             },
@@ -3113,9 +3665,21 @@ function buildScore(input) {
             "Services use OAuth 2.0 client credentials with a signed JWT assertion; request only the scopes you need.",
           ],
           resources: [
-            { title: "Assignment and Grade Services 2.0 (1EdTech)", url: "https://www.imsglobal.org/spec/lti-ags/v2p0", note: "Line items, scores and results" },
-            { title: "Deep Linking 2.0 (1EdTech)", url: "https://www.imsglobal.org/spec/lti-dl/v2p0", note: "Deep linking request and response messages" },
-            { title: "Names and Role Provisioning Services 2.0 (1EdTech)", url: "https://www.imsglobal.org/spec/lti-nrps/v2p0", note: "Context membership service" },
+            {
+              title: "Assignment and Grade Services 2.0 (1EdTech)",
+              url: "https://www.imsglobal.org/spec/lti-ags/v2p0",
+              note: "Line items, scores and results",
+            },
+            {
+              title: "Deep Linking 2.0 (1EdTech)",
+              url: "https://www.imsglobal.org/spec/lti-dl/v2p0",
+              note: "Deep linking request and response messages",
+            },
+            {
+              title: "Names and Role Provisioning Services 2.0 (1EdTech)",
+              url: "https://www.imsglobal.org/spec/lti-nrps/v2p0",
+              note: "Context membership service",
+            },
           ],
         },
       ],
@@ -3125,11 +3689,11 @@ function buildScore(input) {
           {
             type: "single",
             prompt: "What did LTI 1.3 call the system that was named the \"tool consumer\" in earlier versions?",
-            options: ["Platform", "Tool", "Issuer service", "Learning record store"],
-            answer: 0,
+            options: ["Tool", "Platform", "Issuer service", "Learning record store"],
+            answer: 1,
             feedback: [
-              "Correct: the launching system, usually an LMS, is the platform.",
               "The tool is the launched application (formerly tool provider).",
+              "Correct: the launching system, usually an LMS, is the platform.",
               "The platform has an issuer identifier, but the role is called platform.",
               "An LRS is an xAPI concept.",
             ],
@@ -3147,7 +3711,12 @@ function buildScore(input) {
             type: "debug",
             prompt: "This launch handler has a security flaw. Click the line that should not be there.",
             language: "javascript",
-            code: "const header = decodeHeader(idToken);\nconst key = selectVerificationKey(header, jwks, [\"RS256\"]);\nconst claims = verifyAndDecode(idToken, key);\nconst problems = validateLaunchClaims(claims, cfg, now, usedNonces);\nconst role = request.query.role || claims[LTI + \"roles\"][0];\nif (problems.length === 0) startSession(claims.iss, claims.sub, role);",
+            code: `const header = decodeHeader(idToken);
+const key = selectVerificationKey(header, jwks, ["RS256"]);
+const claims = verifyAndDecode(idToken, key);
+const problems = validateLaunchClaims(claims, cfg, now, usedNonces);
+const role = request.query.role || claims[LTI + "roles"][0];
+if (problems.length === 0) startSession(claims.iss, claims.sub, role);`,
             answerLine: 5,
             fix: "const roles = claims[LTI + \"roles\"]; // use only the signed claim",
             explain: "request.query.role is unsigned input. Roles must come only from the verified id_token.",
@@ -3155,13 +3724,18 @@ function buildScore(input) {
           {
             type: "multi",
             prompt: "Which checks protect against a captured id_token being replayed? Select all that apply.",
-            options: ["Rejecting a nonce that has been used before", "Comparing state with the value stored for this browser", "Rejecting tokens after exp", "Checking that the title is not empty"],
-            answers: [0, 1, 2],
+            options: [
+              "Checking that the title is not empty",
+              "Rejecting a nonce that has been used before",
+              "Rejecting tokens after exp",
+              "Comparing state with the value stored for this browser",
+            ],
+            answers: [1, 2, 3],
             feedback: [
-              "Yes: each nonce is accepted once.",
-              "Yes: a different browser has no matching state.",
-              "Yes: old tokens expire.",
               "No: the title has no security meaning.",
+              "Yes: each nonce is accepted once.",
+              "Yes: old tokens expire.",
+              "Yes: a different browser has no matching state.",
             ],
             explain: "Nonce, state and expiry each limit replay in a different way.",
           },
@@ -3170,17 +3744,17 @@ function buildScore(input) {
             scenario: "A tool posts {\"userId\": \"u-42\", \"scoreGiven\": 8, \"activityProgress\": \"Completed\", \"gradingProgress\": \"FullyGraded\", \"timestamp\": \"2026-11-03T10:20:00.000Z\"} to the scores endpoint.",
             prompt: "What is wrong with this score?",
             options: [
-              "scoreMaximum is missing, and it is required whenever scoreGiven is sent",
-              "Nothing; this is a complete score",
               "timestamp must be a number",
               "activityProgress must be Submitted for graded work",
+              "scoreMaximum is missing, and it is required whenever scoreGiven is sent",
+              "Nothing; this is a complete score",
             ],
-            answer: 0,
+            answer: 2,
             feedback: [
-              "Correct: without scoreMaximum, 8 means nothing to the gradebook.",
-              "The score is incomplete.",
               "timestamp is an ISO 8601 string.",
               "Completed is a valid activityProgress for finished work.",
+              "Correct: without scoreMaximum, 8 means nothing to the gradebook.",
+              "The score is incomplete.",
             ],
             explain: "AGS requires scoreMaximum with scoreGiven.",
           },
@@ -3278,10 +3852,22 @@ QTI 3 brings accessibility into the standard. Items can carry **catalogs** of al
 
 Before migrating a bank, run an automated audit: count interaction types, flag custom response processing, and check that every media file is in the package. The audit tells you how much will move automatically and how much needs manual repair, which is exactly what the exercise builds.`,
           keyTerms: [
-            { term: "Assessment item", definition: "A single QTI question with its response declaration, outcomes, item body and response processing." },
-            { term: "Assessment test", definition: "A QTI structure grouping items into sections with ordering, selection and test-level scoring rules." },
-            { term: "Interaction", definition: "The part of a QTI item body that collects a response, such as a choice or text entry interaction." },
-            { term: "Response processing template", definition: "A standard, named scoring rule such as match_correct that any conforming system applies identically." },
+            {
+              term: "Assessment item",
+              definition: "A single QTI question with its response declaration, outcomes, item body and response processing.",
+            },
+            {
+              term: "Assessment test",
+              definition: "A QTI structure grouping items into sections with ordering, selection and test-level scoring rules.",
+            },
+            {
+              term: "Interaction",
+              definition: "The part of a QTI item body that collects a response, such as a choice or text entry interaction.",
+            },
+            {
+              term: "Response processing template",
+              definition: "A standard, named scoring rule such as match_correct that any conforming system applies identically.",
+            },
           ],
           exercise: {
             type: "code",
@@ -3319,9 +3905,18 @@ Return \`{ portable, issues }\`: \`portable\` lists the ids of items with no pro
   return { portable: portable, issues: issues };
 }`,
             tests: [
-              { name: "keeps standard items portable", check: "(function(){ const r=auditItems([{id:'q1',interaction:'choice',responseProcessing:'match_correct',media:['img/goggles.png'],hasScript:false}],{interactions:['choice','textEntry'],templates:['match_correct'],files:['img/goggles.png']}); return r.portable.join(',')==='q1' && r.issues.length===0; })()" },
-              { name: "flags unsupported interactions and custom processing", check: "(function(){ const r=auditItems([{id:'q2',interaction:'hotspot',responseProcessing:'custom',media:[],hasScript:false},{id:'q3',interaction:'choice',responseProcessing:'map_response',media:[],hasScript:false}],{interactions:['choice'],templates:['match_correct'],files:[]}); return r.portable.length===0 && JSON.stringify(r.issues)===JSON.stringify([{id:'q2',reasons:['interaction:hotspot','processing:custom']},{id:'q3',reasons:['processing:map_response']}]); })()" },
-              { name: "flags missing and external media and scripts", check: "(function(){ const r=auditItems([{id:'q4',interaction:'choice',responseProcessing:'match_correct',media:['a.png','https://cdn.vendor.example/b.mp4','c.png'],hasScript:true}],{interactions:['choice'],templates:['match_correct'],files:['a.png','https://cdn.vendor.example/b.mp4']}); return JSON.stringify(r.issues[0].reasons)===JSON.stringify(['media:https://cdn.vendor.example/b.mp4','media:c.png','script']); })()" },
+              {
+                name: "keeps standard items portable",
+                check: "(function(){ const r=auditItems([{id:'q1',interaction:'choice',responseProcessing:'match_correct',media:['img/goggles.png'],hasScript:false}],{interactions:['choice','textEntry'],templates:['match_correct'],files:['img/goggles.png']}); return r.portable.join(',')==='q1' && r.issues.length===0; })()",
+              },
+              {
+                name: "flags unsupported interactions and custom processing",
+                check: "(function(){ const r=auditItems([{id:'q2',interaction:'hotspot',responseProcessing:'custom',media:[],hasScript:false},{id:'q3',interaction:'choice',responseProcessing:'map_response',media:[],hasScript:false}],{interactions:['choice'],templates:['match_correct'],files:[]}); return r.portable.length===0 && JSON.stringify(r.issues)===JSON.stringify([{id:'q2',reasons:['interaction:hotspot','processing:custom']},{id:'q3',reasons:['processing:map_response']}]); })()",
+              },
+              {
+                name: "flags missing and external media and scripts",
+                check: "(function(){ const r=auditItems([{id:'q4',interaction:'choice',responseProcessing:'match_correct',media:['a.png','https://cdn.vendor.example/b.mp4','c.png'],hasScript:true}],{interactions:['choice'],templates:['match_correct'],files:['a.png','https://cdn.vendor.example/b.mp4']}); return JSON.stringify(r.issues[0].reasons)===JSON.stringify(['media:https://cdn.vendor.example/b.mp4','media:c.png','script']); })()",
+              },
             ],
             hints: [
               "Collect reasons for one item in an array; if it stays empty, the item is portable.",
@@ -3334,17 +3929,17 @@ Return \`{ portable, issues }\`: \`portable\` lists the ids of items with no pro
               type: "single",
               prompt: "A delivery system imports QTI 2.1. A vendor sends files whose root element is qti-assessment-item. What is the most likely outcome?",
               options: [
-                "The import fails or needs conversion, because QTI 3 renamed the elements",
                 "It imports normally, because all QTI versions share element names",
-                "It imports, but only the images are lost",
                 "The vendor has sent SCORM, not QTI",
+                "It imports, but only the images are lost",
+                "The import fails or needs conversion, because QTI 3 renamed the elements",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: qti-assessment-item is QTI 3 naming; QTI 2.1 uses assessmentItem.",
                 "QTI 3 changed element names to prefixed kebab-case.",
-                "The problem is the XML vocabulary, not just media.",
                 "qti-assessment-item is a QTI element.",
+                "The problem is the XML vocabulary, not just media.",
+                "Correct: qti-assessment-item is QTI 3 naming; QTI 2.1 uses assessmentItem.",
               ],
               explain: "QTI 2.x and 3.0 use different element names, so versions must match or be converted.",
             },
@@ -3352,17 +3947,17 @@ Return \`{ portable, issues }\`: \`portable\` lists the ids of items with no pro
               type: "multi",
               prompt: "Which item features are most at risk when moving a bank to a new system? Select all that apply.",
               options: [
-                "A vendor-specific custom interaction",
-                "Hand-written response processing with partial credit",
                 "A single-choice item scored with match_correct",
                 "Video linked from the old vendor's servers",
+                "Hand-written response processing with partial credit",
+                "A vendor-specific custom interaction",
               ],
-              answers: [0, 1, 3],
+              answers: [1, 2, 3],
               feedback: [
-                "Yes: other systems may not render it.",
-                "Yes: custom logic is less consistently supported than templates.",
                 "No: this is the most portable kind of item.",
                 "Yes: the link may break when the contract ends.",
+                "Yes: custom logic is less consistently supported than templates.",
+                "Yes: other systems may not render it.",
               ],
               explain: "Standard interactions and templates travel well; custom logic and external media often do not.",
             },
@@ -3373,8 +3968,16 @@ Return \`{ portable, issues }\`: \`portable\` lists the ids of items with no pro
             "Standard interactions and response templates transfer reliably; custom interactions, scripts and external media often do not.",
           ],
           resources: [
-            { title: "QTI 3.0 implementation guide (1EdTech)", url: "https://www.imsglobal.org/spec/qti/v3p0/impl", note: "Worked QTI 3 item examples, including choice interactions and templates" },
-            { title: "QTI (1EdTech)", url: "https://www.1edtech.org/standards/qti", note: "Overview, versions and certification" },
+            {
+              title: "QTI 3.0 implementation guide (1EdTech)",
+              url: "https://www.imsglobal.org/spec/qti/v3p0/impl",
+              note: "Worked QTI 3 item examples, including choice interactions and templates",
+            },
+            {
+              title: "QTI (1EdTech)",
+              url: "https://www.1edtech.org/standards/qti",
+              note: "Overview, versions and certification",
+            },
           ],
         },
         {
@@ -3428,9 +4031,18 @@ Because a cartridge contains content, not learner records, it is generally safe 
 
 Common Cartridge is most valuable at two moments: when a publisher distributes a course to institutions using different LMSs, and when an institution changes LMS. In both cases, a trial import of a representative course is the best test. Count what imported cleanly, what needed repair and what was lost, and use those numbers to estimate the effort for the full catalogue.`,
           keyTerms: [
-            { term: "Common Cartridge", definition: "1EdTech's standard for packaging course content, links, assessments, discussion prompts and LTI links for import into another platform." },
-            { term: "Thin Common Cartridge", definition: "A cartridge containing only web links and LTI links, used when content stays on the provider's platform." },
-            { term: ".imscc", definition: "The file extension for Common Cartridge packages from CC 1.1 onwards." },
+            {
+              term: "Common Cartridge",
+              definition: "1EdTech's standard for packaging course content, links, assessments, discussion prompts and LTI links for import into another platform.",
+            },
+            {
+              term: "Thin Common Cartridge",
+              definition: "A cartridge containing only web links and LTI links, used when content stays on the provider's platform.",
+            },
+            {
+              term: ".imscc",
+              definition: "The file extension for Common Cartridge packages from CC 1.1 onwards.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -3438,17 +4050,40 @@ Common Cartridge is most valuable at two moments: when a publisher distributes a
             prompt: "A course is exported as a Common Cartridge and imported into another LMS. Classify each item.",
             categories: ["Travels in the cartridge", "Does not travel"],
             items: [
-              { text: "The order of modules and the pages inside them", category: "Travels in the cartridge" },
-              { text: "A PDF lab handout uploaded to the course files", category: "Travels in the cartridge" },
-              { text: "A link to an external simulation launched with LTI", category: "Travels in the cartridge" },
-              { text: "The prompt for the week 3 discussion forum", category: "Travels in the cartridge" },
-              { text: "Students' replies in the week 3 discussion forum", category: "Does not travel" },
-              { text: "Last term's grades and submissions", category: "Does not travel" },
-              { text: "Learner enrolments in the course", category: "Does not travel" },
-              { text: "A quiz built with a plug-in that only the old LMS has", category: "Does not travel" },
+              {
+                text: "The order of modules and the pages inside them",
+                category: "Travels in the cartridge",
+              },
+              {
+                text: "A PDF lab handout uploaded to the course files",
+                category: "Travels in the cartridge",
+              },
+              {
+                text: "A link to an external simulation launched with LTI",
+                category: "Travels in the cartridge",
+              },
+              {
+                text: "The prompt for the week 3 discussion forum",
+                category: "Travels in the cartridge",
+              },
+              {
+                text: "Students' replies in the week 3 discussion forum",
+                category: "Does not travel",
+              },
+              {
+                text: "Last term's grades and submissions",
+                category: "Does not travel",
+              },
+              {
+                text: "Learner enrolments in the course",
+                category: "Does not travel",
+              },
+              {
+                text: "A quiz built with a plug-in that only the old LMS has",
+                category: "Does not travel",
+              },
             ],
-            explain:
-              "A cartridge carries course content: structure, files, links, LTI links, assessments and discussion prompts. Learner data such as enrolments, submissions, replies and grades never travels in a cartridge, and platform-specific plug-ins have no standard representation.",
+            explain: "A cartridge carries course content: structure, files, links, LTI links, assessments and discussion prompts. Learner data such as enrolments, submissions, replies and grades never travels in a cartridge, and platform-specific plug-ins have no standard representation.",
           },
           check: [
             {
@@ -3476,7 +4111,11 @@ Common Cartridge is most valuable at two moments: when a publisher distributes a
             "Cartridges never carry learner data, and LTI links need the tool registered in the new platform.",
           ],
           resources: [
-            { title: "Common Cartridge (1EdTech)", url: "https://www.1edtech.org/standards/cc", note: "Overview of Common Cartridge versions and Thin CC" },
+            {
+              title: "Common Cartridge (1EdTech)",
+              url: "https://www.1edtech.org/standards/cc",
+              note: "Overview of Common Cartridge versions and Thin CC",
+            },
           ],
         },
         {
@@ -3545,10 +4184,22 @@ Caliper and xAPI overlap in purpose: both describe learning activity. They diffe
 
 Roster sync is often the first integration a school sets up and the one that causes the most daily friction. Before go-live, run a delta exchange on synthetic data that adds, moves and removes pupils, and check each tool's class lists afterwards.`,
           keyTerms: [
-            { term: "sourcedId", definition: "The stable identifier the source system assigns to a OneRoster entity, used to link records across files." },
-            { term: "Enrollment", definition: "In OneRoster, a link between one user and one class with a role such as student or teacher." },
-            { term: "Delta exchange", definition: "A OneRoster exchange that sends only changes, using the status column (active or tobedeleted)." },
-            { term: "Caliper Analytics", definition: "1EdTech's standard for learning activity events in JSON-LD, grouped into profiles and sent through the Sensor API." },
+            {
+              term: "sourcedId",
+              definition: "The stable identifier the source system assigns to a OneRoster entity, used to link records across files.",
+            },
+            {
+              term: "Enrollment",
+              definition: "In OneRoster, a link between one user and one class with a role such as student or teacher.",
+            },
+            {
+              term: "Delta exchange",
+              definition: "A OneRoster exchange that sends only changes, using the status column (active or tobedeleted).",
+            },
+            {
+              term: "Caliper Analytics",
+              definition: "1EdTech's standard for learning activity events in JSON-LD, grouped into profiles and sent through the Sensor API.",
+            },
           ],
           exercise: {
             type: "code",
@@ -3586,9 +4237,18 @@ Return an object keyed by class sourcedId. Each value is \`{ title, teachers, st
   return result;
 }`,
             tests: [
-              { name: "joins enrollments to users and classes", check: "(function(){ const r=classLists([{sourcedId:'cls-bio-101',title:'Biology 101'}],[{sourcedId:'u-0042',givenName:'Amara',familyName:'Okafor'},{sourcedId:'u-0107',givenName:'Kofi',familyName:'Mensah'},{sourcedId:'u-9001',givenName:'Lena',familyName:'Novak'}],[{classSourcedId:'cls-bio-101',userSourcedId:'u-0042',role:'student'},{classSourcedId:'cls-bio-101',userSourcedId:'u-9001',role:'teacher'},{classSourcedId:'cls-bio-101',userSourcedId:'u-0107',role:'student'}]); const c=r['cls-bio-101']; return c.title==='Biology 101' && c.teachers.join('|')==='Novak, Lena' && c.students.join('|')==='Mensah, Kofi|Okafor, Amara'; })()" },
-              { name: "skips tobedeleted rows and other roles, keeps empty classes", check: "(function(){ const r=classLists([{sourcedId:'c1',title:'A'},{sourcedId:'c2',title:'B'}],[{sourcedId:'u1',givenName:'Ana',familyName:'Silva'},{sourcedId:'u2',givenName:'Ben',familyName:'Cole'}],[{classSourcedId:'c1',userSourcedId:'u1',role:'student',status:'tobedeleted'},{classSourcedId:'c1',userSourcedId:'u2',role:'proctor'},{classSourcedId:'c1',userSourcedId:'u2',role:'student',status:'active'}]); return r.c1.students.join('|')==='Cole, Ben' && r.c1.teachers.length===0 && r.c2.students.length===0 && r.c2.title==='B'; })()" },
-              { name: "throws for unknown references", check: "(function(){ let a=false,b=false; try { classLists([{sourcedId:'c1',title:'A'}],[],[{classSourcedId:'c1',userSourcedId:'ghost',role:'student'}]); } catch(e){ a=true; } try { classLists([],[{sourcedId:'u1',givenName:'A',familyName:'B'}],[{classSourcedId:'nope',userSourcedId:'u1',role:'student'}]); } catch(e){ b=true; } return a && b; })()" },
+              {
+                name: "joins enrollments to users and classes",
+                check: "(function(){ const r=classLists([{sourcedId:'cls-bio-101',title:'Biology 101'}],[{sourcedId:'u-0042',givenName:'Amara',familyName:'Okafor'},{sourcedId:'u-0107',givenName:'Kofi',familyName:'Mensah'},{sourcedId:'u-9001',givenName:'Lena',familyName:'Novak'}],[{classSourcedId:'cls-bio-101',userSourcedId:'u-0042',role:'student'},{classSourcedId:'cls-bio-101',userSourcedId:'u-9001',role:'teacher'},{classSourcedId:'cls-bio-101',userSourcedId:'u-0107',role:'student'}]); const c=r['cls-bio-101']; return c.title==='Biology 101' && c.teachers.join('|')==='Novak, Lena' && c.students.join('|')==='Mensah, Kofi|Okafor, Amara'; })()",
+              },
+              {
+                name: "skips tobedeleted rows and other roles, keeps empty classes",
+                check: "(function(){ const r=classLists([{sourcedId:'c1',title:'A'},{sourcedId:'c2',title:'B'}],[{sourcedId:'u1',givenName:'Ana',familyName:'Silva'},{sourcedId:'u2',givenName:'Ben',familyName:'Cole'}],[{classSourcedId:'c1',userSourcedId:'u1',role:'student',status:'tobedeleted'},{classSourcedId:'c1',userSourcedId:'u2',role:'proctor'},{classSourcedId:'c1',userSourcedId:'u2',role:'student',status:'active'}]); return r.c1.students.join('|')==='Cole, Ben' && r.c1.teachers.length===0 && r.c2.students.length===0 && r.c2.title==='B'; })()",
+              },
+              {
+                name: "throws for unknown references",
+                check: "(function(){ let a=false,b=false; try { classLists([{sourcedId:'c1',title:'A'}],[],[{classSourcedId:'c1',userSourcedId:'ghost',role:'student'}]); } catch(e){ a=true; } try { classLists([],[{sourcedId:'u1',givenName:'A',familyName:'B'}],[{classSourcedId:'nope',userSourcedId:'u1',role:'student'}]); } catch(e){ b=true; } return a && b; })()",
+              },
             ],
             hints: [
               "Index users by sourcedId in an object before looping over enrollments.",
@@ -3602,15 +4262,15 @@ Return an object keyed by class sourcedId. Each value is \`{ title, teachers, st
               scenario: "A district sends a bulk OneRoster CSV exchange in which some enrollment rows have status \"tobedeleted\" to remove pupils who left.",
               prompt: "What is the problem?",
               options: [
-                "The status column is for delta exchanges; in a bulk exchange, leavers are removed by leaving them out",
                 "Nothing; this is the correct way to remove pupils in bulk mode",
+                "The status column is for delta exchanges; in a bulk exchange, leavers are removed by leaving them out",
                 "tobedeleted is not a OneRoster value",
                 "Bulk exchanges cannot contain enrollments",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: bulk mode replaces everything, so absent rows are removed; status must not be used.",
                 "In bulk mode the status column must not be used.",
+                "Correct: bulk mode replaces everything, so absent rows are removed; status must not be used.",
                 "tobedeleted is valid, but only in delta mode.",
                 "Bulk exchanges include enrollments.csv.",
               ],
@@ -3624,8 +4284,16 @@ Return an object keyed by class sourcedId. Each value is \`{ title, teachers, st
             "Caliper describes activity as JSON-LD events in profiles, sent through the Sensor API.",
           ],
           resources: [
-            { title: "OneRoster 1.2 CSV binding (1EdTech)", url: "https://standards.1edtech.org/oneroster/specifications/standards/v1p2/csv", note: "Column definitions for every OneRoster CSV file" },
-            { title: "Caliper Analytics (1EdTech)", url: "https://www.1edtech.org/standards/caliper", note: "Caliper overview and profiles" },
+            {
+              title: "OneRoster 1.2 CSV binding (1EdTech)",
+              url: "https://standards.1edtech.org/oneroster/specifications/standards/v1p2/csv",
+              note: "Column definitions for every OneRoster CSV file",
+            },
+            {
+              title: "Caliper Analytics (1EdTech)",
+              url: "https://www.1edtech.org/standards/caliper",
+              note: "Caliper overview and profiles",
+            },
           ],
         },
       ],
@@ -3636,16 +4304,16 @@ Return an object keyed by class sourcedId. Each value is \`{ title, teachers, st
             type: "single",
             prompt: "What is the difference between a QTI assessment item and an assessment test?",
             options: [
-              "An item is one question with its scoring; a test groups items into sections with ordering, selection and test-level rules",
-              "An item is for practice and a test is for exams",
               "Items are QTI 2 and tests are QTI 3",
+              "An item is for practice and a test is for exams",
+              "An item is one question with its scoring; a test groups items into sections with ordering, selection and test-level rules",
               "There is no difference; the terms are synonyms",
             ],
-            answer: 0,
+            answer: 2,
             feedback: [
-              "Correct.",
-              "Purpose does not define the structure.",
               "Both exist in QTI 2 and QTI 3.",
+              "Purpose does not define the structure.",
+              "Correct.",
               "They are distinct structures.",
             ],
             explain: "Items hold a single question and its processing; tests organise items and add test-level rules.",
@@ -3659,12 +4327,12 @@ Return an object keyed by class sourcedId. Each value is \`{ title, teachers, st
           {
             type: "multi",
             prompt: "Which of these can a Common Cartridge contain? Select all that apply.",
-            options: ["LTI links", "Discussion topic prompts", "QTI-based quizzes", "Learners' grades"],
+            options: ["Discussion topic prompts", "QTI-based quizzes", "LTI links", "Learners' grades"],
             answers: [0, 1, 2],
             feedback: [
-              "Yes.",
               "Yes: the prompt, not learners' replies.",
               "Yes: using the cartridge's QTI profile.",
+              "Yes.",
               "No: cartridges carry content, never learner records.",
             ],
             explain: "Cartridges carry content, links and assessments, not learner data.",
@@ -3674,38 +4342,37 @@ Return an object keyed by class sourcedId. Each value is \`{ title, teachers, st
             scenario: "A school's maths tool needs pupils' names and class membership. The SIS team proposes sending every OneRoster file, including demographics, \"in case the tool needs it later\".",
             prompt: "What should you recommend?",
             options: [
-              "Send only the files and columns the tool needs, such as users, classes and enrollments, and not demographics",
               "Send everything, because OneRoster is a standard",
               "Send nothing and type the lists by hand",
               "Send demographics only",
+              "Send only the files and columns the tool needs, such as users, classes and enrollments, and not demographics",
             ],
-            answer: 0,
+            answer: 3,
             feedback: [
-              "Correct: data minimisation means sharing only what the purpose requires.",
               "Being standard does not make sharing unnecessary personal data acceptable.",
               "That loses the benefit of the standard and adds errors.",
               "Demographics are exactly what the tool does not need.",
+              "Correct: data minimisation means sharing only what the purpose requires.",
             ],
             explain: "Use OneRoster's modular files to share the minimum data needed.",
           },
           {
             type: "single",
             prompt: "What format do Caliper Analytics events use?",
-            options: ["JSON-LD", "XML in imsmanifest.xml", "CSV", "SCORM CMI strings"],
+            options: ["JSON-LD", "XML in imsmanifest.xml", "SCORM CMI strings", "CSV"],
             answer: 0,
             feedback: [
               "Correct: Caliper events are JSON-LD.",
               "Manifests belong to packaging standards.",
-              "CSV is a OneRoster binding.",
               "CMI elements are SCORM's data model.",
+              "CSV is a OneRoster binding.",
             ],
             explain: "Caliper serialises events and entities as JSON-LD and sends them through the Sensor API.",
           },
           {
             type: "short",
             prompt: "A vendor says: \"Our question bank exports to QTI, so there's no lock-in.\" What would you check before accepting this?",
-            modelAnswer:
-              "I would ask which QTI version is exported and whether our target system imports that version. I would request a sample export and import it into a second system, checking for custom interactions, custom response processing, scripts and media linked to the vendor's servers rather than included in the package. Only items that survive that test are really portable.",
+            modelAnswer: "I would ask which QTI version is exported and whether our target system imports that version. I would request a sample export and import it into a second system, checking for custom interactions, custom response processing, scripts and media linked to the vendor's servers rather than included in the package. Only items that survive that test are really portable.",
             keyPoints: [
               "Check the QTI version against the receiving system",
               "Test a real export in a second system",
@@ -3776,9 +4443,18 @@ If the course had not been exported as 1.2, the partner LMS would be a gap to es
 
 Build a small, repeatable **interoperability test pack**: a synthetic SCORM package that exercises status, score and suspend data; a cmi5 AU; an LTI test tool registration; a short QTI bank with each interaction type you use; and a OneRoster delta file with adds, moves and removals. Run it on every new product and every major upgrade. The pack turns "does it support the standard?" into evidence.`,
           keyTerms: [
-            { term: "Conformance", definition: "Meeting the requirements a specification states, often demonstrated with a test suite." },
-            { term: "Certification", definition: "Independent verification of conformance by a standards body, recorded publicly for a product version." },
-            { term: "Reference implementation", definition: "Software published to show how a specification should behave, used as a partner for testing." },
+            {
+              term: "Conformance",
+              definition: "Meeting the requirements a specification states, often demonstrated with a test suite.",
+            },
+            {
+              term: "Certification",
+              definition: "Independent verification of conformance by a standards body, recorded publicly for a product version.",
+            },
+            {
+              term: "Reference implementation",
+              definition: "Software published to show how a specification should behave, used as a partner for testing.",
+            },
           ],
           exercise: {
             type: "code",
@@ -3808,9 +4484,18 @@ Return an object with the same platform names (in the same key order) whose valu
   return plan;
 }`,
             tests: [
-              { name: "chooses the preferred common format for each platform", check: "(function(){ const p=planVersions(['cmi5','scorm-2004-4th','scorm-1.2'],{main:['scorm-1.2','scorm-2004-4th'],partner:['scorm-1.2'],talent:['cmi5','scorm-2004-3rd']},['cmi5','scorm-2004-4th','scorm-2004-3rd','scorm-1.2']); return p.main==='scorm-2004-4th' && p.partner==='scorm-1.2' && p.talent==='cmi5'; })()" },
-              { name: "reports a gap when nothing matches", check: "(function(){ const p=planVersions(['scorm-2004-4th'],{old:['scorm-1.2']},['scorm-2004-4th','scorm-1.2']); return p.old==='GAP'; })()" },
-              { name: "never chooses formats outside the preference list and keeps key order", check: "(function(){ const p=planVersions(['aicc','scorm-1.2'],{b:['aicc'],a:['aicc','scorm-1.2']},['scorm-1.2']); return p.b==='GAP' && p.a==='scorm-1.2' && Object.keys(p).join(',')==='b,a'; })()" },
+              {
+                name: "chooses the preferred common format for each platform",
+                check: "(function(){ const p=planVersions(['cmi5','scorm-2004-4th','scorm-1.2'],{main:['scorm-1.2','scorm-2004-4th'],partner:['scorm-1.2'],talent:['cmi5','scorm-2004-3rd']},['cmi5','scorm-2004-4th','scorm-2004-3rd','scorm-1.2']); return p.main==='scorm-2004-4th' && p.partner==='scorm-1.2' && p.talent==='cmi5'; })()",
+              },
+              {
+                name: "reports a gap when nothing matches",
+                check: "(function(){ const p=planVersions(['scorm-2004-4th'],{old:['scorm-1.2']},['scorm-2004-4th','scorm-1.2']); return p.old==='GAP'; })()",
+              },
+              {
+                name: "never chooses formats outside the preference list and keeps key order",
+                check: "(function(){ const p=planVersions(['aicc','scorm-1.2'],{b:['aicc'],a:['aicc','scorm-1.2']},['scorm-1.2']); return p.b==='GAP' && p.a==='scorm-1.2' && Object.keys(p).join(',')==='b,a'; })()",
+              },
             ],
             hints: [
               "Loop over Object.keys(platforms) so the result keeps the same key order.",
@@ -3822,17 +4507,17 @@ Return an object with the same platform names (in the same key order) whose valu
               type: "single",
               prompt: "Which evidence is strongest that a tool's grade passback will work in your LMS?",
               options: [
+                "A screenshot of the tool's settings page",
                 "A test in your own LMS sandbox with your configuration, backed by certification for Assignment and Grade Services",
                 "The vendor's datasheet saying \"LTI compliant\"",
                 "Certification for LTI 1.3 core launch only",
-                "A screenshot of the tool's settings page",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
+                "A screenshot shows configuration, not behaviour.",
                 "Correct: certification for the specific service plus your own test is the strongest combination.",
                 "A claim without version, service or evidence is weak.",
                 "Core launch certification says nothing about the grade service.",
-                "A screenshot shows configuration, not behaviour.",
               ],
               explain: "Combine certification for the exact service with a test in your own environment.",
             },
@@ -3843,11 +4528,31 @@ Return an object with the same platform names (in the same key order) whose valu
             "Handle version mismatches with a preference order, record what each fallback loses, and escalate real gaps.",
           ],
           resources: [
-            { title: "1EdTech Product Directory", url: "https://site.imsglobal.org/certifications", note: "Search certified products by standard, version and service" },
-            { title: "LRS conformance test suite (ADL GitHub)", url: "https://github.com/adlnet/lrs-conformance-test-suite", note: "Tests an LRS against the xAPI requirements" },
-            { title: "CATAPULT (ADL GitHub)", url: "https://github.com/adlnet/CATAPULT", note: "cmi5 player and test suite" },
-            { title: "scorm-again (GitHub)", url: "https://github.com/jcputney/scorm-again", note: "Open-source JavaScript implementation of the SCORM 1.2 and 2004 runtime APIs" },
-            { title: "Moodle SCORM FAQ", url: "https://docs.moodle.org/en/SCORM_FAQ", note: "States which SCORM versions Moodle supports" },
+            {
+              title: "1EdTech Product Directory",
+              url: "https://site.imsglobal.org/certifications",
+              note: "Search certified products by standard, version and service",
+            },
+            {
+              title: "LRS conformance test suite (ADL GitHub)",
+              url: "https://github.com/adlnet/lrs-conformance-test-suite",
+              note: "Tests an LRS against the xAPI requirements",
+            },
+            {
+              title: "CATAPULT (ADL GitHub)",
+              url: "https://github.com/adlnet/CATAPULT",
+              note: "cmi5 player and test suite",
+            },
+            {
+              title: "scorm-again (GitHub)",
+              url: "https://github.com/jcputney/scorm-again",
+              note: "Open-source JavaScript implementation of the SCORM 1.2 and 2004 runtime APIs",
+            },
+            {
+              title: "Moodle SCORM FAQ",
+              url: "https://docs.moodle.org/en/SCORM_FAQ",
+              note: "States which SCORM versions Moodle supports",
+            },
           ],
         },
         {
@@ -3914,9 +4619,18 @@ A matrix is a decision aid, not an oracle. Scores for things like "ease of use" 
 
 The capstone asks you to write an integration plan for a fictional college with exactly these elements: the arrows in its system diagram, the standard and version for each, the test plan, and a decision matrix comparing options. The exercise below is the scoring engine for that matrix.`,
           keyTerms: [
-            { term: "Decision matrix", definition: "A table that scores options against weighted criteria to support a transparent choice." },
-            { term: "Must-have criterion", definition: "A criterion with a minimum score that any eligible option must reach, regardless of its total." },
-            { term: "Exit plan", definition: "The agreed way to retrieve content and data in standard formats when a contract ends." },
+            {
+              term: "Decision matrix",
+              definition: "A table that scores options against weighted criteria to support a transparent choice.",
+            },
+            {
+              term: "Must-have criterion",
+              definition: "A criterion with a minimum score that any eligible option must reach, regardless of its total.",
+            },
+            {
+              term: "Exit plan",
+              definition: "The agreed way to retrieve content and data in standard formats when a contract ends.",
+            },
           ],
           exercise: {
             type: "code",
@@ -3955,9 +4669,18 @@ Return an array of \`{ name, total, eligible, failed }\`:
   return rows;
 }`,
             tests: [
-              { name: "reproduces the worked example", check: "(function(){ const c=[{id:'qti',weight:3,minimum:3},{id:'lti',weight:3,minimum:3},{id:'a11y',weight:2},{id:'roster',weight:2},{id:'cost',weight:1}]; const o=[{name:'Option A',scores:{qti:4,lti:5,a11y:3,roster:4,cost:2}},{name:'Option B',scores:{qti:5,lti:2,a11y:5,roster:5,cost:5}},{name:'Option C',scores:{qti:3,lti:4,a11y:4,roster:3,cost:4}}]; const r=rankOptions(c,o); return r.map(function(x){return x.name;}).join('|')==='Option A|Option C|Option B' && r[0].total===43 && r[2].total===46 && r[2].eligible===false && r[2].failed.join(',')==='lti'; })()" },
-              { name: "treats missing scores as zero and reports failures in criteria order", check: "(function(){ const r=rankOptions([{id:'x',weight:2,minimum:1},{id:'y',weight:1,minimum:4}],[{name:'Solo',scores:{y:2}}]); return r[0].total===2 && r[0].eligible===false && r[0].failed.join(',')==='x,y'; })()" },
-              { name: "breaks ties by name", check: "(function(){ const r=rankOptions([{id:'k',weight:1}],[{name:'Zeta',scores:{k:3}},{name:'Alpha',scores:{k:3}},{name:'Mid',scores:{k:4}}]); return r.map(function(x){return x.name;}).join(',')==='Mid,Alpha,Zeta' && r.every(function(x){return x.eligible;}); })()" },
+              {
+                name: "reproduces the worked example",
+                check: "(function(){ const c=[{id:'qti',weight:3,minimum:3},{id:'lti',weight:3,minimum:3},{id:'a11y',weight:2},{id:'roster',weight:2},{id:'cost',weight:1}]; const o=[{name:'Option A',scores:{qti:4,lti:5,a11y:3,roster:4,cost:2}},{name:'Option B',scores:{qti:5,lti:2,a11y:5,roster:5,cost:5}},{name:'Option C',scores:{qti:3,lti:4,a11y:4,roster:3,cost:4}}]; const r=rankOptions(c,o); return r.map(function(x){return x.name;}).join('|')==='Option A|Option C|Option B' && r[0].total===43 && r[2].total===46 && r[2].eligible===false && r[2].failed.join(',')==='lti'; })()",
+              },
+              {
+                name: "treats missing scores as zero and reports failures in criteria order",
+                check: "(function(){ const r=rankOptions([{id:'x',weight:2,minimum:1},{id:'y',weight:1,minimum:4}],[{name:'Solo',scores:{y:2}}]); return r[0].total===2 && r[0].eligible===false && r[0].failed.join(',')==='x,y'; })()",
+              },
+              {
+                name: "breaks ties by name",
+                check: "(function(){ const r=rankOptions([{id:'k',weight:1}],[{name:'Zeta',scores:{k:3}},{name:'Alpha',scores:{k:3}},{name:'Mid',scores:{k:4}}]); return r.map(function(x){return x.name;}).join(',')==='Mid,Alpha,Zeta' && r.every(function(x){return x.eligible;}); })()",
+              },
             ],
             hints: [
               "Compute total and failed for each option first, then sort the resulting rows.",
@@ -3971,16 +4694,16 @@ Return an array of \`{ name, total, eligible, failed }\`:
               scenario: "A team scores three LMS options and then, seeing that their favourite came second, raises the weight of the one criterion where it excels.",
               prompt: "What is the problem, and what should they do?",
               options: [
-                "Changing weights after scoring biases the decision; weights and minimums should be agreed before scoring and recorded",
                 "Nothing; weights should be adjusted until the matrix agrees with the team",
                 "They should remove the decision matrix and decide by discussion only",
+                "Changing weights after scoring biases the decision; weights and minimums should be agreed before scoring and recorded",
                 "They should give every criterion the same weight",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: agreeing weights up front is what makes the matrix fair and defensible.",
                 "That turns the matrix into a justification for a decision already made.",
                 "Discussion is valuable, but an explicit matrix makes reasoning transparent.",
+                "Correct: agreeing weights up front is what makes the matrix fair and defensible.",
                 "Equal weights ignore real differences in importance.",
               ],
               explain: "Agree criteria, weights and minimums before scoring, and keep the evidence.",
@@ -4053,8 +4776,14 @@ Answer these aloud or in writing without looking back, then check against the le
 - [Build an Educational Tool Pilot](#/course/build-an-educational-tool-pilot) lets you put an integrated tool in front of real users.
 - [Cybersecurity Fundamentals](#/course/cybersecurity-fundamentals) strengthens the security thinking behind LTI keys, tokens and scopes.`,
           keyTerms: [
-            { term: "Revision checklist", definition: "A list of can-do statements used to find gaps before an assessment." },
-            { term: "Self-test", definition: "Answering questions from memory before checking, which strengthens recall more than rereading." },
+            {
+              term: "Revision checklist",
+              definition: "A list of can-do statements used to find gaps before an assessment.",
+            },
+            {
+              term: "Self-test",
+              definition: "Answering questions from memory before checking, which strengthens recall more than rereading.",
+            },
           ],
           exercise: {
             type: "reflect",
@@ -4073,15 +4802,15 @@ Answer these aloud or in writing without looking back, then check against the le
               type: "multi",
               prompt: "Which pairs of standard and purpose are correct? Select all that apply.",
               options: [
-                "cmi5: launching xAPI content from an LMS with defined completion rules",
                 "Common Cartridge: moving learners' grades between platforms",
                 "LTI Advantage AGS: posting scores from a tool to the platform's gradebook",
                 "OneRoster: exchanging rosters between a SIS and learning platforms",
+                "cmi5: launching xAPI content from an LMS with defined completion rules",
               ],
-              answers: [0, 2, 3],
+              answers: [1, 2, 3],
               feedback: [
-                "Correct.",
                 "Incorrect: cartridges carry content, never learner data.",
+                "Correct.",
                 "Correct.",
                 "Correct.",
               ],
@@ -4102,17 +4831,17 @@ Answer these aloud or in writing without looking back, then check against the le
             type: "single",
             prompt: "What does 1EdTech certification add beyond a vendor's conformance claim?",
             options: [
-              "Independent testing of a specific product version against the specification, recorded publicly",
-              "A guarantee that the product will work with every other product in your institution",
               "Permission to use the standard at all",
               "Automatic support for every future version",
+              "A guarantee that the product will work with every other product in your institution",
+              "Independent testing of a specific product version against the specification, recorded publicly",
             ],
-            answer: 0,
+            answer: 3,
             feedback: [
-              "Correct.",
-              "Certification is strong evidence, but you still need to test your configuration.",
               "Standards can be implemented without certification.",
               "Certification applies to the version tested.",
+              "Certification is strong evidence, but you still need to test your configuration.",
+              "Correct.",
             ],
             explain: "Certification is independent, version-specific evidence of conformance.",
           },
@@ -4139,17 +4868,17 @@ Answer these aloud or in writing without looking back, then check against the le
             type: "multi",
             prompt: "Which are well-formed, testable interoperability requirements? Select all that apply.",
             options: [
-              "The platform MUST import SCORM 2004 4th Edition packages and record completion_status and success_status separately",
-              "The platform must be modern and support standards",
-              "The supplier MUST provide a complete export of content and learner records in documented standard formats at contract exit, at no extra charge",
               "The tool MUST hold 1EdTech certification for LTI 1.3 and Assignment and Grade Services 2.0",
+              "The platform MUST import SCORM 2004 4th Edition packages and record completion_status and success_status separately",
+              "The supplier MUST provide a complete export of content and learner records in documented standard formats at contract exit, at no extra charge",
+              "The platform must be modern and support standards",
             ],
-            answers: [0, 2, 3],
+            answers: [0, 1, 2],
             feedback: [
-              "Yes: standard, version and observable behaviour.",
-              "No: \"modern\" and \"standards\" cannot be tested.",
-              "Yes: specific scope, format and terms.",
               "Yes: names versions and evidence.",
+              "Yes: standard, version and observable behaviour.",
+              "Yes: specific scope, format and terms.",
+              "No: \"modern\" and \"standards\" cannot be tested.",
             ],
             explain: "Testable requirements name the standard, version, role and evidence.",
           },
@@ -4174,13 +4903,13 @@ Answer these aloud or in writing without looking back, then check against the le
           {
             type: "single",
             prompt: "Which tool lets you test an LTI 1.3 tool's error handling by sending deliberately invalid messages?",
-            options: ["saLTIre", "CATAPULT", "The LRS conformance test suite", "scorm-again"],
-            answer: 0,
+            options: ["scorm-again", "saLTIre", "The LRS conformance test suite", "CATAPULT"],
+            answer: 1,
             feedback: [
-              "Correct: saLTIre can act as a test platform and send invalid messages.",
-              "CATAPULT is for cmi5.",
-              "The LRS test suite tests xAPI LRSs.",
               "scorm-again implements the SCORM runtime API.",
+              "Correct: saLTIre can act as a test platform and send invalid messages.",
+              "The LRS test suite tests xAPI LRSs.",
+              "CATAPULT is for cmi5.",
             ],
             explain: "saLTIre is an LTI testing system that includes invalid-message testing.",
           },
@@ -4361,16 +5090,16 @@ Build the prototype in JavaScript as plain functions with automated tests (any t
         type: "single",
         prompt: "Why does a shared standard reduce integration work for 7 platforms and 12 tools?",
         options: [
-          "Each system implements the standard once, so 19 implementations replace 84 custom connectors",
           "Standards remove the need to test integrations",
           "Standards make every product work with every other product automatically",
+          "Each system implements the standard once, so 19 implementations replace 84 custom connectors",
           "Standards reduce the number of tools an institution needs",
         ],
-        answer: 0,
+        answer: 2,
         feedback: [
-          "Correct: m + n = 19 versus m × n = 84.",
           "Testing is still essential.",
           "Versions, roles and optional features still matter.",
+          "Correct: m + n = 19 versus m × n = 84.",
           "Standards do not change how many tools you use.",
         ],
         explain: "A shared standard turns m × n connectors into m + n implementations.",
@@ -4378,21 +5107,26 @@ Build the prototype in JavaScript as plain functions with automated tests (any t
       {
         type: "multi",
         prompt: "Which details should an interoperability requirement state? Select all that apply.",
-        options: ["The standard and its version", "The role, such as import, export, launch or delivery", "Required services or profiles", "The vendor's marketing slogan"],
-        answers: [0, 1, 2],
-        feedback: ["Yes.", "Yes.", "Yes: for example AGS or a QTI conformance level.", "No."],
+        options: [
+          "The role, such as import, export, launch or delivery",
+          "The standard and its version",
+          "The vendor's marketing slogan",
+          "Required services or profiles",
+        ],
+        answers: [0, 1, 3],
+        feedback: ["Yes.", "Yes.", "No.", "Yes: for example AGS or a QTI conformance level."],
         explain: "Standard, version, role and services make a requirement testable.",
       },
       {
         type: "single",
         prompt: "In a SCORM manifest, which attribute value marks a resource that never calls the runtime API?",
-        options: ["asset", "sco", "webcontent", "organization"],
-        answer: 0,
+        options: ["sco", "webcontent", "organization", "asset"],
+        answer: 3,
         feedback: [
-          "Correct.",
           "SCOs communicate with the LMS.",
           "webcontent is the resource type attribute value for both SCOs and assets.",
           "organization is an element, not a SCORM type.",
+          "Correct.",
         ],
         explain: "The SCORM type attribute is sco or asset; assets do not use the API.",
       },
@@ -4402,16 +5136,16 @@ Build the prototype in JavaScript as plain functions with automated tests (any t
         prompt: "What should the discovery code do?",
         options: [
           "Check the opener of the top window where the parent search stopped, because the iframe has no opener",
+          "Increase the search limit to 5000",
           "Look for API_1484_11 instead",
           "Use fetch to call the LMS API",
-          "Increase the search limit to 5000",
         ],
         answer: 0,
         feedback: [
           "Correct: the pop-up window, not the iframe, has the opener.",
+          "The limit is not the problem; the opener step starts in the wrong place.",
           "A 1.2 course must use API.",
           "SCORM's runtime is a JavaScript object, not an HTTP API.",
-          "The limit is not the problem; the opener step starts in the wrong place.",
         ],
         explain: "Search parents to the top, then search from that top window's opener.",
       },
@@ -4419,7 +5153,11 @@ Build the prototype in JavaScript as plain functions with automated tests (any t
         type: "debug",
         prompt: "This SCORM 2004 code fails with error 406 on one line. Click it.",
         language: "javascript",
-        code: "api.Initialize(\"\");\napi.SetValue(\"cmi.completion_status\", \"completed\");\napi.SetValue(\"cmi.success_status\", \"incomplete\");\napi.SetValue(\"cmi.score.scaled\", \"0.4\");\napi.Terminate(\"\");",
+        code: `api.Initialize("");
+api.SetValue("cmi.completion_status", "completed");
+api.SetValue("cmi.success_status", "incomplete");
+api.SetValue("cmi.score.scaled", "0.4");
+api.Terminate("");`,
         answerLine: 3,
         fix: "api.SetValue(\"cmi.success_status\", \"failed\");",
         explain: "success_status accepts passed, failed or unknown; incomplete belongs to completion_status.",
@@ -4434,26 +5172,26 @@ Build the prototype in JavaScript as plain functions with automated tests (any t
         type: "single",
         prompt: "A SCORM 1.2 record has lesson_status \"passed\" and raw \"18\" with no min or max. What should a careful converter produce for SCORM 2004?",
         options: [
+          "completion_status incomplete and success_status unknown",
           "completion_status completed, success_status passed, and an unknown scaled score",
           "completion_status passed and scaled 0.18",
           "success_status passed and scaled 1",
-          "completion_status incomplete and success_status unknown",
         ],
-        answer: 0,
+        answer: 1,
         feedback: [
+          "That contradicts the recorded pass.",
           "Correct: map the status, and do not guess a range.",
           "passed is not a completion_status value, and 0.18 assumes a 0–100 range.",
           "Setting 1 invents a perfect score.",
-          "That contradicts the recorded pass.",
         ],
         explain: "Without min and max, the scaled score is unknown.",
       },
       {
         type: "multi",
         prompt: "Which are cmi5 launch parameters? Select all that apply.",
-        options: ["actor", "registration", "fetch", "returnURL"],
-        answers: [0, 1, 2],
-        feedback: ["Yes.", "Yes.", "Yes.", "No: returnURL is in the LMS.LaunchData state document."],
+        options: ["returnURL", "fetch", "registration", "actor"],
+        answers: [1, 2, 3],
+        feedback: ["No: returnURL is in the LMS.LaunchData state document.", "Yes.", "Yes.", "Yes."],
         explain: "The five launch parameters are endpoint, fetch, actor, registration and activityId.",
       },
       {
@@ -4461,17 +5199,17 @@ Build the prototype in JavaScript as plain functions with automated tests (any t
         scenario: "In one session, an AU sends Initialized, Passed (scaled 0.9), Failed (scaled 0.4) and Terminated.",
         prompt: "Which cmi5 rule does this break?",
         options: [
-          "A session may contain at most one of Passed or Failed",
-          "Terminated must be the first statement",
           "Passed requires a scaled score of exactly 1",
           "The AU must send Launched before Initialized",
+          "A session may contain at most one of Passed or Failed",
+          "Terminated must be the first statement",
         ],
-        answer: 0,
+        answer: 2,
         feedback: [
-          "Correct.",
-          "Initialized is first and Terminated is last.",
           "Passed requires a score at or above the mastery score.",
           "The LMS, not the AU, sends Launched.",
+          "Correct.",
+          "Initialized is first and Terminated is last.",
         ],
         explain: "cmi5 allows at most one of Passed or Failed per session, and Failed must never follow Passed in a registration.",
       },
@@ -4498,13 +5236,13 @@ Build the prototype in JavaScript as plain functions with automated tests (any t
       {
         type: "single",
         prompt: "Which element name tells you a file is QTI 3 rather than QTI 2.x?",
-        options: ["qti-assessment-item", "assessmentItem", "imsmanifest", "courseStructure"],
-        answer: 0,
+        options: ["assessmentItem", "imsmanifest", "courseStructure", "qti-assessment-item"],
+        answer: 3,
         feedback: [
-          "Correct: QTI 3 uses prefixed, kebab-case names.",
           "assessmentItem is QTI 2.x naming.",
           "imsmanifest.xml is the package manifest, used by many standards.",
           "courseStructure is the root of a cmi5 course structure.",
+          "Correct: QTI 3 uses prefixed, kebab-case names.",
         ],
         explain: "QTI 3 renamed elements to qti- prefixed kebab-case.",
       },
@@ -4512,13 +5250,18 @@ Build the prototype in JavaScript as plain functions with automated tests (any t
         type: "multi",
         prompt: "Which statements about OneRoster 1.2 are true? Select all that apply.",
         options: [
-          "Its services are Rostering, Gradebook and Resource",
-          "A CSV exchange must include manifest.csv",
-          "Its REST binding uses OAuth 2.0 client credentials",
           "The status column is required in bulk exchanges",
+          "Its services are Rostering, Gradebook and Resource",
+          "Its REST binding uses OAuth 2.0 client credentials",
+          "A CSV exchange must include manifest.csv",
         ],
-        answers: [0, 1, 2],
-        feedback: ["True.", "True.", "True: OAuth 1.0a signing was removed.", "False: status is for delta exchanges and must not be used in bulk mode."],
+        answers: [1, 2, 3],
+        feedback: [
+          "False: status is for delta exchanges and must not be used in bulk mode.",
+          "True.",
+          "True: OAuth 1.0a signing was removed.",
+          "True.",
+        ],
         explain: "OneRoster 1.2 has three services, requires manifest.csv, uses OAuth 2.0 for REST and uses status only in delta mode.",
       },
       {
@@ -4527,24 +5270,23 @@ Build the prototype in JavaScript as plain functions with automated tests (any t
         prompt: "Which should the matrix recommend?",
         options: [
           "Platform Y, because X fails a must-have and is excluded",
+          "Whichever is cheaper",
           "Platform X, because its total is higher",
           "Neither; the matrix is inconclusive",
-          "Whichever is cheaper",
         ],
         answer: 0,
         feedback: [
           "Correct: must-have minimums are gates applied before totals.",
+          "Cost is one weighted criterion, not the decision rule.",
           "A high total cannot compensate for failing a must-have.",
           "The matrix gives a clear answer.",
-          "Cost is one weighted criterion, not the decision rule.",
         ],
         explain: "Options failing a must-have are excluded regardless of total.",
       },
       {
         type: "short",
         prompt: "Name one open test tool or reference implementation for each of LTI 1.3, xAPI and cmi5, and say what you would use each for.",
-        modelAnswer:
-          "For LTI 1.3, saLTIre or the 1EdTech LTI reference implementation, to launch my tool from a test platform and to send invalid messages that check error handling. For xAPI, ADL's LRS conformance test suite, to check that an LRS meets the specification's requirements. For cmi5, ADL's CATAPULT project, which includes a cmi5 player and test suite for checking AUs and LMS behaviour.",
+        modelAnswer: "For LTI 1.3, saLTIre or the 1EdTech LTI reference implementation, to launch my tool from a test platform and to send invalid messages that check error handling. For xAPI, ADL's LRS conformance test suite, to check that an LRS meets the specification's requirements. For cmi5, ADL's CATAPULT project, which includes a cmi5 player and test suite for checking AUs and LMS behaviour.",
         keyPoints: [
           "LTI: saLTIre or the 1EdTech reference implementation",
           "xAPI: the ADL LRS conformance test suite (or ADL's open-source LRS)",
