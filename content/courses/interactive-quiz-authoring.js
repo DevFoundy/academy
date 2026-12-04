@@ -9,8 +9,7 @@ export default {
   updated: "2026-12",
   title: "Interactive Quiz Authoring",
   subtitle: "Write fair questions and build the engine that scores them",
-  summary:
-    "Learn to write quiz questions that measure what you intend, give feedback that teaches, and build an accessible, testable quiz engine in JavaScript with scoring, seeded shuffling and item analysis.",
+  summary: "Learn to write quiz questions that measure what you intend, give feedback that teaches, and build an accessible, testable quiz engine in JavaScript with scoring, seeded shuffling and item analysis.",
   description: `A quiz is two things at once: a set of questions that a person wrote, and a small piece of software that delivers and scores them. Both halves can fail. A badly written question rewards test-wise guessing, and a badly built engine marks a correct answer wrong because of a trailing space. This course teaches both halves together.
 
 You start with why we assess at all: diagnostic, formative and summative purposes, retrieval practice, and aligning every question to a measurable learning objective. You then learn which question type fits which job, and how to write clear stems, plausible distractors and feedback that teaches rather than just judges.
@@ -18,8 +17,7 @@ You start with why we assess at all: diagnostic, formative and summative purpose
 The second half is hands-on JavaScript. You will model questions as JSON, validate them, score every common question type (including partial credit, numeric tolerance and ordering), shuffle options reproducibly with a seeded random number generator, draw quizzes from item pools, and build an accessible quiz form in HTML. You finish with attempts, time limits and proportionate academic integrity, then analyse synthetic response data to find questions that need rewriting.
 
 The capstone is a complete interactive quiz on a topic you choose, with its own engine, an item-writing review of your questions and an item analysis.`,
-  audience:
-    "Teachers, trainers, instructional designers and beginner developers who want to write better quiz questions and build the software that delivers them.",
+  audience: "Teachers, trainers, instructional designers and beginner developers who want to write better quiz questions and build the software that delivers them.",
   tags: [
     "assessment",
     "quiz",
@@ -64,37 +62,132 @@ The capstone is a complete interactive quiz on a topic you choose, with its own 
     ],
   },
   resources: [
-    { title: "Grouping Controls (W3C WAI forms tutorial)", url: "https://www.w3.org/WAI/tutorials/forms/grouping/", note: "How to use fieldset and legend for groups of radio buttons and checkboxes" },
-    { title: "Understanding SC 2.2.1: Timing Adjustable (WCAG 2.2)", url: "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html", note: "What WCAG requires when content sets a time limit" },
-    { title: "Understanding SC 4.1.3: Status Messages (WCAG 2.2)", url: "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html", note: "Announcing feedback and results without moving focus" },
-    { title: "ARIA live regions (MDN)", url: "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions", note: "How aria-live and role=\"status\" announce changes" },
-    { title: "1EdTech Question and Test Interoperability (QTI)", url: "https://www.1edtech.org/standards/qti/index", note: "The interchange standard for items, tests and results" },
-    { title: "Fisher-Yates shuffle (Wikipedia)", url: "https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle", note: "The algorithm, its history and common implementation mistakes" },
-    { title: "Testing effect (Wikipedia)", url: "https://en.wikipedia.org/wiki/Testing_effect", note: "Overview of research on retrieval practice and memory" },
-    { title: "Item Statistics and Analysis (BYU Open Learning Network)", url: "https://open.byu.edu/Assessment_Basics/item_analsyis", note: "An open textbook chapter on difficulty and discrimination" },
+    {
+      title: "Grouping Controls (W3C WAI forms tutorial)",
+      url: "https://www.w3.org/WAI/tutorials/forms/grouping/",
+      note: "How to use fieldset and legend for groups of radio buttons and checkboxes",
+    },
+    {
+      title: "Understanding SC 2.2.1: Timing Adjustable (WCAG 2.2)",
+      url: "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html",
+      note: "What WCAG requires when content sets a time limit",
+    },
+    {
+      title: "Understanding SC 4.1.3: Status Messages (WCAG 2.2)",
+      url: "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+      note: "Announcing feedback and results without moving focus",
+    },
+    {
+      title: "ARIA live regions (MDN)",
+      url: "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions",
+      note: "How aria-live and role=\"status\" announce changes",
+    },
+    {
+      title: "1EdTech Question and Test Interoperability (QTI)",
+      url: "https://www.1edtech.org/standards/qti/index",
+      note: "The interchange standard for items, tests and results",
+    },
+    {
+      title: "Fisher-Yates shuffle (Wikipedia)",
+      url: "https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle",
+      note: "The algorithm, its history and common implementation mistakes",
+    },
+    {
+      title: "Testing effect (Wikipedia)",
+      url: "https://en.wikipedia.org/wiki/Testing_effect",
+      note: "Overview of research on retrieval practice and memory",
+    },
+    {
+      title: "Item Statistics and Analysis (BYU Open Learning Network)",
+      url: "https://open.byu.edu/Assessment_Basics/item_analsyis",
+      note: "An open textbook chapter on difficulty and discrimination",
+    },
   ],
   glossary: [
-    { term: "Diagnostic assessment", definition: "Assessment before teaching that finds out what learners already know so you can decide where to start." },
-    { term: "Formative assessment", definition: "Low-stakes assessment during learning whose results are used to give feedback and adjust teaching." },
-    { term: "Summative assessment", definition: "Assessment at the end of a unit or course that judges or certifies what a learner has achieved." },
-    { term: "Retrieval practice", definition: "Learning by recalling information from memory, for example by answering quiz questions, rather than by rereading it." },
-    { term: "Learning objective", definition: "A statement of what a learner will be able to do, written with an observable verb so it can be measured." },
-    { term: "Blueprint", definition: "A plan that lists how many questions a quiz should include for each objective, and at which level." },
-    { term: "Item", definition: "A single question together with its answer key, feedback and metadata." },
-    { term: "Stem", definition: "The part of a question that poses the problem, before the options." },
-    { term: "Distractor", definition: "An incorrect option in a choice question, ideally built from a real misconception." },
-    { term: "Cueing", definition: "A flaw in an item that lets a test-wise learner find the answer without the knowledge being tested." },
-    { term: "Partial credit", definition: "A scoring rule that awards a fraction of the marks for a partly correct response." },
-    { term: "Normalisation", definition: "Transforming a typed answer into a standard form, such as trimmed and lower case, before comparing it with the key." },
-    { term: "Tolerance", definition: "The amount a numeric answer may differ from the correct value and still be marked correct." },
-    { term: "Seeded PRNG", definition: "A pseudo-random number generator that produces the same sequence every time it starts from the same seed." },
-    { term: "Fisher-Yates shuffle", definition: "An algorithm that produces an unbiased random permutation of a list by swapping each position with a randomly chosen earlier or equal position." },
-    { term: "Item pool", definition: "A set of interchangeable questions for the same objective, from which a quiz draws one or more at random." },
-    { term: "Item bank", definition: "An organised, searchable store of items with metadata, from which pools and quizzes are built." },
-    { term: "Live region", definition: "An area of a page marked with aria-live or a status role, whose changes are announced by screen readers." },
-    { term: "Item difficulty", definition: "The proportion of learners who answered an item correctly, often written p." },
-    { term: "Discrimination index", definition: "The difference between the proportion correct in a high-scoring group and in a low-scoring group." },
-    { term: "QTI", definition: "1EdTech Question and Test Interoperability, an XML standard for exchanging items, tests and results between systems." },
+    {
+      term: "Diagnostic assessment",
+      definition: "Assessment before teaching that finds out what learners already know so you can decide where to start.",
+    },
+    {
+      term: "Formative assessment",
+      definition: "Low-stakes assessment during learning whose results are used to give feedback and adjust teaching.",
+    },
+    {
+      term: "Summative assessment",
+      definition: "Assessment at the end of a unit or course that judges or certifies what a learner has achieved.",
+    },
+    {
+      term: "Retrieval practice",
+      definition: "Learning by recalling information from memory, for example by answering quiz questions, rather than by rereading it.",
+    },
+    {
+      term: "Learning objective",
+      definition: "A statement of what a learner will be able to do, written with an observable verb so it can be measured.",
+    },
+    {
+      term: "Blueprint",
+      definition: "A plan that lists how many questions a quiz should include for each objective, and at which level.",
+    },
+    {
+      term: "Item",
+      definition: "A single question together with its answer key, feedback and metadata.",
+    },
+    {
+      term: "Stem",
+      definition: "The part of a question that poses the problem, before the options.",
+    },
+    {
+      term: "Distractor",
+      definition: "An incorrect option in a choice question, ideally built from a real misconception.",
+    },
+    {
+      term: "Cueing",
+      definition: "A flaw in an item that lets a test-wise learner find the answer without the knowledge being tested.",
+    },
+    {
+      term: "Partial credit",
+      definition: "A scoring rule that awards a fraction of the marks for a partly correct response.",
+    },
+    {
+      term: "Normalisation",
+      definition: "Transforming a typed answer into a standard form, such as trimmed and lower case, before comparing it with the key.",
+    },
+    {
+      term: "Tolerance",
+      definition: "The amount a numeric answer may differ from the correct value and still be marked correct.",
+    },
+    {
+      term: "Seeded PRNG",
+      definition: "A pseudo-random number generator that produces the same sequence every time it starts from the same seed.",
+    },
+    {
+      term: "Fisher-Yates shuffle",
+      definition: "An algorithm that produces an unbiased random permutation of a list by swapping each position with a randomly chosen earlier or equal position.",
+    },
+    {
+      term: "Item pool",
+      definition: "A set of interchangeable questions for the same objective, from which a quiz draws one or more at random.",
+    },
+    {
+      term: "Item bank",
+      definition: "An organised, searchable store of items with metadata, from which pools and quizzes are built.",
+    },
+    {
+      term: "Live region",
+      definition: "An area of a page marked with aria-live or a status role, whose changes are announced by screen readers.",
+    },
+    {
+      term: "Item difficulty",
+      definition: "The proportion of learners who answered an item correctly, often written p.",
+    },
+    {
+      term: "Discrimination index",
+      definition: "The difference between the proportion correct in a high-scoring group and in a low-scoring group.",
+    },
+    {
+      term: "QTI",
+      definition: "1EdTech Question and Test Interoperability, an XML standard for exchanging items, tests and results between systems.",
+    },
   ],
   modules: [
     {
@@ -152,10 +245,22 @@ Learning management systems (LMSs) expose exactly these decisions as quiz settin
 Grading every practice quiz. When each formative quiz counts towards a grade, learners have a reason to avoid risk, look up answers or share them, which destroys both the learning benefit and the honest information you wanted. Keep practice low stakes and save the stakes for summative assessment.
 :::`,
           keyTerms: [
-            { term: "Diagnostic assessment", definition: "Assessment before teaching that finds out what learners already know." },
-            { term: "Formative assessment", definition: "Low-stakes assessment during learning whose results are used for feedback and adjusting teaching." },
-            { term: "Summative assessment", definition: "Assessment at the end of a unit that judges or certifies achievement." },
-            { term: "Testing effect", definition: "The finding that recalling information from memory improves later retention more than restudying it." },
+            {
+              term: "Diagnostic assessment",
+              definition: "Assessment before teaching that finds out what learners already know.",
+            },
+            {
+              term: "Formative assessment",
+              definition: "Low-stakes assessment during learning whose results are used for feedback and adjusting teaching.",
+            },
+            {
+              term: "Summative assessment",
+              definition: "Assessment at the end of a unit that judges or certifies achievement.",
+            },
+            {
+              term: "Testing effect",
+              definition: "The finding that recalling information from memory improves later retention more than restudying it.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -163,15 +268,32 @@ Grading every practice quiz. When each formative quiz counts towards a grade, le
             prompt: "Read each situation and decide which purpose the quiz serves.",
             categories: ["Diagnostic", "Formative", "Summative"],
             items: [
-              { text: "A five-question check on the first day of a chemistry course, used to decide which learners can skip the revision unit", category: "Diagnostic" },
-              { text: "A placement quiz that routes new language learners to a beginner or intermediate class", category: "Diagnostic" },
-              { text: "An unlimited-attempt practice quiz with hints after each wrong answer", category: "Formative" },
-              { text: "An exit question at the end of a session that the teacher reads to plan the next lesson", category: "Formative" },
-              { text: "A timed end-of-course exam whose score appears on a certificate", category: "Summative" },
-              { text: "An end-of-module test that counts for 30% of the final grade", category: "Summative" },
+              {
+                text: "A five-question check on the first day of a chemistry course, used to decide which learners can skip the revision unit",
+                category: "Diagnostic",
+              },
+              {
+                text: "A placement quiz that routes new language learners to a beginner or intermediate class",
+                category: "Diagnostic",
+              },
+              {
+                text: "An unlimited-attempt practice quiz with hints after each wrong answer",
+                category: "Formative",
+              },
+              {
+                text: "An exit question at the end of a session that the teacher reads to plan the next lesson",
+                category: "Formative",
+              },
+              {
+                text: "A timed end-of-course exam whose score appears on a certificate",
+                category: "Summative",
+              },
+              {
+                text: "An end-of-module test that counts for 30% of the final grade",
+                category: "Summative",
+              },
             ],
-            explain:
-              "Diagnostic quizzes come before teaching and decide where to start. Formative quizzes happen during learning and their results are used for feedback. Summative quizzes come at the end and judge achievement, usually with consequences such as a grade or certificate.",
+            explain: "Diagnostic quizzes come before teaching and decide where to start. Formative quizzes happen during learning and their results are used for feedback. Summative quizzes come at the end and judge achievement, usually with consequences such as a grade or certificate.",
           },
           check: [
             {
@@ -180,15 +302,15 @@ Grading every practice quiz. When each formative quiz counts towards a grade, le
               prompt: "Which statement is most accurate?",
               options: [
                 "The questions are formative in week 2 and summative in the exam, because the purpose depends on how the results are used",
-                "The questions must be summative, because they appear in an exam",
                 "The questions must be formative, because they were written for practice",
+                "The questions must be summative, because they appear in an exam",
                 "Reusing questions is never acceptable, so the purpose cannot be decided",
               ],
               answer: 0,
               feedback: [
                 "Correct: purpose comes from use. Feedback and another try make it formative; a recorded judgement makes it summative.",
-                "Appearing in an exam later does not change what the week-2 practice was for.",
                 "Where a question was written does not fix its purpose; its use does.",
+                "Appearing in an exam later does not change what the week-2 practice was for.",
                 "Reuse has trade-offs, such as learners memorising answers, but it does not make purpose undecidable.",
               ],
               explain: "A question is not formative or summative in itself. Its purpose depends on what is done with the result.",
@@ -197,17 +319,17 @@ Grading every practice quiz. When each formative quiz counts towards a grade, le
               type: "single",
               prompt: "Which description of retrieval practice is the most accurate?",
               options: [
-                "Recalling material from memory tends to improve later retention, especially with feedback and spacing, though the benefit varies",
-                "Taking a quiz always doubles how much a learner remembers",
-                "Retrieval practice only works when the quiz is graded",
                 "Rereading notes is just as effective as answering questions about them",
+                "Recalling material from memory tends to improve later retention, especially with feedback and spacing, though the benefit varies",
+                "Retrieval practice only works when the quiz is graded",
+                "Taking a quiz always doubles how much a learner remembers",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: this states the finding and its conditions without inventing numbers.",
-                "No reliable source supports a fixed multiplier like this; effects vary between studies.",
-                "Low-stakes practice is usually recommended; grading is not what makes it work.",
                 "Research on the testing effect finds that retrieval tends to beat rereading for later recall.",
+                "Correct: this states the finding and its conditions without inventing numbers.",
+                "Low-stakes practice is usually recommended; grading is not what makes it work.",
+                "No reliable source supports a fixed multiplier like this; effects vary between studies.",
               ],
               explain: "The testing effect is well established, but its size varies, so describe it with its conditions rather than a precise figure.",
             },
@@ -219,7 +341,11 @@ Grading every practice quiz. When each formative quiz counts towards a grade, le
             "Choose attempts, feedback timing and stakes deliberately to match the quiz's purpose.",
           ],
           resources: [
-            { title: "Testing effect (Wikipedia)", url: "https://en.wikipedia.org/wiki/Testing_effect", note: "Overview of the research on retrieval and memory" },
+            {
+              title: "Testing effect (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Testing_effect",
+              note: "Overview of the research on retrieval and memory",
+            },
           ],
         },
         {
@@ -289,9 +415,18 @@ Many quiz tools let you tag questions with categories, outcomes or competencies,
 Counting items instead of checking what they measure. A blueprint might call for three items on obj-3, and the bank might contain three questions tagged obj-3, but if all three only ask learners to recall the name of an error message, they do not measure "debug a formula". Tags tell you where a question claims to belong. Reading the question tells you whether the claim is true.
 :::`,
           keyTerms: [
-            { term: "Alignment", definition: "The match between objectives, teaching activities and assessment." },
-            { term: "Measurable objective", definition: "An objective written with an observable verb, such as identify, calculate or justify." },
-            { term: "Blueprint", definition: "A plan listing how many items each objective gets in a quiz." },
+            {
+              term: "Alignment",
+              definition: "The match between objectives, teaching activities and assessment.",
+            },
+            {
+              term: "Measurable objective",
+              definition: "An objective written with an observable verb, such as identify, calculate or justify.",
+            },
+            {
+              term: "Blueprint",
+              definition: "A plan listing how many items each objective gets in a quiz.",
+            },
           ],
           exercise: {
             type: "code",
@@ -331,11 +466,26 @@ Return an object with three properties:
 }
 `,
             tests: [
-              { name: "counts questions per objective", check: "coverageReport(['a','b'], [{id:'q1',objective:'a'},{id:'q2',objective:'a'},{id:'q3',objective:'b'}]).counts.a === 2" },
-              { name: "objectives with no questions have a count of 0", check: "coverageReport(['a','b'], [{id:'q1',objective:'a'}]).counts.b === 0" },
-              { name: "lists uncovered objectives in order", check: "JSON.stringify(coverageReport(['a','b','c'], [{id:'q1',objective:'b'}]).uncovered) === '[\"a\",\"c\"]'" },
-              { name: "lists questions with unknown or missing objectives", check: "JSON.stringify(coverageReport(['a'], [{id:'q1',objective:'a'},{id:'q2',objective:'z'},{id:'q3'}]).unknown) === '[\"q2\",\"q3\"]'" },
-              { name: "handles an empty question list", check: "JSON.stringify(coverageReport(['a'], [])) === '{\"counts\":{\"a\":0},\"uncovered\":[\"a\"],\"unknown\":[]}'" },
+              {
+                name: "counts questions per objective",
+                check: "coverageReport(['a','b'], [{id:'q1',objective:'a'},{id:'q2',objective:'a'},{id:'q3',objective:'b'}]).counts.a === 2",
+              },
+              {
+                name: "objectives with no questions have a count of 0",
+                check: "coverageReport(['a','b'], [{id:'q1',objective:'a'}]).counts.b === 0",
+              },
+              {
+                name: "lists uncovered objectives in order",
+                check: "JSON.stringify(coverageReport(['a','b','c'], [{id:'q1',objective:'b'}]).uncovered) === '[\"a\",\"c\"]'",
+              },
+              {
+                name: "lists questions with unknown or missing objectives",
+                check: "JSON.stringify(coverageReport(['a'], [{id:'q1',objective:'a'},{id:'q2',objective:'z'},{id:'q3'}]).unknown) === '[\"q2\",\"q3\"]'",
+              },
+              {
+                name: "handles an empty question list",
+                check: "JSON.stringify(coverageReport(['a'], [])) === '{\"counts\":{\"a\":0},\"uncovered\":[\"a\"],\"unknown\":[]}'",
+              },
             ],
             hints: [
               "Loop over objectives first and set counts[id] = 0 for each.",
@@ -348,17 +498,17 @@ Return an object with three properties:
               type: "single",
               prompt: "Which objective is written in the most measurable way?",
               options: [
-                "Calculate the mean of a list of up to ten numbers",
                 "Understand averages",
-                "Be familiar with descriptive statistics",
                 "Appreciate why averages matter",
+                "Calculate the mean of a list of up to ten numbers",
+                "Be familiar with descriptive statistics",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: \"calculate\" is observable, and the condition (up to ten numbers) makes it specific.",
                 "\"Understand\" describes an internal state, so you cannot observe it directly.",
-                "\"Be familiar with\" gives no action a question could check.",
                 "\"Appreciate\" is an attitude, not an observable performance.",
+                "Correct: \"calculate\" is observable, and the condition (up to ten numbers) makes it specific.",
+                "\"Be familiar with\" gives no action a question could check.",
               ],
               explain: "Measurable objectives use observable verbs and, ideally, conditions that make the performance specific.",
             },
@@ -367,17 +517,17 @@ Return an object with three properties:
               scenario: "A course's objectives are mostly at the apply and analyse levels. The end-of-course quiz has 20 questions, and every one asks learners to recall a definition.",
               prompt: "What is the main problem?",
               options: [
-                "The quiz is misaligned: it measures recall, not the application and analysis the objectives promise",
-                "The quiz is too short to be reliable",
                 "Definitions should never appear in quizzes",
+                "The quiz is too short to be reliable",
                 "There is no problem as long as the questions are clearly written",
+                "The quiz is misaligned: it measures recall, not the application and analysis the objectives promise",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: a high score would not show that learners can apply or analyse anything.",
-                "Twenty questions may be fine; the issue is what they measure, not how many there are.",
                 "Recall questions are fine when an objective is at the remember level.",
+                "Twenty questions may be fine; the issue is what they measure, not how many there are.",
                 "Clear wording cannot fix a mismatch between what is measured and what is claimed.",
+                "Correct: a high score would not show that learners can apply or analyse anything.",
               ],
               explain: "Alignment is about matching the level and content of questions to the objectives, not just writing good questions.",
             },
@@ -450,36 +600,53 @@ A good habit is to start from the verb in the objective. "Calculate" suggests nu
 Choosing the type first because it is easy to auto-score. Converting "justify your choice of chart" into a true/false question about chart types makes marking easy, but it no longer measures justification. If the objective needs a written explanation, either keep a short answer item and mark it with a rubric, or rewrite the objective honestly.
 :::`,
           keyTerms: [
-            { term: "Recognition", definition: "Identifying a correct answer when it is shown among options." },
-            { term: "Recall", definition: "Producing an answer from memory without options to choose from." },
-            { term: "Scenario-based question", definition: "A question whose stem describes a realistic situation that the learner must apply knowledge to." },
+            {
+              term: "Recognition",
+              definition: "Identifying a correct answer when it is shown among options.",
+            },
+            {
+              term: "Recall",
+              definition: "Producing an answer from memory without options to choose from.",
+            },
+            {
+              term: "Scenario-based question",
+              definition: "A question whose stem describes a realistic situation that the learner must apply knowledge to.",
+            },
           ],
           exercise: {
             type: "match",
             title: "Match each objective to a question type",
             prompt: "Match each learning objective to the question type that fits it best.",
             pairs: [
-              ["Calculate the area of a rectangle, correct to one decimal place", "Numeric with tolerance"],
+              [
+                "Calculate the area of a rectangle, correct to one decimal place",
+                "Numeric with tolerance",
+              ],
               ["Put the steps of hand-washing in the correct sequence", "Ordering"],
               ["Identify every personal data item in a sample form", "Multiple response"],
-              ["Explain why a chosen chart type suits a dataset", "Short answer marked with a rubric"],
-              ["Decide what a support agent should do next, given a customer's email", "Scenario-based single choice"],
+              [
+                "Explain why a chosen chart type suits a dataset",
+                "Short answer marked with a rubric",
+              ],
+              [
+                "Decide what a support agent should do next, given a customer's email",
+                "Scenario-based single choice",
+              ],
               ["Pair each HTML element with its purpose", "Matching"],
             ],
-            explain:
-              "The verb in the objective points to the type: calculate suggests numeric, sequence suggests ordering, identify every suggests multiple response, explain suggests short answer, deciding in context suggests a scenario, and pairing suggests matching.",
+            explain: "The verb in the objective points to the type: calculate suggests numeric, sequence suggests ordering, identify every suggests multiple response, explain suggests short answer, deciding in context suggests a scenario, and pairing suggests matching.",
           },
           check: [
             {
               type: "single",
               prompt: "A quiz has 10 true/false items and a pass mark of 7. Roughly what proportion of pure guessers pass?",
-              options: ["About 17%", "About 50%", "About 1%", "Exactly 70%"],
+              options: ["About 17%", "About 50%", "Exactly 70%", "About 1%"],
               answer: 0,
               feedback: [
                 "Correct: 176 of the 1024 equally likely answer patterns have 7 or more correct, about 17%.",
                 "50% is the chance on a single item, not the chance of 7 or more out of 10.",
-                "Below 1% is roughly the figure for four-option single choice, not true/false.",
                 "The pass mark is 70%, but that is not the probability of a guesser reaching it.",
+                "Below 1% is roughly the figure for four-option single choice, not true/false.",
               ],
               explain: "Add up the patterns with 7, 8, 9 and 10 correct (120 + 45 + 10 + 1 = 176) and divide by 2^10 = 1024.",
             },
@@ -489,15 +656,15 @@ Choosing the type first because it is easy to auto-score. Converting "justify yo
               options: [
                 "A guesser has a 50% chance on each item",
                 "Qualifiers such as \"always\" and \"never\" act as clues",
-                "Knowing a statement is false does not show the learner knows what is true",
                 "They cannot be scored automatically",
+                "Knowing a statement is false does not show the learner knows what is true",
               ],
-              answers: [0, 1, 2],
+              answers: [0, 1, 3],
               feedback: [
                 "Yes: two options means a high chance of guessing right.",
                 "Yes: test-wise learners know absolute statements are usually false.",
-                "Yes: rejecting a wrong claim is weaker evidence than producing the right one.",
                 "No: true/false is one of the easiest types to score automatically.",
+                "Yes: rejecting a wrong claim is weaker evidence than producing the right one.",
               ],
               explain: "True/false items are easy to score but invite guessing, rely on clue words and give shallow evidence.",
             },
@@ -517,13 +684,13 @@ Choosing the type first because it is easy to auto-score. Converting "justify yo
             type: "scenario",
             scenario: "Before a coding bootcamp starts, every learner takes a 15-question quiz. Nobody is graded, and the instructors use the results to put learners into groups that start at different points.",
             prompt: "Which purpose does this quiz serve?",
-            options: ["Diagnostic", "Formative", "Summative", "Retrieval practice only"],
-            answer: 0,
+            options: ["Summative", "Diagnostic", "Retrieval practice only", "Formative"],
+            answer: 1,
             feedback: [
-              "Correct: it happens before teaching and decides where each learner starts.",
-              "Formative assessment happens during learning and feeds back into it; this is before the course starts.",
               "Nothing is judged or certified, so it is not summative.",
+              "Correct: it happens before teaching and decides where each learner starts.",
               "Learners may benefit from recalling, but the quiz's stated use is placement.",
+              "Formative assessment happens during learning and feeds back into it; this is before the course starts.",
             ],
             explain: "A quiz before teaching whose results decide the starting point is diagnostic.",
           },
@@ -532,16 +699,16 @@ Choosing the type first because it is easy to auto-score. Converting "justify yo
             prompt: "You are setting up a weekly formative practice quiz. Which settings fit its purpose? Select all that apply.",
             options: [
               "Immediate feedback after each question",
+              "Hints available after a wrong answer",
               "Several attempts allowed",
               "Scores count heavily towards the final grade",
-              "Hints available after a wrong answer",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 1, 2],
             feedback: [
               "Yes: formative quizzes exist to give feedback while it can still help.",
+              "Yes: hints support learning without giving the answer away immediately.",
               "Yes: retrying after feedback is how the learning happens.",
               "No: heavy stakes encourage risk-avoidance and answer-sharing, undermining the purpose.",
-              "Yes: hints support learning without giving the answer away immediately.",
             ],
             explain: "Formative quizzes are low stakes and built for feedback and another try.",
           },
@@ -567,25 +734,24 @@ Choosing the type first because it is easy to auto-score. Converting "justify yo
             type: "single",
             prompt: "Which objective is best measured with a numeric question with a tolerance?",
             options: [
+              "Put the steps of solving a speed problem in order",
+              "Identify all the units of speed in a list",
               "Calculate the speed of a car from distance and time, correct to one decimal place",
               "Explain why speed is a rate",
-              "Identify all the units of speed in a list",
-              "Put the steps of solving a speed problem in order",
             ],
-            answer: 0,
+            answer: 2,
             feedback: [
+              "Sequencing suits an ordering question.",
+              "Identifying all members of a set suits multiple response.",
               "Correct: a calculated value with a stated precision is exactly what numeric questions with tolerance handle.",
               "Explanations need a short answer item.",
-              "Identifying all members of a set suits multiple response.",
-              "Sequencing suits an ordering question.",
             ],
             explain: "The verb \"calculate\" and a stated precision point to a numeric question with a tolerance.",
           },
           {
             type: "short",
             prompt: "A colleague says: \"Quizzes are just for grading, so practice quizzes are a waste of class time.\" Write a short reply based on this module.",
-            modelAnswer:
-              "Quizzes also cause learning. Recalling information from memory, the testing effect, tends to improve later retention more than rereading, especially when practice is low stakes, includes feedback and is spaced out. Formative quizzes also tell the teacher what to reteach. The size of the benefit varies, so practice quizzes complement teaching rather than replacing it.",
+            modelAnswer: "Quizzes also cause learning. Recalling information from memory, the testing effect, tends to improve later retention more than rereading, especially when practice is low stakes, includes feedback and is spaced out. Formative quizzes also tell the teacher what to reteach. The size of the benefit varies, so practice quizzes complement teaching rather than replacing it.",
             keyPoints: [
               "Retrieval practice (the testing effect) improves later retention",
               "Works best low stakes, with feedback and spacing",
@@ -681,10 +847,22 @@ Module 3 turns this into a full data model with validation.
 Writing the correct answer first and then inventing "something wrong" for the rest. Distractors invented this way tend to be implausible or accidentally correct. Start from the mistakes learners actually make, and write the feedback for each distractor at the same time: if you cannot say which misconception it represents, it probably does not belong.
 :::`,
           keyTerms: [
-            { term: "Stem", definition: "The part of an item that poses the problem." },
-            { term: "Key", definition: "The correct option or options of a choice item." },
-            { term: "Distractor", definition: "An incorrect option, ideally representing a specific misconception." },
-            { term: "Cover-the-options test", definition: "Checking that a stem can be answered with the options hidden." },
+            {
+              term: "Stem",
+              definition: "The part of an item that poses the problem.",
+            },
+            {
+              term: "Key",
+              definition: "The correct option or options of a choice item.",
+            },
+            {
+              term: "Distractor",
+              definition: "An incorrect option, ideally representing a specific misconception.",
+            },
+            {
+              term: "Cover-the-options test",
+              definition: "Checking that a stem can be answered with the options hidden.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -692,32 +870,49 @@ Writing the correct answer first and then inventing "something wrong" for the re
             prompt: "The stem is: \"A shop sells a jacket for 80 pounds in a 25% off sale. What was the original price?\" The correct answer is 106.67 pounds. Decide whether each candidate distractor is plausible (it comes from a real error) or weak (implausible or a giveaway).",
             categories: ["Plausible: based on a real error", "Weak: implausible or a giveaway"],
             items: [
-              { text: "100 pounds (adding 25% of 80 back on)", category: "Plausible: based on a real error" },
-              { text: "60 pounds (taking 25% off again)", category: "Plausible: based on a real error" },
-              { text: "105 pounds (adding 25 pounds instead of 25%)", category: "Plausible: based on a real error" },
-              { text: "8,000 pounds", category: "Weak: implausible or a giveaway" },
-              { text: "It depends on the shop", category: "Weak: implausible or a giveaway" },
-              { text: "A jacket", category: "Weak: implausible or a giveaway" },
+              {
+                text: "100 pounds (adding 25% of 80 back on)",
+                category: "Plausible: based on a real error",
+              },
+              {
+                text: "60 pounds (taking 25% off again)",
+                category: "Plausible: based on a real error",
+              },
+              {
+                text: "105 pounds (adding 25 pounds instead of 25%)",
+                category: "Plausible: based on a real error",
+              },
+              {
+                text: "8,000 pounds",
+                category: "Weak: implausible or a giveaway",
+              },
+              {
+                text: "It depends on the shop",
+                category: "Weak: implausible or a giveaway",
+              },
+              {
+                text: "A jacket",
+                category: "Weak: implausible or a giveaway",
+              },
             ],
-            explain:
-              "The plausible distractors each come from a specific mistake: treating 25% off as 25% of the sale price, applying the discount twice, or treating a percentage as a fixed amount. The weak ones are implausible or do not answer the question, so nobody who reads the stem would choose them.",
+            explain: "The plausible distractors each come from a specific mistake: treating 25% off as 25% of the sale price, applying the discount twice, or treating a percentage as a fixed amount. The weak ones are implausible or do not answer the question, so nobody who reads the stem would choose them.",
           },
           check: [
             {
               type: "single",
               prompt: "Which stem passes the cover-the-options test?",
               options: [
-                "Which HTML element should wrap a group of related radio buttons?",
                 "HTML forms:",
-                "Which of the following statements is correct?",
                 "Radio buttons and the fieldset element:",
+                "Which of the following statements is correct?",
+                "Which HTML element should wrap a group of related radio buttons?",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: an expert could answer this with the options hidden.",
                 "This is a topic label, not a question.",
-                "The problem is hidden in the options, so the stem alone cannot be answered.",
                 "This names a topic but asks nothing.",
+                "The problem is hidden in the options, so the stem alone cannot be answered.",
+                "Correct: an expert could answer this with the options hidden.",
               ],
               explain: "A complete stem poses the whole problem, so a knowledgeable reader could answer it before seeing the options.",
             },
@@ -726,16 +921,16 @@ Writing the correct answer first and then inventing "something wrong" for the re
               prompt: "Why are distractors based on misconceptions more useful than random wrong answers?",
               options: [
                 "A learner's choice reveals which misconception they hold, and feedback can address it",
-                "They make the question longer, which makes it harder",
                 "They guarantee that every learner gets the question wrong",
                 "They remove the need for a correct answer",
+                "They make the question longer, which makes it harder",
               ],
               answer: 0,
               feedback: [
                 "Correct: each distractor becomes a diagnostic signal with targeted feedback.",
-                "Length is not the goal; extra length can even add unwanted reading load.",
                 "Learners who have the knowledge should still choose the key.",
                 "Every choice item still needs a correct answer.",
+                "Length is not the goal; extra length can even add unwanted reading load.",
               ],
               explain: "Misconception-based distractors are chosen by learners who hold that misconception, which tells you what to reteach.",
             },
@@ -811,9 +1006,18 @@ Item-writing reviews in schools, exam boards and training teams often use a chec
 Over-correcting by making the key the shortest option every time. A new pattern is still a pattern. Aim for options of similar length and let the position and length of the key vary.
 :::`,
           keyTerms: [
-            { term: "Cue", definition: "A feature of an item that reveals the answer to someone without the target knowledge." },
-            { term: "Test-wiseness", definition: "Skill at exploiting cues and test conventions rather than content knowledge." },
-            { term: "Absolute word", definition: "A word such as always or never that makes a statement easy to reject." },
+            {
+              term: "Cue",
+              definition: "A feature of an item that reveals the answer to someone without the target knowledge.",
+            },
+            {
+              term: "Test-wiseness",
+              definition: "Skill at exploiting cues and test conventions rather than content knowledge.",
+            },
+            {
+              term: "Absolute word",
+              definition: "A word such as always or never that makes a statement easy to reject.",
+            },
           ],
           exercise: {
             type: "code",
@@ -852,11 +1056,26 @@ Return \`[]\` when no rule applies.`,
 }
 `,
             tests: [
-              { name: "a clean item has no cues", check: "findCues({ correct: ['b'], options: [{id:'a',text:'Paris'},{id:'b',text:'Lyon'},{id:'c',text:'Nice'}] }).length === 0" },
-              { name: "flags a much longer correct option", check: "JSON.stringify(findCues({ correct: ['b'], options: [{id:'a',text:'It is red'},{id:'b',text:'It reflects blue light more strongly than red light'},{id:'c',text:'It is cold'}] })) === '[\"longest-correct\"]'" },
-              { name: "flags all of the above in any case", check: "findCues({ correct: ['a'], options: [{id:'a',text:'Cats and dogs'},{id:'b',text:'Rats and mice'},{id:'c',text:'ALL OF THE ABOVE'}] }).includes('all-of-the-above')" },
-              { name: "flags none of the above and absolute words in distractors, in order", check: "JSON.stringify(findCues({ correct: ['a'], options: [{id:'a',text:'Usually'},{id:'b',text:'Never'},{id:'c',text:'None of the above'}] })) === '[\"none-of-the-above\",\"absolute-word\"]'" },
-              { name: "matches whole words only", check: "findCues({ correct: ['a'], options: [{id:'a',text:'Seven'},{id:'b',text:'Nevertheless'},{id:'c',text:'Eight'}] }).length === 0" },
+              {
+                name: "a clean item has no cues",
+                check: "findCues({ correct: ['b'], options: [{id:'a',text:'Paris'},{id:'b',text:'Lyon'},{id:'c',text:'Nice'}] }).length === 0",
+              },
+              {
+                name: "flags a much longer correct option",
+                check: "JSON.stringify(findCues({ correct: ['b'], options: [{id:'a',text:'It is red'},{id:'b',text:'It reflects blue light more strongly than red light'},{id:'c',text:'It is cold'}] })) === '[\"longest-correct\"]'",
+              },
+              {
+                name: "flags all of the above in any case",
+                check: "findCues({ correct: ['a'], options: [{id:'a',text:'Cats and dogs'},{id:'b',text:'Rats and mice'},{id:'c',text:'ALL OF THE ABOVE'}] }).includes('all-of-the-above')",
+              },
+              {
+                name: "flags none of the above and absolute words in distractors, in order",
+                check: "JSON.stringify(findCues({ correct: ['a'], options: [{id:'a',text:'Usually'},{id:'b',text:'Never'},{id:'c',text:'None of the above'}] })) === '[\"none-of-the-above\",\"absolute-word\"]'",
+              },
+              {
+                name: "matches whole words only",
+                check: "findCues({ correct: ['a'], options: [{id:'a',text:'Seven'},{id:'b',text:'Nevertheless'},{id:'c',text:'Eight'}] }).length === 0",
+              },
             ],
             hints: [
               "Compute the average distractor length with reduce, then compare: correct[0].text.length > 1.5 * avg.",
@@ -870,17 +1089,17 @@ Return \`[]\` when no rule applies.`,
               scenario: "A stem reads: \"A device that converts direct current to alternating current is called an ...\" The options are: (a) transformer (b) rectifier (c) inverter (d) generator.",
               prompt: "Which cue does this item contain?",
               options: [
-                "A grammatical cue: \"an\" fits only the options that start with a vowel",
-                "A length cue: the key is much longer than the others",
                 "An \"all of the above\" cue",
+                "A grammatical cue: \"an\" fits only the options that start with a vowel",
                 "No cue: the item is well written",
+                "A length cue: the key is much longer than the others",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: only \"inverter\" starts with a vowel, so \"an\" gives the key away to anyone who notices the grammar.",
-                "The options are all single words of similar length.",
                 "There is no \"all of the above\" option.",
+                "Correct: only \"inverter\" starts with a vowel, so \"an\" gives the key away to anyone who notices the grammar.",
                 "The article at the end of the stem gives information that has nothing to do with electronics.",
+                "The options are all single words of similar length.",
               ],
               explain: "Ending the stem with \"a\" or \"an\" creates a grammatical cue. Move the article into the options or rewrite the stem.",
             },
@@ -962,9 +1181,18 @@ Immediate feedback suits formative practice: the learner can act on it while the
 Feedback that only repeats the correct answer. "The correct answer is B" does not explain why the learner's choice was wrong, so the same misconception comes back next week. Address the specific wrong choice, then point to the right reasoning.
 :::`,
           keyTerms: [
-            { term: "Elaborated feedback", definition: "Feedback that explains why an answer is right or wrong and how to correct it." },
-            { term: "Hint", definition: "A prompt that helps a learner make progress without revealing the answer." },
-            { term: "Worked solution", definition: "A complete, step-by-step solution shown after the learner has used their attempts." },
+            {
+              term: "Elaborated feedback",
+              definition: "Feedback that explains why an answer is right or wrong and how to correct it.",
+            },
+            {
+              term: "Hint",
+              definition: "A prompt that helps a learner make progress without revealing the answer.",
+            },
+            {
+              term: "Worked solution",
+              definition: "A complete, step-by-step solution shown after the learner has used their attempts.",
+            },
           ],
           exercise: {
             type: "code",
@@ -994,10 +1222,22 @@ Return an object \`{ correct, message }\`:
 }
 `,
             tests: [
-              { name: "correct choice returns its feedback", check: "(() => { const item = { options: [{id:'a',text:'5',feedback:'Yes.'},{id:'c',text:'15',feedback:'Sum.'}], correct:['a'], maxAttempts:2, hint:'Divide.', solution:'15/3=5.' }; const r = respond(item, 'a', 1); return r.correct === true && r.message === 'Yes.'; })()" },
-              { name: "first wrong attempt adds the hint", check: "(() => { const item = { options: [{id:'a',text:'5',feedback:'Yes.'},{id:'c',text:'15',feedback:'Sum.'}], correct:['a'], maxAttempts:2, hint:'Divide.', solution:'15/3=5.' }; const r = respond(item, 'c', 1); return r.correct === false && r.message === 'Sum. Hint: Divide.'; })()" },
-              { name: "final wrong attempt adds the worked solution", check: "(() => { const item = { options: [{id:'a',text:'5',feedback:'Yes.'},{id:'c',text:'15',feedback:'Sum.'}], correct:['a'], maxAttempts:2, hint:'Divide.', solution:'15/3=5.' }; return respond(item, 'c', 2).message === 'Sum. Solution: 15/3=5.'; })()" },
-              { name: "an unknown option asks the learner to choose", check: "(() => { const item = { options: [{id:'a',text:'5',feedback:'Yes.'}], correct:['a'], maxAttempts:2, hint:'h', solution:'s' }; const r = respond(item, 'z', 1); return r.correct === false && r.message === 'Please choose an option.'; })()" },
+              {
+                name: "correct choice returns its feedback",
+                check: "(() => { const item = { options: [{id:'a',text:'5',feedback:'Yes.'},{id:'c',text:'15',feedback:'Sum.'}], correct:['a'], maxAttempts:2, hint:'Divide.', solution:'15/3=5.' }; const r = respond(item, 'a', 1); return r.correct === true && r.message === 'Yes.'; })()",
+              },
+              {
+                name: "first wrong attempt adds the hint",
+                check: "(() => { const item = { options: [{id:'a',text:'5',feedback:'Yes.'},{id:'c',text:'15',feedback:'Sum.'}], correct:['a'], maxAttempts:2, hint:'Divide.', solution:'15/3=5.' }; const r = respond(item, 'c', 1); return r.correct === false && r.message === 'Sum. Hint: Divide.'; })()",
+              },
+              {
+                name: "final wrong attempt adds the worked solution",
+                check: "(() => { const item = { options: [{id:'a',text:'5',feedback:'Yes.'},{id:'c',text:'15',feedback:'Sum.'}], correct:['a'], maxAttempts:2, hint:'Divide.', solution:'15/3=5.' }; return respond(item, 'c', 2).message === 'Sum. Solution: 15/3=5.'; })()",
+              },
+              {
+                name: "an unknown option asks the learner to choose",
+                check: "(() => { const item = { options: [{id:'a',text:'5',feedback:'Yes.'}], correct:['a'], maxAttempts:2, hint:'h', solution:'s' }; const r = respond(item, 'z', 1); return r.correct === false && r.message === 'Please choose an option.'; })()",
+              },
             ],
             hints: [
               "Handle the missing option first: if find returns undefined, return the \"Please choose an option.\" object.",
@@ -1010,17 +1250,17 @@ Return an object \`{ correct, message }\`:
               type: "single",
               prompt: "A learner answers 15 to \"What is the mean of 2, 4 and 9?\". Which feedback is most likely to help?",
               options: [
-                "15 is the sum. Divide it by how many values there are.",
                 "Incorrect.",
-                "Incorrect. The answer is 5.",
                 "Don't worry, maths is hard for everyone.",
+                "15 is the sum. Divide it by how many values there are.",
+                "Incorrect. The answer is 5.",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: it names the probable error and points to the fix.",
                 "Verification alone does not say what went wrong.",
-                "This gives the answer but not the reason, so the misconception may return.",
                 "Comments about the person rather than the task rarely help the learner fix the error.",
+                "Correct: it names the probable error and points to the fix.",
+                "This gives the answer but not the reason, so the misconception may return.",
               ],
               explain: "Elaborated, task-focused feedback that names the misconception helps the learner correct it.",
             },
@@ -1028,17 +1268,17 @@ Return an object \`{ correct, message }\`:
               type: "multi",
               prompt: "Which are good hints for \"What is the mean of 2, 4 and 9?\" Select all that apply.",
               options: [
-                "How many values are in the list?",
+                "Try again.",
                 "After adding the values, what do you divide by?",
                 "The answer is 5.",
-                "Try again.",
+                "How many values are in the list?",
               ],
-              answers: [0, 1],
+              answers: [1, 3],
               feedback: [
-                "Yes: it points to the missing step without giving the answer away.",
+                "No: this gives the learner nothing new to work with.",
                 "Yes: it nudges the learner towards the division step.",
                 "No: this is the answer, not a hint.",
-                "No: this gives the learner nothing new to work with.",
+                "Yes: it points to the missing step without giving the answer away.",
               ],
               explain: "A hint makes the next attempt easier without revealing the answer.",
             },
@@ -1059,17 +1299,17 @@ Return an object \`{ correct, message }\`:
             scenario: "An item asks: \"Which of these is a renewable energy source?\" The options are: (a) Coal (b) Natural gas (c) Solar power, which is generated from sunlight and will not run out on human timescales (d) Oil.",
             prompt: "What is the most important flaw?",
             options: [
-              "A length cue: the key is much longer and more detailed than the distractors",
               "A grammatical cue in the stem",
-              "The stem fails the cover-the-options test",
               "It uses \"none of the above\"",
+              "The stem fails the cover-the-options test",
+              "A length cue: the key is much longer and more detailed than the distractors",
             ],
-            answer: 0,
+            answer: 3,
             feedback: [
-              "Correct: the extra detail on (c) makes it stand out to a test-wise learner.",
               "The stem's grammar fits all four options.",
-              "The stem is a complete question that an expert could answer without options.",
               "There is no \"none of the above\" option.",
+              "The stem is a complete question that an expert could answer without options.",
+              "Correct: the extra detail on (c) makes it stand out to a test-wise learner.",
             ],
             explain: "When only the key carries qualifications and detail, length becomes a cue. Make the options similar in length.",
           },
@@ -1079,15 +1319,15 @@ Return an object \`{ correct, message }\`:
             options: [
               "A multiple-response item asking learners to select every correct option",
               "A true/false item for each option, scored together",
-              "The same item with \"None of the above\" instead",
               "The same item with \"All of the above\" moved to the first position",
+              "The same item with \"None of the above\" instead",
             ],
             answer: 0,
             feedback: [
               "Correct: multiple response asks learners to judge every option, which is what \"all of the above\" was trying to do.",
               "This multiplies the guessing problem of true/false.",
-              "\"None of the above\" has its own problems and changes the meaning.",
               "Moving it does not stop learners choosing it after spotting two correct options.",
+              "\"None of the above\" has its own problems and changes the meaning.",
             ],
             explain: "\"All of the above\" lets partial knowledge find the key. Multiple response measures the same thing without that shortcut.",
           },
@@ -1095,17 +1335,17 @@ Return an object \`{ correct, message }\`:
             type: "multi",
             prompt: "Which features make per-option feedback effective? Select all that apply.",
             options: [
-              "It names the misconception the chosen option represents",
               "It points to how to correct the reasoning",
-              "It is short enough to read in a few seconds",
               "It is the same message for every wrong option",
+              "It is short enough to read in a few seconds",
+              "It names the misconception the chosen option represents",
             ],
-            answers: [0, 1, 2],
+            answers: [0, 2, 3],
             feedback: [
-              "Yes: naming the misconception makes the feedback specific.",
               "Yes: the learner needs a way forward, not just a verdict.",
-              "Yes: long feedback is skipped, especially on mobile.",
               "No: identical messages waste the diagnostic value of each distractor.",
+              "Yes: long feedback is skipped, especially on mobile.",
+              "Yes: naming the misconception makes the feedback specific.",
             ],
             explain: "Effective per-option feedback is specific to the choice, points to the fix and stays short.",
           },
@@ -1128,17 +1368,17 @@ Return an object \`{ correct, message }\`:
             scenario: "A learner has used both attempts on a calculation item and is still wrong. The quiz is formative.",
             prompt: "What should the quiz show now?",
             options: [
-              "The feedback for their choice and a worked solution showing every step",
               "Another hint and a third attempt, repeated until they get it right",
-              "Only the word \"Incorrect\"",
+              "The feedback for their choice and a worked solution showing every step",
               "Nothing until the quiz closes for everyone",
+              "Only the word \"Incorrect\"",
             ],
-            answer: 0,
+            answer: 1,
             feedback: [
-              "Correct: once attempts are used up, a worked solution shows the full reasoning.",
               "Endless hints frustrate learners; the attempt limit exists for a reason.",
-              "Verification alone teaches nothing at the point where help is most needed.",
+              "Correct: once attempts are used up, a worked solution shows the full reasoning.",
               "Delaying feedback suits summative quizzes, not formative practice.",
+              "Verification alone teaches nothing at the point where help is most needed.",
             ],
             explain: "In formative practice, a worked solution after the final attempt turns a failure into a learning moment.",
           },
@@ -1225,10 +1465,22 @@ Your JSON format is fine inside your own tool. To move items between systems, su
 Storing the answer key as an option position, such as \`"answer": 2\`. It works until someone reorders the options in an editor or the engine shuffles them, and then the key silently points at a different option. Key by stable ids.
 :::`,
           keyTerms: [
-            { term: "Item", definition: "One question with its key, feedback and metadata, independent of any quiz." },
-            { term: "Attempt", definition: "One learner's responses to one quiz on one occasion." },
-            { term: "Validator", definition: "A function that checks data against rules and returns a list of problems." },
-            { term: "QTI", definition: "1EdTech Question and Test Interoperability, an XML standard for exchanging assessment items, tests and results." },
+            {
+              term: "Item",
+              definition: "One question with its key, feedback and metadata, independent of any quiz.",
+            },
+            {
+              term: "Attempt",
+              definition: "One learner's responses to one quiz on one occasion.",
+            },
+            {
+              term: "Validator",
+              definition: "A function that checks data against rules and returns a list of problems.",
+            },
+            {
+              term: "QTI",
+              definition: "1EdTech Question and Test Interoperability, an XML standard for exchanging assessment items, tests and results.",
+            },
           ],
           exercise: {
             type: "code",
@@ -1282,11 +1534,26 @@ function validateItem(item) {
 }
 `,
             tests: [
-              { name: "a valid item has no errors", check: "validateItem({ id:'q1', type:'single', stem:'2+2?', options:[{id:'a',text:'4'},{id:'b',text:'5'}], correct:['a'] }).length === 0" },
-              { name: "whitespace-only stem and unknown type are reported", check: "JSON.stringify(validateItem({ id:'q2', type:'essay', stem:'   ' })) === '[\"stem is required\",\"unknown type\"]'" },
-              { name: "duplicate option ids are reported", check: "validateItem({ id:'q3', type:'multiple', stem:'Pick', options:[{id:'a',text:'x'},{id:'a',text:'y'}], correct:['a'] }).includes('duplicate option id')" },
-              { name: "a key that refers to a missing option is reported", check: "validateItem({ id:'q4', type:'single', stem:'Pick', options:[{id:'a',text:'x'},{id:'b',text:'y'}], correct:['c'] }).includes('correct must list existing option ids')" },
-              { name: "single with two correct options is reported, fill items skip choice checks", check: "validateItem({ id:'q5', type:'single', stem:'Pick', options:[{id:'a',text:'x'},{id:'b',text:'y'}], correct:['a','b'] }).includes('single needs exactly one correct option') && validateItem({ id:'q6', type:'fill', stem:'x', accept:['y'] }).length === 0" },
+              {
+                name: "a valid item has no errors",
+                check: "validateItem({ id:'q1', type:'single', stem:'2+2?', options:[{id:'a',text:'4'},{id:'b',text:'5'}], correct:['a'] }).length === 0",
+              },
+              {
+                name: "whitespace-only stem and unknown type are reported",
+                check: "JSON.stringify(validateItem({ id:'q2', type:'essay', stem:'   ' })) === '[\"stem is required\",\"unknown type\"]'",
+              },
+              {
+                name: "duplicate option ids are reported",
+                check: "validateItem({ id:'q3', type:'multiple', stem:'Pick', options:[{id:'a',text:'x'},{id:'a',text:'y'}], correct:['a'] }).includes('duplicate option id')",
+              },
+              {
+                name: "a key that refers to a missing option is reported",
+                check: "validateItem({ id:'q4', type:'single', stem:'Pick', options:[{id:'a',text:'x'},{id:'b',text:'y'}], correct:['c'] }).includes('correct must list existing option ids')",
+              },
+              {
+                name: "single with two correct options is reported, fill items skip choice checks",
+                check: "validateItem({ id:'q5', type:'single', stem:'Pick', options:[{id:'a',text:'x'},{id:'b',text:'y'}], correct:['a','b'] }).includes('single needs exactly one correct option') && validateItem({ id:'q6', type:'fill', stem:'x', accept:['y'] }).length === 0",
+              },
             ],
             hints: [
               "Check the stem the same way as the id: typeof item.stem !== \"string\" || item.stem.trim() === \"\".",
@@ -1299,17 +1566,17 @@ function validateItem(item) {
               type: "single",
               prompt: "Why should an answer key list option ids rather than option positions?",
               options: [
-                "Shuffling or reordering options changes positions but not ids, so an id-based key stays correct",
-                "Ids take up less storage than numbers",
                 "Positions cannot be stored in JSON",
                 "Learners can see positions but not ids",
+                "Shuffling or reordering options changes positions but not ids, so an id-based key stays correct",
+                "Ids take up less storage than numbers",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: ids are stable, positions are not.",
-                "Storage size is not the issue; correctness is.",
                 "JSON stores numbers perfectly well; the problem is that positions change.",
                 "Visibility is not the reason; a position-based key breaks when order changes.",
+                "Correct: ids are stable, positions are not.",
+                "Storage size is not the issue; correctness is.",
               ],
               explain: "A key that refers to stable ids survives shuffling, editing and reordering.",
             },
@@ -1317,17 +1584,17 @@ function validateItem(item) {
               type: "single",
               prompt: "What is QTI mainly used for?",
               options: [
-                "Exchanging assessment items, tests and results between different systems",
-                "Scoring essays automatically",
                 "Proctoring learners through their webcams",
                 "Storing learner passwords securely",
+                "Scoring essays automatically",
+                "Exchanging assessment items, tests and results between different systems",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: QTI is an interoperability standard for assessment content and results.",
-                "QTI describes items and response processing; it is not an essay-scoring engine.",
                 "QTI says nothing about proctoring; it describes assessment content.",
                 "Authentication is outside QTI's scope.",
+                "QTI describes items and response processing; it is not an essay-scoring engine.",
+                "Correct: QTI is an interoperability standard for assessment content and results.",
               ],
               explain: "1EdTech QTI lets authoring tools, item banks and delivery systems exchange items, tests and results.",
             },
@@ -1339,8 +1606,16 @@ function validateItem(item) {
             "QTI 3.0 is the XML interchange standard for items, tests and results between systems.",
           ],
           resources: [
-            { title: "1EdTech QTI", url: "https://www.1edtech.org/standards/qti/index", note: "Overview of the standard and its versions" },
-            { title: "JSON Schema", url: "https://json-schema.org/", note: "A standard vocabulary for describing and validating JSON documents" },
+            {
+              title: "1EdTech QTI",
+              url: "https://www.1edtech.org/standards/qti/index",
+              note: "Overview of the standard and its versions",
+            },
+            {
+              title: "JSON Schema",
+              url: "https://json-schema.org/",
+              note: "A standard vocabulary for describing and validating JSON documents",
+            },
           ],
         },
         {
@@ -1417,9 +1692,18 @@ LMS quiz tools typically offer more than one multiple-response scoring option, a
 Using naive partial credit with no penalty. It silently rewards selecting everything, and test-wise learners discover this quickly. If you award partial credit, penalise wrong selections and clamp at zero.
 :::`,
           keyTerms: [
-            { term: "All-or-nothing scoring", definition: "Full marks only when the response exactly matches the key; otherwise zero." },
-            { term: "Partial credit", definition: "A fraction of the marks for a partly correct response." },
-            { term: "Clamping", definition: "Restricting a value to a range, such as replacing negative scores with 0." },
+            {
+              term: "All-or-nothing scoring",
+              definition: "Full marks only when the response exactly matches the key; otherwise zero.",
+            },
+            {
+              term: "Partial credit",
+              definition: "A fraction of the marks for a partly correct response.",
+            },
+            {
+              term: "Clamping",
+              definition: "Restricting a value to a range, such as replacing negative scores with 0.",
+            },
           ],
           exercise: {
             type: "code",
@@ -1458,11 +1742,26 @@ First, clean the selection: remove duplicates and ignore ids that are not option
 }
 `,
             tests: [
-              { name: "all-or-nothing: exact set in any order scores 1, a subset scores 0", check: "(() => { const it = { options: ['a','b','c','d','e'].map(id => ({id})), correct: ['a','c','d'] }; return scoreMultiple(it, ['d','a','c'], 'all-or-nothing') === 1 && scoreMultiple(it, ['a','c'], 'all-or-nothing') === 0; })()" },
-              { name: "partial: two of three correct scores 2/3", check: "(() => { const it = { options: ['a','b','c','d','e'].map(id => ({id})), correct: ['a','c','d'] }; return Math.abs(scoreMultiple(it, ['a','c'], 'partial') - 2/3) < 1e-9; })()" },
-              { name: "partial: wrong selections are penalised", check: "(() => { const it = { options: ['a','b','c','d','e'].map(id => ({id})), correct: ['a','c','d'] }; return Math.abs(scoreMultiple(it, ['a','c','b'], 'partial') - (2/3 - 1/2)) < 1e-9; })()" },
-              { name: "partial: selecting everything or only wrong options scores 0", check: "(() => { const it = { options: ['a','b','c','d','e'].map(id => ({id})), correct: ['a','c','d'] }; return Math.abs(scoreMultiple(it, ['a','b','c','d','e'], 'partial')) < 1e-9 && scoreMultiple(it, ['b','e'], 'partial') === 0; })()" },
-              { name: "duplicates and unknown ids are ignored", check: "(() => { const it = { options: ['a','b','c','d','e'].map(id => ({id})), correct: ['a','c','d'] }; return Math.abs(scoreMultiple(it, ['a','a','c','d','zzz'], 'partial') - 1) < 1e-9 && scoreMultiple(it, ['a','a','c','d','zzz'], 'all-or-nothing') === 1; })()" },
+              {
+                name: "all-or-nothing: exact set in any order scores 1, a subset scores 0",
+                check: "(() => { const it = { options: ['a','b','c','d','e'].map(id => ({id})), correct: ['a','c','d'] }; return scoreMultiple(it, ['d','a','c'], 'all-or-nothing') === 1 && scoreMultiple(it, ['a','c'], 'all-or-nothing') === 0; })()",
+              },
+              {
+                name: "partial: two of three correct scores 2/3",
+                check: "(() => { const it = { options: ['a','b','c','d','e'].map(id => ({id})), correct: ['a','c','d'] }; return Math.abs(scoreMultiple(it, ['a','c'], 'partial') - 2/3) < 1e-9; })()",
+              },
+              {
+                name: "partial: wrong selections are penalised",
+                check: "(() => { const it = { options: ['a','b','c','d','e'].map(id => ({id})), correct: ['a','c','d'] }; return Math.abs(scoreMultiple(it, ['a','c','b'], 'partial') - (2/3 - 1/2)) < 1e-9; })()",
+              },
+              {
+                name: "partial: selecting everything or only wrong options scores 0",
+                check: "(() => { const it = { options: ['a','b','c','d','e'].map(id => ({id})), correct: ['a','c','d'] }; return Math.abs(scoreMultiple(it, ['a','b','c','d','e'], 'partial')) < 1e-9 && scoreMultiple(it, ['b','e'], 'partial') === 0; })()",
+              },
+              {
+                name: "duplicates and unknown ids are ignored",
+                check: "(() => { const it = { options: ['a','b','c','d','e'].map(id => ({id})), correct: ['a','c','d'] }; return Math.abs(scoreMultiple(it, ['a','a','c','d','zzz'], 'partial') - 1) < 1e-9 && scoreMultiple(it, ['a','a','c','d','zzz'], 'all-or-nothing') === 1; })()",
+              },
             ],
             hints: [
               "Filter the selection with optionIds.includes(id) before putting it in a Set.",
@@ -1474,13 +1773,13 @@ First, clean the selection: remove duplicates and ignore ids that are not option
             {
               type: "single",
               prompt: "A multiple-response item has 3 correct options and 2 wrong ones. Using this lesson's partial-credit rule, what does a learner who selects all five options score?",
-              options: ["0", "1", "0.6", "−0.5"],
+              options: ["0", "0.6", "−0.5", "1"],
               answer: 0,
               feedback: [
                 "Correct: 3 × 1/3 − 2 × 1/2 = 1 − 1 = 0.",
-                "That is what naive partial credit without penalties would give.",
                 "0.6 would be 3 out of 5 options, which is not this rule.",
                 "Scores are clamped at 0, and in any case this total is exactly 0.",
+                "That is what naive partial credit without penalties would give.",
               ],
               explain: "Penalties balance the credit, so selecting every option earns nothing, as it should.",
             },
@@ -1489,17 +1788,17 @@ First, clean the selection: remove duplicates and ignore ids that are not option
               scenario: "A teacher switches a 20-item quiz's multiple-response items from all-or-nothing to partial credit with penalties.",
               prompt: "What effect should they expect?",
               options: [
-                "Learners with partial knowledge earn some marks, so average scores usually rise and fewer scores are exactly zero",
-                "Every learner's score stays the same",
                 "Scores fall, because penalties make the rule stricter than all-or-nothing",
+                "Learners with partial knowledge earn some marks, so average scores usually rise and fewer scores are exactly zero",
                 "Learners who select every option now get full marks",
+                "Every learner's score stays the same",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: partly right responses now earn credit instead of zero.",
-                "Any learner with a partly correct response will see a change.",
                 "Partial credit with a floor of zero never gives less than all-or-nothing on an item.",
+                "Correct: partly right responses now earn credit instead of zero.",
                 "Penalties exist precisely to stop this.",
+                "Any learner with a partly correct response will see a change.",
               ],
               explain: "With a floor of zero, partial credit is never lower than all-or-nothing on a given item, so partial knowledge is rewarded.",
             },
@@ -1578,10 +1877,22 @@ With the key a, b, c, d, the response a, b, d, c scores 2/4. Position scoring ha
 Writing an exact string comparison for fill-in answers and assuming learners will type carefully. They will not, and every trailing space marked wrong teaches them that the quiz is unfair. Normalise, accept variants, and review wrongly marked responses after each run.
 :::`,
           keyTerms: [
-            { term: "Normalisation", definition: "Converting a response to a standard form, such as trimmed lower case with single spaces, before comparison." },
-            { term: "Accepted variant", definition: "An alternative answer that is also marked correct." },
-            { term: "Absolute tolerance", definition: "A fixed amount by which a numeric answer may differ from the value." },
-            { term: "Relative tolerance", definition: "A proportion of the value by which a numeric answer may differ, such as 2%." },
+            {
+              term: "Normalisation",
+              definition: "Converting a response to a standard form, such as trimmed lower case with single spaces, before comparison.",
+            },
+            {
+              term: "Accepted variant",
+              definition: "An alternative answer that is also marked correct.",
+            },
+            {
+              term: "Absolute tolerance",
+              definition: "A fixed amount by which a numeric answer may differ from the value.",
+            },
+            {
+              term: "Relative tolerance",
+              definition: "A proportion of the value by which a numeric answer may differ, such as 2%.",
+            },
           ],
           exercise: {
             type: "code",
@@ -1636,11 +1947,26 @@ function scoreOrdering(item, response) {
 }
 `,
             tests: [
-              { name: "normalise trims, collapses spaces and lowercases", check: "normalise('  New   YORK ') === 'new york'" },
-              { name: "fill accepts normalised variants", check: "scoreFill({ accept: ['New York', 'NYC'] }, ' nyc ') === 1 && scoreFill({ accept: ['Paris'] }, 'Lyon') === 0" },
-              { name: "numeric absolute tolerance includes both boundaries", check: "scoreNumeric({ value: 9.81, tolerance: 0.05 }, '9.76') === 1 && scoreNumeric({ value: 9.81, tolerance: 0.05 }, '9.86') === 1 && scoreNumeric({ value: 9.81, tolerance: 0.05 }, '9.87') === 0" },
-              { name: "numeric handles relative tolerance, empty and non-numeric input", check: "scoreNumeric({ value: 200, tolerance: 0.02, toleranceType: 'relative' }, '204') === 1 && scoreNumeric({ value: 200, tolerance: 0.02, toleranceType: 'relative' }, '204.5') === 0 && scoreNumeric({ value: 0, tolerance: 0.1 }, '  ') === 0 && scoreNumeric({ value: 9.81, tolerance: 0.05 }, 'abc') === 0" },
-              { name: "ordering scores by position", check: "scoreOrdering({ correctOrder: ['a','b','c','d'] }, ['a','b','d','c']) === 0.5 && scoreOrdering({ correctOrder: ['a','b','c','d'] }, ['d','a','b','c']) === 0" },
+              {
+                name: "normalise trims, collapses spaces and lowercases",
+                check: "normalise('  New   YORK ') === 'new york'",
+              },
+              {
+                name: "fill accepts normalised variants",
+                check: "scoreFill({ accept: ['New York', 'NYC'] }, ' nyc ') === 1 && scoreFill({ accept: ['Paris'] }, 'Lyon') === 0",
+              },
+              {
+                name: "numeric absolute tolerance includes both boundaries",
+                check: "scoreNumeric({ value: 9.81, tolerance: 0.05 }, '9.76') === 1 && scoreNumeric({ value: 9.81, tolerance: 0.05 }, '9.86') === 1 && scoreNumeric({ value: 9.81, tolerance: 0.05 }, '9.87') === 0",
+              },
+              {
+                name: "numeric handles relative tolerance, empty and non-numeric input",
+                check: "scoreNumeric({ value: 200, tolerance: 0.02, toleranceType: 'relative' }, '204') === 1 && scoreNumeric({ value: 200, tolerance: 0.02, toleranceType: 'relative' }, '204.5') === 0 && scoreNumeric({ value: 0, tolerance: 0.1 }, '  ') === 0 && scoreNumeric({ value: 9.81, tolerance: 0.05 }, 'abc') === 0",
+              },
+              {
+                name: "ordering scores by position",
+                check: "scoreOrdering({ correctOrder: ['a','b','c','d'] }, ['a','b','d','c']) === 0.5 && scoreOrdering({ correctOrder: ['a','b','c','d'] }, ['d','a','b','c']) === 0",
+              },
             ],
             hints: [
               "In normalise, chain .trim(), .replace(/\\s+/g, \" \") and .toLowerCase().",
@@ -1652,12 +1978,12 @@ function scoreOrdering(item, response) {
             {
               type: "single",
               prompt: "A numeric item has value 50 and a relative tolerance of 0.1. Which response is accepted?",
-              options: ["54.5", "56", "44", "60"],
-              answer: 0,
+              options: ["44", "56", "54.5", "60"],
+              answer: 2,
               feedback: [
-                "Correct: 10% of 50 is 5, so 45 to 55 is accepted, and 54.5 is inside it.",
-                "56 is 6 away, more than the allowed 5.",
                 "44 is 6 away, more than the allowed 5.",
+                "56 is 6 away, more than the allowed 5.",
+                "Correct: 10% of 50 is 5, so 45 to 55 is accepted, and 54.5 is inside it.",
                 "60 is 10 away, twice the allowed difference.",
               ],
               explain: "Relative tolerance scales with the value: 0.1 × 50 = 5, so the accepted range is 45 to 55.",
@@ -1667,17 +1993,17 @@ function scoreOrdering(item, response) {
               scenario: "A chemistry quiz asks for the formula of carbon monoxide. The scoring code lowercases every answer before comparing it with the key \"CO\".",
               prompt: "What is the problem?",
               options: [
-                "\"Co\" (cobalt) would be accepted, because lowercasing erases a distinction that matters in chemistry",
-                "Correct answers will be rejected because the key is in capitals",
                 "Lowercasing is slow and should be avoided",
                 "There is no problem: case never matters in typed answers",
+                "Correct answers will be rejected because the key is in capitals",
+                "\"Co\" (cobalt) would be accepted, because lowercasing erases a distinction that matters in chemistry",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: over-normalisation accepts a different answer. Case sensitivity should be an item setting here.",
-                "The key is normalised too, so \"CO\" would still match.",
                 "Speed is not the issue; correctness is.",
                 "Case matters in chemical formulas, unit symbols and some code.",
+                "The key is normalised too, so \"CO\" would still match.",
+                "Correct: over-normalisation accepts a different answer. Case sensitivity should be an item setting here.",
               ],
               explain: "Normalisation should remove differences that do not matter, never ones that do.",
             },
@@ -1689,7 +2015,11 @@ function scoreOrdering(item, response) {
             "Position scoring for ordering is simple but harsh when one item is moved; test it on realistic errors.",
           ],
           resources: [
-            { title: "String.prototype.normalize() (MDN)", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/normalize", note: "Unicode normalisation forms in JavaScript" },
+            {
+              title: "String.prototype.normalize() (MDN)",
+              url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/normalize",
+              note: "Unicode normalisation forms in JavaScript",
+            },
           ],
         },
       ],
@@ -1700,7 +2030,11 @@ function scoreOrdering(item, response) {
             type: "debug",
             prompt: "This partial-credit function sometimes returns negative scores. Click the line with the bug.",
             language: "javascript",
-            code: "function scorePartial(c, w, hits, misses) {\n  const credit = hits / c;\n  const penalty = w > 0 ? misses / w : 0;\n  return credit - penalty;\n}",
+            code: `function scorePartial(c, w, hits, misses) {
+  const credit = hits / c;
+  const penalty = w > 0 ? misses / w : 0;
+  return credit - penalty;
+}`,
             answerLine: 4,
             fix: "  return Math.max(0, credit - penalty);",
             explain: "Penalties can exceed credit, so the result must be clamped at 0 with Math.max(0, credit - penalty).",
@@ -1710,15 +2044,15 @@ function scoreOrdering(item, response) {
             prompt: "Why should items, quizzes and attempts be stored as separate records?",
             options: [
               "An item fixed once is fixed in every quiz that uses it, and attempts can be analysed without copying question text",
-              "JSON cannot store nested objects",
               "Learners are not allowed to see item ids",
+              "JSON cannot store nested objects",
               "It makes each quiz load faster in every case",
             ],
             answer: 0,
             feedback: [
               "Correct: separation avoids duplicated data and keeps analysis clean.",
-              "JSON nests objects without any problem.",
               "Item ids are not secret; this is not the reason.",
+              "JSON nests objects without any problem.",
               "Performance may or may not improve; the main benefit is consistency.",
             ],
             explain: "Separating items, quizzes and attempts means each fact is stored once and can be reused and analysed.",
@@ -1728,16 +2062,16 @@ function scoreOrdering(item, response) {
             prompt: "A fill-in item's key is \"photosynthesis\". Which responses should a normalising scorer accept? Select all that apply.",
             options: [
               "\"  Photosynthesis \"",
-              "\"PHOTOSYNTHESIS\"",
-              "\"photo synthesis\"",
               "\"respiration\"",
+              "\"photo synthesis\"",
+              "\"PHOTOSYNTHESIS\"",
             ],
-            answers: [0, 1],
+            answers: [0, 3],
             feedback: [
               "Yes: trimming removes the outer spaces.",
-              "Yes: lowercasing removes the case difference.",
-              "No: normalisation collapses spaces but does not delete them, so this needs to be added as a variant if you want to accept it.",
               "No: this is a different process altogether.",
+              "No: normalisation collapses spaces but does not delete them, so this needs to be added as a variant if you want to accept it.",
+              "Yes: lowercasing removes the case difference.",
             ],
             explain: "Normalisation handles case and extra whitespace. Alternative spellings need explicit accepted variants.",
           },
@@ -1760,15 +2094,15 @@ function scoreOrdering(item, response) {
             scenario: "An ordering item's key is A, B, C, D, E. A learner answers E, A, B, C, D: they knew the order of A to D but put E first.",
             prompt: "What does position scoring give, and what does it suggest?",
             options: [
-              "0 out of 5; position scoring can be harsh, so consider an adjacent-pairs rule for this item",
               "4 out of 5, because four items are in the right relative order",
+              "0 out of 5; position scoring can be harsh, so consider an adjacent-pairs rule for this item",
               "5 out of 5, because all the items are present",
               "1 out of 5, because E is in a valid position",
             ],
-            answer: 0,
+            answer: 1,
             feedback: [
-              "Correct: every item is one position out, so position scoring gives 0 despite real knowledge.",
               "Relative order is what an adjacent-pairs rule rewards, not position scoring.",
+              "Correct: every item is one position out, so position scoring gives 0 despite real knowledge.",
               "Ordering items are scored on order, not on presence.",
               "E belongs last, so it is not in the right position either.",
             ],
@@ -1857,9 +2191,18 @@ Because the item's key lists option ids (Module 3), shuffling needs no extra wor
 Using a seeded PRNG for anything security-related. mulberry32 is predictable by design: anyone who knows the seed knows the order. That is fine for fair presentation and testing, but never use it to generate passwords, tokens or anything that must be secret. Browsers provide \`crypto.getRandomValues()\` for that.
 :::`,
           keyTerms: [
-            { term: "Fisher-Yates shuffle", definition: "An algorithm that swaps each position with a random position at or before it, giving every permutation equal probability." },
-            { term: "Seed", definition: "The starting value that fully determines a PRNG's sequence." },
-            { term: "Seeded PRNG", definition: "A pseudo-random number generator that reproduces the same sequence from the same seed." },
+            {
+              term: "Fisher-Yates shuffle",
+              definition: "An algorithm that swaps each position with a random position at or before it, giving every permutation equal probability.",
+            },
+            {
+              term: "Seed",
+              definition: "The starting value that fully determines a PRNG's sequence.",
+            },
+            {
+              term: "Seeded PRNG",
+              definition: "A pseudo-random number generator that reproduces the same sequence from the same seed.",
+            },
           ],
           exercise: {
             type: "code",
@@ -1918,11 +2261,26 @@ function shuffleOptions(item, seed) {
 }
 `,
             tests: [
-              { name: "the same seed gives the same order", check: "(() => { const item = { correct: ['a'], options: ['a','b','c','d'].map(id => ({ id, text: id.toUpperCase() })) }; return JSON.stringify(shuffleOptions(item, 7).options) === JSON.stringify(shuffleOptions(item, 7).options); })()" },
-              { name: "every option is still present and the input is not mutated", check: "(() => { const item = { correct: ['a'], options: ['a','b','c','d'].map(id => ({ id, text: id.toUpperCase() })) }; const out = shuffleOptions(item, 3); const arr = [1,2,3,4,5]; const s = shuffle(arr, mulberry32(9)); return out.options.map(o => o.id).sort().join('') === 'abcd' && item.options.map(o => o.id).join('') === 'abcd' && arr.join('') === '12345' && s.slice().sort().join('') === '12345'; })()" },
-              { name: "the key still points to the same option text", check: "(() => { const item = { correct: ['a'], options: ['a','b','c','d'].map(id => ({ id, text: id.toUpperCase() })) }; const out = shuffleOptions(item, 11); return out.correct[0] === 'a' && out.options.find(o => o.id === out.correct[0]).text === 'A'; })()" },
-              { name: "shuffle: false keeps the original order", check: "(() => { const item = { shuffle: false, correct: ['a'], options: ['a','b','c','d'].map(id => ({ id, text: id })) }; return [1,2,3,4,5].every(s => shuffleOptions(item, s).options.map(o => o.id).join('') === 'abcd'); })()" },
-              { name: "different seeds produce different orders", check: "(() => { const item = { correct: ['a'], options: ['a','b','c','d'].map(id => ({ id, text: id })) }; const seen = new Set(); for (let s = 1; s <= 20; s++) seen.add(shuffleOptions(item, s).options.map(o => o.id).join('')); return seen.size >= 5; })()" },
+              {
+                name: "the same seed gives the same order",
+                check: "(() => { const item = { correct: ['a'], options: ['a','b','c','d'].map(id => ({ id, text: id.toUpperCase() })) }; return JSON.stringify(shuffleOptions(item, 7).options) === JSON.stringify(shuffleOptions(item, 7).options); })()",
+              },
+              {
+                name: "every option is still present and the input is not mutated",
+                check: "(() => { const item = { correct: ['a'], options: ['a','b','c','d'].map(id => ({ id, text: id.toUpperCase() })) }; const out = shuffleOptions(item, 3); const arr = [1,2,3,4,5]; const s = shuffle(arr, mulberry32(9)); return out.options.map(o => o.id).sort().join('') === 'abcd' && item.options.map(o => o.id).join('') === 'abcd' && arr.join('') === '12345' && s.slice().sort().join('') === '12345'; })()",
+              },
+              {
+                name: "the key still points to the same option text",
+                check: "(() => { const item = { correct: ['a'], options: ['a','b','c','d'].map(id => ({ id, text: id.toUpperCase() })) }; const out = shuffleOptions(item, 11); return out.correct[0] === 'a' && out.options.find(o => o.id === out.correct[0]).text === 'A'; })()",
+              },
+              {
+                name: "shuffle: false keeps the original order",
+                check: "(() => { const item = { shuffle: false, correct: ['a'], options: ['a','b','c','d'].map(id => ({ id, text: id })) }; return [1,2,3,4,5].every(s => shuffleOptions(item, s).options.map(o => o.id).join('') === 'abcd'); })()",
+              },
+              {
+                name: "different seeds produce different orders",
+                check: "(() => { const item = { correct: ['a'], options: ['a','b','c','d'].map(id => ({ id, text: id })) }; const seen = new Set(); for (let s = 1; s <= 20; s++) seen.add(shuffleOptions(item, s).options.map(o => o.id).join('')); return seen.size >= 5; })()",
+              },
             ],
             hints: [
               "for (let i = result.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); ... }",
@@ -1935,17 +2293,17 @@ function shuffleOptions(item, seed) {
               type: "single",
               prompt: "Why use a seeded PRNG instead of Math.random() for shuffling quiz options?",
               options: [
-                "The same seed reproduces the same order, so shuffles can be tested and an attempt can be recreated exactly",
                 "Seeded generators are more secure than Math.random()",
-                "Math.random() cannot produce numbers between 0 and 1",
                 "Seeded generators make every learner see the same order",
+                "The same seed reproduces the same order, so shuffles can be tested and an attempt can be recreated exactly",
+                "Math.random() cannot produce numbers between 0 and 1",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: reproducibility is the point, for tests, reviews and refreshes.",
                 "Seeded generators are predictable by design, so they are not a security feature.",
-                "Math.random() returns numbers from 0 up to (but not including) 1.",
                 "Learners get different seeds, so they see different orders; the same seed reproduces one learner's order.",
+                "Correct: reproducibility is the point, for tests, reviews and refreshes.",
+                "Math.random() returns numbers from 0 up to (but not including) 1.",
               ],
               explain: "Storing the seed with the attempt lets you recreate exactly what a learner saw and test shuffles deterministically.",
             },
@@ -1954,16 +2312,16 @@ function shuffleOptions(item, seed) {
               prompt: "Which option lists should usually NOT be shuffled? Select all that apply.",
               options: [
                 "Numeric options such as 10, 20, 50, 100",
+                "Four unrelated capital cities",
                 "A rating scale from \"strongly disagree\" to \"strongly agree\"",
                 "Options where one says \"both A and B\"",
-                "Four unrelated capital cities",
               ],
-              answers: [0, 1, 2],
+              answers: [0, 2, 3],
               feedback: [
                 "Yes: ascending numbers are easier to scan and their order carries no cue.",
+                "No: unrelated options are exactly the case where shuffling helps.",
                 "Yes: a scale's order is part of its meaning.",
                 "Yes: references to other options break when positions change.",
-                "No: unrelated options are exactly the case where shuffling helps.",
               ],
               explain: "Shuffle when order carries no meaning. Keep a fixed order when the order helps reading or is part of the meaning.",
             },
@@ -1975,8 +2333,16 @@ function shuffleOptions(item, seed) {
             "Seeded PRNGs are predictable, so never use them for anything secret.",
           ],
           resources: [
-            { title: "Fisher-Yates shuffle (Wikipedia)", url: "https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle", note: "The algorithm and common implementation errors" },
-            { title: "Math.imul() (MDN)", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/imul", note: "32-bit integer multiplication, used by mulberry32" },
+            {
+              title: "Fisher-Yates shuffle (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle",
+              note: "The algorithm and common implementation errors",
+            },
+            {
+              title: "Math.imul() (MDN)",
+              url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/imul",
+              note: "32-bit integer multiplication, used by mulberry32",
+            },
           ],
         },
         {
@@ -2032,9 +2398,18 @@ Many LMS quiz tools support random questions drawn from a category or question b
 Treating "random" as automatically fair. Randomness is fair about *who gets which item*, but if the items differ in difficulty, the outcome for an individual learner still depends on luck. Equivalent items plus random assignment is fair. Random assignment alone is not.
 :::`,
           keyTerms: [
-            { term: "Item bank", definition: "The organised store of all items with metadata, versions and statistics." },
-            { term: "Item pool", definition: "A set of interchangeable items for the same objective and difficulty, from which a quiz draws." },
-            { term: "Enemy items", definition: "Items where one reveals the answer to the other, so a learner should never receive both." },
+            {
+              term: "Item bank",
+              definition: "The organised store of all items with metadata, versions and statistics.",
+            },
+            {
+              term: "Item pool",
+              definition: "A set of interchangeable items for the same objective and difficulty, from which a quiz draws.",
+            },
+            {
+              term: "Enemy items",
+              definition: "Items where one reveals the answer to the other, so a learner should never receive both.",
+            },
           ],
           exercise: {
             type: "code",
@@ -2108,11 +2483,26 @@ function drawQuiz(pools, blueprint, seed) {
 }
 `,
             tests: [
-              { name: "draws the right number from each pool", check: "(() => { const pools = { p1: ['a1','a2','a3','a4'], p2: ['b1','b2','b3'] }; const q = drawQuiz(pools, [{pool:'p1',count:2},{pool:'p2',count:1}], 5); return q.length === 3 && q.filter(id => id[0] === 'a').length === 2 && q.filter(id => id[0] === 'b').length === 1; })()" },
-              { name: "the same seed gives the same quiz", check: "(() => { const pools = { p1: ['a1','a2','a3','a4'], p2: ['b1','b2','b3'] }; const bp = [{pool:'p1',count:2},{pool:'p2',count:2}]; return drawQuiz(pools, bp, 12).join() === drawQuiz(pools, bp, 12).join(); })()" },
-              { name: "never repeats an item and does not change the pools", check: "(() => { const pools = { p1: ['a1','a2','a3','a4'] }; const q = drawQuiz(pools, [{pool:'p1',count:4}], 3); return new Set(q).size === 4 && pools.p1.join() === 'a1,a2,a3,a4'; })()" },
-              { name: "throws when a pool is too small or missing", check: "(() => { const pools = { p1: ['a1','a2'] }; let small = false, missing = false; try { drawQuiz(pools, [{pool:'p1',count:3}], 1); } catch (e) { small = true; } try { drawQuiz(pools, [{pool:'zz',count:1}], 1); } catch (e) { missing = true; } return small && missing; })()" },
-              { name: "different seeds draw different quizzes", check: "(() => { const pools = { p1: ['a1','a2','a3','a4'], p2: ['b1','b2','b3'] }; const seen = new Set(); for (let s = 1; s <= 10; s++) seen.add(drawQuiz(pools, [{pool:'p1',count:2},{pool:'p2',count:1}], s).join()); return seen.size >= 3; })()" },
+              {
+                name: "draws the right number from each pool",
+                check: "(() => { const pools = { p1: ['a1','a2','a3','a4'], p2: ['b1','b2','b3'] }; const q = drawQuiz(pools, [{pool:'p1',count:2},{pool:'p2',count:1}], 5); return q.length === 3 && q.filter(id => id[0] === 'a').length === 2 && q.filter(id => id[0] === 'b').length === 1; })()",
+              },
+              {
+                name: "the same seed gives the same quiz",
+                check: "(() => { const pools = { p1: ['a1','a2','a3','a4'], p2: ['b1','b2','b3'] }; const bp = [{pool:'p1',count:2},{pool:'p2',count:2}]; return drawQuiz(pools, bp, 12).join() === drawQuiz(pools, bp, 12).join(); })()",
+              },
+              {
+                name: "never repeats an item and does not change the pools",
+                check: "(() => { const pools = { p1: ['a1','a2','a3','a4'] }; const q = drawQuiz(pools, [{pool:'p1',count:4}], 3); return new Set(q).size === 4 && pools.p1.join() === 'a1,a2,a3,a4'; })()",
+              },
+              {
+                name: "throws when a pool is too small or missing",
+                check: "(() => { const pools = { p1: ['a1','a2'] }; let small = false, missing = false; try { drawQuiz(pools, [{pool:'p1',count:3}], 1); } catch (e) { small = true; } try { drawQuiz(pools, [{pool:'zz',count:1}], 1); } catch (e) { missing = true; } return small && missing; })()",
+              },
+              {
+                name: "different seeds draw different quizzes",
+                check: "(() => { const pools = { p1: ['a1','a2','a3','a4'], p2: ['b1','b2','b3'] }; const seen = new Set(); for (let s = 1; s <= 10; s++) seen.add(drawQuiz(pools, [{pool:'p1',count:2},{pool:'p2',count:1}], s).join()); return seen.size >= 3; })()",
+              },
             ],
             hints: [
               "Create the generator once, before the loop: const rng = mulberry32(seed);",
@@ -2126,17 +2516,17 @@ function drawQuiz(pools, blueprint, seed) {
               scenario: "A pool for one objective holds five items. Their proportions correct over a term are 0.78, 0.81, 0.76, 0.80 and 0.38.",
               prompt: "What should the quiz author do?",
               options: [
-                "Investigate the 0.38 item and move or rewrite it, because learners who draw it are disadvantaged",
+                "Give learners who drew the hard item an extra mark each",
                 "Nothing: random assignment makes any pool fair",
                 "Delete the four easier items so everyone gets the hard one",
-                "Give learners who drew the hard item an extra mark each",
+                "Investigate the 0.38 item and move or rewrite it, because learners who draw it are disadvantaged",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: an item far harder than its pool-mates is not interchangeable with them.",
+                "Ad hoc adjustments are hard to justify; fix the pool instead.",
                 "Random assignment does not fix items of unequal difficulty; outcomes still depend on luck.",
                 "That removes the pool's protection against sharing and keeps a possibly flawed item.",
-                "Ad hoc adjustments are hard to justify; fix the pool instead.",
+                "Correct: an item far harder than its pool-mates is not interchangeable with them.",
               ],
               explain: "Pools are fair only when their items are equivalent. An outlier in difficulty should be investigated and moved or rewritten.",
             },
@@ -2219,9 +2609,18 @@ Building options from \`div\` elements with click handlers. They look like radio
 
 If form elements and attributes are new to you, [HTML and CSS Foundations](#/course/html-css-foundations) covers them from the start. For a broader treatment of accessible course materials, see [Digital Classroom Accessibility](#/course/digital-classroom-accessibility).`,
           keyTerms: [
-            { term: "Fieldset and legend", definition: "HTML elements that group related form controls and give the group an accessible name." },
-            { term: "Live region", definition: "An element whose changes screen readers announce, set with role=\"status\" or aria-live." },
-            { term: "Pure function", definition: "A function whose output depends only on its inputs and which has no side effects, such as changing the page." },
+            {
+              term: "Fieldset and legend",
+              definition: "HTML elements that group related form controls and give the group an accessible name.",
+            },
+            {
+              term: "Live region",
+              definition: "An element whose changes screen readers announce, set with role=\"status\" or aria-live.",
+            },
+            {
+              term: "Pure function",
+              definition: "A function whose output depends only on its inputs and which has no side effects, such as changing the page.",
+            },
           ],
           exercise: {
             type: "code",
@@ -2266,17 +2665,57 @@ If form elements and attributes are new to you, [HTML and CSS Foundations](#/cou
 </form>
 `,
             checks: [
-              { description: "A form with id=\"quiz\"", selector: "form#quiz" },
-              { description: "A fieldset with a legend containing the first question", selector: "form#quiz fieldset legend", text: "closest to the Sun" },
-              { description: "The fieldset points to its error message with aria-describedby", selector: "fieldset[aria-describedby=\"q1-error\"] p#q1-error" },
-              { description: "Three radio inputs named q1 inside the fieldset", selector: "fieldset input[type=\"radio\"][name=\"q1\"]", min: 3 },
-              { description: "Labels connected to each radio option", selector: "label[for=\"q1-a\"], label[for=\"q1-b\"], label[for=\"q1-c\"]", min: 3 },
-              { description: "Radio inputs have the matching ids", selector: "input#q1-a, input#q1-b, input#q1-c", min: 3 },
-              { description: "The text question has a connected label", selector: "label[for=\"q2\"]", text: "photosynthesis" },
-              { description: "A text input with id and name q2", selector: "input#q2[name=\"q2\"]" },
-              { description: "No input relies on the placeholder attribute", selector: "input[placeholder]", min: 0, max: 0 },
-              { description: "A submit button inside the form", selector: "form#quiz button[type=\"submit\"]" },
-              { description: "A feedback paragraph with role=\"status\"", selector: "p#feedback[role=\"status\"]" },
+              {
+                description: "A form with id=\"quiz\"",
+                selector: "form#quiz",
+              },
+              {
+                description: "A fieldset with a legend containing the first question",
+                selector: "form#quiz fieldset legend",
+                text: "closest to the Sun",
+              },
+              {
+                description: "The fieldset points to its error message with aria-describedby",
+                selector: "fieldset[aria-describedby=\"q1-error\"] p#q1-error",
+              },
+              {
+                description: "Three radio inputs named q1 inside the fieldset",
+                selector: "fieldset input[type=\"radio\"][name=\"q1\"]",
+                min: 3,
+              },
+              {
+                description: "Labels connected to each radio option",
+                selector: "label[for=\"q1-a\"], label[for=\"q1-b\"], label[for=\"q1-c\"]",
+                min: 3,
+              },
+              {
+                description: "Radio inputs have the matching ids",
+                selector: "input#q1-a, input#q1-b, input#q1-c",
+                min: 3,
+              },
+              {
+                description: "The text question has a connected label",
+                selector: "label[for=\"q2\"]",
+                text: "photosynthesis",
+              },
+              {
+                description: "A text input with id and name q2",
+                selector: "input#q2[name=\"q2\"]",
+              },
+              {
+                description: "No input relies on the placeholder attribute",
+                selector: "input[placeholder]",
+                min: 0,
+                max: 0,
+              },
+              {
+                description: "A submit button inside the form",
+                selector: "form#quiz button[type=\"submit\"]",
+              },
+              {
+                description: "A feedback paragraph with role=\"status\"",
+                selector: "p#feedback[role=\"status\"]",
+              },
             ],
             hints: [
               "Replace the outer div with <form id=\"quiz\"> and wrap the first question's options in <fieldset> with a <legend>.",
@@ -2307,17 +2746,17 @@ If form elements and attributes are new to you, [HTML and CSS Foundations](#/cou
               type: "single",
               prompt: "Why keep scoring logic out of the code that reads and updates the page?",
               options: [
-                "Pure engine functions can be tested without a browser and reused with a different interface",
                 "Browsers cannot run scoring code",
-                "It makes the HTML file smaller",
+                "Pure engine functions can be tested without a browser and reused with a different interface",
                 "Screen readers cannot read pages that contain scoring code",
+                "It makes the HTML file smaller",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: separation makes the rules testable and portable.",
                 "Browsers run JavaScript; the point is testability and reuse.",
-                "File size is not the reason.",
+                "Correct: separation makes the rules testable and portable.",
                 "Screen readers read the rendered page, not the scripts.",
+                "File size is not the reason.",
               ],
               explain: "An engine that takes data and returns data can be tested in Node and reused, while the UI stays a thin layer.",
             },
@@ -2329,8 +2768,16 @@ If form elements and attributes are new to you, [HTML and CSS Foundations](#/cou
             "Keep the engine pure and the UI thin, so scoring rules are testable without a browser.",
           ],
           resources: [
-            { title: "Grouping Controls (W3C WAI)", url: "https://www.w3.org/WAI/tutorials/forms/grouping/", note: "Fieldset and legend for radio buttons and checkboxes" },
-            { title: "Understanding SC 4.1.3: Status Messages", url: "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html", note: "When and how status messages must be announced" },
+            {
+              title: "Grouping Controls (W3C WAI)",
+              url: "https://www.w3.org/WAI/tutorials/forms/grouping/",
+              note: "Fieldset and legend for radio buttons and checkboxes",
+            },
+            {
+              title: "Understanding SC 4.1.3: Status Messages",
+              url: "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+              note: "When and how status messages must be announced",
+            },
           ],
         },
       ],
@@ -2341,7 +2788,14 @@ If form elements and attributes are new to you, [HTML and CSS Foundations](#/cou
             type: "debug",
             prompt: "This shuffle looks random but is biased. Click the line with the bug.",
             language: "javascript",
-            code: "function shuffle(array, rng) {\n  const result = array.slice();\n  for (let i = result.length - 1; i > 0; i--) {\n    const j = Math.floor(rng() * result.length);\n    [result[i], result[j]] = [result[j], result[i]];\n  }\n  return result;\n}",
+            code: `function shuffle(array, rng) {
+  const result = array.slice();
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * result.length);
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}`,
             answerLine: 4,
             fix: "    const j = Math.floor(rng() * (i + 1));",
             explain: "Fisher-Yates must choose j from 0 to i. Choosing from the whole array on every step makes some permutations more likely than others.",
@@ -2349,13 +2803,18 @@ If form elements and attributes are new to you, [HTML and CSS Foundations](#/cou
           {
             type: "single",
             prompt: "What should an attempt record store so that a teacher can later see exactly the options order a learner saw?",
-            options: ["The seed used for that attempt's shuffles", "The time of day", "The learner's browser version", "A screenshot of every question"],
-            answer: 0,
+            options: [
+              "The time of day",
+              "A screenshot of every question",
+              "The seed used for that attempt's shuffles",
+              "The learner's browser version",
+            ],
+            answer: 2,
             feedback: [
-              "Correct: with the seed and the item versions, every shuffle can be regenerated.",
               "Time alone cannot recreate a shuffle.",
-              "The browser has no effect on a seeded shuffle.",
               "Screenshots are heavy and unnecessary when the shuffle is reproducible.",
+              "Correct: with the seed and the item versions, every shuffle can be regenerated.",
+              "The browser has no effect on a seeded shuffle.",
             ],
             explain: "A seeded PRNG is deterministic, so the seed (plus item versions) recreates the attempt exactly.",
           },
@@ -2364,17 +2823,17 @@ If form elements and attributes are new to you, [HTML and CSS Foundations](#/cou
             scenario: "A quiz draws one item from a pool of three for \"convert a fraction to a decimal\". Item 1 uses 1/4, item 2 uses 3/8, and item 3 asks learners to convert 5/7 to three decimal places with long division.",
             prompt: "What is the main fairness concern?",
             options: [
-              "Item 3 is likely to be much harder, so learners who draw it are disadvantaged",
-              "The pool is too large",
               "Random drawing is never acceptable in a quiz",
               "Fractions should only be tested with true/false items",
+              "The pool is too large",
+              "Item 3 is likely to be much harder, so learners who draw it are disadvantaged",
             ],
-            answer: 0,
+            answer: 3,
             feedback: [
-              "Correct: pool items must be of similar difficulty to be interchangeable.",
-              "Three items is small, if anything.",
               "Random drawing is fine with equivalent items.",
               "The question type is not the issue.",
+              "Three items is small, if anything.",
+              "Correct: pool items must be of similar difficulty to be interchangeable.",
             ],
             explain: "Learners receiving different items is fair only when the items are equivalent in objective and difficulty.",
           },
@@ -2382,15 +2841,15 @@ If form elements and attributes are new to you, [HTML and CSS Foundations](#/cou
             type: "multi",
             prompt: "Which markup choices make a single-choice question accessible? Select all that apply.",
             options: [
-              "A fieldset whose legend contains the stem",
               "Radio inputs sharing one name, each with a connected label",
+              "A fieldset whose legend contains the stem",
               "Clickable div elements styled to look like options",
               "The placeholder attribute instead of a label on text answers",
             ],
             answers: [0, 1],
             feedback: [
-              "Yes: the legend names the group, so the stem is announced with each option.",
               "Yes: native radios give keyboard behaviour, and labels give names and bigger targets.",
+              "Yes: the legend names the group, so the stem is announced with each option.",
               "No: divs are not focusable or announced as choices.",
               "No: the placeholder disappears when typing and is not a reliable label.",
             ],
@@ -2483,9 +2942,18 @@ Invasive approaches, such as webcam recording by default, keystroke logging, scr
 Adding a tight time limit to "stop cheating". It mainly penalises slower readers, disabled learners and anyone with a poor connection, while determined cheaters adapt. Prefer open-book question design and pools, and keep time limits for cases where speed is genuinely part of the skill.
 :::`,
           keyTerms: [
-            { term: "Grading method", definition: "The rule for combining several attempts into one score, such as highest or latest." },
-            { term: "Accommodation", definition: "An adjustment for an individual learner, such as extra time, that removes a barrier without changing what is measured." },
-            { term: "Open-book design", definition: "Writing questions that require applying knowledge, so access to notes does not give the answer." },
+            {
+              term: "Grading method",
+              definition: "The rule for combining several attempts into one score, such as highest or latest.",
+            },
+            {
+              term: "Accommodation",
+              definition: "An adjustment for an individual learner, such as extra time, that removes a barrier without changing what is measured.",
+            },
+            {
+              term: "Open-book design",
+              definition: "Writing questions that require applying knowledge, so access to notes does not give the answer.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -2493,17 +2961,40 @@ Adding a tight time limit to "stop cheating". It mainly penalises slower readers
             prompt: "A college is choosing integrity measures for a weekly online quiz worth 5% of the course grade. Classify each measure.",
             categories: ["Proportionate", "Invasive or disproportionate"],
             items: [
-              { text: "Drawing each learner's items from pools of equivalent questions", category: "Proportionate" },
-              { text: "Shuffling option order with a seed stored for each attempt", category: "Proportionate" },
-              { text: "Rewriting recall questions as scenario questions and allowing notes", category: "Proportionate" },
-              { text: "Releasing correct answers only after the quiz closes", category: "Proportionate" },
-              { text: "Requiring every learner to keep their webcam on and recording their room", category: "Invasive or disproportionate" },
-              { text: "Logging every keystroke and mouse movement during the quiz", category: "Invasive or disproportionate" },
-              { text: "Silently tracking which other websites learners visit", category: "Invasive or disproportionate" },
-              { text: "Cutting the time limit to 20 seconds per question so there is no time to look anything up", category: "Invasive or disproportionate" },
+              {
+                text: "Drawing each learner's items from pools of equivalent questions",
+                category: "Proportionate",
+              },
+              {
+                text: "Shuffling option order with a seed stored for each attempt",
+                category: "Proportionate",
+              },
+              {
+                text: "Rewriting recall questions as scenario questions and allowing notes",
+                category: "Proportionate",
+              },
+              {
+                text: "Releasing correct answers only after the quiz closes",
+                category: "Proportionate",
+              },
+              {
+                text: "Requiring every learner to keep their webcam on and recording their room",
+                category: "Invasive or disproportionate",
+              },
+              {
+                text: "Logging every keystroke and mouse movement during the quiz",
+                category: "Invasive or disproportionate",
+              },
+              {
+                text: "Silently tracking which other websites learners visit",
+                category: "Invasive or disproportionate",
+              },
+              {
+                text: "Cutting the time limit to 20 seconds per question so there is no time to look anything up",
+                category: "Invasive or disproportionate",
+              },
             ],
-            explain:
-              "Pools, shuffling, open-book question design and delayed answer release protect integrity at little cost to honest learners. Webcam recording, keystroke logging and covert tracking collect sensitive data out of proportion to a 5% quiz, and very tight time limits mainly penalise slower readers and disabled learners.",
+            explain: "Pools, shuffling, open-book question design and delayed answer release protect integrity at little cost to honest learners. Webcam recording, keystroke logging and covert tracking collect sensitive data out of proportion to a 5% quiz, and very tight time limits mainly penalise slower readers and disabled learners.",
           },
           check: [
             {
@@ -2512,15 +3003,15 @@ Adding a tight time limit to "stop cheating". It mainly penalises slower readers
               options: [
                 "Letting the learner adjust the limit to at least 300 minutes",
                 "Letting the learner adjust the limit to 45 minutes",
-                "Showing a countdown clock in red",
                 "Warning the learner 5 seconds before time runs out with no way to extend",
+                "Showing a countdown clock in red",
               ],
               answer: 0,
               feedback: [
                 "Correct: adjusting must cover a range of at least ten times the default, and 10 × 30 = 300.",
                 "1.5 times the default is a helpful accommodation, but it does not meet the ten-times adjust option on its own.",
-                "A visible clock does not let anyone turn off, adjust or extend the limit.",
                 "Extension requires at least 20 seconds of warning and a simple way to extend, at least ten times.",
+                "A visible clock does not let anyone turn off, adjust or extend the limit.",
               ],
               explain: "SC 2.2.1 needs one of: turn off, adjust to at least ten times the default, or warn and allow at least ten extensions with at least 20 seconds to respond, unless an exception applies.",
             },
@@ -2529,17 +3020,17 @@ Adding a tight time limit to "stop cheating". It mainly penalises slower readers
               scenario: "An engine stores accommodations. One developer proposes a field \"diagnosis\" with values such as \"dyslexia\"; another proposes \"timeMultiplier\" with values such as 1.5.",
               prompt: "Which design is better, and why?",
               options: [
+                "Neither: accommodations should be handled by giving everyone unlimited time",
                 "timeMultiplier, because the engine only needs the adjustment, and storing health information it does not need is a privacy risk",
                 "diagnosis, because the engine can then choose the right multiplier automatically",
                 "Both, so that reports can show which conditions take longest",
-                "Neither: accommodations should be handled by giving everyone unlimited time",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
+                "Removing limits may be right for some quizzes, but the question is about data design.",
                 "Correct: data minimisation means storing the setting, not the sensitive reason.",
                 "Staff decide accommodations; the engine does not need, and should not hold, the diagnosis.",
                 "Reports by condition would expose sensitive data for no teaching benefit.",
-                "Removing limits may be right for some quizzes, but the question is about data design.",
               ],
               explain: "Store what the software needs to act (a multiplier), not sensitive information about why.",
             },
@@ -2551,7 +3042,11 @@ Adding a tight time limit to "stop cheating". It mainly penalises slower readers
             "Prefer pools, shuffling, open-book design and low stakes over invasive monitoring.",
           ],
           resources: [
-            { title: "Understanding SC 2.2.1: Timing Adjustable", url: "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html", note: "The W3C explanation of WCAG's timing requirements" },
+            {
+              title: "Understanding SC 2.2.1: Timing Adjustable",
+              url: "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html",
+              note: "The W3C explanation of WCAG's timing requirements",
+            },
           ],
         },
         {
@@ -2623,9 +3118,18 @@ The same numbers feed back into Module 4: items with very different p should not
 Automatically deleting every item with low discrimination. Some will be fine items that everyone learned well; others will reveal a teaching gap rather than a writing flaw. Use the statistics to choose what to review, then let a person decide.
 :::`,
           keyTerms: [
-            { term: "Item analysis", definition: "Using response data to evaluate how individual items perform." },
-            { term: "Difficulty (p)", definition: "The proportion of learners who answered an item correctly; higher means easier." },
-            { term: "Discrimination index (D)", definition: "Proportion correct in an upper-scoring group minus proportion correct in a lower-scoring group." },
+            {
+              term: "Item analysis",
+              definition: "Using response data to evaluate how individual items perform.",
+            },
+            {
+              term: "Difficulty (p)",
+              definition: "The proportion of learners who answered an item correctly; higher means easier.",
+            },
+            {
+              term: "Discrimination index (D)",
+              definition: "Proportion correct in an upper-scoring group minus proportion correct in a lower-scoring group.",
+            },
           ],
           exercise: {
             type: "code",
@@ -2699,11 +3203,26 @@ def discrimination(scores, fraction=0.27):
     return result
 `,
             tests: [
-              { name: "difficulty is the proportion correct per item", check: "all(abs(a - b) < 1e-9 for a, b in zip(difficulty(SCORES), [0.8, 0.5, 0.5, 0.5])) and len(difficulty(SCORES)) == 4" },
-              { name: "difficulty works on a small dataset", check: "all(abs(a - b) < 1e-9 for a, b in zip(difficulty([[1, 0], [1, 1], [0, 0], [1, 0]]), [0.75, 0.25])) and len(difficulty([[1, 0]])) == 2" },
-              { name: "discrimination with the default 27% groups", check: "len(discrimination(SCORES)) == 4 and all(abs(a - b) < 1e-9 for a, b in zip(discrimination(SCORES), [1.0, 1.0, 1.0, -0.5]))" },
-              { name: "discrimination with thirds", check: "len(discrimination(SCORES, 0.3)) == 4 and all(abs(a - b) < 1e-9 for a, b in zip(discrimination(SCORES, 0.3), [2/3, 1.0, 1.0, -2/3]))" },
-              { name: "an item everyone gets right has D = 0", check: "discrimination([[1, 1], [1, 0], [1, 0], [1, 1], [1, 0], [1, 1]], 1/3)[0] == 0" },
+              {
+                name: "difficulty is the proportion correct per item",
+                check: "all(abs(a - b) < 1e-9 for a, b in zip(difficulty(SCORES), [0.8, 0.5, 0.5, 0.5])) and len(difficulty(SCORES)) == 4",
+              },
+              {
+                name: "difficulty works on a small dataset",
+                check: "all(abs(a - b) < 1e-9 for a, b in zip(difficulty([[1, 0], [1, 1], [0, 0], [1, 0]]), [0.75, 0.25])) and len(difficulty([[1, 0]])) == 2",
+              },
+              {
+                name: "discrimination with the default 27% groups",
+                check: "len(discrimination(SCORES)) == 4 and all(abs(a - b) < 1e-9 for a, b in zip(discrimination(SCORES), [1.0, 1.0, 1.0, -0.5]))",
+              },
+              {
+                name: "discrimination with thirds",
+                check: "len(discrimination(SCORES, 0.3)) == 4 and all(abs(a - b) < 1e-9 for a, b in zip(discrimination(SCORES, 0.3), [2/3, 1.0, 1.0, -2/3]))",
+              },
+              {
+                name: "an item everyone gets right has D = 0",
+                check: "discrimination([[1, 1], [1, 0], [1, 0], [1, 1], [1, 0], [1, 1]], 1/3)[0] == 0",
+              },
             ],
             hints: [
               "For difficulty, loop over item positions j and add up row[j] for every learner, then divide by the number of learners.",
@@ -2716,17 +3235,17 @@ def discrimination(scores, fraction=0.27):
               type: "single",
               prompt: "An item has p = 0.45 and D = −0.3. What should you do first?",
               options: [
-                "Check the answer key and read the item for ambiguity, because weaker learners did better than stronger ones",
                 "Delete the item immediately",
-                "Nothing: a negative D means the item is hard",
                 "Make the item worth more marks",
+                "Check the answer key and read the item for ambiguity, because weaker learners did better than stronger ones",
+                "Nothing: a negative D means the item is hard",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: negative discrimination is a strong signal of a miskey or an ambiguous item.",
                 "Statistics tell you where to look; a person should decide after reading the item.",
-                "Difficulty is p; a negative D is about who gets it right, not how many.",
                 "Increasing the weight of a suspect item would make things worse.",
+                "Correct: negative discrimination is a strong signal of a miskey or an ambiguous item.",
+                "Difficulty is p; a negative D is about who gets it right, not how many.",
               ],
               explain: "Negative D means the lower group outperformed the upper group, which usually points to a wrong key or an ambiguous stem.",
             },
@@ -2735,17 +3254,17 @@ def discrimination(scores, fraction=0.27):
               scenario: "A quiz was taken by eight learners. One item has D = 0.25, just below a guide's \"0.3 is good\" rule of thumb.",
               prompt: "What is the most reasonable interpretation?",
               options: [
-                "With eight learners the estimate is very noisy, so treat it as a prompt to read the item, not as proof of a flaw",
-                "The item is definitely flawed and must be rewritten",
                 "The item is perfect, because D is positive",
+                "The item is definitely flawed and must be rewritten",
                 "D cannot be calculated with fewer than 100 learners",
+                "With eight learners the estimate is very noisy, so treat it as a prompt to read the item, not as proof of a flaw",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: one learner's answer can move D a lot in a group this small.",
-                "Rules of thumb are not thresholds for automatic action, especially with tiny samples.",
                 "Positive D is good, but this says nothing about whether the item is perfect.",
+                "Rules of thumb are not thresholds for automatic action, especially with tiny samples.",
                 "D can be calculated for any group; it is just less stable for small ones.",
+                "Correct: one learner's answer can move D a lot in a group this small.",
               ],
               explain: "Item statistics from small groups are unstable. Use them to decide what to look at, then judge the item itself.",
             },
@@ -2757,7 +3276,11 @@ def discrimination(scores, fraction=0.27):
             "Small samples are noisy: read the item and its distractor choices before changing anything.",
           ],
           resources: [
-            { title: "Item Statistics and Analysis (BYU Open Learning Network)", url: "https://open.byu.edu/Assessment_Basics/item_analsyis", note: "Open textbook chapter on difficulty and discrimination" },
+            {
+              title: "Item Statistics and Analysis (BYU Open Learning Network)",
+              url: "https://open.byu.edu/Assessment_Basics/item_analsyis",
+              note: "Open textbook chapter on difficulty and discrimination",
+            },
           ],
         },
         {
@@ -2817,8 +3340,14 @@ Answer these from memory before checking earlier lessons:
 - [JavaScript Fundamentals](#/course/javascript-fundamentals): strengthen the programming behind your quiz engine.
 - [HTML and CSS Foundations](#/course/html-css-foundations): build and style richer quiz interfaces.`,
           keyTerms: [
-            { term: "Revision checklist", definition: "A list of can-do statements used to find topics that need more practice." },
-            { term: "Self-test", definition: "Answering questions from memory to check and strengthen learning." },
+            {
+              term: "Revision checklist",
+              definition: "A list of can-do statements used to find topics that need more practice.",
+            },
+            {
+              term: "Self-test",
+              definition: "Answering questions from memory to check and strengthen learning.",
+            },
           ],
           exercise: {
             type: "reflect",
@@ -2837,13 +3366,13 @@ Answer these from memory before checking earlier lessons:
             {
               type: "single",
               prompt: "A multiple-response item has two correct and three wrong options. A learner selects one correct and one wrong option. Using this course's partial-credit rule, what do they score?",
-              options: ["About 0.17", "0.5", "0", "About 0.33"],
+              options: ["About 0.17", "About 0.33", "0", "0.5"],
               answer: 0,
               feedback: [
                 "Correct: 1/2 for the correct option minus 1/3 for the wrong one is 1/6.",
-                "That ignores the penalty for the wrong option.",
-                "The credit (1/2) is larger than the penalty (1/3), so the score is positive.",
                 "That would be 1/3, which is neither the credit nor the result.",
+                "The credit (1/2) is larger than the penalty (1/3), so the score is positive.",
+                "That ignores the penalty for the wrong option.",
               ],
               explain: "Each correct selection earns 1/c (here 1/2) and each wrong one loses 1/w (here 1/3), so 1/2 − 1/3 = 1/6.",
             },
@@ -2864,30 +3393,30 @@ Answer these from memory before checking earlier lessons:
             scenario: "A summative quiz has a 40-minute limit. Speed is not part of the objectives. A learner's support plan grants 50% extra time.",
             prompt: "What should the engine do?",
             options: [
-              "Apply a time multiplier of 1.5 for that learner, giving 60 minutes, and store only the multiplier",
-              "Keep 40 minutes for everyone so that the quiz is identical",
               "Record the learner's diagnosis so the engine can work out the extra time",
+              "Apply a time multiplier of 1.5 for that learner, giving 60 minutes, and store only the multiplier",
               "Ask the learner to email the teacher if time runs out",
+              "Keep 40 minutes for everyone so that the quiz is identical",
             ],
-            answer: 0,
+            answer: 1,
             feedback: [
-              "Correct: the accommodation is applied automatically and only the setting is stored.",
-              "Identical timing is not equal access when speed is not what is measured.",
               "The engine needs the setting, not sensitive health information.",
+              "Correct: the accommodation is applied automatically and only the setting is stored.",
               "Time running out mid-quiz is exactly what the accommodation should prevent.",
+              "Identical timing is not equal access when speed is not what is measured.",
             ],
             explain: "Accommodations should be applied by the engine as settings such as a time multiplier, without storing the reason.",
           },
           {
             type: "single",
             prompt: "Which grading method across attempts best suits a practice quiz where a bad attempt should never lower a learner's result?",
-            options: ["Highest attempt", "Latest attempt", "Average of attempts", "First attempt"],
-            answer: 0,
+            options: ["Latest attempt", "First attempt", "Highest attempt", "Average of attempts"],
+            answer: 2,
             feedback: [
-              "Correct: extra attempts can only help.",
               "A careless final attempt could lower the result.",
-              "Every weak attempt drags down the average.",
               "Only the first attempt counts, so later practice cannot improve the result.",
+              "Correct: extra attempts can only help.",
+              "Every weak attempt drags down the average.",
             ],
             explain: "With the highest attempt, learners can try again freely without risk.",
           },
@@ -2896,15 +3425,15 @@ Answer these from memory before checking earlier lessons:
             prompt: "Which integrity measures are proportionate for a low-stakes weekly quiz? Select all that apply.",
             options: [
               "Item pools and option shuffling",
-              "Open-book questions that require applying knowledge",
               "Mandatory webcam recording of every learner",
+              "Open-book questions that require applying knowledge",
               "Logging every keystroke",
             ],
-            answers: [0, 1],
+            answers: [0, 2],
             feedback: [
               "Yes: they reduce the value of sharing at almost no cost to honest learners.",
-              "Yes: when looking things up does not give the answer, notes can be allowed openly.",
               "No: this collects sensitive data out of proportion to the stakes and can disadvantage some learners.",
+              "Yes: when looking things up does not give the answer, notes can be allowed openly.",
               "No: keystroke logging is invasive and disproportionate.",
             ],
             explain: "Proportionate measures protect integrity through design rather than surveillance.",
@@ -2926,8 +3455,7 @@ Answer these from memory before checking earlier lessons:
           {
             type: "short",
             prompt: "An item has p = 0.55 and D = −0.4 on a quiz taken by 60 learners. Explain what this suggests and what you would do.",
-            modelAnswer:
-              "About half the learners got it right, but the lower-scoring group did better than the upper-scoring group, which is unusual. With 60 learners this is unlikely to be noise alone. I would check whether the key is wrong, read the stem for ambiguity, and look at which distractor the strong learners chose, since it may be defensible. Then I would fix or rekey the item and consider rescoring, rather than deleting it automatically.",
+            modelAnswer: "About half the learners got it right, but the lower-scoring group did better than the upper-scoring group, which is unusual. With 60 learners this is unlikely to be noise alone. I would check whether the key is wrong, read the stem for ambiguity, and look at which distractor the strong learners chose, since it may be defensible. Then I would fix or rekey the item and consider rescoring, rather than deleting it automatically.",
             keyPoints: [
               "Negative D means weaker learners outperformed stronger ones",
               "Check the answer key and the item for ambiguity",
@@ -3104,26 +3632,26 @@ Store everything in a folder or Git repository. The Academy cannot inspect your 
         type: "scenario",
         scenario: "A tutor gives a five-question quiz at the end of each lesson. Nothing is graded. She reads the results that evening and starts the next lesson by reteaching the most-missed idea.",
         prompt: "Which purpose does the quiz serve?",
-        options: ["Formative", "Diagnostic", "Summative", "None, because nothing is graded"],
-        answer: 0,
+        options: ["None, because nothing is graded", "Summative", "Diagnostic", "Formative"],
+        answer: 3,
         feedback: [
-          "Correct: the results are used during learning to adjust teaching.",
-          "Diagnostic assessment comes before teaching to decide where to start.",
-          "Nothing is judged or certified.",
           "Assessment does not need a grade to have a purpose.",
+          "Nothing is judged or certified.",
+          "Diagnostic assessment comes before teaching to decide where to start.",
+          "Correct: the results are used during learning to adjust teaching.",
         ],
         explain: "Assessment during learning whose results change what happens next is formative.",
       },
       {
         type: "single",
         prompt: "An objective reads \"Put the stages of the water cycle in the correct sequence.\" Which question type fits best?",
-        options: ["Ordering", "True/false", "Short answer", "Numeric"],
+        options: ["Ordering", "Numeric", "Short answer", "True/false"],
         answer: 0,
         feedback: [
           "Correct: the verb asks for a sequence.",
-          "True/false invites guessing and does not test the whole sequence.",
-          "Short answer could work but is harder to mark and adds writing load that the objective does not ask for.",
           "There is nothing to calculate.",
+          "Short answer could work but is harder to mark and adds writing load that the objective does not ask for.",
+          "True/false invites guessing and does not test the whole sequence.",
         ],
         explain: "The verb in the objective suggests the type: sequencing points to an ordering item.",
       },
@@ -3131,17 +3659,17 @@ Store everything in a folder or Git repository. The Academy cannot inspect your 
         type: "single",
         prompt: "Why is \"All of the above\" a weak option?",
         options: [
-          "A learner who spots two correct options can choose it without checking the others",
           "It is too long to read",
-          "It cannot be scored automatically",
+          "A learner who spots two correct options can choose it without checking the others",
           "It is always the wrong answer",
+          "It cannot be scored automatically",
         ],
-        answer: 0,
+        answer: 1,
         feedback: [
-          "Correct: partial knowledge finds the key, which makes it a cue.",
           "Its length is not the problem.",
-          "It is easy to score automatically.",
+          "Correct: partial knowledge finds the key, which makes it a cue.",
           "It is often the key, which is part of the problem.",
+          "It is easy to score automatically.",
         ],
         explain: "\"All of the above\" rewards partial knowledge. A multiple-response item measures the same thing without that shortcut.",
       },
@@ -3150,17 +3678,17 @@ Store everything in a folder or Git repository. The Academy cannot inspect your 
         scenario: "You ask \"What is 30% of 50?\" as a fill-in question and collect answers: 15 (correct), 1500, 35 and 20.",
         prompt: "How should you use these answers when you convert the item to single choice?",
         options: [
-          "Use the common wrong answers as distractors, each with feedback addressing the error behind it",
-          "Discard them and invent new distractors that nobody chose",
           "Use only the correct answer and three joke options",
           "Make every option correct so that no learner is discouraged",
+          "Use the common wrong answers as distractors, each with feedback addressing the error behind it",
+          "Discard them and invent new distractors that nobody chose",
         ],
-        answer: 0,
+        answer: 2,
         feedback: [
-          "Correct: real errors make the most plausible, diagnostic distractors.",
-          "Invented options are often implausible and diagnose nothing.",
           "Joke options are eliminated instantly, which raises the guessing rate.",
           "An item with every option correct measures nothing.",
+          "Correct: real errors make the most plausible, diagnostic distractors.",
+          "Invented options are often implausible and diagnose nothing.",
         ],
         explain: "Responses to an open version of a question are the best source of misconception-based distractors.",
       },
@@ -3169,16 +3697,16 @@ Store everything in a folder or Git repository. The Academy cannot inspect your 
         prompt: "In a formative quiz, which responses to a learner's final wrong attempt are helpful? Select all that apply.",
         options: [
           "Feedback specific to the option they chose",
-          "A worked solution showing every step",
-          "Only the word \"Incorrect\"",
           "A comment on the learner's ability rather than the task",
+          "Only the word \"Incorrect\"",
+          "A worked solution showing every step",
         ],
-        answers: [0, 1],
+        answers: [0, 3],
         feedback: [
           "Yes: it addresses the misconception behind their choice.",
-          "Yes: after the last attempt, the full reasoning is the most useful help.",
-          "No: verification alone gives nothing to act on.",
           "No: feedback about the task helps more than comments about the person.",
+          "No: verification alone gives nothing to act on.",
+          "Yes: after the last attempt, the full reasoning is the most useful help.",
         ],
         explain: "Elaborated, task-focused feedback and a worked solution turn a final wrong answer into learning.",
       },
@@ -3186,7 +3714,11 @@ Store everything in a folder or Git repository. The Academy cannot inspect your 
         type: "debug",
         prompt: "This numeric scorer marks an empty answer as correct when the correct value is 0. Click the line with the bug.",
         language: "javascript",
-        code: "function scoreNumeric(item, response) {\n  const n = Number(response);\n  if (!Number.isFinite(n)) return 0;\n  return Math.abs(n - item.value) <= item.tolerance + 1e-9 ? 1 : 0;\n}",
+        code: `function scoreNumeric(item, response) {
+  const n = Number(response);
+  if (!Number.isFinite(n)) return 0;
+  return Math.abs(n - item.value) <= item.tolerance + 1e-9 ? 1 : 0;
+}`,
         answerLine: 2,
         fix: "  const n = String(response).trim() === \"\" ? NaN : Number(response);",
         explain: "Number(\"\") is 0, so an empty response passes the finite check. Treat empty input as invalid before converting.",
@@ -3194,13 +3726,13 @@ Store everything in a folder or Git repository. The Academy cannot inspect your 
       {
         type: "single",
         prompt: "A multiple-response item has 2 correct and 2 wrong options. A learner selects both correct options and one wrong option. Using the course's partial-credit rule, what do they score?",
-        options: ["0.5", "1", "0.75", "0"],
-        answer: 0,
+        options: ["0", "1", "0.75", "0.5"],
+        answer: 3,
         feedback: [
-          "Correct: 2 × 1/2 − 1 × 1/2 = 0.5.",
+          "The credit is larger than the penalty, so the score is positive.",
           "That ignores the penalty for the wrong selection.",
           "That would be three of four options right, which is a different rule.",
-          "The credit is larger than the penalty, so the score is positive.",
+          "Correct: 2 × 1/2 − 1 × 1/2 = 0.5.",
         ],
         explain: "Credit is 1/c per correct selection and the penalty is 1/w per wrong selection: 1 − 0.5 = 0.5.",
       },
@@ -3222,15 +3754,15 @@ Store everything in a folder or Git repository. The Academy cannot inspect your 
         type: "multi",
         prompt: "Which make quiz feedback accessible to screen reader users? Select all that apply.",
         options: [
-          "Writing feedback into an element with role=\"status\" that exists before it changes",
           "Stating \"Correct\" or \"Not quite\" in text rather than only changing colour",
+          "Writing feedback into an element with role=\"status\" that exists before it changes",
           "Moving focus to the top of the page after every answer",
           "Showing a green or red border only",
         ],
         answers: [0, 1],
         feedback: [
-          "Yes: a live region announces changes politely without moving focus.",
           "Yes: text works for everyone; colour alone does not.",
+          "Yes: a live region announces changes politely without moving focus.",
           "No: moving focus away disorients users.",
           "No: colour alone is not perceivable by everyone and is not announced.",
         ],
@@ -3242,16 +3774,16 @@ Store everything in a folder or Git repository. The Academy cannot inspect your 
         prompt: "What lets the teacher see exactly what the learner saw?",
         options: [
           "The attempt's stored seed and item versions, which regenerate the same draw and option order",
-          "Asking the learner to describe the question from memory",
-          "Running the quiz again with Math.random()",
           "Nothing: randomised quizzes cannot be reconstructed",
+          "Running the quiz again with Math.random()",
+          "Asking the learner to describe the question from memory",
         ],
         answer: 0,
         feedback: [
           "Correct: a seeded draw and shuffle are fully reproducible.",
-          "Memory is unreliable; the data can answer this exactly.",
-          "Math.random() cannot reproduce a previous sequence.",
           "Seeded randomisation exists precisely so attempts can be reconstructed.",
+          "Math.random() cannot reproduce a previous sequence.",
+          "Memory is unreliable; the data can answer this exactly.",
         ],
         explain: "Storing the seed and item versions with each attempt makes every randomised quiz reproducible.",
       },
@@ -3271,15 +3803,15 @@ Store everything in a folder or Git repository. The Academy cannot inspect your 
         type: "single",
         prompt: "Which situation falls under WCAG 2.2.1's essential exception for time limits?",
         options: [
-          "A typing-speed test, where extending the time would invalidate what is measured",
           "A chemistry quiz where the author wants to discourage looking things up",
+          "A typing-speed test, where extending the time would invalidate what is measured",
           "A weekly practice quiz with a 10-minute limit to keep sessions short",
           "Any quiz that counts towards a final grade",
         ],
-        answer: 0,
+        answer: 1,
         feedback: [
-          "Correct: speed is the skill being measured, so the limit is essential.",
           "Discouraging look-ups is not essential timing; use open-book design instead.",
+          "Correct: speed is the skill being measured, so the limit is essential.",
           "Convenience does not make a time limit essential.",
           "Counting towards a grade does not make speed part of what is measured.",
         ],
@@ -3288,8 +3820,7 @@ Store everything in a folder or Git repository. The Academy cannot inspect your 
       {
         type: "short",
         prompt: "A department wants to add webcam recording to all its online module tests to prevent cheating. Propose a more proportionate approach and explain why it is preferable.",
-        modelAnswer:
-          "Use design rather than surveillance: draw items from pools of equivalent questions, shuffle options with a stored seed, rewrite recall questions as open-book scenario questions so notes do not give the answer, and release answers only after the test closes. Keep practice quizzes low stakes. For genuinely high-stakes concerns, follow up with a short conversation about the learner's answers. This protects integrity without collecting sensitive video, disadvantaging disabled learners or those with poor connections or shared rooms, or falsely flagging innocent behaviour.",
+        modelAnswer: "Use design rather than surveillance: draw items from pools of equivalent questions, shuffle options with a stored seed, rewrite recall questions as open-book scenario questions so notes do not give the answer, and release answers only after the test closes. Keep practice quizzes low stakes. For genuinely high-stakes concerns, follow up with a short conversation about the learner's answers. This protects integrity without collecting sensitive video, disadvantaging disabled learners or those with poor connections or shared rooms, or falsely flagging innocent behaviour.",
         keyPoints: [
           "Pools and seeded shuffling reduce the value of sharing answers",
           "Open-book, application-focused questions make looking things up less useful",

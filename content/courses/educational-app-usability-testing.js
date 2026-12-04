@@ -6,8 +6,7 @@ export default {
   status: "published",
   title: "Educational App Usability Testing",
   subtitle: "Plan, run and report ethical usability studies of learning tools",
-  summary:
-    "Learn to test educational apps with learners, teachers and parents: plan ethical studies, write fair tasks, run sessions, compute SUS and task metrics in code, and turn findings into prioritised fixes.",
+  summary: "Learn to test educational apps with learners, teachers and parents: plan ethical studies, write fair tasks, run sessions, compute SUS and task metrics in code, and turn findings into prioritised fixes.",
   description: `Educational apps fail in ways that ordinary product testing misses. A child cannot find the "next" button, a teacher loses ten minutes of a forty-minute lesson to logins on shared tablets, or an interface is so smooth that learners finish every activity without learning anything. Usability research in education has to cope with several user groups, young participants who need extra protection, and classrooms with tight time and bandwidth limits.
 
 This course takes you through a complete study. You will separate usability from learning effectiveness, handle consent, assent and safeguarding, choose methods and sample sizes honestly, write non-leading task scenarios and a moderator guide, and run sessions that stay neutral and kind when a participant gets stuck.
@@ -15,8 +14,7 @@ This course takes you through a complete study. You will separate usability from
 Then you will measure. You will write JavaScript that scores the System Usability Scale, summarises task success, and computes means and confidence intervals that tell the truth about small samples. You will also code a ranking of findings by frequency and impact. The final module covers accessible test sessions, reporting, highlight clips and retesting. In the capstone you plan, run (or carefully simulate) and report a study of an educational app or prototype. All the learner data in this course is synthetic.`,
   school: "education",
   level: "intermediate",
-  audience:
-    "Designers, developers, teachers and researchers who build or choose educational apps and want to test them with real users safely and rigorously.",
+  audience: "Designers, developers, teachers and researchers who build or choose educational apps and want to test them with real users safely and rigorously.",
   updated: "2026-12",
   tags: [
     "usability testing",
@@ -57,38 +55,137 @@ Then you will measure. You will write JavaScript that scores the System Usabilit
     ],
   },
   resources: [
-    { title: "Why You Only Need to Test with 5 Users (NN/g)", url: "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/", note: "Jakob Nielsen's 2000 article on the five-user model and iterative testing" },
-    { title: "How Many Participants for Quantitative Usability Studies (NN/g)", url: "https://www.nngroup.com/articles/summary-quant-sample-sizes/", note: "Budiu and Moran's summary of sample sizes for metrics" },
-    { title: "Severity Ratings for Usability Problems (NN/g)", url: "https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/", note: "The 0 to 4 severity scale and the factors behind it" },
-    { title: "Thinking Aloud: The #1 Usability Tool (NN/g)", url: "https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/", note: "Benefits and pitfalls of the think-aloud method" },
-    { title: "Evaluate Interface Learnability with Cognitive Walkthroughs (NN/g)", url: "https://www.nngroup.com/articles/cognitive-walkthroughs/", note: "The four walkthrough questions and when to use the method" },
-    { title: "Beyond NPS: SUS, NASA-TLX, and the Single Ease Question (NN/g)", url: "https://www.nngroup.com/articles/measuring-perceived-usability/", note: "When to use post-task and post-test questionnaires" },
-    { title: "BERA Ethical Guidelines for Educational Research, fifth edition (2024)", url: "https://www.bera.ac.uk/publication/ethical-guidelines-for-educational-research-fifth-edition-2024-online", note: "Consent, assent, withdrawal, incentives and privacy in educational research" },
-    { title: "Involving Users in Evaluating Web Accessibility (W3C WAI)", url: "https://www.w3.org/WAI/test-evaluate/involving-users/", note: "Including disabled people and assistive-technology users in evaluation" },
-    { title: "System usability scale (Wikipedia)", url: "https://en.wikipedia.org/wiki/System_usability_scale", note: "The ten SUS items, history and scoring formula" },
+    {
+      title: "Why You Only Need to Test with 5 Users (NN/g)",
+      url: "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/",
+      note: "Jakob Nielsen's 2000 article on the five-user model and iterative testing",
+    },
+    {
+      title: "How Many Participants for Quantitative Usability Studies (NN/g)",
+      url: "https://www.nngroup.com/articles/summary-quant-sample-sizes/",
+      note: "Budiu and Moran's summary of sample sizes for metrics",
+    },
+    {
+      title: "Severity Ratings for Usability Problems (NN/g)",
+      url: "https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/",
+      note: "The 0 to 4 severity scale and the factors behind it",
+    },
+    {
+      title: "Thinking Aloud: The #1 Usability Tool (NN/g)",
+      url: "https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/",
+      note: "Benefits and pitfalls of the think-aloud method",
+    },
+    {
+      title: "Evaluate Interface Learnability with Cognitive Walkthroughs (NN/g)",
+      url: "https://www.nngroup.com/articles/cognitive-walkthroughs/",
+      note: "The four walkthrough questions and when to use the method",
+    },
+    {
+      title: "Beyond NPS: SUS, NASA-TLX, and the Single Ease Question (NN/g)",
+      url: "https://www.nngroup.com/articles/measuring-perceived-usability/",
+      note: "When to use post-task and post-test questionnaires",
+    },
+    {
+      title: "BERA Ethical Guidelines for Educational Research, fifth edition (2024)",
+      url: "https://www.bera.ac.uk/publication/ethical-guidelines-for-educational-research-fifth-edition-2024-online",
+      note: "Consent, assent, withdrawal, incentives and privacy in educational research",
+    },
+    {
+      title: "Involving Users in Evaluating Web Accessibility (W3C WAI)",
+      url: "https://www.w3.org/WAI/test-evaluate/involving-users/",
+      note: "Including disabled people and assistive-technology users in evaluation",
+    },
+    {
+      title: "System usability scale (Wikipedia)",
+      url: "https://en.wikipedia.org/wiki/System_usability_scale",
+      note: "The ten SUS items, history and scoring formula",
+    },
   ],
   glossary: [
-    { term: "Usability", definition: "How well specified users can achieve specified goals with effectiveness, efficiency and satisfaction in a specified context of use." },
-    { term: "Learning effectiveness", definition: "Whether using a tool actually helps learners gain the intended knowledge or skill, measured with learning outcomes rather than ease of use." },
-    { term: "Informed consent", definition: "A participant's voluntary agreement to take part, given after they understand the purpose, activities, risks and how their data will be used." },
-    { term: "Assent", definition: "A child's own agreement to take part, sought alongside the consent of a parent or carer, and respected if the child says no." },
-    { term: "Gatekeeper", definition: "A person or institution, such as a head teacher, who controls access to participants and must approve research first." },
-    { term: "Safeguarding", definition: "The policies and practices that protect children and vulnerable people from harm during research and everyday school life." },
-    { term: "Data minimisation", definition: "Collecting and keeping only the personal data you need for a stated purpose." },
-    { term: "Pseudonymisation", definition: "Replacing direct identifiers such as names with codes, so data cannot be linked to a person without separately held information." },
-    { term: "Moderated test", definition: "A usability session in which a facilitator is present, in person or remotely, to give tasks and ask follow-up questions." },
-    { term: "Think-aloud protocol", definition: "A method in which participants say what they are thinking while they use a product." },
-    { term: "Heuristic evaluation", definition: "An inspection method in which evaluators check an interface against a set of usability principles." },
-    { term: "Cognitive walkthrough", definition: "An inspection method that steps through a task from a new user's point of view, asking four questions at each step." },
-    { term: "Task scenario", definition: "A short, realistic description of a goal that a participant tries to achieve in a usability session, written without revealing how to do it." },
-    { term: "Pilot session", definition: "A trial run of a study used to find problems with the tasks, script, timing and equipment before real sessions." },
-    { term: "Task success rate", definition: "The proportion of participants who complete a task, sometimes reported with levels such as partial success." },
-    { term: "Single Ease Question (SEQ)", definition: "A seven-point rating of how easy or difficult a task was, asked immediately after each task." },
-    { term: "System Usability Scale (SUS)", definition: "A ten-item questionnaire, created by John Brooke in 1986, that produces a 0 to 100 score of perceived usability." },
-    { term: "Confidence interval", definition: "A range of values that is likely to contain the true population value, given the sample and a chosen confidence level." },
-    { term: "Affinity mapping", definition: "Grouping individual observations by similarity to reveal patterns and themes." },
-    { term: "Severity rating", definition: "A judgement of how serious a usability problem is, often on Nielsen's 0 to 4 scale." },
-    { term: "Highlight clip", definition: "A short recording excerpt that shows a finding, used in reports only within the limits of participants' consent." },
+    {
+      term: "Usability",
+      definition: "How well specified users can achieve specified goals with effectiveness, efficiency and satisfaction in a specified context of use.",
+    },
+    {
+      term: "Learning effectiveness",
+      definition: "Whether using a tool actually helps learners gain the intended knowledge or skill, measured with learning outcomes rather than ease of use.",
+    },
+    {
+      term: "Informed consent",
+      definition: "A participant's voluntary agreement to take part, given after they understand the purpose, activities, risks and how their data will be used.",
+    },
+    {
+      term: "Assent",
+      definition: "A child's own agreement to take part, sought alongside the consent of a parent or carer, and respected if the child says no.",
+    },
+    {
+      term: "Gatekeeper",
+      definition: "A person or institution, such as a head teacher, who controls access to participants and must approve research first.",
+    },
+    {
+      term: "Safeguarding",
+      definition: "The policies and practices that protect children and vulnerable people from harm during research and everyday school life.",
+    },
+    {
+      term: "Data minimisation",
+      definition: "Collecting and keeping only the personal data you need for a stated purpose.",
+    },
+    {
+      term: "Pseudonymisation",
+      definition: "Replacing direct identifiers such as names with codes, so data cannot be linked to a person without separately held information.",
+    },
+    {
+      term: "Moderated test",
+      definition: "A usability session in which a facilitator is present, in person or remotely, to give tasks and ask follow-up questions.",
+    },
+    {
+      term: "Think-aloud protocol",
+      definition: "A method in which participants say what they are thinking while they use a product.",
+    },
+    {
+      term: "Heuristic evaluation",
+      definition: "An inspection method in which evaluators check an interface against a set of usability principles.",
+    },
+    {
+      term: "Cognitive walkthrough",
+      definition: "An inspection method that steps through a task from a new user's point of view, asking four questions at each step.",
+    },
+    {
+      term: "Task scenario",
+      definition: "A short, realistic description of a goal that a participant tries to achieve in a usability session, written without revealing how to do it.",
+    },
+    {
+      term: "Pilot session",
+      definition: "A trial run of a study used to find problems with the tasks, script, timing and equipment before real sessions.",
+    },
+    {
+      term: "Task success rate",
+      definition: "The proportion of participants who complete a task, sometimes reported with levels such as partial success.",
+    },
+    {
+      term: "Single Ease Question (SEQ)",
+      definition: "A seven-point rating of how easy or difficult a task was, asked immediately after each task.",
+    },
+    {
+      term: "System Usability Scale (SUS)",
+      definition: "A ten-item questionnaire, created by John Brooke in 1986, that produces a 0 to 100 score of perceived usability.",
+    },
+    {
+      term: "Confidence interval",
+      definition: "A range of values that is likely to contain the true population value, given the sample and a chosen confidence level.",
+    },
+    {
+      term: "Affinity mapping",
+      definition: "Grouping individual observations by similarity to reveal patterns and themes.",
+    },
+    {
+      term: "Severity rating",
+      definition: "A judgement of how serious a usability problem is, often on Nielsen's 0 to 4 scale.",
+    },
+    {
+      term: "Highlight clip",
+      definition: "A short recording excerpt that shows a finding, used in reports only within the limits of participants' consent.",
+    },
   ],
   modules: [
     {
@@ -147,41 +244,60 @@ When you plan a study, write a short **user group map**: each group, one or two 
 
 The map also shows where groups depend on each other. If the teacher cannot assign work, learners never see it, so a severe teacher problem can block every learner task. Those dependencies matter when you prioritise findings later in the course.`,
           keyTerms: [
-            { term: "User group", definition: "A set of users who share goals, context and abilities, such as teachers or learners aged 7 to 9." },
-            { term: "Context of use", definition: "The people, tasks, equipment and physical and social environment in which a product is used." },
-            { term: "User group map", definition: "A planning table listing each user group, its critical tasks, its setting and its success criteria." },
+            {
+              term: "User group",
+              definition: "A set of users who share goals, context and abilities, such as teachers or learners aged 7 to 9.",
+            },
+            {
+              term: "Context of use",
+              definition: "The people, tasks, equipment and physical and social environment in which a product is used.",
+            },
+            {
+              term: "User group map",
+              definition: "A planning table listing each user group, its critical tasks, its setting and its success criteria.",
+            },
           ],
           exercise: {
             type: "match",
             title: "Match each user group to a critical task",
             prompt: "For a synthetic primary maths app, match each user group to the task that best represents its critical use of the app.",
             pairs: [
-              ["Learner aged 6 who is still learning to read", "Start today's counting game from spoken instructions"],
-              ["Class teacher", "See which pupils were stuck on the same question during the lesson"],
-              ["School administrator", "Import all pupils and classes at the start of the school year"],
+              [
+                "Learner aged 6 who is still learning to read",
+                "Start today's counting game from spoken instructions",
+              ],
+              [
+                "Class teacher",
+                "See which pupils were stuck on the same question during the lesson",
+              ],
+              [
+                "School administrator",
+                "Import all pupils and classes at the start of the school year",
+              ],
               ["Parent or carer", "Check this week's progress on a phone at home"],
-              ["Teaching assistant", "Turn on extra hints for one pupil without changing the whole class"],
+              [
+                "Teaching assistant",
+                "Turn on extra hints for one pupil without changing the whole class",
+              ],
             ],
-            explain:
-              "Each group has a different goal and context. A good study plan names these tasks explicitly, because each one may need different participants, devices and settings to test realistically.",
+            explain: "Each group has a different goal and context. A good study plan names these tasks explicitly, because each one may need different participants, devices and settings to test realistically.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A team tests a reading app with six teachers. Every teacher completes every learner activity quickly and says children will love it. The team reports that the app is easy for its users.",
+              scenario: "A team tests a reading app with six teachers. Every teacher completes every learner activity quickly and says children will love it. The team reports that the app is easy for its users.",
               prompt: "What is the main problem with this conclusion?",
               options: [
                 "Teachers' success predicts little about how children of the target age will manage the same activities",
-                "Six participants is far too few for any usability study",
                 "Teachers should never take part in usability studies of educational apps",
+                "Six participants is far too few for any usability study",
                 "The team should have used a questionnaire instead of observing tasks",
               ],
               answer: 0,
               feedback: [
                 "Correct: teachers are adults with different reading, motor and app skills. Their success tells you little about learners.",
-                "Six participants can find many problems in a qualitative study. The issue is who they were, not how many.",
                 "Teachers are an essential user group. They just cannot stand in for learners.",
+                "Six participants can find many problems in a qualitative study. The issue is who they were, not how many.",
                 "Observation is a strength here. The problem is that the wrong group was observed for learner tasks.",
               ],
               explain: "Results only generalise to the user group you tested. Teachers' performance on learner tasks is a prediction about children, not evidence.",
@@ -250,9 +366,18 @@ Using high satisfaction scores as evidence that an app "works". Learners often e
 
 When a school or funder asks whether an app "works", ask which question they mean. If they mean "can our teachers and pupils use it in lessons", a usability study is the right tool. If they mean "will it raise attainment", explain that a usability study is a necessary first step, because a tool nobody can operate cannot help anyone learn, but it is not the answer. Learning evaluation belongs in a different study design. The course on [learning event data models](#/course/learning-event-data-models) covers how to design the learning event data, such as xAPI statements, that such an evaluation would draw on.`,
           keyTerms: [
-            { term: "Desirable difficulty", definition: "A learning challenge, such as retrieving from memory, that feels harder at the time but improves long-term learning." },
-            { term: "Extraneous load", definition: "Mental effort caused by how material is presented rather than by the material itself." },
-            { term: "Intrinsic load", definition: "Mental effort that comes from the inherent complexity of the material being learned." },
+            {
+              term: "Desirable difficulty",
+              definition: "A learning challenge, such as retrieving from memory, that feels harder at the time but improves long-term learning.",
+            },
+            {
+              term: "Extraneous load",
+              definition: "Mental effort caused by how material is presented rather than by the material itself.",
+            },
+            {
+              term: "Intrinsic load",
+              definition: "Mental effort that comes from the inherent complexity of the material being learned.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -260,32 +385,49 @@ When a school or funder asks whether an app "works", ask which question they mea
             prompt: "Sort each research question by what it really asks about: the usability of the app or its effect on learning.",
             categories: ["Usability", "Learning effectiveness"],
             items: [
-              { text: "Can 8-year-olds find the replay button for spoken instructions?", category: "Usability" },
-              { text: "Do pupils remember more vocabulary after four weeks of using the app?", category: "Learning effectiveness" },
-              { text: "Can teachers assign a different word list to one group within two minutes?", category: "Usability" },
-              { text: "Does the hint system reduce repeated misconceptions in later quizzes?", category: "Learning effectiveness" },
-              { text: "Do learners notice the feedback message after a wrong answer?", category: "Usability" },
-              { text: "Do pupils who use the app score higher on the end-of-unit test than pupils who do not?", category: "Learning effectiveness" },
+              {
+                text: "Can 8-year-olds find the replay button for spoken instructions?",
+                category: "Usability",
+              },
+              {
+                text: "Do pupils remember more vocabulary after four weeks of using the app?",
+                category: "Learning effectiveness",
+              },
+              {
+                text: "Can teachers assign a different word list to one group within two minutes?",
+                category: "Usability",
+              },
+              {
+                text: "Does the hint system reduce repeated misconceptions in later quizzes?",
+                category: "Learning effectiveness",
+              },
+              {
+                text: "Do learners notice the feedback message after a wrong answer?",
+                category: "Usability",
+              },
+              {
+                text: "Do pupils who use the app score higher on the end-of-unit test than pupils who do not?",
+                category: "Learning effectiveness",
+              },
             ],
-            explain:
-              "Questions about finding, noticing and operating features are usability questions. Questions about remembering, understanding or scoring better later are learning-effectiveness questions, and they need learning measures and usually larger studies.",
+            explain: "Questions about finding, noticing and operating features are usability questions. Questions about remembering, understanding or scoring better later are learning-effectiveness questions, and they need learning measures and usually larger studies.",
           },
           check: [
             {
               type: "single",
               prompt: "A quiz app automatically highlights the correct answer when a learner pauses for five seconds. Task success and satisfaction are very high. What should a researcher conclude?",
               options: [
-                "The interface is easy to use, but the results say nothing about whether learners are learning, and the feature may remove useful effort",
-                "The app is effective because learners succeed and enjoy it",
-                "The app has a severe usability problem because the highlight appears too slowly",
                 "High satisfaction proves the learners are being challenged at the right level",
+                "The interface is easy to use, but the results say nothing about whether learners are learning, and the feature may remove useful effort",
+                "The app has a severe usability problem because the highlight appears too slowly",
+                "The app is effective because learners succeed and enjoy it",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: success with the answer revealed shows ease of use, not learning, and may remove the retrieval effort that helps learners remember.",
-                "Success and enjoyment are usability outcomes. They do not show learning.",
-                "Nothing here suggests the timing is a usability problem. The concern is the effect on learning.",
                 "Satisfaction often goes up when tasks feel easy, so it cannot show the challenge is right.",
+                "Correct: success with the answer revealed shows ease of use, not learning, and may remove the retrieval effort that helps learners remember.",
+                "Nothing here suggests the timing is a usability problem. The concern is the effect on learning.",
+                "Success and enjoyment are usability outcomes. They do not show learning.",
               ],
               explain: "Usability measures describe ease of use. Learning needs separate measures, and removing effort can make an app easier but less effective.",
             },
@@ -361,9 +503,18 @@ You do not always need to test in a classroom, but you should reproduce its cons
 
 When you write your study plan, add a "classroom conditions" section listing the device type, the network assumption, whether devices are shared and the lesson length. It forces the team to state assumptions that are often invisible, and it gives anyone reading your findings the context they need to judge whether the results apply to their own school.`,
           keyTerms: [
-            { term: "Shared device", definition: "A device used by several learners, often in different classes, so it does not keep one learner's login or local data." },
-            { term: "Bandwidth", definition: "The maximum rate at which data can be transferred over a connection, usually measured in megabits per second (Mbps)." },
-            { term: "Network throttling", definition: "Deliberately limiting connection speed, for example in browser developer tools, to simulate slower conditions." },
+            {
+              term: "Shared device",
+              definition: "A device used by several learners, often in different classes, so it does not keep one learner's login or local data.",
+            },
+            {
+              term: "Bandwidth",
+              definition: "The maximum rate at which data can be transferred over a connection, usually measured in megabits per second (Mbps).",
+            },
+            {
+              term: "Network throttling",
+              definition: "Deliberately limiting connection speed, for example in browser developer tools, to simulate slower conditions.",
+            },
           ],
           exercise: {
             type: "code",
@@ -393,10 +544,22 @@ Example: 40-minute lesson, 90 s login, 40 MB, 20 Mbps, 30 devices gives \`{ load
 }
 `,
             tests: [
-              { name: "matches the worked example", check: "(() => { const r = startupBudget({ lessonMinutes: 40, loginSeconds: 90, assetMB: 40, bandwidthMbps: 20, devices: 30 }); return r.loadSeconds === 480 && r.startupMinutes === 9.5 && r.remainingMinutes === 30.5; })()" },
-              { name: "a single device on a fast link loads quickly", check: "Math.abs(startupBudget({ lessonMinutes: 50, loginSeconds: 30, assetMB: 5, bandwidthMbps: 100, devices: 1 }).loadSeconds - 0.4) < 1e-9" },
-              { name: "remaining time never goes below zero", check: "startupBudget({ lessonMinutes: 40, loginSeconds: 120, assetMB: 200, bandwidthMbps: 10, devices: 30 }).remainingMinutes === 0" },
-              { name: "startup minutes include login time", check: "Math.abs(startupBudget({ lessonMinutes: 60, loginSeconds: 60, assetMB: 10, bandwidthMbps: 40, devices: 20 }).startupMinutes - 1.6666666666666667) < 1e-9" },
+              {
+                name: "matches the worked example",
+                check: "(() => { const r = startupBudget({ lessonMinutes: 40, loginSeconds: 90, assetMB: 40, bandwidthMbps: 20, devices: 30 }); return r.loadSeconds === 480 && r.startupMinutes === 9.5 && r.remainingMinutes === 30.5; })()",
+              },
+              {
+                name: "a single device on a fast link loads quickly",
+                check: "Math.abs(startupBudget({ lessonMinutes: 50, loginSeconds: 30, assetMB: 5, bandwidthMbps: 100, devices: 1 }).loadSeconds - 0.4) < 1e-9",
+              },
+              {
+                name: "remaining time never goes below zero",
+                check: "startupBudget({ lessonMinutes: 40, loginSeconds: 120, assetMB: 200, bandwidthMbps: 10, devices: 30 }).remainingMinutes === 0",
+              },
+              {
+                name: "startup minutes include login time",
+                check: "Math.abs(startupBudget({ lessonMinutes: 60, loginSeconds: 60, assetMB: 10, bandwidthMbps: 40, devices: 20 }).startupMinutes - 1.6666666666666667) < 1e-9",
+              },
             ],
             hints: [
               "One megabyte is 8 megabits, so multiply assetMB by 8 before dividing by bandwidth in Mbps.",
@@ -409,17 +572,17 @@ Example: 40-minute lesson, 90 s login, 40 MB, 20 Mbps, 30 devices gives \`{ load
               type: "multi",
               prompt: "A team will test a reading app that pupils use on shared class tablets. Which plan changes make the test more realistic? Select all that apply.",
               options: [
-                "Start each learner session logged out, so the login is part of the first task",
-                "Throttle the network to roughly the per-device share of the school's connection",
                 "Use the school's tablet model with its usual restrictions",
+                "Throttle the network to roughly the per-device share of the school's connection",
                 "Pre-load all content so slow downloads do not distract from the interface",
+                "Start each learner session logged out, so the login is part of the first task",
               ],
-              answers: [0, 1, 2],
+              answers: [0, 1, 3],
               feedback: [
-                "Yes: logins on shared devices are a frequent source of lost lesson time.",
-                "Yes: shared bandwidth is a real classroom constraint that changes how the app behaves.",
                 "Yes: device model, settings and filters can block or slow parts of the app.",
+                "Yes: shared bandwidth is a real classroom constraint that changes how the app behaves.",
                 "No: pre-loading hides the slow start-up that classrooms really experience.",
+                "Yes: logins on shared devices are a frequent source of lost lesson time.",
               ],
               explain: "Reproduce classroom constraints, including logins, shared bandwidth and device restrictions, rather than removing them.",
             },
@@ -440,16 +603,16 @@ Example: 40-minute lesson, 90 s login, 40 MB, 20 Mbps, 30 devices gives \`{ load
             scenario: "A district buys a homework app. The admin team tests bulk account creation and finds it smooth. Teachers have not been involved, and no learner has tried it on a home device.",
             prompt: "What is the most accurate statement about what the district knows?",
             options: [
-              "Only the administrator task has evidence; teacher, learner and parent tasks are untested",
-              "The app is usable because the hardest task, bulk import, worked",
               "Learners will be fine because the interface was designed by the same company",
+              "The app is usable because the hardest task, bulk import, worked",
+              "Only the administrator task has evidence; teacher, learner and parent tasks are untested",
               "Parents' experience can be inferred from the administrators' results",
             ],
-            answer: 0,
+            answer: 2,
             feedback: [
-              "Correct: evidence only covers the group and tasks actually tested.",
-              "Bulk import is hard for administrators, but it says nothing about learner or teacher tasks.",
               "Shared authorship does not mean every part of the interface works for every group.",
+              "Bulk import is hard for administrators, but it says nothing about learner or teacher tasks.",
+              "Correct: evidence only covers the group and tasks actually tested.",
               "Parents have different goals, devices and contexts from administrators.",
             ],
             explain: "Each user group needs its own evidence. Results from one group do not transfer to others.",
@@ -458,17 +621,17 @@ Example: 40-minute lesson, 90 s login, 40 MB, 20 Mbps, 30 devices gives \`{ load
             type: "single",
             prompt: "Why should a usability task for a fractions app use questions the learner can already answer?",
             options: [
-              "So that failures can be attributed to the interface rather than to the maths",
-              "So that learners feel successful and give higher satisfaction scores",
               "Because harder questions would make the sessions too long",
               "Because ethics rules forbid giving children difficult questions",
+              "So that learners feel successful and give higher satisfaction scores",
+              "So that failures can be attributed to the interface rather than to the maths",
             ],
-            answer: 0,
+            answer: 3,
             feedback: [
-              "Correct: separating content difficulty from interface difficulty lets you diagnose the cause of a failure.",
-              "Inflating satisfaction is not the aim, and it would bias the results.",
               "Session length is a consideration, but it is not the main reason.",
               "There is no such rule; the reason is diagnostic clarity.",
+              "Inflating satisfaction is not the aim, and it would bias the results.",
+              "Correct: separating content difficulty from interface difficulty lets you diagnose the cause of a failure.",
             ],
             explain: "If a task is hard both to understand and to operate, you cannot tell which caused a failure.",
           },
@@ -490,16 +653,16 @@ Example: 40-minute lesson, 90 s login, 40 MB, 20 Mbps, 30 devices gives \`{ load
             type: "multi",
             prompt: "Which of these are learning-effectiveness questions rather than usability questions? Select all that apply.",
             options: [
-              "Do pupils retain more vocabulary after a month of use?",
               "Can pupils find the button to hear a word again?",
               "Does using the hint feature reduce errors on a later unaided test?",
+              "Do pupils retain more vocabulary after a month of use?",
               "Can teachers export a class report in under a minute?",
             ],
-            answers: [0, 2],
+            answers: [1, 2],
             feedback: [
-              "Yes: retention over time is a learning outcome.",
               "No: finding a control is a usability question.",
               "Yes: improvement on a later unaided test is a learning outcome.",
+              "Yes: retention over time is a learning outcome.",
               "No: completing a teacher task quickly is a usability question.",
             ],
             explain: "Learning-effectiveness questions ask about changes in knowledge or skill, usually measured later and without the tool's help.",
@@ -507,8 +670,7 @@ Example: 40-minute lesson, 90 s login, 40 MB, 20 Mbps, 30 devices gives \`{ load
           {
             type: "short",
             prompt: "Explain why an educational app can score highly on usability measures while being poor for learning. Give an example.",
-            modelAnswer:
-              "Usability measures how easily people complete tasks, so anything that removes effort raises them. In education some effort, such as retrieving an answer from memory, is what produces learning. An app that reveals the answer when a learner hesitates will have high task success and satisfaction, but learners may not have to recall anything and so learn little.",
+            modelAnswer: "Usability measures how easily people complete tasks, so anything that removes effort raises them. In education some effort, such as retrieving an answer from memory, is what produces learning. An app that reveals the answer when a learner hesitates will have high task success and satisfaction, but learners may not have to recall anything and so learn little.",
             keyPoints: [
               "Usability measures ease of completing tasks, not learning",
               "Some effort (desirable difficulty) is needed for learning",
@@ -582,9 +744,18 @@ Keep a consent record for each participant that is separate from the study data:
 
 Before any session, write three documents: an information sheet for adults, a child-friendly version (or spoken script) for learners, and a consent and assent form with separate tick boxes for taking part, for recording, and for using clips in presentations. Separate tick boxes let people agree to some uses and refuse others, which makes their choice genuine.`,
           keyTerms: [
-            { term: "Informed consent", definition: "Voluntary agreement given after understanding the purpose, activities, risks and data use of a study." },
-            { term: "Assent", definition: "A child's own agreement to take part, sought alongside parental consent and respected if the child declines." },
-            { term: "Right to withdraw", definition: "A participant's right to stop taking part at any time, for any reason or none, without consequence." },
+            {
+              term: "Informed consent",
+              definition: "Voluntary agreement given after understanding the purpose, activities, risks and data use of a study.",
+            },
+            {
+              term: "Assent",
+              definition: "A child's own agreement to take part, sought alongside parental consent and respected if the child declines.",
+            },
+            {
+              term: "Right to withdraw",
+              definition: "A participant's right to stop taking part at any time, for any reason or none, without consequence.",
+            },
           ],
           exercise: {
             type: "order",
@@ -598,26 +769,24 @@ Before any session, write three documents: an information sheet for adults, a ch
               "Run the session, checking at natural breaks that the child still wants to continue",
               "Record any withdrawal and apply the agreed rules to that child's data",
             ],
-            explain:
-              "Gatekeeper approval comes first, because you should not contact families without it. Parental consent precedes the child's assent, but assent is still essential and can override it. Consent is then checked throughout the session, and withdrawal is honoured afterwards.",
+            explain: "Gatekeeper approval comes first, because you should not contact families without it. Parental consent precedes the child's assent, but assent is still essential and can override it. Consent is then checked throughout the session, and withdrawal is honoured afterwards.",
           },
           check: [
             {
               type: "scenario",
-              scenario:
-                "A parent has signed the consent form. At the start of the session, the 7-year-old says quietly, \"I don't want to do the game.\" The facilitator has travelled a long way for this session.",
+              scenario: "A parent has signed the consent form. At the start of the session, the 7-year-old says quietly, \"I don't want to do the game.\" The facilitator has travelled a long way for this session.",
               prompt: "What should the facilitator do?",
               options: [
                 "Accept the child's refusal, thank them, and not run the session",
-                "Explain that their parent has already agreed, so they need to take part",
                 "Offer an extra reward if the child will try for five minutes",
+                "Explain that their parent has already agreed, so they need to take part",
                 "Start the session anyway, because children often warm up once they begin",
               ],
               answer: 0,
               feedback: [
                 "Correct: assent is genuine. A child's refusal overrides the parent's consent for that session.",
-                "Using parental consent to override a child's refusal is pressure, not assent.",
                 "An extra reward to change a refusal is an inducement that undermines voluntary participation.",
+                "Using parental consent to override a child's refusal is pressure, not assent.",
                 "Starting despite a refusal ignores the child's choice.",
               ],
               explain: "Parental consent makes participation possible, but the child's assent is still required, and a refusal is respected.",
@@ -630,8 +799,16 @@ Before any session, write three documents: an information sheet for adults, a ch
             "Use separate consent options for taking part, recording and using clips.",
           ],
           resources: [
-            { title: "BERA Ethical Guidelines for Educational Research (2024)", url: "https://www.bera.ac.uk/publication/ethical-guidelines-for-educational-research-fifth-edition-2024-online", note: "Sections on consent, children and the right to withdraw" },
-            { title: "UN Convention on the Rights of the Child (UNICEF)", url: "https://www.unicef.org/child-rights-convention/convention-text", note: "Full text, including Article 3 (best interests) and Article 12 (respect for the views of the child)" },
+            {
+              title: "BERA Ethical Guidelines for Educational Research (2024)",
+              url: "https://www.bera.ac.uk/publication/ethical-guidelines-for-educational-research-fifth-edition-2024-online",
+              note: "Sections on consent, children and the right to withdraw",
+            },
+            {
+              title: "UN Convention on the Rights of the Child (UNICEF)",
+              url: "https://www.unicef.org/child-rights-convention/convention-text",
+              note: "Full text, including Article 3 (best interests) and Article 12 (respect for the views of the child)",
+            },
           ],
         },
         {
@@ -720,10 +897,22 @@ Store recordings encrypted, with access limited to named team members. Use parti
 
 Add a data table like the one above to every study plan. For each item, record why it is needed, where it is stored, who can access it and when it will be deleted. Reviewers, schools and parents can then see exactly what you collect, and your team has a checklist to follow on the day.`,
           keyTerms: [
-            { term: "Safeguarding", definition: "Policies and practices that protect children and vulnerable people from harm." },
-            { term: "Disclosure", definition: "When a child tells an adult something suggesting they are at risk of harm, which must be passed to the safeguarding lead." },
-            { term: "Data minimisation", definition: "Collecting and keeping only the personal data needed for a stated purpose." },
-            { term: "Participant code", definition: "An identifier such as P03 used in study data instead of a person's name." },
+            {
+              term: "Safeguarding",
+              definition: "Policies and practices that protect children and vulnerable people from harm.",
+            },
+            {
+              term: "Disclosure",
+              definition: "When a child tells an adult something suggesting they are at risk of harm, which must be passed to the safeguarding lead.",
+            },
+            {
+              term: "Data minimisation",
+              definition: "Collecting and keeping only the personal data needed for a stated purpose.",
+            },
+            {
+              term: "Participant code",
+              definition: "An identifier such as P03 used in study data instead of a person's name.",
+            },
           ],
           exercise: {
             type: "code",
@@ -769,11 +958,26 @@ function minimiseRecord(record, codes) {
 }
 `,
             tests: [
-              { name: "replaces the name with the participant code", check: "minimiseRecord({ learnerName: 'Maya Okafor', email: 'x@example.com', dateOfBirth: '2017-03-14', ageYears: 9, taskId: 'T2', outcome: 'success', seconds: 74, notes: 'Maya tapped the star twice' }, { 'Maya Okafor': 'P03' }).notes === 'P03 tapped the star twice'" },
-              { name: "keeps only the minimised keys", check: "JSON.stringify(Object.keys(minimiseRecord({ learnerName: 'Maya Okafor', email: 'x@example.com', dateOfBirth: '2017-03-14', ageYears: 9, taskId: 'T2', outcome: 'success', seconds: 74, notes: '' }, { 'Maya Okafor': 'P03' })).sort()) === JSON.stringify(['ageBand','notes','outcome','participant','seconds','taskId'])" },
-              { name: "computes age bands", check: "['5-7','8-10','11-13','14-16','other'].every((band, i) => minimiseRecord({ learnerName: 'A B', ageYears: [6, 10, 11, 16, 30][i], taskId: 'T1', outcome: 'fail', seconds: 1, notes: '' }, {}).ageBand === band)" },
-              { name: "replaces full and first names everywhere", check: "minimiseRecord({ learnerName: 'Leo Grant', ageYears: 8, taskId: 'T1', outcome: 'assisted', seconds: 120, notes: 'Leo Grant asked for help. Leo then found it.' }, { 'Leo Grant': 'P01' }).notes === 'P01 asked for help. P01 then found it.'" },
-              { name: "unknown names are unassigned", check: "minimiseRecord({ learnerName: 'Zed Ray', ageYears: 12, taskId: 'T3', outcome: 'success', seconds: 50, notes: 'Zed finished' }, {}).participant === 'unassigned'" },
+              {
+                name: "replaces the name with the participant code",
+                check: "minimiseRecord({ learnerName: 'Maya Okafor', email: 'x@example.com', dateOfBirth: '2017-03-14', ageYears: 9, taskId: 'T2', outcome: 'success', seconds: 74, notes: 'Maya tapped the star twice' }, { 'Maya Okafor': 'P03' }).notes === 'P03 tapped the star twice'",
+              },
+              {
+                name: "keeps only the minimised keys",
+                check: "JSON.stringify(Object.keys(minimiseRecord({ learnerName: 'Maya Okafor', email: 'x@example.com', dateOfBirth: '2017-03-14', ageYears: 9, taskId: 'T2', outcome: 'success', seconds: 74, notes: '' }, { 'Maya Okafor': 'P03' })).sort()) === JSON.stringify(['ageBand','notes','outcome','participant','seconds','taskId'])",
+              },
+              {
+                name: "computes age bands",
+                check: "['5-7','8-10','11-13','14-16','other'].every((band, i) => minimiseRecord({ learnerName: 'A B', ageYears: [6, 10, 11, 16, 30][i], taskId: 'T1', outcome: 'fail', seconds: 1, notes: '' }, {}).ageBand === band)",
+              },
+              {
+                name: "replaces full and first names everywhere",
+                check: "minimiseRecord({ learnerName: 'Leo Grant', ageYears: 8, taskId: 'T1', outcome: 'assisted', seconds: 120, notes: 'Leo Grant asked for help. Leo then found it.' }, { 'Leo Grant': 'P01' }).notes === 'P01 asked for help. P01 then found it.'",
+              },
+              {
+                name: "unknown names are unassigned",
+                check: "minimiseRecord({ learnerName: 'Zed Ray', ageYears: 12, taskId: 'T3', outcome: 'success', seconds: 50, notes: 'Zed finished' }, {}).participant === 'unassigned'",
+              },
             ],
             hints: [
               "Look up the code with codes[record.learnerName] and fall back to \"unassigned\".",
@@ -786,17 +990,17 @@ function minimiseRecord(record, codes) {
               type: "single",
               prompt: "During a session, a child says something suggesting they are being harmed at home and asks you not to tell anyone. What should you do?",
               options: [
-                "Stay calm, explain you must tell someone whose job is to keep children safe, and report it to the safeguarding lead following the school's procedure",
-                "Promise to keep it secret so the child continues to trust you, and note it in the research data",
                 "Ask detailed questions to find out exactly what happened before deciding what to do",
+                "Stay calm, explain you must tell someone whose job is to keep children safe, and report it to the safeguarding lead following the school's procedure",
                 "Ignore it, because safeguarding is the school's job, not the researcher's",
+                "Promise to keep it secret so the child continues to trust you, and note it in the research data",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: you cannot promise confidentiality for a risk of harm, and you follow the school's procedure.",
-                "You must not promise secrecy, and the disclosure does not belong in research data.",
                 "Investigating is not your role and can harm any later inquiry. Listen and report.",
+                "Correct: you cannot promise confidentiality for a risk of harm, and you follow the school's procedure.",
                 "Every adult working with children has a duty to pass on concerns.",
+                "You must not promise secrecy, and the disclosure does not belong in research data.",
               ],
               explain: "Confidentiality has limits when a child may be at risk. Listen, do not investigate, do not promise secrecy, and report through the school's procedure.",
             },
@@ -805,16 +1009,16 @@ function minimiseRecord(record, codes) {
               prompt: "Which choices apply data minimisation to a think-aloud study with 10-year-olds? Select all that apply.",
               options: [
                 "Record the screen and audio but not the webcam",
+                "Use participant codes in file names",
                 "Store age bands instead of dates of birth",
                 "Keep recordings indefinitely in case they are useful later",
-                "Use participant codes in file names",
               ],
-              answers: [0, 1, 3],
+              answers: [0, 1, 2],
               feedback: [
                 "Yes: faces are rarely needed to answer usability questions.",
+                "Yes: names in file names expose identities unnecessarily.",
                 "Yes: an age band answers the research question with less personal data.",
                 "No: data should have a stated deletion date tied to its purpose.",
-                "Yes: names in file names expose identities unnecessarily.",
               ],
               explain: "Collect only what the research questions need, replace identifiers with codes and bands, and delete on schedule.",
             },
@@ -885,9 +1089,18 @@ Assuming that because a school has approved the study, all legal and ethical que
 
 Keep a one-page "school agreement" that both sides sign: dates, participants, location, staff present, data handling and what the school receives. It prevents misunderstandings, gives the school something to show parents, and becomes part of your study's audit trail.`,
           keyTerms: [
-            { term: "Gatekeeper", definition: "A person or institution that controls access to participants, such as a head teacher." },
-            { term: "Ethics committee", definition: "A group that reviews research plans to protect participants; also called an institutional review board (IRB) in some countries." },
-            { term: "Teacher-researcher", definition: "A teacher who researches with their own pupils, which creates extra risk of pressure and biased responses." },
+            {
+              term: "Gatekeeper",
+              definition: "A person or institution that controls access to participants, such as a head teacher.",
+            },
+            {
+              term: "Ethics committee",
+              definition: "A group that reviews research plans to protect participants; also called an institutional review board (IRB) in some countries.",
+            },
+            {
+              term: "Teacher-researcher",
+              definition: "A teacher who researches with their own pupils, which creates extra risk of pressure and biased responses.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -895,31 +1108,48 @@ Keep a one-page "school agreement" that both sides sign: dates, participants, lo
             prompt: "Classify each plan detail for a school-based usability study.",
             categories: ["Good practice", "Needs changing"],
             items: [
-              { text: "Pupils who take part get extra break time that the rest of the class does not", category: "Needs changing" },
-              { text: "A teaching assistant, not the class teacher, explains the study and asks for assent", category: "Good practice" },
-              { text: "Sessions are scheduled in the week of end-of-year exams because pupils are already out of normal lessons", category: "Needs changing" },
-              { text: "The school receives a short summary of findings after the study", category: "Good practice" },
-              { text: "The researcher relies on the school's approval and skips parental consent for 8-year-olds", category: "Needs changing" },
-              { text: "Non-participants continue with a normal class activity so nobody stands out", category: "Good practice" },
+              {
+                text: "Pupils who take part get extra break time that the rest of the class does not",
+                category: "Needs changing",
+              },
+              {
+                text: "A teaching assistant, not the class teacher, explains the study and asks for assent",
+                category: "Good practice",
+              },
+              {
+                text: "Sessions are scheduled in the week of end-of-year exams because pupils are already out of normal lessons",
+                category: "Needs changing",
+              },
+              {
+                text: "The school receives a short summary of findings after the study",
+                category: "Good practice",
+              },
+              {
+                text: "The researcher relies on the school's approval and skips parental consent for 8-year-olds",
+                category: "Needs changing",
+              },
+              {
+                text: "Non-participants continue with a normal class activity so nobody stands out",
+                category: "Good practice",
+              },
             ],
-            explain:
-              "Good practice protects voluntary participation, fits the school calendar and gives value back. Rewards that only participants get, exam-week sessions and skipping consent all undermine the study's ethics.",
+            explain: "Good practice protects voluntary participation, fits the school calendar and gives value back. Rewards that only participants get, exam-week sessions and skipping consent all undermine the study's ethics.",
           },
           check: [
             {
               type: "single",
               prompt: "A teacher wants to test a new quiz app with her own class. What is the main ethical risk, and the best mitigation?",
               options: [
-                "Pupils may feel pressured or say what they think she wants to hear; ask a colleague to run the sessions and collect assent",
                 "Pupils may find the app too easy; use harder quiz questions",
                 "The sessions will take too long; run them during lunch without telling parents",
+                "Pupils may feel pressured or say what they think she wants to hear; ask a colleague to run the sessions and collect assent",
                 "There is no risk because the teacher already knows the pupils well",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: the teacher's authority can undermine voluntary participation and honest feedback.",
                 "Task difficulty is a design question, not the main ethical risk.",
                 "Running sessions without parental knowledge creates a serious ethical problem.",
+                "Correct: the teacher's authority can undermine voluntary participation and honest feedback.",
                 "Familiarity is exactly what creates the power dynamic.",
               ],
               explain: "Teacher-researchers hold authority over participants. Distancing the sessions from that authority protects voluntary and honest participation.",
@@ -940,17 +1170,17 @@ Keep a one-page "school agreement" that both sides sign: dates, participants, lo
             type: "single",
             prompt: "Which statement about consent and assent is correct?",
             options: [
-              "A child's refusal is respected even when a parent has consented",
-              "Assent is only needed for children over 12",
               "Once a parent consents, the child's agreement is a courtesy",
+              "Assent is only needed for children over 12",
               "Assent replaces the need for parental consent",
+              "A child's refusal is respected even when a parent has consented",
             ],
-            answer: 0,
+            answer: 3,
             feedback: [
-              "Correct: assent is genuine agreement, and refusal is honoured.",
-              "Assent should be sought from children of all ages, in age-appropriate language.",
               "Assent is not a courtesy; it can override the parent's consent for participation.",
+              "Assent should be sought from children of all ages, in age-appropriate language.",
               "For children below the relevant age, parental consent is still needed alongside assent.",
+              "Correct: assent is genuine agreement, and refusal is honoured.",
             ],
             explain: "Consent from a parent and assent from the child work together. Either one saying no means the child does not take part.",
           },
@@ -960,29 +1190,29 @@ Keep a one-page "school agreement" that both sides sign: dates, participants, lo
             prompt: "What is the best response?",
             options: [
               "Pause and ask gently whether they would like to keep going or stop now",
-              "Remind them that they agreed to take part and only two tasks remain",
               "Continue silently so as not to influence the think-aloud data",
               "Offer a sticker for finishing the remaining tasks",
+              "Remind them that they agreed to take part and only two tasks remain",
             ],
             answer: 0,
             feedback: [
               "Correct: non-verbal signs may mean withdrawal, so check in without pressure.",
-              "Reminding them of their agreement is pressure to continue.",
               "Data quality never outranks a participant's wellbeing and choice.",
               "A reward to keep going is an inducement that undermines withdrawal.",
+              "Reminding them of their agreement is pressure to continue.",
             ],
             explain: "Consent is ongoing. Watch for non-verbal signs of withdrawal and give a genuine choice to stop.",
           },
           {
             type: "multi",
             prompt: "Which items should normally be kept out of the study data and held only in the separate consent record? Select all that apply.",
-            options: ["Parent's email address", "Learner's full name", "Task outcome", "Age band"],
-            answers: [0, 1],
+            options: ["Parent's email address", "Age band", "Task outcome", "Learner's full name"],
+            answers: [0, 3],
             feedback: [
               "Yes: contact details are needed for consent and incentives, not analysis.",
-              "Yes: study data uses participant codes instead of names.",
-              "No: task outcomes are core study data.",
               "No: an age band is a minimised attribute that helps analysis.",
+              "No: task outcomes are core study data.",
+              "Yes: study data uses participant codes instead of names.",
             ],
             explain: "Keep identifying details in the consent record and link to study data only through a participant code.",
           },
@@ -996,7 +1226,14 @@ Keep a one-page "school agreement" that both sides sign: dates, participants, lo
             type: "debug",
             prompt: "This minimisation function is meant to remove direct identifiers. Click the line that leaks identifying data.",
             language: "javascript",
-            code: "function minimise(r, code) {\n  return {\n    participant: code,\n    ageBand: r.ageYears <= 10 ? \"8-10\" : \"11-13\",\n    email: r.email,\n    outcome: r.outcome,\n  };\n}",
+            code: `function minimise(r, code) {
+  return {
+    participant: code,
+    ageBand: r.ageYears <= 10 ? "8-10" : "11-13",
+    email: r.email,
+    outcome: r.outcome,
+  };
+}`,
             answerLine: 5,
             fix: "    // email removed: keep it only in the consent record",
             explain: "The email address is a direct identifier and is not needed to analyse task outcomes, so it should not be copied into study data.",
@@ -1005,17 +1242,17 @@ Keep a one-page "school agreement" that both sides sign: dates, participants, lo
             type: "single",
             prompt: "Why should pupils who take part not receive extra break time that their classmates miss?",
             options: [
-              "It pressures pupils to take part and singles out those who decline",
-              "Break time is not a valuable enough incentive",
-              "It makes the sessions harder to schedule",
               "It would bias the SUS scores downwards",
+              "It pressures pupils to take part and singles out those who decline",
+              "It makes the sessions harder to schedule",
+              "Break time is not a valuable enough incentive",
             ],
-            answer: 0,
+            answer: 1,
             feedback: [
-              "Correct: unequal privileges undermine voluntary participation and make non-participants stand out.",
-              "The issue is fairness and pressure, not the size of the reward.",
-              "Scheduling is not the ethical problem.",
               "If anything, rewards could bias ratings upwards, but the main issue is voluntariness.",
+              "Correct: unequal privileges undermine voluntary participation and make non-participants stand out.",
+              "Scheduling is not the ethical problem.",
+              "The issue is fairness and pressure, not the size of the reward.",
             ],
             explain: "Rewards in schools must not create pressure to take part or disadvantage pupils who say no.",
           },
@@ -1105,9 +1342,18 @@ A complete plan, usually one to three pages, covers:
 
 Share the plan with stakeholders before recruiting. Ask each of them: "If we answered these questions, would you know what to do next?" If someone says no, a question is missing or vague. That conversation is far cheaper than discovering after six sessions that the study answered the wrong question.`,
           keyTerms: [
-            { term: "Formative study", definition: "A study that aims to find and understand problems so the design can be improved." },
-            { term: "Summative study", definition: "A study that measures how well a design performs, often against a benchmark or previous version." },
-            { term: "Research question", definition: "A specific, answerable question about users and tasks whose answer informs a decision." },
+            {
+              term: "Formative study",
+              definition: "A study that aims to find and understand problems so the design can be improved.",
+            },
+            {
+              term: "Summative study",
+              definition: "A study that measures how well a design performs, often against a benchmark or previous version.",
+            },
+            {
+              term: "Research question",
+              definition: "A specific, answerable question about users and tasks whose answer informs a decision.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -1115,32 +1361,49 @@ Share the plan with stakeholders before recruiting. Ask each of them: "If we ans
             prompt: "Classify each research question as too vague to plan from, or specific enough to turn into tasks and measures.",
             categories: ["Too vague", "Specific and answerable"],
             items: [
-              { text: "Is the reading app good for children?", category: "Too vague" },
-              { text: "Can parents find this week's homework on a phone without logging in more than once?", category: "Specific and answerable" },
-              { text: "Test the new teacher dashboard", category: "Too vague" },
-              { text: "Do learners aged 10 to 11 notice the feedback message after a wrong answer in the fractions activity?", category: "Specific and answerable" },
-              { text: "What do users think of the app?", category: "Too vague" },
-              { text: "Can administrators correct a failed roster import without contacting support?", category: "Specific and answerable" },
+              {
+                text: "Is the reading app good for children?",
+                category: "Too vague",
+              },
+              {
+                text: "Can parents find this week's homework on a phone without logging in more than once?",
+                category: "Specific and answerable",
+              },
+              {
+                text: "Test the new teacher dashboard",
+                category: "Too vague",
+              },
+              {
+                text: "Do learners aged 10 to 11 notice the feedback message after a wrong answer in the fractions activity?",
+                category: "Specific and answerable",
+              },
+              {
+                text: "What do users think of the app?",
+                category: "Too vague",
+              },
+              {
+                text: "Can administrators correct a failed roster import without contacting support?",
+                category: "Specific and answerable",
+              },
             ],
-            explain:
-              "Answerable questions name a user group, a goal and what success looks like. Vague questions name the app or a feature without saying who is trying to do what.",
+            explain: "Answerable questions name a user group, a goal and what success looks like. Vague questions name the app or a feature without saying who is trying to do what.",
           },
           check: [
             {
               type: "single",
               prompt: "A team wants to find out why teachers abandon the assignment feature, so it can redesign it. What kind of study fits best?",
               options: [
-                "A formative, mostly qualitative study with a small number of teachers",
-                "A summative study with 40 teachers to measure the abandonment rate precisely",
                 "An A/B test of two random button colours",
                 "A survey asking teachers to rate the feature from 1 to 10",
+                "A formative, mostly qualitative study with a small number of teachers",
+                "A summative study with 40 teachers to measure the abandonment rate precisely",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: understanding why something fails, in order to redesign it, is formative work.",
-                "Precise measurement does not explain why teachers abandon the feature.",
                 "An A/B test without understanding the problem tests a guess.",
                 "A rating says how teachers feel, not why the feature fails.",
+                "Correct: understanding why something fails, in order to redesign it, is formative work.",
+                "Precise measurement does not explain why teachers abandon the feature.",
               ],
               explain: "Formative studies find and explain problems. Summative studies measure performance once you know what to measure.",
             },
@@ -1211,24 +1474,50 @@ Choosing unmoderated remote testing for young children because it is cheap. Chil
 
 In your study plan, justify each method in one sentence that names the research question and the participant group. If you cannot write that sentence, the method probably does not fit.`,
           keyTerms: [
-            { term: "Moderated test", definition: "A session in which a facilitator gives tasks, observes and asks follow-up questions." },
-            { term: "Cognitive walkthrough", definition: "An inspection that steps through a task as a new user, asking four questions at each step." },
-            { term: "Cluster randomisation", definition: "Assigning whole groups, such as classes, to conditions because individuals within a group influence each other." },
-            { term: "Within-subjects design", definition: "A comparison in which each participant tries every design, usually in a counterbalanced order." },
+            {
+              term: "Moderated test",
+              definition: "A session in which a facilitator gives tasks, observes and asks follow-up questions.",
+            },
+            {
+              term: "Cognitive walkthrough",
+              definition: "An inspection that steps through a task as a new user, asking four questions at each step.",
+            },
+            {
+              term: "Cluster randomisation",
+              definition: "Assigning whole groups, such as classes, to conditions because individuals within a group influence each other.",
+            },
+            {
+              term: "Within-subjects design",
+              definition: "A comparison in which each participant tries every design, usually in a counterbalanced order.",
+            },
           ],
           exercise: {
             type: "match",
             title: "Match each need to a method",
             prompt: "Match each research need for an educational app to the method that fits it best.",
             pairs: [
-              ["Find out why 7-year-olds struggle to start an activity", "Moderated, in-person think-aloud sessions"],
-              ["Check whether occasional users can learn a new task flow, before recruiting anyone", "Cognitive walkthrough"],
-              ["Get quick feedback from 30 teachers in different regions on a simple settings task", "Unmoderated remote test"],
-              ["Catch obvious interface problems cheaply before testing with pupils", "Heuristic evaluation"],
-              ["Compare first-activity completion between two onboarding designs across hundreds of classes", "A/B test randomised by class"],
+              [
+                "Find out why 7-year-olds struggle to start an activity",
+                "Moderated, in-person think-aloud sessions",
+              ],
+              [
+                "Check whether occasional users can learn a new task flow, before recruiting anyone",
+                "Cognitive walkthrough",
+              ],
+              [
+                "Get quick feedback from 30 teachers in different regions on a simple settings task",
+                "Unmoderated remote test",
+              ],
+              [
+                "Catch obvious interface problems cheaply before testing with pupils",
+                "Heuristic evaluation",
+              ],
+              [
+                "Compare first-activity completion between two onboarding designs across hundreds of classes",
+                "A/B test randomised by class",
+              ],
             ],
-            explain:
-              "Methods fit questions and participants. Children and 'why' questions need moderation; inspections protect participants' time; unmoderated testing suits simple adult tasks at scale; A/B tests need large numbers and cluster randomisation in schools.",
+            explain: "Methods fit questions and participants. Children and 'why' questions need moderation; inspections protect participants' time; unmoderated testing suits simple adult tasks at scale; A/B tests need large numbers and cluster randomisation in schools.",
           },
           check: [
             {
@@ -1236,17 +1525,17 @@ In your study plan, justify each method in one sentence that names the research 
               scenario: "A start-up wants to A/B test two versions of a phonics game with 40 pupils from two classes in one school, randomising individual pupils, to prove which version improves reading.",
               prompt: "What is the strongest concern with this plan?",
               options: [
-                "Pupils in the same class influence each other, the sample is small, and a single study like this cannot prove a learning effect",
-                "A/B tests should always be run with exactly 5 users per version",
                 "The test should be unmoderated so pupils behave naturally",
                 "Randomising individuals is always better than randomising classes",
+                "A/B tests should always be run with exactly 5 users per version",
+                "Pupils in the same class influence each other, the sample is small, and a single study like this cannot prove a learning effect",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: clustering, small samples and the leap to proving learning all undermine the plan.",
-                "Five users per version is a qualitative heuristic and does not apply to A/B tests.",
                 "Moderation is not the core problem here, and young pupils usually need it anyway.",
                 "In classrooms, randomising individuals ignores the fact that classmates share teaching and help each other.",
+                "Five users per version is a qualitative heuristic and does not apply to A/B tests.",
+                "Correct: clustering, small samples and the leap to proving learning all undermine the plan.",
               ],
               explain: "Classroom A/B tests need cluster randomisation and large samples, and proving learning effects needs a proper learning evaluation.",
             },
@@ -1258,8 +1547,16 @@ In your study plan, justify each method in one sentence that names the research 
             "Justify each method by naming the research question and participant group it serves.",
           ],
           resources: [
-            { title: "Evaluate Interface Learnability with Cognitive Walkthroughs (NN/g)", url: "https://www.nngroup.com/articles/cognitive-walkthroughs/", note: "The four walkthrough questions" },
-            { title: "Heuristic Evaluations: How to Conduct (NN/g)", url: "https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/", note: "Step-by-step process with independent evaluators" },
+            {
+              title: "Evaluate Interface Learnability with Cognitive Walkthroughs (NN/g)",
+              url: "https://www.nngroup.com/articles/cognitive-walkthroughs/",
+              note: "The four walkthrough questions",
+            },
+            {
+              title: "Heuristic Evaluations: How to Conduct (NN/g)",
+              url: "https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/",
+              note: "Step-by-step process with independent evaluators",
+            },
           ],
         },
         {
@@ -1329,9 +1626,18 @@ When you need a number, such as a task success rate or a SUS score to report to 
 
 For a typical formative round of an educational app, a defensible plan might be five learners from the target age band and three or four teachers, with a second round after fixes. Write the reasoning into your plan: which groups, how many each, and why that is enough for finding problems but not for measurement.`,
           keyTerms: [
-            { term: "Participant criteria", definition: "The characteristics that make someone eligible or ineligible to represent a user group in a study." },
-            { term: "Problem discovery rate (L)", definition: "In the Nielsen and Landauer model, the average proportion of usability problems a single participant reveals." },
-            { term: "Margin of error", definition: "Half the width of a confidence interval; how far the true value may plausibly lie from the estimate." },
+            {
+              term: "Participant criteria",
+              definition: "The characteristics that make someone eligible or ineligible to represent a user group in a study.",
+            },
+            {
+              term: "Problem discovery rate (L)",
+              definition: "In the Nielsen and Landauer model, the average proportion of usability problems a single participant reveals.",
+            },
+            {
+              term: "Margin of error",
+              definition: "Half the width of a confidence interval; how far the true value may plausibly lie from the estimate.",
+            },
           ],
           exercise: {
             type: "code",
@@ -1364,11 +1670,26 @@ function usersNeeded(L, target) {
 }
 `,
             tests: [
-              { name: "five users with L = 0.31 find about 84.4%", check: "Math.abs(problemsFound(0.31, 5) - 0.8436) < 0.0005" },
-              { name: "one user finds exactly L", check: "Math.abs(problemsFound(0.31, 1) - 0.31) < 1e-12" },
-              { name: "an 85% target needs six users when L = 0.31", check: "usersNeeded(0.31, 0.85) === 6" },
-              { name: "a 99% target needs 13 users when L = 0.31", check: "usersNeeded(0.31, 0.99) === 13" },
-              { name: "a lower discovery rate needs many more users", check: "usersNeeded(0.1, 0.85) === 19" },
+              {
+                name: "five users with L = 0.31 find about 84.4%",
+                check: "Math.abs(problemsFound(0.31, 5) - 0.8436) < 0.0005",
+              },
+              {
+                name: "one user finds exactly L",
+                check: "Math.abs(problemsFound(0.31, 1) - 0.31) < 1e-12",
+              },
+              {
+                name: "an 85% target needs six users when L = 0.31",
+                check: "usersNeeded(0.31, 0.85) === 6",
+              },
+              {
+                name: "a 99% target needs 13 users when L = 0.31",
+                check: "usersNeeded(0.31, 0.99) === 13",
+              },
+              {
+                name: "a lower discovery rate needs many more users",
+                check: "usersNeeded(0.1, 0.85) === 19",
+              },
             ],
             hints: [
               "In JavaScript, ** is the exponent operator: (1 - L) ** n.",
@@ -1381,17 +1702,17 @@ function usersNeeded(L, target) {
               type: "multi",
               prompt: "Which statements about the five-user guideline are accurate? Select all that apply.",
               options: [
-                "It is based on a model in which each participant finds, on average, about 31% of problems",
-                "Nielsen recommended iterative rounds, such as three rounds of five, rather than one large study",
-                "It means five participants are enough to measure a reliable SUS score",
                 "With three distinct user groups, Nielsen suggested about three participants from each group",
+                "Nielsen recommended iterative rounds, such as three rounds of five, rather than one large study",
+                "It is based on a model in which each participant finds, on average, about 31% of problems",
+                "It means five participants are enough to measure a reliable SUS score",
               ],
-              answers: [0, 1, 3],
+              answers: [0, 1, 2],
               feedback: [
-                "Yes: L = 0.31 was the average discovery rate Nielsen reported.",
-                "Yes: the point of the article was iteration, testing fixes in later rounds.",
-                "No: the model is about finding problems, not measuring metrics.",
                 "Yes: his article recommends three per group when there are three or more groups.",
+                "Yes: the point of the article was iteration, testing fixes in later rounds.",
+                "Yes: L = 0.31 was the average discovery rate Nielsen reported.",
+                "No: the model is about finding problems, not measuring metrics.",
               ],
               explain: "The five-user guideline is a model for discovering problems in one group per round, not a rule for measurement.",
             },
@@ -1403,8 +1724,16 @@ function usersNeeded(L, target) {
             "Quantitative studies need far more participants, around 40 in current NN/g guidance.",
           ],
           resources: [
-            { title: "Why You Only Need to Test with 5 Users (NN/g)", url: "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/", note: "The original 2000 article, including guidance for several user groups" },
-            { title: "Why 5 Participants Are Okay in a Qualitative Study, but Not in a Quantitative One (NN/g)", url: "https://www.nngroup.com/articles/5-test-users-qual-quant/", note: "Budiu's explanation of the difference" },
+            {
+              title: "Why You Only Need to Test with 5 Users (NN/g)",
+              url: "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/",
+              note: "The original 2000 article, including guidance for several user groups",
+            },
+            {
+              title: "Why 5 Participants Are Okay in a Qualitative Study, but Not in a Quantitative One (NN/g)",
+              url: "https://www.nngroup.com/articles/5-test-users-qual-quant/",
+              note: "Budiu's explanation of the difference",
+            },
           ],
         },
         {
@@ -1471,9 +1800,18 @@ Making the incentive conditional on completion, such as "a £10 voucher when you
 
 Include in your study plan a recruitment table with each group, its criteria, its quota, the source of candidates, reserves and the incentive. It makes your sample visible to reviewers, and it lets you report exactly how far your actual sample matched the plan.`,
           keyTerms: [
-            { term: "Screener", definition: "A short questionnaire that decides whether a candidate is eligible and which group they belong to." },
-            { term: "Quota", definition: "The number of participants needed from a particular group." },
-            { term: "Convenience sample", definition: "Participants chosen because they are easy to reach, who often differ systematically from typical users." },
+            {
+              term: "Screener",
+              definition: "A short questionnaire that decides whether a candidate is eligible and which group they belong to.",
+            },
+            {
+              term: "Quota",
+              definition: "The number of participants needed from a particular group.",
+            },
+            {
+              term: "Convenience sample",
+              definition: "Participants chosen because they are easy to reach, who often differ systematically from typical users.",
+            },
           ],
           exercise: {
             type: "code",
@@ -1515,10 +1853,22 @@ Return \`{ selected, shortfall }\`, where \`selected\` is an array of ids in sel
 }
 `,
             tests: [
-              { name: "matches the worked example", check: "(() => { const r = selectParticipants([{ id: 'c1', group: 'learner-8-10', relatedToTeam: false, available: true }, { id: 'c2', group: 'teacher', relatedToTeam: true, available: true }, { id: 'c3', group: 'learner-8-10', relatedToTeam: false, available: false }, { id: 'c4', group: 'learner-8-10', relatedToTeam: false, available: true }, { id: 'c5', group: 'learner-8-10', relatedToTeam: false, available: true }], { 'learner-8-10': 2, teacher: 1 }); return JSON.stringify(r.selected) === '[\"c1\",\"c4\"]' && JSON.stringify(r.shortfall) === '{\"teacher\":1}'; })()" },
-              { name: "filled quotas give an empty shortfall", check: "JSON.stringify(selectParticipants([{ id: 'a', group: 'teacher', relatedToTeam: false, available: true }], { teacher: 1 }).shortfall) === '{}'" },
-              { name: "groups without a quota are ignored", check: "selectParticipants([{ id: 'p', group: 'parent', relatedToTeam: false, available: true }], { teacher: 1 }).selected.length === 0" },
-              { name: "an empty candidate list reports every quota as a shortfall", check: "JSON.stringify(selectParticipants([], { teacher: 2, 'learner-8-10': 3 }).shortfall) === '{\"teacher\":2,\"learner-8-10\":3}'" },
+              {
+                name: "matches the worked example",
+                check: "(() => { const r = selectParticipants([{ id: 'c1', group: 'learner-8-10', relatedToTeam: false, available: true }, { id: 'c2', group: 'teacher', relatedToTeam: true, available: true }, { id: 'c3', group: 'learner-8-10', relatedToTeam: false, available: false }, { id: 'c4', group: 'learner-8-10', relatedToTeam: false, available: true }, { id: 'c5', group: 'learner-8-10', relatedToTeam: false, available: true }], { 'learner-8-10': 2, teacher: 1 }); return JSON.stringify(r.selected) === '[\"c1\",\"c4\"]' && JSON.stringify(r.shortfall) === '{\"teacher\":1}'; })()",
+              },
+              {
+                name: "filled quotas give an empty shortfall",
+                check: "JSON.stringify(selectParticipants([{ id: 'a', group: 'teacher', relatedToTeam: false, available: true }], { teacher: 1 }).shortfall) === '{}'",
+              },
+              {
+                name: "groups without a quota are ignored",
+                check: "selectParticipants([{ id: 'p', group: 'parent', relatedToTeam: false, available: true }], { teacher: 1 }).selected.length === 0",
+              },
+              {
+                name: "an empty candidate list reports every quota as a shortfall",
+                check: "JSON.stringify(selectParticipants([], { teacher: 2, 'learner-8-10': 3 }).shortfall) === '{\"teacher\":2,\"learner-8-10\":3}'",
+              },
             ],
             hints: [
               "Keep a counts object that records how many you have selected per group.",
@@ -1533,15 +1883,15 @@ Return \`{ selected, shortfall }\`, where \`selected\` is an array of ids in sel
               options: [
                 "A small book voucher given to each family for taking part, whether or not the child finishes",
                 "A games console prize draw for children who complete every task",
-                "Extra merit points on the school's reward chart for participants",
                 "No incentive is ever appropriate for children",
+                "Extra merit points on the school's reward chart for participants",
               ],
               answer: 0,
               feedback: [
                 "Correct: it is proportionate, goes through the family, and does not depend on completion.",
                 "Large, conditional prizes pressure children to continue and undermine withdrawal.",
-                "School rewards mix the study with school authority and disadvantage non-participants.",
                 "Small, proportionate thank-yous are acceptable and widely used.",
+                "School rewards mix the study with school authority and disadvantage non-participants.",
               ],
               explain: "Incentives should be proportionate, unconditional on completion, and kept separate from school rewards.",
             },
@@ -1568,17 +1918,17 @@ Return \`{ selected, shortfall }\`, where \`selected\` is an array of ids in sel
             scenario: "A team will test a homework app used by pupils aged 11 to 13, their teachers and their parents. The product manager says: \"Five users find 85% of problems, so let's recruit five people in total.\"",
             prompt: "What is the best response?",
             options: [
-              "Recruit participants from each group, roughly three or four per group, and plan a second round after fixes",
-              "Five in total is correct because the rule applies to the whole product",
-              "Recruit 40 participants from each group because usability studies need large samples",
               "Test only with teachers, because they can speak for pupils and parents",
+              "Recruit participants from each group, roughly three or four per group, and plan a second round after fixes",
+              "Recruit 40 participants from each group because usability studies need large samples",
+              "Five in total is correct because the rule applies to the whole product",
             ],
-            answer: 0,
+            answer: 1,
             feedback: [
-              "Correct: the model applies per user group, and iteration matters more than one big round.",
-              "Five people spread over three groups gives one or two per group, which misses group-specific problems.",
-              "Forty per group is for quantitative measurement, not formative problem finding.",
               "Teachers' views about other groups are predictions, not observations.",
+              "Correct: the model applies per user group, and iteration matters more than one big round.",
+              "Forty per group is for quantitative measurement, not formative problem finding.",
+              "Five people spread over three groups gives one or two per group, which misses group-specific problems.",
             ],
             explain: "With several distinct groups, recruit a few from each group per round and iterate.",
           },
@@ -1586,17 +1936,17 @@ Return \`{ selected, shortfall }\`, where \`selected\` is an array of ids in sel
             type: "single",
             prompt: "Why is unmoderated remote testing a poor fit for 6-year-old learners?",
             options: [
+              "Remote tests are illegal with children",
+              "Six-year-olds always perform better when nobody is watching",
               "They may not read written tasks reliably, can get stuck or upset with no adult present, and their wellbeing cannot be checked",
               "Unmoderated tools cannot record touchscreens",
-              "Six-year-olds always perform better when nobody is watching",
-              "Remote tests are illegal with children",
             ],
-            answer: 0,
+            answer: 2,
             feedback: [
+              "Remote sessions with children can be done with an adult present; there is no blanket legal ban.",
+              "Being unobserved does not make young children's data more reliable.",
               "Correct: data quality and wellbeing both depend on an adult being present.",
               "Many tools can record touchscreens; the issue is the participants' needs.",
-              "Being unobserved does not make young children's data more reliable.",
-              "Remote sessions with children can be done with an adult present; there is no blanket legal ban.",
             ],
             explain: "Young children need moderation for both reliable tasks and safeguarding.",
           },
@@ -1604,7 +1954,11 @@ Return \`{ selected, shortfall }\`, where \`selected\` is an array of ids in sel
             type: "code",
             prompt: "Complete the loop condition so the function returns the smallest number of users that reaches the target.",
             language: "javascript",
-            code: "let n = 1;\nwhile (problemsFound(L, n) ____ target) {\n  n += 1;\n}\nreturn n;",
+            code: `let n = 1;
+while (problemsFound(L, n) ____ target) {
+  n += 1;
+}
+return n;`,
             accept: ["<"],
             explain: "Keep increasing n while the proportion found is still below the target. The loop stops at the first n that reaches it.",
           },
@@ -1612,17 +1966,17 @@ Return \`{ selected, shortfall }\`, where \`selected\` is an array of ids in sel
             type: "multi",
             prompt: "Which are good reasons to run a cognitive walkthrough before testing with pupils? Select all that apply.",
             options: [
-              "It focuses on learnability for new or occasional users",
-              "It finds some problems without using children's time",
-              "It reliably predicts what 7-year-olds will do, so testing becomes unnecessary",
               "It can be done on an early prototype",
+              "It focuses on learnability for new or occasional users",
+              "It reliably predicts what 7-year-olds will do, so testing becomes unnecessary",
+              "It finds some problems without using children's time",
             ],
             answers: [0, 1, 3],
             feedback: [
-              "Yes: walkthroughs ask whether a new user would know what to do at each step.",
-              "Yes: inspections protect participants' time for problems only they can reveal.",
-              "No: experts are poor predictors of children's behaviour, so testing is still needed.",
               "Yes: it needs only a task and a prototype or design.",
+              "Yes: walkthroughs ask whether a new user would know what to do at each step.",
+              "No: experts are poor predictors of children's behaviour, so testing is still needed.",
+              "Yes: inspections protect participants' time for problems only they can reveal.",
             ],
             explain: "Inspections are an efficient first pass, but they complement rather than replace testing with real users.",
           },
@@ -1705,9 +2059,18 @@ Order tasks the way they happen in real use, such as logging in before practisin
 
 For each task, write the scenario, the research question it answers, the success criteria and the expected path. Keep the expected path in the moderator guide only, never on the participant's card, so observers know what to watch for without the participant seeing it.`,
           keyTerms: [
-            { term: "Task scenario", definition: "A short, realistic description of a goal that a participant tries to achieve, without revealing how." },
-            { term: "Leading wording", definition: "Words in a task or question that hint at the answer, the path or the expected judgement." },
-            { term: "Success criteria", definition: "A clear statement of what counts as completing a task, written before sessions begin." },
+            {
+              term: "Task scenario",
+              definition: "A short, realistic description of a goal that a participant tries to achieve, without revealing how.",
+            },
+            {
+              term: "Leading wording",
+              definition: "Words in a task or question that hint at the answer, the path or the expected judgement.",
+            },
+            {
+              term: "Success criteria",
+              definition: "A clear statement of what counts as completing a task, written before sessions begin.",
+            },
           ],
           exercise: {
             type: "code",
@@ -1749,11 +2112,26 @@ function leadingTerms(scenario, uiLabels) {
 }
 `,
             tests: [
-              { name: "matches the example", check: "JSON.stringify(leadingTerms('Just click Start to begin.', ['Start', 'My Words'])) === '[\"click\",\"just\",\"start\"]'" },
-              { name: "matches multi-word labels", check: "JSON.stringify(leadingTerms('Open my words and practise.', ['My Words'])) === '[\"my words\"]'" },
-              { name: "matches whole words only", check: "leadingTerms('Tapping on justice is not leading.', []).length === 0" },
-              { name: "a neutral scenario has no terms", check: "leadingTerms(\"Your teacher says it's time for spelling. Get ready to practise today's words.\", ['Practice', 'Start', 'My Words']).length === 0" },
-              { name: "removes duplicates and ignores case", check: "JSON.stringify(leadingTerms('EASY, easy, Easy!', [])) === '[\"easy\"]'" },
+              {
+                name: "matches the example",
+                check: "JSON.stringify(leadingTerms('Just click Start to begin.', ['Start', 'My Words'])) === '[\"click\",\"just\",\"start\"]'",
+              },
+              {
+                name: "matches multi-word labels",
+                check: "JSON.stringify(leadingTerms('Open my words and practise.', ['My Words'])) === '[\"my words\"]'",
+              },
+              {
+                name: "matches whole words only",
+                check: "leadingTerms('Tapping on justice is not leading.', []).length === 0",
+              },
+              {
+                name: "a neutral scenario has no terms",
+                check: "leadingTerms(\"Your teacher says it's time for spelling. Get ready to practise today's words.\", ['Practice', 'Start', 'My Words']).length === 0",
+              },
+              {
+                name: "removes duplicates and ignores case",
+                check: "JSON.stringify(leadingTerms('EASY, easy, Easy!', [])) === '[\"easy\"]'",
+              },
             ],
             hints: [
               "Lower-case the text and replace every run of non-letters and non-digits with a single space.",
@@ -1766,17 +2144,17 @@ function leadingTerms(scenario, uiLabels) {
               type: "single",
               prompt: "Which task scenario for a teacher is the least leading?",
               options: [
-                "The lesson has just ended. Find out which pupils still need to finish today's activity.",
+                "Use the dashboard to see the incomplete list.",
                 "Open the Class Progress page and filter by Incomplete.",
                 "Quickly and easily check who hasn't finished.",
-                "Use the dashboard to see the incomplete list.",
+                "The lesson has just ended. Find out which pupils still need to finish today's activity.",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: it gives realistic context and a clear goal without naming controls.",
+                "\"Dashboard\" and \"incomplete list\" point at specific interface elements.",
                 "This names the page and the filter, so it tests following instructions.",
                 "\"Quickly and easily\" adds pressure and implies the task should be simple.",
-                "\"Dashboard\" and \"incomplete list\" point at specific interface elements.",
+                "Correct: it gives realistic context and a clear goal without naming controls.",
               ],
               explain: "Neutral scenarios describe the user's goal and context in their own words, not the interface's.",
             },
@@ -1788,7 +2166,11 @@ function leadingTerms(scenario, uiLabels) {
             "Keep the expected path in the moderator guide, never on the participant's task card.",
           ],
           resources: [
-            { title: "Task Scenarios for Usability Testing (NN/g)", url: "https://www.nngroup.com/articles/task-scenarios-usability-testing/", note: "Guidance on realistic, actionable, non-leading tasks" },
+            {
+              title: "Task Scenarios for Usability Testing (NN/g)",
+              url: "https://www.nngroup.com/articles/task-scenarios-usability-testing/",
+              note: "Guidance on realistic, actionable, non-leading tasks",
+            },
           ],
         },
         {
@@ -1854,9 +2236,18 @@ Packing in as many tasks as possible because "we have the child for 25 minutes".
 
 Write the script and guide as one document with clearly marked "read aloud" boxes. Print it for in-person sessions. The day before the first session, read it aloud with a stopwatch: it is the fastest way to discover that your timings are fiction.`,
           keyTerms: [
-            { term: "Test script", definition: "The ordered plan for a session, including the words the facilitator reads aloud." },
-            { term: "Moderator guide", definition: "The facilitator's reference for each task: success criteria, expected path, prompts, time limits, assists and stop rules." },
-            { term: "Debrief", definition: "The closing part of a session in which participants reflect and ask questions." },
+            {
+              term: "Test script",
+              definition: "The ordered plan for a session, including the words the facilitator reads aloud.",
+            },
+            {
+              term: "Moderator guide",
+              definition: "The facilitator's reference for each task: success criteria, expected path, prompts, time limits, assists and stop rules.",
+            },
+            {
+              term: "Debrief",
+              definition: "The closing part of a session in which participants reflect and ask questions.",
+            },
           ],
           exercise: {
             type: "order",
@@ -1872,25 +2263,24 @@ Write the script and guide as one document with clearly marked "read aloud" boxe
               "Debrief questions",
               "Thanks and incentive",
             ],
-            explain:
-              "Preparation comes before the participant arrives. Consent and assent must come before anything is recorded or attempted. Warm-up and practice prepare the participant for think-aloud tasks, and reflection and thanks close the session.",
+            explain: "Preparation comes before the participant arrives. Consent and assent must come before anything is recorded or attempted. Warm-up and practice prepare the participant for think-aloud tasks, and reflection and thanks close the session.",
           },
           check: [
             {
               type: "multi",
               prompt: "Which parts of a script should the facilitator read word for word? Select all that apply.",
               options: [
-                "The consent and assent explanation",
-                "Each task scenario",
                 "Warm-up small talk about favourite apps",
+                "Each task scenario",
                 "The think-aloud instructions",
+                "The consent and assent explanation",
               ],
-              answers: [0, 1, 3],
+              answers: [1, 2, 3],
               feedback: [
-                "Yes: participants must all receive the same information about the study.",
-                "Yes: wording changes what participants understand about the goal.",
                 "No: warm-up can be flexible, as long as it stays neutral.",
+                "Yes: wording changes what participants understand about the goal.",
                 "Yes: different instructions produce different amounts and kinds of talk.",
+                "Yes: participants must all receive the same information about the study.",
               ],
               explain: "Read aloud anything that affects what participants understand or do; keep the rest flexible but neutral.",
             },
@@ -1958,9 +2348,18 @@ Update the script, guide, data sheet and timings. Record each change and why in 
 
 Schedule the pilot at least a few days before the first real session, not the morning of it. Changes such as rewording task cards, reprinting consent forms or fixing the recording set-up take time, and some, such as changes to what you record, may need you to update information sheets or seek fresh approval.`,
           keyTerms: [
-            { term: "Pilot session", definition: "A full rehearsal of a study to find problems with tasks, timing, technology and data capture." },
-            { term: "Change log", definition: "A record of each change made to study materials, with the reason." },
-            { term: "Freezing materials", definition: "Keeping tasks and script unchanged once real sessions begin, so participants receive the same study." },
+            {
+              term: "Pilot session",
+              definition: "A full rehearsal of a study to find problems with tasks, timing, technology and data capture.",
+            },
+            {
+              term: "Change log",
+              definition: "A record of each change made to study materials, with the reason.",
+            },
+            {
+              term: "Freezing materials",
+              definition: "Keeping tasks and script unchanged once real sessions begin, so participants receive the same study.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -1968,15 +2367,32 @@ Schedule the pilot at least a few days before the first real session, not the mo
             prompt: "Each observation comes from a pilot session. Decide whether it shows a problem with the study materials or a finding about the app.",
             categories: ["Fix the study", "Finding about the app"],
             items: [
-              { text: "The participant asked what 'module' meant in the task card", category: "Fix the study" },
-              { text: "The participant understood the goal but could not find the settings menu", category: "Finding about the app" },
-              { text: "The screen recording had no audio", category: "Fix the study" },
-              { text: "The session overran by 12 minutes because there were too many tasks", category: "Fix the study" },
-              { text: "The participant tapped the decorative star three times expecting it to start the game", category: "Finding about the app" },
-              { text: "The data sheet had no column for the number of assists given", category: "Fix the study" },
+              {
+                text: "The participant asked what 'module' meant in the task card",
+                category: "Fix the study",
+              },
+              {
+                text: "The participant understood the goal but could not find the settings menu",
+                category: "Finding about the app",
+              },
+              {
+                text: "The screen recording had no audio",
+                category: "Fix the study",
+              },
+              {
+                text: "The session overran by 12 minutes because there were too many tasks",
+                category: "Fix the study",
+              },
+              {
+                text: "The participant tapped the decorative star three times expecting it to start the game",
+                category: "Finding about the app",
+              },
+              {
+                text: "The data sheet had no column for the number of assists given",
+                category: "Fix the study",
+              },
             ],
-            explain:
-              "Problems with wording, timing, equipment and data capture belong to the study and should be fixed before real sessions. Difficulties achieving a goal that the participant understood are findings about the app and should be kept.",
+            explain: "Problems with wording, timing, equipment and data capture belong to the study and should be fixed before real sessions. Difficulties achieving a goal that the participant understood are findings about the app and should be kept.",
           },
           check: [
             {
@@ -1985,16 +2401,16 @@ Schedule the pilot at least a few days before the first real session, not the mo
               prompt: "What should the team do?",
               options: [
                 "Keep the task as it is and record the difficulty as an app finding",
-                "Reword the task as suggested so the next sessions run more smoothly",
                 "Drop the task because it is too hard",
                 "Give the next participants a tutorial on the Progress tab first",
+                "Reword the task as suggested so the next sessions run more smoothly",
               ],
               answer: 0,
               feedback: [
                 "Correct: the teacher understood the goal, so the failure is evidence about the app.",
-                "Naming the tab would hide the very problem the study should reveal.",
                 "Dropping it removes evidence about an important teacher task.",
                 "A tutorial changes what the study tests and hides the discoverability problem.",
+                "Naming the tab would hide the very problem the study should reveal.",
               ],
               explain: "Fix the study only when the problem is in the study. A participant who understands the goal but cannot achieve it has revealed an app problem.",
             },
@@ -2006,7 +2422,11 @@ Schedule the pilot at least a few days before the first real session, not the mo
             "Do not soften tasks that reveal genuine app problems; fix only the study's own problems.",
           ],
           resources: [
-            { title: "Pilot Testing: Getting It Right (Before) the First Time (NN/g)", url: "https://www.nngroup.com/articles/pilot-testing/", note: "Why and how to pilot usability studies" },
+            {
+              title: "Pilot Testing: Getting It Right (Before) the First Time (NN/g)",
+              url: "https://www.nngroup.com/articles/pilot-testing/",
+              note: "Why and how to pilot usability studies",
+            },
           ],
         },
       ],
@@ -2017,7 +2437,10 @@ Schedule the pilot at least a few days before the first real session, not the mo
             type: "debug",
             prompt: "This set of task cards for 8-year-olds should contain only neutral scenarios. Click the line that is leading.",
             language: "text",
-            code: "Task 1: Your teacher says it's time for spelling. Get ready to practise today's words.\nTask 2: You didn't hear a word properly. Try to hear it again.\nTask 3: Just tap the gold Trophy button to see your prizes.\nTask 4: You want to know how many words you got right today.",
+            code: `Task 1: Your teacher says it's time for spelling. Get ready to practise today's words.
+Task 2: You didn't hear a word properly. Try to hear it again.
+Task 3: Just tap the gold Trophy button to see your prizes.
+Task 4: You want to know how many words you got right today.`,
             answerLine: 3,
             fix: "Task 3: You want to see the prizes you've won this week.",
             explain: "Task 3 names the control (\"Trophy button\"), describes the gesture and adds \"just\", which tells the child exactly what to do and implies it is easy.",
@@ -2026,17 +2449,17 @@ Schedule the pilot at least a few days before the first real session, not the mo
             type: "single",
             prompt: "Why should the expected path for each task appear in the moderator guide but not on the participant's task card?",
             options: [
+              "Because the expected path is confidential company information",
               "So observers know what to watch for without revealing the solution to the participant",
               "Because task cards must fit on one line",
               "So the participant can be marked wrong when they take a different path",
-              "Because the expected path is confidential company information",
             ],
-            answer: 0,
+            answer: 1,
             feedback: [
+              "Confidentiality is not the issue; avoiding leading is.",
               "Correct: the path helps observers, but showing it to the participant would lead them.",
               "Card length is not the reason.",
               "Other paths can be perfectly valid; the expected path is a reference, not a test.",
-              "Confidentiality is not the issue; avoiding leading is.",
             ],
             explain: "Expected paths are observer aids. Showing them to participants would turn the task into instruction-following.",
           },
@@ -2044,17 +2467,17 @@ Schedule the pilot at least a few days before the first real session, not the mo
             type: "multi",
             prompt: "Which of these should a pilot session check? Select all that apply.",
             options: [
-              "Whether the recording captures screen and audio",
-              "Whether the session fits the agreed time slot",
               "Whether the planned measures can be computed from the data sheet",
+              "Whether the session fits the agreed time slot",
               "Whether the app has any usability problems at all",
+              "Whether the recording captures screen and audio",
             ],
-            answers: [0, 1, 2],
+            answers: [0, 1, 3],
             feedback: [
-              "Yes: technology failures are a classic pilot discovery.",
-              "Yes: timing in schools is fixed and must be tested.",
               "Yes: analysing pilot data reveals gaps in data capture.",
+              "Yes: timing in schools is fixed and must be tested.",
               "No: finding app problems is the job of the study itself; pilots test the study.",
+              "Yes: technology failures are a classic pilot discovery.",
             ],
             explain: "A pilot tests the study's materials, timing, technology and data capture.",
           },
@@ -2069,16 +2492,16 @@ Schedule the pilot at least a few days before the first real session, not the mo
             scenario: "A 25-minute session plan for 9-year-olds contains seven tasks, a full SUS questionnaire and no buffer. The school's slot cannot be extended.",
             prompt: "What is the best revision?",
             options: [
-              "Cut to three or four priority tasks, use a short child-friendly rating instead of the full SUS, and add a buffer",
-              "Keep all tasks but speak faster during the welcome",
               "Skip the assent explanation to save time",
+              "Keep all tasks but speak faster during the welcome",
+              "Cut to three or four priority tasks, use a short child-friendly rating instead of the full SUS, and add a buffer",
               "Run the remaining tasks in a second session without telling the school",
             ],
-            answer: 0,
+            answer: 2,
             feedback: [
-              "Correct: fewer, well-chosen tasks, an age-appropriate rating and a buffer protect both data and wellbeing.",
-              "Rushing the welcome harms understanding and consent.",
               "Assent is not optional and cannot be cut for time.",
+              "Rushing the welcome harms understanding and consent.",
+              "Correct: fewer, well-chosen tasks, an age-appropriate rating and a buffer protect both data and wellbeing.",
               "Extra sessions need the school's agreement and consent.",
             ],
             explain: "Fit the study to the slot by prioritising tasks, not by cutting ethical steps or rushing participants.",
@@ -2086,8 +2509,7 @@ Schedule the pilot at least a few days before the first real session, not the mo
           {
             type: "short",
             prompt: "Explain how you would decide whether to change a task after a pilot session.",
-            modelAnswer:
-              "I would ask whether the problem was with the study or with the app. If the participant misunderstood the goal, or the wording, timing or equipment caused the problem, I would change the study and record the change. If the participant understood the goal but could not achieve it in the app, that is a finding, so I would keep the task unchanged.",
+            modelAnswer: "I would ask whether the problem was with the study or with the app. If the participant misunderstood the goal, or the wording, timing or equipment caused the problem, I would change the study and record the change. If the participant understood the goal but could not achieve it in the app, that is a finding, so I would keep the task unchanged.",
             keyPoints: [
               "Distinguish misunderstanding the goal (study problem) from failing to achieve it (app finding)",
               "Change wording, timing, equipment or data capture problems",
@@ -2174,10 +2596,22 @@ Teachers are used to being the expert in the room, and they may feel uncomfortab
 
 Record a practice session with a colleague and listen back, counting every time you said "good", hinted, or asked a "why didn't you" question. Most new facilitators are surprised. A list of approved prompts taped beside the screen is a simple, effective reminder.`,
           keyTerms: [
-            { term: "Think-aloud protocol", definition: "A method in which participants say what they are thinking while using a product." },
-            { term: "Boomeranging", definition: "Answering a participant's question with a neutral question, such as 'What do you think?'." },
-            { term: "Co-discovery", definition: "A paired session in which two participants use a product together and talk to each other, also called constructive interaction." },
-            { term: "Retrospective think-aloud", definition: "Asking participants to explain their thinking afterwards while watching a recording of their session." },
+            {
+              term: "Think-aloud protocol",
+              definition: "A method in which participants say what they are thinking while using a product.",
+            },
+            {
+              term: "Boomeranging",
+              definition: "Answering a participant's question with a neutral question, such as 'What do you think?'.",
+            },
+            {
+              term: "Co-discovery",
+              definition: "A paired session in which two participants use a product together and talk to each other, also called constructive interaction.",
+            },
+            {
+              term: "Retrospective think-aloud",
+              definition: "Asking participants to explain their thinking afterwards while watching a recording of their session.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -2185,32 +2619,49 @@ Record a practice session with a colleague and listen back, counting every time 
             prompt: "Classify each facilitator remark made during a task.",
             categories: ["Neutral", "Leading"],
             items: [
-              { text: "\"What are you looking for right now?\"", category: "Neutral" },
-              { text: "\"Have you tried the menu at the top?\"", category: "Leading" },
-              { text: "\"Great, that's the right one!\"", category: "Leading" },
-              { text: "\"What do you expect will happen if you tap that?\"", category: "Neutral" },
-              { text: "\"Why didn't you use the search box?\"", category: "Leading" },
-              { text: "\"Thanks, that's really helpful. Keep telling me what you're thinking.\"", category: "Neutral" },
+              {
+                text: "\"What are you looking for right now?\"",
+                category: "Neutral",
+              },
+              {
+                text: "\"Have you tried the menu at the top?\"",
+                category: "Leading",
+              },
+              {
+                text: "\"Great, that's the right one!\"",
+                category: "Leading",
+              },
+              {
+                text: "\"What do you expect will happen if you tap that?\"",
+                category: "Neutral",
+              },
+              {
+                text: "\"Why didn't you use the search box?\"",
+                category: "Leading",
+              },
+              {
+                text: "\"Thanks, that's really helpful. Keep telling me what you're thinking.\"",
+                category: "Neutral",
+              },
             ],
-            explain:
-              "Neutral remarks invite the participant's own thoughts without pointing to an element or judging the outcome. Mentioning a specific control, confirming correctness or asking why an expected option was not used all reveal what the facilitator expected.",
+            explain: "Neutral remarks invite the participant's own thoughts without pointing to an element or judging the outcome. Mentioning a specific control, confirming correctness or asking why an expected option was not used all reveal what the facilitator expected.",
           },
           check: [
             {
               type: "single",
               prompt: "A 6-year-old goes silent during tasks despite practice, and only describes colours and pictures when prompted. What is the most suitable adaptation for the next sessions?",
               options: [
-                "Run paired sessions with two friends, or rely more on observing actions, accepting less individual measurement",
+                "Ask the child's teacher to think aloud on the child's behalf",
                 "Prompt every five seconds until the child explains their reasoning",
                 "Switch to an unmoderated remote test so the child feels less observed",
-                "Ask the child's teacher to think aloud on the child's behalf",
+                "Run paired sessions with two friends, or rely more on observing actions, accepting less individual measurement",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: pairs talk more naturally, and careful observation works well with young children.",
+                "A teacher's commentary is a prediction, not the child's thinking.",
                 "Constant prompting pressures the child and changes their behaviour.",
                 "Unmoderated testing is unsuitable for young children and removes support.",
-                "A teacher's commentary is a prediction, not the child's thinking.",
+                "Correct: pairs talk more naturally, and careful observation works well with young children.",
               ],
               explain: "Concurrent think-aloud is hard for many young children. Paired sessions and observation are common adaptations.",
             },
@@ -2222,7 +2673,11 @@ Record a practice session with a colleague and listen back, counting every time 
             "Adapt think-aloud for children with practice, paired sessions, retrospective review or observation.",
           ],
           resources: [
-            { title: "Thinking Aloud: The #1 Usability Tool (NN/g)", url: "https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/", note: "Benefits and downsides of thinking aloud" },
+            {
+              title: "Thinking Aloud: The #1 Usability Tool (NN/g)",
+              url: "https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/",
+              note: "Benefits and downsides of thinking aloud",
+            },
           ],
         },
         {
@@ -2293,9 +2748,18 @@ Verbatim quotes are some of the most persuasive evidence in a report. Mark them 
 
 Prepare a data sheet template with the task list, success criteria, error examples and event codes before the pilot. After each session, spend ten minutes tidying the log while it is fresh: fill gaps, correct times from the recording and mark interpretations clearly. Then run your summary code so the per-task numbers are ready for analysis.`,
           keyTerms: [
-            { term: "Observation", definition: "A factual record of what a participant did or said, without interpretation." },
-            { term: "Event code", definition: "A short, agreed label such as start, error or assist used in a session log." },
-            { term: "Usability error", definition: "An action that does not move the participant towards the task goal, defined per task before sessions." },
+            {
+              term: "Observation",
+              definition: "A factual record of what a participant did or said, without interpretation.",
+            },
+            {
+              term: "Event code",
+              definition: "A short, agreed label such as start, error or assist used in a session log.",
+            },
+            {
+              term: "Usability error",
+              definition: "An action that does not move the participant towards the task goal, defined per task before sessions.",
+            },
           ],
           exercise: {
             type: "code",
@@ -2351,10 +2815,22 @@ function summariseLog(lines) {
 }
 `,
             tests: [
-              { name: "converts MM:SS to seconds", check: "toSeconds('01:42') === 102 && toSeconds('00:05') === 5" },
-              { name: "summarises T1 from the lesson log", check: "(() => { const r = summariseLog(['00:05 T1 start', '00:31 T1 error tapped star icon', '00:48 T1 error tapped star icon', '01:10 T1 assist A1', '01:42 T1 end success-assisted']); return r.T1.seconds === 97 && r.T1.errors === 2 && r.T1.assists === 1 && r.T1.outcome === 'success-assisted'; })()" },
-              { name: "ignores quotes and handles several tasks", check: "(() => { const r = summariseLog(['00:05 T1 start', '01:42 T1 end failure', '01:50 T2 start', '02:35 T2 quote \"is this the again button?\"', '02:41 T2 end success']); return r.T2.seconds === 51 && r.T2.errors === 0 && r.T2.assists === 0 && r.T2.outcome === 'success' && r.T1.outcome === 'failure'; })()" },
-              { name: "returns only the four summary keys", check: "JSON.stringify(Object.keys(summariseLog(['00:00 T9 start', '00:10 T9 end success']).T9).sort()) === JSON.stringify(['assists','errors','outcome','seconds'])" },
+              {
+                name: "converts MM:SS to seconds",
+                check: "toSeconds('01:42') === 102 && toSeconds('00:05') === 5",
+              },
+              {
+                name: "summarises T1 from the lesson log",
+                check: "(() => { const r = summariseLog(['00:05 T1 start', '00:31 T1 error tapped star icon', '00:48 T1 error tapped star icon', '01:10 T1 assist A1', '01:42 T1 end success-assisted']); return r.T1.seconds === 97 && r.T1.errors === 2 && r.T1.assists === 1 && r.T1.outcome === 'success-assisted'; })()",
+              },
+              {
+                name: "ignores quotes and handles several tasks",
+                check: "(() => { const r = summariseLog(['00:05 T1 start', '01:42 T1 end failure', '01:50 T2 start', '02:35 T2 quote \"is this the again button?\"', '02:41 T2 end success']); return r.T2.seconds === 51 && r.T2.errors === 0 && r.T2.assists === 0 && r.T2.outcome === 'success' && r.T1.outcome === 'failure'; })()",
+              },
+              {
+                name: "returns only the four summary keys",
+                check: "JSON.stringify(Object.keys(summariseLog(['00:00 T9 start', '00:10 T9 end success']).T9).sort()) === JSON.stringify(['assists','errors','outcome','seconds'])",
+              },
             ],
             hints: [
               "Split the time on ':' and convert both parts with Number.",
@@ -2368,15 +2844,15 @@ function summariseLog(lines) {
               prompt: "Which note is the best observation for a session log?",
               options: [
                 "02:14 T3 error opened Settings instead of Progress; said \"where are my scores?\"",
-                "T3: user was confused by the bad navigation",
                 "T3: struggled a bit",
+                "T3: user was confused by the bad navigation",
                 "T3: the app needs a clearer progress page",
               ],
               answer: 0,
               feedback: [
                 "Correct: it is timestamped, specific and records exactly what was done and said.",
-                "\"Confused\" and \"bad navigation\" are interpretations, not observations.",
                 "Too vague to count, compare or quote.",
+                "\"Confused\" and \"bad navigation\" are interpretations, not observations.",
                 "This is a recommendation, which belongs in analysis, not the log.",
               ],
               explain: "Logs should record specific, timestamped actions and words. Interpretations and recommendations come later, from patterns across participants.",
@@ -2457,9 +2933,18 @@ Letting a participant struggle far past the time limit because "this is great da
 
 Print the assist ladder and the distress steps in the moderator guide and practise them in the pilot. Facilitators make better decisions under pressure when the next step is written down in front of them.`,
           keyTerms: [
-            { term: "Assist", definition: "Any help the facilitator gives towards completing a task, recorded with its level." },
-            { term: "Assist ladder", definition: "A fixed, graded sequence of help, from neutral prompts to showing or ending the task." },
-            { term: "Stop rule", definition: "A condition, such as distress or a request to stop, that ends a task or session." },
+            {
+              term: "Assist",
+              definition: "Any help the facilitator gives towards completing a task, recorded with its level.",
+            },
+            {
+              term: "Assist ladder",
+              definition: "A fixed, graded sequence of help, from neutral prompts to showing or ending the task.",
+            },
+            {
+              term: "Stop rule",
+              definition: "A condition, such as distress or a request to stop, that ends a task or session.",
+            },
           ],
           exercise: {
             type: "order",
@@ -2473,8 +2958,7 @@ Print the assist ladder and the distress steps in the moderator guide and practi
               "Thank the child and give the promised incentive",
               "Record what happened factually and review the task design",
             ],
-            explain:
-              "Wellbeing comes first: stop, reassure and offer real choices. Bring in the school staff member if needed. End positively with the promised thanks, then document and learn from what happened.",
+            explain: "Wellbeing comes first: stop, reassure and offer real choices. Bring in the school staff member if needed. End positively with the promised thanks, then document and learn from what happened.",
           },
           check: [
             {
@@ -2482,17 +2966,17 @@ Print the assist ladder and the distress steps in the moderator guide and practi
               scenario: "A teacher has been stuck on a task for four minutes, past its three-minute limit. She laughs nervously and says, \"Sorry, I'm hopeless with technology.\"",
               prompt: "What should the facilitator do?",
               options: [
-                "Reassure her that the product is being tested, not her, end the task kindly and log it as not completed",
-                "Show her the answer and record the task as a success",
-                "Encourage her to keep trying because she is close",
                 "Agree that some teachers find technology hard and suggest training",
+                "Reassure her that the product is being tested, not her, end the task kindly and log it as not completed",
+                "Encourage her to keep trying because she is close",
+                "Show her the answer and record the task as a success",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: the time limit has passed, and reassurance protects her dignity and the rest of the session.",
-                "Demonstrating the answer is an A4 assist; the task is not an unassisted success.",
-                "Pushing past the limit increases embarrassment and loses time for other tasks.",
                 "This blames the participant rather than the product.",
+                "Correct: the time limit has passed, and reassurance protects her dignity and the rest of the session.",
+                "Pushing past the limit increases embarrassment and loses time for other tasks.",
+                "Demonstrating the answer is an A4 assist; the task is not an unassisted success.",
               ],
               explain: "At the time limit, end the task without blame, reassure the participant, and record the outcome accurately.",
             },
@@ -2512,16 +2996,16 @@ Print the assist ladder and the distress steps in the moderator guide and practi
             type: "single",
             prompt: "A participant asks, \"Should I press the green one?\" What is the most neutral reply?",
             options: [
-              "\"What do you think will happen if you do?\"",
               "\"Yes, that's the one.\"",
               "\"No, try the blue one.\"",
+              "\"What do you think will happen if you do?\"",
               "\"Most people press the green one.\"",
             ],
-            answer: 0,
+            answer: 2,
             feedback: [
-              "Correct: boomeranging returns the decision to the participant and reveals their expectation.",
               "Confirming the answer leads the participant and spoils the task.",
               "Redirecting is an assist, not a neutral reply.",
+              "Correct: boomeranging returns the decision to the participant and reveals their expectation.",
               "Social proof is a strong lead.",
             ],
             explain: "Answer questions with neutral questions so the participant's own reasoning stays visible.",
@@ -2532,15 +3016,15 @@ Print the assist ladder and the distress steps in the moderator guide and practi
             options: [
               "Many young children find concurrent think-aloud difficult",
               "Paired sessions can produce more natural talk",
-              "Retrospective think-aloud adds no risk of reconstructed memories",
               "Practising with an unrelated activity first can help",
+              "Retrospective think-aloud adds no risk of reconstructed memories",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 1, 2],
             feedback: [
               "Yes: young children often go quiet or describe the screen rather than their reasoning.",
               "Yes: friends talking to each other is often more natural than talking to an adult.",
-              "No: explanations given afterwards can be reconstructed rather than accurate.",
               "Yes: modelling and practice make the method easier to follow.",
+              "No: explanations given afterwards can be reconstructed rather than accurate.",
             ],
             explain: "Adapt think-aloud for children with practice and pairs, and be aware of the limits of retrospective accounts.",
           },
@@ -2548,7 +3032,10 @@ Print the assist ladder and the distress steps in the moderator guide and practi
             type: "debug",
             prompt: "This helper should convert a log timestamp like \"02:41\" to seconds. Click the faulty line.",
             language: "javascript",
-            code: "function toSeconds(mmss) {\n  const [m, s] = mmss.split(\":\").map(Number);\n  return m * 100 + s;\n}",
+            code: `function toSeconds(mmss) {
+  const [m, s] = mmss.split(":").map(Number);
+  return m * 100 + s;
+}`,
             answerLine: 3,
             fix: "  return m * 60 + s;",
             explain: "Minutes must be multiplied by 60, not 100. With 100, \"02:41\" would become 241 instead of 161 seconds.",
@@ -2569,25 +3056,24 @@ Print the assist ladder and the distress steps in the moderator guide and practi
             scenario: "A note-taker writes: \"P04 was confused by the terrible menu design and gave up.\"",
             prompt: "What is the best rewrite for the session log?",
             options: [
-              "\"03:12 T2 error opened menu, closed it; 03:40 T2 quote 'I don't know where it is'; 03:55 T2 end gave-up\"",
+              "\"P04 did badly on T2\"",
               "\"P04 hated the menu\"",
               "\"Menu design must be changed\"",
-              "\"P04 did badly on T2\"",
+              "\"03:12 T2 error opened menu, closed it; 03:40 T2 quote 'I don't know where it is'; 03:55 T2 end gave-up\"",
             ],
-            answer: 0,
+            answer: 3,
             feedback: [
-              "Correct: timestamped actions, an exact quote and a coded outcome, with no interpretation.",
+              "This judges the participant and gives no detail.",
               "\"Hated\" is an interpretation, and it is not supported by what was recorded.",
               "This is a recommendation, not an observation.",
-              "This judges the participant and gives no detail.",
+              "Correct: timestamped actions, an exact quote and a coded outcome, with no interpretation.",
             ],
             explain: "Logs record observable events and exact words. Interpretation and recommendations come later in analysis.",
           },
           {
             type: "short",
             prompt: "Describe what a facilitator should do when a child becomes upset during a task, and why.",
-            modelAnswer:
-              "Stop the task at once, because wellbeing matters more than data. Reassure the child that the app was confusing, not them. Offer a genuine choice of a break, an easy task or stopping, involve the staff member if they stay upset, end positively with thanks and the promised incentive, and record what happened so the study design can be reviewed.",
+            modelAnswer: "Stop the task at once, because wellbeing matters more than data. Reassure the child that the app was confusing, not them. Offer a genuine choice of a break, an easy task or stopping, involve the staff member if they stay upset, end positively with thanks and the promised incentive, and record what happened so the study design can be reviewed.",
             keyPoints: [
               "Stop immediately; wellbeing outranks data",
               "Reassure: the app was at fault, not the child",
@@ -2676,9 +3162,18 @@ Reporting "average success 0.7" by scoring success as 1, minor issue as 0.75 and
 
 In your report, present each task as a short row: number of participants, counts at each level, binary success with its definition, median time for successful attempts, and the most common error. That row, combined with quotes and observations, gives readers both the scale and the story of each problem.`,
           keyTerms: [
-            { term: "Binary success", definition: "Recording each task attempt as either a success or a failure, using a definition agreed in advance." },
-            { term: "False success", definition: "A participant reaches the wrong end point but believes they have completed the task." },
-            { term: "Median", definition: "The middle value of a sorted list, less affected by extreme values than the mean." },
+            {
+              term: "Binary success",
+              definition: "Recording each task attempt as either a success or a failure, using a definition agreed in advance.",
+            },
+            {
+              term: "False success",
+              definition: "A participant reaches the wrong end point but believes they have completed the task.",
+            },
+            {
+              term: "Median",
+              definition: "The middle value of a sorted list, less affected by extreme values than the mean.",
+            },
           ],
           exercise: {
             type: "code",
@@ -2726,10 +3221,22 @@ function summariseTask(results) {
 }
 `,
             tests: [
-              { name: "matches the worked example", check: "(() => { const r = summariseTask([{ participant: 'P01', level: 'success', seconds: 48 }, { participant: 'P02', level: 'minor-issue', seconds: 75 }, { participant: 'P03', level: 'assisted', seconds: 160 }, { participant: 'P04', level: 'success', seconds: 52 }, { participant: 'P05', level: 'failure', seconds: 240 }]); return r.n === 5 && r.binarySuccess === 3 && r.medianSeconds === 52 && r.counts.assisted === 1 && r.counts.failure === 1 && r.counts.success === 2; })()" },
-              { name: "median of an even count averages the middle two", check: "summariseTask([{ level: 'success', seconds: 10 }, { level: 'success', seconds: 40 }, { level: 'minor-issue', seconds: 20 }, { level: 'success', seconds: 30 }]).medianSeconds === 25" },
-              { name: "sorts numerically, not as text", check: "summariseTask([{ level: 'success', seconds: 100 }, { level: 'success', seconds: 9 }, { level: 'success', seconds: 20 }]).medianSeconds === 20" },
-              { name: "no successes gives a null median and zero counts are kept", check: "(() => { const r = summariseTask([{ level: 'failure', seconds: 240 }]); return r.medianSeconds === null && r.binarySuccess === 0 && r.counts.success === 0 && r.counts['minor-issue'] === 0; })()" },
+              {
+                name: "matches the worked example",
+                check: "(() => { const r = summariseTask([{ participant: 'P01', level: 'success', seconds: 48 }, { participant: 'P02', level: 'minor-issue', seconds: 75 }, { participant: 'P03', level: 'assisted', seconds: 160 }, { participant: 'P04', level: 'success', seconds: 52 }, { participant: 'P05', level: 'failure', seconds: 240 }]); return r.n === 5 && r.binarySuccess === 3 && r.medianSeconds === 52 && r.counts.assisted === 1 && r.counts.failure === 1 && r.counts.success === 2; })()",
+              },
+              {
+                name: "median of an even count averages the middle two",
+                check: "summariseTask([{ level: 'success', seconds: 10 }, { level: 'success', seconds: 40 }, { level: 'minor-issue', seconds: 20 }, { level: 'success', seconds: 30 }]).medianSeconds === 25",
+              },
+              {
+                name: "sorts numerically, not as text",
+                check: "summariseTask([{ level: 'success', seconds: 100 }, { level: 'success', seconds: 9 }, { level: 'success', seconds: 20 }]).medianSeconds === 20",
+              },
+              {
+                name: "no successes gives a null median and zero counts are kept",
+                check: "(() => { const r = summariseTask([{ level: 'failure', seconds: 240 }]); return r.medianSeconds === null && r.binarySuccess === 0 && r.counts.success === 0 && r.counts['minor-issue'] === 0; })()",
+              },
             ],
             hints: [
               "Copy the array before sorting so you do not change the caller's data: [...values].sort((a, b) => a - b).",
@@ -2744,15 +3251,15 @@ function summariseTask(results) {
               options: [
                 "Median 46 seconds, range 40 to 300 seconds, with one much slower participant",
                 "Mean 87 seconds",
-                "Average time was about 45 seconds, so the slow result can be deleted",
                 "Time on task is meaningless with six participants",
+                "Average time was about 45 seconds, so the slow result can be deleted",
               ],
               answer: 0,
               feedback: [
                 "Correct: the median reflects the typical time and the range shows the outlier honestly.",
                 "The mean is pulled up by one value and describes nobody's typical experience.",
-                "Never delete inconvenient data; report it and investigate why it happened.",
                 "Small samples limit precision, but the times still describe what happened.",
+                "Never delete inconvenient data; report it and investigate why it happened.",
               ],
               explain: "Time data is skewed. Report the median and range, and look into outliers rather than hiding them.",
             },
@@ -2764,7 +3271,11 @@ function summariseTask(results) {
             "Errors are most useful as pointers to where in the interface problems occur.",
           ],
           resources: [
-            { title: "Success Rate: The Simplest Usability Metric (NN/g)", url: "https://www.nngroup.com/articles/success-rate-the-simplest-usability-metric/", note: "Success levels and why not to average them" },
+            {
+              title: "Success Rate: The Simplest Usability Metric (NN/g)",
+              url: "https://www.nngroup.com/articles/success-rate-the-simplest-usability-metric/",
+              note: "Success levels and why not to average them",
+            },
           ],
         },
         {
@@ -2840,10 +3351,22 @@ Calculating a SUS score from a questionnaire with missing or altered items, such
 
 Use the SEQ after every task and the SUS once at the end for adult participants such as teachers and parents. Store raw responses, not just the final score, so you can check scoring later. In the next lesson, you will put a confidence interval around the mean SUS score, which tells you how much to trust it.`,
           keyTerms: [
-            { term: "Single Ease Question (SEQ)", definition: "A seven-point post-task rating of how easy or difficult the task was." },
-            { term: "System Usability Scale (SUS)", definition: "A ten-item post-test questionnaire scored from 0 to 100." },
-            { term: "Score contribution", definition: "In SUS scoring, each item's converted value from 0 to 4 before the total is multiplied by 2.5." },
-            { term: "Smileyometer", definition: "A rating scale of faces from the Fun Toolkit, designed for gathering children's opinions." },
+            {
+              term: "Single Ease Question (SEQ)",
+              definition: "A seven-point post-task rating of how easy or difficult the task was.",
+            },
+            {
+              term: "System Usability Scale (SUS)",
+              definition: "A ten-item post-test questionnaire scored from 0 to 100.",
+            },
+            {
+              term: "Score contribution",
+              definition: "In SUS scoring, each item's converted value from 0 to 4 before the total is multiplied by 2.5.",
+            },
+            {
+              term: "Smileyometer",
+              definition: "A rating scale of faces from the Fun Toolkit, designed for gathering children's opinions.",
+            },
           ],
           exercise: {
             type: "code",
@@ -2875,11 +3398,26 @@ Remember that array index 0 holds item 1, which is an odd item.`,
 }
 `,
             tests: [
-              { name: "scores the worked example as 77.5", check: "susScore([4, 2, 5, 1, 3, 3, 4, 1, 3, 1]) === 77.5" },
-              { name: "all neutral answers give 50", check: "susScore([3, 3, 3, 3, 3, 3, 3, 3, 3, 3]) === 50" },
-              { name: "best and worst patterns give 100 and 0", check: "susScore([5, 1, 5, 1, 5, 1, 5, 1, 5, 1]) === 100 && susScore([1, 5, 1, 5, 1, 5, 1, 5, 1, 5]) === 0" },
-              { name: "rejects the wrong number of answers", check: "susScore([4, 2, 5, 1, 3, 3, 4, 1, 3]) === null" },
-              { name: "rejects values outside 1 to 5 and non-integers", check: "susScore([4, 2, 5, 1, 3, 3, 4, 1, 3, 6]) === null && susScore([4, 2, 5, 1, 3, 3, 4, 1, 3, 2.5]) === null" },
+              {
+                name: "scores the worked example as 77.5",
+                check: "susScore([4, 2, 5, 1, 3, 3, 4, 1, 3, 1]) === 77.5",
+              },
+              {
+                name: "all neutral answers give 50",
+                check: "susScore([3, 3, 3, 3, 3, 3, 3, 3, 3, 3]) === 50",
+              },
+              {
+                name: "best and worst patterns give 100 and 0",
+                check: "susScore([5, 1, 5, 1, 5, 1, 5, 1, 5, 1]) === 100 && susScore([1, 5, 1, 5, 1, 5, 1, 5, 1, 5]) === 0",
+              },
+              {
+                name: "rejects the wrong number of answers",
+                check: "susScore([4, 2, 5, 1, 3, 3, 4, 1, 3]) === null",
+              },
+              {
+                name: "rejects values outside 1 to 5 and non-integers",
+                check: "susScore([4, 2, 5, 1, 3, 3, 4, 1, 3, 6]) === null && susScore([4, 2, 5, 1, 3, 3, 4, 1, 3, 2.5]) === null",
+              },
             ],
             hints: [
               "Check the length and every value first, and return null at the first problem.",
@@ -2892,17 +3430,17 @@ Remember that array index 0 holds item 1, which is an odd item.`,
               type: "single",
               prompt: "A report says: \"The app scored 72 on the SUS, so it is 72% usable.\" What is wrong?",
               options: [
-                "SUS scores are not percentages; 72 should be interpreted against benchmarks such as the average of about 68",
-                "SUS scores can never be above 70",
-                "The score should have been divided by 10",
                 "Nothing; SUS scores are percentages",
+                "SUS scores are not percentages; 72 should be interpreted against benchmarks such as the average of about 68",
+                "The score should have been divided by 10",
+                "SUS scores can never be above 70",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: the 0 to 100 range is a rescaling, not a percentage of usability.",
-                "Scores range from 0 to 100, and many products score above 70.",
-                "The ×2.5 rescaling already gives the 0 to 100 range.",
                 "Brooke's scale produces scores that look like percentages but are not.",
+                "Correct: the 0 to 100 range is a rescaling, not a percentage of usability.",
+                "The ×2.5 rescaling already gives the 0 to 100 range.",
+                "Scores range from 0 to 100, and many products score above 70.",
               ],
               explain: "SUS scores range from 0 to 100 but are not percentages. Interpret them against benchmarks.",
             },
@@ -2914,8 +3452,16 @@ Remember that array index 0 holds item 1, which is an odd item.`,
             "Use age-appropriate tools for young children and never compare them with SUS benchmarks.",
           ],
           resources: [
-            { title: "Beyond NPS: SUS, NASA-TLX, and the Single Ease Question (NN/g)", url: "https://www.nngroup.com/articles/measuring-perceived-usability/", note: "When to use each questionnaire" },
-            { title: "System usability scale (Wikipedia)", url: "https://en.wikipedia.org/wiki/System_usability_scale", note: "Item wording, history and scoring formula" },
+            {
+              title: "Beyond NPS: SUS, NASA-TLX, and the Single Ease Question (NN/g)",
+              url: "https://www.nngroup.com/articles/measuring-perceived-usability/",
+              note: "When to use each questionnaire",
+            },
+            {
+              title: "System usability scale (Wikipedia)",
+              url: "https://en.wikipedia.org/wiki/System_usability_scale",
+              note: "Item wording, history and scoring formula",
+            },
           ],
         },
         {
@@ -2987,10 +3533,22 @@ Using the population formula (dividing by *n*) for the standard deviation, and 1
 
 Build a small statistics helper once, test it carefully, and reuse it in every study. In the exercise you will write one with \`mean\`, \`sd\`, \`tInterval\` and \`adjustedWald\`. It is short enough to read in full, which matters: anyone reviewing your report can check exactly how each number was produced.`,
           keyTerms: [
-            { term: "Confidence interval", definition: "A range likely to contain the true population value at a chosen confidence level, such as 95%." },
-            { term: "Standard error", definition: "The standard deviation divided by the square root of the sample size; how much the mean would vary between samples." },
-            { term: "Degrees of freedom", definition: "For a t interval around a mean, the sample size minus one." },
-            { term: "Adjusted Wald interval", definition: "A confidence interval for a proportion that adds about two successes and two failures, recommended for small-sample completion rates." },
+            {
+              term: "Confidence interval",
+              definition: "A range likely to contain the true population value at a chosen confidence level, such as 95%.",
+            },
+            {
+              term: "Standard error",
+              definition: "The standard deviation divided by the square root of the sample size; how much the mean would vary between samples.",
+            },
+            {
+              term: "Degrees of freedom",
+              definition: "For a t interval around a mean, the sample size minus one.",
+            },
+            {
+              term: "Adjusted Wald interval",
+              definition: "A confidence interval for a proportion that adds about two successes and two failures, recommended for small-sample completion rates.",
+            },
           ],
           exercise: {
             type: "code",
@@ -3056,11 +3614,26 @@ function adjustedWald(successes, n) {
 }
 `,
             tests: [
-              { name: "mean and sample SD of [60, 70, 80]", check: "mean([60, 70, 80]) === 70 && Math.abs(sd([60, 70, 80]) - 10) < 1e-9" },
-              { name: "t interval uses n - 1 degrees of freedom", check: "(() => { const [lo, hi] = tInterval([60, 70, 80]); return Math.abs(lo - 45.157) < 0.01 && Math.abs(hi - 94.843) < 0.01; })()" },
-              { name: "t interval for the eight teachers' SUS scores", check: "(() => { const [lo, hi] = tInterval([72.5, 85, 60, 77.5, 90, 67.5, 80, 70]); return Math.abs(lo - 67.14) < 0.02 && Math.abs(hi - 83.48) < 0.02; })()" },
-              { name: "adjusted Wald for 7 of 10", check: "(() => { const [lo, hi] = adjustedWald(7, 10); return Math.abs(lo - 0.392) < 0.002 && Math.abs(hi - 0.897) < 0.002; })()" },
-              { name: "adjusted Wald for 5 of 5 is clamped at 1", check: "(() => { const [lo, hi] = adjustedWald(5, 5); return Math.abs(lo - 0.511) < 0.002 && hi === 1; })()" },
+              {
+                name: "mean and sample SD of [60, 70, 80]",
+                check: "mean([60, 70, 80]) === 70 && Math.abs(sd([60, 70, 80]) - 10) < 1e-9",
+              },
+              {
+                name: "t interval uses n - 1 degrees of freedom",
+                check: "(() => { const [lo, hi] = tInterval([60, 70, 80]); return Math.abs(lo - 45.157) < 0.01 && Math.abs(hi - 94.843) < 0.01; })()",
+              },
+              {
+                name: "t interval for the eight teachers' SUS scores",
+                check: "(() => { const [lo, hi] = tInterval([72.5, 85, 60, 77.5, 90, 67.5, 80, 70]); return Math.abs(lo - 67.14) < 0.02 && Math.abs(hi - 83.48) < 0.02; })()",
+              },
+              {
+                name: "adjusted Wald for 7 of 10",
+                check: "(() => { const [lo, hi] = adjustedWald(7, 10); return Math.abs(lo - 0.392) < 0.002 && Math.abs(hi - 0.897) < 0.002; })()",
+              },
+              {
+                name: "adjusted Wald for 5 of 5 is clamped at 1",
+                check: "(() => { const [lo, hi] = adjustedWald(5, 5); return Math.abs(lo - 0.511) < 0.002 && hi === 1; })()",
+              },
             ],
             hints: [
               "For sd, sum the squared differences from the mean, divide by values.length - 1, then take Math.sqrt.",
@@ -3074,16 +3647,16 @@ function adjustedWald(successes, n) {
               scenario: "Design A: 4 of 5 pupils completed the task. Design B: 5 of 5 completed it. The adjusted Wald intervals are roughly 36% to 98% for A and 51% to 100% for B.",
               prompt: "What is the most honest conclusion?",
               options: [
-                "The intervals overlap heavily, so this data cannot show that B has a higher completion rate than A",
                 "B is clearly better because it achieved 100%",
                 "A is better because its interval is wider",
+                "The intervals overlap heavily, so this data cannot show that B has a higher completion rate than A",
                 "The intervals prove both designs will reach 100% with more pupils",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
-                "Correct: with five pupils each, the plausible ranges overlap almost entirely.",
                 "A perfect result from five people still allows a true rate as low as about 51%.",
                 "A wider interval means less certainty, not a better design.",
+                "Correct: with five pupils each, the plausible ranges overlap almost entirely.",
                 "Intervals describe uncertainty about the current rate; they do not predict perfection.",
               ],
               explain: "With small samples, report intervals and avoid declaring winners when the ranges overlap heavily. Use the qualitative findings to explain differences.",
@@ -3096,7 +3669,11 @@ function adjustedWald(successes, n) {
             "Heavily overlapping intervals mean the data cannot tell designs apart.",
           ],
           resources: [
-            { title: "How Many Participants for Quantitative Usability Studies (NN/g)", url: "https://www.nngroup.com/articles/summary-quant-sample-sizes/", note: "Margins of error and the sample sizes they require" },
+            {
+              title: "How Many Participants for Quantitative Usability Studies (NN/g)",
+              url: "https://www.nngroup.com/articles/summary-quant-sample-sizes/",
+              note: "Margins of error and the sample sizes they require",
+            },
           ],
         },
       ],
@@ -3121,7 +3698,11 @@ function adjustedWald(successes, n) {
             type: "debug",
             prompt: "This function should return the sample standard deviation. Click the faulty line.",
             language: "javascript",
-            code: "function sd(values) {\n  const m = values.reduce((a, b) => a + b, 0) / values.length;\n  const squares = values.reduce((s, x) => s + (x - m) ** 2, 0);\n  return Math.sqrt(squares / values.length);\n}",
+            code: `function sd(values) {
+  const m = values.reduce((a, b) => a + b, 0) / values.length;
+  const squares = values.reduce((s, x) => s + (x - m) ** 2, 0);
+  return Math.sqrt(squares / values.length);
+}`,
             answerLine: 4,
             fix: "  return Math.sqrt(squares / (values.length - 1));",
             explain: "A sample standard deviation divides by n − 1. Dividing by n underestimates spread and makes small-sample intervals too narrow.",
@@ -3130,17 +3711,17 @@ function adjustedWald(successes, n) {
             type: "single",
             prompt: "Why should you not average success levels coded as 1, 0.66, 0.33 and 0?",
             options: [
-              "The levels are labels with unequal, unknown gaps, so their average has no clear meaning and hides how many failed",
+              "Averaging is fine as long as there are at least five participants",
               "Averages can only be computed for SUS scores",
               "The numbers would need to be multiplied by 2.5 first",
-              "Averaging is fine as long as there are at least five participants",
+              "The levels are labels with unequal, unknown gaps, so their average has no clear meaning and hides how many failed",
             ],
-            answer: 0,
+            answer: 3,
             feedback: [
-              "Correct: report counts or percentages per level instead.",
+              "Sample size does not fix the problem of averaging labels.",
               "Averages are fine for genuine measurements, such as times; the problem is treating labels as measurements.",
               "Rescaling does not turn labels into measurements.",
-              "Sample size does not fix the problem of averaging labels.",
+              "Correct: report counts or percentages per level instead.",
             ],
             explain: "Success levels are categories. Report how many participants reached each level.",
           },
@@ -3167,16 +3748,16 @@ function adjustedWald(successes, n) {
             type: "multi",
             prompt: "Which practices fit questionnaires for a study with 7-year-olds? Select all that apply.",
             options: [
+              "Compare the children's ratings with the SUS average of 68",
               "Use a simple face-based rating such as a Smileyometer, combined with observation",
               "Expect very positive ratings and do not rely on them alone",
-              "Compare the children's ratings with the SUS average of 68",
               "Read any questions aloud and check understanding",
             ],
-            answers: [0, 1, 3],
+            answers: [1, 2, 3],
             feedback: [
+              "No: a different instrument with different participants cannot be compared with SUS benchmarks.",
               "Yes: child-friendly tools are more appropriate than the SUS for young children.",
               "Yes: researchers have reported that young children tend to rate very positively.",
-              "No: a different instrument with different participants cannot be compared with SUS benchmarks.",
               "Yes: young children may not read reliably, and checking understanding protects data quality.",
             ],
             explain: "Use age-appropriate instruments with young children, interpret ratings cautiously, and avoid comparisons with adult benchmarks.",
@@ -3245,9 +3826,18 @@ Starting analysis with the categories you expected, such as the app's menu struc
 
 Keep the analysis traceable. A simple spreadsheet with one row per note, with columns for participant, user group, task, timestamp, note text and code, lets anyone check any claim in your report. It also makes the next step, rating severity and ranking findings, straightforward to do in code.`,
           keyTerms: [
-            { term: "Affinity mapping", definition: "Grouping individual observations by similarity to discover themes from the bottom up." },
-            { term: "Code", definition: "A short label applied to an observation so that similar observations can be grouped and counted." },
-            { term: "Codebook", definition: "A list of codes with definitions and examples, used to apply codes consistently." },
+            {
+              term: "Affinity mapping",
+              definition: "Grouping individual observations by similarity to discover themes from the bottom up.",
+            },
+            {
+              term: "Code",
+              definition: "A short label applied to an observation so that similar observations can be grouped and counted.",
+            },
+            {
+              term: "Codebook",
+              definition: "A list of codes with definitions and examples, used to apply codes consistently.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -3255,27 +3845,44 @@ Keep the analysis traceable. A simple spreadsheet with one row per note, with co
             prompt: "Apply the codebook to each synthetic observation. Codes: **login** (problems getting into the right account), **replay** (problems hearing a word again), **progress** (problems finding results or progress).",
             categories: ["login", "replay", "progress"],
             items: [
-              { text: "P02 typed the class code into the password box twice", category: "login" },
-              { text: "P04 tapped the word repeatedly, expecting to hear it", category: "replay" },
-              { text: "T01 opened Settings looking for which pupils had finished", category: "progress" },
-              { text: "P05 found the previous pupil still logged in and started their practice", category: "login" },
-              { text: "P01 asked 'how do I make it say it again?'", category: "replay" },
-              { text: "T03 said 'I can't tell who got stuck today'", category: "progress" },
+              {
+                text: "P02 typed the class code into the password box twice",
+                category: "login",
+              },
+              {
+                text: "P04 tapped the word repeatedly, expecting to hear it",
+                category: "replay",
+              },
+              {
+                text: "T01 opened Settings looking for which pupils had finished",
+                category: "progress",
+              },
+              {
+                text: "P05 found the previous pupil still logged in and started their practice",
+                category: "login",
+              },
+              {
+                text: "P01 asked 'how do I make it say it again?'",
+                category: "replay",
+              },
+              {
+                text: "T03 said 'I can't tell who got stuck today'",
+                category: "progress",
+              },
             ],
-            explain:
-              "Codes describe the problem the participant was having, not the screen they were on. A teacher in Settings looking for results is a progress problem; a learner using someone else's account is a login problem.",
+            explain: "Codes describe the problem the participant was having, not the screen they were on. A teacher in Settings looking for results is a progress problem; a learner using someone else's account is a login problem.",
           },
           check: [
             {
               type: "single",
               prompt: "One participant produced 14 notes about the star icon; two others produced one note each. How many participants does the star-icon theme affect?",
-              options: ["3", "16", "14", "1"],
-              answer: 0,
+              options: ["1", "3", "14", "16"],
+              answer: 1,
               feedback: [
-                "Correct: count unique participants, not notes.",
-                "16 is the number of notes, which overweights one participant.",
-                "14 is one participant's notes.",
                 "Three different participants were affected.",
+                "Correct: count unique participants, not notes.",
+                "14 is one participant's notes.",
+                "16 is the number of notes, which overweights one participant.",
               ],
               explain: "Frequency is measured in unique participants, so one vocal participant cannot dominate the analysis.",
             },
@@ -3287,7 +3894,11 @@ Keep the analysis traceable. A simple spreadsheet with one row per note, with co
             "Count unique participants per theme, and record their user group.",
           ],
           resources: [
-            { title: "Affinity Diagramming for Sorting UX Findings and Ideas (NN/g)", url: "https://www.nngroup.com/articles/affinity-diagram/", note: "How to cluster research observations into themes" },
+            {
+              title: "Affinity Diagramming for Sorting UX Findings and Ideas (NN/g)",
+              url: "https://www.nngroup.com/articles/affinity-diagram/",
+              note: "How to cluster research observations into themes",
+            },
           ],
         },
         {
@@ -3356,10 +3967,22 @@ When scores tie, decide the order by an explicit rule, such as higher impact fir
 
 Rate severity independently with at least two or three team members, average or discuss the results, then rank by your stated priority rule. Bring the ranked list, with blockers flagged and evidence linked, to the meeting where the team decides what to fix. The discussion then focuses on effort and trade-offs, not on whose memory of the sessions is most vivid.`,
           keyTerms: [
-            { term: "Severity rating", definition: "A judgement of how serious a usability problem is, such as Nielsen's 0 to 4 scale." },
-            { term: "Impact", definition: "How badly a problem affects a participant when it occurs, from slowing them down to blocking the task." },
-            { term: "Frequency", definition: "The proportion of participants who attempted the relevant task and were affected by a problem." },
-            { term: "Blocker", definition: "A finding with the highest impact that must be fixed before release regardless of its ranking." },
+            {
+              term: "Severity rating",
+              definition: "A judgement of how serious a usability problem is, such as Nielsen's 0 to 4 scale.",
+            },
+            {
+              term: "Impact",
+              definition: "How badly a problem affects a participant when it occurs, from slowing them down to blocking the task.",
+            },
+            {
+              term: "Frequency",
+              definition: "The proportion of participants who attempted the relevant task and were affected by a problem.",
+            },
+            {
+              term: "Blocker",
+              definition: "A finding with the highest impact that must be fixed before release regardless of its ranking.",
+            },
           ],
           exercise: {
             type: "code",
@@ -3398,10 +4021,22 @@ Return an array of \`{ id, frequency, impact, priority, blocker }\`, sorted by p
 }
 `,
             tests: [
-              { name: "ranks the worked example", check: "(() => { const r = rankFindings([{ id: 'F3', observations: [{ participant: 'P1', impact: 1 }, { participant: 'P2', impact: 1 }, { participant: 'P3', impact: 1 }] }, { id: 'F2', observations: [{ participant: 'P2', impact: 4 }, { participant: 'P4', impact: 3 }] }, { id: 'F1', observations: [{ participant: 'P1', impact: 2 }, { participant: 'P2', impact: 3 }, { participant: 'P3', impact: 3 }, { participant: 'P5', impact: 3 }] }], 5); return r.map((x) => x.id).join(',') === 'F1,F2,F3' && Math.abs(r[0].priority - 2.4) < 1e-9 && r[1].blocker === true && r[0].blocker === false; })()" },
-              { name: "counts unique participants, not observations", check: "rankFindings([{ id: 'F9', observations: [{ participant: 'P1', impact: 2 }, { participant: 'P1', impact: 2 }, { participant: 'P1', impact: 3 }] }], 4)[0].frequency === 0.25" },
-              { name: "uses the maximum impact", check: "rankFindings([{ id: 'F9', observations: [{ participant: 'P1', impact: 1 }, { participant: 'P2', impact: 3 }] }], 2)[0].impact === 3" },
-              { name: "breaks ties by impact, then id", check: "(() => { const r = rankFindings([{ id: 'B', observations: [{ participant: 'P1', impact: 2 }, { participant: 'P2', impact: 2 }] }, { id: 'A', observations: [{ participant: 'P1', impact: 4 }] }, { id: 'C', observations: [{ participant: 'P3', impact: 2 }, { participant: 'P4', impact: 2 }] }], 4); return r.map((x) => x.id).join(',') === 'A,B,C'; })()" },
+              {
+                name: "ranks the worked example",
+                check: "(() => { const r = rankFindings([{ id: 'F3', observations: [{ participant: 'P1', impact: 1 }, { participant: 'P2', impact: 1 }, { participant: 'P3', impact: 1 }] }, { id: 'F2', observations: [{ participant: 'P2', impact: 4 }, { participant: 'P4', impact: 3 }] }, { id: 'F1', observations: [{ participant: 'P1', impact: 2 }, { participant: 'P2', impact: 3 }, { participant: 'P3', impact: 3 }, { participant: 'P5', impact: 3 }] }], 5); return r.map((x) => x.id).join(',') === 'F1,F2,F3' && Math.abs(r[0].priority - 2.4) < 1e-9 && r[1].blocker === true && r[0].blocker === false; })()",
+              },
+              {
+                name: "counts unique participants, not observations",
+                check: "rankFindings([{ id: 'F9', observations: [{ participant: 'P1', impact: 2 }, { participant: 'P1', impact: 2 }, { participant: 'P1', impact: 3 }] }], 4)[0].frequency === 0.25",
+              },
+              {
+                name: "uses the maximum impact",
+                check: "rankFindings([{ id: 'F9', observations: [{ participant: 'P1', impact: 1 }, { participant: 'P2', impact: 3 }] }], 2)[0].impact === 3",
+              },
+              {
+                name: "breaks ties by impact, then id",
+                check: "(() => { const r = rankFindings([{ id: 'B', observations: [{ participant: 'P1', impact: 2 }, { participant: 'P2', impact: 2 }] }, { id: 'A', observations: [{ participant: 'P1', impact: 4 }] }, { id: 'C', observations: [{ participant: 'P3', impact: 2 }, { participant: 'P4', impact: 2 }] }], 4); return r.map((x) => x.id).join(',') === 'A,B,C'; })()",
+              },
             ],
             hints: [
               "Use new Set(f.observations.map((o) => o.participant)).size to count unique participants.",
@@ -3414,17 +4049,17 @@ Return an array of \`{ id, frequency, impact, priority, blocker }\`, sorted by p
               type: "single",
               prompt: "Why does this course separate impact from frequency rather than multiplying Nielsen severity by frequency?",
               options: [
+                "Multiplying numbers is not allowed in usability analysis",
+                "Frequency is never relevant to prioritisation",
                 "Nielsen severity already includes frequency, so multiplying by frequency again would count it twice",
                 "Nielsen severity cannot be used for educational apps",
-                "Frequency is never relevant to prioritisation",
-                "Multiplying numbers is not allowed in usability analysis",
               ],
-              answer: 0,
+              answer: 2,
               feedback: [
+                "Simple scoring rules are fine if they are stated and do not double count.",
+                "Frequency matters, which is why it is one of the two factors.",
                 "Correct: separating impact and frequency avoids weighting frequency twice.",
                 "The severity scale is widely used for educational apps; this is about combining scores.",
-                "Frequency matters, which is why it is one of the two factors.",
-                "Simple scoring rules are fine if they are stated and do not double count.",
               ],
               explain: "Severity combines frequency, impact and persistence. A priority score should combine impact and frequency once each.",
             },
@@ -3436,7 +4071,11 @@ Return an array of \`{ id, frequency, impact, priority, blocker }\`, sorted by p
             "Flag high-impact findings as blockers, especially for under-sampled groups.",
           ],
           resources: [
-            { title: "Severity Ratings for Usability Problems (NN/g)", url: "https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/", note: "The scale and the factors behind it" },
+            {
+              title: "Severity Ratings for Usability Problems (NN/g)",
+              url: "https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/",
+              note: "The scale and the factors behind it",
+            },
           ],
         },
         {
@@ -3502,9 +4141,18 @@ Report findings for assistive-technology users separately as well as combined. A
 
 Add an "access and inclusion" section to your study plan: which access needs and assistive technologies are represented, how recruitment will reach them, what formats materials come in, and how sessions will be adapted. Reviewers and schools will then see that accessibility was designed in, not bolted on.`,
           keyTerms: [
-            { term: "Assistive technology", definition: "Hardware or software that helps disabled people use technology, such as screen readers, switch access or text-to-speech." },
-            { term: "Easy read", definition: "An accessible format that uses short sentences, plain words and supporting pictures." },
-            { term: "Pause-to-comment", definition: "A think-aloud adaptation in which a participant pauses their assistive technology to speak." },
+            {
+              term: "Assistive technology",
+              definition: "Hardware or software that helps disabled people use technology, such as screen readers, switch access or text-to-speech.",
+            },
+            {
+              term: "Easy read",
+              definition: "An accessible format that uses short sentences, plain words and supporting pictures.",
+            },
+            {
+              term: "Pause-to-comment",
+              definition: "A think-aloud adaptation in which a participant pauses their assistive technology to speak.",
+            },
           ],
           exercise: {
             type: "classify",
@@ -3512,15 +4160,32 @@ Add an "access and inclusion" section to your study plan: which access needs and
             prompt: "Classify each study decision.",
             categories: ["Inclusive practice", "Barrier"],
             items: [
-              { text: "Participants who use screen readers bring their own devices and settings", category: "Inclusive practice" },
-              { text: "A sighted team member wears a blindfold to stand in for blind learners", category: "Barrier" },
-              { text: "Screener questions ask which assistive technology people use, not their diagnosis", category: "Inclusive practice" },
-              { text: "The consent form is a scanned image PDF with no text layer", category: "Barrier" },
-              { text: "Task times for switch users are compared directly with times for other pupils", category: "Barrier" },
-              { text: "The consent process is offered as an easy-read sheet read aloud", category: "Inclusive practice" },
+              {
+                text: "Participants who use screen readers bring their own devices and settings",
+                category: "Inclusive practice",
+              },
+              {
+                text: "A sighted team member wears a blindfold to stand in for blind learners",
+                category: "Barrier",
+              },
+              {
+                text: "Screener questions ask which assistive technology people use, not their diagnosis",
+                category: "Inclusive practice",
+              },
+              {
+                text: "The consent form is a scanned image PDF with no text layer",
+                category: "Barrier",
+              },
+              {
+                text: "Task times for switch users are compared directly with times for other pupils",
+                category: "Barrier",
+              },
+              {
+                text: "The consent process is offered as an easy-read sheet read aloud",
+                category: "Inclusive practice",
+              },
             ],
-            explain:
-              "Inclusive practice involves real users with their own set-ups, asks only what is needed and provides accessible materials. Simulations, inaccessible documents and unfair comparisons create barriers and produce misleading findings.",
+            explain: "Inclusive practice involves real users with their own set-ups, asks only what is needed and provides accessible materials. Simulations, inaccessible documents and unfair comparisons create barriers and produce misleading findings.",
           },
           check: [
             {
@@ -3528,17 +4193,17 @@ Add an "access and inclusion" section to your study plan: which access needs and
               scenario: "In a study of nine pupils, the only screen-reader user could not complete four of five tasks because buttons had no accessible names. The other eight pupils completed most tasks.",
               prompt: "How should this finding be reported?",
               options: [
-                "As a blocker for screen-reader users, reported separately, with a recommendation to fix labels and test with more screen-reader users",
-                "As a low-priority issue because only 1 of 9 participants was affected",
                 "Not at all, because one participant is an outlier",
                 "As evidence that the app is accessible because most pupils succeeded",
+                "As a low-priority issue because only 1 of 9 participants was affected",
+                "As a blocker for screen-reader users, reported separately, with a recommendation to fix labels and test with more screen-reader users",
               ],
-              answer: 0,
+              answer: 3,
               feedback: [
-                "Correct: the impact is catastrophic for that group, and the sample under-represents them.",
-                "Frequency in a small sample under-represents screen-reader users; impact is what matters here.",
                 "Removing the result would hide a severe barrier.",
                 "Success for other pupils says nothing about screen-reader access.",
+                "Frequency in a small sample under-represents screen-reader users; impact is what matters here.",
+                "Correct: the impact is catastrophic for that group, and the sample under-represents them.",
               ],
               explain: "High-impact problems for an under-sampled group are blockers. Report them separately and recommend further testing with that group.",
             },
@@ -3550,8 +4215,16 @@ Add an "access and inclusion" section to your study plan: which access needs and
             "Report assistive-technology findings separately so severe barriers are not diluted.",
           ],
           resources: [
-            { title: "Involving Users in Evaluating Web Accessibility (W3C WAI)", url: "https://www.w3.org/WAI/test-evaluate/involving-users/", note: "Why and how to include disabled users in evaluation" },
-            { title: "Involving Users in Web Projects for Better, Easier Accessibility (W3C WAI)", url: "https://www.w3.org/WAI/planning/involving-users/", note: "Recruiting and working with disabled participants throughout a project" },
+            {
+              title: "Involving Users in Evaluating Web Accessibility (W3C WAI)",
+              url: "https://www.w3.org/WAI/test-evaluate/involving-users/",
+              note: "Why and how to include disabled users in evaluation",
+            },
+            {
+              title: "Involving Users in Web Projects for Better, Easier Accessibility (W3C WAI)",
+              url: "https://www.w3.org/WAI/planning/involving-users/",
+              note: "Recruiting and working with disabled participants throughout a project",
+            },
           ],
         },
         {
@@ -3622,9 +4295,18 @@ Sharing a compelling clip of a child struggling in an all-company presentation b
 
 Present the summary page and the top clips in a short meeting with the people who decide what gets built, then send the full report. Agree owners and dates for each accepted finding in the meeting, and book the retest before you leave the room.`,
           keyTerms: [
-            { term: "Findings report", definition: "A document presenting a study's method, ranked findings with evidence, recommendations and limitations." },
-            { term: "Highlight clip", definition: "A short excerpt of a session recording used as evidence, only within the limits of consent." },
-            { term: "Retest", definition: "A later round of testing that checks whether fixes worked and whether they introduced new problems." },
+            {
+              term: "Findings report",
+              definition: "A document presenting a study's method, ranked findings with evidence, recommendations and limitations.",
+            },
+            {
+              term: "Highlight clip",
+              definition: "A short excerpt of a session recording used as evidence, only within the limits of consent.",
+            },
+            {
+              term: "Retest",
+              definition: "A later round of testing that checks whether fixes worked and whether they introduced new problems.",
+            },
           ],
           exercise: {
             type: "match",
@@ -3633,12 +4315,14 @@ Present the summary page and the top clips in a short meeting with the people wh
             pairs: [
               ["Summary", "Gives decision makers the key findings and actions on one page"],
               ["Method", "Lets readers judge who was tested, how and under what conditions"],
-              ["Finding entry", "Links a problem statement to evidence, severity and a recommendation"],
+              [
+                "Finding entry",
+                "Links a problem statement to evidence, severity and a recommendation",
+              ],
               ["What works", "Protects successful features from being changed in a redesign"],
               ["Limitations", "States what the study could not show, such as learning outcomes"],
             ],
-            explain:
-              "Each section answers a different reader's question. Together they let the team act on the findings while understanding how far they can be trusted.",
+            explain: "Each section answers a different reader's question. Together they let the team act on the findings while understanding how far they can be trusted.",
           },
           check: [
             {
@@ -3646,15 +4330,15 @@ Present the summary page and the top clips in a short meeting with the people wh
               prompt: "A parent consented to a recording for \"internal team use only\". A product manager wants the clip of the child for a public conference talk. What should happen?",
               options: [
                 "Do not use the clip publicly; use a transcript excerpt or anonymised description instead, or seek fresh consent",
-                "Use the clip because it is very persuasive",
                 "Blur the child's face and use the clip anyway",
+                "Use the clip because it is very persuasive",
                 "Use the clip if the child's name is not mentioned",
               ],
               answer: 0,
               feedback: [
                 "Correct: use stays within the consent given. Wider use needs new, specific consent.",
-                "Persuasiveness never overrides consent.",
                 "Blurring does not change what the parent agreed to.",
+                "Persuasiveness never overrides consent.",
                 "Removing the name does not extend the permission beyond internal use.",
               ],
               explain: "Clips are personal data used under specific consent. Any use beyond that consent needs new permission.",
@@ -3734,8 +4418,14 @@ Revising only the code exercises and skipping ethics. In a real study, an ethics
 - [Learning Event Data Models](#/course/learning-event-data-models) covers designing learning events and deriving honest metrics from them.
 - [UI/UX Fundamentals](#/course/uiux-fundamentals) strengthens the design skills you need to act on findings.`,
           keyTerms: [
-            { term: "Revision checklist", definition: "A list of skills to confirm you can perform, used to find gaps before applying them." },
-            { term: "Self-test", definition: "Answering questions from memory to check and strengthen understanding." },
+            {
+              term: "Revision checklist",
+              definition: "A list of skills to confirm you can perform, used to find gaps before applying them.",
+            },
+            {
+              term: "Self-test",
+              definition: "Answering questions from memory to check and strengthen understanding.",
+            },
           ],
           exercise: {
             type: "reflect",
@@ -3754,17 +4444,17 @@ Revising only the code exercises and skipping ethics. In a real study, an ethics
               type: "single",
               prompt: "Which statement best summarises the relationship between the qualitative and quantitative parts of a formative educational usability study?",
               options: [
-                "Observations explain why problems happen; small-sample numbers, reported with intervals, show roughly how often and how badly",
                 "Numbers are the main result, and observations are optional decoration",
-                "Observations are unreliable, so only SUS scores should be reported",
+                "Observations explain why problems happen; small-sample numbers, reported with intervals, show roughly how often and how badly",
                 "Numbers from five participants prove how the whole population will perform",
+                "Observations are unreliable, so only SUS scores should be reported",
               ],
-              answer: 0,
+              answer: 1,
               feedback: [
-                "Correct: formative studies rely on observations, with numbers as honest supporting evidence.",
                 "In formative work, the observations carry the explanation that leads to fixes.",
-                "Careful, structured observations are the core evidence of a formative study.",
+                "Correct: formative studies rely on observations, with numbers as honest supporting evidence.",
                 "Small samples give wide intervals, not proof about the whole population.",
+                "Careful, structured observations are the core evidence of a formative study.",
               ],
               explain: "Formative studies combine rich observation with modest, honestly reported numbers.",
             },
@@ -3784,17 +4474,17 @@ Revising only the code exercises and skipping ethics. In a real study, an ethics
             type: "single",
             prompt: "On Nielsen's severity scale, what does a rating of 3 mean?",
             options: [
-              "A major usability problem; high priority to fix",
-              "A usability catastrophe that must be fixed before release",
-              "A cosmetic problem to fix only if time allows",
               "Not a usability problem at all",
+              "A usability catastrophe that must be fixed before release",
+              "A major usability problem; high priority to fix",
+              "A cosmetic problem to fix only if time allows",
             ],
-            answer: 0,
+            answer: 2,
             feedback: [
-              "Correct: 3 is a major problem with high priority.",
-              "That is 4.",
-              "That is 1.",
               "That is 0.",
+              "That is 4.",
+              "Correct: 3 is a major problem with high priority.",
+              "That is 1.",
             ],
             explain: "The scale runs 0 (not a problem), 1 (cosmetic), 2 (minor), 3 (major) and 4 (catastrophe).",
           },
@@ -3808,17 +4498,17 @@ Revising only the code exercises and skipping ethics. In a real study, an ethics
             type: "multi",
             prompt: "Which practices include assistive-technology users well? Select all that apply.",
             options: [
-              "Letting participants use their own devices and settings",
-              "Agreeing a pause-to-comment approach with screen-reader users",
               "Using a blindfolded team member instead of recruiting blind participants",
               "Reporting assistive-technology findings separately as well as combined",
+              "Agreeing a pause-to-comment approach with screen-reader users",
+              "Letting participants use their own devices and settings",
             ],
-            answers: [0, 1, 3],
+            answers: [1, 2, 3],
             feedback: [
-              "Yes: unfamiliar set-ups test the equipment, not the app.",
-              "Yes: talking over speech output is hard, so adapt think-aloud.",
               "No: simulation is not a substitute for experienced users.",
               "Yes: separate reporting stops severe barriers being diluted.",
+              "Yes: talking over speech output is hard, so adapt think-aloud.",
+              "Yes: unfamiliar set-ups test the equipment, not the app.",
             ],
             explain: "Include real users with their own set-ups, adapt methods, and report their findings visibly.",
           },
@@ -3840,25 +4530,24 @@ Revising only the code exercises and skipping ethics. In a real study, an ethics
             scenario: "A report recommends: \"Improve the audio.\" The evidence is that four of five learners did not recognise the speaker icon as a way to hear a word again.",
             prompt: "Which recommendation is best supported by the evidence?",
             options: [
-              "Add a visible, labelled replay control next to each word, and retest the task with new learners",
+              "Replace the icon with a 48-pixel orange button in the top right corner",
               "Improve the audio quality of the spoken words",
               "Remove audio entirely because learners did not use it",
-              "Replace the icon with a 48-pixel orange button in the top right corner",
+              "Add a visible, labelled replay control next to each word, and retest the task with new learners",
             ],
-            answer: 0,
+            answer: 3,
             feedback: [
-              "Correct: it addresses the observed problem, discoverability, and plans verification.",
+              "This specifies details the evidence does not support.",
               "Audio quality was not the problem observed.",
               "Learners wanted to replay audio; they could not find how.",
-              "This specifies details the evidence does not support.",
+              "Correct: it addresses the observed problem, discoverability, and plans verification.",
             ],
             explain: "Good recommendations target the observed problem, explain why, stay within the evidence and include a retest.",
           },
           {
             type: "short",
             prompt: "Explain why a finding experienced by only one participant might still be a top priority.",
-            modelAnswer:
-              "Frequency in a small sample can understate a problem for a group that was under-sampled. If the only screen-reader user could not complete any task, the impact is catastrophic for screen-reader users in general. High-impact findings like this should be flagged as blockers, reported separately and followed up with more participants from that group.",
+            modelAnswer: "Frequency in a small sample can understate a problem for a group that was under-sampled. If the only screen-reader user could not complete any task, the impact is catastrophic for screen-reader users in general. High-impact findings like this should be flagged as blockers, reported separately and followed up with more participants from that group.",
             keyPoints: [
               "Small samples can under-represent particular groups",
               "Impact can be catastrophic even when frequency looks low",
@@ -4040,28 +4729,28 @@ Whichever route you take, record screen and audio only, never webcam video, use 
         options: [
           "The study shows the app is usable, not that it improves vocabulary; that needs a separate learning evaluation",
           "The claim is fine because high usability always leads to learning",
-          "The claim is fine if the SUS score is above 68",
           "The claim needs only five more participants to be proven",
+          "The claim is fine if the SUS score is above 68",
         ],
         answer: 0,
         feedback: [
           "Correct: usability and learning effectiveness are different questions with different methods.",
           "An easy interface can teach nothing; usability does not imply learning.",
-          "SUS measures perceived usability, not learning.",
           "More usability participants still would not measure learning.",
+          "SUS measures perceived usability, not learning.",
         ],
         explain: "Usability studies answer whether people can use a tool. Learning claims need learning measures, typically with pre- and post-tests and larger samples.",
       },
       {
         type: "single",
         prompt: "A classroom of 25 tablets downloads a 30 MB activity over a shared 15 Mbps connection. Using the simple shared-bandwidth model, roughly how long does the download take?",
-        options: ["400 seconds", "16 seconds", "50 seconds", "2,000 seconds"],
-        answer: 0,
+        options: ["16 seconds", "400 seconds", "2,000 seconds", "50 seconds"],
+        answer: 1,
         feedback: [
-          "Correct: 30 × 8 × 25 ÷ 15 = 400 seconds, nearly 7 minutes.",
           "That is the time for one device alone (30 × 8 ÷ 15).",
-          "This does not follow from the model's formula.",
+          "Correct: 30 × 8 × 25 ÷ 15 = 400 seconds, nearly 7 minutes.",
           "This overestimates by a factor of five.",
+          "This does not follow from the model's formula.",
         ],
         explain: "Total megabits are 30 × 8 × 25 = 6,000; divided by 15 Mbps gives 400 seconds.",
       },
@@ -4069,17 +4758,17 @@ Whichever route you take, record screen and audio only, never webcam video, use 
         type: "multi",
         prompt: "Which are required elements of informed consent for a usability session? Select all that apply.",
         options: [
-          "What will be recorded and how it will be used and kept",
           "That the participant can stop at any time without giving a reason",
-          "A promise that the participant's results will be shared with their teacher",
+          "What will be recorded and how it will be used and kept",
           "What the participant will be asked to do and for how long",
+          "A promise that the participant's results will be shared with their teacher",
         ],
-        answers: [0, 1, 3],
+        answers: [0, 1, 2],
         feedback: [
-          "Yes: data use, storage and retention are part of informed consent.",
           "Yes: the right to withdraw must be explained.",
-          "No: sharing results with a teacher could create pressure and is not a consent requirement.",
+          "Yes: data use, storage and retention are part of informed consent.",
           "Yes: participants must know what they are agreeing to do.",
+          "No: sharing results with a teacher could create pressure and is not a consent requirement.",
         ],
         explain: "Informed consent covers purpose, activities, recording and data use, risks and the freedom to withdraw.",
       },
@@ -4087,17 +4776,17 @@ Whichever route you take, record screen and audio only, never webcam video, use 
         type: "single",
         prompt: "During a session, a child discloses something suggesting they are at risk of harm. Which action is correct?",
         options: [
-          "Do not promise secrecy; report it to the school's safeguarding lead following its procedure",
           "Keep it confidential because research data must always be confidential",
-          "Ask detailed questions to establish the facts",
           "Note it in the session log for the report",
+          "Do not promise secrecy; report it to the school's safeguarding lead following its procedure",
+          "Ask detailed questions to establish the facts",
         ],
-        answer: 0,
+        answer: 2,
         feedback: [
-          "Correct: confidentiality has limits when a child may be at risk.",
           "Research confidentiality does not cover risks of harm, and information sheets should say so.",
-          "Investigating is not the researcher's role.",
           "Disclosures do not belong in research data or reports.",
+          "Correct: confidentiality has limits when a child may be at risk.",
+          "Investigating is not the researcher's role.",
         ],
         explain: "Listen, do not investigate, do not promise secrecy, and report through the school's safeguarding procedure.",
       },
@@ -4112,17 +4801,17 @@ Whichever route you take, record screen and audio only, never webcam video, use 
         scenario: "A study needs teachers spread across many regions to test a simple settings task, and pupils aged 6 to 7 to test starting an activity.",
         prompt: "Which method plan fits best?",
         options: [
-          "Unmoderated remote sessions for the teachers, and moderated in-person sessions for the pupils",
-          "Unmoderated remote sessions for both groups to save money",
-          "Moderated in-person sessions for teachers only, and ask teachers about the pupils",
           "An A/B test with both groups",
+          "Moderated in-person sessions for teachers only, and ask teachers about the pupils",
+          "Unmoderated remote sessions for both groups to save money",
+          "Unmoderated remote sessions for the teachers, and moderated in-person sessions for the pupils",
         ],
-        answer: 0,
+        answer: 3,
         feedback: [
-          "Correct: methods are matched to each group's needs and the task's complexity.",
-          "Young children need an adult present and may not read tasks reliably.",
-          "Teachers' views about pupils are predictions, not observations.",
           "A/B tests need large samples and do not explain problems.",
+          "Teachers' views about pupils are predictions, not observations.",
+          "Young children need an adult present and may not read tasks reliably.",
+          "Correct: methods are matched to each group's needs and the task's complexity.",
         ],
         explain: "Choose methods per group: unmoderated remote suits simple adult tasks; young children need moderated sessions.",
       },
@@ -4130,7 +4819,10 @@ Whichever route you take, record screen and audio only, never webcam video, use 
         type: "debug",
         prompt: "This task card is meant for a teacher. Click the line that leads the participant.",
         language: "text",
-        code: "Task 2\nThe lesson has just ended.\nGo to Class Progress and filter by Not Started.\nYou want to know which pupils still need to finish.",
+        code: `Task 2
+The lesson has just ended.
+Go to Class Progress and filter by Not Started.
+You want to know which pupils still need to finish.`,
         answerLine: 3,
         fix: "Find out which pupils still need to finish today's activity.",
         explain: "Line 3 names the page and the filter, which turns the task into following instructions.",
@@ -4152,16 +4844,16 @@ Whichever route you take, record screen and audio only, never webcam video, use 
         prompt: "A participant has been stuck for two minutes. Which first assist keeps the most evidence intact?",
         options: [
           "\"What are you looking for?\"",
+          "End the session",
           "\"Try the menu at the top.\"",
           "Show them where the button is",
-          "End the session",
         ],
         answer: 0,
         feedback: [
           "Correct: a neutral prompt reveals their thinking without pointing to a solution.",
+          "Being stuck is expected and does not by itself require ending the session.",
           "A hint about a location is a higher assist level.",
           "Demonstrating is the highest assist level and ends the evidence for that task.",
-          "Being stuck is expected and does not by itself require ending the session.",
         ],
         explain: "Start the assist ladder with a neutral prompt and record each level used.",
       },
@@ -4178,16 +4870,16 @@ Whichever route you take, record screen and audio only, never webcam video, use 
         scenario: "Five of five pupils completed a task. A slide says \"100% task success\".",
         prompt: "What should be added to make the result honest?",
         options: [
+          "The mean SUS score instead",
           "n = 5 and the adjusted Wald 95% interval, roughly 51% to 100%",
           "Nothing; 100% is exact",
-          "The mean SUS score instead",
           "A note that the result proves all pupils will succeed",
         ],
-        answer: 0,
+        answer: 1,
         feedback: [
+          "SUS is a different measure and does not qualify the success rate.",
           "Correct: the interval shows how uncertain a perfect result from five people is.",
           "It is exact for the sample, but readers will read it as a population estimate.",
-          "SUS is a different measure and does not qualify the success rate.",
           "Five successes cannot prove that every pupil will succeed.",
         ],
         explain: "Report n and an appropriate interval with every small-sample estimate.",
@@ -4196,17 +4888,17 @@ Whichever route you take, record screen and audio only, never webcam video, use 
         type: "single",
         prompt: "Why should theme frequency be counted in unique participants rather than notes?",
         options: [
+          "Because it makes every finding look more frequent",
+          "Because the SUS requires it",
           "So that one participant who generated many notes cannot dominate the analysis",
           "Because notes are always unreliable",
-          "Because the SUS requires it",
-          "Because it makes every finding look more frequent",
         ],
-        answer: 0,
+        answer: 2,
         feedback: [
+          "Counting participants usually gives lower, more honest frequencies.",
+          "SUS scoring is unrelated to theme counts.",
           "Correct: frequency describes how many people were affected.",
           "Notes are the evidence; the issue is how they are counted.",
-          "SUS scoring is unrelated to theme counts.",
-          "Counting participants usually gives lower, more honest frequencies.",
         ],
         explain: "Frequency answers how many people a problem affected, so each participant counts once.",
       },
@@ -4214,25 +4906,24 @@ Whichever route you take, record screen and audio only, never webcam video, use 
         type: "multi",
         prompt: "Which decisions make a usability study more inclusive of disabled participants? Select all that apply.",
         options: [
-          "Recruiting several users of each assistive technology the research question covers",
           "Offering consent materials in easy-read and screen-reader-friendly formats",
-          "Comparing assistive-technology users' task times directly with other participants' times",
           "Letting participants use their own devices and settings",
+          "Comparing assistive-technology users' task times directly with other participants' times",
+          "Recruiting several users of each assistive technology the research question covers",
         ],
         answers: [0, 1, 3],
         feedback: [
-          "Yes: one participant cannot represent every user of an assistive technology.",
           "Yes: the consent process must itself be accessible.",
-          "No: raw time comparisons are unfair and misleading.",
           "Yes: familiar set-ups test the app rather than the equipment.",
+          "No: raw time comparisons are unfair and misleading.",
+          "Yes: one participant cannot represent every user of an assistive technology.",
         ],
         explain: "Inclusive studies recruit enough disabled participants, provide accessible materials and adapt sessions and measures.",
       },
       {
         type: "short",
         prompt: "A parent consented to a recording of their child for internal team use only. Describe how you would present this child's struggle with a key task in a public talk, and why.",
-        modelAnswer:
-          "I would not show the clip, because the consent only covers internal team use, and persuasion does not justify going beyond consent. Instead I would use an anonymised description or a short transcript excerpt with a participant code, or seek fresh, specific consent for public use. Any clip used internally would show only the screen and audio, with no names or faces, and would follow the original deletion date.",
+        modelAnswer: "I would not show the clip, because the consent only covers internal team use, and persuasion does not justify going beyond consent. Instead I would use an anonymised description or a short transcript excerpt with a participant code, or seek fresh, specific consent for public use. Any clip used internally would show only the screen and audio, with no names or faces, and would follow the original deletion date.",
         keyPoints: [
           "Use stays within the consent given; public use is not covered",
           "Use an anonymised description or transcript with a participant code, or seek new consent",
