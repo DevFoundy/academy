@@ -744,6 +744,163 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "community-challenge-design",
+  "status": "published",
+  "code": "DFA-0794",
+  "track": "Learning Community Leadership",
+  "title": "Community Challenge Design",
+  "subtitle": "Design challenges that build skills, not streak pressure",
+  "summary": "Design, run and evaluate community learning challenges that start from learning goals, offer several ways in, use healthy mechanics instead of dark patterns, recognise growth and are judged by what participants learned and how they came out of it.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "community challenges",
+   "challenge design",
+   "learner engagement",
+   "motivation",
+   "self-determination theory",
+   "hackathons",
+   "gamification",
+   "dark patterns",
+   "scaffolding",
+   "rubrics",
+   "peer review",
+   "recognition",
+   "wellbeing",
+   "evaluation",
+   "dfa-0794",
+   "learning community leadership"
+  ],
+  "skills": [
+   "Write learning goals for a community challenge and choose a format that fits them",
+   "Use self-determination theory to judge whether a challenge supports or undermines motivation",
+   "Pitch difficulty and design scaffolding, tiers and multiple entry points",
+   "Recognise gamification pitfalls and dark patterns, and replace them with healthy mechanics and rest",
+   "Build rubrics, peer review and recognition that celebrate effort and growth",
+   "Run a challenge with a clear communications timeline, support channels and accessible design",
+   "Evaluate a challenge by learning and wellbeing outcomes, and run a retrospective"
+  ],
+  "prerequisites": [
+   "welcoming-new-learners"
+  ],
+  "updated": "2026-12",
+  "hours": 12,
+  "minutes": 731,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "why-challenges",
+    "title": "Why challenges help learning, and when they hurt",
+    "lessons": [
+     {
+      "id": "what-a-challenge-is-for",
+      "title": "What a community challenge is for"
+     },
+     {
+      "id": "motivation-and-self-determination",
+      "title": "Motivation and self-determination theory"
+     },
+     {
+      "id": "when-challenges-hurt",
+      "title": "When challenges hurt"
+     }
+    ]
+   },
+   {
+    "id": "goals-and-formats",
+    "title": "Learning goals and challenge formats",
+    "lessons": [
+     {
+      "id": "start-from-learning-goals",
+      "title": "Start from learning goals"
+     },
+     {
+      "id": "challenge-formats",
+      "title": "A tour of challenge formats"
+     },
+     {
+      "id": "collaborative-or-competitive",
+      "title": "Collaborative, competitive or both"
+     }
+    ]
+   },
+   {
+    "id": "difficulty-and-scaffolding",
+    "title": "Difficulty, scaffolding and multiple entry points",
+    "lessons": [
+     {
+      "id": "pitching-the-difficulty",
+      "title": "Pitching the difficulty"
+     },
+     {
+      "id": "scaffolding-the-challenge",
+      "title": "Scaffolding the challenge"
+     },
+     {
+      "id": "tiers-and-entry-points",
+      "title": "Tiers and multiple entry points"
+     }
+    ]
+   },
+   {
+    "id": "healthy-mechanics",
+    "title": "Healthy mechanics versus dark patterns",
+    "lessons": [
+     {
+      "id": "gamification-helps-and-backfires",
+      "title": "Gamification: what helps and what backfires"
+     },
+     {
+      "id": "dark-patterns-in-challenges",
+      "title": "Dark patterns in challenge design"
+     },
+     {
+      "id": "rest-and-wellbeing",
+      "title": "Designing for rest and wellbeing"
+     }
+    ]
+   },
+   {
+    "id": "feedback-judging-recognition",
+    "title": "Feedback, judging and recognition",
+    "lessons": [
+     {
+      "id": "rubrics-and-fair-judging",
+      "title": "Rubrics and fair judging"
+     },
+     {
+      "id": "peer-review-and-feedback",
+      "title": "Peer review and formative feedback"
+     },
+     {
+      "id": "celebrating-effort-and-growth",
+      "title": "Celebrating effort, growth and showcasing work"
+     }
+    ]
+   },
+   {
+    "id": "running-and-evaluating",
+    "title": "Running and evaluating a challenge",
+    "lessons": [
+     {
+      "id": "launch-comms-and-support",
+      "title": "Launch, communications and support"
+     },
+     {
+      "id": "evaluating-by-learning-outcomes",
+      "title": "Evaluating by learning outcomes"
+     },
+     {
+      "id": "review-challenge-design-pack",
+      "title": "Review: the challenge design pack"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A challenge design pack, piloted",
+  "outline": null
+ },
+ {
   "id": "community-knowledge-sharing",
   "status": "published",
   "code": "DFA-0797",
