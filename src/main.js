@@ -9,6 +9,7 @@ import { CATALOG_BY_ID, loadCourse } from "./data/loader.js";
 import { flatLessons } from "./core/progress.js";
 import { openPalette } from "./components/palette.js";
 import * as account from "./services/account.js";
+import { isStaleModuleError, recoverFromStaleModules } from "./core/stale-modules.js";
 
 export const store = createStore();
 const main = $("#main");
@@ -189,6 +190,13 @@ async function route() {
     console.error(err);
     if (token !== renderToken) return;
     const offline = !navigator.onLine;
+    // Right after a deploy, cached old modules can clash with fresh new ones.
+    // Refresh the cache and reload once (see core/stale-modules.js).
+    if (!offline && isStaleModuleError(err)) {
+      clearTimeout(slow);
+      main.innerHTML = `<div class="loading-state" role="status"><div class="spinner" aria-hidden="true"></div><p>Updating to the latest version…</p></div>`;
+      if ((await recoverFromStaleModules()) || token !== renderToken) return;
+    }
     main.innerHTML = `<div class="wrap page-head"><div class="empty"><h1 style="font-size:var(--step-3)">Something went wrong loading this page</h1><p class="muted">${offline ? "You appear to be offline. Course content loads on demand, so reconnect and try again." : "The page failed to load. Try again, or go back to the catalogue."}</p><div class="actions" style="justify-content:center"><button class="btn" type="button" data-retry>Try again</button><a class="btn btn-outline" href="#/courses">Browse courses</a></div></div></div>`;
     $("[data-retry]", main)?.addEventListener("click", route);
   } finally {
