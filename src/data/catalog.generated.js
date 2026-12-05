@@ -669,6 +669,118 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "asking-better-teaching-questions",
+  "status": "published",
+  "code": "DFA-0772",
+  "track": "Teaching & Facilitation",
+  "title": "Asking Better Teaching Questions",
+  "subtitle": "Plan, ask and respond to questions that make every learner think",
+  "summary": "Learn to ask questions with a clear purpose: give everyone time to think, hear from more than the fastest hand, find misconceptions with hinge questions, run respectful Socratic dialogue, and respond well to wrong answers.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "questioning",
+   "socratic questioning",
+   "wait time",
+   "cold calling",
+   "hinge questions",
+   "formative assessment",
+   "bloom's taxonomy",
+   "classroom dialogue",
+   "teaching"
+  ],
+  "skills": [
+   "Match each teaching question to a clear purpose: diagnose, deepen, retrieve or manage",
+   "Plan questions at a deliberate level of cognitive demand using the revised Bloom's taxonomy",
+   "Use wait time, hands-down questioning, careful cold calling and all-response methods to include every learner",
+   "Write hinge questions whose wrong options each reveal a specific misconception",
+   "Run a respectful Socratic dialogue using clarifying, assumption, evidence, viewpoint, implication and meta questions",
+   "Respond to wrong and partial answers in ways that keep learners thinking and protect their dignity",
+   "Plan, log and analyse the questions asked in a real session"
+  ],
+  "prerequisites": [],
+  "updated": "2026-12",
+  "hours": 6.5,
+  "minutes": 394,
+  "lessons": 12,
+  "modules": [
+   {
+    "id": "what-questions-are-for",
+    "title": "What questions are for",
+    "lessons": [
+     {
+      "id": "four-purposes",
+      "title": "The four purposes of teaching questions"
+     },
+     {
+      "id": "open-closed-and-demand",
+      "title": "Open, closed and cognitive demand"
+     },
+     {
+      "id": "habits-that-backfire",
+      "title": "Questioning habits that backfire"
+     }
+    ]
+   },
+   {
+    "id": "techniques-that-include-everyone",
+    "title": "Techniques that include everyone",
+    "lessons": [
+     {
+      "id": "wait-time-and-think-time",
+      "title": "Wait time and think time"
+     },
+     {
+      "id": "hands-down-and-cold-calling",
+      "title": "Hands-down, cold calling with care and all-response methods"
+     },
+     {
+      "id": "hinge-questions",
+      "title": "Hinge questions and diagnostic multiple choice"
+     }
+    ]
+   },
+   {
+    "id": "socratic-questioning",
+    "title": "Socratic questioning",
+    "lessons": [
+     {
+      "id": "what-socratic-questioning-is",
+      "title": "What Socratic questioning is, and what it is not"
+     },
+     {
+      "id": "socratic-question-families",
+      "title": "The families of Socratic questions"
+     },
+     {
+      "id": "running-a-respectful-dialogue",
+      "title": "Running a respectful Socratic dialogue"
+     }
+    ]
+   },
+   {
+    "id": "responding-and-planning",
+    "title": "Responding and planning",
+    "lessons": [
+     {
+      "id": "responding-to-answers",
+      "title": "Responding to wrong and partial answers"
+     },
+     {
+      "id": "planning-question-sequences",
+      "title": "Planning question sequences"
+     },
+     {
+      "id": "summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A questioning plan, delivered and analysed",
+  "outline": null
+ },
+ {
   "id": "attention-and-cognitive-load",
   "status": "published",
   "code": "DFA-0752",
@@ -3080,6 +3192,305 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "explaining-concepts-with-examples",
+  "status": "published",
+  "code": "DFA-0771",
+  "track": "Teaching & Facilitation",
+  "title": "Explaining Concepts with Examples",
+  "subtitle": "Make ideas land with well-chosen examples, analogies and models",
+  "summary": "Learn to explain a concept so that a newcomer can actually use it: find its core, choose examples and non-examples, build analogies with stated limits, write worked examples, and check understanding with explain-back.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "explaining",
+   "examples",
+   "analogies",
+   "worked examples",
+   "cognitive load",
+   "scaffolding",
+   "misconceptions",
+   "peer mentoring",
+   "teaching"
+  ],
+  "skills": [
+   "Analyse a concept into its essential and incidental features",
+   "Plan explanations that build on learners' prior knowledge and respect working memory",
+   "Build example sets with non-examples and near misses",
+   "Use analogies with stated limits and move from concrete to abstract",
+   "Write worked examples and faded completion problems, and model expert thinking aloud",
+   "Check understanding with explain-back and repair misconceptions your explanation caused"
+  ],
+  "prerequisites": [],
+  "updated": "2026-12",
+  "hours": 6.5,
+  "minutes": 376,
+  "lessons": 12,
+  "modules": [
+   {
+    "id": "how-explanations-work",
+    "title": "How explanations work",
+    "lessons": [
+     {
+      "id": "what-makes-explanations-land",
+      "title": "What makes an explanation land"
+     },
+     {
+      "id": "finding-the-core",
+      "title": "Finding the core of a concept"
+     },
+     {
+      "id": "cognitive-load-in-explanations",
+      "title": "Cognitive load in explanations"
+     }
+    ]
+   },
+   {
+    "id": "examples-and-analogies",
+    "title": "Examples, non-examples and analogies",
+    "lessons": [
+     {
+      "id": "examples-non-examples-near-misses",
+      "title": "Choosing examples, non-examples and near misses"
+     },
+     {
+      "id": "analogies-and-where-they-break",
+      "title": "Analogies and where they break"
+     },
+     {
+      "id": "concrete-to-abstract",
+      "title": "Moving from concrete to abstract"
+     }
+    ]
+   },
+   {
+    "id": "worked-examples-and-scaffolding",
+    "title": "Worked examples and scaffolding",
+    "lessons": [
+     {
+      "id": "why-worked-examples-help",
+      "title": "Why worked examples help novices"
+     },
+     {
+      "id": "fading-and-completion-problems",
+      "title": "Fading and completion problems"
+     },
+     {
+      "id": "thinking-aloud",
+      "title": "Modelling expert thinking aloud"
+     }
+    ]
+   },
+   {
+    "id": "checking-and-repairing-understanding",
+    "title": "Checking and repairing understanding",
+    "lessons": [
+     {
+      "id": "asking-learners-to-explain-back",
+      "title": "Asking learners to explain back"
+     },
+     {
+      "id": "repairing-misconceptions",
+      "title": "Diagnosing and repairing misconceptions"
+     },
+     {
+      "id": "course-summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "An explanation pack for a concept from your field",
+  "outline": null
+ },
+ {
+  "id": "facilitator-training-program-design",
+  "status": "published",
+  "code": "DFA-0779",
+  "track": "Teaching & Facilitation",
+  "title": "Facilitator Training Program Design",
+  "subtitle": "Design programmes that turn volunteers and experts into facilitators",
+  "summary": "Design, run and evaluate a programme that trains other people to facilitate: from needs analysis and a competency framework, through microteaching, observation and coaching, to readiness sign-off, ongoing support and evaluation across Kirkpatrick's four levels.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "facilitator training",
+   "train the trainer",
+   "competency framework",
+   "backward design",
+   "microteaching",
+   "observation and coaching",
+   "safeguarding",
+   "programme evaluation",
+   "Kirkpatrick",
+   "communities of practice"
+  ],
+  "skills": [
+   "Conduct a training needs analysis for a facilitator programme",
+   "Build a competency framework with observable behavioural indicators and levels",
+   "Design a facilitator training programme with backward design",
+   "Teach facilitation through modelling, microteaching, deliberate practice and rehearsal",
+   "Observe trainee facilitators with low-inference tools and coach them",
+   "Make and document fair readiness and sign-off decisions",
+   "Evaluate a training programme across reaction, learning, behaviour and results"
+  ],
+  "prerequisites": [
+   "running-a-beginner-workshop",
+   "inclusive-group-learning"
+  ],
+  "updated": "2026-12",
+  "hours": 19,
+  "minutes": 1129,
+  "lessons": 24,
+  "modules": [
+   {
+    "id": "needs-and-competencies",
+    "title": "Needs analysis and a facilitator competency framework",
+    "lessons": [
+     {
+      "id": "training-needs-analysis",
+      "title": "Starting with a training needs analysis"
+     },
+     {
+      "id": "competency-framework",
+      "title": "Building a facilitator competency framework"
+     },
+     {
+      "id": "levels-and-uses",
+      "title": "Levels, scope and putting the framework to work"
+     }
+    ]
+   },
+   {
+    "id": "outcomes-and-structure",
+    "title": "Outcomes and programme structure",
+    "lessons": [
+     {
+      "id": "backward-design",
+      "title": "Backward design for facilitator training"
+     },
+     {
+      "id": "outcomes-and-evidence",
+      "title": "Writing outcomes and planning the evidence"
+     },
+     {
+      "id": "programme-map",
+      "title": "Mapping the programme: sequence, spacing and format"
+     }
+    ]
+   },
+   {
+    "id": "teaching-facilitation-skills",
+    "title": "Teaching facilitation skills",
+    "lessons": [
+     {
+      "id": "modelling-with-commentary",
+      "title": "Modelling with commentary"
+     },
+     {
+      "id": "microteaching",
+      "title": "Microteaching and structured peer feedback"
+     },
+     {
+      "id": "deliberate-practice-and-rehearsal",
+      "title": "Deliberate practice and rehearsing difficult moments"
+     }
+    ]
+   },
+   {
+    "id": "observation-and-coaching",
+    "title": "Observation and coaching for trainee facilitators",
+    "lessons": [
+     {
+      "id": "observation-tools",
+      "title": "Observation tools: low-inference notes and look-fors"
+     },
+     {
+      "id": "coaching-cycles",
+      "title": "Running coaching cycles"
+     },
+     {
+      "id": "feedback-for-trainees",
+      "title": "Feedback that changes facilitation"
+     }
+    ]
+   },
+   {
+    "id": "safety-boundaries-inclusion",
+    "title": "Training facilitators on safety, boundaries and inclusion",
+    "lessons": [
+     {
+      "id": "conduct-and-escalation",
+      "title": "Codes of conduct, enforcement and escalation routes"
+     },
+     {
+      "id": "safeguarding-and-boundaries",
+      "title": "Safeguarding responsibilities and professional boundaries"
+     },
+     {
+      "id": "inclusive-facilitation",
+      "title": "Building inclusive facilitation into the programme"
+     }
+    ]
+   },
+   {
+    "id": "assessing-readiness",
+    "title": "Assessing readiness",
+    "lessons": [
+     {
+      "id": "readiness-criteria",
+      "title": "Readiness criteria and observed practice"
+     },
+     {
+      "id": "sign-off-decisions",
+      "title": "Making sign-off decisions"
+     },
+     {
+      "id": "not-yet-ready",
+      "title": "Supporting trainees who are not yet ready"
+     }
+    ]
+   },
+   {
+    "id": "ongoing-support",
+    "title": "Ongoing support after sign-off",
+    "lessons": [
+     {
+      "id": "shadowing-and-co-facilitation",
+      "title": "Shadowing and co-facilitation"
+     },
+     {
+      "id": "communities-of-practice",
+      "title": "Communities of practice"
+     },
+     {
+      "id": "refreshers",
+      "title": "Refreshers and keeping skills current"
+     }
+    ]
+   },
+   {
+    "id": "evaluating-the-programme",
+    "title": "Evaluating and improving the programme",
+    "lessons": [
+     {
+      "id": "kirkpatricks-four-levels",
+      "title": "Kirkpatrick's four levels, used critically"
+     },
+     {
+      "id": "collecting-data-and-iterating",
+      "title": "Collecting evaluation data and iterating the programme"
+     },
+     {
+      "id": "summary-and-next-steps",
+      "title": "Iterating the programme: course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Design and pilot a facilitator training programme",
+  "outline": null
+ },
+ {
   "id": "feedback-that-improves-learning",
   "status": "published",
   "code": "DFA-0755",
@@ -3885,6 +4296,155 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Build and publish an accessible personal profile page",
+  "outline": null
+ },
+ {
+  "id": "inclusive-group-learning",
+  "status": "published",
+  "code": "DFA-0777",
+  "track": "Teaching & Facilitation",
+  "title": "Inclusive Group Learning",
+  "subtitle": "Design and run group sessions where every learner can take part",
+  "summary": "Learn practical ways to make group learning work for everyone: design with Universal Design for Learning, communicate inclusively, structure equitable participation, respond well when someone is excluded or harmed, and audit your own practice with evidence.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "inclusion",
+   "universal design for learning",
+   "accessibility",
+   "inclusive communication",
+   "equitable participation",
+   "group work",
+   "community agreements",
+   "facilitation",
+   "learner voice"
+  ],
+  "skills": [
+   "Explain inclusion, belonging, equality and equity in practical teaching terms",
+   "Apply the three UDL principles to redesign a session plan",
+   "Communicate in plain language and produce accessible session materials",
+   "Structure turn-taking, roles and groups so that participation is equitable",
+   "Respond to harmful or exclusionary remarks and repair after mistakes",
+   "Audit a session using participation data and anonymous learner voice"
+  ],
+  "prerequisites": [
+   "running-a-beginner-workshop"
+  ],
+  "updated": "2026-12",
+  "hours": 9.5,
+  "minutes": 565,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "what-inclusion-means",
+    "title": "What inclusion means",
+    "lessons": [
+     {
+      "id": "inclusion-and-belonging",
+      "title": "Inclusion, participation and belonging"
+     },
+     {
+      "id": "equality-and-equity",
+      "title": "Equality, equity and fairness"
+     },
+     {
+      "id": "assumptions-and-defaults",
+      "title": "Assumptions and the default learner"
+     }
+    ]
+   },
+   {
+    "id": "udl-in-practice",
+    "title": "Universal Design for Learning in practice",
+    "lessons": [
+     {
+      "id": "udl-framework",
+      "title": "The UDL framework: three principles"
+     },
+     {
+      "id": "udl-planning-a-session",
+      "title": "Applying UDL to a session plan"
+     },
+     {
+      "id": "choice-without-overload",
+      "title": "Options without overload, and UDL in assessment"
+     }
+    ]
+   },
+   {
+    "id": "inclusive-communication",
+    "title": "Inclusive communication",
+    "lessons": [
+     {
+      "id": "plain-language-international-groups",
+      "title": "Plain language for international and second-language groups"
+     },
+     {
+      "id": "names-and-pronouns",
+      "title": "Names, pronouns and how you address the group"
+     },
+     {
+      "id": "accessible-materials",
+      "title": "Accessible materials"
+     }
+    ]
+   },
+   {
+    "id": "equitable-participation",
+    "title": "Group dynamics and equitable participation",
+    "lessons": [
+     {
+      "id": "structured-participation",
+      "title": "Structures that share the floor"
+     },
+     {
+      "id": "status-and-roles",
+      "title": "Status, roles and multiple-ability tasks"
+     },
+     {
+      "id": "forming-groups",
+      "title": "Forming groups deliberately"
+     }
+    ]
+   },
+   {
+    "id": "responding-to-harm",
+    "title": "Responding to exclusion and harm",
+    "lessons": [
+     {
+      "id": "community-agreements",
+      "title": "Building community agreements with learners"
+     },
+     {
+      "id": "responding-in-the-moment",
+      "title": "Responding to harmful remarks in the moment"
+     },
+     {
+      "id": "repair-after-mistakes",
+      "title": "Repair after harm, including your own mistakes"
+     }
+    ]
+   },
+   {
+    "id": "auditing-and-improving",
+    "title": "Auditing and improving your practice",
+    "lessons": [
+     {
+      "id": "auditing-your-practice",
+      "title": "Auditing a session and tracking participation"
+     },
+     {
+      "id": "learner-voice-and-assessment-bias",
+      "title": "Learner voice, bias in assessment and continuous improvement"
+     },
+     {
+      "id": "course-summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Inclusion audit and redesign of a group session",
   "outline": null
  },
  {
@@ -4909,6 +5469,192 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Launch a supportive learning club",
+  "outline": null
+ },
+ {
+  "id": "lead-a-project-based-learning-session",
+  "status": "published",
+  "code": "DFA-0780",
+  "track": "Teaching & Facilitation",
+  "title": "Lead a Project Based Learning Session",
+  "subtitle": "Plan, facilitate and evaluate a complete project-based session",
+  "summary": "Design a project around a driving question and an authentic product, plan its milestones, scaffolds and risks, launch it, coach teams through inquiry and critique, host a public showing, and evaluate what learners actually learned.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "project-based learning",
+   "PBL",
+   "driving question",
+   "facilitation",
+   "critique and revision",
+   "rubrics",
+   "team learning",
+   "evaluation",
+   "teaching"
+  ],
+  "skills": [
+   "Design a project around a driving question, an authentic product and explicit learning goals",
+   "Plan milestones, point-of-need scaffolds and a risk assessment for a project",
+   "Launch a project with an entry event, a need-to-know list and team agreements",
+   "Coach project teams through inquiry, including stuck and conflicted teams",
+   "Assess team projects fairly with checkpoints, critique protocols, rubrics and individual evidence",
+   "Evaluate a project-based session from evidence and redesign it"
+  ],
+  "prerequisites": [
+   "running-a-beginner-workshop",
+   "peer-instruction-techniques"
+  ],
+  "updated": "2026-12",
+  "hours": 21,
+  "minutes": 1246,
+  "lessons": 24,
+  "modules": [
+   {
+    "id": "what-pbl-is",
+    "title": "What project-based learning is",
+    "lessons": [
+     {
+      "id": "project-as-the-vehicle",
+      "title": "The project as the vehicle for learning"
+     },
+     {
+      "id": "pbl-and-its-relatives",
+      "title": "Project-based, problem-based and other relatives"
+     },
+     {
+      "id": "when-pbl-fits",
+      "title": "When project-based learning fits, and when it does not"
+     }
+    ]
+   },
+   {
+    "id": "designing-the-project",
+    "title": "Designing the project",
+    "lessons": [
+     {
+      "id": "writing-a-driving-question",
+      "title": "Writing a driving question"
+     },
+     {
+      "id": "authentic-products-and-audiences",
+      "title": "Authentic products and audiences"
+     },
+     {
+      "id": "goals-criteria-and-scope",
+      "title": "Learning goals, success criteria and scope"
+     }
+    ]
+   },
+   {
+    "id": "planning-the-project",
+    "title": "Planning the project",
+    "lessons": [
+     {
+      "id": "milestones-and-run-sheet",
+      "title": "Milestones and the project run sheet"
+     },
+     {
+      "id": "scaffolds-and-mini-lessons",
+      "title": "Scaffolds and mini-lessons at the point of need"
+     },
+     {
+      "id": "resources-and-risk-assessment",
+      "title": "Resources and risk assessment"
+     }
+    ]
+   },
+   {
+    "id": "launching-the-project",
+    "title": "Launching the project",
+    "lessons": [
+     {
+      "id": "entry-events",
+      "title": "Entry events that create a need to know"
+     },
+     {
+      "id": "need-to-know-list",
+      "title": "The need-to-know list"
+     },
+     {
+      "id": "teams-and-agreements",
+      "title": "Forming teams and writing team agreements"
+     }
+    ]
+   },
+   {
+    "id": "facilitating-inquiry",
+    "title": "Facilitating inquiry",
+    "lessons": [
+     {
+      "id": "facilitator-stance",
+      "title": "The facilitator's stance"
+     },
+     {
+      "id": "team-conferences",
+      "title": "Conferencing with teams"
+     },
+     {
+      "id": "stuck-and-conflicted-teams",
+      "title": "Stuck, stalled and conflicted teams"
+     }
+    ]
+   },
+   {
+    "id": "assessment-in-pbl",
+    "title": "Assessment in project-based learning",
+    "lessons": [
+     {
+      "id": "formative-checkpoints",
+      "title": "Formative checkpoints"
+     },
+     {
+      "id": "critique-protocols",
+      "title": "Critique protocols: kind, specific, helpful"
+     },
+     {
+      "id": "rubrics-and-individual-accountability",
+      "title": "Rubrics and individual accountability"
+     }
+    ]
+   },
+   {
+    "id": "public-product-and-reflection",
+    "title": "Public product and reflection",
+    "lessons": [
+     {
+      "id": "preparing-the-public-showing",
+      "title": "Preparing the public showing"
+     },
+     {
+      "id": "running-the-showing",
+      "title": "Running the exhibition or showing"
+     },
+     {
+      "id": "reflection",
+      "title": "Reflection that consolidates learning"
+     }
+    ]
+   },
+   {
+    "id": "evaluating-and-iterating",
+    "title": "Evaluating the session and iterating",
+    "lessons": [
+     {
+      "id": "evidence-of-learning",
+      "title": "Gathering evidence of learning"
+     },
+     {
+      "id": "feedback-and-evaluation-report",
+      "title": "Feedback, the evaluation report and redesign"
+     },
+     {
+      "id": "course-summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Plan, facilitate and evaluate a project-based learning session",
   "outline": null
  },
  {
@@ -6137,6 +6883,193 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "mentor-feedback-calibration",
+  "status": "published",
+  "code": "DFA-0778",
+  "track": "Teaching & Facilitation",
+  "title": "Mentor Feedback Calibration",
+  "subtitle": "Give feedback that helps, and score work the way your team does",
+  "summary": "Learn to write constructive, criteria-referenced feedback, build rubrics with anchor samples, recognise why mentors score the same work differently, and run calibration sessions that measure and improve agreement.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "feedback",
+   "mentoring",
+   "calibration",
+   "rubrics",
+   "inter-rater reliability",
+   "assessment",
+   "feedback literacy",
+   "professional boundaries",
+   "quality assurance"
+  ],
+  "skills": [
+   "Write specific, criteria-referenced and forward-looking feedback",
+   "Design analytic and holistic rubrics with quality-based level descriptors",
+   "Select and annotate anchor samples for each level of a rubric",
+   "Recognise and reduce common rater effects in your own and others' judgements",
+   "Facilitate a calibration session and keep a calibration log",
+   "Calculate exact agreement, adjacent agreement and Cohen's kappa",
+   "Hold feedback conversations that build learners' feedback literacy",
+   "Maintain professional boundaries and respond appropriately to safeguarding concerns in mentoring"
+  ],
+  "prerequisites": [
+   "supporting-struggling-learners"
+  ],
+  "updated": "2026-12",
+  "hours": 18,
+  "minutes": 1081,
+  "lessons": 24,
+  "modules": [
+   {
+    "id": "what-feedback-is-for",
+    "title": "What feedback is for",
+    "lessons": [
+     {
+      "id": "feedback-grading-praise",
+      "title": "Feedback, grading and praise"
+     },
+     {
+      "id": "three-questions-four-levels",
+      "title": "Three questions and four levels"
+     },
+     {
+      "id": "feedback-that-gets-used",
+      "title": "Feedback that gets used: timing, quantity and the loop"
+     }
+    ]
+   },
+   {
+    "id": "constructive-feedback-craft",
+    "title": "Constructive feedback craft",
+    "lessons": [
+     {
+      "id": "specific-criteria-referenced-actionable",
+      "title": "Specific, criteria-referenced, actionable"
+     },
+     {
+      "id": "writing-feedforward",
+      "title": "Writing feedforward"
+     },
+     {
+      "id": "delivering-hard-messages",
+      "title": "Delivering hard messages"
+     }
+    ]
+   },
+   {
+    "id": "criteria-rubrics-anchors",
+    "title": "Criteria, rubrics and anchor examples",
+    "lessons": [
+     {
+      "id": "analytic-holistic-rubrics",
+      "title": "Analytic and holistic rubrics"
+     },
+     {
+      "id": "writing-level-descriptors",
+      "title": "Writing level descriptors that describe quality"
+     },
+     {
+      "id": "anchor-samples",
+      "title": "Anchor samples"
+     }
+    ]
+   },
+   {
+    "id": "why-mentors-disagree",
+    "title": "Why mentors disagree",
+    "lessons": [
+     {
+      "id": "severity-leniency-central-tendency",
+      "title": "Severity, leniency and central tendency"
+     },
+     {
+      "id": "halo-order-similarity",
+      "title": "Halo, order and contrast, and similarity bias"
+     },
+     {
+      "id": "rater-drift",
+      "title": "Drift over time"
+     }
+    ]
+   },
+   {
+    "id": "calibration-and-agreement",
+    "title": "Running calibration sessions and measuring agreement",
+    "lessons": [
+     {
+      "id": "calibration-protocol",
+      "title": "A calibration protocol"
+     },
+     {
+      "id": "exact-adjacent-agreement",
+      "title": "Exact and adjacent agreement"
+     },
+     {
+      "id": "cohens-kappa",
+      "title": "Cohen's kappa, conceptually"
+     }
+    ]
+   },
+   {
+    "id": "feedback-conversations",
+    "title": "Feedback conversations and feedback literacy",
+    "lessons": [
+     {
+      "id": "feedback-as-dialogue",
+      "title": "Feedback as dialogue"
+     },
+     {
+      "id": "pushback-and-emotion",
+      "title": "Handling pushback and emotion"
+     },
+     {
+      "id": "feedback-literacy",
+      "title": "Building learners' feedback literacy"
+     }
+    ]
+   },
+   {
+    "id": "boundaries-and-ethics",
+    "title": "Boundaries and ethics in mentoring",
+    "lessons": [
+     {
+      "id": "power-dual-relationships",
+      "title": "Power, dual relationships and conflicts of interest"
+     },
+     {
+      "id": "confidentiality-and-contact",
+      "title": "Confidentiality and contact boundaries"
+     },
+     {
+      "id": "safeguarding-and-wellbeing",
+      "title": "Safeguarding concerns and mentor wellbeing"
+     }
+    ]
+   },
+   {
+    "id": "calibration-programme",
+    "title": "Calibration as an ongoing programme",
+    "lessons": [
+     {
+      "id": "onboarding-and-recalibration",
+      "title": "Onboarding new mentors and recalibrating"
+     },
+     {
+      "id": "monitoring-and-quality-assurance",
+      "title": "Monitoring drift and quality-assurance sampling"
+     },
+     {
+      "id": "summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Run a calibration exercise with a mentor team",
+  "outline": null
+ },
+ {
   "id": "microlearning-production",
   "status": "published",
   "code": "DFA-0764",
@@ -6580,6 +7513,305 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Motivation diagnosis and support plan",
+  "outline": null
+ },
+ {
+  "id": "online-classroom-facilitation",
+  "status": "published",
+  "code": "DFA-0776",
+  "track": "Teaching & Facilitation",
+  "title": "Online Classroom Facilitation",
+  "subtitle": "Run live, asynchronous and hybrid sessions that people take part in",
+  "summary": "Learn to plan and facilitate online learning that works: choose live, asynchronous or hybrid formats, prepare roles and run sheets, use chat, polls and breakout rooms with purpose, include everyone, and handle recording, safety and technical failure calmly.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "online teaching",
+   "facilitation",
+   "breakout rooms",
+   "hybrid learning",
+   "asynchronous learning",
+   "online accessibility",
+   "online safeguarding",
+   "engagement",
+   "run sheet"
+  ],
+  "skills": [
+   "Choose synchronous, asynchronous or hybrid formats to fit each learning activity",
+   "Plan an online session with a timed run sheet, producer cues and shared roles",
+   "Use chat, polls, reactions and annotation to make thinking visible",
+   "Design and facilitate breakout rooms with visible instructions, roles and products",
+   "Build accessible and inclusive online sessions, including cameras-optional norms",
+   "Design asynchronous discussion and video, and give remote participants equal standing in hybrid rooms",
+   "Handle recording consent, online safeguarding, disruption and technical failure"
+  ],
+  "prerequisites": [
+   "running-a-beginner-workshop"
+  ],
+  "updated": "2026-12",
+  "hours": 9.5,
+  "minutes": 566,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "what-changes-online",
+    "title": "What changes online",
+    "lessons": [
+     {
+      "id": "synchronous-asynchronous-hybrid",
+      "title": "Synchronous, asynchronous and hybrid learning"
+     },
+     {
+      "id": "building-presence-online",
+      "title": "Building presence when you cannot see the room"
+     },
+     {
+      "id": "fatigue-and-load-online",
+      "title": "Video-call fatigue and split attention"
+     }
+    ]
+   },
+   {
+    "id": "preparing-to-teach-online",
+    "title": "Preparing to teach online",
+    "lessons": [
+     {
+      "id": "platform-features-and-roles",
+      "title": "Platform features and facilitation roles"
+     },
+     {
+      "id": "tech-checks-and-access",
+      "title": "Technology checks and accessibility preparation"
+     },
+     {
+      "id": "online-run-sheet",
+      "title": "Writing an online run sheet"
+     }
+    ]
+   },
+   {
+    "id": "engagement-techniques",
+    "title": "Engagement techniques",
+    "lessons": [
+     {
+      "id": "chat-as-a-teaching-tool",
+      "title": "Chat as a teaching tool"
+     },
+     {
+      "id": "polls-reactions-annotation",
+      "title": "Polls, reactions and annotation"
+     },
+     {
+      "id": "cameras-and-inclusive-communication",
+      "title": "Cameras-optional norms and inclusive communication online"
+     }
+    ]
+   },
+   {
+    "id": "discussion-and-breakout-rooms",
+    "title": "Discussion and breakout rooms",
+    "lessons": [
+     {
+      "id": "whole-group-discussion-online",
+      "title": "Whole-group discussion online"
+     },
+     {
+      "id": "designing-breakout-rooms",
+      "title": "Designing breakout rooms"
+     },
+     {
+      "id": "running-and-debriefing-breakouts",
+      "title": "Running and debriefing breakout rooms"
+     }
+    ]
+   },
+   {
+    "id": "asynchronous-and-hybrid-learning",
+    "title": "Asynchronous and hybrid learning",
+    "lessons": [
+     {
+      "id": "designing-discussion-forums",
+      "title": "Designing asynchronous discussion forums"
+     },
+     {
+      "id": "asynchronous-video-and-tasks",
+      "title": "Asynchronous video and tasks"
+     },
+     {
+      "id": "hybrid-equity",
+      "title": "Hybrid sessions: making remote participants first-class"
+     }
+    ]
+   },
+   {
+    "id": "safety-privacy-and-troubleshooting",
+    "title": "Safety, privacy and troubleshooting",
+    "lessons": [
+     {
+      "id": "recording-privacy-and-safeguarding",
+      "title": "Recording consent, privacy and online safeguarding"
+     },
+     {
+      "id": "disruption-and-failure-playbook",
+      "title": "Disruption and technical failure: a playbook"
+     },
+     {
+      "id": "course-summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Design, facilitate and evaluate a live online session with an asynchronous follow-up",
+  "outline": null
+ },
+ {
+  "id": "peer-instruction-techniques",
+  "status": "published",
+  "code": "DFA-0774",
+  "track": "Teaching & Facilitation",
+  "title": "Peer Instruction Techniques",
+  "subtitle": "Use votes, ConcepTests and structured peer talk to surface thinking",
+  "summary": "Learn to run Peer Instruction and other structured peer formats well: write ConcepTests from real misconceptions, read vote distributions and decide what to do next, and design discussion so that reasoning, not confidence, wins.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "peer instruction",
+   "ConcepTests",
+   "misconceptions",
+   "think-pair-share",
+   "jigsaw",
+   "pair programming",
+   "group discussion",
+   "facilitation",
+   "formative assessment"
+  ],
+  "skills": [
+   "Run the Peer Instruction cycle of question, individual vote, discussion, revote and explanation",
+   "Read vote distributions and decide whether to reteach, discuss or move on",
+   "Write ConcepTests whose distractors map to known misconceptions, and revise them from pilot data",
+   "Choose and run structured peer formats: think-pair-share, jigsaw, criteria-based peer review and pair programming roles",
+   "Form groups, listen in on discussion and counter status effects so that more learners' reasoning is heard",
+   "Design individual accountability into peer activities to counter domination, social loafing and confident wrong answers"
+  ],
+  "prerequisites": [
+   "asking-better-teaching-questions"
+  ],
+  "updated": "2026-12",
+  "hours": 9.5,
+  "minutes": 571,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "why-peer-learning-works",
+    "title": "Why peer learning works and when it fails",
+    "lessons": [
+     {
+      "id": "what-peers-add",
+      "title": "What peers add to learning"
+     },
+     {
+      "id": "when-peer-learning-fails",
+      "title": "When peer learning fails"
+     },
+     {
+      "id": "choosing-peer-instruction",
+      "title": "Choosing when to use peer instruction"
+     }
+    ]
+   },
+   {
+    "id": "the-peer-instruction-cycle",
+    "title": "The Peer Instruction cycle",
+    "lessons": [
+     {
+      "id": "the-cycle-step-by-step",
+      "title": "The cycle step by step"
+     },
+     {
+      "id": "voting-methods",
+      "title": "Voting methods with and without technology"
+     },
+     {
+      "id": "reading-vote-distributions",
+      "title": "Reading vote distributions and deciding what to do next"
+     }
+    ]
+   },
+   {
+    "id": "writing-conceptests",
+    "title": "Writing ConcepTests from misconceptions",
+    "lessons": [
+     {
+      "id": "anatomy-of-a-conceptest",
+      "title": "The anatomy of a good ConcepTest"
+     },
+     {
+      "id": "distractors-from-misconceptions",
+      "title": "Building distractors from real misconceptions"
+     },
+     {
+      "id": "piloting-and-revising",
+      "title": "Piloting and revising questions"
+     }
+    ]
+   },
+   {
+    "id": "structured-peer-formats",
+    "title": "Structured peer formats",
+    "lessons": [
+     {
+      "id": "think-pair-share",
+      "title": "Think-pair-share and its variants"
+     },
+     {
+      "id": "jigsaw",
+      "title": "The jigsaw"
+     },
+     {
+      "id": "peer-review-and-pair-programming",
+      "title": "Peer review and pair programming roles"
+     }
+    ]
+   },
+   {
+    "id": "facilitating-peer-discussion",
+    "title": "Facilitating peer discussion",
+    "lessons": [
+     {
+      "id": "forming-groups",
+      "title": "Forming pairs and groups"
+     },
+     {
+      "id": "listening-in",
+      "title": "Listening in and intervening lightly"
+     },
+     {
+      "id": "status-and-equity",
+      "title": "Status and equity: whose reasoning gets heard"
+     }
+    ]
+   },
+   {
+    "id": "accountability-scaling-next-steps",
+    "title": "Accountability, scaling, summary and next steps",
+    "lessons": [
+     {
+      "id": "designing-for-accountability",
+      "title": "Designing for individual accountability"
+     },
+     {
+      "id": "scaling-large-and-online",
+      "title": "Scaling up: large rooms and online groups"
+     },
+     {
+      "id": "course-summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Design, run and analyse a peer instruction sequence",
   "outline": null
  },
  {
@@ -7315,6 +8547,120 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Study tracker summary",
+  "outline": null
+ },
+ {
+  "id": "running-a-beginner-workshop",
+  "status": "published",
+  "code": "DFA-0773",
+  "track": "Teaching & Facilitation",
+  "title": "Running a Beginner Workshop",
+  "subtitle": "Plan, run and improve a hands-on session for complete beginners",
+  "summary": "Plan and run a practical workshop for people who are new to a topic: set one clear outcome, build a session plan that is mostly practice, open with a code of conduct, demonstrate live, handle the room safely, and improve the session from feedback.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "workshops",
+   "facilitation",
+   "session planning",
+   "live coding",
+   "code of conduct",
+   "safeguarding",
+   "accessibility",
+   "evaluation",
+   "volunteer teaching"
+  ],
+  "skills": [
+   "Write an observable outcome and audience profile for a beginner workshop",
+   "Build a minute-by-minute session plan weighted towards hands-on practice",
+   "Prepare a setup checklist, run sheet and contingency plan, including accessibility arrangements",
+   "Open a session with clear expectations and a code of conduct",
+   "Demonstrate live in a way beginners can follow, and run practice with helpers and stuck signals",
+   "Respond to mixed pace, difficult moments and conduct or safeguarding concerns within the limits of your role",
+   "Collect feedback and evaluate a workshop against its stated outcome"
+  ],
+  "prerequisites": [
+   "explaining-concepts-with-examples"
+  ],
+  "updated": "2026-12",
+  "hours": 8,
+  "minutes": 486,
+  "lessons": 12,
+  "modules": [
+   {
+    "id": "planning-the-workshop",
+    "title": "Planning the workshop",
+    "lessons": [
+     {
+      "id": "audience-and-outcome",
+      "title": "Audience and one clear outcome"
+     },
+     {
+      "id": "designing-the-session-arc",
+      "title": "Designing the session arc"
+     },
+     {
+      "id": "logistics-setup-and-accessibility",
+      "title": "Logistics, setup and accessibility"
+     }
+    ]
+   },
+   {
+    "id": "opening-and-teaching",
+    "title": "Opening and teaching",
+    "lessons": [
+     {
+      "id": "opening-the-workshop",
+      "title": "Opening with expectations and a code of conduct"
+     },
+     {
+      "id": "live-demonstration",
+      "title": "Live demonstration and participatory live coding"
+     },
+     {
+      "id": "running-hands-on-practice",
+      "title": "Running hands-on practice"
+     }
+    ]
+   },
+   {
+    "id": "handling-the-room-safely",
+    "title": "Handling the room safely",
+    "lessons": [
+     {
+      "id": "managing-mixed-pace",
+      "title": "Managing mixed pace"
+     },
+     {
+      "id": "difficult-moments",
+      "title": "Difficult moments"
+     },
+     {
+      "id": "conduct-boundaries-and-safeguarding",
+      "title": "Conduct, boundaries and safeguarding basics"
+     }
+    ]
+   },
+   {
+    "id": "closing-and-improving",
+    "title": "Closing and improving",
+    "lessons": [
+     {
+      "id": "closing-the-workshop",
+      "title": "Closing with recap and next steps"
+     },
+     {
+      "id": "feedback-and-evaluation",
+      "title": "Collecting feedback and evaluating"
+     },
+     {
+      "id": "course-summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Plan, run and evaluate a beginner workshop",
   "outline": null
  },
  {
@@ -8130,6 +9476,156 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "A conflict and moderation playbook",
+  "outline": null
+ },
+ {
+  "id": "supporting-struggling-learners",
+  "status": "published",
+  "code": "DFA-0775",
+  "track": "Teaching & Facilitation",
+  "title": "Supporting Struggling Learners",
+  "subtitle": "Diagnose difficulty, scaffold and differentiate, and know your limits",
+  "summary": "Learn to tell productive struggle from unproductive struggle, find out why a learner is stuck, plan scaffolds that fade, differentiate without lowering expectations, support learners with different needs, and stay within the boundaries of your role.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "struggling learners",
+   "diagnosis",
+   "error analysis",
+   "scaffolding",
+   "differentiation",
+   "self-regulation",
+   "accessibility",
+   "neurodiversity",
+   "safeguarding",
+   "boundaries"
+  ],
+  "skills": [
+   "Distinguish productive from unproductive struggle and form hypotheses about its causes",
+   "Diagnose difficulty through observation, diagnostic conversations and error analysis",
+   "Design scaffolds with a planned fading schedule and differentiate without lowering the goal",
+   "Strengthen learners' self-efficacy, attributions and metacognitive strategies",
+   "Agree adjustments with disabled, neurodivergent and language learners and handle disclosures with consent",
+   "Recognise the limits of your role, signpost to support services and respond to safeguarding concerns"
+  ],
+  "prerequisites": [
+   "explaining-concepts-with-examples"
+  ],
+  "updated": "2026-12",
+  "hours": 9.5,
+  "minutes": 569,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "understanding-struggle",
+    "title": "Understanding struggle",
+    "lessons": [
+     {
+      "id": "productive-and-unproductive-struggle",
+      "title": "Productive and unproductive struggle"
+     },
+     {
+      "id": "why-learners-struggle",
+      "title": "Why learners struggle"
+     },
+     {
+      "id": "avoiding-labels",
+      "title": "Describing difficulty without labels"
+     }
+    ]
+   },
+   {
+    "id": "diagnosing-difficulty",
+    "title": "Diagnosing difficulty",
+    "lessons": [
+     {
+      "id": "noticing-signals",
+      "title": "Noticing the signals"
+     },
+     {
+      "id": "diagnostic-conversations",
+      "title": "Diagnostic conversations"
+     },
+     {
+      "id": "error-analysis",
+      "title": "Error analysis: systematic errors and slips"
+     }
+    ]
+   },
+   {
+    "id": "scaffolding-and-differentiation",
+    "title": "Scaffolding and differentiation",
+    "lessons": [
+     {
+      "id": "scaffolds-that-fade",
+      "title": "Scaffolds that fade"
+     },
+     {
+      "id": "one-goal-several-routes",
+      "title": "One goal, several routes"
+     },
+     {
+      "id": "learning-styles-myth",
+      "title": "The learning-styles myth and what to do instead"
+     }
+    ]
+   },
+   {
+    "id": "motivation-and-self-regulation",
+    "title": "Motivation and self-regulation",
+    "lessons": [
+     {
+      "id": "attributions-and-self-efficacy",
+      "title": "Attributions and self-efficacy"
+     },
+     {
+      "id": "metacognitive-strategies",
+      "title": "Teaching metacognitive strategies"
+     },
+     {
+      "id": "study-planning",
+      "title": "Co-creating a study plan"
+     }
+    ]
+   },
+   {
+    "id": "learners-with-different-needs",
+    "title": "Learners with different needs",
+    "lessons": [
+     {
+      "id": "accessibility-adjustments-and-disclosure",
+      "title": "Accessibility, adjustments and disclosure"
+     },
+     {
+      "id": "neurodivergent-learners",
+      "title": "Supporting neurodivergent learners"
+     },
+     {
+      "id": "language-learners",
+      "title": "Supporting language learners"
+     }
+    ]
+   },
+   {
+    "id": "boundaries-wellbeing-and-safeguarding",
+    "title": "Boundaries, wellbeing and safeguarding",
+    "lessons": [
+     {
+      "id": "limits-of-your-role",
+      "title": "The limits of your role, and your own wellbeing"
+     },
+     {
+      "id": "safeguarding-concerns-and-disclosures",
+      "title": "Recognising and responding to safeguarding concerns"
+     },
+     {
+      "id": "course-summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A support case study for one struggling learner",
   "outline": null
  },
  {
