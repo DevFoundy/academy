@@ -56,5 +56,23 @@ export const PATHWAYS = [
       "build-an-educational-tool-pilot",
     ],
   },
+  {
+    id: "learning-community-leadership",
+    title: "Lead a Learning Community",
+    tagline: "Welcome, guide, mentor and sustain learners, judged by what they learn rather than by screen time.",
+    outcome: "You can plan, launch and sustain a supportive learning club with clear guidelines, safeguarding, mentoring and honest measures of success.",
+    courses: [
+      "welcoming-new-learners",
+      "study-group-agreements",
+      "peer-mentor-program-basics",
+      "community-challenge-design",
+      "learner-showcase-organization",
+      "study-group-conflict-resolution",
+      "community-knowledge-sharing",
+      "healthy-participation-metrics",
+      "scaling-mentor-communities",
+      "launch-supportive-learning-club",
+    ],
+  },
 ];
 export const PATHWAY_BY_ID = new Map(PATHWAYS.map((p) => [p.id, p]));
