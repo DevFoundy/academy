@@ -18,6 +18,17 @@ export const ROSTER = [
   // School E — Professional Development
   "career-foundations", "launching-software-products", "technical-documentation", "open-source-collaboration",
   // School F — Education & Learning Design (DFA-0751–0800; each track appends its own IDs below)
+  // Instructional Design (DFA-0761–0770)
+  "writing-measurable-learning-outcomes",
+  "lesson-storyboarding",
+  "aligning-practice-and-assessment",
+  "blended-learning-journeys",
+  "microlearning-production",
+  "scenario-based-learning-design",
+  "interactive-tutorial-authoring",
+  "curriculum-mapping-studio",
+  "instructional-quality-reviews",
+  "create-a-complete-mini-course",
   // Educational Technology (DFA-0781–0790)
   "learning-platform-basics",
   "digital-classroom-accessibility",
