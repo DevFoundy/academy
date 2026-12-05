@@ -31,16 +31,16 @@ Tick an item only after it has actually been done **and** verified. A landing pa
 
 | Code | Course id | Level | Status |
 |---|---|---|---|
-| DFA-0751 | memory-and-retrieval-basics | Foundation | ready for release (~6 h, 12 lessons) |
-| DFA-0752 | attention-and-cognitive-load | Foundation | ready for release (~6 h, 12 lessons) |
-| DFA-0753 | motivation-and-learner-agency | Foundation | ready for release (~6 h, 12 lessons) |
-| DFA-0754 | designing-practice-activities | Builder | ready for release (~10.5 h, 18 lessons) |
-| DFA-0755 | feedback-that-improves-learning | Builder | ready for release (~10.5 h, 18 lessons) |
-| DFA-0756 | spaced-practice-planning | Builder | ready for release (~11 h, 18 lessons) |
-| DFA-0757 | misconception-diagnosis | Builder | ready for release (~11.5 h, 18 lessons) |
-| DFA-0758 | learning-transfer-research | Advanced | ready for release (~20 h, 24 lessons) |
-| DFA-0759 | evaluating-learning-interventions | Advanced | ready for release (~20 h, 24 lessons) |
-| DFA-0760 | design-an-evidence-informed-lesson | Advanced | ready for release (~20.5 h, 24 lessons) |
+| DFA-0751 | memory-and-retrieval-basics | Foundation | live and verified (~6 h, 12 lessons) |
+| DFA-0752 | attention-and-cognitive-load | Foundation | live and verified (~6 h, 12 lessons) |
+| DFA-0753 | motivation-and-learner-agency | Foundation | live and verified (~6 h, 12 lessons) |
+| DFA-0754 | designing-practice-activities | Builder | live and verified (~10.5 h, 18 lessons) |
+| DFA-0755 | feedback-that-improves-learning | Builder | live and verified (~10.5 h, 18 lessons) |
+| DFA-0756 | spaced-practice-planning | Builder | live and verified (~11 h, 18 lessons) |
+| DFA-0757 | misconception-diagnosis | Builder | live and verified (~11.5 h, 18 lessons) |
+| DFA-0758 | learning-transfer-research | Advanced | live and verified (~20 h, 24 lessons) |
+| DFA-0759 | evaluating-learning-interventions | Advanced | live and verified (~20 h, 24 lessons) |
+| DFA-0760 | design-an-evidence-informed-lesson | Advanced | live and verified (~20.5 h, 24 lessons) |
 
 ## Track-level tasks
 
@@ -50,8 +50,8 @@ Tick an item only after it has actually been done **and** verified. A landing pa
 - [x] "Learning Science" pathway added to `src/data/pathways.js` ("Apply the Science of Learning", 10 courses in DFA order; renders at #/paths/learning-science)
 - [x] Latest `main` merged in, conflicts resolved without dropping other agents' work (main e4d9890 included; roster keeps the EdTech block; catalogue regenerated, never hand-merged)
 - [x] Final branch pushed, PR opened against `main`
-- [ ] PR merged (only with authorisation and green checks)
-- [ ] Production deployment verified; previously published courses still load
+- [x] PR merged (only with authorisation and green checks): DevFoundy/academy#5 merged as b9ce1da after the user approved and CI passed
+- [x] Production deployment verified; previously published courses still load (Pages build for b9ce1da 'built'; all 14 original courses load)
 
 ## Shared infrastructure landed by this track (merged unchanged by all School F tracks)
 
@@ -63,6 +63,13 @@ Tick an item only after it has actually been done **and** verified. A landing pa
 ## Track totals (computed from content)
 
 10 courses · 60 modules · 180 lessons · ~148,000 words of lesson prose · 864 questions · 70 assessments (60 module, 10 final) · 180 exercises (23 executed code exercises) · ~122 estimated hours
+
+## Live verification (2026-12-05, https://devfoundy.github.io/academy/, viewport 375px)
+
+- The catalogue lists 54 published courses. The Learning Science track filter shows all 10 cards, each with the correct DFA code. The course-page cover shows the code.
+- All 258 Learning Science routes render with scrollWidth 375 (lessons, module assessments, capstones and finals for every course).
+- On every course, module 1 was failed (0/N with feedback) and then passed (N/N). Lesson and assessment progress survived a full reload for all 10.
+- All 14 original courses, home, catalogue, #/paths, #/paths/learning-science, labs, about and an EdTech course page load at 375 with no overflow.
 
 ## Per-course checklists
 
@@ -84,7 +91,7 @@ Tick an item only after it has actually been done **and** verified. A landing pa
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on the live website
+- [x] Deployment verified on the live website
 
 QA notes (2026-12-04): all 18 routes render (12 lessons, 4 module assessments, capstone, final) at 375px with no horizontal overflow; the catalogue card shows DFA-0751 and the Track filter works; module 1 assessment fails with 0/5 and per-question feedback, then passes with 5/5 and the result persists; lesson completion, a capstone milestone and the in-browser JavaScript exercise (starter fails, solution passes 6/6) all work; progress survives a reload (1/12 lessons, 1/5 assessments); desktop 1400px three-pane layout checked in the dark theme.
 
@@ -106,7 +113,7 @@ QA notes (2026-12-04): all 18 routes render (12 lessons, 4 module assessments, c
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on the live website
+- [x] Deployment verified on the live website
 
 QA notes (2026-12-04): independent accuracy review (about a dozen findings: overstated labels, unsupported citation details, ambiguous order/classify keys, weak switchCost tests, a ceiling-effect scenario) fixed; answer positions permuted (A–D spread); all 18 routes render at 375px with no overflow; module 1 assessment 0/6 then 6/6 and persisted; lesson completion, capstone milestone and progress persist across reload; switchCost exercise passes 6/6 in the browser (starter fails in the validator).
 
@@ -128,7 +135,7 @@ QA notes (2026-12-04): independent accuracy review (about a dozen findings: over
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on the live website
+- [x] Deployment verified on the live website
 
 QA notes (2026-12-04): independent accuracy review (8 findings: an over-reaching Bandura citation, Butler/Kerr/Alfieri misuse, label consistency, calibrationLabel boundary tests, autonomy missing from the diagnostic routine) fixed; answer positions permuted; all 18 routes render at 375px with no overflow; module 1 assessment 0/6 then 6/6; lesson, assessment and milestone progress persist across reload (13% complete); calibrationLabel exercise passes 10/10 in the browser.
 
@@ -150,7 +157,7 @@ QA notes (2026-12-04): independent accuracy review (8 findings: an over-reaching
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on the live website
+- [x] Deployment verified on the live website
 
 QA notes (2026-12-04): independent accuracy review (an explanation pointing at the wrong option, a wrong forced-repeat rule, an ambiguous order key, a flagItems boundary gap, two over-reaching citations, label fixes) all fixed; answer positions permuted; all 26 routes render at 375px with no overflow; course overview page fixed via shared commit 9940cc6 (375/375); module 1 assessment 0/6 then 6/6; progress persists across reload (10%); both JavaScript exercises pass in the browser (interleave 5/5, flagItems 5/5); desktop 1400px course layout checked.
 
@@ -172,7 +179,7 @@ QA notes (2026-12-04): independent accuracy review (an explanation pointing at t
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on the live website
+- [x] Deployment verified on the live website
 
 QA notes (2026-12-04): independent accuracy review (15 findings: Locke & Latham direction, Sadler/Rowland/Wisniewski over-reach, frameworks mislabelled Established, a truncated feedback line, a feedbackFor test gap that let 3 wrong solutions pass, spec/body mismatch) all fixed; answer positions permuted; all 26 routes and the course page render at 375px with no overflow; module 1 assessment 0/6 then 6/6; progress persists across reload (10%); feedbackFor exercise passes 5/5 in the browser.
 
@@ -194,7 +201,7 @@ QA notes (2026-12-04): independent accuracy review (15 findings: Locke & Latham 
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on the live website
+- [x] Deployment verified on the live website
 
 QA notes (2026-12-04): independent accuracy review (15 findings: 'Contested' used for untested advice, wrong schedule arithmetic in the Jonah, Grace and backlog examples, test gaps in nextInterval and reviewCard, an overclaimed personal experiment, references wording) all fixed; answer positions permuted; all 26 routes and the course page render at 375px with no overflow; module 1 assessment 0/6 then 6/6; progress persists across reload (10%); all three JavaScript exercises pass in the browser (Leitner 5/5, nextInterval 5/5, reviewDays 4/4).
 
@@ -216,7 +223,7 @@ QA notes (2026-12-04): independent accuracy review (15 findings: 'Contested' use
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on the live website
+- [x] Deployment verified on the live website
 
 QA notes (2026-12-04): independent accuracy review (11 findings: 'difference' and multiplication domain errors, current-as-substance physics, Posner framed as a finding, a final fill question with two equal totals, a slip example that was really the misconception, mismapped tracing outputs, transfer mislabelled as far) all fixed; answer positions permuted; all 26 routes and the course page render at 375px with no overflow; module 1 assessment 0/6 then 6/6; progress persists across reload (10%); tallyMisconceptions exercise passes 5/5 in the browser.
 
@@ -238,7 +245,7 @@ QA notes (2026-12-04): independent accuracy review (11 findings: 'difference' an
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on the live website
+- [x] Deployment verified on the live website
 
 QA notes (2026-12-04): independent accuracy review (20 findings: 'Contested' used for untested advice, references wording, a counterbalancing key that ignored the control group, overclaimed regression-to-the-mean wording, Cohen's d and scoreTransfer test gaps, design flaws in four worked examples) all fixed; answer positions permuted; all 34 routes and the course page render at 375px with no overflow; module 1 assessment 0/5 then 5/5; progress persists across reload (8%); all three code exercises pass in the browser, including Python via Pyodide (5/5, 5/5, 4/4).
 
@@ -260,7 +267,7 @@ QA notes (2026-12-04): independent accuracy review (20 findings: 'Contested' use
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on the live website
+- [x] Deployment verified on the live website
 
 QA notes (2026-12-04): independent statistics and methods review (17 findings: a reversed regression-to-the-mean claim, an over-broad unmeasured-confounder claim, class-level confounding in two examples, an interval computed with the wrong n, a mismatched selection scenario, pooled-SD test gaps in two exercises, labels on definitions, no auto-scored final items for modules 7 and 8) all fixed and every number recomputed in node; answer positions permuted; all 34 routes and the course page render at 375px with no overflow; module 1 assessment 0/6 then 6/6; progress persists across reload (8%); all three JavaScript exercises pass 5/5 in the browser.
 
@@ -282,7 +289,7 @@ QA notes (2026-12-04): independent statistics and methods review (17 findings: a
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on the live website
+- [x] Deployment verified on the live website
 
 ## Appendix: course outlines
 
