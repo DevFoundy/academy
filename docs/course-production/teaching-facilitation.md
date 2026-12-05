@@ -239,7 +239,7 @@ The same 18 items apply to every course.
 
 - [x] Latest `main` merged into the branch, conflicts resolved without dropping any course (`a51427f`: roster and pathways keep every track, catalogue regenerated; 64 published courses, all 50 DFA-0751–0800 codes unique)
 - [x] `npm run check` passes on the integrated branch (64 tests, 0 failures)
-- [ ] Pull request opened against `main`
+- [x] Pull request opened against `main`: https://github.com/DevFoundy/academy/pull/12
 - [ ] Merge authorised by the user and merge order agreed with the other track agents
 - [ ] Production deployment verified, including previously published courses
 
