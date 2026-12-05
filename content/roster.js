@@ -40,4 +40,15 @@ export const ROSTER = [
   "adaptive-learning-prototype-design",
   "privacy-aware-learning-analytics",
   "build-an-educational-tool-pilot",
+  // Learning Community Leadership (DFA-0791–0800)
+  "welcoming-new-learners",
+  "study-group-agreements",
+  "peer-mentor-program-basics",
+  "community-challenge-design",
+  "learner-showcase-organization",
+  "study-group-conflict-resolution",
+  "community-knowledge-sharing",
+  "healthy-participation-metrics",
+  "scaling-mentor-communities",
+  "launch-supportive-learning-club",
 ];
