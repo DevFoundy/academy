@@ -62,6 +62,13 @@ The summary lesson still needs 2 checks, an exercise and at least 450 words.
 
 ## Assessments
 
+**Option length must not give the answer away.** Options are shuffled on screen, so position is never a cue, but length can be. Write every option of a question at a similar length and level of specificity:
+- Give wrong options a believable reason, not a bare claim.
+- Don't pad the correct option with qualifiers.
+
+Across a course, the correct option must hold each length rank (longest to shortest) in 10–40% of choice questions. No assessment may be passable by always picking one length rank. `tests/learning-science.test.mjs` enforces both rules.
+
+
 - **Module assessment**: 6 questions, `passMark: 0.7`, mostly auto-scored. Mix the types (single, multi, scenario, order, fill and at most one short). Every option question carries per-option `feedback`. `explain` says why the right answer is right.
 - **Final assessment**: 12 to 15 questions covering every module, `passMark: 0.7`, at least 4 question types, with feedback on every option. Use more scenario and application items than recall items.
 
