@@ -57,6 +57,13 @@ export const PATHWAYS = [
     ],
   },
   {
+    id: "learning-science",
+    title: "Apply the Science of Learning",
+    tagline: "How memory, attention and motivation work, and how to design practice, feedback and lessons around them.",
+    outcome: "You can design, teach and evaluate a lesson whose choices rest on evidence you can name and judge.",
+    courses: ["memory-and-retrieval-basics", "attention-and-cognitive-load", "motivation-and-learner-agency", "designing-practice-activities", "feedback-that-improves-learning", "spaced-practice-planning", "misconception-diagnosis", "learning-transfer-research", "evaluating-learning-interventions", "design-an-evidence-informed-lesson"],
+  },
+  {
     id: "learning-community-leadership",
     title: "Lead a Learning Community",
     tagline: "Welcome, guide, mentor and sustain learners, judged by what they learn rather than by screen time.",

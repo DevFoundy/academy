@@ -18,6 +18,17 @@ export const ROSTER = [
   // School E — Professional Development
   "career-foundations", "launching-software-products", "technical-documentation", "open-source-collaboration",
   // School F — Education & Learning Design (DFA-0751–0800; each track appends its own IDs below)
+  // Learning Science (DFA-0751–0760)
+  "memory-and-retrieval-basics",
+  "attention-and-cognitive-load",
+  "motivation-and-learner-agency",
+  "designing-practice-activities",
+  "feedback-that-improves-learning",
+  "spaced-practice-planning",
+  "misconception-diagnosis",
+  "learning-transfer-research",
+  "evaluating-learning-interventions",
+  "design-an-evidence-informed-lesson",
   // Instructional Design (DFA-0761–0770)
   "writing-measurable-learning-outcomes",
   "lesson-storyboarding",

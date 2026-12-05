@@ -669,6 +669,123 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "attention-and-cognitive-load",
+  "status": "published",
+  "code": "DFA-0752",
+  "track": "Learning Science",
+  "title": "Attention and Cognitive Load",
+  "subtitle": "Why attention is limited and how to design learning that respects it",
+  "summary": "Learn how selective attention and working memory limit what learners can take in, what cognitive load theory says about intrinsic and extraneous load, and how worked examples, integrated formats, segmenting and fading guidance reduce wasted effort.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "learning science",
+   "attention",
+   "selective attention",
+   "multitasking",
+   "task switching",
+   "cognitive load theory",
+   "working memory",
+   "element interactivity",
+   "worked examples",
+   "split attention",
+   "multimedia learning",
+   "expertise reversal",
+   "instructional design"
+  ],
+  "skills": [
+   "Explain why attention and working memory limit learning",
+   "Diagnose task switching, interruptions and seductive details in learning environments",
+   "Distinguish intrinsic from extraneous cognitive load in real material",
+   "Use worked examples, completion problems and fading guidance",
+   "Apply split-attention, redundancy, modality, coherence and signalling principles",
+   "Segment complex material and plan pre-training",
+   "Evaluate claims about attention and cognitive load as established, contested or unsupported",
+   "Audit and redesign learning material, then check the redesign with real learners"
+  ],
+  "prerequisites": [],
+  "updated": "2026-12",
+  "hours": 6,
+  "minutes": 372,
+  "lessons": 12,
+  "modules": [
+   {
+    "id": "attention-and-its-limits",
+    "title": "Attention and its limits",
+    "lessons": [
+     {
+      "id": "selective-attention",
+      "title": "Selective attention: a bottleneck, not a spotlight"
+     },
+     {
+      "id": "multitasking-and-task-switching",
+      "title": "Multitasking and task switching"
+     },
+     {
+      "id": "attention-in-learning-environments",
+      "title": "Attention in learning environments"
+     }
+    ]
+   },
+   {
+    "id": "cognitive-load-theory",
+    "title": "Cognitive load theory",
+    "lessons": [
+     {
+      "id": "working-memory-and-element-interactivity",
+      "title": "Working memory and element interactivity"
+     },
+     {
+      "id": "intrinsic-and-extraneous-load",
+      "title": "Intrinsic and extraneous load"
+     },
+     {
+      "id": "measuring-cognitive-load",
+      "title": "Measuring cognitive load"
+     }
+    ]
+   },
+   {
+    "id": "design-that-reduces-load",
+    "title": "Design that reduces load",
+    "lessons": [
+     {
+      "id": "worked-examples-and-completion-problems",
+      "title": "Worked examples and completion problems"
+     },
+     {
+      "id": "split-attention-redundancy-modality-coherence",
+      "title": "Split attention, redundancy, modality and coherence"
+     },
+     {
+      "id": "segmenting-and-pre-training",
+      "title": "Segmenting and pre-training"
+     }
+    ]
+   },
+   {
+    "id": "expertise-and-limits",
+    "title": "Expertise and limits",
+    "lessons": [
+     {
+      "id": "expertise-reversal-and-fading",
+      "title": "Expertise reversal and fading guidance"
+     },
+     {
+      "id": "critiques-and-boundaries-of-clt",
+      "title": "Critiques and boundaries of cognitive load theory"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Cognitive load audit and redesign",
+  "outline": null
+ },
+ {
   "id": "blended-learning-journeys",
   "status": "published",
   "code": "DFA-0767",
@@ -2111,6 +2228,353 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "design-an-evidence-informed-lesson",
+  "status": "published",
+  "code": "DFA-0760",
+  "track": "Learning Science",
+  "title": "Design an Evidence Informed Lesson",
+  "subtitle": "Plan, teach and evaluate one lesson using the best evidence you have",
+  "summary": "The capstone of the Learning Science track: design one lesson from learner analysis to evaluation, justify every choice with labelled evidence, teach it to real learners and find out what they actually learned.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "learning science",
+   "lesson design",
+   "evidence-informed practice",
+   "instructional design",
+   "success criteria",
+   "constructive alignment",
+   "cognitive load",
+   "worked examples",
+   "retrieval practice",
+   "feedback",
+   "inclusive design",
+   "lesson study",
+   "evaluation",
+   "capstone"
+  ],
+  "skills": [
+   "Distinguish evidence-informed practice from weak claims and neuromyths",
+   "Analyse learners' prior knowledge with a short diagnostic",
+   "Write aligned objectives, success criteria and assessment tasks",
+   "Design explanations, worked examples and checks for understanding that respect cognitive load",
+   "Plan retrieval, spaced review, guided practice and transfer tasks within a lesson sequence",
+   "Plan feedback, motivation support and accessible materials for a whole group",
+   "Collect and analyse immediate and delayed evidence of learning",
+   "Write an evidence rationale with honest strength labels"
+  ],
+  "prerequisites": [
+   "designing-practice-activities",
+   "feedback-that-improves-learning"
+  ],
+  "updated": "2026-12",
+  "hours": 20.5,
+  "minutes": 1242,
+  "lessons": 24,
+  "modules": [
+   {
+    "id": "evidence-informed-practice",
+    "title": "Evidence-informed practice",
+    "lessons": [
+     {
+      "id": "evidence-informed-not-evidence-based",
+      "title": "Evidence-informed, not evidence-based"
+     },
+     {
+      "id": "sources-of-evidence",
+      "title": "Sources of evidence"
+     },
+     {
+      "id": "spotting-weak-claims-and-neuromyths",
+      "title": "Spotting weak claims and neuromyths"
+     }
+    ]
+   },
+   {
+    "id": "defining-the-lesson",
+    "title": "Defining the lesson",
+    "lessons": [
+     {
+      "id": "learner-analysis-and-diagnostics",
+      "title": "Learner analysis and a quick diagnostic"
+     },
+     {
+      "id": "objectives-and-success-criteria",
+      "title": "Objectives and success criteria"
+     },
+     {
+      "id": "aligning-objectives-activities-assessment",
+      "title": "Aligning objectives, activities and assessment"
+     }
+    ]
+   },
+   {
+    "id": "explanation",
+    "title": "Explanation",
+    "lessons": [
+     {
+      "id": "managing-load-in-explanations",
+      "title": "Managing cognitive load in explanations"
+     },
+     {
+      "id": "modelling-and-worked-examples",
+      "title": "Modelling and worked examples"
+     },
+     {
+      "id": "checking-understanding-during-instruction",
+      "title": "Checking understanding during instruction"
+     }
+    ]
+   },
+   {
+    "id": "practice-and-retrieval",
+    "title": "Practice and retrieval",
+    "lessons": [
+     {
+      "id": "retrieval-starters-and-spaced-review",
+      "title": "Retrieval starters and spaced review"
+     },
+     {
+      "id": "guided-to-independent-practice",
+      "title": "From guided to independent practice"
+     },
+     {
+      "id": "designing-transfer-tasks",
+      "title": "Designing transfer tasks"
+     }
+    ]
+   },
+   {
+    "id": "feedback-motivation-inclusion",
+    "title": "Feedback, motivation and inclusion",
+    "lessons": [
+     {
+      "id": "planning-feedback",
+      "title": "A feedback plan"
+     },
+     {
+      "id": "motivation-and-agency-in-the-lesson",
+      "title": "Motivation and agency in the lesson"
+     },
+     {
+      "id": "inclusive-and-accessible-design",
+      "title": "Inclusive and accessible design"
+     }
+    ]
+   },
+   {
+    "id": "implementation",
+    "title": "Implementation",
+    "lessons": [
+     {
+      "id": "lesson-plan-and-rehearsal",
+      "title": "The lesson plan and rehearsal"
+     },
+     {
+      "id": "delivering-and-observing",
+      "title": "Delivering and observing the lesson"
+     },
+     {
+      "id": "collecting-evidence-during-the-lesson",
+      "title": "Collecting evidence during the lesson"
+     }
+    ]
+   },
+   {
+    "id": "evaluation",
+    "title": "Evaluation",
+    "lessons": [
+     {
+      "id": "measuring-learning-not-performance",
+      "title": "Measuring learning, not just performance"
+     },
+     {
+      "id": "analysing-results",
+      "title": "Analysing results"
+     },
+     {
+      "id": "reflection-and-iteration",
+      "title": "Reflection and iteration"
+     }
+    ]
+   },
+   {
+    "id": "synthesis",
+    "title": "Synthesis",
+    "lessons": [
+     {
+      "id": "writing-the-evidence-rationale",
+      "title": "Writing the evidence rationale"
+     },
+     {
+      "id": "peer-reviewing-a-lesson-design",
+      "title": "Peer review of a lesson design"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Design, teach and evaluate one evidence-informed lesson",
+  "outline": null
+ },
+ {
+  "id": "designing-practice-activities",
+  "status": "published",
+  "code": "DFA-0754",
+  "track": "Learning Science",
+  "title": "Designing Practice Activities",
+  "subtitle": "Build practice that turns understanding into durable, usable skill",
+  "summary": "Learn how to design practice that works: aligned tasks, the right level of difficulty, retrieval and generative activities, worked examples that fade into independence, interleaved and varied sets, hints and feedback loops, and a piloted practice plan for a whole unit.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "learning science",
+   "practice design",
+   "deliberate practice",
+   "retrieval practice",
+   "flashcards",
+   "worked examples",
+   "fading",
+   "interleaving",
+   "varied practice",
+   "hints",
+   "scaffolding",
+   "feedback",
+   "item analysis"
+  ],
+  "skills": [
+   "Align practice tasks with the performance a course is meant to build",
+   "Set and monitor practice difficulty using success rates and learner effort",
+   "Write retrieval prompts, flashcards and low-stakes quizzes that teach",
+   "Design worked examples, completion problems and faded sequences",
+   "Build interleaved and varied practice sets, and judge when they help",
+   "Design progressive hints, feedback timing and self-checking routines",
+   "Pilot practice activities and revise them using item difficulty and observation"
+  ],
+  "prerequisites": [
+   "memory-and-retrieval-basics"
+  ],
+  "updated": "2026-12",
+  "hours": 10.5,
+  "minutes": 634,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "what-makes-practice-work",
+    "title": "What makes practice work",
+    "lessons": [
+     {
+      "id": "practice-versus-exposure",
+      "title": "Practice versus exposure"
+     },
+     {
+      "id": "aligning-practice-with-the-target",
+      "title": "Aligning practice with the target performance"
+     },
+     {
+      "id": "difficulty-and-success-rate",
+      "title": "Difficulty and success rate"
+     }
+    ]
+   },
+   {
+    "id": "retrieval-based-activities",
+    "title": "Retrieval-based activities",
+    "lessons": [
+     {
+      "id": "quizzes-that-teach",
+      "title": "Quizzes that teach"
+     },
+     {
+      "id": "writing-recall-prompts-and-flashcards",
+      "title": "Writing recall prompts and flashcards"
+     },
+     {
+      "id": "generative-activities",
+      "title": "Generative activities: self-explanation, teach-back and elaboration"
+     }
+    ]
+   },
+   {
+    "id": "examples-to-independence",
+    "title": "From examples to independence",
+    "lessons": [
+     {
+      "id": "designing-worked-examples",
+      "title": "Designing worked examples"
+     },
+     {
+      "id": "completion-problems-and-fading",
+      "title": "Completion problems and backward fading"
+     },
+     {
+      "id": "variation-and-contrasting-cases",
+      "title": "Variation and contrasting cases"
+     }
+    ]
+   },
+   {
+    "id": "mixing-practice",
+    "title": "Mixing practice",
+    "lessons": [
+     {
+      "id": "blocked-versus-interleaved",
+      "title": "Blocked versus interleaved practice"
+     },
+     {
+      "id": "building-an-interleaved-set",
+      "title": "Building an interleaved problem set"
+     },
+     {
+      "id": "varied-practice-for-transfer",
+      "title": "Varied practice for transfer"
+     }
+    ]
+   },
+   {
+    "id": "practice-with-feedback-loops",
+    "title": "Practice with feedback loops",
+    "lessons": [
+     {
+      "id": "feedback-timing-during-practice",
+      "title": "Feedback timing during practice"
+     },
+     {
+      "id": "progressive-hints-and-scaffolds",
+      "title": "Progressive hints and scaffolds"
+     },
+     {
+      "id": "self-checking-and-answer-keys",
+      "title": "Self-checking and answer keys"
+     }
+    ]
+   },
+   {
+    "id": "sequencing-a-practice-plan",
+    "title": "Sequencing a practice plan",
+    "lessons": [
+     {
+      "id": "designing-a-unit-practice-sequence",
+      "title": "Designing a practice sequence for a unit"
+     },
+     {
+      "id": "piloting-and-evaluating-activities",
+      "title": "Piloting and evaluating practice activities"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A piloted practice-activity set for one unit",
+  "outline": null
+ },
+ {
   "id": "digital-classroom-accessibility",
   "status": "published",
   "code": "DFA-0782",
@@ -2423,6 +2887,350 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Plan, run and report a usability study of an educational app",
+  "outline": null
+ },
+ {
+  "id": "evaluating-learning-interventions",
+  "status": "published",
+  "code": "DFA-0759",
+  "track": "Learning Science",
+  "title": "Evaluating Learning Interventions",
+  "subtitle": "Design, measure and judge whether teaching changes really work",
+  "summary": "Learn to ask sharp evaluation questions, choose designs that support causal claims, measure outcomes well, compute and interpret effect sizes with their uncertainty, read research critically, and turn a small evaluation into a decision.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "learning science",
+   "evaluation",
+   "effect size",
+   "randomised controlled trial",
+   "quasi-experiment",
+   "logic model",
+   "statistical power",
+   "meta-analysis",
+   "validity",
+   "evidence-informed practice",
+   "cost-effectiveness",
+   "tutoring"
+  ],
+  "skills": [
+   "Frame evaluation questions and logic models for learning interventions",
+   "Choose research designs that support causal claims",
+   "Select and judge outcome measures for reliability and validity",
+   "Compute and interpret standardised effect sizes with their uncertainty",
+   "Estimate sample sizes and recognise underpowered studies",
+   "Critically appraise trials, meta-analyses and evidence summaries",
+   "Weigh implementation, cost and scalability alongside impact",
+   "Plan, analyse and report a small, ethical evaluation"
+  ],
+  "prerequisites": [
+   "memory-and-retrieval-basics"
+  ],
+  "updated": "2026-12",
+  "hours": 20,
+  "minutes": 1212,
+  "lessons": 24,
+  "modules": [
+   {
+    "id": "what-evaluation-is",
+    "title": "What evaluation is",
+    "lessons": [
+     {
+      "id": "evaluation-questions",
+      "title": "Evaluation questions: does it work, for whom, at what cost?"
+     },
+     {
+      "id": "logic-models-and-theory-of-change",
+      "title": "Logic models and theory of change"
+     },
+     {
+      "id": "levels-of-outcome",
+      "title": "Levels of outcome: from satisfaction to results"
+     }
+    ]
+   },
+   {
+    "id": "designs-for-causal-claims",
+    "title": "Designs for causal claims",
+    "lessons": [
+     {
+      "id": "counterfactuals-and-causal-inference",
+      "title": "Counterfactuals and causal inference"
+     },
+     {
+      "id": "randomised-controlled-trials",
+      "title": "Randomised controlled trials"
+     },
+     {
+      "id": "quasi-experimental-designs",
+      "title": "Quasi-experimental designs"
+     }
+    ]
+   },
+   {
+    "id": "measuring-outcomes",
+    "title": "Measuring outcomes",
+    "lessons": [
+     {
+      "id": "choosing-outcome-measures",
+      "title": "Choosing outcome measures"
+     },
+     {
+      "id": "reliability-and-validity",
+      "title": "Reliability and validity"
+     },
+     {
+      "id": "gain-scores-and-regression-to-the-mean",
+      "title": "Gain scores, pre/post designs and regression to the mean"
+     }
+    ]
+   },
+   {
+    "id": "effect-sizes",
+    "title": "Effect sizes",
+    "lessons": [
+     {
+      "id": "standardised-mean-differences",
+      "title": "Standardised mean differences: Cohen's d and Hedges' g"
+     },
+     {
+      "id": "interpreting-effect-sizes",
+      "title": "Interpreting effect sizes"
+     },
+     {
+      "id": "uncertainty-power-and-sample-size",
+      "title": "Uncertainty, power and sample size"
+     }
+    ]
+   },
+   {
+    "id": "reading-research-critically",
+    "title": "Reading research critically",
+    "lessons": [
+     {
+      "id": "threats-to-validity",
+      "title": "Threats to validity"
+     },
+     {
+      "id": "meta-analysis-pitfalls",
+      "title": "Meta-analysis pitfalls"
+     },
+     {
+      "id": "evidence-summaries-uses-and-limits",
+      "title": "Evidence summaries: uses and limits"
+     }
+    ]
+   },
+   {
+    "id": "implementation",
+    "title": "Implementation, cost and scale",
+    "lessons": [
+     {
+      "id": "fidelity-and-adaptation",
+      "title": "Fidelity and adaptation"
+     },
+     {
+      "id": "cost-and-cost-effectiveness",
+      "title": "Cost and cost-effectiveness"
+     },
+     {
+      "id": "scaling-and-heterogeneity",
+      "title": "Scaling, heterogeneity and the tutoring case"
+     }
+    ]
+   },
+   {
+    "id": "running-an-evaluation",
+    "title": "Running an evaluation",
+    "lessons": [
+     {
+      "id": "designing-a-small-scale-evaluation",
+      "title": "Designing a small-scale evaluation in your setting"
+     },
+     {
+      "id": "ethics-and-consent",
+      "title": "Ethics and consent in educational evaluation"
+     },
+     {
+      "id": "analysis-and-reporting",
+      "title": "Analysis and reporting"
+     }
+    ]
+   },
+   {
+    "id": "synthesis",
+    "title": "Synthesis",
+    "lessons": [
+     {
+      "id": "case-study-reading-tutoring-pilot",
+      "title": "Case study: a reading-tutoring pilot (synthetic data)"
+     },
+     {
+      "id": "decisions-under-uncertainty",
+      "title": "Decisions under uncertainty: what to conclude, what to try next"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Evaluation plan and report: from logic model to decision",
+  "outline": null
+ },
+ {
+  "id": "feedback-that-improves-learning",
+  "status": "published",
+  "code": "DFA-0755",
+  "track": "Learning Science",
+  "title": "Feedback that Improves Learning",
+  "subtitle": "Design feedback that learners understand, trust and act on",
+  "summary": "Learn what feedback is, why its effects vary so much, and how to design messages, timing, peer and self feedback, and whole-class and automated systems that learners actually use to improve.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "learning science",
+   "feedback",
+   "formative assessment",
+   "feed forward",
+   "feedback literacy",
+   "peer feedback",
+   "self-assessment",
+   "calibration",
+   "rubrics",
+   "exemplars",
+   "whole-class feedback",
+   "automated feedback"
+  ],
+  "skills": [
+   "Explain feedback as information that is used to close a gap",
+   "Classify feedback comments by level and by actionability",
+   "Write feedback that answers where am I going, how am I going and where to next",
+   "Choose the timing and form of feedback to suit the task and the learner",
+   "Design revision cycles and action steps that make learners use feedback",
+   "Structure peer feedback, self-assessment, rubrics and exemplars",
+   "Build whole-class and rule-based automated feedback for common errors",
+   "Distinguish established findings about feedback from contested claims and myths"
+  ],
+  "prerequisites": [
+   "memory-and-retrieval-basics"
+  ],
+  "updated": "2026-12",
+  "hours": 10.5,
+  "minutes": 644,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "what-feedback-is",
+    "title": "What feedback is",
+    "lessons": [
+     {
+      "id": "feedback-closes-a-gap",
+      "title": "Feedback closes a gap"
+     },
+     {
+      "id": "what-the-research-says",
+      "title": "What the research says about feedback"
+     },
+     {
+      "id": "four-levels-of-feedback",
+      "title": "Four levels of feedback"
+     }
+    ]
+   },
+   {
+    "id": "designing-feedback-messages",
+    "title": "Designing feedback messages",
+    "lessons": [
+     {
+      "id": "feed-up-feed-back-feed-forward",
+      "title": "Feed up, feed back, feed forward"
+     },
+     {
+      "id": "specific-and-actionable-feedback",
+      "title": "Specific and actionable feedback"
+     },
+     {
+      "id": "grades-and-comments",
+      "title": "Grades and comments"
+     }
+    ]
+   },
+   {
+    "id": "timing-and-form",
+    "title": "Timing and form",
+    "lessons": [
+     {
+      "id": "immediate-or-delayed",
+      "title": "Immediate or delayed feedback"
+     },
+     {
+      "id": "written-spoken-and-automated",
+      "title": "Written, spoken and automated feedback"
+     },
+     {
+      "id": "novices-and-experts",
+      "title": "Feedback for novices and experts"
+     }
+    ]
+   },
+   {
+    "id": "feedback-learners-use",
+    "title": "Feedback learners use",
+    "lessons": [
+     {
+      "id": "feedback-literacy",
+      "title": "Feedback literacy"
+     },
+     {
+      "id": "designing-for-uptake",
+      "title": "Designing for uptake"
+     },
+     {
+      "id": "emotion-trust-and-the-self",
+      "title": "Emotion, trust and the self"
+     }
+    ]
+   },
+   {
+    "id": "peer-and-self-feedback",
+    "title": "Peer and self feedback",
+    "lessons": [
+     {
+      "id": "designing-peer-feedback",
+      "title": "Designing peer feedback"
+     },
+     {
+      "id": "self-assessment-and-calibration",
+      "title": "Self-assessment and calibration"
+     },
+     {
+      "id": "rubrics-and-exemplars",
+      "title": "Rubrics and exemplars"
+     }
+    ]
+   },
+   {
+    "id": "feedback-systems",
+    "title": "Feedback systems",
+    "lessons": [
+     {
+      "id": "whole-class-feedback",
+      "title": "Whole-class feedback"
+     },
+     {
+      "id": "automated-feedback-rules",
+      "title": "Automated feedback rules"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Feedback audit, redesign and pilot",
   "outline": null
  },
  {
@@ -4744,6 +5552,196 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "learning-transfer-research",
+  "status": "published",
+  "code": "DFA-0758",
+  "track": "Learning Science",
+  "title": "Learning Transfer Research",
+  "subtitle": "When learning carries over to new problems, and how to tell",
+  "summary": "An advanced look at learning transfer: what it is, the classic and modern research, the mechanisms that support it, how to design for it, how to measure it, and how to read and run transfer studies honestly.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "learning science",
+   "transfer of learning",
+   "far transfer",
+   "near transfer",
+   "analogical reasoning",
+   "brain training",
+   "expertise",
+   "preparation for future learning",
+   "interleaving",
+   "research methods",
+   "meta-analysis",
+   "replication",
+   "training transfer"
+  ],
+  "skills": [
+   "Classify transfer claims using near/far, low road/high road and a context taxonomy",
+   "Explain the classic evidence on analogical transfer, expertise and brain training",
+   "Design instruction that uses comparison, variation, bridging and concreteness fading",
+   "Write near and far transfer measures with a scoring guide",
+   "Plan transfer experiments with appropriate controls, delays and counterbalancing",
+   "Critically appraise transfer studies, meta-analyses and replication evidence",
+   "Run a small transfer pilot and report it with honest limitations"
+  ],
+  "prerequisites": [
+   "designing-practice-activities"
+  ],
+  "updated": "2026-12",
+  "hours": 20,
+  "minutes": 1211,
+  "lessons": 24,
+  "modules": [
+   {
+    "id": "what-transfer-is",
+    "title": "What transfer is",
+    "lessons": [
+     {
+      "id": "defining-transfer",
+      "title": "What counts as transfer"
+     },
+     {
+      "id": "a-taxonomy-of-transfer",
+      "title": "A taxonomy of transfer"
+     },
+     {
+      "id": "why-transfer-is-hard",
+      "title": "Why transfer is hard"
+     }
+    ]
+   },
+   {
+    "id": "classic-transfer-research",
+    "title": "Classic research",
+    "lessons": [
+     {
+      "id": "analogical-transfer",
+      "title": "Analogical transfer: the radiation problem"
+     },
+     {
+      "id": "formal-discipline-and-brain-training",
+      "title": "Formal discipline, identical elements and brain training"
+     },
+     {
+      "id": "expertise-and-deep-features",
+      "title": "Expertise and deep features"
+     }
+    ]
+   },
+   {
+    "id": "transfer-mechanisms",
+    "title": "Mechanisms",
+    "lessons": [
+     {
+      "id": "schema-abstraction-and-comparison",
+      "title": "Schema abstraction and comparison"
+     },
+     {
+      "id": "preparation-for-future-learning",
+      "title": "Preparation for future learning"
+     },
+     {
+      "id": "retrieval-practice-and-transfer",
+      "title": "Retrieval practice and transfer"
+     }
+    ]
+   },
+   {
+    "id": "designing-for-transfer",
+    "title": "Designing for transfer",
+    "lessons": [
+     {
+      "id": "varied-practice-and-interleaving",
+      "title": "Varied practice and interleaving"
+     },
+     {
+      "id": "bridging-abstraction-and-concreteness-fading",
+      "title": "Bridging, abstraction prompts and concreteness fading"
+     },
+     {
+      "id": "authentic-and-situated-tasks",
+      "title": "Authentic and situated tasks"
+     }
+    ]
+   },
+   {
+    "id": "measuring-transfer",
+    "title": "Measuring transfer",
+    "lessons": [
+     {
+      "id": "designing-transfer-measures",
+      "title": "Designing transfer measures"
+     },
+     {
+      "id": "experimental-designs-for-transfer",
+      "title": "Experimental designs for transfer"
+     },
+     {
+      "id": "threats-to-validity",
+      "title": "Threats to validity in transfer studies"
+     }
+    ]
+   },
+   {
+    "id": "reading-transfer-evidence",
+    "title": "Reading the evidence",
+    "lessons": [
+     {
+      "id": "meta-analyses-and-the-far-transfer-debate",
+      "title": "Meta-analyses and the far-transfer debate"
+     },
+     {
+      "id": "reading-a-transfer-study-critically",
+      "title": "Reading a transfer study critically"
+     },
+     {
+      "id": "replication-and-publication-bias",
+      "title": "Replication and publication bias"
+     }
+    ]
+   },
+   {
+    "id": "transfer-case-studies",
+    "title": "Case studies",
+    "lessons": [
+     {
+      "id": "programming-and-computational-thinking",
+      "title": "Case study: programming and computational thinking"
+     },
+     {
+      "id": "workplace-training-transfer",
+      "title": "Case study: workplace training transfer"
+     },
+     {
+      "id": "study-skills-transfer",
+      "title": "Case study: study-skills transfer"
+     }
+    ]
+   },
+   {
+    "id": "transfer-synthesis",
+    "title": "Synthesis",
+    "lessons": [
+     {
+      "id": "writing-a-transfer-study-proposal",
+      "title": "Writing a transfer study proposal"
+     },
+     {
+      "id": "communicating-findings-honestly",
+      "title": "Communicating findings honestly"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A transfer study proposal and pilot",
+  "outline": null
+ },
+ {
   "id": "lesson-storyboarding",
   "status": "published",
   "code": "DFA-0762",
@@ -5024,6 +6022,121 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "memory-and-retrieval-basics",
+  "status": "published",
+  "code": "DFA-0751",
+  "track": "Learning Science",
+  "title": "Memory and Retrieval Basics",
+  "subtitle": "How memory works and how to study so that learning lasts",
+  "summary": "Learn how working and long-term memory work, why retrieval practice beats rereading, how to spot fluency illusions and common myths, and how to build a personal retrieval routine you can actually keep.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "learning science",
+   "memory",
+   "working memory",
+   "long-term memory",
+   "retrieval practice",
+   "testing effect",
+   "study skills",
+   "flashcards",
+   "spacing",
+   "desirable difficulties",
+   "self-explanation",
+   "learning myths"
+  ],
+  "skills": [
+   "Explain how working memory and long-term memory shape learning",
+   "Design retrieval practice activities in several formats",
+   "Use feedback, error correction and pretesting during study",
+   "Recognise fluency illusions and calibrate judgements of learning",
+   "Apply elaboration, self-explanation and dual coding to study material",
+   "Distinguish established findings from contested theories and myths",
+   "Plan, run and log a two-week retrieval-based study routine"
+  ],
+  "prerequisites": [],
+  "updated": "2026-12",
+  "hours": 6,
+  "minutes": 370,
+  "lessons": 12,
+  "modules": [
+   {
+    "id": "how-memory-works",
+    "title": "How memory works",
+    "lessons": [
+     {
+      "id": "working-and-long-term-memory",
+      "title": "Working memory and long-term memory"
+     },
+     {
+      "id": "encoding-through-meaning",
+      "title": "Encoding through meaning"
+     },
+     {
+      "id": "forgetting-and-retrieval-failure",
+      "title": "Forgetting and retrieval failure"
+     }
+    ]
+   },
+   {
+    "id": "retrieval-practice",
+    "title": "Retrieval practice",
+    "lessons": [
+     {
+      "id": "the-testing-effect",
+      "title": "The testing effect"
+     },
+     {
+      "id": "forms-of-retrieval-practice",
+      "title": "Forms of retrieval practice"
+     },
+     {
+      "id": "feedback-errors-and-pretesting",
+      "title": "Retrieval with feedback, errors and pretesting"
+     }
+    ]
+   },
+   {
+    "id": "studying-effectively",
+    "title": "Studying effectively",
+    "lessons": [
+     {
+      "id": "fluency-illusions",
+      "title": "Why rereading feels effective: fluency illusions"
+     },
+     {
+      "id": "elaboration-and-self-explanation",
+      "title": "Elaboration, self-explanation and dual coding"
+     },
+     {
+      "id": "spacing-and-desirable-difficulties",
+      "title": "A first look at spacing and desirable difficulties"
+     }
+    ]
+   },
+   {
+    "id": "myths-and-application",
+    "title": "Myths and application",
+    "lessons": [
+     {
+      "id": "memory-and-learning-myths",
+      "title": "Memory and learning myths"
+     },
+     {
+      "id": "building-a-retrieval-routine",
+      "title": "Building a personal retrieval routine"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A two-week retrieval-based study plan, run and logged",
+  "outline": null
+ },
+ {
   "id": "microlearning-production",
   "status": "published",
   "code": "DFA-0764",
@@ -5197,6 +6310,276 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "A three-unit microlearning series for Kestrel Home Care",
+  "outline": null
+ },
+ {
+  "id": "misconception-diagnosis",
+  "status": "published",
+  "code": "DFA-0757",
+  "track": "Learning Science",
+  "title": "Misconception Diagnosis",
+  "subtitle": "Find, analyse and fix the wrong ideas that block learning",
+  "summary": "Learn to tell misconceptions from gaps and slips, write diagnostic questions whose wrong answers reveal specific wrong ideas, analyse responses, and design and check interventions that make conceptual change last.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "learning science",
+   "misconceptions",
+   "conceptual change",
+   "diagnostic assessment",
+   "hinge questions",
+   "distractor analysis",
+   "formative assessment",
+   "refutation text",
+   "predict-observe-explain",
+   "think-aloud",
+   "procedural bugs",
+   "science education",
+   "mathematics education",
+   "computing education"
+  ],
+  "skills": [
+   "Distinguish misconceptions from knowledge gaps and slips",
+   "Explain where misconceptions come from and why they persist",
+   "Write diagnostic and hinge questions with misconception-mapped distractors",
+   "Analyse response patterns, confidence ratings and interview evidence",
+   "Design refutation texts, predict-observe-explain tasks and bridging analogies",
+   "Plan delayed re-checks and transfer items to test whether change lasts",
+   "Build and maintain a misconception inventory for a topic"
+  ],
+  "prerequisites": [
+   "memory-and-retrieval-basics"
+  ],
+  "updated": "2026-12",
+  "hours": 11.5,
+  "minutes": 678,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "what-misconceptions-are",
+    "title": "What misconceptions are",
+    "lessons": [
+     {
+      "id": "misconceptions-gaps-and-slips",
+      "title": "Misconceptions, gaps and slips"
+     },
+     {
+      "id": "where-misconceptions-come-from",
+      "title": "Where misconceptions come from"
+     },
+     {
+      "id": "why-misconceptions-persist",
+      "title": "Why misconceptions persist"
+     }
+    ]
+   },
+   {
+    "id": "finding-misconceptions",
+    "title": "Finding them",
+    "lessons": [
+     {
+      "id": "diagnostic-and-hinge-questions",
+      "title": "Diagnostic and hinge questions"
+     },
+     {
+      "id": "distractors-from-known-errors",
+      "title": "Writing distractors from known errors"
+     },
+     {
+      "id": "two-tier-items-and-confidence",
+      "title": "Two-tier items and confidence ratings"
+     }
+    ]
+   },
+   {
+    "id": "analysing-responses",
+    "title": "Analysing responses",
+    "lessons": [
+     {
+      "id": "distractor-analysis",
+      "title": "Distractor analysis"
+     },
+     {
+      "id": "interviews-and-think-alouds",
+      "title": "Diagnostic interviews and think-alouds"
+     },
+     {
+      "id": "error-patterns-and-procedural-bugs",
+      "title": "Error patterns in written work"
+     }
+    ]
+   },
+   {
+    "id": "addressing-misconceptions",
+    "title": "Addressing them",
+    "lessons": [
+     {
+      "id": "refutation-texts",
+      "title": "Refutation texts"
+     },
+     {
+      "id": "cognitive-conflict-and-poe",
+      "title": "Cognitive conflict and predict-observe-explain"
+     },
+     {
+      "id": "bridging-analogies-and-contrasting-cases",
+      "title": "Bridging analogies and contrasting cases"
+     }
+    ]
+   },
+   {
+    "id": "domain-cases",
+    "title": "Domain cases",
+    "lessons": [
+     {
+      "id": "science-misconceptions",
+      "title": "Science: seasons, falling objects and heat"
+     },
+     {
+      "id": "mathematics-misconceptions",
+      "title": "Mathematics: multiplication, decimals and the equals sign"
+     },
+     {
+      "id": "programming-misconceptions",
+      "title": "Programming: variables, assignment and order"
+     }
+    ]
+   },
+   {
+    "id": "diagnostic-practice",
+    "title": "A diagnostic practice",
+    "lessons": [
+     {
+      "id": "building-a-misconception-inventory",
+      "title": "Building a misconception inventory"
+     },
+     {
+      "id": "checking-that-change-lasts",
+      "title": "Checking that change lasts"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A diagnostic assessment and follow-up intervention for one topic",
+  "outline": null
+ },
+ {
+  "id": "motivation-and-learner-agency",
+  "status": "published",
+  "code": "DFA-0753",
+  "track": "Learning Science",
+  "title": "Motivation and Learner Agency",
+  "subtitle": "Why learners engage, persist and take charge of their own learning",
+  "summary": "Learn what drives motivation, how rewards, goals and mindset messages really work, how learners regulate their own study, and how to diagnose and support motivation in a real group or in your own learning.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "learning science",
+   "motivation",
+   "expectancy-value theory",
+   "self-determination theory",
+   "self-efficacy",
+   "rewards",
+   "goal setting",
+   "growth mindset",
+   "self-regulated learning",
+   "metacognition",
+   "learner agency",
+   "autonomy support"
+  ],
+  "skills": [
+   "Explain motivation using expectancy–value theory, self-determination theory and self-efficacy",
+   "Evaluate when rewards, goals and praise are likely to help or backfire",
+   "Weigh the evidence on growth mindset and other popular motivation claims",
+   "Coach learners through planning, monitoring and reflecting on their learning",
+   "Measure and improve the calibration of learners' judgements of their own knowledge",
+   "Offer meaningful choice with enough structure to support autonomy",
+   "Diagnose motivation problems and design targeted supports"
+  ],
+  "prerequisites": [],
+  "updated": "2026-12",
+  "hours": 6,
+  "minutes": 372,
+  "lessons": 12,
+  "modules": [
+   {
+    "id": "what-drives-motivation",
+    "title": "What drives motivation",
+    "lessons": [
+     {
+      "id": "expectancy-value-and-cost",
+      "title": "Expectancy, value and cost"
+     },
+     {
+      "id": "self-determination-theory",
+      "title": "Self-determination theory: autonomy, competence and relatedness"
+     },
+     {
+      "id": "self-efficacy-and-its-sources",
+      "title": "Self-efficacy and its four sources"
+     }
+    ]
+   },
+   {
+    "id": "rewards-goals-and-mindsets",
+    "title": "Rewards, goals and mindsets",
+    "lessons": [
+     {
+      "id": "rewards-and-overjustification",
+      "title": "Rewards and the overjustification effect"
+     },
+     {
+      "id": "goals-and-goal-structures",
+      "title": "Goals and classroom goal structures"
+     },
+     {
+      "id": "growth-mindset-claims-and-evidence",
+      "title": "Growth mindset: claims, evidence and hype"
+     }
+    ]
+   },
+   {
+    "id": "agency-and-self-regulation",
+    "title": "Agency and self-regulation",
+    "lessons": [
+     {
+      "id": "the-self-regulated-learning-cycle",
+      "title": "The self-regulated learning cycle"
+     },
+     {
+      "id": "metacognition-and-calibration",
+      "title": "Metacognition, monitoring and calibration"
+     },
+     {
+      "id": "choice-and-autonomy-support",
+      "title": "Meaningful choice and autonomy support"
+     }
+    ]
+   },
+   {
+    "id": "motivation-in-practice",
+    "title": "Motivation in practice",
+    "lessons": [
+     {
+      "id": "diagnosing-motivation-problems",
+      "title": "Diagnosing motivation problems"
+     },
+     {
+      "id": "motivation-myths",
+      "title": "Motivation myths"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Motivation diagnosis and support plan",
   "outline": null
  },
  {
@@ -6319,6 +7702,160 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "A branching scenario for Northgate Homes' repairs line",
+  "outline": null
+ },
+ {
+  "id": "spaced-practice-planning",
+  "status": "published",
+  "code": "DFA-0756",
+  "track": "Learning Science",
+  "title": "Spaced Practice Planning",
+  "subtitle": "Plan, run and test revision schedules that make learning last",
+  "summary": "Go deep on the spacing effect: why it works, how to choose gaps, how Leitner boxes and adaptive algorithms schedule reviews, how to plan revision back from a test date, how to build spacing into teaching and training, and how to check whether a schedule actually worked.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "learning science",
+   "spacing effect",
+   "distributed practice",
+   "spaced repetition",
+   "retrieval practice",
+   "revision planning",
+   "leitner system",
+   "flashcards",
+   "successive relearning",
+   "cumulative quizzes",
+   "study habits",
+   "cramming"
+  ],
+  "skills": [
+   "Explain the spacing effect and the competing accounts of why it works",
+   "Choose review gaps that fit how long material must be remembered",
+   "Compare uniform, expanding, Leitner and adaptive review schedules",
+   "Write small programs that schedule reviews from simple rules",
+   "Plan multi-subject revision back from a test date within a time budget",
+   "Build spacing into lessons, homework and workplace training",
+   "Recover a schedule after missed sessions without abandoning it",
+   "Evaluate a schedule with delayed tests and a fair personal experiment"
+  ],
+  "prerequisites": [
+   "memory-and-retrieval-basics"
+  ],
+  "updated": "2026-12",
+  "hours": 11,
+  "minutes": 667,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "the-spacing-effect",
+    "title": "The spacing effect",
+    "lessons": [
+     {
+      "id": "what-the-spacing-effect-is",
+      "title": "What the spacing effect is"
+     },
+     {
+      "id": "why-spacing-works",
+      "title": "Why spacing works: competing accounts"
+     },
+     {
+      "id": "gaps-and-retention-intervals",
+      "title": "Gaps and retention intervals"
+     }
+    ]
+   },
+   {
+    "id": "scheduling-models",
+    "title": "Scheduling models",
+    "lessons": [
+     {
+      "id": "expanding-vs-uniform-intervals",
+      "title": "Expanding versus uniform intervals"
+     },
+     {
+      "id": "the-leitner-system",
+      "title": "The Leitner system"
+     },
+     {
+      "id": "algorithmic-spaced-repetition",
+      "title": "Algorithmic spaced repetition"
+     }
+    ]
+   },
+   {
+    "id": "planning-revision",
+    "title": "Planning revision",
+    "lessons": [
+     {
+      "id": "working-back-from-a-test-date",
+      "title": "Working back from a test date"
+     },
+     {
+      "id": "workload-across-subjects",
+      "title": "Workload across several subjects"
+     },
+     {
+      "id": "what-to-space",
+      "title": "What to space: facts, concepts and skills"
+     }
+    ]
+   },
+   {
+    "id": "spacing-in-teaching",
+    "title": "Spacing in teaching",
+    "lessons": [
+     {
+      "id": "spiral-curricula-and-cumulative-quizzes",
+      "title": "Spiral curricula and cumulative quizzes"
+     },
+     {
+      "id": "spacing-in-class-routines",
+      "title": "Spacing inside class routines"
+     },
+     {
+      "id": "spacing-in-workplace-training",
+      "title": "Spacing in workplace training"
+     }
+    ]
+   },
+   {
+    "id": "obstacles",
+    "title": "Obstacles",
+    "lessons": [
+     {
+      "id": "why-learners-cram",
+      "title": "Why learners cram"
+     },
+     {
+      "id": "habits-and-planning",
+      "title": "Habits and planning"
+     },
+     {
+      "id": "handling-missed-sessions",
+      "title": "Handling missed sessions and backlogs"
+     }
+    ]
+   },
+   {
+    "id": "evaluating-a-schedule",
+    "title": "Evaluating a schedule",
+    "lessons": [
+     {
+      "id": "measuring-retention-with-delayed-tests",
+      "title": "Measuring retention with delayed tests"
+     },
+     {
+      "id": "a-personal-spacing-experiment",
+      "title": "A personal spacing experiment"
+     },
+     {
+      "id": "course-summary-and-revision",
+      "title": "Course summary and revision"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Design, run and evaluate a spaced revision plan",
   "outline": null
  },
  {
