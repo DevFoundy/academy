@@ -861,6 +861,319 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "community-challenge-design",
+  "status": "published",
+  "code": "DFA-0794",
+  "track": "Learning Community Leadership",
+  "title": "Community Challenge Design",
+  "subtitle": "Design challenges that build skills, not streak pressure",
+  "summary": "Design, run and evaluate community learning challenges that start from learning goals, offer several ways in, use healthy mechanics instead of dark patterns, recognise growth and are judged by what participants learned and how they came out of it.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "community challenges",
+   "challenge design",
+   "learner engagement",
+   "motivation",
+   "self-determination theory",
+   "hackathons",
+   "gamification",
+   "dark patterns",
+   "scaffolding",
+   "rubrics",
+   "peer review",
+   "recognition",
+   "wellbeing",
+   "evaluation",
+   "dfa-0794",
+   "learning community leadership"
+  ],
+  "skills": [
+   "Write learning goals for a community challenge and choose a format that fits them",
+   "Use self-determination theory to judge whether a challenge supports or undermines motivation",
+   "Pitch difficulty and design scaffolding, tiers and multiple entry points",
+   "Recognise gamification pitfalls and dark patterns, and replace them with healthy mechanics and rest",
+   "Build rubrics, peer review and recognition that celebrate effort and growth",
+   "Run a challenge with a clear communications timeline, support channels and accessible design",
+   "Evaluate a challenge by learning and wellbeing outcomes, and run a retrospective"
+  ],
+  "prerequisites": [
+   "welcoming-new-learners"
+  ],
+  "updated": "2026-12",
+  "hours": 12,
+  "minutes": 731,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "why-challenges",
+    "title": "Why challenges help learning, and when they hurt",
+    "lessons": [
+     {
+      "id": "what-a-challenge-is-for",
+      "title": "What a community challenge is for"
+     },
+     {
+      "id": "motivation-and-self-determination",
+      "title": "Motivation and self-determination theory"
+     },
+     {
+      "id": "when-challenges-hurt",
+      "title": "When challenges hurt"
+     }
+    ]
+   },
+   {
+    "id": "goals-and-formats",
+    "title": "Learning goals and challenge formats",
+    "lessons": [
+     {
+      "id": "start-from-learning-goals",
+      "title": "Start from learning goals"
+     },
+     {
+      "id": "challenge-formats",
+      "title": "A tour of challenge formats"
+     },
+     {
+      "id": "collaborative-or-competitive",
+      "title": "Collaborative, competitive or both"
+     }
+    ]
+   },
+   {
+    "id": "difficulty-and-scaffolding",
+    "title": "Difficulty, scaffolding and multiple entry points",
+    "lessons": [
+     {
+      "id": "pitching-the-difficulty",
+      "title": "Pitching the difficulty"
+     },
+     {
+      "id": "scaffolding-the-challenge",
+      "title": "Scaffolding the challenge"
+     },
+     {
+      "id": "tiers-and-entry-points",
+      "title": "Tiers and multiple entry points"
+     }
+    ]
+   },
+   {
+    "id": "healthy-mechanics",
+    "title": "Healthy mechanics versus dark patterns",
+    "lessons": [
+     {
+      "id": "gamification-helps-and-backfires",
+      "title": "Gamification: what helps and what backfires"
+     },
+     {
+      "id": "dark-patterns-in-challenges",
+      "title": "Dark patterns in challenge design"
+     },
+     {
+      "id": "rest-and-wellbeing",
+      "title": "Designing for rest and wellbeing"
+     }
+    ]
+   },
+   {
+    "id": "feedback-judging-recognition",
+    "title": "Feedback, judging and recognition",
+    "lessons": [
+     {
+      "id": "rubrics-and-fair-judging",
+      "title": "Rubrics and fair judging"
+     },
+     {
+      "id": "peer-review-and-feedback",
+      "title": "Peer review and formative feedback"
+     },
+     {
+      "id": "celebrating-effort-and-growth",
+      "title": "Celebrating effort, growth and showcasing work"
+     }
+    ]
+   },
+   {
+    "id": "running-and-evaluating",
+    "title": "Running and evaluating a challenge",
+    "lessons": [
+     {
+      "id": "launch-comms-and-support",
+      "title": "Launch, communications and support"
+     },
+     {
+      "id": "evaluating-by-learning-outcomes",
+      "title": "Evaluating by learning outcomes"
+     },
+     {
+      "id": "review-challenge-design-pack",
+      "title": "Review: the challenge design pack"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A challenge design pack, piloted",
+  "outline": null
+ },
+ {
+  "id": "community-knowledge-sharing",
+  "status": "published",
+  "code": "DFA-0797",
+  "track": "Learning Community Leadership",
+  "title": "Community Knowledge Sharing",
+  "subtitle": "Capture, organise and keep alive what your community knows",
+  "summary": "Stop answering the same questions forever. Capture what your learning community knows, organise it so people can find it, invite members to contribute, keep it current and use it to learn together.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "knowledge management",
+   "knowledge base",
+   "faq",
+   "documentation",
+   "diataxis",
+   "bus factor",
+   "tacit knowledge",
+   "community of practice",
+   "decision log",
+   "session notes",
+   "contribution guide",
+   "curation",
+   "wiki",
+   "retrieval practice",
+   "dfa-0797",
+   "learning community leadership"
+  ],
+  "skills": [
+   "Diagnose how and where a community is losing knowledge",
+   "Capture knowledge through session notes, decision logs and FAQ entries",
+   "Structure community documentation with Diátaxis and task-based information architecture",
+   "Design low-barrier contribution paths with fair credit and kind review",
+   "Set up ownership, review cycles and archiving so content stays trustworthy",
+   "Turn shared knowledge into study guides and retrieval practice"
+  ],
+  "prerequisites": [
+   "welcoming-new-learners"
+  ],
+  "updated": "2026-12",
+  "hours": 12,
+  "minutes": 719,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "why-communities-lose-knowledge",
+    "title": "Why communities lose knowledge",
+    "lessons": [
+     {
+      "id": "the-repeated-question-problem",
+      "title": "When the same question keeps coming back"
+     },
+     {
+      "id": "bus-factor-and-knowledge-concentration",
+      "title": "Bus factor: when knowledge lives in one person"
+     },
+     {
+      "id": "tacit-and-explicit-knowledge",
+      "title": "Tacit knowledge, explicit knowledge and communities of practice"
+     }
+    ]
+   },
+   {
+    "id": "capturing-knowledge",
+    "title": "Capturing knowledge",
+    "lessons": [
+     {
+      "id": "session-notes-people-use",
+      "title": "Session notes people actually use"
+     },
+     {
+      "id": "decision-logs",
+      "title": "Decision logs: remembering why"
+     },
+     {
+      "id": "from-answer-to-faq-entry",
+      "title": "From answer to FAQ entry"
+     }
+    ]
+   },
+   {
+    "id": "structuring-knowledge",
+    "title": "Structuring knowledge",
+    "lessons": [
+     {
+      "id": "diataxis-for-community-knowledge",
+      "title": "Diátaxis for community knowledge"
+     },
+     {
+      "id": "information-architecture-for-communities",
+      "title": "Information architecture for a community knowledge base"
+     },
+     {
+      "id": "naming-and-findability",
+      "title": "Naming, tagging and findability"
+     }
+    ]
+   },
+   {
+    "id": "encouraging-contributions",
+    "title": "Encouraging contributions",
+    "lessons": [
+     {
+      "id": "low-barrier-contribution-paths",
+      "title": "Low-barrier contribution paths"
+     },
+     {
+      "id": "attribution-and-credit",
+      "title": "Attribution and credit"
+     },
+     {
+      "id": "reviewing-kindly-and-curation",
+      "title": "Reviewing contributions kindly, and curation as moderation"
+     }
+    ]
+   },
+   {
+    "id": "keeping-knowledge-alive",
+    "title": "Keeping knowledge alive",
+    "lessons": [
+     {
+      "id": "ownership-and-stewardship",
+      "title": "Ownership and stewardship"
+     },
+     {
+      "id": "review-cycles-and-stale-content",
+      "title": "Review cycles and spotting stale content"
+     },
+     {
+      "id": "archiving-and-change-notes",
+      "title": "Archiving, retiring and change notes"
+     }
+    ]
+   },
+   {
+    "id": "learning-together-from-knowledge",
+    "title": "Learning together from shared knowledge",
+    "lessons": [
+     {
+      "id": "study-guides-from-shared-knowledge",
+      "title": "Turning shared knowledge into study guides"
+     },
+     {
+      "id": "peer-explanations-and-retrieval-practice",
+      "title": "Peer explanations and retrieval practice"
+     },
+     {
+      "id": "review-and-next-steps",
+      "title": "Review: a knowledge base that stays alive"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A community knowledge base plan with seed content",
+  "outline": null
+ },
+ {
   "id": "cybersecurity-fundamentals",
   "status": "published",
   "code": null,
@@ -2453,6 +2766,220 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "healthy-participation-metrics",
+  "status": "published",
+  "code": "DFA-0798",
+  "track": "Learning Community Leadership",
+  "title": "Healthy Participation Metrics",
+  "subtitle": "Measure what matters in a learning community, responsibly",
+  "summary": "Judge a learning community by the learning and wellbeing it supports, not by screen time. Choose meaningful indicators, collect data ethically, analyse it soundly, spot unhealthy participation and report honestly to the people it describes.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "community analytics",
+   "metrics",
+   "evaluation",
+   "logic model",
+   "theory of change",
+   "goodhart's law",
+   "indicators",
+   "data ethics",
+   "privacy",
+   "survey design",
+   "cohort analysis",
+   "simpson's paradox",
+   "survivorship bias",
+   "burnout",
+   "sustainable participation",
+   "javascript",
+   "dfa-0798",
+   "learning community leadership"
+  ],
+  "skills": [
+   "Define success for a learning community in terms of learning and wellbeing outcomes, using a logic model",
+   "Recognise how engagement metrics mislead, and apply Goodhart's law to your own measures",
+   "Choose and precisely define a balanced set of participation indicators",
+   "Plan consent, data minimisation and small-group suppression before collecting data",
+   "Design surveys and interviews and combine them in a mixed-methods approach",
+   "Analyse cohorts, rates, distributions and concentration in JavaScript while avoiding Simpson's paradox and survivorship bias",
+   "Spot signals of burnout, overload and silent drop-off and respond humanely",
+   "Report findings honestly, with uncertainty, and share them back with the community"
+  ],
+  "prerequisites": [
+   "community-challenge-design"
+  ],
+  "updated": "2026-12",
+  "hours": 22.5,
+  "minutes": 1351,
+  "lessons": 27,
+  "modules": [
+   {
+    "id": "what-success-means",
+    "title": "What success means for a learning community",
+    "lessons": [
+     {
+      "id": "outcomes-not-activity",
+      "title": "Outcomes, not activity"
+     },
+     {
+      "id": "logic-models",
+      "title": "Logic models: from resources to outcomes"
+     },
+     {
+      "id": "theory-of-change",
+      "title": "Theory of change and the assumptions you test"
+     }
+    ]
+   },
+   {
+    "id": "trouble-with-engagement",
+    "title": "The trouble with engagement metrics",
+    "lessons": [
+     {
+      "id": "goodharts-law",
+      "title": "Goodhart's law: when measures become targets"
+     },
+     {
+      "id": "vanity-metrics",
+      "title": "Vanity metrics and the attention economy"
+     },
+     {
+      "id": "measurement-dark-patterns",
+      "title": "When measurement turns into pressure"
+     }
+    ]
+   },
+   {
+    "id": "meaningful-indicators",
+    "title": "Choosing meaningful indicators",
+    "lessons": [
+     {
+      "id": "balanced-indicator-set",
+      "title": "A balanced indicator set"
+     },
+     {
+      "id": "defining-indicators",
+      "title": "Defining an indicator precisely"
+     },
+     {
+      "id": "leading-lagging-qualitative",
+      "title": "Leading signals, lagging outcomes and qualitative evidence"
+     }
+    ]
+   },
+   {
+    "id": "ethics-and-privacy",
+    "title": "Ethics and privacy",
+    "lessons": [
+     {
+      "id": "consent-and-transparency",
+      "title": "Consent and transparency"
+     },
+     {
+      "id": "minimisation-and-anonymity",
+      "title": "Data minimisation and anonymity"
+     },
+     {
+      "id": "aggregation-thresholds",
+      "title": "Aggregation thresholds and who sees what"
+     }
+    ]
+   },
+   {
+    "id": "collecting-data-well",
+    "title": "Collecting data well",
+    "lessons": [
+     {
+      "id": "survey-design",
+      "title": "Designing surveys people can answer honestly"
+     },
+     {
+      "id": "bias-and-response-rates",
+      "title": "Bias, response rates and who is missing"
+     },
+     {
+      "id": "interviews-and-mixed-methods",
+      "title": "Interviews and mixed methods"
+     }
+    ]
+   },
+   {
+    "id": "analysing-participation",
+    "title": "Analysing participation data",
+    "lessons": [
+     {
+      "id": "cohort-analysis",
+      "title": "Cohort analysis: following groups over time"
+     },
+     {
+      "id": "rates-counts-simpson",
+      "title": "Rates, counts and Simpson's paradox"
+     },
+     {
+      "id": "distributions-survivorship",
+      "title": "Distributions, medians and survivorship bias"
+     }
+    ]
+   },
+   {
+    "id": "unhealthy-participation",
+    "title": "Signals of unhealthy participation",
+    "lessons": [
+     {
+      "id": "burnout-and-overload",
+      "title": "Burnout and overload"
+     },
+     {
+      "id": "contribution-concentration",
+      "title": "Concentration: when a few carry the load"
+     },
+     {
+      "id": "silent-drop-off",
+      "title": "Silent drop-off and humane responses"
+     }
+    ]
+   },
+   {
+    "id": "reporting-honestly",
+    "title": "Reporting honestly",
+    "lessons": [
+     {
+      "id": "dashboards-that-dont-mislead",
+      "title": "Dashboards and charts that don't mislead"
+     },
+     {
+      "id": "uncertainty-small-numbers",
+      "title": "Uncertainty, small numbers and honest claims"
+     },
+     {
+      "id": "sharing-back",
+      "title": "Sharing findings back with the community"
+     }
+    ]
+   },
+   {
+    "id": "acting-on-evidence",
+    "title": "Acting on evidence and review",
+    "lessons": [
+     {
+      "id": "pilots-and-experiments",
+      "title": "Pilots and small experiments"
+     },
+     {
+      "id": "deciding-what-to-change",
+      "title": "Deciding what to change, and what to stop measuring"
+     },
+     {
+      "id": "review-and-next-steps",
+      "title": "Review: measuring what matters, responsibly"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A community measurement framework and pilot analysis",
+  "outline": null
+ },
+ {
   "id": "html-css-foundations",
   "status": "published",
   "code": null,
@@ -2983,6 +3510,375 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Flashcard quiz app",
+  "outline": null
+ },
+ {
+  "id": "launch-supportive-learning-club",
+  "status": "published",
+  "code": "DFA-0800",
+  "track": "Learning Community Leadership",
+  "title": "Launch a Supportive Learning Club",
+  "subtitle": "Plan, pilot and launch a learning club built to last",
+  "summary": "Guide a learning club from first idea to steady running: listen to the people it will serve, design it, make it safe, welcome its first members, plan a term, pilot and improve it, launch it, and keep it healthy for the long term.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "learning club",
+   "needs assessment",
+   "club design",
+   "community guidelines",
+   "safeguarding plan",
+   "risk assessment",
+   "term plan",
+   "peer learning",
+   "pilot",
+   "retrospective",
+   "launch plan",
+   "sustainable community management",
+   "succession",
+   "stewardship",
+   "dfa-0800",
+   "learning community leadership"
+  ],
+  "skills": [
+   "Run a needs assessment by listening to prospective members and turning what you hear into design findings",
+   "Make and record design decisions about a club's mission, format, cadence, size, modality and access",
+   "Assemble a club's safety foundations: guidelines, a safeguarding plan with designated contacts, and a risk assessment",
+   "Plan onboarding, a first session and a full term of peer learning sessions",
+   "Build an organising team with clear roles and no single points of failure",
+   "Plan, run and learn from pilot sessions, and revise the club in response",
+   "Choose a small set of healthy indicators and protect members' and organisers' wellbeing",
+   "Plan a launch and write a sustainable community management strategy with a succession plan"
+  ],
+  "prerequisites": [
+   "welcoming-new-learners",
+   "study-group-agreements",
+   "peer-mentor-program-basics"
+  ],
+  "updated": "2026-12",
+  "hours": 25,
+  "minutes": 1503,
+  "lessons": 27,
+  "modules": [
+   {
+    "id": "purpose-and-people",
+    "title": "Purpose and people",
+    "lessons": [
+     {
+      "id": "start-with-a-need",
+      "title": "Start with a need, not a format"
+     },
+     {
+      "id": "listening-to-prospective-members",
+      "title": "Listening to prospective members"
+     },
+     {
+      "id": "making-sense-of-what-you-heard",
+      "title": "Making sense of what you heard"
+     }
+    ]
+   },
+   {
+    "id": "designing-the-club",
+    "title": "Designing the club",
+    "lessons": [
+     {
+      "id": "mission-and-charter",
+      "title": "Mission, scope and the club charter"
+     },
+     {
+      "id": "format-cadence-and-size",
+      "title": "Format, cadence and size"
+     },
+     {
+      "id": "modality-and-access",
+      "title": "Online, in person or hybrid, designed for access"
+     }
+    ]
+   },
+   {
+    "id": "foundations-of-safety",
+    "title": "Foundations of safety",
+    "lessons": [
+     {
+      "id": "guidelines-for-your-club",
+      "title": "Guidelines and a code of conduct for your club"
+     },
+     {
+      "id": "club-safeguarding-plan",
+      "title": "Your club safeguarding plan"
+     },
+     {
+      "id": "proportionate-risk-assessment",
+      "title": "A proportionate risk assessment"
+     }
+    ]
+   },
+   {
+    "id": "welcoming-first-members",
+    "title": "Welcoming and onboarding the first members",
+    "lessons": [
+     {
+      "id": "recruiting-founding-members",
+      "title": "Recruiting founding members fairly"
+     },
+     {
+      "id": "onboarding-when-everyone-is-new",
+      "title": "Onboarding when everyone is new"
+     },
+     {
+      "id": "the-first-session",
+      "title": "Designing the first session"
+     }
+    ]
+   },
+   {
+    "id": "session-design-and-term-plan",
+    "title": "Session design and the term plan",
+    "lessons": [
+     {
+      "id": "facilitating-peer-learning",
+      "title": "Facilitating peer learning sessions"
+     },
+     {
+      "id": "mentoring-challenges-and-showcases",
+      "title": "Weaving in mentoring, challenges and showcases"
+     },
+     {
+      "id": "building-a-term-plan",
+      "title": "Building a term plan"
+     }
+    ]
+   },
+   {
+    "id": "team-and-roles",
+    "title": "Team and roles",
+    "lessons": [
+     {
+      "id": "co-organisers-and-roles",
+      "title": "Co-organisers and roles"
+     },
+     {
+      "id": "volunteers-and-delegation",
+      "title": "Recruiting volunteers and delegating well"
+     },
+     {
+      "id": "no-single-points-of-failure",
+      "title": "Avoiding single points of failure"
+     }
+    ]
+   },
+   {
+    "id": "running-a-pilot",
+    "title": "Running a pilot",
+    "lessons": [
+     {
+      "id": "planning-a-pilot",
+      "title": "Planning a pilot"
+     },
+     {
+      "id": "running-pilot-sessions",
+      "title": "Running pilot sessions and gathering feedback"
+     },
+     {
+      "id": "iterating-from-feedback",
+      "title": "Iterating: from pilot feedback to revisions"
+     }
+    ]
+   },
+   {
+    "id": "measuring-and-sustaining",
+    "title": "Measuring what matters and sustaining participation",
+    "lessons": [
+     {
+      "id": "a-small-set-of-healthy-indicators",
+      "title": "A small set of healthy indicators"
+     },
+     {
+      "id": "sustainable-participation-for-members",
+      "title": "Sustainable participation for members"
+     },
+     {
+      "id": "sustaining-the-organisers",
+      "title": "Sustaining the organisers"
+     }
+    ]
+   },
+   {
+    "id": "launch-and-stewardship",
+    "title": "Launch and long-term stewardship",
+    "lessons": [
+     {
+      "id": "planning-the-launch",
+      "title": "Planning the launch"
+     },
+     {
+      "id": "sustainable-community-management-strategy",
+      "title": "A sustainable community management strategy"
+     },
+     {
+      "id": "review-from-idea-to-stewardship",
+      "title": "Review: from idea to stewardship"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Launch a supportive learning club",
+  "outline": null
+ },
+ {
+  "id": "learner-showcase-organization",
+  "status": "published",
+  "code": "DFA-0795",
+  "track": "Learning Community Leadership",
+  "title": "Learner Showcase Organization",
+  "subtitle": "Plan safe, accessible events where learners share their work",
+  "summary": "Plan and run learner showcases and other educational events: set a clear purpose, choose a format, support presenters, make the event accessible, keep people safe, and follow up so the work and the learning last.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "events",
+   "learner showcase",
+   "educational events",
+   "demo day",
+   "poster session",
+   "lightning talks",
+   "online gallery",
+   "presenter support",
+   "accessible events",
+   "safeguarding",
+   "photo consent",
+   "risk assessment",
+   "run-of-show",
+   "dfa-0795",
+   "learning community leadership"
+  ],
+  "skills": [
+   "Define the purpose, audience and success measures of a learner showcase or educational event",
+   "Choose a format, budget, venue or platform and communications timeline that fit the event's goals",
+   "Write an open call for presenters, select fairly and coach presenters through rehearsal",
+   "Plan accessible in-person and online events, materials and schedules",
+   "Write an event risk and safeguarding plan covering conduct, photo consent, minors and incident roles",
+   "Run the day from a run-of-show, foster constructive feedback and follow up with a survey and an archive"
+  ],
+  "prerequisites": [
+   "welcoming-new-learners"
+  ],
+  "updated": "2026-12",
+  "hours": 12,
+  "minutes": 705,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "why-showcases-matter",
+    "title": "Why showcases and educational events matter",
+    "lessons": [
+     {
+      "id": "learning-by-explaining",
+      "title": "Learning by explaining and showing"
+     },
+     {
+      "id": "recognition-that-builds-belonging",
+      "title": "Recognition that builds belonging"
+     },
+     {
+      "id": "purpose-and-audience",
+      "title": "Purpose, audience and what success means"
+     }
+    ]
+   },
+   {
+    "id": "planning-the-event",
+    "title": "Planning the event",
+    "lessons": [
+     {
+      "id": "goals-and-formats",
+      "title": "Setting goals and choosing a format"
+     },
+     {
+      "id": "budget-venue-platform",
+      "title": "Budget, venue and platform"
+     },
+     {
+      "id": "timeline-and-comms",
+      "title": "Timeline and communications plan"
+     }
+    ]
+   },
+   {
+    "id": "supporting-presenters",
+    "title": "Curating and supporting presenters",
+    "lessons": [
+     {
+      "id": "writing-an-open-call",
+      "title": "Writing an open call for presenters"
+     },
+     {
+      "id": "selecting-without-gatekeeping",
+      "title": "Selecting without gatekeeping"
+     },
+     {
+      "id": "rehearsal-and-nerves",
+      "title": "Rehearsal, coaching and nerves"
+     }
+    ]
+   },
+   {
+    "id": "accessible-inclusive-events",
+    "title": "Accessibility and inclusion",
+    "lessons": [
+     {
+      "id": "accessible-venues-and-online-events",
+      "title": "Accessible venues and online events"
+     },
+     {
+      "id": "accessible-presentations-and-materials",
+      "title": "Accessible presentations, posters and galleries"
+     },
+     {
+      "id": "scheduling-quiet-spaces-inclusion",
+      "title": "Scheduling, quiet spaces and inclusive participation"
+     }
+    ]
+   },
+   {
+    "id": "event-safety-safeguarding",
+    "title": "Safety and safeguarding at events",
+    "lessons": [
+     {
+      "id": "code-of-conduct-at-events",
+      "title": "A code of conduct for the event"
+     },
+     {
+      "id": "photo-consent-and-minors",
+      "title": "Photo and recording consent, and minors"
+     },
+     {
+      "id": "risk-assessment-and-incident-roles",
+      "title": "Risk assessment and incident roles"
+     }
+    ]
+   },
+   {
+    "id": "running-and-following-up",
+    "title": "Running the day and following up",
+    "lessons": [
+     {
+      "id": "run-of-show-and-roles",
+      "title": "Run-of-show, roles and the dry run"
+     },
+     {
+      "id": "feedback-survey-and-archive",
+      "title": "Feedback culture, surveys and archiving"
+     },
+     {
+      "id": "review-and-next-steps",
+      "title": "Review: planning your educational event"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Plan an educational event",
   "outline": null
  },
  {
@@ -4187,6 +5083,124 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "peer-mentor-program-basics",
+  "status": "published",
+  "code": "DFA-0793",
+  "track": "Learning Community Leadership",
+  "title": "Peer Mentor Program Basics",
+  "subtitle": "Set up small, safe peer mentoring that helps both sides learn",
+  "summary": "Design and run a small peer mentoring programme for a learning community: clear roles and boundaries, safe one-to-one practice, good mentoring conversations, simple matching, and a planned ending with feedback.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "peer mentoring",
+   "mentorship",
+   "mentor agreement",
+   "boundaries",
+   "confidentiality",
+   "safeguarding",
+   "zone of proximal development",
+   "scaffolding",
+   "active listening",
+   "goal setting",
+   "feedback",
+   "matching",
+   "dfa-0793",
+   "learning community leadership"
+  ],
+  "skills": [
+   "Distinguish peer mentoring from tutoring, coaching and counselling, and recognise where mentoring stops",
+   "Write a mentoring agreement with clear expectations, time limits and confidentiality limits",
+   "Respond to a safeguarding concern in a one-to-one setting by following policy and escalating to a designated contact",
+   "Hold mentee-led conversations using goal setting, active listening, open questions and useful feedback",
+   "Structure mentoring sessions so that each one ends with agreed next steps",
+   "Recruit, match, support and close peer mentoring pairs in a small programme, and gather feedback responsibly"
+  ],
+  "prerequisites": [
+   "welcoming-new-learners"
+  ],
+  "updated": "2026-12",
+  "hours": 6.5,
+  "minutes": 376,
+  "lessons": 12,
+  "modules": [
+   {
+    "id": "what-peer-mentoring-is",
+    "title": "What peer mentoring is and is not",
+    "lessons": [
+     {
+      "id": "mentoring-and-other-helping-roles",
+      "title": "Mentoring, tutoring, coaching and counselling"
+     },
+     {
+      "id": "benefits-for-both-sides",
+      "title": "Why peer mentoring helps both sides"
+     },
+     {
+      "id": "zone-of-proximal-development",
+      "title": "Working in the zone of proximal development"
+     }
+    ]
+   },
+   {
+    "id": "roles-expectations-boundaries",
+    "title": "Roles, expectations and boundaries",
+    "lessons": [
+     {
+      "id": "mentoring-agreements",
+      "title": "Mentoring agreements and expectations"
+     },
+     {
+      "id": "confidentiality-and-its-limits",
+      "title": "Confidentiality and its limits"
+     },
+     {
+      "id": "safeguarding-and-escalation",
+      "title": "Safeguarding basics: when and how to escalate"
+     }
+    ]
+   },
+   {
+    "id": "mentoring-conversations",
+    "title": "Mentoring conversations",
+    "lessons": [
+     {
+      "id": "setting-goals-together",
+      "title": "Setting goals together"
+     },
+     {
+      "id": "listening-and-asking",
+      "title": "Active listening and asking rather than telling"
+     },
+     {
+      "id": "feedback-and-session-structure",
+      "title": "Giving feedback and structuring a session"
+     }
+    ]
+   },
+   {
+    "id": "running-a-small-programme",
+    "title": "Running a small programme",
+    "lessons": [
+     {
+      "id": "recruiting-and-matching",
+      "title": "Recruiting mentors and making simple matches"
+     },
+     {
+      "id": "check-ins-endings-feedback",
+      "title": "Check-ins, ending well and gathering feedback"
+     },
+     {
+      "id": "review-and-next-steps",
+      "title": "Review: your peer mentoring programme on a page"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Design a small peer mentoring programme",
+  "outline": null
+ },
+ {
   "id": "privacy-aware-learning-analytics",
   "status": "published",
   "code": "DFA-0789",
@@ -4804,6 +5818,217 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "scaling-mentor-communities",
+  "status": "published",
+  "code": "DFA-0799",
+  "track": "Learning Community Leadership",
+  "title": "Scaling a Mentor Community",
+  "subtitle": "Grow a mentoring programme without losing safety, quality or people",
+  "summary": "Take a peer mentoring programme from a handful of pairs to a community of many, with sound programme design, fair matching, real support for mentors, safeguarding policy at scale, sustainable volunteering, shared governance and planned succession.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "mentoring",
+   "peer mentoring",
+   "scaling",
+   "mentor training",
+   "matching",
+   "group mentoring",
+   "mentor circles",
+   "safeguarding policy",
+   "volunteer burnout",
+   "volunteer sustainability",
+   "governance",
+   "distributed leadership",
+   "delegation",
+   "succession planning",
+   "bus factor",
+   "dfa-0799",
+   "learning community leadership"
+  ],
+  "skills": [
+   "Diagnose what breaks when a mentoring programme grows and decide what to standardise",
+   "Design a tiered version 2 programme using cohorts, group mentoring and mentor circles",
+   "Write mentor role descriptions, run fair selection and outline a mentor training curriculum",
+   "Build a fair matching process with capacity limits, waitlists and no-fault rematching",
+   "Outline a safeguarding policy for a growing programme with designated contacts, reporting and record keeping",
+   "Plan for volunteer sustainability, distributed governance and leadership succession"
+  ],
+  "prerequisites": [
+   "peer-mentor-program-basics"
+  ],
+  "updated": "2026-12",
+  "hours": 22,
+  "minutes": 1322,
+  "lessons": 27,
+  "modules": [
+   {
+    "id": "what-changes-at-scale",
+    "title": "What changes at scale",
+    "lessons": [
+     {
+      "id": "from-personal-to-systematic",
+      "title": "From personal to systematic"
+     },
+     {
+      "id": "group-size-and-dunbar",
+      "title": "Group size, relationships and Dunbar's number"
+     },
+     {
+      "id": "standardise-or-keep-human",
+      "title": "What to standardise and what to keep human"
+     }
+    ]
+   },
+   {
+    "id": "programme-design-at-scale",
+    "title": "Programme design at scale",
+    "lessons": [
+     {
+      "id": "tiers-and-pathways",
+      "title": "Tiers of support and pathways"
+     },
+     {
+      "id": "cohorts-and-group-mentoring",
+      "title": "Cohorts, group mentoring and mentor circles"
+     },
+     {
+      "id": "version-two-design",
+      "title": "Designing version 2 from what you have"
+     }
+    ]
+   },
+   {
+    "id": "recruiting-and-onboarding-mentors",
+    "title": "Recruiting and onboarding mentors",
+    "lessons": [
+     {
+      "id": "mentor-role-descriptions",
+      "title": "Writing mentor role descriptions"
+     },
+     {
+      "id": "selecting-mentors-fairly",
+      "title": "Selecting mentors fairly"
+     },
+     {
+      "id": "mentor-training-curriculum",
+      "title": "Onboarding and training mentors at scale"
+     }
+    ]
+   },
+   {
+    "id": "matching-systems",
+    "title": "Matching systems",
+    "lessons": [
+     {
+      "id": "matching-criteria-and-preferences",
+      "title": "Matching criteria and preferences"
+     },
+     {
+      "id": "fair-matching-and-capacity",
+      "title": "Fair matching with capacity limits"
+     },
+     {
+      "id": "waitlists-and-rematching",
+      "title": "Waitlists and no-fault rematching"
+     }
+    ]
+   },
+   {
+    "id": "quality-and-support",
+    "title": "Quality and support",
+    "lessons": [
+     {
+      "id": "mentor-supervision",
+      "title": "Mentor supervision without surveillance"
+     },
+     {
+      "id": "mentor-circles-and-peer-support",
+      "title": "Mentor circles and peer support"
+     },
+     {
+      "id": "quality-standards-and-feedback-loops",
+      "title": "Quality standards and feedback loops"
+     }
+    ]
+   },
+   {
+    "id": "safeguarding-at-scale",
+    "title": "Safeguarding and policy at scale",
+    "lessons": [
+     {
+      "id": "written-safeguarding-policy",
+      "title": "Why a written policy, and what it contains"
+     },
+     {
+      "id": "contacts-vetting-and-records",
+      "title": "Designated contacts, vetting, reporting and records"
+     },
+     {
+      "id": "refreshers-and-policy-review",
+      "title": "Refreshers, culture and keeping policy alive"
+     }
+    ]
+   },
+   {
+    "id": "volunteer-sustainability",
+    "title": "Volunteer sustainability",
+    "lessons": [
+     {
+      "id": "burnout-in-volunteer-mentors",
+      "title": "Burnout in volunteer mentors"
+     },
+     {
+      "id": "workload-limits",
+      "title": "Workload limits and noticing overload"
+     },
+     {
+      "id": "recognition-rest-and-rotation",
+      "title": "Recognition, saying no, rest and rotation"
+     }
+    ]
+   },
+   {
+    "id": "governance-and-distributed-leadership",
+    "title": "Governance and distributed leadership",
+    "lessons": [
+     {
+      "id": "roles-and-decision-rights",
+      "title": "Roles and decision rights"
+     },
+     {
+      "id": "transparency-and-accountability",
+      "title": "Transparency and accountability"
+     },
+     {
+      "id": "delegation-and-distributed-leadership",
+      "title": "Delegation and distributed leadership"
+     }
+    ]
+   },
+   {
+    "id": "succession-and-continuity",
+    "title": "Leadership succession and continuity",
+    "lessons": [
+     {
+      "id": "bus-factor-and-single-points",
+      "title": "Bus factor and single points of failure"
+     },
+     {
+      "id": "succession-and-handover",
+      "title": "Succession plans, handover documents and stepping back well"
+     },
+     {
+      "id": "review-scaling-with-care",
+      "title": "Review: scaling with care"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A scaling plan for a mentor community",
+  "outline": null
+ },
+ {
   "id": "spaced-practice-planning",
   "status": "published",
   "code": "DFA-0756",
@@ -4955,6 +6180,280 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Design, run and evaluate a spaced revision plan",
+  "outline": null
+ },
+ {
+  "id": "study-group-agreements",
+  "status": "published",
+  "code": "DFA-0792",
+  "track": "Learning Community Leadership",
+  "title": "Study Group Agreements",
+  "subtitle": "Write the norms and guidelines your group will actually live by",
+  "summary": "Turn a study group's unwritten rules into a short agreement the members write together, add community guidelines with a clear reporting path, and keep both alive as the group changes.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "study groups",
+   "group agreements",
+   "community guidelines",
+   "code of conduct",
+   "norms",
+   "psychological safety",
+   "tuckman",
+   "facilitation",
+   "decision making",
+   "consent",
+   "consensus",
+   "reporting",
+   "contributor covenant",
+   "dfa-0792",
+   "learning community leadership"
+  ],
+  "skills": [
+   "Identify a group's implicit norms and turn the important ones into explicit agreements",
+   "Use Tuckman's stages to anticipate what a group needs from its agreement",
+   "Facilitate a session in which members draft an agreement together",
+   "Choose and explain a decision-making method: consent, consensus or majority",
+   "Write community guidelines with expected and unacceptable behaviour, scope, a reporting path and consequences",
+   "Adapt an existing code of conduct with attribution instead of inventing one",
+   "Introduce, review, amend and uphold an agreement over time"
+  ],
+  "prerequisites": [
+   "welcoming-new-learners"
+  ],
+  "updated": "2026-12",
+  "hours": 6.5,
+  "minutes": 378,
+  "lessons": 12,
+  "modules": [
+   {
+    "id": "why-agreements",
+    "title": "Why agreements matter",
+    "lessons": [
+     {
+      "id": "norms-nobody-wrote-down",
+      "title": "Norms: the rules nobody wrote down"
+     },
+     {
+      "id": "how-groups-form",
+      "title": "How groups form: Tuckman's stages"
+     },
+     {
+      "id": "agreements-and-psychological-safety",
+      "title": "Agreements that build psychological safety"
+     }
+    ]
+   },
+   {
+    "id": "drafting-together",
+    "title": "Drafting agreements together",
+    "lessons": [
+     {
+      "id": "goals-attendance-preparation",
+      "title": "Goals, attendance and preparation"
+     },
+     {
+      "id": "roles-and-channels",
+      "title": "Roles and channels that keep sessions running"
+     },
+     {
+      "id": "how-the-group-decides",
+      "title": "How the group decides"
+     }
+    ]
+   },
+   {
+    "id": "guidelines-and-codes",
+    "title": "Community guidelines and codes of conduct",
+    "lessons": [
+     {
+      "id": "agreements-to-guidelines",
+      "title": "From agreements to community guidelines"
+     },
+     {
+      "id": "reporting-and-consequences",
+      "title": "Reporting paths and a consequences ladder"
+     },
+     {
+      "id": "adapting-an-existing-code",
+      "title": "Adapt, don't invent: using an existing code"
+     }
+    ]
+   },
+   {
+    "id": "living-agreements",
+    "title": "Living agreements",
+    "lessons": [
+     {
+      "id": "newcomers-and-reviews",
+      "title": "Keeping the agreement alive: newcomers and reviews"
+     },
+     {
+      "id": "handling-breaches-early",
+      "title": "Handling breaches early and kindly"
+     },
+     {
+      "id": "review-agreements-that-last",
+      "title": "Review: agreements that last"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Develop community guidelines",
+  "outline": null
+ },
+ {
+  "id": "study-group-conflict-resolution",
+  "status": "published",
+  "code": "DFA-0796",
+  "track": "Learning Community Leadership",
+  "title": "Conflict Resolution for Study Groups",
+  "subtitle": "Handle disagreement, repair trust and moderate fairly",
+  "summary": "Learn to prevent, de-escalate and resolve everyday conflict in study groups and learning communities, moderate fairly and consistently, repair trust afterwards, and recognise when a problem must be escalated instead.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "conflict resolution",
+   "study groups",
+   "moderation",
+   "de-escalation",
+   "nonviolent communication",
+   "active listening",
+   "mediation",
+   "restorative practice",
+   "psychological safety",
+   "bystander effect",
+   "escalation",
+   "safeguarding",
+   "dfa-0796",
+   "learning community leadership"
+  ],
+  "skills": [
+   "Diagnose task, process and relationship conflict in a learning group",
+   "Prevent common study-group conflicts with agreements, roles, check-ins and early action",
+   "De-escalate tense moments and hold honest one-to-one conversations using active listening and nonviolent communication",
+   "Facilitate a structured conversation between two peers and agree a repair",
+   "Apply a proportionate moderation ladder consistently and document decisions",
+   "Recognise conduct and safeguarding concerns and escalate them to a designated contact"
+  ],
+  "prerequisites": [
+   "study-group-agreements"
+  ],
+  "updated": "2026-12",
+  "hours": 11.5,
+  "minutes": 701,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "understanding-conflict",
+    "title": "Understanding conflict",
+    "lessons": [
+     {
+      "id": "what-conflict-is",
+      "title": "What conflict is, and why study groups have it"
+     },
+     {
+      "id": "healthy-disagreement",
+      "title": "Healthy disagreement and when it turns harmful"
+     },
+     {
+      "id": "common-study-group-conflicts",
+      "title": "Common study-group conflicts and what lies beneath them"
+     }
+    ]
+   },
+   {
+    "id": "preventing-conflict",
+    "title": "Preventing conflict",
+    "lessons": [
+     {
+      "id": "agreements-that-prevent-conflict",
+      "title": "Agreements that prevent conflict"
+     },
+     {
+      "id": "roles-structures-and-check-ins",
+      "title": "Roles, structures and regular check-ins"
+     },
+     {
+      "id": "noticing-early-signals",
+      "title": "Noticing early signals and acting lightly"
+     }
+    ]
+   },
+   {
+    "id": "de-escalation-and-conversations",
+    "title": "De-escalation and difficult conversations",
+    "lessons": [
+     {
+      "id": "de-escalating-in-the-moment",
+      "title": "De-escalating in the moment"
+     },
+     {
+      "id": "active-listening-and-nonviolent-communication",
+      "title": "Active listening and nonviolent communication"
+     },
+     {
+      "id": "one-to-one-conversations",
+      "title": "Holding a one-to-one conversation"
+     }
+    ]
+   },
+   {
+    "id": "mediation-and-restorative-approaches",
+    "title": "Facilitated conversations and restorative approaches",
+    "lessons": [
+     {
+      "id": "when-to-facilitate",
+      "title": "When to facilitate a conversation between two people"
+     },
+     {
+      "id": "running-a-facilitated-conversation",
+      "title": "Running a facilitated conversation"
+     },
+     {
+      "id": "restorative-questions-and-repair",
+      "title": "Restorative questions, repair and rebuilding safety"
+     }
+    ]
+   },
+   {
+    "id": "community-moderation",
+    "title": "Community moderation",
+    "lessons": [
+     {
+      "id": "the-moderation-ladder",
+      "title": "The moderation ladder"
+     },
+     {
+      "id": "consistency-and-documentation",
+      "title": "Consistency, transparency and documentation"
+     },
+     {
+      "id": "bystanders-and-moderator-wellbeing",
+      "title": "Bystanders and moderator wellbeing"
+     }
+    ]
+   },
+   {
+    "id": "knowing-your-limits",
+    "title": "Knowing your limits",
+    "lessons": [
+     {
+      "id": "conflict-conduct-or-safeguarding",
+      "title": "Conflict, conduct or safeguarding?"
+     },
+     {
+      "id": "escalation-and-confidentiality",
+      "title": "Escalation paths, disclosures and confidentiality"
+     },
+     {
+      "id": "review-and-next-steps",
+      "title": "Review: your conflict and moderation toolkit"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A conflict and moderation playbook",
   "outline": null
  },
  {
@@ -5219,6 +6718,122 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Design and test an accessible study-room booking service",
+  "outline": null
+ },
+ {
+  "id": "welcoming-new-learners",
+  "status": "published",
+  "code": "DFA-0791",
+  "track": "Learning Community Leadership",
+  "title": "Welcoming New Learners",
+  "subtitle": "Help newcomers find their feet, take part and stay",
+  "summary": "Design the first weeks of a learning community so that newcomers feel they belong, know what to do first, make a small real contribution and get the follow-up they need.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "onboarding",
+   "welcoming",
+   "newcomers",
+   "belonging",
+   "impostor feelings",
+   "legitimate peripheral participation",
+   "psychological safety",
+   "first contribution",
+   "buddy system",
+   "inclusive welcome",
+   "accessibility",
+   "newcomer feedback",
+   "dfa-0791",
+   "learning community leadership"
+  ],
+  "skills": [
+   "Describe the newcomer experience and the signals that shape belonging",
+   "Write clear, warm welcome messages, orientation plans and newcomer FAQs",
+   "Design welcomes that work across time zones, languages, access needs and low bandwidth",
+   "Offer low-risk first contributions and run a buddy or greeter role",
+   "Set norms that make asking for help normal and safe",
+   "Check in with newcomers and gather their feedback respectfully, then improve the welcome"
+  ],
+  "prerequisites": [],
+  "updated": "2026-12",
+  "hours": 6.5,
+  "minutes": 376,
+  "lessons": 12,
+  "modules": [
+   {
+    "id": "why-first-weeks-matter",
+    "title": "Why the first weeks matter",
+    "lessons": [
+     {
+      "id": "what-it-feels-like-to-be-new",
+      "title": "What it feels like to be new"
+     },
+     {
+      "id": "belonging-and-impostor-feelings",
+      "title": "Belonging and impostor feelings"
+     },
+     {
+      "id": "starting-at-the-edge",
+      "title": "Starting at the edge: legitimate peripheral participation"
+     }
+    ]
+   },
+   {
+    "id": "designing-the-welcome",
+    "title": "Designing the welcome",
+    "lessons": [
+     {
+      "id": "writing-a-welcome-message",
+      "title": "Writing a welcome message that helps"
+     },
+     {
+      "id": "orientation-and-newcomer-faq",
+      "title": "Orientation and a newcomer FAQ"
+     },
+     {
+      "id": "accessible-inclusive-welcomes",
+      "title": "Accessible and inclusive welcomes"
+     }
+    ]
+   },
+   {
+    "id": "the-first-contribution",
+    "title": "The first contribution",
+    "lessons": [
+     {
+      "id": "low-risk-first-tasks",
+      "title": "Low-risk first tasks"
+     },
+     {
+      "id": "buddies-and-greeters",
+      "title": "Buddies and greeters"
+     },
+     {
+      "id": "asking-for-help-and-psychological-safety",
+      "title": "Asking for help and psychological safety"
+     }
+    ]
+   },
+   {
+    "id": "following-up",
+    "title": "Following up and improving",
+    "lessons": [
+     {
+      "id": "check-ins-and-quiet-newcomers",
+      "title": "Check-ins and quiet newcomers"
+     },
+     {
+      "id": "newcomer-feedback-and-improving",
+      "title": "Gathering newcomer feedback and improving the welcome"
+     },
+     {
+      "id": "review-and-next-steps",
+      "title": "Review: bringing the welcome together"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A newcomer welcome kit",
   "outline": null
  },
  {
