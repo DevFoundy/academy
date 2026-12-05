@@ -29,6 +29,17 @@ export const ROSTER = [
   "learning-transfer-research",
   "evaluating-learning-interventions",
   "design-an-evidence-informed-lesson",
+  // Instructional Design (DFA-0761–0770)
+  "writing-measurable-learning-outcomes",
+  "lesson-storyboarding",
+  "aligning-practice-and-assessment",
+  "blended-learning-journeys",
+  "microlearning-production",
+  "scenario-based-learning-design",
+  "interactive-tutorial-authoring",
+  "curriculum-mapping-studio",
+  "instructional-quality-reviews",
+  "create-a-complete-mini-course",
   // Educational Technology (DFA-0781–0790)
   "learning-platform-basics",
   "digital-classroom-accessibility",

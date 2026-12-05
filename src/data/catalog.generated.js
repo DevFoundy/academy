@@ -528,6 +528,147 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "aligning-practice-and-assessment",
+  "status": "published",
+  "code": "DFA-0763",
+  "track": "Instructional Design",
+  "title": "Aligning Practice and Assessment",
+  "subtitle": "Make practice and assessment target the outcomes you wrote",
+  "summary": "Use constructive alignment and an assessment alignment matrix to design practice, formative checks, test items, performance tasks and rubrics that all aim at the same outcomes, and audit them for validity, reliability, fairness and access.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "instructional design",
+   "constructive alignment",
+   "assessment design",
+   "alignment matrix",
+   "formative assessment",
+   "summative assessment",
+   "validity",
+   "reliability",
+   "multiple choice",
+   "rubrics",
+   "retrieval practice",
+   "scaffolding",
+   "udl"
+  ],
+  "skills": [
+   "Apply constructive alignment to outcomes, practice and assessment",
+   "Build and audit an assessment alignment matrix",
+   "Distinguish formative and summative uses of assessment",
+   "Check assessments for validity, reliability and fairness",
+   "Design practice using retrieval, spacing, scaffolding and fading",
+   "Write multiple-choice items with plausible, misconception-based distractors",
+   "Design performance tasks and analytic or holistic rubrics",
+   "Remove construct-irrelevant barriers using UDL principles"
+  ],
+  "prerequisites": [
+   "writing-measurable-learning-outcomes"
+  ],
+  "updated": "2026-12",
+  "hours": 7.5,
+  "minutes": 456,
+  "lessons": 16,
+  "modules": [
+   {
+    "id": "constructive-alignment",
+    "title": "Constructive alignment",
+    "lessons": [
+     {
+      "id": "what-alignment-means",
+      "title": "What constructive alignment means"
+     },
+     {
+      "id": "symptoms-of-misalignment",
+      "title": "Symptoms of misalignment"
+     },
+     {
+      "id": "evidence-and-the-alignment-matrix",
+      "title": "Acceptable evidence and the alignment matrix"
+     }
+    ]
+   },
+   {
+    "id": "purposes-of-assessment",
+    "title": "Purposes of assessment",
+    "lessons": [
+     {
+      "id": "formative-and-summative",
+      "title": "Formative and summative purposes"
+     },
+     {
+      "id": "validity",
+      "title": "Validity: does it measure the outcome?"
+     },
+     {
+      "id": "reliability-and-fairness",
+      "title": "Reliability and fairness"
+     }
+    ]
+   },
+   {
+    "id": "designing-practice",
+    "title": "Designing practice",
+    "lessons": [
+     {
+      "id": "matching-practice-to-the-outcome",
+      "title": "Matching practice to the outcome"
+     },
+     {
+      "id": "retrieval-and-spacing",
+      "title": "Retrieval and spaced practice"
+     },
+     {
+      "id": "scaffolding-and-fading",
+      "title": "Scaffolding and fading"
+     }
+    ]
+   },
+   {
+    "id": "writing-assessment-items",
+    "title": "Writing assessment items",
+    "lessons": [
+     {
+      "id": "selected-response-items",
+      "title": "Writing selected-response items"
+     },
+     {
+      "id": "performance-tasks",
+      "title": "Designing performance tasks"
+     },
+     {
+      "id": "rubrics",
+      "title": "Rubrics: analytic and holistic"
+     }
+    ]
+   },
+   {
+    "id": "auditing-alignment",
+    "title": "Auditing alignment",
+    "lessons": [
+     {
+      "id": "building-the-matrix",
+      "title": "Building an assessment alignment matrix"
+     },
+     {
+      "id": "finding-and-fixing-gaps",
+      "title": "Finding and fixing alignment gaps"
+     },
+     {
+      "id": "accessible-and-inclusive-assessment",
+      "title": "Accessible and inclusive assessment"
+     },
+     {
+      "id": "course-review",
+      "title": "Course review and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Aligned practice and assessment for Wheelhouse Bike Workshop's safety module",
+  "outline": null
+ },
+ {
   "id": "attention-and-cognitive-load",
   "status": "published",
   "code": "DFA-0752",
@@ -642,6 +783,184 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Cognitive load audit and redesign",
+  "outline": null
+ },
+ {
+  "id": "blended-learning-journeys",
+  "status": "published",
+  "code": "DFA-0767",
+  "track": "Instructional Design",
+  "title": "Blended Learning Journeys",
+  "subtitle": "Design blends where every mode has a job and learners have a path",
+  "summary": "Design blended programmes that combine live and online learning on purpose: choose a model, map the learner journey, allocate outcomes to modes, plan live sessions and online weeks, include everyone, and run and improve the blend.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "instructional design",
+   "blended learning",
+   "flipped classroom",
+   "christensen institute",
+   "rotation model",
+   "synchronous learning",
+   "asynchronous learning",
+   "learner personas",
+   "learning journey map",
+   "facilitation",
+   "virtual classroom",
+   "community of inquiry",
+   "udl",
+   "programme evaluation"
+  ],
+  "skills": [
+   "Classify blended programmes using the Christensen Institute's models",
+   "Build learner personas, constraint inventories and learning journey maps",
+   "Allocate learning outcomes to live and asynchronous modes with a rationale",
+   "Write timed facilitation plans for in-person and virtual live sessions",
+   "Design paced online weeks with social, cognitive and teaching presence",
+   "Make every mode of a blend accessible and fair across time zones",
+   "Write facilitator guides, support plans and evaluation plans for a blend"
+  ],
+  "prerequisites": [
+   "writing-measurable-learning-outcomes",
+   "aligning-practice-and-assessment"
+  ],
+  "updated": "2026-12",
+  "hours": 13,
+  "minutes": 787,
+  "lessons": 22,
+  "modules": [
+   {
+    "id": "blended-learning-models",
+    "title": "Blended learning models",
+    "lessons": [
+     {
+      "id": "what-blended-learning-is",
+      "title": "What blended learning is, and is not"
+     },
+     {
+      "id": "christensen-models",
+      "title": "The Christensen Institute's blended models"
+     },
+     {
+      "id": "synchronous-and-asynchronous",
+      "title": "Synchronous and asynchronous trade-offs"
+     }
+    ]
+   },
+   {
+    "id": "learners-and-context",
+    "title": "Learners and context",
+    "lessons": [
+     {
+      "id": "learner-personas",
+      "title": "Learner personas built on evidence"
+     },
+     {
+      "id": "constraints-inventory",
+      "title": "Constraints: time, devices, bandwidth, shifts and care"
+     },
+     {
+      "id": "learning-journey-maps",
+      "title": "Learning journey maps"
+     }
+    ]
+   },
+   {
+    "id": "allocating-learning-to-modes",
+    "title": "Allocating learning to modes",
+    "lessons": [
+     {
+      "id": "what-needs-people-together",
+      "title": "What genuinely needs people together"
+     },
+     {
+      "id": "mode-allocation-table",
+      "title": "The mode allocation table"
+     },
+     {
+      "id": "flipped-design-done-well",
+      "title": "Flipped design done well"
+     }
+    ]
+   },
+   {
+    "id": "designing-live-sessions",
+    "title": "Designing live sessions",
+    "lessons": [
+     {
+      "id": "facilitation-plans",
+      "title": "Facilitation plans with timings"
+     },
+     {
+      "id": "active-learning-techniques",
+      "title": "Active learning techniques for live time"
+     },
+     {
+      "id": "virtual-classroom-practice",
+      "title": "Running a virtual classroom"
+     }
+    ]
+   },
+   {
+    "id": "designing-the-online-path",
+    "title": "Designing the online path",
+    "lessons": [
+     {
+      "id": "pacing-and-weekly-rhythms",
+      "title": "Pacing and weekly rhythms"
+     },
+     {
+      "id": "community-of-inquiry",
+      "title": "The Community of Inquiry framework"
+     },
+     {
+      "id": "communication-plans",
+      "title": "Communication plans and social presence"
+     }
+    ]
+   },
+   {
+    "id": "inclusion-across-modes",
+    "title": "Inclusion across modes",
+    "lessons": [
+     {
+      "id": "udl-across-modes",
+      "title": "Universal Design for Learning across modes"
+     },
+     {
+      "id": "accessible-live-sessions",
+      "title": "Accessible and equitable live sessions"
+     },
+     {
+      "id": "time-zones-and-recordings",
+      "title": "Time-zone fairness and recordings"
+     }
+    ]
+   },
+   {
+    "id": "running-and-improving-a-blend",
+    "title": "Running and improving a blend",
+    "lessons": [
+     {
+      "id": "facilitator-guides",
+      "title": "Facilitator guides"
+     },
+     {
+      "id": "learner-support-and-early-warning",
+      "title": "Learner support and early-warning signs"
+     },
+     {
+      "id": "evaluating-and-iterating",
+      "title": "Evaluating and iterating a blend"
+     },
+     {
+      "id": "course-review",
+      "title": "Course review and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A blended learning journey for Quillbridge Software's Lead the Shift programme",
   "outline": null
  },
  {
@@ -1171,6 +1490,464 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "A community knowledge base plan with seed content",
+  "outline": null
+ },
+ {
+  "id": "create-a-complete-mini-course",
+  "status": "published",
+  "code": "DFA-0770",
+  "track": "Instructional Design",
+  "title": "Create a Complete Mini Course",
+  "subtitle": "Plan, build, test and pilot one short course from start to finish",
+  "summary": "A guided studio in which you take one 45 to 90 minute mini-course from scoping and learner analysis through design, prototyping, development, review and a pilot to an evaluation report and launch plan.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "instructional design",
+   "course design",
+   "capstone",
+   "project planning",
+   "scope statement",
+   "needs analysis",
+   "learner analysis",
+   "task analysis",
+   "design document",
+   "alignment matrix",
+   "prototyping",
+   "user testing",
+   "pilot",
+   "evaluation",
+   "portfolio"
+  ],
+  "skills": [
+   "Scope and plan a short course project with a schedule and risk log",
+   "Conduct needs, learner and task analysis and decide when training is the answer",
+   "Write an aligned outcome set and alignment matrix for a mini-course",
+   "Write a course design document and secure sign-off",
+   "Prototype a lesson and test it with representative learners",
+   "Develop, review and pilot a complete mini-course",
+   "Evaluate a course and plan its launch and maintenance"
+  ],
+  "prerequisites": [
+   "writing-measurable-learning-outcomes",
+   "lesson-storyboarding",
+   "aligning-practice-and-assessment",
+   "microlearning-production",
+   "interactive-tutorial-authoring",
+   "instructional-quality-reviews"
+  ],
+  "updated": "2026-12",
+  "hours": 27.5,
+  "minutes": 1649,
+  "lessons": 32,
+  "modules": [
+   {
+    "id": "scoping-the-project",
+    "title": "Scoping the project",
+    "lessons": [
+     {
+      "id": "choosing-a-project",
+      "title": "Choosing a project you can finish"
+     },
+     {
+      "id": "scope-statements-and-constraints",
+      "title": "Scope statements and constraints"
+     },
+     {
+      "id": "plan-schedule-and-risk-log",
+      "title": "The project plan, working model and risk log"
+     }
+    ]
+   },
+   {
+    "id": "needs-and-learner-analysis",
+    "title": "Needs and learner analysis",
+    "lessons": [
+     {
+      "id": "needs-analysis",
+      "title": "Needs analysis: is training the answer?"
+     },
+     {
+      "id": "learner-analysis",
+      "title": "Learner analysis"
+     },
+     {
+      "id": "interviewing-ethically",
+      "title": "Interviewing learners and subject experts ethically"
+     },
+     {
+      "id": "learner-profile-and-task-analysis",
+      "title": "The learner profile and task analysis"
+     }
+    ]
+   },
+   {
+    "id": "outcomes-and-alignment",
+    "title": "Outcomes and alignment",
+    "lessons": [
+     {
+      "id": "writing-the-outcome-set",
+      "title": "Writing the mini-course outcome set"
+     },
+     {
+      "id": "building-the-alignment-matrix",
+      "title": "Building the alignment matrix"
+     },
+     {
+      "id": "trace-and-time-budget",
+      "title": "Tracing outcomes and checking the time budget"
+     }
+    ]
+   },
+   {
+    "id": "the-design-document",
+    "title": "The design document",
+    "lessons": [
+     {
+      "id": "design-document-contents",
+      "title": "What a course design document contains"
+     },
+     {
+      "id": "recording-design-decisions",
+      "title": "Recording design decisions with their rationale"
+     },
+     {
+      "id": "template-and-sign-off",
+      "title": "A reusable template and getting sign-off"
+     }
+    ]
+   },
+   {
+    "id": "prototype-and-early-test",
+    "title": "Prototype and early test",
+    "lessons": [
+     {
+      "id": "storyboard-to-prototype",
+      "title": "From storyboard to working prototype"
+     },
+     {
+      "id": "testing-with-learners",
+      "title": "Testing the prototype with two or three learners"
+     },
+     {
+      "id": "deciding-what-to-change",
+      "title": "Deciding what to change"
+     }
+    ]
+   },
+   {
+    "id": "developing-content",
+    "title": "Developing content",
+    "lessons": [
+     {
+      "id": "style-guide-and-writing-to-time",
+      "title": "A style guide, a production checklist and writing to time"
+     },
+     {
+      "id": "producing-media-within-constraints",
+      "title": "Producing media within constraints"
+     },
+     {
+      "id": "building-and-versioning",
+      "title": "Building in the platform and managing versions"
+     }
+    ]
+   },
+   {
+    "id": "developing-assessment",
+    "title": "Developing assessment",
+    "lessons": [
+     {
+      "id": "building-the-final-assessment",
+      "title": "Building the end-of-course assessment from the design document"
+     },
+     {
+      "id": "feedback-and-pass-marks",
+      "title": "Writing feedback and setting pass marks"
+     },
+     {
+      "id": "item-tryout-and-accessible-assessment",
+      "title": "Trying out items and making assessment accessible"
+     }
+    ]
+   },
+   {
+    "id": "quality-and-accessibility-review",
+    "title": "Quality and accessibility review",
+    "lessons": [
+     {
+      "id": "self-review-against-a-rubric",
+      "title": "Self-review against a quality rubric"
+     },
+     {
+      "id": "accessibility-spot-checks",
+      "title": "Accessibility spot checks: keyboard, screen reader, phone and captions"
+     },
+     {
+      "id": "expert-review-and-issue-log",
+      "title": "Expert and governance review, the issue log and what to fix before the pilot"
+     }
+    ]
+   },
+   {
+    "id": "pilot-and-evaluation",
+    "title": "Pilot and evaluation",
+    "lessons": [
+     {
+      "id": "planning-the-pilot",
+      "title": "Planning the pilot"
+     },
+     {
+      "id": "running-the-pilot-and-collecting-data",
+      "title": "Running the pilot and collecting data"
+     },
+     {
+      "id": "evaluation-report-and-launch-decision",
+      "title": "Analysing results, the evaluation report and the launch decision"
+     }
+    ]
+   },
+   {
+    "id": "launch-maintenance-and-portfolio",
+    "title": "Launch, maintenance and portfolio",
+    "lessons": [
+     {
+      "id": "launch-and-communication-plan",
+      "title": "Launch, communication and support"
+     },
+     {
+      "id": "maintenance-and-retirement",
+      "title": "Maintenance, review dates and retiring content"
+     },
+     {
+      "id": "portfolio-case-study",
+      "title": "Presenting the project as a portfolio case study"
+     },
+     {
+      "id": "course-review",
+      "title": "Course review and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A complete, piloted mini-course",
+  "outline": null
+ },
+ {
+  "id": "curriculum-mapping-studio",
+  "status": "published",
+  "code": "DFA-0768",
+  "track": "Instructional Design",
+  "title": "Curriculum Mapping Studio",
+  "subtitle": "Map a programme, find its gaps and plan evidence-based change",
+  "summary": "Build a programme curriculum map with I/R/M coding, analyse it for gaps, sequence and assessment problems, and use it with colleagues to review and improve a whole programme.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "instructional design",
+   "curriculum mapping",
+   "curriculum design",
+   "programme outcomes",
+   "graduate attributes",
+   "irm coding",
+   "alignment",
+   "assessment mapping",
+   "programme review",
+   "accreditation",
+   "prerequisites",
+   "curriculum analysis"
+  ],
+  "skills": [
+   "Write compact programme outcomes and trace them through course and module outcomes",
+   "Build a course-by-outcome curriculum map with Introduced, Reinforced and Mastered codes",
+   "Set decision rules and evidence standards so that colleagues code a map consistently",
+   "Analyse a map for gaps, redundancy, overload, sequence errors and prerequisite problems",
+   "Map where outcomes are assessed and identify assessment bunching across a term",
+   "Audit a programme map for inclusion and accessibility",
+   "Facilitate mapping work with course leads, students and other stakeholders",
+   "Turn map findings into prioritised, evidence-based curriculum recommendations"
+  ],
+  "prerequisites": [
+   "writing-measurable-learning-outcomes",
+   "aligning-practice-and-assessment"
+  ],
+  "updated": "2026-12",
+  "hours": 22.5,
+  "minutes": 1346,
+  "lessons": 29,
+  "modules": [
+   {
+    "id": "what-mapping-is-for",
+    "title": "What curriculum mapping is for",
+    "lessons": [
+     {
+      "id": "why-map-a-curriculum",
+      "title": "Why programmes map their curriculum"
+     },
+     {
+      "id": "levels-of-a-map",
+      "title": "Programme, course and module maps"
+     },
+     {
+      "id": "horizontal-and-vertical-alignment",
+      "title": "Horizontal and vertical alignment"
+     }
+    ]
+   },
+   {
+    "id": "programme-outcomes",
+    "title": "Programme outcomes",
+    "lessons": [
+     {
+      "id": "programme-outcomes-and-graduate-attributes",
+      "title": "Writing programme outcomes and graduate attributes"
+     },
+     {
+      "id": "the-outcome-hierarchy",
+      "title": "The outcome hierarchy from programme to module"
+     },
+     {
+      "id": "mappable-sets-and-reference-points",
+      "title": "A mappable outcome set and external reference points"
+     }
+    ]
+   },
+   {
+    "id": "building-the-map",
+    "title": "Building the map",
+    "lessons": [
+     {
+      "id": "course-by-outcome-matrix",
+      "title": "The course-by-outcome matrix"
+     },
+     {
+      "id": "irm-coding",
+      "title": "Introduced, Reinforced, Mastered"
+     },
+     {
+      "id": "collecting-map-data",
+      "title": "Collecting data and setting evidence standards"
+     }
+    ]
+   },
+   {
+    "id": "analysing-coverage-and-sequence",
+    "title": "Analysing coverage and sequence",
+    "lessons": [
+     {
+      "id": "gaps-redundancy-overload",
+      "title": "Reading a map for gaps, redundancy and overload"
+     },
+     {
+      "id": "map-data-coverage-and-gaps",
+      "title": "From matrix to data: coverage and gaps"
+     },
+     {
+      "id": "mastery-before-introduction",
+      "title": "Sequence: mastery before introduction"
+     },
+     {
+      "id": "prerequisite-chains",
+      "title": "Prerequisite chains as a dependency graph"
+     }
+    ]
+   },
+   {
+    "id": "mapping-assessment",
+    "title": "Mapping assessment",
+    "lessons": [
+     {
+      "id": "assessment-map",
+      "title": "Taught versus assessed: the assessment map"
+     },
+     {
+      "id": "assessment-load-and-bunching",
+      "title": "Assessment load and bunching across a term"
+     },
+     {
+      "id": "signature-and-capstone-assessments",
+      "title": "Signature and capstone assessments"
+     }
+    ]
+   },
+   {
+    "id": "mapping-inclusion-and-accessibility",
+    "title": "Mapping inclusion and accessibility",
+    "lessons": [
+     {
+      "id": "udl-across-a-programme",
+      "title": "Auditing a programme for Universal Design for Learning"
+     },
+     {
+      "id": "programme-level-accessibility",
+      "title": "Accessibility of materials and platforms across a programme"
+     },
+     {
+      "id": "inclusive-content-and-flexible-assessment",
+      "title": "Inclusive content, accommodations and flexible assessment"
+     }
+    ]
+   },
+   {
+    "id": "working-with-stakeholders",
+    "title": "Working with stakeholders",
+    "lessons": [
+     {
+      "id": "stakeholders-in-mapping",
+      "title": "Who has a stake in the map"
+     },
+     {
+      "id": "running-mapping-workshops",
+      "title": "Running mapping workshops and building consensus"
+     },
+     {
+      "id": "student-facing-maps-and-change",
+      "title": "Student-facing maps and managing curriculum change"
+     }
+    ]
+   },
+   {
+    "id": "tools-data-and-visualisation",
+    "title": "Tools, data and visualisation",
+    "lessons": [
+     {
+      "id": "tools-for-a-living-map",
+      "title": "Choosing tools and keeping map data clean"
+     },
+     {
+      "id": "heat-maps-and-coverage-charts",
+      "title": "Heat maps and coverage charts"
+     },
+     {
+      "id": "prerequisite-diagrams-and-choosing-visuals",
+      "title": "Prerequisite diagrams and choosing the right visual"
+     }
+    ]
+   },
+   {
+    "id": "using-maps-for-review-and-change",
+    "title": "Using maps for review and change",
+    "lessons": [
+     {
+      "id": "programme-review-cycles",
+      "title": "Review cycles and prioritising map findings"
+     },
+     {
+      "id": "writing-the-review-report",
+      "title": "Writing a curriculum review report"
+     },
+     {
+      "id": "case-study-from-map-to-monitored-change",
+      "title": "Case study: from map to monitored change"
+     },
+     {
+      "id": "course-review",
+      "title": "Course review and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A full programme curriculum map with analysis report and recommendations",
   "outline": null
  },
  {
@@ -3111,6 +3888,234 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "instructional-quality-reviews",
+  "status": "published",
+  "code": "DFA-0769",
+  "track": "Instructional Design",
+  "title": "Instructional Quality Reviews",
+  "subtitle": "Judge, test and improve learning products with evidence",
+  "summary": "Plan and run quality reviews of courses and learning resources: define quality as fitness for purpose, place reviews in ADDIE, SAM and iterative projects, design calibrated rubrics, audit alignment, accuracy, accessibility and usability, evaluate impact and turn findings into improvements.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "instructional design",
+   "quality assurance",
+   "course review",
+   "addie",
+   "sam",
+   "iterative design",
+   "rubrics",
+   "reviewer calibration",
+   "alignment audit",
+   "sme review",
+   "wcag 2.2",
+   "udl",
+   "usability testing",
+   "kirkpatrick",
+   "evaluation",
+   "continuous improvement"
+  ],
+  "skills": [
+   "Define fitness for purpose and review learning products across seven quality dimensions",
+   "Place reviews in ADDIE, SAM and agile-style projects",
+   "Design review rubrics with observable descriptors and justified weighting",
+   "Calibrate reviewers and check inter-rater consistency",
+   "Audit alignment, accuracy, currency and terminology",
+   "Review learning content against WCAG 2.2 and the UDL guidelines",
+   "Plan usability tests and evaluations with Kirkpatrick's four levels",
+   "Run a review process with severity ratings, issue logs and actionable reports"
+  ],
+  "prerequisites": [
+   "aligning-practice-and-assessment",
+   "microlearning-production",
+   "interactive-tutorial-authoring",
+   "scenario-based-learning-design",
+   "blended-learning-journeys"
+  ],
+  "updated": "2026-12",
+  "hours": 23,
+  "minutes": 1378,
+  "lessons": 30,
+  "modules": [
+   {
+    "id": "what-quality-means",
+    "title": "What quality means",
+    "lessons": [
+     {
+      "id": "quality-as-fitness-for-purpose",
+      "title": "Quality as fitness for purpose"
+     },
+     {
+      "id": "seven-dimensions-of-quality",
+      "title": "Seven dimensions of quality"
+     },
+     {
+      "id": "internal-and-external-review",
+      "title": "Internal and external review"
+     }
+    ]
+   },
+   {
+    "id": "addie-sam-and-iterative-design",
+    "title": "ADDIE, SAM and iterative design",
+    "lessons": [
+     {
+      "id": "addie-five-phases",
+      "title": "ADDIE: five phases and a common misreading"
+     },
+     {
+      "id": "successive-approximation-model",
+      "title": "SAM: the Successive Approximation Model"
+     },
+     {
+      "id": "review-gates-and-continuous-review",
+      "title": "Review gates, continuous review and choosing a model"
+     }
+    ]
+   },
+   {
+    "id": "designing-review-rubrics",
+    "title": "Designing review rubrics",
+    "lessons": [
+     {
+      "id": "criteria-levels-descriptors",
+      "title": "Criteria, levels and observable descriptors"
+     },
+     {
+      "id": "checklists-rubrics-weighting",
+      "title": "Checklists, rubrics and weighting"
+     },
+     {
+      "id": "calibrating-reviewers",
+      "title": "Calibrating reviewers"
+     },
+     {
+      "id": "course-evaluation-rubric-template",
+      "title": "A reusable course evaluation rubric"
+     }
+    ]
+   },
+   {
+    "id": "alignment-and-accuracy-reviews",
+    "title": "Alignment and accuracy reviews",
+    "lessons": [
+     {
+      "id": "auditing-alignment",
+      "title": "Auditing alignment"
+     },
+     {
+      "id": "sme-accuracy-review",
+      "title": "Subject expert accuracy reviews and source checking"
+     },
+     {
+      "id": "consistency-and-review-checklist",
+      "title": "Consistency, terminology and a review checklist"
+     }
+    ]
+   },
+   {
+    "id": "accessibility-and-udl-reviews",
+    "title": "Accessibility and UDL reviews",
+    "lessons": [
+     {
+      "id": "reviewing-against-wcag",
+      "title": "WCAG 2.2 and what automated checkers can find"
+     },
+     {
+      "id": "manual-checks-and-findings",
+      "title": "Manual accessibility checks and actionable findings"
+     },
+     {
+      "id": "reviewing-against-udl",
+      "title": "Reviewing against the UDL guidelines"
+     }
+    ]
+   },
+   {
+    "id": "usability-and-learner-testing",
+    "title": "Usability and learner testing",
+    "lessons": [
+     {
+      "id": "planning-learner-tests",
+      "title": "Planning a learner test: tasks, scripts and participants"
+     },
+     {
+      "id": "running-test-sessions",
+      "title": "Running sessions: think-aloud and observing without leading"
+     },
+     {
+      "id": "heuristics-and-analytics",
+      "title": "Heuristic reviews and learning analytics"
+     }
+    ]
+   },
+   {
+    "id": "evaluation-models",
+    "title": "Evaluation models",
+    "lessons": [
+     {
+      "id": "kirkpatricks-four-levels",
+      "title": "Kirkpatrick's four levels"
+     },
+     {
+      "id": "planning-evaluation-backwards",
+      "title": "Planning evaluation backwards from results"
+     },
+     {
+      "id": "formative-and-summative-evaluation",
+      "title": "Formative and summative evaluation of a course"
+     }
+    ]
+   },
+   {
+    "id": "running-a-review-process",
+    "title": "Running a review process",
+    "lessons": [
+     {
+      "id": "review-roles-and-scope",
+      "title": "Reviewer roles and scoping a review"
+     },
+     {
+      "id": "severity-and-issue-logs",
+      "title": "Severity ratings and issue logs"
+     },
+     {
+      "id": "writing-feedback-and-disagreement",
+      "title": "Writing feedback and handling disagreement"
+     },
+     {
+      "id": "reports-sign-off-and-re-review",
+      "title": "Review reports, sign-off and re-review"
+     }
+    ]
+   },
+   {
+    "id": "case-studies-and-continuous-improvement",
+    "title": "Case studies and continuous improvement",
+    "lessons": [
+     {
+      "id": "case-study-site-induction",
+      "title": "Case study: a construction site induction"
+     },
+     {
+      "id": "case-studies-university-and-software",
+      "title": "Case studies: a university module and software tutorials"
+     },
+     {
+      "id": "building-a-quality-culture",
+      "title": "Building a quality culture"
+     },
+     {
+      "id": "course-review",
+      "title": "Course review and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A full quality review of a real lesson or course",
+  "outline": null
+ },
+ {
   "id": "interactive-quiz-authoring",
   "status": "published",
   "code": "DFA-0783",
@@ -3244,6 +4249,186 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "An accessible interactive quiz with its own engine",
+  "outline": null
+ },
+ {
+  "id": "interactive-tutorial-authoring",
+  "status": "published",
+  "code": "DFA-0765",
+  "track": "Instructional Design",
+  "title": "Interactive Tutorial Authoring",
+  "subtitle": "Design interactions, feedback and logic that make learners think",
+  "summary": "Design self-paced interactive tutorials in which every interaction does learning work: choose interaction types by outcome, use worked examples and fading, write feedback that teaches, build the logic, make it accessible and test it with real learners.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "instructional design",
+   "e-learning",
+   "interactive tutorials",
+   "icap",
+   "worked examples",
+   "faded guidance",
+   "feedback design",
+   "interaction design",
+   "branching",
+   "accessibility",
+   "wcag",
+   "usability testing",
+   "think-aloud",
+   "javascript",
+   "h5p"
+  ],
+  "skills": [
+   "Judge the engagement an interaction invites using the ICAP framework",
+   "Sequence worked examples, completion problems and self-explanation prompts, and fade them",
+   "Choose interaction types that match the performance an outcome describes",
+   "Write verification, elaborated and misconception-specific feedback",
+   "Specify and code tutorial logic with state, conditions, triggers and attempt counts",
+   "Build keyboard-operable, screen-reader-friendly interactions with alternatives to dragging and timing",
+   "Prototype tutorials and run think-aloud tests that lead to evidence-based revisions"
+  ],
+  "prerequisites": [
+   "writing-measurable-learning-outcomes",
+   "aligning-practice-and-assessment",
+   "lesson-storyboarding"
+  ],
+  "updated": "2026-12",
+  "hours": 13.5,
+  "minutes": 815,
+  "lessons": 22,
+  "modules": [
+   {
+    "id": "interactivity-with-a-purpose",
+    "title": "Interactivity with a purpose",
+    "lessons": [
+     {
+      "id": "purposeful-vs-decorative",
+      "title": "Purposeful interactivity versus decorative clicking"
+     },
+     {
+      "id": "icap-framework",
+      "title": "The ICAP framework: four modes of engagement"
+     },
+     {
+      "id": "from-outcome-to-interaction",
+      "title": "From outcome to interaction"
+     }
+    ]
+   },
+   {
+    "id": "worked-examples-and-fading",
+    "title": "Worked examples and faded guidance",
+    "lessons": [
+     {
+      "id": "worked-example-effect",
+      "title": "The worked-example effect"
+     },
+     {
+      "id": "faded-worked-examples",
+      "title": "Fading: from worked examples to completion problems"
+     },
+     {
+      "id": "self-explanation-and-expertise-reversal",
+      "title": "Self-explanation prompts and the expertise reversal effect"
+     }
+    ]
+   },
+   {
+    "id": "choosing-interaction-types",
+    "title": "Choosing interaction types",
+    "lessons": [
+     {
+      "id": "interaction-types-catalogue",
+      "title": "A catalogue of interaction types"
+     },
+     {
+      "id": "matching-type-to-outcome",
+      "title": "Matching the interaction to the outcome"
+     },
+     {
+      "id": "simulations-and-branching",
+      "title": "Simulations and branching: when fidelity pays"
+     }
+    ]
+   },
+   {
+    "id": "feedback-that-teaches",
+    "title": "Feedback that teaches",
+    "lessons": [
+     {
+      "id": "verification-and-elaborated-feedback",
+      "title": "Verification and elaborated feedback"
+     },
+     {
+      "id": "feedback-for-each-option",
+      "title": "Writing feedback for each wrong option"
+     },
+     {
+      "id": "timing-attempts-and-scoring",
+      "title": "Timing, attempts and scoring"
+     }
+    ]
+   },
+   {
+    "id": "tutorial-logic",
+    "title": "Tutorial logic",
+    "lessons": [
+     {
+      "id": "state-and-variables",
+      "title": "State and variables: what a tutorial remembers"
+     },
+     {
+      "id": "conditions-and-triggers",
+      "title": "Conditions and triggers"
+     },
+     {
+      "id": "attempts-and-branching",
+      "title": "Attempt counts and branching"
+     }
+    ]
+   },
+   {
+    "id": "accessible-interactions",
+    "title": "Accessible interactions",
+    "lessons": [
+     {
+      "id": "keyboard-and-focus",
+      "title": "Keyboard operability and focus order"
+     },
+     {
+      "id": "names-and-live-feedback",
+      "title": "Accessible names and live feedback announcements"
+     },
+     {
+      "id": "dragging-timing-and-colour",
+      "title": "Dragging, timing and colour"
+     }
+    ]
+   },
+   {
+    "id": "testing-with-learners",
+    "title": "Testing with learners",
+    "lessons": [
+     {
+      "id": "prototyping-and-tools",
+      "title": "Prototyping and choosing a tool"
+     },
+     {
+      "id": "think-aloud-sessions",
+      "title": "Running think-aloud sessions"
+     },
+     {
+      "id": "analysing-and-iterating",
+      "title": "From observations to fixes"
+     },
+     {
+      "id": "course-review",
+      "title": "Course review and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A concession membership tutorial for Copperfield Leisure Trust",
   "outline": null
  },
  {
@@ -4557,6 +5742,145 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "lesson-storyboarding",
+  "status": "published",
+  "code": "DFA-0762",
+  "track": "Instructional Design",
+  "title": "Lesson Storyboarding",
+  "subtitle": "Plan every screen, word and interaction before anyone builds it",
+  "summary": "Turn learning outcomes into a structured lesson plan and a frame-by-frame storyboard, using Gagné, Merrill, cognitive load theory and Mayer's multimedia principles, with interactions, accessibility notes and a recorded SME review.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "instructional design",
+   "storyboarding",
+   "storyboard template",
+   "lesson planning",
+   "gagne's nine events",
+   "merrill's first principles",
+   "cognitive load",
+   "mayer's multimedia principles",
+   "e-learning",
+   "branching",
+   "accessibility",
+   "sme review"
+  ],
+  "skills": [
+   "Choose the right planning document and storyboard fidelity for a project",
+   "Structure lessons with Gagné's nine events and Merrill's First Principles",
+   "Chunk and sequence content to manage cognitive load",
+   "Write narration, on-screen text and visuals using Mayer's multimedia principles",
+   "Specify interactions, feedback and branching for developers",
+   "Annotate storyboards for accessibility",
+   "Run SME review rounds with comment logs and version control"
+  ],
+  "prerequisites": [
+   "writing-measurable-learning-outcomes"
+  ],
+  "updated": "2026-12",
+  "hours": 7.5,
+  "minutes": 440,
+  "lessons": 16,
+  "modules": [
+   {
+    "id": "what-a-storyboard-is-for",
+    "title": "What a storyboard is for",
+    "lessons": [
+     {
+      "id": "storyboards-scripts-plans",
+      "title": "Storyboards, scripts, lesson plans and design documents"
+     },
+     {
+      "id": "storyboard-audiences",
+      "title": "Who reads a storyboard"
+     },
+     {
+      "id": "choosing-fidelity",
+      "title": "Choosing fidelity"
+     }
+    ]
+   },
+   {
+    "id": "structuring-a-lesson",
+    "title": "Structuring a lesson",
+    "lessons": [
+     {
+      "id": "gagne-and-merrill",
+      "title": "Gagné's nine events and Merrill's First Principles"
+     },
+     {
+      "id": "chunking-and-sequencing",
+      "title": "Chunking and sequencing"
+     },
+     {
+      "id": "cognitive-load-in-practice",
+      "title": "Cognitive load in practice"
+     }
+    ]
+   },
+   {
+    "id": "writing-the-screens",
+    "title": "Writing the screens",
+    "lessons": [
+     {
+      "id": "narration-and-on-screen-text",
+      "title": "Narration and on-screen text"
+     },
+     {
+      "id": "conversational-writing",
+      "title": "Writing in a conversational voice"
+     },
+     {
+      "id": "visuals-with-a-purpose",
+      "title": "Visuals with a purpose"
+     }
+    ]
+   },
+   {
+    "id": "interactions-and-feedback",
+    "title": "Interactions and feedback on paper",
+    "lessons": [
+     {
+      "id": "specifying-interactions",
+      "title": "Specifying interactions"
+     },
+     {
+      "id": "writing-feedback",
+      "title": "Writing feedback in the storyboard"
+     },
+     {
+      "id": "branching-notation",
+      "title": "Branching notation"
+     }
+    ]
+   },
+   {
+    "id": "accessibility-and-handoff",
+    "title": "Accessibility and handoff",
+    "lessons": [
+     {
+      "id": "accessibility-annotations",
+      "title": "Accessibility annotations"
+     },
+     {
+      "id": "lesson-plan-and-storyboard-templates",
+      "title": "Lesson plan and storyboard templates"
+     },
+     {
+      "id": "sme-review-and-versioning",
+      "title": "SME review cycles and version control"
+     },
+     {
+      "id": "course-review",
+      "title": "Course review and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A ten-minute storyboard for Brackenford Community Food Bank",
+  "outline": null
+ },
+ {
   "id": "llms-explained",
   "status": "published",
   "code": null,
@@ -4810,6 +6134,182 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "A two-week retrieval-based study plan, run and logged",
+  "outline": null
+ },
+ {
+  "id": "microlearning-production",
+  "status": "published",
+  "code": "DFA-0764",
+  "track": "Instructional Design",
+  "title": "Microlearning Production",
+  "subtitle": "Design, script and release short units that change what people do",
+  "summary": "Decide when short units are the right answer with action mapping, then design, script, produce and release accessible, mobile-friendly microlearning series and measure whether behaviour changes.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "instructional design",
+   "microlearning",
+   "action mapping",
+   "job aids",
+   "performance analysis",
+   "video scripting",
+   "two-column script",
+   "captions",
+   "transcripts",
+   "mobile learning",
+   "plain language",
+   "spaced practice",
+   "retrieval practice",
+   "kirkpatrick"
+  ],
+  "skills": [
+   "Decide when microlearning fits a performance problem and when it does not",
+   "Build an action map from a business goal to practice and essential information",
+   "Distinguish training problems from environment, process and motivation problems",
+   "Design single-objective units with a hook, core, practice and takeaway",
+   "Write plain, concise text and two-column video scripts for small screens",
+   "Produce short media with shot lists, narration, captions and transcripts",
+   "Plan accessible, low-bandwidth delivery and a spaced release schedule",
+   "Measure microlearning by behaviour and results, not just completions"
+  ],
+  "prerequisites": [
+   "writing-measurable-learning-outcomes",
+   "aligning-practice-and-assessment",
+   "lesson-storyboarding"
+  ],
+  "updated": "2026-12",
+  "hours": 12,
+  "minutes": 712,
+  "lessons": 21,
+  "modules": [
+   {
+    "id": "what-microlearning-is",
+    "title": "What microlearning is",
+    "lessons": [
+     {
+      "id": "defining-microlearning",
+      "title": "A working definition of microlearning"
+     },
+     {
+      "id": "when-microlearning-fits",
+      "title": "When microlearning fits and when it fails"
+     },
+     {
+      "id": "chopping-is-not-design",
+      "title": "Why chopping up a course is not microlearning design"
+     }
+    ]
+   },
+   {
+    "id": "performance-first-analysis",
+    "title": "Performance-first analysis",
+    "lessons": [
+     {
+      "id": "action-mapping",
+      "title": "Action mapping: from business goal to practice"
+     },
+     {
+      "id": "is-it-a-training-problem",
+      "title": "Is it a training problem?"
+     },
+     {
+      "id": "job-aids-instead-of-training",
+      "title": "Job aids as an alternative to training"
+     }
+    ]
+   },
+   {
+    "id": "single-objective-unit",
+    "title": "Designing a single-objective unit",
+    "lessons": [
+     {
+      "id": "one-objective-per-unit",
+      "title": "One objective per unit"
+     },
+     {
+      "id": "hook-core-practice-takeaway",
+      "title": "Hook, core, practice, takeaway"
+     },
+     {
+      "id": "practice-in-small-units",
+      "title": "Practice that fits in a small unit"
+     }
+    ]
+   },
+   {
+    "id": "writing-for-small-screens",
+    "title": "Writing for small screens",
+    "lessons": [
+     {
+      "id": "plain-language-for-micro",
+      "title": "Plain language for microlearning"
+     },
+     {
+      "id": "screen-sized-structure",
+      "title": "Structuring text for small screens"
+     },
+     {
+      "id": "cutting-to-the-core",
+      "title": "Editing down to what people need"
+     }
+    ]
+   },
+   {
+    "id": "producing-media",
+    "title": "Producing media",
+    "lessons": [
+     {
+      "id": "two-column-scripts",
+      "title": "Scripting short video with a two-column script"
+     },
+     {
+      "id": "shot-lists-and-graphics",
+      "title": "Shot lists, screen recordings and simple graphics"
+     },
+     {
+      "id": "narration-and-captions",
+      "title": "Narration, captions and transcripts"
+     }
+    ]
+   },
+   {
+    "id": "mobile-accessible-delivery",
+    "title": "Mobile and accessible delivery",
+    "lessons": [
+     {
+      "id": "mobile-first-design",
+      "title": "Designing mobile first"
+     },
+     {
+      "id": "low-bandwidth-delivery",
+      "title": "Low-bandwidth and offline-friendly delivery"
+     },
+     {
+      "id": "accessible-micro-units",
+      "title": "Accessible microlearning units"
+     }
+    ]
+   },
+   {
+    "id": "series-spacing-measurement",
+    "title": "Series, spacing and measurement",
+    "lessons": [
+     {
+      "id": "designing-a-series",
+      "title": "Designing a series with spacing and retrieval"
+     },
+     {
+      "id": "measuring-microlearning",
+      "title": "Measuring what matters"
+     },
+     {
+      "id": "course-review",
+      "title": "Course review and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A three-unit microlearning series for Kestrel Home Care",
   "outline": null
  },
  {
@@ -6029,6 +7529,182 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "scenario-based-learning-design",
+  "status": "published",
+  "code": "DFA-0766",
+  "track": "Instructional Design",
+  "title": "Scenario Based Learning Design",
+  "subtitle": "Design branching scenarios that let learners practise real decisions",
+  "summary": "Find the decisions that matter, then design, script, score and test scenarios, from one-question mini-scenarios to branching stories, that let learners practise those decisions and see the consequences.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "instructional design",
+   "scenario-based learning",
+   "branching scenarios",
+   "decision-making",
+   "critical incident technique",
+   "tacit knowledge",
+   "consequence-driven feedback",
+   "twine",
+   "situated learning",
+   "scenario-based assessment",
+   "playtesting",
+   "accessibility"
+  ],
+  "skills": [
+   "Decide when scenario-based learning fits a learning need",
+   "Interview experts to surface tacit knowledge, critical incidents and common mistakes",
+   "Write realistic, inclusive characters, dialogue and plausible options",
+   "Design and flowchart branching scenarios that stay manageable",
+   "Write consequence-driven feedback, endings and debriefs",
+   "Score scenario-based assessments with decision-quality rubrics",
+   "Playtest scenarios and review them for accessibility and cultural fit"
+  ],
+  "prerequisites": [
+   "writing-measurable-learning-outcomes",
+   "aligning-practice-and-assessment"
+  ],
+  "updated": "2026-12",
+  "hours": 13.5,
+  "minutes": 812,
+  "lessons": 22,
+  "modules": [
+   {
+    "id": "why-scenarios",
+    "title": "Why scenarios",
+    "lessons": [
+     {
+      "id": "practising-decisions",
+      "title": "Practising decisions, not recalling information"
+     },
+     {
+      "id": "when-scenarios-fit",
+      "title": "When scenarios fit and when they don't"
+     },
+     {
+      "id": "anatomy-of-a-scenario",
+      "title": "The anatomy of a scenario"
+     }
+    ]
+   },
+   {
+    "id": "finding-the-decisions",
+    "title": "Finding the decisions",
+    "lessons": [
+     {
+      "id": "interviewing-experts",
+      "title": "Interviewing experts for tacit knowledge"
+     },
+     {
+      "id": "critical-incident-technique",
+      "title": "The critical incident technique"
+     },
+     {
+      "id": "mistakes-and-consequences",
+      "title": "Collecting mistakes and their consequences"
+     }
+    ]
+   },
+   {
+    "id": "scenario-structures",
+    "title": "Scenario structures",
+    "lessons": [
+     {
+      "id": "mini-scenarios",
+      "title": "One-question mini-scenarios"
+     },
+     {
+      "id": "linear-and-branching",
+      "title": "Linear and branching scenarios"
+     },
+     {
+      "id": "consequence-driven-feedback",
+      "title": "Consequence-driven feedback: show, don't tell"
+     }
+    ]
+   },
+   {
+    "id": "characters-dialogue-options",
+    "title": "Characters, dialogue and options",
+    "lessons": [
+     {
+      "id": "believable-characters",
+      "title": "Writing believable, respectful characters"
+     },
+     {
+      "id": "realistic-dialogue",
+      "title": "Writing realistic dialogue"
+     },
+     {
+      "id": "plausible-options",
+      "title": "Writing plausible options"
+     }
+    ]
+   },
+   {
+    "id": "branching-architecture",
+    "title": "Branching architecture",
+    "lessons": [
+     {
+      "id": "flowcharting-nodes-edges",
+      "title": "Flowcharting nodes and edges"
+     },
+     {
+      "id": "controlling-branch-explosion",
+      "title": "Controlling branch explosion"
+     },
+     {
+      "id": "state-endings-debriefs",
+      "title": "Tracking state, endings and debriefs"
+     }
+    ]
+   },
+   {
+    "id": "scenario-assessment",
+    "title": "Scenario-based assessment",
+    "lessons": [
+     {
+      "id": "scoring-paths-and-outcomes",
+      "title": "Scoring paths and outcomes"
+     },
+     {
+      "id": "decision-quality-rubrics",
+      "title": "Rubrics for decision quality"
+     },
+     {
+      "id": "validity-and-the-debrief",
+      "title": "Validity of scenario assessment and the debrief"
+     }
+    ]
+   },
+   {
+    "id": "playtesting-accessibility-review",
+    "title": "Playtesting, accessibility and cultural review",
+    "lessons": [
+     {
+      "id": "playtesting-with-practitioners",
+      "title": "Playtesting with real practitioners"
+     },
+     {
+      "id": "accessible-branching",
+      "title": "Accessible branching scenarios"
+     },
+     {
+      "id": "cultural-sensitivity-review",
+      "title": "Cultural and sensitivity review"
+     },
+     {
+      "id": "course-review",
+      "title": "Course review and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A branching scenario for Northgate Homes' repairs line",
+  "outline": null
+ },
+ {
   "id": "spaced-practice-planning",
   "status": "published",
   "code": "DFA-0756",
@@ -6834,6 +8510,141 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "A newcomer welcome kit",
+  "outline": null
+ },
+ {
+  "id": "writing-measurable-learning-outcomes",
+  "status": "published",
+  "code": "DFA-0761",
+  "track": "Instructional Design",
+  "title": "Writing Measurable Learning Outcomes",
+  "subtitle": "Write outcomes you can teach to, assess and defend",
+  "summary": "Turn vague aims into clear, observable learning outcomes using Bloom's revised taxonomy, the ABCD format and a reusable worksheet, then check whole outcome sets for quality.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "instructional design",
+   "learning outcomes",
+   "learning objectives",
+   "bloom's taxonomy",
+   "revised bloom's taxonomy",
+   "abcd objectives",
+   "backward design",
+   "measurable verbs",
+   "affective domain",
+   "udl",
+   "course design"
+  ],
+  "skills": [
+   "Write learner-centred outcomes with observable verbs",
+   "Classify outcomes with Bloom's revised taxonomy and the taxonomy table",
+   "Add audience, condition and degree using the ABCD format",
+   "Rewrite vague outcomes into measurable statements",
+   "Write skill, affective and inclusive outcomes",
+   "Build and quality-check linked course, module and lesson outcomes"
+  ],
+  "prerequisites": [],
+  "updated": "2026-12",
+  "hours": 7,
+  "minutes": 423,
+  "lessons": 16,
+  "modules": [
+   {
+    "id": "why-outcomes-come-first",
+    "title": "Why outcomes come first",
+    "lessons": [
+     {
+      "id": "goals-outcomes-objectives",
+      "title": "Goals, outcomes and objectives"
+     },
+     {
+      "id": "learner-centred-statements",
+      "title": "Writing learner-centred statements"
+     },
+     {
+      "id": "backward-design-on-one-page",
+      "title": "Backward design on one page"
+     }
+    ]
+   },
+   {
+    "id": "blooms-revised-taxonomy",
+    "title": "Bloom's revised taxonomy",
+    "lessons": [
+     {
+      "id": "cognitive-process-dimension",
+      "title": "The cognitive process dimension"
+     },
+     {
+      "id": "knowledge-dimension-taxonomy-table",
+      "title": "The knowledge dimension and the taxonomy table"
+     },
+     {
+      "id": "choosing-the-right-level",
+      "title": "Choosing the right level"
+     }
+    ]
+   },
+   {
+    "id": "anatomy-of-a-measurable-outcome",
+    "title": "Anatomy of a measurable outcome",
+    "lessons": [
+     {
+      "id": "observable-verbs",
+      "title": "Observable verbs and the \"understand\" problem"
+     },
+     {
+      "id": "abcd-conditions-criteria",
+      "title": "Audience, behaviour, condition and degree"
+     },
+     {
+      "id": "rewriting-vague-outcomes",
+      "title": "Rewriting vague outcomes"
+     }
+    ]
+   },
+   {
+    "id": "outcomes-beyond-recall",
+    "title": "Outcomes beyond knowledge recall",
+    "lessons": [
+     {
+      "id": "skill-and-performance-outcomes",
+      "title": "Skill and performance outcomes"
+     },
+     {
+      "id": "affective-domain-outcomes",
+      "title": "Attitudes and the affective domain"
+     },
+     {
+      "id": "inclusive-outcomes-udl",
+      "title": "Inclusive outcomes: separate the goal from the means"
+     }
+    ]
+   },
+   {
+    "id": "outcome-sets-and-quality-checks",
+    "title": "Outcome sets and quality checks",
+    "lessons": [
+     {
+      "id": "outcome-hierarchies",
+      "title": "Course, module and lesson outcomes"
+     },
+     {
+      "id": "outcome-quality-checklist",
+      "title": "The outcome quality checklist and peer review"
+     },
+     {
+      "id": "learning-outcome-worksheet",
+      "title": "The learning outcome worksheet"
+     },
+     {
+      "id": "course-review",
+      "title": "Course review and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "An outcome set for Fernhill Libraries' Digital Helpers course",
   "outline": null
  },
  {

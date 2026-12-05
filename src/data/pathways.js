@@ -81,5 +81,23 @@ export const PATHWAYS = [
       "launch-supportive-learning-club",
     ],
   },
+  {
+    id: "instructional-designer",
+    title: "Become an Instructional Designer",
+    tagline: "From measurable outcomes to a complete, piloted mini-course.",
+    outcome: "You can analyse a learning need, design aligned outcomes, practice and assessment, build and review a course, and pilot and evaluate it.",
+    courses: [
+      "writing-measurable-learning-outcomes",
+      "lesson-storyboarding",
+      "aligning-practice-and-assessment",
+      "microlearning-production",
+      "interactive-tutorial-authoring",
+      "scenario-based-learning-design",
+      "blended-learning-journeys",
+      "curriculum-mapping-studio",
+      "instructional-quality-reviews",
+      "create-a-complete-mini-course",
+    ],
+  },
 ];
 export const PATHWAY_BY_ID = new Map(PATHWAYS.map((p) => [p.id, p]));
