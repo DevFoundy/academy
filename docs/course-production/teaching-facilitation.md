@@ -237,11 +237,21 @@ The same 18 items apply to every course.
 
 ## Integration
 
-- [ ] Latest `main` merged into the branch, conflicts resolved without dropping any course
-- [ ] `npm run check` passes on the integrated branch
+- [x] Latest `main` merged into the branch, conflicts resolved without dropping any course (`a51427f`: roster and pathways keep every track, catalogue regenerated; 64 published courses, all 50 DFA-0751–0800 codes unique)
+- [x] `npm run check` passes on the integrated branch (64 tests, 0 failures)
 - [ ] Pull request opened against `main`
 - [ ] Merge authorised by the user and merge order agreed with the other track agents
 - [ ] Production deployment verified, including previously published courses
+
+## Content quality review record
+
+"Content quality reviewed" was ticked per course only after all of the following:
+
+1. **Coordinator read-through** of each course's structure against the blueprint and of at least one full lesson per course, prioritising sensitive topics (safeguarding, harmful remarks, disclosures).
+2. **Scripted scan** of every lesson body, question, exercise and capstone in all ten courses for percentages, research claims, years, effect sizes and myth terms. Every hit was read: all percentages are arithmetic inside worked examples (recomputed, including three Cohen's kappa examples), myths appear only as misconceptions being corrected, and the only dated citation is Hattie and Timperley (2007).
+3. **Independent answer-key review** of all 883 quiz questions by three reviewers who saw only the questions, keys and feedback, never the lessons. No wrong keys and no misaligned feedback were found. They found two systemic cues (the keyed option was the longest in 89–100% of single/scenario items, and multi-select items keyed all but one option) and 53 item-level issues (ambiguous order items, narrow fill-in accept lists, a safeguarding order item that put note-taking before emergency contact, and four factual slips).
+4. **Fix pass** (`0b8c245`): options rebalanced (keyed-longest now 16–31% per course, mean keyed/other length ratio 0.98–1.14; multi-select correct counts vary) and all 53 item-level findings applied. Verified by diff: question counts, keyed indexes and option/feedback pairing unchanged; lesson bodies, exercises and projects byte-identical.
+5. **End-to-end grading test**: all 72 module and final assessments across the ten courses score 100% in the browser when answered with the keyed answers, and one course (DFA-0771) was taken through final-assessment unlock, lesson and milestone completion and certificate issue.
 
 ## Reference verification log
 
