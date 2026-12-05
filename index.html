@@ -28,6 +28,18 @@
     <link rel="stylesheet" href="assets/css/learn.css" />
     <link rel="stylesheet" href="assets/css/labs.css" />
     <link rel="stylesheet" href="assets/css/print.css" media="print" />
+    <script>
+      /* After a deploy, cached old modules can clash with fresh ones so that src/main.js
+         itself fails to link. Refresh the cache and reload once (see src/core/stale-modules.js). */
+      try { performance.setResourceTimingBufferSize(2000); } catch (e) {}
+      addEventListener("error", function (e) {
+        var err = e.error;
+        if (!err || err.name !== "SyntaxError" || !navigator.onLine) return;
+        import("./src/core/stale-modules.js").then(function (m) {
+          if (m.isStaleModuleError(err)) return m.recoverFromStaleModules();
+        }).catch(function () {});
+      });
+    </script>
     <link rel="modulepreload" href="src/main.js" />
     <link rel="modulepreload" href="src/data/catalog.generated.js" />
     <script type="module" src="src/main.js"></script>

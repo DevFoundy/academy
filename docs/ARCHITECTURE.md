@@ -75,6 +75,14 @@ Every dynamic value is inserted through `esc()` or the escape-first Markdown ren
 - Cover art is generated SVG, so no image downloads are needed.
 - Layout shift is avoided: the header and footer are in the HTML, and covers have fixed aspect ratios.
 
+## Deploys and the module cache
+
+GitHub Pages serves every file with `max-age=600`, and each file expires on its own. Right after a deploy, a browser can therefore combine a fresh module with a cached old one. If the fresh module imports an export the old one doesn't have yet, linking fails with a `SyntaxError` such as "does not provide an export named". A plain reload doesn't fix this, because browsers only revalidate the page itself.
+
+`core/stale-modules.js` recognises these link errors, re-downloads every same-origin script the page has loaded with `cache: "reload"`, and reloads once. A sessionStorage timestamp allows one attempt per minute, so a real bug shows the normal error page instead of looping. It runs from the `route()` error handler in `main.js`, and from an inline guard in `index.html` for the case where `main.js` itself fails to link. Modules imported outside `route()`, such as the code runners loaded when a learner clicks Run, aren't covered.
+
+When you change shared modules, you don't need to bump anything. Keep `core/stale-modules.js` free of imports, and keep its exports backward compatible.
+
 ## Adding things
 
 - **Course:** follow `docs/CONTENT_SCHEMA.md`, add the ID to `content/roster.js`, remove its outline from `content/drafts.js`, then run `npm run build:catalog` and `npm run check`.
