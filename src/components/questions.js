@@ -5,7 +5,23 @@
 import { esc, icon } from "../core/dom.js";
 import { markdown, inline, renderCode } from "../core/markdown.js";
 import { highlight } from "../core/highlight.js";
-import { gradeQuestion, isAnswered, shuffleSeeded, hashString } from "../core/scoring.js";
+import { gradeQuestion, isAnswered, shuffleSeeded, hashString, optionOrder } from "../core/scoring.js";
+
+const letter = (pos) => String.fromCharCode(65 + pos);
+
+/**
+ * Choice options in their seeded display order. Each input's value (and the
+ * label's data-opt) is the ORIGINAL option index, so readResponse, grading and
+ * per-option feedback never depend on where an option happens to be shown.
+ */
+function optionsHtml(q, key, { multi }) {
+  return optionOrder(q, key)
+    .map(
+      (orig, pos) =>
+        `<label class="opt" data-opt="${orig}"><input type="${multi ? "checkbox" : "radio"}" name="${key}" value="${orig}">${multi ? `<span class="opt-mark is-square" aria-hidden="true"></span>` : `<span class="opt-mark" aria-hidden="true">${letter(pos)}</span>`}<span class="opt-text">${inline(q.options[orig])}</span></label>`,
+    )
+    .join("");
+}
 
 const TYPE_LABEL = { single: "Multiple choice", multi: "Select all that apply", scenario: "Scenario", fill: "Fill in the blank", code: "Code completion", debug: "Find the bug", order: "Put in order", short: "Short written answer" };
 
@@ -23,10 +39,10 @@ export function questionHtml(q, key, { number, total, mode = "assessment" } = {}
     case "scenario":
     case "single":
       body = `${q.type === "scenario" ? `<div class="q-scenario">${markdown(q.scenario)}</div>` : ""}${q.code ? renderCode(q.code, q.language) : ""}
-      <fieldset class="q-options"><legend class="sr-only">${esc(q.prompt)}</legend>${q.options.map((o, i) => `<label class="opt"><input type="radio" name="${key}" value="${i}"><span class="opt-mark" aria-hidden="true">${String.fromCharCode(65 + i)}</span><span class="opt-text">${inline(o)}</span></label>`).join("")}</fieldset>`;
+      <fieldset class="q-options"><legend class="sr-only">${esc(q.prompt)}</legend>${optionsHtml(q, key, { multi: false })}</fieldset>`;
       break;
     case "multi":
-      body = `${q.code ? renderCode(q.code, q.language) : ""}<fieldset class="q-options"><legend class="sr-only">${esc(q.prompt)} (select all that apply)</legend>${q.options.map((o, i) => `<label class="opt"><input type="checkbox" name="${key}" value="${i}"><span class="opt-mark is-square" aria-hidden="true"></span><span class="opt-text">${inline(o)}</span></label>`).join("")}</fieldset>`;
+      body = `${q.code ? renderCode(q.code, q.language) : ""}<fieldset class="q-options"><legend class="sr-only">${esc(q.prompt)} (select all that apply)</legend>${optionsHtml(q, key, { multi: true })}</fieldset>`;
       break;
     case "fill":
       body = `<label class="field q-fill"><span class="sr-only">Your answer</span><input name="${key}" autocomplete="off" spellcheck="false" placeholder="Type your answer" /></label>`;
@@ -145,13 +161,18 @@ export function showFeedback(q, el, response) {
   if (q.type === "single" || q.type === "scenario" || q.type === "multi") {
     const chosen = Array.isArray(response) ? response : [response];
     const correctSet = new Set(q.type === "multi" ? q.answers : [q.answer]);
-    el.querySelectorAll(".opt").forEach((opt, i) => {
+    // Options may be shown shuffled: work in original indexes (data-opt) and map
+    // each one to the position, and so the letter, the learner actually sees.
+    const shownAt = new Map();
+    el.querySelectorAll(".opt").forEach((opt, pos) => {
+      const i = Number(opt.dataset.opt);
+      shownAt.set(i, pos);
       opt.classList.toggle("is-answer", correctSet.has(i));
       opt.classList.toggle("is-chosen-wrong", chosen.includes(i) && !correctSet.has(i));
     });
     if (q.feedback) {
-      const relevant = q.type === "multi" ? [...new Set([...chosen, ...q.answers])].sort() : chosen;
-      detail = `<ul class="fb-list">${relevant.map((i) => `<li class="${correctSet.has(i) ? "ok" : "no"}"><strong>${String.fromCharCode(65 + i)}.</strong> ${inline(q.feedback[i])}</li>`).join("")}</ul>`;
+      const relevant = (q.type === "multi" ? [...new Set([...chosen, ...q.answers])] : chosen).sort((a, b) => shownAt.get(a) - shownAt.get(b));
+      detail = `<ul class="fb-list">${relevant.map((i) => `<li class="${correctSet.has(i) ? "ok" : "no"}"><strong>${letter(shownAt.get(i))}.</strong> ${inline(q.feedback[i])}</li>`).join("")}</ul>`;
     }
   } else if (q.type === "debug") {
     el.querySelectorAll(".debug-line").forEach((b) => {

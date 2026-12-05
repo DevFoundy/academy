@@ -103,6 +103,16 @@ export function shuffleSeeded(items, seed = 1) {
   return a;
 }
 
+/**
+ * Display order of a choice question's options, as original option indexes.
+ * Seeded per question so the order is stable across reloads and retakes. The
+ * position an option is shown in carries no meaning: inputs keep the original
+ * index as their value, so grading, feedback and `answer`/`answers` are unchanged.
+ */
+export function optionOrder(q, key) {
+  return shuffleSeeded(q.options.map((_, i) => i), hashString(`${key}|${q.prompt}`));
+}
+
 export function hashString(s) {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) {
