@@ -71,6 +71,15 @@ Tick an item only after it has actually been done **and** verified. A landing pa
 - On every course, module 1 was failed (0/N with feedback) and then passed (N/N). Lesson and assessment progress survived a full reload for all 10.
 - All 14 original courses, home, catalogue, #/paths, #/paths/learning-science, labs, about and an EdTech course page load at 375 with no overflow.
 
+## Answer-length cue removed (2026-12-05)
+
+The release review found that the correct option was the longest one in 88–97% of each course's choice questions. Always picking the longest option would have passed four of the finals.
+
+- **Rewrite:** about 620 questions across all ten courses. Wrong options were made as specific and believable as the correct one, and correct options were tightened. No answer key, option order or explanation changed.
+- **Meaning review:** five independent reviewers checked every changed question. That review led to 26 fixes, all made before release.
+- **Result:** the correct option now holds each length rank in 10–40% of each course's choice questions. No assessment can be passed by always picking one length rank.
+- **Regression test:** `tests/learning-science.test.mjs` enforces this.
+
 ## Per-course checklists
 
 ### DFA-0751 — Memory and Retrieval Basics (`memory-and-retrieval-basics`)
