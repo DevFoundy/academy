@@ -31,10 +31,11 @@ function toggleTheme() {
   try {
     localStorage.setItem(THEME_KEY, next);
   } catch {}
+  store.setTheme(next);
 }
 window.addEventListener("storage", (e) => {
   if (e.key === THEME_KEY && (e.newValue === "dark" || e.newValue === "light")) applyTheme(e.newValue);
-  if (e.key === "devfoundy-academy:v2") {
+  if (e.key === store.key()) {
     store.reload();
     renderHeader();
   }
@@ -50,14 +51,20 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
 /* ------------------------------------------------------------------ header */
 function renderHeader() {
   const user = account.currentUser();
+  const signedIn = user && account.syncStatus().auth === "signed-in";
   const name = user?.displayName || store.get().profile.displayName;
   const initial = (name || "?").trim().charAt(0).toUpperCase() || "?";
+  const sync = account.syncStatus().sync;
+  const dot = { saving: "Saving…", loading: "Loading your progress…", offline: "Offline — saved locally", error: "Sync failed — retry available", synced: "Synced" }[sync] || "";
+  const avatar = user?.photoURL
+    ? `<img class="avatar" src="${esc(user.photoURL)}" alt="" referrerpolicy="no-referrer" width="30" height="30" />`
+    : `<span class="avatar" aria-hidden="true">${esc(initial)}</span>`;
   $("#nav-actions").innerHTML = `
     <button class="search-trigger" type="button" data-open-search aria-label="Search courses and lessons (Ctrl+K)">${icon.search}<span>Search courses…</span><kbd>⌘K</kbd></button>
     <button class="icon-btn" type="button" data-theme-toggle>${icon.moon}${icon.sun}</button>
     ${
-      user
-        ? `<a class="account-chip" href="#/account" title="Account"><span class="avatar" aria-hidden="true">${esc(initial)}</span><span>${esc(name || "Account")}</span></a>`
+      signedIn
+        ? `<a class="account-chip" href="#/account" title="Account${dot ? ` · ${dot}` : ""}">${avatar}<span>${esc(name || "Account")}</span>${dot && sync !== "synced" ? `<span class="sr-only">${dot}</span>` : ""}</a>`
         : account.isConfigured()
           ? `<a class="btn btn-outline btn-sm" href="#/account">Sign in</a>`
           : `<a class="btn btn-outline btn-sm" href="#/account" title="Export, import or delete your learning data">Your data</a>`
@@ -107,17 +114,17 @@ const ROUTES = [
   { pattern: "/", view: lazy("./views/home.js"), title: null },
   { pattern: "/courses", view: lazy("./views/catalog.js"), nav: "courses", title: "Courses", keepScroll: true },
   { pattern: "/course/:id", view: lazy("./views/course.js"), nav: "courses" },
-  { pattern: "/learn/:course", view: lazy("./views/learn.js", "resume"), nav: "dashboard" },
-  { pattern: "/learn/:course/project", view: lazy("./views/learn.js", "project"), nav: "dashboard" },
-  { pattern: "/learn/:course/assessment/:module", view: lazy("./views/learn.js", "assessment"), nav: "dashboard" },
-  { pattern: "/learn/:course/:lesson", view: lazy("./views/learn.js", "lesson"), nav: "dashboard" },
+  { pattern: "/learn/:course", view: lazy("./views/learn.js", "resume"), nav: "dashboard", auth: true },
+  { pattern: "/learn/:course/project", view: lazy("./views/learn.js", "project"), nav: "dashboard", auth: true },
+  { pattern: "/learn/:course/assessment/:module", view: lazy("./views/learn.js", "assessment"), nav: "dashboard", auth: true },
+  { pattern: "/learn/:course/:lesson", view: lazy("./views/learn.js", "lesson"), nav: "dashboard", auth: true },
   { pattern: "/paths", view: lazy("./views/paths.js", "pathList"), nav: "paths", title: "Learning pathways" },
   { pattern: "/paths/:id", view: lazy("./views/paths.js", "pathDetail"), nav: "paths" },
   { pattern: "/labs", view: lazy("./views/labs.js", "labIndex"), nav: "labs", title: "Interactive labs" },
-  { pattern: "/labs/:lab", view: lazy("./views/labs.js", "labPage"), nav: "labs" },
-  { pattern: "/dashboard", view: lazy("./views/dashboard.js"), nav: "dashboard", title: "My learning" },
+  { pattern: "/labs/:lab", view: lazy("./views/labs.js", "labPage"), nav: "labs", auth: true },
+  { pattern: "/dashboard", view: lazy("./views/dashboard.js"), nav: "dashboard", title: "My learning", auth: true },
   { pattern: "/account", view: lazy("./views/account.js"), title: "Account and data" },
-  { pattern: "/certificate/:course", view: lazy("./views/certificate.js", "certificatePage") },
+  { pattern: "/certificate/:course", view: lazy("./views/certificate.js", "certificatePage"), auth: true },
   { pattern: "/verify", view: lazy("./views/certificate.js", "verifyPage"), title: "Verify a certificate" },
   { pattern: "/verify/:id", view: lazy("./views/certificate.js", "verifyPage"), title: "Verify a certificate" },
   { pattern: "/about", view: lazy("./views/about.js"), nav: "about", title: "About" },
@@ -132,6 +139,33 @@ async function getLegacyMap() {
     flatLessons(flagship).forEach(({ lesson }) => lesson.legacyId && (legacyMap[lesson.legacyId] = lesson.id));
   } catch {}
   return legacyMap;
+}
+
+/**
+ * Returns a cleanup fn when it rendered the sign-in or migration screen
+ * instead of the page; null to render the page.
+ */
+async function authGate(r, path) {
+  if (!account.requiresSignIn()) return null;
+  const s0 = account.syncStatus();
+  if (!r.auth && !(path === "/account" && s0.auth !== "signed-in")) return null;
+  if (s0.auth === "initializing" || (s0.auth === "signed-in" && s0.sync === "loading")) {
+    main.innerHTML = `<div class="loading-state" role="status"><div class="spinner" aria-hidden="true"></div><p>Loading your learning progress…</p></div>`;
+    await account.ready();
+  }
+  const s = account.syncStatus();
+  const { renderLogin, renderMigration } = await import("./views/login.js");
+  if (s.auth === "needs-migration") {
+    renderMigration(main, store);
+    return () => {};
+  }
+  if (s.auth === "signed-in") return null;
+  if (s.auth === "error") {
+    main.innerHTML = `<div class="wrap page-head"><div class="notice err"><p>${esc(s.authError || "Sign-in is unavailable right now.")} <button class="btn btn-sm" type="button" onclick="location.reload()">Reload</button></p></div></div>`;
+    return () => {};
+  }
+  setTitle("Sign in");
+  return renderLogin(main, { reason: r.auth ? "Sign in to continue to this page." : "" });
 }
 
 let cleanup = null;
@@ -182,7 +216,10 @@ async function route() {
       setTitle("Page not found");
     } else {
       if (match.route.title !== undefined) setTitle(match.route.title);
-      const result = await match.route.view({ main, params: match.params, query, store, navigate, setTitle, isCurrent: () => token === renderToken });
+      // Learning features need an account (only when accounts are configured).
+      const gate = await authGate(match.route, cleanPath);
+      if (token !== renderToken) return;
+      const result = gate ? gate : await match.route.view({ main, params: match.params, query, store, navigate, setTitle, isCurrent: () => token === renderToken });
       if (token !== renderToken) return;
       cleanup = result || null;
     }
@@ -224,7 +261,20 @@ async function route() {
 /* ------------------------------------------------------------------ boot */
 async function boot() {
   renderHeader();
-  account.onChange(() => renderHeader());
+  // Re-render on auth transitions (sign-in, sign-out, migration answered, account switch).
+  let lastAuth = account.syncStatus().auth;
+  account.onChange((st) => {
+    renderHeader();
+    if (st.auth !== lastAuth) {
+      lastAuth = st.auth;
+      if (st.auth !== "initializing") route();
+    }
+  });
+  // Apply synced theme preference when it arrives from another device.
+  store.subscribe((st) => {
+    const t = st.prefs?.theme;
+    if (t && t !== root.dataset.theme) applyTheme(t);
+  });
   account.init(store).catch((e) => console.warn("Account services unavailable:", e));
   window.addEventListener("hashchange", route);
   await route();

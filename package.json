@@ -9,7 +9,10 @@
     "build:catalog": "node scripts/build-catalog.mjs",
     "test": "node --test \"tests/*.test.mjs\"",
     "check": "node scripts/build-catalog.mjs --check && node scripts/validate-content.mjs && node --test \"tests/*.test.mjs\"",
-    "serve": "python3 -m http.server 8080"
+    "serve": "python3 -m http.server 8080",
+    "test:rules": "cd tests/rules && npm install --no-audit --no-fund && npm test"
   },
-  "engines": { "node": ">=22.13" }
+  "engines": {
+    "node": ">=22.13"
+  }
 }

@@ -2,59 +2,98 @@
 
 ## Current state
 
-The integration is fully implemented (`src/services/account.js`, `src/views/account.js`, `firestore.rules`), but it stays **dormant until you configure a Firebase project**. Until then the Academy runs in guest mode. The Account page says that accounts aren't enabled yet, and it still offers export, import and deletion of local data.
+Google sign-in and cross-device sync are fully implemented (`src/services/account.js`, `src/core/sync-engine.js`, `src/views/login.js`, `src/views/account.js`, `firestore.rules`). They stay **dormant until a Firebase project is configured** in `src/config/firebase-config.js`:
 
-## Enabling Google sign-in and sync
+| Config | Behaviour |
+|---|---|
+| Empty (today) | Guest mode. Everything works; progress lives in this browser only. Nothing is gated, so the live site keeps working. |
+| Filled in | Accounts on. The catalogue, course pages, pathways, lab index, About and certificate verification stay public. Lessons, assessments, projects, individual labs, **My learning** and certificate claiming require **Continue with Google**. |
 
-1. **Create a project.** In the [Firebase console](https://console.firebase.google.com/), add a project. Google Analytics isn't needed.
-2. **Register a web app.** Go to **Project settings → General → Your apps → Web**. Register a web app and skip Hosting. Copy the config object.
-3. **Paste the config** into `src/config/firebase-config.js`. Only these keys are needed:
+## Enabling Google sign-in and sync (production checklist)
 
-   ```js
-   export const FIREBASE_CONFIG = {
-     apiKey: "AIza…",
-     authDomain: "your-project.firebaseapp.com",
-     projectId: "your-project",
-     appId: "1:…:web:…",
-   };
+None of these console steps have been done yet. Do them in order.
+
+1. **Create a project.** [Firebase console](https://console.firebase.google.com/) → **Add project**. Google Analytics is not needed: leave it off (the Academy has no trackers).
+2. **Register a web app.** **Project settings → General → Your apps → Web (`</>`)**. Name it "DevFoundy Academy". Don't tick Firebase Hosting. Copy the config object it shows.
+3. **Enable Google sign-in.** **Build → Authentication → Get started → Sign-in method → Google → Enable**. Choose a project support email and save.
+4. **Authorise the domains.** **Authentication → Settings → Authorized domains → Add domain**, and add each of these exactly as written:
+   - `devfoundyacadamy.is-cool.dev` (the custom domain in `CNAME`; keep that spelling)
+   - `devfoundy.github.io` (the GitHub Pages URL)
+   - `localhost` is listed by default (local development: `npm run serve` → http://localhost:8080). If you use `127.0.0.1`, add it too.
+5. **Create Firestore.** **Build → Firestore Database → Create database** → **Production mode** → pick a region close to your learners (it can't be changed later).
+6. **Deploy the rules** from this repository:
+
+   ```bash
+   npm i -g firebase-tools
    ```
-
-   These values aren't secrets. Firebase web config only identifies the project; access is enforced by the security rules and the authorised-domains list.
-4. **Enable Google sign-in.** Go to **Authentication → Sign-in method → Add provider → Google → Enable** and set a support email.
-5. **Authorise the domains.** Under **Authentication → Settings → Authorised domains**, add `devfoundy.github.io`. `localhost` is there by default for local testing.
-6. **Create the database.** Under **Firestore Database → Create database**, choose production mode and a region near your learners.
-7. **Deploy the rules** from this repository. Install the Firebase CLI first if you haven't (`npm i -g firebase-tools`).
 
    ```bash
    firebase login
    ```
 
    ```bash
-   firebase deploy --only firestore:rules --project your-project
+   firebase deploy --only firestore:rules --project YOUR_PROJECT_ID
    ```
 
-   You can also paste the contents of `firestore.rules` into **Firestore → Rules** and publish.
-8. **Ship it.** Commit the config file and push. Signing in now works on the live site.
+   Or paste `firestore.rules` into **Firestore → Rules → Publish**. The rules must be deployed **before** you ship the config: the client writes `rev` and the old rules would reject it.
+7. **Paste the web config** into `src/config/firebase-config.js` (all four keys are required; accounts stay off if any is empty):
+
+   ```js
+   export const FIREBASE_CONFIG = {
+     apiKey: "AIza…",
+     authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+     projectId: "YOUR_PROJECT_ID",
+     appId: "1:…:web:…",
+   };
+   ```
+
+   These values are not secrets: the web config identifies the project, and access is enforced by the rules and the authorised-domains list. **Never** commit a service-account / Admin SDK JSON (`tests/rules.test.mjs` fails if one is tracked).
+8. **Restrict the API key (recommended).** Google Cloud console → **APIs & Services → Credentials** → the "Browser key" → **Application restrictions: Websites** → add `https://devfoundyacadamy.is-cool.dev/*`, `https://devfoundy.github.io/*`, `http://localhost:8080/*`.
+9. **Ship and test production.** Commit the config, push, wait for GitHub Pages to deploy, then on `https://devfoundyacadamy.is-cool.dev/`:
+   1. Open a lesson → the sign-in screen appears → **Continue with Google** → you land back on the lesson.
+   2. Mark a lesson complete and write a note. The header chip / Account page shows **Synced**.
+   3. Reload: you stay signed in and the progress is there.
+   4. On a second device (e.g. a phone) open the site and sign in with the same Google account: the completed lesson and note appear. Complete another lesson there; it appears on the first device within a few seconds.
+   5. Turn on airplane mode, complete a lesson: **Offline — saved locally**. Reconnect: **Synced**.
+   6. In the Firestore console, confirm a single `users/{your uid}` document with `rev` increasing.
+   7. Repeat step 1 on `https://devfoundy.github.io/academy/`.
+
+### Sign-in method notes
+
+- Sign-in uses a **Google pop-up** (`signInWithPopup`) and falls back to a **full-page redirect** if the browser blocks pop-ups. The session is persisted in IndexedDB (with localStorage fallback), so learners stay signed in across reloads and browser restarts until they sign out.
+- Browsers that partition third-party storage (Safari/iOS, Firefox, newer Chrome) can break the **redirect** flow when the page's domain differs from `authDomain` (`*.firebaseapp.com`), which is unavoidable on GitHub Pages. The pop-up flow is unaffected and is what nearly all browsers use, including iOS Safari when the button is tapped. If redirect issues appear in practice, the robust fix is to host the site on Firebase Hosting under the custom domain and set `authDomain` to it (see Firebase's "Best practices for using signInWithRedirect"); that is a hosting migration, so it hasn't been done.
 
 ### Data model and rules
 
 | Path | Contents | Who can access |
 |---|---|---|
-| `users/{uid}` | `{ schema: 2, updatedAt, state }`: the learner's progress, notes, bookmarks and self-issued certificates | Only the signed-in owner (read, write, delete). Writes are shape-checked. |
+| `users/{uid}` | `{ schema: 2, rev, updatedAt, state }`: progress, completed lessons, assessments, practice history, notes, bookmarks, recently viewed, lab state, preferences (theme), display name and self-issued certificates | Only the signed-in owner. Writes must have exactly these keys, `updatedAt` = server time, a known `state` shape with size caps, and `rev` exactly one higher than the stored document. |
 | `certificates/{certId}` | Server-verified certificate records | Public read. **No client writes.** |
 
 ### Sync behaviour
 
-- **On sign-in:** the account copy and this device's copy are merged field by field (`mergeStates`). Guest progress migrates into the account and nothing newer is lost.
-- **Local changes:** pushed about 1.5 s after the last change.
-- **Other devices:** their changes arrive through a snapshot listener and are merged in.
-- **Offline:** progress is always saved locally first. Sync errors show on the Account page and never block learning.
+- **Identity:** the Firebase Auth UID. Each account has its own cache on the device (`devfoundy-academy:v2:u:<uid>`), separate from guest data (`devfoundy-academy:v2`), so one learner's data never appears in another's account on a shared computer.
+- **Sign-in:** a loading state shows until the account copy has loaded (or, offline, until the device cache is used). Local and cloud copies are merged.
+- **First sign-in with guest progress:** the learner is asked *"Add this device's progress to your account?"*. **Yes** merges it in and clears the guest copy (so it can't be merged into a second account). **No** keeps it as guest data, unuploaded. The question is asked once per account.
+- **Writes:** about 1.5 s after the last change, inside a Firestore **transaction** that reads the cloud copy, merges, and writes `rev + 1`. If two devices write at once, the loser's transaction re-runs against the winner's data, so neither is overwritten. Nothing is written if the merge adds nothing (no loops).
+- **Live updates:** a Firestore snapshot listener merges other devices' changes in within seconds.
+- **Merging (`mergeStates`, commutative and idempotent):** completed lessons stay completed unless explicitly un-marked later (tombstone); best assessment score and "passed" win; newest note, bookmark, milestone, position and preference win, with deterministic tie-breaks; recent and practice lists are unioned; the first-issued certificate is kept.
+- **Offline:** every change is saved on the device first and flagged as unsynced (the flag survives reloads). Uploads retry with backoff, when the connection returns, and when the tab regains focus. Status shows **Saving…**, **Synced**, **Offline — saved locally**, or **Sync failed — retry available** (with **Sync now**).
+- **Size:** Firestore documents max out at 1 MiB. If notes push past ~900 KB, sync stops with a clear error. Nothing is trimmed or deleted.
+- **Sign-out:** pending changes are uploaded first; then this device's copy of the account is removed. If the upload fails, the copy is kept (not discarded) and syncs at the next sign-in.
 
 ### Export and deletion
 
-- **Export:** a JSON file containing everything stored.
-- **Import:** merges a JSON export into the current state.
-- **Delete:** with an account, this deletes `users/{uid}` and then the Firebase Auth user (re-authenticating if Firebase requires it), then clears local data. Without an account, it clears local data only.
+- **Export:** a JSON file with everything stored (same format as before; old exports still import).
+- **Import:** merges a JSON export into the current state (and syncs it when signed in).
+- **Delete (signed in):** Google re-authentication first. If it's cancelled, nothing is deleted. Then `users/{uid}`, the Firebase Auth user, and this device's account copy are deleted. Guest data kept separate is untouched.
+- **Delete (accounts off):** clears this browser's data.
+
+### Tests
+
+- `npm run check` runs the content checks and all unit tests, including `tests/sync.test.mjs`, which simulates several devices against an in-memory Firestore stand-in: cross-device sync, live updates, concurrent transactions, stale devices, offline and retry, size limits, guest migration (accept and decline), account switching, sign-out with unsynced data, deletion and legacy migration. `tests/rules.test.mjs` statically checks the rules.
+- `npm run test:rules` runs behavioural rules tests (`tests/rules/rules.emulator.mjs`) against the Firestore emulator. It needs a Java JDK (11+) and downloads `firebase-tools` and `@firebase/rules-unit-testing` into `tests/rules/` on first run.
+- The Firebase SDK adapter (`services/account.js`) and the real Google pop-up can only be tested against a real project: use the production checklist above.
 
 ## Certificates
 
