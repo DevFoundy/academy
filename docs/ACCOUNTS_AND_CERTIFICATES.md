@@ -32,10 +32,10 @@ None of these console steps have been done yet. Do them in order.
    ```
 
    ```bash
-   firebase deploy --only firestore:rules --project YOUR_PROJECT_ID
+   firebase deploy --only firestore --project YOUR_PROJECT_ID
    ```
 
-   Or paste `firestore.rules` into **Firestore → Rules → Publish**. The rules must be deployed **before** you ship the config: the client writes `rev` and the old rules would reject it.
+   This deploys `firestore.rules` and `firestore.indexes.json` (via `firebase.json`). The index file exempts `users.state` (and its subfields) from automatic indexing: the Academy never queries inside it, and a heavy learner's many fields could otherwise approach Firestore's per-document index-entry limit. Without the CLI: paste `firestore.rules` into **Firestore → Rules → Publish**, and add the exemption under **Firestore → Indexes → Single field → Add exemption** (collection `users`, field `state`, all index types off). The rules must be deployed **before** you ship the config: the client writes `rev` and the old rules would reject it.
 7. **Paste the web config** into `src/config/firebase-config.js` (all four keys are required; accounts stay off if any is empty):
 
    ```js

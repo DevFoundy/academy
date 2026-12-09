@@ -149,7 +149,7 @@ async function authGate(r, path) {
   if (!account.requiresSignIn()) return null;
   const s0 = account.syncStatus();
   if (!r.auth && !(path === "/account" && s0.auth !== "signed-in")) return null;
-  if (s0.auth === "initializing" || (s0.auth === "signed-in" && s0.sync === "loading")) {
+  if (!account.isReady() && s0.auth !== "needs-migration") {
     main.innerHTML = `<div class="loading-state" role="status"><div class="spinner" aria-hidden="true"></div><p>Loading your learning progress…</p></div>`;
     await account.ready();
   }

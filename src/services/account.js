@@ -41,10 +41,17 @@ export function syncStatus() {
   return { configured: isConfigured(), auth: authStatus, authError, signingIn, sync: e.status || "signed-out", error: e.error || null, lastSyncedAt: e.lastSyncedAt || 0, dirty: !!e.dirty };
 }
 const emit = () => listeners.forEach((fn) => fn(syncStatus()));
-const settle = () => readyResolve?.();
+let settled = false;
+const settle = () => {
+  settled = true;
+  readyResolve?.();
+};
 function resetReady() {
+  settled = false;
   readyPromise = new Promise((r) => (readyResolve = r));
 }
+/** True once auth and (if signed in) the initial account load have resolved. */
+export const isReady = () => settled;
 
 async function loadSdk() {
   if (fb) return fb;
@@ -71,14 +78,14 @@ function firestoreBackend() {
           const snap = await tx.get(ref(uid));
           const remote = snap.exists() ? { rev: snap.data().rev || 0, state: snap.data().state } : null;
           const next = fn(remote);
-          if (!next) return { rev: remote?.rev || 0, state: remote.state, wrote: false };
+          if (!next) return { rev: remote?.rev || 0, state: remote?.state || {}, wrote: false };
           const rev = (remote?.rev || 0) + 1;
           const state = JSON.parse(JSON.stringify(next.state));
           tx.set(ref(uid), { schema: 2, rev, updatedAt: firestore.serverTimestamp(), state });
           return { rev, state, wrote: true };
         });
       } catch (e) {
-        if (e?.code === "too-large") throw e;
+        if (e?.code === "too-large" || e?.code === "invalid-data") throw e;
         throw offlineError(e);
       }
     },
@@ -108,6 +115,11 @@ export async function init(appStore) {
     const { auth, authApi } = await loadSdk();
     engine = createSyncEngine({ store, backend: firestoreBackend() });
     engine.onChange(emit);
+    engine.onRemoteDeleted(() => {
+      authError = "Your Academy account was deleted on another device, so you've been signed out.";
+      user = null;
+      auth.signOut(authApi).catch(() => {});
+    });
     // Complete a redirect sign-in (the popup fallback) if one is in progress.
     auth.getRedirectResult(authApi).catch((e) => {
       authError = describeAuthError(e);
@@ -199,7 +211,9 @@ export async function signIn() {
   authError = null;
   emit();
   try {
-    const { auth, authApi } = await loadSdk();
+    // No await before the popup when the SDK is already loaded: Safari (iOS)
+    // blocks pop-ups that aren't opened directly from the tap.
+    const { auth, authApi } = fb || (await loadSdk());
     const provider = new auth.GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
     try {

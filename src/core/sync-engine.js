@@ -27,6 +27,15 @@ export const MAX_DOC_BYTES = 900_000; // Firestore limit is 1 MiB per document; 
 const OFFLINE_CODES = new Set(["unavailable", "deadline-exceeded", "offline", "network-request-failed", "auth/network-request-failed"]);
 export const isOfflineError = (e) => !!e && (OFFLINE_CODES.has(e.code) || /offline|network/i.test(String(e.message || "")));
 
+/** UTF-8 byte length (Firestore's limit counts bytes; Thai/Japanese notes take 3 bytes per character). */
+export const byteLength = (str) => new TextEncoder().encode(str).length;
+/** Firestore rejects arrays directly inside arrays. */
+export function hasNestedArray(v, inArray = false) {
+  if (Array.isArray(v)) return inArray || v.some((x) => hasNestedArray(x, true));
+  if (v && typeof v === "object") return Object.values(v).some((x) => hasNestedArray(x, false));
+  return false;
+}
+
 export const dirtyKey = (uid) => `${accountKey(uid)}:dirty`;
 export const linkedKey = (uid) => `${accountKey(uid)}:guest-linked`;
 
@@ -69,7 +78,7 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
     if (!uid || store.isSyncWrite()) return;
     localSeq++;
     markDirty();
-    if (status !== "offline") status = "saving";
+    if (status !== "offline" && status !== "loading") status = "saving";
     schedulePush();
     emit();
   });
@@ -99,10 +108,16 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
       const seqAtStart = localSeq;
       const local = normalizeState(store.get());
       try {
+        let deletedRemotely = false;
         const result = await backend.transact(forUid, (remote) => {
+          if (!remote && lastRev > 0) {
+            deletedRemotely = true;
+            return null;
+          }
           const merged = remote ? mergeStates(remote.state, local) : local;
           if (remote && sameState(merged, remote.state)) return null; // nothing new to write
-          if (canonicalJSON(merged).length > MAX_DOC_BYTES) {
+          if (hasNestedArray(merged)) throw Object.assign(new Error("Some saved data can't be stored in your account (unsupported format). It's still saved on this device."), { code: "invalid-data" });
+          if (byteLength(canonicalJSON(merged)) > MAX_DOC_BYTES) {
             const err = new Error("Your learning data is too large to sync (notes over the 1 MB account limit). It's still saved on this device; export it to keep a copy.");
             err.code = "too-large";
             throw err;
@@ -110,6 +125,10 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
           return { state: merged };
         });
         if (uid !== forUid) return info(); // signed out / switched meanwhile
+        if (deletedRemotely) {
+          handleRemoteDeletion();
+          return info();
+        }
         lastRev = Math.max(lastRev, result.rev || 0);
         // Merge (not replace) so edits made during the round-trip are kept.
         const next = mergeStates(store.get(), result.state);
@@ -129,9 +148,9 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
           lastError = null;
         } else {
           status = "error";
-          lastError = e.code === "too-large" ? e.message : "Sync failed. Your progress is saved on this device. Retry to try again.";
+          lastError = e.code === "too-large" || e.code === "invalid-data" ? e.message : "Sync failed. Your progress is saved on this device. Retry to try again.";
         }
-        if (e.code !== "too-large" && e.code !== "permission-denied") scheduleRetry();
+        if (!["too-large", "invalid-data", "permission-denied"].includes(e.code)) scheduleRetry();
       } finally {
         inflight = null;
         emit();
@@ -145,8 +164,16 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
     return inflight;
   }
 
+  let onRemoteDeleted = null;
+
   function onRemote(doc, meta = {}) {
-    if (!uid || meta.pending || !doc) return;
+    if (!uid || meta.pending) return;
+    if (!doc) {
+      // The account document existed and is now gone: the account was deleted on
+      // another device. Stop immediately and never write it back.
+      if (lastRev > 0) handleRemoteDeletion();
+      return;
+    }
     if (doc.rev && doc.rev <= lastRev && sameState(doc.state, store.get())) return;
     lastRev = Math.max(lastRev, doc.rev || 0);
     const incoming = normalizeState(doc.state);
@@ -164,8 +191,27 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
     emit();
   }
 
+  function handleRemoteDeletion() {
+    const old = uid;
+    if (unsub) unsub();
+    unsub = null;
+    clearTimer(pushTimer);
+    clearTimer(retryTimer);
+    set(dirtyKey(old), null);
+    set(linkedKey(old), null);
+    uid = null;
+    status = "signed-out";
+    lastError = null;
+    store.useBucket(STORAGE_KEY);
+    store.removeBucket(accountKey(old));
+    emit();
+    onRemoteDeleted?.(old);
+  }
+
   return {
     info,
+    /** Called with the uid when the account was deleted elsewhere (adapter signs out). */
+    onRemoteDeleted: (fn) => (onRemoteDeleted = fn),
     onChange: (fn) => (listeners.add(fn), () => listeners.delete(fn)),
     isDirty,
 

@@ -6,7 +6,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createStore, STORAGE_KEY, accountKey } from "../src/core/store.js";
-import { createSyncEngine, dirtyKey } from "../src/core/sync-engine.js";
+import { createSyncEngine, dirtyKey, hasNestedArray, byteLength } from "../src/core/sync-engine.js";
 import { mergeStates, emptyState, sameState, normalizeState } from "../src/core/state.js";
 
 const memoryStorage = () => {
@@ -38,7 +38,10 @@ function fakeCloud() {
             const next = fn(remote);
             if (beforeCommit) await beforeCommit();
             if (docs.get(uid) !== before) continue; // conflict → retry
-            if (!next) return { rev: remote?.rev || 0, state: remote.state, wrote: false };
+            if (!next) return { rev: remote?.rev || 0, state: remote?.state || {}, wrote: false };
+            // Enforce real Firestore limits so the engine can't pass tests that production would reject.
+            if (hasNestedArray(next.state)) throw Object.assign(new Error("Nested arrays are not supported"), { code: "invalid-argument" });
+            if (byteLength(JSON.stringify(next.state)) > 1_048_000) throw Object.assign(new Error("Document too large"), { code: "invalid-argument" });
             const doc = { rev: (remote?.rev || 0) + 1, state: JSON.parse(JSON.stringify(next.state)) };
             docs.set(uid, doc);
             writes++;
@@ -57,6 +60,7 @@ function fakeCloud() {
         async remove(uid) {
           if (offline.has(device)) throw Object.assign(new Error("offline"), { code: "unavailable" });
           docs.delete(uid);
+          queueMicrotask(() => notify(uid));
         },
       };
     },
@@ -417,4 +421,74 @@ test("legacy v1 data migrates into the guest bucket once, never into each accoun
 
 test("emptyState round-trips through the sync document unchanged", () => {
   assert.ok(sameState(JSON.parse(JSON.stringify(emptyState())), emptyState()));
+});
+
+test("account deleted on another device: still-signed-in devices stop and never recreate it", async () => {
+  const cloud = fakeCloud();
+  const a = device(cloud, "a");
+  const b = device(cloud, "b");
+  await a.engine.start("u");
+  await b.engine.start("u");
+  a.store.setLessonComplete("c1", "x");
+  await a.clock.run();
+  await settle();
+  let signedOutUid = null;
+  b.engine.onRemoteDeleted((uid) => (signedOutUid = uid));
+  await a.engine.deleteRemote();
+  await settle();
+  assert.equal(signedOutUid, "u", "adapter told to sign out");
+  assert.equal(b.engine.info().status, "signed-out");
+  assert.equal(b.storage.getItem(accountKey("u")), null, "B's copy of the deleted account is removed");
+  b.store.setLessonComplete("c1", "after-delete"); // now guest data on B
+  await b.clock.run();
+  assert.equal(cloud.docs.has("u"), false, "deleted document stays deleted");
+});
+
+test("a device that missed the deletion event can't recreate the account on flush", async () => {
+  const cloud = fakeCloud();
+  const a = device(cloud, "a");
+  const b = device(cloud, "b");
+  await a.engine.start("u");
+  await b.engine.start("u");
+  cloud.setOffline("b", true); // B doesn't hear about the deletion
+  await a.engine.deleteRemote();
+  b.store.setLessonComplete("c1", "late");
+  cloud.setOffline("b", false);
+  await b.engine.flush();
+  assert.equal(cloud.docs.has("u"), false);
+  assert.equal(b.engine.info().status, "signed-out");
+});
+
+test("size guard counts UTF-8 bytes (Thai/Japanese notes), not characters", async () => {
+  const cloud = fakeCloud();
+  const d = device(cloud, "d");
+  await d.engine.start("u");
+  // ~360k characters but ~1.08 MB in UTF-8: must be caught by the client guard.
+  for (let i = 0; i < 18; i++) d.store.setNote("c1", `l${i}`, "ภาษาไทย".repeat(2857));
+  await d.engine.flush();
+  assert.equal(d.engine.info().status, "error");
+  assert.match(d.engine.info().error, /too large/);
+});
+
+test("data Firestore can't store (nested arrays) fails clearly without retry storms", async () => {
+  const cloud = fakeCloud();
+  const d = device(cloud, "d");
+  await d.engine.start("u");
+  d.store.saveLab("weird", { grid: [[1, 2], [3, 4]] });
+  await d.clock.run();
+  assert.equal(d.engine.info().status, "error");
+  assert.match(d.engine.info().error, /unsupported format/);
+  assert.ok(d.store.get().labs.weird, "kept on device");
+});
+
+test("initial load stays 'loading' during guest migration until the cloud copy is merged", async () => {
+  const cloud = fakeCloud();
+  const d = device(cloud, "d");
+  d.store.setLessonComplete("c1", "g");
+  const seen = [];
+  d.engine.onChange((i) => seen.push(i.status));
+  const p = d.engine.start("u", { importGuest: true });
+  assert.ok(!seen.includes("saving"), `statuses before load finished: ${seen}`);
+  await p;
+  assert.equal(d.engine.info().status, "synced");
 });
