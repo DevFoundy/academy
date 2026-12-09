@@ -21,13 +21,15 @@ export function emptyState() {
     practice: [], // [{ id, kind, course, ref, label, passed, score, at }]
     certificates: {}, // courseId → { id, name, issuedAt, courseTitle, skills, hours, fingerprint }
     labs: {}, // labId → small saved state (e.g. prompt versions)
+    prefs: { theme: "", updatedAt: 0 }, // synced learning preferences
     migratedFrom: null,
     updatedAt: 0,
   };
 }
 
 export function emptyCourse() {
-  return { enrolledAt: 0, lastLesson: null, lastAt: 0, lessons: {}, checks: {}, exercises: {}, assessments: {}, project: { milestones: {} }, completedAt: 0 };
+  // lessons: completed only ({ completedAt, at }); undone: lessonId → time it was un-marked (tombstone)
+  return { enrolledAt: 0, lastLesson: null, lastAt: 0, lessons: {}, undone: {}, checks: {}, exercises: {}, assessments: {}, project: { milestones: {} }, completedAt: 0 };
 }
 
 const obj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
@@ -48,6 +50,7 @@ export function normalizeState(input) {
       lastLesson: typeof src.lastLesson === "string" ? src.lastLesson : null,
       lastAt: num(src.lastAt),
       lessons: obj(src.lessons),
+      undone: obj(src.undone),
       checks: obj(src.checks),
       exercises: obj(src.exercises),
       assessments: obj(src.assessments),
@@ -61,6 +64,8 @@ export function normalizeState(input) {
   base.practice = arr(s.practice).filter((p) => p && p.id).slice(0, MAX_PRACTICE);
   base.certificates = obj(s.certificates);
   base.labs = obj(s.labs);
+  const prefs = obj(s.prefs);
+  base.prefs = { theme: prefs.theme === "dark" || prefs.theme === "light" ? prefs.theme : "", updatedAt: num(prefs.updatedAt) };
   base.migratedFrom = s.migratedFrom || null;
   base.updatedAt = num(s.updatedAt);
   return base;
@@ -99,7 +104,14 @@ export function migrateLegacy(v1, legacyMap, courseId = "ai-assisted-development
 
 /* -------------------------------------------------------------- merging */
 
-const newer = (a, b, key) => (num(obj(b)[key]) > num(obj(a)[key]) ? b : a);
+// Newest wins; exact timestamp ties are broken by content so every device
+// picks the same winner (keeps the merge commutative → devices converge).
+const tieBreak = (a, b) => (canonicalJSON(b) > canonicalJSON(a) ? b : a);
+const newer = (a, b, key) => {
+  const x = num(obj(a)[key]);
+  const y = num(obj(b)[key]);
+  return y > x ? b : x > y ? a : tieBreak(a, b);
+};
 
 function mergeKeyed(a, b, pick) {
   const out = { ...obj(a) };
@@ -111,20 +123,32 @@ function mergeCourse(a, b) {
   const x = { ...emptyCourse(), ...obj(a) };
   const y = { ...emptyCourse(), ...obj(b) };
   const earliest = (p, q) => (p && q ? Math.min(p, q) : p || q || 0);
-  const lastFrom = num(y.lastAt) > num(x.lastAt) ? y : x;
+  const lastFrom = newer({ lastAt: x.lastAt, lastLesson: x.lastLesson }, { lastAt: y.lastAt, lastLesson: y.lastLesson }, "lastAt");
+  // Completions win unless a later, explicit "mark as not done" exists on any device.
+  const undone = mergeKeyed(x.undone, y.undone, (p, q) => Math.max(num(p), num(q)));
+  const lessons = mergeKeyed(x.lessons, y.lessons, (p, q) => ({
+    completedAt: earliest(num(p.completedAt), num(q.completedAt)),
+    at: Math.max(num(p.at) || num(p.completedAt), num(q.at) || num(q.completedAt)),
+  }));
+  for (const [id, l] of Object.entries(lessons)) if (num(undone[id]) > (num(l.at) || num(l.completedAt))) delete lessons[id];
   return {
     enrolledAt: earliest(x.enrolledAt, y.enrolledAt),
     lastLesson: lastFrom.lastLesson,
     lastAt: Math.max(num(x.lastAt), num(y.lastAt)),
-    // A completed lesson stays completed; keep the earliest completion time.
-    lessons: mergeKeyed(x.lessons, y.lessons, (p, q) => ({ completedAt: earliest(p.completedAt, q.completedAt) })),
-    checks: mergeKeyed(x.checks, y.checks, (p, q) => (num(q.correct) / Math.max(1, num(q.total)) > num(p.correct) / Math.max(1, num(p.total)) ? q : p)),
+    lessons,
+    undone,
+    checks: mergeKeyed(x.checks, y.checks, (p, q) => {
+      const rp = num(p.correct) / Math.max(1, num(p.total));
+      const rq = num(q.correct) / Math.max(1, num(q.total));
+      return rq > rp ? q : rp > rq ? p : newer(p, q, "at");
+    }),
     exercises: mergeKeyed(x.exercises, y.exercises, (p, q) => (q.passed && !p.passed ? q : p.passed && !q.passed ? p : newer(p, q, "at"))),
-    // Best score wins; attempts add up; passed if passed anywhere.
+    // Best score wins; passed if passed anywhere. Attempts take the max so the
+    // merge stays idempotent (summing would grow on every sync round-trip).
     assessments: mergeKeyed(x.assessments, y.assessments, (p, q) => ({
       best: Math.max(num(p.best), num(q.best)),
       passed: !!(p.passed || q.passed),
-      attempts: num(p.attempts) + num(q.attempts),
+      attempts: Math.max(num(p.attempts), num(q.attempts)),
       at: Math.max(num(p.at), num(q.at)),
       passedAt: earliest(p.passedAt, q.passedAt),
     })),
@@ -138,7 +162,7 @@ export function mergeStates(aIn, bIn) {
   const a = normalizeState(aIn);
   const b = normalizeState(bIn);
   const out = emptyState();
-  out.profile = num(b.profile.updatedAt) > num(a.profile.updatedAt) ? b.profile : a.profile;
+  out.profile = newer(a.profile, b.profile, "updatedAt");
   const ids = new Set([...Object.keys(a.courses), ...Object.keys(b.courses)]);
   for (const id of ids) out.courses[id] = a.courses[id] && b.courses[id] ? mergeCourse(a.courses[id], b.courses[id]) : a.courses[id] || b.courses[id];
   out.notes = mergeKeyed(a.notes, b.notes, (p, q) => newer(p, q, "updatedAt"));
@@ -146,15 +170,37 @@ export function mergeStates(aIn, bIn) {
   const recent = new Map();
   for (const r of [...a.recent, ...b.recent]) {
     const k = `${r.course}/${r.lesson}`;
-    if (!recent.has(k) || recent.get(k).at < r.at) recent.set(k, r);
+    recent.set(k, recent.has(k) ? newer(recent.get(k), r, "at") : r);
   }
-  out.recent = [...recent.values()].sort((p, q) => q.at - p.at).slice(0, MAX_RECENT);
+  out.recent = [...recent.values()].sort((p, q) => q.at - p.at || `${p.course}/${p.lesson}`.localeCompare(`${q.course}/${q.lesson}`)).slice(0, MAX_RECENT);
   const practice = new Map();
-  for (const p of [...a.practice, ...b.practice]) practice.set(p.id, p);
-  out.practice = [...practice.values()].sort((p, q) => q.at - p.at).slice(0, MAX_PRACTICE);
-  out.certificates = mergeKeyed(a.certificates, b.certificates, (p, q) => (num(p.issuedAt) && num(p.issuedAt) <= num(q.issuedAt) ? p : q));
+  for (const p of [...a.practice, ...b.practice]) practice.set(p.id, practice.has(p.id) ? tieBreak(practice.get(p.id), p) : p);
+  out.practice = [...practice.values()].sort((p, q) => q.at - p.at || String(p.id).localeCompare(String(q.id))).slice(0, MAX_PRACTICE);
+  // Keep the first-issued certificate record (its ID/fingerprint must stay stable).
+  out.certificates = mergeKeyed(a.certificates, b.certificates, (p, q) => {
+    const x = num(p.issuedAt) || Infinity;
+    const y = num(q.issuedAt) || Infinity;
+    return x < y ? p : y < x ? q : tieBreak(p, q);
+  });
   out.labs = mergeKeyed(a.labs, b.labs, (p, q) => newer(p, q, "updatedAt"));
-  out.migratedFrom = a.migratedFrom || b.migratedFrom;
+  out.prefs = newer(a.prefs, b.prefs, "updatedAt");
+  out.migratedFrom = a.migratedFrom && b.migratedFrom ? tieBreak(a.migratedFrom, b.migratedFrom) : a.migratedFrom || b.migratedFrom;
   out.updatedAt = Math.max(a.updatedAt, b.updatedAt);
   return out;
+}
+
+/* --------------------------------------------------------- comparison */
+
+/** Key-order-independent serialisation (Firestore does not preserve map key order). */
+export function canonicalJSON(v) {
+  if (Array.isArray(v)) return `[${v.map(canonicalJSON).join(",")}]`;
+  if (v && typeof v === "object") return `{${Object.keys(v).sort().filter((k) => v[k] !== undefined).map((k) => `${JSON.stringify(k)}:${canonicalJSON(v[k])}`).join(",")}}`;
+  return JSON.stringify(v ?? null);
+}
+export const sameState = (a, b) => canonicalJSON(normalizeState(a)) === canonicalJSON(normalizeState(b));
+
+/** True when a state holds anything worth keeping (used for guest → account migration). */
+export function hasProgress(s) {
+  const st = normalizeState(s);
+  return Object.keys(st.courses).length > 0 || Object.keys(st.notes).length > 0 || Object.values(st.bookmarks).some((b) => b && b.on) || st.practice.length > 0 || Object.keys(st.certificates).length > 0 || Object.keys(st.labs).length > 0;
 }

@@ -97,7 +97,7 @@ test("merge keeps completions from both devices and the earliest completion time
   assert.equal(m.courses.c1.lessons.a.completedAt, 20);
   assert.equal(m.courses.c1.assessments.m1.best, 90);
   assert.equal(m.courses.c1.assessments.m1.passed, true);
-  assert.equal(m.courses.c1.assessments.m1.attempts, 3);
+  assert.equal(m.courses.c1.assessments.m1.attempts, 2, "max, not sum: merge must be idempotent");
   assert.equal(m.courses.c1.lastLesson, "b", "most recent position wins");
   assert.equal(m.courses.c1.enrolledAt, 5);
 });

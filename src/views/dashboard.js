@@ -4,6 +4,7 @@ import { CATALOG, CATALOG_BY_ID } from "../data/loader.js";
 import { courseProgress, resumeLesson, recommendCourses } from "../core/progress.js";
 import { breadcrumbs, progressBar, courseCard, arrow, courseCode, emptyState } from "../components/ui.js";
 import { coverSvg } from "../data/covers.js";
+import * as account from "../services/account.js";
 
 const TABS = [
   ["overview", "Overview"],
@@ -60,7 +61,7 @@ export default function dashboard({ main, store, query, setTitle }) {
               </article>`;
               })
               .join("")}</div>`
-          : emptyState("You haven't started a course yet", "Pick a course from the catalogue. Your progress is saved automatically, with no account needed.", `<a class="btn" href="#/courses">Browse courses</a>`)
+          : emptyState("You haven't started a course yet", "Pick a course from the catalogue. Your progress is saved automatically.", `<a class="btn" href="#/courses">Browse courses</a>`)
       }
     </section>
     ${
@@ -135,7 +136,11 @@ export default function dashboard({ main, store, query, setTitle }) {
     ${breadcrumbs([{ label: "Home", href: "#/" }, { label: "My learning" }])}
     <p class="label" style="margin-top:1.2rem"><span class="star" aria-hidden="true"></span>Dashboard</p>
     <h1>${name ? `Welcome back, <em>${esc(name)}.</em>` : `My <em>learning.</em>`}</h1>
-    <p class="lead">Your progress is saved in this browser${state.migratedFrom ? " (including progress carried over from the previous Academy)" : ""}. <a class="text-link" href="#/account">Sign in or export your data</a> to keep it safe across devices.</p>
+    <p class="lead">${
+      account.currentUser() && account.syncStatus().auth === "signed-in"
+        ? `Your progress syncs to your account and follows you to every device. <a class="text-link" href="#/account">Account and sync</a>`
+        : `Your progress is saved in this browser${state.migratedFrom ? " (including progress carried over from the previous Academy)" : ""}. <a class="text-link" href="#/account">Export your data</a> to keep a copy.`
+    }</p>
   </div>
   <div class="wrap">
     <nav class="tabs" aria-label="Dashboard sections">${TABS.map(([id, label]) => `<a href="#/dashboard${id === "overview" ? "" : `?tab=${id}`}"${tab === id ? ' aria-current="page"' : ""}>${label}${id === "notes" ? ` <span class="count">${Object.values(state.notes).filter((n) => n.text?.trim()).length}</span>` : id === "bookmarks" ? ` <span class="count">${Object.values(state.bookmarks).filter((b) => b.on).length}</span>` : ""}</a>`).join("")}</nav>
