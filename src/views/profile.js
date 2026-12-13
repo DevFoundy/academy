@@ -100,7 +100,7 @@ function identityHtml(profile, ctx, { photoUrl, bannerUrl, editable = true, size
           ${profile.bio ? `<p class="profile-bio">${esc(profile.bio)}</p>` : editable ? `<p class="profile-bio muted">Add a short bio so your profile feels like yours.</p>` : ""}
           ${profile.subjects.length ? `<ul class="profile-tags" aria-label="Learning interests">${profile.subjects.map((s) => `<li style="--chip:${SCHOOL_BY_ID[s].hex}">${esc(SCHOOL_BY_ID[s].short)}</li>`).join("")}</ul>` : ""}
         </div>
-        ${editable ? `<div class="profile-id-actions"><button class="btn" type="button" data-edit>${icon.note} Edit profile</button></div>` : ""}
+        ${editable ? `<div class="profile-id-actions"><button class="btn" type="button" data-edit>${icon.note} Edit profile</button><a class="btn btn-ghost btn-sm" href="#/account">${ctx.signedIn ? "Account &amp; sign out" : "Your data"}</a></div>` : ""}
       </div>
     </div>`;
 }
@@ -438,7 +438,7 @@ async function openEditor(store, { focusSection = null, onSaved } = {}) {
       step(1, "Reading the image…");
       let bitmap;
       try {
-        bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+        bitmap = await media.decodeImage(file);
       } catch {
         throw new Error("That image couldn't be read. It may be damaged or in an unsupported format.");
       }

@@ -30,6 +30,20 @@ function wake() {
 }
 
 export const IDLE_SETTLE_S = 14;
+/** Cross-fade between motions when a reaction interrupts another pose (seconds). */
+export const BLEND_S = 0.16;
+const PROPS = ["x", "y", "sx", "sy", "rot", "op"];
+const IDENT = { x: 0, y: 0, sx: 1, sy: 1, rot: 0, op: 1 };
+function mixPose(from, to, k) {
+  const n = {};
+  for (const id in to.n) {
+    const a = from.n[id] || IDENT;
+    const b = to.n[id];
+    n[id] = {};
+    for (const p of PROPS) n[id][p] = a[p] + (b[p] - a[p]) * k;
+  }
+  return { ...to, n };
+}
 
 export class MascotPlayer {
   /**
@@ -73,6 +87,9 @@ export class MascotPlayer {
     this.t = this.still ? act.poster : 0;
     this.idleFor = 0;
     this.settled = false;
+    // Blend from wherever the previous motion left the rig (no snapping between states).
+    this.blendFrom = !this.still && this.lastPose ? this.lastPose : null;
+    this.blendT = 0;
     this.svg.innerHTML = stageMarkup(this.costume, act, evaluate(act, this.t, { expression }));
     this.map = collect(this.svg);
     this.apply = makeApplier(this.costume, act);
@@ -111,6 +128,7 @@ export class MascotPlayer {
     if (!this._wantsFrames()) return;
     const a = this.act;
     this.t += dt;
+    if (this.blendFrom) this.blendT += dt;
     if (this.t >= a.dur) {
       if (this.loop) {
         this.t %= a.dur;
@@ -137,7 +155,14 @@ export class MascotPlayer {
   _draw() {
     if (!this.dirty) return;
     this.dirty = false;
-    this.apply(this.map, evaluate(this.act, Math.min(this.t, this.act.dur), { expression: this.expr }));
+    let pose = evaluate(this.act, Math.min(this.t, this.act.dur), { expression: this.expr });
+    if (this.blendFrom) {
+      const k = Math.min(1, this.blendT / BLEND_S);
+      if (k >= 1) this.blendFrom = null;
+      else pose = mixPose(this.blendFrom, pose, k * k * (3 - 2 * k));
+    }
+    this.lastPose = pose;
+    this.apply(this.map, pose);
   }
 
   destroy() {

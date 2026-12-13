@@ -64,6 +64,47 @@ export function clampOffset({ iw, ih, vw, vh, zoom = 1, ox, oy }) {
   return { ox: Math.max(-limX, Math.min(limX, ox)), oy: Math.max(-limY, Math.min(limY, oy)) };
 }
 
+export const MAX_DECODE_EDGE = 2048;
+
+/**
+ * Decode a validated file into an ImageBitmap no larger than MAX_DECODE_EDGE on
+ * its long side (keeps memory sane for 48 MP phone photos). Falls back for
+ * browsers that reject createImageBitmap options or the file itself.
+ */
+export async function decodeImage(file) {
+  let bmp;
+  try {
+    bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+  } catch {
+    try {
+      bmp = await createImageBitmap(file);
+    } catch {
+      const url = URL.createObjectURL(file);
+      try {
+        const img = new Image();
+        img.src = url;
+        await img.decode();
+        bmp = await createImageBitmap(img);
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+  }
+  const long = Math.max(bmp.width, bmp.height);
+  if (long <= MAX_DECODE_EDGE) return bmp;
+  const s = MAX_DECODE_EDGE / long;
+  const c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * s);
+  c.height = Math.round(bmp.height * s);
+  const g = c.getContext("2d");
+  g.imageSmoothingQuality = "high";
+  g.drawImage(bmp, 0, 0, c.width, c.height);
+  bmp.close?.();
+  const small = await createImageBitmap(c);
+  c.width = c.height = 0;
+  return small;
+}
+
 /** Render the crop to a compressed blob (WebP, falling back to JPEG). Browser only. */
 export async function renderCrop(bitmap, kind, view) {
   const { w, h } = OUTPUT[kind];

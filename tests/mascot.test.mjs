@@ -41,6 +41,7 @@ const sampleEvents = [
   ["welcome", {}], ["welcome", { returning: true, name: "Kai", resumeTitle: "Intro" }], ["lesson-start", { hasExercise: true }],
   ["exercise-start", { coding: true }], ["exercise-start", {}], ["hint", { remaining: 1 }], ["exercise-result", { passed: true }], ["exercise-result", { passed: false }],
   ["check-result", { correct: true }], ["check-result", { correct: false }], ["check-result", { type: "short", correct: true }], ["quiz-start", { total: 8, passPercent: 70 }],
+  ...["single", "multi", "scenario", "fill", "code", "debug", "order", "short"].map((type) => ["question-focus", { type }]),
   ["assessment-result", { passed: true, percent: 90 }], ["assessment-result", { passed: false, percent: 40 }], ["lesson-complete", {}], ["course-complete", { title: "X" }],
 ];
 

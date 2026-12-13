@@ -236,6 +236,7 @@ export async function lesson({ main, params, store, setTitle, navigate }) {
   // Knowledge checks
   const checks = $("[data-checks]", learn);
   wireQuestions(checks);
+  tipOnFirstFocus(checks, companion);
   const checkResults = new Map();
   checks.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-check]");
@@ -348,6 +349,18 @@ function firstLessonThisSession() {
 
 let assessmentCompanion = null;
 
+/** The companion explains how to answer each question type the first time the learner reaches one. */
+function tipOnFirstFocus(root, companion) {
+  const seen = new Set();
+  root.addEventListener("focusin", (e) => {
+    const type = e.target.closest(".question")?.dataset.type;
+    if (!type || seen.has(type)) return;
+    seen.add(type);
+    // The question's own label already names the type for screen readers.
+    companion.react("question-focus", { type }, { announce: false });
+  });
+}
+
 export async function assessment({ main, params, store, setTitle }) {
   const course = await getCourse(params.course, main);
   if (!course) return;
@@ -404,6 +417,7 @@ export async function assessment({ main, params, store, setTitle }) {
   companion.react("quiz-start", { total: a.questions.length, passPercent: Math.round(passMark * 100) });
   const form = $("[data-assessment]", learn);
   wireQuestions(form);
+  tipOnFirstFocus(form, companion);
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const qels = $$(".question", form);

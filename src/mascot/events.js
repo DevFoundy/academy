@@ -35,6 +35,18 @@ const LINES = {
 
 export const CELEBRATE_GAP_MS = 45_000;
 
+/** How to answer each of the eight question types. Never mentions the content itself. */
+export const QUESTION_TIPS = {
+  single: "Choose the one best answer.",
+  scenario: "Read the scenario first, then choose the one best answer.",
+  multi: "Select every option that applies. There may be more than one.",
+  fill: "Type your answer in the box.",
+  code: "Type the missing code into the blank.",
+  debug: "Click the line that contains the bug. Arrow keys move between lines.",
+  order: "Use the up and down buttons to put the items in order.",
+  short: "Write a few sentences in your own words. This one isn't auto-graded.",
+};
+
 /**
  * Create a per-view reaction policy. `react(event, data)` returns
  * { motion, expression, line, loop, then } or null when the mascot should stay quiet.
@@ -80,6 +92,8 @@ export function createReactionPolicy({ now = () => Date.now(), celebrateGapMs = 
           return { motion: big ? MOTIONS.celebrate : MOTIONS.nod, expression: big ? null : "happy", line: nextLine("checkCorrect"), then: MOTIONS.idle, thenExpression: "happy" };
         }
         return { motion: MOTIONS.encourage, expression: null, line: nextLine("checkWrong"), then: MOTIONS.idle, thenExpression: "sad-supportive" };
+      case "question-focus":
+        return QUESTION_TIPS[data.type] ? { motion: MOTIONS.nod, expression: "thoughtful", line: QUESTION_TIPS[data.type], then: MOTIONS.idle, thenExpression: "focused" } : null;
       case "quiz-start":
         return { motion: MOTIONS.thinking, expression: null, line: `${data.total} questions, pass mark ${data.passPercent}%. Take your time: explanations appear after you submit.`, loop: false, then: MOTIONS.idle, thenExpression: "focused" };
       case "assessment-result":

@@ -211,6 +211,17 @@ export function createStore(storage = globalThis.localStorage, key = STORAGE_KEY
         d.profile = { ...d.profile, displayName: String(name).trim().slice(0, 80), updatedAt: Date.now() };
       });
     },
+    /**
+     * Fill an empty display name from the sign-in account WITHOUT bumping
+     * profile.updatedAt, so this automatic default can never win a merge over a
+     * real profile edit made on another device.
+     */
+    fillDisplayName(name) {
+      if (state.profile.displayName || !name) return;
+      update((d) => {
+        d.profile = { ...d.profile, displayName: String(name).trim().slice(0, 80) };
+      });
+    },
     /** Save profile fields (merged over the current profile; normalised by state.js). */
     setProfile(patch) {
       update((d) => {

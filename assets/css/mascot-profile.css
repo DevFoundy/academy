@@ -58,7 +58,7 @@
 .helper-links { max-height: 260px; overflow: auto; }
 .companion-foot { margin: 0.8rem 0 0; }
 /* Keep the dock from covering the end-of-lesson controls. */
-body.has-companion .learn-main, body.has-companion main > .wrap:last-child { padding-bottom: 6.5rem; }
+body.has-companion .learn-main, body.has-companion .learn-side, body.has-companion main > .wrap:last-child { padding-bottom: 6.5rem; }
 
 @media (max-width: 640px) {
   .companion { right: 12px; bottom: 12px; }
@@ -92,7 +92,7 @@ body.has-companion .learn-main, body.has-companion main > .wrap:last-child { pad
 .profile-bio { margin: 0 0 0.6rem; max-width: 62ch; white-space: pre-line; overflow-wrap: anywhere; }
 .profile-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; }
 .profile-tags li { font: 600 0.76rem/1 var(--font-body); padding: 0.38rem 0.65rem; border-radius: 999px; background: color-mix(in srgb, var(--chip) 45%, var(--surface)); color: var(--ink); border: 1px solid color-mix(in srgb, var(--chip) 70%, var(--line)); }
-.profile-id-actions { padding-top: 4.6rem; }
+.profile-id-actions { padding-top: 4.6rem; display: grid; justify-items: end; gap: 0.35rem; }
 .profile-note { margin: 0.6rem 0 0; }
 
 .profile-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; margin: 1.25rem 0; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: var(--line); }
@@ -152,6 +152,7 @@ body.has-companion .learn-main, body.has-companion main > .wrap:last-child { pad
   .profile-stats > div:last-child { grid-column: 1 / -1; }
   .profile-id-row { grid-template-columns: 1fr; gap: 0.6rem; padding: 0 1rem 1.1rem; margin-top: -44px; }
   .profile-id-text, .profile-id-actions { padding-top: 0; }
+  .profile-id-actions { display: flex; flex-wrap: wrap; justify-items: start; }
   .profile-courses li { grid-template-columns: 1fr; gap: 0.4rem; }
   .profile-courses .btn { justify-self: start; }
 }

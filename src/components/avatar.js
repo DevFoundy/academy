@@ -50,6 +50,8 @@ export function avatarHtml({ profile, name = "", photoUrl = null, googleUrl = nu
     case "mascot":
       return `<span class="${className} is-mascot" style="${style}"${alt ? ` role="img" aria-label="${esc(alt)}"` : ' aria-hidden="true"'}><img src="assets/mascot/outfit-${esc(a.outfit)}.svg" alt="" width="${size}" height="${size}" decoding="async" /></span>`;
     default:
+      // No name to take an initial from: show the classic mascot rather than "?".
+      if (!String(name || "").trim()) return avatarHtml({ profile: { ...profile, avatar: "mascot:core" }, size, className, alt });
       return `<span class="${className} is-initial" style="${style};font-size:${Math.round(size * 0.42)}px"${alt ? ` role="img" aria-label="${esc(alt)}"` : ' aria-hidden="true"'}>${esc(initialOf(name))}</span>`;
   }
 }
