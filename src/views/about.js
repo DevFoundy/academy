@@ -26,7 +26,6 @@ export default function about({ main }) {
       <h2>Privacy</h2>
       <p>There are no advertising or analytics trackers. Guest progress stays in your browser. The Python and SQL runtimes are downloaded from the jsDelivr CDN the first time you use them; your code never leaves your device. If accounts are enabled, signing in syncs your progress to a private record that only you can read. You can export or delete your data at any time from <a href="#/account">Account and data</a>.</p>
       <h2>Contribute</h2>
-      <p>The Academy is open source. Corrections and new course proposals are welcome on <a href="https://github.com/DevFoundy/academy" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
     </section>
     <aside class="card about-aside">
       <p class="label">DevFoundy</p>
