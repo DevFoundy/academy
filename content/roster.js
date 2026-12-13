@@ -51,6 +51,17 @@ export const ROSTER = [
   "adaptive-learning-prototype-design",
   "privacy-aware-learning-analytics",
   "build-an-educational-tool-pilot",
+  // Teaching & Facilitation (DFA-0771–0780)
+  "explaining-concepts-with-examples",
+  "asking-better-teaching-questions",
+  "running-a-beginner-workshop",
+  "peer-instruction-techniques",
+  "supporting-struggling-learners",
+  "online-classroom-facilitation",
+  "inclusive-group-learning",
+  "mentor-feedback-calibration",
+  "facilitator-training-program-design",
+  "lead-a-project-based-learning-session",
   // Learning Community Leadership (DFA-0791–0800)
   "welcoming-new-learners",
   "study-group-agreements",
