@@ -100,7 +100,7 @@ export function createStore(storage = globalThis.localStorage, key = STORAGE_KEY
     },
     setTheme(theme) {
       update((d) => {
-        d.prefs = { theme, updatedAt: Date.now() };
+        d.prefs = { ...d.prefs, theme, updatedAt: Date.now() };
       }, { silent: true });
     },
     reset() {
@@ -208,7 +208,19 @@ export function createStore(storage = globalThis.localStorage, key = STORAGE_KEY
     },
     setDisplayName(name) {
       update((d) => {
-        d.profile = { displayName: String(name).trim().slice(0, 80), updatedAt: Date.now() };
+        d.profile = { ...d.profile, displayName: String(name).trim().slice(0, 80), updatedAt: Date.now() };
+      });
+    },
+    /** Save profile fields (merged over the current profile; normalised by state.js). */
+    setProfile(patch) {
+      update((d) => {
+        d.profile = { ...d.profile, ...patch, updatedAt: Date.now() };
+      });
+    },
+    /** Mascot display mode: "full" | "still" | "off" (synced preference). */
+    setMascotMode(mode) {
+      update((d) => {
+        d.prefs = { ...d.prefs, mascot: mode, updatedAt: Date.now() };
       });
     },
     saveCertificate(cert) {
