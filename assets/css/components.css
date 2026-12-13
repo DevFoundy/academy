@@ -48,6 +48,7 @@
 /* course card: a "print" cover + caption, like the studio work grid */
 .course-card { position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; transition: transform 0.2s var(--ease), box-shadow 0.2s, border-color 0.2s; }
 .course-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: var(--line-strong); }
+.course-card { content-visibility: auto; contain-intrinsic-size: auto 380px; }
 .course-card .cover { aspect-ratio: 16 / 9; border-bottom: 1px solid var(--line-strong); overflow: hidden; background: var(--panel); }
 .course-card .cover svg { width: 100%; height: 100%; transition: transform 0.35s var(--ease); }
 .course-card:hover .cover svg { transform: scale(1.03); }

@@ -9,6 +9,7 @@ import { CATALOG_BY_ID, loadCourse } from "./data/loader.js";
 import { flatLessons } from "./core/progress.js";
 import { openPalette } from "./components/palette.js";
 import * as account from "./services/account.js";
+import { accountMenuHTML, wireAccountMenu } from "./components/account-menu.js";
 import { isStaleModuleError, recoverFromStaleModules } from "./core/stale-modules.js";
 
 export const store = createStore();
@@ -48,6 +49,13 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
   if (!saved) applyTheme(e.matches ? "dark" : "light");
 });
 
+/* ------------------------------------------------------------------ connection */
+const netBanner = $("#net-banner");
+const syncNet = () => { if (netBanner) netBanner.hidden = navigator.onLine; };
+addEventListener("online", syncNet);
+addEventListener("offline", syncNet);
+syncNet();
+
 /* ------------------------------------------------------------------ header */
 function renderHeader() {
   const user = account.currentUser();
@@ -55,7 +63,6 @@ function renderHeader() {
   const name = user?.displayName || store.get().profile.displayName;
   const initial = (name || "?").trim().charAt(0).toUpperCase() || "?";
   const sync = account.syncStatus().sync;
-  const dot = { saving: "Saving…", loading: "Loading your progress…", offline: "Offline — saved locally", error: "Sync failed — retry available", synced: "Synced" }[sync] || "";
   const avatar = user?.photoURL
     ? `<img class="avatar" src="${esc(user.photoURL)}" alt="" referrerpolicy="no-referrer" width="30" height="30" />`
     : `<span class="avatar" aria-hidden="true">${esc(initial)}</span>`;
@@ -64,12 +71,13 @@ function renderHeader() {
     <button class="icon-btn" type="button" data-theme-toggle>${icon.moon}${icon.sun}</button>
     ${
       signedIn
-        ? `<a class="account-chip" href="#/account" title="Account${dot ? ` · ${dot}` : ""}">${avatar}<span>${esc(name || "Account")}</span>${dot && sync !== "synced" ? `<span class="sr-only">${dot}</span>` : ""}</a>`
+        ? accountMenuHTML({ user, name, avatar, sync })
         : account.isConfigured()
           ? `<a class="btn btn-outline btn-sm" href="#/account">Sign in</a>`
           : `<a class="btn btn-outline btn-sm" href="#/account" title="Export, import or delete your learning data">Your data</a>`
     }
     <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" data-menu>${icon.menu}</button>`;
+  wireAccountMenu($("#nav-actions"));
   applyTheme(root.dataset.theme || "light");
 }
 

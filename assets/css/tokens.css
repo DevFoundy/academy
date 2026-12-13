@@ -109,3 +109,16 @@
   --tok-tag: #c0bbff;
   --tok-attr: #f2c66d;
 }
+
+/* motion + elevation scale (shared by components; all collapse under reduced motion) */
+:root {
+  --dur-1: 0.12s;
+  --dur-2: 0.2s;
+  --dur-3: 0.42s;
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.5rem; --space-6: 2.5rem; --space-7: 4rem;
+}
+@media (forced-colors: active) {
+  .account-chip, .icon-btn, .btn { border: 1px solid ButtonText; }
+  .cur-module a[aria-current="page"], .nav-links a[aria-current="page"] { outline: 2px solid Highlight; }
+  .sync-dot { forced-color-adjust: none; }
+}
