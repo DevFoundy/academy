@@ -84,15 +84,15 @@ body.has-companion .learn-main, body.has-companion main > .wrap:last-child { pad
 .banner-paper { background: radial-gradient(circle at 15% 120%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 55%), radial-gradient(circle at 90% -20%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 50%), var(--panel); }
 .banner-band { background: repeating-linear-gradient(-45deg, var(--accent) 0 18px, color-mix(in srgb, var(--accent) 82%, var(--paper)) 18px 36px); }
 
-.profile-id-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.25rem; align-items: end; padding: 0 1.5rem 1.4rem; margin-top: -48px; position: relative; }
-.profile-avatar-wrap { border-radius: 50%; padding: 5px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); line-height: 0; }
+.profile-id-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.25rem; align-items: start; padding: 0 1.5rem 1.4rem; margin-top: -56px; position: relative; }
+.profile-avatar-wrap { justify-self: start; border-radius: 50%; padding: 5px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); line-height: 0; }
 .profile-avatar { box-shadow: inset 0 0 0 1px #0000001a; }
-.profile-id-text { min-width: 0; padding-top: 3.4rem; }
+.profile-id-text { min-width: 0; padding-top: 4.4rem; }
 .profile-name { font-size: var(--step-3); margin: 0 0 0.25rem; overflow-wrap: anywhere; }
 .profile-bio { margin: 0 0 0.6rem; max-width: 62ch; white-space: pre-line; overflow-wrap: anywhere; }
 .profile-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; }
 .profile-tags li { font: 600 0.76rem/1 var(--font-body); padding: 0.38rem 0.65rem; border-radius: 999px; background: color-mix(in srgb, var(--chip) 45%, var(--surface)); color: var(--ink); border: 1px solid color-mix(in srgb, var(--chip) 70%, var(--line)); }
-.profile-id-actions { padding-bottom: 0.2rem; }
+.profile-id-actions { padding-top: 4.6rem; }
 .profile-note { margin: 0.6rem 0 0; }
 
 .profile-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; margin: 1.25rem 0; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: var(--line); }
@@ -151,7 +151,7 @@ body.has-companion .learn-main, body.has-companion main > .wrap:last-child { pad
   .profile-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .profile-stats > div:last-child { grid-column: 1 / -1; }
   .profile-id-row { grid-template-columns: 1fr; gap: 0.6rem; padding: 0 1rem 1.1rem; margin-top: -44px; }
-  .profile-id-text { padding-top: 0; }
+  .profile-id-text, .profile-id-actions { padding-top: 0; }
   .profile-courses li { grid-template-columns: 1fr; gap: 0.4rem; }
   .profile-courses .btn { justify-self: start; }
 }
@@ -168,9 +168,9 @@ dialog.profile-editor::backdrop { background: #18171c99; backdrop-filter: blur(3
 .pe-body { overflow: auto; padding: 0 1.25rem 1.5rem; overscroll-behavior: contain; }
 .pe-preview { position: sticky; top: 0; z-index: 2; background: var(--surface); padding: 1rem 0 0.6rem; }
 .pe-preview .profile-identity { margin-top: 0; }
-.pe-preview .profile-banner { height: 92px; }
-.pe-preview .profile-id-row { margin-top: -36px; padding-bottom: 0.9rem; }
-.pe-preview .profile-id-text { padding-top: 2.4rem; }
+.pe-preview .profile-banner { height: 64px; }
+.pe-preview .profile-id-row { margin-top: -30px; padding-bottom: 0.8rem; }
+.pe-preview .profile-id-text { padding-top: 2.1rem; }
 .pe-preview .profile-name { font-size: var(--step-1); font-weight: 750; }
 .pe-jump { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; padding: 0.4rem 0 0.2rem; border-bottom: 1px solid var(--line); position: sticky; top: var(--pe-preview-h, 0); }
 .pe-jump a { color: var(--ink-soft); }
@@ -198,7 +198,8 @@ dialog.profile-editor::backdrop { background: #18171c99; backdrop-filter: blur(3
 .pick-svg svg { display: block; width: 56px; height: 56px; }
 .pick[hidden] { display: none; }
 .banners .pick-face { min-width: 120px; }
-.banner-thumb { display: block; width: 104px; height: 36px; border-radius: 6px; overflow: hidden; background: var(--panel); }
+.banner-thumb { display: block; width: 104px; height: 36px; border-radius: 6px; overflow: hidden; }
+.banner-thumb:not(.profile-banner) { background: var(--panel); }
 .banner-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .swatches { display: flex; flex-wrap: wrap; gap: 0.5rem; }

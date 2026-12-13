@@ -150,7 +150,8 @@ export function mountCompanion({ store, title = "Study helper", actions = [] }) 
     }
   };
   const onDocClick = (e) => {
-    if (!panel.hidden && !root.contains(e.target)) closePanel({ focus: false });
+    // Ignore programmatic clicks (the hint action presses the exercise's own Hint button).
+    if (e.isTrusted && !panel.hidden && !root.contains(e.target)) closePanel({ focus: false });
   };
   root.addEventListener("click", onClick);
   root.addEventListener("keydown", onKey);
