@@ -1,5 +1,6 @@
 /* Account dashboard: Google profile, sync status, learning summary, display name, export/import, deletion. */
 import { $, esc, toast, download, timeAgo, icon } from "../core/dom.js";
+import { clearMedia } from "../services/profile-media.js";
 import { breadcrumbs } from "../components/ui.js";
 import * as account from "../services/account.js";
 import { normalizeState, mergeStates } from "../core/state.js";
@@ -156,8 +157,11 @@ export default function accountPage({ main, store, setTitle }) {
       busy = "delete";
       draw();
       try {
+        // Profile photos/banners live on this device (IndexedDB), so remove them too.
+        const bucket = store.key();
         if (user) await account.deleteAccount();
         else store.reset();
+        await clearMedia(bucket).catch(() => {});
         toast(user ? "Your account data was deleted." : "Data deleted from this browser.");
       } catch (err) {
         console.warn(err);

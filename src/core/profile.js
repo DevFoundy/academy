@@ -70,9 +70,9 @@ const str = (v, max) => String(v ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").t
 const pick = (v, allowed, fallback) => (allowed.includes(v) ? v : fallback);
 const num = (v) => (Number.isFinite(v) ? v : 0);
 
-/** avatar: "" (initial) | "google" | "photo" | "mascot:<outfit>" */
+/** avatar: "" (automatic: Google photo when signed in, else initial) | "initial" | "google" | "photo" | "mascot:<outfit>" */
 export function normalizeAvatar(v) {
-  if (v === "google" || v === "photo") return v;
+  if (v === "initial" || v === "google" || v === "photo") return v;
   if (typeof v === "string" && v.startsWith("mascot:") && OUTFIT_IDS.includes(v.slice(7))) return v;
   return "";
 }
