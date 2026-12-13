@@ -7,8 +7,16 @@ import { emptyState, normalizeState, emptyCourse, MAX_RECENT, MAX_PRACTICE, migr
 export const STORAGE_KEY = "devfoundy-academy:v2";
 export const LEGACY_KEY = "devfoundy-academy-v1";
 export const THEME_KEY = "devfoundy-theme"; // shared with devfoundy.github.io/DevFoundy
+/** Set once v1 data has been imported into this browser's guest bucket. */
+export const LEGACY_DONE_KEY = "devfoundy-academy:legacy-migrated";
 
-export function createStore(storage = globalThis.localStorage) {
+/**
+ * Storage buckets: guests use STORAGE_KEY; each signed-in account has its own
+ * cache so one learner's progress can never appear in (or merge into) another's.
+ */
+export const accountKey = (uid) => `${STORAGE_KEY}:u:${uid}`;
+
+export function createStore(storage = globalThis.localStorage, key = STORAGE_KEY) {
   let state = emptyState();
   let writable = true;
   let replacingFromSync = false;
@@ -17,7 +25,7 @@ export function createStore(storage = globalThis.localStorage) {
 
   function read() {
     try {
-      const raw = storage.getItem(STORAGE_KEY);
+      const raw = storage.getItem(key);
       state = raw ? normalizeState(JSON.parse(raw)) : emptyState();
     } catch {
       state = emptyState();
@@ -27,7 +35,7 @@ export function createStore(storage = globalThis.localStorage) {
 
   function persist() {
     try {
-      storage.setItem(STORAGE_KEY, JSON.stringify(state));
+      storage.setItem(key, JSON.stringify(state));
       writable = true;
     } catch {
       writable = false;
@@ -66,6 +74,35 @@ export function createStore(storage = globalThis.localStorage) {
     update,
     replace,
     reload: read,
+    /** The localStorage key currently backing the store. */
+    key: () => key,
+    /** Switch to another bucket (guest ↔ account) and load it. Notifies subscribers. */
+    useBucket(next) {
+      if (next === key) return state;
+      key = next;
+      read();
+      listeners.forEach((l) => l(state));
+      return state;
+    },
+    /** Read another bucket without switching to it. */
+    peekBucket(other) {
+      try {
+        const raw = storage.getItem(other);
+        return raw ? normalizeState(JSON.parse(raw)) : null;
+      } catch {
+        return null;
+      }
+    },
+    removeBucket(other) {
+      try {
+        storage.removeItem?.(other);
+      } catch {}
+    },
+    setTheme(theme) {
+      update((d) => {
+        d.prefs = { theme, updatedAt: Date.now() };
+      }, { silent: true });
+    },
     reset() {
       state = emptyState();
       try {
@@ -96,8 +133,13 @@ export function createStore(storage = globalThis.localStorage) {
     setLessonComplete(courseId, lessonId, done = true) {
       update((d) => {
         const c = api.ensureCourse(d, courseId);
-        if (done) c.lessons[lessonId] = c.lessons[lessonId] || { completedAt: Date.now() };
-        else delete c.lessons[lessonId];
+        const prev = c.lessons[lessonId];
+        // Strictly ordered times so "done → undone → done" resolves even within one millisecond.
+        if (done) c.lessons[lessonId] = { completedAt: prev?.completedAt || Date.now(), at: Math.max(Date.now(), (c.undone[lessonId] || 0) + 1) };
+        else if (prev) {
+          delete c.lessons[lessonId];
+          c.undone[lessonId] = Math.max(Date.now(), (prev.at || prev.completedAt || 0) + 1); // tombstone, so the un-mark syncs
+        }
       });
     },
     recordCheck(courseId, lessonId, correct, total) {
@@ -183,7 +225,8 @@ export function createStore(storage = globalThis.localStorage) {
     /* legacy v1 → v2, run once; the v1 key is never deleted */
     hasLegacy() {
       try {
-        return !!storage.getItem(LEGACY_KEY) && !state.migratedFrom;
+        // Only into the guest bucket, once per browser: never into each new account.
+        return key === STORAGE_KEY && !!storage.getItem(LEGACY_KEY) && !storage.getItem(LEGACY_DONE_KEY) && !state.migratedFrom;
       } catch {
         return false;
       }
@@ -194,6 +237,9 @@ export function createStore(storage = globalThis.localStorage) {
         if (!v1) return null;
         const migrated = migrateLegacy(v1, legacyMap);
         update((d) => Object.assign(d, mergeStates(d, migrated)));
+        try {
+          storage.setItem(LEGACY_DONE_KEY, String(Date.now()));
+        } catch {}
         return migrated.migratedFrom;
       } catch {
         return null;
