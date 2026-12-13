@@ -10,11 +10,13 @@
  * is designed to be public. Access is enforced by firestore.rules and by the
  * authorised domains list in Firebase Authentication.
  */
+
 export const FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  appId: "",
+  apiKey: "AIzaSyAQrRTpsBfukdhAt-aTM1FZsbzFYtygZDY",
+  authDomain: "devfoundy-acadamy.firebaseapp.com",
+  projectId: "devfoundy-acadamy",
+  appId: "1:856195186300:web:11d9378415d99b352153f9",
 };
 
 export const FIREBASE_SDK_VERSION = "12.0.0";
+
