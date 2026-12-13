@@ -5,15 +5,39 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // One private document per learner. Only the signed-in owner can read or
-    // write it; the shape is checked so a client can't store arbitrary data.
+    // One private document per learner: users/{uid} = { schema, rev, updatedAt, state }.
+    // Only the signed-in owner can read or write it. Writes are shape-checked,
+    // and `rev` must advance by exactly one: a device holding a stale copy can't
+    // blindly overwrite newer progress (clients write inside a transaction that
+    // merges the current document first; see src/core/sync-engine.js).
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function validState(st) {
+      return st is map
+        && st.keys().hasOnly(['version', 'profile', 'courses', 'notes', 'bookmarks', 'recent', 'practice', 'certificates', 'labs', 'prefs', 'migratedFrom', 'updatedAt'])
+        && (!('courses' in st) || st.courses is map)
+        && (!('notes' in st) || st.notes is map)
+        && (!('bookmarks' in st) || st.bookmarks is map)
+        && (!('certificates' in st) || st.certificates is map)
+        && (!('recent' in st) || (st.recent is list && st.recent.size() <= 20))
+        && (!('practice' in st) || (st.practice is list && st.practice.size() <= 300))
+        && st.courses.size() <= 500
+        && st.notes.size() <= 2000;
+    }
+    function validDoc(d) {
+      return d.keys().hasOnly(['schema', 'rev', 'updatedAt', 'state'])
+        && d.schema == 2
+        && d.rev is int
+        && d.updatedAt == request.time
+        && validState(d.state);
+    }
+
     match /users/{uid} {
-      allow read, delete: if request.auth != null && request.auth.uid == uid;
-      allow create, update: if request.auth != null
-        && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['schema', 'updatedAt', 'state'])
-        && request.resource.data.schema == 2
-        && request.resource.data.state is map;
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid) && validDoc(request.resource.data) && request.resource.data.rev == 1;
+      allow update: if isOwner(uid) && validDoc(request.resource.data)
+        && request.resource.data.rev == resource.data.get('rev', 0) + 1;
     }
 
     // Server-verified certificates. Written ONLY by a trusted backend using the

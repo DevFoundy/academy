@@ -193,12 +193,14 @@
   .learn:not([data-open="side"]) .learn-side { display: none; }
   .learn-side { transition: transform 0.25s var(--ease), display 0.25s allow-discrete; }
   @starting-style { .learn[data-open="side"] .learn-side { transform: translateX(105%); } }
-  .learn-bar { display: flex; position: sticky; top: var(--header-h); z-index: 50; grid-column: 1 / -1; align-items: center; gap: 0.5rem; padding: 0.4rem var(--gutter); background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .learn-bar { display: flex; position: sticky; top: var(--header-h); z-index: 50; grid-column: 1 / -1; align-items: center; gap: 0.5rem; padding: 0.4rem var(--gutter); background: var(--paper); border-bottom: 1px solid var(--line); }
   .learn-bar [data-toggle="nav"] { display: none; }
   .learn-bar-title { font-weight: 650; font-size: 0.88rem; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .learn-nav, .learn-side { top: calc(var(--header-h) + 49px); }
   .learn-nav { max-height: calc(100vh - var(--header-h) - 49px); }
   .obj-inline { display: block; }
+  .learn-bar .btn { flex: 1; justify-content: center; gap: 0.45rem; }
+  .learn-bar .btn svg { width: 16px; height: 16px; flex: none; }
   .learn-scrim:not([hidden]) { display: block; position: fixed; inset: var(--header-h) 0 0 0; background: #18171c66; z-index: 70; }
 }
 @media (max-width: 900px) {
@@ -212,4 +214,5 @@
   .learn-main { padding-top: 1.4rem; }
   .lesson-nav > a { max-width: 100%; }
 }
+@media (max-width: 560px) { .learn-bar-title { display: none; } }
 @media (prefers-reduced-motion: reduce) { .learn-nav, .learn-side { transition: none; } }

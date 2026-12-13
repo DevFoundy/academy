@@ -1,168 +1,273 @@
 /*
- * Optional accounts and cross-device sync (Firebase Authentication with Google
- * sign-in + Cloud Firestore). Guest learning never requires this.
+ * Google accounts and cross-device sync (Firebase Authentication + Cloud
+ * Firestore). The sync logic itself lives in core/sync-engine.js (pure and
+ * unit-tested); this module adapts it to the Firebase SDK and owns auth.
  *
- * Data model (one document per learner, enforced by firestore.rules):
- *   users/{uid}            → { state: <learner state JSON>, updatedAt, schema }
+ *   users/{uid}            → { schema: 2, rev, updatedAt, state }
  *   certificates/{certId}  → server-written verified records (read-only to clients)
  *
- * Sync strategy: on sign-in, the account copy and the local copy are merged
- * field-by-field (core/state.js mergeStates), so guest progress migrates into
- * the account and nothing newer is lost. Later local changes are pushed with a
- * short debounce; remote changes from other devices arrive via a snapshot
- * listener and are merged in.
+ * When Firebase isn't configured (FIREBASE_CONFIG empty) the Academy stays in
+ * guest mode and learning features are not gated.
  */
 import { FIREBASE_CONFIG, FIREBASE_SDK_VERSION } from "../config/firebase-config.js";
-import { mergeStates, normalizeState } from "../core/state.js";
+import { createSyncEngine } from "../core/sync-engine.js";
 
 const listeners = new Set();
-let fb = null; // loaded SDK handles
+let fb = null;
 let user = null;
-let status = "guest"; // guest | unavailable | signed-in | error
-let lastError = null;
-let unsubSnapshot = null;
-let pushTimer = null;
 let store = null;
-let lastSyncedAt = 0;
+let engine = null;
+// unconfigured | initializing | signed-out | needs-migration | signed-in | error
+let authStatus = isConfigured() ? "initializing" : "unconfigured";
+let authError = null;
+let signingIn = false;
+let pendingUid = null;
+let readyResolve;
+let readyPromise = new Promise((r) => (readyResolve = r));
 
-export const isConfigured = () => !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId && FIREBASE_CONFIG.authDomain);
+export function isConfigured() {
+  return !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId && FIREBASE_CONFIG.authDomain && FIREBASE_CONFIG.appId);
+}
+/** Learning features require sign-in only when accounts are configured. */
+export const requiresSignIn = () => isConfigured();
 export const currentUser = () => user;
-export const syncStatus = () => ({ status, error: lastError, lastSyncedAt, configured: isConfigured() });
+export const isSigningIn = () => signingIn;
 export const onChange = (fn) => (listeners.add(fn), () => listeners.delete(fn));
+/** Resolves once auth is known and (if signed in) the account data has loaded or fallen back to the local cache. */
+export const ready = () => readyPromise;
+
+export function syncStatus() {
+  const e = engine?.info() || {};
+  return { configured: isConfigured(), auth: authStatus, authError, signingIn, sync: e.status || "signed-out", error: e.error || null, lastSyncedAt: e.lastSyncedAt || 0, dirty: !!e.dirty };
+}
 const emit = () => listeners.forEach((fn) => fn(syncStatus()));
+let settled = false;
+const settle = () => {
+  settled = true;
+  readyResolve?.();
+};
+function resetReady() {
+  settled = false;
+  readyPromise = new Promise((r) => (readyResolve = r));
+}
+/** True once auth and (if signed in) the initial account load have resolved. */
+export const isReady = () => settled;
 
 async function loadSdk() {
   if (fb) return fb;
   const base = `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}`;
   const [app, auth, firestore] = await Promise.all([import(`${base}/firebase-app.js`), import(`${base}/firebase-auth.js`), import(`${base}/firebase-firestore.js`)]);
   const instance = app.initializeApp(FIREBASE_CONFIG);
-  fb = { app, auth, firestore, instance, authApi: auth.getAuth(instance), db: firestore.getFirestore(instance) };
+  // Local persistence keeps learners signed in across reloads and browser restarts.
+  const authApi = auth.initializeAuth(instance, { persistence: [auth.indexedDBLocalPersistence, auth.browserLocalPersistence], popupRedirectResolver: auth.browserPopupRedirectResolver });
+  fb = { auth, firestore, authApi, db: firestore.getFirestore(instance) };
   return fb;
 }
 
-/** Start account services if configured. Safe to call when not configured. */
+/* ------------------------------------------------------- Firestore backend */
+const offlineError = (e) => Object.assign(new Error(e?.message || "offline"), { code: e?.code === "permission-denied" ? e.code : e?.code || "unavailable" });
+
+function firestoreBackend() {
+  const { firestore, db } = fb;
+  const ref = (uid) => firestore.doc(db, "users", uid);
+  return {
+    async transact(uid, fn) {
+      if (typeof navigator !== "undefined" && navigator.onLine === false) throw Object.assign(new Error("offline"), { code: "offline" });
+      try {
+        return await firestore.runTransaction(db, async (tx) => {
+          const snap = await tx.get(ref(uid));
+          const remote = snap.exists() ? { rev: snap.data().rev || 0, state: snap.data().state } : null;
+          const next = fn(remote);
+          if (!next) return { rev: remote?.rev || 0, state: remote?.state || {}, wrote: false };
+          const rev = (remote?.rev || 0) + 1;
+          const state = JSON.parse(JSON.stringify(next.state));
+          tx.set(ref(uid), { schema: 2, rev, updatedAt: firestore.serverTimestamp(), state });
+          return { rev, state, wrote: true };
+        });
+      } catch (e) {
+        if (e?.code === "too-large" || e?.code === "invalid-data") throw e;
+        throw offlineError(e);
+      }
+    },
+    subscribe(uid, onDoc, onError) {
+      return firestore.onSnapshot(
+        ref(uid),
+        (s) => onDoc(s.exists() ? { rev: s.data().rev || 0, state: s.data().state } : null, { pending: s.metadata.hasPendingWrites }),
+        onError,
+      );
+    },
+    remove: (uid) => firestore.deleteDoc(ref(uid)),
+  };
+}
+
+/* ------------------------------------------------------------------- auth */
+const toUser = (u) => ({ uid: u.uid, displayName: u.displayName || "", email: u.email || "", photoURL: u.photoURL || "" });
+
+/** Start account services. Safe to call when not configured. */
 export async function init(appStore) {
   store = appStore;
   if (!isConfigured()) {
-    status = "unavailable";
+    settle();
     emit();
     return;
   }
   try {
     const { auth, authApi } = await loadSdk();
-    auth.onAuthStateChanged(authApi, async (u) => {
-      user = u ? { uid: u.uid, displayName: u.displayName || "", email: u.email || "", photoURL: u.photoURL || "" } : null;
-      status = u ? "signed-in" : "guest";
-      if (unsubSnapshot) unsubSnapshot();
-      unsubSnapshot = null;
-      if (u) await startSync();
+    engine = createSyncEngine({ store, backend: firestoreBackend() });
+    engine.onChange(emit);
+    engine.onRemoteDeleted(() => {
+      authError = "Your Academy account was deleted on another device, so you've been signed out.";
+      user = null;
+      auth.signOut(authApi).catch(() => {});
+    });
+    // Complete a redirect sign-in (the popup fallback) if one is in progress.
+    auth.getRedirectResult(authApi).catch((e) => {
+      authError = describeAuthError(e);
       emit();
     });
-    // onPersist fires for every write, including "silent" ones such as notes.
-    store.onPersist(() => {
-      if (!store.isSyncWrite()) schedulePush();
-    });
+    auth.onAuthStateChanged(authApi, (u) => handleAuth(u).catch((e) => console.warn(e)));
+    const retry = () => user && engine.retry();
+    addEventListener("online", retry);
+    document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && engine.isDirty() && retry());
+    // Best effort: flush when the tab is hidden/closed.
+    addEventListener("pagehide", () => user && engine.isDirty() && engine.flush());
   } catch (e) {
-    status = "error";
-    lastError = "Could not load account services. Check your connection; guest learning still works.";
     console.warn(e);
+    authStatus = "error";
+    authError = "Couldn't load sign-in. Check your connection and reload the page.";
+    settle();
     emit();
   }
 }
 
+async function handleAuth(u) {
+  if (!u) {
+    if (user) await engine.stop({ clearCache: true });
+    user = null;
+    pendingUid = null;
+    authStatus = "signed-out";
+    settle();
+    emit();
+    return;
+  }
+  if (user && user.uid === u.uid && authStatus === "signed-in") return;
+  if (user && user.uid !== u.uid) await engine.stop({ clearCache: true }); // account switch
+  user = toUser(u);
+  authError = null;
+  if (engine.guestNeedsDecision(u.uid)) {
+    // Ask before moving this browser's guest progress into the account.
+    pendingUid = u.uid;
+    authStatus = "needs-migration";
+    emit();
+    return;
+  }
+  await begin(u.uid, false);
+}
+
+async function begin(uid, importGuest) {
+  // A fresh "ready" so gated pages wait for this account's data; engine.start
+  // switches to the account bucket and sets "loading" synchronously, before the
+  // router re-renders on the emit below.
+  resetReady();
+  authStatus = "signed-in";
+  pendingUid = null;
+  const started = engine.start(uid, { importGuest });
+  emit();
+  try {
+    await started;
+    const s = store.get();
+    if (!s.profile.displayName && user?.displayName) store.setDisplayName(user.displayName);
+  } finally {
+    settle();
+    emit();
+  }
+}
+
+/** Answer the guest-progress question: true merges it into the signed-in account. */
+export async function resolveMigration(importGuest) {
+  if (!pendingUid) return;
+  await begin(pendingUid, !!importGuest);
+}
+
+/** The guest progress waiting for a migration decision (for the confirmation dialog). */
+export const pendingMigration = () => (authStatus === "needs-migration" ? { email: user?.email || "", name: user?.displayName || "" } : null);
+
+export function describeAuthError(e) {
+  const code = e?.code || "";
+  if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request" || code === "auth/user-cancelled") return "Sign-in was cancelled.";
+  if (code === "auth/network-request-failed") return "You appear to be offline. Connect to the internet and try again.";
+  if (code === "auth/unauthorized-domain") return "Sign-in isn't enabled for this web address yet. (Site maintainers: add it under Firebase Authentication → Authorized domains.)";
+  if (code === "auth/too-many-requests") return "Too many attempts. Wait a minute and try again.";
+  if (code === "auth/account-exists-with-different-credential") return "This email already uses a different sign-in method.";
+  return "Sign-in didn't complete. Please try again.";
+}
+
+const POPUP_FALLBACK = new Set(["auth/popup-blocked", "auth/operation-not-supported-in-this-environment", "auth/web-storage-unsupported"]);
+
+/** Popup sign-in, falling back to a full-page redirect where popups can't open. */
 export async function signIn() {
   if (!isConfigured()) throw new Error("Accounts are not enabled on this deployment.");
-  const { auth, authApi } = await loadSdk();
-  const provider = new auth.GoogleAuthProvider();
+  signingIn = true;
+  authError = null;
+  emit();
   try {
-    await auth.signInWithPopup(authApi, provider);
+    // No await before the popup when the SDK is already loaded: Safari (iOS)
+    // blocks pop-ups that aren't opened directly from the tap.
+    const { auth, authApi } = fb || (await loadSdk());
+    const provider = new auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    try {
+      await auth.signInWithPopup(authApi, provider);
+    } catch (e) {
+      if (POPUP_FALLBACK.has(e?.code)) await auth.signInWithRedirect(authApi, provider);
+      else throw e;
+    }
   } catch (e) {
-    if (e && (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment")) await auth.signInWithRedirect(authApi, provider);
-    else throw e;
-  }
-}
-
-export async function signOut() {
-  if (!fb) return;
-  await pushNow();
-  await fb.auth.signOut(fb.authApi);
-}
-
-function userDoc() {
-  return fb.firestore.doc(fb.db, "users", user.uid);
-}
-
-async function startSync() {
-  const { firestore } = fb;
-  try {
-    const snap = await firestore.getDoc(userDoc());
-    const remote = snap.exists() ? normalizeState(snap.data().state) : null;
-    const merged = remote ? mergeStates(store.get(), remote) : store.get();
-    if (!merged.profile.displayName && user.displayName) merged.profile = { displayName: user.displayName, updatedAt: Date.now() };
-    store.replace(merged, { fromSync: true });
-    await pushNow();
-    unsubSnapshot = firestore.onSnapshot(userDoc(), (s) => {
-      if (!s.exists() || s.metadata.hasPendingWrites) return;
-      const incoming = normalizeState(s.data().state);
-      // Always merge (mergeStates is idempotent, and device clocks may differ).
-      const merged = mergeStates(store.get(), incoming);
-      store.replace(merged, { fromSync: true });
-      lastSyncedAt = Date.now();
-      // If this device held changes the account didn't have, send them back once.
-      if (JSON.stringify(mergeStates(incoming, incoming)) !== JSON.stringify(merged)) schedulePush();
-      emit();
-    });
-  } catch (e) {
-    lastError = "Sync failed. Your progress is still saved on this device and will sync when possible.";
-    console.warn(e);
+    authError = describeAuthError(e);
+    throw e;
+  } finally {
+    signingIn = false;
     emit();
   }
 }
 
-function schedulePush() {
-  if (!user || !fb) return;
-  clearTimeout(pushTimer);
-  pushTimer = setTimeout(pushNow, 1500);
-}
-
-async function pushNow() {
-  clearTimeout(pushTimer);
-  if (!user || !fb) return;
-  try {
-    // Self-issued certificates are synced as part of the learner's own state;
-    // they never become "verified" by being written here.
-    await fb.firestore.setDoc(userDoc(), { schema: 2, updatedAt: fb.firestore.serverTimestamp(), state: JSON.parse(JSON.stringify(store.get())) });
-    lastSyncedAt = Date.now();
-    lastError = null;
-  } catch (e) {
-    lastError = "Couldn't save to your account just now. Progress is kept on this device.";
-    console.warn(e);
-  }
-  emit();
+/** Sign out. Returns { unsynced } — true when changes couldn't be uploaded (kept on this device). */
+export async function signOut() {
+  if (!fb || !user) return { unsynced: false };
+  const result = await engine.stop({ clearCache: true });
+  resetReady();
+  user = null;
+  await fb.auth.signOut(fb.authApi);
+  return result;
 }
 
 export async function syncNow() {
-  if (!user) return;
-  await startSync();
+  if (!engine || !user) return syncStatus();
+  await engine.retry();
+  return syncStatus();
 }
 
-/** Delete the account's stored data (Firestore doc) and the Auth user. */
-export async function deleteAccountData() {
+/**
+ * Delete the learner's account: re-authenticate FIRST (Firebase requires a
+ * recent login), then the Firestore document, then the Auth user, then this
+ * browser's copy. Cancelling re-auth leaves everything intact.
+ */
+export async function deleteAccount() {
   if (!user || !fb) return;
-  if (unsubSnapshot) unsubSnapshot();
-  unsubSnapshot = null;
-  await fb.firestore.deleteDoc(userDoc());
+  const { auth, authApi } = fb;
+  const current = authApi.currentUser;
   try {
-    await fb.auth.deleteUser(fb.authApi.currentUser);
+    await auth.reauthenticateWithPopup(current, new auth.GoogleAuthProvider());
   } catch (e) {
-    if (e && e.code === "auth/requires-recent-login") {
-      await fb.auth.reauthenticateWithPopup(fb.authApi.currentUser, new fb.auth.GoogleAuthProvider());
-      await fb.auth.deleteUser(fb.authApi.currentUser);
-    } else throw e;
+    if (POPUP_FALLBACK.has(e?.code)) throw Object.assign(new Error("Allow pop-ups for this site to confirm account deletion."), { code: e.code });
+    throw e;
   }
+  await engine.deleteRemote();
+  await auth.deleteUser(current);
+  user = null;
 }
 
-/** Look up a server-verified certificate. Returns null when not found or accounts are off. */
+/** Look up a server-verified certificate. */
 export async function lookupVerifiedCertificate(id) {
   if (!isConfigured()) return { available: false };
   const { firestore, db } = await loadSdk();
