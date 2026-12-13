@@ -25,7 +25,6 @@ export default function about({ main }) {
       <p>Certificates are <strong>self-issued completion records</strong>. They are generated in your browser and include your self-reported project milestones, so they are not independently verified. DevFoundy Academy is not an accredited institution and is not affiliated with any university or professional body. <a href="#/verify">Read how verification works</a>.</p>
       <h2>Privacy</h2>
       <p>There are no advertising or analytics trackers. Guest progress stays in your browser. The Python and SQL runtimes are downloaded from the jsDelivr CDN the first time you use them; your code never leaves your device. If accounts are enabled, signing in syncs your progress to a private record that only you can read. You can export or delete your data at any time from <a href="#/account">Account and data</a>.</p>
-      <h2>Contribute</h2>
     </section>
     <aside class="card about-aside">
       <p class="label">DevFoundy</p>
