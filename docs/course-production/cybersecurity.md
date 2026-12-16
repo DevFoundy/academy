@@ -143,21 +143,33 @@ Checks applied to all four courses (all pass):
    - All content was written by AI agents and checked by AI and automated tests only.
    - Before publication, a qualified security practitioner and an instructional reviewer should read every lesson and assessment.
    - In particular, they should check the accuracy points in item 2.
-2. **Accuracy points the writers flagged for review.** None is known to be wrong. I checked RFC 9700 and RFC 3227 against their text, and corrected one SSD sentence to RFC 9700's "MUST NOT" for the password grant.
-   - **Paraphrases and illustrative mappings**
-     - The plain-language OWASP Top 10:2025 summaries are paraphrases, not OWASP's wording.
-     - The mapping of the classic incident-response lifecycle to CSF 2.0 functions is illustrative; it is not quoted from SP 800-61 Rev. 3.
-   - **Figures and statements to confirm against the source**
-     - SP 800-63B-4: "no hints or security questions" and "limit failed attempts".
-     - SP 800-38D: the 2^32 limit for random-IV GCM.
-     - ASVS 5.0 keeps three levels.
-     - OWASP: session IDs need at least 64 bits of entropy.
-     - OWASP: the 600,000-iteration PBKDF2 figure, used in one debug fix line.
-   - **Third-party API sketches that were never executed** (non-runnable reference code): `cryptography`'s AESGCM and PyJWT `decode`. `argon2-cffi` is described as defaulting to Argon2id, but that was not checked.
-   - **References to check against the current sites**
-     - ATT&CK technique IDs used in DFIR: T1110.004, T1078, T1098, T1530.
-     - The Pyramid of Pain's attribution.
-   - **GDPR articles cited beyond the brief, each with a not-legal-advice caveat:** Art. 4(12), 6, 33(2), 33(4), 33(5) and 34(3).
+2. **Accuracy points.**
+   - **Checked against the primary source on 2026-12-16; the course text matches:**
+     - RFC 9700 §2.4: the password grant "MUST NOT be used". One sentence in Secure Software Development was corrected from "should not" to match.
+     - RFC 9700: public clients MUST use PKCE; clients SHOULD NOT use the implicit grant.
+     - RFC 3227 §2.1: memory sits in the same group as the routing table, ARP cache and process table. The brief was corrected to match.
+     - SP 800-63B-4 (HTML edition):
+       - no password hints, and no knowledge-based or security questions (SHALL NOT)
+       - failed attempts must be rate-limited (SHALL)
+       - minimum 15 characters for single-factor use and 8 with MFA
+       - a maximum length of at least 64 SHOULD be permitted
+     - SP 800-38D §8.3: with random IVs, total invocations "shall not exceed 2^32".
+     - OWASP Session Management Cheat Sheet: session IDs need at least 64 bits of entropy.
+     - OWASP Password Storage Cheat Sheet: PBKDF2-HMAC-SHA256 at 600,000 iterations; scrypt at N=2^17, r=8, p=1.
+     - MITRE ATT&CK page titles:
+       - T1110.004 Credential Stuffing
+       - T1078 Valid Accounts
+       - T1098 Account Manipulation
+       - T1530 Data from Cloud Storage
+     - OWASP Top 10:2025: category names and numbers checked against owasp.org/Top10/2025.
+   - **Still flagged for expert review:**
+     - **Paraphrases:** the plain-language Top 10 summaries are not OWASP's wording.
+     - **Illustrative mapping:** the classic incident-response lifecycle mapped to CSF 2.0 functions is not quoted from SP 800-61 Rev. 3.
+     - **ASVS 5.0 levels:** "ASVS 5.0 keeps three levels" was not confirmed, because the project page does not state it.
+     - **Unrun API sketches:** `cryptography`'s AESGCM, PyJWT `decode` and the `argon2-cffi` defaults. The packages are not installed here.
+     - **Pyramid of Pain:** the attribution was not checked.
+     - **GDPR:** articles beyond the brief, each with a not-legal-advice caveat: Art. 4(12), 6, 33(2), 33(4), 33(5) and 34(3).
+     - **Undated general claims:** MD5 and SHA-1 collisions, hybrid post-quantum deployment in TLS, AES-128 against Grover's algorithm, and cloud data-access logging often off by default.
 3. **The branch is not mergeable as-is.** Because the brief requires draft status, merging would turn the live v1 Cybersecurity Fundamentals into "In development". The "Learn Full-Stack Web Development" and "Foundations of Computer Science" pathways list it, so it would drop out of learning there too. Publish all four together by setting `status: "published"`, running `npm run build:catalog && npm run check`, and then merging.
 4. **Saved progress:** learners who completed the retired v1 lessons `cross-site-scripting`, `csrf-cookies-and-https` or `keys-and-signatures` will have orphaned progress entries. No migration was written. Course completion for v2 needs the four new lessons too. How existing v1 completions and certificates behave after the swap has not been tested.
 5. **Not done (out of scope):**
