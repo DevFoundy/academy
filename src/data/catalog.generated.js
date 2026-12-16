@@ -1180,6 +1180,166 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "clean-architecture-maintainable-code",
+  "status": "draft",
+  "code": null,
+  "track": "Software Engineering",
+  "title": "Clean Architecture and Maintainable Code",
+  "subtitle": "Write code that stays cheap to change as it grows",
+  "summary": "Learn to write code that the next person can change safely: intention-revealing names, small honest functions, deliberate error handling, clear module boundaries, the dependency rule, ports and adapters, and a design that is easy to test.",
+  "school": "programming",
+  "level": "intermediate",
+  "tags": [
+   "clean code",
+   "clean architecture",
+   "maintainability",
+   "naming",
+   "error handling",
+   "cohesion",
+   "coupling",
+   "dependency rule",
+   "ports and adapters",
+   "hexagonal architecture",
+   "testability",
+   "linters",
+   "code review"
+  ],
+  "skills": [
+   "Write intention-revealing names and small functions with clear side effects",
+   "Design error handling that fails fast and never hides problems",
+   "Draw module boundaries with high cohesion, low coupling and acyclic dependencies",
+   "Apply the dependency rule with ports and adapters in JavaScript",
+   "Structure code as a functional core and imperative shell, with fakes and contract tests at the boundaries",
+   "Automate conventions and architecture rules, and review code for maintainability"
+  ],
+  "prerequisites": [
+   "object-oriented-design-patterns"
+  ],
+  "updated": "2026-12",
+  "hours": 21,
+  "minutes": 1263,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "what-maintainable-means",
+    "title": "What maintainable means",
+    "lessons": [
+     {
+      "id": "cost-of-change",
+      "title": "The cost of change and how to measure it"
+     },
+     {
+      "id": "names-that-reveal-intent",
+      "title": "Names that reveal intent"
+     },
+     {
+      "id": "functions-that-do-one-thing",
+      "title": "Functions: one level, honest effects"
+     }
+    ]
+   },
+   {
+    "id": "errors-state-and-documentation",
+    "title": "Errors, state and documentation",
+    "lessons": [
+     {
+      "id": "error-handling-design",
+      "title": "Designing error handling"
+     },
+     {
+      "id": "controlling-state",
+      "title": "Immutability and controlling state"
+     },
+     {
+      "id": "comments-and-documentation",
+      "title": "Comments and code-level documentation"
+     }
+    ]
+   },
+   {
+    "id": "modules-and-boundaries",
+    "title": "Modules and boundaries",
+    "lessons": [
+     {
+      "id": "cohesion-coupling-information-hiding",
+      "title": "Cohesion, coupling and information hiding"
+     },
+     {
+      "id": "package-by-feature",
+      "title": "Package by feature or by layer"
+     },
+     {
+      "id": "dependency-direction-and-cycles",
+      "title": "Dependency direction and cycles"
+     }
+    ]
+   },
+   {
+    "id": "clean-architecture",
+    "title": "Clean Architecture",
+    "lessons": [
+     {
+      "id": "the-dependency-rule",
+      "title": "The dependency rule"
+     },
+     {
+      "id": "ports-and-adapters",
+      "title": "Ports and adapters in practice"
+     },
+     {
+      "id": "when-clean-architecture-is-overkill",
+      "title": "When Clean Architecture is overkill"
+     }
+    ]
+   },
+   {
+    "id": "designing-for-testability",
+    "title": "Designing for testability",
+    "lessons": [
+     {
+      "id": "functional-core-imperative-shell",
+      "title": "Functional core, imperative shell"
+     },
+     {
+      "id": "fakes-and-contract-tests",
+      "title": "Fakes at the boundaries and contract tests"
+     },
+     {
+      "id": "tests-that-survive-change",
+      "title": "Tests that survive design changes"
+     }
+    ]
+   },
+   {
+    "id": "maintainability-as-team-practice",
+    "title": "Maintainability as a team practice",
+    "lessons": [
+     {
+      "id": "automating-conventions",
+      "title": "Formatters, linters and static analysis"
+     },
+     {
+      "id": "reviewing-for-maintainability",
+      "title": "Code review for maintainability"
+     },
+     {
+      "id": "sustaining-quality-over-time",
+      "title": "Sustaining quality over time"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A clean application core for a small product",
+  "outline": [
+   "What maintainable means",
+   "Errors, state and documentation",
+   "Modules and boundaries",
+   "Clean Architecture",
+   "Designing for testability",
+   "Maintainability as a team practice"
+  ]
+ },
+ {
   "id": "community-challenge-design",
   "status": "published",
   "code": "DFA-0794",
@@ -6583,6 +6743,164 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "object-oriented-design-patterns",
+  "status": "draft",
+  "code": null,
+  "track": "Software Engineering",
+  "title": "Object-Oriented Design Patterns",
+  "subtitle": "SOLID, composition and the classic patterns, with honest trade-offs",
+  "summary": "Learn the principles behind good object design and the patterns that grow from them: when each one earns its place, when it is over-engineering, and how to explain a design to your team.",
+  "school": "programming",
+  "level": "intermediate",
+  "tags": [
+   "design patterns",
+   "solid",
+   "object-oriented design",
+   "composition",
+   "strategy",
+   "observer",
+   "command",
+   "decorator",
+   "dependency injection",
+   "uml",
+   "javascript"
+  ],
+  "skills": [
+   "Apply SOLID principles and composition over inheritance to JavaScript classes",
+   "Choose and implement creational, structural and behavioural patterns",
+   "Recognise over-engineering and anti-patterns such as the God object",
+   "Replace class-heavy patterns with functions where JavaScript allows it",
+   "Communicate a design with text class and sequence diagrams",
+   "Build an extensible, tested core that uses several patterns together"
+  ],
+  "prerequisites": [
+   "javascript-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 21,
+  "minutes": 1274,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "principles-behind-patterns",
+    "title": "Principles behind the patterns",
+    "lessons": [
+     {
+      "id": "objects-and-responsibilities",
+      "title": "Objects, responsibilities and encapsulation"
+     },
+     {
+      "id": "composition-over-inheritance",
+      "title": "Composition over inheritance"
+     },
+     {
+      "id": "solid-in-practice",
+      "title": "SOLID in practice"
+     }
+    ]
+   },
+   {
+    "id": "creational-patterns",
+    "title": "Creational patterns",
+    "lessons": [
+     {
+      "id": "factories-and-registries",
+      "title": "Factory functions, Factory Method and registries"
+     },
+     {
+      "id": "builders-and-value-objects",
+      "title": "Builder and immutable value objects"
+     },
+     {
+      "id": "singletons-and-dependency-injection",
+      "title": "Singleton, testing and dependency injection"
+     }
+    ]
+   },
+   {
+    "id": "structural-patterns",
+    "title": "Structural patterns",
+    "lessons": [
+     {
+      "id": "adapter-and-facade",
+      "title": "Adapter and Facade"
+     },
+     {
+      "id": "decorator-and-proxy",
+      "title": "Decorator and Proxy"
+     },
+     {
+      "id": "composite",
+      "title": "Composite: treating trees uniformly"
+     }
+    ]
+   },
+   {
+    "id": "behavioural-patterns-1",
+    "title": "Behavioural patterns I",
+    "lessons": [
+     {
+      "id": "strategy",
+      "title": "Strategy, and functions as strategies"
+     },
+     {
+      "id": "observer",
+      "title": "Observer and event emitters"
+     },
+     {
+      "id": "command",
+      "title": "Command: undo, redo and queued jobs"
+     }
+    ]
+   },
+   {
+    "id": "behavioural-patterns-2",
+    "title": "Behavioural patterns II",
+    "lessons": [
+     {
+      "id": "state-and-state-machines",
+      "title": "State pattern vs explicit state machines"
+     },
+     {
+      "id": "template-method-hooks-and-iterators",
+      "title": "Template Method, hooks and generators as iterators"
+     },
+     {
+      "id": "chain-of-responsibility-and-middleware",
+      "title": "Chain of Responsibility and middleware pipelines"
+     }
+    ]
+   },
+   {
+    "id": "patterns-in-practice",
+    "title": "Patterns in practice",
+    "lessons": [
+     {
+      "id": "anti-patterns-and-over-engineering",
+      "title": "Anti-patterns and over-engineering"
+     },
+     {
+      "id": "refactoring-toward-and-away-from-patterns",
+      "title": "Refactoring toward and away from a pattern"
+     },
+     {
+      "id": "communicating-designs",
+      "title": "Communicating designs: text UML, reviews and decisions"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Sketchboard: an extensible whiteboard editor core",
+  "outline": [
+   "Principles behind the patterns",
+   "Creational patterns",
+   "Structural patterns",
+   "Behavioural patterns I",
+   "Behavioural patterns II",
+   "Patterns in practice"
+  ]
+ },
+ {
   "id": "peer-mentor-program-basics",
   "status": "published",
   "code": "DFA-0793",
@@ -7318,6 +7636,167 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "refactoring-legacy-code",
+  "status": "draft",
+  "code": null,
+  "track": "Software Engineering",
+  "title": "Refactoring and Legacy Code",
+  "subtitle": "Change code you didn't write, safely and one small step at a time",
+  "summary": "Learn to read unfamiliar code, pin its behaviour with characterisation tests, break dependencies with seams, refactor in small safe steps, debug with evidence, and migrate large systems without a big-bang rewrite.",
+  "school": "programming",
+  "level": "intermediate",
+  "tags": [
+   "refactoring",
+   "legacy code",
+   "characterisation tests",
+   "golden master",
+   "seams",
+   "code smells",
+   "technical debt",
+   "git bisect",
+   "debugging",
+   "strangler fig",
+   "feature flags",
+   "expand contract"
+  ],
+  "skills": [
+   "Read and map an unfamiliar codebase quickly",
+   "Pin existing behaviour with characterisation and golden-master tests",
+   "Break hidden dependencies on time, randomness and I/O with seams",
+   "Refactor in small, verified, committed steps",
+   "Debug unfamiliar code with a scientific method and git bisect",
+   "Migrate large systems incrementally with strangler fig, expand/contract and feature flags",
+   "Prioritise technical debt with churn and complexity data"
+  ],
+  "prerequisites": [
+   "javascript-fundamentals",
+   "git-and-github"
+  ],
+  "updated": "2026-12",
+  "hours": 18,
+  "minutes": 1067,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "understanding-legacy-code",
+    "title": "Understanding legacy code",
+    "lessons": [
+     {
+      "id": "what-makes-code-legacy",
+      "title": "What makes code legacy"
+     },
+     {
+      "id": "reading-unfamiliar-code",
+      "title": "Reading an unfamiliar codebase"
+     },
+     {
+      "id": "code-smells",
+      "title": "Code smells you can name"
+     }
+    ]
+   },
+   {
+    "id": "building-a-safety-net",
+    "title": "Building a safety net",
+    "lessons": [
+     {
+      "id": "characterisation-tests",
+      "title": "Characterisation and golden-master tests"
+     },
+     {
+      "id": "seams-and-dependencies",
+      "title": "Seams: breaking hidden dependencies"
+     },
+     {
+      "id": "sprout-and-wrap",
+      "title": "Adding features safely: sprout and wrap"
+     }
+    ]
+   },
+   {
+    "id": "refactoring-mechanics",
+    "title": "Refactoring mechanics",
+    "lessons": [
+     {
+      "id": "small-safe-steps",
+      "title": "Small safe steps"
+     },
+     {
+      "id": "simplifying-conditionals",
+      "title": "Simplifying conditionals"
+     },
+     {
+      "id": "taming-data-and-state",
+      "title": "Taming data and state"
+     }
+    ]
+   },
+   {
+    "id": "debugging-unfamiliar-code",
+    "title": "Debugging unfamiliar code",
+    "lessons": [
+     {
+      "id": "scientific-debugging",
+      "title": "A scientific debugging method"
+     },
+     {
+      "id": "git-bisect-and-history",
+      "title": "git bisect and history as evidence"
+     },
+     {
+      "id": "logging-and-assertions",
+      "title": "Logging and assertions to learn what code does"
+     }
+    ]
+   },
+   {
+    "id": "large-scale-change",
+    "title": "Large-scale change",
+    "lessons": [
+     {
+      "id": "strangler-fig-and-branch-by-abstraction",
+      "title": "Strangler fig and branch by abstraction"
+     },
+     {
+      "id": "expand-contract",
+      "title": "Parallel change: expand and contract"
+     },
+     {
+      "id": "feature-flags-and-dead-code",
+      "title": "Feature flags, dark launches and deleting dead code"
+     }
+    ]
+   },
+   {
+    "id": "working-sustainably",
+    "title": "Working sustainably as a team",
+    "lessons": [
+     {
+      "id": "prioritising-debt-with-hotspots",
+      "title": "Prioritising technical debt with hotspots"
+     },
+     {
+      "id": "landing-refactors",
+      "title": "Reviewing and landing refactors"
+     },
+     {
+      "id": "documenting-legacy-knowledge",
+      "title": "Documenting what you learned"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Rescue a legacy module",
+  "outline": [
+   "Understanding legacy code",
+   "Building a safety net",
+   "Refactoring mechanics",
+   "Debugging unfamiliar code",
+   "Large-scale change",
+   "Working sustainably as a team"
+  ]
+ },
+ {
   "id": "scaling-mentor-communities",
   "status": "published",
   "code": "DFA-0799",
@@ -7703,6 +8182,177 @@ export const CATALOG = [
   ],
   "projectTitle": "A branching scenario for Northgate Homes' repairs line",
   "outline": null
+ },
+ {
+  "id": "software-architecture-system-design",
+  "status": "draft",
+  "code": null,
+  "track": "Software Engineering",
+  "title": "Software Architecture and System Design",
+  "subtitle": "Make, justify and document design decisions for systems at scale",
+  "summary": "Learn to design software systems the way working architects do: state quality goals as measurable scenarios, estimate load, choose architectural styles and data strategies, build in reliability, run systems in production and record decisions others can review.",
+  "school": "cs",
+  "level": "advanced",
+  "tags": [
+   "software architecture",
+   "system design",
+   "quality attributes",
+   "capacity estimation",
+   "microservices",
+   "modular monolith",
+   "event-driven",
+   "replication",
+   "partitioning",
+   "caching",
+   "consistency",
+   "retries",
+   "idempotency",
+   "circuit breaker",
+   "rate limiting",
+   "outbox",
+   "saga",
+   "observability",
+   "slo",
+   "incident response",
+   "adr",
+   "c4 model"
+  ],
+  "skills": [
+   "Express quality goals as measurable quality-attribute scenarios",
+   "Estimate traffic, storage and bandwidth from stated assumptions",
+   "Choose between monolith, microservices and event-driven styles and justify the choice",
+   "Design data storage with replication, partitioning and caching trade-offs in mind",
+   "Build reliability mechanisms: retries with jitter, idempotency, circuit breakers and rate limiters",
+   "Define SLIs, SLOs and error budgets and lead a blameless incident review",
+   "Record decisions as ADRs and communicate structure with C4 diagrams"
+  ],
+  "prerequisites": [
+   "javascript-fundamentals",
+   "databases-sql"
+  ],
+  "updated": "2026-12",
+  "hours": 21,
+  "minutes": 1246,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "what-architecture-is-for",
+    "title": "What architecture is for",
+    "lessons": [
+     {
+      "id": "architecture-as-decisions",
+      "title": "Architecture as decisions and trade-offs"
+     },
+     {
+      "id": "quality-attribute-scenarios",
+      "title": "Quality-attribute scenarios, latency budgets and availability"
+     },
+     {
+      "id": "capacity-estimation",
+      "title": "Back-of-the-envelope capacity estimation"
+     }
+    ]
+   },
+   {
+    "id": "architectural-styles",
+    "title": "Architectural styles",
+    "lessons": [
+     {
+      "id": "layered-and-modular-monolith",
+      "title": "Layered and modular monoliths"
+     },
+     {
+      "id": "microservices",
+      "title": "Microservices: real costs and good boundaries"
+     },
+     {
+      "id": "event-driven-messaging",
+      "title": "Event-driven systems and messaging"
+     }
+    ]
+   },
+   {
+    "id": "data-at-scale",
+    "title": "Data at scale",
+    "lessons": [
+     {
+      "id": "storage-by-access-pattern",
+      "title": "Choosing storage by access pattern"
+     },
+     {
+      "id": "replication-partitioning-consistency",
+      "title": "Replication, partitioning and consistency"
+     },
+     {
+      "id": "caching",
+      "title": "Caching without lying to users"
+     }
+    ]
+   },
+   {
+    "id": "communication-and-reliability",
+    "title": "Communication and reliability",
+    "lessons": [
+     {
+      "id": "timeouts-retries-idempotency",
+      "title": "Timeouts, retries and idempotency keys"
+     },
+     {
+      "id": "failure-isolation",
+      "title": "Failure isolation: circuit breakers, bulkheads and rate limits"
+     },
+     {
+      "id": "distributed-workflows",
+      "title": "Outboxes, sagas and effectively-once processing"
+     }
+    ]
+   },
+   {
+    "id": "running-in-production",
+    "title": "Running systems in production",
+    "lessons": [
+     {
+      "id": "observability-and-slos",
+      "title": "Observability, SLIs, SLOs and error budgets"
+     },
+     {
+      "id": "debugging-distributed-systems",
+      "title": "Debugging distributed systems and responding to incidents"
+     },
+     {
+      "id": "security-and-deployment",
+      "title": "Security boundaries and deployment strategies"
+     }
+    ]
+   },
+   {
+    "id": "documenting-and-evolving",
+    "title": "Documenting and evolving architecture",
+    "lessons": [
+     {
+      "id": "adrs-and-c4",
+      "title": "Architecture decision records and C4 diagrams"
+     },
+     {
+      "id": "evolutionary-architecture",
+      "title": "Evolutionary architecture and fitness functions"
+     },
+     {
+      "id": "design-walkthrough",
+      "title": "A full design walkthrough and review"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Architecture design package for a system of your choice",
+  "outline": [
+   "What architecture is for",
+   "Architectural styles",
+   "Data at scale",
+   "Communication and reliability",
+   "Running systems in production",
+   "Documenting and evolving architecture"
+  ]
  },
  {
   "id": "spaced-practice-planning",
