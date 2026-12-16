@@ -13,6 +13,8 @@ export const ROSTER = [
   "typescript-app-development", "html-css-foundations", "modern-frontend", "backend-apis", "git-and-github", "testing-debugging",
   // School C — Computer Science and Engineering
   "cs-fundamentals", "algorithms-data-structures", "databases-sql", "computer-networks", "cybersecurity-fundamentals", "cloud-deployment",
+  // Mathematics track (School C; draft pending academic review)
+  "discrete-mathematics", "linear-algebra-for-computing-and-ai", "probability-and-statistics-for-cs", "calculus-for-machine-learning",
   // School D — Creative Technology
   "uiux-fundamentals", "websites-from-scratch", "game-dev-fundamentals", "digital-product-design",
   // School E — Professional Development

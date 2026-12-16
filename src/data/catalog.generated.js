@@ -1180,6 +1180,159 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "calculus-for-machine-learning",
+  "status": "draft",
+  "code": null,
+  "track": "Mathematics",
+  "title": "Calculus for Machine Learning",
+  "subtitle": "Derivatives, gradients and backpropagation, derived and checked",
+  "summary": "The calculus underneath model training: limits, derivative rules, gradients, Jacobians, convergence of gradient descent, the gradients of standard losses, backpropagation derived on a computational graph, and integrals as expectations.",
+  "school": "cs",
+  "level": "advanced",
+  "tags": [
+   "calculus",
+   "mathematics",
+   "derivatives",
+   "gradients",
+   "gradient descent",
+   "backpropagation",
+   "machine learning",
+   "optimisation",
+   "jacobian",
+   "integrals",
+   "python",
+   "numpy",
+   "sympy"
+  ],
+  "skills": [
+   "Differentiate functions from the limit definition and with the power, product and chain rules",
+   "Compute partial derivatives, gradients, Jacobians and Hessians of functions of many variables",
+   "Analyse when gradient descent converges and choose a stable step size",
+   "Derive the gradients of mean squared error, logistic regression and softmax with cross-entropy",
+   "Derive and implement backpropagation, and verify it with gradient checking",
+   "Interpret integrals as limits of Riemann sums and expectations as integrals"
+  ],
+  "prerequisites": [
+   "linear-algebra-for-computing-and-ai"
+  ],
+  "updated": "2026-12",
+  "hours": 14,
+  "minutes": 850,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "functions-and-limits",
+    "title": "Functions and limits",
+    "lessons": [
+     {
+      "id": "functions-in-ml",
+      "title": "Functions used in machine learning"
+     },
+     {
+      "id": "limits-and-continuity",
+      "title": "Limits and continuity"
+     },
+     {
+      "id": "derivative-as-a-limit",
+      "title": "The derivative as a limit"
+     }
+    ]
+   },
+   {
+    "id": "differentiation",
+    "title": "Differentiation",
+    "lessons": [
+     {
+      "id": "derivative-rules",
+      "title": "Derivative rules and why they hold"
+     },
+     {
+      "id": "chain-rule",
+      "title": "The chain rule"
+     },
+     {
+      "id": "exp-log-sigmoid-relu",
+      "title": "Derivatives of exp, log, sigmoid and ReLU"
+     },
+     {
+      "id": "optimisation-and-convexity",
+      "title": "Optimisation in one variable and convexity"
+     }
+    ]
+   },
+   {
+    "id": "multivariable-calculus",
+    "title": "Multivariable calculus",
+    "lessons": [
+     {
+      "id": "partial-derivatives",
+      "title": "Partial derivatives"
+     },
+     {
+      "id": "gradients-and-directional-derivatives",
+      "title": "Gradients and directional derivatives"
+     },
+     {
+      "id": "multivariable-chain-rule",
+      "title": "The multivariable chain rule"
+     },
+     {
+      "id": "jacobians-and-hessians",
+      "title": "Jacobians and Hessians"
+     }
+    ]
+   },
+   {
+    "id": "optimisation-for-learning",
+    "title": "Optimisation for learning",
+    "lessons": [
+     {
+      "id": "gradient-descent-and-step-size",
+      "title": "Gradient descent and step size"
+     },
+     {
+      "id": "mse-gradient-linear-regression",
+      "title": "Gradients of mean squared error for linear regression"
+     },
+     {
+      "id": "logistic-regression-cross-entropy",
+      "title": "Logistic regression and cross-entropy"
+     },
+     {
+      "id": "sgd-minibatch-momentum",
+      "title": "Stochastic and mini-batch gradient descent with momentum"
+     }
+    ]
+   },
+   {
+    "id": "backpropagation-and-integration",
+    "title": "Backpropagation and integration",
+    "lessons": [
+     {
+      "id": "computational-graphs-reverse-mode",
+      "title": "Computational graphs and reverse-mode differentiation"
+     },
+     {
+      "id": "backprop-and-gradient-checking",
+      "title": "Backpropagation in a small network and gradient checking"
+     },
+     {
+      "id": "integrals-and-expectations",
+      "title": "Integrals, Riemann sums and expectations"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A tiny automatic-differentiation engine, verified",
+  "outline": [
+   "Functions and limits",
+   "Differentiation",
+   "Multivariable calculus",
+   "Optimisation for learning",
+   "Backpropagation and integration"
+  ]
+ },
+ {
   "id": "community-challenge-design",
   "status": "published",
   "code": "DFA-0794",
@@ -2706,6 +2859,163 @@ export const CATALOG = [
   ],
   "projectTitle": "Audit and remediate a course page",
   "outline": null
+ },
+ {
+  "id": "discrete-mathematics",
+  "status": "draft",
+  "code": null,
+  "track": "Mathematics",
+  "title": "Discrete Mathematics",
+  "subtitle": "Logic, proof, counting, number theory and graphs for computing",
+  "summary": "Learn the mathematics underneath computer science: logic as a language for proof, sets and relations, induction and recurrences, formal asymptotics, counting, modular arithmetic with a toy RSA, and graph theory, each checked in Python.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "discrete mathematics",
+   "logic",
+   "proof",
+   "induction",
+   "sets",
+   "relations",
+   "recurrences",
+   "big-o",
+   "master theorem",
+   "counting",
+   "combinatorics",
+   "number theory",
+   "modular arithmetic",
+   "rsa",
+   "graph theory",
+   "python"
+  ],
+  "skills": [
+   "Write and check direct, contrapositive, contradiction and induction proofs",
+   "Translate between English, propositional logic and quantified statements",
+   "Prove asymptotic bounds with explicit witnesses and solve recurrences with the Master theorem",
+   "Count arrangements with permutations, combinations, the binomial theorem and inclusion–exclusion",
+   "Compute gcds, modular inverses and a toy RSA key pair, and explain why RSA decrypts correctly",
+   "Prove and apply core graph-theory results: the handshake lemma, tree edge counts, Euler trails, bipartiteness and Euler's formula",
+   "Use Python to test conjectures and verify identities without mistaking evidence for proof"
+  ],
+  "prerequisites": [
+   "python-for-beginners"
+  ],
+  "updated": "2026-12",
+  "hours": 13,
+  "minutes": 770,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "logic-and-proof",
+    "title": "Logic and proof",
+    "lessons": [
+     {
+      "id": "propositions-and-truth-tables",
+      "title": "Propositions and truth tables"
+     },
+     {
+      "id": "equivalence-and-conditionals",
+      "title": "Logical equivalence and conditionals"
+     },
+     {
+      "id": "predicates-and-quantifiers",
+      "title": "Predicates and quantifiers"
+     },
+     {
+      "id": "proof-techniques",
+      "title": "Proof techniques: direct, contrapositive, contradiction"
+     }
+    ]
+   },
+   {
+    "id": "sets-functions-relations",
+    "title": "Sets, functions and relations",
+    "lessons": [
+     {
+      "id": "sets-and-set-operations",
+      "title": "Sets and set operations"
+     },
+     {
+      "id": "functions-and-bijections",
+      "title": "Functions, injections, surjections and bijections"
+     },
+     {
+      "id": "relations-and-orders",
+      "title": "Relations, equivalence relations and partial orders"
+     }
+    ]
+   },
+   {
+    "id": "induction-recursion-growth",
+    "title": "Induction, recursion and growth",
+    "lessons": [
+     {
+      "id": "mathematical-induction",
+      "title": "Mathematical induction"
+     },
+     {
+      "id": "strong-induction-and-recursion",
+      "title": "Strong induction and recursive definitions"
+     },
+     {
+      "id": "recurrence-relations",
+      "title": "Recurrence relations"
+     },
+     {
+      "id": "asymptotics-and-master-theorem",
+      "title": "Asymptotic notation and the Master theorem"
+     }
+    ]
+   },
+   {
+    "id": "counting-and-number-theory",
+    "title": "Counting and number theory",
+    "lessons": [
+     {
+      "id": "counting-rules-permutations-combinations",
+      "title": "Counting rules, permutations and combinations"
+     },
+     {
+      "id": "binomial-pigeonhole-inclusion-exclusion",
+      "title": "The binomial theorem, pigeonhole principle and inclusion–exclusion"
+     },
+     {
+      "id": "divisibility-primes-euclid",
+      "title": "Divisibility, primes and Euclid's algorithm"
+     },
+     {
+      "id": "modular-arithmetic-and-rsa",
+      "title": "Modular arithmetic and a toy RSA"
+     }
+    ]
+   },
+   {
+    "id": "graph-theory",
+    "title": "Graph theory",
+    "lessons": [
+     {
+      "id": "graphs-and-handshake-lemma",
+      "title": "Graphs, degrees and the handshake lemma"
+     },
+     {
+      "id": "trees-and-euler-trails",
+      "title": "Trees and Euler trails"
+     },
+     {
+      "id": "bipartite-colouring-planarity",
+      "title": "Bipartite graphs, colouring and planarity"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Verify and analyse a toy cryptosystem and an exam-scheduling graph",
+  "outline": [
+   "Logic and proof",
+   "Sets, functions and relations",
+   "Induction, recursion and growth",
+   "Counting and number theory",
+   "Graph theory"
+  ]
  },
  {
   "id": "educational-app-usability-testing",
@@ -5881,6 +6191,157 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "linear-algebra-for-computing-and-ai",
+  "status": "draft",
+  "code": null,
+  "track": "Mathematics",
+  "title": "Linear Algebra for Computing and AI",
+  "subtitle": "Vectors, matrices, least squares and SVD, built up from first principles",
+  "summary": "Learn the linear algebra behind graphics, search, regression and machine learning: vectors and matrices, linear systems, projections and least squares, eigenvalues, the SVD and PCA, with proofs and Python throughout.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "linear algebra",
+   "mathematics",
+   "vectors",
+   "matrices",
+   "numpy",
+   "least squares",
+   "eigenvalues",
+   "svd",
+   "pca",
+   "machine learning",
+   "python"
+  ],
+  "skills": [
+   "Compute with vectors and matrices by hand and in NumPy",
+   "Solve linear systems with Gaussian elimination and describe their solution sets",
+   "Use rank, null space, bases and determinants to reason about linear maps",
+   "Fit models by least squares using projections, the normal equations and QR",
+   "Compute and interpret eigenvalues, eigenvectors and matrix powers",
+   "Apply the SVD and PCA to compress and analyse data"
+  ],
+  "prerequisites": [
+   "python-for-beginners"
+  ],
+  "updated": "2026-12",
+  "hours": 12.5,
+  "minutes": 764,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "vectors",
+    "title": "Vectors",
+    "lessons": [
+     {
+      "id": "vectors-as-data",
+      "title": "Vectors as data"
+     },
+     {
+      "id": "dot-products-norms-angles",
+      "title": "Dot products, norms and angles"
+     },
+     {
+      "id": "linear-combinations-span-independence",
+      "title": "Linear combinations, span and independence"
+     }
+    ]
+   },
+   {
+    "id": "matrices-and-linear-maps",
+    "title": "Matrices and linear maps",
+    "lessons": [
+     {
+      "id": "matrix-vector-products",
+      "title": "Matrix–vector products"
+     },
+     {
+      "id": "matrix-multiplication-composition",
+      "title": "Matrix multiplication as composition"
+     },
+     {
+      "id": "transpose-identity-inverse",
+      "title": "Transpose, identity and inverse"
+     },
+     {
+      "id": "geometric-transformations",
+      "title": "Geometric transformations"
+     }
+    ]
+   },
+   {
+    "id": "linear-systems",
+    "title": "Linear systems",
+    "lessons": [
+     {
+      "id": "gaussian-elimination",
+      "title": "Gaussian elimination"
+     },
+     {
+      "id": "rank-null-space-solution-sets",
+      "title": "Rank, null space and solution sets"
+     },
+     {
+      "id": "determinants",
+      "title": "Determinants"
+     }
+    ]
+   },
+   {
+    "id": "bases-orthogonality-least-squares",
+    "title": "Bases, orthogonality and least squares",
+    "lessons": [
+     {
+      "id": "basis-dimension-coordinates",
+      "title": "Basis, dimension and coordinates"
+     },
+     {
+      "id": "orthogonal-projections",
+      "title": "Orthogonal projections"
+     },
+     {
+      "id": "least-squares-linear-regression",
+      "title": "Least squares and linear regression"
+     },
+     {
+      "id": "gram-schmidt-and-qr",
+      "title": "Gram–Schmidt and QR"
+     }
+    ]
+   },
+   {
+    "id": "eigenvalues-and-decompositions",
+    "title": "Eigenvalues and decompositions",
+    "lessons": [
+     {
+      "id": "eigenvalues-and-eigenvectors",
+      "title": "Eigenvalues and eigenvectors"
+     },
+     {
+      "id": "diagonalisation-and-markov-chains",
+      "title": "Diagonalisation, matrix powers and Markov chains"
+     },
+     {
+      "id": "symmetric-matrices-spectral-theorem",
+      "title": "Symmetric matrices and the spectral theorem"
+     },
+     {
+      "id": "svd-and-pca",
+      "title": "The SVD and principal component analysis"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Compress, analyse and model a dataset with the SVD, PCA and least squares",
+  "outline": [
+   "Vectors",
+   "Matrices and linear maps",
+   "Linear systems",
+   "Bases, orthogonality and least squares",
+   "Eigenvalues and decompositions"
+  ]
+ },
+ {
   "id": "llms-explained",
   "status": "published",
   "code": null,
@@ -6916,6 +7377,162 @@ export const CATALOG = [
   ],
   "projectTitle": "Privacy-aware analytics dashboard for a fictional course",
   "outline": null
+ },
+ {
+  "id": "probability-and-statistics-for-cs",
+  "status": "draft",
+  "code": null,
+  "track": "Mathematics",
+  "title": "Probability and Statistics for Computer Science",
+  "subtitle": "Reason about randomness, simulate it, and draw honest conclusions",
+  "summary": "Build probability from its axioms to the central limit theorem, then use it to estimate, test and compare: hashing collisions, randomised algorithms, load models, Monte Carlo simulation and A/B tests, all checked in Python.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "probability",
+   "statistics",
+   "bayes",
+   "random variables",
+   "expectation",
+   "variance",
+   "distributions",
+   "central limit theorem",
+   "monte carlo",
+   "confidence intervals",
+   "hypothesis testing",
+   "a/b testing",
+   "bootstrap",
+   "python",
+   "mathematics"
+  ],
+  "skills": [
+   "Compute probabilities exactly by counting and by conditioning, and check them by seeded simulation",
+   "Apply Bayes' theorem and build a naive Bayes classifier with smoothing",
+   "Use expectation, linearity and indicator variables to analyse randomised algorithms and hashing",
+   "Model counts, waiting times and measurements with the binomial, geometric, Poisson, exponential and normal distributions",
+   "Construct and correctly interpret confidence intervals and p-values",
+   "Analyse an A/B test with a two-proportion z-test, a permutation test and a bootstrap interval"
+  ],
+  "prerequisites": [
+   "discrete-mathematics",
+   "python-for-beginners"
+  ],
+  "updated": "2026-12",
+  "hours": 13.5,
+  "minutes": 823,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "probability-foundations",
+    "title": "Probability foundations",
+    "lessons": [
+     {
+      "id": "sample-spaces-events-axioms",
+      "title": "Sample spaces, events and axioms"
+     },
+     {
+      "id": "counting-based-probability",
+      "title": "Counting-based probability"
+     },
+     {
+      "id": "conditional-probability-independence",
+      "title": "Conditional probability and independence"
+     },
+     {
+      "id": "bayes-theorem-naive-bayes",
+      "title": "Bayes' theorem and naive Bayes"
+     }
+    ]
+   },
+   {
+    "id": "discrete-random-variables",
+    "title": "Discrete random variables",
+    "lessons": [
+     {
+      "id": "random-variables-pmfs-cdfs",
+      "title": "Random variables, PMFs and CDFs"
+     },
+     {
+      "id": "expectation-linearity-indicators",
+      "title": "Expectation, linearity and indicators"
+     },
+     {
+      "id": "variance-standard-deviation",
+      "title": "Variance and standard deviation"
+     },
+     {
+      "id": "bernoulli-binomial-geometric-poisson",
+      "title": "Bernoulli, binomial, geometric and Poisson"
+     }
+    ]
+   },
+   {
+    "id": "continuous-random-variables",
+    "title": "Continuous random variables",
+    "lessons": [
+     {
+      "id": "densities-uniform-exponential",
+      "title": "Densities as areas: uniform and exponential"
+     },
+     {
+      "id": "normal-distribution",
+      "title": "The normal distribution"
+     },
+     {
+      "id": "joint-distributions-covariance-correlation",
+      "title": "Joint distributions, covariance and correlation"
+     }
+    ]
+   },
+   {
+    "id": "limit-theorems-and-simulation",
+    "title": "Limit theorems and simulation",
+    "lessons": [
+     {
+      "id": "law-of-large-numbers-monte-carlo",
+      "title": "The law of large numbers and Monte Carlo"
+     },
+     {
+      "id": "markov-chebyshev-bounds",
+      "title": "Markov and Chebyshev bounds"
+     },
+     {
+      "id": "central-limit-theorem",
+      "title": "The central limit theorem"
+     }
+    ]
+   },
+   {
+    "id": "statistical-inference",
+    "title": "Statistical inference",
+    "lessons": [
+     {
+      "id": "estimators-bias-maximum-likelihood",
+      "title": "Estimators, bias and maximum likelihood"
+     },
+     {
+      "id": "confidence-intervals",
+      "title": "Confidence intervals"
+     },
+     {
+      "id": "hypothesis-tests-p-values",
+      "title": "Hypothesis tests and p-values"
+     },
+     {
+      "id": "ab-tests-permutation-bootstrap",
+      "title": "A/B tests with permutation tests and the bootstrap"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "End-to-end analysis of an A/B test and a server-load model",
+  "outline": [
+   "Probability foundations",
+   "Discrete random variables",
+   "Continuous random variables",
+   "Limit theorems and simulation",
+   "Statistical inference"
+  ]
  },
  {
   "id": "programming-fundamentals",
