@@ -59,7 +59,7 @@ The app runs only JavaScript (Web Worker, no DOM, synchronous: no timers, no `aw
 
 ## Accuracy and versions
 
-- Facts with a version attached come from `version-facts.md` (research notes in the coordinator's scratchpad, summarised in your brief) or from official docs you fetch: react.dev, typescriptlang.org and the TypeScript blog, w3.org/WAI, web.dev, MDN, developer.chrome.com, designtokens.org. Never invent APIs, statistics, studies, quotes, dates or URLs.
+- Facts with a version attached come from `version-facts.md` (`docs/course-production/frontend-design-version-facts.md`) or from official docs you fetch: react.dev, typescriptlang.org and the TypeScript blog, w3.org/WAI, web.dev, MDN, developer.chrome.com, designtokens.org. Never invent APIs, statistics, studies, quotes, dates or URLs.
 - Mark every version-dependent claim in the lesson with a callout:
 
   ```
