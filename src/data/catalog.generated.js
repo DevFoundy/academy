@@ -669,6 +669,168 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "applied-cryptography-fundamentals",
+  "status": "draft",
+  "code": null,
+  "track": "Cybersecurity",
+  "title": "Applied Cryptography Fundamentals",
+  "subtitle": "Use hashing, encryption, signatures and keys correctly",
+  "summary": "A practical, defensive course on choosing and using cryptography well: randomness, hashing, MACs, password hashing, authenticated encryption, public-key cryptography, TLS, signed tokens, key management and the common mistakes behind cryptographic failures.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "cryptography",
+   "encryption",
+   "hashing",
+   "hmac",
+   "password hashing",
+   "aes-gcm",
+   "tls",
+   "pki",
+   "jwt",
+   "key management",
+   "post-quantum",
+   "cybersecurity"
+  ],
+  "skills": [
+   "Generate keys and tokens with a cryptographically secure random number generator",
+   "Choose between hashes, MACs, signatures and encryption for a given security goal",
+   "Store passwords with a slow, salted password-hashing function",
+   "Use authenticated encryption with a safe nonce strategy",
+   "Explain key exchange, signatures, certificates and TLS at a practical level",
+   "Validate signed tokens with algorithm pinning and replay protection",
+   "Plan key generation, storage, rotation and compromise response",
+   "Review a design or code change for common cryptographic failures"
+  ],
+  "prerequisites": [
+   "cybersecurity-fundamentals",
+   "python-for-beginners"
+  ],
+  "updated": "2026-12",
+  "hours": 17,
+  "minutes": 1028,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "crypto-foundations",
+    "title": "What cryptography can and cannot do",
+    "lessons": [
+     {
+      "id": "crypto-goals-and-limits",
+      "title": "Cryptography's goals and limits"
+     },
+     {
+      "id": "randomness-and-keys",
+      "title": "Randomness, keys and entropy"
+     },
+     {
+      "id": "bytes-encoding-xor",
+      "title": "Bytes, encodings and XOR"
+     }
+    ]
+   },
+   {
+    "id": "hashing-and-macs",
+    "title": "Hashing and message authentication",
+    "lessons": [
+     {
+      "id": "hash-functions",
+      "title": "Hash functions and integrity checks"
+     },
+     {
+      "id": "hmac-and-integrity",
+      "title": "HMAC and message authentication"
+     },
+     {
+      "id": "password-hashing-kdfs",
+      "title": "Password hashing and key derivation"
+     }
+    ]
+   },
+   {
+    "id": "symmetric-encryption",
+    "title": "Symmetric encryption",
+    "lessons": [
+     {
+      "id": "block-ciphers-and-modes",
+      "title": "Block ciphers and modes of operation"
+     },
+     {
+      "id": "authenticated-encryption",
+      "title": "Authenticated encryption: AES-GCM and ChaCha20-Poly1305"
+     },
+     {
+      "id": "symmetric-encryption-in-practice",
+      "title": "Symmetric encryption in practice"
+     }
+    ]
+   },
+   {
+    "id": "public-key-crypto",
+    "title": "Public-key cryptography",
+    "lessons": [
+     {
+      "id": "key-exchange-asymmetric",
+      "title": "Key exchange and hybrid encryption"
+     },
+     {
+      "id": "digital-signatures",
+      "title": "Digital signatures"
+     },
+     {
+      "id": "post-quantum-transition",
+      "title": "The post-quantum transition"
+     }
+    ]
+   },
+   {
+    "id": "protocols-pki",
+    "title": "Protocols and PKI",
+    "lessons": [
+     {
+      "id": "certificates-and-pki",
+      "title": "Certificates and public key infrastructure"
+     },
+     {
+      "id": "tls-in-practice",
+      "title": "TLS in practice"
+     },
+     {
+      "id": "tokens-and-signed-data",
+      "title": "Signed tokens, URLs and replay protection"
+     }
+    ]
+   },
+   {
+    "id": "keys-and-review",
+    "title": "Key management and review",
+    "lessons": [
+     {
+      "id": "key-management-lifecycle",
+      "title": "The key management lifecycle"
+     },
+     {
+      "id": "common-crypto-failures",
+      "title": "Common cryptographic failures"
+     },
+     {
+      "id": "crypto-design-review",
+      "title": "Reviewing a cryptographic design"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Design and review a secure file-sharing feature",
+  "outline": [
+   "What cryptography can and cannot do",
+   "Hashing and message authentication",
+   "Symmetric encryption",
+   "Public-key cryptography",
+   "Protocols and PKI",
+   "Key management and review"
+  ]
+ },
+ {
   "id": "attention-and-cognitive-load",
   "status": "published",
   "code": "DFA-0752",
@@ -1952,42 +2114,45 @@ export const CATALOG = [
  },
  {
   "id": "cybersecurity-fundamentals",
-  "status": "published",
+  "status": "draft",
   "code": null,
-  "track": null,
+  "track": "Cybersecurity",
   "title": "Cybersecurity Fundamentals",
-  "subtitle": "Think like a defender and build software that resists attack",
-  "summary": "Learn how common attacks work at a conceptual level so you can prevent, spot and respond to them: risk and threat modelling, identity, phishing, web application security, cryptography basics and secure operations.",
+  "subtitle": "Think like a defender and protect people, data and systems",
+  "summary": "A practical, defensive introduction to security: risk and threat modelling, identity and passwords, phishing, devices and networks, the OWASP Top 10:2025, encryption concepts, privacy, logging and first-response basics.",
   "school": "cs",
   "level": "beginner",
   "tags": [
    "security",
    "cybersecurity",
-   "owasp",
+   "risk",
    "threat modelling",
    "stride",
    "authentication",
+   "passwords",
+   "mfa",
    "phishing",
-   "xss",
-   "sql injection",
-   "csrf",
-   "cryptography",
-   "incident response"
+   "owasp top 10",
+   "encryption",
+   "privacy",
+   "incident response",
+   "responsible disclosure"
   ],
   "skills": [
-   "Assess risk using assets, threats, vulnerabilities and impact",
-   "Build a basic threat model with data flows and STRIDE",
-   "Store passwords safely and choose strong authentication methods",
-   "Recognise and report phishing and social engineering",
-   "Prevent injection, XSS, broken access control and CSRF in web applications",
-   "Choose between hashing, encryption, encoding and signatures correctly",
-   "Manage secrets, patching, logging and backups, and respond to incidents"
+   "Assess and prioritise risk using assets, threats, vulnerabilities, likelihood and impact",
+   "Build a basic threat model with data flows, trust boundaries and STRIDE",
+   "Apply modern password, MFA and session practice based on NIST SP 800-63B-4",
+   "Recognise, verify and report phishing and social engineering",
+   "Explain the OWASP Top 10:2025 and the core defences against injection and broken access control",
+   "Choose correctly between encoding, hashing and encryption, and check HTTPS configuration",
+   "Apply privacy principles such as data minimisation, purpose limitation and retention limits",
+   "Plan logging, backups, first-hour incident response and responsible disclosure"
   ],
   "prerequisites": [],
   "updated": "2026-12",
-  "hours": 9,
-  "minutes": 531,
-  "lessons": 17,
+  "hours": 11.5,
+  "minutes": 675,
+  "lessons": 18,
   "modules": [
    {
     "id": "security-thinking",
@@ -2003,13 +2168,13 @@ export const CATALOG = [
      },
      {
       "id": "defence-in-depth",
-      "title": "Defence in depth and least privilege"
+      "title": "Defence in depth, least privilege and zero trust"
      }
     ]
    },
    {
     "id": "identity-and-people",
-    "title": "Identity, access and people",
+    "title": "Identity, access and passwords",
     "lessons": [
      {
       "id": "authentication-vs-authorisation",
@@ -2017,79 +2182,96 @@ export const CATALOG = [
      },
      {
       "id": "storing-passwords",
-      "title": "Passwords: storing them and choosing them"
+      "title": "Passwords and password managers"
      },
      {
       "id": "mfa-and-sessions",
-      "title": "Multi-factor authentication and sessions"
-     },
-     {
-      "id": "phishing-and-social-engineering",
-      "title": "Phishing and social engineering"
+      "title": "MFA, passkeys and sessions"
      }
     ]
    },
    {
-    "id": "web-app-security",
-    "title": "Web application security",
+    "id": "people-devices-networks",
+    "title": "People, devices and networks",
     "lessons": [
      {
-      "id": "injection",
-      "title": "Injection and parameterised queries"
+      "id": "phishing-and-social-engineering",
+      "title": "Phishing and social engineering"
      },
      {
-      "id": "cross-site-scripting",
-      "title": "Cross-site scripting and output encoding"
+      "id": "secrets-and-updates",
+      "title": "Patching, hardening and secrets"
+     },
+     {
+      "id": "network-basics-for-defenders",
+      "title": "Network basics for defenders"
+     }
+    ]
+   },
+   {
+    "id": "web-and-app-risks",
+    "title": "Web and application risks",
+    "lessons": [
+     {
+      "id": "owasp-top-ten-overview",
+      "title": "The OWASP Top 10:2025 in plain language"
+     },
+     {
+      "id": "injection",
+      "title": "Untrusted input: injection and cross-site scripting"
      },
      {
       "id": "access-control-and-misconfiguration",
       "title": "Broken access control and security misconfiguration"
-     },
-     {
-      "id": "csrf-cookies-and-https",
-      "title": "CSRF, SameSite cookies and HTTPS"
      }
     ]
    },
    {
-    "id": "cryptography-basics",
-    "title": "Cryptography basics",
+    "id": "data-and-privacy",
+    "title": "Protecting data and privacy",
     "lessons": [
      {
       "id": "encoding-hashing-encryption",
       "title": "Encoding, hashing and encryption"
      },
      {
-      "id": "keys-and-signatures",
-      "title": "Symmetric keys, key pairs and digital signatures"
+      "id": "certificates-tls-and-safe-crypto",
+      "title": "HTTPS, certificates and using crypto safely"
      },
      {
-      "id": "certificates-tls-and-safe-crypto",
-      "title": "Certificates, TLS and using crypto safely"
+      "id": "privacy-and-data-protection",
+      "title": "Privacy and data protection"
      }
     ]
    },
    {
     "id": "secure-operations",
-    "title": "Secure development and operations",
+    "title": "Secure operations and response",
     "lessons": [
-     {
-      "id": "secrets-and-updates",
-      "title": "Secrets, dependencies and patching"
-     },
      {
       "id": "logging-monitoring-backups",
       "title": "Logging, monitoring and backups"
      },
      {
       "id": "incident-response-and-disclosure",
-      "title": "Incident response and responsible disclosure"
+      "title": "Incident response basics and responsible disclosure"
+     },
+     {
+      "id": "ethics-law-and-next-steps",
+      "title": "Ethics, law and next steps (course review)"
      }
     ]
    }
   ],
-  "projectTitle": "Threat model and security review of a small web app",
-  "outline": null
+  "projectTitle": "Security baseline for a small organisation",
+  "outline": [
+   "Thinking like a defender",
+   "Identity, access and passwords",
+   "People, devices and networks",
+   "Web and application risks",
+   "Protecting data and privacy",
+   "Secure operations and response"
+  ]
  },
  {
   "id": "databases-sql",
@@ -2706,6 +2888,165 @@ export const CATALOG = [
   ],
   "projectTitle": "Audit and remediate a course page",
   "outline": null
+ },
+ {
+  "id": "digital-forensics-incident-response",
+  "status": "draft",
+  "code": null,
+  "track": "Cybersecurity",
+  "title": "Digital Forensics and Incident Response",
+  "subtitle": "Detect, investigate, contain and learn from security incidents",
+  "summary": "Learn how defenders handle security incidents from the first alert to the lessons-learned review: preparation, log analysis and triage, evidence handling and hashing, timeline building, containment, recovery, notification and tabletop exercises.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "incident response",
+   "digital forensics",
+   "dfir",
+   "logging",
+   "log analysis",
+   "evidence",
+   "chain of custody",
+   "timeline",
+   "containment",
+   "breach notification",
+   "tabletop exercise",
+   "cybersecurity"
+  ],
+  "skills": [
+   "Run an incident through preparation, detection, analysis, containment, recovery and review",
+   "Triage alerts and scope an incident by pivoting across log sources",
+   "Collect and preserve digital evidence in order of volatility with SHA-256 hashes and chain of custody",
+   "Build a UTC timeline that merges authentication, web and cloud audit logs",
+   "Choose containment and recovery actions that balance evidence, business impact and attacker awareness",
+   "Prepare notification decisions, post-incident reviews and tabletop exercises"
+  ],
+  "prerequisites": [
+   "cybersecurity-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 14,
+  "minutes": 851,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "ir-foundations",
+    "title": "Incident response foundations",
+    "lessons": [
+     {
+      "id": "incident-response-lifecycle",
+      "title": "The incident response lifecycle"
+     },
+     {
+      "id": "preparation-and-playbooks",
+      "title": "Preparation, roles and playbooks"
+     },
+     {
+      "id": "authority-law-and-ethics",
+      "title": "Authority, law and ethics in a response"
+     }
+    ]
+   },
+   {
+    "id": "detection-triage",
+    "title": "Detection and triage",
+    "lessons": [
+     {
+      "id": "logs-and-telemetry",
+      "title": "Logs and telemetry as evidence"
+     },
+     {
+      "id": "alert-triage",
+      "title": "Alert triage and prioritisation"
+     },
+     {
+      "id": "indicators-and-scoping",
+      "title": "Indicators, pivoting and scoping"
+     }
+    ]
+   },
+   {
+    "id": "evidence-handling",
+    "title": "Evidence handling",
+    "lessons": [
+     {
+      "id": "forensic-principles",
+      "title": "Forensic principles and order of volatility"
+     },
+     {
+      "id": "evidence-integrity-hashing",
+      "title": "Evidence integrity and hashing"
+     },
+     {
+      "id": "chain-of-custody-notes",
+      "title": "Chain of custody and case notes"
+     }
+    ]
+   },
+   {
+    "id": "analysis",
+    "title": "Analysis",
+    "lessons": [
+     {
+      "id": "timeline-analysis",
+      "title": "Building a timeline"
+     },
+     {
+      "id": "host-artifacts",
+      "title": "Host artefacts: what endpoints remember"
+     },
+     {
+      "id": "network-cloud-evidence",
+      "title": "Network, identity and cloud evidence"
+     }
+    ]
+   },
+   {
+    "id": "contain-recover",
+    "title": "Containment and recovery",
+    "lessons": [
+     {
+      "id": "containment-strategies",
+      "title": "Containment strategies"
+     },
+     {
+      "id": "eradication-recovery",
+      "title": "Eradication and recovery"
+     },
+     {
+      "id": "communication-notification",
+      "title": "Communication and notification"
+     }
+    ]
+   },
+   {
+    "id": "learn-improve",
+    "title": "Learning and improvement",
+    "lessons": [
+     {
+      "id": "post-incident-review",
+      "title": "Blameless post-incident reviews"
+     },
+     {
+      "id": "tabletop-exercises",
+      "title": "Designing and running tabletop exercises"
+     },
+     {
+      "id": "dfir-review",
+      "title": "Course review and where next"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Investigate a synthetic incident",
+  "outline": [
+   "Incident response foundations",
+   "Detection and triage",
+   "Evidence handling",
+   "Analysis",
+   "Containment and recovery",
+   "Learning and improvement"
+  ]
  },
  {
   "id": "educational-app-usability-testing",
@@ -7703,6 +8044,171 @@ export const CATALOG = [
   ],
   "projectTitle": "A branching scenario for Northgate Homes' repairs line",
   "outline": null
+ },
+ {
+  "id": "secure-software-development",
+  "status": "draft",
+  "code": null,
+  "track": "Cybersecurity",
+  "title": "Secure Software Development",
+  "subtitle": "Design, build and ship code that resists attack",
+  "summary": "A practical, defensive course for developers: threat modelling at design time, handling untrusted input, authentication and sessions, access control in code, dependencies and secrets, security testing of your own app, security logging and handling vulnerability reports.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "secure coding",
+   "appsec",
+   "owasp",
+   "threat modelling",
+   "ssdf",
+   "input validation",
+   "sql injection",
+   "xss",
+   "authentication",
+   "sessions",
+   "access control",
+   "supply chain",
+   "secrets",
+   "security logging",
+   "vulnerability disclosure",
+   "cybersecurity"
+  ],
+  "skills": [
+   "Threat-model a feature at design time and track mitigations to completion",
+   "Validate untrusted input and prevent injection and cross-site scripting",
+   "Implement login, sessions and tokens using vetted libraries and safe defaults",
+   "Enforce and test object-level authorisation for every role",
+   "Manage dependencies, secrets and configuration securely",
+   "Write security logs that support detection without leaking data",
+   "Receive, triage and disclose vulnerability reports as a vendor"
+  ],
+  "prerequisites": [
+   "cybersecurity-fundamentals",
+   "javascript-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 15.5,
+  "minutes": 927,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "secure-sdlc",
+    "title": "Security across the lifecycle",
+    "lessons": [
+     {
+      "id": "secure-development-lifecycle",
+      "title": "Security in every phase: the SSDF and security requirements"
+     },
+     {
+      "id": "design-threat-modelling",
+      "title": "Threat modelling a feature at design time"
+     },
+     {
+      "id": "secure-design-principles",
+      "title": "Secure design principles"
+     }
+    ]
+   },
+   {
+    "id": "untrusted-input",
+    "title": "Handling untrusted input",
+    "lessons": [
+     {
+      "id": "input-validation",
+      "title": "Input validation that actually helps"
+     },
+     {
+      "id": "injection-prevention",
+      "title": "Preventing injection"
+     },
+     {
+      "id": "output-encoding-xss",
+      "title": "Output encoding and cross-site scripting"
+     }
+    ]
+   },
+   {
+    "id": "authn-sessions",
+    "title": "Authentication and sessions",
+    "lessons": [
+     {
+      "id": "implementing-authentication",
+      "title": "Implementing authentication"
+     },
+     {
+      "id": "sessions-and-tokens",
+      "title": "Sessions and tokens"
+     },
+     {
+      "id": "request-forgery",
+      "title": "Request forgery: CSRF and SSRF"
+     }
+    ]
+   },
+   {
+    "id": "access-control",
+    "title": "Access control in code",
+    "lessons": [
+     {
+      "id": "authorisation-models",
+      "title": "Authorisation models and a central policy"
+     },
+     {
+      "id": "object-level-authorisation",
+      "title": "Object-level authorisation and tenant isolation"
+     },
+     {
+      "id": "testing-access-control",
+      "title": "Testing access control for every role"
+     }
+    ]
+   },
+   {
+    "id": "supply-chain-config",
+    "title": "Dependencies, secrets and configuration",
+    "lessons": [
+     {
+      "id": "software-supply-chain",
+      "title": "The software supply chain"
+     },
+     {
+      "id": "secrets-management",
+      "title": "Secrets management"
+     },
+     {
+      "id": "secure-configuration-errors",
+      "title": "Secure configuration and error handling"
+     }
+    ]
+   },
+   {
+    "id": "verify-respond",
+    "title": "Verification, logging and response",
+    "lessons": [
+     {
+      "id": "security-testing",
+      "title": "Security testing of your own code"
+     },
+     {
+      "id": "security-logging",
+      "title": "Application security logging"
+     },
+     {
+      "id": "vulnerability-management-disclosure",
+      "title": "Handling vulnerability reports, and course review"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Harden a small notes API you build locally",
+  "outline": [
+   "Security across the lifecycle",
+   "Handling untrusted input",
+   "Authentication and sessions",
+   "Access control in code",
+   "Dependencies, secrets and configuration",
+   "Verification, logging and response"
+  ]
  },
  {
   "id": "spaced-practice-planning",

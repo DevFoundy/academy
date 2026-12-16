@@ -221,6 +221,22 @@ export async function lintCyberCourse(c, { knownCourseIds } = {}) {
   const multis = all.map((x) => x.q).filter((q) => q.type === "multi");
   const longestMulti = multis.filter(multiIsLongest).length;
   if (multis.length >= 4 && longestMulti / multis.length > 0.4) errors.push(`length cue: ${longestMulti}/${multis.length} multi-selects are answered by "pick the longest options"`);
+  // Same thresholds as the academy audit's assessment lint (A-03 and the multi-exclusion cue).
+  const oneWrong = multis.filter((q) => q.options.length - q.answers.length === 1).length;
+  if (multis.length && oneWrong / multis.length > 0.4) errors.push(`multi cue: ${oneWrong}/${multis.length} multi-selects have exactly one wrong option (max 40%)`);
+  if (multis.length >= 5) {
+    const raw = (o) => String(o).length;
+    const excl = (q, dir) => {
+      const w = q.options.length - q.answers.length;
+      const pick = new Set(q.options.map((_, i) => i).sort((a, b) => dir * (raw(q.options[b]) - raw(q.options[a]))).slice(0, w));
+      return q.options.every((_, i) => q.answers.includes(i) || pick.has(i));
+    };
+    for (const [dir, name] of [[1, "longest"], [-1, "shortest"]]) {
+      const n = multis.filter((q) => excl(q, dir)).length;
+      if (n / multis.length > 0.3) errors.push(`multi cue: the wrong options are exactly the ${name} ones in ${n}/${multis.length} multi-selects (max 30%)`);
+    }
+  }
+  for (const { q, where } of all) if ((q.options || []).some((o) => /^\s*(all|none|both|neither) of (the )?(above|these|them)\b/i.test(o))) errors.push(`${where}: avoid "all/none of the above" options`);
 
   // 5. Safety: URLs, offensive tooling, IP addresses, authorisation statements.
   const json = JSON.stringify(c);
