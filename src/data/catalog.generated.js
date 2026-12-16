@@ -1180,6 +1180,176 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "cicd-github-actions",
+  "status": "draft",
+  "code": null,
+  "track": "DevOps",
+  "title": "CI/CD with GitHub Actions",
+  "subtitle": "Build, test, secure and ship software with automated pipelines",
+  "summary": "Design GitHub Actions pipelines that test every pull request, cache dependencies, run matrix builds, guard secrets, publish container images and deploy through approved environments, then debug them when they fail.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "ci/cd",
+   "continuous integration",
+   "continuous delivery",
+   "github actions",
+   "devops",
+   "workflows",
+   "yaml",
+   "matrix builds",
+   "caching",
+   "secrets",
+   "oidc",
+   "supply chain security",
+   "dependabot",
+   "containers",
+   "ghcr",
+   "deployment",
+   "environments",
+   "releases",
+   "github pages",
+   "troubleshooting"
+  ],
+  "skills": [
+   "Design CI/CD pipelines with fast, reliable feedback",
+   "Write GitHub Actions workflows with triggers, filters, matrices and caching",
+   "Structure workflows with job dependencies, outputs, reusable workflows and composite actions",
+   "Harden workflows with least-privilege tokens, pinned actions and safe handling of untrusted input",
+   "Manage secrets, variables and environments, including approvals",
+   "Publish container images and releases, and deploy to GitHub Pages",
+   "Diagnose failed, flaky and slow pipeline runs"
+  ],
+  "prerequisites": [
+   "git-and-github",
+   "docker-containerisation"
+  ],
+  "updated": "2026-12",
+  "hours": 22,
+  "minutes": 1307,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "cicd-foundations",
+    "title": "CI/CD foundations",
+    "lessons": [
+     {
+      "id": "what-ci-cd-means",
+      "title": "What CI, continuous delivery and continuous deployment mean"
+     },
+     {
+      "id": "pipeline-stages-and-feedback",
+      "title": "Pipeline stages and fast feedback"
+     },
+     {
+      "id": "branches-prs-and-required-checks",
+      "title": "Branching, pull requests and required status checks"
+     },
+     {
+      "id": "anatomy-of-a-workflow",
+      "title": "Anatomy of a workflow: events, jobs, steps and runners"
+     }
+    ]
+   },
+   {
+    "id": "building-and-testing",
+    "title": "Building and testing automatically",
+    "lessons": [
+     {
+      "id": "triggers-and-filters",
+      "title": "Triggers and filters: choosing when workflows run"
+     },
+     {
+      "id": "runtimes-and-lockfiles",
+      "title": "Reproducible installs: runtimes, lockfiles and hashes"
+     },
+     {
+      "id": "caching-dependencies",
+      "title": "Caching dependencies without caching bugs"
+     },
+     {
+      "id": "matrix-builds-and-artifacts",
+      "title": "Matrix builds, test reports and artifacts"
+     }
+    ]
+   },
+   {
+    "id": "workflow-design",
+    "title": "Workflow design",
+    "lessons": [
+     {
+      "id": "needs-outputs-and-conditions",
+      "title": "Job dependencies, outputs and conditions"
+     },
+     {
+      "id": "reusable-workflows-and-composite-actions",
+      "title": "Reusable workflows and composite actions"
+     },
+     {
+      "id": "concurrency-and-service-containers",
+      "title": "Concurrency groups and service containers"
+     },
+     {
+      "id": "dependabot-and-maintenance",
+      "title": "Keeping dependencies and actions current with Dependabot"
+     }
+    ]
+   },
+   {
+    "id": "security-and-secrets",
+    "title": "Security and secrets",
+    "lessons": [
+     {
+      "id": "github-token-and-permissions",
+      "title": "GITHUB_TOKEN and least-privilege permissions"
+     },
+     {
+      "id": "secrets-variables-and-environments",
+      "title": "Secrets, variables and environments"
+     },
+     {
+      "id": "untrusted-input-and-risky-triggers",
+      "title": "Script injection and risky triggers"
+     },
+     {
+      "id": "supply-chain-oidc-and-leaks",
+      "title": "Pinning actions, OIDC credentials and responding to leaks"
+     }
+    ]
+   },
+   {
+    "id": "delivery-and-troubleshooting",
+    "title": "Delivery, deployment and troubleshooting",
+    "lessons": [
+     {
+      "id": "publishing-container-images",
+      "title": "Building and publishing container images to GHCR"
+     },
+     {
+      "id": "environments-and-approvals",
+      "title": "Environments, protection rules and staged deployments"
+     },
+     {
+      "id": "releases-pages-and-rollback",
+      "title": "Release automation, GitHub Pages and rollback"
+     },
+     {
+      "id": "debugging-failed-runs",
+      "title": "Debugging failed, flaky and slow runs"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Ship it safely: a complete CI/CD pipeline for a small web service",
+  "outline": [
+   "CI/CD foundations",
+   "Building and testing automatically",
+   "Workflow design",
+   "Security and secrets",
+   "Delivery, deployment and troubleshooting"
+  ]
+ },
+ {
   "id": "community-challenge-design",
   "status": "published",
   "code": "DFA-0794",
@@ -2706,6 +2876,169 @@ export const CATALOG = [
   ],
   "projectTitle": "Audit and remediate a course page",
   "outline": null
+ },
+ {
+  "id": "docker-containerisation",
+  "status": "draft",
+  "code": null,
+  "track": "DevOps",
+  "title": "Docker and Containerisation",
+  "subtitle": "Build, run and ship reproducible containers with Docker and Compose",
+  "summary": "Learn how containers work, write small and secure Dockerfiles, run and connect containers, describe multi-service apps with Docker Compose, handle configuration and secrets safely, and troubleshoot containers with a repeatable method.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "docker",
+   "containers",
+   "dockerfile",
+   "docker compose",
+   "images",
+   "volumes",
+   "container networking",
+   "multi-stage builds",
+   "container security",
+   "secrets",
+   "registry",
+   "devops",
+   "troubleshooting"
+  ],
+  "skills": [
+   "Explain how containers use namespaces, cgroups and layered filesystems",
+   "Write multi-stage Dockerfiles that build small, cache-friendly, non-root images",
+   "Run, inspect, configure and connect containers with volumes and networks",
+   "Describe multi-service applications with Docker Compose, healthchecks and profiles",
+   "Keep secrets out of images and pin dependencies for reproducible builds",
+   "Tag and publish images to a registry with a clear versioning strategy",
+   "Troubleshoot container failures from exit codes, logs and inspection"
+  ],
+  "prerequisites": [
+   "linux-command-line",
+   "git-and-github"
+  ],
+  "updated": "2026-12",
+  "hours": 21.5,
+  "minutes": 1292,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "why-containers",
+    "title": "Why containers",
+    "lessons": [
+     {
+      "id": "reproducible-environments",
+      "title": "The reproducible environment problem"
+     },
+     {
+      "id": "containers-vs-vms",
+      "title": "Containers versus virtual machines"
+     },
+     {
+      "id": "images-containers-registries",
+      "title": "Images, containers, registries and OCI"
+     },
+     {
+      "id": "first-docker-run",
+      "title": "Installing Docker safely and your first docker run"
+     }
+    ]
+   },
+   {
+    "id": "building-images",
+    "title": "Building images",
+    "lessons": [
+     {
+      "id": "dockerfile-instructions",
+      "title": "Dockerfile instructions that matter"
+     },
+     {
+      "id": "build-context-and-dockerignore",
+      "title": "The build context and .dockerignore"
+     },
+     {
+      "id": "layer-caching",
+      "title": "Layer caching and instruction order"
+     },
+     {
+      "id": "multi-stage-and-base-images",
+      "title": "Multi-stage builds and choosing a base image"
+     }
+    ]
+   },
+   {
+    "id": "running-containers",
+    "title": "Running and managing containers",
+    "lessons": [
+     {
+      "id": "container-lifecycle",
+      "title": "Lifecycle, logs, exec and inspect"
+     },
+     {
+      "id": "configuration-and-environment",
+      "title": "Configuring containers from the environment"
+     },
+     {
+      "id": "volumes-and-bind-mounts",
+      "title": "Volumes, bind mounts and persistent data"
+     },
+     {
+      "id": "container-networking",
+      "title": "Container networking and port publishing"
+     }
+    ]
+   },
+   {
+    "id": "docker-compose",
+    "title": "Multi-container apps with Docker Compose",
+    "lessons": [
+     {
+      "id": "compose-fundamentals",
+      "title": "Compose fundamentals: services, networks and volumes"
+     },
+     {
+      "id": "healthchecks-and-startup-order",
+      "title": "Healthchecks and reliable start-up order"
+     },
+     {
+      "id": "dev-and-prod-overrides",
+      "title": "Development and production overrides"
+     },
+     {
+      "id": "secrets-config-and-dependencies",
+      "title": "Secrets, configuration and dependency pinning"
+     }
+    ]
+   },
+   {
+    "id": "production-and-troubleshooting",
+    "title": "Production-minded containers and troubleshooting",
+    "lessons": [
+     {
+      "id": "container-security",
+      "title": "Container security: least privilege by default"
+     },
+     {
+      "id": "health-restarts-and-resources",
+      "title": "Healthchecks, restart policies and resource limits"
+     },
+     {
+      "id": "publishing-to-a-registry",
+      "title": "Tagging and publishing images to a registry"
+     },
+     {
+      "id": "troubleshooting-and-cleanup",
+      "title": "A troubleshooting method and safe cleanup"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Containerise a multi-service orders platform",
+  "outline": [
+   "Why containers",
+   "Building images",
+   "Running and managing containers",
+   "Multi-container apps with Docker Compose",
+   "Production-minded containers and troubleshooting"
+  ]
  },
  {
   "id": "educational-app-usability-testing",
@@ -5881,6 +6214,165 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "linux-command-line",
+  "status": "draft",
+  "code": null,
+  "track": "DevOps",
+  "title": "Linux and Command-Line Engineering",
+  "subtitle": "Work confidently and safely in the shell, then automate it",
+  "summary": "Learn to navigate a Unix-like system, process text with pipelines, manage permissions and processes, write robust shell scripts, and troubleshoot environments, services and networks from the command line.",
+  "school": "cs",
+  "level": "beginner",
+  "tags": [
+   "linux",
+   "command line",
+   "bash",
+   "shell scripting",
+   "terminal",
+   "permissions",
+   "processes",
+   "pipelines",
+   "grep",
+   "awk",
+   "environment variables",
+   "troubleshooting",
+   "devops"
+  ],
+  "skills": [
+   "Navigate and manage files on Unix-like systems safely",
+   "Build text-processing pipelines with grep, sed, awk, sort and find",
+   "Diagnose and fix permission, ownership and process problems",
+   "Write robust, idempotent bash scripts with argument parsing and exit codes",
+   "Set up reproducible development environments and keep secrets out of history and Git",
+   "Troubleshoot services, logs and network connections from the command line"
+  ],
+  "prerequisites": [],
+  "updated": "2026-12",
+  "hours": 18,
+  "minutes": 1068,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "shell-and-filesystem",
+    "title": "The shell and the filesystem",
+    "lessons": [
+     {
+      "id": "terminal-shell-kernel",
+      "title": "Terminals, shells and the kernel"
+     },
+     {
+      "id": "paths-and-navigation",
+      "title": "Paths, navigation and the filesystem hierarchy"
+     },
+     {
+      "id": "files-safely",
+      "title": "Working with files safely: copy, move, delete and globbing"
+     },
+     {
+      "id": "getting-help",
+      "title": "Getting help: man pages, --help and command types"
+     }
+    ]
+   },
+   {
+    "id": "text-and-pipelines",
+    "title": "Text, streams and pipelines",
+    "lessons": [
+     {
+      "id": "streams-and-redirection",
+      "title": "Standard streams and redirection"
+     },
+     {
+      "id": "pipes-and-filters",
+      "title": "Pipes and filters: sort, uniq, cut, wc, head and tail"
+     },
+     {
+      "id": "grep-sed-awk",
+      "title": "Searching and transforming text with grep, sed and awk"
+     },
+     {
+      "id": "find-and-xargs",
+      "title": "Finding files and acting on them safely: find and xargs"
+     }
+    ]
+   },
+   {
+    "id": "users-permissions-processes",
+    "title": "Users, permissions and processes",
+    "lessons": [
+     {
+      "id": "users-groups-sudo",
+      "title": "Users, groups and least privilege"
+     },
+     {
+      "id": "file-permissions-umask",
+      "title": "File permissions, chmod and the umask"
+     },
+     {
+      "id": "processes-and-signals",
+      "title": "Processes, jobs and signals"
+     },
+     {
+      "id": "exit-codes-and-chaining",
+      "title": "Exit codes and chaining commands"
+     }
+    ]
+   },
+   {
+    "id": "shell-scripting",
+    "title": "Shell scripting for automation",
+    "lessons": [
+     {
+      "id": "scripts-variables-quoting",
+      "title": "Scripts, variables and quoting"
+     },
+     {
+      "id": "conditionals-and-loops",
+      "title": "Conditionals, tests and loops"
+     },
+     {
+      "id": "functions-and-arguments",
+      "title": "Functions, arguments and getopts"
+     },
+     {
+      "id": "strict-mode-and-idempotency",
+      "title": "Strict mode, cleanup and idempotent scripts"
+     }
+    ]
+   },
+   {
+    "id": "systems-and-troubleshooting",
+    "title": "Environments, services and troubleshooting",
+    "lessons": [
+     {
+      "id": "environment-and-path",
+      "title": "Environment variables, PATH and dotfiles"
+     },
+     {
+      "id": "reproducible-environments-and-secrets",
+      "title": "Reproducible development environments and secrets hygiene"
+     },
+     {
+      "id": "packages-and-services",
+      "title": "Package managers, dependency pinning and services"
+     },
+     {
+      "id": "network-troubleshooting",
+      "title": "Networking from the command line and a troubleshooting method"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "logkit: a tested log-analysis and backup toolkit",
+  "outline": [
+   "The shell and the filesystem",
+   "Text, streams and pipelines",
+   "Users, permissions and processes",
+   "Shell scripting for automation",
+   "Environments, services and troubleshooting"
+  ]
+ },
+ {
   "id": "llms-explained",
   "status": "published",
   "code": null,
@@ -6581,6 +7073,175 @@ export const CATALOG = [
   ],
   "projectTitle": "Motivation diagnosis and support plan",
   "outline": null
+ },
+ {
+  "id": "open-source-collaboration",
+  "status": "draft",
+  "code": null,
+  "track": "DevOps",
+  "title": "Open-Source Development and Git Collaboration",
+  "subtitle": "Contribute to, and maintain, open-source projects with confidence",
+  "summary": "Go beyond everyday Git: choose and combine licences, curate history with rebase, bisect regressions, contribute upstream with clean pull requests, and run a healthy project with releases, CODEOWNERS and a secure supply chain.",
+  "school": "professional",
+  "level": "intermediate",
+  "tags": [
+   "open source",
+   "git",
+   "github",
+   "licensing",
+   "spdx",
+   "rebase",
+   "bisect",
+   "cherry-pick",
+   "reflog",
+   "worktree",
+   "pull requests",
+   "code review",
+   "codeowners",
+   "semantic versioning",
+   "conventional commits",
+   "changelog",
+   "dependabot",
+   "supply chain",
+   "maintainers",
+   "contributing"
+  ],
+  "skills": [
+   "Compare open-source licences and check SPDX licence expressions against a policy",
+   "Curate a clean commit history with interactive rebase, fixup commits and autosquash",
+   "Find regressions with git bisect run and recover lost work with the reflog",
+   "Contribute upstream with a fork, a rebased topic branch and a reviewable pull request",
+   "Set up a project with CONTRIBUTING, SECURITY, CODEOWNERS, templates and branch rules",
+   "Release with semantic versioning, Conventional Commits, tags and a changelog",
+   "Diagnose and fix rejected pushes, diverged branches and leaked secrets safely"
+  ],
+  "prerequisites": [
+   "git-and-github"
+  ],
+  "updated": "2026-12",
+  "hours": 22,
+  "minutes": 1315,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "how-open-source-works",
+    "title": "How open source works",
+    "lessons": [
+     {
+      "id": "licences-in-depth",
+      "title": "Open-source licences in depth"
+     },
+     {
+      "id": "licence-expressions-and-contributor-terms",
+      "title": "Licence compatibility, SPDX expressions and contributor terms"
+     },
+     {
+      "id": "governance-and-project-health",
+      "title": "Governance, roles and healthy-project signals"
+     },
+     {
+      "id": "finding-a-first-contribution",
+      "title": "Finding and claiming a good first contribution"
+     }
+    ]
+   },
+   {
+    "id": "advanced-git",
+    "title": "Advanced Git for collaborators",
+    "lessons": [
+     {
+      "id": "rebase-versus-merge",
+      "title": "Rebase versus merge: choosing a history policy"
+     },
+     {
+      "id": "curating-commits",
+      "title": "Curating commits with interactive rebase and autosquash"
+     },
+     {
+      "id": "cherry-pick-and-reflog",
+      "title": "Cherry-picks, backports and recovering with the reflog"
+     },
+     {
+      "id": "bisect-and-worktrees",
+      "title": "Finding regressions with bisect, and parallel work with worktrees"
+     }
+    ]
+   },
+   {
+    "id": "contribution-workflow",
+    "title": "The contribution workflow",
+    "lessons": [
+     {
+      "id": "keeping-a-fork-current",
+      "title": "The triangular workflow: keeping a fork and topic branch current"
+     },
+     {
+      "id": "reading-an-unfamiliar-codebase",
+      "title": "Reading an unfamiliar codebase"
+     },
+     {
+      "id": "great-pull-requests",
+      "title": "Writing a pull request maintainers want to merge"
+     },
+     {
+      "id": "force-with-lease-and-sign-off",
+      "title": "Updating a PR safely: force-with-lease, sign-offs and signed commits"
+     }
+    ]
+   },
+   {
+    "id": "maintaining-a-project",
+    "title": "Maintaining a project",
+    "lessons": [
+     {
+      "id": "repository-scaffolding",
+      "title": "Scaffolding a welcoming repository"
+     },
+     {
+      "id": "codeowners-and-rulesets",
+      "title": "CODEOWNERS, branch protection and rulesets"
+     },
+     {
+      "id": "triage-and-saying-no",
+      "title": "Triage, labels and saying no kindly"
+     },
+     {
+      "id": "semver-changelogs-releases",
+      "title": "Semantic versioning, Conventional Commits, changelogs and releases"
+     }
+    ]
+   },
+   {
+    "id": "sustainable-collaboration",
+    "title": "Sustainable collaboration and troubleshooting",
+    "lessons": [
+     {
+      "id": "dependencies-and-supply-chain",
+      "title": "Dependencies, supply chain and vulnerability disclosure"
+     },
+     {
+      "id": "docs-as-code",
+      "title": "Documentation as a product: docs as code"
+     },
+     {
+      "id": "monorepos-and-submodules",
+      "title": "Repository structure: monorepos, polyrepos and submodules"
+     },
+     {
+      "id": "troubleshooting-collaboration",
+      "title": "Troubleshooting collaboration problems"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Launch and contribute: a governed open-source library with a documented upstream contribution",
+  "outline": [
+   "How open source works",
+   "Advanced Git for collaborators",
+   "The contribution workflow",
+   "Maintaining a project",
+   "Sustainable collaboration and troubleshooting"
+  ]
  },
  {
   "id": "peer-mentor-program-basics",
@@ -9004,13 +9665,14 @@ export const CATALOG = [
   "track": null,
   "title": "Cloud Computing and Deployment",
   "subtitle": "",
-  "summary": "Static hosting, servers, containers, managed databases, CI/CD and the cost of running software.",
+  "summary": "Static hosting, servers, infrastructure as code, managed databases, monitoring and the cost of running software.",
   "school": "cs",
   "level": "intermediate",
   "tags": [],
   "skills": [],
   "prerequisites": [
-   "git-and-github"
+   "docker-containerisation",
+   "cicd-github-actions"
   ],
   "updated": null,
   "hours": null,
@@ -9020,9 +9682,9 @@ export const CATALOG = [
   "projectTitle": "Deploy a small web app with a CI pipeline and a rollback plan.",
   "outline": [
    "Hosting models compared",
-   "Containers",
-   "CI/CD pipelines",
-   "Configuration and secrets",
+   "Infrastructure as code",
+   "Managed databases and backups",
+   "Configuration and secrets in the cloud",
    "Monitoring and cost"
   ]
  },
@@ -9164,35 +9826,6 @@ export const CATALOG = [
    "Launch planning",
    "Feedback and analytics",
    "Maintenance and support"
-  ]
- },
- {
-  "id": "open-source-collaboration",
-  "status": "draft",
-  "code": null,
-  "track": null,
-  "title": "Open-Source Development and Collaboration",
-  "subtitle": "",
-  "summary": "Finding projects, reading unfamiliar code, contributing pull requests and maintaining communities.",
-  "school": "professional",
-  "level": "intermediate",
-  "tags": [],
-  "skills": [],
-  "prerequisites": [
-   "git-and-github"
-  ],
-  "updated": null,
-  "hours": null,
-  "minutes": null,
-  "lessons": 0,
-  "modules": [],
-  "projectTitle": "Make a documented contribution to an open-source project.",
-  "outline": [
-   "How open source works",
-   "Licences",
-   "Reading an unfamiliar codebase",
-   "Making a contribution",
-   "Maintaining a project"
   ]
  }
 ];
