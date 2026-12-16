@@ -6,9 +6,10 @@
  */
 import { test, expect } from "vitest";
 import { readFileSync } from "node:fs";
+import path from "node:path";
 import { runHtmlChecks } from "../../../src/core/harness.js";
 
-const exercises = JSON.parse(readFileSync(new URL("../generated/html-exercises.json", import.meta.url), "utf8"));
+const exercises = JSON.parse(readFileSync(path.join(process.cwd(), "generated/html-exercises.json"), "utf8"));
 const parse = (src) => new DOMParser().parseFromString(src, "text/html");
 
 test("there are HTML exercises to grade", () => {
