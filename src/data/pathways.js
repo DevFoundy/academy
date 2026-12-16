@@ -36,7 +36,7 @@ export const PATHWAYS = [
     title: "Foundations of Computer Science",
     tagline: "The durable ideas that make you a stronger engineer in any language.",
     outcome: "You can reason about efficiency, data and security from first principles.",
-    courses: ["programming-fundamentals", "python-for-beginners", "algorithms-data-structures", "databases-sql", "cybersecurity-fundamentals", "cs-fundamentals", "computer-networks"],
+    courses: ["programming-fundamentals", "python-for-beginners", "algorithms-data-structures", "databases-sql", "cybersecurity-fundamentals", "cs-fundamentals", "operating-systems-fundamentals", "computer-networks", "compilers-interpreters", "advanced-algorithms-data-structures"],
   },
   {
     id: "educational-technology",

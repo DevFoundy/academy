@@ -123,21 +123,12 @@ export const DRAFTS = [
     title: "Computer Science Fundamentals",
     school: "cs",
     level: "beginner",
-    summary: "Binary, logic, memory, operating systems and how a program becomes something a CPU runs.",
+    summary: "Binary, logic, memory and the CPU: how information is represented and how a machine executes instructions.",
     prerequisites: ["programming-fundamentals"],
-    outline: ["Representing information", "Logic and circuits", "Memory and the CPU", "Operating systems", "Compilers and interpreters"],
-    project: "Trace a small program from source code to machine operations.",
-  },
-  {
-    id: "computer-networks",
-    status: "draft",
-    title: "Computer Networks",
-    school: "cs",
-    level: "intermediate",
-    summary: "Packets, addressing, TCP/IP, DNS, HTTP and TLS — what really happens when you load a page.",
-    prerequisites: ["cs-fundamentals"],
-    outline: ["Layers and packets", "Addressing and routing", "TCP and UDP", "DNS and HTTP", "TLS and network security"],
-    project: "Diagnose a set of simulated network faults with standard tools.",
+    // Operating systems and compilers/interpreters moved to their own courses
+    // (operating-systems-fundamentals, compilers-interpreters) in the Core Computer Science expansion.
+    outline: ["Representing information", "Logic and circuits", "Memory and the CPU", "Machine instructions and the fetch-decode-execute cycle"],
+    project: "Trace a small program's data and instructions through memory and the CPU, step by step.",
   },
   {
     id: "cloud-deployment",

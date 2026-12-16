@@ -214,6 +214,166 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "advanced-algorithms-data-structures",
+  "status": "draft",
+  "code": null,
+  "track": "Core Computer Science",
+  "title": "Advanced Data Structures and Algorithms",
+  "subtitle": "Prove costs, engineer faster structures and design new algorithms",
+  "summary": "Go beyond the classic toolkit: analyse recursive and amortised costs, build heaps, balanced trees, union-find, tries and range-query trees, and design greedy, dynamic-programming, flow and graph algorithms with proofs of their cost.",
+  "school": "cs",
+  "level": "advanced",
+  "tags": [
+   "algorithms",
+   "data structures",
+   "complexity analysis",
+   "dynamic programming",
+   "graph algorithms",
+   "heaps",
+   "balanced trees",
+   "python"
+  ],
+  "skills": [
+   "Solve divide-and-conquer recurrences and verify them by counting operations",
+   "Analyse amortised and expected running times",
+   "Implement heaps, union-find, tries, segment trees and Fenwick trees",
+   "Design greedy and dynamic-programming algorithms and argue their correctness",
+   "Apply topological sort, minimum spanning trees, Bellman-Ford, Floyd-Warshall and maximum flow",
+   "Recognise NP-hard problems and choose a practical coping strategy"
+  ],
+  "prerequisites": [
+   "algorithms-data-structures"
+  ],
+  "updated": "2026-12",
+  "hours": 20,
+  "minutes": 1199,
+  "lessons": 21,
+  "modules": [
+   {
+    "id": "analysis-toolkit",
+    "title": "The analysis toolkit",
+    "lessons": [
+     {
+      "id": "recurrences-master-theorem",
+      "title": "Recurrences, recursion trees and the master theorem"
+     },
+     {
+      "id": "amortised-analysis",
+      "title": "Amortised analysis: aggregate, accounting and potential"
+     },
+     {
+      "id": "randomised-algorithms",
+      "title": "Randomised algorithms and expected running time"
+     },
+     {
+      "id": "sorting-lower-bound",
+      "title": "Lower bounds: why comparison sorting needs n log n"
+     }
+    ]
+   },
+   {
+    "id": "advanced-data-structures",
+    "title": "Advanced data structures",
+    "lessons": [
+     {
+      "id": "binary-heaps",
+      "title": "Binary heaps and priority queues"
+     },
+     {
+      "id": "balanced-search-trees",
+      "title": "Self-balancing search trees: AVL and red-black"
+     },
+     {
+      "id": "b-trees",
+      "title": "B-trees and designing for disks and caches"
+     },
+     {
+      "id": "union-find",
+      "title": "Disjoint sets: union-find"
+     }
+    ]
+   },
+   {
+    "id": "strings-and-range-queries",
+    "title": "Strings and range queries",
+    "lessons": [
+     {
+      "id": "tries",
+      "title": "Tries and prefix search"
+     },
+     {
+      "id": "segment-trees",
+      "title": "Segment trees: range queries with point updates"
+     },
+     {
+      "id": "fenwick-trees",
+      "title": "Fenwick trees and the lowbit trick"
+     },
+     {
+      "id": "string-matching",
+      "title": "String matching: KMP and Rabin-Karp"
+     }
+    ]
+   },
+   {
+    "id": "design-paradigms",
+    "title": "Algorithm design paradigms",
+    "lessons": [
+     {
+      "id": "greedy-algorithms",
+      "title": "Greedy algorithms and exchange arguments"
+     },
+     {
+      "id": "dynamic-programming-method",
+      "title": "The dynamic programming method: LCS and edit distance"
+     },
+     {
+      "id": "knapsack",
+      "title": "Knapsack, pseudo-polynomial time and reconstruction"
+     },
+     {
+      "id": "divide-and-conquer",
+      "title": "Divide and conquer beyond sorting: Karatsuba multiplication"
+     }
+    ]
+   },
+   {
+    "id": "advanced-graphs-intractability",
+    "title": "Advanced graph algorithms and intractability",
+    "lessons": [
+     {
+      "id": "topological-sort-scc",
+      "title": "Topological sort and strongly connected components"
+     },
+     {
+      "id": "minimum-spanning-trees",
+      "title": "Minimum spanning trees: Kruskal and Prim"
+     },
+     {
+      "id": "shortest-paths-general",
+      "title": "Shortest paths beyond Dijkstra: Bellman-Ford and Floyd-Warshall"
+     },
+     {
+      "id": "maximum-flow",
+      "title": "Maximum flow and minimum cut"
+     },
+     {
+      "id": "p-np-and-coping",
+      "title": "P, NP, NP-completeness and how to cope"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Algorithm engineering portfolio: a depot logistics planner",
+  "outline": [
+   "The analysis toolkit",
+   "Advanced data structures",
+   "Strings and range queries",
+   "Algorithm design paradigms",
+   "Advanced graph algorithms and intractability"
+  ]
+ },
+ {
   "id": "ai-assisted-development",
   "status": "published",
   "code": null,
@@ -1491,6 +1651,320 @@ export const CATALOG = [
   ],
   "projectTitle": "A community knowledge base plan with seed content",
   "outline": null
+ },
+ {
+  "id": "compilers-interpreters",
+  "status": "draft",
+  "code": null,
+  "track": "Core Computer Science",
+  "title": "Compiler and Interpreter Fundamentals",
+  "subtitle": "Build a small language from lexer to virtual machine",
+  "summary": "Learn how source code becomes a running program: lexing, parsing, scope and type checking, interpreters, bytecode virtual machines, optimisation and garbage collection, by building one small language end to end in Python.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "compilers",
+   "interpreters",
+   "parsing",
+   "lexing",
+   "bytecode",
+   "virtual machines",
+   "garbage collection",
+   "python"
+  ],
+  "skills": [
+   "Write a hand-built lexer and a recursive-descent parser for a small language",
+   "Design grammars that encode precedence and associativity without ambiguity",
+   "Implement scope resolution, static checks and a tree-walking interpreter with closures",
+   "Compile abstract syntax trees to stack bytecode and run it on a virtual machine",
+   "Apply constant folding, dead-code elimination and liveness analysis to simple IR",
+   "Explain how real engines such as CPython, V8 and HotSpot manage memory and use JIT compilation"
+  ],
+  "prerequisites": [
+   "programming-fundamentals",
+   "python-for-beginners"
+  ],
+  "updated": "2026-12",
+  "hours": 21,
+  "minutes": 1262,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "source-to-tokens",
+    "title": "From source to execution",
+    "lessons": [
+     {
+      "id": "source-to-execution",
+      "title": "From source code to a running program"
+     },
+     {
+      "id": "regular-languages",
+      "title": "Regular languages: the theory behind tokens"
+     },
+     {
+      "id": "finite-automata",
+      "title": "Finite automata: DFAs, NFAs and simulation"
+     },
+     {
+      "id": "hand-written-lexer",
+      "title": "Writing a lexer by hand"
+     }
+    ]
+   },
+   {
+    "id": "syntax-and-parsing",
+    "title": "Syntax: grammars and parsers",
+    "lessons": [
+     {
+      "id": "context-free-grammars",
+      "title": "Context-free grammars, BNF and parse trees"
+     },
+     {
+      "id": "ambiguity-precedence",
+      "title": "Ambiguity, precedence and associativity"
+     },
+     {
+      "id": "recursive-descent",
+      "title": "Recursive-descent parsing and error recovery"
+     },
+     {
+      "id": "pratt-parsing",
+      "title": "Shift-reduce intuition and Pratt parsing"
+     }
+    ]
+   },
+   {
+    "id": "meaning",
+    "title": "Meaning: trees, scope, types and interpretation",
+    "lessons": [
+     {
+      "id": "abstract-syntax-trees",
+      "title": "Abstract syntax trees"
+     },
+     {
+      "id": "scope-environments",
+      "title": "Scope, environments and symbol tables"
+     },
+     {
+      "id": "type-checking",
+      "title": "Static type checking"
+     },
+     {
+      "id": "tree-walking-interpreter",
+      "title": "A tree-walking interpreter with closures"
+     }
+    ]
+   },
+   {
+    "id": "code-generation",
+    "title": "Code generation: IR, bytecode and machines",
+    "lessons": [
+     {
+      "id": "intermediate-representations",
+      "title": "Intermediate representations: TAC, CFGs and SSA"
+     },
+     {
+      "id": "bytecode-vm",
+      "title": "Stack bytecode and a virtual machine"
+     },
+     {
+      "id": "stack-frames",
+      "title": "Stack frames, calls and recursion"
+     },
+     {
+      "id": "register-allocation",
+      "title": "Register machines and register allocation"
+     }
+    ]
+   },
+   {
+    "id": "optimisation-and-runtime",
+    "title": "Optimisation and runtime systems",
+    "lessons": [
+     {
+      "id": "local-optimisations",
+      "title": "Local optimisations: folding, propagation, CSE and DCE"
+     },
+     {
+      "id": "liveness-analysis",
+      "title": "Data-flow analysis: computing liveness"
+     },
+     {
+      "id": "garbage-collection",
+      "title": "Memory management and garbage collection"
+     },
+     {
+      "id": "jit-and-real-engines",
+      "title": "JIT compilation and real language engines"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Build a complete small language",
+  "outline": [
+   "From source to execution",
+   "Syntax: grammars and parsers",
+   "Meaning: trees, scope, types and interpretation",
+   "Code generation: IR, bytecode and machines",
+   "Optimisation and runtime systems"
+  ]
+ },
+ {
+  "id": "computer-networks",
+  "status": "draft",
+  "code": null,
+  "track": "Core Computer Science",
+  "title": "Computer Networking",
+  "subtitle": "How data really moves from one program to another across the Internet",
+  "summary": "Follow a message down the protocol stack and across the Internet: delays and throughput, Ethernet and ARP, IP addressing and routing, UDP and TCP, DNS and HTTP, TLS, and a practical method for diagnosing network faults.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "networking",
+   "tcp/ip",
+   "routing",
+   "subnetting",
+   "tcp",
+   "dns",
+   "http",
+   "tls"
+  ],
+  "skills": [
+   "Calculate transmission, propagation and queuing delay, throughput and bandwidth-delay product",
+   "Subnet IPv4 networks and implement longest-prefix-match forwarding in Python",
+   "Explain how TCP achieves reliable, flow-controlled and congestion-controlled delivery",
+   "Build and parse protocol messages (checksums, DNS queries, HTTP requests) from raw bytes",
+   "Explain what TLS, firewalls and VPNs protect against and where they fall short",
+   "Diagnose network faults methodically with ping, traceroute, dig, curl and ss"
+  ],
+  "prerequisites": [
+   "programming-fundamentals",
+   "python-for-beginners"
+  ],
+  "updated": "2026-12",
+  "hours": 19,
+  "minutes": 1147,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "foundations",
+    "title": "Foundations: delay, layers and the link",
+    "lessons": [
+     {
+      "id": "packets-and-delay",
+      "title": "Packet switching and the four delays"
+     },
+     {
+      "id": "layering-and-encapsulation",
+      "title": "Layering and encapsulation"
+     },
+     {
+      "id": "framing-and-error-detection",
+      "title": "Framing and error detection"
+     },
+     {
+      "id": "ethernet-switches-arp",
+      "title": "Ethernet, switches and ARP"
+     }
+    ]
+   },
+   {
+    "id": "network-layer",
+    "title": "The network layer: addressing and routing",
+    "lessons": [
+     {
+      "id": "ipv4-and-cidr",
+      "title": "IPv4 addressing and CIDR subnetting"
+     },
+     {
+      "id": "longest-prefix-match",
+      "title": "Forwarding tables and longest-prefix match"
+     },
+     {
+      "id": "routing-algorithms",
+      "title": "Routing algorithms: link state and distance vector"
+     },
+     {
+      "id": "nat-icmp-ipv6",
+      "title": "NAT, ICMP and IPv6"
+     }
+    ]
+   },
+   {
+    "id": "transport-layer",
+    "title": "The transport layer: UDP and TCP",
+    "lessons": [
+     {
+      "id": "ports-sockets-udp",
+      "title": "Ports, sockets and UDP"
+     },
+     {
+      "id": "reliable-delivery",
+      "title": "Reliable delivery: stop-and-wait, Go-Back-N and selective repeat"
+     },
+     {
+      "id": "tcp-connections",
+      "title": "TCP: handshake, sequence numbers and flow control"
+     },
+     {
+      "id": "congestion-control",
+      "title": "TCP congestion control"
+     }
+    ]
+   },
+   {
+    "id": "application-layer",
+    "title": "The application layer: DNS, HTTP and sockets",
+    "lessons": [
+     {
+      "id": "dns",
+      "title": "DNS: names, resolvers and the message format"
+     },
+     {
+      "id": "http-versions",
+      "title": "HTTP/1.1, HTTP/2 and HTTP/3"
+     },
+     {
+      "id": "socket-programming",
+      "title": "Socket programming and message framing"
+     },
+     {
+      "id": "caching-cdns-performance",
+      "title": "Caching, CDNs and page-load performance"
+     }
+    ]
+   },
+   {
+    "id": "security-and-operations",
+    "title": "Security and operations",
+    "lessons": [
+     {
+      "id": "tls",
+      "title": "TLS: confidentiality, integrity and authentication"
+     },
+     {
+      "id": "network-attacks",
+      "title": "Common network attacks and their defences"
+     },
+     {
+      "id": "firewalls-vpns-segmentation",
+      "title": "Firewalls, VPNs and network segmentation"
+     },
+     {
+      "id": "troubleshooting",
+      "title": "A troubleshooting method and its tools"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Network diagnostics toolkit and fault report",
+  "outline": [
+   "Foundations: delay, layers and the link",
+   "The network layer: addressing and routing",
+   "The transport layer: UDP and TCP",
+   "The application layer: DNS, HTTP and sockets",
+   "Security and operations"
+  ]
  },
  {
   "id": "create-a-complete-mini-course",
@@ -6583,6 +7057,165 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "operating-systems-fundamentals",
+  "status": "draft",
+  "code": null,
+  "track": "Core Computer Science",
+  "title": "Operating Systems Fundamentals",
+  "subtitle": "How the kernel shares one machine safely among many programs",
+  "summary": "Learn how an operating system runs processes, schedules the CPU, coordinates threads, manages memory and stores files, by tracing each mechanism step by step and simulating it in Python.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "operating systems",
+   "processes",
+   "cpu scheduling",
+   "concurrency",
+   "deadlock",
+   "virtual memory",
+   "paging",
+   "file systems",
+   "linux"
+  ],
+  "skills": [
+   "Trace system calls, interrupts and process lifecycles through user and kernel mode",
+   "Simulate and compare CPU scheduling policies using turnaround, waiting and response time",
+   "Identify race conditions and apply locks, semaphores and condition variables",
+   "Detect and avoid deadlock, including running the banker's safety algorithm",
+   "Translate virtual addresses and size page tables, TLBs and effective access times",
+   "Compare page-replacement policies and explain thrashing and working sets",
+   "Explain how file systems store data and recover from crashes with journaling"
+  ],
+  "prerequisites": [
+   "programming-fundamentals",
+   "python-for-beginners"
+  ],
+  "updated": "2026-12",
+  "hours": 19,
+  "minutes": 1148,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "what-an-os-does",
+    "title": "What an operating system does",
+    "lessons": [
+     {
+      "id": "kernel-mode-and-system-calls",
+      "title": "Kernel mode, user mode and system calls"
+     },
+     {
+      "id": "interrupts-traps-exceptions",
+      "title": "Interrupts, traps and exceptions"
+     },
+     {
+      "id": "processes-and-address-spaces",
+      "title": "Processes and their address spaces"
+     },
+     {
+      "id": "process-lifecycle",
+      "title": "Process lifecycle: fork, exec, wait and exit"
+     }
+    ]
+   },
+   {
+    "id": "cpu-scheduling",
+    "title": "CPU scheduling",
+    "lessons": [
+     {
+      "id": "context-switches-and-metrics",
+      "title": "Context switches and scheduling metrics"
+     },
+     {
+      "id": "fcfs-sjf-srtf",
+      "title": "FCFS, SJF and SRTF"
+     },
+     {
+      "id": "round-robin",
+      "title": "Round robin and the quantum trade-off"
+     },
+     {
+      "id": "priority-mlfq-multicore",
+      "title": "Priority, MLFQ and multicore scheduling"
+     }
+    ]
+   },
+   {
+    "id": "concurrency",
+    "title": "Concurrency",
+    "lessons": [
+     {
+      "id": "threads-vs-processes",
+      "title": "Threads versus processes"
+     },
+     {
+      "id": "race-conditions",
+      "title": "Race conditions and critical sections"
+     },
+     {
+      "id": "locks-semaphores-condition-variables",
+      "title": "Locks, semaphores and condition variables"
+     },
+     {
+      "id": "deadlock",
+      "title": "Deadlock: conditions, prevention, avoidance and detection"
+     }
+    ]
+   },
+   {
+    "id": "memory-management",
+    "title": "Memory management",
+    "lessons": [
+     {
+      "id": "address-translation-segmentation",
+      "title": "Address translation, base and bounds, and segmentation"
+     },
+     {
+      "id": "paging-and-page-tables",
+      "title": "Paging and page tables"
+     },
+     {
+      "id": "tlbs-and-effective-access-time",
+      "title": "TLBs and effective access time"
+     },
+     {
+      "id": "virtual-memory-and-replacement",
+      "title": "Virtual memory, page replacement and thrashing"
+     }
+    ]
+   },
+   {
+    "id": "storage-files-protection",
+    "title": "Storage, files and protection",
+    "lessons": [
+     {
+      "id": "disks-ssds-and-io",
+      "title": "Disks, SSDs and I/O"
+     },
+     {
+      "id": "file-systems-and-inodes",
+      "title": "File systems: inodes, directories and path lookup"
+     },
+     {
+      "id": "crash-consistency-journaling",
+      "title": "Crash consistency: fsck and journaling"
+     },
+     {
+      "id": "protection-and-isolation",
+      "title": "Protection and isolation: permissions, VMs and containers"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "OS simulator lab: schedulers and page replacement",
+  "outline": [
+   "What an operating system does",
+   "CPU scheduling",
+   "Concurrency",
+   "Memory management",
+   "Storage, files and protection"
+  ]
+ },
+ {
   "id": "peer-mentor-program-basics",
   "status": "published",
   "code": "DFA-0793",
@@ -8946,7 +9579,7 @@ export const CATALOG = [
   "track": null,
   "title": "Computer Science Fundamentals",
   "subtitle": "",
-  "summary": "Binary, logic, memory, operating systems and how a program becomes something a CPU runs.",
+  "summary": "Binary, logic, memory and the CPU: how information is represented and how a machine executes instructions.",
   "school": "cs",
   "level": "beginner",
   "tags": [],
@@ -8959,42 +9592,12 @@ export const CATALOG = [
   "minutes": null,
   "lessons": 0,
   "modules": [],
-  "projectTitle": "Trace a small program from source code to machine operations.",
+  "projectTitle": "Trace a small program's data and instructions through memory and the CPU, step by step.",
   "outline": [
    "Representing information",
    "Logic and circuits",
    "Memory and the CPU",
-   "Operating systems",
-   "Compilers and interpreters"
-  ]
- },
- {
-  "id": "computer-networks",
-  "status": "draft",
-  "code": null,
-  "track": null,
-  "title": "Computer Networks",
-  "subtitle": "",
-  "summary": "Packets, addressing, TCP/IP, DNS, HTTP and TLS — what really happens when you load a page.",
-  "school": "cs",
-  "level": "intermediate",
-  "tags": [],
-  "skills": [],
-  "prerequisites": [
-   "cs-fundamentals"
-  ],
-  "updated": null,
-  "hours": null,
-  "minutes": null,
-  "lessons": 0,
-  "modules": [],
-  "projectTitle": "Diagnose a set of simulated network faults with standard tools.",
-  "outline": [
-   "Layers and packets",
-   "Addressing and routing",
-   "TCP and UDP",
-   "DNS and HTTP",
-   "TLS and network security"
+   "Machine instructions and the fetch-decode-execute cycle"
   ]
  },
  {
