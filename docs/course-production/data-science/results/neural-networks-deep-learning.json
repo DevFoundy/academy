@@ -1,0 +1,204 @@
+{
+  "id": "neural-networks-deep-learning",
+  "file": "content/courses/neural-networks-deep-learning.js",
+  "schema": {
+    "errors": [],
+    "warnings": [],
+    "lessons": 20,
+    "exercises": 20,
+    "hours": 15.5
+  },
+  "lint": {
+    "checks": {
+      "bestLength": null,
+      "keyLongest": null,
+      "testWise": null,
+      "rankPass": null,
+      "rankBalance": null,
+      "multiOneWrong": null,
+      "multiLength": null,
+      "justification": null,
+      "reasonGap": null,
+      "reasonTestWise": null,
+      "multiExclusion": null,
+      "feedback": null,
+      "structure": null,
+      "letterRefs": null,
+      "allNone": null,
+      "explain": null,
+      "duplicates": null
+    },
+    "keyIsLongestShare": 0.354,
+    "rankShare": {
+      "1": 0.354,
+      "2": 0.205,
+      "3": 0.257,
+      "4": 0.184,
+      "5": 0
+    },
+    "reasonGap": 0
+  },
+  "python": [
+    {
+      "lesson": "vectorised-forward-pass",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "X (4, 3) H (4, 5) Z (4, 2)\nloop matches matrix: True\nparameters: 32\nfirst row of Z: [-0.007, -0.047]"
+    },
+    {
+      "lesson": "activations-non-linearity",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "same outputs: True | merged weight shape: (2, 1)\nidentity test accuracy: 0.617\nrelu     test accuracy: 0.972\ntanh     test accuracy: 0.972"
+    },
+    {
+      "lesson": "losses-stable-softmax",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "stable, small: [0.659, 0.2424, 0.0986]\nstable, large: [0.659, 0.2424, 0.0986]\nnaive,  large: [nan, nan, nan]\nloss, correct class 0: 0.417\nloss, correct class 2: 2.317\nloss, confident and wrong: 50.0"
+    },
+    {
+      "lesson": "datasets-for-deep-learning",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "images: (1797, 8, 8) | flattened: (1797, 64)\npixel values: 0 to 16 | missing: 0\nexamples per class: min 174 max 183\nexact duplicate images: 0\nalways-zero pixels: 3 of 64\nDESCR: This is a copy of the test set of the UCI ML hand-written digits datasets\nDESCR: total of 43 people, 30 contributed to the training set and different 13\nwriter id column provided: False"
+    },
+    {
+      "lesson": "chain-rule-computational-graphs",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "z=0.5000 a=0.6225 loss=0.1425\nchain rule dL/dw = -0.354894, dL/db = -0.177447\nfinite difference dL/dw = -0.354894"
+    },
+    {
+      "lesson": "backprop-mlp-numpy",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "epoch   1  loss 0.6151  train accuracy 0.718\nepoch  10  loss 0.3163  train accuracy 0.873\nepoch 100  loss 0.2536  train accuracy 0.892\nepoch 500  loss 0.1005  train accuracy 0.960"
+    },
+    {
+      "lesson": "gradient-checking",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "correct W1:6e-11 b1:3e-10 W2:1e-09 b2:4e-11\nbuggy W1:1e+00 b1:6e-01 W2:1e-09 b2:4e-11"
+    },
+    {
+      "lesson": "sgd-momentum-adam",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "sgd      lr=0.035 step 10: 3.24e-01  step 50: 1.42e-02  step 100: 4.02e-04\nsgd      lr=0.041 step 10: 6.65e+01  step 50: 3.29e+03  step 100: 4.32e+05\nmomentum lr=0.005 step 10: 3.25e+00  step 50: 5.85e-02  step 100: 7.43e-06\nadam     lr=0.1   step 10: 1.48e-01  step 50: 5.92e-04  step 100: 2.20e-04"
+    },
+    {
+      "lesson": "initialisation-vanishing-gradients",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "sigmoid std 1/sqrt(n)  last-layer activation std 1.2e-01 | grad norm layer 1 3.5e-06, layer 10 1.6e+01, ratio 2.2e-07\nrelu    std 0.01       last-layer activation std 8.5e-12 | grad norm layer 1 2.2e-09, layer 10 9.5e-09, ratio 2.3e-01\nrelu    He sqrt(2/n)   last-layer activation std 7.9e-01 | grad norm layer 1 1.6e+01, layer 10 7.1e+01, ratio 2.3e-01"
+    },
+    {
+      "lesson": "normalisation",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "raw          lr=1e-06  loss after 300 steps 0.602\nraw          lr=1e-05  loss after 300 steps 0.650\nraw          lr=1e-04  loss after 300 steps 5.822\nstandardised lr=1e+00  loss after 300 steps 0.466\nbefore BN mean/std: [4.68, 5.24, 5.24, 5.58] [2.71, 2.69, 2.87, 3.06]\nafter  BN mean/std: [0.0, 0.0, 0.0, 0.0] [1.0, 1.0, 1.0, 1.0]"
+    },
+    {
+      "lesson": "regularisation",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "no regularisation  final: train loss 0.006 val loss 0.225 val acc 0.942 | lowest val loss 0.215 at epoch 105 (val acc 0.937)\nweight decay 1e-3  final: train loss 0.016 val loss 0.214 val acc 0.945 | lowest val loss 0.213 at epoch 294 (val acc 0.945)\nweight decay 1e-2  final: train loss 0.133 val loss 0.289 val acc 0.942 | lowest val loss 0.285 at epoch 240 (val acc 0.945)\ndropout keep 0.5   final: train loss 0.003 val loss 0.209 val acc 0.940 | lowest val loss 0.191 at epoch 207 (val acc 0.943)"
+    },
+    {
+      "lesson": "reproducibility-debugging",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "seed 0 twice, identical weights: True\nval accuracy over seeds 0-4: [0.976, 0.98, 0.976, 0.98, 0.98] | range 0.004\ntrain accuracy on 20 examples: 1.0\nshuffled labels: train 0.718, val 0.128"
+    },
+    {
+      "lesson": "convolution-from-scratch",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "input (8, 8) -> output (6, 6)\nloop and fast versions agree: True\noutput row 3: [-1.94, 0.81, 1.88, -1.81, -1.38, 1.81]\nparameters: 3x3 kernel 9 | dense 64 -> 36 layer 2304"
+    },
+    {
+      "lesson": "cnn-digits",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "mlp                       3385 parameters | test accuracy 0.974 | shifted test accuracy 0.467\ncnn                       2970 parameters | test accuracy 0.981 | shifted test accuracy 0.494\nmlp + shift augmentation  3385 parameters | test accuracy 0.954 | shifted test accuracy 0.969\ncnn + shift augmentation  2970 parameters | test accuracy 0.974 | shifted test accuracy 0.978"
+    },
+    {
+      "lesson": "sequence-models",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "recurrent scale 0.5: ||dh_30/dh_t|| at 1, 10, 29 steps back: 1.7e+00, 2.0e-03, 6.2e-09\nrecurrent scale 1.0: ||dh_30/dh_t|| at 1, 10, 29 steps back: 3.3e+00, 5.5e-01, 5.0e-02\nrecurrent scale 3.0: ||dh_30/dh_t|| at 1, 10, 29 steps back: 6.7e+00, 3.7e+01, 6.6e+01\n4 layers, no dilation: 9 time steps\n4 layers, dilations 1, 2, 4, 8: 31 time steps"
+    },
+    {
+      "lesson": "embeddings-autoencoders",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "lookup equals one-hot @ E: True\ntest reconstruction MSE: autoencoder 0.02451, PCA 0.02450, predicting the mean 0.0739\nlogistic regression accuracy: raw 64 pixels 0.970, 8-d autoencoder codes 0.878"
+    },
+    {
+      "lesson": "pytorch-from-numpy",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "autograd matches the manual gradient: True\nparameters: 4810\ntest accuracy: 0.97"
+    },
+    {
+      "lesson": "pytorch-from-numpy",
+      "block": 2,
+      "kind": "illustrative",
+      "ok": true
+    },
+    {
+      "lesson": "evaluation-and-limitations",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "trained without stamp train 1.000 | test, no stamp 0.877 | test, stamp on the 3s 0.816\ntrained with stamp    train 1.000 | test, no stamp 0.721 | test, stamp on the 3s 0.296"
+    },
+    {
+      "lesson": "evaluation-and-limitations",
+      "block": 2,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "eps 0.0 : accuracy 0.98 | mean confidence 0.96\neps 0.05: accuracy 0.82 | mean confidence 0.87\neps 0.1 : accuracy 0.45 | mean confidence 0.78\neps 0.2 : accuracy 0.02 | mean confidence 0.86\nconfidence 0.00-0.50: n=  7, mean conf 0.43, accuracy 0.57\nconfidence 0.50-0.80: n= 31, mean conf 0.71, accuracy 0.84\nconfidence 0.80-0.90: n= 27, mean conf 0.86, accuracy 0.89\nconfidence 0.90-0.99: n=118, mean conf 0.97, accuracy 0.99\nconfidence 0.99-1.00: n=357, mean conf 1.00, accuracy 1.00\nexpected calibration error: 0.018"
+    },
+    {
+      "lesson": "privacy-memorisation",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "weak regularisation: test acc 0.930 | true-label confidence members 0.988, non-members 0.893 | attack AUC 0.598\n   canary label confidence: trained-on 0.890, never seen 0.004\nstrong weight decay: test acc 0.930 | true-label confidence members 0.851, non-members 0.803 | attack AUC 0.556\n   canary label confidence: trained-on 0.190, never seen 0.018"
+    },
+    {
+      "lesson": "privacy-memorisation",
+      "block": 2,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "per-example gradient norms: [0.07, 0.17, 0.16, 0.27, 0.13, 0.16, 0.15, 4.5]\ninfluence of example 7 on the plain average:   0.567\nmax influence of any one example after clipping: 0.125\nnoisy clipped update: [0.023, 0.011, 0.085, 0.083]"
+    },
+    {
+      "lesson": "cost-and-when-not",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "data: (569, 30)\nlogistic regression  accuracy 0.979 +/- 0.014\ngradient boosting    accuracy 0.970 +/- 0.012\nMLP 2 x 128 units    accuracy 0.974 +/- 0.018\nparameters: logistic regression 31 | MLP 20609"
+    }
+  ],
+  "problems": []
+}

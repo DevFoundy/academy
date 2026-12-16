@@ -2092,6 +2092,332 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "data-engineering-fundamentals",
+  "status": "draft",
+  "code": null,
+  "track": "Data Science",
+  "title": "Data Engineering Fundamentals",
+  "subtitle": "Build batch pipelines that are correct, repeatable and respectful",
+  "summary": "Learn to move data from raw events to trustworthy analytics and ML tables: validate and quarantine records, deduplicate and load idempotently, model facts and dimensions, test and observe pipelines, and protect personal data.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "data engineering",
+   "pipelines",
+   "etl",
+   "elt",
+   "data quality",
+   "idempotency",
+   "star schema",
+   "slowly changing dimensions",
+   "data contracts",
+   "orchestration",
+   "lineage",
+   "observability",
+   "pseudonymisation",
+   "privacy",
+   "python"
+  ],
+  "skills": [
+   "Validate records against a data contract and quarantine failures with reasons",
+   "Deduplicate by business key and load data idempotently",
+   "Model analytics data as facts, dimensions and slowly changing dimensions",
+   "Build point-in-time feature tables that do not leak future information",
+   "Test, version and monitor pipelines for freshness, volume and schema drift",
+   "Pseudonymise identifiers with keyed hashing and minimise personal data"
+  ],
+  "prerequisites": [
+   "python-for-beginners",
+   "databases-sql"
+  ],
+  "updated": "2026-12",
+  "hours": 17,
+  "minutes": 1022,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "data-systems-and-pipelines",
+    "title": "Data systems and pipelines",
+    "lessons": [
+     {
+      "id": "what-pipelines-do",
+      "title": "What a data pipeline does"
+     },
+     {
+      "id": "batch-streaming-etl-elt",
+      "title": "Batch and streaming, ETL and ELT"
+     },
+     {
+      "id": "formats-and-columnar-storage",
+      "title": "File formats: CSV, JSON Lines and columnar storage"
+     },
+     {
+      "id": "responsible-collection",
+      "title": "Responsible collection: minimisation, consent and retention"
+     }
+    ]
+   },
+   {
+    "id": "ingestion-and-quality",
+    "title": "Ingestion and data quality",
+    "lessons": [
+     {
+      "id": "contracts-and-validation",
+      "title": "Parsing and validating records against a contract"
+     },
+     {
+      "id": "quality-checks-and-quarantine",
+      "title": "Quality checks and quarantine"
+     },
+     {
+      "id": "keys-dedup-idempotent-loads",
+      "title": "Keys, deduplication and idempotent loads"
+     },
+     {
+      "id": "time-zones-late-data-watermarks",
+      "title": "Time zones, late data and watermarks"
+     }
+    ]
+   },
+   {
+    "id": "modelling-for-analytics-and-ml",
+    "title": "Modelling for analytics and ML",
+    "lessons": [
+     {
+      "id": "facts-dimensions-star-schemas",
+      "title": "Facts, dimensions and star schemas"
+     },
+     {
+      "id": "slowly-changing-dimensions",
+      "title": "Slowly changing dimensions"
+     },
+     {
+      "id": "incremental-processing-partitions",
+      "title": "Incremental processing and partitioning"
+     },
+     {
+      "id": "point-in-time-feature-tables",
+      "title": "Point-in-time feature tables and leakage"
+     }
+    ]
+   },
+   {
+    "id": "orchestration-testing-reproducibility",
+    "title": "Orchestration, testing and reproducibility",
+    "lessons": [
+     {
+      "id": "dags-retries-backfills",
+      "title": "DAGs, dependencies, retries and backfills"
+     },
+     {
+      "id": "testing-pipelines-and-data",
+      "title": "Testing pipelines and data"
+     },
+     {
+      "id": "versioned-data-and-lineage",
+      "title": "Versioned data and lineage"
+     },
+     {
+      "id": "observability-freshness-volume-drift",
+      "title": "Observability: freshness, volume and schema drift"
+     }
+    ]
+   },
+   {
+    "id": "privacy-security-operations",
+    "title": "Privacy, security and operations",
+    "lessons": [
+     {
+      "id": "pseudonymisation-and-hashing",
+      "title": "Pseudonymisation and hashing pitfalls"
+     },
+     {
+      "id": "access-control-secrets-encryption",
+      "title": "Access control, secrets and encryption"
+     },
+     {
+      "id": "cost-and-scale",
+      "title": "Cost and scale: when not to use distributed tools"
+     },
+     {
+      "id": "data-incidents-and-limitations",
+      "title": "Data incidents and limitations"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "An idempotent e-commerce batch pipeline",
+  "outline": [
+   "Data systems and pipelines",
+   "Ingestion and data quality",
+   "Modelling for analytics and ML",
+   "Orchestration, testing and reproducibility",
+   "Privacy, security and operations"
+  ]
+ },
+ {
+  "id": "data-visualisation-eda",
+  "status": "draft",
+  "code": null,
+  "track": "Data Science",
+  "title": "Data Visualisation and Exploratory Analysis",
+  "subtitle": "Clean, describe and chart data honestly, then say what it means",
+  "summary": "Learn exploratory data analysis in Python: frame questions, clean messy tables, describe distributions and relationships with uncertainty, design honest accessible charts and publish findings without exposing people.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "data science",
+   "exploratory data analysis",
+   "eda",
+   "data visualisation",
+   "pandas",
+   "matplotlib",
+   "data cleaning",
+   "statistics",
+   "bootstrap",
+   "charts",
+   "accessibility",
+   "privacy"
+  ],
+  "skills": [
+   "Frame exploratory questions and plan an analysis",
+   "Load, inspect and clean tabular data with pandas",
+   "Describe distributions and relationships with robust statistics",
+   "Quantify uncertainty in group comparisons with the bootstrap",
+   "Design honest, accessible charts and detect misleading ones",
+   "Build matplotlib figures and small multiples",
+   "Publish aggregates without exposing individuals",
+   "Write reproducible EDA reports with stated limitations"
+  ],
+  "prerequisites": [
+   "python-for-beginners"
+  ],
+  "updated": "2026-12",
+  "hours": 14.5,
+  "minutes": 877,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "starting-an-analysis",
+    "title": "Starting an analysis",
+    "lessons": [
+     {
+      "id": "framing-exploratory-questions",
+      "title": "Framing an exploratory question"
+     },
+     {
+      "id": "loading-and-inspecting-tables",
+      "title": "Loading and inspecting tables with pandas"
+     },
+     {
+      "id": "provenance-consent-and-collection",
+      "title": "Provenance, consent and responsible collection"
+     },
+     {
+      "id": "reproducible-analysis-scripts",
+      "title": "Reproducible analysis scripts"
+     }
+    ]
+   },
+   {
+    "id": "cleaning-and-preparing-data",
+    "title": "Cleaning and preparing data",
+    "lessons": [
+     {
+      "id": "missing-values-and-mechanisms",
+      "title": "Missing values and why they are missing"
+     },
+     {
+      "id": "types-units-and-categories",
+      "title": "Types, units and inconsistent categories"
+     },
+     {
+      "id": "duplicates-outliers-and-validation",
+      "title": "Duplicates, outliers and validation rules"
+     },
+     {
+      "id": "tidy-data-and-reshaping",
+      "title": "Tidy data and reshaping"
+     }
+    ]
+   },
+   {
+    "id": "distributions-and-relationships",
+    "title": "Describing distributions and relationships",
+    "lessons": [
+     {
+      "id": "summary-and-robust-statistics",
+      "title": "Summary and robust statistics"
+     },
+     {
+      "id": "histograms-and-binning",
+      "title": "Histograms and binning"
+     },
+     {
+      "id": "correlation-and-its-limits",
+      "title": "Correlation and its limits"
+     },
+     {
+      "id": "comparing-groups-with-the-bootstrap",
+      "title": "Comparing groups with uncertainty: the bootstrap"
+     }
+    ]
+   },
+   {
+    "id": "designing-honest-charts",
+    "title": "Designing honest charts",
+    "lessons": [
+     {
+      "id": "choosing-a-chart",
+      "title": "Choosing a chart for the question"
+     },
+     {
+      "id": "encodings-scales-and-baselines",
+      "title": "Encodings, scales and baselines"
+     },
+     {
+      "id": "colour-accessibility-and-annotation",
+      "title": "Colour, accessibility and annotation"
+     },
+     {
+      "id": "misleading-charts",
+      "title": "Recognising misleading charts"
+     }
+    ]
+   },
+   {
+    "id": "communicating-findings",
+    "title": "Communicating findings",
+    "lessons": [
+     {
+      "id": "matplotlib-figure-anatomy",
+      "title": "Matplotlib figure anatomy"
+     },
+     {
+      "id": "small-multiples-and-dashboards",
+      "title": "Small multiples and simple dashboards"
+     },
+     {
+      "id": "privacy-in-published-charts",
+      "title": "Privacy in published charts"
+     },
+     {
+      "id": "writing-up-eda",
+      "title": "Writing up EDA: findings, limitations and hypotheses"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "An honest exploratory report on a bundled dataset",
+  "outline": [
+   "Starting an analysis",
+   "Cleaning and preparing data",
+   "Describing distributions and relationships",
+   "Designing honest charts",
+   "Communicating findings"
+  ]
+ },
+ {
   "id": "databases-sql",
   "status": "published",
   "code": null,
@@ -6022,6 +6348,166 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "machine-learning-engineering",
+  "status": "draft",
+  "code": null,
+  "track": "Data Science",
+  "title": "Machine Learning Engineering",
+  "subtitle": "Build, evaluate and ship models you can defend",
+  "summary": "A practical, code-first course on the engineering around machine learning: framing problems, leakage-safe pipelines, training and tuning, honest evaluation, and the limits, fairness and privacy questions that come with deployment.",
+  "school": "ai",
+  "level": "intermediate",
+  "tags": [
+   "machine learning",
+   "scikit-learn",
+   "data leakage",
+   "feature engineering",
+   "cross-validation",
+   "model evaluation",
+   "calibration",
+   "fairness",
+   "privacy",
+   "mlops"
+  ],
+  "skills": [
+   "Frame a prediction problem with a target, a baseline and an error-cost model",
+   "Build leakage-safe preprocessing and modelling pipelines with scikit-learn",
+   "Train, regularise and tune linear models and tree ensembles with nested cross-validation",
+   "Evaluate models with regression metrics, ROC and precision-recall curves, calibration and learning curves",
+   "Quantify uncertainty in evaluation results and compare models fairly",
+   "Detect distribution shift and report per-group error rates",
+   "Assess memorisation and membership-inference risk and write a model card"
+  ],
+  "prerequisites": [
+   "intro-to-ai",
+   "data-visualisation-eda"
+  ],
+  "updated": "2026-12",
+  "hours": 17,
+  "minutes": 1024,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "problem-to-dataset",
+    "title": "From problem to dataset",
+    "lessons": [
+     {
+      "id": "framing-ml-problems",
+      "title": "Framing the problem: target, baseline and cost of errors"
+     },
+     {
+      "id": "responsible-collection-labelling",
+      "title": "Responsible data collection and labelling"
+     },
+     {
+      "id": "splits-and-leakage",
+      "title": "Splits that match deployment, and how leakage gets in"
+     },
+     {
+      "id": "reproducible-projects",
+      "title": "Reproducible ML projects"
+     }
+    ]
+   },
+   {
+    "id": "cleaning-and-features",
+    "title": "Cleaning and feature engineering",
+    "lessons": [
+     {
+      "id": "imputation-train-only",
+      "title": "Cleaning rules and imputation fitted on training data"
+     },
+     {
+      "id": "encoding-and-scaling",
+      "title": "Encoding categories and scaling numbers"
+     },
+     {
+      "id": "feature-construction",
+      "title": "Constructing features: dates, interactions and text"
+     },
+     {
+      "id": "pipelines-columntransformer",
+      "title": "Pipelines and ColumnTransformer"
+     }
+    ]
+   },
+   {
+    "id": "training-models",
+    "title": "Training models",
+    "lessons": [
+     {
+      "id": "regularised-linear-models",
+      "title": "Regularised linear and logistic models"
+     },
+     {
+      "id": "trees-and-ensembles",
+      "title": "Trees and ensembles"
+     },
+     {
+      "id": "tuning-with-cross-validation",
+      "title": "Tuning with cross-validation, and nested CV"
+     },
+     {
+      "id": "imbalanced-data-thresholds",
+      "title": "Imbalanced data and decision thresholds"
+     }
+    ]
+   },
+   {
+    "id": "evaluation-and-overfitting",
+    "title": "Evaluation and overfitting",
+    "lessons": [
+     {
+      "id": "regression-metrics",
+      "title": "Regression metrics: MAE, RMSE and R²"
+     },
+     {
+      "id": "roc-pr-calibration",
+      "title": "ROC-AUC, PR-AUC and calibration"
+     },
+     {
+      "id": "learning-and-validation-curves",
+      "title": "Learning curves and validation curves"
+     },
+     {
+      "id": "uncertainty-and-model-comparison",
+      "title": "Uncertainty in evaluation and fair model comparison"
+     }
+    ]
+   },
+   {
+    "id": "limitations-and-deployment",
+    "title": "Limitations and responsible deployment",
+    "lessons": [
+     {
+      "id": "distribution-shift",
+      "title": "Distribution shift and spurious correlations"
+     },
+     {
+      "id": "group-fairness-evaluation",
+      "title": "Evaluating fairness across groups"
+     },
+     {
+      "id": "privacy-in-ml",
+      "title": "Privacy in machine learning: memorisation and membership inference"
+     },
+     {
+      "id": "packaging-monitoring-model-cards",
+      "title": "Packaging, monitoring and model cards"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "An end-to-end classifier with an honest model card",
+  "outline": [
+   "From problem to dataset",
+   "Cleaning and feature engineering",
+   "Training models",
+   "Evaluation and overfitting",
+   "Limitations and responsible deployment"
+  ]
+ },
+ {
   "id": "memory-and-retrieval-basics",
   "status": "published",
   "code": "DFA-0751",
@@ -6581,6 +7067,164 @@ export const CATALOG = [
   ],
   "projectTitle": "Motivation diagnosis and support plan",
   "outline": null
+ },
+ {
+  "id": "neural-networks-deep-learning",
+  "status": "draft",
+  "code": null,
+  "track": "Data Science",
+  "title": "Neural Networks and Deep Learning",
+  "subtitle": "Build, train and question neural networks from the maths up",
+  "summary": "Derive and implement neural networks yourself: vectorised forward passes, backpropagation, optimisers, regularisation, convolutions and sequence models, then move to PyTorch and study where deep learning fails.",
+  "school": "ai",
+  "level": "advanced",
+  "tags": [
+   "neural networks",
+   "deep learning",
+   "backpropagation",
+   "numpy",
+   "pytorch",
+   "convolutional neural networks",
+   "regularisation",
+   "optimisers",
+   "adversarial examples",
+   "privacy"
+  ],
+  "skills": [
+   "Implement a multi-layer network's forward and backward pass in numpy",
+   "Verify analytic gradients with finite-difference gradient checking",
+   "Choose and tune optimisers, initialisation, normalisation and regularisation",
+   "Implement convolution and train a small convolutional network",
+   "Translate numpy training code into an idiomatic PyTorch training loop",
+   "Evaluate a network for calibration, robustness, memorisation and fitness for purpose"
+  ],
+  "prerequisites": [
+   "machine-learning-engineering"
+  ],
+  "updated": "2026-12",
+  "hours": 15.5,
+  "minutes": 915,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "networks-as-functions",
+    "title": "Networks as functions",
+    "lessons": [
+     {
+      "id": "vectorised-forward-pass",
+      "title": "The forward pass as matrix algebra"
+     },
+     {
+      "id": "activations-non-linearity",
+      "title": "Activations and why non-linearity matters"
+     },
+     {
+      "id": "losses-stable-softmax",
+      "title": "Losses, softmax and numerical stability"
+     },
+     {
+      "id": "datasets-for-deep-learning",
+      "title": "Datasets for deep learning: documentation, licensing and consent"
+     }
+    ]
+   },
+   {
+    "id": "backpropagation",
+    "title": "Backpropagation",
+    "lessons": [
+     {
+      "id": "chain-rule-computational-graphs",
+      "title": "The chain rule and computational graphs"
+     },
+     {
+      "id": "backprop-mlp-numpy",
+      "title": "Backpropagation for an MLP in numpy"
+     },
+     {
+      "id": "gradient-checking",
+      "title": "Gradient checking"
+     },
+     {
+      "id": "sgd-momentum-adam",
+      "title": "Mini-batch SGD, momentum and Adam"
+     }
+    ]
+   },
+   {
+    "id": "training-well",
+    "title": "Training well",
+    "lessons": [
+     {
+      "id": "initialisation-vanishing-gradients",
+      "title": "Initialisation and vanishing or exploding gradients"
+     },
+     {
+      "id": "normalisation",
+      "title": "Input scaling and normalisation layers"
+     },
+     {
+      "id": "regularisation",
+      "title": "Regularisation: weight decay, dropout, early stopping and augmentation"
+     },
+     {
+      "id": "reproducibility-debugging",
+      "title": "Reproducibility and debugging training"
+     }
+    ]
+   },
+   {
+    "id": "architectures",
+    "title": "Architectures",
+    "lessons": [
+     {
+      "id": "convolution-from-scratch",
+      "title": "Convolution from scratch"
+     },
+     {
+      "id": "cnn-digits",
+      "title": "A small CNN on the 8x8 digits"
+     },
+     {
+      "id": "sequence-models",
+      "title": "Sequence models: recurrence and 1D convolution"
+     },
+     {
+      "id": "embeddings-autoencoders",
+      "title": "Embeddings and autoencoders"
+     }
+    ]
+   },
+   {
+    "id": "practice-and-limits",
+    "title": "Practice and limits",
+    "lessons": [
+     {
+      "id": "pytorch-from-numpy",
+      "title": "From numpy to PyTorch"
+     },
+     {
+      "id": "evaluation-and-limitations",
+      "title": "Evaluation and limitations: shortcuts, adversarial examples and calibration"
+     },
+     {
+      "id": "privacy-memorisation",
+      "title": "Privacy: memorisation, membership inference and DP-SGD"
+     },
+     {
+      "id": "cost-and-when-not",
+      "title": "Compute, cost and when not to use deep learning"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A reproducible numpy MLP for the digits, with an ablation study and a model card",
+  "outline": [
+   "Networks as functions",
+   "Backpropagation",
+   "Training well",
+   "Architectures",
+   "Practice and limits"
+  ]
  },
  {
   "id": "peer-mentor-program-basics",

@@ -1,0 +1,202 @@
+{
+  "id": "data-engineering-fundamentals",
+  "file": "content/courses/data-engineering-fundamentals.js",
+  "schema": {
+    "errors": [],
+    "warnings": [],
+    "lessons": 20,
+    "exercises": 20,
+    "hours": 17
+  },
+  "lint": {
+    "checks": {
+      "bestLength": null,
+      "keyLongest": null,
+      "testWise": null,
+      "rankPass": null,
+      "rankBalance": null,
+      "multiOneWrong": null,
+      "multiLength": null,
+      "justification": null,
+      "reasonGap": null,
+      "reasonTestWise": null,
+      "multiExclusion": null,
+      "feedback": null,
+      "structure": null,
+      "letterRefs": null,
+      "allNone": null,
+      "explain": null,
+      "duplicates": null
+    },
+    "keyIsLongestShare": 0.333,
+    "rankShare": {
+      "1": 0.306,
+      "2": 0.222,
+      "3": 0.282,
+      "4": 0.19,
+      "5": 0
+    },
+    "reasonGap": 0.004
+  },
+  "python": [
+    {
+      "lesson": "what-pipelines-do",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "rows loaded: 3\n{'order_id': 1002, 'customer': 'c-03', 'amount_pence': 500, 'currency': 'GBP'}\nrun 1: bf3901c99729\nrun 2: bf3901c99729"
+    },
+    {
+      "lesson": "batch-streaming-etl-elt",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "batch result: {'view': 4, 'buy': 2}\nwindow 09:00 {'view': 1, 'buy': 1}\nwindow 09:01 {'view': 2}\nwindow 09:02 {'buy': 1, 'view': 1}\nstreaming running total: {'view': 4, 'buy': 2}\nsame answer: True"
+    },
+    {
+      "lesson": "formats-and-columnar-storage",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "CSV postcode:   [1234, 90210] int64\nJSONL postcode: ['01234', '90210']\nCSV joined dtype: str\n{\"postcode\":\"01234\",\"joined\":\"2026-03-01\",\"spend\":10.5}\nvalues touched, row layout:    4000\nvalues touched, column layout: 1000\nsame total: True"
+    },
+    {
+      "lesson": "formats-and-columnar-storage",
+      "block": 2,
+      "kind": "illustrative",
+      "ok": true
+    },
+    {
+      "lesson": "responsible-collection",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "email  -> ['email']\nnote   -> ['uk_phone']\n{'user_id': 'u-001', 'basket': 3}"
+    },
+    {
+      "lesson": "contracts-and-validation",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "1 OK\n2 ['quantity: below 1', \"status: 'PAID' not allowed\", \"ordered: cannot parse '2026-11-31'\"]\nx3 [\"order_id: cannot parse 'x3'\", \"unknown fields: ['promo']\"]"
+    },
+    {
+      "lesson": "quality-checks-and-quarantine",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "clean ids: [1, 5, 6]\n order_id           reasons\n        2 quantity_positive\n        3     price_present\n        4     country_known\npass rate: 50%\nflag for review: [6]"
+    },
+    {
+      "lesson": "keys-dedup-idempotent-loads",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "after run 1: append_only=3 rows, orders=2 rows\nafter run 2: append_only=6 rows, orders=2 rows\n[(1, 'refunded', '2026-12-01T10:30'), (2, 'paid', '2026-12-01T09:05')]"
+    },
+    {
+      "lesson": "time-zones-late-data-watermarks",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "2026-03-29 01:30 fold=0 -> 01:30 UTC does not exist\n2026-03-29 01:30 fold=1 -> 00:30 UTC does not exist\n2026-10-25 01:30 fold=0 -> 00:30 UTC ok\n2026-10-25 01:30 fold=1 -> 01:30 UTC ok\n12:00 on time | watermark now 11:50\n12:07 on time | watermark now 11:57\n12:21 on time | watermark now 12:11\n12:04 LATE | watermark now 12:11\n12:30 on time | watermark now 12:20\n12:15 LATE | watermark now 12:20"
+    },
+    {
+      "lesson": "facts-dimensions-star-schemas",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "grain unique: True\nrows: fact 4 | customers 2 | products 3\n{'Desk': 3500, 'Notebooks': 6250, 'Pens': 4200}\ntotal matches flat: True"
+    },
+    {
+      "lesson": "slowly-changing-dimensions",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "{'sk': 1, 'customer_id': 'c1', 'segment': 'standard', 'valid_from': '2026-01-01', 'valid_to': '2026-06-15', 'current': False}\n{'sk': 2, 'customer_id': 'c1', 'segment': 'premium', 'valid_from': '2026-06-15', 'valid_to': '9999-12-31', 'current': True}\norder on 2026-03-02 -> standard\norder on 2026-09-09 -> premium"
+    },
+    {
+      "lesson": "incremental-processing-partitions",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "batch 1: rebuilt ['12-01'] -> {'12-01': 750}\nbatch 2: rebuilt ['12-01', '12-02'] -> {'12-01': 850, '12-02': 900}\nbatch 3: rebuilt ['12-02', '12-03'] -> {'12-01': 850, '12-02': 950, '12-03': 400}\nmatches full recompute: True"
+    },
+    {
+      "lesson": "point-in-time-feature-tables",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "naive latest-value join:\ncustomer_id      as_of  open_tickets  churned\n         c1 2026-03-01             9        0\n         c1 2026-06-01             9        1\n         c2 2026-06-01             1        0\npoint-in-time join:\ncustomer_id      as_of computed_at  open_tickets  churned\n         c1 2026-03-01  2026-02-15             0        0\n         c1 2026-06-01  2026-05-20             2        1\n         c2 2026-06-01  2026-05-01             1        0"
+    },
+    {
+      "lesson": "dags-retries-backfills",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "run order: ['extract_orders', 'extract_customers', 'validate_orders', 'dim_customer', 'fact_orders', 'quality_report']\nrerun after fixing dim_customer: ['fact_orders', 'quality_report']\n  extract_orders attempt 1 failed; wait 30s\n  extract_orders attempt 2 failed; wait 60s\nextract_orders ok on attempt 3"
+    },
+    {
+      "lesson": "dags-retries-backfills",
+      "block": 2,
+      "kind": "illustrative",
+      "ok": true
+    },
+    {
+      "lesson": "testing-pipelines-and-data",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "unit tests passed\nDecimal default: 1.00 | ROUND_HALF_UP: 1.01\nFAIL  order_id unique\nFAIL  customer_id not null\nFAIL  status accepted values\nPASS  customer_id in dim_customer"
+    },
+    {
+      "lesson": "versioned-data-and-lineage",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "v1       c80badcd089156ac\nshuffled c80badcd089156ac\nv2       246682a3fed130a8\ninputs: {'raw/orders/2026-12-01.jsonl': 'f0846b7351579db3'}\ncode_version: 3f2c1e9\nparams: {'dedup_key': 'order_id'}\noutput: {'fact_orders/2026-12-01': 'c80badcd089156ac'}"
+    },
+    {
+      "lesson": "observability-freshness-volume-drift",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "freshness: 9.3 h old -> OK\nvolume: 612 rows, z = -23.3 -> ALERT\nschema: missing ['amount_pence'] | new ['amount', 'coupon'] | changed type []"
+    },
+    {
+      "lesson": "pseudonymisation-and-hashing",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "plain SHA-256 reversed by brute force: 204718\nsame input, same key  : True\nHMAC token            : 9c6dd7db0df7cdb2\ndifferent key differs : True"
+    },
+    {
+      "lesson": "access-control-secrets-encryption",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "analyst: {'order_id': 77, 'order_date': '2026-12-01', 'country': 'GB', 'amount_pence': 1299}\nsupport: {'order_id': 77, 'order_date': '2026-12-01', 'email': 'kim@example.com', 'amount_pence': 1299}\nintern : {}\nlog: connect host=db.internal user=etl password=[REDACTED] timeout=30"
+    },
+    {
+      "lesson": "access-control-secrets-encryption",
+      "block": 2,
+      "kind": "illustrative",
+      "ok": true
+    },
+    {
+      "lesson": "cost-and-scale",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "rows: 1,000,000  memory: 67 MB\nafter dtype tuning: 9 MB\n{'DE': 1010802958, 'ES': 1008079010, 'FR': 1012687146, 'GB': 1009918258, 'IT': 1011339196}"
+    },
+    {
+      "lesson": "data-incidents-and-limitations",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "partitions written by the faulty code: ['2026-12-03', '2026-12-04']\nrows to rebuild: 2010\ntables to rebuild after fact_orders: ['daily_revenue', 'churn_features', 'board_dashboard']"
+    }
+  ],
+  "problems": []
+}
