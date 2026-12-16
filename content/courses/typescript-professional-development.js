@@ -2094,6 +2094,7 @@ Brand primitives that are easy to mix up. Create branded values only through par
               "Durations in minutes and in milliseconds",
               "A tool's display name shown on a card",
               "HTML that has passed your sanitiser",
+              "A union of string literals for button variants",
             ],
             answers: [0, 1, 3],
             feedback: [
@@ -2101,6 +2102,7 @@ Brand primitives that are easy to mix up. Create branded values only through par
               "Correct. Unit mix-ups are a classic silent bug.",
               "A display-only string has no invariant to protect; a brand adds friction for nothing.",
               "Correct. A brand separates trusted output from raw user input.",
+              "A literal union is already a distinct type: TypeScript rejects any other string without a brand.",
             ],
             explain: "Brand primitives that are easy to confuse or that carry an invariant. Leave plain strings plain when nothing depends on them.",
           },
@@ -3138,13 +3140,14 @@ Notice the shape of \`toGetters\` again: a precise public type, and a small impl
           {
             type: "multi",
             prompt: "Which of these are mapped types under the hood? Select all that apply.",
-            options: ["`Partial<T>`", "`Pick<T, K>`", "`Readonly<T>`", "`ReturnType<F>`"],
+            options: ["`Partial<T>`", "`Pick<T, K>`", "`Readonly<T>`", "`ReturnType<F>`", "`Awaited<T>`"],
             answers: [0, 1, 2],
             feedback: [
               "Correct. `{ [P in keyof T]?: T[P] }`.",
               "Correct. `{ [P in K]: T[P] }`.",
               "Correct. `{ readonly [P in keyof T]: T[P] }`.",
               "ReturnType is a conditional type using infer, covered in the next module.",
+              "Awaited is a recursive conditional type that unwraps promise-like values, also covered in the next module.",
             ],
             explain: "The object-reshaping utilities are mapped types; ReturnType, Parameters and Awaited are conditional types.",
           },
@@ -4157,6 +4160,7 @@ function object(shape) {
                 "It may slow down type checking in the editor",
                 "Only a few people may be able to change it safely",
                 "Type-level code adds weight to the shipped bundle",
+                "Recursive conditional types are not allowed under strict mode",
               ],
               answers: [0, 1, 2],
               feedback: [
@@ -4164,6 +4168,7 @@ function object(shape) {
                 "Correct. Deep recursion and large unions cost checker time.",
                 "Correct. Code that one person understands becomes a bottleneck.",
                 "Types are erased; they add nothing to the bundle.",
+                "Recursive conditional types are allowed under strict. The compiler stops only at its instantiation depth limit, which strict does not change.",
               ],
               explain: "Type-level code costs readability, checker performance and maintainability, but never runtime size.",
             },
@@ -5588,6 +5593,7 @@ Use \`@ts-expect-error\` for negative type tests and an \`Equal\`/\`Expect\` pai
               ".d.ts declaration files",
               "An exports field with a types condition",
               "The project's tsconfig.json for consumers to extend",
+              "Test files and their fixtures",
             ],
             answers: [0, 1, 2],
             feedback: [
@@ -5595,6 +5601,7 @@ Use \`@ts-expect-error\` for negative type tests and an \`Equal\`/\`Expect\` pai
               "Correct. Consumers type-check against the declarations.",
               "Correct. It tells Node.js and TypeScript where each entry point and its types live.",
               "Consumers use their own tsconfig; yours is a build input, not part of the package's API.",
+              "Tests and fixtures serve the package's own development. Consumers never import them, and they only add weight to the install.",
             ],
             explain: "A typed package ships JavaScript, declarations and metadata that maps entry points to both.",
           },

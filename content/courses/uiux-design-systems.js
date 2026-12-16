@@ -758,7 +758,7 @@ Some systems go further and provide **content components**: a standard error sum
               "The options that were considered and rejected",
               "The consequences, including costs and follow-up work",
               "A status such as Accepted or Superseded",
-              "The names of people who disagreed, so they can be consulted less often",
+              "Who disagreed, so they can be left out next time",
             ],
             answers: [0, 1, 2, 3],
             feedback: [
@@ -3174,7 +3174,7 @@ Wrap these elements in components that make the right usage easy: a \`Dialog\` c
             prompt: "What does opening a dialog with showModal() give you without extra code? Select all that apply.",
             options: [
               "The dialog is placed in the top layer",
-              "The rest of the page becomes inert",
+              "The rest of the page becomes inert to clicks and focus",
               "Escape closes the dialog",
               "An accessible name taken from the first paragraph",
               "Automatic validation of every form inside it",

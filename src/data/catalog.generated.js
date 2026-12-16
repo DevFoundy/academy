@@ -214,6 +214,170 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "advanced-react-state-management",
+  "status": "draft",
+  "code": null,
+  "track": null,
+  "title": "Advanced React and State Management",
+  "subtitle": "Decide where state lives, keep it consistent and keep it fast",
+  "summary": "Go past useState and useEffect: component identity, reducers and state machines, Context, external stores, server-state caching, Actions and optimistic updates, and measured performance work in React 19.",
+  "school": "programming",
+  "level": "advanced",
+  "tags": [
+   "react",
+   "state management",
+   "useReducer",
+   "context",
+   "useSyncExternalStore",
+   "suspense",
+   "actions",
+   "useOptimistic",
+   "react compiler",
+   "testing library",
+   "typescript"
+  ],
+  "skills": [
+   "Predict when React preserves or resets component state",
+   "Design component APIs with composition, compound components and custom hooks",
+   "Model state with reducers and finite state machines that rule out impossible states",
+   "Synchronise React with external systems using effects and useSyncExternalStore",
+   "Manage server state with caching, invalidation, Suspense and optimistic updates",
+   "Measure and improve rendering performance, and test behaviour with Testing Library"
+  ],
+  "prerequisites": [
+   "javascript-fundamentals",
+   "typescript-professional-development"
+  ],
+  "updated": "2026-12",
+  "hours": 23,
+  "minutes": 1368,
+  "lessons": 21,
+  "modules": [
+   {
+    "id": "component-architecture",
+    "title": "Component architecture",
+    "lessons": [
+     {
+      "id": "render-commit-identity",
+      "title": "Render, commit and component identity"
+     },
+     {
+      "id": "composition-patterns",
+      "title": "Composition over configuration"
+     },
+     {
+      "id": "compound-controlled",
+      "title": "Compound components and controlled APIs"
+     },
+     {
+      "id": "custom-hooks",
+      "title": "Custom hooks as the unit of reuse"
+     }
+    ]
+   },
+   {
+    "id": "where-state-lives",
+    "title": "Where state lives",
+    "lessons": [
+     {
+      "id": "classify-state",
+      "title": "Classify state before you store it"
+     },
+     {
+      "id": "colocate-lift-derive",
+      "title": "Colocate, lift and derive"
+     },
+     {
+      "id": "reducers-state-machines",
+      "title": "Reducers and state machines"
+     },
+     {
+      "id": "immutable-nested",
+      "title": "Immutable updates of nested data"
+     },
+     {
+      "id": "context-performance",
+      "title": "Context without the re-render tax"
+     }
+    ]
+   },
+   {
+    "id": "effects-external-systems",
+    "title": "Effects and external systems",
+    "lessons": [
+     {
+      "id": "might-not-need-effect",
+      "title": "You might not need an effect"
+     },
+     {
+      "id": "effects-cleanup-races",
+      "title": "Effects that clean up and ignore stale results"
+     },
+     {
+      "id": "effect-events",
+      "title": "Separating events from effects"
+     },
+     {
+      "id": "external-store",
+      "title": "External stores with useSyncExternalStore"
+     }
+    ]
+   },
+   {
+    "id": "async-server-state",
+    "title": "Async and server state",
+    "lessons": [
+     {
+      "id": "server-state-cache",
+      "title": "Server state and a minimal query cache"
+     },
+     {
+      "id": "suspense-use-errors",
+      "title": "Suspense, use() and error boundaries"
+     },
+     {
+      "id": "actions-forms",
+      "title": "Actions, useActionState and form status"
+     },
+     {
+      "id": "optimistic-rollback",
+      "title": "Optimistic updates and rollback"
+     }
+    ]
+   },
+   {
+    "id": "performance-and-scale",
+    "title": "Performance and scale",
+    "lessons": [
+     {
+      "id": "measure-first",
+      "title": "Measure first: profilers and performance tracks"
+     },
+     {
+      "id": "memo-compiler",
+      "title": "Memoisation and the React Compiler"
+     },
+     {
+      "id": "transitions-deferred-activity",
+      "title": "Transitions, deferred values and Activity"
+     },
+     {
+      "id": "architecture-testing",
+      "title": "Choosing an architecture and testing it"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Repair café booking board",
+  "outline": [
+   "Component architecture",
+   "Where state lives",
+   "Effects and external systems",
+   "Async and server state",
+   "Performance and scale"
+  ]
+ },
+ {
   "id": "ai-assisted-development",
   "status": "published",
   "code": null,
@@ -8265,6 +8429,342 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "typescript-professional-development",
+  "status": "draft",
+  "code": null,
+  "track": null,
+  "title": "TypeScript for Professional Development",
+  "subtitle": "Model domains, type boundaries and ship strict TypeScript in a team",
+  "summary": "Learn TypeScript the way professional teams use it: strict settings, domain models built from unions and branded types, generics with restraint, validated boundaries, typed errors, migration from JavaScript and type tests in CI.",
+  "school": "programming",
+  "level": "intermediate",
+  "tags": [
+   "typescript",
+   "type safety",
+   "tsconfig",
+   "generics",
+   "discriminated unions",
+   "type narrowing",
+   "runtime validation",
+   "migration",
+   "declaration files",
+   "type testing"
+  ],
+  "skills": [
+   "Configure a strict TypeScript toolchain for TypeScript 6.0 and 7.0",
+   "Model domains with discriminated unions, literal types and branded types",
+   "Write generic functions and types that infer well",
+   "Validate untrusted data at system boundaries and narrow unknown values",
+   "Type asynchronous code, errors, DOM access and fetch responses",
+   "Migrate JavaScript to TypeScript incrementally and publish typed packages",
+   "Test types and enforce type checking in CI"
+  ],
+  "prerequisites": [
+   "javascript-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 17,
+  "minutes": 1022,
+  "lessons": 22,
+  "modules": [
+   {
+    "id": "foundations",
+    "title": "Foundations for professionals",
+    "lessons": [
+     {
+      "id": "what-typescript-is",
+      "title": "What TypeScript is, and what it is not"
+     },
+     {
+      "id": "toolchain-and-tsconfig",
+      "title": "Toolchain and tsconfig for TypeScript 6.0 and 7.0"
+     },
+     {
+      "id": "inference-and-annotations",
+      "title": "Inference and annotations at boundaries"
+     },
+     {
+      "id": "unknown-and-narrowing",
+      "title": "unknown, any and narrowing"
+     }
+    ]
+   },
+   {
+    "id": "modelling-domains",
+    "title": "Modelling domains",
+    "lessons": [
+     {
+      "id": "discriminated-unions",
+      "title": "Discriminated unions and exhaustiveness"
+     },
+     {
+      "id": "object-types-and-interfaces",
+      "title": "Object types, interfaces and type aliases"
+     },
+     {
+      "id": "literal-types-as-const-satisfies",
+      "title": "Literal types, as const and satisfies"
+     },
+     {
+      "id": "branded-types-parse-dont-validate",
+      "title": "Branded types and parsing at the boundary"
+     }
+    ]
+   },
+   {
+    "id": "generics",
+    "title": "Generics",
+    "lessons": [
+     {
+      "id": "generic-functions-and-constraints",
+      "title": "Generic functions, constraints and inference control"
+     },
+     {
+      "id": "generic-types-and-defaults",
+      "title": "Generic types, defaults and typed protocols"
+     },
+     {
+      "id": "utility-types",
+      "title": "The built-in utility types"
+     },
+     {
+      "id": "keyof-indexed-mapped-types",
+      "title": "keyof, indexed access and mapped types"
+     }
+    ]
+   },
+   {
+    "id": "type-level-programming",
+    "title": "Type-level programming with restraint",
+    "lessons": [
+     {
+      "id": "conditional-types-and-infer",
+      "title": "Conditional types and infer"
+     },
+     {
+      "id": "template-literal-types",
+      "title": "Template literal types"
+     },
+     {
+      "id": "overloads-unions-generics",
+      "title": "Overloads, unions or generics?"
+     },
+     {
+      "id": "type-predicates-and-assertion-functions",
+      "title": "Type predicates and assertion functions"
+     },
+     {
+      "id": "type-level-restraint",
+      "title": "When type-level cleverness hurts a team"
+     }
+    ]
+   },
+   {
+    "id": "professional-practice",
+    "title": "Professional practice",
+    "lessons": [
+     {
+      "id": "async-and-errors",
+      "title": "Typing async code and errors"
+     },
+     {
+      "id": "dom-events-fetch",
+      "title": "Typing the DOM, events and fetch responses"
+     },
+     {
+      "id": "migrating-from-javascript",
+      "title": "Migrating from JavaScript incrementally"
+     },
+     {
+      "id": "declarations-and-publishing",
+      "title": "Declaration files, publishing and project references"
+     },
+     {
+      "id": "testing-types-and-ci",
+      "title": "Testing types, linting and CI"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Migrate a tool-lending library module to strict TypeScript",
+  "outline": [
+   "Foundations for professionals",
+   "Modelling domains",
+   "Generics",
+   "Type-level programming with restraint",
+   "Professional practice"
+  ]
+ },
+ {
+  "id": "uiux-design-systems",
+  "status": "draft",
+  "code": null,
+  "track": null,
+  "title": "UI/UX and Design Systems",
+  "subtitle": "Turn good UX practice into tokens, components and shared rules",
+  "summary": "Plan, build and govern a design system: audits and principles, DTCG design tokens, themes, intrinsic layout, component APIs, cascade layers, accessible native patterns, versioning and adoption.",
+  "school": "creative",
+  "level": "intermediate",
+  "tags": [
+   "design systems",
+   "design tokens",
+   "dtcg",
+   "css custom properties",
+   "oklch",
+   "theming",
+   "container queries",
+   "cascade layers",
+   "components",
+   "accessibility",
+   "semver",
+   "governance"
+  ],
+  "skills": [
+   "Audit an interface and decide what a design system should contain",
+   "Write three-tier design tokens in the DTCG 2025.10 format and generate CSS custom properties",
+   "Build contrast-checked colour themes, type scales and fluid type",
+   "Compose responsive layouts from intrinsic layout primitives and container queries",
+   "Design component APIs and CSS architecture with cascade layers",
+   "Govern a system with documentation, semantic versioning, contribution and testing"
+  ],
+  "prerequisites": [
+   "uiux-fundamentals",
+   "html-css-foundations"
+  ],
+  "updated": "2026-12",
+  "hours": 22,
+  "minutes": 1332,
+  "lessons": 22,
+  "modules": [
+   {
+    "id": "ux-practice-to-system",
+    "title": "From UX practice to a system",
+    "lessons": [
+     {
+      "id": "when-you-need-a-system",
+      "title": "When a team needs a design system (and when it doesn't)"
+     },
+     {
+      "id": "interface-inventory-audit",
+      "title": "Interface inventory and audit"
+     },
+     {
+      "id": "principles-and-decision-records",
+      "title": "Design principles and decision records"
+     },
+     {
+      "id": "measuring-ux-and-system-impact",
+      "title": "Measuring UX and system impact"
+     },
+     {
+      "id": "content-design-and-voice",
+      "title": "Content design and voice as part of the system"
+     }
+    ]
+   },
+   {
+    "id": "design-tokens",
+    "title": "Design tokens",
+    "lessons": [
+     {
+      "id": "token-tiers-and-aliasing",
+      "title": "Token tiers: primitive, semantic and component"
+     },
+     {
+      "id": "colour-systems-and-themes",
+      "title": "Colour systems with oklch(), color-mix() and themes"
+     },
+     {
+      "id": "type-scales-and-fluid-type",
+      "title": "Typography scales and fluid type with clamp()"
+     },
+     {
+      "id": "space-size-elevation-motion",
+      "title": "Spacing, sizing, radius, elevation and motion tokens"
+     },
+     {
+      "id": "dtcg-format-to-css",
+      "title": "The DTCG token format and transforming tokens to CSS"
+     }
+    ]
+   },
+   {
+    "id": "responsive-layout-systems",
+    "title": "Responsive layout systems",
+    "lessons": [
+     {
+      "id": "intrinsic-layout",
+      "title": "Intrinsic layout with grid and flexbox"
+     },
+     {
+      "id": "layout-primitives",
+      "title": "Layout primitives as reusable components"
+     },
+     {
+      "id": "container-queries-subgrid",
+      "title": "Container queries, subgrid and breakpoint strategy"
+     },
+     {
+      "id": "responsive-images-media",
+      "title": "Responsive images and media"
+     }
+    ]
+   },
+   {
+    "id": "components-and-styling",
+    "title": "Components and maintainable styling",
+    "lessons": [
+     {
+      "id": "component-api-design",
+      "title": "Designing component APIs"
+     },
+     {
+      "id": "css-architecture-cascade-layers",
+      "title": "CSS architecture: cascade layers, specificity and public custom properties"
+     },
+     {
+      "id": "interaction-states-and-motion",
+      "title": "Interaction states and motion"
+     },
+     {
+      "id": "native-accessible-patterns",
+      "title": "Accessible patterns built on native elements"
+     }
+    ]
+   },
+   {
+    "id": "governance-and-adoption",
+    "title": "Governance and adoption",
+    "lessons": [
+     {
+      "id": "documentation-people-use",
+      "title": "Documentation people actually use"
+     },
+     {
+      "id": "versioning-and-deprecation",
+      "title": "Versioning, deprecation and migration"
+     },
+     {
+      "id": "contribution-and-handoff",
+      "title": "Contribution models and design–engineering handoff"
+     },
+     {
+      "id": "testing-and-adoption",
+      "title": "Testing a system and measuring adoption"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Ashgrove Valley Libraries: an original design system",
+  "outline": [
+   "From UX practice to a system",
+   "Design tokens",
+   "Responsive layout systems",
+   "Components and maintainable styling",
+   "Governance and adoption"
+  ]
+ },
+ {
   "id": "uiux-fundamentals",
   "status": "published",
   "code": null,
@@ -8395,6 +8895,171 @@ export const CATALOG = [
   ],
   "projectTitle": "Design and test an accessible study-room booking service",
   "outline": null
+ },
+ {
+  "id": "web-accessibility-performance",
+  "status": "draft",
+  "code": null,
+  "track": null,
+  "title": "Web Accessibility and Performance Engineering",
+  "subtitle": "Build interfaces that everyone can use and every device can run fast",
+  "summary": "An engineering course in WCAG 2.2 AA accessibility and Core Web Vitals: the accessibility tree, focus management, live regions, inclusive visual design, rendering, measurement and optimisation, ending in a full audit and remediation.",
+  "school": "programming",
+  "level": "advanced",
+  "tags": [
+   "accessibility",
+   "a11y",
+   "wcag",
+   "aria",
+   "performance",
+   "core web vitals",
+   "lcp",
+   "inp",
+   "cls",
+   "focus management",
+   "lighthouse",
+   "axe-core"
+  ],
+  "skills": [
+   "Audit an interface against WCAG 2.2 Level AA and record evidence-based findings",
+   "Build keyboard-operable dialogs, forms, live regions and APG widget patterns",
+   "Design for contrast, reflow, reduced motion and target size",
+   "Measure LCP, INP and CLS in the lab and the field and interpret p75 data",
+   "Diagnose and fix slow loading, long tasks and layout shifts",
+   "Set performance budgets and enforce accessibility and performance checks in CI"
+  ],
+  "prerequisites": [
+   "html-css-foundations",
+   "javascript-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 22,
+  "minutes": 1320,
+  "lessons": 21,
+  "modules": [
+   {
+    "id": "accessibility-engineering-foundations",
+    "title": "Accessibility engineering foundations",
+    "lessons": [
+     {
+      "id": "accessibility-tree",
+      "title": "Disability, assistive technology and the accessibility tree"
+     },
+     {
+      "id": "wcag-22-conformance",
+      "title": "WCAG 2.2: structure, levels and what changed"
+     },
+     {
+      "id": "semantic-html-and-aria",
+      "title": "Semantic HTML first, ARIA second"
+     },
+     {
+      "id": "testing-strategy",
+      "title": "An honest accessibility testing strategy"
+     }
+    ]
+   },
+   {
+    "id": "accessible-interaction",
+    "title": "Accessible interaction",
+    "lessons": [
+     {
+      "id": "keyboard-and-focus-management",
+      "title": "Keyboard operability and focus management"
+     },
+     {
+      "id": "accessible-forms",
+      "title": "Forms, errors and accessible authentication"
+     },
+     {
+      "id": "live-regions-and-status",
+      "title": "Live regions, status messages and loading states"
+     },
+     {
+      "id": "custom-widgets-apg",
+      "title": "Custom widgets with APG patterns"
+     }
+    ]
+   },
+   {
+    "id": "inclusive-visual-content-design",
+    "title": "Inclusive visual and content design",
+    "lessons": [
+     {
+      "id": "contrast-and-colour",
+      "title": "Contrast, non-text contrast and colour independence"
+     },
+     {
+      "id": "resize-reflow-text-spacing",
+      "title": "Resize, reflow at 320 CSS pixels and text spacing"
+     },
+     {
+      "id": "motion-and-pointer",
+      "title": "Motion, target size and dragging alternatives"
+     },
+     {
+      "id": "media-cognitive-consistent-help",
+      "title": "Media alternatives, cognitive accessibility and consistent help"
+     }
+    ]
+   },
+   {
+    "id": "performance-fundamentals",
+    "title": "Performance fundamentals",
+    "lessons": [
+     {
+      "id": "how-browsers-render",
+      "title": "How browsers load and render a page"
+     },
+     {
+      "id": "core-web-vitals",
+      "title": "Core Web Vitals and the 75th percentile"
+     },
+     {
+      "id": "lab-vs-field-data",
+      "title": "Lab data, field data and real-user monitoring"
+     },
+     {
+      "id": "performance-budgets",
+      "title": "Performance budgets that hold"
+     }
+    ]
+   },
+   {
+    "id": "optimisation-engineering",
+    "title": "Optimisation engineering",
+    "lessons": [
+     {
+      "id": "images-fonts-resource-hints",
+      "title": "Images, fonts and resource hints for fast LCP"
+     },
+     {
+      "id": "javascript-cost-and-inp",
+      "title": "JavaScript cost, long tasks and INP"
+     },
+     {
+      "id": "rendering-cls-content-visibility",
+      "title": "Layout shift, layout thrashing and content-visibility"
+     },
+     {
+      "id": "caching-and-delivery",
+      "title": "Caching, compression and delivery"
+     },
+     {
+      "id": "audit-workflow-ci",
+      "title": "A combined audit workflow and CI gate"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Audit and remediate a community events listing",
+  "outline": [
+   "Accessibility engineering foundations",
+   "Accessible interaction",
+   "Inclusive visual and content design",
+   "Performance fundamentals",
+   "Optimisation engineering"
+  ]
  },
  {
   "id": "welcoming-new-learners",
@@ -8822,65 +9487,6 @@ export const CATALOG = [
   ]
  },
  {
-  "id": "typescript-app-development",
-  "status": "draft",
-  "code": null,
-  "track": null,
-  "title": "TypeScript for Application Development",
-  "subtitle": "",
-  "summary": "Types, interfaces, generics and strictness settings that catch bugs before they ship.",
-  "school": "programming",
-  "level": "intermediate",
-  "tags": [],
-  "skills": [],
-  "prerequisites": [
-   "javascript-fundamentals"
-  ],
-  "updated": null,
-  "hours": null,
-  "minutes": null,
-  "lessons": 0,
-  "modules": [],
-  "projectTitle": "Convert a small JavaScript app to strict TypeScript.",
-  "outline": [
-   "Why static types",
-   "Types, unions and narrowing",
-   "Interfaces and generics",
-   "Typing the DOM and APIs",
-   "Migrating a JavaScript project"
-  ]
- },
- {
-  "id": "modern-frontend",
-  "status": "draft",
-  "code": null,
-  "track": null,
-  "title": "Modern Frontend Development",
-  "subtitle": "",
-  "summary": "Components, state, routing, accessibility and performance in modern browser applications.",
-  "school": "programming",
-  "level": "intermediate",
-  "tags": [],
-  "skills": [],
-  "prerequisites": [
-   "html-css-foundations",
-   "javascript-fundamentals"
-  ],
-  "updated": null,
-  "hours": null,
-  "minutes": null,
-  "lessons": 0,
-  "modules": [],
-  "projectTitle": "Build an accessible task management app with routing and persistence.",
-  "outline": [
-   "Components and state",
-   "Routing and data loading",
-   "Forms and validation",
-   "Accessibility in apps",
-   "Performance budgets"
-  ]
- },
- {
   "id": "backend-apis",
   "status": "draft",
   "code": null,
@@ -9107,7 +9713,7 @@ export const CATALOG = [
   "outline": [
    "Discovery and problem framing",
    "Prototyping",
-   "Design systems",
+   "Product strategy and roadmaps",
    "Measuring outcomes"
   ]
  },
