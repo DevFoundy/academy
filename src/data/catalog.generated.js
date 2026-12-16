@@ -214,6 +214,319 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "advanced-react-state-management",
+  "status": "published",
+  "code": null,
+  "track": null,
+  "title": "Advanced React and State Management",
+  "subtitle": "Decide where state lives, keep it consistent and keep it fast",
+  "summary": "Go past useState and useEffect: component identity, reducers and state machines, Context, external stores, server-state caching, Actions and optimistic updates, and measured performance work in React 19.",
+  "school": "programming",
+  "level": "advanced",
+  "tags": [
+   "react",
+   "state management",
+   "useReducer",
+   "context",
+   "useSyncExternalStore",
+   "suspense",
+   "actions",
+   "useOptimistic",
+   "react compiler",
+   "testing library",
+   "typescript"
+  ],
+  "skills": [
+   "Predict when React preserves or resets component state",
+   "Design component APIs with composition, compound components and custom hooks",
+   "Model state with reducers and finite state machines that rule out impossible states",
+   "Synchronise React with external systems using effects and useSyncExternalStore",
+   "Manage server state with caching, invalidation, Suspense and optimistic updates",
+   "Measure and improve rendering performance, and test behaviour with Testing Library"
+  ],
+  "prerequisites": [
+   "javascript-fundamentals",
+   "typescript-professional-development"
+  ],
+  "updated": "2026-12",
+  "hours": 23,
+  "minutes": 1368,
+  "lessons": 21,
+  "modules": [
+   {
+    "id": "component-architecture",
+    "title": "Component architecture",
+    "lessons": [
+     {
+      "id": "render-commit-identity",
+      "title": "Render, commit and component identity"
+     },
+     {
+      "id": "composition-patterns",
+      "title": "Composition over configuration"
+     },
+     {
+      "id": "compound-controlled",
+      "title": "Compound components and controlled APIs"
+     },
+     {
+      "id": "custom-hooks",
+      "title": "Custom hooks as the unit of reuse"
+     }
+    ]
+   },
+   {
+    "id": "where-state-lives",
+    "title": "Where state lives",
+    "lessons": [
+     {
+      "id": "classify-state",
+      "title": "Classify state before you store it"
+     },
+     {
+      "id": "colocate-lift-derive",
+      "title": "Colocate, lift and derive"
+     },
+     {
+      "id": "reducers-state-machines",
+      "title": "Reducers and state machines"
+     },
+     {
+      "id": "immutable-nested",
+      "title": "Immutable updates of nested data"
+     },
+     {
+      "id": "context-performance",
+      "title": "Context without the re-render tax"
+     }
+    ]
+   },
+   {
+    "id": "effects-external-systems",
+    "title": "Effects and external systems",
+    "lessons": [
+     {
+      "id": "might-not-need-effect",
+      "title": "You might not need an effect"
+     },
+     {
+      "id": "effects-cleanup-races",
+      "title": "Effects that clean up and ignore stale results"
+     },
+     {
+      "id": "effect-events",
+      "title": "Separating events from effects"
+     },
+     {
+      "id": "external-store",
+      "title": "External stores with useSyncExternalStore"
+     }
+    ]
+   },
+   {
+    "id": "async-server-state",
+    "title": "Async and server state",
+    "lessons": [
+     {
+      "id": "server-state-cache",
+      "title": "Server state and a minimal query cache"
+     },
+     {
+      "id": "suspense-use-errors",
+      "title": "Suspense, use() and error boundaries"
+     },
+     {
+      "id": "actions-forms",
+      "title": "Actions, useActionState and form status"
+     },
+     {
+      "id": "optimistic-rollback",
+      "title": "Optimistic updates and rollback"
+     }
+    ]
+   },
+   {
+    "id": "performance-and-scale",
+    "title": "Performance and scale",
+    "lessons": [
+     {
+      "id": "measure-first",
+      "title": "Measure first: profilers and performance tracks"
+     },
+     {
+      "id": "memo-compiler",
+      "title": "Memoisation and the React Compiler"
+     },
+     {
+      "id": "transitions-deferred-activity",
+      "title": "Transitions, deferred values and Activity"
+     },
+     {
+      "id": "architecture-testing",
+      "title": "Choosing an architecture and testing it"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Repair café booking board",
+  "outline": null
+ },
+ {
+  "id": "ai-agents-automation",
+  "status": "published",
+  "code": null,
+  "track": "AI Engineering",
+  "title": "AI Agent Engineering",
+  "subtitle": "Build tool-using agents that are reliable, bounded and safe",
+  "summary": "Learn to design, build and evaluate tool-using AI agents: the agent loop, tool design, planning and memory, reliability, permissions, prompt-injection defences, human approval and evaluation.",
+  "school": "ai",
+  "level": "intermediate",
+  "tags": [
+   "ai agents",
+   "agentic systems",
+   "tool use",
+   "function calling",
+   "agent loop",
+   "planning",
+   "memory",
+   "context engineering",
+   "guardrails",
+   "prompt injection",
+   "human in the loop",
+   "least privilege",
+   "agent evaluation",
+   "tracing",
+   "responsible ai"
+  ],
+  "skills": [
+   "Decide when a workflow beats an agent, and justify the choice",
+   "Implement an agent loop with tool calling and explicit stop conditions",
+   "Design narrow, well-described tools that return errors as data",
+   "Manage context, memory and resumable state for long-running agents",
+   "Validate model-proposed arguments and handle failures with bounded retries",
+   "Apply least privilege, injection defences and human approval to agent actions",
+   "Evaluate agent trajectories and trace runs to debug failures"
+  ],
+  "prerequisites": [
+   "llms-explained",
+   "prompt-engineering-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 15,
+  "minutes": 905,
+  "lessons": 19,
+  "modules": [
+   {
+    "id": "from-chat-to-tool-use",
+    "title": "From chat to tool use",
+    "lessons": [
+     {
+      "id": "workflows-vs-agents",
+      "title": "Workflows, agents and when not to build one"
+     },
+     {
+      "id": "the-agent-loop",
+      "title": "The agent loop and its stop conditions"
+     },
+     {
+      "id": "tool-calling-mechanics",
+      "title": "Tool calling mechanics: definitions, calls and results"
+     },
+     {
+      "id": "designing-tools",
+      "title": "Designing tools a model can use well"
+     }
+    ]
+   },
+   {
+    "id": "planning-memory-state",
+    "title": "Planning, memory and state",
+    "lessons": [
+     {
+      "id": "planning-patterns",
+      "title": "Planning: interleaved reasoning versus plan-then-execute"
+     },
+     {
+      "id": "context-budgets",
+      "title": "Managing the context window over long runs"
+     },
+     {
+      "id": "agent-memory",
+      "title": "Memory: what to keep, where, and for whom"
+     },
+     {
+      "id": "state-and-checkpoints",
+      "title": "State, idempotency and resumable runs"
+     }
+    ]
+   },
+   {
+    "id": "reliability",
+    "title": "Making agents reliable",
+    "lessons": [
+     {
+      "id": "errors-and-retries",
+      "title": "Errors, retries and backoff"
+     },
+     {
+      "id": "validating-arguments",
+      "title": "Validating arguments and structured outputs"
+     },
+     {
+      "id": "budgets-and-loops",
+      "title": "Cost budgets, timeouts and loop detection"
+     },
+     {
+      "id": "multi-agent",
+      "title": "Multi-agent orchestration: when it helps and when it only adds cost"
+     }
+    ]
+   },
+   {
+    "id": "guardrails-and-security",
+    "title": "Guardrails, permissions and security",
+    "lessons": [
+     {
+      "id": "least-privilege",
+      "title": "Least privilege, allow-lists and sandboxing"
+     },
+     {
+      "id": "injection-through-tools",
+      "title": "Prompt injection through tool results"
+     },
+     {
+      "id": "human-approval",
+      "title": "Human approval for consequential actions"
+     },
+     {
+      "id": "privacy-and-audit",
+      "title": "Privacy, logging and audit trails"
+     }
+    ]
+   },
+   {
+    "id": "evaluating-and-operating",
+    "title": "Evaluating and operating agents",
+    "lessons": [
+     {
+      "id": "evaluating-agents",
+      "title": "Evaluating agent behaviour"
+     },
+     {
+      "id": "tracing-and-debugging",
+      "title": "Tracing and debugging agent runs"
+     },
+     {
+      "id": "responsible-deployment",
+      "title": "Deploying agents responsibly"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A support follow-up agent with permissions, failure modes and human approval",
+  "outline": null
+ },
+ {
   "id": "ai-assisted-development",
   "status": "published",
   "code": null,
@@ -2410,6 +2723,320 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Security baseline for a small organisation",
+  "outline": null
+ },
+ {
+  "id": "data-engineering-fundamentals",
+  "status": "published",
+  "code": null,
+  "track": "Data Science",
+  "title": "Data Engineering Fundamentals",
+  "subtitle": "Build batch pipelines that are correct, repeatable and respectful",
+  "summary": "Learn to move data from raw events to trustworthy analytics and ML tables: validate and quarantine records, deduplicate and load idempotently, model facts and dimensions, test and observe pipelines, and protect personal data.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "data engineering",
+   "pipelines",
+   "etl",
+   "elt",
+   "data quality",
+   "idempotency",
+   "star schema",
+   "slowly changing dimensions",
+   "data contracts",
+   "orchestration",
+   "lineage",
+   "observability",
+   "pseudonymisation",
+   "privacy",
+   "python"
+  ],
+  "skills": [
+   "Validate records against a data contract and quarantine failures with reasons",
+   "Deduplicate by business key and load data idempotently",
+   "Model analytics data as facts, dimensions and slowly changing dimensions",
+   "Build point-in-time feature tables that do not leak future information",
+   "Test, version and monitor pipelines for freshness, volume and schema drift",
+   "Pseudonymise identifiers with keyed hashing and minimise personal data"
+  ],
+  "prerequisites": [
+   "python-for-beginners",
+   "databases-sql"
+  ],
+  "updated": "2026-12",
+  "hours": 17,
+  "minutes": 1022,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "data-systems-and-pipelines",
+    "title": "Data systems and pipelines",
+    "lessons": [
+     {
+      "id": "what-pipelines-do",
+      "title": "What a data pipeline does"
+     },
+     {
+      "id": "batch-streaming-etl-elt",
+      "title": "Batch and streaming, ETL and ELT"
+     },
+     {
+      "id": "formats-and-columnar-storage",
+      "title": "File formats: CSV, JSON Lines and columnar storage"
+     },
+     {
+      "id": "responsible-collection",
+      "title": "Responsible collection: minimisation, consent and retention"
+     }
+    ]
+   },
+   {
+    "id": "ingestion-and-quality",
+    "title": "Ingestion and data quality",
+    "lessons": [
+     {
+      "id": "contracts-and-validation",
+      "title": "Parsing and validating records against a contract"
+     },
+     {
+      "id": "quality-checks-and-quarantine",
+      "title": "Quality checks and quarantine"
+     },
+     {
+      "id": "keys-dedup-idempotent-loads",
+      "title": "Keys, deduplication and idempotent loads"
+     },
+     {
+      "id": "time-zones-late-data-watermarks",
+      "title": "Time zones, late data and watermarks"
+     }
+    ]
+   },
+   {
+    "id": "modelling-for-analytics-and-ml",
+    "title": "Modelling for analytics and ML",
+    "lessons": [
+     {
+      "id": "facts-dimensions-star-schemas",
+      "title": "Facts, dimensions and star schemas"
+     },
+     {
+      "id": "slowly-changing-dimensions",
+      "title": "Slowly changing dimensions"
+     },
+     {
+      "id": "incremental-processing-partitions",
+      "title": "Incremental processing and partitioning"
+     },
+     {
+      "id": "point-in-time-feature-tables",
+      "title": "Point-in-time feature tables and leakage"
+     }
+    ]
+   },
+   {
+    "id": "orchestration-testing-reproducibility",
+    "title": "Orchestration, testing and reproducibility",
+    "lessons": [
+     {
+      "id": "dags-retries-backfills",
+      "title": "DAGs, dependencies, retries and backfills"
+     },
+     {
+      "id": "testing-pipelines-and-data",
+      "title": "Testing pipelines and data"
+     },
+     {
+      "id": "versioned-data-and-lineage",
+      "title": "Versioned data and lineage"
+     },
+     {
+      "id": "observability-freshness-volume-drift",
+      "title": "Observability: freshness, volume and schema drift"
+     }
+    ]
+   },
+   {
+    "id": "privacy-security-operations",
+    "title": "Privacy, security and operations",
+    "lessons": [
+     {
+      "id": "pseudonymisation-and-hashing",
+      "title": "Pseudonymisation and hashing pitfalls"
+     },
+     {
+      "id": "access-control-secrets-encryption",
+      "title": "Access control, secrets and encryption"
+     },
+     {
+      "id": "cost-and-scale",
+      "title": "Cost and scale: when not to use distributed tools"
+     },
+     {
+      "id": "data-incidents-and-limitations",
+      "title": "Data incidents and limitations"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "An idempotent e-commerce batch pipeline",
+  "outline": null
+ },
+ {
+  "id": "data-visualisation-eda",
+  "status": "published",
+  "code": null,
+  "track": "Data Science",
+  "title": "Data Visualisation and Exploratory Analysis",
+  "subtitle": "Clean, describe and chart data honestly, then say what it means",
+  "summary": "Learn exploratory data analysis in Python: frame questions, clean messy tables, describe distributions and relationships with uncertainty, design honest accessible charts and publish findings without exposing people.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "data science",
+   "exploratory data analysis",
+   "eda",
+   "data visualisation",
+   "pandas",
+   "matplotlib",
+   "data cleaning",
+   "statistics",
+   "bootstrap",
+   "charts",
+   "accessibility",
+   "privacy"
+  ],
+  "skills": [
+   "Frame exploratory questions and plan an analysis",
+   "Load, inspect and clean tabular data with pandas",
+   "Describe distributions and relationships with robust statistics",
+   "Quantify uncertainty in group comparisons with the bootstrap",
+   "Design honest, accessible charts and detect misleading ones",
+   "Build matplotlib figures and small multiples",
+   "Publish aggregates without exposing individuals",
+   "Write reproducible EDA reports with stated limitations"
+  ],
+  "prerequisites": [
+   "python-for-beginners"
+  ],
+  "updated": "2026-12",
+  "hours": 14.5,
+  "minutes": 877,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "starting-an-analysis",
+    "title": "Starting an analysis",
+    "lessons": [
+     {
+      "id": "framing-exploratory-questions",
+      "title": "Framing an exploratory question"
+     },
+     {
+      "id": "loading-and-inspecting-tables",
+      "title": "Loading and inspecting tables with pandas"
+     },
+     {
+      "id": "provenance-consent-and-collection",
+      "title": "Provenance, consent and responsible collection"
+     },
+     {
+      "id": "reproducible-analysis-scripts",
+      "title": "Reproducible analysis scripts"
+     }
+    ]
+   },
+   {
+    "id": "cleaning-and-preparing-data",
+    "title": "Cleaning and preparing data",
+    "lessons": [
+     {
+      "id": "missing-values-and-mechanisms",
+      "title": "Missing values and why they are missing"
+     },
+     {
+      "id": "types-units-and-categories",
+      "title": "Types, units and inconsistent categories"
+     },
+     {
+      "id": "duplicates-outliers-and-validation",
+      "title": "Duplicates, outliers and validation rules"
+     },
+     {
+      "id": "tidy-data-and-reshaping",
+      "title": "Tidy data and reshaping"
+     }
+    ]
+   },
+   {
+    "id": "distributions-and-relationships",
+    "title": "Describing distributions and relationships",
+    "lessons": [
+     {
+      "id": "summary-and-robust-statistics",
+      "title": "Summary and robust statistics"
+     },
+     {
+      "id": "histograms-and-binning",
+      "title": "Histograms and binning"
+     },
+     {
+      "id": "correlation-and-its-limits",
+      "title": "Correlation and its limits"
+     },
+     {
+      "id": "comparing-groups-with-the-bootstrap",
+      "title": "Comparing groups with uncertainty: the bootstrap"
+     }
+    ]
+   },
+   {
+    "id": "designing-honest-charts",
+    "title": "Designing honest charts",
+    "lessons": [
+     {
+      "id": "choosing-a-chart",
+      "title": "Choosing a chart for the question"
+     },
+     {
+      "id": "encodings-scales-and-baselines",
+      "title": "Encodings, scales and baselines"
+     },
+     {
+      "id": "colour-accessibility-and-annotation",
+      "title": "Colour, accessibility and annotation"
+     },
+     {
+      "id": "misleading-charts",
+      "title": "Recognising misleading charts"
+     }
+    ]
+   },
+   {
+    "id": "communicating-findings",
+    "title": "Communicating findings",
+    "lessons": [
+     {
+      "id": "matplotlib-figure-anatomy",
+      "title": "Matplotlib figure anatomy"
+     },
+     {
+      "id": "small-multiples-and-dashboards",
+      "title": "Small multiples and simple dashboards"
+     },
+     {
+      "id": "privacy-in-published-charts",
+      "title": "Privacy in published charts"
+     },
+     {
+      "id": "writing-up-eda",
+      "title": "Writing up EDA: findings, limitations and hypotheses"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "An honest exploratory report on a bundled dataset",
   "outline": null
  },
  {
@@ -6354,6 +6981,161 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "llm-evaluation-observability",
+  "status": "published",
+  "code": null,
+  "track": "AI Engineering",
+  "title": "LLM Evaluation and Observability",
+  "subtitle": "Measure, trace and monitor LLM systems you can trust in production",
+  "summary": "Build evaluation sets, graders and statistics that tell you whether an LLM feature really works, then trace, monitor and govern it once it is live.",
+  "school": "ai",
+  "level": "advanced",
+  "tags": [
+   "llm evaluation",
+   "evals",
+   "llm-as-judge",
+   "observability",
+   "opentelemetry",
+   "tracing",
+   "monitoring",
+   "statistics",
+   "red teaming",
+   "responsible ai",
+   "privacy",
+   "ai governance"
+  ],
+  "skills": [
+   "Run error analysis and turn failures into an evaluation dataset",
+   "Report evaluation scores with confidence intervals and paired comparisons",
+   "Build code graders and calibrate LLM judges against human labels",
+   "Gate releases with regression suites, safety and fairness checks",
+   "Trace LLM applications with spans, attributes and privacy-preserving logs",
+   "Monitor latency, cost, drift and quality, and respond to incidents"
+  ],
+  "prerequisites": [
+   "llms-explained",
+   "prompt-engineering-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 15,
+  "minutes": 908,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "foundations",
+    "title": "Foundations of LLM evaluation",
+    "lessons": [
+     {
+      "id": "why-evaluation-is-hard",
+      "title": "Why LLM evaluation is hard"
+     },
+     {
+      "id": "error-analysis",
+      "title": "Defining quality with error analysis"
+     },
+     {
+      "id": "evaluation-datasets",
+      "title": "Designing evaluation datasets"
+     },
+     {
+      "id": "statistics-for-evals",
+      "title": "The statistics you need"
+     }
+    ]
+   },
+   {
+    "id": "graders",
+    "title": "Graders: code, judges and people",
+    "lessons": [
+     {
+      "id": "code-based-graders",
+      "title": "Code-based graders"
+     },
+     {
+      "id": "llm-as-judge",
+      "title": "LLM-as-judge: rubrics, pairwise grading and bias"
+     },
+     {
+      "id": "human-evaluation-and-agreement",
+      "title": "Human evaluation and calibrating judges"
+     },
+     {
+      "id": "evaluating-rag-and-agents",
+      "title": "Evaluating retrieval and agent systems"
+     }
+    ]
+   },
+   {
+    "id": "evaluation-in-the-loop",
+    "title": "Evaluation in the development loop",
+    "lessons": [
+     {
+      "id": "regression-suites-and-ci",
+      "title": "Regression suites and CI gates"
+     },
+     {
+      "id": "comparing-variants",
+      "title": "Comparing prompts and models safely"
+     },
+     {
+      "id": "safety-and-red-teaming",
+      "title": "Safety evaluation and red teaming"
+     },
+     {
+      "id": "refusals-and-fairness",
+      "title": "Refusals, over-refusal and fairness slices"
+     }
+    ]
+   },
+   {
+    "id": "observability",
+    "title": "Observability for LLM applications",
+    "lessons": [
+     {
+      "id": "tracing-llm-applications",
+      "title": "Tracing LLM applications"
+     },
+     {
+      "id": "metrics-latency-and-cost",
+      "title": "Metrics: latency, tokens, cost and errors"
+     },
+     {
+      "id": "privacy-preserving-logging",
+      "title": "Privacy-preserving logging"
+     },
+     {
+      "id": "online-evaluation-and-feedback",
+      "title": "Online evaluation and user feedback"
+     }
+    ]
+   },
+   {
+    "id": "operating-in-production",
+    "title": "Operating LLM systems in production",
+    "lessons": [
+     {
+      "id": "drift-and-alerting",
+      "title": "Drift monitoring, SLOs and alerting"
+     },
+     {
+      "id": "safe-rollouts",
+      "title": "Safe rollouts: shadow, canary and online experiments"
+     },
+     {
+      "id": "incident-response",
+      "title": "Incident response for LLM failures"
+     },
+     {
+      "id": "governance-and-documentation",
+      "title": "Governance, documentation and audit trails"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "An evaluation and observability harness for a support assistant",
+  "outline": null
+ },
+ {
   "id": "llms-explained",
   "status": "published",
   "code": null,
@@ -6492,6 +7274,160 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Specify a RAG question-answering assistant for a documentation set",
+  "outline": null
+ },
+ {
+  "id": "machine-learning-engineering",
+  "status": "published",
+  "code": null,
+  "track": "Data Science",
+  "title": "Machine Learning Engineering",
+  "subtitle": "Build, evaluate and ship models you can defend",
+  "summary": "A practical, code-first course on the engineering around machine learning: framing problems, leakage-safe pipelines, training and tuning, honest evaluation, and the limits, fairness and privacy questions that come with deployment.",
+  "school": "ai",
+  "level": "intermediate",
+  "tags": [
+   "machine learning",
+   "scikit-learn",
+   "data leakage",
+   "feature engineering",
+   "cross-validation",
+   "model evaluation",
+   "calibration",
+   "fairness",
+   "privacy",
+   "mlops"
+  ],
+  "skills": [
+   "Frame a prediction problem with a target, a baseline and an error-cost model",
+   "Build leakage-safe preprocessing and modelling pipelines with scikit-learn",
+   "Train, regularise and tune linear models and tree ensembles with nested cross-validation",
+   "Evaluate models with regression metrics, ROC and precision-recall curves, calibration and learning curves",
+   "Quantify uncertainty in evaluation results and compare models fairly",
+   "Detect distribution shift and report per-group error rates",
+   "Assess memorisation and membership-inference risk and write a model card"
+  ],
+  "prerequisites": [
+   "intro-to-ai",
+   "data-visualisation-eda"
+  ],
+  "updated": "2026-12",
+  "hours": 17,
+  "minutes": 1024,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "problem-to-dataset",
+    "title": "From problem to dataset",
+    "lessons": [
+     {
+      "id": "framing-ml-problems",
+      "title": "Framing the problem: target, baseline and cost of errors"
+     },
+     {
+      "id": "responsible-collection-labelling",
+      "title": "Responsible data collection and labelling"
+     },
+     {
+      "id": "splits-and-leakage",
+      "title": "Splits that match deployment, and how leakage gets in"
+     },
+     {
+      "id": "reproducible-projects",
+      "title": "Reproducible ML projects"
+     }
+    ]
+   },
+   {
+    "id": "cleaning-and-features",
+    "title": "Cleaning and feature engineering",
+    "lessons": [
+     {
+      "id": "imputation-train-only",
+      "title": "Cleaning rules and imputation fitted on training data"
+     },
+     {
+      "id": "encoding-and-scaling",
+      "title": "Encoding categories and scaling numbers"
+     },
+     {
+      "id": "feature-construction",
+      "title": "Constructing features: dates, interactions and text"
+     },
+     {
+      "id": "pipelines-columntransformer",
+      "title": "Pipelines and ColumnTransformer"
+     }
+    ]
+   },
+   {
+    "id": "training-models",
+    "title": "Training models",
+    "lessons": [
+     {
+      "id": "regularised-linear-models",
+      "title": "Regularised linear and logistic models"
+     },
+     {
+      "id": "trees-and-ensembles",
+      "title": "Trees and ensembles"
+     },
+     {
+      "id": "tuning-with-cross-validation",
+      "title": "Tuning with cross-validation, and nested CV"
+     },
+     {
+      "id": "imbalanced-data-thresholds",
+      "title": "Imbalanced data and decision thresholds"
+     }
+    ]
+   },
+   {
+    "id": "evaluation-and-overfitting",
+    "title": "Evaluation and overfitting",
+    "lessons": [
+     {
+      "id": "regression-metrics",
+      "title": "Regression metrics: MAE, RMSE and R²"
+     },
+     {
+      "id": "roc-pr-calibration",
+      "title": "ROC-AUC, PR-AUC and calibration"
+     },
+     {
+      "id": "learning-and-validation-curves",
+      "title": "Learning curves and validation curves"
+     },
+     {
+      "id": "uncertainty-and-model-comparison",
+      "title": "Uncertainty in evaluation and fair model comparison"
+     }
+    ]
+   },
+   {
+    "id": "limitations-and-deployment",
+    "title": "Limitations and responsible deployment",
+    "lessons": [
+     {
+      "id": "distribution-shift",
+      "title": "Distribution shift and spurious correlations"
+     },
+     {
+      "id": "group-fairness-evaluation",
+      "title": "Evaluating fairness across groups"
+     },
+     {
+      "id": "privacy-in-ml",
+      "title": "Privacy in machine learning: memorisation and membership inference"
+     },
+     {
+      "id": "packaging-monitoring-model-cards",
+      "title": "Packaging, monitoring and model cards"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "An end-to-end classifier with an honest model card",
   "outline": null
  },
  {
@@ -6941,6 +7877,159 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "model-context-protocol",
+  "status": "published",
+  "code": null,
+  "track": "AI Engineering",
+  "title": "Model Context Protocol (MCP)",
+  "subtitle": "Build, connect and secure MCP servers for AI applications",
+  "summary": "Learn how the Model Context Protocol connects AI applications to tools and data: the JSON-RPC messages, the stateless 2026-07-28 revision, servers in Python and TypeScript, transports, authorization and the security practices that keep users in control.",
+  "school": "ai",
+  "level": "intermediate",
+  "tags": [
+   "mcp",
+   "model context protocol",
+   "json-rpc",
+   "tools",
+   "resources",
+   "prompts",
+   "stdio",
+   "streamable http",
+   "oauth",
+   "security",
+   "prompt injection",
+   "agents",
+   "python",
+   "typescript"
+  ],
+  "skills": [
+   "Read and write MCP JSON-RPC requests, results, errors and notifications",
+   "Build MCP servers with the official Python and TypeScript SDKs",
+   "Design tools with clear schemas, annotations and error reporting",
+   "Choose and implement stdio or Streamable HTTP transports correctly",
+   "Apply MCP authorization, consent and least-privilege practices",
+   "Identify and mitigate tool poisoning, prompt injection and token misuse",
+   "Operate and review remote MCP servers in production"
+  ],
+  "prerequisites": [
+   "llms-explained"
+  ],
+  "updated": "2026-12",
+  "hours": 14,
+  "minutes": 835,
+  "lessons": 19,
+  "modules": [
+   {
+    "id": "foundations",
+    "title": "MCP foundations",
+    "lessons": [
+     {
+      "id": "why-mcp",
+      "title": "Why MCP exists: hosts, clients and servers"
+     },
+     {
+      "id": "primitives-and-control",
+      "title": "Tools, resources, prompts and who controls them"
+     },
+     {
+      "id": "json-rpc-messages",
+      "title": "JSON-RPC 2.0: the messages underneath"
+     },
+     {
+      "id": "stateless-requests",
+      "title": "Stateless requests, capabilities and versions"
+     }
+    ]
+   },
+   {
+    "id": "building-servers",
+    "title": "Building MCP servers",
+    "lessons": [
+     {
+      "id": "first-python-server",
+      "title": "Your first server in Python"
+     },
+     {
+      "id": "first-typescript-server",
+      "title": "Your first server in TypeScript"
+     },
+     {
+      "id": "designing-tools",
+      "title": "Designing tools models use well"
+     },
+     {
+      "id": "resources-and-prompts",
+      "title": "Resources and prompts"
+     }
+    ]
+   },
+   {
+    "id": "transports-and-clients",
+    "title": "Transports, interaction patterns and clients",
+    "lessons": [
+     {
+      "id": "stdio-transport",
+      "title": "The stdio transport"
+     },
+     {
+      "id": "streamable-http",
+      "title": "Streamable HTTP"
+     },
+     {
+      "id": "multi-round-trip-and-elicitation",
+      "title": "Multi round-trip requests and elicitation"
+     },
+     {
+      "id": "clients-hosts-and-debugging",
+      "title": "Building clients and hosts, testing and debugging"
+     }
+    ]
+   },
+   {
+    "id": "security",
+    "title": "Security, authorization and responsible use",
+    "lessons": [
+     {
+      "id": "threat-model-tool-poisoning",
+      "title": "Threat modelling MCP: injection and tool poisoning"
+     },
+     {
+      "id": "authorization-oauth",
+      "title": "Authorization with OAuth 2.1"
+     },
+     {
+      "id": "token-passthrough-confused-deputy-handles",
+      "title": "Token passthrough, confused deputies and handle hijacking"
+     },
+     {
+      "id": "consent-privacy-supply-chain",
+      "title": "Consent, privacy and the supply chain"
+     }
+    ]
+   },
+   {
+    "id": "production",
+    "title": "MCP in production",
+    "lessons": [
+     {
+      "id": "operating-remote-servers",
+      "title": "Operating remote servers"
+     },
+     {
+      "id": "compatibility-and-migration",
+      "title": "Versions, compatibility and migration"
+     },
+     {
+      "id": "design-review",
+      "title": "Reviewing an MCP design end to end"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Support desk MCP server",
+  "outline": null
+ },
+ {
   "id": "motivation-and-learner-agency",
   "status": "published",
   "code": "DFA-0753",
@@ -7053,6 +8142,158 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Motivation diagnosis and support plan",
+  "outline": null
+ },
+ {
+  "id": "neural-networks-deep-learning",
+  "status": "published",
+  "code": null,
+  "track": "Data Science",
+  "title": "Neural Networks and Deep Learning",
+  "subtitle": "Build, train and question neural networks from the maths up",
+  "summary": "Derive and implement neural networks yourself: vectorised forward passes, backpropagation, optimisers, regularisation, convolutions and sequence models, then move to PyTorch and study where deep learning fails.",
+  "school": "ai",
+  "level": "advanced",
+  "tags": [
+   "neural networks",
+   "deep learning",
+   "backpropagation",
+   "numpy",
+   "pytorch",
+   "convolutional neural networks",
+   "regularisation",
+   "optimisers",
+   "adversarial examples",
+   "privacy"
+  ],
+  "skills": [
+   "Implement a multi-layer network's forward and backward pass in numpy",
+   "Verify analytic gradients with finite-difference gradient checking",
+   "Choose and tune optimisers, initialisation, normalisation and regularisation",
+   "Implement convolution and train a small convolutional network",
+   "Translate numpy training code into an idiomatic PyTorch training loop",
+   "Evaluate a network for calibration, robustness, memorisation and fitness for purpose"
+  ],
+  "prerequisites": [
+   "machine-learning-engineering"
+  ],
+  "updated": "2026-12",
+  "hours": 15.5,
+  "minutes": 915,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "networks-as-functions",
+    "title": "Networks as functions",
+    "lessons": [
+     {
+      "id": "vectorised-forward-pass",
+      "title": "The forward pass as matrix algebra"
+     },
+     {
+      "id": "activations-non-linearity",
+      "title": "Activations and why non-linearity matters"
+     },
+     {
+      "id": "losses-stable-softmax",
+      "title": "Losses, softmax and numerical stability"
+     },
+     {
+      "id": "datasets-for-deep-learning",
+      "title": "Datasets for deep learning: documentation, licensing and consent"
+     }
+    ]
+   },
+   {
+    "id": "backpropagation",
+    "title": "Backpropagation",
+    "lessons": [
+     {
+      "id": "chain-rule-computational-graphs",
+      "title": "The chain rule and computational graphs"
+     },
+     {
+      "id": "backprop-mlp-numpy",
+      "title": "Backpropagation for an MLP in numpy"
+     },
+     {
+      "id": "gradient-checking",
+      "title": "Gradient checking"
+     },
+     {
+      "id": "sgd-momentum-adam",
+      "title": "Mini-batch SGD, momentum and Adam"
+     }
+    ]
+   },
+   {
+    "id": "training-well",
+    "title": "Training well",
+    "lessons": [
+     {
+      "id": "initialisation-vanishing-gradients",
+      "title": "Initialisation and vanishing or exploding gradients"
+     },
+     {
+      "id": "normalisation",
+      "title": "Input scaling and normalisation layers"
+     },
+     {
+      "id": "regularisation",
+      "title": "Regularisation: weight decay, dropout, early stopping and augmentation"
+     },
+     {
+      "id": "reproducibility-debugging",
+      "title": "Reproducibility and debugging training"
+     }
+    ]
+   },
+   {
+    "id": "architectures",
+    "title": "Architectures",
+    "lessons": [
+     {
+      "id": "convolution-from-scratch",
+      "title": "Convolution from scratch"
+     },
+     {
+      "id": "cnn-digits",
+      "title": "A small CNN on the 8x8 digits"
+     },
+     {
+      "id": "sequence-models",
+      "title": "Sequence models: recurrence and 1D convolution"
+     },
+     {
+      "id": "embeddings-autoencoders",
+      "title": "Embeddings and autoencoders"
+     }
+    ]
+   },
+   {
+    "id": "practice-and-limits",
+    "title": "Practice and limits",
+    "lessons": [
+     {
+      "id": "pytorch-from-numpy",
+      "title": "From numpy to PyTorch"
+     },
+     {
+      "id": "evaluation-and-limitations",
+      "title": "Evaluation and limitations: shortcuts, adversarial examples and calibration"
+     },
+     {
+      "id": "privacy-memorisation",
+      "title": "Privacy: memorisation, membership inference and DP-SGD"
+     },
+     {
+      "id": "cost-and-when-not",
+      "title": "Compute, cost and when not to use deep learning"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A reproducible numpy MLP for the digits, with an ablation study and a model card",
   "outline": null
  },
  {
@@ -8093,6 +9334,161 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Rescue a legacy module",
+  "outline": null
+ },
+ {
+  "id": "retrieval-augmented-generation",
+  "status": "published",
+  "code": null,
+  "track": "AI Engineering",
+  "title": "Retrieval-Augmented Generation (RAG)",
+  "subtitle": "Engineer retrieval pipelines that ground, cite and protect answers",
+  "summary": "An engineering deep-dive into retrieval-augmented generation: ingestion and chunking, lexical, vector and hybrid retrieval, reranking, grounded generation with citations, evaluation, security and production operations.",
+  "school": "ai",
+  "level": "intermediate",
+  "tags": [
+   "rag",
+   "retrieval",
+   "embeddings",
+   "vector search",
+   "bm25",
+   "hybrid search",
+   "reranking",
+   "chunking",
+   "citations",
+   "evaluation",
+   "prompt injection",
+   "access control",
+   "privacy"
+  ],
+  "skills": [
+   "Design ingestion and chunking pipelines that preserve provenance",
+   "Implement lexical, vector and hybrid retrieval with rank fusion",
+   "Enforce document-level access control at retrieval time",
+   "Assemble grounded prompts under a token budget with verifiable citations",
+   "Measure retrieval with recall@k, MRR and nDCG, and answers with calibrated graders",
+   "Threat-model and operate a RAG system in production"
+  ],
+  "prerequisites": [
+   "llms-explained"
+  ],
+  "updated": "2026-12",
+  "hours": 15.5,
+  "minutes": 926,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "architecture-and-ingestion",
+    "title": "Architecture and ingestion",
+    "lessons": [
+     {
+      "id": "when-to-use-rag",
+      "title": "When RAG is the right tool"
+     },
+     {
+      "id": "ingestion-and-provenance",
+      "title": "Ingestion, metadata and provenance"
+     },
+     {
+      "id": "structural-chunking",
+      "title": "Chunking strategies that respect structure"
+     },
+     {
+      "id": "parent-child-and-measuring",
+      "title": "Parent-child retrieval and measuring chunking"
+     }
+    ]
+   },
+   {
+    "id": "retrieval",
+    "title": "Retrieval: vectors, words and permissions",
+    "lessons": [
+     {
+      "id": "embeddings-in-practice",
+      "title": "Embeddings and similarity in practice"
+     },
+     {
+      "id": "bm25-lexical-search",
+      "title": "Lexical search with BM25"
+     },
+     {
+      "id": "hybrid-retrieval-rrf",
+      "title": "Hybrid retrieval and reciprocal rank fusion"
+     },
+     {
+      "id": "filters-and-access-control",
+      "title": "Metadata filters and access control"
+     }
+    ]
+   },
+   {
+    "id": "improving-retrieval",
+    "title": "Improving retrieval",
+    "lessons": [
+     {
+      "id": "query-rewriting",
+      "title": "Query rewriting and multi-query retrieval"
+     },
+     {
+      "id": "reranking",
+      "title": "Two-stage retrieval with rerankers"
+     },
+     {
+      "id": "ann-indexes",
+      "title": "Approximate nearest-neighbour indexes"
+     },
+     {
+      "id": "index-freshness",
+      "title": "Keeping the index fresh"
+     }
+    ]
+   },
+   {
+    "id": "grounded-generation",
+    "title": "Grounded generation",
+    "lessons": [
+     {
+      "id": "context-assembly",
+      "title": "Context assembly and prompt structure"
+     },
+     {
+      "id": "citations-and-attribution",
+      "title": "Citations and attribution you can verify"
+     },
+     {
+      "id": "abstention-and-conflicts",
+      "title": "Abstention and conflicting sources"
+     },
+     {
+      "id": "conversational-rag",
+      "title": "Conversational RAG and follow-up questions"
+     }
+    ]
+   },
+   {
+    "id": "evaluation-security-operations",
+    "title": "Evaluation, security and operations",
+    "lessons": [
+     {
+      "id": "retrieval-metrics",
+      "title": "Retrieval metrics: recall, precision, MRR and nDCG"
+     },
+     {
+      "id": "answer-quality-and-judges",
+      "title": "Answer quality and calibrated LLM judges"
+     },
+     {
+      "id": "rag-security-and-privacy",
+      "title": "Security and privacy threats in RAG"
+     },
+     {
+      "id": "production-operations",
+      "title": "Running RAG in production"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A permission-aware policy assistant, built and evaluated",
   "outline": null
  },
  {
@@ -9365,6 +10761,330 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "typescript-professional-development",
+  "status": "published",
+  "code": null,
+  "track": null,
+  "title": "TypeScript for Professional Development",
+  "subtitle": "Model domains, type boundaries and ship strict TypeScript in a team",
+  "summary": "Learn TypeScript the way professional teams use it: strict settings, domain models built from unions and branded types, generics with restraint, validated boundaries, typed errors, migration from JavaScript and type tests in CI.",
+  "school": "programming",
+  "level": "intermediate",
+  "tags": [
+   "typescript",
+   "type safety",
+   "tsconfig",
+   "generics",
+   "discriminated unions",
+   "type narrowing",
+   "runtime validation",
+   "migration",
+   "declaration files",
+   "type testing"
+  ],
+  "skills": [
+   "Configure a strict TypeScript toolchain for TypeScript 6.0 and 7.0",
+   "Model domains with discriminated unions, literal types and branded types",
+   "Write generic functions and types that infer well",
+   "Validate untrusted data at system boundaries and narrow unknown values",
+   "Type asynchronous code, errors, DOM access and fetch responses",
+   "Migrate JavaScript to TypeScript incrementally and publish typed packages",
+   "Test types and enforce type checking in CI"
+  ],
+  "prerequisites": [
+   "javascript-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 17,
+  "minutes": 1023,
+  "lessons": 22,
+  "modules": [
+   {
+    "id": "foundations",
+    "title": "Foundations for professionals",
+    "lessons": [
+     {
+      "id": "what-typescript-is",
+      "title": "What TypeScript is, and what it is not"
+     },
+     {
+      "id": "toolchain-and-tsconfig",
+      "title": "Toolchain and tsconfig for TypeScript 6.0 and 7.0"
+     },
+     {
+      "id": "inference-and-annotations",
+      "title": "Inference and annotations at boundaries"
+     },
+     {
+      "id": "unknown-and-narrowing",
+      "title": "unknown, any and narrowing"
+     }
+    ]
+   },
+   {
+    "id": "modelling-domains",
+    "title": "Modelling domains",
+    "lessons": [
+     {
+      "id": "discriminated-unions",
+      "title": "Discriminated unions and exhaustiveness"
+     },
+     {
+      "id": "object-types-and-interfaces",
+      "title": "Object types, interfaces and type aliases"
+     },
+     {
+      "id": "literal-types-as-const-satisfies",
+      "title": "Literal types, as const and satisfies"
+     },
+     {
+      "id": "branded-types-parse-dont-validate",
+      "title": "Branded types and parsing at the boundary"
+     }
+    ]
+   },
+   {
+    "id": "generics",
+    "title": "Generics",
+    "lessons": [
+     {
+      "id": "generic-functions-and-constraints",
+      "title": "Generic functions, constraints and inference control"
+     },
+     {
+      "id": "generic-types-and-defaults",
+      "title": "Generic types, defaults and typed protocols"
+     },
+     {
+      "id": "utility-types",
+      "title": "The built-in utility types"
+     },
+     {
+      "id": "keyof-indexed-mapped-types",
+      "title": "keyof, indexed access and mapped types"
+     }
+    ]
+   },
+   {
+    "id": "type-level-programming",
+    "title": "Type-level programming with restraint",
+    "lessons": [
+     {
+      "id": "conditional-types-and-infer",
+      "title": "Conditional types and infer"
+     },
+     {
+      "id": "template-literal-types",
+      "title": "Template literal types"
+     },
+     {
+      "id": "overloads-unions-generics",
+      "title": "Overloads, unions or generics?"
+     },
+     {
+      "id": "type-predicates-and-assertion-functions",
+      "title": "Type predicates and assertion functions"
+     },
+     {
+      "id": "type-level-restraint",
+      "title": "When type-level cleverness hurts a team"
+     }
+    ]
+   },
+   {
+    "id": "professional-practice",
+    "title": "Professional practice",
+    "lessons": [
+     {
+      "id": "async-and-errors",
+      "title": "Typing async code and errors"
+     },
+     {
+      "id": "dom-events-fetch",
+      "title": "Typing the DOM, events and fetch responses"
+     },
+     {
+      "id": "migrating-from-javascript",
+      "title": "Migrating from JavaScript incrementally"
+     },
+     {
+      "id": "declarations-and-publishing",
+      "title": "Declaration files, publishing and project references"
+     },
+     {
+      "id": "testing-types-and-ci",
+      "title": "Testing types, linting and CI"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Migrate a tool-lending library module to strict TypeScript",
+  "outline": null
+ },
+ {
+  "id": "uiux-design-systems",
+  "status": "published",
+  "code": null,
+  "track": null,
+  "title": "UI/UX and Design Systems",
+  "subtitle": "Turn good UX practice into tokens, components and shared rules",
+  "summary": "Plan, build and govern a design system: audits and principles, DTCG design tokens, themes, intrinsic layout, component APIs, cascade layers, accessible native patterns, versioning and adoption.",
+  "school": "creative",
+  "level": "intermediate",
+  "tags": [
+   "design systems",
+   "design tokens",
+   "dtcg",
+   "css custom properties",
+   "oklch",
+   "theming",
+   "container queries",
+   "cascade layers",
+   "components",
+   "accessibility",
+   "semver",
+   "governance"
+  ],
+  "skills": [
+   "Audit an interface and decide what a design system should contain",
+   "Write three-tier design tokens in the DTCG 2025.10 format and generate CSS custom properties",
+   "Build contrast-checked colour themes, type scales and fluid type",
+   "Compose responsive layouts from intrinsic layout primitives and container queries",
+   "Design component APIs and CSS architecture with cascade layers",
+   "Govern a system with documentation, semantic versioning, contribution and testing"
+  ],
+  "prerequisites": [
+   "uiux-fundamentals",
+   "html-css-foundations"
+  ],
+  "updated": "2026-12",
+  "hours": 22,
+  "minutes": 1332,
+  "lessons": 22,
+  "modules": [
+   {
+    "id": "ux-practice-to-system",
+    "title": "From UX practice to a system",
+    "lessons": [
+     {
+      "id": "when-you-need-a-system",
+      "title": "When a team needs a design system (and when it doesn't)"
+     },
+     {
+      "id": "interface-inventory-audit",
+      "title": "Interface inventory and audit"
+     },
+     {
+      "id": "principles-and-decision-records",
+      "title": "Design principles and decision records"
+     },
+     {
+      "id": "measuring-ux-and-system-impact",
+      "title": "Measuring UX and system impact"
+     },
+     {
+      "id": "content-design-and-voice",
+      "title": "Content design and voice as part of the system"
+     }
+    ]
+   },
+   {
+    "id": "design-tokens",
+    "title": "Design tokens",
+    "lessons": [
+     {
+      "id": "token-tiers-and-aliasing",
+      "title": "Token tiers: primitive, semantic and component"
+     },
+     {
+      "id": "colour-systems-and-themes",
+      "title": "Colour systems with oklch(), color-mix() and themes"
+     },
+     {
+      "id": "type-scales-and-fluid-type",
+      "title": "Typography scales and fluid type with clamp()"
+     },
+     {
+      "id": "space-size-elevation-motion",
+      "title": "Spacing, sizing, radius, elevation and motion tokens"
+     },
+     {
+      "id": "dtcg-format-to-css",
+      "title": "The DTCG token format and transforming tokens to CSS"
+     }
+    ]
+   },
+   {
+    "id": "responsive-layout-systems",
+    "title": "Responsive layout systems",
+    "lessons": [
+     {
+      "id": "intrinsic-layout",
+      "title": "Intrinsic layout with grid and flexbox"
+     },
+     {
+      "id": "layout-primitives",
+      "title": "Layout primitives as reusable components"
+     },
+     {
+      "id": "container-queries-subgrid",
+      "title": "Container queries, subgrid and breakpoint strategy"
+     },
+     {
+      "id": "responsive-images-media",
+      "title": "Responsive images and media"
+     }
+    ]
+   },
+   {
+    "id": "components-and-styling",
+    "title": "Components and maintainable styling",
+    "lessons": [
+     {
+      "id": "component-api-design",
+      "title": "Designing component APIs"
+     },
+     {
+      "id": "css-architecture-cascade-layers",
+      "title": "CSS architecture: cascade layers, specificity and public custom properties"
+     },
+     {
+      "id": "interaction-states-and-motion",
+      "title": "Interaction states and motion"
+     },
+     {
+      "id": "native-accessible-patterns",
+      "title": "Accessible patterns built on native elements"
+     }
+    ]
+   },
+   {
+    "id": "governance-and-adoption",
+    "title": "Governance and adoption",
+    "lessons": [
+     {
+      "id": "documentation-people-use",
+      "title": "Documentation people actually use"
+     },
+     {
+      "id": "versioning-and-deprecation",
+      "title": "Versioning, deprecation and migration"
+     },
+     {
+      "id": "contribution-and-handoff",
+      "title": "Contribution models and design–engineering handoff"
+     },
+     {
+      "id": "testing-and-adoption",
+      "title": "Testing a system and measuring adoption"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Ashgrove Valley Libraries: an original design system",
+  "outline": null
+ },
+ {
   "id": "uiux-fundamentals",
   "status": "published",
   "code": null,
@@ -9494,6 +11214,165 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Design and test an accessible study-room booking service",
+  "outline": null
+ },
+ {
+  "id": "web-accessibility-performance",
+  "status": "published",
+  "code": null,
+  "track": null,
+  "title": "Web Accessibility and Performance Engineering",
+  "subtitle": "Build interfaces that everyone can use and every device can run fast",
+  "summary": "An engineering course in WCAG 2.2 AA accessibility and Core Web Vitals: the accessibility tree, focus management, live regions, inclusive visual design, rendering, measurement and optimisation, ending in a full audit and remediation.",
+  "school": "programming",
+  "level": "advanced",
+  "tags": [
+   "accessibility",
+   "a11y",
+   "wcag",
+   "aria",
+   "performance",
+   "core web vitals",
+   "lcp",
+   "inp",
+   "cls",
+   "focus management",
+   "lighthouse",
+   "axe-core"
+  ],
+  "skills": [
+   "Audit an interface against WCAG 2.2 Level AA and record evidence-based findings",
+   "Build keyboard-operable dialogs, forms, live regions and APG widget patterns",
+   "Design for contrast, reflow, reduced motion and target size",
+   "Measure LCP, INP and CLS in the lab and the field and interpret p75 data",
+   "Diagnose and fix slow loading, long tasks and layout shifts",
+   "Set performance budgets and enforce accessibility and performance checks in CI"
+  ],
+  "prerequisites": [
+   "html-css-foundations",
+   "javascript-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 22,
+  "minutes": 1320,
+  "lessons": 21,
+  "modules": [
+   {
+    "id": "accessibility-engineering-foundations",
+    "title": "Accessibility engineering foundations",
+    "lessons": [
+     {
+      "id": "accessibility-tree",
+      "title": "Disability, assistive technology and the accessibility tree"
+     },
+     {
+      "id": "wcag-22-conformance",
+      "title": "WCAG 2.2: structure, levels and what changed"
+     },
+     {
+      "id": "semantic-html-and-aria",
+      "title": "Semantic HTML first, ARIA second"
+     },
+     {
+      "id": "testing-strategy",
+      "title": "An honest accessibility testing strategy"
+     }
+    ]
+   },
+   {
+    "id": "accessible-interaction",
+    "title": "Accessible interaction",
+    "lessons": [
+     {
+      "id": "keyboard-and-focus-management",
+      "title": "Keyboard operability and focus management"
+     },
+     {
+      "id": "accessible-forms",
+      "title": "Forms, errors and accessible authentication"
+     },
+     {
+      "id": "live-regions-and-status",
+      "title": "Live regions, status messages and loading states"
+     },
+     {
+      "id": "custom-widgets-apg",
+      "title": "Custom widgets with APG patterns"
+     }
+    ]
+   },
+   {
+    "id": "inclusive-visual-content-design",
+    "title": "Inclusive visual and content design",
+    "lessons": [
+     {
+      "id": "contrast-and-colour",
+      "title": "Contrast, non-text contrast and colour independence"
+     },
+     {
+      "id": "resize-reflow-text-spacing",
+      "title": "Resize, reflow at 320 CSS pixels and text spacing"
+     },
+     {
+      "id": "motion-and-pointer",
+      "title": "Motion, target size and dragging alternatives"
+     },
+     {
+      "id": "media-cognitive-consistent-help",
+      "title": "Media alternatives, cognitive accessibility and consistent help"
+     }
+    ]
+   },
+   {
+    "id": "performance-fundamentals",
+    "title": "Performance fundamentals",
+    "lessons": [
+     {
+      "id": "how-browsers-render",
+      "title": "How browsers load and render a page"
+     },
+     {
+      "id": "core-web-vitals",
+      "title": "Core Web Vitals and the 75th percentile"
+     },
+     {
+      "id": "lab-vs-field-data",
+      "title": "Lab data, field data and real-user monitoring"
+     },
+     {
+      "id": "performance-budgets",
+      "title": "Performance budgets that hold"
+     }
+    ]
+   },
+   {
+    "id": "optimisation-engineering",
+    "title": "Optimisation engineering",
+    "lessons": [
+     {
+      "id": "images-fonts-resource-hints",
+      "title": "Images, fonts and resource hints for fast LCP"
+     },
+     {
+      "id": "javascript-cost-and-inp",
+      "title": "JavaScript cost, long tasks and INP"
+     },
+     {
+      "id": "rendering-cls-content-visibility",
+      "title": "Layout shift, layout thrashing and content-visibility"
+     },
+     {
+      "id": "caching-and-delivery",
+      "title": "Caching, compression and delivery"
+     },
+     {
+      "id": "audit-workflow-ci",
+      "title": "A combined audit workflow and CI gate"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Audit and remediate a community events listing",
   "outline": null
  },
  {
@@ -9805,35 +11684,6 @@ export const CATALOG = [
   ]
  },
  {
-  "id": "ai-agents-automation",
-  "status": "draft",
-  "code": null,
-  "track": null,
-  "title": "AI Agents and Automation",
-  "subtitle": "",
-  "summary": "How tool-using agents plan and act, where they fail, and how to keep humans in control.",
-  "school": "ai",
-  "level": "intermediate",
-  "tags": [],
-  "skills": [],
-  "prerequisites": [
-   "llms-explained",
-   "prompt-engineering-fundamentals"
-  ],
-  "updated": null,
-  "hours": null,
-  "minutes": null,
-  "lessons": 0,
-  "modules": [],
-  "projectTitle": "Specify a small automation agent with explicit permissions, failure modes and a human-approval step.",
-  "outline": [
-   "From chat to tool use",
-   "Planning, memory and state",
-   "Guardrails and permissions",
-   "Evaluating agent behaviour"
-  ]
- },
- {
   "id": "building-with-ai-apis",
   "status": "draft",
   "code": null,
@@ -9919,65 +11769,6 @@ export const CATALOG = [
    "Files, JSON and CSV",
    "Errors and exceptions",
    "Packaging and testing"
-  ]
- },
- {
-  "id": "typescript-app-development",
-  "status": "draft",
-  "code": null,
-  "track": null,
-  "title": "TypeScript for Application Development",
-  "subtitle": "",
-  "summary": "Types, interfaces, generics and strictness settings that catch bugs before they ship.",
-  "school": "programming",
-  "level": "intermediate",
-  "tags": [],
-  "skills": [],
-  "prerequisites": [
-   "javascript-fundamentals"
-  ],
-  "updated": null,
-  "hours": null,
-  "minutes": null,
-  "lessons": 0,
-  "modules": [],
-  "projectTitle": "Convert a small JavaScript app to strict TypeScript.",
-  "outline": [
-   "Why static types",
-   "Types, unions and narrowing",
-   "Interfaces and generics",
-   "Typing the DOM and APIs",
-   "Migrating a JavaScript project"
-  ]
- },
- {
-  "id": "modern-frontend",
-  "status": "draft",
-  "code": null,
-  "track": null,
-  "title": "Modern Frontend Development",
-  "subtitle": "",
-  "summary": "Components, state, routing, accessibility and performance in modern browser applications.",
-  "school": "programming",
-  "level": "intermediate",
-  "tags": [],
-  "skills": [],
-  "prerequisites": [
-   "html-css-foundations",
-   "javascript-fundamentals"
-  ],
-  "updated": null,
-  "hours": null,
-  "minutes": null,
-  "lessons": 0,
-  "modules": [],
-  "projectTitle": "Build an accessible task management app with routing and persistence.",
-  "outline": [
-   "Components and state",
-   "Routing and data loading",
-   "Forms and validation",
-   "Accessibility in apps",
-   "Performance budgets"
   ]
  },
  {
@@ -10207,7 +11998,7 @@ export const CATALOG = [
   "outline": [
    "Discovery and problem framing",
    "Prototyping",
-   "Design systems",
+   "Product strategy and roadmaps",
    "Measuring outcomes"
   ]
  },

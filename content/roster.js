@@ -10,7 +10,7 @@ export const ROSTER = [
   "llms-explained", "ai-agents-automation", "building-with-ai-apis", "ai-safety-ethics", "ai-assisted-development",
   // School B — Programming and Software Development
   "programming-fundamentals", "python-for-beginners", "intermediate-python", "javascript-fundamentals",
-  "typescript-app-development", "html-css-foundations", "modern-frontend", "backend-apis", "git-and-github", "testing-debugging",
+  "html-css-foundations", "backend-apis", "git-and-github", "testing-debugging",
   // Software Engineering track
   "object-oriented-design-patterns", "clean-architecture-maintainable-code", "refactoring-legacy-code",
   // School C — Computer Science and Engineering
@@ -68,4 +68,6 @@ export const ROSTER = [
   "healthy-participation-metrics",
   "scaling-mentor-communities",
   "launch-supportive-learning-club",
+  // December 2026 expansion (AI, frontend, data science)
+  "llm-evaluation-observability", "model-context-protocol", "retrieval-augmented-generation", "advanced-react-state-management", "typescript-professional-development", "uiux-design-systems", "web-accessibility-performance", "data-engineering-fundamentals", "data-visualisation-eda", "machine-learning-engineering", "neural-networks-deep-learning",
 ];

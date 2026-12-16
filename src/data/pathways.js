@@ -29,7 +29,7 @@ export const PATHWAYS = [
     title: "Learn Full-Stack Web Development",
     tagline: "Front end, back end, data and deployment — the whole web stack.",
     outcome: "You can build a web application with a database-backed API and deploy it.",
-    courses: ["html-css-foundations", "javascript-fundamentals", "databases-sql", "modern-frontend", "backend-apis", "cybersecurity-fundamentals", "cloud-deployment"],
+    courses: ["html-css-foundations", "javascript-fundamentals", "databases-sql", "typescript-professional-development", "advanced-react-state-management", "backend-apis", "cybersecurity-fundamentals", "cloud-deployment"],
   },
   {
     id: "cs-foundations",
@@ -98,6 +98,13 @@ export const PATHWAYS = [
       "instructional-quality-reviews",
       "create-a-complete-mini-course",
     ],
+  },
+  {
+    id: "frontend-engineer",
+    title: "Become a Frontend Engineer",
+    tagline: "Typed, accessible, fast interfaces built on a design system and well-placed state.",
+    outcome: "You can design, build and audit a typed React application on a token-based design system that meets WCAG 2.2 AA and Core Web Vitals targets.",
+    courses: ["html-css-foundations", "javascript-fundamentals", "uiux-fundamentals", "typescript-professional-development", "uiux-design-systems", "advanced-react-state-management", "web-accessibility-performance"],
   },
 ];
 export const PATHWAY_BY_ID = new Map(PATHWAYS.map((p) => [p.id, p]));
