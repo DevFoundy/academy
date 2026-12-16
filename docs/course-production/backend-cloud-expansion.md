@@ -20,7 +20,7 @@ Every lesson has stated objectives, a 450–900-word body with code, an exercise
 
 - **`databases-sql`** (published) already covers the SQL basics. The PostgreSQL course requires it, links to it, and teaches PostgreSQL-specific engineering instead: types, jsonb, migrations, EXPLAIN, index types, MVCC and isolation, RLS, backups and pooling.
 - **`cybersecurity-fundamentals`** (published) already covers general security. The auth and secrets lessons link to it and apply the ideas to each platform rather than re-teach them.
-- **`backend-apis`** (draft, unwritten) is a planned introduction to HTTP, REST, auth and testing. `rest-api-design` was scoped as the design-and-production-depth course and assumes basic HTTP. **Open question for the owner:** keep both (intro, then depth), or retire the `backend-apis` slot.
+- **`backend-apis`** (draft, unwritten) is a planned introduction to HTTP, REST, auth and testing. `rest-api-design` was scoped as the design-and-production-depth course and assumes basic HTTP. **Decision (owner, 2026-12-17): keep both.** `backend-apis` stays the planned introduction; `rest-api-design` is the follow-on depth course. When `backend-apis` is written, avoid duplicating `rest-api-design` lessons and consider adding `backend-apis` as an optional prerequisite once it is published.
 - **`cloud-deployment`** and **`computer-networks`** (drafts): the Workers and Firebase courses teach only platform-specific deployment and leave generic hosting, CI/CD and TCP/IP to those courses.
 
 ## Verification
