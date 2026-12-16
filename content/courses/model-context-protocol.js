@@ -1396,7 +1396,7 @@ A tool result holds \`content\`, a list of blocks: \`text\`, \`image\`, \`audio\
 | Shape | JSON-RPC \`error\` (for example -32602) | Normal result with \`isError: true\` |
 | Who sees it | The host; may not reach the model | The model, which can correct itself |
 
-The Python SDK documentation offers a test: *could a smarter model have avoided this?* If yes, it is a tool error (\`raise ToolError(...)\`). If no, it is a protocol error (\`raise MCPError(...)\`). Never *return* an error string as a normal result: with \`isError\` false, the model thinks the tool succeeded.
+The Python SDK documentation offers a test: *could a smarter model have avoided this?* If yes, it is a tool error (\`raise ToolError(...)\`). If no, it is a protocol error (\`raise MCPError(...)\`). The test is a rule of thumb for cases the specification does not name. Where it does name one, follow the specification: an unknown tool name is always a protocol error, even a typo the model might have avoided, and a failing downstream API is always a tool execution error. Never *return* an error string as a normal result: with \`isError\` false, the model thinks the tool succeeded.
 
 \`\`\`python
 from mcp.server import MCPServer
@@ -1445,7 +1445,7 @@ There is no protocol session, so a tool that creates state returns an explicit *
               { text: "The booking date the model chose is in the past", category: "Tool execution error (isError: true)" },
               { text: "The downstream weather API returned HTTP 503", category: "Tool execution error (isError: true)" },
               { text: "The order the model tried to cancel has already shipped", category: "Tool execution error (isError: true)" },
-              { text: "The client calls Get_Forecast, but the registered tool is get_forecast (names are case-sensitive)", category: "Protocol error (JSON-RPC error)" },
+              { text: "The client calls Get_Forecast, but the server registered get_forecast and treats names as case-sensitive", category: "Protocol error (JSON-RPC error)" },
             ],
             explain: "Problems with the request itself are protocol errors. Failures while executing a valid call go in the result with isError: true, so the model can adapt.",
           },
