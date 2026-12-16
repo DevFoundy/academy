@@ -30,17 +30,6 @@ export const DRAFTS = [
     project: "Design, evaluate and iterate a prompt for a classification task using a held-out test set.",
   },
   {
-    id: "ai-agents-automation",
-    status: "draft",
-    title: "AI Agents and Automation",
-    school: "ai",
-    level: "intermediate",
-    summary: "How tool-using agents plan and act, where they fail, and how to keep humans in control.",
-    prerequisites: ["llms-explained", "prompt-engineering-fundamentals"],
-    outline: ["From chat to tool use", "Planning, memory and state", "Guardrails and permissions", "Evaluating agent behaviour"],
-    project: "Specify a small automation agent with explicit permissions, failure modes and a human-approval step.",
-  },
-  {
     id: "building-with-ai-apis",
     status: "draft",
     title: "Building Applications with AI APIs",

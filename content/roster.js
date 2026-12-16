@@ -8,6 +8,8 @@ export const ROSTER = [
   // School A — Artificial Intelligence
   "intro-to-ai", "generative-ai-fundamentals", "prompt-engineering-fundamentals", "advanced-prompt-engineering",
   "llms-explained", "ai-agents-automation", "building-with-ai-apis", "ai-safety-ethics", "ai-assisted-development",
+  // AI Engineering track (ai-agents-automation above is its first course)
+  "retrieval-augmented-generation", "model-context-protocol", "llm-evaluation-observability",
   // School B — Programming and Software Development
   "programming-fundamentals", "python-for-beginners", "intermediate-python", "javascript-fundamentals",
   "typescript-app-development", "html-css-foundations", "modern-frontend", "backend-apis", "git-and-github", "testing-debugging",
