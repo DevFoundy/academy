@@ -2718,7 +2718,7 @@ Clear roles stop chaos:
 
 ## Blameless postmortems
 
-After the incident, write a **postmortem**: a timeline, the impact, contributing factors, what went well, what was lucky, and action items with owners and dates. Make it **blameless**: assume people acted reasonably given what they knew. "An engineer misconfigured the timeout" ends the inquiry. "The timeout could be changed without review, and no alert fired when it was" leads to fixes in the system. People who fear blame hide information, and hidden information causes the next incident.
+After the incident, write a **postmortem**: a summary of the impact, a timeline, contributing factors, what went well, what was lucky, and action items with owners and dates. Make it **blameless**: assume people acted reasonably given what they knew. "An engineer misconfigured the timeout" ends the inquiry. "The timeout could be changed without review, and no alert fired when it was" leads to fixes in the system. People who fear blame hide information, and hidden information causes the next incident.
 
 ## Common mistakes
 
@@ -3017,7 +3017,7 @@ A canary is only as good as its comparison. Define in advance which SLIs decide 
           },
           {
             type: "order",
-            prompt: "Order the sections of a blameless postmortem as they are usually written.",
+            prompt: "Order the sections of a blameless postmortem as the outline in this module's incident lesson lists them.",
             items: [
               "Summary of impact and duration",
               "Timeline of detection, response and recovery",
@@ -3224,7 +3224,7 @@ Fitness functions come in many forms:
 | Containers call only allowed neighbours | Compare observed calls from traces with an allowed list |
 | Checkout p99 stays under 800 ms | Load test in the pipeline fails above budget |
 | No service reads another's database | Database grants checked against an ownership map |
-| Images stay small for mobile | Build fails if any bundle exceeds a size limit |
+| Front-end stays small for mobile | Build fails if any bundle exceeds a size limit |
 | Dependencies stay patched | Scheduled scan fails on known critical vulnerabilities |
 
 Here is one that checks per-hop latency budgets, like the budget you split in the first module, against p99 values measured by a load test:
@@ -3447,13 +3447,13 @@ console.log("ben confirms B7: " + seats.confirm("B7", "ben"));
 
 A design review exists to find problems while they are cheap. Run it deliberately:
 
-1. **Send the document two days ahead**, with the scenarios, estimate, diagrams and ADRs. State the specific questions you want answered.
-2. **Invite people who will disagree**: someone from operations, someone from security, someone who knows payments.
+1. **Invite people who will disagree**: someone from operations, someone from security, someone who knows payments.
+2. **Send them the document two days ahead**, with the scenarios, estimate, diagrams and ADRs. State the specific questions you want answered.
 3. **Lead with the riskiest decisions**, not a tour of every box.
 4. **Reviewers ask about assumptions and failure**, not style: "What happens if the hold expires during payment?" "Where does the 20,000 figure come from?"
 5. **Record outcomes**: changes agreed, open questions with owners, and dissent. Turn significant changes into new or revised ADRs.
 
-In Stagedoor's review, an operations engineer asked what happens when a hold expires while the payment provider is still processing. The answer was "the seat could be sold twice". The team added a "payment pending" state that extends the hold and recorded it as a new ADR. That one question justified the meeting.
+In Stagedoor's review, an operations engineer asked what happens when a hold expires while the payment provider is still processing. The answer was that the buyer could be charged after the seat had gone to someone else. The team added a "payment pending" state that extends the hold and recorded it as a new ADR. That one question justified the meeting.
 
 ## Common mistakes
 
@@ -3593,13 +3593,13 @@ In Stagedoor's review, an operations engineer asked what happens when a hold exp
             type: "order",
             prompt: "Order the steps of a well-run design review.",
             items: [
-              "Circulate the design with specific questions two days ahead",
               "Invite reviewers from operations, security and the affected domain",
+              "Circulate the design with specific questions two days ahead",
               "Discuss the riskiest decisions first",
               "Record agreed changes, open questions with owners and dissent",
               "Update or add ADRs to reflect the outcome",
             ],
-            explain: "Preparation and the right reviewers come first; the meeting focuses on risk; outcomes are recorded and turned into decision records.",
+            explain: "The right reviewers and early preparation come first; the meeting focuses on risk; outcomes are recorded and turned into decision records.",
           },
           {
             type: "fill",

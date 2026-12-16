@@ -1310,7 +1310,7 @@ Done as small steps, each with a test run and a commit:
 
 1. Extract \`subtotal(items)\` from the loop. Tests pass. Commit.
 2. Extract \`deliveryFee(total, isMember)\` from the two delivery lines. Tests pass. Commit.
-3. Rename the temporary variable \`delivery\` away by inlining it into the return line. Tests pass. Commit.
+3. Inline the temporary variable \`delivery\` into the return line. Tests pass. Commit.
 
 \`\`\`javascript
 function subtotal(items) {
@@ -1734,7 +1734,7 @@ Remove them in safe steps:
 ## When not to use it
 
 - Don't wrap every string in a class. Value objects earn their place when a value has *rules*: money, dates, quantities with units, identifiers with formats.
-- Copying a large collection on every read can be slow in a hot loop. Measure before worrying, and consider returning a frozen copy or an iterator if it matters.
+- Copying a large collection on every read can be slow in a hot loop. Measure before worrying, and consider returning a read-only view or an iterator if it matters.
 - A global constant that is never written is not mutable state. Leave it alone.
 
 ## Common mistakes
@@ -2083,11 +2083,11 @@ General testing and debugging technique is taught in [Software Testing and Debug
   v                                            v
   o---o---o---o---o---o---o---o---o---o---o---o
                       ^ test 1: good
-                              ^ test 2: bad
-                          ^ test 3: bad
-                        ^ test 4: good
+                                  ^ test 2: bad
+                              ^ test 3: bad
+                          ^ test 4: good
 
-  first bad commit = the one after test 4
+  first bad commit = the one after test 4 (test 3)
 \`\`\`
 
 A manual session:
@@ -2156,7 +2156,7 @@ git log --follow --oneline -- src/rewards.js
 \`git blame src/rewards.js\` shows, for each line, the last commit that changed it. It is useful, but it is easy to misread:
 
 - It shows the *last* change, not the origin. A formatting commit or a variable rename "owns" every line it touched.
-- Moved or copied code is attributed to the move unless you ask Git to detect it: \`git blame -w -C\` ignores whitespace and looks for lines moved from other files.
+- Moved or copied code is attributed to the move unless you ask Git to detect it: \`git blame -w -C\` ignores whitespace and looks for lines moved or copied from other files changed in the same commit (repeat \`-C\` to search further).
 - Bulk formatting commits can be skipped by listing them in a file and running \`git blame --ignore-revs-file .git-blame-ignore-revs\`. You can make that permanent with \`git config blame.ignoreRevsFile .git-blame-ignore-revs\`.
 - Blame tells you who and when, never *why* or *who is at fault*. Read the commit message and its pull request for the why. Use blame to find context, not culprits.
 
@@ -2702,12 +2702,14 @@ Add the new form next to the old one. Nothing that exists today changes.
 \`\`\`sql
 -- Expand: add the new column; old code ignores it
 ALTER TABLE customers ADD COLUMN postal_code TEXT;
+\`\`\`
 
+Next, deploy code that **writes both** columns on every insert and update, so new and edited rows stay in sync. Only once that is running everywhere, backfill the existing rows. If you backfill first, any row that old code edits in between keeps a stale \`postal_code\`, and the \`IS NULL\` filter will never revisit it.
+
+\`\`\`sql
 -- Backfill existing rows (in batches on a large table)
 UPDATE customers SET postal_code = postcode WHERE postal_code IS NULL;
 \`\`\`
-
-At the same time, deploy code that **writes both** columns on every insert and update, so new rows stay in sync while old code is still running.
 
 ## Migrate
 
@@ -4048,13 +4050,13 @@ function summaryText(customer) {
         type: "order",
         prompt: "Order the commands for a manual git bisect session.",
         items: [
-          "git bisect start",
-          "git bisect bad HEAD",
-          "git bisect good v2.3.0",
-          "Test the checked-out commit, then run git bisect good or git bisect bad",
+          "git bisect start HEAD v2.3.0",
+          "Test the commit that Git has checked out",
+          "Run git bisect good or git bisect bad for it",
+          "Repeat until Git names the first bad commit",
           "git bisect reset",
         ],
-        explain: "Start the session, mark a bad and a good commit, test and mark each commit Git checks out, and reset when Git reports the first bad commit.",
+        explain: "Start the session with the bad and good commits, test and mark each commit Git checks out until it names the first bad one, then reset.",
       },
       {
         type: "single",

@@ -1677,7 +1677,7 @@ A module marked \`"done"\` has been fully explored without finding a loop, so it
 
 **2. Extract a new module.** If two modules both need some shared concept, move that concept into a third module that both depend on. The cycle becomes a "V".
 
-**3. Invert the dependency.** If \`customers\` genuinely needs information from \`orders\` at runtime, define what it needs as a function parameter or an interface that \`customers\` owns, and let a higher-level module pass in an implementation. The source-code arrow now points from \`orders\` to \`customers\`, even though calls flow both ways. This is the **dependency inversion principle** from [Object-Oriented Design Patterns](#/course/object-oriented-design-patterns), applied between modules instead of classes, and it is the engine of the next module.
+**3. Invert the dependency.** If \`customers\` genuinely needs information from \`orders\` at runtime, define what it needs as a function parameter or an interface that \`customers\` owns, and let a higher-level module pass in an implementation. The source-code arrow from \`customers\` to \`orders\` disappears, even though \`customers\` still calls order code at runtime. This is the **dependency inversion principle** from [Object-Oriented Design Patterns](#/course/object-oriented-design-patterns), applied between modules instead of classes, and it is the engine of the next module.
 
 \`\`\`javascript
 function createCustomers(countOrdersFor) {
@@ -1744,9 +1744,9 @@ console.log(customers.badge("c1"));
               type: "single",
               prompt: "In a dependency-inverted design, `customers` defines a `countOrdersFor(id)` parameter and the app's start-up code passes in a function from `orders`. Which way does the source-code dependency point?",
               options: [
-                "From `customers` to `orders`",
-                "From the start-up code to both modules, with no import between `customers` and `orders`",
-                "Both ways at once, like before",
+                "From `customers` to `orders`, because `customers` calls order code",
+                "From the start-up code to both modules, with no import between the two",
+                "Both ways at once, exactly as it did before the inversion",
                 "Nowhere: functions passed as arguments are not dependencies",
               ],
               answer: 1,
@@ -1840,10 +1840,10 @@ console.log(customers.badge("c1"));
             items: [
               "Core loan rules (due dates, fee policy)",
               "Use cases such as `borrowTool`",
-              "Storage adapter for the current database",
-              "Web page for the front desk",
+              "HTTP handler that calls `borrowTool`",
+              "Front-desk web page that sends requests to that handler",
             ],
-            explain: "Volatile modules such as the UI and integrations depend on use cases, which depend on core rules. The most depended-on code should be the most stable.",
+            explain: "The web page depends on the handler's API, the handler depends on use cases, and use cases depend on core rules. The most depended-on code should be the most stable.",
           },
           {
             type: "single",
@@ -1983,7 +1983,7 @@ You gain the ability to test the use cases with no web server and no database, t
             categories: ["Entities", "Use cases", "Interface adapters", "Frameworks and drivers"],
             items: [
               { text: "Rule: a shift cannot have more volunteers than its capacity", category: "Entities" },
-              { text: "Rule: two shifts overlap if one starts before the other ends", category: "Entities" },
+              { text: "Rule: two shifts overlap if each starts before the other ends", category: "Entities" },
               { text: "`bookShift`: load shift, check rules, save, notify volunteer", category: "Use cases" },
               { text: "`swapShifts`: move two volunteers between shifts if both agree", category: "Use cases" },
               { text: "Handler turning `POST /shifts/:id/bookings` into a `bookShift` call", category: "Interface adapters" },
@@ -2858,10 +2858,14 @@ function testB(make) {
   return result.ok === true && repo.findById("s1").volunteers.includes("v1");
 }
 
-// Version 2: same behaviour, adds a duplicate-booking guard that reads twice
+// Version 2: same behaviour, but a hasSpace helper loads the shift itself
 function makeBookShiftV2({ shifts }) {
+  const hasSpace = (id) => {
+    const s = shifts.findById(id);
+    return s.volunteers.length < s.capacity;
+  };
   return function bookShift(shiftId, volunteerId) {
-    if (shifts.findById(shiftId).volunteers.includes(volunteerId)) return { ok: true };
+    if (!hasSpace(shiftId)) return { ok: false, error: "full" };
     const shift = shifts.findById(shiftId);
     if (shift.volunteers.length >= shift.capacity) return { ok: false, error: "full" };
     shifts.save({ ...shift, volunteers: [...shift.volunteers, volunteerId] });
@@ -3105,7 +3109,7 @@ The principle: **automate every decision a tool can make reliably, so that human
 
 **Formatters** rewrite the code. Prettier is deliberately opinionated and has few options; its documentation explains that the point is to stop debates about style, not to offer every style. Its \`printWidth\` option (default 80) is a target line length, not a hard maximum. Once a team adopts a formatter, layout is never discussed in review again.
 
-**Linters** report problems according to **rules**, each of which can be turned off, set to warn or set to error. In ESLint, the \`eqeqeq\` rule flags \`==\`, \`no-unused-vars\` flags dead variables, \`complexity\` flags functions whose cyclomatic complexity exceeds a maximum (20 by default), and \`no-restricted-imports\` forbids chosen imports, which Lesson 3 uses for architecture rules. Many rules can fix problems automatically with \`--fix\`. Ruff applies the same idea to Python: rule codes have a prefix that names their origin, such as \`F\` for Pyflakes and \`E\` for pycodestyle, and you choose them with \`lint.select\` under \`[tool.ruff.lint]\` in \`pyproject.toml\`.
+**Linters** report problems according to **rules**, each of which can be turned off, set to warn or set to error. In ESLint, the \`eqeqeq\` rule flags \`==\`, \`no-unused-vars\` flags dead variables, \`complexity\` flags functions whose cyclomatic complexity exceeds a maximum (20 by default), and \`no-restricted-imports\` forbids chosen imports, which Lesson 3 uses for architecture rules. Many rules can fix problems automatically with \`--fix\`. Ruff applies the same idea to Python: rule codes have a prefix that names their origin, such as \`F\` for Pyflakes and \`E\` for pycodestyle, and you choose them with the \`select\` setting under \`[tool.ruff.lint]\` in \`pyproject.toml\`.
 
 **Type checkers** catch a different class of mistake: passing a string where a number is expected, or forgetting that a function can return \`null\`. In a JavaScript codebase, JSDoc types (Module 2) plus TypeScript's checker give much of this without converting files.
 
@@ -3370,7 +3374,7 @@ Architecture that is not checked decays. The fix is to treat important design ru
 
 ## Architecture rules as tests
 
-A dependency-rule check needs only two things: a map of which module is in which layer, and the list of imports. Real projects get the imports from tools such as ESLint's \`no-restricted-imports\` rule, dependency-cruiser for JavaScript or import-linter for Python. The logic is simple enough to write yourself:
+A dependency-rule check needs only two things: a map of which module is in which layer, and the list of imports. Real projects enforce this with tools such as ESLint's \`no-restricted-imports\` rule, dependency-cruiser for JavaScript or import-linter for Python. The logic is simple enough to write yourself:
 
 \`\`\`javascript
 const LAYER_RANK = { entities: 0, usecases: 1, adapters: 2, main: 3 };
@@ -3808,12 +3812,12 @@ Use Node.js and any test runner you like (Node's built-in \`node:test\` needs no
       },
       {
         type: "debug",
-        prompt: "The parser returns a result for every row, but the list of problems shown to the user is always empty. Click the line with the bug.",
+        prompt: "The parser returns a result for every row, but the problems shown to the user never include the rejected rows. Click the line with the bug.",
         language: "javascript",
         code: "function parseRow(row) {\n  const qty = Number(row.qty);\n  if (!Number.isInteger(qty)) return { ok: false, error: \"bad qty in \" + row.name };\n  return { ok: true, value: { name: row.name, qty } };\n}\nconst rows = [{ name: \"rice\", qty: \"2\" }, { name: \"oil\", qty: \"x\" }];\nconst results = rows.map(parseRow);\nconst good = results.filter((r) => r.ok).map((r) => r.value);\nconst problems = results.filter((r) => r.ok).map((r) => r.error);\nconsole.log(good.length, problems.join(\"; \"));",
         answerLine: 9,
         fix: "const problems = results.filter((r) => !r.ok).map((r) => r.error);",
-        explain: "The parser returns failures correctly, but the caller drops them: `problems` is always empty. Collecting the failed results lets the user see which rows were rejected and why.",
+        explain: "The parser returns failures correctly, but the caller drops them: `problems` collects the successful rows, which have no error text. Collecting the failed results lets the user see which rows were rejected and why.",
       },
       {
         type: "fill",

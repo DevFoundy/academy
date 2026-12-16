@@ -695,7 +695,7 @@ The principles pull against simplicity. Each one adds a seam: a place where beha
           },
           {
             type: "multi",
-            prompt: "A `Notifier` base class has `send(user, message)` that returns `true` on success. Which subclasses would violate the Liskov substitution principle? Select all that apply.",
+            prompt: "A `Notifier` base class has `send(user, message)` that returns `true` once the message is accepted for delivery. Which subclasses would violate the Liskov substitution principle? Select all that apply.",
             options: [
               "QuietHoursNotifier, which queues the message overnight and still returns true",
               "SmsNotifier, which throws unless the message is under 160 characters",
@@ -1092,10 +1092,10 @@ Look for primitives that carry hidden rules. A price stored as a bare number doe
 
 ## Common mistakes
 
-- **Builders with no \`build()\` validation.** If \`build()\` only copies fields, the builder is an options object with extra steps.
-- **Reusing a builder after \`build()\`.** If the builder keeps its state, a second \`build()\` can share arrays with the first result. Copy on build, as the example does, or make builders single-use.
+- **Builders that skip validation.** If \`build()\` only copies fields, the builder is an options object with extra steps.
+- **Reusing a builder after building.** If the builder keeps its state, a second \`build()\` can share arrays with the first result. Copy on build, as the example does, or make builders single-use.
 - **"Immutable" objects with setters.** A value object that exposes \`setCents\` is neither immutable nor safe to share.
-- **Comparing value objects with \`===\`**, which silently compares identity and returns \`false\` for equal values.`,
+- **Comparing value objects by identity.** \`===\` silently compares identity and returns \`false\` for equal values.`,
           keyTerms: [
             { term: "Builder", definition: "An object that collects the parts of a complex object step by step and validates them before creating it." },
             { term: "Value object", definition: "An immutable object defined and compared by its contents, such as an amount of money." },
@@ -1797,7 +1797,7 @@ console.log(report.pageCount(), report.pageCount(), loads);
 // 42 42 1
 \`\`\`
 
-The structure is identical to a decorator; the *intent* differs. That is common with patterns: the names describe the reason for the code, which helps reviewers more than the shape does.
+The structure is nearly identical to a decorator; the *intent* differs. That is common with patterns: the names describe the reason for the code, which helps reviewers more than the shape does.
 
 JavaScript also has a built-in \`Proxy\` object that intercepts property access on any object. It is powerful for libraries, but hand-written wrappers like the ones above are easier to read and debug in application code.
 
@@ -1981,7 +1981,7 @@ Adding \`Shortcut\` required **no changes** to \`Folder\` or to any client. Each
 
 ## Design decisions you must make
 
-- **Where does \`add\` live?** Only containers can hold children. Putting \`add\` on the shared interface lets clients treat everything uniformly but forces \`File.add\` to throw. Keeping it on \`Folder\` only, as above, is safer and usually clearer.
+- **Where do child-adding methods live?** Only containers can hold children. Putting \`add\` on the shared interface lets clients treat everything uniformly but forces \`File.add\` to throw. Keeping it on \`Folder\` only, as above, is safer and usually clearer.
 - **Cycles.** If a folder can be added inside its own descendant, \`size()\` recurses forever. Either reject such additions in \`add\` or guarantee the data cannot contain cycles.
 - **Depth.** Recursion depth equals tree depth. File systems and menus are shallow enough; machine-generated trees thousands of levels deep may need an explicit stack.
 - **Caching.** Recomputing \`size()\` on every render walks the whole tree. That is fine for hundreds of nodes; for very large trees, cache totals and invalidate them on change.
@@ -2338,7 +2338,7 @@ Strategies are among the easiest code to test, which is part of their value. Eac
 - **A strategy per tiny difference.** If two rules differ only in a number, use one configurable strategy, like \`percentOff\`, rather than two near-copies.
 - **Silent fallbacks.** Looking up an unknown strategy name and quietly using a default hides configuration mistakes; fail loudly, as the registry in Module 2 does.
 
-Refactoring a long conditional into strategies step by step is a named refactoring, "replace conditional with polymorphism", covered in [Refactoring and Legacy Code](#/course/refactoring-legacy-code).`,
+Refactoring a long conditional into strategies step by step is closely related to the named refactoring "replace conditional with polymorphism", covered in [Refactoring and Legacy Code](#/course/refactoring-legacy-code).`,
           keyTerms: [
             { term: "Strategy", definition: "One of a family of interchangeable algorithms behind a common interface, supplied to the code that uses it." },
             { term: "Context", definition: "In the Strategy pattern, the object that uses a strategy without knowing which one it has." },
@@ -2501,7 +2501,7 @@ The editor no longer imports autosave or word counting. Features attach themselv
 
 ## Ordering
 
-Listeners above run in the order they subscribed, because a \`Set\` preserves insertion order. Treat that as an accident, not a contract. If autosave must run after a formatter has cleaned the text, make that dependency explicit: have the formatter emit its own \`formatted\` event, or call the two steps in sequence from one listener. Code that silently depends on subscription order breaks when someone moves an import.
+Listeners above run in the order they subscribed, because a \`Set\` preserves insertion order, and many emitters guarantee the same. Even so, do not let correctness depend on it. If autosave must run after a formatter has cleaned the text, make that dependency explicit: have the formatter emit its own \`formatted\` event, or call the two steps in sequence from one listener. Code that silently depends on subscription order breaks when someone moves an import.
 
 ## Trade-offs and when not to use it
 
@@ -2836,7 +2836,7 @@ class History {
               ],
               answer: 0,
               feedback: [
-                "Correct. When state is tiny, snapshots are less code and impossible to get subtly wrong.",
+                "Correct. When state is tiny, snapshots are less code and hard to get subtly wrong.",
                 "Commands pay off for large state or varied actions; here they add a class per action for little gain.",
                 "Broadcasting changes does not, by itself, let you reverse them.",
                 "Replaying from the first version is far more work than keeping a few small snapshots.",
@@ -2931,7 +2931,7 @@ console.log(log.join(", "));`,
             answers: [0, 2, 4],
             feedback: [
               "Correct. Easy unsubscription is the first defence against lapsed listeners.",
-              "Ordering is an accident of implementation; make real dependencies explicit instead.",
+              "Even where order is guaranteed, relying on it hides a dependency; make it explicit.",
               "Correct. A snapshot keeps each round predictable when listeners subscribe or unsubscribe mid-emit.",
               "Silently stopping later listeners is a hidden failure; isolate or report errors deliberately.",
               "Correct. Pairing every subscribe with a cleanup prevents leaks.",
@@ -3493,8 +3493,8 @@ The logger wraps everything after it, so it sees both the request and the final 
 
 ## Common mistakes
 
-- **Forgetting to return \`next()\`'s result**, so outer middleware sees \`undefined\`.
-- **Calling \`next()\` twice**, which runs the rest of the pipeline twice: two inserts, two emails.
+- **Dropping the downstream result.** Forgetting to return \`next()\`'s result means outer middleware sees \`undefined\`.
+- **Calling the next step twice.** A second \`next()\` call runs the rest of the pipeline twice: two inserts, two emails.
 - **Hidden ordering.** Registering middleware from many files makes the order depend on import order. Build the list in one place.
 - **Middleware that does too much.** A single "security" middleware that authenticates, checks permissions and rate-limits is three concerns that cannot be reordered or reused separately. Keep each step to one job, just as you would for any function.
 - **Mutating the context carelessly.** Middleware often adds data to the shared \`ctx\` for later steps, such as the current user. Document which middleware sets which fields, or later steps will depend on fields that an earlier step only sometimes provides.`,
@@ -4589,7 +4589,7 @@ console.log(shop.price("mug"), shop.price("lamp"));`,
         feedback: [
           "Correct. Lapsed listeners are the classic Observer memory leak.",
           "The point of Observer is that the subject does not know its observers.",
-          "Correct. Subscription order is an accident that code should not rely on.",
+          "Correct. Relying on subscription order hides a dependency between listeners.",
           "Emitters typically pass event data to every listener.",
           "Correct. Decide deliberately whether to isolate or propagate listener errors.",
         ],
