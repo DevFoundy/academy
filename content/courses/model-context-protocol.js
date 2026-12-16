@@ -1733,8 +1733,8 @@ FILES = {"README.md": "Hello", "docs/intro.md": "Welcome to the docs"}
           {
             type: "code",
             language: "python",
-            prompt: "Complete the JSON text of the recommended input schema for a tool that takes no parameters. The program parses it and prints how many keys it has.",
-            code: "import json\nschema = json.loads('{\"type\": \"object\", \"additionalProperties\": ____}')\nprint(len(schema))",
+            prompt: "Complete the JSON text of the recommended input schema for a tool that takes no parameters. The program parses it and prints whether the schema forbids extra properties.",
+            code: "import json\nschema = json.loads('{\"type\": \"object\", \"additionalProperties\": ____}')\nprint(schema[\"additionalProperties\"] is False)",
             accept: ["false"],
             explain: "The specification recommends {\"type\": \"object\", \"additionalProperties\": false}, which accepts only an empty object.",
           },
@@ -3319,7 +3319,7 @@ The redesign still saves the user time, but no single injected email can make it
               "Include resource=https://mcp.example.com/mcp in the authorization and token requests",
               "Send the token as a query parameter on each request for compatibility",
               "Refuse to proceed if the authorization server metadata shows no PKCE support",
-              "Validate an iss value in the authorization response, when present, against the recorded issuer",
+              "Check the iss value in the authorization response against the issuer recorded before redirecting",
             ],
             answers: [0, 1, 3, 4],
             feedback: [
@@ -3327,7 +3327,7 @@ The redesign still saves the user time, but no single injected email can make it
               "Correct: resource indicators are mandatory in both requests.",
               "Tokens must not appear in query strings; they go in the Authorization header.",
               "Correct: clients must refuse when code_challenge_methods_supported is absent.",
-              "Correct: a present iss must match the issuer recorded before redirecting, which protects against mix-up attacks.",
+              "Correct: the iss value must match the recorded issuer, and a missing iss is rejected when the server advertises support for it. This protects against mix-up attacks.",
             ],
             explain: "PKCE, resource indicators, issuer validation and header-only tokens are core MCP authorization rules.",
           },

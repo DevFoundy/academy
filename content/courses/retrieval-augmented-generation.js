@@ -707,7 +707,7 @@ Aggregate numbers tell you which configuration wins. Reading 10 or 20 individual
           check: [
             {
               type: "scenario",
-              scenario: "Team A reports that 400-word chunks with top-20 retrieval contain the answer for 92% of questions, while Team B's 200-word chunks with top-5 retrieval reach 78%. Team A concludes that 400-word chunks are better.",
+              scenario: "On the same 200-question evaluation set, Team A reports that 400-word chunks with top-20 retrieval contain the answer for 92% of questions, while Team B's 200-word chunks with top-5 retrieval reach 78%. Team A concludes that 400-word chunks are better.",
               prompt: "What is the main flaw in that conclusion?",
               options: [
                 "Team A sends about eight times as much text per question",
@@ -718,7 +718,7 @@ Aggregate numbers tell you which configuration wins. Reading 10 or 20 individual
               answer: 0,
               feedback: [
                 "Correct: more text usually contains more answers. Compare configurations at the same token budget.",
-                "Nothing suggests different question sets; the issue is unequal cost.",
+                "Both teams used the same question set, so difficulty can't explain the gap; the issue is unequal cost.",
                 "Overlap may help a little, but a gap this size tracks the much larger text budget.",
                 "Labelling by chunk ID is the weaker choice, because chunk IDs change when you re-chunk.",
               ],
@@ -1637,7 +1637,7 @@ print(best)`,
           {
             type: "fill",
             prompt: "Under deny by default, a chunk with a missing access list is readable by ____ users.",
-            accept: ["no", "zero", "none of the", "0"],
+            accept: ["no", "zero", "none", "none of the", "0"],
             explain: "Deny by default: anything without an explicit grant is forbidden.",
           },
           {
