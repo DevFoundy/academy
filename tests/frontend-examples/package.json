@@ -1,0 +1,22 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Off-app verification for the frontend course examples: type-checks every `// file:` code block with the pinned TypeScript, renders React examples in jsdom, and grades HTML exercise solutions against their checks.",
+  "devDependencies": {
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "jsdom": "31.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "scripts": {
+    "extract": "node extract.mjs",
+    "typecheck": "node extract.mjs && tsc -p tsconfig.json",
+    "test": "node extract.mjs && tsc -p tsconfig.json && vitest run"
+  }
+}
