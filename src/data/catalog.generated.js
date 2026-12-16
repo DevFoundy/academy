@@ -214,6 +214,167 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "ai-agents-automation",
+  "status": "draft",
+  "code": null,
+  "track": "AI Engineering",
+  "title": "AI Agent Engineering",
+  "subtitle": "Build tool-using agents that are reliable, bounded and safe",
+  "summary": "Learn to design, build and evaluate tool-using AI agents: the agent loop, tool design, planning and memory, reliability, permissions, prompt-injection defences, human approval and evaluation.",
+  "school": "ai",
+  "level": "intermediate",
+  "tags": [
+   "ai agents",
+   "agentic systems",
+   "tool use",
+   "function calling",
+   "agent loop",
+   "planning",
+   "memory",
+   "context engineering",
+   "guardrails",
+   "prompt injection",
+   "human in the loop",
+   "least privilege",
+   "agent evaluation",
+   "tracing",
+   "responsible ai"
+  ],
+  "skills": [
+   "Decide when a workflow beats an agent, and justify the choice",
+   "Implement an agent loop with tool calling and explicit stop conditions",
+   "Design narrow, well-described tools that return errors as data",
+   "Manage context, memory and resumable state for long-running agents",
+   "Validate model-proposed arguments and handle failures with bounded retries",
+   "Apply least privilege, injection defences and human approval to agent actions",
+   "Evaluate agent trajectories and trace runs to debug failures"
+  ],
+  "prerequisites": [
+   "llms-explained",
+   "prompt-engineering-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 15,
+  "minutes": 905,
+  "lessons": 19,
+  "modules": [
+   {
+    "id": "from-chat-to-tool-use",
+    "title": "From chat to tool use",
+    "lessons": [
+     {
+      "id": "workflows-vs-agents",
+      "title": "Workflows, agents and when not to build one"
+     },
+     {
+      "id": "the-agent-loop",
+      "title": "The agent loop and its stop conditions"
+     },
+     {
+      "id": "tool-calling-mechanics",
+      "title": "Tool calling mechanics: definitions, calls and results"
+     },
+     {
+      "id": "designing-tools",
+      "title": "Designing tools a model can use well"
+     }
+    ]
+   },
+   {
+    "id": "planning-memory-state",
+    "title": "Planning, memory and state",
+    "lessons": [
+     {
+      "id": "planning-patterns",
+      "title": "Planning: interleaved reasoning versus plan-then-execute"
+     },
+     {
+      "id": "context-budgets",
+      "title": "Managing the context window over long runs"
+     },
+     {
+      "id": "agent-memory",
+      "title": "Memory: what to keep, where, and for whom"
+     },
+     {
+      "id": "state-and-checkpoints",
+      "title": "State, idempotency and resumable runs"
+     }
+    ]
+   },
+   {
+    "id": "reliability",
+    "title": "Making agents reliable",
+    "lessons": [
+     {
+      "id": "errors-and-retries",
+      "title": "Errors, retries and backoff"
+     },
+     {
+      "id": "validating-arguments",
+      "title": "Validating arguments and structured outputs"
+     },
+     {
+      "id": "budgets-and-loops",
+      "title": "Cost budgets, timeouts and loop detection"
+     },
+     {
+      "id": "multi-agent",
+      "title": "Multi-agent orchestration: when it helps and when it only adds cost"
+     }
+    ]
+   },
+   {
+    "id": "guardrails-and-security",
+    "title": "Guardrails, permissions and security",
+    "lessons": [
+     {
+      "id": "least-privilege",
+      "title": "Least privilege, allow-lists and sandboxing"
+     },
+     {
+      "id": "injection-through-tools",
+      "title": "Prompt injection through tool results"
+     },
+     {
+      "id": "human-approval",
+      "title": "Human approval for consequential actions"
+     },
+     {
+      "id": "privacy-and-audit",
+      "title": "Privacy, logging and audit trails"
+     }
+    ]
+   },
+   {
+    "id": "evaluating-and-operating",
+    "title": "Evaluating and operating agents",
+    "lessons": [
+     {
+      "id": "evaluating-agents",
+      "title": "Evaluating agent behaviour"
+     },
+     {
+      "id": "tracing-and-debugging",
+      "title": "Tracing and debugging agent runs"
+     },
+     {
+      "id": "responsible-deployment",
+      "title": "Deploying agents responsibly"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A support follow-up agent with permissions, failure modes and human approval",
+  "outline": [
+   "From chat to tool use",
+   "Planning, memory and state",
+   "Making agents reliable",
+   "Guardrails, permissions and security",
+   "Evaluating and operating agents"
+  ]
+ },
+ {
   "id": "ai-assisted-development",
   "status": "published",
   "code": null,
@@ -5881,6 +6042,167 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "llm-evaluation-observability",
+  "status": "draft",
+  "code": null,
+  "track": "AI Engineering",
+  "title": "LLM Evaluation and Observability",
+  "subtitle": "Measure, trace and monitor LLM systems you can trust in production",
+  "summary": "Build evaluation sets, graders and statistics that tell you whether an LLM feature really works, then trace, monitor and govern it once it is live.",
+  "school": "ai",
+  "level": "advanced",
+  "tags": [
+   "llm evaluation",
+   "evals",
+   "llm-as-judge",
+   "observability",
+   "opentelemetry",
+   "tracing",
+   "monitoring",
+   "statistics",
+   "red teaming",
+   "responsible ai",
+   "privacy",
+   "ai governance"
+  ],
+  "skills": [
+   "Run error analysis and turn failures into an evaluation dataset",
+   "Report evaluation scores with confidence intervals and paired comparisons",
+   "Build code graders and calibrate LLM judges against human labels",
+   "Gate releases with regression suites, safety and fairness checks",
+   "Trace LLM applications with spans, attributes and privacy-preserving logs",
+   "Monitor latency, cost, drift and quality, and respond to incidents"
+  ],
+  "prerequisites": [
+   "llms-explained",
+   "prompt-engineering-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 15,
+  "minutes": 908,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "foundations",
+    "title": "Foundations of LLM evaluation",
+    "lessons": [
+     {
+      "id": "why-evaluation-is-hard",
+      "title": "Why LLM evaluation is hard"
+     },
+     {
+      "id": "error-analysis",
+      "title": "Defining quality with error analysis"
+     },
+     {
+      "id": "evaluation-datasets",
+      "title": "Designing evaluation datasets"
+     },
+     {
+      "id": "statistics-for-evals",
+      "title": "The statistics you need"
+     }
+    ]
+   },
+   {
+    "id": "graders",
+    "title": "Graders: code, judges and people",
+    "lessons": [
+     {
+      "id": "code-based-graders",
+      "title": "Code-based graders"
+     },
+     {
+      "id": "llm-as-judge",
+      "title": "LLM-as-judge: rubrics, pairwise grading and bias"
+     },
+     {
+      "id": "human-evaluation-and-agreement",
+      "title": "Human evaluation and calibrating judges"
+     },
+     {
+      "id": "evaluating-rag-and-agents",
+      "title": "Evaluating retrieval and agent systems"
+     }
+    ]
+   },
+   {
+    "id": "evaluation-in-the-loop",
+    "title": "Evaluation in the development loop",
+    "lessons": [
+     {
+      "id": "regression-suites-and-ci",
+      "title": "Regression suites and CI gates"
+     },
+     {
+      "id": "comparing-variants",
+      "title": "Comparing prompts and models safely"
+     },
+     {
+      "id": "safety-and-red-teaming",
+      "title": "Safety evaluation and red teaming"
+     },
+     {
+      "id": "refusals-and-fairness",
+      "title": "Refusals, over-refusal and fairness slices"
+     }
+    ]
+   },
+   {
+    "id": "observability",
+    "title": "Observability for LLM applications",
+    "lessons": [
+     {
+      "id": "tracing-llm-applications",
+      "title": "Tracing LLM applications"
+     },
+     {
+      "id": "metrics-latency-and-cost",
+      "title": "Metrics: latency, tokens, cost and errors"
+     },
+     {
+      "id": "privacy-preserving-logging",
+      "title": "Privacy-preserving logging"
+     },
+     {
+      "id": "online-evaluation-and-feedback",
+      "title": "Online evaluation and user feedback"
+     }
+    ]
+   },
+   {
+    "id": "operating-in-production",
+    "title": "Operating LLM systems in production",
+    "lessons": [
+     {
+      "id": "drift-and-alerting",
+      "title": "Drift monitoring, SLOs and alerting"
+     },
+     {
+      "id": "safe-rollouts",
+      "title": "Safe rollouts: shadow, canary and online experiments"
+     },
+     {
+      "id": "incident-response",
+      "title": "Incident response for LLM failures"
+     },
+     {
+      "id": "governance-and-documentation",
+      "title": "Governance, documentation and audit trails"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "An evaluation and observability harness for a support assistant",
+  "outline": [
+   "Foundations of LLM evaluation",
+   "Graders: code, judges and people",
+   "Evaluation in the development loop",
+   "Observability for LLM applications",
+   "Operating LLM systems in production"
+  ]
+ },
+ {
   "id": "llms-explained",
   "status": "published",
   "code": null,
@@ -6466,6 +6788,165 @@ export const CATALOG = [
   ],
   "projectTitle": "A diagnostic assessment and follow-up intervention for one topic",
   "outline": null
+ },
+ {
+  "id": "model-context-protocol",
+  "status": "draft",
+  "code": null,
+  "track": "AI Engineering",
+  "title": "Model Context Protocol (MCP)",
+  "subtitle": "Build, connect and secure MCP servers for AI applications",
+  "summary": "Learn how the Model Context Protocol connects AI applications to tools and data: the JSON-RPC messages, the stateless 2026-07-28 revision, servers in Python and TypeScript, transports, authorization and the security practices that keep users in control.",
+  "school": "ai",
+  "level": "intermediate",
+  "tags": [
+   "mcp",
+   "model context protocol",
+   "json-rpc",
+   "tools",
+   "resources",
+   "prompts",
+   "stdio",
+   "streamable http",
+   "oauth",
+   "security",
+   "prompt injection",
+   "agents",
+   "python",
+   "typescript"
+  ],
+  "skills": [
+   "Read and write MCP JSON-RPC requests, results, errors and notifications",
+   "Build MCP servers with the official Python and TypeScript SDKs",
+   "Design tools with clear schemas, annotations and error reporting",
+   "Choose and implement stdio or Streamable HTTP transports correctly",
+   "Apply MCP authorization, consent and least-privilege practices",
+   "Identify and mitigate tool poisoning, prompt injection and token misuse",
+   "Operate and review remote MCP servers in production"
+  ],
+  "prerequisites": [
+   "llms-explained"
+  ],
+  "updated": "2026-12",
+  "hours": 14,
+  "minutes": 835,
+  "lessons": 19,
+  "modules": [
+   {
+    "id": "foundations",
+    "title": "MCP foundations",
+    "lessons": [
+     {
+      "id": "why-mcp",
+      "title": "Why MCP exists: hosts, clients and servers"
+     },
+     {
+      "id": "primitives-and-control",
+      "title": "Tools, resources, prompts and who controls them"
+     },
+     {
+      "id": "json-rpc-messages",
+      "title": "JSON-RPC 2.0: the messages underneath"
+     },
+     {
+      "id": "stateless-requests",
+      "title": "Stateless requests, capabilities and versions"
+     }
+    ]
+   },
+   {
+    "id": "building-servers",
+    "title": "Building MCP servers",
+    "lessons": [
+     {
+      "id": "first-python-server",
+      "title": "Your first server in Python"
+     },
+     {
+      "id": "first-typescript-server",
+      "title": "Your first server in TypeScript"
+     },
+     {
+      "id": "designing-tools",
+      "title": "Designing tools models use well"
+     },
+     {
+      "id": "resources-and-prompts",
+      "title": "Resources and prompts"
+     }
+    ]
+   },
+   {
+    "id": "transports-and-clients",
+    "title": "Transports, interaction patterns and clients",
+    "lessons": [
+     {
+      "id": "stdio-transport",
+      "title": "The stdio transport"
+     },
+     {
+      "id": "streamable-http",
+      "title": "Streamable HTTP"
+     },
+     {
+      "id": "multi-round-trip-and-elicitation",
+      "title": "Multi round-trip requests and elicitation"
+     },
+     {
+      "id": "clients-hosts-and-debugging",
+      "title": "Building clients and hosts, testing and debugging"
+     }
+    ]
+   },
+   {
+    "id": "security",
+    "title": "Security, authorization and responsible use",
+    "lessons": [
+     {
+      "id": "threat-model-tool-poisoning",
+      "title": "Threat modelling MCP: injection and tool poisoning"
+     },
+     {
+      "id": "authorization-oauth",
+      "title": "Authorization with OAuth 2.1"
+     },
+     {
+      "id": "token-passthrough-confused-deputy-handles",
+      "title": "Token passthrough, confused deputies and handle hijacking"
+     },
+     {
+      "id": "consent-privacy-supply-chain",
+      "title": "Consent, privacy and the supply chain"
+     }
+    ]
+   },
+   {
+    "id": "production",
+    "title": "MCP in production",
+    "lessons": [
+     {
+      "id": "operating-remote-servers",
+      "title": "Operating remote servers"
+     },
+     {
+      "id": "compatibility-and-migration",
+      "title": "Versions, compatibility and migration"
+     },
+     {
+      "id": "design-review",
+      "title": "Reviewing an MCP design end to end"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Support desk MCP server",
+  "outline": [
+   "MCP foundations",
+   "Building MCP servers",
+   "Transports, interaction patterns and clients",
+   "Security, authorization and responsible use",
+   "MCP in production"
+  ]
  },
  {
   "id": "motivation-and-learner-agency",
@@ -7316,6 +7797,167 @@ export const CATALOG = [
   ],
   "projectTitle": "Study tracker summary",
   "outline": null
+ },
+ {
+  "id": "retrieval-augmented-generation",
+  "status": "draft",
+  "code": null,
+  "track": "AI Engineering",
+  "title": "Retrieval-Augmented Generation (RAG)",
+  "subtitle": "Engineer retrieval pipelines that ground, cite and protect answers",
+  "summary": "An engineering deep-dive into retrieval-augmented generation: ingestion and chunking, lexical, vector and hybrid retrieval, reranking, grounded generation with citations, evaluation, security and production operations.",
+  "school": "ai",
+  "level": "intermediate",
+  "tags": [
+   "rag",
+   "retrieval",
+   "embeddings",
+   "vector search",
+   "bm25",
+   "hybrid search",
+   "reranking",
+   "chunking",
+   "citations",
+   "evaluation",
+   "prompt injection",
+   "access control",
+   "privacy"
+  ],
+  "skills": [
+   "Design ingestion and chunking pipelines that preserve provenance",
+   "Implement lexical, vector and hybrid retrieval with rank fusion",
+   "Enforce document-level access control at retrieval time",
+   "Assemble grounded prompts under a token budget with verifiable citations",
+   "Measure retrieval with recall@k, MRR and nDCG, and answers with calibrated graders",
+   "Threat-model and operate a RAG system in production"
+  ],
+  "prerequisites": [
+   "llms-explained"
+  ],
+  "updated": "2026-12",
+  "hours": 15.5,
+  "minutes": 926,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "architecture-and-ingestion",
+    "title": "Architecture and ingestion",
+    "lessons": [
+     {
+      "id": "when-to-use-rag",
+      "title": "When RAG is the right tool"
+     },
+     {
+      "id": "ingestion-and-provenance",
+      "title": "Ingestion, metadata and provenance"
+     },
+     {
+      "id": "structural-chunking",
+      "title": "Chunking strategies that respect structure"
+     },
+     {
+      "id": "parent-child-and-measuring",
+      "title": "Parent-child retrieval and measuring chunking"
+     }
+    ]
+   },
+   {
+    "id": "retrieval",
+    "title": "Retrieval: vectors, words and permissions",
+    "lessons": [
+     {
+      "id": "embeddings-in-practice",
+      "title": "Embeddings and similarity in practice"
+     },
+     {
+      "id": "bm25-lexical-search",
+      "title": "Lexical search with BM25"
+     },
+     {
+      "id": "hybrid-retrieval-rrf",
+      "title": "Hybrid retrieval and reciprocal rank fusion"
+     },
+     {
+      "id": "filters-and-access-control",
+      "title": "Metadata filters and access control"
+     }
+    ]
+   },
+   {
+    "id": "improving-retrieval",
+    "title": "Improving retrieval",
+    "lessons": [
+     {
+      "id": "query-rewriting",
+      "title": "Query rewriting and multi-query retrieval"
+     },
+     {
+      "id": "reranking",
+      "title": "Two-stage retrieval with rerankers"
+     },
+     {
+      "id": "ann-indexes",
+      "title": "Approximate nearest-neighbour indexes"
+     },
+     {
+      "id": "index-freshness",
+      "title": "Keeping the index fresh"
+     }
+    ]
+   },
+   {
+    "id": "grounded-generation",
+    "title": "Grounded generation",
+    "lessons": [
+     {
+      "id": "context-assembly",
+      "title": "Context assembly and prompt structure"
+     },
+     {
+      "id": "citations-and-attribution",
+      "title": "Citations and attribution you can verify"
+     },
+     {
+      "id": "abstention-and-conflicts",
+      "title": "Abstention and conflicting sources"
+     },
+     {
+      "id": "conversational-rag",
+      "title": "Conversational RAG and follow-up questions"
+     }
+    ]
+   },
+   {
+    "id": "evaluation-security-operations",
+    "title": "Evaluation, security and operations",
+    "lessons": [
+     {
+      "id": "retrieval-metrics",
+      "title": "Retrieval metrics: recall, precision, MRR and nDCG"
+     },
+     {
+      "id": "answer-quality-and-judges",
+      "title": "Answer quality and calibrated LLM judges"
+     },
+     {
+      "id": "rag-security-and-privacy",
+      "title": "Security and privacy threats in RAG"
+     },
+     {
+      "id": "production-operations",
+      "title": "Running RAG in production"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A permission-aware policy assistant, built and evaluated",
+  "outline": [
+   "Architecture and ingestion",
+   "Retrieval: vectors, words and permissions",
+   "Improving retrieval",
+   "Grounded generation",
+   "Evaluation, security and operations"
+  ]
  },
  {
   "id": "scaling-mentor-communities",
@@ -8702,35 +9344,6 @@ export const CATALOG = [
    "Building evaluation sets",
    "Prompt regression testing",
    "Failure analysis"
-  ]
- },
- {
-  "id": "ai-agents-automation",
-  "status": "draft",
-  "code": null,
-  "track": null,
-  "title": "AI Agents and Automation",
-  "subtitle": "",
-  "summary": "How tool-using agents plan and act, where they fail, and how to keep humans in control.",
-  "school": "ai",
-  "level": "intermediate",
-  "tags": [],
-  "skills": [],
-  "prerequisites": [
-   "llms-explained",
-   "prompt-engineering-fundamentals"
-  ],
-  "updated": null,
-  "hours": null,
-  "minutes": null,
-  "lessons": 0,
-  "modules": [],
-  "projectTitle": "Specify a small automation agent with explicit permissions, failure modes and a human-approval step.",
-  "outline": [
-   "From chat to tool use",
-   "Planning, memory and state",
-   "Guardrails and permissions",
-   "Evaluating agent behaviour"
   ]
  },
  {
