@@ -62,4 +62,9 @@ export const ROSTER = [
   "healthy-participation-metrics",
   "scaling-mentor-communities",
   "launch-supportive-learning-club",
+  // Data Science track (draft; schools "cs" and "ai", track "Data Science")
+  "data-visualisation-eda",
+  "data-engineering-fundamentals",
+  "machine-learning-engineering",
+  "neural-networks-deep-learning",
 ];
