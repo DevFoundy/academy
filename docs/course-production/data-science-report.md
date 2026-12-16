@@ -65,6 +65,8 @@ Lesson code is marked visibly in every block, as either demonstrated or illustra
 | `check-course.mjs` at the published bar | 0 problems for each course (0 schema errors or warnings) |
 | Assessment-cue lint from `fix/audit-remediation` | clean; key-is-longest 0.24 / 0.33 / 0.24 / 0.35 (max 0.40); length-rank, justification, reason-gap and multi-select checks clean |
 | Resource and link URLs (90 unique) | all HTTP 200 |
+| Draft state in the real worktree (headless Chromium, Firebase stubbed by a Playwright route) | each `#/course/<id>` shows its title, the "In development" badge and its 5-module outline; `#/learn/<id>/<lesson>` returns "Not available"; 0 page errors |
+| `predict` exercises (not run by any gate) | both executed; output matches `accept` |
 | Headless Chromium render (Playwright, a scratch copy flipped to published, Firebase stubbed) | 80/80 lessons render; no raw markdown leaks; 0 console errors; 0 px horizontal overflow at 375 px; track filter lists all 4 |
 | In-app grading in the browser | Pyodide Python solutions pass (one or more per course); both HTML/SVG exercises pass the real selector grader; the SQL exercise matches |
 
@@ -76,4 +78,6 @@ Lesson code is marked visibly in every block, as either demonstrated or illustra
 - **Version dependence.** PyTorch and floating-point outputs depend on version and platform. The prose says so, and the checker fixes the versions used.
 - **Partial in-browser coverage.** Only a sample of exercises (8) was run in Pyodide in the browser. All of them were run under CPython 3.12 and 3.15. The `neural` lab exercise and the reflect, predict and classify exercises were rendered but not exercised in the browser.
 - **Shared modules.** No pathway was added, and no new school was created (that list is a fixed enum shared with other branches). The courses use the `cs` and `ai` schools.
+- **Publish order.** Prerequisites point at sibling drafts. Publish Visualisation & EDA before ML Engineering, and ML Engineering before Neural Networks. Data Engineering has no draft prerequisite.
+- **Copied lint.** `docs/course-production/data-science/assessment-lint.mjs` is a copy of `scripts/assessment-lint.mjs` from the unmerged `fix/audit-remediation`. Once that branch merges, delete the copy and import from `scripts/`.
 - **Not yet in `npm test`.** The `check-course.mjs` gate and its assessment lint live in `docs/course-production/data-science/`. They need the external Python environment, so `npm test` does not run them.
