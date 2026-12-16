@@ -11,12 +11,14 @@ export const ROSTER = [
   // School B — Programming and Software Development
   "programming-fundamentals", "python-for-beginners", "intermediate-python", "javascript-fundamentals",
   "typescript-app-development", "html-css-foundations", "modern-frontend", "backend-apis", "git-and-github", "testing-debugging",
-  // Software Engineering track (status "draft" until reviewed)
+  // Software Engineering track
   "object-oriented-design-patterns", "clean-architecture-maintainable-code", "refactoring-legacy-code",
   // School C — Computer Science and Engineering
   "cs-fundamentals", "algorithms-data-structures", "databases-sql", "computer-networks", "cybersecurity-fundamentals", "cloud-deployment",
-  // Software Engineering track (status "draft" until reviewed)
+  // Software Engineering track
   "software-architecture-system-design",
+  // Cybersecurity track (School C)
+  "secure-software-development", "applied-cryptography-fundamentals", "digital-forensics-incident-response",
   // School D — Creative Technology
   "uiux-fundamentals", "websites-from-scratch", "game-dev-fundamentals", "digital-product-design",
   // School E — Professional Development
