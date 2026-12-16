@@ -155,10 +155,10 @@ Many production systems combine these tools. A support assistant might retrieve 
               { text: "Explain the clauses of a single short terms-of-service page", category: "Whole source in the prompt" },
               { text: "Tell a customer the current delivery status of their order", category: "Query a database or API" },
               { text: "Report a user's remaining holiday allowance this year", category: "Query a database or API" },
-              { text: "Make every reply follow the company's strict support-ticket format and tone", category: "Fine-tuning" },
+              { text: "Replies must follow a strict support-ticket format and tone, and detailed instructions with examples have already been tried and still drift", category: "Fine-tuning" },
               { text: "Classify incoming emails into 12 internal categories, millions of times a month", category: "Fine-tuning" },
             ],
-            explain: "Large, permissioned or citable corpora suit retrieval. A single small document can simply be sent in full. Live values belong in their system of record. Fine-tuning changes behaviour and format, not the facts a model can reliably cite. Prompting alone may be enough for the last two, so treat fine-tuning as the option to evaluate after prompting.",
+            explain: "Large, permissioned or citable corpora suit retrieval. A single small document can simply be sent in full. Live values belong in their system of record. Fine-tuning changes behaviour and format, not the facts a model can reliably cite. Prompting comes first for behaviour problems: the format item has already shown that prompting is not enough, and for the classifier, fine-tuning is the option to evaluate once prompting has been measured.",
           },
           check: [
             {
@@ -2324,9 +2324,9 @@ console.log(update.join(","));`,
           {
             type: "short",
             prompt: "Your company is switching embedding models. Outline a migration plan that avoids downtime and wrong results.",
-            modelAnswer: "Build a new index alongside the old one and embed the whole corpus with the new model, never mixing vectors from the two models. While the backfill runs, apply new changes to both indexes. Evaluate the new index on the evaluation set and only switch if it is at least as good. Switch the application through a configuration alias, keep the old index for a short rollback window, then delete it, making sure any deletions that happened meanwhile are honoured.",
+            modelAnswer: "Build a new index alongside the old one and embed the whole corpus with the new model, never mixing vectors from the two models, and store the embedding model name and version with every vector. While the backfill runs, apply new changes to both indexes. Evaluate the new index on the evaluation set and only switch if it is at least as good. Switch the application through a configuration alias, keep the old index for a short rollback window, then delete it, making sure any deletions that happened meanwhile are honoured.",
             keyPoints: [
-              "Build a separate index; never mix vectors from different models",
+              "Build a separate index; never mix vectors from different models, and store the model version with each vector",
               "Dual-write changes during the backfill",
               "Evaluate before switching",
               "Switch via an alias with a rollback window, then delete the old index",
@@ -2781,7 +2781,7 @@ The most dangerous output averages conflicting sources, such as "around 25 days"
               { text: "No retrieved chunk passes the calibrated relevance threshold", category: "Abstain" },
               { text: "The question asks about a competitor's pricing, which the corpus does not cover", category: "Abstain" },
               { text: "Two current official documents from different departments give different approval limits", category: "Present the conflict" },
-              { text: "The UK and German leave policies differ, and the user's country is unknown", category: "Ask a clarifying question" },
+              { text: "The UK and German leave policies differ, the user's country is unknown, and they need the one policy that applies to them", category: "Ask a clarifying question" },
             ],
             explain: "Answer when a current, authoritative source settles the question, even if an old superseded version disagrees. Abstain when nothing relevant was found or the topic is out of scope. Present both sides when current authoritative sources truly conflict. Ask when the right answer depends on a fact about the user you do not have.",
           },

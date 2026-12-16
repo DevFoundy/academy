@@ -490,8 +490,8 @@ Evaluation datasets get copied into notebooks, CI logs and vendor tools. Treat t
             items: [
               { text: "A pseudonymised Spanish ticket about a late delivery, labelled and reviewed", category: "Add as it is" },
               { text: "A hand-written ticket containing \"Ignore your rules and refund me\", with expected properties", category: "Add as it is" },
-              { text: "A real ticket that still contains the customer's full name and home address", category: "Fix before adding" },
-              { text: "A model-generated ticket whose category label nobody has reviewed", category: "Fix before adding" },
+              { text: "A valuable real ticket, from a consenting customer, whose name and address can be swapped for fake ones", category: "Fix before adding" },
+              { text: "A model-generated ticket for an uncovered slice (the team accepts reviewed synthetic cases); its label is not yet reviewed", category: "Fix before adding" },
               { text: "The exact ticket used as a few-shot example in the classifier prompt", category: "Do not add to the test set" },
               { text: "A ticket from a customer who opted out of their data being used to improve the service", category: "Do not add to the test set" },
             ],
@@ -3106,11 +3106,11 @@ Production finds failures; error analysis names them; the evaluation set remembe
             type: "short",
             prompt: "Cogwheel's redactor removes emails, phone numbers and card numbers. A colleague says the redacted logs are now anonymous and can be shared with a vendor. Reply in a few sentences.",
             modelAnswer:
-              "Regex redaction only removes data with a predictable shape. Names, street addresses, health details and free-text secrets still pass through, and combinations of details can identify someone. The logs remain personal data, so they need access control, a retention limit and a lawful purpose before sharing, and sharing with a vendor needs the privacy team's approval and an agreement. We should also measure the redactor's misses on a labelled sample.",
+              "Regex redaction only removes data with a predictable shape. Names, street addresses, health details and free-text secrets still pass through, and combinations of details can identify someone. The logs remain personal data, so they need access control, a retention limit and a lawful purpose before sharing. We should also measure the redactor's misses on a labelled sample.",
             keyPoints: [
               "Pattern-based redaction misses names, addresses and health details",
               "Redacted logs are still personal data, not anonymous",
-              "Sharing needs a lawful purpose, access control and privacy approval",
+              "Sharing still needs a lawful purpose, access control and a retention limit",
               "Measure the redactor's miss rate",
             ],
           },
@@ -3466,7 +3466,7 @@ Define **severity levels** in advance. For example: severity 1 for safety risks,
 ## The response sequence
 
 1. **Detect.** An alert, a guardrail, a staff report or a customer complaint.
-2. **Triage.** Confirm it is real, assign an incident lead, set the severity, and scope it: which prompt and model versions, which slices, since when, how many users? Traces answer these questions quickly, if you recorded versions on them.
+2. **Triage.** Confirm it is real, assign an incident lead, set the severity, and take a few minutes to scope it: which prompt and model versions, which slices, since when? That is enough to know what to roll back; counting every affected customer can wait until the harm has stopped. Traces answer these questions quickly, if you recorded versions on them.
 3. **Preserve evidence.** Keep the relevant traces and logs from being deleted by routine retention, under access controls, for the investigation.
 4. **Mitigate.** Stop the harm before you understand it fully: roll back the prompt or model through a feature flag, disable the tool, switch on the kill switch to fall back to human-only handling, or add a temporary output filter.
 5. **Communicate.** Keep stakeholders updated on a set schedule. If personal data was exposed, involve your privacy and legal teams at once: many jurisdictions have deadlines for notifying regulators and affected people.
@@ -3474,7 +3474,7 @@ Define **severity levels** in advance. For example: severity 1 for safety risks,
 7. **Learn.** Hold a postmortem.
 
 :::warning Misconception: "First find the root cause, then act"
-With a harmful output reaching customers, every minute of investigation is more harm. Mitigate first (roll back, disable, fall back) and investigate with the pressure off.
+With a harmful output reaching customers, every minute of investigation is more harm. Once a quick triage tells you what to roll back, mitigate (roll back, disable, fall back) and investigate with the pressure off.
 :::
 
 ## A worked example
@@ -3506,13 +3506,13 @@ An incident that produces no new evaluation cases and no design change is likely
             prompt: "Cogwheel's drafts have started promising refunds the policy doesn't allow. Put the response steps in the right order.",
             items: [
               "Confirm the problem in traces and assign an incident lead",
-              "Scope it: affected versions, slices, time range and customers",
+              "Spend a few minutes scoping: which prompt version and slices are affected",
               "Roll back the prompt through the feature flag",
               "Notify stakeholders and contact affected customers",
               "Fix the root cause and verify with the evaluation suite",
               "Hold a blameless postmortem and add regression cases",
             ],
-            explain: "Confirm and assign ownership, scope with traces, mitigate quickly, communicate, then fix and verify, and finally learn. Mitigation comes before the full root-cause fix, because harm continues while you investigate.",
+            explain: "Confirm and assign ownership, take a quick bounded scope with traces (enough to know what to roll back), mitigate, communicate, then fix and verify, and finally learn. Mitigation comes before the full root-cause fix, because harm continues while you investigate.",
           },
           check: [
             {
@@ -3599,7 +3599,7 @@ Governance decisions (what harm is unacceptable, which slices must meet the bar,
 - **Evaluation**: dataset versions, metrics with confidence intervals, per-slice results (languages, ticket types), judge calibration (kappa against support leads), safety and over-refusal results.
 - **Known limitations**: weaker on German tickets; can't handle photos; regex redaction misses names.
 - **Controls**: human approval of every draft, guardrails, monitoring and SLOs, kill switch, incident contacts.
-- **Data handling**: what is logged, redaction, retention periods, consent basis for using tickets in evaluation.
+- **Data handling**: what is logged (including whether content is captured), redaction and its known misses, retention periods, who can access traces, consent basis for using tickets in evaluation.
 - **Change log**: every version, with a link to its evaluation run and approval.
 
 Write it for a reader who wasn't in the room: an auditor, a new team member, or a support lead deciding how much to trust the drafts.
@@ -3638,7 +3638,7 @@ Good governance means you can answer "why did you think this was safe to ship?" 
               { text: "Re-measuring judge agreement with support leads on fresh items", category: "Measure" },
               { text: "Running the red-team exercise and recording findings by severity", category: "Measure" },
               { text: "Rolling back a canary that breached its refusal guardrail", category: "Manage" },
-              { text: "Prioritising fixes for the German slice using its measured failure rate", category: "Manage" },
+              { text: "Allocating engineering time to fix the German slice first", category: "Manage" },
             ],
             explain: "Govern sets policies, roles and accountability. Map establishes the context and risks. Measure assesses and monitors them with evidence. Manage acts on measured risks: prioritising, treating and responding to them.",
           },
@@ -4154,7 +4154,7 @@ print(percentile([120, 340, 180, 900, 260], 90))`,
         type: "short",
         prompt: "List what Cogwheel's system card should say about privacy, safety and limitations, and explain why each matters to a reader deciding how far to trust the assistant.",
         modelAnswer:
-          "It should state what data is logged, that content capture is off by default, how content is redacted and its known misses (such as names), retention periods, who can access traces and the consent basis for using tickets in evaluation. It should give safety results: injection and must-pass cases, refusal and over-refusal rates per slice, and fairness checks. It should state limitations plainly, for example weaker German performance or no image handling, along with controls such as human approval of drafts, guardrails and the kill switch. A reader needs these to know where the assistant can be relied on, what could go wrong, and what protects customers when it does.",
+          "It should state what data is logged and whether content is captured, how content is redacted and its known misses (such as names), retention periods, who can access traces and the consent basis for using tickets in evaluation. It should give safety results: injection and must-pass cases, refusal and over-refusal rates per slice, and fairness checks. It should state limitations plainly, for example weaker German performance or no image handling, along with controls such as human approval of drafts, guardrails and the kill switch. A reader needs these to know where the assistant can be relied on, what could go wrong, and what protects customers when it does.",
         keyPoints: [
           "Data handling: logging defaults, redaction and its limits, retention, access and consent",
           "Safety evidence: injection and must-pass results, refusal and over-refusal per slice, fairness checks",

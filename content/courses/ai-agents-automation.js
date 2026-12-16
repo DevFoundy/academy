@@ -171,10 +171,10 @@ The rest of this course assumes you have asked these questions and decided that 
             prompt: "Sort each task into the simplest design that would do it well: a single model call, a workflow with steps fixed in code, or an agent.",
             categories: ["Single model call", "Workflow", "Agent"],
             items: [
-              { text: "Translate each product description into French", category: "Single model call" },
+              { text: "Translate one product description into French", category: "Single model call" },
               { text: "Extract the invoice number and total from the text of an invoice", category: "Single model call" },
               { text: "Classify a ticket, then send billing tickets to a refund-policy prompt and all others to a general prompt", category: "Workflow" },
-              { text: "Draft a newsletter, then have a second prompt check it against a style guide and request revisions until it passes", category: "Workflow" },
+              { text: "Draft a newsletter, then have a second prompt check it against a style guide and request revisions, up to three fixed rounds, in code you wrote", category: "Workflow" },
               { text: "Fix a failing test in an unfamiliar codebase, where the files to read and change are not known in advance", category: "Agent" },
               { text: "Answer a research question by following leads across an unknown number of web pages until the answer is supported", category: "Agent" },
             ],
@@ -2258,7 +2258,7 @@ A message from another agent is not a trusted instruction. If a worker read a we
             categories: ["Likely helps", "Likely adds cost only"],
             items: [
               { text: "Compile due-diligence notes on 15 unrelated suppliers, each needing many web pages", category: "Likely helps" },
-              { text: "Read untrusted inbound emails and, separately, update the CRM, keeping the two permission sets apart", category: "Likely helps" },
+              { text: "Triage untrusted inbound emails with a read-only agent that hands vetted summaries to a separate agent allowed to update the CRM", category: "Likely helps" },
               { text: "Survey dozens of documentation sites where one context would overflow, keeping only summaries", category: "Likely helps" },
               { text: "Rename a function used across a small codebase, where every edit depends on the others", category: "Likely adds cost only" },
               { text: "Answer a customer's single question using one order lookup", category: "Likely adds cost only" },

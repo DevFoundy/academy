@@ -66,6 +66,7 @@ All of the review below was done by AI agents and by automated checks. **No huma
 | `npm run check` (catalogue sync, `validate-content` on all 58 courses, all tests) | pass: 112/112 tests, 0 errors |
 | Published bar for draft courses: `validateCourse({...c, status: "published"})` gives zero errors and zero warnings, with 15–25 lessons and under 40 h each (`tests/ai-engineering.test.mjs`, 6 tests) | pass |
 | Every runnable code exercise: reference solution passes its own tests, and the starter fails them (`validate-content`) | pass, 46/46 |
+| Code exercises re-validated with Python 3.12.16 as `python3` (matching Pyodide's 3.12) | pass |
 | Every `predict` exercise run under `python3`/`node`, with output matching `accept` | pass |
 | Every `code` question run once with each accepted answer substituted | pass |
 | Every `debug` question run before and after the fix, with a visible change in output | pass |
@@ -73,7 +74,8 @@ All of the review below was done by AI agents and by automated checks. **No huma
 | Answer-cue lint (port of the remediation `assessment-lint`: length-rank balance, justification cue, multi-select exclusion, letter references, feedback coverage) | 0 failing checks in all four courses. Key-is-longest share is 0.21–0.27. |
 | Blind answer-key review, round 1: an independent agent answered every auto-scored question from the lesson text only, with keys stripped and options shuffled | 85/85, 84/84, 84/84 and 77/78 agreement. The one disagreement (an ordering item) was rewritten. |
 | Blind review, round 2: a separate agent re-answered the 88 questions rewritten after round 1 | 88/88 agreement |
-| Fixes from the blind reviews (all applied) | ambiguous items, about 10 lesson-text errors (including a misstated latency share, an inverted sentence and an OpenTelemetry requirement level), sourcing of 3 claims attributed to Anthropic, and giveaway distractors in about 70 questions replaced with real misconceptions |
+| Blind review of exercise keys and short answers: a third pass answered the 17 keyed classify/match/order exercises and reviewed 13 short-answer model answers, keys withheld | 88/88 item placements agree. 13/13 model answers judged correct. Items with a second defensible answer (eval x5.3, x1.3; RAG x1.1, x4.3; agents x1.1; several role items) were reworded afterwards. |
+| Fixes from the blind reviews | Round 1 and round 2 findings resolved: ambiguous items, about 10 lesson-text errors (including a misstated latency share, an inverted sentence and an OpenTelemetry requirement level), sourcing of 3 claims attributed to Anthropic, and giveaway distractors in about 70 questions replaced with real misconceptions. Edits made after round 2 and after the exercise review passed the gate, validation and lint, but were not re-reviewed blind. |
 | External links: 98 distinct reference URLs, fetched 2026-12-16 | 98/98 return 200. A further 13 `*.example` addresses inside code samples are illustrative by design. |
 | Headless browser (Playwright, Chromium headless shell), live catalogue | all four courses are listed under the track, labelled "In development", and their lesson routes expose no lesson text. No page errors. |
 | Headless render of all 106 pages (lessons, module assessments, finals, projects) in a throwaway copy with status set to published | no page errors. The one flag is a false positive: a markdown sample shown inside a code block. |
@@ -85,7 +87,7 @@ Not run: `npm run test:rules`. These are Firestore emulator tests that need a JD
 - **AI review only.** Keys, facts and pedagogy were checked by independent AI agents and by execution, not by subject-matter experts or real learners. Treat the blind-review agreement as strong evidence that the keys are consistent, not as proof that they are correct.
 - **SDK code is not executed.** Lesson snippets that call real SDKs or networks were parsed but not run. Installing the SDKs was out of scope. Their APIs were checked against the official READMEs and docs on 2026-12-16.
 - **Exercises use mocks.** Browser exercises can't make network calls, so agent loops, MCP servers and retrievers in exercises are scripted or stdlib-only. Learners meet real models only in the capstones.
-- **Python version.** Browser exercises run on Pyodide 0.27 (Python 3.12), but local validation used Python 3.15. Authors avoided post-3.12 syntax; this was not proven by running Pyodide.
+- **Python version.** Browser exercises run on Pyodide 0.27 (Python 3.12). Validation was re-run under CPython 3.12.16, but not inside Pyodide itself.
 - **Fast-moving specifications.** MCP, OpenTelemetry's generative-AI conventions and the OWASP list are all changing. Content is dated where it matters.
 - **Self-assessed parts.** Capstones and `short`/`reflect` items are self-assessed, as everywhere in the Academy.
 - **Lesson length.** Lesson bodies are about 530–750 words, at the lower end of the 450–900 house range.
@@ -94,7 +96,7 @@ Not run: `npm run test:rules`. These are Firestore emulator tests that need a JD
 
 1. Have a human subject-matter reviewer for each course read it, focusing on the MCP authorization lessons, the evaluation statistics (Wilson interval, Cohen's kappa, sign test) and the security lessons.
 2. Run every SDK snippet once in a real environment with the Anthropic, MCP Python v2 and TypeScript SDKs and OpenTelemetry installed. Record the package versions in the lessons.
-3. Run each exercise once in the browser on Pyodide 0.27 (the Labs runner) to confirm 3.12 compatibility.
+3. Run each exercise once in the browser on Pyodide 0.27 (the Labs runner) to confirm it works there, not only under CPython 3.12.
 4. Pilot each course with a few learners and check timing against the computed hours.
 5. Add an `ai-engineering` pathway to `src/data/pathways.js`, in the order agents → RAG → MCP → evaluation, once the courses are published.
 6. Re-verify the MCP specification revision, the OpenTelemetry convention status and the OWASP edition on the day of publication.
@@ -106,4 +108,4 @@ For each approved course:
 2. Run `npm run build:catalog` and then `npm run check`.
 3. Update `tests/ai-engineering.test.mjs`, which currently asserts draft status: change it to assert `published`.
 
-Merging to `main` deploys GitHub Pages, so merge only with the owner's approval.
+Merging to `main` deploys GitHub Pages, so merge only with the owner's approval. Drafts are hidden in the UI, but once on `main` the raw `content/courses/<id>.js` files are publicly fetchable, so merging before review exposes unreviewed text.
