@@ -6,6 +6,8 @@
  * field-by-field without a stale device erasing newer progress.
  */
 
+import { emptyProfile, normalizeProfile, normalizePrefs } from "./profile.js";
+
 export const STATE_VERSION = 2;
 export const MAX_RECENT = 20;
 export const MAX_PRACTICE = 300;
@@ -13,7 +15,7 @@ export const MAX_PRACTICE = 300;
 export function emptyState() {
   return {
     version: STATE_VERSION,
-    profile: { displayName: "", updatedAt: 0 },
+    profile: emptyProfile(), // see core/profile.js (name, bio, accent, avatar choice, subjects, mascot outfit)
     courses: {},
     notes: {}, // "course/lesson" → { text, updatedAt }
     bookmarks: {}, // "course/lesson" → { on, at }
@@ -21,7 +23,7 @@ export function emptyState() {
     practice: [], // [{ id, kind, course, ref, label, passed, score, at }]
     certificates: {}, // courseId → { id, name, issuedAt, courseTitle, skills, hours, fingerprint }
     labs: {}, // labId → small saved state (e.g. prompt versions)
-    prefs: { theme: "", updatedAt: 0 }, // synced learning preferences
+    prefs: { theme: "", mascot: "full", updatedAt: 0 }, // synced learning preferences
     migratedFrom: null,
     updatedAt: 0,
   };
@@ -40,7 +42,7 @@ const num = (v) => (Number.isFinite(v) ? v : 0);
 export function normalizeState(input) {
   const base = emptyState();
   const s = obj(input);
-  base.profile = { displayName: String(obj(s.profile).displayName || "").slice(0, 80), updatedAt: num(obj(s.profile).updatedAt) };
+  base.profile = normalizeProfile(s.profile);
   for (const [id, c] of Object.entries(obj(s.courses))) {
     const e = emptyCourse();
     const src = obj(c);
@@ -64,8 +66,7 @@ export function normalizeState(input) {
   base.practice = arr(s.practice).filter((p) => p && p.id).slice(0, MAX_PRACTICE);
   base.certificates = obj(s.certificates);
   base.labs = obj(s.labs);
-  const prefs = obj(s.prefs);
-  base.prefs = { theme: prefs.theme === "dark" || prefs.theme === "light" ? prefs.theme : "", updatedAt: num(prefs.updatedAt) };
+  base.prefs = normalizePrefs(s.prefs);
   base.migratedFrom = s.migratedFrom || null;
   base.updatedAt = num(s.updatedAt);
   return base;

@@ -492,3 +492,40 @@ test("initial load stays 'loading' during guest migration until the cloud copy i
   await p;
   assert.equal(d.engine.info().status, "synced");
 });
+
+test("profile edits on one device survive a fresh sign-in elsewhere, even when that device starts offline", async () => {
+  const cloud = fakeCloud();
+  const mac = device(cloud, "mac");
+  await mac.engine.start("kai");
+  mac.store.setProfile({ displayName: "", bio: "Learning SQL", outfit: "scientist", accent: "blue", subjects: ["cs"], avatar: "mascot:scientist" });
+  await mac.clock.run();
+
+  // New phone: offline at first, so it can't see the account copy yet. Sign-in fills the
+  // empty name from the Google account (as services/account.js does).
+  const phone = device(cloud, "phone");
+  cloud.setOffline("phone", true);
+  await phone.engine.start("kai");
+  phone.store.fillDisplayName("Kai Tanaka");
+  cloud.reconnect("phone");
+  await phone.clock.run();
+  await settle();
+  await mac.clock.run();
+
+  for (const d of [phone, mac]) {
+    const p = d.store.get().profile;
+    assert.equal(p.bio, "Learning SQL", `${d.name} keeps the bio`);
+    assert.equal(p.outfit, "scientist", `${d.name} keeps the outfit`);
+    assert.equal(p.avatar, "mascot:scientist", `${d.name} keeps the avatar`);
+  }
+  assert.equal(cloud.docs.get("kai").state.profile.bio, "Learning SQL", "the cloud copy keeps the edit");
+});
+
+test("fillDisplayName never overwrites a name and never claims to be newer", () => {
+  const s = createStore(memoryStorage());
+  s.fillDisplayName("Auto");
+  assert.equal(s.get().profile.displayName, "Auto");
+  assert.equal(s.get().profile.updatedAt, 0);
+  s.setDisplayName("Chosen");
+  s.fillDisplayName("Auto again");
+  assert.equal(s.get().profile.displayName, "Chosen");
+});

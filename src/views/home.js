@@ -5,6 +5,7 @@ import { SCHOOLS } from "../data/schools.js";
 import { PATHWAYS } from "../data/pathways.js";
 import { courseCard, progressBar, arrow, courseCode } from "../components/ui.js";
 import { coverSvg } from "../data/covers.js";
+import { mountWelcomeCompanion } from "../components/study-helper.js";
 import { courseProgress, resumeLesson, pathwayProgress } from "../core/progress.js";
 
 const FEATURED_ORDER = ["ai-assisted-development", "python-for-beginners", "intro-to-ai", "html-css-foundations", "databases-sql", "prompt-engineering-fundamentals", "javascript-fundamentals", "git-and-github"];
@@ -115,4 +116,5 @@ export default function home({ main, store, setTitle }) {
       </div>
     </div>
   </section>`;
+  return mountWelcomeCompanion(store);
 }
