@@ -1,0 +1,10 @@
+const c = (await import(process.argv[2] + "?" + Date.now())).default;
+const rows = [];
+const add = (where, q) => { if (!["single","scenario"].includes(q.type)) return;
+  const lens = q.options.map(o=>o.length);
+  const sorted = lens.map((l,i)=>({l,i})).sort((a,b)=>b.l-a.l||a.i-b.i);
+  rows.push({where, rank: sorted.findIndex(s=>s.i===q.answer)+1, lens: lens.join("/"), key:q.answer, p:q.prompt.slice(0,50)}); };
+c.modules.forEach(m=>{m.lessons.forEach(l=>(l.check||[]).forEach(q=>add(l.id,q))); m.assessment.questions.forEach(q=>add("A:"+m.id,q));});
+c.final.questions.forEach(q=>add("FINAL",q));
+const cnt={}; rows.forEach(r=>cnt[r.rank]=(cnt[r.rank]||0)+1); console.log(cnt, rows.length);
+rows.forEach(r=>console.log(r.rank, r.where.padEnd(34), r.lens, "|", r.p));

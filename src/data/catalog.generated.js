@@ -1180,6 +1180,166 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "cloudflare-workers-edge",
+  "status": "draft",
+  "code": null,
+  "track": "Backend & Cloud",
+  "title": "Cloudflare Workers and Edge Computing",
+  "subtitle": "Build fast, secure HTTP services that run close to every user",
+  "summary": "Learn to build, secure, test and ship serverless HTTP services on Cloudflare Workers: the isolate runtime, routing and validation, KV, D1, R2 and Durable Objects, secrets and authentication, caching, cron, queues and safe deployments.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "cloudflare",
+   "workers",
+   "edge computing",
+   "serverless",
+   "wrangler",
+   "kv",
+   "d1",
+   "r2",
+   "durable objects",
+   "web crypto",
+   "caching",
+   "queues"
+  ],
+  "skills": [
+   "Build HTTP services with the Workers fetch handler and Web-standard APIs",
+   "Configure and run Workers locally with Wrangler, bindings and compatibility dates",
+   "Choose between KV, D1, R2 and Durable Objects from their consistency guarantees",
+   "Manage secrets and verify JWTs with the Web Crypto API",
+   "Apply CORS, security headers, input validation and rate limiting at the edge",
+   "Cache responses, test Workers and ship with gradual deployments and rollbacks"
+  ],
+  "prerequisites": [
+   "javascript-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 18.5,
+  "minutes": 1120,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "edge-fundamentals",
+    "title": "Edge fundamentals",
+    "lessons": [
+     {
+      "id": "what-edge-computing-is",
+      "title": "What edge computing is (and isn't)"
+     },
+     {
+      "id": "worker-request-lifecycle",
+      "title": "The Worker request lifecycle"
+     },
+     {
+      "id": "local-dev-and-config",
+      "title": "Local development, Wrangler and configuration"
+     },
+     {
+      "id": "limits-and-pricing",
+      "title": "Platform limits and the pricing model"
+     }
+    ]
+   },
+   {
+    "id": "http-services",
+    "title": "Building HTTP services",
+    "lessons": [
+     {
+      "id": "routing-request-response",
+      "title": "Routing with Request, Response, Headers and URL"
+     },
+     {
+      "id": "validation-and-errors",
+      "title": "Input validation and error responses"
+     },
+     {
+      "id": "cors-and-security-headers",
+      "title": "CORS and security headers"
+     },
+     {
+      "id": "logging-and-observability",
+      "title": "Logging and observability"
+     }
+    ]
+   },
+   {
+    "id": "edge-storage",
+    "title": "State and storage at the edge",
+    "lessons": [
+     {
+      "id": "workers-kv",
+      "title": "Workers KV: fast reads, eventual consistency"
+     },
+     {
+      "id": "d1-sql-at-the-edge",
+      "title": "D1: SQLite at the edge"
+     },
+     {
+      "id": "r2-object-storage",
+      "title": "R2: object storage"
+     },
+     {
+      "id": "durable-objects",
+      "title": "Durable Objects and choosing a store"
+     }
+    ]
+   },
+   {
+    "id": "edge-security",
+    "title": "Security at the edge",
+    "lessons": [
+     {
+      "id": "secrets-and-environment",
+      "title": "Secrets and environment configuration"
+     },
+     {
+      "id": "authentication-and-authorisation",
+      "title": "Authentication and authorisation"
+     },
+     {
+      "id": "rate-limiting-and-abuse",
+      "title": "Rate limiting and abuse protection"
+     },
+     {
+      "id": "privacy-and-data-locality",
+      "title": "Privacy and data locality"
+     }
+    ]
+   },
+   {
+    "id": "performance-and-delivery",
+    "title": "Performance, testing and delivery",
+    "lessons": [
+     {
+      "id": "caching-at-the-edge",
+      "title": "The Cache API and HTTP caching"
+     },
+     {
+      "id": "testing-workers",
+      "title": "Testing Workers"
+     },
+     {
+      "id": "deployments-and-rollbacks",
+      "title": "Environments, gradual deployments and rollbacks"
+     },
+     {
+      "id": "cron-and-queues",
+      "title": "Scheduled work with cron triggers and queues"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Edge link shortener API",
+  "outline": [
+   "Edge fundamentals",
+   "Building HTTP services",
+   "State and storage at the edge",
+   "Security at the edge",
+   "Performance, testing and delivery"
+  ]
+ },
+ {
   "id": "community-challenge-design",
   "status": "published",
   "code": "DFA-0794",
@@ -3232,6 +3392,163 @@ export const CATALOG = [
   ],
   "projectTitle": "Feedback audit, redesign and pilot",
   "outline": null
+ },
+ {
+  "id": "firebase-app-development",
+  "status": "draft",
+  "code": null,
+  "track": "Backend & Cloud",
+  "title": "Firebase Application Development",
+  "subtitle": "Build secure, real-time web apps on Firebase, tested locally",
+  "summary": "Build web apps on Firebase with the modular JavaScript SDK: Authentication and custom claims, Firestore data modelling, Security Rules you can test, Cloud Functions, Cloud Storage and Hosting, all runnable for free on the Local Emulator Suite.",
+  "school": "programming",
+  "level": "intermediate",
+  "tags": [
+   "firebase",
+   "firestore",
+   "security rules",
+   "firebase authentication",
+   "custom claims",
+   "cloud functions",
+   "cloud storage",
+   "emulator suite",
+   "app check",
+   "nosql",
+   "backend",
+   "javascript"
+  ],
+  "skills": [
+   "Set up Firebase web apps with the modular SDK and the Local Emulator Suite",
+   "Implement sign-in, verify ID tokens on servers and manage roles with custom claims",
+   "Model Firestore data within its limits, indexes and billing",
+   "Write Firestore and Storage Security Rules that authorise and validate data",
+   "Test Security Rules with @firebase/rules-unit-testing",
+   "Build idempotent Cloud Functions triggers, callables and HTTP functions with managed secrets",
+   "Plan environments, costs and user-data deletion for a Firebase project"
+  ],
+  "prerequisites": [
+   "javascript-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 18.5,
+  "minutes": 1106,
+  "lessons": 19,
+  "modules": [
+   {
+    "id": "platform-and-setup",
+    "title": "Platform and setup",
+    "lessons": [
+     {
+      "id": "what-firebase-provides",
+      "title": "What Firebase provides and when it fits"
+     },
+     {
+      "id": "projects-config-and-trust",
+      "title": "Projects, the web config and what protects data"
+     },
+     {
+      "id": "emulators-and-the-modular-sdk",
+      "title": "The Local Emulator Suite and the modular SDK"
+     }
+    ]
+   },
+   {
+    "id": "authentication",
+    "title": "Authentication and identity",
+    "lessons": [
+     {
+      "id": "sign-in-and-auth-state",
+      "title": "Sign-in flows and auth state"
+     },
+     {
+      "id": "id-tokens-on-the-server",
+      "title": "ID tokens and server-side verification"
+     },
+     {
+      "id": "custom-claims-and-roles",
+      "title": "Custom claims and role-based access"
+     },
+     {
+      "id": "account-security-and-app-check",
+      "title": "Account security and App Check"
+     }
+    ]
+   },
+   {
+    "id": "firestore-data-modelling",
+    "title": "Firestore data modelling",
+    "lessons": [
+     {
+      "id": "documents-and-collections",
+      "title": "Documents, collections and limits"
+     },
+     {
+      "id": "queries-and-indexes",
+      "title": "Queries and indexes"
+     },
+     {
+      "id": "denormalisation-and-atomic-writes",
+      "title": "Denormalisation, batches and transactions"
+     },
+     {
+      "id": "realtime-offline-and-cost",
+      "title": "Real-time listeners, offline data and cost"
+     }
+    ]
+   },
+   {
+    "id": "security-rules",
+    "title": "Security Rules",
+    "lessons": [
+     {
+      "id": "rules-language",
+      "title": "The Security Rules language"
+     },
+     {
+      "id": "authorization-patterns",
+      "title": "Authorisation patterns: owners, claims and memberships"
+     },
+     {
+      "id": "validating-data-in-rules",
+      "title": "Validating data, and why rules aren't filters"
+     },
+     {
+      "id": "testing-rules-with-the-emulator",
+      "title": "Testing rules with the emulator"
+     }
+    ]
+   },
+   {
+    "id": "server-storage-deployment",
+    "title": "Server code, storage and deployment",
+    "lessons": [
+     {
+      "id": "cloud-functions",
+      "title": "Cloud Functions: triggers, callables and HTTP"
+     },
+     {
+      "id": "secrets-and-configuration",
+      "title": "Secrets and configuration for functions"
+     },
+     {
+      "id": "cloud-storage-and-storage-rules",
+      "title": "Cloud Storage and Storage Rules"
+     },
+     {
+      "id": "hosting-environments-cost-privacy",
+      "title": "Hosting, environments, cost and privacy"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Team task board on Firebase",
+  "outline": [
+   "Platform and setup",
+   "Authentication and identity",
+   "Firestore data modelling",
+   "Security Rules",
+   "Server code, storage and deployment"
+  ]
  },
  {
   "id": "git-and-github",
@@ -6701,6 +7018,160 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "postgresql-engineering",
+  "status": "draft",
+  "code": null,
+  "track": "Backend & Cloud",
+  "title": "PostgreSQL and Relational Database Engineering",
+  "subtitle": "Design, query, tune and secure PostgreSQL for production systems",
+  "summary": "Go beyond basic SQL: engineer PostgreSQL schemas with real constraints, change them safely, read query plans, handle concurrency correctly and lock data down with roles and row-level security.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "postgresql",
+   "sql",
+   "databases",
+   "indexing",
+   "explain",
+   "transactions",
+   "row-level security",
+   "backups",
+   "jsonb",
+   "performance"
+  ],
+  "skills": [
+   "Design PostgreSQL schemas with types and constraints that enforce business rules",
+   "Plan and run schema migrations without blocking production traffic",
+   "Write CTEs, recursive queries, window functions, upserts and full-text search",
+   "Diagnose slow queries with EXPLAIN (ANALYZE, BUFFERS) and design indexes",
+   "Handle concurrency with the right isolation level, row locks and retries",
+   "Secure PostgreSQL with least-privilege roles, row-level security, backups and TLS"
+  ],
+  "prerequisites": [
+   "databases-sql"
+  ],
+  "updated": "2026-12",
+  "hours": 17.5,
+  "minutes": 1058,
+  "lessons": 19,
+  "modules": [
+   {
+    "id": "postgres-in-practice",
+    "title": "PostgreSQL in practice",
+    "lessons": [
+     {
+      "id": "architecture",
+      "title": "Clusters, databases, schemas and the WAL"
+     },
+     {
+      "id": "psql-and-tooling",
+      "title": "psql, connection strings and a free local server"
+     },
+     {
+      "id": "data-types",
+      "title": "Data types that prevent bugs"
+     },
+     {
+      "id": "jsonb",
+      "title": "jsonb: flexible data without losing control"
+     }
+    ]
+   },
+   {
+    "id": "schema-engineering",
+    "title": "Schema engineering",
+    "lessons": [
+     {
+      "id": "constraints-advanced",
+      "title": "Constraints beyond the basics"
+     },
+     {
+      "id": "safe-migrations",
+      "title": "Migrations and safe schema changes"
+     },
+     {
+      "id": "modelling-patterns",
+      "title": "Modelling patterns: deletion, audit and multi-tenancy"
+     }
+    ]
+   },
+   {
+    "id": "advanced-querying",
+    "title": "Advanced querying",
+    "lessons": [
+     {
+      "id": "ctes-recursive",
+      "title": "CTEs and recursive queries"
+     },
+     {
+      "id": "window-functions",
+      "title": "Window functions: ranking, running totals and frames"
+     },
+     {
+      "id": "upsert-returning-lateral",
+      "title": "Upsert, RETURNING and LATERAL"
+     },
+     {
+      "id": "full-text-search",
+      "title": "Full-text search in PostgreSQL"
+     }
+    ]
+   },
+   {
+    "id": "performance",
+    "title": "Performance",
+    "lessons": [
+     {
+      "id": "explain-analyze",
+      "title": "Reading EXPLAIN (ANALYZE, BUFFERS)"
+     },
+     {
+      "id": "index-strategies",
+      "title": "Index types and strategies"
+     },
+     {
+      "id": "vacuum-statistics",
+      "title": "VACUUM, statistics and pg_stat_statements"
+     },
+     {
+      "id": "pooling-partitioning",
+      "title": "Connection pooling and partitioning"
+     }
+    ]
+   },
+   {
+    "id": "concurrency-security-operations",
+    "title": "Concurrency, security and operations",
+    "lessons": [
+     {
+      "id": "mvcc-isolation",
+      "title": "MVCC, isolation levels and retries"
+     },
+     {
+      "id": "row-locks-queues",
+      "title": "Row locks, SKIP LOCKED queues and deadlocks"
+     },
+     {
+      "id": "roles-rls",
+      "title": "Roles, least privilege and row-level security"
+     },
+     {
+      "id": "backups-privacy",
+      "title": "Backups, replication, privacy and secrets"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Multi-tenant appointment-booking database",
+  "outline": [
+   "PostgreSQL in practice",
+   "Schema engineering",
+   "Advanced querying",
+   "Performance",
+   "Concurrency, security and operations"
+  ]
+ },
+ {
   "id": "privacy-aware-learning-analytics",
   "status": "published",
   "code": "DFA-0789",
@@ -7316,6 +7787,169 @@ export const CATALOG = [
   ],
   "projectTitle": "Study tracker summary",
   "outline": null
+ },
+ {
+  "id": "rest-api-design",
+  "status": "draft",
+  "code": null,
+  "track": "Backend & Cloud",
+  "title": "REST API Design and Development",
+  "subtitle": "Design HTTP API contracts that are safe, evolvable and fast",
+  "summary": "Go beyond HTTP basics: design resource models and contracts with OpenAPI 3.1, validate at the boundary, return Problem Details, secure APIs against BOLA and token pitfalls, and build reliable pagination, retries, concurrency, caching and rate limiting in Node.js.",
+  "school": "programming",
+  "level": "intermediate",
+  "tags": [
+   "rest",
+   "api design",
+   "http",
+   "openapi",
+   "problem details",
+   "oauth",
+   "jwt",
+   "owasp api security",
+   "pagination",
+   "idempotency",
+   "etag",
+   "caching",
+   "rate limiting",
+   "node.js"
+  ],
+  "skills": [
+   "Model resources and choose methods and status codes according to RFC 9110",
+   "Write OpenAPI 3.1 contracts and validate requests at the boundary",
+   "Return consistent RFC 9457 Problem Details errors",
+   "Validate JWT access tokens and enforce object- and function-level authorization",
+   "Implement cursor pagination, idempotency keys and ETag concurrency control",
+   "Apply HTTP caching, rate limiting and privacy-conscious logging",
+   "Test APIs with node:test and contract tests, and run them with health checks and graceful shutdown"
+  ],
+  "prerequisites": [
+   "javascript-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 20,
+  "minutes": 1205,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "resource-design",
+    "title": "Resource-oriented design",
+    "lessons": [
+     {
+      "id": "rest-constraints-in-practice",
+      "title": "REST constraints that matter in practice"
+     },
+     {
+      "id": "method-semantics",
+      "title": "Method semantics: safe, idempotent, cacheable"
+     },
+     {
+      "id": "resource-modelling",
+      "title": "Modelling resources and URLs"
+     },
+     {
+      "id": "status-codes",
+      "title": "Status codes that communicate"
+     }
+    ]
+   },
+   {
+    "id": "contracts-and-validation",
+    "title": "Contracts and validation",
+    "lessons": [
+     {
+      "id": "contract-first-openapi",
+      "title": "Contract-first design with OpenAPI"
+     },
+     {
+      "id": "boundary-validation",
+      "title": "Request validation at the boundary"
+     },
+     {
+      "id": "problem-details",
+      "title": "Error responses with Problem Details"
+     },
+     {
+      "id": "versioning-evolution",
+      "title": "Versioning, evolution and deprecation"
+     }
+    ]
+   },
+   {
+    "id": "authentication-authorization",
+    "title": "Authentication and authorization",
+    "lessons": [
+     {
+      "id": "choosing-credentials",
+      "title": "API keys, sessions and OAuth 2.0"
+     },
+     {
+      "id": "jwt-access-tokens",
+      "title": "JWT access tokens and their pitfalls"
+     },
+     {
+      "id": "object-level-authorization",
+      "title": "Object- and function-level authorization"
+     },
+     {
+      "id": "api-secrets",
+      "title": "Secrets, key storage and rotation"
+     }
+    ]
+   },
+   {
+    "id": "collections-and-reliability",
+    "title": "Collections and reliability",
+    "lessons": [
+     {
+      "id": "pagination-filtering",
+      "title": "Pagination, filtering and sorting"
+     },
+     {
+      "id": "idempotency-keys",
+      "title": "Idempotency keys for safe retries"
+     },
+     {
+      "id": "optimistic-concurrency",
+      "title": "Optimistic concurrency with ETags"
+     },
+     {
+      "id": "async-operations-webhooks",
+      "title": "Long-running operations and webhooks"
+     }
+    ]
+   },
+   {
+    "id": "performance-and-operations",
+    "title": "Performance and operations",
+    "lessons": [
+     {
+      "id": "http-caching",
+      "title": "HTTP caching for APIs"
+     },
+     {
+      "id": "rate-limiting-and-cost",
+      "title": "Rate limiting, payload size and N+1"
+     },
+     {
+      "id": "privacy-and-logging",
+      "title": "Privacy, data minimisation and logging"
+     },
+     {
+      "id": "testing-and-deploying",
+      "title": "Testing and deploying APIs"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Event-booking REST API",
+  "outline": [
+   "Resource-oriented design",
+   "Contracts and validation",
+   "Authentication and authorization",
+   "Collections and reliability",
+   "Performance and operations"
+  ]
  },
  {
   "id": "scaling-mentor-communities",

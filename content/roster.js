@@ -62,4 +62,9 @@ export const ROSTER = [
   "healthy-participation-metrics",
   "scaling-mentor-communities",
   "launch-supportive-learning-club",
+  // Backend & Cloud track (Schools B and C; unpublished drafts until reviewed)
+  "cloudflare-workers-edge",
+  "firebase-app-development",
+  "postgresql-engineering",
+  "rest-api-design",
 ];

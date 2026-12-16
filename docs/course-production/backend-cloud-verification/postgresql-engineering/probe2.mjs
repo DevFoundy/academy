@@ -1,0 +1,18 @@
+import { PGlite } from "../node_modules/@electric-sql/pglite/dist/index.js";
+import { btree_gist } from "../node_modules/@electric-sql/pglite/dist/contrib/btree_gist.js";
+import { pgcrypto } from "../node_modules/@electric-sql/pglite/dist/contrib/pgcrypto.js";
+import { pg_stat_statements } from "../node_modules/@electric-sql/pglite/dist/contrib/pg_stat_statements.js";
+const db = new PGlite({ extensions: { btree_gist, pgcrypto, pg_stat_statements } });
+const q = async (s) => { try { const r = await db.exec(s); console.log("OK", s.slice(0,60), JSON.stringify(r.at(-1)?.rows).slice(0,300)); } catch (e) { console.log("ERR", s.slice(0,60), e.message); } };
+await q("select current_user, current_setting('server_version_num')");
+await q("create extension btree_gist; create extension pgcrypto;");
+await q("create extension pg_stat_statements");
+await q("select count(*) from pg_stat_statements");
+await q("show shared_preload_libraries");
+await q("create role app_user nologin; create table t(id int, tenant uuid); grant select on t to app_user; alter table t enable row level security; create policy p on t using (tenant = current_setting('app.tenant_id')::uuid); insert into t values (1, gen_random_uuid());");
+await q("set role app_user; select count(*) from t");
+await q("reset role");
+await q("create index concurrently t_i on t(id)");
+await q("explain (analyze, costs off) select * from t where id=1");
+await q("select uuidv7()");
+await q("show default_transaction_isolation; show max_connections; show TimeZone");
