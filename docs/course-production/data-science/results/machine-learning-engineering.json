@@ -1,0 +1,251 @@
+{
+  "id": "machine-learning-engineering",
+  "file": "content/courses/machine-learning-engineering.js",
+  "schema": {
+    "errors": [],
+    "warnings": [],
+    "lessons": 20,
+    "exercises": 20,
+    "hours": 17
+  },
+  "lint": {
+    "checks": {
+      "bestLength": null,
+      "keyLongest": null,
+      "testWise": null,
+      "rankPass": null,
+      "rankBalance": null,
+      "multiOneWrong": null,
+      "multiLength": null,
+      "justification": null,
+      "reasonGap": null,
+      "reasonTestWise": null,
+      "multiExclusion": null,
+      "feedback": null,
+      "structure": null,
+      "letterRefs": null,
+      "allNone": null,
+      "explain": null,
+      "duplicates": null
+    },
+    "keyIsLongestShare": 0.238,
+    "rankShare": {
+      "1": 0.238,
+      "2": 0.226,
+      "3": 0.274,
+      "4": 0.262,
+      "5": 0
+    },
+    "reasonGap": 0
+  },
+  "python": [
+    {
+      "lesson": "framing-ml-problems",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "majority baseline    accuracy=0.629  malignant recall=0.000\nlogistic regression  accuracy=0.958  malignant recall=0.943\ntest rows: 143  malignant in test: 53"
+    },
+    {
+      "lesson": "responsible-collection-labelling",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "0% of labels wrong: random flips 0.959, malignant recorded as benign 0.959\n10% of labels wrong: random flips 0.936, malignant recorded as benign 0.918\n20% of labels wrong: random flips 0.924, malignant recorded as benign 0.719\n30% of labels wrong: random flips 0.889, malignant recorded as benign 0.614"
+    },
+    {
+      "lesson": "splits-and-leakage",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "random row split  : 0.990\nsplit by patient  : 0.497"
+    },
+    {
+      "lesson": "splits-and-leakage",
+      "block": 2,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "selection before splitting: 0.795\nselection inside each fold: 0.510"
+    },
+    {
+      "lesson": "reproducible-projects",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "scikit-learn 1.10.0\nseed 0 twice: 0.9441 0.9441\nten seeds: min 0.9441 max 0.986 mean 0.965 std 0.0158"
+    },
+    {
+      "lesson": "reproducible-projects",
+      "block": 2,
+      "kind": "illustrative",
+      "ok": true
+    },
+    {
+      "lesson": "imputation-train-only",
+      "block": 1,
+      "kind": "illustrative",
+      "ok": true
+    },
+    {
+      "lesson": "imputation-train-only",
+      "block": 2,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "missing share by class: [0.08, 0.59]\nmedian only          CV accuracy 0.727\nmedian + indicator   CV accuracy 0.813"
+    },
+    {
+      "lesson": "encoding-and-scaling",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "['plan_basic', 'plan_pro', 'plan_team']\n[[0.0, 1.0, 0.0], [0.0, 0.0, 0.0]]\nstrict encoder: ValueError"
+    },
+    {
+      "lesson": "encoding-and-scaling",
+      "block": 2,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "feature ranges: smallest 0.53 largest 1402.0\nk-NN on raw features   : 0.691\nk-NN after standardising: 0.949"
+    },
+    {
+      "lesson": "feature-construction",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": " weekday  is_weekend  hour  hour_sin  hour_cos\n       4           0    23    -0.259     0.966\n       5           1     0     0.000     1.000\n       5           1    12     0.000    -1.000\n       0           0     8     0.866    -0.500"
+    },
+    {
+      "lesson": "feature-construction",
+      "block": 2,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "x1, x2 only      : 0.527\nx1, x2, x1*x2    : 0.970"
+    },
+    {
+      "lesson": "feature-construction",
+      "block": 3,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "['arrived', 'late', 'not', 'parcel', 'received', 'refund', 'thanks']\n[[0, 1, 0, 1, 0, 1, 0]]"
+    },
+    {
+      "lesson": "pipelines-columntransformer",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "CV ROC-AUC: [0.732, 0.744, 0.782, 0.744, 0.742]\n['num__tenure_months', 'num__monthly_spend', 'cat__plan_basic', 'cat__plan_pro', 'cat__plan_team', 'cat__region_east', 'cat__region_north', 'cat__region_south', 'cat__region_west']"
+    },
+    {
+      "lesson": "regularised-linear-models",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "plain least squares  train R2 0.657  test R2 0.225  non-zero coefs 65/65\nridge alpha=10       train R2 0.643  test R2 0.307  non-zero coefs 65/65\nlasso alpha=1        train R2 0.622  test R2 0.356  non-zero coefs 37/65"
+    },
+    {
+      "lesson": "trees-and-ensembles",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "tree, no depth limit   train 1.000  test 0.906\ntree, max_depth=3      train 0.980  test 0.901\nrandom forest          train 1.000  test 0.953\ngradient boosting      train 1.000  test 0.942"
+    },
+    {
+      "lesson": "tuning-with-cross-validation",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "best inner CV score (used to choose): 0.780\nnested CV estimate (honest)       : 0.660"
+    },
+    {
+      "lesson": "imbalanced-data-thresholds",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "positives in test: 0.055; always-negative accuracy: 0.945\nthreshold 0.50: flagged   17  precision 0.824  recall 0.085\nthreshold 0.30: flagged   59  precision 0.559  recall 0.201\nthreshold 0.20: flagged  109  precision 0.431  recall 0.287\nthreshold 0.10: flagged  388  precision 0.183  recall 0.433\nthreshold 0.05: flagged  904  precision 0.104  recall 0.573"
+    },
+    {
+      "lesson": "regression-metrics",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "target range 25 to 346, test std 71.4\npredict the mean   MAE  59.5  RMSE  71.4  R2 -0.000\nlinear regression  MAE  44.6  RMSE  55.7  R2  0.393"
+    },
+    {
+      "lesson": "roc-pr-calibration",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "positives  50%: ROC-AUC 0.785  PR-AUC 0.824\npositives  10%: ROC-AUC 0.775  PR-AUC 0.438\npositives   1%: ROC-AUC 0.768  PR-AUC 0.082"
+    },
+    {
+      "lesson": "roc-pr-calibration",
+      "block": 2,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "naive Bayes: ROC-AUC 0.828  Brier 0.203\n  mean predicted: [0.0, 0.04, 0.35, 0.9, 1.0]\n  actual share  : [0.15, 0.28, 0.47, 0.68, 0.94]\nnaive Bayes + isotonic: ROC-AUC 0.828  Brier 0.168\n  mean predicted: [0.12, 0.27, 0.45, 0.68, 0.94]\n  actual share  : [0.16, 0.28, 0.48, 0.68, 0.94]"
+    },
+    {
+      "lesson": "learning-and-validation-curves",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "   71 training images: train 0.997  validation 0.795  gap 0.203\n  143 training images: train 0.996  validation 0.828  gap 0.168\n  359 training images: train 0.998  validation 0.942  gap 0.057\n  718 training images: train 0.999  validation 0.977  gap 0.022\n 1437 training images: train 0.999  validation 0.990  gap 0.009"
+    },
+    {
+      "lesson": "learning-and-validation-curves",
+      "block": 2,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "max_depth  1: train 0.927  validation 0.896 (fold std 0.018)\nmax_depth  2: train 0.950  validation 0.917 (fold std 0.031)\nmax_depth  3: train 0.975  validation 0.930 (fold std 0.024)\nmax_depth  5: train 0.993  validation 0.938 (fold std 0.028)\nmax_depth  8: train 1.000  validation 0.926 (fold std 0.022)\nmax_depth 12: train 1.000  validation 0.926 (fold std 0.022)"
+    },
+    {
+      "lesson": "uncertainty-and-model-comparison",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "logistic: mean 0.977  std 0.016  range 0.939-1.000\nforest  : mean 0.963  std 0.018  range 0.904-0.991\npaired difference: mean 0.014  std 0.018\nlogistic better on 17 folds, worse on 4, tied on 4"
+    },
+    {
+      "lesson": "uncertainty-and-model-comparison",
+      "block": 2,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "test accuracy 0.951, 95% bootstrap interval 0.916 to 0.986"
+    },
+    {
+      "lesson": "distribution-shift",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "weights (signal, shortcut): [1.02, 5.58]\nshortcut agrees with label in 95% of test rows: accuracy 0.955\nshortcut agrees with label in 50% of test rows: accuracy 0.496\nshortcut agrees with label in 10% of test rows: accuracy 0.120\nsignal-only model on the 10% test set: accuracy 0.697"
+    },
+    {
+      "lesson": "group-fairness-evaluation",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "overall accuracy 0.799\ngroup A: n=2499  accuracy 0.824  recall 0.819  false positive rate 0.172  selection rate 0.498\ngroup B: n= 435  accuracy 0.660  recall 0.667  false positive rate 0.347  selection rate 0.506"
+    },
+    {
+      "lesson": "privacy-in-ml",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "fully grown forest           test acc 0.840  confidence members 0.888 non-members 0.698  attack accuracy 0.777\nforest, min_samples_leaf=20  test acc 0.811  confidence members 0.704 non-members 0.665  attack accuracy 0.556"
+    },
+    {
+      "lesson": "packaging-monitoring-model-cards",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "identical predictions after reload: True\n{\n \"model\": \"StandardScaler + LogisticRegression\",\n \"training_data_sha256\": \"6b202a2072f9a038\",\n \"n_rows\": 569,\n \"n_features\": 30,\n \"scikit_learn\": \"1.10.0\",\n \"numpy\": \"2.5.5\"\n}"
+    },
+    {
+      "lesson": "packaging-monitoring-model-cards",
+      "block": 2,
+      "kind": "illustrative",
+      "ok": true
+    }
+  ],
+  "problems": []
+}

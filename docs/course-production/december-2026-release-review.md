@@ -1,0 +1,3 @@
+# December 2026 expansion release review
+
+Owner approved publication of the three completed draft tracks following a structural review. All 12 courses were checked for lesson content, knowledge checks, exercises, module assessments and capstones; 244 lessons, no duplicate lesson bodies, minimum lesson length 456 words. The regenerated catalogue and `npm run check` passed (129 tests) in a locally reconstructed checkout, including exercise execution. Prior production reports remain historical records. These checks are not a human subject-matter expert review; external SDK snippets and full browser interactions were not independently tested in this release review.

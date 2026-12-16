@@ -1,0 +1,183 @@
+{
+  "id": "data-visualisation-eda",
+  "file": "content/courses/data-visualisation-eda.js",
+  "schema": {
+    "errors": [],
+    "warnings": [],
+    "lessons": 20,
+    "exercises": 20,
+    "hours": 14.5
+  },
+  "lint": {
+    "checks": {
+      "bestLength": null,
+      "keyLongest": null,
+      "testWise": null,
+      "rankPass": null,
+      "rankBalance": null,
+      "multiOneWrong": null,
+      "multiLength": null,
+      "justification": null,
+      "reasonGap": null,
+      "reasonTestWise": null,
+      "multiExclusion": null,
+      "feedback": null,
+      "structure": null,
+      "letterRefs": null,
+      "allNone": null,
+      "explain": null,
+      "duplicates": null
+    },
+    "keyIsLongestShare": 0.237,
+    "rankShare": {
+      "1": 0.237,
+      "2": 0.271,
+      "3": 0.254,
+      "4": 0.237,
+      "5": 0
+    },
+    "reasonGap": 0
+  },
+  "python": [
+    {
+      "lesson": "loading-and-inspecting-tables",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "(178, 14)\n{'float64': 13, 'int64': 1}\n0 missing cells\n{0: 59, 1: 71, 2: 48}\n      alcohol  proline\nmean     13.0    746.9\nmin      11.0    278.0\nmax      14.8   1680.0"
+    },
+    {
+      "lesson": "reproducible-analysis-scripts",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "7539f239c486 7539f239c486\n1f659fc44f57\n[51, 40, 33, 19, 21, 7]"
+    },
+    {
+      "lesson": "missing-values-and-mechanisms",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "true mean: 29.4\nMCAR missing 0.3 complete-case mean 29.7\nMAR missing 0.32 complete-case mean 33.9\nMNAR missing 0.22 complete-case mean 25.4\nMAR, mean within device: {'laptop': 39.6, 'mobile': 20.1}\nMAR, reweighted by device share: 29.4\nstd before/after median fill: 12.6 10.5"
+    },
+    {
+      "lesson": "types-units-and-categories",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "{' Mobile': 1, 'mobile': 1, 'LAPTOP': 1, 'phone': 1, 'Laptop ': 1, 'tablet': 1}\n{'mobile': 3, 'laptop': 2, 'tablet': 1}\nunparsed: ['1.5 h', 'n/a', '20 min']"
+    },
+    {
+      "lesson": "duplicates-outliers-and-validation",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "Q1, Q3, IQR: 88.0 107.0 19.0\nfences: 59.5 135.5\nflagged: [136.0, 139.0, 151.0, 162.0]\n|z| > 3: [151.0, 162.0]\nduplicate rows: 0"
+    },
+    {
+      "lesson": "tidy-data-and-reshaping",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "(9, 3)\nlearner  week  lessons\n     a1     1      3.0\n     a1     2      4.0\n     a1     3      2.0\n     a2     1      0.0\n{1: 2.67, 2: 3.0, 3: 3.0}\n(3, 3) [1, 2, 3]"
+    },
+    {
+      "lesson": "summary-and-robust-statistics",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "{'mean': 24.4, 'median': 23.5, 'std': 8.8, 'IQR': 10.75, 'MAD': 6.0}\n{'mean': 104.0, 'median': 25.0, 'std': 264.1, 'IQR': 13.5, 'MAD': 7.0}\nstatistics.quantiles default IQR: 14.0"
+    },
+    {
+      "lesson": "histograms-and-binning",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "442 patients; BMI from 18.0 to 42.2\n4 bins: tallest bar 200 | empty bins 0\n12 bins: tallest bar 90 | empty bins 0\n40 bins: tallest bar 32 | empty bins 3\n2-unit bins from 18: [20, 45, 75, 92, 66, 45, 45, 30, 12, 6, 4, 1, 1] total 442\nedges 18 to 42 instead: 441\n13 bars; Body mass index (kg/m²)"
+    },
+    {
+      "lesson": "correlation-and-its-limits",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "  I: mean y 7.50, r 0.816, line y = 3.00 + 0.500x\n II: mean y 7.50, r 0.816, line y = 3.00 + 0.500x\nIII: mean y 7.50, r 0.816, line y = 3.00 + 0.500x\n IV: mean y 7.50, r 0.817, line y = 3.00 + 0.500x"
+    },
+    {
+      "lesson": "correlation-and-its-limits",
+      "block": 2,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "  course    time  rate\n   intro morning  0.80\n   intro evening  0.85\nadvanced morning  0.40\nadvanced evening  0.45\n{'evening': 0.53, 'morning': 0.72}"
+    },
+    {
+      "lesson": "correlation-and-its-limits",
+      "block": 3,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "190 pairs of unrelated columns; 9 with p < 0.05\nstrongest r: (0, 8, -0.55)\nafter Bonferroni (p < 0.05/190): 0"
+    },
+    {
+      "lesson": "comparing-groups-with-the-bootstrap",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "groups: 99 343 | observed difference in means: 78.9\n95% bootstrap interval: 63.0 to 95.0\nwith 8 per group: [0.2, 114.5]"
+    },
+    {
+      "lesson": "choosing-a-chart",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "{'class_1': 12.28, 'class_2': 13.15, 'class_0': 13.74}\n3 bars, x from 0.0\n['class_1', 'class_2', 'class_0']"
+    },
+    {
+      "lesson": "encodings-scales-and-baselines",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "data ratio: 1.049\ntruncated axis starts at 0.8 | bar B drawn 3.0 x bar A\nzero-based axis starts at 0.0 | bar B drawn 1.05 x bar A\nlie factor of truncated chart: 41.0"
+    },
+    {
+      "lesson": "colour-accessibility-and-annotation",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "#4a7bb7 on white: 4.37\n#9ecae1 on white: 1.75\n#d62728 on white: 5.02\n#2ca02c on white: 3.4\nred vs green: 1.48"
+    },
+    {
+      "lesson": "misleading-charts",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "all 52 weeks: -1.0 sign-ups per week\nmost flattering 8-week window: (3, 11) 2.5\ncumulative total rises every week: True"
+    },
+    {
+      "lesson": "matplotlib-figure-anatomy",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "Figure Axes 1 axes\npoints: 442\npixels: [900, 600]\nx ticks: [15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0]\nx limits: [16.8, 43.4]\ntitle: Higher BMI goes with higher progression scores"
+    },
+    {
+      "lesson": "small-multiples-and-dashboards",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "(3,) panels\nsame y-limits: True\n['class_0 (n = 59, r = 0.41)', 'class_1 (n = 71, r = 0.27)', 'class_2 (n = 48, r = 0.35)']\nall wines pooled: r = 0.55"
+    },
+    {
+      "lesson": "privacy-in-published-charts",
+      "block": 1,
+      "kind": "demonstrated",
+      "ok": true,
+      "stdout": "  course age_band failed\n   Intro    16-17     <5\n   Intro    18-24     31\n   Intro      25+     18\nAdvanced    16-17     <5\nAdvanced    18-24     12\nAdvanced      25+      7\ncourse totals: {'Advanced': 19, 'Intro': 51}\nrecovered Intro 16-17: 2"
+    },
+    {
+      "lesson": "writing-up-eda",
+      "block": 1,
+      "kind": "illustrative",
+      "ok": true
+    }
+  ],
+  "problems": []
+}
