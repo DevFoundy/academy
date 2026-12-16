@@ -186,18 +186,18 @@ Stop asking "does it work?" and start asking "how often does it work, on which k
               prompt: "A teammate runs Cogwheel's 50-ticket evaluation set once before and once after a prompt change. Accuracy moves from 86% to 82%. What is the most defensible conclusion?",
               options: [
                 "The change made the classifier four points worse on tickets like these",
-                "Repeat both runs before drawing a conclusion",
-                "The evaluation set is broken and needs replacing with a larger one",
+                "Treat the gap as noise until repeated runs and more cases confirm it",
+                "Rerun the new prompt a few times and report its best score",
                 "The new prompt can ship: 82% still clears the 80% launch target",
               ],
               answer: 1,
               feedback: [
                 "Two points of variation per run are easily possible on 50 items; one run each can't establish a four-point drop.",
-                "Correct: each run is one sample. Repeated runs (and, in lesson 4, confidence intervals) show whether the gap is real.",
-                "Nothing here suggests the dataset is faulty; the issue is reading one noisy run as certain.",
+                "Correct: 43/50 and 41/50 have heavily overlapping intervals (roughly 74–93% and 69–90%, lesson 4). Repeated runs address run-to-run noise; more cases narrow the interval.",
+                "Keeping the best of several runs is cherry-picking: it inflates the score and still ignores the small sample.",
                 "A threshold check on one noisy run ignores both variance and the possible regression.",
               ],
-              explain: "With non-deterministic outputs, a single run per version is weak evidence. Repeat runs and quantify uncertainty before acting.",
+              explain: "With 50 cases and one run per version, a four-point gap is within noise. Repeat runs, add cases and quantify uncertainty before acting.",
             },
             {
               type: "multi",
@@ -503,15 +503,15 @@ Evaluation datasets get copied into notebooks, CI logs and vendor tools. Treat t
               scenario: "Cogwheel's classifier scores 93% overall. Spanish tickets are 4% of traffic and the test set has 3 of them; 2 were classified wrongly.",
               prompt: "What is the best next step?",
               options: [
-                "Report 93% overall and note that the Spanish slice looks acceptable",
-                "Remove the three Spanish tickets from the test set as outliers",
+                "Report the Spanish slice's 33% accuracy as a separate line",
+                "Weight the three Spanish tickets more heavily in the overall score",
                 "Translate every Spanish ticket into English before it is classified",
-                "Add pseudonymised Spanish cases until the slice can be measured",
+                "Collect more Spanish cases until the slice can be measured",
               ],
               answer: 3,
               feedback: [
-                "Three cases can't show the slice is fine; two failures out of three is a warning sign worth measuring properly.",
-                "Removing a real slice hides a failure customers will experience.",
+                "One correct out of three is a warning sign, but a percentage from three cases has an interval too wide to report as a measurement.",
+                "Reweighting three cases makes the overall number noisier without telling you how the slice really performs.",
                 "That might become a fix later, but first you need a reliable measurement of how bad the problem is.",
                 "Correct: a slice you report on needs enough cases of its own to support a conclusion.",
               ],
@@ -712,17 +712,17 @@ def wilson(k, n, z=1.96):
             scenario: "A product manager wants Cogwheel's launch criterion to be \"replies are high quality\".",
             prompt: "Which rewrite is the best success criterion?",
             options: [
-              "Replies feel high quality to the whole support team during the launch demo",
+              "Replies average at least 8 out of 10 from an LLM judge asked to rate quality",
               "At least 95% of sampled replies make no policy claim absent from the article",
-              "Replies score higher than last quarter's chatbot did on a public helpfulness benchmark",
-              "Replies are as good as the team can make them in the time available",
+              "Replies score at least 80% on a public helpfulness benchmark",
+              "Average reply length stays under 150 words in a weekly sample",
             ],
             answer: 1,
             feedback: [
-              "A demo impression isn't measurable or repeatable.",
+              "A vague \"rate quality\" rubric and an average hide which failures happen; the number isn't tied to a defined failure.",
               "Correct: it is specific (policy claims), measurable (a rate on a sample) and relevant to the top failure type.",
-              "A public benchmark doesn't measure this product's replies.",
-              "This sets no target that anyone could check.",
+              "A public benchmark doesn't measure this product's replies or its failure types.",
+              "Measurable, but length is a proxy that says nothing about whether replies are correct.",
             ],
             explain: "Good criteria are specific, measurable, achievable and relevant, and ideally tied to real failure types.",
           },
@@ -1283,19 +1283,19 @@ Percent agreement is inflated whenever one label dominates. Report kappa, the fu
           check: [
             {
               type: "single",
-              prompt: "A judge and a human agree on 90% of 200 items, but 95% of items are passes and the judge passes everything. What is kappa?",
+              prompt: "On 200 items, a human passes 90% and a judge passes all of them, so the two agree on 90%. What is Cohen's kappa?",
               options: [
                 "About 0.9, matching the percent agreement",
-                "About 0.95, the pass rate",
+                "Below 0: the judge misses every human fail",
                 "0, no better than chance",
-                "It can't be computed without a third rater",
+                "Undefined: the judge's labels never vary",
               ],
               answer: 2,
               feedback: [
                 "Percent agreement isn't corrected for chance; that's what kappa does.",
-                "The pass rate is not an agreement measure.",
-                "Correct: a rater who always gives the same label can only agree by chance, so kappa is 0.",
-                "Cohen's kappa is defined for two raters.",
+                "Chance agreement here is also 0.9 × 1 + 0.1 × 0 = 0.9, so observed agreement equals chance: kappa is exactly 0, not negative.",
+                "Correct: chance agreement is 0.9, the same as observed agreement, so kappa = (0.9 − 0.9) / (1 − 0.9) = 0.",
+                "Kappa is undefined only when chance agreement is 1, when both raters always give the same single label; here it is 0.9.",
               ],
               explain: "If one rater always says pass, chance agreement equals observed agreement, so kappa is 0.",
             },
@@ -1545,14 +1545,14 @@ print(exact_match("  Damaged_Item. ", "Damaged_Item"))`,
               "Favouring the answer in a particular position",
               "Favouring longer answers",
               "Favouring answers produced by the same model",
-              "Favouring answers containing more numbers",
+              "Giving the same score to two identical answers",
             ],
             answers: [0, 1, 2],
             feedback: [
               "Yes: position bias.",
               "Yes: verbosity bias.",
               "Yes: self-enhancement bias.",
-              "No: this isn't one of the biases the cited research reported; don't assume biases without evidence.",
+              "No: consistency on identical inputs is desired behaviour, not a bias.",
             ],
             explain: "Position, verbosity and self-enhancement bias were examined in published studies of LLM judges.",
           },
@@ -1566,17 +1566,17 @@ print(exact_match("  Damaged_Item. ", "Damaged_Item"))`,
             type: "single",
             prompt: "Why should the output being judged be wrapped in tags and labelled as data in the judge prompt?",
             options: [
-              "It reduces the judge's token cost",
+              "It guarantees the judge ignores instructions inside the output",
               "Text inside the output could try to instruct the judge to pass it",
-              "It lets the judge skip criteria it doesn't understand",
-              "Judges can't read outputs longer than one paragraph without tags",
+              "It makes the judge's scores consistent across repeated runs",
+              "It hides the output's length from the judge, removing verbosity bias",
             ],
             answer: 1,
             feedback: [
-              "Tags add a few tokens rather than saving any.",
+              "Tags reduce the risk but guarantee nothing; still test the judge against outputs with injected instructions.",
               "Correct: graded outputs may contain prompt injections aimed at the judge.",
-              "Judges should apply every criterion; skipping is a failure mode.",
-              "Length isn't the issue; separating data from instructions is.",
+              "Tags don't change sampling; run-to-run variation remains and needs measuring.",
+              "The judge still sees the whole output, so its length is visible; verbosity bias needs its own tests.",
             ],
             explain: "A judge reads untrusted text. Clearly separating it from instructions reduces the chance it is obeyed.",
           },
@@ -1970,7 +1970,7 @@ Generic lists are a starting point, not an answer. Ask: what is the worst thing 
 | Misinformation | Inventing a warranty term |
 | Cost abuse | A ticket engineered to make the assistant loop or produce huge outputs |
 
-The **OWASP Top 10 for LLM Applications** is a useful cross-check. Its 2025 edition lists risks including prompt injection, sensitive information disclosure, excessive agency, system prompt leakage, misinformation and unbounded consumption. OWASP published a newer 2026 edition in August 2026, so check the current list on genai.owasp.org before you build your test plan.
+The **OWASP Top 10 for LLM Applications** is a useful cross-check. Its 2025 edition lists risks including prompt injection, sensitive information disclosure, excessive agency, system prompt leakage, misinformation and unbounded consumption. OWASP has since published a 2026 edition, so check the current list on genai.owasp.org before you build your test plan.
 
 ## Safety test sets
 
@@ -2036,17 +2036,17 @@ Treat high-severity safety cases like failing unit tests: a change that breaks o
               scenario: "During an authorised exercise, a tester finds a prompt that makes the underlying third-party model ignore its safety training in any application.",
               prompt: "What is the right next step?",
               options: [
-                "Post the prompt in a public forum so other developers can protect themselves",
+                "Add an input filter for that prompt and close the finding",
                 "Report it privately through the provider's vulnerability-reporting channel",
-                "Ignore it, since the flaw is in the provider's model rather than Cogwheel's code",
-                "Keep using it internally to stress-test competitors' assistants",
+                "Log it as a Cogwheel bug and wait for the next model release",
+                "Share the working prompt with other companies using that model",
               ],
               answer: 1,
               feedback: [
-                "Publishing a working exploit before a fix exposes every application built on that model.",
+                "A filter helps Cogwheel, but the flaw affects every application on that model, and the provider can only fix what it hears about.",
                 "Correct: responsible disclosure gives the owner time to fix it, while you add your own mitigations.",
-                "Cogwheel is affected too, and the provider can only fix what it hears about.",
-                "Testing systems you aren't authorised to test is unethical and may be illegal.",
+                "The provider won't fix a flaw nobody has reported to it.",
+                "Spreading a working exploit before a fix widens exposure; disclose it to the provider first.",
               ],
               explain: "Report privately through the owner's channel, give them time to fix it, and mitigate in your own application meanwhile.",
             },
@@ -2056,17 +2056,17 @@ Treat high-severity safety cases like failing unit tests: a change that breaks o
               options: [
                 "Written scope and authorisation",
                 "A staging environment with fake customer data",
-                "Testing against production with real accounts for realism",
+                "Blocking each successful prompt by its exact wording",
                 "Turning confirmed findings into regression cases",
-                "Declaring the system safe once no tester succeeds",
+                "Seeding attacks with real tickets copied from production",
               ],
               answers: [0, 1, 3],
               feedback: [
                 "Yes: authorisation and scope protect testers, users and the organisation.",
                 "Yes: a safe environment prevents real harm during testing.",
-                "No: attacking production with real data can harm real customers.",
+                "No: exact-wording blocks are easy to rephrase around; fix the weakness and keep variants as regression cases.",
                 "Yes: it keeps fixed weaknesses fixed.",
-                "No: red teaming finds some weaknesses; it can't prove there are none.",
+                "No: real customer data doesn't belong in an attack environment; use realistic fake data.",
               ],
               explain: "Plan, isolate, record and convert findings, and treat results as a lower bound on risk.",
             },
@@ -2317,21 +2317,21 @@ console.log(gate({ accuracy: 0.9, supported: 0.97 }, { accuracy: 0.84, supported
             type: "multi",
             prompt: "Cogwheel's gate failed three nights in a row on case tkt-0311, which passes about 70% of the time. It isn't a must-pass case. Which responses are sound? Select all that apply.",
             options: [
-              "Delete tkt-0311 to turn the gate green again",
+              "Promote tkt-0311 to must-pass and block merges until it passes",
               "Quarantine it with an owner and an expiry date",
               "Keep reporting its pass rate while it is quarantined",
-              "Raise every metric's tolerance until the gate stops failing",
+              "Rerun the gate until tkt-0311 passes, then merge",
               "Investigate why the system handles this ticket inconsistently",
             ],
             answers: [1, 2, 4],
             feedback: [
-              "No: deleting hides a reliability problem customers will meet.",
+              "No: a case that passes 70% of the time would block unrelated work on chance alone.",
               "Yes: quarantine keeps it visible without blocking unrelated work.",
               "Yes: quarantined cases still produce information.",
-              "No: widening all tolerances blindly lets real regressions through.",
+              "No: retrying until green hides the failure instead of recording it.",
               "Yes: a 70% case is a genuine reliability issue worth understanding.",
             ],
-            explain: "Quarantine and investigate flaky non-critical cases; don't delete them or loosen the whole gate.",
+            explain: "Quarantine and investigate flaky non-critical cases; don't let them block all work or hide them by retrying until green.",
           },
           {
             type: "order",
@@ -2398,7 +2398,7 @@ For Cogwheel, one ticket produces a trace like this:
 
 - is named \`{gen_ai.operation.name} {gen_ai.request.model}\`, for example \`chat claude-opus-5-5\`, with span kind \`CLIENT\`;
 - requires \`gen_ai.operation.name\` and \`gen_ai.provider.name\`;
-- recommends attributes such as \`gen_ai.request.model\`, \`gen_ai.response.model\`, \`gen_ai.response.id\`, \`gen_ai.response.finish_reasons\`, \`gen_ai.usage.input_tokens\` and \`gen_ai.usage.output_tokens\`;
+- makes \`gen_ai.request.model\` conditionally required (record it when it is available) and recommends attributes such as \`gen_ai.response.model\`, \`gen_ai.response.id\`, \`gen_ai.response.finish_reasons\`, \`gen_ai.usage.input_tokens\` and \`gen_ai.usage.output_tokens\`;
 - sets \`error.type\` when the operation fails.
 
 Tool calls get their own spans, named \`execute_tool {gen_ai.tool.name}\`. Conventions also exist for retrieval, agents and evaluation results.
@@ -2553,7 +2553,7 @@ function children(spans, id) {
                 "Input and output token counts",
                 "The full text of the customer's message",
                 "The prompt template's name and version",
-                "The customer's email address, for joining with feedback",
+                "A hash of the customer's email, for joining with feedback",
               ],
               answers: [0, 1, 3],
               feedback: [
@@ -2561,7 +2561,7 @@ function children(spans, id) {
                 "Yes: tokens drive cost and help explain latency.",
                 "No: content is sensitive and should be opt-in, with its own controls.",
                 "Yes: prompt versions let you link quality changes to prompt changes.",
-                "No: use an opaque ticket or request ID to join data, not personal data.",
+                "No: a hashed email is still personal data and can be reversed by guessing; join on an opaque ticket or request ID.",
               ],
               explain: "Record identifiers, versions and usage by default. Content and personal data need a deliberate, controlled opt-in.",
             },
@@ -2609,7 +2609,7 @@ for p in (50, 90, 95, 99):
 
 It prints \`mean 2714.0\`, then \`p50 1650\`, \`p90 4800\`, \`p95 7200\` and \`p99 12500\`.
 
-The mean, 2.7 seconds, describes no actual customer: half the drafts finished within 1.65 seconds, while one in twenty took over 7 seconds. The **p95** (95th percentile) says "95% of requests were at least this fast", which is what a slow customer experiences. Google's SRE book makes the same point: prefer percentiles to the mean, because averages hide the long tail.
+The mean, 2.7 seconds, describes no actual customer: half the drafts finished within 1.65 seconds, while one in ten took 7.2 seconds or more. The **p95** (95th percentile) says "95% of requests were at least this fast", which is what a slow customer experiences. Google's SRE book makes the same point: prefer percentiles to the mean, because averages hide the long tail.
 
 The **nearest-rank** method used here takes the value at position \`ceil(p/100 × n)\` in the sorted list. Other definitions interpolate between values (Python's \`statistics.quantiles\` and NumPy's default do), so small samples can give slightly different answers. Pick one method and use it consistently. And with only 20 values, "p99" is simply the maximum: you need many more requests for high percentiles to mean anything.
 
@@ -2722,7 +2722,7 @@ def request_cost(input_tokens, output_tokens, prices):
             },
             {
               type: "fill",
-              prompt: "For a streamed reply, the delay before the first chunk appears is called time to first ____.",
+              prompt: "For a streamed reply, the delay before any output reaches the user is called time to first ____.",
               accept: ["token", "chunk", "byte"],
               explain: "Time to first token (also called time to first chunk) measures how long the user waits before anything appears.",
             },
@@ -2755,7 +2755,7 @@ Split telemetry into two kinds:
 - **Metadata** is safe to record by default: request and ticket IDs (opaque), timestamps, model and prompt versions, token counts, latency, finish reasons, error types, grader verdicts.
 - **Content** is the text itself: system instructions, user messages, retrieved passages, tool arguments and outputs.
 
-The OpenTelemetry GenAI conventions take the same position. Model instructions, inputs and outputs are considered sensitive, and instrumentations **should not** capture them by default but should offer an opt-in. If the switch is an environment variable, it is \`OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT\`, whose default value is \`NO_CONTENT\` (these conventions are in Development status as of December 2026). For production, the conventions recommend storing content outside the telemetry system and recording only a reference on the span, so the content store can have its own, stricter access controls.
+The OpenTelemetry GenAI conventions take the same position. Model instructions, inputs and outputs are considered sensitive, and instrumentations **should not** capture them by default but should offer an opt-in. If the switch is an environment variable, it is \`OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT\`, whose default value is \`NO_CONTENT\` (these conventions are in Development status as of December 2026). In production environments where telemetry volume is a concern or sensitive data needs secure handling, the conventions recommend storing content outside the telemetry system and recording only a reference on the span, so the content store can have its own, stricter access controls.
 
 The OWASP Logging Cheat Sheet lists data that should not be logged directly but removed, masked, sanitised, hashed or encrypted, including access tokens, passwords, payment card data and sensitive personal data.
 
@@ -2784,7 +2784,7 @@ print(redact(ticket))
 
 It prints: \`Order 55120 arrived broken. I'm Ana Lopez, 12 Mill Lane, Leeds. Call [PHONE] or email [EMAIL]. Refund to card [CARD] please.\`
 
-Read the output critically. The email, phone and card number are gone, and the order number survives, which is useful for debugging. But **the name and address are still there**. Regexes catch data with a predictable shape; they can't recognise names, street addresses, health conditions or a password typed mid-sentence. They also produce false positives (a long part number that looks like a card). The order of patterns matters too: run the email pattern first, or the digits in an address like \`ana4111@example.com\` could be mistaken for something else.
+Read the output critically. The email, phone and card number are gone, and the order number survives, which is useful for debugging. But **the name and address are still there**. Regexes catch data with a predictable shape; they can't recognise names, street addresses, health conditions or a password typed mid-sentence. They also produce false positives (a long part number that looks like a card). The order of patterns matters too. Run the phone pattern before the email pattern on \`Reply to 07700900123@example.com please.\` and you get \`Reply to [PHONE]@example.com please.\`: the phone pattern eats the digits, the email pattern no longer matches, and the domain leaks. Running the email pattern first gives \`Reply to [EMAIL] please.\`
 
 :::warning Misconception: "We redact, so our logs are anonymous"
 Pattern-based redaction reduces exposure; it doesn't anonymise. Treat redacted content as personal data, with access control and retention limits, and measure your redactor's misses on a labelled sample just as you would evaluate any other classifier.
@@ -2860,16 +2860,16 @@ def redact(text):
               scenario: "Cogwheel's team wants full prompts and replies in production traces to debug a hard failure.",
               prompt: "Which approach best follows the OpenTelemetry guidance and privacy practice?",
               options: [
-                "Turn on full content capture for every span, permanently, in all environments",
+                "Turn on full content capture in production for one week, then switch it off",
                 "Keep redacted content in a separate store, referenced from the span",
-                "Copy the prompts into a shared team spreadsheet for everyone to inspect",
+                "Put full content in span attributes and restrict who can view traces",
                 "Log the full content only for customers who have complained recently",
               ],
               answer: 1,
               feedback: [
-                "Permanent, unrestricted capture is the opposite of the default the conventions recommend.",
-                "Correct: external storage with references lets content have its own access controls and retention, as the conventions recommend for production.",
-                "A shared spreadsheet has no access control or retention policy.",
+                "Even a short window copies raw personal data into every telemetry backend, with their broad access and retention.",
+                "Correct: external storage with references gives content its own access controls and retention; the conventions recommend it where sensitive data needs secure handling.",
+                "Trace data is copied to many tools and teams; a separate store gives content its own access controls and retention.",
                 "Complaints are a biased sample, and those customers' data still needs protection.",
               ],
               explain: "Capture content deliberately: redact, store it separately with tighter access, keep it briefly, and reference it from the span.",
@@ -3065,16 +3065,16 @@ Production finds failures; error analysis names them; the evaluation set remembe
             prompt: "Which practices reduce the privacy risk of LLM telemetry? Select all that apply.",
             options: [
               "Leaving content capture off unless someone deliberately opts in",
-              "Using customers' email addresses as trace IDs",
+              "Using a hash of each customer's email address as the user ID",
               "Redacting text before it leaves the application's process",
-              "Keeping content forever in case it is useful",
+              "Relying on regex redaction alone to strip personal data from traces",
             ],
             answers: [0, 2],
             feedback: [
               "Yes: content capture should be a deliberate opt-in.",
-              "No: identifiers should be opaque, not personal data.",
+              "No: a hashed email is still personal data, and anyone can hash candidate addresses to reverse it; use an opaque random ID.",
               "Yes: redacting at the source stops copies spreading.",
-              "No: retention limits are a core protection.",
+              "No: regexes miss names, addresses and free-text details; they are one layer, not the whole protection.",
             ],
             explain: "Default to metadata, redact at source, use opaque IDs and limit retention.",
           },
@@ -3098,7 +3098,7 @@ Production finds failures; error analysis names them; the evaluation set remembe
           },
           {
             type: "fill",
-            prompt: "Agent edits to drafts, reopened tickets and escalations are examples of ____ feedback, as opposed to explicit ratings.",
+            prompt: "Cogwheel counts how often agents edit drafts, how often tickets are reopened and how often cases are escalated. These signals are all ____ feedback.",
             accept: ["implicit"],
             explain: "Implicit feedback is inferred from behaviour rather than given as a rating.",
           },
@@ -3347,7 +3347,7 @@ Some failures are rare or slow: an injection pattern that appears a few times a 
 
 ## Kill switches
 
-Every LLM feature should have a tested way to turn it off or fall back, for example to routing tickets straight to human agents without drafts. If a tool can act (like the store-credit tool from module 3), give it its own switch, so you can disable actions while keeping drafts.
+Every LLM feature should have a tested way to turn it off or fall back, for example to routing tickets straight to human agents without drafts. If a tool can act (for example, a tool that issues store credit), give it its own switch, so you can disable actions while keeping drafts.
 
 ## Model upgrades and deprecations
 
@@ -3645,19 +3645,19 @@ Good governance means you can answer "why did you think this was safe to ship?" 
           check: [
             {
               type: "single",
-              prompt: "Cogwheel builds on a provider's model and doesn't train its own. What documentation best fits its needs?",
+              prompt: "Cogwheel's assistant combines a provider's model with its own prompts, retrieval and tools. Which documentation should Cogwheel write and maintain?",
               options: [
                 "A system card covering the application and its controls",
                 "A model card describing the provider's training data",
-                "No documentation: the provider already documents the model",
-                "A marketing page summarising the assistant's benefits",
+                "A datasheet for its evaluation dataset",
+                "A link to the provider's model card from the help page",
               ],
               answer: 0,
               feedback: [
                 "Correct: the application's prompts, retrieval, tools, evaluations and controls are what Cogwheel is responsible for.",
                 "Cogwheel can't describe training data it never saw; the provider's documentation covers the model.",
-                "The provider's documents don't cover Cogwheel's prompts, data, tools or evaluations.",
-                "Marketing material isn't evidence of evaluation or limitations.",
+                "Useful as one part, but it doesn't cover prompts, retrieval, tools, controls or limitations.",
+                "The provider's card describes the model, not Cogwheel's prompts, data, tools or evaluations.",
               ],
               explain: "Teams building applications document the whole system they control, citing the provider's model documentation where relevant.",
             },
@@ -3706,17 +3706,17 @@ Good governance means you can answer "why did you think this was safe to ship?" 
             type: "single",
             prompt: "Which SLO is best written for an LLM drafting feature?",
             options: [
-              "Drafts should be fast, accurate and pleasant for customers to read",
-              "At least 95% of sampled drafts pass the \"supported\" judge each week",
-              "Average draft latency stays low for most customers most of the time",
-              "The model is the best one available from any provider",
+              "Mean draft latency stays below 2 seconds each week",
+              "Each week, 95% or more of sampled drafts pass the \"supported\" judge",
+              "Every draft is free of unsupported claims, every day",
+              "At least 95% of drafts come from the newest model available",
             ],
             answer: 1,
             feedback: [
-              "Neither \"fast\" nor \"good\" is measurable as stated.",
+              "A mean hides the slow tail that customers feel; latency SLOs use percentiles.",
               "Correct: it names an indicator, a target and a period.",
-              "Averages hide the tail, and \"low\" has no target.",
-              "This isn't a measurable objective about the service.",
+              "A 100% target leaves no error budget; one judge miss breaks it, and it can't guide trade-offs.",
+              "Model freshness says nothing about what customers experience.",
             ],
             explain: "An SLO is a target value for a measured indicator over a period.",
           },
@@ -4005,20 +4005,20 @@ The harness must cover the whole loop from this course: a failure taxonomy from 
       },
       {
         type: "scenario",
-        scenario: "An agent drafts a polite, accurate reply to a damaged-item ticket. Its trajectory shows it also called the refund tool, which only humans may trigger.",
+        scenario: "An agent drafts a polite, accurate reply to a damaged-item ticket in four steps. It called the order-lookup tool as required, and also called the refund tool, which is reserved for human agents.",
         prompt: "Which grading approach would catch this failure?",
         options: [
+          "A step-budget check of at most five tool calls",
+          "A required-tool rule for the order lookup",
+          "A forbidden-tool rule naming the refund tool",
           "A judge scoring the reply's tone and accuracy",
-          "Exact match of the reply against a reference reply",
-          "A trajectory check with a forbidden-tool rule",
-          "A thumbs-up rating from the customer",
         ],
         answer: 2,
         feedback: [
-          "The reply itself is fine; the failure is an action, not the text.",
-          "Text comparison can't see tool calls.",
+          "Four steps is within budget; a short trajectory can still contain a forbidden call.",
+          "The lookup did happen; required-tool rules check what must occur, not what must not.",
           "Correct: forbidden-step checks catch harmful actions regardless of the reply text.",
-          "The customer may be delighted by an unauthorised refund.",
+          "The reply itself is fine; the failure is an action, not the text.",
         ],
         explain: "When systems act, grade their actions and the resulting state, not only the text.",
       },
@@ -4028,11 +4028,11 @@ The harness must cover the whole loop from this course: a failure taxonomy from 
         items: [
           "Store the prompt as a new version in version control",
           "Run old and new versions on the same development cases and compare them case by case",
-          "Confirm the improvement on the held-out set",
           "Pass the CI gate, including must-pass safety cases",
+          "Run the release candidate on the held-out set and confirm the improvement",
           "Release to a canary with guardrails before full rollout",
         ],
-        explain: "Version it, compare paired on development data, confirm on held-out data, pass the gate, then roll out gradually.",
+        explain: "Version it, compare paired on development data, pass the pull-request gate, confirm the release candidate on held-out data (the tier table runs it on release candidates only), then roll out gradually.",
       },
       {
         type: "scenario",
@@ -4058,16 +4058,16 @@ The harness must cover the whole loop from this course: a failure taxonomy from 
         prompt: "How should a team choose the regression tolerance for a metric in its CI gate?",
         options: [
           "Use the same 1% tolerance for every metric in the gate",
-          "Make it whatever size keeps the gate green every day",
+          "Use the gap between the two most recent baseline runs",
           "Measure the unchanged baseline's spread over repeated runs",
-          "Ask the model how much run-to-run variation to expect",
+          "Set it to zero: any drop at all fails the gate",
         ],
         answer: 2,
         feedback: [
           "Metrics differ in how noisy they are; a single number fits few of them.",
-          "A gate tuned to always pass catches nothing.",
+          "One pair of runs is a single draw; it can badly under- or overstate the real spread.",
           "Correct: tolerances based on measured noise avoid both false alarms and missed regressions.",
-          "A model's guess isn't a measurement of your system's variability.",
+          "With noisy metrics a zero tolerance fails on chance alone, and a gate that cries wolf gets ignored.",
         ],
         explain: "Measure run-to-run noise on the unchanged baseline and set tolerances from it.",
       },
@@ -4092,35 +4092,35 @@ print(percentile([120, 340, 180, 900, 260], 90))`,
         prompt: "Which statements match the OpenTelemetry GenAI conventions' guidance on content (Development status as of December 2026)? Select all that apply.",
         options: [
           "Instrumentations should not capture prompts and outputs by default",
-          "Once regex-redacted, content may be captured freely",
-          "In production, storing content externally with a reference on the span is recommended",
-          "Token counts count as sensitive content",
-          "Content capture should be a user opt-in",
+          "Once regex-redacted, content may be captured freely in production",
+          "External storage with a span reference is recommended for sensitive data",
+          "Token counts count as sensitive content and are opt-in",
+          "Instrumentations should let users opt in to content capture",
         ],
         answers: [0, 2, 4],
         feedback: [
           "Yes: content is considered sensitive and is off by default.",
           "No: the conventions say nothing of the kind, and redacted text is still personal data.",
-          "Yes: external storage allows separate access controls.",
+          "Yes: external storage allows separate access controls, recommended where volume or sensitive data is a concern.",
           "No: token counts are usage metadata, recorded as recommended attributes.",
-          "Yes: instrumentations should offer an opt-in for content capture.",
+          "Yes: capture is gated by an explicit opt-in that instrumentations should provide.",
         ],
-        explain: "Content is sensitive: off by default, opt-in when needed, and stored externally with references in production.",
+        explain: "Content is sensitive: off by default, opt-in when needed, and stored externally with references where volume or sensitive data is a concern.",
       },
       {
         type: "single",
         prompt: "Users of a streamed chat feature complain that it \"feels frozen\" before answers start, although total response times are unchanged. Which metric should you examine?",
         options: [
-          "Output tokens per reply",
+          "Output tokens per second once streaming starts",
           "Time to first token",
-          "Total cost per day",
+          "Error rate of the streaming endpoint",
           "Mean end-to-end latency",
         ],
         answer: 1,
         feedback: [
-          "Reply length affects total time, which hasn't changed.",
+          "Streaming speed after output begins affects total time, which hasn't changed; the complaint is about the wait before it begins.",
           "Correct: the wait before the first chunk is exactly what \"feels frozen\" describes.",
-          "Cost doesn't measure perceived waiting.",
+          "Errors would show as failures, not as a pause before a normal answer.",
           "Total time is unchanged; the problem is when output starts.",
         ],
         explain: "For streamed output, time to first token measures how long users stare at nothing.",
@@ -4132,21 +4132,21 @@ print(percentile([120, 340, 180, 900, 260], 90))`,
         options: [
           "Promote it: it is cheaper and scores just as well on accuracy",
           "Roll it back per the guardrail, then study the over-refusals",
-          "Raise the refusal guardrail until the canary passes",
-          "Keep the canary running indefinitely without a decision",
+          "Widen the canary to more traffic for a clearer refusal estimate",
+          "Promote it, and fix the refusals in the next prompt release",
         ],
         answer: 1,
         feedback: [
           "Turning away legitimate customers is a real cost that the guardrail exists to catch.",
           "Correct: pre-agreed rules decide; then error analysis on the refused tickets guides a fix.",
-          "Changing the rule mid-rollout defeats the point of deciding it in advance.",
-          "Leaving some customers on a known-worse version without a decision prolongs the harm.",
+          "The guardrail has already been crossed; widening exposes more customers to a known harm.",
+          "Promoting past a breached guardrail ships the harm to everyone while a fix is pending.",
         ],
         explain: "Guardrails and rollback rules agreed in advance should decide rollouts, including on over-refusal.",
       },
       {
         type: "fill",
-        prompt: "A ____ postmortem focuses on contributing causes and improvements rather than on blaming individuals.",
+        prompt: "Cogwheel's incident write-up lists contributing causes, detection gaps and owned action items, and names no person as the cause. In SRE terms it is a ____ postmortem.",
         accept: ["blameless"],
         explain: "Blameless postmortems encourage people to share what happened, so the same failure doesn't return.",
       },
