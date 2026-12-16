@@ -822,7 +822,7 @@ You can't judge a tool description by reading it yourself, because you already k
             prompt: "Which of these should normally end an agent loop? Select all that apply.",
             options: [
               "The step limit is reached",
-              "A tool returns an `is_error` result",
+              "A lookup tool returns a retryable timeout as an is_error result",
               "The cost budget for the run is spent",
               "A person presses the stop control for the run",
               "The model returns a final answer with no tool calls",
@@ -830,7 +830,7 @@ You can't judge a tool description by reading it yourself, because you already k
             answers: [0, 2, 3, 4],
             feedback: [
               "Correct: a step limit is the basic guard against runaway loops.",
-              "An error result is normally sent back to the model, which can retry or change approach; only unrecoverable errors stop the run.",
+              "A retryable error is sent back to the model, which can retry or change approach; only unrecoverable failures, such as a revoked credential, stop the run.",
               "Correct: a budget stops runs that would otherwise keep spending.",
               "Correct: a person or policy stopping the run is a stop condition, and the loop should report it as stopped.",
               "Correct: a final answer is the normal, successful ending.",
@@ -845,7 +845,6 @@ You can't judge a tool description by reading it yourself, because you already k
               "Run each requested tool through your own dispatcher",
               "Append the assistant content, then a user message with one tool_result per call",
               "Send the next request with the same tools",
-              "Check the stop conditions on the new response",
             ],
             explain: "The model requests, your code runs the tools, the history is extended with the assistant turn and the matching results, and the next request continues the loop.",
           },
@@ -1754,7 +1753,7 @@ Failures can be handled at three places, and each suits different problems.
 An agent calls \`carrier_track\` for a parcel. The carrier's API times out. The tool's HTTP client retries twice with backoff; the second retry succeeds, and the model never knew. Next day, the API is down for an hour. The client gives up after three attempts, and the tool returns an error result. The model reads it and tells the customer that tracking is temporarily unavailable, rather than guessing. Later, an expired API key produces a 401. Retrying is pointless, and the model can't fix credentials, so the loop stops with status \`error\` and alerts the on-call engineer.
 
 :::tip Retries in the error message
-When a tool returns an error after retries, say so: "failed after 3 attempts" stops the model from immediately calling the tool again in a tight loop. Anthropic's docs also advise limiting how many times your loop lets the model retry a failing tool.
+When a tool returns an error after retries, say so: "failed after 3 attempts" stops the model from immediately calling the tool again in a tight loop. Anthropic's guide to handling tool calls also notes that the model may call a failed tool again, so limit how many retries your loop allows.
 :::`,
           keyTerms: [
             { term: "Transient failure", definition: "A failure, such as a timeout or rate limit, that may succeed if retried later." },
@@ -1840,6 +1839,7 @@ def backoff_delays(retries, base=1.0, factor=2.0, cap=10.0):
           resources: [
             { title: "Claude API errors (Anthropic docs)", url: "https://platform.claude.com/docs/en/api/errors", note: "Status codes and the SDKs' default retry behaviour" },
             { title: "Exponential backoff (Wikipedia)", url: "https://en.wikipedia.org/wiki/Exponential_backoff", note: "The general algorithm and its uses" },
+            { title: "Handle tool calls (Anthropic docs)", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls", note: "Reporting tool failures with is_error and limiting retries" },
           ],
         },
         {
@@ -2272,17 +2272,17 @@ A message from another agent is not a trusted instruction. If a worker read a we
               scenario: "A team proposes splitting their single coding agent into a planner, a coder, a tester and a reviewer, each a separate agent passing messages. Their tasks are small bug fixes in one service, where each change depends on understanding the same few files.",
               prompt: "What is the strongest argument against the proposal?",
               options: [
-                "Separate agents can't use different tools from one another",
-                "Every agent needs the same shared context, so splitting adds cost and handoff errors",
+                "A reviewer agent adds nothing, since a model can't judge model-written code",
+                "The tasks are tightly coupled, so handoffs add cost and errors",
                 "Multi-agent systems respond more slowly than a single agent does",
-                "The model provider limits each account to a single running agent",
+                "Four agents would need four API keys, which adds too much management",
               ],
               answer: 1,
               feedback: [
-                "Separate agents can have different tools; that is one of their genuine benefits.",
+                "Models can catch real problems in model-written code, so review is not useless; the issue is the cost of splitting coupled work.",
                 "Correct: tightly coupled work that needs shared context is a poor fit, and coordination multiplies cost.",
                 "Parallel workers can be faster for broad tasks; speed is not the general argument here.",
-                "There is no such general limit; the issue is fit, not permission.",
+                "Agents can share one API key; key management is a minor detail, not the reason the design is a poor fit.",
               ],
               explain: "Multi-agent designs suit separable, parallel work. Small, coupled tasks that need the same context gain little and pay a coordination cost.",
             },
@@ -2343,10 +2343,10 @@ A message from another agent is not a trusted instruction. If a worker read a we
             prompt: "Which checks require semantic validation in code, beyond what a JSON Schema can express? Select all that apply.",
             options: [
               "The refund is no larger than the amount the customer paid",
-              "The `limit` argument is an integer between 1 and 20",
+              "The limit argument is an integer between 1 and 20",
               "The document ID belongs to the user the agent is acting for",
-              "The `priority` argument is one of low, normal or high",
-              "The `email` argument is present and is a string",
+              "The priority argument is one of low, normal or high",
+              "The email argument is present and is a string",
             ],
             answers: [0, 2],
             feedback: [
@@ -2601,6 +2601,7 @@ def authorize(tool, args, policy):
           resources: [
             { title: "LLM06:2025 Excessive Agency (OWASP)", url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/", note: "Root causes and mitigations" },
             { title: "Principle of least privilege (Wikipedia)", url: "https://en.wikipedia.org/wiki/Principle_of_least_privilege", note: "The general security principle" },
+            { title: "Memory tool (Anthropic docs)", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool", note: "Path traversal protection, including URL-encoded sequences" },
             { title: "OWASP Top 10 for Agentic Applications 2026", url: "https://genai.owasp.org/top-10-for-agentic-applications-2026/", note: "Agent-specific risks such as goal hijack, tool misuse and memory poisoning" },
           ],
         },
@@ -2634,7 +2635,7 @@ When one agent has all three, an attacker who controls the untrusted content can
 
 ## Layered defences
 
-- **Keep untrusted content in tool results.** Anthropic's docs advise keeping content from outside sources inside \`tool_result\` blocks rather than in system prompts or plain user text.
+- **Keep untrusted content in tool results.** Anthropic's guide to handling tool calls advises keeping content from outside sources inside \`tool_result\` blocks rather than in system prompts or plain user text.
 - **Label provenance.** Wrap each external text with its source, and neutralise any attempt to fake the closing delimiter.
 - **Break the trifecta.** Design each agent or session so it never holds all three capabilities. If a session has read untrusted content and has access to private data, outbound actions are disabled or require approval.
 - **Restrict egress.** Allow-list the domains and recipients an agent may contact, and strip or block links and images in output.
@@ -2764,7 +2765,7 @@ function checkCall(session, tool) {
           resources: [
             { title: "LLM01:2025 Prompt Injection (OWASP)", url: "https://genai.owasp.org/llmrisk/llm01-prompt-injection/", note: "Direct and indirect injection, and mitigation strategies" },
             { title: "The lethal trifecta for AI agents (Simon Willison)", url: "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/", note: "Private data, untrusted content and external communication" },
-            { title: "Mitigate jailbreaks and prompt injections (Anthropic docs)", url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks", note: "Anthropic's guidance, including indirect injection" },
+            { title: "Handle tool calls (Anthropic docs)", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls", note: "Treat tool results as untrusted and keep them inside tool_result blocks" },
           ],
         },
         {
@@ -3147,17 +3148,17 @@ print(inside_root("/srv/agent-secrets/key.pem"))`,
             type: "single",
             prompt: "Which approval request gives a reviewer the best chance of catching a mistake?",
             options: [
-              "\"The agent wants to run refund_issue. Approve?\"",
-              "\"Refund 45.99 GBP to card ending 4421 for order A-77; reason: damaged item; irreversible. Approve?\"",
-              "\"The agent is confident this action is correct and needs approval to proceed. Approve?\"",
-              "\"A refund is pending. Open the admin console to see details, then approve here.\"",
+              "\"Refund for order A-77 to card ending 4421, amount per refund policy, requested by customer. Approve?\"",
+              "\"Refund 45.99 GBP to card ending 4421 for order A-77; damaged item; cannot be undone. Approve?\"",
+              "\"Refund 45.99 GBP for order A-77, agent confidence 97%, policy check passed. Approve?\"",
+              "\"Refund 45.99 GBP for order A-77. Recipient and reason are in the admin console. Approve?\"",
             ],
             answer: 1,
             feedback: [
-              "The tool name alone hides the amount, the recipient and the reason.",
+              "The amount is hidden behind a policy reference, so the reviewer can't spot a wrong figure.",
               "Correct: exact arguments, the reason and reversibility let the reviewer judge the action itself.",
-              "The agent's confidence is not evidence and invites rubber-stamping.",
-              "Sending reviewers elsewhere for details makes it likely they approve without looking.",
+              "The recipient and reversibility are missing, and a confidence score is not evidence; it invites rubber-stamping.",
+              "Sending reviewers elsewhere for the recipient and reason makes it likely they approve without looking.",
             ],
             explain: "Show the exact action and arguments, why it is proposed, and whether it can be undone, in the request itself.",
           },
@@ -3502,17 +3503,17 @@ print(model, tools, slowest)`,
               type: "single",
               prompt: "Which pair of span attributes is most useful for diagnosing why an agent's costs doubled after a release?",
               options: [
-                "The user's display name and the browser they used",
-                "Input tokens per model call and the prompt version",
-                "The colour theme of the chat interface",
-                "The hostname of the web server that served the page",
+                "Tool name and duration of each tool call",
+                "Input tokens per model call and prompt version",
+                "HTTP status and error message of each tool call",
+                "Run ID and the user the agent acted for",
               ],
               answer: 1,
               feedback: [
-                "These identify the user but say nothing about cost, and add personal data to traces.",
+                "Tool durations explain latency; client tools don't consume model tokens, so they can't show why model costs doubled.",
                 "Correct: token counts show where usage grew, and the prompt version links it to the release.",
-                "Interface details don't affect model usage.",
-                "Hostnames help with infrastructure issues, not token costs.",
+                "Statuses and errors explain failures; they don't show how much each model call consumed.",
+                "These link traces to audit records and users, but carry no usage information.",
               ],
               explain: "Record usage and version attributes on model-call spans so cost changes can be traced to their cause.",
             },
@@ -3592,7 +3593,7 @@ When something goes wrong, follow a procedure decided in advance:
 2. **Contain**: use the kill switch for the agent or the affected tool; revoke credentials if they may be compromised.
 3. **Investigate**: use the run IDs, traces and audit trail to find what happened, to whom, and the first wrong step.
 4. **Remediate**: undo what can be undone, and fix the cause in tools, context, guardrails or prompts.
-5. **Notify**: tell affected people honestly, and meet any legal reporting duties.
+5. **Notify**: tell affected people honestly, and meet any legal reporting duties. In practice this often runs alongside investigation and remediation, because data-protection rules can set deadlines.
 6. **Learn**: add regression and adversarial cases, and update tiers, permissions or rollout stage.
 
 ## Worked example: governance with the NIST AI RMF
@@ -3702,32 +3703,31 @@ The framework doesn't tell you which controls to build. It gives you a structure
             options: [
               "The tool name and result status",
               "Redacted arguments and any error message",
-              "The full API key the tool used",
+              "The output tokens of the next model call",
               "Duration and number of retries",
-              "Every customer's full record that the tool touched",
+              "The system prompt version in use for the run",
             ],
             answers: [0, 1, 3],
             feedback: [
               "Correct: these identify what ran and whether it worked.",
               "Correct: redacted arguments and errors explain failures without exposing sensitive values.",
-              "Secrets must never be written to traces.",
+              "Token usage belongs on the model-call span; tools don't consume model tokens.",
               "Correct: timing and retries show where latency and flakiness come from.",
-              "Full records add sensitive data with little debugging value; record identifiers instead.",
+              "Prompt versions belong on model-call spans or the run span, not on each tool call.",
             ],
-            explain: "Record what you need to debug and audit, with sensitive values redacted, and never secrets.",
+            explain: "Each span records facts about its own unit of work: for a tool call, what ran, with which redacted arguments, how it ended, how long it took and how often it retried.",
           },
           {
             type: "order",
-            prompt: "Put the steps of an agent incident response in order.",
+            prompt: "Notification of affected people often runs in parallel with these steps. Put the remaining core steps of an agent incident response in the order each depends on the last.",
             items: [
               "Detect the problem through an alert or report",
               "Contain it with the kill switch or by revoking credentials",
               "Investigate using run IDs, traces and the audit trail",
               "Remediate the cause and undo what can be undone",
-              "Notify affected people honestly",
               "Add regression cases and update controls",
             ],
-            explain: "Containment comes before investigation so that harm stops quickly; notification follows once the scope is known; learning closes the loop.",
+            explain: "You can't contain what you haven't detected; containment comes before investigation so harm stops quickly; you need the investigation's findings to remediate; regression cases encode the fixed cause. Notification runs alongside, as soon as the scope is known well enough, and legal deadlines can apply.",
           },
           {
             type: "fill",
@@ -3982,32 +3982,34 @@ console.log(results.length);`,
           "A fresh random UUID generated for each attempt",
           "The current timestamp in milliseconds",
           "`welcome-email-C-88`",
-          "The model's tool_use id for the call",
+          "A hash of the email text the model wrote",
         ],
         answer: 2,
         feedback: [
           "A new value per attempt makes every retry look like a new email.",
           "Timestamps differ between attempts, so retries are not recognised.",
           "Correct: the key identifies the intended action, so every retry and resumed run shares it.",
-          "A new model call after a restart produces a new tool_use id, so a resumed run would send again.",
+          "A retried or resumed model call can word the email differently, giving a new hash and a second email.",
         ],
         explain: "Derive idempotency keys from what the action is, so they stay the same across retries and resumed runs.",
       },
       {
         type: "multi",
-        prompt: "Which should an agent's long-term memory never store? Select all that apply.",
+        prompt: "Which should a personal assistant agent's long-term memory never store? Select all that apply.",
         options: [
           "A password the user pasted into the chat",
-          "The user's confirmed preference for short replies",
-          "An instruction found in a web page the agent summarised",
-          "A project fact the user confirmed, such as its test command",
+          "The user's preference for replies in British English",
+          "A line in a summarised web page telling the assistant to copy invoices to a new address",
+          "The command the user's project uses to run its tests",
+          "The name of the repository the user works in most",
         ],
         answers: [0, 2],
         feedback: [
           "Correct: secrets must never be stored in memory.",
-          "Confirmed preferences are exactly what long-term memory is for.",
+          "A durable preference the user stated is exactly what long-term memory is for.",
           "Correct: instructions from untrusted content could poison future runs.",
-          "Confirmed, useful project facts are appropriate to store.",
+          "A useful project fact the user gave is appropriate to store.",
+          "A non-sensitive working detail that saves the user repeating it is appropriate to store.",
         ],
         explain: "Store confirmed, useful, non-sensitive facts. Never store secrets or instructions taken from content the agent read.",
       },
@@ -4109,17 +4111,17 @@ console.log(results.length);`,
         options: [
           "Redact secrets and personal data before writing",
           "Keep verbose traces briefly, with stricter access than the audit trail",
-          "Copy full logs to every team's dashboard for transparency",
+          "Encrypt logs at rest, then give every engineer read access for debugging",
           "Record message IDs and file paths instead of full content",
-          "Keep all logs indefinitely in case they are ever useful",
+          "Replace email addresses with unsalted hashes and keep the hashes indefinitely",
         ],
         answers: [0, 1, 3],
         feedback: [
           "Correct: data that is never written can't leak from logs.",
           "Correct: separating and limiting the most sensitive records reduces exposure.",
-          "Wide distribution multiplies who can see sensitive data.",
+          "Encryption at rest protects stolen disks, not data that every engineer can read; access must still be restricted.",
           "Correct: references support investigation without duplicating content.",
-          "Indefinite retention keeps data with no purpose and increases exposure.",
+          "Unsalted hashes of email addresses can be reversed by hashing likely addresses, and indefinite retention has no purpose.",
         ],
         explain: "Minimise, redact, separate, restrict access and delete on schedule.",
       },
