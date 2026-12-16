@@ -63,6 +63,8 @@ test("course prerequisites follow the track order", () => {
   const pre = Object.fromEntries(courses.map((c) => [c.id, c.prerequisites.courses]));
   assert.ok(pre["probability-and-statistics-for-cs"].includes("discrete-mathematics"));
   assert.ok(pre["calculus-for-machine-learning"].includes("linear-algebra-for-computing-and-ai"));
+  assert.ok(pre["calculus-for-machine-learning"].includes("probability-and-statistics-for-cs"), "calculus uses expectation and densities");
+  assert.ok(!pre["probability-and-statistics-for-cs"].includes("calculus-for-machine-learning"), "probability must not depend on calculus");
 });
 
 test("no Mathematics assessment can be passed by option length, and length ranks are balanced", () => {

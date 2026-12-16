@@ -19,6 +19,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { validateCourse } from "../../../src/core/schema.js";
+import { markdown, inline } from "../../../src/core/markdown.js";
 import { ROSTER } from "../../../content/roster.js";
 import { DRAFTS } from "../../../content/drafts.js";
 
@@ -124,11 +125,15 @@ async function checkCourse(id, failures) {
       fail(`${l.id}: runnable exercise imports a package the in-browser runner cannot load`);
     // 3. notation
     notationProblems(body).forEach((p) => fail(`${l.id}: ${p}`));
+    // 3b. rendered output: no markdown markers may survive the real renderer (e.g. bold wrapping inline code)
+    const html = markdown(body).replace(/<pre>[\s\S]*?<\/pre>/g, "").replace(/<code>[\s\S]*?<\/code>/g, "");
+    if (/\*\*|```|^:::/m.test(html)) fail(`${l.id}: unrendered markdown survives markdown(): "${(html.match(/.{0,40}(\*\*|```|:::).{0,40}/) || [""])[0]}"`);
   }
   const allQs = [...lessons.flatMap((l) => l.check || []), ...course.modules.flatMap((m) => m.assessment.questions), ...course.final.questions];
   for (const q of allQs) {
     const text = [q.prompt, q.scenario, q.explain, ...(q.options || []), ...(q.feedback || [])].filter(Boolean).join("\n");
     notationProblems(text).forEach((p) => fail(`question "${String(q.prompt).slice(0, 40)}…": ${p}`));
+    for (const t of [q.prompt, ...(q.options || []), ...(q.feedback || [])]) if (/\*\*/.test(inline(t).replace(/<code>[\s\S]*?<\/code>/g, ""))) fail(`question "${String(q.prompt).slice(0, 40)}…": unrendered ** in "${String(t).slice(0, 60)}"`);
     if (isChoice(q) || q.type === "multi") if (!Array.isArray(q.feedback)) fail(`question "${String(q.prompt).slice(0, 50)}…" has no per-option feedback`);
     if ((q.type === "fill" || q.type === "code") && (q.accept || []).some((a) => a.includes("−")) && !(q.accept || []).some((a) => a.includes("-")))
       fail(`question "${String(q.prompt).slice(0, 50)}…": accept[] has a Unicode minus but no ASCII "-" form`);

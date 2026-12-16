@@ -705,7 +705,7 @@ F F | T   T   T   T
 ## Solutions
 
 1. Contrapositive: "If n is odd, then n² is odd." (Here "not even" is "odd".) Converse: "If n is even, then n² is even." Both happen to be true, but only the contrapositive is guaranteed to have the same truth value as the original.
-2. ¬(d → a) ≡ d ∧ ¬a: "The server is down and no alert is sent."
+2. With d = "the server is down" and a = "an alert is sent", ¬(d → a) ≡ d ∧ ¬a: "The server is down and no alert is sent."
 3. p → (q → r) ≡ ¬p ∨ (¬q ∨ r) by the conditional law twice. By associativity this is (¬p ∨ ¬q) ∨ r, which by De Morgan is ¬(p ∧ q) ∨ r, and by the conditional law that is (p ∧ q) → r.
 4. Not equivalent. Take p = F, q = F, r = F. Then p → q is T, so (p → q) → r is T → F = F. But p → (q → r) has a false hypothesis, so it is T. One differing row is enough.`,
         },
@@ -2719,7 +2719,7 @@ The first ratio tends to 2 (since T(n) = 2n² − n); the merge-sort ratio is 1 
 
 - **Choosing n₀ after n.** The witness must work for *all* n ≥ n₀ at once.
 - **Reading O as Θ.** n = O(n²) is true; O is only an upper bound.
-- **Comparing a with b, not \`log_b a\` with d.** For 4T(n/2) + n the deciding quantity is log₂ 4 = 2.
+- **Comparing a with b instead of log_b a with d.** For 4T(n/2) + n the deciding quantity is log₂ 4 = 2.
 - **Applying the theorem to T(n) = T(n − 1) + n.** That is not of the form aT(n/b) + Θ(nᵈ); unroll it instead.
 
 ## Practice problems
@@ -4437,7 +4437,7 @@ tree 2
 ## Solutions
 
 1. F = 2 − V + E = 2 − 10 + 15 = 7.
-2. K₆ has V = 6 and E = C(6, 2) = 15, but a planar simple graph would need E ≤ 3 · 6 − 6 = 12.
+2. K₆ has V = 6 and E = C(6, 2) = 15, but a simple planar graph with V ≥ 3 vertices has E ≤ 3V − 6 = 3 · 6 − 6 = 12, and 15 > 12.
 3. A tree has no cycles, so no odd cycle, so it is bipartite. With at least 2 vertices it has an edge, so χ = 2.`,
         },
       ],

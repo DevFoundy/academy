@@ -11,9 +11,9 @@ No DFA catalogue codes were found for these courses, so `code` is omitted. Do no
 | `discrete-mathematics` | Discrete Mathematics | intermediate | `python-for-beginners` |
 | `linear-algebra-for-computing-and-ai` | Linear Algebra for Computing and AI | intermediate | `python-for-beginners` |
 | `probability-and-statistics-for-cs` | Probability and Statistics for Computer Science | intermediate | `discrete-mathematics`, `python-for-beginners` |
-| `calculus-for-machine-learning` | Calculus for Machine Learning | advanced | `linear-algebra-for-computing-and-ai` |
+| `calculus-for-machine-learning` | Calculus for Machine Learning | advanced | `linear-algebra-for-computing-and-ai`, `probability-and-statistics-for-cs` |
 
-Recommended order: Discrete → Linear Algebra → Probability & Statistics → Calculus for ML. Linear Algebra and Discrete can be taken in either order.
+Required order: Discrete → Probability & Statistics, and Linear Algebra + Probability & Statistics → Calculus for ML (Calculus uses expectation, densities and likelihood). Discrete and Linear Algebra can be taken in either order. Probability never uses calculus: densities are areas computed with geometry or Riemann sums.
 
 ## How to resume this work
 
@@ -73,7 +73,7 @@ Each lesson also has 2–3 `check` questions and an exercise. Runnable `code` ex
 - Module assessment: 6–8 questions, `passMark` 0.7, at least 4 auto-scored types across the course; final: 12–15 questions covering every module.
 - Every choice question has `feedback` for every option. Feedback and `explain` never name an option by letter or position (options are shuffled on screen).
 - Distractors encode real mistakes (sign errors, off-by-one, forgetting a condition, confusing P(A ∣ B) with P(B ∣ A)).
-- Length cues: across a course, each option-length rank holds 10–40% of choice keys; no assessment can be passed by always picking one length rank. Options carry no reasons ("because…", "since…", "so that…"); reasons go in `feedback`. No "all/none of the above". Avoid absolute words (always, never, only, every, must) in options unless the key has one too.
+- Length cues: across a course, each option-length rank holds 10–40% of choice keys; no assessment can be passed by always picking one length rank. Options carry no reasons ("because…", "since…", "so that…"); reasons go in `feedback`. The one exception is a question where **every** option, key included, states a reason (e.g. "Reliable, as…" / "Doubtful, as…"), so dropping reasoned options gains nothing. No "all/none of the above". Avoid absolute words (always, never, only, every, must) in options unless the key has one too.
 - Every numeric key, `accept` value, worked example and practice answer is recomputed in `docs/course-production/mathematics/verification/<id>.py`.
 
 ## Overlap map: what these courses deliberately do not re-teach
@@ -152,3 +152,10 @@ All four courses are written and kept at `status: "draft"`, pending academic rev
 - **Assessment integrity:** all four pass the `fix/audit-remediation` assessment lint (run on a published copy, since that lint skips drafts) and this track's length-rank test. A precision cue in probability (only a wrong option carrying extra decimals, 10 questions) was removed.
 - **Not machine-checkable (AI self-review only):** the proofs and derivations listed by each writer: e.g. irrationality of √2, Bézout, Fermat and RSA correctness, Euler's trail theorem, Euler's formula (assumes the Jordan curve theorem); Cauchy–Schwarz, rank–nullity, normal equations, Gram–Schmidt, orthogonality of symmetric-matrix eigenvectors; axioms' consequences, linearity of expectation, Markov/Chebyshev, unbiasedness of s²; ε–δ limits, product/chain-rule sketches, gradient-descent convergence (η < 2/λmax), the fundamental theorem sketch. Short-answer (`short`) questions are not auto-scored and were not blind re-solved.
 - **Quoted without proof (stated as such in the lessons):** CLT, spectral theorem, existence of SVD, Eckart–Young, Perron–Frobenius, n×n determinant rules, four colour theorem.
+
+### Second verification pass (2026-12-16)
+
+- **Practice problems, blind re-solve.** Every lesson's practice problems were extracted without solutions and solved by a separate model; a third agent compared the answers with the course's `## Solutions` and recomputed every disagreement or method-only item. Results (`mathematics/evidence/practice-*-compare.md`): discrete 53 agree / 0 disagree / 17 proofs both valid; linear algebra 64 / 0 / 12; probability 52 / 0 / 6, plus 6 resolved by the comparer from lesson data; calculus 57 / 0 / 11, plus 7 resolved. **No course answer was found wrong.** Wording fixed where flagged: "line through the origin in the direction of …" (LA lesson 12), "Using only the axioms" (probability lesson 1), V ≥ 3 condition for E ≤ 3V − 6 and defined letters d, a (discrete), clearer cross-reference (calculus lesson 5). Two of the four practice solvers overstated how many problems they had answered (auto mode flagged their reports); the answer files themselves were counted and used.
+- **Cross-course prerequisites.** Calculus uses expectation, densities and likelihood, so `probability-and-statistics-for-cs` is now a listed prerequisite of `calculus-for-machine-learning`, and the three affected lessons say so in **Builds on**. Probability uses no calculus (tested in `tests/mathematics.test.mjs`).
+- **Rendering.** Every lesson body and question was passed through the real `markdown()` renderer (now part of `check-math-courses.mjs`); three bullets with bold wrapped around inline code were fixed. One lesson per course was opened in headless Chromium (Playwright, guest mode, scratch copy with status flipped to published — not committed): Unicode sub/superscripts, ‖, ∣, ᵀ, ′ and ∫ render; no console errors.
+- **Known inconsistency, left for review:** the notation standard asks for bold vectors; Calculus and Probability use bold (**p**, **w**) but Linear Algebra writes vectors in plain type (v, x). Changing ~18 lessons mechanically risked breaking prose, so it is left for the academic reviewer to decide.

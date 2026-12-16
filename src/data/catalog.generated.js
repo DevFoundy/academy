@@ -1213,7 +1213,8 @@ export const CATALOG = [
    "Interpret integrals as limits of Riemann sums and expectations as integrals"
   ],
   "prerequisites": [
-   "linear-algebra-for-computing-and-ai"
+   "linear-algebra-for-computing-and-ai",
+   "probability-and-statistics-for-cs"
   ],
   "updated": "2026-12",
   "hours": 14,

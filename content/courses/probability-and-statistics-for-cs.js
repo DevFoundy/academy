@@ -324,7 +324,7 @@ The simulated values are close to 11/36 ≈ 0.3056 but not equal to it: simulati
 
 1. Two fair dice are rolled. What is P(sum ≥ 10)?
 2. Events E and F have P(E) = 0.6, P(F) = 0.5 and P(E ∩ F) = 0.3. Find P(E ∪ F) and the probability that neither happens.
-3. Using only the axioms and the complement rule, prove that if A ⊆ B then P(A) ≤ P(B).
+3. Using only the axioms, prove that if A ⊆ B then P(A) ≤ P(B).
 4. A fair coin is flipped three times. What is the probability of at least two heads?
 
 ## Solutions

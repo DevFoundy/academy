@@ -193,7 +193,7 @@ You will see three tiny 2 × 2 pictures: a bright diagonal, a dim anti-diagonal,
 
 ## Common mistakes
 
-- **Using \`+\` on lists.** It concatenates. Use a comprehension with \`zip\`, or NumPy arrays.
+- **Using + on lists.** It concatenates. Use a comprehension with \`zip\`, or NumPy arrays.
 - **Adding vectors of different lengths.** The sum is undefined. Worse, \`zip\` silently stops at the shorter list, so a plain-Python version gives a wrong answer instead of an error. Check lengths first.
 - **Mixing up maths and Python indexing.** The first component is v₁ in mathematics but \`v[0]\` in Python. Say which convention you are using.
 - **Overflowing small integer types.** NumPy images are often \`uint8\` (0 to 255), and adding two of them wraps around: 200 + 100 becomes 44. Convert to \`float\` first.
@@ -949,7 +949,7 @@ print(A * x)
 
 ## Common mistakes
 
-- **Using \`*\` instead of \`@\` in NumPy.** \`A * x\` multiplies entry by entry and returns a matrix, not a vector.
+- **Using elementwise multiplication instead of @ in NumPy.** \`A * x\` multiplies entry by entry and returns a matrix, not a vector.
 - **Mismatched shapes.** An m × n matrix needs a vector with n entries. Count the columns, not the rows.
 - **Mixing up aᵢⱼ.** The first index is the row, the second the column.
 - **Thinking translation is linear.** T(x) = x + (1, 0) sends **0** to (1, 0), so it is not linear and has no matrix. Lesson 7 shows how graphics gets around this.
@@ -2679,8 +2679,8 @@ You will see the line through (3, 1), the blue arrow b, its red projection p alo
 ## Practice problems
 
 1. Project (4, 2) onto (1, 1) and give the error vector.
-2. Write down the projection matrix onto the line through (1, 2).
-3. Find the distance from (1, 2, 3) to the line through (1, 1, 0), to 3 decimal places.
+2. Write down the projection matrix onto the line through the origin in the direction of (1, 2).
+3. Find the distance from (1, 2, 3) to the line through the origin in the direction of (1, 1, 0), to 3 decimal places.
 4. Show that I − P is also a projection matrix, that is (I − P)² = I − P.
 
 ## Solutions
@@ -3718,7 +3718,7 @@ Sampling 3,601 unit vectors confirms that the quadratic form ranges exactly betw
 
 ## Common mistakes
 
-- **Using \`eig\` on symmetric matrices.** It works, but \`eigh\` is faster, guarantees real output and orthonormal vectors, and sorts the eigenvalues.
+- **Using eig on symmetric matrices.** It works, but \`eigh\` is faster, guarantees real output and orthonormal vectors, and sorts the eigenvalues.
 - **Assuming any matrix has orthogonal eigenvectors.** The matrix with rows (4, 1), (2, 3) from lesson 15 has eigenvectors (1, 1) and (1, −2), which are not orthogonal: it is not symmetric.
 - **Testing definiteness by the signs of the entries.** The matrix with rows (1, 2), (2, 1) has positive entries but eigenvalues 3 and −1, so it is indefinite.
 - **Forgetting the ordering.** \`eigh\` returns eigenvalues from smallest to largest; PCA wants the largest first.

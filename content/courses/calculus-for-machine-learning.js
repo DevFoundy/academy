@@ -35,12 +35,12 @@ Each lesson has a worked example, NumPy and SymPy code that checks the mathemati
     "Approximate integrals with Riemann sums, apply the fundamental theorem of calculus and compute expectations as integrals",
   ],
   prerequisites: {
-    courses: ["linear-algebra-for-computing-and-ai"],
+    courses: ["linear-algebra-for-computing-and-ai", "probability-and-statistics-for-cs"],
     knowledge: [
       "Algebra: expanding brackets, factorising, solving linear equations, laws of exponents",
       "Functions and their graphs, including straight lines and their slopes",
       "Python basics: functions, loops, lists and list comprehensions",
-      "Vectors, matrices, matrix–vector products, transposes and dot products (from the linear algebra course)",
+      "Vectors, matrices, matrix–vector products, transposes and dot products (from the linear algebra course)", "Probability, random variables, expectation and densities (from the probability and statistics course)",
     ],
   },
   resources: [
@@ -1148,7 +1148,7 @@ after one step with rate 0.1: w = 1.8667
 
 1. Differentiate (5x − 2)⁴.
 2. Find the derivative of √(x² + 9) at x = 4.
-3. For one data point (x, y) = (2, 6), compute dL/dw for L(w) = (w·x − y)² at w = 1. Compare with Lesson 1.
+3. For one data point (x, y) = (2, 6), compute dL/dw for L(w) = (w·x − y)² at w = 1. Compare with the shrinking-interval rates in the Lesson 1 worked example, which used the same data point and w = 1.
 4. Differentiate ((2x + 1)² + 1)³.
 
 ## Solutions
@@ -1721,7 +1721,7 @@ plt.show()
               "x = 0 is a local maximum",
               "f is convex on its whole domain",
               "The minima are at x = 1 and x = −1",
-              "f″(0) = 0, so the test is inconclusive at 0",
+              "The second-derivative test is inconclusive at 0",
             ],
             answers: [0, 1, 3],
             feedback: [
@@ -3227,7 +3227,7 @@ For X = [[1, 1], [1, 2], [1, 3]], y = [3, 5, 7] and w = [0, 0], the gradient is 
             "Explain why cross-entropy trains a sigmoid better than squared error",
             "Derive the softmax with cross-entropy gradient p − y for a one-hot target",
           ],
-          body: `**Builds on:** Lesson 6 (σ′ and (log g)′), Lesson 10 (chain rule through a neuron), Lesson 11 (softmax Jacobian) and Lesson 13 (matrix gradients). Softmax itself is introduced in [LLMs Explained](#/course/llms-explained).
+          body: `**Builds on:** Lesson 6 (σ′ and (log g)′), Lesson 10 (chain rule through a neuron), Lesson 11 (softmax Jacobian), Lesson 13 (matrix gradients), and probabilities, Bernoulli variables and likelihood from [Probability and Statistics for Computer Science](#/course/probability-and-statistics-for-cs). Softmax itself is introduced in [LLMs Explained](#/course/llms-explained).
 
 Linear regression predicts numbers. For a yes/no label, you want a probability. **Logistic regression** feeds the linear score through a sigmoid and trains it with **cross-entropy**. The gradient turns out to be just as simple as for regression.
 
@@ -3469,7 +3469,7 @@ def logistic_loss_grad(w, b, X, y):
             "Describe how batch size trades noise against cost per step",
             "Derive the long-run effect of momentum and implement the momentum update",
           ],
-          body: `**Builds on:** Lesson 12 (gradient descent and step size), Lesson 13 (gradients as averages over examples) and geometric series from algebra.
+          body: `**Builds on:** Lesson 12 (gradient descent and step size), Lesson 13 (gradients as averages over examples), geometric series from algebra, and expectation and unbiased estimators from [Probability and Statistics for Computer Science](#/course/probability-and-statistics-for-cs).
 
 Every loss in this module is an average over n examples, L(**w**) = (1/n) Σᵢ ℓᵢ(**w**), so its gradient is also an average, (1/n) Σᵢ ∇ℓᵢ(**w**). With n in the millions, computing the full average for a single step is wasteful. Two ideas make training practical: estimate the gradient from a small random sample, and smooth the steps with momentum.
 
@@ -4424,7 +4424,7 @@ def backward(x, y, W1, b1, w2, b2):
             "State and apply the fundamental theorem of calculus",
             "Compute expectations of continuous random variables as integrals and connect them to training losses",
           ],
-          body: `**Builds on:** Lesson 2 (limits), Lesson 3 (derivatives), Lesson 6 (exp and log) and Lesson 15 (mini-batch averages).
+          body: `**Builds on:** Lesson 2 (limits), Lesson 3 (derivatives), Lesson 6 (exp and log), Lesson 15 (mini-batch averages), and densities as areas and expectation from [Probability and Statistics for Computer Science](#/course/probability-and-statistics-for-cs).
 
 Derivatives measure rates of change; integrals measure accumulation. In machine learning integrals appear mainly as **expectations**, the averages that every training loss estimates.
 
