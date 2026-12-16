@@ -8464,7 +8464,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 17,
-  "minutes": 1022,
+  "minutes": 1023,
   "lessons": 22,
   "modules": [
    {

@@ -79,6 +79,27 @@ test("every choice question explains every option, and no text names an option b
   }
 });
 
+test("plain-text fields (escaped, not Markdown) contain no Markdown syntax, and no double-backtick code spans", () => {
+  // src/views/course.js and learn.js render these with esc(): backticks or links would show literally.
+  const md = /[`*]|\]\(/;
+  for (const c of courses) {
+    const plain = [
+      ["title", c.title], ["subtitle", c.subtitle], ["summary", c.summary], ["audience", c.audience], ["project.title", c.project.title],
+      ...c.resources.flatMap((r) => [["resource", r.title], ["resource note", r.note]]),
+      ...(c.glossary || []).flatMap((g) => [["glossary", g.term], ["glossary", g.definition]]),
+      ...c.project.milestones.map((m) => ["milestone", m.title]),
+      ...c.modules.flatMap((m) => [["module", m.title], ["module", m.summary], ...m.lessons.flatMap((l) => [
+        ["lesson", l.title], ["exercise", l.exercise?.title],
+        ...(l.keyTerms || []).flatMap((k) => [[`keyTerm ${l.id}`, k.term], [`keyTerm ${l.id}`, k.definition]]),
+        ...(l.resources || []).flatMap((r) => [["lesson resource", r.title], ["lesson resource", r.note]]),
+      ])]),
+    ];
+    for (const [where, v] of plain) if (typeof v === "string") assert.ok(!md.test(v), `${c.id} ${where}: "${v.slice(0, 70)}" uses Markdown in a plain-text field`);
+    // The inline renderer (src/core/markdown.js) has no double-backtick code spans.
+    for (const l of lessonsOf(c)) assert.ok(!/``\s/.test(l.body.replace(/```[\s\S]*?```/g, "")), `${c.id}/${l.id}: double-backtick code span`);
+  }
+});
+
 test("no assessment can be passed by always picking options of one length rank", () => {
   for (const c of courses) {
     for (const [id, a] of [...c.modules.map((m) => [m.id, m.assessment]), ["final", c.final]]) {

@@ -609,7 +609,7 @@ Run \`tsc --noEmit\` as your checker, start strict, add \`noUncheckedIndexedAcce
             },
             {
               term: "Type assertion",
-              definition: "The `as` syntax that overrides the checker's view of a value without checking it.",
+              definition: "The ‘as’ syntax that overrides the checker's view of a value without checking it.",
             },
           ],
           exercise: {
@@ -788,7 +788,7 @@ Let inference handle the inside of your code. Write types where data enters or l
             },
             {
               term: "Type predicate",
-              definition: "A return type of the form `value is T` that tells the checker what a true result proves.",
+              definition: "A return type of the form ‘value is T’ that tells the checker what a true result proves.",
             },
           ],
           exercise: {
@@ -1604,7 +1604,7 @@ Choose one convention for interfaces and type aliases. Use \`readonly\` to expre
             },
             {
               term: "Const assertion",
-              definition: "`as const`: infer the narrowest readonly literal type for an expression.",
+              definition: "‘as const’: infer the narrowest readonly literal type for an expression.",
             },
             {
               term: "satisfies",
@@ -3376,7 +3376,7 @@ Conditional types are right when a type genuinely depends on another type: a fun
           keyTerms: [
             {
               term: "Template literal type",
-              definition: "A string type built with backtick syntax from other types, such as `${Entity}:${Action}`.",
+              definition: "A string type built with backtick syntax from other types, such as one combining an entity name, a colon and an action name.",
             },
             {
               term: "Intrinsic string type",
@@ -3512,7 +3512,7 @@ track("loan:borrowed");
 
 When a placeholder holds a union, the result is every combination: three entities times three actions gives nine event names. That is convenient, but it also means the size can multiply quickly. Two unions of 50 members each produce 2,500 strings, and the checker slows down noticeably on very large unions.
 
-A placeholder can also hold a wide type such as \`string\` or \`number\`. \`\` \`tool-\${number}\` \`\` accepts \`"tool-17"\` but not \`"tool-x"\`, which is a cheap way to type ID formats without branding.
+A placeholder can also hold a wide type such as \`string\` or \`number\`. The template literal type \`tool-\${number}\` (written between backticks in your code) accepts \`"tool-17"\` but not \`"tool-x"\`, which is a cheap way to type ID formats without branding.
 
 ## Intrinsic string manipulation types
 
