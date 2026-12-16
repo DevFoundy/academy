@@ -1,7 +1,7 @@
 export default {
   id: "digital-forensics-incident-response",
   version: 1,
-  status: "draft",
+  status: "published",
   track: "Cybersecurity",
   title: "Digital Forensics and Incident Response",
   subtitle: "Detect, investigate, contain and learn from security incidents",

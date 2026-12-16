@@ -1,7 +1,7 @@
 export default {
   id: "cybersecurity-fundamentals",
   version: 2,
-  status: "draft",
+  status: "published",
   track: "Cybersecurity",
   title: "Cybersecurity Fundamentals",
   subtitle: "Think like a defender and protect people, data and systems",

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /*
  * Cybersecurity track lint: the published quality bar, answer-cue checks and the
- * track's safety rules, applied to courses that are still status "draft".
+ * track's safety rules. Published on 2026-12-17 with the owner's approval.
  *
  *   node scripts/cyber-track-lint.mjs                                  # all four track courses
  *   node scripts/cyber-track-lint.mjs content/courses/<course-id>.js   # one course
@@ -153,7 +153,7 @@ export async function lintCyberCourse(c, { knownCourseIds } = {}) {
   const known = knownCourseIds || new Set([...ROSTER, ...TRACK_IDS, ...DRAFTS.map((d) => d.id)]);
 
   // 1. Draft status, track metadata, and the full published bar.
-  if (c.status !== "draft") errors.push(`status must stay "draft" until the owner approves publication (is "${c.status}")`);
+  if (c.status !== "published") errors.push(`status must be "published" (the owner approved publication on 2026-12-17; is "${c.status}")`);
   if (c.track !== "Cybersecurity") errors.push(`track must be "Cybersecurity"`);
   if (c.school !== "cs") errors.push(`school must be "cs"`);
   if (c.code) errors.push(`do not set a catalogue code (School C has none)`);

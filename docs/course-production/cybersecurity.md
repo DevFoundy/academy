@@ -1,6 +1,6 @@
 # Cybersecurity track: production report
 
-Branch `courses/cybersecurity-expansion`, based on `origin/main` 79f17d5. Report date 2026-12-16. **Status: all four courses are `status: "draft"`. Nothing is merged, pushed or deployed.**
+Branch `courses/cybersecurity-expansion`, based on `origin/main` 79f17d5. Report date 2026-12-16. **Status (2026-12-17): published.** The owner approved publishing all four courses after reading this report. They were written and reviewed as drafts on 2026-12-16, then set to `status: "published"` and deployed via `main` (GitHub Pages). Expert human review (section 5) is still outstanding.
 
 Writer brief, coverage map and verified references: [`cybersecurity-writer-brief.md`](cybersecurity-writer-brief.md).
 
@@ -170,7 +170,7 @@ Checks applied to all four courses (all pass):
      - **Pyramid of Pain:** the attribution was not checked.
      - **GDPR:** articles beyond the brief, each with a not-legal-advice caveat: Art. 4(12), 6, 33(2), 33(4), 33(5) and 34(3).
      - **Undated general claims:** MD5 and SHA-1 collisions, hybrid post-quantum deployment in TLS, AES-128 against Grover's algorithm, and cloud data-access logging often off by default.
-3. **The branch is not mergeable as-is.** Because the brief requires draft status, merging would turn the live v1 Cybersecurity Fundamentals into "In development". The "Learn Full-Stack Web Development" and "Foundations of Computer Science" pathways list it, so it would drop out of learning there too. Publish all four together by setting `status: "published"`, running `npm run build:catalog && npm run check`, and then merging.
+3. **Publication replaced the live v1 course.** Fundamentals v2 went live under the same id, so the "Learn Full-Stack Web Development" and "Foundations of Computer Science" pathways now point to v2.
 4. **Saved progress:** learners who completed the retired v1 lessons `cross-site-scripting`, `csrf-cookies-and-https` or `keys-and-signatures` will have orphaned progress entries. No migration was written. Course completion for v2 needs the four new lessons too. How existing v1 completions and certificates behave after the swap has not been tested.
 5. **Not done (out of scope):**
    - No new pathway was added. A "Security" pathway would be a natural follow-up.

@@ -670,7 +670,7 @@ export const CATALOG = [
  },
  {
   "id": "applied-cryptography-fundamentals",
-  "status": "draft",
+  "status": "published",
   "code": null,
   "track": "Cybersecurity",
   "title": "Applied Cryptography Fundamentals",
@@ -821,14 +821,7 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Design and review a secure file-sharing feature",
-  "outline": [
-   "What cryptography can and cannot do",
-   "Hashing and message authentication",
-   "Symmetric encryption",
-   "Public-key cryptography",
-   "Protocols and PKI",
-   "Key management and review"
-  ]
+  "outline": null
  },
  {
   "id": "attention-and-cognitive-load",
@@ -2114,7 +2107,7 @@ export const CATALOG = [
  },
  {
   "id": "cybersecurity-fundamentals",
-  "status": "draft",
+  "status": "published",
   "code": null,
   "track": "Cybersecurity",
   "title": "Cybersecurity Fundamentals",
@@ -2264,14 +2257,7 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Security baseline for a small organisation",
-  "outline": [
-   "Thinking like a defender",
-   "Identity, access and passwords",
-   "People, devices and networks",
-   "Web and application risks",
-   "Protecting data and privacy",
-   "Secure operations and response"
-  ]
+  "outline": null
  },
  {
   "id": "databases-sql",
@@ -2891,7 +2877,7 @@ export const CATALOG = [
  },
  {
   "id": "digital-forensics-incident-response",
-  "status": "draft",
+  "status": "published",
   "code": null,
   "track": "Cybersecurity",
   "title": "Digital Forensics and Incident Response",
@@ -3039,14 +3025,7 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Investigate a synthetic incident",
-  "outline": [
-   "Incident response foundations",
-   "Detection and triage",
-   "Evidence handling",
-   "Analysis",
-   "Containment and recovery",
-   "Learning and improvement"
-  ]
+  "outline": null
  },
  {
   "id": "educational-app-usability-testing",
@@ -8047,7 +8026,7 @@ export const CATALOG = [
  },
  {
   "id": "secure-software-development",
-  "status": "draft",
+  "status": "published",
   "code": null,
   "track": "Cybersecurity",
   "title": "Secure Software Development",
@@ -8201,14 +8180,7 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Harden a small notes API you build locally",
-  "outline": [
-   "Security across the lifecycle",
-   "Handling untrusted input",
-   "Authentication and sessions",
-   "Access control in code",
-   "Dependencies, secrets and configuration",
-   "Verification, logging and response"
-  ]
+  "outline": null
  },
  {
   "id": "spaced-practice-planning",

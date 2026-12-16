@@ -4,8 +4,8 @@ import { loadCourses } from "../scripts/validate-content.mjs";
 import { lintCyberCourse, TRACK_IDS } from "../scripts/cyber-track-lint.mjs";
 import { CATALOG } from "../src/data/catalog.generated.js";
 
-// Cybersecurity track (School C). The courses stay status "draft" until the owner approves
-// them, but are held to the published bar here. Brief: docs/course-production/cybersecurity-writer-brief.md
+// Cybersecurity track (School C). Published 2026-12-17 with the owner's approval; held to
+// the published bar plus the track's answer-cue and safety rules. Brief: docs/course-production/cybersecurity-writer-brief.md
 const courses = (await loadCourses()).map((c) => c.course).filter((c) => c && TRACK_IDS.includes(c.id));
 const byId = Object.fromEntries(courses.map((c) => [c.id, c]));
 
@@ -25,10 +25,10 @@ test("the track replaces the old security course instead of duplicating it", () 
     "secrets-and-updates", "logging-monitoring-backups", "incident-response-and-disclosure"]) assert.ok(ids.has(kept), `kept lesson id ${kept}`);
 });
 
-test("track courses stay in draft and are listed as in development", () => {
+test("track courses are published and listed as published in the catalogue", () => {
   for (const c of courses) {
-    assert.equal(c.status, "draft", c.id);
-    assert.equal(CATALOG.find((e) => e.id === c.id)?.status, "draft", `${c.id} in catalogue`);
+    assert.equal(c.status, "published", c.id);
+    assert.equal(CATALOG.find((e) => e.id === c.id)?.status, "published", `${c.id} in catalogue`);
   }
 });
 

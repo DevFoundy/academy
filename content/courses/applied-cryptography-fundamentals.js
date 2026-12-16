@@ -1,7 +1,7 @@
 export default {
   id: "applied-cryptography-fundamentals",
   version: 1,
-  status: "draft",
+  status: "published",
   track: "Cybersecurity",
   title: "Applied Cryptography Fundamentals",
   subtitle: "Use hashing, encryption, signatures and keys correctly",

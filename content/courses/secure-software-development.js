@@ -1,7 +1,7 @@
 export default {
   id: "secure-software-development",
   version: 1,
-  status: "draft",
+  status: "published",
   track: "Cybersecurity",
   title: "Secure Software Development",
   subtitle: "Design, build and ship code that resists attack",
