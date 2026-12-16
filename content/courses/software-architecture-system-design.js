@@ -1,7 +1,7 @@
 export default {
   id: "software-architecture-system-design",
   version: 1,
-  status: "draft",
+  status: "published",
   title: "Software Architecture and System Design",
   subtitle: "Make, justify and document design decisions for systems at scale",
   summary:

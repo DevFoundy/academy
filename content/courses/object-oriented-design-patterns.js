@@ -1,7 +1,7 @@
 export default {
   id: "object-oriented-design-patterns",
   version: 1,
-  status: "draft",
+  status: "published",
   title: "Object-Oriented Design Patterns",
   subtitle: "SOLID, composition and the classic patterns, with honest trade-offs",
   summary:

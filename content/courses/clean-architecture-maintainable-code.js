@@ -1,7 +1,7 @@
 export default {
   id: "clean-architecture-maintainable-code",
   version: 1,
-  status: "draft",
+  status: "published",
   title: "Clean Architecture and Maintainable Code",
   subtitle: "Write code that stays cheap to change as it grows",
   summary:

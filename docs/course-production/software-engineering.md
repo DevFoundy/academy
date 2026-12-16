@@ -1,7 +1,7 @@
 # Completion report: Software Engineering expansion (draft)
 
 - **Branch:** `courses/software-engineering-expansion`, in worktree `../academy-wt-swe`, cut from `origin/main` 79f17d5. It is local only: nothing has been pushed, merged or deployed.
-- **Status:** all four courses are `status: "draft"`. The catalogue lists them as "In development" and shows only the module outline. Lesson URLs return "still in development".
+- **Status:** all four courses are `status: "published"`. They were written as drafts; on 2026-12-17 the owner chose to publish them on the strength of the AI review documented below, before human review.
 - **Authoring brief:** [software-engineering-brief.md](software-engineering-brief.md). It records scope ownership, structure, code rules and question-writing rules.
 - **Checker:** [check-swe-course.mjs](check-swe-course.mjs).
 
@@ -92,7 +92,7 @@ Every course has 6 modules of 3 lessons. Each lesson has objectives, key terms, 
 | Answer-cue lint (`scripts/assessment-lint.mjs` from unmerged `fix/audit-remediation`, run from a scratch copy) | All checks pass for all 4: length rank, test-wise learner, justification and reason gap, multi-exclusion, feedback coverage, letter references, duplicates |
 | Markdown render (app renderer, `src/core/markdown.js`) | 158 blocks render with no leftover syntax after fixing 6 bold-plus-code bullets |
 | External links | 30 unique URLs, all HTTP 200 (curl, 2026-12-16) |
-| Headless browser (Playwright, Firebase config stubbed) | Draft course page renders with the "In development" banner and syllabus; lesson route blocked; no console errors; no horizontal overflow at 375 px |
+| Headless browser (Playwright, Firebase config stubbed) | All 72 lessons open with the correct title and no console errors; all 30 JS exercise solutions pass in the app's Web Worker; no horizontal overflow at 375 px. Python exercises were not run in Pyodide |
 
 ### Independent accuracy review
 
@@ -113,12 +113,12 @@ After authoring, a separate reviewer re-ran all code in each course and checked 
 
 ## Remaining issues and limits
 
-1. **No human review yet.** Authoring and review were both done by AI agents, so this is AI self-review and must not count as expert review. The courses should stay in draft until a human engineer has read them. Before publishing, prioritise the attributions:
+1. **No human review yet.** Authoring and review were both done by AI agents, so this is AI self-review and must not count as expert review. The owner published the courses before human review; a human engineer should still read them, starting with the attributions:
    - Feathers, Fowler, Martin, Cockburn, Nygard, Brewer and Abadi were checked from the reviewers' knowledge, not against the primary books;
    - for the Norvig talk, the course says only "a well-known talk".
 2. **No DFA codes.** Assign codes from the course map before publishing.
-3. **Unmerged lint.** The answer-cue lint lives on the unmerged `fix/audit-remediation` branch. If that branch merges, `tests/assessment-cues.test.mjs` will start covering these courses, but only once they are published, because it filters on status.
-4. **Draft status hides most of the content.** The validator and tests do not apply the 350-word or question-type rules to drafts. `check-swe-course.mjs` is the only gate that holds these courses to the published bar. Re-run it after any edit.
+3. **Unmerged lint.** The answer-cue lint lives on the unmerged `fix/audit-remediation` branch. If that branch merges, `tests/assessment-cues.test.mjs` will start covering these courses, because they are now published.
+4. **Track checker.** `check-swe-course.mjs` holds these courses to stricter rules than the validator (snippet execution, lint). Re-run it after any edit.
 5. **Snippets run in Node, not in the app.** The checker runs them in Node `vm` and in local Python 3.15. The app runs exercises in a Web Worker and in Pyodide. Every snippet is synchronous, uses no imports, and uses no Python syntax newer than 3.11. Even so, nothing has run in Pyodide.
 6. **Capstones are self-checked by learners,** as for every Academy course.
 7. **Known low-severity items were left alone** (see the review table). For example, Clean M1's `returnTool` throws on a precondition, while later modules return a result object for the same case. That inconsistency is defensible but could be harmonised.

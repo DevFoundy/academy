@@ -1181,7 +1181,7 @@ export const CATALOG = [
  },
  {
   "id": "clean-architecture-maintainable-code",
-  "status": "draft",
+  "status": "published",
   "code": null,
   "track": "Software Engineering",
   "title": "Clean Architecture and Maintainable Code",
@@ -1330,14 +1330,7 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "A clean application core for a small product",
-  "outline": [
-   "What maintainable means",
-   "Errors, state and documentation",
-   "Modules and boundaries",
-   "Clean Architecture",
-   "Designing for testability",
-   "Maintainability as a team practice"
-  ]
+  "outline": null
  },
  {
   "id": "community-challenge-design",
@@ -6744,7 +6737,7 @@ export const CATALOG = [
  },
  {
   "id": "object-oriented-design-patterns",
-  "status": "draft",
+  "status": "published",
   "code": null,
   "track": "Software Engineering",
   "title": "Object-Oriented Design Patterns",
@@ -6891,14 +6884,7 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Sketchboard: an extensible whiteboard editor core",
-  "outline": [
-   "Principles behind the patterns",
-   "Creational patterns",
-   "Structural patterns",
-   "Behavioural patterns I",
-   "Behavioural patterns II",
-   "Patterns in practice"
-  ]
+  "outline": null
  },
  {
   "id": "peer-mentor-program-basics",
@@ -7637,7 +7623,7 @@ export const CATALOG = [
  },
  {
   "id": "refactoring-legacy-code",
-  "status": "draft",
+  "status": "published",
   "code": null,
   "track": "Software Engineering",
   "title": "Refactoring and Legacy Code",
@@ -7787,14 +7773,7 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Rescue a legacy module",
-  "outline": [
-   "Understanding legacy code",
-   "Building a safety net",
-   "Refactoring mechanics",
-   "Debugging unfamiliar code",
-   "Large-scale change",
-   "Working sustainably as a team"
-  ]
+  "outline": null
  },
  {
   "id": "scaling-mentor-communities",
@@ -8185,7 +8164,7 @@ export const CATALOG = [
  },
  {
   "id": "software-architecture-system-design",
-  "status": "draft",
+  "status": "published",
   "code": null,
   "track": "Software Engineering",
   "title": "Software Architecture and System Design",
@@ -8345,14 +8324,7 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Architecture design package for a system of your choice",
-  "outline": [
-   "What architecture is for",
-   "Architectural styles",
-   "Data at scale",
-   "Communication and reliability",
-   "Running systems in production",
-   "Documenting and evolving architecture"
-  ]
+  "outline": null
  },
  {
   "id": "spaced-practice-planning",

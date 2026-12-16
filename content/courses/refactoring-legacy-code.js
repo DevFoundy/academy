@@ -1,7 +1,7 @@
 export default {
   id: "refactoring-legacy-code",
   version: 1,
-  status: "draft",
+  status: "published",
   title: "Refactoring and Legacy Code",
   subtitle: "Change code you didn't write, safely and one small step at a time",
   summary:

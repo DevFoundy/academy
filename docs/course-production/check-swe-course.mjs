@@ -100,7 +100,7 @@ const known = new Set([...ROSTER, ...DRAFTS.map((d) => d.id)]);
 const pub = validateCourse({ ...c, status: "published" }, { knownCourseIds: known });
 pub.errors.forEach((e) => errors.push(`published bar: ${e}`));
 pub.warnings.forEach((w) => errors.push(`published bar (warning treated as error): ${w}`));
-if (c.status !== "draft") errors.push(`status must stay "draft" on this branch (is "${c.status}")`);
+if (!["draft", "published"].includes(c.status)) errors.push(`status must be "draft" or "published" (is "${c.status}")`);
 if (c.track !== TRACK) errors.push(`track must be "${TRACK}"`);
 if (!ROSTER.includes(c.id)) errors.push(`${c.id} is not in content/roster.js`);
 for (const id of c.prerequisites?.courses || []) if (!ROSTER.includes(id)) errors.push(`prerequisite ${id} is not a roster id`);
