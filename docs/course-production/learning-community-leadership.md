@@ -78,7 +78,7 @@ Legend: `[x]` done and verified, `[ ]` not yet.
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on the live site
+- [x] Deployment verified on the live site (2026-12-05, `b467ad0`)
 
 ### DFA-0792 — Study Group Agreements (`study-group-agreements`)
 - [x] Course metadata completed
@@ -98,7 +98,7 @@ Legend: `[x]` done and verified, `[ ]` not yet.
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on the live site
+- [x] Deployment verified on the live site (2026-12-05, `b467ad0`)
 
 ### DFA-0793 — Peer Mentor Program Basics (`peer-mentor-program-basics`)
 - [x] Course metadata completed
@@ -118,7 +118,7 @@ Legend: `[x]` done and verified, `[ ]` not yet.
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on the live site
+- [x] Deployment verified on the live site (2026-12-05, `b467ad0`)
 
 ### DFA-0794 — Community Challenge Design (`community-challenge-design`)
 - [x] Course metadata completed
@@ -138,7 +138,7 @@ Legend: `[x]` done and verified, `[ ]` not yet.
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on the live site
+- [x] Deployment verified on the live site (2026-12-05, `b467ad0`)
 
 ### DFA-0795 — Learner Showcase Organization (`learner-showcase-organization`)
 - [x] Course metadata completed
@@ -158,7 +158,7 @@ Legend: `[x]` done and verified, `[ ]` not yet.
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on the live site
+- [x] Deployment verified on the live site (2026-12-05, `b467ad0`)
 
 ### DFA-0796 — Conflict Resolution for Study Groups (`study-group-conflict-resolution`)
 - [x] Course metadata completed
@@ -178,7 +178,7 @@ Legend: `[x]` done and verified, `[ ]` not yet.
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on the live site
+- [x] Deployment verified on the live site (2026-12-05, `b467ad0`)
 
 ### DFA-0797 — Community Knowledge Sharing (`community-knowledge-sharing`)
 - [x] Course metadata completed
@@ -198,7 +198,7 @@ Legend: `[x]` done and verified, `[ ]` not yet.
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on the live site
+- [x] Deployment verified on the live site (2026-12-05, `b467ad0`)
 
 ### DFA-0798 — Healthy Participation Metrics (`healthy-participation-metrics`)
 - [x] Course metadata completed
@@ -218,7 +218,7 @@ Legend: `[x]` done and verified, `[ ]` not yet.
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on the live site
+- [x] Deployment verified on the live site (2026-12-05, `b467ad0`)
 
 ### DFA-0799 — Scaling a Mentor Community (`scaling-mentor-communities`)
 - [x] Course metadata completed
@@ -238,7 +238,7 @@ Legend: `[x]` done and verified, `[ ]` not yet.
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on the live site
+- [x] Deployment verified on the live site (2026-12-05, `b467ad0`)
 
 ### DFA-0800 — Launch a Supportive Learning Club (`launch-supportive-learning-club`)
 - [x] Course metadata completed
@@ -258,15 +258,15 @@ Legend: `[x]` done and verified, `[ ]` not yet.
 - [x] Content quality reviewed
 - [x] Build and validation passed
 - [x] Course ready for release
-- [ ] Deployment verified on the live site
+- [x] Deployment verified on the live site (2026-12-05, `b467ad0`)
 
 ## Track integration
 - [x] Pathway "Lead a Learning Community" added to `src/data/pathways.js` (shows 10 of 10 available, about 137 h)
 - [x] Latest `origin/main` merged (through `e4d9890`), conflicts resolved without losing other tracks' entries (EdTech roster block and pathway kept)
 - [x] `npm run check` passes on the merged branch (34 course files valid, 58/58 tests, catalogue up to date)
 - [x] Pull request opened against `main`: https://github.com/DevFoundy/academy/pull/4
-- [ ] Merged (only with the owner's explicit go-ahead)
-- [ ] Production deployment verified, and previously published courses still load
+- [x] Merged with the owner's explicit go-ahead: PR #4 merged as `b467ad0` (merge commit; shared infra SHAs unchanged)
+- [x] Production deployment verified, and previously published courses still load
 
 ## Stats log
 
@@ -289,6 +289,18 @@ Legend: `[x]` done and verified, `[ ]` not yet.
 - **Responsive:** at 375px, the course page, a lesson page and the capstone page of every course fit the viewport (after merging `ccef387` and `9940cc6`).
 - **References:** all 84 cited URLs return HTTP 200; final URL and page `<title>` checked against each authored title; three mismatches in DFA-0798 corrected (`ad6a4f7`).
 - **Catalogue:** track filter lists all ten with DFA codes on covers; searching "DFA-0798" finds Healthy Participation Metrics; all 24 other published courses still load (course page and first lesson).
+
+## Production verification log (https://devfoundy.github.io/academy/, 2026-12-05)
+
+- **Deploy:** GitHub Pages build "built" from `b467ad0`; CI on `main` passed. Catalogue, pathways and CSS force-refetched before testing.
+- **Catalogue:** 34 published courses; all ten track courses published with correct DFA codes, titles and computed hours; track filter shows all ten; searching "DFA-0800" finds Launch a Supportive Learning Club.
+- **Routes:** all 282 track routes render (course pages, every lesson, every module assessment, capstones and finals).
+- **Assessments:** one module assessment per course submitted with known answers; every attempt was saved with exactly the expected score (DFA-0791 60%, 0792 40%, 0793 50%, 0794 50%, 0795 50%, 0796 50%, 0797 50%, 0798 40%, 0799 50%, 0800 50%). The app asks for a second press when questions are unanswered, which is intended.
+- **Progress:** lesson completion saved for all ten courses; the dashboard lists all ten.
+- **Pathway:** "Lead a Learning Community" shows on #/paths with its detail page.
+- **Responsive:** at 375px, every track course page and a lesson page per course fit the viewport, as does #/paths.
+- **Regression:** all 24 other published courses load (course page and first lesson).
+- **Re-check after the next deploy:** the Learning Science track merged after this one (`b9ce1da`, 54 published courses). On that deploy, all ten track courses are still published and all 282 routes render, this time requiring each page's own title.
 
 ## Resume notes
 
