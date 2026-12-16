@@ -2553,7 +2553,7 @@ function children(spans, id) {
                 "Input and output token counts",
                 "The full text of the customer's message",
                 "The prompt template's name and version",
-                "A plain SHA-256 hash of the customer's email, for joining",
+                "An unkeyed hash of the customer's email",
               ],
               answers: [0, 1, 3],
               feedback: [
@@ -3065,7 +3065,7 @@ Production finds failures; error analysis names them; the evaluation set remembe
             prompt: "Which practices reduce the privacy risk of LLM telemetry? Select all that apply.",
             options: [
               "Leaving content capture off unless someone deliberately opts in",
-              "Using a plain SHA-256 hash of each customer's email as the user ID",
+              "An unkeyed hash of the email as user ID",
               "Redacting text before it leaves the application's process",
               "Relying on regex redaction alone to strip personal data from traces",
             ],
