@@ -16,7 +16,8 @@ Run on 2026-12-17 in the `courses/game-development-expansion` worktree. All brow
 | Check | Result |
 |---|---|
 | `npm run check` (catalogue in sync, schema and exercise execution for all 58 course files, 106 unit tests) | **Pass**: 58/58 files valid, 106/106 tests |
-| `tools/strict-gate.mjs` (published-level schema, 350+ word lessons, 4+ question types, answer-length cue lint, letter/position references) | **Pass** for all four courses |
+| `tools/strict-gate.mjs` (published-level schema, 350+ word lessons, 4+ question types, every answer-length rank within 10–40%, letter/position references) | **Pass** for all four courses |
+| `fix/audit-remediation` `scripts/assessment-lint.mjs`, run read-only on a copy with status flipped to published | **0 failing checks** for all four courses (after the fixes in COMPLETION_REPORT.md section 5) |
 | `tools/app-draft-check.mjs`: catalogue lists the four courses under the Game Development track; each course page shows "In development"; no console errors; no horizontal overflow at 375 px | **14/14 pass** (Firebase config stubbed, as for all headless Academy QA) |
 
 ## Per-course results
@@ -42,6 +43,7 @@ Run on 2026-12-17 in the `courses/game-development-expansion` worktree. All brow
 - **Lesson code:** 59 C# snippets were compiled with Unity's bundled Roslyn against the 6000.7.0f1 engine, Input System, uGUI and TMP assemblies (`tools/csc-check.sh`).
   - 50 are meant to compile, and all 50 do.
   - 9 are deliberately buggy debug versions. Each compiles and carries the intended logic bug.
+- **Predict key:** the `JsonUtility` predict answer was confirmed by running it as an Edit Mode test in Unity 6.7 batchmode (1/1 pass).
 - **Capstone "Parcel Drift":**
   - 24 runtime scripts compile with Roslyn and in Unity itself.
   - Edit Mode tests run with `Unity -batchmode -runTests`: **30/30 pass.**
@@ -51,7 +53,6 @@ Run on 2026-12-17 in the `courses/game-development-expansion` worktree. All brow
   - scene, prefab, Animator and UI Toolkit layout setup
   - rebinding UI at runtime
   - builds
-  - one predict answer about `JsonUtility` output, which follows the documented rules but was not run
 
 ### Three.js (r187)
 

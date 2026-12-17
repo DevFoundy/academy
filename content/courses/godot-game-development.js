@@ -355,7 +355,7 @@ export default {
               "prompt": "Twelve glow-moth instances share the scene `glow_moth.tscn`. You open that scene and make the moth's polygon larger. What happens to the instances already placed in your levels?",
               "options": [
                 "Nothing changes in existing levels until you delete and re-add each instance by hand",
-                "Every instance updates, except where an instance overrides a value",
+                "Every instance updates unless it overrides that value",
                 "Only instances added after the change are larger",
                 "The editor asks per level whether to apply the change"
               ],
@@ -440,7 +440,7 @@ export default {
               "options": [
                 "get_parent() returns null while the scene is loading",
                 "Exported variables are reset to their Inspector defaults after every _ready() call finishes",
-                "The child's _ready() runs before the parent's, so the value is not set yet",
+                "The child's _ready() runs first, before the parent sets it",
                 "Variables set in _ready() are only visible on the next frame"
               ],
               "answer": 2,
@@ -459,7 +459,8 @@ export default {
                 "The node and its children are deleted at the end of the current frame",
                 "Code later in the same function can still read the node's properties",
                 "The node is removed from memory before the next line of code runs",
-                "Other scripts holding a reference should check is_instance_valid() before using it later"
+                "Other scripts holding a reference should check is_instance_valid() before using it later",
+                "queue_free() returns true when the node was deleted immediately"
               ],
               "answers": [
                 0,
@@ -470,7 +471,8 @@ export default {
                 "Correct. Deletion is deferred to the end of the frame, and children go with their parent.",
                 "Correct. The node still exists until the frame ends, which is why emitting a signal just before queue_free() is safe.",
                 "This describes free(), not queue_free(). queue_free() waits for the end of the frame.",
-                "Correct. After the frame ends the reference points to a freed object; is_instance_valid() guards against that."
+                "Correct. After the frame ends the reference points to a freed object; is_instance_valid() guards against that.",
+                "queue_free() returns nothing (void); deletion is queued, not immediate."
               ],
               "explain": "queue_free() defers deletion to the end of the frame, so the current frame can finish safely. After that, stale references must be checked with is_instance_valid()."
             }
@@ -561,7 +563,8 @@ export default {
               "Level's _enter_tree() runs before Player's _enter_tree()",
               "Camera2D's _ready() runs before Player's _ready()",
               "HUD's _ready() runs after Level's _ready()",
-              "Level's _ready() runs after HUD's _ready()"
+              "Level's _ready() runs after HUD's _ready()",
+              "HUD's _enter_tree() runs before Player's because HUD has no children"
             ],
             "answers": [
               0,
@@ -572,7 +575,8 @@ export default {
               "Correct. Entering the tree goes from parent to children.",
               "Correct. A child is ready before its parent.",
               "The root is ready last; HUD, being a child, is ready before Level.",
-              "Correct. Level's _ready() waits until all its descendants, including HUD, are ready."
+              "Correct. Level's _ready() waits until all its descendants, including HUD, are ready.",
+              "_enter_tree() follows tree order from the top, so Player (and Camera2D) enter before HUD; having no children does not move HUD earlier."
             ],
             "explain": "Entry is top-down and readiness is bottom-up. Every child, at every depth, finishes _ready() before its parent does, so the scene root is always ready last."
           }
@@ -830,7 +834,7 @@ export default {
               "options": [
                 "Multiply velocity by 0.707 whenever two direction keys are held at once",
                 "Use Input.get_vector(\"left\", \"right\", \"up\", \"down\") * speed",
-                "Poll is_action_just_pressed instead of get_axis",
+                "Poll is_action_just_pressed instead of get_axis for each direction key",
                 "Move the code from _physics_process to _process"
               ],
               "answer": 1,
@@ -861,7 +865,8 @@ export default {
                 "Remove only the action's InputEventKey bindings before adding the new key",
                 "Call InputMap.action_erase_events() so no old bindings remain",
                 "Save the new binding (for example with ConfigFile) and re-apply it at startup",
-                "Offer a reset that calls InputMap.load_from_project_settings()"
+                "Offer a reset that calls InputMap.load_from_project_settings()",
+                "Write the new binding into project.godot at run time so it becomes the default"
               ],
               "answers": [
                 0,
@@ -872,7 +877,8 @@ export default {
                 "Correct. This keeps the gamepad binding for Jump intact.",
                 "action_erase_events() removes gamepad bindings too, so players lose controller support for that action.",
                 "Correct. Runtime InputMap changes are lost when the game closes unless you persist them.",
-                "Correct. It restores every action to the defaults defined in project.godot."
+                "Correct. It restores every action to the defaults defined in project.godot.",
+                "res:// is read-only in exported games; save player bindings under user:// and re-apply them instead."
               ],
               "explain": "Rebinding should replace only the device type being changed, be saved and re-applied, and be reversible."
             }
@@ -963,7 +969,8 @@ export default {
               "Rotating a decorative windmill sprite",
               "Smoothly updating a health bar's displayed value",
               "Moving a CharacterBody2D with move_and_slide()",
-              "Pulsing the alpha of a 'Press Start' label"
+              "Pulsing the alpha of a 'Press Start' label",
+              "Applying gravity and jump velocity to the player's CharacterBody2D"
             ],
             "answers": [
               0,
@@ -974,7 +981,8 @@ export default {
               "Correct. It is purely visual, so per-frame smoothness matters more than a fixed step.",
               "Correct. UI animation only needs to look smooth.",
               "Physics bodies should move on the physics step, where collisions are resolved.",
-              "Correct. A visual effect with no gameplay consequences."
+              "Correct. A visual effect with no gameplay consequences.",
+              "Gravity and jumps change a physics body's velocity, so they belong on the fixed physics step."
             ],
             "explain": "Visual-only updates fit _process. Anything that moves bodies, queries physics or drives consistent gameplay timing fits _physics_process."
           }
@@ -1117,7 +1125,7 @@ export default {
               "options": [
                 "Put the player body on layer 4 so it shares the coin's layer",
                 "Set the coin's mask to layer 2 so it scans for the player",
-                "Add layer 4 to the player's mask",
+                "Add layer 4 to the player's mask so the player detects the coin",
                 "Turn off the coin's monitorable property"
               ],
               "answer": 1,
@@ -1154,7 +1162,8 @@ export default {
                 "It needs at least one CollisionShape2D (or CollisionPolygon2D) child to detect anything",
                 "body_entered passes the body that entered as an argument",
                 "It physically blocks bodies that are on layers in its mask",
-                "monitoring must be true for it to detect bodies"
+                "monitoring must be true for it to detect bodies",
+                "It reports what it touched through get_slide_collision() after move_and_slide()"
               ],
               "answers": [
                 0,
@@ -1165,7 +1174,8 @@ export default {
                 "Correct. Without a shape, the area has no region to test.",
                 "Correct. The signal is body_entered(body: Node2D).",
                 "Areas never block movement; they only detect overlaps.",
-                "Correct. monitoring is what lets the area detect others; it is true by default."
+                "Correct. monitoring is what lets the area detect others; it is true by default.",
+                "get_slide_collision() and move_and_slide() belong to CharacterBody2D; Area2D reports overlaps through signals and get_overlapping_bodies()."
               ],
               "explain": "Area2D detects overlaps through signals and never takes part in collision responses."
             }
@@ -1364,7 +1374,8 @@ export default {
               "Enemy body: layer 3, mask 1",
               "Enemy hitbox Area2D: mask 2",
               "Enemy body: mask 1 and 2",
-              "Player body: mask 1"
+              "Player body: mask 1",
+              "Enemy hitbox Area2D: layer 2, so the player's body detects it automatically"
             ],
             "answers": [
               0,
@@ -1375,7 +1386,8 @@ export default {
               "Correct. The enemy is an enemy and only collides with the world.",
               "Correct. The hitbox scans the player layer to detect contact.",
               "Scanning layer 2 would make the enemy body collide with the player and push them.",
-              "Correct. The player only needs to collide with the world; damage comes from the enemy hitbox."
+              "Correct. The player only needs to collide with the world; damage comes from the enemy hitbox.",
+              "A detector finds others through its own mask. Putting the hitbox on the player's layer does not make it scan the player."
             ],
             "explain": "Bodies collide only with layers in their masks. Separating the solid body (world only) from the damage area (player only) gives exactly the interactions you want."
           }
@@ -1613,7 +1625,7 @@ export default {
               "options": [
                 "As a child of the current scene, each time a scene loads",
                 "Under the root, before the main scene, once at startup",
-                "Inside every scene that refers to Game",
+                "Inside every scene that refers to Game, as a hidden child node",
                 "Nowhere until a script first calls Game"
               ],
               "answer": 1,
@@ -1673,7 +1685,7 @@ export default {
             "scenario": "A HUD needs to show the player's health. Currently the player's script contains `get_node(\"/root/Level/HUD/Hearts\").update(health)`. Moving the HUD into a CanvasLayer broke it.",
             "prompt": "Which redesign follows Godot's usual guidance?",
             "options": [
-              "Store the HUD path in an exported NodePath on the player",
+              "Store the HUD path in an exported NodePath on the player and call it directly",
               "The player emits health_changed; the level connects it to the HUD",
               "Make the HUD an autoload so the absolute path never changes",
               "Have the HUD read the player's health every frame in its own _process()"
@@ -1731,7 +1743,8 @@ export default {
               "The current level index and run timer for a three-level run",
               "Loading and applying saved settings at startup",
               "The list of enemies alive in the current level",
-              "A scene transition overlay that must survive scene changes"
+              "A scene transition overlay that must survive scene changes",
+              "Each enemy's current health, stored globally and keyed by the enemy's node name"
             ],
             "answers": [
               0,
@@ -1742,7 +1755,8 @@ export default {
               "Correct. Run-wide data must outlive each level scene.",
               "Correct. Settings are global and needed before any level loads.",
               "That belongs to the level; in an autoload it would go stale when the level is replaced.",
-              "Correct. A transition that fades out one scene and in the next has to live outside both."
+              "Correct. A transition that fades out one scene and in the next has to live outside both.",
+              "Per-instance state belongs on the instance. A global table keyed by node names breaks when names repeat or nodes are freed."
             ],
             "explain": "Autoloads suit global, long-lived state and services. Scene-specific state belongs in the scene."
           }
@@ -1824,7 +1838,7 @@ export default {
               "prompt": "What should he change?",
               "options": [
                 "Set the menu's process_mode to Always (or When Paused)",
-                "Call grab_focus() on the Resume button in _ready()",
+                "Call grab_focus() on the Resume button in _ready() so it receives keys",
                 "Move the menu's code into _process instead of _unhandled_input",
                 "Make the pause menu an autoload"
               ],
@@ -1946,7 +1960,8 @@ export default {
                 "Pass a default as the third argument of ConfigFile.get_value()",
                 "Treat a failed cfg.load() on first launch as normal and keep defaults",
                 "Save settings every frame so nothing is ever lost",
-                "Store the file under user:// rather than res://"
+                "Store the file under user:// rather than res://",
+                "Write the file to res://settings.cfg so it ships with the exported game"
               ],
               "answers": [
                 0,
@@ -1957,7 +1972,8 @@ export default {
                 "Correct. Missing keys, for example after an update adds a setting, fall back cleanly.",
                 "Correct. There is no file before the first save, so failure to load is expected then.",
                 "Saving every frame wastes work and risks half-written files; save when something changes.",
-                "Correct. user:// is writable in exported games; res:// is not."
+                "Correct. user:// is writable in exported games; res:// is not.",
+                "res:// is read-only in exported games, so writing there fails for players."
               ],
               "explain": "Defaults for every key, graceful first-launch handling, saving on change and writing to user:// keep settings reliable."
             }
@@ -2115,7 +2131,8 @@ export default {
               "Call grab_focus() (deferred) on the first button when the menu opens",
               "Keep the built-in ui_* actions bound to gamepad inputs",
               "Give the focused button a clearly visible focus style in the Theme",
-              "Set every button's focus_mode to None so the mouse is not confused"
+              "Set every button's focus_mode to None so the mouse is not confused",
+              "Rely on mouse hover to highlight buttons, since gamepads move the pointer"
             ],
             "answers": [
               0,
@@ -2126,7 +2143,8 @@ export default {
               "Correct. Without an initial focus there is nothing for the gamepad to move from.",
               "Correct. GUI navigation is driven by ui_up, ui_down, ui_accept and friends.",
               "Correct. Players must be able to see which control is focused.",
-              "focus_mode None makes buttons unreachable by keyboard and gamepad."
+              "focus_mode None makes buttons unreachable by keyboard and gamepad.",
+              "Gamepads do not move the mouse pointer in Godot; menus need keyboard and gamepad focus."
             ],
             "explain": "Gamepad navigation needs a focused control, the ui_* actions and a visible focus indicator."
           },
@@ -2344,7 +2362,8 @@ export default {
                 "Add a VisibleOnScreenEnabler2D so off-screen fireflies stop processing",
                 "Cache node lookups with @onready instead of calling get_node() every frame",
                 "Move the firefly animation into _physics_process to make it cheaper",
-                "Switch off processing for fireflies that have finished their animation"
+                "Switch off processing for fireflies that have finished their animation",
+                "Raise the physics tick rate so each _process callback has less work to do"
               ],
               "answers": [
                 0,
@@ -2355,7 +2374,8 @@ export default {
                 "Correct. Only visible fireflies need to animate.",
                 "Correct. Repeated lookups in hot code add up across 300 nodes.",
                 "_physics_process runs at a fixed rate but is not inherently cheaper, and visual animation belongs in _process.",
-                "Correct. set_process(false) removes the callback cost entirely for idle nodes."
+                "Correct. set_process(false) removes the callback cost entirely for idle nodes.",
+                "The physics tick rate does not change how often _process runs; raising it adds physics work."
               ],
               "explain": "Measure, then cut work: stop processing what is not visible or idle, and remove repeated work from per-frame code."
             }
@@ -2474,7 +2494,8 @@ export default {
               "A flame shape appears inside the beacon's ring",
               "The HUD counter increases from 1/3 to 2/3",
               "The beacon's outline changes from grey to gold, nothing else changes",
-              "A short chime plays and the beacon shows the word LIT"
+              "A short chime plays and the beacon shows the word LIT",
+              "The beacon briefly glows a brighter shade of its usual colour"
             ],
             "answers": [
               0,
@@ -2485,7 +2506,8 @@ export default {
               "Correct. A shape change is visible without colour vision.",
               "Correct. Text conveys the state directly.",
               "This relies on colour alone, and grey and gold can look alike to some players.",
-              "Correct. Sound and text both carry the information."
+              "Correct. Sound and text both carry the information.",
+              "A brighter shade of the same colour is still a colour-only cue."
             ],
             "explain": "Shape, text and sound are colour-independent. Use colour as an extra layer, never the only one."
           },
@@ -2615,7 +2637,7 @@ export default {
           "Keep the code but cap the frame rate at 60",
           "Use a negative velocity.y in _physics_process, with gravity and move_and_slide()",
           "Change the 8 to 8 * delta and keep the twelve-frame counter so the rise lasts as long",
-          "Move the same code into _input so it runs once per key press"
+          "Move the same code into _input so it runs once per key press instead of per frame"
         ],
         "answer": 1,
         "feedback": [
@@ -2633,7 +2655,8 @@ export default {
           "Input.get_vector() limits the resulting vector's length to 1",
           "_unhandled_input() receives events only after the GUI has had a chance to consume them",
           "is_action_pressed() is true only on the frame the button goes down",
-          "InputMap.load_from_project_settings() restores actions to the project's defaults"
+          "InputMap.load_from_project_settings() restores actions to the project's defaults",
+          "_input() is only called after _unhandled_input() has ignored the event"
         ],
         "answers": [
           0,
@@ -2644,7 +2667,8 @@ export default {
           "Correct. It also applies a circular deadzone.",
           "Correct. GUI controls see events first, which is why gameplay input belongs here.",
           "That describes is_action_just_pressed(); is_action_pressed() stays true while held.",
-          "Correct. It is the simplest reset-to-defaults for a remapping menu."
+          "Correct. It is the simplest reset-to-defaults for a remapping menu.",
+          "The order is the reverse: _input() comes first, then the GUI, then _unhandled_input()."
         ],
         "explain": "get_vector limits length, _unhandled_input comes after the GUI, just_pressed is the one-frame check, and InputMap can be reset from project settings."
       },
@@ -2711,7 +2735,7 @@ export default {
           "Exported values are always global in Godot",
           "All bats share one Resource object, so editing it affects every bat",
           "The Inspector writes to the scene file, which then reloads every bat instance",
-          "The bats share a parent node that copies its values to children"
+          "The bats share a parent node that copies its exported values to every child"
         ],
         "answer": 1,
         "feedback": [
@@ -2784,7 +2808,8 @@ export default {
           "Controls have accessibility_name and accessibility_description properties",
           "Changing Theme.default_font_size resizes text in Controls that use the theme without their own size override",
           "Screen-reader support is documented for every export platform, including the Web",
-          "accessibility/general/accessibility_support defaults to an automatic mode"
+          "accessibility/general/accessibility_support defaults to an automatic mode",
+          "Control.accessibility_name only takes effect in Web exports of a project"
         ],
         "answers": [
           0,
@@ -2795,7 +2820,8 @@ export default {
           "Correct. These are what assistive apps announce.",
           "Correct. This is the basis for a text size option.",
           "The display server lists the screen-reader feature for Windows, macOS and Linux only.",
-          "Correct. Auto processes accessibility updates when an assistive app is active."
+          "Correct. Auto processes accessibility updates when an assistive app is active.",
+          "The property is part of Control everywhere, and the documented screen-reader support is for Windows, macOS and Linux, not the Web."
         ],
         "explain": "Godot 4.8 offers AccessKit-based screen-reader support on desktop, theme-wide font sizing and accessibility labels on Controls."
       },
@@ -2806,7 +2832,7 @@ export default {
         "options": [
           "The physics tick rate is too low for the number of bodies in combat",
           "Spawned nodes such as projectiles or effects are never freed",
-          "The renderer should be switched to Forward+",
+          "The renderer should be switched to Forward+ to handle the extra draw load",
           "The GDScript files need to be recompiled"
         ],
         "answer": 1,

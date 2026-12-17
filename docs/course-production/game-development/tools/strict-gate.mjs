@@ -34,7 +34,8 @@ for (const id of ids) {
   }
   const n = all.length; const dist = [0, 1, 2, 3].map((k) => all.filter((r) => r === k).length);
   console.log(`  correct-option length rank (0 = longest): ${dist.map((d, k) => `r${k}=${d} (${Math.round((100 * d) / n)}%)`).join(", ")} of ${n}`);
-  if (dist[0] / n > 0.4) { console.log("  ERROR correct answer is the longest option in >40% of choice questions"); bad = true; }
+  // Same rule as tests/learning-science.test.mjs: every length rank holds 10–40% of keys.
+  dist.forEach((d, k) => { const share = d / n; if (share < 0.1 || share > 0.4) { console.log(`  ERROR length rank ${k} holds ${Math.round(100 * share)}% of keys (allowed 10–40%)`); bad = true; } });
   for (const set of sets.filter((x) => x.scoredSet)) {
     const scored = set.qs.filter((q) => q.type !== "short").length;
     for (let k = 0; k < 4; k++) {

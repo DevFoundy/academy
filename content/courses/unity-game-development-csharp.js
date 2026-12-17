@@ -1602,7 +1602,7 @@ public class GroundProbe : MonoBehaviour
               "The Layer Collision Matrix allows Courier and DropZones to collide",
               "A physics body is involved; the courier's Rigidbody satisfies this",
               "The drop zone also needs its own Rigidbody",
-              "Both colliders must be Mesh Colliders",
+              "The drop zone's Box Collider must be replaced with a convex Mesh Collider",
             ],
             answers: [0, 1, 2],
             feedback: [
@@ -3023,7 +3023,7 @@ The same pattern serves the main menu, settings and results screens: one panel v
             options: [
               "The called method can be in any script attached to the Animator's GameObject",
               "The method can take a single float, int, string, object reference or AnimationEvent parameter",
-              "An Animation Event can call a method that takes two int parameters",
+              "An Animation Event can call a method that takes two int parameters, for example a damage and a force value",
               "Animation Events can only call methods on ScriptableObjects",
             ],
             answers: [0, 1],
@@ -4404,7 +4404,7 @@ public class Bullet : MonoBehaviour
               "Checking in Awake that a required Inspector reference is assigned",
               "Checking that a state machine never reaches an impossible transition",
               "Validating a player's typed save-file name in a release build",
-              "Rejecting a malformed save file loaded from disk",
+              "Rejecting a malformed save file that a player edited by hand and placed in persistentDataPath",
             ],
             answers: [0, 1],
             feedback: [
@@ -4639,9 +4639,9 @@ public class Bullet : MonoBehaviour
         type: "single",
         prompt: "You change the hover strength on the Courier prefab asset. Which couriers in your levels pick up the new value?",
         options: [
-          "All of them, except where overridden",
+          "Instances that don't override the field",
           "Only couriers placed after the change",
-          "None, until you press Apply on each instance",
+          "No instances until Apply is pressed on each",
           "Only couriers in the currently open scene",
         ],
         answer: 0,
