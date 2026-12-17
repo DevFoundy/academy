@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/title.gd" id="1_title"]
+
+[node name="Title" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_title")
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="VBoxContainer" parent="Center"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Heading" type="Label" parent="Center/Box"]
+layout_mode = 2
+text = "Beacon Run"
+horizontal_alignment = 1
+
+[node name="Tagline" type="Label" parent="Center/Box"]
+layout_mode = 2
+text = "Re-light every beacon. Avoid the drifters."
+horizontal_alignment = 1
+
+[node name="Start" type="Button" parent="Center/Box"]
+layout_mode = 2
+text = "Start"
+
+[node name="Settings" type="Button" parent="Center/Box"]
+layout_mode = 2
+text = "Settings"
+
+[node name="Quit" type="Button" parent="Center/Box"]
+layout_mode = 2
+text = "Quit"
+
+[node name="Best" type="Label" parent="Center/Box"]
+layout_mode = 2
+horizontal_alignment = 1

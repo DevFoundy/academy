@@ -3234,6 +3234,169 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "game-design-gameplay-programming",
+  "status": "draft",
+  "code": null,
+  "track": "Game Development",
+  "title": "Game Design and Gameplay Programming",
+  "subtitle": "Design play that feels good, then build it so it stays tunable",
+  "summary": "Learn the design side and the code side of gameplay together: core loops, game feel, balancing tables, level and HUD design, accessibility, playtesting, and the architecture that keeps a game tunable, deterministic and debuggable.",
+  "school": "creative",
+  "level": "intermediate",
+  "tags": [
+   "game design",
+   "gameplay programming",
+   "core loop",
+   "game feel",
+   "balancing",
+   "level design",
+   "accessibility",
+   "playtesting",
+   "state machine",
+   "fixed timestep",
+   "input buffering",
+   "event bus",
+   "object pooling",
+   "debugging",
+   "javascript"
+  ],
+  "skills": [
+   "Define core loops, mechanics and player-experience goals for a game",
+   "Add tunable feedback and game feel that respects accessibility settings",
+   "Balance progression and difficulty with validated tuning tables",
+   "Design levels, HUDs and menus that teach and stay readable",
+   "Structure gameplay code with fixed timesteps, state machines, event buses and components",
+   "Measure performance against a frame budget and debug with seeded replays",
+   "Plan and run playtests and collect ethical, local-only telemetry"
+  ],
+  "prerequisites": [
+   "javascript-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 16.5,
+  "minutes": 988,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "designing-play",
+    "title": "Designing play",
+    "lessons": [
+     {
+      "id": "core-loops-and-mechanics",
+      "title": "Core loops and mechanics"
+     },
+     {
+      "id": "player-experience-goals",
+      "title": "Player-experience goals and design pillars"
+     },
+     {
+      "id": "prototyping-to-answer-questions",
+      "title": "Prototyping to answer questions"
+     }
+    ]
+   },
+   {
+    "id": "feedback-and-game-feel",
+    "title": "Feedback and game feel",
+    "lessons": [
+     {
+      "id": "feedback-channels",
+      "title": "Feedback channels and readable responses"
+     },
+     {
+      "id": "tunable-juice",
+      "title": "Tunable juice: shake, hit-stop and easing"
+     },
+     {
+      "id": "input-buffering-and-coyote-time",
+      "title": "Input buffering and coyote time"
+     }
+    ]
+   },
+   {
+    "id": "balance-and-difficulty",
+    "title": "Balancing, progression and difficulty",
+    "lessons": [
+     {
+      "id": "tuning-tables",
+      "title": "Tuning tables and data-driven balance"
+     },
+     {
+      "id": "progression-and-rewards",
+      "title": "Progression curves and weighted rewards"
+     },
+     {
+      "id": "difficulty-and-assist",
+      "title": "Difficulty, adaptation and assist options"
+     }
+    ]
+   },
+   {
+    "id": "levels-ux-accessibility",
+    "title": "Levels, interfaces and accessibility",
+    "lessons": [
+     {
+      "id": "level-design-principles",
+      "title": "Level design: pacing, teaching and gating"
+     },
+     {
+      "id": "hud-and-menu-ux",
+      "title": "HUD and menu UX"
+     },
+     {
+      "id": "accessibility-in-games",
+      "title": "Accessibility principles for games"
+     }
+    ]
+   },
+   {
+    "id": "gameplay-architecture",
+    "title": "Gameplay architecture",
+    "lessons": [
+     {
+      "id": "fixed-timestep-and-determinism",
+      "title": "Fixed timesteps, accumulators and determinism"
+     },
+     {
+      "id": "state-machines",
+      "title": "Finite state machines and pushdown states"
+     },
+     {
+      "id": "events-components-and-data",
+      "title": "Event buses, components and data-driven design"
+     }
+    ]
+   },
+   {
+    "id": "performance-debugging-playtesting",
+    "title": "Performance, debugging and playtesting",
+    "lessons": [
+     {
+      "id": "performance-budgets",
+      "title": "Performance budgets, pooling and broad-phase collision"
+     },
+     {
+      "id": "debugging-gameplay",
+      "title": "Debugging gameplay: overlays, seeds, replays and bisecting"
+     },
+     {
+      "id": "playtesting-and-telemetry",
+      "title": "Playtesting, ethical telemetry and your capstone"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Lantern Drift: a tunable, accessible arena game",
+  "outline": [
+   "Designing play",
+   "Feedback and game feel",
+   "Balancing, progression and difficulty",
+   "Levels, interfaces and accessibility",
+   "Gameplay architecture",
+   "Performance, debugging and playtesting"
+  ]
+ },
+ {
   "id": "git-and-github",
   "status": "published",
   "code": null,
@@ -3363,6 +3526,165 @@ export const CATALOG = [
   ],
   "projectTitle": "Version-controlled recipe site, published with GitHub Pages",
   "outline": null
+ },
+ {
+  "id": "godot-game-development",
+  "status": "draft",
+  "code": null,
+  "track": "Game Development",
+  "title": "Godot Game Development",
+  "subtitle": "Build complete 2D games with Godot 4.8 and GDScript",
+  "summary": "Learn Godot 4.8 the way you will use it: nodes and scenes, the game loop, input actions, physics bodies, animation, signals, UI, saving, tile-based levels, accessibility, debugging and export, ending with a 2D game of your own.",
+  "school": "creative",
+  "level": "beginner",
+  "tags": [
+   "godot",
+   "gdscript",
+   "game development",
+   "2d games",
+   "scenes",
+   "signals",
+   "tilemaplayer",
+   "game ui",
+   "game accessibility",
+   "export"
+  ],
+  "skills": [
+   "Structure a Godot 4.8 game from nodes, scenes and instances",
+   "Script gameplay in GDScript using the node lifecycle, _process and _physics_process",
+   "Handle input with the Input Map, InputEvent and runtime remapping",
+   "Build movement, collision and detection with CharacterBody2D, Area2D, layers, masks and RayCast2D",
+   "Animate with AnimatedSprite2D, AnimationPlayer, AnimationTree and Tween",
+   "Manage state, scenes and saved data with signals, Resources, autoloads, ConfigFile and JSON",
+   "Build accessible, navigable menus and HUDs with Control nodes and themes",
+   "Debug, profile and export a Godot project for desktop and the Web"
+  ],
+  "prerequisites": [
+   "programming-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 15.5,
+  "minutes": 942,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "editor-nodes-and-scenes",
+    "title": "The editor, nodes and scenes",
+    "lessons": [
+     {
+      "id": "editor-and-project-setup",
+      "title": "The Godot editor and project setup"
+     },
+     {
+      "id": "nodes-scenes-and-instancing",
+      "title": "Nodes, scenes and instancing"
+     },
+     {
+      "id": "scene-tree-and-node-lifecycle",
+      "title": "The SceneTree and the node lifecycle"
+     }
+    ]
+   },
+   {
+    "id": "gdscript-loop-and-input",
+    "title": "GDScript, the game loop and input",
+    "lessons": [
+     {
+      "id": "gdscript-for-gameplay",
+      "title": "GDScript essentials for gameplay code"
+     },
+     {
+      "id": "process-physics-and-delta",
+      "title": "The game loop: _process, _physics_process and delta"
+     },
+     {
+      "id": "input-actions-and-events",
+      "title": "Input actions, events and remapping"
+     }
+    ]
+   },
+   {
+    "id": "movement-collision-animation",
+    "title": "Movement, collision and animation",
+    "lessons": [
+     {
+      "id": "characterbody2d-movement",
+      "title": "Moving characters with CharacterBody2D"
+     },
+     {
+      "id": "areas-layers-and-raycasts",
+      "title": "Areas, collision layers and ray casts"
+     },
+     {
+      "id": "animation-in-godot",
+      "title": "Animation: sprites, AnimationPlayer, AnimationTree and Tween"
+     }
+    ]
+   },
+   {
+    "id": "signals-state-and-scenes",
+    "title": "Signals, state and scene flow",
+    "lessons": [
+     {
+      "id": "signals-and-custom-signals",
+      "title": "Signals and custom signals"
+     },
+     {
+      "id": "state-machines-and-resources",
+      "title": "State machines and custom Resources"
+     },
+     {
+      "id": "scene-management-and-autoloads",
+      "title": "Scene changes, autoloads and passing data"
+     }
+    ]
+   },
+   {
+    "id": "ui-saving-and-levels",
+    "title": "Interfaces, saving and levels",
+    "lessons": [
+     {
+      "id": "control-nodes-hud-and-menus",
+      "title": "Control nodes, HUDs and pause menus"
+     },
+     {
+      "id": "saving-settings-and-progress",
+      "title": "Saving settings and progress"
+     },
+     {
+      "id": "tilemaplayer-level-design",
+      "title": "Building levels with TileMapLayer"
+     }
+    ]
+   },
+   {
+    "id": "polish-debug-and-ship",
+    "title": "Accessibility, debugging and shipping",
+    "lessons": [
+     {
+      "id": "accessibility-in-godot",
+      "title": "Accessibility options in Godot"
+     },
+     {
+      "id": "debugging-and-performance",
+      "title": "Debugging and performance tools"
+     },
+     {
+      "id": "exporting-and-next-steps",
+      "title": "Exporting your game and planning the capstone"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Beacon Run: a three-level 2D platformer",
+  "outline": [
+   "The editor, nodes and scenes",
+   "GDScript, the game loop and input",
+   "Movement, collision and animation",
+   "Signals, state and scene flow",
+   "Interfaces, saving and levels",
+   "Accessibility, debugging and shipping"
+  ]
  },
  {
   "id": "gradebook-workflow-design",
@@ -8265,6 +8587,168 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "threejs-interactive-3d-web",
+  "status": "draft",
+  "code": null,
+  "track": "Game Development",
+  "title": "Three.js and Interactive 3D Web Development",
+  "subtitle": "Build playable 3D games for the browser with three.js r187",
+  "summary": "Learn three.js r187 by building interactive 3D games for the web: scenes and cameras, a fixed-step game loop, input, animation, hand-written collision, HTML HUDs, data-driven levels, accessibility, performance and debugging.",
+  "school": "creative",
+  "level": "intermediate",
+  "tags": [
+   "three.js",
+   "threejs",
+   "webgl",
+   "3d",
+   "game development",
+   "javascript",
+   "game loop",
+   "raycasting",
+   "collision",
+   "animation",
+   "instancing",
+   "accessibility",
+   "performance"
+  ],
+  "skills": [
+   "Set up a three.js r187 scene, camera and renderer that resizes correctly on any screen",
+   "Build object hierarchies and reason about local and world coordinates",
+   "Run gameplay on a fixed-step loop driven by renderer.setAnimationLoop and THREE.Timer",
+   "Map keyboard, pointer and gamepad input to game actions and pick objects with Raycaster",
+   "Animate with AnimationMixer, easing and frame-rate-independent damping",
+   "Detect and resolve collisions with Box3, Sphere and Ray maths you write yourself",
+   "Build accessible HTML HUDs and menus over a canvas, driven by a state machine and data-defined levels",
+   "Measure and improve rendering performance and debug three.js scenes"
+  ],
+  "prerequisites": [
+   "javascript-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 17,
+  "minutes": 1022,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "scenes-cameras-renderers",
+    "title": "Scenes, cameras and renderers",
+    "lessons": [
+     {
+      "id": "first-scene",
+      "title": "Your first scene: renderer, camera, meshes and lights"
+     },
+     {
+      "id": "object3d-hierarchy",
+      "title": "The Object3D hierarchy: local and world space"
+     },
+     {
+      "id": "resize-and-pixel-ratio",
+      "title": "Resizing and device pixel ratio"
+     }
+    ]
+   },
+   {
+    "id": "loop-timing-scenes",
+    "title": "The loop, time and scene management",
+    "lessons": [
+     {
+      "id": "render-loop-and-timer",
+      "title": "The render loop with setAnimationLoop and THREE.Timer"
+     },
+     {
+      "id": "fixed-step-gameplay",
+      "title": "A fixed-step accumulator for gameplay"
+     },
+     {
+      "id": "scenes-loading-disposal",
+      "title": "Scenes, loading screens and disposal"
+     }
+    ]
+   },
+   {
+    "id": "input-and-interaction",
+    "title": "Input and interaction",
+    "lessons": [
+     {
+      "id": "keyboard-pointer-actions",
+      "title": "Keyboard and pointer input mapped to actions"
+     },
+     {
+      "id": "gamepad-and-pointer-lock",
+      "title": "Gamepads, dead zones and Pointer Lock"
+     },
+     {
+      "id": "raycaster-picking",
+      "title": "Picking objects with Raycaster"
+     }
+    ]
+   },
+   {
+    "id": "animation-and-collision",
+    "title": "Animation and collision",
+    "lessons": [
+     {
+      "id": "animation-mixer",
+      "title": "Clips, actions and crossfades with AnimationMixer"
+     },
+     {
+      "id": "procedural-animation-easing",
+      "title": "Procedural animation, easing and damping"
+     },
+     {
+      "id": "collision-detection-response",
+      "title": "Collision detection and response you write yourself"
+     }
+    ]
+   },
+   {
+    "id": "ui-state-levels",
+    "title": "Interfaces, game state and levels",
+    "lessons": [
+     {
+      "id": "html-hud-and-css2d",
+      "title": "HTML HUDs, menus and CSS2DRenderer labels"
+     },
+     {
+      "id": "game-state-and-screens",
+      "title": "Game state stores and a state machine for screens"
+     },
+     {
+      "id": "levels-from-data",
+      "title": "Levels from text grids, rendered with InstancedMesh"
+     }
+    ]
+   },
+   {
+    "id": "accessibility-performance-debugging",
+    "title": "Accessibility, performance and debugging",
+    "lessons": [
+     {
+      "id": "accessible-3d-games",
+      "title": "Accessible 3D games in the browser"
+     },
+     {
+      "id": "performance-budgets",
+      "title": "Performance: draw calls, instancing, shadows and allocation"
+     },
+     {
+      "id": "debugging-and-shipping",
+      "title": "Debugging, context loss, WebGPU and your capstone"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Tilt Labyrinth: an original marble-board game in three.js",
+  "outline": [
+   "Scenes, cameras and renderers",
+   "The loop, time and scene management",
+   "Input and interaction",
+   "Animation and collision",
+   "Interfaces, game state and levels",
+   "Accessibility, performance and debugging"
+  ]
+ },
+ {
   "id": "uiux-fundamentals",
   "status": "published",
   "code": null,
@@ -8395,6 +8879,170 @@ export const CATALOG = [
   ],
   "projectTitle": "Design and test an accessible study-room booking service",
   "outline": null
+ },
+ {
+  "id": "unity-game-development-csharp",
+  "status": "draft",
+  "code": null,
+  "track": "Game Development",
+  "title": "Unity Game Development with C#",
+  "subtitle": "Build, tune and ship a complete 3D game in Unity 6.7 LTS",
+  "summary": "Learn Unity the way working teams use it: components and prefabs, the MonoBehaviour lifecycle, the Input System, physics, scenes, ScriptableObjects, Animator, UI Toolkit, accessibility, profiling, testing and builds, ending with an original 3D delivery game you build yourself.",
+  "school": "creative",
+  "level": "intermediate",
+  "tags": [
+   "unity",
+   "unity 6",
+   "c#",
+   "game development",
+   "input system",
+   "physics",
+   "rigidbody",
+   "prefabs",
+   "scriptableobject",
+   "ui toolkit",
+   "animator",
+   "accessibility",
+   "profiler",
+   "unity test framework",
+   "build profiles"
+  ],
+  "skills": [
+   "Assemble scenes from GameObjects, components, prefabs and prefab variants in the Unity editor",
+   "Write MonoBehaviour scripts that respect the Unity lifecycle, frame time and physics time",
+   "Handle player input with the Input System, including interactive rebinding saved between sessions",
+   "Build Rigidbody-based movement with colliders, triggers, layers and raycasts",
+   "Structure a game with additive scenes, ScriptableObject data, C# events and JSON save files",
+   "Create Animator-driven feedback and keyboard- and gamepad-friendly UI Toolkit menus",
+   "Add accessibility options such as text scaling, captions, reduced motion and difficulty settings",
+   "Profile, debug, test and build a Unity game for desktop and the web"
+  ],
+  "prerequisites": [
+   "programming-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 15.5,
+  "minutes": 935,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "unity-foundations",
+    "title": "Unity foundations: objects, lifecycle and C#",
+    "lessons": [
+     {
+      "id": "gameobjects-components-prefabs",
+      "title": "GameObjects, components, prefabs and variants"
+     },
+     {
+      "id": "monobehaviour-lifecycle",
+      "title": "The MonoBehaviour lifecycle and time"
+     },
+     {
+      "id": "csharp-for-unity",
+      "title": "C# for Unity: fields, properties, events and async"
+     }
+    ]
+   },
+   {
+    "id": "input-and-physics",
+    "title": "Input and physics",
+    "lessons": [
+     {
+      "id": "input-system-actions",
+      "title": "The Input System: actions, maps and bindings"
+     },
+     {
+      "id": "rigidbodies-and-colliders",
+      "title": "Rigidbodies, colliders, collisions and triggers"
+     },
+     {
+      "id": "layers-raycasts-character-controller",
+      "title": "Layers, raycasts and the CharacterController"
+     }
+    ]
+   },
+   {
+    "id": "scenes-state-and-data",
+    "title": "Scenes, state and data",
+    "lessons": [
+     {
+      "id": "scene-management",
+      "title": "Scene management and the bootstrap pattern"
+     },
+     {
+      "id": "scriptableobjects-events-state",
+      "title": "ScriptableObjects, events and a game state machine"
+     },
+     {
+      "id": "saving-and-loading",
+      "title": "Saving and loading with JSON"
+     }
+    ]
+   },
+   {
+    "id": "animation-and-ui",
+    "title": "Animation and UI",
+    "lessons": [
+     {
+      "id": "animator-controllers",
+      "title": "Animator Controllers, blend trees and tweens"
+     },
+     {
+      "id": "ui-toolkit-hud",
+      "title": "A UI Toolkit HUD that scales"
+     },
+     {
+      "id": "menus-pause-navigation",
+      "title": "Menus, pausing and keyboard and gamepad navigation"
+     }
+    ]
+   },
+   {
+    "id": "levels-and-accessibility",
+    "title": "Level building and accessibility",
+    "lessons": [
+     {
+      "id": "greyboxing-levels",
+      "title": "Greyboxing 3D levels and building 2D tilemaps"
+     },
+     {
+      "id": "interactive-rebinding",
+      "title": "Interactive control rebinding"
+     },
+     {
+      "id": "accessibility-options",
+      "title": "Accessibility options in Unity"
+     }
+    ]
+   },
+   {
+    "id": "performance-debugging-shipping",
+    "title": "Performance, debugging and shipping",
+    "lessons": [
+     {
+      "id": "profiling-and-optimisation",
+      "title": "Profiling and optimisation"
+     },
+     {
+      "id": "debugging-and-tests",
+      "title": "Debugging tools and Edit Mode tests"
+     },
+     {
+      "id": "building-and-capstone-prep",
+      "title": "Build Profiles, Web and desktop builds, and capstone preparation"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Parcel Drift: a hover-courier delivery game",
+  "outline": [
+   "Unity foundations: objects, lifecycle and C#",
+   "Input and physics",
+   "Scenes, state and data",
+   "Animation and UI",
+   "Level building and accessibility",
+   "Performance, debugging and shipping"
+  ]
  },
  {
   "id": "welcoming-new-learners",
