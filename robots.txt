@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://devfoundyacadamy.is-cool.dev/sitemap.xml
