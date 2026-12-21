@@ -34,7 +34,23 @@ export default function about({ main }) {
       <hr>
       <a class="btn" href="#/courses">Browse the catalogue ${arrow}</a>
     </aside>
-  </div>`;
+  </div>
+  <section id="support" class="section wrap" aria-labelledby="support-h" style="scroll-margin-top:calc(var(--header-h) + 1rem)">
+    <div class="about-panel" style="border-top:5px solid var(--orange)">
+      <div>
+        <h2 id="support-h">Help keep learning <em>open.</em></h2>
+        <p style="margin-top:1rem">I spend much of my free time building software and creating free educational resources because I believe everyone deserves access to useful technology and knowledge.</p>
+        <p>As I keep learning and developing my skills, I want to build better tools, improve the Academy's infrastructure and create more practical courses. Your feedback and contributions help me do that.</p>
+        <p><strong>— Kenta, Founder of DevFoundy</strong></p>
+      </div>
+      <div>
+        <h3>Support the community</h3>
+        <p class="muted">You can help the Academy grow by sharing it with others, suggesting improvements and contributing to its source code.</p>
+        <div class="actions"><a class="btn" href="https://github.com/DevFoundy/academy" target="_blank" rel="noopener noreferrer">Explore on GitHub ↗</a><a class="btn btn-outline" href="https://github.com/DevFoundy/academy/issues" target="_blank" rel="noopener noreferrer">Share feedback ↗</a></div>
+        <p style="margin-top:1rem"><a class="text-link" href="#/courses">Explore our free courses ${arrow}</a></p>
+      </div>
+    </div>
+  </section>`;
 }
 
 export function notFound({ main, path = "", message }) {
