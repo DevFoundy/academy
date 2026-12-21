@@ -111,7 +111,7 @@ export default function home({ main, store, setTitle }) {
       <div>
         <p>DevFoundy is an independent developer studio that builds software, websites and tools. The Academy is its free education project: courses written to be accurate, practical and honest about what they are.</p>
         <p class="muted">The Academy is not an accredited institution. Courses are free, progress is private to you, and certificates are completion records. <a class="text-link" href="#/about">Read about our approach</a></p>
-        <div class="actions"><a class="btn btn-outline" href="https://devfoundy.github.io/DevFoundy/">Visit DevFoundy ↗</a></div>
+        <div class="actions"><a class="btn btn-outline" href="https://devfoundy.github.io/DevFoundy/">Visit DevFoundy ↗</a><a class="btn btn-outline" href="#/about#support">Support the community ${arrow}</a></div>
       </div>
     </div>
   </section>`;
