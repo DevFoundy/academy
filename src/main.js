@@ -11,6 +11,8 @@ import { openPalette } from "./components/palette.js";
 import * as account from "./services/account.js";
 import { accountMenuHTML, wireAccountMenu } from "./components/account-menu.js";
 import { isStaleModuleError, recoverFromStaleModules } from "./core/stale-modules.js";
+import { avatarHtml } from "./components/avatar.js";
+import { mediaUrl, onMediaChange } from "./services/profile-media.js";
 
 export const store = createStore();
 const main = $("#main");
@@ -57,16 +59,19 @@ addEventListener("online", syncNet);
 addEventListener("offline", syncNet);
 syncNet();
 
+/** Loading indicator: the mascot's bounce (self-animating SVG that honours reduced motion), or the plain spinner. */
+function loaderFigure() {
+  return store.get().prefs.mascot === "full" ? `<img class="mascot-loader" src="assets/mascot/loading.svg" alt="" width="72" height="72" />` : `<div class="spinner" aria-hidden="true"></div>`;
+}
+
 /* ------------------------------------------------------------------ header */
 function renderHeader() {
   const user = account.currentUser();
   const signedIn = user && account.syncStatus().auth === "signed-in";
-  const name = user?.displayName || store.get().profile.displayName;
-  const initial = (name || "?").trim().charAt(0).toUpperCase() || "?";
+  const profile = store.get().profile;
+  const name = profile.displayName || user?.displayName || "";
   const sync = account.syncStatus().sync;
-  const avatar = user?.photoURL
-    ? `<img class="avatar" src="${esc(user.photoURL)}" alt="" referrerpolicy="no-referrer" width="30" height="30" />`
-    : `<span class="avatar" aria-hidden="true">${esc(initial)}</span>`;
+  const avatar = avatarHtml({ profile, name, photoUrl: profile.avatar === "photo" ? mediaUrl(store.key(), "avatar") : null, googleUrl: signedIn ? user?.photoURL : null, size: 30 });
   $("#nav-actions").innerHTML = `
     <button class="search-trigger" type="button" data-open-search aria-label="Search courses and lessons (Ctrl+K)">${icon.search}<span>Search courses…</span><kbd>⌘K</kbd></button>
     <button class="icon-btn" type="button" data-theme-toggle>${icon.moon}${icon.sun}</button>
@@ -77,7 +82,7 @@ function renderHeader() {
           ? `<span class="btn btn-outline btn-sm" style="visibility:hidden" aria-hidden="true">Sign in</span>`
         : account.isConfigured()
           ? `<a class="btn btn-outline btn-sm" href="#/account">Sign in</a>`
-          : `<a class="btn btn-outline btn-sm" href="#/account" title="Export, import or delete your learning data">Your data</a>`
+          : `<a class="account-chip" href="#/profile" title="Your profile (saved in this browser)">${avatar}<span>${esc(name || "Profile")}</span></a>`
     }
     <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" data-menu>${icon.menu}</button>`;
   wireAccountMenu($("#nav-actions"));
@@ -136,6 +141,7 @@ const ROUTES = [
   { pattern: "/paths/:id", view: lazy("./views/paths.js", "pathDetail"), nav: "paths" },
   { pattern: "/labs", view: lazy("./views/labs.js", "labIndex"), nav: "labs", title: "Interactive labs" },
   { pattern: "/labs/:lab", view: lazy("./views/labs.js", "labPage"), nav: "labs", personal: true, live: true },
+  { pattern: "/profile", view: lazy("./views/profile.js"), nav: "dashboard", title: "Your profile", personal: true },
   { pattern: "/dashboard", view: lazy("./views/dashboard.js"), nav: "dashboard", title: "My learning", personal: true },
   { pattern: "/account", view: lazy("./views/account.js"), title: "Account and data", personal: true },
   { pattern: "/certificate/:course", view: lazy("./views/certificate.js", "certificatePage"), personal: true, opens: () => ({ kind: "certificate" }) },
@@ -164,7 +170,7 @@ async function gate({ route: r, params }, isCurrent) {
   if (!r.personal) return null;
   const migrating = () => account.syncStatus().auth === "needs-migration";
   if (account.access() !== "guest" && !account.isReady()) {
-    main.innerHTML = `<div class="loading-state" role="status"><div class="spinner" aria-hidden="true"></div><p>Loading your learning progress…</p></div>`;
+    main.innerHTML = `<div class="loading-state" role="status">${loaderFigure()}<p>Loading your learning progress…</p></div>`;
     await account.ready();
     if (!isCurrent()) return null;
   }
@@ -242,7 +248,7 @@ async function route({ background = false } = {}) {
   lastPath = cleanPath;
   const hadFocus = main.contains(document.activeElement);
   const slow = setTimeout(() => {
-    if (token === renderToken && !background) main.innerHTML = `<div class="loading-state" role="status"><div class="spinner" aria-hidden="true"></div><p>Loading…</p></div>`;
+    if (token === renderToken && !background) main.innerHTML = `<div class="loading-state" role="status">${loaderFigure()}<p>Loading…</p></div>`;
   }, 180);
 
   try {
@@ -274,7 +280,7 @@ async function route({ background = false } = {}) {
     // Refresh the cache and reload once (see core/stale-modules.js).
     if (!offline && isStaleModuleError(err)) {
       clearTimeout(slow);
-      main.innerHTML = `<div class="loading-state" role="status"><div class="spinner" aria-hidden="true"></div><p>Updating to the latest version…</p></div>`;
+      main.innerHTML = `<div class="loading-state" role="status">${loaderFigure()}<p>Updating to the latest version…</p></div>`;
       if ((await recoverFromStaleModules()) || token !== renderToken) return;
     }
     main.innerHTML = `<div class="wrap page-head"><div class="empty"><h1 style="font-size:var(--step-3)">Something went wrong loading this page</h1><p class="muted">${offline ? "You appear to be offline. Course content loads on demand, so reconnect and try again." : "The page failed to load. Try again, or go back to the catalogue."}</p><div class="actions" style="justify-content:center"><button class="btn" type="button" data-retry>Try again</button><a class="btn btn-outline" href="#/courses">Browse courses</a></div></div></div>`;
@@ -326,10 +332,17 @@ async function boot() {
     } else if (loaded && account.access() === "member" && !shown.live && shown.state && shown.state !== store.get()) route({ background: true });
   });
   // Apply synced theme preference when it arrives from another device.
+  let lastProfile = JSON.stringify(store.get().profile);
   store.subscribe((st) => {
+    const p = JSON.stringify(st.profile);
+    if (p !== lastProfile) {
+      lastProfile = p;
+      renderHeader();
+    }
     const t = st.prefs?.theme;
     if (t && t !== root.dataset.theme) applyTheme(t);
   });
+  onMediaChange(renderHeader);
   account.init(store).catch((e) => console.warn("Account services unavailable:", e));
   window.addEventListener("hashchange", () => route());
   await route();

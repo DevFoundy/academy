@@ -13,6 +13,8 @@ import { exerciseHtml, mountExercise } from "../components/exercises.js";
 import { breadcrumbs, progressBar, arrow } from "../components/ui.js";
 import { openNote } from "../core/open-edits.js";
 import * as account from "../services/account.js";
+import { mountCompanion } from "../components/companion.js";
+import { lessonHelperActions, assessmentHelperActions, projectHelperActions } from "../components/study-helper.js";
 
 async function getCourse(id, main) {
   try {
@@ -256,22 +258,52 @@ export async function lesson({ main, params, store, setTitle, navigate, guest, b
   const learn = shell(main, course, cstate, l.id, centre, side, guest);
   const cleanups = [];
   if (wantsSavePrompt(store)) cleanups.push(mountSavePrompt($(".lesson-head", learn), store));
+  const exEl = l.exercise ? $(`[data-exercise="${exKey}"]`, learn) : null;
+
+  // Learning companion (cosmetic mascot + study helper built only from this course's content).
+  const prevLesson = nb.prev?.lesson;
+  const companion = mountCompanion({
+    store,
+    title: "Study helper",
+    actions: lessonHelperActions({ course, module: m, lesson: l, glossary, prevLesson, nextHref, nextLabel, exEl, onCheck: (r, q) => companion.react("check-result", { correct: r.correct, type: q.type, answered: r.answered }, { announce: false }) }),
+  });
+  cleanups.push(() => companion.destroy());
+  companion.react("lesson-start", { hasExercise: !!l.exercise }, { silent: !firstLessonThisSession() });
 
   // Exercise
   if (l.exercise) {
-    const exEl = $(`[data-exercise="${exKey}"]`, learn);
     if (exPassed) exEl.insertAdjacentHTML("afterbegin", `<p class="badge badge-done ex-done">${icon.check} Completed before</p>`);
     cleanups.push(
       mountExercise(l.exercise, exEl, {
-        onResult: (passed) => store.recordExercise(course.id, l.id, passed, `${course.title}: ${l.exercise.title}`),
+        onResult: (passed) => {
+          store.recordExercise(course.id, l.id, passed, `${course.title}: ${l.exercise.title}`);
+          if (GRADED_EXERCISES.has(l.exercise.type)) companion.react("exercise-result", { passed }, { announce: false });
+        },
         notes: noteAccess(store, course.id, `${l.id}:reflection`),
       }),
     );
+    // Mascot reacts when the learner reaches the exercise and when they open a hint.
+    let hintsShown = 0;
+    exEl.addEventListener("click", (e) => {
+      if (!e.target.closest("[data-hint]") || hintsShown >= (l.exercise.hints?.length || 0)) return;
+      hintsShown++;
+      companion.react("hint", { remaining: l.exercise.hints.length - hintsShown }, { silent: !!e.target.closest(".companion") });
+    });
+    if (typeof IntersectionObserver === "function") {
+      const io = new IntersectionObserver(([en]) => {
+        if (!en.isIntersecting) return;
+        io.disconnect();
+        companion.react("exercise-start", { coding: l.exercise.type === "code" });
+      }, { threshold: 0.35 });
+      io.observe(exEl);
+      cleanups.push(() => io.disconnect());
+    }
   }
 
   // Knowledge checks
   const checks = $("[data-checks]", learn);
   wireQuestions(checks);
+  tipOnFirstFocus(checks, companion);
   const checkResults = new Map();
   checks.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-check]");
@@ -282,6 +314,7 @@ export async function lesson({ main, params, store, setTitle, navigate, guest, b
     const r = showFeedback(q, qel, readResponse(q, qel));
     if (!r.answered) return;
     checkResults.set(i, r.correct !== false);
+    companion.react("check-result", { correct: r.correct, type: q.type, answered: r.answered }, { announce: false });
     btn.textContent = "Try again";
     btn.dataset.retry = "1";
     if (checkResults.size === l.check.length) store.recordCheck(course.id, l.id, [...checkResults.values()].filter(Boolean).length, l.check.length);
@@ -302,7 +335,7 @@ export async function lesson({ main, params, store, setTitle, navigate, guest, b
   // Complete
   const markDone = (val) => {
     store.setLessonComplete(course.id, l.id, val);
-    maybeCompleteCourse(course, store);
+    return maybeCompleteCourse(course, store);
   };
   const paintProgress = (now) => {
     const b = $("[data-complete]", learn);
@@ -318,7 +351,9 @@ export async function lesson({ main, params, store, setTitle, navigate, guest, b
   );
   $("[data-complete]", learn).addEventListener("click", (e) => {
     const now = e.currentTarget.getAttribute("aria-pressed") !== "true";
-    markDone(now);
+    const finishedCourse = markDone(now);
+    if (finishedCourse) companion.react("course-complete", { title: course.title });
+    else companion.react("lesson-complete", { done: now });
     paintProgress(now);
     if (now && wantsSavePrompt(store)) cleanups.push(mountSavePrompt($(".lesson-next-hint", learn), store));
     toast(now ? "Lesson marked complete" : "Marked as not complete");
@@ -399,7 +434,35 @@ export function maybeCompleteCourse(course, store) {
   if (!cstate?.completedAt && certificateStatus(course, cstate).eligible) {
     store.markCourseComplete(course.id);
     toast(`Course complete! Your certificate for “${course.title}” is ready.`, { timeout: 7000 });
+    return true;
   }
+  return false;
+}
+
+/** Exercise types with a verified right/wrong result (reflections and labs aren't graded). */
+const GRADED_EXERCISES = new Set(["code", "order", "match", "classify", "predict"]);
+
+/** The "new lesson" line is spoken once per browser session, then the mascot just reacts. */
+function firstLessonThisSession() {
+  try {
+    if (sessionStorage.getItem("devfoundy-academy:lesson-intro")) return false;
+    sessionStorage.setItem("devfoundy-academy:lesson-intro", "1");
+  } catch {}
+  return true;
+}
+
+let assessmentCompanion = null;
+
+/** The companion explains how to answer each question type the first time the learner reaches one. */
+function tipOnFirstFocus(root, companion) {
+  const seen = new Set();
+  root.addEventListener("focusin", (e) => {
+    const type = e.target.closest(".question")?.dataset.type;
+    if (!type || seen.has(type)) return;
+    seen.add(type);
+    // The question's own label already names the type for screen readers.
+    companion.react("question-focus", { type }, { announce: false });
+  });
 }
 
 export async function assessment({ main, params, store, setTitle, guest }) {
@@ -455,8 +518,13 @@ export async function assessment({ main, params, store, setTitle, guest }) {
   const cleanups = [wantsSavePrompt(store) && mountSavePrompt($(".lesson-head", learn), store)];
   const drawNav = () => ($("#learn-nav", learn).innerHTML = curriculum(course, store.course(course.id), `assess:${id}`, isGuest()));
   cleanups.push(watchAccess(drawNav));
+  // A retake re-renders this view directly, so replace any companion from the last attempt.
+  assessmentCompanion?.destroy();
+  const companion = (assessmentCompanion = mountCompanion({ store, title: "Assessment helper", actions: assessmentHelperActions({ course, module: m, isFinal, passMark, scored, total: a.questions.length }) }));
+  companion.react("quiz-start", { total: a.questions.length, passPercent: Math.round(passMark * 100) });
   const form = $("[data-assessment]", learn);
   wireQuestions(form);
+  tipOnFirstFocus(form, companion);
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const qels = $$(".question", form);
@@ -478,7 +546,9 @@ export async function assessment({ main, params, store, setTitle, guest }) {
     });
     $('[type="submit"]', form).disabled = true;
     store.recordAssessment(course.id, id, result, `${course.title}: ${isFinal ? "Final assessment" : m.title}`);
-    maybeCompleteCourse(course, store);
+    // The result panel below is announced (role=status), so the mascot stays visual-only here.
+    if (maybeCompleteCourse(course, store)) companion.react("course-complete", { title: course.title }, { announce: false });
+    else companion.react("assessment-result", { passed: result.passed, percent: result.percent, final: isFinal }, { announce: false });
     const nextModule = !isFinal && course.modules[mi + 1];
     const nextHref = isFinal ? `#/certificate/${course.id}` : nextModule ? `#/learn/${course.id}/${nextModule.lessons[0].id}` : `#/learn/${course.id}/project`;
     const nextLabel = isFinal ? "View certificate status" : `${isGuest() ? "Sign in to " : ""}${nextModule ? `${isGuest() ? "start" : "Start"} module ${mi + 2}` : `${isGuest() ? "open" : "Go to"} the capstone project`}`;
@@ -499,7 +569,12 @@ export async function assessment({ main, params, store, setTitle, guest }) {
     $("[data-jump]", learn)?.addEventListener("click", (ev) => qels[Number(ev.currentTarget.dataset.jump) - 1].scrollIntoView({ block: "center" }));
     drawNav();
   });
-  return () => cleanups.forEach((fn) => fn && fn());
+  // The router keeps the first attempt's cleanup, so always destroy the newest companion.
+  return () => {
+    cleanups.forEach((fn) => fn && fn());
+    assessmentCompanion?.destroy();
+    assessmentCompanion = null;
+  };
 }
 
 export async function project({ main, params, store, setTitle }) {
@@ -507,6 +582,7 @@ export async function project({ main, params, store, setTitle }) {
   if (!course) return;
   const p = course.project;
   setTitle(`Capstone: ${p.title} · ${course.title}`);
+  let companion = null;
   const render = () => {
     const cstate = store.course(course.id);
     const ms = cstate?.project?.milestones || {};
@@ -546,16 +622,19 @@ export async function project({ main, params, store, setTitle }) {
       ${cert.eligible || cstate?.completedAt ? `<p>You've met every completion requirement.</p><a class="btn btn-primary" href="#/certificate/${course.id}">Get your certificate ${arrow}</a>` : `<p>To receive a certificate:</p><ul>${cert.missing.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`}
     </section>`;
     const learn = shell(main, course, cstate, "project", centre, null);
+    companion ||= mountCompanion({ store, title: "Project helper", actions: projectHelperActions({ course, store }) });
     learn.addEventListener("change", (e) => {
       const box = e.target.closest("[data-ms]");
       if (!box) return;
       store.setMilestone(course.id, box.dataset.ms, box.checked);
-      maybeCompleteCourse(course, store);
+      const finished = maybeCompleteCourse(course, store);
       const y = window.scrollY;
       render();
+      if (finished) companion.react("course-complete", { title: course.title });
       window.scrollTo({ top: y });
       $(`[data-ms="${box.dataset.ms}"]`, main)?.focus();
     });
   };
   render();
+  return () => companion?.destroy();
 }

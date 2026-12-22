@@ -88,6 +88,7 @@ When you change shared modules, you don't need to bump anything. Keep `core/stal
 - **Course:** follow `docs/CONTENT_SCHEMA.md`, add the ID to `content/roster.js`, remove its outline from `content/drafts.js`, then run `npm run build:catalog` and `npm run check`.
 - **Lab:** add an entry to `src/labs/registry.js` and a module exporting `mount(root, ctx)` to `MODULES` in `src/views/labs.js`.
 - **Pathway:** edit `src/data/pathways.js`. The tests verify that every course ID exists.
+- **Mascot reaction or profile field:** see `docs/MASCOT_AND_PROFILES.md`. New profile fields go inside the existing `profile`/`prefs` maps (the Firestore rules fix the top-level keys) and must be whitelisted in `src/core/profile.js`.
 
 ## Known limitations
 

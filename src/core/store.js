@@ -33,7 +33,7 @@ export const MAX_NOTE = 50_000;
 /** Store methods that change learner data. A view's handle drops these once the bucket has changed. */
 const WRITES = [
   "update", "replace", "reset", "setTheme", "visitLesson", "setLessonComplete", "recordCheck", "recordPractice", "recordExercise",
-  "recordAssessment", "setMilestone", "markCourseComplete", "setNote", "toggleBookmark", "setDisplayName", "saveCertificate", "saveLab",
+  "recordAssessment", "setMilestone", "markCourseComplete", "setNote", "toggleBookmark", "setDisplayName", "fillDisplayName", "setProfile", "setMascotMode", "saveCertificate", "saveLab",
 ];
 
 export function createStore(storage = globalThis.localStorage, key = STORAGE_KEY) {
@@ -194,7 +194,7 @@ export function createStore(storage = globalThis.localStorage, key = STORAGE_KEY
     },
     setTheme(theme) {
       update((d) => {
-        d.prefs = { theme, updatedAt: Date.now() };
+        d.prefs = { ...d.prefs, theme, updatedAt: Date.now() };
       }, { silent: true });
     },
     reset() {
@@ -304,7 +304,30 @@ export function createStore(storage = globalThis.localStorage, key = STORAGE_KEY
     },
     setDisplayName(name) {
       update((d) => {
-        d.profile = { displayName: String(name).trim().slice(0, 80), updatedAt: Date.now() };
+        d.profile = { ...d.profile, displayName: String(name).trim().slice(0, 80), updatedAt: Date.now() };
+      });
+    },
+    /**
+     * Fill an empty display name from the sign-in account WITHOUT bumping
+     * profile.updatedAt, so this automatic default can never win a merge over a
+     * real profile edit made on another device.
+     */
+    fillDisplayName(name) {
+      if (state.profile.displayName || !name) return;
+      update((d) => {
+        d.profile = { ...d.profile, displayName: String(name).trim().slice(0, 80) };
+      });
+    },
+    /** Save profile fields (merged over the current profile; normalised by state.js). */
+    setProfile(patch) {
+      update((d) => {
+        d.profile = { ...d.profile, ...patch, updatedAt: Date.now() };
+      });
+    },
+    /** Mascot display mode: "full" | "still" | "off" (synced preference). */
+    setMascotMode(mode) {
+      update((d) => {
+        d.prefs = { ...d.prefs, mascot: mode, updatedAt: Date.now() };
       });
     },
     saveCertificate(cert) {

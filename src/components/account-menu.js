@@ -22,6 +22,7 @@ export function accountMenuHTML({ user, name, avatar, sync }) {
         ${user?.email ? `<span class="muted small">${esc(user.email)}</span>` : ""}
         ${label ? `<span class="sync-line"><i class="sync-dot ${tone}" aria-hidden="true"></i>${esc(label)}</span>` : ""}
       </div>
+      <a role="menuitem" href="#/profile">Profile</a>
       <a role="menuitem" href="#/dashboard">My learning</a>
       <a role="menuitem" href="#/account">Account &amp; data</a>
       <button role="menuitem" type="button" data-menu-sync>Sync now</button>

@@ -5,6 +5,7 @@ import { CATALOG, CATALOG_BY_ID } from "../data/loader.js";
 import { courseProgress, resumeLesson, recommendCourses } from "../core/progress.js";
 import { breadcrumbs, progressBar, courseCard, arrow, emptyState } from "../components/ui.js";
 import { coverSvg } from "../data/covers.js";
+import { mountWelcomeCompanion } from "../components/study-helper.js";
 import * as account from "../services/account.js";
 
 const TABS = [
@@ -138,6 +139,7 @@ export default function dashboard({ main, store, query, setTitle, guest }) {
     ${breadcrumbs([{ label: "Home", href: "#/" }, { label: "My learning" }])}
     <p class="label" style="margin-top:1.2rem"><span class="star" aria-hidden="true"></span>Dashboard</p>
     <h1>${name ? `Welcome back, <em>${esc(name)}.</em>` : `My <em>learning.</em>`}</h1>
+    <p class="dash-profile-link"><a class="text-link" href="#/profile">View your profile and achievements</a></p>
     <p class="lead">${
       account.currentUser() && account.syncStatus().auth === "signed-in"
         ? `Your progress syncs to your account and follows you to every device. <a class="text-link" href="#/account">Account and sync</a>`
@@ -148,4 +150,5 @@ export default function dashboard({ main, store, query, setTitle, guest }) {
     <nav class="tabs" aria-label="Dashboard sections">${TABS.map(([id, label]) => `<a href="#/dashboard${id === "overview" ? "" : `?tab=${id}`}"${tab === id ? ' aria-current="page"' : ""}>${label}${id === "notes" ? ` <span class="count">${Object.values(state.notes).filter((n) => n.text?.trim()).length}</span>` : id === "bookmarks" ? ` <span class="count">${Object.values(state.bookmarks).filter((b) => b.on).length}</span>` : ""}</a>`).join("")}</nav>
     <div class="dash-panel">${panels[tab]()}</div>
   </div>`;
+  return mountWelcomeCompanion(store);
 }

@@ -260,7 +260,7 @@ async function begin(uid, importGuest) {
   try {
     await started;
     const s = store.get();
-    if (store.key() === accountKey(uid) && !s.profile.displayName && user?.displayName) store.setDisplayName(user.displayName);
+    if (store.key() === accountKey(uid) && !s.profile.displayName && user?.displayName) store.fillDisplayName(user.displayName);
   } finally {
     settle();
     emit();

@@ -7,6 +7,7 @@ import { QUESTIONS, recommendStart } from "../data/start-guide.js";
 import { RECOMMENDED_ORDER } from "../core/search.js";
 import { courseCard, progressBar, arrow } from "../components/ui.js";
 import { tryExerciseHtml, mountTryExercise } from "../components/try-exercise.js";
+import { mountWelcomeCompanion } from "../components/study-helper.js";
 import { courseProgress, resumeLesson, pathwayProgress } from "../core/progress.js";
 import { pathAvailability } from "./paths.js";
 
@@ -164,4 +165,5 @@ export default function home({ main, store, setTitle, guest }) {
     result.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
   showResult();
+  return mountWelcomeCompanion(store);
 }
