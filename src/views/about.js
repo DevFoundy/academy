@@ -2,6 +2,7 @@
 import { esc } from "../core/dom.js";
 import { CATALOG, PUBLISHED } from "../data/loader.js";
 import { breadcrumbs, arrow } from "../components/ui.js";
+import * as account from "../services/account.js";
 
 export default function about({ main }) {
   const drafts = CATALOG.length - PUBLISHED.length;
@@ -18,13 +19,20 @@ export default function about({ main }) {
       <p>Every published course follows the same structure: a syllabus with prerequisites and objectives, lessons that explain the reasoning behind each idea, an interactive exercise in most lessons, knowledge checks, module assessments, a capstone project with a rubric, and a final assessment.</p>
       <p>Estimated hours are calculated from each course's actual content: words to read, code to study, questions, exercises and the project. They aren't marketing numbers.</p>
       <p>Today the Academy has <strong>${PUBLISHED.length} published courses</strong>. Another <strong>${drafts}</strong> are planned and listed as "in development". We show their outlines so you can see where the library is heading, but we never publish placeholder lessons.</p>
+      ${
+        account.isConfigured()
+          ? `<h2 id="access">What you can use without an account</h2>
+      <p>All the labs, and the whole first module of every published course: its lessons, exercises and assessment. Your progress is saved in this browser, and <a href="#/dashboard">My learning</a> shows it.</p>
+      <p>Later modules, capstone projects, final assessments and certificates need a free sign-in with Google, so that longer work is saved to an account and follows you between devices. If you've already started as a guest, we ask whether to add that progress to your account.</p>`
+          : ""
+      }
       <h2>What runs where</h2>
       <p>Everything runs in your browser. Code exercises execute in sandboxed Web Workers: Python via Pyodide and SQL via SQLite compiled to WebAssembly. No learner code runs on our servers. The Prompt Lab's analysis is a transparent local checklist, not an AI model.</p>
       <h2 id="certificates">Certificates</h2>
       <p>When you complete a course (every lesson, every assessment passed, all capstone milestones checked) you can issue a certificate with your chosen name, the completion date, the skills covered and a unique ID.</p>
       <p>Certificates are <strong>self-issued completion records</strong>. They are generated in your browser and include your self-reported project milestones, so they are not independently verified. DevFoundy Academy is not an accredited institution and is not affiliated with any university or professional body. <a href="#/verify">Read how verification works</a>.</p>
       <h2>Privacy</h2>
-      <p>There are no advertising or analytics trackers. Guest progress stays in your browser. The Python and SQL runtimes are downloaded from the jsDelivr CDN the first time you use them; your code never leaves your device. If accounts are enabled, signing in syncs your progress to a private record that only you can read. You can export or delete your data at any time from <a href="#/account">Account and data</a>.</p>
+      <p>There are no advertising or analytics trackers. Guest progress stays in your browser and is not uploaded. The Python and SQL runtimes are downloaded from the jsDelivr CDN the first time you use them; your code never leaves your device. ${account.isConfigured() ? "Signing in syncs your progress to a private record that only you can read." : ""} You can export or delete your data at any time from <a href="#/account">Account and data</a>.</p>
     </section>
     <aside class="card about-aside">
       <p class="label">DevFoundy</p>

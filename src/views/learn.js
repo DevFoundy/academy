@@ -4,13 +4,14 @@
  */
 import { $, $$, esc, icon, toast, debounce, formatMinutes, plural, timeAgo } from "../core/dom.js";
 import { CATALOG_BY_ID, loadCourse, CourseNotFound } from "../data/loader.js";
-import { flatLessons, findLesson, lessonNeighbours, courseProgress, resumeLesson, certificateStatus } from "../core/progress.js";
+import { findLesson, lessonNeighbours, courseProgress, resumeLesson, certificateStatus, guestCanOpen } from "../core/progress.js";
 import { lessonMinutes } from "../core/schema.js";
 import { markdown, inline } from "../core/markdown.js";
 import { gradeAssessment } from "../core/scoring.js";
 import { questionHtml, wireQuestions, readResponse, showFeedback, lockQuestion } from "../components/questions.js";
 import { exerciseHtml, mountExercise } from "../components/exercises.js";
 import { breadcrumbs, progressBar, arrow } from "../components/ui.js";
+import * as account from "../services/account.js";
 
 async function getCourse(id, main) {
   try {
@@ -32,10 +33,11 @@ function finalUnlocked(course, cstate) {
   return course.modules.every((m) => cstate?.assessments?.[m.id]?.passed);
 }
 
-function curriculum(course, cstate, current) {
+function curriculum(course, cstate, current, guest = false) {
   const prog = courseProgress(course, cstate);
-  const item = (href, label, done, isCurrent, extra = "", locked = false) =>
-    `<li><a href="${href}"${isCurrent ? ' aria-current="page"' : ""} class="${locked ? "is-locked" : ""}"><span class="tick${done ? " is-done" : ""}" aria-hidden="true">${done ? icon.check : locked ? icon.lock : ""}</span><span class="cur-label">${label}${done ? '<span class="sr-only"> (completed)</span>' : ""}${locked ? '<span class="sr-only"> (locked)</span>' : ""}</span>${extra}</a></li>`;
+  const needsSignIn = (kind, id) => guest && !guestCanOpen(course, { kind, id });
+  const item = (href, label, done, isCurrent, extra = "", locked = false, why = "locked") =>
+    `<li><a href="${href}"${isCurrent ? ' aria-current="page"' : ""} class="${locked ? "is-locked" : ""}"><span class="tick${done ? " is-done" : ""}" aria-hidden="true">${done ? icon.check : locked ? icon.lock : ""}</span><span class="cur-label">${label}${done ? '<span class="sr-only"> (completed)</span>' : ""}${locked ? '<span class="sr-only"> (${why})</span>' : ""}</span>${extra}</a></li>`;
   return `
   <div class="cur-head">
     <a class="cur-course" href="#/course/${course.id}">${esc(course.title)}</a>
@@ -46,21 +48,22 @@ function curriculum(course, cstate, current) {
     .map((m, mi) => {
       const containsCurrent = m.lessons.some((l) => l.id === current) || current === `assess:${m.id}`;
       const done = m.lessons.filter((l) => cstate?.lessons?.[l.id]).length;
-      return `<li class="cur-module"><details${containsCurrent ? " open" : ""}><summary><span class="cur-num">${String(mi + 1).padStart(2, "0")}</span><span>${esc(m.title)}</span><span class="muted small">${done}/${m.lessons.length}</span></summary><ol>
-        ${m.lessons.map((l) => item(`#/learn/${course.id}/${l.id}`, esc(l.title), !!cstate?.lessons?.[l.id], l.id === current)).join("")}
-        ${item(`#/learn/${course.id}/assessment/${m.id}`, "Module assessment", !!cstate?.assessments?.[m.id]?.passed, current === `assess:${m.id}`, "")}
+      const signIn = needsSignIn("assessment", m.id);
+      return `<li class="cur-module"><details${containsCurrent ? " open" : ""}><summary><span class="cur-num">${String(mi + 1).padStart(2, "0")}</span><span>${esc(m.title)}${signIn ? '<span class="cur-access">Needs sign-in</span>' : ""}</span><span class="muted small">${done}/${m.lessons.length}</span></summary><ol>
+        ${m.lessons.map((l) => item(`#/learn/${course.id}/${l.id}`, esc(l.title), !!cstate?.lessons?.[l.id], l.id === current, "", signIn, "needs sign-in")).join("")}
+        ${item(`#/learn/${course.id}/assessment/${m.id}`, "Module assessment", !!cstate?.assessments?.[m.id]?.passed, current === `assess:${m.id}`, "", signIn, "needs sign-in")}
       </ol></details></li>`;
     })
     .join("")}
   </ol>
   <ol class="cur-end">
-    ${item(`#/learn/${course.id}/project`, `Capstone: ${esc(course.project.title)}`, prog.milestonesDone === prog.milestonesTotal, current === "project")}
-    ${item(`#/learn/${course.id}/assessment/final`, "Final assessment", !!cstate?.assessments?.final?.passed, current === "assess:final", "", !finalUnlocked(course, cstate))}
-    ${item(`#/certificate/${course.id}`, "Certificate", !!cstate?.completedAt, false, "", !certificateStatus(course, cstate).eligible && !cstate?.completedAt)}
+    ${item(`#/learn/${course.id}/project`, `Capstone: ${esc(course.project.title)}`, prog.milestonesDone === prog.milestonesTotal, current === "project", "", needsSignIn("project"), "needs sign-in")}
+    ${item(`#/learn/${course.id}/assessment/final`, "Final assessment", !!cstate?.assessments?.final?.passed, current === "assess:final", "", guest || !finalUnlocked(course, cstate), guest ? "needs sign-in" : "locked")}
+    ${item(`#/certificate/${course.id}`, "Certificate", !!cstate?.completedAt, false, "", guest || (!certificateStatus(course, cstate).eligible && !cstate?.completedAt), guest ? "needs sign-in" : "locked")}
   </ol></nav>`;
 }
 
-function shell(main, course, cstate, current, centre, side) {
+function shell(main, course, cstate, current, centre, side, guest = false) {
   main.innerHTML = `
   <div class="learn" data-learn>
     <div class="learn-bar">
@@ -68,7 +71,7 @@ function shell(main, course, cstate, current, centre, side) {
       <span class="learn-bar-title">${esc(course.title)}</span>
       ${side ? `<button class="btn btn-ghost btn-sm" type="button" data-toggle="side" aria-controls="learn-side" aria-expanded="false">${icon.note} Notes &amp; tools</button>` : ""}
     </div>
-    <aside class="learn-nav" id="learn-nav" aria-label="Course curriculum">${curriculum(course, cstate, current)}</aside>
+    <aside class="learn-nav" id="learn-nav" aria-label="Course curriculum">${curriculum(course, cstate, current, guest)}</aside>
     <article class="learn-main">${centre}</article>
     ${side ? `<aside class="learn-side" id="learn-side" aria-label="Lesson tools">${side}</aside>` : ""}
     <div class="learn-scrim" data-scrim hidden></div>
@@ -101,15 +104,61 @@ function shell(main, course, cstate, current, centre, side) {
   return learn;
 }
 
-/* ---------------------------------------------------------------- views */
+/* ----------------------------------------------------------- save prompt */
 
-export async function resume({ main, params, store, navigate }) {
-  const course = await getCourse(params.course, main);
-  if (!course) return;
-  navigate(`#/learn/${course.id}/${resumeLesson(course, store.course(course.id))}`, { replace: true });
+/** A guest has finished a lesson and hasn't yet answered the "save this" prompt. */
+const wantsSavePrompt = (store) => account.isConfigured() && !account.isUnconfirmed() && !store.savePromptAnswered() && Object.values(store.get().courses).some((c) => Object.keys(c.lessons).length);
+
+/**
+ * One quiet, non-modal offer to sign in, placed in the page after `anchor`.
+ * It is shown on one page only: "Not now" or simply moving on both count as an
+ * answer, and it doesn't come back (reloading isn't moving on). Returns a
+ * cleanup function.
+ */
+function mountSavePrompt(anchor, store) {
+  if (!anchor || $("[data-save-prompt]")) return null;
+  anchor.insertAdjacentHTML(
+    "afterend",
+    `<aside class="save-prompt" data-save-prompt aria-labelledby="save-h">
+      <span class="star" aria-hidden="true"></span>
+      <div>
+        <h2 id="save-h">Save this and continue on any device</h2>
+        <p>Your progress is in this browser only. Sign in with Google, free, to keep it in an account.</p>
+        <div class="actions"><button class="btn btn-sm" type="button" data-save-signin>Continue with Google</button><button class="btn btn-ghost btn-sm" type="button" data-save-later>Not now</button></div>
+        <p class="small" role="status" data-save-status></p>
+      </div>
+    </aside>`,
+  );
+  const el = $("[data-save-prompt]");
+  const shownAt = location.hash;
+  $("[data-save-later]", el).addEventListener("click", () => {
+    store.answerSavePrompt();
+    el.remove();
+    const next = $("[data-next]") || $("main h1");
+    if (next?.tagName === "H1") next.tabIndex = -1;
+    next?.focus({ preventScroll: true });
+  });
+  $("[data-save-signin]", el).addEventListener("click", async () => {
+    if (account.syncStatus().auth !== "signed-out") return void (location.hash = "#/account"); // sign-in isn't ready: that page explains
+    try {
+      await account.signIn();
+    } catch (e) {
+      const status = $("[data-save-status]", el);
+      if (status) status.textContent = account.describeAuthError(e);
+    }
+  });
+  return () => location.hash !== shownAt && store.answerSavePrompt();
 }
 
-export async function lesson({ main, params, store, setTitle, navigate }) {
+/* ---------------------------------------------------------------- views */
+
+export async function resume({ main, params, store, navigate, guest }) {
+  const course = await getCourse(params.course, main);
+  if (!course) return;
+  navigate(`#/learn/${course.id}/${resumeLesson(course, store.course(course.id), { guest })}`, { replace: true });
+}
+
+export async function lesson({ main, params, store, setTitle, navigate, guest }) {
   const course = await getCourse(params.course, main);
   if (!course) return;
   const found = findLesson(course, params.lesson);
@@ -164,7 +213,7 @@ export async function lesson({ main, params, store, setTitle, navigate }) {
         <a class="btn ${done ? "btn-primary" : ""}" href="${nextHref}" data-next>${done ? "" : "Complete & "}continue<span class="sr-only">: ${esc(nextLabel)}</span> ${arrow}</a>
       </div>
     </nav>
-    <p class="small muted lesson-next-hint">Up next: ${esc(nextLabel)}. You can move between lessons freely — completing a lesson only records your progress.</p>`;
+    <p class="small muted lesson-next-hint">Up next: ${esc(nextLabel)}. ${guest ? "Every lesson in this module is open, so take them in any order." : "You can move between lessons freely — completing a lesson only records your progress."}</p>`;
 
   const resources = [...(l.resources || []), ...course.resources.slice(0, 4)];
   const side = `
@@ -187,8 +236,9 @@ export async function lesson({ main, params, store, setTitle, navigate }) {
       <ul class="resource-list small">${resources.map((r) => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)} ↗</a>${r.note ? `<span class="muted">${esc(r.note)}</span>` : ""}</li>`).join("")}</ul>
     </div>`;
 
-  const learn = shell(main, course, cstate, l.id, centre, side);
+  const learn = shell(main, course, cstate, l.id, centre, side, guest);
   const cleanups = [];
+  if (guest && wantsSavePrompt(store)) cleanups.push(mountSavePrompt($(".lesson-head", learn), store));
 
   // Exercise
   if (l.exercise) {
@@ -239,7 +289,8 @@ export async function lesson({ main, params, store, setTitle, navigate }) {
     markDone(now);
     e.currentTarget.setAttribute("aria-pressed", String(now));
     e.currentTarget.innerHTML = now ? `${icon.check} Completed` : "Mark as complete";
-    $("#learn-nav", learn).innerHTML = curriculum(course, store.course(course.id), l.id);
+    $("#learn-nav", learn).innerHTML = curriculum(course, store.course(course.id), l.id, guest);
+    if (now && guest && wantsSavePrompt(store)) cleanups.push(mountSavePrompt($(".lesson-next-hint", learn), store));
     toast(now ? "Lesson marked complete" : "Marked as not complete");
   });
   $("[data-next]", learn).addEventListener("click", () => {
@@ -298,7 +349,7 @@ export function maybeCompleteCourse(course, store) {
   }
 }
 
-export async function assessment({ main, params, store, setTitle }) {
+export async function assessment({ main, params, store, setTitle, guest }) {
   const course = await getCourse(params.course, main);
   if (!course) return;
   const isFinal = params.module === "final";
@@ -347,7 +398,8 @@ export async function assessment({ main, params, store, setTitle }) {
       <div class="assess-submit"><button class="btn btn-primary" type="submit">Submit answers</button><span class="small muted" data-unanswered aria-live="polite"></span></div>
     </form>
     <div data-result></div>`;
-  const learn = shell(main, course, cstate, `assess:${id}`, centre, null);
+  const learn = shell(main, course, cstate, `assess:${id}`, centre, null, guest);
+  const dropPrompt = guest && wantsSavePrompt(store) ? mountSavePrompt($(".lesson-head", learn), store) : null;
   const form = $("[data-assessment]", learn);
   wireQuestions(form);
   form.addEventListener("submit", (e) => {
@@ -374,7 +426,7 @@ export async function assessment({ main, params, store, setTitle }) {
     maybeCompleteCourse(course, store);
     const nextModule = !isFinal && course.modules[mi + 1];
     const nextHref = isFinal ? `#/certificate/${course.id}` : nextModule ? `#/learn/${course.id}/${nextModule.lessons[0].id}` : `#/learn/${course.id}/project`;
-    const nextLabel = isFinal ? "View certificate status" : nextModule ? `Start module ${mi + 2}` : "Go to the capstone project";
+    const nextLabel = isFinal ? "View certificate status" : `${guest ? "Sign in to " : ""}${nextModule ? `${guest ? "start" : "Start"} module ${mi + 2}` : `${guest ? "open" : "Go to"} the capstone project`}`;
     const wrong = result.results.map((r, i) => (r.scored && !r.correct ? i + 1 : null)).filter(Boolean);
     $("[data-result]", learn).innerHTML = `
       <section class="assess-result ${result.passed ? "is-pass" : "is-fail"}" role="status" tabindex="-1">
@@ -388,10 +440,11 @@ export async function assessment({ main, params, store, setTitle }) {
     const res = $(".assess-result", learn);
     res.scrollIntoView({ block: "center" });
     res.focus({ preventScroll: true });
-    $("[data-retry]", learn).addEventListener("click", () => assessment({ main, params, store, setTitle }));
+    $("[data-retry]", learn).addEventListener("click", () => assessment({ main, params, store, setTitle, guest }));
     $("[data-jump]", learn)?.addEventListener("click", (ev) => qels[Number(ev.currentTarget.dataset.jump) - 1].scrollIntoView({ block: "center" }));
-    $("#learn-nav", learn).innerHTML = curriculum(course, store.course(course.id), `assess:${id}`);
+    $("#learn-nav", learn).innerHTML = curriculum(course, store.course(course.id), `assess:${id}`, guest);
   });
+  return dropPrompt;
 }
 
 export async function project({ main, params, store, setTitle }) {

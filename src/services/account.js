@@ -7,10 +7,15 @@
  *   certificates/{certId}  → server-written verified records (read-only to clients)
  *
  * When Firebase isn't configured (FIREBASE_CONFIG empty) the Academy stays in
- * guest mode and learning features are not gated.
+ * guest mode and nothing is gated. When it is, guests can still learn: what
+ * they may open is decided by guestCanOpen() in core/progress.js.
  */
 import { FIREBASE_CONFIG, FIREBASE_SDK_VERSION } from "../config/firebase-config.js";
 import { createSyncEngine } from "../core/sync-engine.js";
+import { STORAGE_KEY, HOLDING_KEY, accountKey } from "../core/store.js";
+
+/** How long a returning learner waits for sign-in to be confirmed before the page opens anyway. */
+export const CONFIRM_WAIT_MS = 8000;
 
 const listeners = new Set();
 let fb = null;
@@ -22,14 +27,27 @@ let authStatus = isConfigured() ? "initializing" : "unconfigured";
 let authError = null;
 let signingIn = false;
 let pendingUid = null;
+let restoring = false; // someone was probably signed in here; not confirmed yet
+let slow = false; // still no answer after CONFIRM_WAIT_MS
+let switching = false; // between two learners' data: don't announce half-finished states
+let authSeq = 0;
 let readyResolve;
 let readyPromise = new Promise((r) => (readyResolve = r));
 
 export function isConfigured() {
   return !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId && FIREBASE_CONFIG.authDomain && FIREBASE_CONFIG.appId);
 }
-/** Learning features require sign-in only when accounts are configured. */
-export const requiresSignIn = () => isConfigured();
+/**
+ * "member": everything is open (signed in, or accounts are off).
+ * "restoring": probably signed in; wait for ready() before using personal data.
+ * "guest": not signed in, or we couldn't confirm it.
+ */
+export function access() {
+  if (!isConfigured() || authStatus === "signed-in") return "member";
+  return restoring ? "restoring" : "guest";
+}
+/** True when showing an account's copy on this device without a confirmed sign-in (e.g. offline). */
+export const isUnconfirmed = () => isConfigured() && authStatus !== "signed-in" && !!store && store.key() !== STORAGE_KEY;
 export const currentUser = () => user;
 export const isSigningIn = () => signingIn;
 export const onChange = (fn) => (listeners.add(fn), () => listeners.delete(fn));
@@ -38,30 +56,35 @@ export const ready = () => readyPromise;
 
 export function syncStatus() {
   const e = engine?.info() || {};
-  return { configured: isConfigured(), auth: authStatus, authError, signingIn, sync: e.status || "signed-out", error: e.error || null, lastSyncedAt: e.lastSyncedAt || 0, dirty: !!e.dirty };
+  return { configured: isConfigured(), auth: authStatus, authError, signingIn, slow, sync: e.status || "signed-out", error: e.error || null, lastSyncedAt: e.lastSyncedAt || 0, dirty: !!e.dirty };
 }
-const emit = () => listeners.forEach((fn) => fn(syncStatus()));
+const emit = () => {
+  if (!switching) listeners.forEach((fn) => fn(syncStatus()));
+};
 let settled = false;
 const settle = () => {
   settled = true;
   readyResolve?.();
 };
 function resetReady() {
+  if (!settled) return; // pages are already waiting on the current promise
   settled = false;
   readyPromise = new Promise((r) => (readyResolve = r));
 }
 /** True once auth and (if signed in) the initial account load have resolved. */
 export const isReady = () => settled;
 
+let sdkLoader = importSdk;
 async function loadSdk() {
-  if (fb) return fb;
+  return (fb ||= await sdkLoader());
+}
+async function importSdk() {
   const base = `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}`;
   const [app, auth, firestore] = await Promise.all([import(`${base}/firebase-app.js`), import(`${base}/firebase-auth.js`), import(`${base}/firebase-firestore.js`)]);
   const instance = app.initializeApp(FIREBASE_CONFIG);
   // Local persistence keeps learners signed in across reloads and browser restarts.
   const authApi = auth.initializeAuth(instance, { persistence: [auth.indexedDBLocalPersistence, auth.browserLocalPersistence], popupRedirectResolver: auth.browserPopupRedirectResolver });
-  fb = { auth, firestore, authApi, db: firestore.getFirestore(instance) };
-  return fb;
+  return { auth, firestore, authApi, db: firestore.getFirestore(instance) };
 }
 
 /* ------------------------------------------------------- Firestore backend */
@@ -103,9 +126,36 @@ function firestoreBackend() {
 /* ------------------------------------------------------------------- auth */
 const toUser = (u) => ({ uid: u.uid, displayName: u.displayName || "", email: u.email || "", photoURL: u.photoURL || "" });
 
-/** Start account services. Safe to call when not configured. */
-export async function init(appStore) {
+/**
+ * Call before the first render. If someone was signed in here last time, use
+ * their data on this device straight away, so guest progress is never shown as
+ * theirs and nothing they do is written to the guest bucket.
+ */
+export function restoreSession(appStore, { waitMs = CONFIRM_WAIT_MS } = {}) {
   store = appStore;
+  if (!isConfigured()) return;
+  const bucket = store.expectedBucket();
+  restoring = bucket !== STORAGE_KEY;
+  store.useBucket(bucket);
+  setTimeout(() => {
+    if (authStatus !== "initializing") return;
+    slow = true;
+    stopWaiting();
+  }, waitMs);
+}
+
+/** Sign-in is slow or unavailable: open the pages that don't need it. */
+function stopWaiting() {
+  restoring = false;
+  if (store.key() === HOLDING_KEY) store.useBucket(STORAGE_KEY);
+  settle();
+  emit();
+}
+
+/** Start account services. Safe to call when not configured. `loader` replaces the Firebase SDK in tests. */
+export async function init(appStore, { loader } = {}) {
+  store = appStore;
+  if (loader) sdkLoader = loader;
   if (!isConfigured()) {
     settle();
     emit();
@@ -118,6 +168,7 @@ export async function init(appStore) {
     engine.onRemoteDeleted(() => {
       authError = "Your Academy account was deleted on another device, so you've been signed out.";
       user = null;
+      becomeGuest();
       auth.signOut(authApi).catch(() => {});
     });
     // Complete a redirect sign-in (the popup fallback) if one is in progress.
@@ -135,29 +186,53 @@ export async function init(appStore) {
     console.warn(e);
     authStatus = "error";
     authError = "Couldn't load sign-in. Check your connection and reload the page.";
-    settle();
-    emit();
+    stopWaiting();
   }
 }
 
+/** Nobody is signed in: use the guest bucket. Account copies on this device are left as they are. */
+function becomeGuest() {
+  user = null;
+  pendingUid = null;
+  restoring = false;
+  switching = false;
+  authStatus = "signed-out";
+  store.useBucket(STORAGE_KEY);
+  store.rememberSession(null);
+  settle();
+  emit();
+}
+
+/** Save open work, upload it, then let go of the current account's data. */
+async function leaveAccount() {
+  switching = true;
+  store.prepareSwitch();
+  return engine.stop({ clearCache: true });
+}
+
 async function handleAuth(u) {
+  const seq = ++authSeq;
   if (!u) {
-    if (user) await engine.stop({ clearCache: true });
-    user = null;
-    pendingUid = null;
-    authStatus = "signed-out";
-    settle();
-    emit();
+    if (user) await leaveAccount();
+    if (seq === authSeq) becomeGuest();
     return;
   }
   if (user && user.uid === u.uid && authStatus === "signed-in") return;
-  if (user && user.uid !== u.uid) await engine.stop({ clearCache: true }); // account switch
+  const returning = authStatus === "initializing" && store.key() === accountKey(u.uid);
+  if (user && user.uid !== u.uid) {
+    await leaveAccount(); // account switch
+    if (seq !== authSeq) return;
+  }
   user = toUser(u);
   authError = null;
-  if (engine.guestNeedsDecision(u.uid)) {
+  store.rememberSession(u.uid);
+  if (engine.guestNeedsDecision(u.uid, { returning })) {
     // Ask before moving this browser's guest progress into the account.
     pendingUid = u.uid;
     authStatus = "needs-migration";
+    restoring = false;
+    switching = false;
+    if (store.key() !== accountKey(u.uid)) store.useBucket(STORAGE_KEY);
     emit();
     return;
   }
@@ -171,12 +246,14 @@ async function begin(uid, importGuest) {
   resetReady();
   authStatus = "signed-in";
   pendingUid = null;
+  restoring = false;
+  switching = false;
   const started = engine.start(uid, { importGuest });
   emit();
   try {
     await started;
     const s = store.get();
-    if (!s.profile.displayName && user?.displayName) store.setDisplayName(user.displayName);
+    if (store.key() === accountKey(uid) && !s.profile.displayName && user?.displayName) store.setDisplayName(user.displayName);
   } finally {
     settle();
     emit();
@@ -234,10 +311,17 @@ export async function signIn() {
 /** Sign out. Returns { unsynced } — true when changes couldn't be uploaded (kept on this device). */
 export async function signOut() {
   if (!fb || !user) return { unsynced: false };
-  const result = await engine.stop({ clearCache: true });
-  resetReady();
+  const leaving = user;
+  const result = await leaveAccount();
   user = null;
-  await fb.auth.signOut(fb.authApi);
+  try {
+    await fb.auth.signOut(fb.authApi);
+  } catch (e) {
+    user = leaving; // still signed in: carry on with the account
+    await begin(leaving.uid, false);
+    throw e;
+  }
+  becomeGuest();
   return result;
 }
 
@@ -262,9 +346,21 @@ export async function deleteAccount() {
     if (POPUP_FALLBACK.has(e?.code)) throw Object.assign(new Error("Allow pop-ups for this site to confirm account deletion."), { code: e.code });
     throw e;
   }
-  await engine.deleteRemote();
-  await auth.deleteUser(current);
-  user = null;
+  switching = true;
+  try {
+    await engine.deleteRemote();
+  } catch (e) {
+    switching = false;
+    throw e;
+  }
+  try {
+    await auth.deleteUser(current);
+  } catch {
+    await auth.signOut(authApi).catch(() => {});
+    becomeGuest();
+    throw Object.assign(new Error("Your learning data was deleted, but your sign-in couldn't be removed. Sign in and try again to finish."), { code: "academy/partial-delete" });
+  }
+  becomeGuest();
 }
 
 /** Look up a server-verified certificate. */

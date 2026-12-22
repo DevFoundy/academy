@@ -15,6 +15,23 @@ export const LEGACY_DONE_KEY = "devfoundy-academy:legacy-migrated";
  * cache so one learner's progress can never appear in (or merge into) another's.
  */
 export const accountKey = (uid) => `${STORAGE_KEY}:u:${uid}`;
+/**
+ * Who was signed in when this browser last heard from the sign-in service:
+ * a uid, or NO_SESSION. Lets a returning learner start in their own bucket
+ * instead of the guest one while sign-in is still being confirmed.
+ */
+export const SESSION_KEY = "devfoundy-academy:session";
+export const NO_SESSION = "none";
+/** An empty, never-saved bucket for when we can't yet tell whose browser this is. */
+export const HOLDING_KEY = `${STORAGE_KEY}:holding`;
+/** Set once a guest has answered (or passed by) the "save this" prompt. */
+export const SAVE_PROMPT_KEY = "devfoundy-academy:save-prompt";
+
+/** Store methods that change learner data. A view's handle drops these once the bucket has changed. */
+const WRITES = [
+  "update", "replace", "reset", "setTheme", "visitLesson", "setLessonComplete", "recordCheck", "recordPractice", "recordExercise",
+  "recordAssessment", "setMilestone", "markCourseComplete", "setNote", "toggleBookmark", "setDisplayName", "saveCertificate", "saveLab",
+];
 
 export function createStore(storage = globalThis.localStorage, key = STORAGE_KEY) {
   let state = emptyState();
@@ -22,6 +39,7 @@ export function createStore(storage = globalThis.localStorage, key = STORAGE_KEY
   let replacingFromSync = false;
   const listeners = new Set();
   const persistHooks = new Set();
+  const switchHooks = new Set();
 
   function read() {
     try {
@@ -34,6 +52,7 @@ export function createStore(storage = globalThis.localStorage, key = STORAGE_KEY
   }
 
   function persist() {
+    if (key === HOLDING_KEY) return;
     try {
       storage.setItem(key, JSON.stringify(state));
       writable = true;
@@ -79,10 +98,63 @@ export function createStore(storage = globalThis.localStorage, key = STORAGE_KEY
     /** Switch to another bucket (guest ↔ account) and load it. Notifies subscribers. */
     useBucket(next) {
       if (next === key) return state;
+      api.prepareSwitch(); // while the old bucket is still current
       key = next;
       read();
       listeners.forEach((l) => l(state));
       return state;
+    },
+    /** Runs before the bucket changes, so an open page can save half-finished work where it belongs. */
+    onBeforeSwitch: (fn) => (switchHooks.add(fn), () => switchHooks.delete(fn)),
+    prepareSwitch: () => switchHooks.forEach((fn) => fn()),
+    /**
+     * A handle for one page view. It reads like the store, but its writes stop
+     * once the bucket has changed, so a late save from a page opened as one
+     * learner can never land in another learner's (or the guest's) data.
+     */
+    forView() {
+      const bound = key;
+      const view = Object.create(api);
+      for (const name of WRITES) view[name] = (...args) => (key === bound ? api[name](...args) : undefined);
+      return view;
+    },
+
+    /** Record the sign-in service's answer: a uid, or null for nobody. */
+    rememberSession(uid) {
+      try {
+        storage.setItem(SESSION_KEY, uid || NO_SESSION);
+      } catch {}
+    },
+    /**
+     * The bucket to use before sign-in is confirmed: the last account's, the
+     * guest's, or HOLDING_KEY when this browser holds account copies from
+     * before sessions were recorded and we can't tell which one applies.
+     */
+    expectedBucket() {
+      try {
+        const session = storage.getItem(SESSION_KEY);
+        if (session) return session === NO_SESSION ? STORAGE_KEY : accountKey(session);
+        const prefix = accountKey("");
+        const keys = Array.from({ length: storage.length || 0 }, (_, i) => storage.key(i));
+        const copies = keys.filter((k) => k?.startsWith(prefix) && !k.slice(prefix.length).includes(":"));
+        if (!copies.length) return STORAGE_KEY;
+        // Signing out removes a fully synced copy, so a single synced copy means "still signed in".
+        return copies.length === 1 && !storage.getItem(`${copies[0]}:dirty`) ? copies[0] : HOLDING_KEY;
+      } catch {
+        return STORAGE_KEY;
+      }
+    },
+    savePromptAnswered() {
+      try {
+        return !!storage.getItem(SAVE_PROMPT_KEY);
+      } catch {
+        return true; // can't remember an answer, so don't keep asking
+      }
+    },
+    answerSavePrompt() {
+      try {
+        storage.setItem(SAVE_PROMPT_KEY, "1");
+      } catch {}
     },
     /** Read another bucket without switching to it. */
     peekBucket(other) {
@@ -232,6 +304,7 @@ export function createStore(storage = globalThis.localStorage, key = STORAGE_KEY
       }
     },
     migrateFromLegacy(legacyMap) {
+      if (key !== STORAGE_KEY) return null; // an account may have become current since hasLegacy()
       try {
         const v1 = JSON.parse(storage.getItem(LEGACY_KEY));
         if (!v1) return null;

@@ -19,7 +19,7 @@ function lessonTitle(entry, lessonId) {
   return null;
 }
 
-export default function dashboard({ main, store, query, setTitle }) {
+export default function dashboard({ main, store, query, setTitle, guest }) {
   setTitle("My learning");
   const tab = TABS.some(([id]) => id === query.tab) ? query.tab : "overview";
   const state = store.get();
@@ -48,7 +48,7 @@ export default function dashboard({ main, store, query, setTitle }) {
           ? `<div class="dash-courses">${inProgress
               .map(({ entry, c }) => {
                 const p = courseProgress(entry, c);
-                const next = resumeLesson(entry, c);
+                const next = resumeLesson(entry, c, { guest });
                 const t = lessonTitle(entry, next);
                 return `<article class="dash-course card-flat">
                 <div class="dash-cover">${coverSvg({ id: entry.id, school: entry.school, title: entry.title, label: courseCode(entry) })}</div>
@@ -139,7 +139,7 @@ export default function dashboard({ main, store, query, setTitle }) {
     <p class="lead">${
       account.currentUser() && account.syncStatus().auth === "signed-in"
         ? `Your progress syncs to your account and follows you to every device. <a class="text-link" href="#/account">Account and sync</a>`
-        : `Your progress is saved in this browser${state.migratedFrom ? " (including progress carried over from the previous Academy)" : ""}. <a class="text-link" href="#/account">Export your data</a> to keep a copy.`
+        : `Your progress is saved in this browser${state.migratedFrom ? " (including progress carried over from the previous Academy)" : ""}. ${account.isUnconfirmed() ? `We can't confirm your sign-in right now, so this is the copy on this device.` : account.isConfigured() ? `<a class="text-link" href="#/account">Sign in or export your data</a> to keep a copy elsewhere.` : `<a class="text-link" href="#/account">Export your data</a> to keep a copy.`}`
     }</p>
   </div>
   <div class="wrap">

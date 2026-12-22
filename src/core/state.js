@@ -199,6 +199,19 @@ export function canonicalJSON(v) {
 }
 export const sameState = (a, b) => canonicalJSON(normalizeState(a)) === canonicalJSON(normalizeState(b));
 
+/**
+ * Short fingerprint of what a learner has done, ignoring theme and display
+ * name. Tells us whether guest progress has changed since a learner chose to
+ * keep it separate.
+ */
+export function progressFingerprint(s) {
+  const { courses, notes, bookmarks, practice, certificates, labs } = normalizeState(s);
+  const text = canonicalJSON({ courses, notes, bookmarks, practice, certificates, labs });
+  let h = 5381;
+  for (let i = 0; i < text.length; i++) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0;
+  return `${text.length.toString(36)}-${h.toString(36)}`;
+}
+
 /** True when a state holds anything worth keeping (used for guest → account migration). */
 export function hasProgress(s) {
   const st = normalizeState(s);

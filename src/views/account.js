@@ -2,6 +2,7 @@
 import { $, esc, toast, download, timeAgo, icon } from "../core/dom.js";
 import { breadcrumbs } from "../components/ui.js";
 import * as account from "../services/account.js";
+import { signInHTML, wireSignIn } from "./login.js";
 import { normalizeState, mergeStates } from "../core/state.js";
 
 const SYNC_LABEL = {
@@ -23,8 +24,12 @@ function summary(state) {
 export default function accountPage({ main, store, setTitle }) {
   setTitle("Account and data");
   let busy = "";
+  let left = false; // the router has moved on; a slow action must not redraw over the new page
+  const accounts = account.isConfigured();
   const draw = () => {
+    if (left) return;
     const s = account.syncStatus();
+    const unconfirmed = account.isUnconfirmed(); // an account's copy on this device, sign-in not confirmed
     const user = s.auth === "signed-in" ? account.currentUser() : null;
     const state = store.get();
     const n = summary(state);
@@ -34,7 +39,7 @@ export default function accountPage({ main, store, setTitle }) {
       ${breadcrumbs([{ label: "Home", href: "#/" }, { label: "Account and data" }])}
       <p class="label" style="margin-top:1.2rem"><span class="star" aria-hidden="true"></span>${user ? "Your account" : "Your data"}</p>
       <h1>${user ? `Hi, <em>${esc((user.displayName || "learner").split(" ")[0])}.</em>` : `Account &amp; <em>data.</em>`}</h1>
-      <p class="lead">${user ? "Your progress, notes and results sync automatically to every device where you sign in with this Google account." : "Accounts aren't enabled on this deployment yet, so progress is saved in this browser only."}</p>
+      <p class="lead">${user ? "Your progress, notes and results sync automatically to every device where you sign in with this Google account." : unconfirmed ? "We can't confirm your sign-in right now. This is the copy of your learning data saved on this device." : accounts ? "You're learning as a guest, so your progress is saved in this browser only. Sign in to keep it in an account, or export a copy." : "Accounts aren't enabled on this deployment yet, so progress is saved in this browser only."}</p>
     </div>
     <div class="wrap grid grid-2 account-grid">
       ${
@@ -65,7 +70,14 @@ export default function accountPage({ main, store, setTitle }) {
         <div class="actions"><button class="btn btn-outline btn-sm" type="button" data-sync ${busy ? "disabled" : ""} ${busy === "sync" ? 'aria-busy="true"' : ""}>${busy === "sync" ? "Syncing…" : "Sync now"}</button></div>
         <p class="small muted">Sync happens automatically a moment after each change, when you come back online, and when you return to this tab.</p>
       </section>`
-          : `<section class="card" aria-labelledby="sync-h">
+          : accounts
+            ? `<section class="card" aria-labelledby="sync-h">
+        <h2 id="sync-h">Sign in</h2>
+        <p class="small">Sign in for later modules, capstone projects, final assessments and certificates, and to carry on from any device. It's free, and there's no new password to remember.</p>
+        ${signInHTML()}
+        <p class="small muted">${n.started ? "We'll ask before adding this browser's guest progress to your account." : "Labs and the first module of every course are open without an account."}</p>
+      </section>`
+            : `<section class="card" aria-labelledby="sync-h">
         <h2 id="sync-h">Sync across devices</h2>
         <div class="notice"><p><strong>Accounts aren't enabled on this deployment yet.</strong> Everything works in guest mode, with progress stored in this browser only. Use “Export my data” to move your progress to another browser. (Site maintainers: see <code>docs/ACCOUNTS_AND_CERTIFICATES.md</code> to enable Google sign-in.)</p></div>
       </section>`
@@ -90,7 +102,7 @@ export default function accountPage({ main, store, setTitle }) {
         </div>
       </section>
 
-      <section class="card danger-zone" aria-labelledby="del-h">
+      ${unconfirmed ? "" : `<section class="card danger-zone" aria-labelledby="del-h">
         <h2 id="del-h">${user ? "Delete account data" : "Delete data"}</h2>
         <p class="small">${
           user
@@ -101,10 +113,11 @@ export default function accountPage({ main, store, setTitle }) {
           <label class="field"><span>Type <strong>DELETE</strong> to confirm</span><input name="confirm" autocomplete="off" /></label>
           <div class="actions"><button class="btn btn-danger btn-sm" type="submit" ${busy ? "disabled" : ""}>${busy === "delete" ? "Deleting…" : user ? "Delete my account and data" : "Delete data from this browser"}</button></div>
         </form>
-      </section>
+      </section>`}
     </div>
     <div class="wrap"><p class="small muted" style="margin-top:2rem">Privacy: the Academy has no analytics or advertising trackers. With an account, your learning data (progress, notes, bookmarks, results, certificates and display name) is stored in Google Cloud Firestore under your account ID and is readable only by you. We receive your Google name, email and profile photo to show them here; we never see your Google password. When you first use Python or SQL exercises, the Pyodide and sql.js runtimes are downloaded from the jsDelivr CDN; your code is not sent anywhere.</p></div>`;
 
+    wireSignIn(main);
     $("[data-signout]", main)?.addEventListener("click", async () => {
       busy = "signout";
       draw();
@@ -147,7 +160,7 @@ export default function accountPage({ main, store, setTitle }) {
         toast("That file couldn't be read. Choose a JSON export from the Academy.");
       }
     });
-    $("[data-delete]", main).addEventListener("submit", async (e) => {
+    $("[data-delete]", main)?.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (e.target.confirm.value.trim() !== "DELETE") {
         toast("Type DELETE to confirm.");
@@ -162,7 +175,7 @@ export default function accountPage({ main, store, setTitle }) {
       } catch (err) {
         console.warn(err);
         const cancelled = /popup-closed|cancelled/.test(err?.code || "");
-        toast(cancelled ? "Deletion cancelled. Nothing was deleted." : err?.message?.startsWith("Allow pop-ups") ? err.message : "Couldn't delete your account data. Nothing was removed; please try again.");
+        toast(cancelled ? "Deletion cancelled. Nothing was deleted." : err?.message?.startsWith("Allow pop-ups") || err?.code === "academy/partial-delete" ? err.message : "Couldn't delete your account data. Nothing was removed; please try again.");
       } finally {
         busy = "";
         draw();
@@ -170,6 +183,16 @@ export default function accountPage({ main, store, setTitle }) {
     });
   };
   draw();
-  const offAccount = account.onChange(draw);
-  return () => offAccount();
+  // Redraw for sign-in and sync news, but never over something being typed.
+  const offAccount = account.onChange(() => {
+    const el = document.activeElement;
+    if (main.contains(el) && el.matches("input:not([type=file])") && account.syncStatus().auth !== "signed-in") return;
+    const signIn = main.contains(el) && el.hasAttribute("data-signin");
+    draw();
+    if (signIn) $("[data-signin]", main)?.focus();
+  });
+  return () => {
+    left = true;
+    offAccount();
+  };
 }

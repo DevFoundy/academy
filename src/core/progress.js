@@ -51,9 +51,27 @@ export function courseProgress(course, cstate) {
   };
 }
 
-/** The lesson to open when the learner presses "Continue". */
-export function resumeLesson(course, cstate) {
-  const list = flatLessons(course);
+/**
+ * The guest access policy: may someone who isn't signed in open this page?
+ * Open: the whole first module (its lessons and its assessment) of every
+ * course. Everything else about a course needs sign-in. Pages that don't exist
+ * are "open" so the page itself can say so. Labs and the dashboard are open to
+ * everyone and don't ask.
+ *
+ * `course`: a full course or a catalogue entry. `page`: { kind, id } with kind
+ * "resume" | "lesson" | "assessment" | "project" | "certificate".
+ */
+export function guestCanOpen(course, { kind, id } = {}) {
+  if (!course || course.status !== "published") return true;
+  if (kind === "resume") return true;
+  if (kind === "lesson") return (findLesson(course, id)?.moduleIndex ?? 0) === 0;
+  if (kind === "assessment") return id !== "final" && course.modules.findIndex((m) => m.id === id) <= 0;
+  return false;
+}
+
+/** The lesson to open when the learner presses "Continue". `guest`: stay within the lessons guests can open. */
+export function resumeLesson(course, cstate, { guest = false } = {}) {
+  const list = flatLessons(course).filter((x) => !guest || x.moduleIndex === 0);
   if (!list.length) return null;
   const c = cstate || {};
   const doneSet = new Set(Object.keys(c.lessons || {}));

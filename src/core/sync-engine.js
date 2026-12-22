@@ -20,7 +20,7 @@
  *   remove(uid)
  * Errors with code "unavailable"/"deadline-exceeded"/"offline" mean offline.
  */
-import { mergeStates, normalizeState, sameState, canonicalJSON, hasProgress } from "./state.js";
+import { mergeStates, normalizeState, sameState, canonicalJSON, hasProgress, progressFingerprint } from "./state.js";
 import { STORAGE_KEY, accountKey } from "./store.js";
 
 export const MAX_DOC_BYTES = 900_000; // Firestore limit is 1 MiB per document; keep headroom.
@@ -215,10 +215,18 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
     onChange: (fn) => (listeners.add(fn), () => listeners.delete(fn)),
     isDirty,
 
-    /** Does this browser's guest bucket hold progress not yet linked to `forUid`? */
-    guestNeedsDecision(forUid) {
+    /**
+     * Does this browser's guest bucket hold progress `forUid` hasn't been asked
+     * about? Asked again only for guest progress made since the last answer.
+     * `returning`: the learner was already signed in when the page loaded.
+     */
+    guestNeedsDecision(forUid, { returning = false } = {}) {
       const guest = store.peekBucket(STORAGE_KEY);
-      return !!guest && hasProgress(guest) && !get(linkedKey(forUid));
+      if (!guest || !hasProgress(guest)) return false;
+      const answer = get(linkedKey(forUid));
+      if (!answer || answer === "merged") return true; // merging empties the guest bucket, so anything here is new
+      if (answer === "kept-separate") return !returning; // saved before fingerprints; start() adds one
+      return answer !== `kept-separate:${progressFingerprint(guest)}`;
     },
 
     /**
@@ -236,10 +244,12 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
       const guest = store.peekBucket(STORAGE_KEY);
       if (guest && hasProgress(guest)) {
         // Remember the decision either way so we don't ask again for this account.
-        set(linkedKey(forUid), importGuest ? "merged" : "kept-separate");
+        set(linkedKey(forUid), importGuest ? "merged" : `kept-separate:${progressFingerprint(guest)}`);
         if (importGuest) {
           store.replace(mergeStates(store.get(), guest)); // a local change → marked dirty, uploaded below
-          store.removeBucket(STORAGE_KEY); // can't be merged into a second account later
+          // Can't be merged into a second account later. If this browser's storage is
+          // full the merged copy wasn't saved, so keep the guest copy as well.
+          if (store.isWritable()) store.removeBucket(STORAGE_KEY);
         }
       }
       emit();

@@ -4,7 +4,7 @@ import { CATALOG_BY_ID, loadCourse } from "../data/loader.js";
 import { SCHOOL_BY_ID, LEVEL_LABEL } from "../data/schools.js";
 import { PATHWAYS } from "../data/pathways.js";
 import { coverSvg } from "../data/covers.js";
-import { courseProgress, resumeLesson, certificateStatus } from "../core/progress.js";
+import { courseProgress, resumeLesson, certificateStatus, guestCanOpen } from "../core/progress.js";
 import { courseStats, lessonMinutes } from "../core/schema.js";
 import { markdown } from "../core/markdown.js";
 import { breadcrumbs, progressBar, schoolChip, levelChip, courseCode, arrow, courseCard } from "../components/ui.js";
@@ -17,6 +17,14 @@ function prereqLinks(ids) {
     })
     .join("");
 }
+
+/** Plain words for guests: what is open now, and what sign-in adds. */
+function guestNote(course) {
+  const rest = course.modules.length - 1;
+  const locked = [rest > 0 ? (rest === 1 ? "module 2" : `modules 2 to ${rest + 1}`) : "", "the capstone project", "the final assessment", "your certificate"].filter(Boolean);
+  return `<p class="access-note"><strong>Module 1 is open: no account needed.</strong> Sign in with Google, free, for ${locked.slice(0, -1).join(", ")} and ${locked.at(-1)}.</p>`;
+}
+const accessTag = (open) => `<span class="access-tag${open ? " is-open" : ""}">${open ? "Open now" : "Needs sign-in"}</span>`;
 
 function draftPage(entry, main, state) {
   const s = SCHOOL_BY_ID.get(entry.school);
@@ -45,7 +53,7 @@ function draftPage(entry, main, state) {
   </div>`;
 }
 
-export default async function coursePage({ main, params, store, setTitle }) {
+export default async function coursePage({ main, params, store, setTitle, guest }) {
   const entry = CATALOG_BY_ID.get(params.id);
   const state = store.get();
   if (!entry) {
@@ -59,7 +67,7 @@ export default async function coursePage({ main, params, store, setTitle }) {
   const cstate = state.courses[entry.id];
   const prog = courseProgress(course, cstate);
   const stats = courseStats(course);
-  const resume = resumeLesson(course, cstate);
+  const resume = resumeLesson(course, cstate, { guest });
   const cert = certificateStatus(course, cstate);
   const s = SCHOOL_BY_ID.get(course.school);
   const paths = PATHWAYS.filter((p) => p.courses.includes(course.id));
@@ -112,14 +120,16 @@ export default async function coursePage({ main, params, store, setTitle }) {
 
       <section id="syllabus" aria-labelledby="syl-h">
         <div class="row"><h2 id="syl-h">Syllabus</h2><span class="spacer"></span><button class="btn btn-ghost btn-sm" type="button" data-expand>Expand all</button></div>
+        ${guest ? guestNote(course) : ""}
         <ol class="syllabus">
           ${course.modules
             .map((m, mi) => {
               const done = m.lessons.filter((l) => cstate?.lessons?.[l.id]).length;
               const a = cstate?.assessments?.[m.id];
+              const open = guestCanOpen(course, { kind: "assessment", id: m.id });
               const mins = m.lessons.reduce((t, l) => t + lessonMinutes(l), 0);
               return `<li class="syl-module"><details${mi === 0 ? " open" : ""}>
-                <summary><span class="syl-num">${String(mi + 1).padStart(2, "0")}</span><span class="syl-title"><strong>${esc(m.title)}</strong><span class="muted small">${esc(m.summary)}</span></span><span class="syl-meta small">${done}/${m.lessons.length} · ${formatMinutes(mins)}</span></summary>
+                <summary><span class="syl-num">${String(mi + 1).padStart(2, "0")}</span><span class="syl-title"><strong>${esc(m.title)}</strong><span class="muted small">${esc(m.summary)}</span>${guest ? accessTag(open) : ""}</span><span class="syl-meta small">${done}/${m.lessons.length} · ${formatMinutes(mins)}</span></summary>
                 <ol class="syl-lessons">
                   ${m.lessons
                     .map(
@@ -131,8 +141,8 @@ export default async function coursePage({ main, params, store, setTitle }) {
               </details></li>`;
             })
             .join("")}
-          <li class="syl-module syl-end"><a href="#/learn/${course.id}/project"><span class="syl-num">P</span><span class="syl-title"><strong>Capstone: ${esc(course.project.title)}</strong><span class="muted small">${course.project.milestones.length} milestones · ${course.project.testCases.length} test cases · rubric-assessed</span></span><span class="syl-meta small">${formatMinutes(course.project.estimatedMinutes)}</span></a></li>
-          <li class="syl-module syl-end"><a href="#/learn/${course.id}/assessment/final"><span class="syl-num">F</span><span class="syl-title"><strong>Final assessment</strong><span class="muted small">${course.final.questions.length} questions · pass mark ${Math.round((course.final.passMark || 0.7) * 100)}%</span></span><span class="syl-meta small">${cstate?.assessments?.final?.passed ? "Passed" : ""}</span></a></li>
+          <li class="syl-module syl-end"><a href="#/learn/${course.id}/project"><span class="syl-num">P</span><span class="syl-title"><strong>Capstone: ${esc(course.project.title)}</strong><span class="muted small">${course.project.milestones.length} milestones · ${course.project.testCases.length} test cases · rubric-assessed</span>${guest ? accessTag(false) : ""}</span><span class="syl-meta small">${formatMinutes(course.project.estimatedMinutes)}</span></a></li>
+          <li class="syl-module syl-end"><a href="#/learn/${course.id}/assessment/final"><span class="syl-num">F</span><span class="syl-title"><strong>Final assessment</strong><span class="muted small">${course.final.questions.length} questions · pass mark ${Math.round((course.final.passMark || 0.7) * 100)}%</span>${guest ? accessTag(false) : ""}</span><span class="syl-meta small">${cstate?.assessments?.final?.passed ? "Passed" : ""}</span></a></li>
         </ol>
       </section>
 
