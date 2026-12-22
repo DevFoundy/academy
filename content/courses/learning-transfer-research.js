@@ -4551,7 +4551,7 @@ Answer each prompt from memory, then check the module.
 - [Evaluating Learning Interventions](#/course/evaluating-learning-interventions) takes the design and analysis skills from modules 5 and 6 further, including effect sizes, power and implementation.
 - [Design an Evidence-Informed Lesson](#/course/design-an-evidence-informed-lesson) asks you to combine transfer design with the rest of the track in a complete lesson.
 - The [Instructional Design track](#/courses?track=Instructional%20Design) applies these ideas to whole courses and programmes.
-- [Teaching & Facilitation](#/courses?track=Teaching%20%26%20Facilitation) focuses on putting comparison, bridging and retrieval into live teaching.`,
+- [Education & Learning Design](#/courses?school=education) focuses on putting comparison, bridging and retrieval into live teaching.`,
           keyTerms: [
             {
               term: "Transfer profile",

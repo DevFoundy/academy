@@ -2336,7 +2336,7 @@ Continue the Learning Science track:
 - [Designing Practice Activities](#/course/designing-practice-activities) turns retrieval and spacing into complete practice sets for teaching.
 - [Feedback that Improves Learning](#/course/feedback-that-improves-learning) goes deeper into the feedback that makes retrieval work.
 
-If you teach or design learning, the [Instructional Design track](#/courses?track=Instructional%20Design) and [Teaching & Facilitation](#/courses?track=Teaching%20%26%20Facilitation) apply these ideas to course and session design.`,
+If you teach or design learning, the [Instructional Design track](#/courses?track=Instructional%20Design) and [Education & Learning Design](#/courses?school=education) apply these ideas to course and session design.`,
           keyTerms: [
             {
               term: "Revision guide",

@@ -3420,7 +3420,7 @@ Answer each prompt from memory before checking your notes. Write your answers do
 - [Evaluating Learning Interventions](#/course/evaluating-learning-interventions): judge whether a change to your feedback practice really worked.
 - [Design an Evidence-Informed Lesson](#/course/design-an-evidence-informed-lesson): combine feedback with the other principles in this track.
 
-For related tracks, browse the [Instructional Design track](#/courses?track=Instructional%20Design) and [Teaching & Facilitation](#/courses?track=Teaching%20%26%20Facilitation).`,
+For related tracks, browse the [Instructional Design track](#/courses?track=Instructional%20Design) and [Education & Learning Design](#/courses?school=education).`,
           keyTerms: [
             {
               term: "Uptake",

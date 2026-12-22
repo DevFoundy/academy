@@ -4578,7 +4578,7 @@ Answer each prompt from memory first, then check the relevant lesson. Retrieval 
 
 - [Design an Evidence-Informed Lesson](#/course/design-an-evidence-informed-lesson), the final course in this track, applies the evidence-reading skills from this course to planning teaching.
 - [Instructional Design track](#/courses?track=Instructional%20Design) for designing courses and materials whose outcomes you can then evaluate.
-- [Teaching & Facilitation](#/courses?track=Teaching%20%26%20Facilitation) for classroom and workshop practice.
+- [Education & Learning Design](#/courses?school=education) for classroom and workshop practice.
 - [Educational Technology](#/courses?track=Educational%20Technology) for digital tools, many of which make phased roll-outs and outcome data easier to collect.
 - [Learning Community Leadership](#/courses?track=Learning%20Community%20Leadership) for leading the professional cultures in which evaluation becomes routine.`,
           keyTerms: [

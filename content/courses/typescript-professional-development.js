@@ -5564,8 +5564,8 @@ Use \`@ts-expect-error\` for negative type tests and an \`Equal\`/\`Expect\` pai
   return body;
 }`,
             answerLine: 4,
-            fix: "  const body: unknown = await res.json(); return ToolSchema.parse(body);",
-            explain: "res.json() returns any, so body is any and is returned as a Tool without any check. Type it as unknown and parse it.",
+            fix: "  const body: unknown = await res.json();",
+            explain: "res.json() returns any, so body is any and is returned as a Tool without any check. Type it as unknown, and the compiler then rejects `return body` until you validate it, for example with the schema's parse function.",
           },
           {
             type: "single",

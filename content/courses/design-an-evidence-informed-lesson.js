@@ -4556,7 +4556,7 @@ You have reached the end of the Learning Science track. To revisit any part of i
 - [Learning Transfer Research](#/course/learning-transfer-research)
 - [Evaluating Learning Interventions](#/course/evaluating-learning-interventions)
 
-To keep going in neighbouring areas, explore the [Instructional Design track](#/courses?track=Instructional%20Design), [Teaching & Facilitation](#/courses?track=Teaching%20%26%20Facilitation), [Educational Technology](#/courses?track=Educational%20Technology) and [Learning Community Leadership](#/courses?track=Learning%20Community%20Leadership).
+To keep going in neighbouring areas, explore the [Instructional Design track](#/courses?track=Instructional%20Design), [Education & Learning Design](#/courses?school=education), [Educational Technology](#/courses?track=Educational%20Technology) and [Learning Community Leadership](#/courses?track=Learning%20Community%20Leadership).
 
 The best next step, though, is the next iteration of your own lesson.`,
           keyTerms: [

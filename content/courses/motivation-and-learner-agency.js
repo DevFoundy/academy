@@ -2290,7 +2290,7 @@ To go further in the Learning Science track:
 - [Spaced Practice Planning](#/course/spaced-practice-planning), which includes a module on habits, motivation and why learners cram.
 - [Evaluating Learning Interventions](#/course/evaluating-learning-interventions), to test whether supports like yours really work.
 
-In related tracks, browse [Teaching & Facilitation](#/courses?track=Teaching%20%26%20Facilitation) for classroom practice and [Instructional Design](#/courses?track=Instructional%20Design) for course design.`,
+In related tracks, browse [Education & Learning Design](#/courses?school=education) for classroom practice and [Instructional Design](#/courses?track=Instructional%20Design) for course design.`,
           keyTerms: [
             {
               term: "Spaced retrieval",

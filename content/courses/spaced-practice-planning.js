@@ -3400,7 +3400,7 @@ Continue the Learning Science track:
 - [Evaluating Learning Interventions](#/course/evaluating-learning-interventions) extends Module 6 into proper study design and effect sizes.
 - [Design an Evidence-Informed Lesson](#/course/design-an-evidence-informed-lesson) brings spacing, retrieval and feedback together in a complete lesson.
 
-If you design or deliver learning, the [Instructional Design track](#/courses?track=Instructional%20Design), [Teaching & Facilitation](#/courses?track=Teaching%20%26%20Facilitation) and [Educational Technology](#/courses?track=Educational%20Technology) apply these ideas to courses, sessions and tools.`,
+If you design or deliver learning, the [Instructional Design track](#/courses?track=Instructional%20Design), [Education & Learning Design](#/courses?school=education) and [Educational Technology](#/courses?track=Educational%20Technology) apply these ideas to courses, sessions and tools.`,
           keyTerms: [
             {
               term: "Revision guide",

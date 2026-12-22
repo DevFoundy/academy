@@ -3411,7 +3411,7 @@ Answer each prompt from memory before checking the module. Write your answers, t
 - [Evaluating Learning Interventions](#/course/evaluating-learning-interventions): move from small pilots to more rigorous evaluation.
 - [Design an Evidence-Informed Lesson](#/course/design-an-evidence-informed-lesson): bring the whole track together in one lesson design.
 
-To apply these ideas to whole courses and live teaching, browse the [Instructional Design track](#/courses?track=Instructional%20Design) and [Teaching & Facilitation](#/courses?track=Teaching%20%26%20Facilitation).`,
+To apply these ideas to whole courses and live teaching, browse the [Instructional Design track](#/courses?track=Instructional%20Design) and [Education & Learning Design](#/courses?school=education).`,
           keyTerms: [
             {
               term: "Practice design",

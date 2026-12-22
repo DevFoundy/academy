@@ -3338,7 +3338,7 @@ Exact intervals matter less than spacing them out and retrieving rather than rer
 - [Learning Transfer Research](#/course/learning-transfer-research) goes deeper into why ideas fail to carry over to new contexts, and how to design and measure transfer.
 - [Evaluating Learning Interventions](#/course/evaluating-learning-interventions) shows how to judge whether an intervention, such as a refutation text, really worked.
 - [Design an Evidence-Informed Lesson](#/course/design-an-evidence-informed-lesson) brings diagnosis together with other evidence-informed principles in a full lesson design.
-- For classroom technique, browse the [Teaching & Facilitation](#/courses?track=Teaching%20%26%20Facilitation) track. For course and item design, see the [Instructional Design track](#/courses?track=Instructional%20Design).`,
+- For classroom technique, browse the [Education & Learning Design](#/courses?school=education) track. For course and item design, see the [Instructional Design track](#/courses?track=Instructional%20Design).`,
           keyTerms: [
             {
               term: "Diagnostic cycle",
