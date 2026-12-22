@@ -160,3 +160,18 @@ test("the bloom fills petals in turn and never under-draws a started one", () =>
   assert.match(bloom({ percent: 100 }), /is-full/);
   assert.match(bloom({ petals: [1, 0, 0, 0, 0, 0, 0], label: 'a "b"' }), /aria-label="a &quot;b&quot;"/);
 });
+
+test("a combined lab outranks both copies, and merging it again changes nothing", () => {
+  const withCards = (cards, updatedAt) => normalizeState({ version: 2, courses: {}, labs: { review: { cards, updatedAt } } });
+  const a = withCards({ "c/l/0": "1|5|10|1" }, 10);
+  const b = withCards({ "c/l/1": "1|5|10|1" }, 10);
+  const ab = mergeStates(a, b);
+  assert.deepEqual(Object.keys(ab.labs.review.cards).sort(), ["c/l/0", "c/l/1"]);
+  assert.equal(ab.labs.review.updatedAt, 11, "dated after both, so an old tab keeps the full copy");
+  for (const other of [a, b, ab]) {
+    assert.equal(canonicalJSON(mergeStates(ab, other)), canonicalJSON(ab));
+    assert.equal(canonicalJSON(mergeStates(other, ab)), canonicalJSON(ab));
+  }
+  assert.equal(canonicalJSON(mergeStates(b, a)), canonicalJSON(ab));
+  assert.equal(mergeStates(a, a).labs.review.updatedAt, 10, "nothing gained, nothing re-dated");
+});

@@ -65,7 +65,23 @@
     </script>
     <link rel="modulepreload" href="src/main.js" />
     <link rel="modulepreload" href="src/data/catalog.generated.js" />
-    <script type="module" src="src/main.js"></script>
+    <script>
+      /* If src/main.js or a file it needs can't be fetched at all, say so instead of loading for ever. */
+      function appDidNotLoad() {
+        var show = function () {
+          var box = document.querySelector("#main .loading-state");
+          if (!box) return;
+          var offline = navigator.onLine === false;
+          box.setAttribute("role", "alert");
+          box.innerHTML = "<p><strong>The Academy didn't load.</strong> " + (offline ? "You're offline, and this device doesn't have a complete saved copy yet." : "Check your connection and try again.") + " Your progress is safe.</p><button class='btn btn-primary' type='button'>Try again</button>";
+          box.querySelector("button").onclick = function () { location.reload(); };
+          if (offline) addEventListener("online", function () { location.reload(); }, { once: true });
+        };
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", show);
+        else show();
+      }
+    </script>
+    <script type="module" src="src/main.js" onerror="appDidNotLoad()"></script>
   </head>
   <body>
     <a class="skip" href="#main" data-skip>Skip to content</a>

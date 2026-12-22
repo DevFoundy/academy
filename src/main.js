@@ -10,6 +10,7 @@ import { flatLessons, guestCanOpen } from "./core/progress.js";
 import { openPalette } from "./components/palette.js";
 import { reviewSummary } from "./core/review.js";
 import * as account from "./services/account.js";
+import { startOffline } from "./services/offline.js";
 import { accountMenuHTML, wireAccountMenu } from "./components/account-menu.js";
 import { isStaleModuleError, recoverFromStaleModules } from "./core/stale-modules.js";
 import { avatarHtml } from "./components/avatar.js";
@@ -92,9 +93,10 @@ function renderHeader() {
 
 /** Phone tab bar. The review tab shows how many questions are due. */
 let tabRoute = null;
+let tabDue = 0;
 function renderTabs(route = tabRoute) {
   tabRoute = route;
-  const due = reviewSummary(store.get().labs.review).due;
+  const due = (tabDue = reviewSummary(store.get().labs.review).due);
   const on = route?.tab || route?.nav || (route?.pattern === "/" ? "home" : route?.pattern === "/profile" ? "profile" : "");
   const tab = (id, href, label, svg, extra = "") => `<a href="${href}"${on === id ? ' aria-current="page"' : ""}>${svg}<span>${label}</span>${extra}</a>`;
   $("#tabbar").innerHTML = [
@@ -307,6 +309,7 @@ async function route({ background = false } = {}) {
     }
     main.innerHTML = `<div class="wrap page-head"><div class="empty"><h1 style="font-size:var(--step-3)">Something went wrong loading this page</h1><p class="muted">${offline ? "You appear to be offline. Course content loads on demand, so reconnect and try again." : "The page failed to load. Try again, or go back to the catalogue."}</p><div class="actions" style="justify-content:center"><button class="btn" type="button" data-retry>Try again</button><a class="btn btn-outline" href="#/courses">Browse courses</a></div></div></div>`;
     $("[data-retry]", main)?.addEventListener("click", () => route());
+    if (offline) addEventListener("online", () => token === renderToken && route(), { once: true });
   } finally {
     clearTimeout(slow);
   }
@@ -364,8 +367,13 @@ async function boot() {
     const t = st.prefs?.theme;
     if (t && t !== root.dataset.theme) applyTheme(t);
   });
+  // Saves happen on every keystroke of a note, so the tab bar is redrawn only when its number changes.
+  store.onPersist(() => {
+    if (reviewSummary(store.get().labs.review).due !== tabDue) renderTabs();
+  });
   onMediaChange(renderHeader);
   account.init(store).catch((e) => console.warn("Account services unavailable:", e));
+  startOffline();
   window.addEventListener("hashchange", () => route());
   await route();
 

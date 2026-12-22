@@ -212,6 +212,10 @@ function mergeLab(a, b) {
     out.drafts = Object.fromEntries(Object.entries(best).map(([lang, d]) => [lang, d.text]));
     out.draftAt = Object.fromEntries(Object.entries(best).map(([lang, d]) => [lang, d.at]));
   }
+  // A tab still running the previous version keeps whichever lab is newer, whole. Date the combined one after
+  // both, so that tab can't replace it with a copy that is missing days or cards. Merging it again adds nothing.
+  const facts = (lab) => canonicalJSON(["days", "cards", "goal", "goalAt", "on", "onAt"].map((f) => lab[f]));
+  if (facts(out) !== facts(newer(p, q, "updatedAt"))) out.updatedAt = Math.max(num(p.updatedAt), num(q.updatedAt)) + 1;
   return out;
 }
 
