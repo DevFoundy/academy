@@ -1,16 +1,18 @@
 /*
- * Student profile (#/profile): a personal dashboard built only from data the
- * Academy already tracks, plus the profile editor (photo/crop, preset avatars,
+ * Student profile (#/profile): the learner's courses as a garden, their
+ * achievements, learning days and certificates, all from data the Academy
+ * already tracks, plus the profile editor (photo/crop, preset avatars,
  * name, bio, accent, subjects, banner, mascot outfit/expression/animations).
  *
  * Text fields sync through the existing learner-state document (profile/prefs
  * maps). Photos stay on this device: see services/profile-media.js.
  */
-import { $, $$, esc, toast, timeAgo, plural, icon } from "../core/dom.js";
-import { CATALOG_BY_ID } from "../data/loader.js";
+import { $, $$, esc, toast, formatDate, plural, icon } from "../core/dom.js";
 import { SCHOOLS } from "../data/schools.js";
-import { courseProgress, resumeLesson } from "../core/progress.js";
-import { breadcrumbs, progressBar, arrow, emptyState } from "../components/ui.js";
+import { courseProgress } from "../core/progress.js";
+import { achievements, learningStats, learningWeeks } from "../core/achievements.js";
+import { progressBar, arrow } from "../components/ui.js";
+import { bloom } from "../components/bloom.js";
 import { avatarHtml, bannerHtml, accentStyle } from "../components/avatar.js";
 import { ACCENTS, OUTFITS, BANNERS, FAVOURITE_EXPRESSIONS, MASCOT_MODES, BIO_MAX, NAME_MAX, MAX_SUBJECTS, normalizeProfile } from "../core/profile.js";
 import * as media from "../services/profile-media.js";
@@ -18,66 +20,6 @@ import * as account from "../services/account.js";
 
 const SCHOOL_BY_ID = Object.fromEntries(SCHOOLS.map((s) => [s.id, s]));
 const MODE_LABEL = { full: "Animated", still: "Still", off: "Hidden" };
-
-/* ------------------------------------------------------------ real stats */
-
-export function learningStats(state) {
-  const enrolled = Object.entries(state.courses)
-    .map(([id, c]) => ({ entry: CATALOG_BY_ID.get(id), c }))
-    .filter((x) => x.entry && x.entry.status === "published");
-  const assessments = enrolled.flatMap((x) => Object.values(x.c.assessments || {}));
-  const scored = assessments.filter((a) => a.attempts > 0);
-  return {
-    enrolled,
-    inProgress: enrolled.filter((x) => !x.c.completedAt).sort((a, b) => (b.c.lastAt || 0) - (a.c.lastAt || 0)),
-    completed: enrolled.filter((x) => x.c.completedAt),
-    lessonsDone: enrolled.reduce((s, x) => s + Object.keys(x.c.lessons).length, 0),
-    passed: assessments.filter((a) => a.passed).length,
-    attempts: assessments.reduce((s, a) => s + (a.attempts || 0), 0),
-    avgBest: scored.length ? Math.round(scored.reduce((s, a) => s + (a.best || 0), 0) / scored.length) : null,
-    perfect: assessments.filter((a) => a.best === 100).length,
-    exercisesPassed: enrolled.reduce((s, x) => s + Object.values(x.c.exercises || {}).filter((e) => e.passed).length, 0),
-    certificates: Object.values(state.certificates).filter(Boolean),
-    bookmarks: Object.entries(state.bookmarks).filter(([, b]) => b.on).sort((a, b) => b[1].at - a[1].at),
-    notes: Object.values(state.notes).filter((n) => n.text?.trim()).length,
-    schools: new Set(enrolled.map((x) => x.entry.school)).size,
-  };
-}
-
-/** Achievements derived from tracked data only. `have/need` drives the progress label. */
-export function achievements(st) {
-  const a = (id, title, desc, have, need, glyph) => ({ id, title, desc, have: Math.min(have, need), need, got: have >= need, glyph });
-  return [
-    a("first-lesson", "First steps", "Complete your first lesson", st.lessonsDone, 1, "1"),
-    a("ten-lessons", "Ten lessons in", "Complete 10 lessons", st.lessonsDone, 10, "10"),
-    a("fifty-lessons", "Half a hundred", "Complete 50 lessons", st.lessonsDone, 50, "50"),
-    a("hands-on", "Hands on", "Solve an interactive exercise", st.exercisesPassed, 1, "{ }"),
-    a("assessed", "Assessment passed", "Pass a module or final assessment", st.passed, 1, "✓"),
-    a("perfect", "Perfect score", "Score 100% on an assessment", st.perfect, 1, "100"),
-    a("notes", "Note taker", "Write notes on 5 lessons", st.notes, 5, "✎"),
-    a("curator", "Curator", "Bookmark 5 lessons", st.bookmarks.length, 5, "★"),
-    a("explorer", "Explorer", "Start courses in 3 different schools", st.schools, 3, "✳"),
-    a("course", "Course complete", "Finish a whole course", st.completed.length, 1, "◎"),
-    a("certified", "Certified", "Earn a certificate", st.certificates.length, 1, "✦"),
-  ];
-}
-
-function lessonInfo(entry, lessonId) {
-  for (const m of entry?.modules || []) for (const l of m.lessons) if (l.id === lessonId) return { lesson: l.title, module: m.title };
-  return null;
-}
-
-function recentActivity(state, limit = 8) {
-  const items = [
-    ...state.recent.map((r) => {
-      const entry = CATALOG_BY_ID.get(r.course);
-      const t = lessonInfo(entry, r.lesson);
-      return t && { at: r.at, html: `Studied <a href="#/learn/${esc(r.course)}/${esc(r.lesson)}">${esc(t.lesson)}</a> <span class="muted">· ${esc(entry.title)}</span>`, kind: "lesson" };
-    }),
-    ...state.practice.map((p) => ({ at: p.at, html: `${p.kind === "assessment" ? "Took" : "Practised"} ${esc(p.label || p.ref)} <span class="${p.passed ? "ok-text" : "muted"}">· ${p.passed ? "passed" : "not yet"}${p.score !== undefined ? ` ${p.score}%` : ""}</span>`, kind: p.kind })),
-  ].filter(Boolean);
-  return items.sort((a, b) => b.at - a.at).slice(0, limit);
-}
 
 /* ------------------------------------------------------------ rendering */
 
@@ -88,7 +30,7 @@ function context(store) {
   return { user, signedIn, bucket, googleUrl: signedIn ? user.photoURL : null };
 }
 
-function identityHtml(profile, ctx, { photoUrl, bannerUrl, editable = true, size = 120 }) {
+function identityHtml(profile, ctx, { photoUrl, bannerUrl, editable = true, size = 120, totals = "" }) {
   const name = profile.displayName || ctx.user?.displayName || "";
   return `
     <div class="profile-identity" style="${accentStyle(profile)}">
@@ -99,10 +41,69 @@ function identityHtml(profile, ctx, { photoUrl, bannerUrl, editable = true, size
           <h1 class="profile-name">${name ? esc(name) : `<span class="muted">Your name</span>`}</h1>
           ${profile.bio ? `<p class="profile-bio">${esc(profile.bio)}</p>` : editable ? `<p class="profile-bio muted">Add a short bio so your profile feels like yours.</p>` : ""}
           ${profile.subjects.length ? `<ul class="profile-tags" aria-label="Learning interests">${profile.subjects.map((s) => `<li style="--chip:${SCHOOL_BY_ID[s].hex}">${esc(SCHOOL_BY_ID[s].short)}</li>`).join("")}</ul>` : ""}
+          ${totals ? `<p class="profile-totals">${totals}</p>` : ""}
         </div>
         ${editable ? `<div class="profile-id-actions"><button class="btn" type="button" data-edit>${icon.note} Edit profile</button><a class="btn btn-ghost btn-sm" href="#/account">${ctx.signedIn ? "Account &amp; sign out" : "Your data"}</a></div>` : ""}
       </div>
     </div>`;
+}
+
+/** The totals in one sentence; anything still at zero is left out. */
+function totalsText(st) {
+  const parts = [
+    st.lessonsDone && `${plural(st.lessonsDone, "lesson")} finished`,
+    st.exercisesPassed && `${plural(st.exercisesPassed, "exercise")} solved`,
+    st.passed && `${plural(st.passed, "assessment")} passed${st.avgBest !== null ? `, averaging ${st.avgBest}%` : ""}`,
+  ].filter(Boolean);
+  return parts.join(" · ");
+}
+
+/** Every course the learner has started, as a flower. It grows taller and fuller with each lesson. */
+function gardenHtml(st) {
+  const plants = [...st.inProgress, ...[...st.completed].sort((a, b) => b.c.completedAt - a.c.completedAt)];
+  if (!plants.length)
+    return `<div class="garden is-empty"><div class="plant"><span class="plant-grow" style="--g:0">${bloom({ size: 96 })}<span class="stem"></span></span></div>
+      <div><p>Each course you start grows a flower here. Its petals fill as you finish lessons.</p><a class="btn" href="#/courses">Choose a first course ${arrow}</a></div></div>`;
+  return `<ul class="garden">${plants
+    .map(({ entry, c }) => {
+      const p = courseProgress(entry, c);
+      const done = !!c.completedAt;
+      const share = done ? 100 : p.lessonPercent;
+      return `<li class="plant"><a href="#/course/${entry.id}"><span class="plant-grow" style="--g:${share / 100}">${bloom({ percent: share, size: 96 })}<span class="stem"></span></span><span class="plant-name"><strong>${esc(entry.title)}</strong><span class="small muted">${done ? `${icon.check} Finished` : `${p.lessonsDone} of ${plural(p.lessonsTotal, "lesson")}`}</span></span></a></li>`;
+    })
+    .join("")}</ul>`;
+}
+
+function achievementsHtml(list) {
+  const got = list.filter((x) => x.got);
+  // Closest to being earned first.
+  const next = list.filter((x) => !x.got).sort((a, b) => b.have / b.need - a.have / a.need);
+  const text = (x) => `<span class="ach-text"><strong>${esc(x.title)}</strong><span class="small muted">${esc(x.desc)}</span></span>`;
+  return `${got.length ? `<h3 class="ach-h">Earned</h3><ul class="ach-got">${got.map((x) => `<li><span class="ach-medal" aria-hidden="true">${esc(x.glyph)}</span>${text(x)}</li>`).join("")}</ul>` : ""}
+    ${next.length ? `<h3 class="ach-h">${got.length ? "Still to come" : "What you can earn"}</h3><ul class="ach-next">${next.map((x) => `<li>${text(x)}<span class="ach-progress small">${x.have ? progressBar((x.have / x.need) * 100, `${x.title} progress`) : ""}<span>${x.have} of ${x.need}</span></span></li>`).join("")}</ul>` : ""}`;
+}
+
+const DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const asDate = (key) => new Date(`${key}T12:00`);
+
+function daysHtml(state, st) {
+  const weeks = learningWeeks(state.labs.activity);
+  const month = (w) => asDate(w[0].key).toLocaleDateString(undefined, { month: "short" });
+  const recent = weeks.flat().filter((d) => d.active).length;
+  const intro = st.days ? `${plural(st.days, "learning day")} in all, ${recent} in the last 12 weeks. Longest run: ${plural(st.longestRun, "day")}.` : "Days when you finish a lesson, practise or review show up here.";
+  const busy = weeks.filter((w) => w.some((d) => d.active)).reverse();
+  return `<p>${intro}</p>
+    <div class="cal" aria-hidden="true">${weeks.map((w, i) => `<div class="cal-week"><span class="cal-month">${!i || month(w) !== month(weeks[i - 1]) ? esc(month(w)) : ""}</span>${w.map((d) => `<i class="${d.active ? "is-on" : ""}${d.today ? " is-today" : ""}${d.future ? " is-future" : ""}"></i>`).join("")}</div>`).join("")}</div>
+    ${busy.length ? `<details class="cal-text"><summary>Read as a list</summary><ul class="small">${busy.map((w) => `<li>Week of ${esc(formatDate(asDate(w[0].key), { day: "numeric", month: "long" }))}: ${w.map((d, i) => d.active && DAY_NAMES[i]).filter(Boolean).join(", ")}</li>`).join("")}</ul></details>` : ""}`;
+}
+
+function certificatesHtml(st) {
+  const waiting = st.completed.filter((x) => !st.certificates.some((c) => c.courseId === x.entry.id));
+  const rows = [
+    ...st.certificates.map((c) => `<li><a class="cert-row" href="#/certificate/${esc(c.courseId || "")}"><strong>${esc(c.courseTitle || "Certificate")}</strong><span class="small muted">${c.issuedAt ? `Issued ${formatDate(c.issuedAt)}` : ""}</span></a></li>`),
+    ...waiting.map(({ entry }) => `<li><a class="cert-row" href="#/certificate/${entry.id}"><strong>${esc(entry.title)}</strong><span class="small">Ready to issue ${arrow}</span></a></li>`),
+  ];
+  return rows.length ? `<ul class="cert-rows">${rows.join("")}</ul>` : `<p>Finish every lesson, pass the assessments and tick off the project milestones of a course to get its certificate.</p>`;
 }
 
 export default async function profileView({ main, store, query, setTitle }) {
@@ -118,96 +119,38 @@ export default async function profileView({ main, store, query, setTitle }) {
     const bannerUrl = profile.banner === "photo" ? media.mediaUrl(ctx.bucket, "banner") : null;
     const st = learningStats(state);
     const ach = achievements(st);
-    const earned = ach.filter((x) => x.got).length;
-    const activity = recentActivity(state);
     const mode = state.prefs.mascot;
     const outfit = OUTFITS.find((o) => o.id === profile.outfit) || OUTFITS[0];
 
     main.innerHTML = `
-    <div class="wrap page-head profile-page" style="${accentStyle(profile)}">
-      ${breadcrumbs([{ label: "Home", href: "#/" }, { label: "Profile" }])}
-      ${identityHtml(profile, ctx, { photoUrl, bannerUrl })}
+    <div class="wrap profile-page" style="${accentStyle(profile)}">
+      ${identityHtml(profile, ctx, { photoUrl, bannerUrl, totals: totalsText(st) })}
       ${profile.avatar === "photo" && !photoUrl ? `<p class="small muted profile-note">Your profile photo was added on another device. Photos are stored on the device you upload them from.</p>` : ""}
 
-      <section class="profile-stats" aria-label="Learning statistics">
-        <div><strong>${st.enrolled.length}</strong><span>courses started</span></div>
-        <div><strong>${st.completed.length}</strong><span>courses completed</span></div>
-        <div><strong>${st.lessonsDone}</strong><span>lessons completed</span></div>
-        <div><strong>${st.passed}</strong><span>assessments passed${st.avgBest !== null ? ` <em class="muted">· avg best ${st.avgBest}%</em>` : ""}</span></div>
-        <div><strong>${st.certificates.length}</strong><span>certificate${st.certificates.length === 1 ? "" : "s"}</span></div>
+      <section class="profile-section" aria-labelledby="garden-h">
+        <div class="profile-head"><h2 id="garden-h">Your garden</h2>${st.enrolled.length ? `<p class="muted">${[st.inProgress.length && `${plural(st.inProgress.length, "course")} growing`, st.completed.length && `${st.completed.length} in full bloom`].filter(Boolean).join(", ")}</p>` : ""}</div>
+        ${gardenHtml(st)}
       </section>
 
       <div class="profile-grid">
-        <div class="profile-col">
-          <section class="profile-card card-flat" aria-labelledby="ach-h">
-            <div class="row"><h2 id="ach-h">Achievements</h2><span class="spacer"></span><span class="small muted">${earned} of ${ach.length} earned</span></div>
-            <ul class="ach-grid">${ach
-              .map(
-                (x, i) => `<li class="ach${x.got ? " is-got" : ""}" style="--i:${i}">
-                  <span class="ach-medal" aria-hidden="true"><span>${esc(x.glyph)}</span></span>
-                  <span class="ach-text"><strong>${esc(x.title)}</strong><span class="small muted">${esc(x.desc)}</span>
-                  ${x.got ? `<span class="sr-only">Earned.</span>` : `<span class="ach-progress small">${progressBar((x.have / x.need) * 100, `${x.title} progress`)}<span>${x.have}/${x.need}</span></span>`}</span>
-                </li>`,
-              )
-              .join("")}</ul>
-          </section>
-
-          <section class="profile-card card-flat" aria-labelledby="cur-h">
-            <div class="row"><h2 id="cur-h">Current courses</h2><span class="spacer"></span><a class="small text-link" href="#/dashboard">My learning</a></div>
-            ${
-              st.inProgress.length
-                ? `<ul class="profile-courses">${st.inProgress
-                    .slice(0, 5)
-                    .map(({ entry, c }) => {
-                      const p = courseProgress(entry, c);
-                      return `<li><div><a href="#/course/${entry.id}"><strong>${esc(entry.title)}</strong></a><span class="small muted">${c.lastAt ? `Last studied ${timeAgo(c.lastAt)}` : "Not started yet"}</span></div>
-                      <div class="row small">${progressBar(p.lessonPercent, `${entry.title} lessons`)}<span>${p.lessonsDone}/${p.lessonsTotal}</span></div>
-                      <a class="btn btn-sm btn-ghost" href="#/learn/${entry.id}/${resumeLesson(entry, c)}">Resume ${arrow}</a></li>`;
-                    })
-                    .join("")}</ul>`
-                : emptyState("No courses in progress", st.completed.length ? "You've finished everything you started. Time for a new one?" : "Start a course and your progress will show here.", `<a class="btn btn-sm" href="#/courses">Browse courses</a>`)
-            }
-          </section>
-
-          <section class="profile-card card-flat" aria-labelledby="act-h">
-            <h2 id="act-h">Recent activity</h2>
-            ${activity.length ? `<ul class="activity-list">${activity.map((a) => `<li><span class="act-dot is-${esc(a.kind)}" aria-hidden="true"></span><span>${a.html}</span><time class="small muted">${timeAgo(a.at)}</time></li>`).join("")}</ul>` : `<p class="muted small">Lessons you study and exercises or assessments you take will appear here.</p>`}
+        <section class="profile-section" aria-labelledby="ach-h">
+          <div class="profile-head"><h2 id="ach-h">Achievements</h2><p class="muted">${ach.filter((x) => x.got).length} of ${ach.length}. They never expire.</p></div>
+          ${achievementsHtml(ach)}
+        </section>
+        <div class="profile-side">
+          <section aria-labelledby="days-h"><h2 id="days-h">Learning days</h2>${daysHtml(state, st)}</section>
+          <section aria-labelledby="cert-h"><h2 id="cert-h">Certificates</h2>${certificatesHtml(st)}</section>
+          <section class="companion-set" aria-labelledby="masc-h">
+            <div class="mascot-stage${mode === "off" ? " is-off" : ""}"><svg data-profile-mascot></svg></div>
+            <div>
+              <h2 id="masc-h">Your companion</h2>
+              <p class="small muted">${esc(outfit.label)} outfit, ${esc((FAVOURITE_EXPRESSIONS.find((e) => e.id === profile.expression)?.label || "Happy").toLowerCase())}</p>
+              <div class="seg" role="radiogroup" aria-label="Mascot animations">${MASCOT_MODES.map((m) => `<button type="button" role="radio" aria-checked="${m === mode}" data-mode="${m}" tabindex="${m === mode ? 0 : -1}">${MODE_LABEL[m]}</button>`).join("")}</div>
+              <p class="small muted">${mode === "off" ? "The mascot is hidden. The study helper still works as a plain button." : mode === "still" ? "The mascot stays still but still reacts with expressions." : "Animations follow your device's reduced-motion setting."}</p>
+              <button class="btn btn-outline" type="button" data-edit="mascot">Change outfit</button>
+            </div>
           </section>
         </div>
-
-        <aside class="profile-col profile-side">
-          <section class="profile-card card-flat mascot-card" aria-labelledby="masc-h">
-            <h2 id="masc-h">Your companion</h2>
-            <div class="mascot-stage${mode === "off" ? " is-off" : ""}"><svg data-profile-mascot></svg></div>
-            <p class="small"><strong>${esc(outfit.label)}</strong> · ${esc(FAVOURITE_EXPRESSIONS.find((e) => e.id === profile.expression)?.label || "Happy")}</p>
-            <div class="seg" role="radiogroup" aria-label="Mascot animations">${MASCOT_MODES.map((m) => `<button type="button" role="radio" aria-checked="${m === mode}" data-mode="${m}" tabindex="${m === mode ? 0 : -1}">${MODE_LABEL[m]}</button>`).join("")}</div>
-            <p class="small muted">${mode === "off" ? "The mascot is hidden. The study helper still works as a plain button." : mode === "still" ? "The mascot stays still but still reacts with expressions." : "Animations follow your device's reduced-motion setting."}</p>
-            <button class="btn btn-ghost btn-sm" type="button" data-edit="mascot">Change outfit</button>
-          </section>
-
-          <section class="profile-card card-flat" aria-labelledby="cert-h">
-            <h2 id="cert-h">Certificates</h2>
-            ${st.certificates.length ? `<ul class="link-list small">${st.certificates.map((c) => `<li><a href="#/certificate/${esc(c.courseId || "")}">${esc(c.courseTitle || c.name || "Certificate")}</a>${c.issuedAt ? ` <span class="muted">· ${timeAgo(c.issuedAt)}</span>` : ""}</li>`).join("")}</ul>` : `<p class="muted small">Complete a course to earn a certificate of completion.</p>`}
-          </section>
-
-          <section class="profile-card card-flat" aria-labelledby="bm-h">
-            <div class="row"><h2 id="bm-h">Saved lessons</h2><span class="spacer"></span>${st.bookmarks.length ? `<a class="small text-link" href="#/dashboard?tab=bookmarks">All ${st.bookmarks.length}</a>` : ""}</div>
-            ${
-              st.bookmarks.length
-                ? `<ul class="link-list small">${st.bookmarks
-                    .slice(0, 5)
-                    .map(([key]) => {
-                      const [cid, lid] = key.split("/");
-                      const entry = CATALOG_BY_ID.get(cid);
-                      const t = lessonInfo(entry, lid);
-                      return t ? `<li><a href="#/learn/${esc(cid)}/${esc(lid)}">${esc(t.lesson)}</a> <span class="muted">· ${esc(entry.title)}</span></li>` : "";
-                    })
-                    .join("")}</ul>`
-                : `<p class="muted small">Bookmark lessons to keep them here.</p>`
-            }
-          </section>
-          <p class="small"><a class="text-link" href="#/account">${ctx.signedIn ? "Account, sync and data" : "Export, import or delete your data"}</a></p>
-        </aside>
       </div>
     </div>`;
 
