@@ -121,6 +121,66 @@ export function changeFilter(filters, key, value, catalog, pathways = []) {
   return next;
 }
 
+/** How many courses each value of one filter would give, with every other filter kept. */
+export function facetCounts(catalog, filters, key, values, pathways = []) {
+  const all = catalogView(catalog, { ...filters, [key]: "" }, pathways).results.map((x) => x.c);
+  return new Map([["", all.length], ...values.map((v) => [v, filterCatalog(all, { [key]: v }, pathways).length])]);
+}
+
+/** For a dead end: which single filter to drop, and how many courses that would bring back. Best first. */
+export function relaxations(catalog, filters, pathways = []) {
+  return ["q", "audience", "school", "track", "level", "duration", "path", "prereq"]
+    .filter((k) => filters[k])
+    .map((key) => ({ key, count: catalogView(catalog, { ...filters, [key]: "" }, pathways).results.length }))
+    .filter((x) => x.count)
+    .sort((a, b) => b.count - a.count);
+}
+
+/** Edit distance, counting two swapped neighbours as one slip. Stops caring above `max`. */
+function distance(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 0; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  return d[a.length][b.length];
+}
+
+/** A corrected spelling of `query` that does find published courses, or "" when there is none. */
+export function suggestQuery(catalog, query) {
+  const published = catalog.filter((c) => c.status === "published");
+  const finds = (q) => published.some((c) => scoreCourse(c, q));
+  const terms = tokenize(query);
+  if (!terms.length || finds(query)) return "";
+  const vocabulary = new Set(published.flatMap((c) => tokenize([c.title, c.track, ...(c.tags || [])].join(" "))).filter((w) => w.length > 2));
+  const fixed = terms.map((term) => {
+    if (finds(term)) return term;
+    const max = term.length < 4 ? 0 : term.length < 7 ? 1 : 2;
+    const near = [...vocabulary].map((w) => [distance(term, w, max), w]).filter(([d]) => d <= max).sort((a, b) => a[0] - b[0] || a[1].localeCompare(b[1]));
+    return near[0]?.[1] || term;
+  });
+  const out = fixed.join(" ");
+  return out !== terms.join(" ") && finds(out) ? out : "";
+}
+
+/** Published courses that match at least one word of a search nothing matches completely. */
+export function nearestCourses(catalog, query, limit = 3) {
+  const terms = tokenize(query).filter((t) => t.length > 2);
+  return catalog
+    .filter((c) => c.status === "published")
+    .map((c) => {
+      const scores = terms.map((t) => scoreCourse(c, t)).filter(Boolean);
+      return { c, hits: scores.length, score: scores.reduce((a, b) => a + b, 0) };
+    })
+    .filter((x) => x.hits)
+    .sort((a, b) => b.hits - a.hits || b.score - a.score || a.c.title.localeCompare(b.c.title))
+    .slice(0, limit)
+    .map((x) => x.c);
+}
+
 const LEVEL_ORDER = { beginner: 0, intermediate: 1, advanced: 2 };
 
 /** Hand-picked opening order for "Recommended": good first courses, broadest appeal first. */

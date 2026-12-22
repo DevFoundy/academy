@@ -1,6 +1,6 @@
 /*
  * Structured learning pathways. Courses that are still in development appear
- * in a pathway as "coming soon" steps; progress counts published steps only.
+ * in a pathway as stops you cannot take yet; progress counts published steps only.
  */
 export const PATHWAYS = [
   {
@@ -105,6 +105,27 @@ export const PATHWAYS = [
     tagline: "Typed, accessible, fast interfaces built on a design system and well-placed state.",
     outcome: "You can design, build and audit a typed React application on a token-based design system that meets WCAG 2.2 AA and Core Web Vitals targets.",
     courses: ["html-css-foundations", "programming-fundamentals", "javascript-fundamentals", "uiux-fundamentals", "typescript-professional-development", "uiux-design-systems", "advanced-react-state-management", "web-accessibility-performance"],
+  },
+  {
+    id: "ai-engineer",
+    title: "Engineer AI Applications",
+    tagline: "From how language models work to retrieval, tools, agents and measuring whether any of it is right.",
+    outcome: "You can build an AI feature that retrieves its own evidence, calls tools safely, and is tested and monitored before anyone relies on it.",
+    courses: ["programming-fundamentals", "python-for-beginners", "intro-to-ai", "prompt-engineering-fundamentals", "llms-explained", "retrieval-augmented-generation", "model-context-protocol", "ai-agents-automation", "llm-evaluation-observability"],
+  },
+  {
+    id: "data-machine-learning",
+    title: "Work with Data and Machine Learning",
+    tagline: "Query it, explore it, move it reliably, then train models on it.",
+    outcome: "You can take a dataset from raw tables to an explored, well-engineered pipeline, and train and evaluate a model on it.",
+    courses: ["python-for-beginners", "databases-sql", "data-visualisation-eda", "data-engineering-fundamentals", "intro-to-ai", "machine-learning-engineering", "neural-networks-deep-learning"],
+  },
+  {
+    id: "security-practitioner",
+    title: "Defend Software and Systems",
+    tagline: "Defensive security: threat models, cryptography, secure code and incident response.",
+    outcome: "You can assess risk, choose cryptography sensibly, find and fix common weaknesses in code, and investigate an incident methodically.",
+    courses: ["cybersecurity-fundamentals", "python-for-beginners", "applied-cryptography-fundamentals", "programming-fundamentals", "javascript-fundamentals", "secure-software-development", "digital-forensics-incident-response"],
   },
 ];
 export const PATHWAY_BY_ID = new Map(PATHWAYS.map((p) => [p.id, p]));

@@ -1,18 +1,19 @@
 /* Course catalogue: instant search, filters, sorting, deep-linkable state. */
-import { $, $$, esc, debounce, plural } from "../core/dom.js";
+import { $, $$, esc, debounce, icon, plural } from "../core/dom.js";
 import { CATALOG } from "../data/loader.js";
 import { SCHOOLS, LEVEL_LABEL, SCHOOL_BY_ID } from "../data/schools.js";
 import { PATHWAYS } from "../data/pathways.js";
-import { AUDIENCES, catalogView, changeFilter, sortResults, filtersFromQuery, queryFromFilters, isDevelopmentStatus, DURATION_BUCKETS } from "../core/search.js";
-import { courseCard, breadcrumbs, emptyState } from "../components/ui.js";
+import { AUDIENCES, catalogView, changeFilter, facetCounts, nearestCourses, relaxations, sortResults, suggestQuery, filtersFromQuery, queryFromFilters, isDevelopmentStatus, DURATION_BUCKETS } from "../core/search.js";
+import { courseCard, breadcrumbs } from "../components/ui.js";
 
 const PAGE_SIZE = 12;
 
 /** Named tracks (sub-areas of a school), derived from the catalogue. */
 const TRACKS = [...new Set(CATALOG.map((c) => c.track).filter(Boolean))].sort((a, b) => a.localeCompare(b));
 
-/** Filters kept under "More filters"; the panel opens by itself when a link uses one. */
-const MORE_KEYS = ["track", "path", "prereq"];
+/** Filters that phones keep behind the "Filters" button. */
+const PANEL_KEYS = ["level", "duration", "track", "path", "prereq"];
+const CARD = { headingLevel: 2 };
 
 const select = (name, label, options, value, allLabel) => `
   <label class="field"><span>${label}</span>
@@ -55,30 +56,26 @@ export default function catalog({ main, query, store, setTitle }) {
         ? `<h1>Coming <em>next.</em></h1>
     <p class="lead">These ${upcomingCount} courses are still being written, so they have no lessons yet. You can read what each one plans to cover. <a class="text-link" href="#/courses">See courses you can take now</a></p>`
         : `<h1>Find your next <em>course.</em></h1>
-    <p class="lead">${openCount} free courses, each ending in a project. <a class="text-link" href="#/#start">Not sure where to start?</a></p>
-    <div class="segmented audience" role="group" aria-label="Show courses for">
-      <button type="button" data-audience="">Everything</button>${AUDIENCES.map((a) => `<button type="button" data-audience="${a.id}">${esc(a.label)}</button>`).join("")}
-    </div>`
+    <p class="lead">${openCount} free courses, each ending in a project. <a class="text-link" href="#/#start">Not sure where to start?</a></p>`
     }
   </div>
   <div class="wrap catalog">
-    <form class="catalog-filters" role="search" aria-label="Filter courses" data-filters>
-      <div class="filter-main${development ? " is-short" : ""}">
-        <label class="field search-field"><span>Search</span>
-          <input type="search" name="q" value="${esc(filters.q || "")}" placeholder="Python, security, design…" autocomplete="off" />
-        </label>
-        ${select("school", "Subject", SCHOOLS.map((s) => [s.id, s.name]), filters.school, "All")}
-        ${select("level", "Level", Object.entries(LEVEL_LABEL), filters.level, "All")}
-        ${development ? "" : select("duration", "Length", DURATION_BUCKETS.map((d) => [d.id, d.label]), filters.duration, "Any")}
+    <form class="catalog-filters" role="search" aria-label="Find a course" data-filters>
+      <div class="catalog-search">
+        <label class="sr-only" for="catalog-q">Search ${development ? "planned courses" : "courses"}</label>
+        ${icon.search}<input id="catalog-q" type="search" name="q" value="${esc(filters.q || "")}" placeholder="Try databases" autocomplete="off" enterkeyhint="search" />
       </div>
-      <details class="filter-group"${MORE_KEYS.some((k) => filters[k]) ? " open" : ""}>
-        <summary>More filters</summary>
-        <div class="filter-stack">
-          ${TRACKS.length ? select("track", "Track", TRACKS.map((t) => [t, t]), filters.track, "All tracks") : ""}
-          ${select("path", "Learning pathway", PATHWAYS.map((p) => [p.id, p.title]), filters.path, "Any pathway")}
-          ${select("prereq", "Prerequisites", [["none", "No prerequisites"], ["any", "Builds on other courses"]], filters.prereq, "Any")}
-        </div>
-      </details>
+      <button class="btn btn-outline filter-toggle" type="button" aria-expanded="false" aria-controls="filter-panel" data-filter-toggle></button>
+      <div class="subjects" role="group" aria-label="Subject">
+        ${[{ id: "", short: "All" }, ...SCHOOLS].map((s) => `<button type="button" data-school="${s.id}">${s.color ? `<span class="subject-swatch" style="background:${s.color}" aria-hidden="true"></span>` : ""}${esc(s.short)} <span class="subject-count" data-count></span></button>`).join("")}
+      </div>
+      <div class="filter-panel" id="filter-panel" data-filter-panel>
+        ${select("level", "Level", Object.entries(LEVEL_LABEL), filters.level, "Any level")}
+        ${development ? "" : select("duration", "Length", DURATION_BUCKETS.map((d) => [d.id, d.label]), filters.duration, "Any length")}
+        ${select("track", "Track", TRACKS.map((t) => [t, t]), filters.track, "Any track")}
+        ${select("path", "Pathway", PATHWAYS.map((p) => [p.id, p.title]), filters.path, "Any pathway")}
+        ${select("prereq", "Prerequisites", [["none", "None needed"], ["any", "Builds on other courses"]], filters.prereq, "Any")}
+      </div>
     </form>
     <section class="catalog-results" aria-label="Courses">
       <div class="results-bar">
@@ -104,23 +101,39 @@ export default function catalog({ main, query, store, setTitle }) {
   const activeEl = $("[data-active]", page);
   const moreRow = $("[data-more-row]", page);
   const upcoming = $("[data-upcoming]", page);
+  const toggle = $("[data-filter-toggle]", page);
 
   const LABELS = {
+    audience: (v) => AUDIENCES.find((a) => a.id === v)?.label,
     school: (v) => SCHOOL_BY_ID.get(v)?.short,
     track: (v) => v,
     level: (v) => LEVEL_LABEL[v],
     duration: (v) => DURATION_BUCKETS.find((d) => d.id === v)?.label,
     path: (v) => PATHWAYS.find((p) => p.id === v)?.title,
-    prereq: (v) => (v === "none" ? "No prerequisites" : "Has prerequisites"),
+    prereq: (v) => (v === "none" ? "No prerequisites" : "Builds on other courses"),
     q: (v) => `“${v}”`,
   };
 
   /** Count, and the button's own label, after the list or its visible part changes. */
   function drawCount() {
     const visible = Math.min(shown, list.length);
-    count.textContent = `${plural(list.length, "course")}${visible < list.length ? ` · showing ${visible}` : ""}`;
+    count.textContent = `${plural(list.length, "course")}${visible < list.length ? `, showing ${visible}` : ""}`;
     moreRow.hidden = visible >= list.length;
     $("[data-more]", moreRow).textContent = `Show ${Math.min(PAGE_SIZE, list.length - visible)} more`;
+  }
+
+  /** Nothing matched: say why, then offer the smallest change that finds something. */
+  function deadEnd() {
+    const better = filters.q ? suggestQuery(CATALOG, filters.q) : "";
+    const onlySearch = !!filters.q && !Object.keys(LABELS).some((k) => k !== "q" && filters[k]);
+    const drops = onlySearch ? [] : relaxations(CATALOG, filters, PATHWAYS).slice(0, 3);
+    const near = filters.q ? (better ? sortResults(catalogView(CATALOG, { q: better }).results, "relevance", true).slice(0, 3) : nearestCourses(CATALOG, filters.q)) : [];
+    const drop = ({ key, count: n }) => `<li><button class="btn btn-outline" type="button" data-remove="${key}">Remove ${key === "q" ? "" : "“"}${esc(LABELS[key](filters[key]) || filters[key])}${key === "q" ? "" : "”"}<span class="drop-count">${plural(n, "course")}</span></button></li>`;
+    return `<div class="dead-end">
+      <h2>${filters.q ? `Nothing found for “${esc(filters.q)}”` : "No course fits all of those filters"}</h2>
+      ${better ? `<p class="did-you-mean">Did you mean <button type="button" class="text-link" data-suggest="${esc(better)}">${esc(better)}</button>?</p>` : ""}
+      ${drops.length ? `<p>${drops.length > 1 ? "Removing any one of these brings courses back." : "This is what is in the way."}</p><ul class="drop-list">${drops.map(drop).join("")}</ul>` : `<p>Try a broader word, <button type="button" class="text-link" data-clear>${onlySearch ? "clear the search" : "clear everything"}</button> or <a class="text-link" href="#/#start">answer three questions</a> and get a suggestion.</p>`}
+    </div>${near.length ? `<div class="near"><h2>${better ? `Courses for “${esc(better)}”` : "Closest matches"}</h2><div class="grid grid-auto">${near.map((c) => courseCard(c, state)).join("")}</div></div>` : ""}`;
   }
 
   function draw() {
@@ -129,23 +142,34 @@ export default function catalog({ main, query, store, setTitle }) {
     shown = PAGE_SIZE;
     drawCount();
     const upcomingHref = `#/courses${queryFromFilters({ ...filters, status: "development" })}`;
-    results.innerHTML = list.length
-      ? list.slice(0, shown).map((c) => courseCard(c, state)).join("")
-      : emptyState("No courses match those filters", filters.q ? `Nothing matched “${filters.q}”. Try a broader search term or remove a filter.` : "Try removing a filter to see more courses.", `<button class="btn btn-outline" type="button" data-clear>Clear filters</button>`);
+    results.className = list.length ? "grid grid-auto" : "";
+    results.innerHTML = list.length ? list.slice(0, shown).map((c) => courseCard(c, state, CARD)).join("") : deadEnd();
 
     const active = Object.entries(filters).filter(([k, v]) => v && LABELS[k]);
     activeEl.innerHTML =
-      active.map(([k, v]) => `<button class="chip chip-remove" type="button" data-remove="${k}" aria-label="Remove filter ${esc(LABELS[k](v) || v)}">${esc(LABELS[k](v) || v)} <span aria-hidden="true">×</span></button>`).join("") +
+      active.map(([k, v]) => `<button class="chip chip-remove" type="button" data-remove="${k}" aria-label="Remove filter: ${esc(LABELS[k](v) || v)}">${esc(LABELS[k](v) || v)}${icon.close}</button>`).join("") +
       (active.length > 1 ? `<button class="chip chip-remove" type="button" data-clear>Clear all</button>` : "");
 
     const n = view.alsoInDevelopment;
     upcoming.hidden = !n;
     upcoming.innerHTML = n
-      ? active.length || filters.audience
+      ? active.length
         ? `${n === 1 ? "1 course" : `${n} courses`} still being written also ${n === 1 ? "matches" : "match"}. <a class="text-link" href="${esc(upcomingHref)}">See what is coming next</a>`
         : `${n} more courses are being written. <a class="text-link" href="#/courses?status=development">See what is coming next</a>`
       : "";
-    $$("[data-audience]", page).forEach((b) => b.setAttribute("aria-pressed", String((filters.audience || "") === b.dataset.audience)));
+    const counts = facetCounts(CATALOG, filters, "school", SCHOOLS.map((s) => s.id), PATHWAYS);
+    $$("[data-school]", page).forEach((b) => {
+      const total = counts.get(b.dataset.school);
+      b.setAttribute("aria-pressed", String((filters.school || "") === b.dataset.school));
+      b.classList.toggle("is-none", !total);
+      $("[data-count]", b).textContent = total;
+    });
+    drawToggle();
+  }
+
+  function drawToggle() {
+    const used = PANEL_KEYS.filter((k) => filters[k]).length;
+    toggle.innerHTML = `${toggle.getAttribute("aria-expanded") === "true" ? "Hide filters" : "Filters"}${used ? `<span class="toggle-count">${used}<span class="sr-only"> in use</span></span>` : ""}`;
   }
 
   /** Put every control back in step with `filters`. */
@@ -173,10 +197,17 @@ export default function catalog({ main, query, store, setTitle }) {
   $("[data-sort]", page).addEventListener("change", (e) => update({ ...filters, sort: e.target.value }));
 
   page.addEventListener("click", (e) => {
-    const audience = e.target.closest("[data-audience]");
-    if (audience) {
-      update(changeFilter(filters, "audience", audience.dataset.audience, CATALOG, PATHWAYS));
+    const school = e.target.closest("[data-school]");
+    if (school) update(changeFilter(filters, "school", filters.school === school.dataset.school ? "" : school.dataset.school, CATALOG, PATHWAYS));
+    if (e.target.closest("[data-filter-toggle]")) {
+      toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+      drawToggle();
+    }
+    const suggest = e.target.closest("[data-suggest]");
+    if (suggest) {
+      update({ ...filters, q: suggest.dataset.suggest });
       syncControls();
+      search.focus();
     }
     if (e.target.closest("[data-clear]")) {
       update(development ? { status: "development" } : {});
@@ -193,13 +224,16 @@ export default function catalog({ main, query, store, setTitle }) {
     if (e.target.closest("[data-more]")) {
       const from = shown;
       shown += PAGE_SIZE;
-      results.insertAdjacentHTML("beforeend", list.slice(from, shown).map((c) => courseCard(c, state)).join(""));
+      results.insertAdjacentHTML("beforeend", list.slice(from, shown).map((c) => courseCard(c, state, CARD)).join(""));
       drawCount();
       results.children[from]?.querySelector("a")?.focus();
     }
   });
 
   draw();
+  // The subject row scrolls sideways on phones: bring a linked subject into view.
+  const pressed = $('[data-school][aria-pressed="true"]', page);
+  if (filters.school && pressed) pressed.parentElement.scrollLeft = pressed.offsetLeft - pressed.parentElement.offsetLeft - 16;
 
   if (previousMode && previousMode !== mode) {
     window.scrollTo({ top: 0 });
