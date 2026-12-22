@@ -1,0 +1,138 @@
+{
+ "version": 2,
+ "profile": {
+  "displayName": "Test Learner",
+  "updatedAt": 1797954384793
+ },
+ "courses": {
+  "python-for-beginners": {
+   "enrolledAt": 1797954384794,
+   "lastLesson": "conditions",
+   "lastAt": 1797954384796,
+   "lessons": {
+    "running-python": {
+     "completedAt": 1797954384795,
+     "at": 1797954384795
+    },
+    "numbers-and-variables": {
+     "completedAt": 1797954384795,
+     "at": 1797954384795
+    },
+    "working-with-strings": {
+     "completedAt": 1797954384795,
+     "at": 1797954384795
+    }
+   },
+   "undone": {},
+   "checks": {},
+   "exercises": {
+    "running-python": {
+     "passed": true,
+     "at": 1797954384794
+    },
+    "numbers-and-variables": {
+     "passed": true,
+     "at": 1797954384795
+    },
+    "working-with-strings": {
+     "passed": true,
+     "at": 1797954384795
+    }
+   },
+   "assessments": {
+    "first-programs": {
+     "best": 86,
+     "passed": true,
+     "attempts": 1,
+     "at": 1797954384796,
+     "passedAt": 1797954384796
+    }
+   },
+   "project": {
+    "milestones": {}
+   },
+   "completedAt": 0
+  }
+ },
+ "notes": {
+  "python-for-beginners/running-python": {
+   "text": "Read the last line of a traceback first.",
+   "updatedAt": 1797954384796
+  }
+ },
+ "bookmarks": {
+  "python-for-beginners/numbers-and-variables": {
+   "on": true,
+   "at": 1797954384796
+  }
+ },
+ "recent": [
+  {
+   "course": "python-for-beginners",
+   "lesson": "conditions",
+   "at": 1797954384796
+  },
+  {
+   "course": "python-for-beginners",
+   "lesson": "working-with-strings",
+   "at": 1797954384795
+  },
+  {
+   "course": "python-for-beginners",
+   "lesson": "numbers-and-variables",
+   "at": 1797954384795
+  },
+  {
+   "course": "python-for-beginners",
+   "lesson": "running-python",
+   "at": 1797954384794
+  }
+ ],
+ "practice": [
+  {
+   "id": "mxyvma3g-ap16b",
+   "at": 1797954384796,
+   "kind": "assessment",
+   "course": "python-for-beginners",
+   "ref": "first-programs",
+   "label": "First programs: values, variables and text",
+   "passed": true,
+   "score": 86
+  },
+  {
+   "id": "mxyvma3f-xalv6",
+   "at": 1797954384795,
+   "kind": "exercise",
+   "course": "python-for-beginners",
+   "ref": "working-with-strings",
+   "label": "Working with strings",
+   "passed": true
+  },
+  {
+   "id": "mxyvma3f-4zngh",
+   "at": 1797954384795,
+   "kind": "exercise",
+   "course": "python-for-beginners",
+   "ref": "numbers-and-variables",
+   "label": "Values, types, variables and arithmetic",
+   "passed": true
+  },
+  {
+   "id": "mxyvma3e-xcfch",
+   "at": 1797954384794,
+   "kind": "exercise",
+   "course": "python-for-beginners",
+   "ref": "running-python",
+   "label": "Running Python and reading tracebacks",
+   "passed": true
+  }
+ ],
+ "certificates": {},
+ "labs": {},
+ "prefs": {
+  "theme": "",
+  "updatedAt": 0
+ },
+ "migratedFrom": null,
+ "updatedAt": 1797954384796
+}
