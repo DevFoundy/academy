@@ -5,7 +5,7 @@ import { CATALOG } from "../src/data/catalog.generated.js";
 import { PATHWAYS } from "../src/data/pathways.js";
 import { buildJsProgram } from "../src/core/harness.js";
 import { RECOMMENDED_ORDER, sortResults, filterCatalog, catalogView, changeFilter, filtersFromQuery, queryFromFilters, audienceOf, audienceOfPathway } from "../src/core/search.js";
-import { QUESTIONS, recommendStart } from "../src/data/start-guide.js";
+import { QUESTIONS, EQUAL_FIT, recommendStart } from "../src/data/start-guide.js";
 import { TRY_STARTER, TRY_SOLUTION, TRY_TESTS, judgeTry, runTry } from "../src/components/try-exercise.js";
 
 const BY_ID = new Map(CATALOG.map((c) => [c.id, c]));
@@ -115,9 +115,16 @@ test("the guide respects prerequisites", () => {
 test("the guide uses the right goal, time and finished courses", () => {
   assert.equal(recommendStart({ goal: "teach" }, CATALOG).main.course.school, "education");
   assert.ok(everyAnswer().filter((a) => a.goal && a.goal !== "teach").every((a) => audienceOf(recommendStart(a, CATALOG).main.course) === "technology"));
-  const light = recommendStart({ goal: "design", experience: "new", time: "light" }, CATALOG);
-  assert.ok(light.main.course.hours <= light.backup.course.hours, "less time puts the shorter course first");
-  assert.ok(light.main.reasons.at(-1).includes("2 hours a week"));
+  const security = recommendStart({ goal: "security", experience: "new", time: "light" }, CATALOG);
+  assert.equal(security.main.course.id, "cybersecurity-fundamentals", "little time never overrides the goal");
+  assert.ok(security.main.reasons.at(-1).includes("2 hours a week"));
+  assert.match(security.backup.reasons.at(-1), /shorter of the two/);
+  for (const a of everyAnswer().filter((x) => x.goal && x.experience && x.time)) {
+    const key = `${a.goal}/${a.experience}`;
+    const main = recommendStart(a, CATALOG).main.course;
+    if (!EQUAL_FIT.has(key)) assert.equal(main.id, recommendStart({ ...a, time: undefined }, CATALOG).main.course.id, key);
+    else if (a.time === "light") assert.ok(main.hours <= recommendStart(a, CATALOG).backup.course.hours, key);
+  }
   const after = recommendStart({ goal: "code", experience: "new" }, CATALOG, { completed: ["python-for-beginners"] });
   assert.ok(![after.main.course.id, after.backup.course.id].includes("python-for-beginners"));
 });

@@ -121,6 +121,9 @@ const PICKS = {
   },
 };
 
+/** Answers whose two picks fit equally well, so a shorter course may lead when time is tight. */
+export const EQUAL_FIT = new Set(["ai/confident", "teach/some"]);
+
 const joinTitles = (list) => (list.length < 2 ? list.join("") : `${list.slice(0, -1).join(", ")} and ${list.at(-1)}`);
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
@@ -153,14 +156,12 @@ export function recommendStart(answers = {}, catalog = [], { completed = [] } = 
   const ids = [...new Set([...PICKS[goal][experience], ...safety])];
   const picks = ids.map((id) => byId.get(id)).filter(suits).slice(0, 2);
 
-  // Little time: lead with the shorter of the two.
-  let shorterFirst = false;
-  if (answers.time === "light" && picks.length === 2 && picks[1].hours < picks[0].hours) {
-    picks.reverse();
-    shorterFirst = true;
-  }
+  // The goal decides the main pick. Little time only reorders picks that fit equally well.
+  const light = answers.time === "light" && picks.length === 2;
+  if (light && EQUAL_FIT.has(`${goal}/${experience}`) && picks[1].hours < picks[0].hours) picks.reverse();
+  const shorter = light && picks[0].hours !== picks[1].hours ? picks.reduce((a, b) => (b.hours < a.hours ? b : a)) : null;
 
-  const describe = (c, i) => {
+  const describe = (c) => {
     if (!c) return null;
     const missing = missingFor(c).map((id) => byId.get(id)).filter(Boolean);
     const reasons = [WHY[c.id] || c.summary];
@@ -168,10 +169,10 @@ export function recommendStart(answers = {}, catalog = [], { completed = [] } = 
     else if (!(c.prerequisites || []).length) reasons.push("You do not need to take another course first.");
     else reasons.push("You have already finished the courses it builds on.");
     if (weekly && c.hours) {
-      const lead = i === 0 && shorterFirst ? "It is the shorter of the two, at" : "It takes";
+      const lead = c === shorter ? "It is the shorter of the two, at" : "It takes";
       reasons.push(`${lead} about ${c.hours} hours, or roughly ${plural(Math.max(1, Math.ceil(c.hours / weekly)), "week")} at ${weekly} hours a week.`);
     }
     return { course: c, reasons, missing };
   };
-  return { main: describe(picks[0], 0), backup: describe(picks[1], 1) };
+  return { main: describe(picks[0]), backup: describe(picks[1]) };
 }

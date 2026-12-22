@@ -61,7 +61,7 @@ export async function runTry(code, run) {
 }
 
 // Survives re-renders (for example when sign-in status settles), not reloads.
-const memory = { code: TRY_STARTER, outcome: null };
+const memory = { code: TRY_STARTER, outcome: null, run: 0, repaint: null };
 
 export const tryExerciseHtml = () => `
   <section class="try-ex" aria-labelledby="try-h" data-try>
@@ -88,6 +88,8 @@ export function mountTryExercise(root, { next }) {
   const nextLink = `<p class="small">Next, a real lesson from ${esc(next.course)}:</p><a class="btn" href="${esc(next.href)}">${esc(next.title)} <span class="arrow" aria-hidden="true">→</span></a>`;
 
   const paint = () => {
+    runBtn.removeAttribute("aria-disabled");
+    runBtn.innerHTML = runLabel;
     const o = memory.outcome;
     if (!o) {
       out.className = "try-out";
@@ -110,19 +112,20 @@ export function mountTryExercise(root, { next }) {
     if (runBtn.getAttribute("aria-disabled") === "true") return;
     runBtn.setAttribute("aria-disabled", "true"); // not `disabled`, which would drop keyboard focus
     runBtn.textContent = "Running…";
+    const id = ++memory.run;
     const result = await runTry(editor.get(), async (...args) => (await import("../runners/js-runner.js")).runJavaScript(...args));
+    if (id !== memory.run) return; // Reset was pressed, or a newer run started
     memory.outcome = result ? { ...judgeTry(result), output: String(result.output || "").slice(0, 400) } : { unavailable: true };
-    if (!el.isConnected) return;
-    runBtn.removeAttribute("aria-disabled");
-    runBtn.innerHTML = runLabel;
-    paint();
+    memory.repaint?.(); // the page may have been rendered again since Run was pressed
   });
   $("[data-try-reset]", el).addEventListener("click", () => {
+    memory.run++;
     editor.set(TRY_STARTER);
     memory.outcome = null;
     paint();
     editor.focus();
   });
+  memory.repaint = paint;
   paint();
   return { focus: () => editor.focus() };
 }
