@@ -31,6 +31,8 @@ Each learner's data lives in its own localStorage bucket (guest, or one per acco
 - **First visit after this was introduced:** with no recorded session, a single fully synced account copy means "still signed in". Anything less clear uses an empty bucket that is never saved, until Firebase answers.
 - **Changing learner (sign-in, sign-out, account switch):** the open page saves into the old bucket first. Views then write through `store.forView()`, which ignores writes after the bucket has changed, so a late autosave can't cross over.
 - **Redraws:** the router redraws when the bucket or access changes, not on every auth event, so a guest's half-typed code survives sign-in finishing its checks.
+- **Pages already open when newer data arrives** (a slow sign-in, another device, another tab): `store.onIncoming()` tells the page before the merge, and `src/core/open-edits.js` decides. A note, Prompt Lab prompt or Code Lab draft that hasn't been edited on that page is replaced by the newer copy. If a note has been edited, both texts are kept in it. If a prompt has been edited, the other one is kept as a version. An edited code draft stays as it is on screen, and the newest save wins.
+- **One change at a time:** answers from Firebase are applied in order, and overlapping sign-outs share one upload.
 
 ## Enabling Google sign-in and sync (production checklist)
 
@@ -101,8 +103,10 @@ For a new Firebase project, do these steps in order.
 - **Writes:** about 1.5 s after the last change, inside a Firestore **transaction** that reads the cloud copy, merges, and writes `rev + 1`. If two devices write at once, the loser's transaction re-runs against the winner's data, so neither is overwritten. Nothing is written if the merge adds nothing (no loops).
 - **Live updates:** a Firestore snapshot listener merges other devices' changes in within seconds.
 - **Merging (`mergeStates`, commutative and idempotent):** completed lessons stay completed unless explicitly un-marked later (tombstone); best assessment score and "passed" win; newest note, bookmark, milestone, position and preference win, with deterministic tie-breaks; recent and practice lists are unioned; the first-issued certificate is kept.
+- **Merging labs:** Prompt Lab versions are unioned (newest 20 kept), solved, fixed and passed exercises are unioned, and Code Lab drafts are merged per language (newest edit wins). For the prompt being written and the selected language, the newest save wins. There are no tombstones for versions or finished exercises, because no lab can delete them; a delete button would need one, or the next merge would bring the item back.
+- **Limit of note protection:** both texts are kept only while the page they were typed on is still open. If a learner writes a note offline and leaves the page before it syncs, the newest note wins.
 - **Offline:** every change is saved on the device first and flagged as unsynced (the flag survives reloads). Uploads retry with backoff, when the connection returns, and when the tab regains focus. Status shows **Saving…**, **Synced**, **Offline — saved locally**, or **Sync failed — retry available** (with **Sync now**).
-- **Size:** Firestore documents max out at 1 MiB. If notes push past ~900 KB, sync stops with a clear error. Nothing is trimmed or deleted.
+- **Size:** Firestore documents max out at 1 MiB. A single note can hold 50,000 characters. If notes push past ~900 KB, sync stops with a clear error. Nothing is trimmed or deleted.
 - **Sign-out:** pending changes are uploaded first; then this device's copy of the account is removed. If the upload fails, the copy is kept (not discarded) and syncs at the next sign-in.
 
 ### Export and deletion

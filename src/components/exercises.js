@@ -2,6 +2,7 @@
  * Interactive lesson exercises: runnable code (JS / Python / SQL / HTML),
  * ordering, matching, classifying, predicting output, reflection and lab links.
  */
+import { openNote } from "../core/open-edits.js";
 import { $, esc, icon } from "../core/dom.js";
 import { markdown, inline, renderCode } from "../core/markdown.js";
 import { editorHtml, mountEditor } from "./editor.js";
@@ -239,7 +240,9 @@ export function mountExercise(ex, el, { onResult, notes } = {}) {
 
   if (ex.type === "reflect") {
     const ta = $("[data-reflection]", el);
-    if (notes) ta.value = notes.get();
+    if (notes) ta.value = notes.read()?.text || "";
+    const open = notes && openNote(notes, ta, { autosave: false });
+    if (open) cleanups.push(notes.onIncoming(open.incoming));
     $("[data-exform]", el).addEventListener("submit", (e) => {
       e.preventDefault();
       if (ta.value.trim().length < 20) {
@@ -248,7 +251,7 @@ export function mountExercise(ex, el, { onResult, notes } = {}) {
         fb.innerHTML = `<p>Write a few sentences first — the point is to put your thinking into words.</p>`;
         return;
       }
-      notes?.set(ta.value);
+      open?.save();
       const fb = $("[data-fb]", el);
       fb.hidden = false;
       fb.innerHTML = `<p class="fb-title">What a strong response covers</p><div class="prose small">${markdown(ex.guidance)}</div>${ex.modelAnswer ? `<details><summary>Example response</summary><div class="prose small">${markdown(ex.modelAnswer)}</div></details>` : ""}`;

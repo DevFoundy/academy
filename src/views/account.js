@@ -59,7 +59,7 @@ export default function accountPage({ main, store, setTitle }) {
           <div><strong>${n.lessons}</strong><span class="small muted">lessons done</span></div>
           <div><strong>${n.passed}</strong><span class="small muted">assessments passed</span></div>
         </div>
-        <div class="actions"><a class="btn btn-sm" href="#/dashboard">My learning <span aria-hidden="true">→</span></a><button class="btn btn-ghost btn-sm" type="button" data-signout ${busy ? "disabled" : ""}>Sign out</button></div>
+        <div class="actions"><a class="btn btn-sm" href="#/dashboard">My learning <span aria-hidden="true">→</span></a><button class="btn btn-ghost btn-sm" type="button" data-signout ${busy || account.isSigningOut() ? "disabled" : ""}>Sign out</button></div>
       </section>
 
       <section class="card" aria-labelledby="sync-h">

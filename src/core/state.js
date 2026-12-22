@@ -9,6 +9,7 @@
 export const STATE_VERSION = 2;
 export const MAX_RECENT = 20;
 export const MAX_PRACTICE = 300;
+export const MAX_VERSIONS = 20; // Prompt Lab
 
 export function emptyState() {
   return {
@@ -157,6 +158,52 @@ function mergeCourse(a, b) {
   };
 }
 
+/**
+ * Union of saved Prompt Lab versions, oldest first, newest MAX_VERSIONS kept.
+ * There are no tombstones: the lab has no "delete version", so none is needed.
+ * If one is ever added, it must record what was deleted or a merge brings it back.
+ */
+export function mergeVersions(a, b) {
+  const byKey = new Map();
+  for (const v of [...arr(a), ...arr(b)]) {
+    if (!v || typeof v !== "object" || !v.parts || typeof v.parts !== "object") continue;
+    const k = `${String(num(v.at)).padStart(16, "0")}|${canonicalJSON(v.parts)}`;
+    const prev = byKey.get(k);
+    if (!prev) byKey.set(k, v);
+    else {
+      const evaluation = prev.evaluation && v.evaluation ? newer(prev.evaluation, v.evaluation, "at") : prev.evaluation || v.evaluation;
+      const kept = tieBreak(prev, v);
+      byKey.set(k, evaluation ? { ...kept, evaluation } : kept);
+    }
+  }
+  return [...byKey.entries()].sort(([p], [q]) => (p < q ? -1 : p > q ? 1 : 0)).slice(-MAX_VERSIONS).map(([, v]) => v);
+}
+
+/** When each Code Lab draft was last edited. Drafts saved before `draftAt` existed use the lab's own time. */
+export function draftTimes(code) {
+  const { drafts, draftAt, updatedAt } = obj(code);
+  return Object.fromEntries(Object.keys(obj(drafts)).map((lang) => [lang, num(obj(draftAt)[lang]) || num(updatedAt)]));
+}
+
+/** The newer lab save wins, except for collections of finished work, which are combined. */
+function mergeLab(a, b) {
+  const p = obj(a);
+  const q = obj(b);
+  const out = { ...newer(p, q, "updatedAt") };
+  if (p.versions || q.versions) out.versions = mergeVersions(p.versions, q.versions);
+  for (const f of ["solved", "fixed", "passed"]) {
+    if (p[f] || q[f]) out[f] = mergeKeyed(p[f], q[f], (x, y) => (x && y ? tieBreak(x, y) : x || y));
+  }
+  if (p.drafts || q.drafts) {
+    const [tp, tq] = [draftTimes(p), draftTimes(q)];
+    const timed = (lab, times) => Object.fromEntries(Object.entries(obj(lab.drafts)).map(([lang, text]) => [lang, { text, at: times[lang] }]));
+    const best = mergeKeyed(timed(p, tp), timed(q, tq), (x, y) => newer(x, y, "at"));
+    out.drafts = Object.fromEntries(Object.entries(best).map(([lang, d]) => [lang, d.text]));
+    out.draftAt = Object.fromEntries(Object.entries(best).map(([lang, d]) => [lang, d.at]));
+  }
+  return out;
+}
+
 /** Merge two states (e.g. this device and the account copy). Commutative for completions. */
 export function mergeStates(aIn, bIn) {
   const a = normalizeState(aIn);
@@ -182,7 +229,7 @@ export function mergeStates(aIn, bIn) {
     const y = num(q.issuedAt) || Infinity;
     return x < y ? p : y < x ? q : tieBreak(p, q);
   });
-  out.labs = mergeKeyed(a.labs, b.labs, (p, q) => newer(p, q, "updatedAt"));
+  out.labs = mergeKeyed(a.labs, b.labs, mergeLab);
   out.prefs = newer(a.prefs, b.prefs, "updatedAt");
   out.migratedFrom = a.migratedFrom && b.migratedFrom ? tieBreak(a.migratedFrom, b.migratedFrom) : a.migratedFrom || b.migratedFrom;
   out.updatedAt = Math.max(a.updatedAt, b.updatedAt);

@@ -2,6 +2,8 @@
  * Code Lab: a free playground (JavaScript, Python, Web) plus guided exercises
  * with tests. Uses the same sandboxed runners as lesson exercises.
  */
+import { draftTimes } from "../core/state.js";
+import { trackEdits } from "../core/open-edits.js";
 import { $, $$, esc, icon } from "../core/dom.js";
 import { editorHtml, mountEditor } from "../components/editor.js";
 import { exerciseHtml, mountExercise } from "../components/exercises.js";
@@ -48,9 +50,11 @@ export function mount(root, { store }) {
   const guided = $("[data-guided]", root);
   let lang = store.get().labs.code?.lang || "javascript";
   let stopPreview = null;
+  let stopWatching = null;
 
   function drawPlay() {
     stopPreview?.();
+    stopWatching?.();
     const saved = store.get().labs.code?.drafts?.[lang];
     const ex = EXAMPLES[lang];
     play.innerHTML = `
@@ -79,11 +83,27 @@ export function mount(root, { store }) {
 
     const editors = lang === "web" ? Object.fromEntries(["html", "css", "js"].map((f) => [f, mountEditor($(`#wp-${f} .editor`, play))])) : { code: mountEditor($(".editor", play)) };
     const consoleEl = $("[data-console]", play);
+    const edits = trackEdits(draftTimes(store.get().labs.code)[lang]);
+    let applying = false; // showing a draft from elsewhere is not an edit
     const save = () => {
-      const drafts = { ...(store.get().labs.code?.drafts || {}) };
+      if (applying) return;
+      const code = store.get().labs.code;
+      const drafts = { ...(code?.drafts || {}) };
       drafts[lang] = lang === "web" ? { html: editors.html.get(), css: editors.css.get(), js: editors.js.get() } : editors.code.get();
-      store.saveLab("code", { lang, drafts });
+      const times = draftTimes(code);
+      const at = Math.max(Date.now(), (times[lang] || 0) + 1);
+      store.saveLab("code", { lang, drafts, draftAt: { ...times, [lang]: at } });
+      edits.saved(at);
     };
+    // Show a newer draft from another device, unless this one has been edited here.
+    stopWatching = store.onIncoming(({ labs }, how) => {
+      const draft = labs.code?.drafts?.[lang];
+      if (draft == null || edits.judge(draftTimes(labs.code)[lang], how) !== "take") return;
+      applying = true;
+      if (lang === "web") Object.entries(editors).forEach(([f, ed]) => ed.set(draft[f] ?? ""));
+      else editors.code.set(String(draft));
+      applying = false;
+    });
     Object.values(editors).forEach((ed) => ed.onChange(save));
 
     const run = async () => {
@@ -115,7 +135,8 @@ export function mount(root, { store }) {
     });
     $("[data-lang]", play).addEventListener("change", (e) => {
       lang = e.target.value;
-      store.saveLab("code", { ...(store.get().labs.code || {}), lang });
+      const code = store.get().labs.code || {};
+      store.saveLab("code", { ...code, lang, draftAt: draftTimes(code) });
       drawPlay();
     });
     $("[data-example]", play).addEventListener("change", (e) => {
@@ -177,5 +198,8 @@ export function mount(root, { store }) {
     if (!guided.hidden && !guided.innerHTML) drawGuided();
   });
   drawPlay();
-  return () => stopPreview?.();
+  return () => {
+    stopPreview?.();
+    stopWatching?.();
+  };
 }

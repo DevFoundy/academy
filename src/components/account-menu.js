@@ -25,7 +25,7 @@ export function accountMenuHTML({ user, name, avatar, sync }) {
       <a role="menuitem" href="#/dashboard">My learning</a>
       <a role="menuitem" href="#/account">Account &amp; data</a>
       <button role="menuitem" type="button" data-menu-sync>Sync now</button>
-      <button role="menuitem" type="button" data-menu-signout>Sign out</button>
+      <button role="menuitem" type="button" data-menu-signout ${account.isSigningOut() ? "disabled" : ""}>${account.isSigningOut() ? "Signing out…" : "Sign out"}</button>
     </div>
   </div>`;
 }
@@ -81,6 +81,8 @@ export function wireAccountMenu(host = document) {
       const r = await account.syncNow();
       toast(r.sync === "synced" ? "Synced" : r.sync === "offline" ? "You're offline. Changes are saved here and will sync when you reconnect." : "Sync failed. Try again in a moment.");
     } else if (b.hasAttribute("data-menu-signout")) {
+      b.disabled = true; // the upload before signing out can be slow
+      b.textContent = "Signing out…";
       try {
         const { unsynced } = await account.signOut();
         toast(unsynced ? "Signed out. Some changes couldn't upload yet; they're kept on this device and will sync next time you sign in." : "Signed out.", { timeout: unsynced ? 7000 : 3600 });

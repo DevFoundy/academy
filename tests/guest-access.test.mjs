@@ -398,6 +398,72 @@ test("a sign-out that fails leaves the learner signed in with their data", async
   assert.ok(done(store, "c1", "mine"));
 });
 
+/** Make every upload take a moment, as on a slow network. */
+function slowUploads(firebase) {
+  const load = firebase.load.bind(firebase);
+  firebase.load = async () => {
+    const sdk = await load();
+    const run = sdk.firestore.runTransaction;
+    sdk.firestore.runTransaction = async (...args) => {
+      await settle(4);
+      if (firebase.offline) throw Object.assign(new Error("offline"), { code: "unavailable" });
+      return run(...args);
+    };
+    return sdk;
+  };
+  return firebase;
+}
+
+test("signed out then in again while an upload is running: still in the account, not the guest bucket", async () => {
+  const storage = memoryStorage();
+  const firebase = slowUploads(fakeFirebase({ session: "ana" }));
+  const { account, store } = await openPage(storage, { firebase });
+  await settle(40);
+  store.setLessonComplete("c1", "before");
+  firebase.say(null);
+  firebase.say("ana");
+  await settle(80);
+  assert.equal(account.access(), "member");
+  assert.equal(store.key(), accountKey("ana"));
+  let heard = 0;
+  account.onChange(() => heard++);
+  store.setLessonComplete("c1", "after");
+  await account.syncNow();
+  assert.ok(heard > 0, "the page is told about changes again");
+  assert.deepEqual(Object.keys(firebase.docs.get("ana").state.courses.c1.lessons).sort(), ["after", "before"]);
+  assert.equal(storage.getItem(STORAGE_KEY), null);
+});
+
+test("pressing Sign out twice shares one sign-out and keeps work that couldn't upload", async () => {
+  const storage = memoryStorage();
+  const firebase = slowUploads(fakeFirebase({ session: "ana" }));
+  const { account, store } = await openPage(storage, { firebase });
+  await settle(40);
+  store.setLessonComplete("c1", "unsynced");
+  firebase.offline = true;
+  const both = [account.signOut(), account.signOut()];
+  assert.equal(account.isSigningOut(), true);
+  assert.deepEqual(await Promise.all(both), [{ unsynced: true }, { unsynced: true }]);
+  assert.equal(account.isSigningOut(), false);
+  assert.ok(JSON.parse(storage.getItem(accountKey("ana"))).courses.c1.lessons.unsynced);
+});
+
+test("sign-in with guest lab work: yes adds to the account's lab work, never replaces it", async () => {
+  const versions = Array.from({ length: 10 }, (_, i) => ({ parts: { objective: `v${i}` }, at: i + 1 }));
+  const state = { version: 2, labs: { prompt: { current: {}, versions, updatedAt: 1000 }, sql: { solved: { q1: true }, updatedAt: 1000 } } };
+  const firebase = fakeFirebase({ session: null, docs: new Map([["ana", { schema: 2, rev: 4, state }]]) });
+  const { account, store } = await openPage(memoryStorage(), { firebase });
+  await settle();
+  store.saveLab("prompt", { current: { objective: "x" }, versions: [] });
+  store.saveLab("sql", { solved: { q2: true } });
+  firebase.say("ana");
+  await settle();
+  await account.resolveMigration(true);
+  const { labs } = firebase.docs.get("ana").state;
+  assert.equal(labs.prompt.versions.length, 10);
+  assert.deepEqual(labs.sql.solved, { q1: true, q2: true });
+});
+
 test("legacy progress is only ever imported into the guest bucket", () => {
   const storage = memoryStorage({ [LEGACY_KEY]: JSON.stringify({ completed: ["1-1"] }) });
   const store = createStore(storage);

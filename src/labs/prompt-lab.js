@@ -1,5 +1,7 @@
 /* Prompt Lab UI. Analysis is local and heuristic (see prompt-analysis.js). */
 import { $, $$, esc, icon, toast, debounce, copyText, timeAgo } from "../core/dom.js";
+import { mergeVersions, MAX_VERSIONS } from "../core/state.js";
+import { trackEdits } from "../core/open-edits.js";
 import { PROMPT_FIELDS, assemblePrompt, analyzePrompt, diffWords, RESPONSE_CRITERIA, checkResponse } from "./prompt-analysis.js";
 
 const STARTER = {
@@ -46,7 +48,44 @@ export function mount(root, { store }) {
   </section>`;
 
   const form = $("[data-fields]", root);
-  const persist = debounce(() => store.saveLab("prompt", { current: parts, versions }), 400);
+  const edits = trackEdits(saved.updatedAt || 0);
+  let unsaved = false;
+  /** Always adds to the saved versions: this page may have opened on an older copy. */
+  function save() {
+    unsaved = false;
+    versions = mergeVersions(store.get().labs.prompt?.versions, versions);
+    store.saveLab("prompt", { current: parts, versions });
+    edits.saved(store.get().labs.prompt?.updatedAt || 0);
+  }
+  const saveSoon = debounce(() => unsaved && save(), 400);
+  const persist = () => {
+    unsaved = true;
+    saveSoon();
+  };
+  const showParts = () => PROMPT_FIELDS.forEach((f) => (form.elements[f.id].value = parts[f.id] || ""));
+
+  // Newer work from another device or tab. Versions are always combined. The
+  // prompt being written is replaced only if it hasn't been edited here;
+  // otherwise the other one is kept as a version.
+  const stopWatching = store.onIncoming(({ labs }, { shared }) => {
+    const lab = labs.prompt;
+    if (!lab) return;
+    const verdict = edits.judge(lab.updatedAt, { unsaved, shared });
+    if (verdict === "ignore") return;
+    const other = lab.current && { ...STARTER, ...lab.current };
+    const before = JSON.stringify(versions);
+    versions = mergeVersions(versions, lab.versions);
+    if (other && verdict === "take") {
+      parts = other;
+      showParts();
+      drawAnalysis();
+    } else if (other && assemblePrompt(other).trim() && assemblePrompt(other) !== assemblePrompt(parts) && !versions.some((v) => assemblePrompt(v.parts) === assemblePrompt(other))) {
+      versions = mergeVersions(versions, [{ parts: other, at: lab.updatedAt }]);
+      toast("Your prompt from another device was kept as a version.");
+    }
+    if (JSON.stringify(versions) !== before) drawVersions();
+    if (verdict === "conflict") save();
+  });
 
   function drawAnalysis() {
     const a = analyzePrompt(parts);
@@ -78,8 +117,8 @@ export function mount(root, { store }) {
     persist();
   });
   $("[data-save]", root).addEventListener("click", () => {
-    versions = [...versions, { parts: { ...parts }, at: Date.now() }].slice(-20);
-    store.saveLab("prompt", { current: parts, versions });
+    versions = [...versions, { parts: { ...parts }, at: Date.now() }].slice(-MAX_VERSIONS);
+    save();
     store.recordPractice({ kind: "lab", ref: "prompt", label: `Prompt Lab: saved v${versions.length} (${analyzePrompt(parts).score}/8)`, passed: true });
     drawVersions();
     toast(`Saved as v${versions.length}`);
@@ -95,7 +134,7 @@ export function mount(root, { store }) {
     const load = e.target.closest("[data-load]");
     if (load) {
       parts = { ...versions[Number(load.dataset.load)].parts };
-      PROMPT_FIELDS.forEach((f) => (form.elements[f.id].value = parts[f.id] || ""));
+      showParts();
       drawAnalysis();
       persist();
       toast(`Loaded v${Number(load.dataset.load) + 1}`);
@@ -122,10 +161,14 @@ export function mount(root, { store }) {
     </div>`;
     if (avg !== null && versions.length) {
       versions[versions.length - 1] = { ...versions[versions.length - 1], evaluation: { avg, at: Date.now() } };
-      store.saveLab("prompt", { current: parts, versions });
+      save();
       drawVersions();
     }
   });
   drawAnalysis();
   drawVersions();
+  return () => {
+    stopWatching();
+    if (unsaved) save(); // leaving, or changing account, within the save delay
+  };
 }

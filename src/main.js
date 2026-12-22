@@ -38,6 +38,7 @@ window.addEventListener("storage", (e) => {
   if (e.key === THEME_KEY && (e.newValue === "dark" || e.newValue === "light")) applyTheme(e.newValue);
   if (e.key === store.key()) {
     store.reload();
+    store.announceIncoming(store.get(), { shared: true });
     renderHeader();
   }
 });

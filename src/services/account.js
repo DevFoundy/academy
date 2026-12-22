@@ -30,7 +30,8 @@ let pendingUid = null;
 let restoring = false; // someone was probably signed in here; not confirmed yet
 let slow = false; // still no answer after CONFIRM_WAIT_MS
 let switching = false; // between two learners' data: don't announce half-finished states
-let authSeq = 0;
+let authQueue = Promise.resolve(); // sign-in and sign-out are handled one at a time, in order
+let signingOut = null;
 let readyResolve;
 let readyPromise = new Promise((r) => (readyResolve = r));
 
@@ -50,6 +51,7 @@ export function access() {
 export const isUnconfirmed = () => isConfigured() && authStatus !== "signed-in" && !!store && store.key() !== STORAGE_KEY;
 export const currentUser = () => user;
 export const isSigningIn = () => signingIn;
+export const isSigningOut = () => !!signingOut;
 export const onChange = (fn) => (listeners.add(fn), () => listeners.delete(fn));
 /** Resolves once auth is known and (if signed in) the account data has loaded or fallen back to the local cache. */
 export const ready = () => readyPromise;
@@ -176,7 +178,9 @@ export async function init(appStore, { loader } = {}) {
       authError = describeAuthError(e);
       emit();
     });
-    auth.onAuthStateChanged(authApi, (u) => handleAuth(u).catch((e) => console.warn(e)));
+    auth.onAuthStateChanged(authApi, (u) => {
+      authQueue = authQueue.then(() => handleAuth(u)).catch((e) => console.warn(e));
+    });
     const retry = () => user && engine.retry();
     addEventListener("online", retry);
     document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && engine.isDirty() && retry());
@@ -210,18 +214,21 @@ async function leaveAccount() {
   return engine.stop({ clearCache: true });
 }
 
+/**
+ * Apply one answer from Firebase. Runs through authQueue: "signed out" then
+ * "signed in" in quick succession must not leave a half-finished switch, with a
+ * signed-in learner still writing to the guest bucket.
+ */
 async function handleAuth(u) {
-  const seq = ++authSeq;
   if (!u) {
     if (user) await leaveAccount();
-    if (seq === authSeq) becomeGuest();
+    becomeGuest();
     return;
   }
   if (user && user.uid === u.uid && authStatus === "signed-in") return;
   const returning = authStatus === "initializing" && store.key() === accountKey(u.uid);
   if (user && user.uid !== u.uid) {
     await leaveAccount(); // account switch
-    if (seq !== authSeq) return;
   }
   user = toUser(u);
   authError = null;
@@ -309,7 +316,13 @@ export async function signIn() {
 }
 
 /** Sign out. Returns { unsynced } — true when changes couldn't be uploaded (kept on this device). */
-export async function signOut() {
+export function signOut() {
+  return (signingOut ||= signOutNow().finally(() => {
+    signingOut = null;
+    emit();
+  }));
+}
+async function signOutNow() {
   if (!fb || !user) return { unsynced: false };
   const leaving = user;
   const result = await leaveAccount();

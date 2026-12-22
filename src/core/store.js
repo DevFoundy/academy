@@ -27,6 +27,9 @@ export const HOLDING_KEY = `${STORAGE_KEY}:holding`;
 /** Set once a guest has answered (or passed by) the "save this" prompt. */
 export const SAVE_PROMPT_KEY = "devfoundy-academy:save-prompt";
 
+/** Longest note kept. Room for two full notes, because a conflict keeps both. */
+export const MAX_NOTE = 50_000;
+
 /** Store methods that change learner data. A view's handle drops these once the bucket has changed. */
 const WRITES = [
   "update", "replace", "reset", "setTheme", "visitLesson", "setLessonComplete", "recordCheck", "recordPractice", "recordExercise",
@@ -40,6 +43,7 @@ export function createStore(storage = globalThis.localStorage, key = STORAGE_KEY
   const listeners = new Set();
   const persistHooks = new Set();
   const switchHooks = new Set();
+  const incomingHooks = new Set();
 
   function read() {
     try {
@@ -108,6 +112,23 @@ export function createStore(storage = globalThis.localStorage, key = STORAGE_KEY
     onBeforeSwitch: (fn) => (switchHooks.add(fn), () => switchHooks.delete(fn)),
     prepareSwitch: () => switchHooks.forEach((fn) => fn()),
     /**
+     * Data from another device or tab is about to be (or, with `shared`, has
+     * just been) merged in. Open pages use this to keep unsaved or unseen work;
+     * see core/open-edits.js. fn(state, { shared }).
+     */
+    onIncoming: (fn) => (incomingHooks.add(fn), () => incomingHooks.delete(fn)),
+    announceIncoming(raw, { shared = false } = {}) {
+      if (!incomingHooks.size) return;
+      const incoming = normalizeState(raw);
+      for (const fn of [...incomingHooks]) {
+        try {
+          fn(incoming, { shared });
+        } catch (e) {
+          console.warn(e); // a page must never be able to stop sync
+        }
+      }
+    },
+    /**
      * A handle for one page view. It reads like the store, but its writes stop
      * once the bucket has changed, so a late save from a page opened as one
      * learner can never land in another learner's (or the guest's) data.
@@ -116,6 +137,7 @@ export function createStore(storage = globalThis.localStorage, key = STORAGE_KEY
       const bound = key;
       const view = Object.create(api);
       for (const name of WRITES) view[name] = (...args) => (key === bound ? api[name](...args) : undefined);
+      view.onIncoming = (fn) => api.onIncoming((...args) => key === bound && fn(...args));
       return view;
     },
 
@@ -260,9 +282,11 @@ export function createStore(storage = globalThis.localStorage, key = STORAGE_KEY
         if (!c.completedAt) c.completedAt = Date.now();
       });
     },
-    setNote(courseId, lessonId, text) {
+    /** `after`: save with a later time than this, so it replaces a copy from a device whose clock is ahead. */
+    setNote(courseId, lessonId, text, after = 0) {
       update((d) => {
-        d.notes[`${courseId}/${lessonId}`] = { text: String(text).slice(0, 20000), updatedAt: Date.now() };
+        const k = `${courseId}/${lessonId}`;
+        d.notes[k] = { text: String(text).slice(0, MAX_NOTE), updatedAt: Math.max(Date.now(), (d.notes[k]?.updatedAt || 0) + 1, after + 1) };
       }, { silent: true });
     },
     getNote(courseId, lessonId) {
@@ -290,7 +314,7 @@ export function createStore(storage = globalThis.localStorage, key = STORAGE_KEY
     },
     saveLab(labId, data) {
       update((d) => {
-        d.labs[labId] = { ...data, updatedAt: Date.now() };
+        d.labs[labId] = { ...data, updatedAt: Math.max(Date.now(), (d.labs[labId]?.updatedAt || 0) + 1) };
       }, { silent: true });
     },
 

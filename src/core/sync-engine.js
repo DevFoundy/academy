@@ -54,6 +54,7 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
   let retryDelay = 2000;
   let inflight = null;
   let again = false;
+  let stopping = null; // the stop() in progress, shared by everyone who asks
   let localSeq = 0; // bumps on every local (non-sync) write
   const listeners = new Set();
 
@@ -106,7 +107,7 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
     const forUid = uid;
     inflight = (async () => {
       const seqAtStart = localSeq;
-      const local = normalizeState(store.get());
+      const atStart = normalizeState(store.get());
       try {
         let deletedRemotely = false;
         const result = await backend.transact(forUid, (remote) => {
@@ -114,6 +115,9 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
             deletedRemotely = true;
             return null;
           }
+          // Let an open page rescue what it's about to replace, then merge what it saved.
+          if (remote && uid === forUid) store.announceIncoming(remote.state);
+          const local = uid === forUid ? normalizeState(store.get()) : atStart;
           const merged = remote ? mergeStates(remote.state, local) : local;
           if (remote && sameState(merged, remote.state)) return null; // nothing new to write
           if (hasNestedArray(merged)) throw Object.assign(new Error("Some saved data can't be stored in your account (unsupported format). It's still saved on this device."), { code: "invalid-data" });
@@ -174,6 +178,7 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
       if (lastRev > 0) handleRemoteDeletion();
       return;
     }
+    store.announceIncoming(doc.state);
     if (doc.rev && doc.rev <= lastRev && sameState(doc.state, store.get())) return;
     lastRev = Math.max(lastRev, doc.rev || 0);
     const incoming = normalizeState(doc.state);
@@ -235,6 +240,7 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
      * merged into a second account).
      */
     async start(forUid, { importGuest = false } = {}) {
+      if (stopping) await stopping;
       if (uid && uid !== forUid) await this.stop();
       uid = forUid;
       lastRev = 0;
@@ -275,13 +281,17 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
     /**
      * Stop syncing (sign-out / account switch). Tries one last push. When
      * `clearCache` is set, removes this account's local copy unless it still
-     * holds unsynced changes (never silently discard progress).
+     * holds unsynced changes (never silently discard progress). Calls that
+     * overlap share one stop, so a second can't misread a half-finished first.
      */
-    async stop({ clearCache = false } = {}) {
+    stop(options) {
+      return (stopping ||= this.stopNow(options).finally(() => (stopping = null)));
+    },
+    async stopNow({ clearCache = false } = {}) {
       if (!uid) return { unsynced: false };
       const old = uid;
       if (isDirty()) await flush();
-      const unsynced = isDirty();
+      const unsynced = !!get(dirtyKey(old));
       if (unsub) unsub();
       unsub = null;
       clearTimer(pushTimer);
