@@ -162,6 +162,8 @@
 .course-facts dd { margin: 0.35rem 0 0; font-weight: 650; }
 .course-body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
 .course-main > section { margin-bottom: 3rem; }
+/* related courses on an unwritten course page need the full width, not the 320px sidebar */
+.course-body > section[aria-labelledby="rel-h"] { grid-column: 1 / -1; }
 .course-main h2 { font-size: var(--step-2); }
 .course-aside { position: sticky; top: calc(var(--header-h) + 1rem); display: grid; gap: 1rem; }
 /* minmax(0, 1fr): long unbreakable content (code in the capstone brief, skill chips) must not widen the column on phones */
