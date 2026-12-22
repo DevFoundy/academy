@@ -34,16 +34,24 @@ export function courseCard(entry, state, { headingLevel = 3 } = {}) {
   const href = `#/course/${entry.id}`;
   const foot =
     entry.status !== "published"
-      ? `<span>Syllabus preview</span>`
+      ? `<span>Read the planned outline</span>`
       : prog && prog.started
         ? `${progressBar(prog.lessonPercent, `${entry.title} progress`)}<span>${cstate.completedAt ? "Completed" : `${prog.lessonPercent}%`}</span>`
         : `<span>${entry.lessons} lessons</span><span aria-hidden="true">·</span><span>${formatHours(entry.hours)}</span>`;
+  // Lead with what the learner makes. Drafts lead with their title, because nothing can be made yet.
+  const project = entry.projectTitle;
+  const heading =
+    project && entry.status === "published"
+      ? `<span class="card-project"><span class="card-kicker">Final project<span class="sr-only">: </span></span>${esc(project)}</span><span class="sr-only">. Course: </span><span class="card-course">${esc(entry.title)}</span>`
+      : `<span class="card-project">${esc(entry.title)}</span>`;
+  const coverLabel = entry.status === "published" && entry.hours ? formatHours(entry.hours) : LEVEL_LABEL[entry.level] || "";
   return `<article class="course-card${entry.status !== "published" ? " is-draft" : ""}">
-    <div class="cover">${coverSvg({ id: entry.id, school: entry.school, title: entry.title, label: courseCode(entry) })}</div>
+    <div class="cover">${coverSvg({ id: entry.id, school: entry.school, title: entry.title, label: coverLabel })}</div>
     <div class="body">
       <div class="meta"><span>${esc(SCHOOL_BY_ID.get(entry.school)?.short || "")}</span><span aria-hidden="true">·</span><span>${esc(LEVEL_LABEL[entry.level] || "")}</span>${statusBadge(entry.status)}</div>
-      <${h}><a href="${href}">${esc(entry.title)}</a></${h}>
-      <p>${esc(entry.summary)}</p>
+      <${h}><a href="${href}">${heading}</a></${h}>
+      <p class="card-summary">${esc(entry.summary)}</p>
+      ${project && entry.status !== "published" ? `<p class="card-planned"><strong>Planned project:</strong> ${esc(project)}</p>` : ""}
       <div class="foot">${foot}</div>
     </div>
   </article>`;
