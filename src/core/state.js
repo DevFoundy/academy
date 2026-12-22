@@ -6,6 +6,8 @@
  * field-by-field without a stale device erasing newer progress.
  */
 
+import { mergeDay, trimDays } from "./activity.js";
+import { mergeCard } from "./review.js";
 import { emptyProfile, normalizeProfile, normalizePrefs } from "./profile.js";
 
 export const STATE_VERSION = 2;
@@ -194,6 +196,14 @@ function mergeLab(a, b) {
   if (p.versions || q.versions) out.versions = mergeVersions(p.versions, q.versions);
   for (const f of ["solved", "fixed", "passed"]) {
     if (p[f] || q[f]) out[f] = mergeKeyed(p[f], q[f], (x, y) => (x && y ? tieBreak(x, y) : x || y));
+  }
+  // Learning days and review cards are facts from different days and devices, so they are combined one by one.
+  if (p.days || q.days) out.days = trimDays(mergeKeyed(p.days, q.days, mergeDay));
+  if (p.cards || q.cards) out.cards = mergeKeyed(p.cards, q.cards, mergeCard);
+  // A chosen setting carries its own time: saving a card later mustn't undo a choice made on another device.
+  for (const f of ["goal", "on"]) {
+    const from = newer({ v: p[f] ?? null, at: p[`${f}At`] }, { v: q[f] ?? null, at: q[`${f}At`] }, "at");
+    if (p[`${f}At`] || q[`${f}At`]) [out[f], out[`${f}At`]] = [from.v, from.at];
   }
   if (p.drafts || q.drafts) {
     const [tp, tq] = [draftTimes(p), draftTimes(q)];

@@ -95,7 +95,7 @@ export function renderCoursePage(course, { byId, published, footer }) {
     <link rel="stylesheet" href="${UP}assets/css/tokens.css" />
     <link rel="stylesheet" href="${UP}assets/css/base.css" />
     <link rel="stylesheet" href="${UP}assets/css/components.css" />
-    <link rel="stylesheet" href="${UP}assets/css/views.css" />
+    <link rel="stylesheet" href="${UP}assets/css/course.css" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

@@ -1,0 +1,80 @@
+/* ---------- course page */
+.course-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; padding-bottom: 2rem; }
+.course-hero h1 { margin: 1rem 0 0.6rem; font-size: clamp(2.2rem, 1.4rem + 3.2vw, 4.2rem); }
+.course-hero .actions { margin: 1.5rem 0; }
+.course-cover { border: 1.5px solid var(--line-strong); box-shadow: 8px 8px 0 var(--ink); }
+.course-cover svg { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.course-progress { display: grid; gap: 0.6rem; max-width: 640px; }
+.course-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); margin: 0 0 2.5rem; }
+.course-facts div { padding: 1rem 1rem 1rem 0; }
+.course-facts div + div { padding-left: 1rem; border-left: 1px solid var(--line); }
+.course-facts dt { font: 650 0.8rem/1.3 var(--font-body); color: var(--muted); }
+.course-facts dd { margin: 0.35rem 0 0; font-weight: 650; }
+.course-body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.course-main > section { margin-bottom: 3rem; }
+/* related courses on an unwritten course page need the full width, not the 320px sidebar */
+.course-body > section[aria-labelledby="rel-h"] { grid-column: 1 / -1; }
+.course-main h2 { font-size: var(--step-2); }
+.course-aside { position: sticky; top: calc(var(--header-h) + 1rem); display: grid; gap: 1rem; }
+/* minmax(0, 1fr): long unbreakable content (code in the capstone brief, skill chips) must not widen the column on phones */
+.course-aside { grid-template-columns: minmax(0, 1fr); }
+.course-aside .chip { white-space: normal; }
+.aside-h { font: 650 0.8rem/1.3 var(--font-body); color: var(--muted); margin: 0 0 0.7rem; }
+.check-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem 1.5rem; }
+.check-list li { display: flex; gap: 0.6rem; align-items: flex-start; }
+.check-list svg { width: 18px; height: 18px; color: var(--success); flex: none; margin-top: 0.2rem; }
+.link-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+.plain-list { padding-left: 1.1rem; margin: 0.6rem 0 0; display: grid; gap: 0.3rem; }
+.resource-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.7rem; }
+.resource-list li { display: grid; gap: 0.1rem; }
+.glossary { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.8rem 1.5rem; margin: 0; }
+.glossary dt { font-weight: 700; }
+.glossary dd { margin: 0.15rem 0 0; color: var(--muted); }
+.outline-list { padding-left: 1.3rem; display: grid; gap: 0.5rem; font-size: 1.05rem; }
+.narrow { max-width: 760px; }
+@media (max-width: 1000px) { .course-body { grid-template-columns: minmax(0, 1fr); } .course-aside { position: static; } }
+@media (max-width: 760px) { .course-hero { grid-template-columns: 1fr; } .course-cover { max-width: 460px; order: -1; } .course-facts { grid-template-columns: 1fr 1fr; } .course-facts div:nth-child(3) { padding-left: 0; border-left: 0; } .check-list { grid-template-columns: 1fr; } }
+
+.syllabus { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line-strong); }
+.syl-module { border-bottom: 1px solid var(--line); }
+.syl-module summary, .syl-end > a { display: grid; grid-template-columns: 2.8rem minmax(0, 1fr) auto; gap: 0.8rem; align-items: center; padding: 1rem 0.4rem; cursor: pointer; list-style: none; text-decoration: none; }
+.syl-module summary::-webkit-details-marker { display: none; }
+.syl-module summary:hover, .syl-end > a:hover { background: var(--panel); }
+.syl-num { font: 700 0.85rem/1 var(--font-mono); color: var(--orange-text); }
+.syl-title { display: grid; gap: 0.15rem; }
+.syl-meta { color: var(--muted); white-space: nowrap; }
+.syl-lessons { list-style: none; margin: 0 0 0.8rem; padding: 0 0 0 3.2rem; }
+.syl-lessons a { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr) auto; gap: 0.6rem; align-items: center; padding: 0.55rem 0.5rem; border-radius: var(--radius); text-decoration: none; }
+.syl-lessons a:hover { background: var(--panel); }
+.tick { width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 1.5px solid var(--line-strong); display: inline-grid; place-items: center; flex: none; }
+.tick svg { width: 0.8rem; height: 0.8rem; }
+.tick.is-done { background: var(--success); border-color: var(--success); color: var(--paper); }
+@media (max-width: 560px) { .syl-lessons { padding-left: 0.5rem; } .syl-lessons a { grid-template-columns: 1.4rem 1fr; } .syl-lessons a > :last-child { display: none; } }
+
+/* ---------- certificate */
+.cert-wrap { display: grid; gap: 1.2rem; justify-items: center; padding-bottom: 2rem; }
+.certificate { width: 100%; max-width: 1000px; aspect-ratio: 1.414; background: #fffdf6; color: #212023; border: 2px solid #212023; box-shadow: 12px 12px 0 #3339a9; padding: clamp(0.6rem, 1.6vw, 1rem); }
+.cert-inner { height: 100%; border: 1px solid #212023; padding: clamp(1rem, 4vw, 3rem); display: flex; flex-direction: column; text-align: center; position: relative; background: repeating-linear-gradient(90deg, transparent 0 39px, #2120230a 39px 40px); }
+.cert-top { display: flex; align-items: center; gap: 0.6rem; justify-content: space-between; text-align: left; }
+.cert-top .brand-mark { width: 34px; height: 34px; }
+.cert-brand { font: 800 clamp(1rem, 2vw, 1.4rem)/1 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -0.05em; margin-right: auto; }
+.cert-brand .dot { color: #fb633e; }
+.cert-id { font: 600 clamp(0.6rem, 1.2vw, 0.78rem)/1 ui-monospace, Menlo, monospace; letter-spacing: 0.06em; }
+.cert-kicker { font: 650 clamp(0.62rem, 1.2vw, 0.8rem)/1 ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: 0.2em; margin: auto 0 0.6rem; color: #3339a9; }
+.cert-presented { font: italic 400 clamp(0.85rem, 1.6vw, 1.1rem)/1.3 "Iowan Old Style", Palatino, Georgia, serif; margin: 0.2rem 0; color: #5c585b; }
+.cert-name { font: 700 clamp(1.6rem, 4.5vw, 3.2rem)/1.1 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -0.04em; margin: 0.3rem 0 0.5rem; }
+.cert-course { font: 700 clamp(1.1rem, 3vw, 2.1rem)/1.15 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -0.03em; margin: 0.3rem auto 0.8rem; max-width: 30ch; color: #3339a9; }
+.cert-skills { list-style: none; padding: 0; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: center; max-width: 70ch; }
+.cert-skills li { font-size: clamp(0.55rem, 1vw, 0.72rem); border: 1px solid #cbc7bc; padding: 0.15rem 0.5rem; border-radius: 999px; }
+.cert-evidence { display: grid; grid-template-columns: repeat(auto-fit, minmax(16ch, 1fr)); gap: 0.3rem 1rem; margin: 0.8rem auto 0; max-width: 90ch; text-align: left; }
+.cert-evidence div { display: grid; gap: 0.05rem; }
+.cert-evidence dt { font: 600 0.58rem/1.2 ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: 0.1em; color: #5c585b; }
+.cert-evidence dd { margin: 0; font-size: clamp(0.55rem, 1vw, 0.72rem); line-height: 1.35; }
+.cert-foot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: auto; padding-top: 1rem; border-top: 1px solid #212023; text-align: left; }
+.cert-foot div { display: grid; gap: 0.15rem; font-size: clamp(0.62rem, 1.2vw, 0.85rem); }
+.cert-label { font: 600 0.62rem/1.2 ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: 0.1em; color: #5c585b; }
+.cert-small { font-size: 0.7em; color: #5c585b; }
+.cert-disclaimer { font-size: clamp(0.5rem, 0.95vw, 0.68rem); color: #5c585b; margin: 0.8rem auto 0; max-width: 95ch; line-height: 1.45; }
+.cert-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
+.cert-actions svg { width: 16px; height: 16px; }
+@media (max-width: 640px) { .certificate { aspect-ratio: auto; } .cert-foot { grid-template-columns: 1fr; } }

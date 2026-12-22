@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>DevFoundy Academy — Learn the technology. Build the future.</title>
     <meta name="description" content="Free, practical courses in artificial intelligence, software development, computer science and creative technology. Learn concepts, practise skills, and build real projects." />
-    <meta name="theme-color" content="#faf8f1" />
+    <meta name="theme-color" content="#f7f6f4" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href="https://devfoundyacadamy.is-cool.dev/" />
@@ -34,13 +34,21 @@
         document.documentElement.dataset.theme = t;
       })();
     </script>
+    <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/tokens.css" />
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/components.css" />
-    <link rel="stylesheet" href="assets/css/views.css" />
+    <link rel="stylesheet" href="assets/css/home.css" />
+    <link rel="stylesheet" href="assets/css/catalog.css" />
+    <link rel="stylesheet" href="assets/css/course.css" />
+    <link rel="stylesheet" href="assets/css/dashboard.css" />
+    <link rel="stylesheet" href="assets/css/review.css" />
+    <link rel="stylesheet" href="assets/css/account.css" />
     <link rel="stylesheet" href="assets/css/learn.css" />
+    <link rel="stylesheet" href="assets/css/practice.css" />
     <link rel="stylesheet" href="assets/css/labs.css" />
-    <link rel="stylesheet" href="assets/css/mascot-profile.css" />
+    <link rel="stylesheet" href="assets/css/mascot.css" />
+    <link rel="stylesheet" href="assets/css/profile.css" />
     <link rel="stylesheet" href="assets/css/print.css" media="print" />
     <script>
       /* After a deploy, cached old modules can clash with fresh ones so that src/main.js
@@ -80,6 +88,7 @@
         <a href="#/paths">Pathways</a>
         <a href="#/labs">Labs</a>
         <a href="#/dashboard">My learning</a>
+        <a href="#/review">Review</a>
         <a href="#/profile">Profile</a>
         <a href="#/account">Account</a>
         <a href="#/about">About</a>
@@ -94,6 +103,7 @@
         </div>
       </noscript>
     </main>
+    <nav class="tabbar" id="tabbar" aria-label="Quick navigation"></nav>
     <footer class="site-footer">
       <div class="wrap">
         <div class="footer-grid">
@@ -108,6 +118,7 @@
               <li><a href="#/paths">Learning pathways</a></li>
               <li><a href="#/labs">Interactive labs</a></li>
               <li><a href="#/dashboard">My learning</a></li>
+              <li><a href="#/review">Review</a></li>
             </ul>
           </div>
           <div>

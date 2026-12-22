@@ -2,6 +2,8 @@
  * Browser persistence for learner state (localStorage), with subscribers.
  * The pure shape/merge/migration logic lives in state.js.
  */
+import { addActivity } from "./activity.js";
+import { schedule, pack, unpack } from "./review.js";
 import { emptyState, normalizeState, emptyCourse, MAX_RECENT, MAX_PRACTICE, migrateLegacy, mergeStates } from "./state.js";
 
 export const STORAGE_KEY = "devfoundy-academy:v2";
@@ -34,6 +36,7 @@ export const MAX_NOTE = 50_000;
 const WRITES = [
   "update", "replace", "reset", "setTheme", "visitLesson", "setLessonComplete", "recordCheck", "recordPractice", "recordExercise",
   "recordAssessment", "setMilestone", "markCourseComplete", "setNote", "toggleBookmark", "setDisplayName", "fillDisplayName", "setProfile", "setMascotMode", "saveCertificate", "saveLab",
+  "recordReview", "setReviewOn", "setWeeklyGoal",
 ];
 
 export function createStore(storage = globalThis.localStorage, key = STORAGE_KEY) {
@@ -84,6 +87,9 @@ export function createStore(storage = globalThis.localStorage, key = STORAGE_KEY
     replacingFromSync = false;
     if (notify) listeners.forEach((l) => l(state));
   }
+
+  /** Real learning happened today (never called for just opening a page). See core/activity.js. */
+  const markDay = (d, kind) => (d.labs.activity = { ...addActivity(d.labs.activity, kind), updatedAt: Math.max(Date.now(), (d.labs.activity?.updatedAt || 0) + 1) });
 
   read();
 
@@ -228,6 +234,7 @@ export function createStore(storage = globalThis.localStorage, key = STORAGE_KEY
       update((d) => {
         const c = api.ensureCourse(d, courseId);
         const prev = c.lessons[lessonId];
+        if (done && !prev) markDay(d, "lesson");
         // Strictly ordered times so "done → undone → done" resolves even within one millisecond.
         if (done) c.lessons[lessonId] = { completedAt: prev?.completedAt || Date.now(), at: Math.max(Date.now(), (c.undone[lessonId] || 0) + 1) };
         else if (prev) {
@@ -240,12 +247,14 @@ export function createStore(storage = globalThis.localStorage, key = STORAGE_KEY
       update((d) => {
         const c = api.ensureCourse(d, courseId);
         const prev = c.checks[lessonId];
+        markDay(d, "practice");
         if (!prev || correct / total >= prev.correct / prev.total) c.checks[lessonId] = { correct, total, at: Date.now() };
       }, { silent: true });
     },
     recordPractice(entry) {
       update((d) => {
         d.practice = [{ id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`, at: Date.now(), ...entry }, ...d.practice].slice(0, MAX_PRACTICE);
+        markDay(d, entry.kind === "assessment" ? "assessment" : "practice");
       }, { silent: true });
     },
     recordExercise(courseId, lessonId, passed, label) {
@@ -339,6 +348,27 @@ export function createStore(storage = globalThis.localStorage, key = STORAGE_KEY
       update((d) => {
         d.labs[labId] = { ...data, updatedAt: Math.max(Date.now(), (d.labs[labId]?.updatedAt || 0) + 1) };
       }, { silent: true });
+    },
+
+    /** An answer to a review question: moves its card along (see core/review.js). `fresh` adds a card from a lesson without counting a review. */
+    recordReview(id, correct, { fresh = false } = {}) {
+      update((d) => {
+        const r = d.labs.review || {};
+        const prev = r.cards?.[id];
+        if (fresh && (prev || r.on === false)) return;
+        d.labs.review = { ...r, cards: { ...r.cards, [id]: pack(schedule(prev ? unpack(prev) : null, correct)) }, updatedAt: Math.max(Date.now(), (r.updatedAt || 0) + 1) };
+        if (!fresh) markDay(d, "review");
+      }, { silent: true });
+    },
+    setReviewOn(on) {
+      update((d) => {
+        d.labs.review = { ...d.labs.review, on: !!on, onAt: Date.now(), updatedAt: Date.now() };
+      });
+    },
+    setWeeklyGoal(days) {
+      update((d) => {
+        d.labs.activity = { ...d.labs.activity, goal: Math.max(1, Math.min(7, Math.round(days))), goalAt: Date.now(), updatedAt: Date.now() };
+      });
     },
 
     /* legacy v1 → v2, run once; the v1 key is never deleted */

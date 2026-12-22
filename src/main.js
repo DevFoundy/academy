@@ -8,6 +8,7 @@ import { $, $$, esc, icon, toast } from "./core/dom.js";
 import { CATALOG_BY_ID, loadCourse } from "./data/loader.js";
 import { flatLessons, guestCanOpen } from "./core/progress.js";
 import { openPalette } from "./components/palette.js";
+import { reviewSummary } from "./core/review.js";
 import * as account from "./services/account.js";
 import { accountMenuHTML, wireAccountMenu } from "./components/account-menu.js";
 import { isStaleModuleError, recoverFromStaleModules } from "./core/stale-modules.js";
@@ -21,7 +22,7 @@ const main = $("#main");
 const root = document.documentElement;
 function applyTheme(theme) {
   root.dataset.theme = theme;
-  $('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#1a191e" : "#faf8f1");
+  $('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#161419" : "#f7f6f4");
   $$("[data-theme-toggle]").forEach((b) => {
     const label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
     b.setAttribute("aria-label", label);
@@ -89,6 +90,22 @@ function renderHeader() {
   applyTheme(root.dataset.theme || "light");
 }
 
+/** Phone tab bar. The review tab shows how many questions are due. */
+let tabRoute = null;
+function renderTabs(route = tabRoute) {
+  tabRoute = route;
+  const due = reviewSummary(store.get().labs.review).due;
+  const on = route?.tab || route?.nav || (route?.pattern === "/" ? "home" : route?.pattern === "/profile" ? "profile" : "");
+  const tab = (id, href, label, svg, extra = "") => `<a href="${href}"${on === id ? ' aria-current="page"' : ""}>${svg}<span>${label}</span>${extra}</a>`;
+  $("#tabbar").innerHTML = [
+    tab("home", "#/", "Home", icon.home),
+    tab("courses", "#/courses", "Courses", icon.book),
+    tab("dashboard", "#/dashboard", "Learning", icon.target),
+    tab("review", "#/review", "Review", icon.reset, due ? `<b class="tab-count">${due > 99 ? "99+" : due}<span class="sr-only"> due</span></b>` : ""),
+    tab("profile", "#/profile", "Profile", icon.user),
+  ].join("");
+}
+
 document.addEventListener("click", (e) => {
   if (e.target.closest("[data-theme-toggle]")) toggleTheme();
   if (e.target.closest("[data-open-search]")) openPalette();
@@ -133,16 +150,17 @@ const ROUTES = [
   { pattern: "/", view: lazy("./views/home.js"), title: null, live: true },
   { pattern: "/courses", view: lazy("./views/catalog.js"), nav: "courses", title: "Courses", keepScroll: true },
   { pattern: "/course/:id", view: lazy("./views/course.js"), nav: "courses" },
-  { pattern: "/learn/:course", view: lazy("./views/learn.js", "resume"), nav: "dashboard", personal: true },
-  { pattern: "/learn/:course/project", view: lazy("./views/learn.js", "project"), nav: "dashboard", personal: true, live: true, opens: () => ({ kind: "project" }) },
-  { pattern: "/learn/:course/assessment/:module", view: lazy("./views/learn.js", "assessment"), nav: "dashboard", personal: true, live: true, opens: (p) => ({ kind: "assessment", id: p.module }) },
-  { pattern: "/learn/:course/:lesson", view: lazy("./views/learn.js", "lesson"), nav: "dashboard", personal: true, live: true, opens: (p) => ({ kind: "lesson", id: p.lesson }) },
+  { pattern: "/learn/:course", view: lazy("./views/learn/lesson.js", "resume"), nav: "dashboard", personal: true },
+  { pattern: "/learn/:course/project", view: lazy("./views/learn/project.js", "project"), nav: "dashboard", personal: true, live: true, opens: () => ({ kind: "project" }) },
+  { pattern: "/learn/:course/assessment/:module", view: lazy("./views/learn/assessment.js", "assessment"), nav: "dashboard", personal: true, live: true, opens: (p) => ({ kind: "assessment", id: p.module }) },
+  { pattern: "/learn/:course/:lesson", view: lazy("./views/learn/lesson.js", "lesson"), nav: "dashboard", personal: true, live: true, opens: (p) => ({ kind: "lesson", id: p.lesson }) },
   { pattern: "/paths", view: lazy("./views/paths.js", "pathList"), nav: "paths", title: "Learning pathways" },
   { pattern: "/paths/:id", view: lazy("./views/paths.js", "pathDetail"), nav: "paths" },
   { pattern: "/labs", view: lazy("./views/labs.js", "labIndex"), nav: "labs", title: "Interactive labs" },
   { pattern: "/labs/:lab", view: lazy("./views/labs.js", "labPage"), nav: "labs", personal: true, live: true },
-  { pattern: "/profile", view: lazy("./views/profile.js"), nav: "dashboard", title: "Your profile", personal: true },
+  { pattern: "/profile", view: lazy("./views/profile.js"), nav: "dashboard", tab: "profile", title: "Your profile", personal: true },
   { pattern: "/dashboard", view: lazy("./views/dashboard.js"), nav: "dashboard", title: "My learning", personal: true },
+  { pattern: "/review", view: lazy("./views/review.js"), nav: "dashboard", tab: "review", title: "Review", personal: true, live: true },
   { pattern: "/account", view: lazy("./views/account.js"), title: "Account and data", personal: true },
   { pattern: "/certificate/:course", view: lazy("./views/certificate.js", "certificatePage"), personal: true, opens: () => ({ kind: "certificate" }) },
   { pattern: "/verify", view: lazy("./views/certificate.js", "verifyPage"), title: "Verify a certificate" },
@@ -239,6 +257,9 @@ async function route({ background = false } = {}) {
   const match = matchRoute(ROUTES, cleanPath);
   $$("[data-nav]").forEach((a) => (a.dataset.nav === match?.route.nav ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   closeMenu();
+  // The area of the app on screen, for page-wide layout ("learn" hides the tab bar).
+  document.body.dataset.view = cleanPath.split("/")[1] || "home";
+  renderTabs(match?.route);
 
   runCleanup();
   shown = { key: viewKey(), live: !!match?.route.live, state: null, gated: false };
@@ -275,6 +296,7 @@ async function route({ background = false } = {}) {
   } catch (err) {
     console.error(err);
     if (token !== renderToken) return;
+    document.querySelectorAll(".companion").forEach((el) => el.remove()); // a view that failed half-way can't clean up after itself
     const offline = !navigator.onLine;
     // Right after a deploy, cached old modules can clash with fresh new ones.
     // Refresh the cache and reload once (see core/stale-modules.js).

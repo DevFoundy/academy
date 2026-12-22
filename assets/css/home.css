@@ -1,0 +1,60 @@
+/* ---------- home */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); align-items: start; gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(2.6rem, 6vw, 5.5rem) clamp(2.2rem, 4.5vw, 4rem); }
+.hero h1 { font-size: var(--step-5); line-height: 0.95; letter-spacing: -0.075em; margin: 1.2rem 0 1.2rem; }
+.hero h1 em { display: block; }
+.hero .lead { font-size: clamp(1.02rem, 1.3vw, 1.2rem); max-width: 34rem; }
+.hero .actions { margin-top: 1.8rem; }
+.hero-facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 2.2rem; margin: 2.4rem 0 0; padding-top: 1.3rem; border-top: 1px solid var(--line); }
+.hero-facts div { display: flex; flex-direction: column-reverse; }
+.hero-facts dt { font: 750 1.9rem/1 var(--font-display); letter-spacing: -0.05em; }
+.hero-facts dd { margin: 0.35rem 0 0; font: 600 0.8rem/1.3 var(--font-body); color: var(--muted); max-width: 16ch; }
+@media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .hero-facts { gap: 0 1.4rem; margin-top: 1.6rem; } .hero-facts dt { font-size: 1.6rem; } .hero-facts dd { font-size: 0.66rem; } }
+
+/* homepage exercise: the print frame of the old hero cover, around a working editor */
+.try-ex { min-width: 0; padding: clamp(1rem, 2.4vw, 1.6rem); background: var(--surface); border: 1.5px solid var(--line-strong); box-shadow: 10px 10px 0 var(--ink); }
+[data-theme="dark"] .try-ex { box-shadow: 10px 10px 0 var(--orange); }
+.try-ex h2 { font-size: var(--step-3); margin: 0.5rem 0 0.4rem; }
+.try-ex header p:last-child { margin-bottom: 1rem; }
+.try-ex .editor { font-size: 0.95rem; }
+.try-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.8rem; }
+.try-tools svg { width: 14px; height: 14px; }
+.try-hint { margin: 0; visibility: hidden; }
+.try-ex:has(textarea:focus-visible) .try-hint { visibility: visible; }
+@media (pointer: coarse), (max-width: 520px) { .try-hint { display: none; } }
+.try-out:not(:empty) { margin-top: 0.9rem; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.try-out.is-ok { background: var(--success-soft); border-color: color-mix(in srgb, var(--success) 50%, transparent); }
+.try-out.is-retry { background: var(--warning-soft); border-color: color-mix(in srgb, var(--warning) 40%, transparent); }
+.try-out p { margin: 0 0 0.6rem; }
+.try-out > :last-child { margin-bottom: 0; }
+.try-out .console { margin: 0 0 0.6rem; }
+.try-out .code-block { margin: 0 0 0.8rem; }
+.try-out .btn { white-space: normal; }
+@media (max-width: 520px) { .try-ex { box-shadow: 6px 6px 0 var(--ink); margin-right: 6px; } [data-theme="dark"] .try-ex { box-shadow: 6px 6px 0 var(--orange); } }
+
+/* subjects: one compact strip instead of a second card grid */
+.studio-band .band-inner { padding-block: 0.4rem; }
+.studio-band .band-inner a { display: inline-flex; align-items: baseline; gap: 0.5rem; min-height: 44px; line-height: 44px; }
+.studio-band .band-inner a:focus-visible { outline-color: var(--band-accent); outline-offset: 0; }
+.band-count { color: var(--band-accent); }
+@media (max-width: 760px) { .studio-band .band-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; font-size: 0.72rem; letter-spacing: 0.06em; } .studio-band .band-inner a { justify-content: space-between; } }
+
+/* where should I start? */
+.guide { display: grid; gap: 1.6rem; }
+.guide fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.guide legend { padding: 0; margin-bottom: 0.7rem; font-weight: 700; font-size: var(--step-1); }
+.guide-options { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.guide-option { position: relative; display: inline-flex; cursor: pointer; }
+.guide-option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.guide-option span { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 0.95rem; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); font-size: 0.94rem; font-weight: 600; }
+.guide-option:hover span { background: var(--panel); }
+.guide-option input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.guide-option input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (forced-colors: active) { .guide-option input:checked + span { outline: 2px solid Highlight; } }
+.guide-result:not(:empty) { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.2rem; margin-top: 2rem; scroll-margin-block: 1rem; }
+.guide-pick { display: flex; flex-direction: column; align-items: flex-start; gap: 0.7rem; padding: clamp(1.1rem, 2.4vw, 1.6rem); border: 1px solid var(--line); background: var(--surface); }
+.guide-pick.is-main { border: 1.5px solid var(--line-strong); border-top: 6px solid var(--orange); }
+.guide-pick h3, .guide-pick p, .guide-pick ul { margin: 0; }
+.guide-pick .btn { margin-top: auto; }
+@media (max-width: 760px) { .guide-result:not(:empty) { grid-template-columns: minmax(0, 1fr); } }
+.section-more { margin: 1.5rem 0 0; }

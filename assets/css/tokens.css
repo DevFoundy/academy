@@ -1,26 +1,36 @@
 /*
  * DevFoundy Academy design tokens.
- * Derived from the DevFoundy studio palette (assets/theme.css + studio-home.css
- * on devfoundy.github.io/DevFoundy): paper, ink, studio blue, orange mark,
- * Helvetica display, Iowan serif accents, monospace labels.
+ * Orange leads: it marks what the learner does next and how far they have got.
+ * Blue is for links, focus and code. Everything else is ink on a quiet stone
+ * ground. The shape language is the capsule, the petal of the DevFoundy mark:
+ * buttons, bars, chips and the bloom (components/bloom.js) are all drawn from it.
+ * Text on orange is always ink; white on #fb633e fails WCAG AA.
  */
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap;
+}
 :root {
   color-scheme: light;
   /* brand */
-  --paper: #faf8f1;
-  --surface: #fffdf6;
-  --panel: #eeece3;
-  --panel-2: #e6e3d6;
-  --ink: #212023;
+  --paper: #f7f6f4;
+  --surface: #ffffff;
+  --panel: #eeebe7;
+  --panel-2: #e1ddd7;
+  --ink: #1d1a1f;
   --ink-soft: #3a383d;
   --muted: #5c585b;
-  --line: #cbc7bc;
+  --line: #d9d5cf;
   --line-strong: #302c32;
   --blue: #3339a9;
   --blue-hover: #293093;
   --blue-soft: #e6e5f8;
   --orange: #fb633e;
-  --orange-text: #b8401f; /* AA on paper */
+  --orange-text: #b23a18; /* AA on paper */
+  --orange-soft: #ffe5dc;
+  --orange-hover: #ff7a58;
+  --on-orange: #1d1a1f;
   --band: #292e93;
   --band-ink: #fff3d8;
   --band-accent: #ffb482;
@@ -40,9 +50,9 @@
   --school-professional: #f2c36b;
   --school-education: #7fd1b9;
   /* type */
-  --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
-  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-display: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Archivo", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --wide: 112%; /* font-stretch for headings */
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   --step--1: 0.8125rem;
   --step-0: 1rem;
@@ -50,19 +60,20 @@
   --step-2: 1.375rem;
   --step-3: clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem);
   --step-4: clamp(2.2rem, 1.4rem + 3vw, 3.6rem);
-  --step-5: clamp(2.8rem, 1.5rem + 5.2vw, 6rem);
+  --step-5: clamp(2.6rem, 1.4rem + 4.6vw, 5.4rem);
   /* space & shape */
   --gutter: clamp(1.1rem, 4vw, 3.5rem);
   --max: 1320px;
   --read: 72ch;
-  --radius: 4px;
-  --radius-lg: 10px;
+  --radius: 10px;
+  --radius-lg: 18px;
+  --pill: 999px;
   --shadow: 0 10px 32px -24px #212023aa;
   --shadow-lift: 0 18px 40px -26px #212023cc;
   --header-h: 68px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   /* code */
-  --code-bg: #f1efe6;
+  --code-bg: #f3f1ee;
   --tok-keyword: #3339a9;
   --tok-string: #1d6b45;
   --tok-number: #a8261b;
@@ -75,19 +86,21 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #1a191e;
-  --surface: #25232a;
-  --panel: #302e37;
+  --paper: #161419;
+  --surface: #211e25;
+  --panel: #2c2932;
   --panel-2: #393641;
   --ink: #f7f2e4;
   --ink-soft: #e2ddd0;
   --muted: #c2bdc4;
-  --line: #524e57;
+  --line: #433f49;
   --line-strong: #77727d;
   --blue: #c0bbff;
   --blue-hover: #d4d0ff;
   --blue-soft: #353347;
-  --orange: #ff8a65;
+  --orange: #ff7f5c;
+  --orange-soft: #43261e;
+  --orange-hover: #ff9a7c;
   --orange-text: #ff9975;
   --band: #23276f;
   --success: #86d8a8;

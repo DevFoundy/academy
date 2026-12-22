@@ -1,0 +1,67 @@
+/* ---------- catalogue */
+.catalog-head { padding-bottom: 1.4rem; }
+.catalog-head .lead { margin-bottom: 1.2rem; }
+.catalog { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+.catalog-filters { display: grid; gap: 0.6rem; }
+.filter-main { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+.filter-main.is-short { grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)); }
+.filter-group summary { cursor: pointer; width: fit-content; min-height: 44px; font: 650 0.8rem/1 var(--font-body); list-style: none; display: flex; align-items: center; gap: 0.6rem; }
+.filter-group summary::-webkit-details-marker { display: none; }
+.filter-group summary::after { content: "+"; }
+.filter-group[open] summary::after { content: "−"; }
+.filter-stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+.audience button { min-height: 44px; }
+.audience button:focus-visible { outline-offset: -4px; }
+.audience button[aria-pressed="true"]:focus-visible { outline-color: var(--paper); }
+.more-row { display: flex; justify-content: center; margin-top: 1.6rem; }
+.more-row[hidden], .upcoming-note[hidden] { display: none; }
+.upcoming-note { margin: 1.8rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.results-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.8rem; flex-wrap: wrap; }
+.results-count { margin: 0; font-weight: 650; }
+.sort { display: flex; align-items: center; gap: 0.5rem; }
+.sort select { min-height: 38px; width: auto; }
+.active-filters { margin-bottom: 1rem; min-height: 0; }
+.chip-remove { cursor: pointer; }
+.chip-remove:hover { border-color: var(--danger); color: var(--danger); }
+.field.inline { display: inline-grid; grid-auto-flow: column; align-items: center; gap: 0.5rem; }
+.field.inline select, .field.inline input { width: auto; min-height: 38px; }
+@media (max-width: 760px) {
+  .catalog-head { padding-block: 1.2rem 1rem; }
+  .catalog-head h1 { margin: 0.5rem 0; }
+  .catalog-head .lead { margin-bottom: 0.9rem; font-size: 1rem; }
+  .catalog { gap: 0.9rem; }
+  .filter-main, .filter-main.is-short { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; }
+  .filter-main .field { grid-column: span 2; }
+  .filter-main.is-short .field { grid-column: span 3; }
+  .filter-main .search-field, .filter-main.is-short .search-field { grid-column: 1 / -1; }
+  .filter-stack { grid-template-columns: minmax(0, 1fr); }
+  .results-bar { flex-wrap: nowrap; gap: 0.6rem; }
+  .results-count { font-size: 0.86rem; white-space: nowrap; }
+  .results-bar .sort > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .audience { display: flex; }
+  .audience button { flex: 1 1 auto; padding-inline: 0.5rem; font-size: 0.8rem; line-height: 1.2; }
+}
+
+/* ---------- pathways */
+.path-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.7rem; align-content: start; }
+.path-group + .path-group { margin-top: 3rem; }
+.path-group > h2 { margin-bottom: 1.1rem; }
+.path-card h3 { margin: 0.3rem 0 0; }
+.path-card h3 a { text-decoration: none; }
+.path-card h3 a:hover { text-decoration: underline; }
+.path-card p { margin: 0; }
+.path-strip { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.path-thumb { width: 64px; border: 1px solid var(--line-strong); }
+.path-thumb svg { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.path-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; position: relative; }
+.path-step { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem; position: relative; padding-bottom: 1rem; }
+.path-step::before { content: ""; position: absolute; left: 1.45rem; top: 2.6rem; bottom: 0; width: 2px; background: var(--line); }
+.path-step:last-child::before { display: none; }
+.step-num { width: 2.9rem; height: 2.9rem; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font: 700 0.85rem/1 var(--font-mono); background: var(--surface); position: relative; z-index: 1; }
+.step-num svg { width: 18px; height: 18px; }
+.path-step.is-done .step-num { background: var(--success); border-color: var(--success); color: var(--paper); }
+.path-upcoming { margin-top: 1.5rem; }
+.path-upcoming h2 { font-size: 1.25rem; }
+.step-body h2 { font-size: 1.25rem; margin: 0.6rem 0 0.3rem; }
+.step-body h2 a { text-decoration: none; }
+.step-body p { margin: 0 0 0.5rem; }
