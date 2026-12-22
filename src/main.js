@@ -322,7 +322,7 @@ async function boot() {
       const sameLearner = shown.key?.split("|")[0] === bucket && !viewKey().endsWith("|true");
       if (shown.live && shown.state && !shown.gated && sameLearner) shown.key = viewKey();
       else route({ background: !!shown.state && !shown.gated });
-    } else if (loaded && !shown.live && shown.state && shown.state !== store.get()) route({ background: true });
+    } else if (loaded && account.access() === "member" && !shown.live && shown.state && shown.state !== store.get()) route({ background: true });
   });
   // Apply synced theme preference when it arrives from another device.
   store.subscribe((st) => {

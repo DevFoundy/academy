@@ -319,8 +319,14 @@ export async function lesson({ main, params, store, setTitle, navigate, guest, b
   // Notes autosave
   const note = $("[data-note]", learn);
   const status = $("[data-note-status]", learn);
+  let savedNote = note.value; // what this page last loaded or saved
+  const saveTyped = () => {
+    if (note.value === savedNote) return; // nothing typed here: a newer note from another device must win
+    savedNote = note.value;
+    store.setNote(course.id, l.id, savedNote);
+  };
   const saveNote = debounce(() => {
-    store.setNote(course.id, l.id, note.value);
+    saveTyped();
     status.textContent = "Saved";
   }, 500);
   note.addEventListener("input", () => {
@@ -336,9 +342,7 @@ export async function lesson({ main, params, store, setTitle, navigate, guest, b
   };
   document.addEventListener("keydown", keys);
   cleanups.push(() => document.removeEventListener("keydown", keys));
-  cleanups.push(() => {
-    if (note.value !== store.getNote(course.id, l.id)) store.setNote(course.id, l.id, note.value);
-  });
+  cleanups.push(saveTyped);
   return () => cleanups.forEach((fn) => fn && fn());
 }
 
