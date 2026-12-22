@@ -50,31 +50,3 @@
 .tick svg { width: 0.8rem; height: 0.8rem; }
 .tick.is-done { background: var(--success); border-color: var(--success); color: var(--paper); }
 @media (max-width: 560px) { .syl-lessons { padding-left: 0.5rem; } .syl-lessons a { grid-template-columns: 1.4rem 1fr; } .syl-lessons a > :last-child { display: none; } }
-
-/* ---------- certificate */
-.cert-wrap { display: grid; gap: 1.2rem; justify-items: center; padding-bottom: 2rem; }
-.certificate { width: 100%; max-width: 1000px; aspect-ratio: 1.414; background: #fffdf6; color: #212023; border: 2px solid #212023; box-shadow: 12px 12px 0 #3339a9; padding: clamp(0.6rem, 1.6vw, 1rem); }
-.cert-inner { height: 100%; border: 1px solid #212023; padding: clamp(1rem, 4vw, 3rem); display: flex; flex-direction: column; text-align: center; position: relative; background: repeating-linear-gradient(90deg, transparent 0 39px, #2120230a 39px 40px); }
-.cert-top { display: flex; align-items: center; gap: 0.6rem; justify-content: space-between; text-align: left; }
-.cert-top .brand-mark { width: 34px; height: 34px; }
-.cert-brand { font: 800 clamp(1rem, 2vw, 1.4rem)/1 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -0.05em; margin-right: auto; }
-.cert-brand .dot { color: #fb633e; }
-.cert-id { font: 600 clamp(0.6rem, 1.2vw, 0.78rem)/1 ui-monospace, Menlo, monospace; letter-spacing: 0.06em; }
-.cert-kicker { font: 650 clamp(0.62rem, 1.2vw, 0.8rem)/1 ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: 0.2em; margin: auto 0 0.6rem; color: #3339a9; }
-.cert-presented { font: italic 400 clamp(0.85rem, 1.6vw, 1.1rem)/1.3 "Iowan Old Style", Palatino, Georgia, serif; margin: 0.2rem 0; color: #5c585b; }
-.cert-name { font: 700 clamp(1.6rem, 4.5vw, 3.2rem)/1.1 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -0.04em; margin: 0.3rem 0 0.5rem; }
-.cert-course { font: 700 clamp(1.1rem, 3vw, 2.1rem)/1.15 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -0.03em; margin: 0.3rem auto 0.8rem; max-width: 30ch; color: #3339a9; }
-.cert-skills { list-style: none; padding: 0; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: center; max-width: 70ch; }
-.cert-skills li { font-size: clamp(0.55rem, 1vw, 0.72rem); border: 1px solid #cbc7bc; padding: 0.15rem 0.5rem; border-radius: 999px; }
-.cert-evidence { display: grid; grid-template-columns: repeat(auto-fit, minmax(16ch, 1fr)); gap: 0.3rem 1rem; margin: 0.8rem auto 0; max-width: 90ch; text-align: left; }
-.cert-evidence div { display: grid; gap: 0.05rem; }
-.cert-evidence dt { font: 600 0.58rem/1.2 ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: 0.1em; color: #5c585b; }
-.cert-evidence dd { margin: 0; font-size: clamp(0.55rem, 1vw, 0.72rem); line-height: 1.35; }
-.cert-foot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: auto; padding-top: 1rem; border-top: 1px solid #212023; text-align: left; }
-.cert-foot div { display: grid; gap: 0.15rem; font-size: clamp(0.62rem, 1.2vw, 0.85rem); }
-.cert-label { font: 600 0.62rem/1.2 ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: 0.1em; color: #5c585b; }
-.cert-small { font-size: 0.7em; color: #5c585b; }
-.cert-disclaimer { font-size: clamp(0.5rem, 0.95vw, 0.68rem); color: #5c585b; margin: 0.8rem auto 0; max-width: 95ch; line-height: 1.45; }
-.cert-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
-.cert-actions svg { width: 16px; height: 16px; }
-@media (max-width: 640px) { .certificate { aspect-ratio: auto; } .cert-foot { grid-template-columns: 1fr; } }
