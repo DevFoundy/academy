@@ -2,16 +2,39 @@
 
 ## Current state
 
-Google sign-in and cross-device sync are fully implemented (`src/services/account.js`, `src/core/sync-engine.js`, `src/views/login.js`, `src/views/account.js`, `firestore.rules`). They stay **dormant until a Firebase project is configured** in `src/config/firebase-config.js`:
+Google sign-in and cross-device sync are fully implemented (`src/services/account.js`, `src/core/sync-engine.js`, `src/views/login.js`, `src/views/account.js`, `firestore.rules`). They switch on when a Firebase project is configured in `src/config/firebase-config.js`, as it is today:
 
 | Config | Behaviour |
 |---|---|
-| Empty (today) | Guest mode. Everything works; progress lives in this browser only. Nothing is gated, so the live site keeps working. |
-| Filled in | Accounts on. The catalogue, course pages, pathways, lab index, About and certificate verification stay public. Lessons, assessments, projects, individual labs, **My learning** and certificate claiming require **Continue with Google**. |
+| Empty | Guest mode. Everything works; progress lives in this browser only. Nothing is gated. |
+| Filled in (today) | Accounts on. Guests can still learn; see the next section for what is open and what needs **Continue with Google**. |
+
+## Guest access
+
+| Page | Guest | Signed in |
+|---|---|---|
+| Catalogue, course pages, pathways, About, certificate verification | Open | Open |
+| All labs | Open, saved in this browser | Open and synced |
+| First module of every published course: lessons and module assessment | Open, saved in this browser | Open and synced |
+| **My learning**, **Account and data** (export, import, delete) | Open, showing this browser's data | Open |
+| Later modules, capstone project, final assessment, certificate | Sign-in screen that says why and links back to the course and module 1 | Open |
+
+- **The policy is one pure function:** `guestCanOpen(course, page)` in `src/core/progress.js`. The router (`gate()` in `src/main.js`), the syllabus, the lesson sidebar and `resumeLesson(…, { guest: true })` all use it. Change the policy there and nowhere else. It is a product choice, not a security boundary: course content is public static files.
+- **Guests never wait for Firebase.** If the SDK is slow or blocked, open pages work and only the sign-in button is affected.
+- **Save prompt:** after a guest's first completed lesson, one inline "Save this and continue on any device" offer appears. "Not now", or moving to another page, is remembered in `devfoundy-academy:save-prompt` and it doesn't return.
+
+### Whose data is on screen
+
+Each learner's data lives in its own localStorage bucket (guest, or one per account). These rules keep them apart:
+
+- **Before sign-in is confirmed:** `devfoundy-academy:session` records the last answer from Firebase (a uid, or `none`). `restoreSession()` uses it to start a returning learner in their own bucket, before the first render. Personal pages wait for confirmation, for 8 seconds at most. After that, or if sign-in fails to load, module 1 and labs open with the account's copy on this device; the guest bucket is not touched, and the work is merged at the next successful sign-in.
+- **First visit after this was introduced:** with no recorded session, a single fully synced account copy means "still signed in". Anything less clear uses an empty bucket that is never saved, until Firebase answers.
+- **Changing learner (sign-in, sign-out, account switch):** the open page saves into the old bucket first. Views then write through `store.forView()`, which ignores writes after the bucket has changed, so a late autosave can't cross over.
+- **Redraws:** the router redraws when the bucket or access changes, not on every auth event, so a guest's half-typed code survives sign-in finishing its checks.
 
 ## Enabling Google sign-in and sync (production checklist)
 
-None of these console steps have been done yet. Do them in order.
+For a new Firebase project, do these steps in order.
 
 1. **Create a project.** [Firebase console](https://console.firebase.google.com/) → **Add project**. Google Analytics is not needed: leave it off (the Academy has no trackers).
 2. **Register a web app.** **Project settings → General → Your apps → Web (`</>`)**. Name it "DevFoundy Academy". Don't tick Firebase Hosting. Copy the config object it shows.
@@ -50,7 +73,7 @@ None of these console steps have been done yet. Do them in order.
    These values are not secrets: the web config identifies the project, and access is enforced by the rules and the authorised-domains list. **Never** commit a service-account / Admin SDK JSON (`tests/rules.test.mjs` fails if one is tracked).
 8. **Restrict the API key (recommended).** Google Cloud console → **APIs & Services → Credentials** → the "Browser key" → **Application restrictions: Websites** → add `https://devfoundyacadamy.is-cool.dev/*`, `https://devfoundy.github.io/*`, `http://localhost:8080/*`.
 9. **Ship and test production.** Commit the config, push, wait for GitHub Pages to deploy, then on `https://devfoundyacadamy.is-cool.dev/`:
-   1. Open a lesson → the sign-in screen appears → **Continue with Google** → you land back on the lesson.
+   1. Signed out, open a lesson in module 1: it opens. Open a lesson in module 2 → the sign-in screen appears → **Continue with Google** → you land on that lesson (after answering the question about guest progress, if there is any).
    2. Mark a lesson complete and write a note. The header chip / Account page shows **Synced**.
    3. Reload: you stay signed in and the progress is there.
    4. On a second device (e.g. a phone) open the site and sign in with the same Google account: the completed lesson and note appear. Complete another lesson there; it appears on the first device within a few seconds.
@@ -74,7 +97,7 @@ None of these console steps have been done yet. Do them in order.
 
 - **Identity:** the Firebase Auth UID. Each account has its own cache on the device (`devfoundy-academy:v2:u:<uid>`), separate from guest data (`devfoundy-academy:v2`), so one learner's data never appears in another's account on a shared computer.
 - **Sign-in:** a loading state shows until the account copy has loaded (or, offline, until the device cache is used). Local and cloud copies are merged.
-- **First sign-in with guest progress:** the learner is asked *"Add this device's progress to your account?"*. **Yes** merges it in and clears the guest copy (so it can't be merged into a second account). **No** keeps it as guest data, unuploaded. The question is asked once per account.
+- **First sign-in with guest progress:** the learner is asked *"Add this device's progress to your account?"*. **Yes** merges it in and clears the guest copy (so it can't be merged into a second account); if the browser's storage is full, the guest copy is kept. **No** keeps it as guest data, unuploaded. The question comes back only when there is guest progress made since the last answer.
 - **Writes:** about 1.5 s after the last change, inside a Firestore **transaction** that reads the cloud copy, merges, and writes `rev + 1`. If two devices write at once, the loser's transaction re-runs against the winner's data, so neither is overwritten. Nothing is written if the merge adds nothing (no loops).
 - **Live updates:** a Firestore snapshot listener merges other devices' changes in within seconds.
 - **Merging (`mergeStates`, commutative and idempotent):** completed lessons stay completed unless explicitly un-marked later (tombstone); best assessment score and "passed" win; newest note, bookmark, milestone, position and preference win, with deterministic tie-breaks; recent and practice lists are unioned; the first-issued certificate is kept.
@@ -92,8 +115,9 @@ None of these console steps have been done yet. Do them in order.
 ### Tests
 
 - `npm run check` runs the content checks and all unit tests, including `tests/sync.test.mjs`, which simulates several devices against an in-memory Firestore stand-in: cross-device sync, live updates, concurrent transactions, stale devices, offline and retry, size limits, guest migration (accept and decline), account switching, sign-out with unsynced data, deletion and legacy migration. `tests/rules.test.mjs` statically checks the rules.
+- `tests/guest-access.test.mjs` covers the guest policy and runs the real `services/account.js` against a stand-in for the Firebase SDK: guest persistence, blocked or slow sign-in, migration yes and no, sign-out, account switching, and accounts that are still initialising.
 - `npm run test:rules` runs behavioural rules tests (`tests/rules/rules.emulator.mjs`) against the Firestore emulator. It needs a Java JDK (11+) and downloads `firebase-tools` and `@firebase/rules-unit-testing` into `tests/rules/` on first run.
-- The Firebase SDK adapter (`services/account.js`) and the real Google pop-up can only be tested against a real project: use the production checklist above.
+- The real Firebase SDK and the real Google pop-up can only be tested against a real project: use the production checklist above.
 
 ## Certificates
 

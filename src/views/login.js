@@ -55,8 +55,9 @@ export function renderLocked(main, { course, page }) {
     if (s.auth === "signed-in" || s.auth === "needs-migration") return; // the router is about to replace this screen
     const key = [s.auth, s.signingIn, s.slow, s.authError].join("|");
     if (key === drawn) return;
+    const redraw = drawn !== "";
     drawn = key;
-    const host = $("[data-signin-host]", main);
+    const host = redraw && $("[data-signin-host]", main);
     if (host) {
       const focused = host.contains(document.activeElement);
       host.innerHTML = signInHTML();

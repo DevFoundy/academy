@@ -258,7 +258,7 @@ async function route({ background = false } = {}) {
         shown.state = store.get();
         shown.key = viewKey();
         // The view writes through a handle tied to this learner's bucket.
-        result = await match.route.view({ main, params: match.params, query, store: store.forView(), navigate, setTitle, isCurrent, guest: account.access() === "guest" });
+        result = await match.route.view({ main, params: match.params, query, store: store.forView(), navigate, setTitle, isCurrent, guest: account.access() === "guest", background });
       }
       const done = typeof result === "function" ? result : null;
       if (!isCurrent()) return done?.();

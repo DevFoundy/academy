@@ -158,7 +158,7 @@ export async function resume({ main, params, store, navigate, guest }) {
   navigate(`#/learn/${course.id}/${resumeLesson(course, store.course(course.id), { guest })}`, { replace: true });
 }
 
-export async function lesson({ main, params, store, setTitle, navigate, guest }) {
+export async function lesson({ main, params, store, setTitle, navigate, guest, background }) {
   const course = await getCourse(params.course, main);
   if (!course) return;
   const found = findLesson(course, params.lesson);
@@ -168,7 +168,8 @@ export async function lesson({ main, params, store, setTitle, navigate, guest })
   }
   const { lesson: l, module: m, moduleIndex } = found;
   setTitle(`${l.title} · ${course.title}`);
-  store.visitLesson(course.id, l.id);
+  // Signing out redraws the page for a guest; that isn't the guest opening a lesson.
+  if (!(guest && background)) store.visitLesson(course.id, l.id);
   const cstate = store.course(course.id);
   const nb = lessonNeighbours(course, l.id);
   const done = !!cstate?.lessons?.[l.id];
