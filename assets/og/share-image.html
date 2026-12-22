@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Source for devfoundy-academy.png. Serve the repo root, open this page at 1200x630 in a
+     headless browser and save a screenshot. The app never loads this file. -->
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>DevFoundy Academy share image</title>
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <style>
+      body { width: 1200px; height: 630px; overflow: hidden; position: relative; }
+      .brand { position: absolute; left: 64px; top: 56px; font-size: 40px; gap: 16px; }
+      .brand small { font-size: 18px; padding: 8px 11px; transform: translateY(-5px); }
+      h1 { position: absolute; left: 64px; top: 172px; width: 640px; margin: 0; font-size: 92px; line-height: 0.98; }
+      h1 em { display: block; margin-top: 10px; }
+      .prints { position: absolute; left: 744px; top: 56px; width: 456px; height: 486px; }
+      .prints div { position: absolute; width: 330px; border: 2px solid #302c32; box-shadow: 9px 9px 0 #212023; }
+      .prints div:nth-child(1) { left: 78px; top: 0; }
+      .prints div:nth-child(2) { left: 0; top: 142px; }
+      .prints div:nth-child(3) { left: 78px; top: 284px; }
+      .band { position: absolute; inset: auto 0 0; height: 68px; padding: 0 64px; display: flex; align-items: center; justify-content: space-between; background: var(--band); color: var(--band-ink); font: 700 23px/1 var(--font-display); letter-spacing: -0.02em; }
+      .band i { color: var(--band-accent); font-style: normal; font-size: 18px; }
+    </style>
+  </head>
+  <body>
+    <div class="brand"><span>DevFoundy<span class="dot">.</span></span><small>Academy</small></div>
+    <h1>Learn the technology. <em>Build the future.</em></h1>
+    <div class="prints"></div>
+    <div class="band"></div>
+    <script type="module">
+      import { coverSvg } from "../../src/data/covers.js";
+      import { SCHOOLS } from "../../src/data/schools.js";
+      const prints = [["html-css-foundations", "creative"], ["intro-to-ai", "ai"], ["python-for-beginners", "programming"]];
+      document.querySelector(".prints").innerHTML = prints.map(([id, school]) => `<div>${coverSvg({ id, school })}</div>`).join("");
+      document.querySelector(".band").innerHTML = SCHOOLS.map((s) => `<span>${s.short}</span>`).join("<i>✳</i>");
+      document.documentElement.dataset.ready = "";
+    </script>
+  </body>
+</html>
