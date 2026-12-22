@@ -12,7 +12,7 @@
 | Decision | Why | Trade-off |
 |---|---|---|
 | **Native ES modules with no bundler and zero npm dependencies** | GitHub Pages serves the repo as-is. There's no build to break, no dependency supply chain, and contributors can read the source directly. Modules load in parallel and views are lazy-loaded with `import()`. | No minification. Mitigated by lazy loading and `modulepreload` for the shell. |
-| **Hash routing** (`#/course/x`) | Deep links work on a Pages project site without a 404 redirect hack, and the `/academy/` base path never matters because every asset URL is relative. | URLs contain `#`. Old `#/lesson/1-1` links stay valid (see `legacyRedirect`). |
+| **Hash routing** (`#/course/x`) | Deep links work on a Pages project site without a 404 redirect hack, and the `/academy/` base path never matters because every asset URL is relative. | URLs contain `#`. Each published course also has a generated static page at `course/<id>/` for search engines and link previews. Old `#/lesson/1-1` links stay valid (see `legacyRedirect`). |
 | **One data-only module per course** (`content/courses/<id>.js`) | Courses lazy-load only when opened. They're reviewable in PRs, and the same file is imported by the app, the validator and the tests. | The catalogue index has to be generated: `scripts/build-catalog.mjs`, checked in CI. |
 | **Computed durations** (`courseStats`) | Estimates come from real content: words, code lines, questions, exercises and the authored project time. They can't drift from the material. | Reading-speed assumptions are documented in `CONTENT_SCHEMA.md`. |
 | **Escape-first Markdown subset** (`core/markdown.js`) | Content can never inject HTML or script. Links are limited to `https:` and in-app `#/` routes. | Authors get a deliberately small syntax. |
@@ -30,7 +30,7 @@ index.html ─► src/main.js ─► router (hash) ─► views/* (lazy) ─► 
 
 - **Theme:** read from the `devfoundy-theme` key that the main DevFoundy site also uses. Both live on the same origin, so the choice follows the learner across sites. An inline script applies it before first paint.
 - **Accessibility:**
-  - On each navigation, focus moves to the new page's `h1`.
+  - On each navigation after the first load, focus moves to the new page's `h1`.
   - There is a skip link and semantic landmarks.
   - Every interactive exercise has a keyboard path: ordering uses up/down buttons and matching uses selects.
   - Drawers close on Escape.

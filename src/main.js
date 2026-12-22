@@ -124,7 +124,7 @@ document.addEventListener("keydown", (e) => {
 // live:     holds unsaved work on screen (code, answers), so don't redraw it needlessly.
 const lazy = (path, name = "default") => async (ctx) => (await import(path))[name](ctx);
 const ROUTES = [
-  { pattern: "/", view: lazy("./views/home.js"), title: null },
+  { pattern: "/", view: lazy("./views/home.js"), title: null, live: true },
   { pattern: "/courses", view: lazy("./views/catalog.js"), nav: "courses", title: "Courses", keepScroll: true },
   { pattern: "/course/:id", view: lazy("./views/course.js"), nav: "courses" },
   { pattern: "/learn/:course", view: lazy("./views/learn.js", "resume"), nav: "dashboard", personal: true },

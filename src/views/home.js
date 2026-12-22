@@ -51,7 +51,7 @@ function guideResult(state) {
   return `<h3 class="sr-only" tabindex="-1" data-guide-heading>Our suggestion</h3>${pick(main, "Start here", true)}${backup ? pick(backup, "Or try this", false) : ""}`;
 }
 
-export default function home({ main, store, setTitle }) {
+export default function home({ main, store, setTitle, guest }) {
   setTitle(null);
   const state = store.get();
   const featured = RECOMMENDED_ORDER.map((id) => CATALOG_BY_ID.get(id)).filter((c) => c?.status === "published");
@@ -96,7 +96,7 @@ export default function home({ main, store, setTitle }) {
     <div class="grid grid-3">${active
       .map(({ entry, c }) => {
         const p = courseProgress(entry, c);
-        const next = resumeLesson(entry, c);
+        const next = resumeLesson(entry, c, { guest });
         const lessonTitle = entry.modules.flatMap((m) => m.lessons).find((l) => l.id === next)?.title || "";
         return `<article class="card continue-card"><h3>${esc(entry.title)}</h3><p class="muted small">Next: ${esc(lessonTitle)}</p><div class="row">${progressBar(p.lessonPercent, entry.title)}<span class="small">${p.lessonPercent}%</span></div><a class="btn btn-sm" href="#/learn/${entry.id}/${next}">Resume ${arrow}</a></article>`;
       })
@@ -141,8 +141,8 @@ export default function home({ main, store, setTitle }) {
       <div><p class="label"><span class="star" aria-hidden="true"></span>About DevFoundy</p><h2 id="about-h">An independent studio, teaching what it builds<span class="dot">.</span></h2></div>
       <div>
         <p>DevFoundy is an independent developer studio that builds software, websites and tools. The Academy is its free education project: courses written to be accurate, practical and honest about what they are.</p>
-        <p class="muted">The Academy is not an accredited institution. Courses are free, progress is private to you, and certificates are completion records. <a class="text-link" href="#/about">Read about our approach</a></p>
-        <div class="actions"><a class="btn btn-outline" href="https://devfoundy.github.io/DevFoundy/">Visit DevFoundy ↗</a></div>
+        <p class="muted">Every lab and the first module of every course are open without an account. Later modules, projects, final assessments and certificates need a free Google sign-in. <a class="text-link" href="#/about">Read about our approach</a></p>
+        <div class="actions"><a class="btn btn-outline" href="https://devfoundy.devfoundy.workers.dev/">Visit DevFoundy ↗</a></div>
       </div>
     </div>
   </section>`;

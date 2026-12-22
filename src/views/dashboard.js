@@ -1,8 +1,9 @@
 /* Personal learning dashboard: in-progress courses, recommendations, recent lessons, notes, bookmarks, practice history, certificates. */
-import { esc, timeAgo, formatDate, plural, icon } from "../core/dom.js";
+import { LEVEL_LABEL } from "../data/schools.js";
+import { esc, formatHours, timeAgo, formatDate, plural, icon } from "../core/dom.js";
 import { CATALOG, CATALOG_BY_ID } from "../data/loader.js";
 import { courseProgress, resumeLesson, recommendCourses } from "../core/progress.js";
-import { breadcrumbs, progressBar, courseCard, arrow, courseCode, emptyState } from "../components/ui.js";
+import { breadcrumbs, progressBar, courseCard, arrow, emptyState } from "../components/ui.js";
 import { coverSvg } from "../data/covers.js";
 import * as account from "../services/account.js";
 
@@ -52,7 +53,7 @@ export default function dashboard({ main, store, query, setTitle, guest }) {
                 const t = lessonTitle(entry, next);
                 const openDone = guest && !!c.lessons[next]; // every lesson open to guests is finished
                 return `<article class="dash-course card-flat">
-                <div class="dash-cover">${coverSvg({ id: entry.id, school: entry.school, title: entry.title, label: courseCode(entry) })}</div>
+                <div class="dash-cover">${coverSvg({ id: entry.id, school: entry.school, title: entry.title, label: entry.hours ? formatHours(entry.hours) : LEVEL_LABEL[entry.level] })}</div>
                 <div class="dash-info">
                   <h3><a href="#/course/${entry.id}">${esc(entry.title)}</a></h3>
                   <p class="small muted">${openDone ? "Module 1 lessons finished. Sign in for the rest." : `Next: ${esc(t?.lesson || "")}`}${c.lastAt ? ` · last studied ${timeAgo(c.lastAt)}` : ""}</p>
@@ -126,7 +127,7 @@ export default function dashboard({ main, store, query, setTitle, guest }) {
     return `<div class="dash-courses">${completed
       .map(({ entry, c }) => {
         const cert = state.certificates[entry.id];
-        return `<article class="dash-course card-flat"><div class="dash-cover">${coverSvg({ id: entry.id, school: entry.school, title: entry.title, label: courseCode(entry) })}</div><div class="dash-info"><h3><a href="#/course/${entry.id}">${esc(entry.title)}</a></h3><p class="small muted">Completed ${formatDate(c.completedAt)}${cert ? ` · certificate ${esc(cert.id)}` : ""}</p></div><a class="btn btn-sm btn-outline" href="#/certificate/${entry.id}">${cert ? "View certificate" : "Get certificate"}</a></article>`;
+        return `<article class="dash-course card-flat"><div class="dash-cover">${coverSvg({ id: entry.id, school: entry.school, title: entry.title, label: entry.hours ? formatHours(entry.hours) : LEVEL_LABEL[entry.level] })}</div><div class="dash-info"><h3><a href="#/course/${entry.id}">${esc(entry.title)}</a></h3><p class="small muted">Completed ${formatDate(c.completedAt)}${cert ? ` · certificate ${esc(cert.id)}` : ""}</p></div><a class="btn btn-sm btn-outline" href="#/certificate/${entry.id}">${cert ? "View certificate" : "Get certificate"}</a></article>`;
       })
       .join("")}</div>`;
   };

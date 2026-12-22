@@ -7,7 +7,7 @@ import { coverSvg } from "../data/covers.js";
 import { courseProgress, resumeLesson, certificateStatus, guestCanOpen } from "../core/progress.js";
 import { courseStats, lessonMinutes } from "../core/schema.js";
 import { markdown } from "../core/markdown.js";
-import { breadcrumbs, progressBar, schoolChip, levelChip, courseCode, arrow, courseCard } from "../components/ui.js";
+import { breadcrumbs, progressBar, schoolChip, levelChip, arrow, courseCard } from "../components/ui.js";
 
 function prereqLinks(ids) {
   return ids
@@ -40,7 +40,7 @@ function draftPage(entry, main, state) {
       <p class="lead">${esc(entry.summary)}</p>
       <div class="notice warn" role="note"><p><strong>This course is being written.</strong> Its planned syllabus is shown below so you can see where it fits. Lessons, assessments and certificates become available only once the full course is published — we don't release placeholder lessons.</p></div>
     </div>
-    <div class="course-cover">${coverSvg({ id: entry.id, school: entry.school, title: entry.title, label: courseCode(entry) })}</div>
+    <div class="course-cover">${coverSvg({ id: entry.id, school: entry.school, title: entry.title, label: entry.hours ? formatHours(entry.hours) : LEVEL_LABEL[entry.level] })}</div>
   </div>
   <div class="wrap course-body">
     <section aria-labelledby="outline-h">
@@ -93,7 +93,7 @@ export default async function coursePage({ main, params, store, setTitle, guest 
           : ""
       }
     </div>
-    <div class="course-cover">${coverSvg({ id: course.id, school: course.school, title: course.title, label: courseCode(entry) })}</div>
+    <div class="course-cover">${coverSvg({ id: course.id, school: course.school, title: course.title, label: entry.hours ? formatHours(entry.hours) : LEVEL_LABEL[entry.level] })}</div>
   </div>
 
   <div class="wrap">

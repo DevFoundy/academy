@@ -38,7 +38,7 @@ export default function about({ main }) {
       <p class="label">DevFoundy</p>
       <h2>Part of the DevFoundy studio</h2>
       <p class="muted">DevFoundy builds software, websites and tools. The Academy shares its design language and its commitment to clear, careful work.</p>
-      <a class="btn btn-outline" href="https://devfoundy.github.io/DevFoundy/">Visit DevFoundy ↗</a>
+      <a class="btn btn-outline" href="https://devfoundy.devfoundy.workers.dev/">Visit DevFoundy ↗</a>
       <hr>
       <a class="btn" href="#/courses">Browse the catalogue ${arrow}</a>
     </aside>
