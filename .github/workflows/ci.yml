@@ -18,6 +18,8 @@ jobs:
           python-version: "3.12"
       - name: Catalogue is up to date
         run: node scripts/build-catalog.mjs --check
+      - name: Static course pages and sitemap are up to date
+        run: node scripts/build-course-pages.mjs --check
       - name: Validate content (schema + execute every exercise solution)
         run: node scripts/validate-content.mjs
       - name: Unit tests

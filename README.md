@@ -2,15 +2,15 @@
 
 **Learn the technology. Build the future.**
 
-DevFoundy Academy is a free, open learning platform from [DevFoundy](https://devfoundy.github.io/DevFoundy/). It offers practical courses in artificial intelligence, software development, computer science, creative technology and professional practice. Every published course comes with interactive exercises, assessments with explanations, and a capstone project.
+DevFoundy Academy is a free, open learning platform from [DevFoundy](https://devfoundy.devfoundy.workers.dev/). It offers practical courses in artificial intelligence, software development, computer science, creative technology and professional practice. Every published course comes with interactive exercises, assessments with explanations, and a capstone project.
 
-Live site: <https://devfoundy.github.io/academy/>
+Live site: <https://devfoundyacadamy.is-cool.dev/>
 
 ## What's inside
 
 | | |
 |---|---|
-| **Courses** | 14 published courses (226 lessons, roughly 159 hours estimated from content) across five schools, plus 19 planned courses shown as syllabus outlines. See `content/`. |
+| **Courses** | Published courses across six schools, plus planned courses shown as syllabus outlines. See `content/`. |
 | **Learning interface** | A three-pane lesson reader (curriculum, lesson, notes and tools) with bookmarks, notes, resume, recently viewed lessons, practice history and a dashboard |
 | **Assessments** | Eight question types: multiple choice, multi-select, scenario, fill in the blank, code completion, find-the-bug, ordering, and self-assessed short answers. Every wrong option gets feedback, and retries are unlimited. |
 | **Labs** | Code (JS, Python, web), Prompt, AI Concepts (tokens, context, temperature, neural networks, RAG), SQL, Algorithms, Debugging and Architecture |
@@ -35,13 +35,20 @@ Requires Node.js 22.13 or later. Python 3 is optional; it lets the validator exe
 npm run check
 ```
 
-This runs three things, the same as CI (`.github/workflows/ci.yml`):
+This runs four things, the same as CI (`.github/workflows/ci.yml`):
 
 1. `node scripts/build-catalog.mjs --check` confirms the generated catalogue matches the content.
-2. `node scripts/validate-content.mjs` validates every course against the schema and **executes every code exercise**. JavaScript runs in `vm`, Python in `python3` and SQL in `node:sqlite`, so it fails if any solution doesn't pass its own tests.
-3. `node --test "tests/*.test.mjs"` runs unit tests for routing, scoring, progress, persistence, legacy migration, cross-device merge, Markdown safety, search, certificates and the lab algorithms.
+2. `node scripts/build-course-pages.mjs --check` confirms the static course pages and `sitemap.xml` match the catalogue.
+3. `node scripts/validate-content.mjs` validates every course against the schema and **executes every code exercise**. JavaScript runs in `vm`, Python in `python3` and SQL in `node:sqlite`, so it fails if any solution doesn't pass its own tests.
+4. `node --test "tests/*.test.mjs"` runs unit tests for routing, scoring, progress, persistence, legacy migration, cross-device merge, Markdown safety, search, certificates and the lab algorithms.
 
-After adding or editing a course, run `npm run build:catalog`.
+After adding or editing a course, run `npm run build:catalog`. It rebuilds the catalogue, then the static course pages and sitemap.
+
+## Course pages and share image
+
+Search engines and link previews can't read hash routes, so each published course also has a static page at `course/<id>/`, with a button into the app. Don't edit these pages or `sitemap.xml` by hand. Run `npm run build:pages` after changing the footer in `index.html`, the cover art, the school list or the page template in `scripts/build-course-pages.mjs`.
+
+The share image is `assets/og/devfoundy-academy.png`. Its source is `assets/og/share-image.html`: serve the repository, open that page at 1200×630 in a headless browser and save a screenshot over the PNG.
 
 ## Deploy (GitHub Pages)
 
@@ -66,10 +73,12 @@ src/views/                 home, catalog, course, learn, dashboard, paths, labs,
 src/labs/                  lab UIs + pure lab algorithms (ai-concepts, algorithms, prompt-analysis)
 src/runners/               sandboxed JS worker, Pyodide worker, sql.js worker, web preview
 src/services/account.js    optional Firebase Auth + Firestore sync
+course/<id>/index.html     generated static page per published course (don't edit by hand)
+assets/og/                 share image and its HTML source
 content/courses/*.js       one file per published course (pure data)
 content/drafts.js          outlines of planned courses
 content/roster.js          every planned course id
-scripts/                   build-catalog, validate-content
+scripts/                   build-catalog, build-course-pages, validate-content
 tests/                     node --test suites
 firestore.rules            per-user security rules
 docs/                      architecture, content schema, accounts & certificates
