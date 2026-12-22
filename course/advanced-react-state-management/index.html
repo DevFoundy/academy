@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Advanced React and State Management: free advanced course — DevFoundy Academy</title>
     <meta name="description" content="Go past useState and useEffect: component identity, reducers and state machines, Context, external stores, server-state caching, Actions and optimistic updates, and measured performance work in React 19." />
-    <meta name="theme-color" content="#faf8f1" />
+    <meta name="theme-color" content="#f7f6f4" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href="https://devfoundyacadamy.is-cool.dev/course/advanced-react-state-management/" />
@@ -33,7 +33,7 @@
         try { t = localStorage.getItem("devfoundy-theme"); } catch (e) {}
         if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.dataset.theme = t;
-        if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#1a191e";
+        if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#161419";
       })();
     </script>
     <link rel="stylesheet" href="../../assets/css/tokens.css" />
@@ -59,74 +59,71 @@
       </div>
       <div class="wrap course-hero">
         <div>
-          <div class="chips"><span class="chip"><span class="chip-swatch" style="background:var(--school-programming)" aria-hidden="true"></span>Programming &amp; Software Development</span><span class="chip">Advanced</span></div>
           <h1>Advanced React and State Management</h1>
           <p class="lead">Decide where state lives, keep it consistent and keep it fast</p>
+          <p class="course-line">Programming &amp; Software Development · Advanced · about 23 h · 5 modules, 21 lessons · free</p>
           <div class="actions">
             <a class="btn btn-primary" href="../../#/course/advanced-react-state-management">Open this course <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-outline" href="#syllabus">View syllabus</a>
+            <a class="btn btn-outline" href="#syllabus">See the path</a>
           </div>
         </div>
-        <div class="course-cover"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art for Advanced React and State Management" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#c7db7b"/><g opacity="0.16" stroke="#212023" stroke-width="0.6"><line x1="0" y1="0" x2="320" y2="0"/><line x1="0" y1="30" x2="320" y2="30"/><line x1="0" y1="60" x2="320" y2="60"/><line x1="0" y1="90" x2="320" y2="90"/><line x1="0" y1="120" x2="320" y2="120"/><line x1="0" y1="150" x2="320" y2="150"/><line x1="0" y1="180" x2="320" y2="180"/></g><rect x="46" y="34" width="186.5144036570564" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="60" y="51" width="63.15745771629736" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="74" y="68" width="142.71541578695178" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="46" y="85" width="52.872971838805825" height="7" rx="3.5" fill="#fb633e" opacity="1"/><rect x="60" y="102" width="108.86018419172615" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="74" y="119" width="73.50192889338359" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="46" y="136" width="123.60145525075495" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="30" y="20" width="230" height="140" rx="8" fill="none" stroke="#212023" stroke-width="1.6"/><text x="248" y="132" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="800" font-size="74" fill="#fffdf6" stroke="#212023" stroke-width="2" letter-spacing="-6">{}</text><g><rect x="10" y="150" width="80" height="20" fill="#212023"/><text x="18" y="164" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#fffdf6" letter-spacing="1">ADVANCED</text></g></svg></div>
+        <div class="course-cover"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art for Advanced React and State Management" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#c7db7b"/><g fill="#212023" opacity="0.09"><path d="M200 0H320V180H258z"/></g><g fill="#fffdf6" stroke="#212023" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M160 54v20M104 98V82h112v16M160 74v24M104 122v12M216 122v12" fill="none" /><rect x="136" y="28" width="48" height="28" rx="6" fill="#fb633e"/><rect x="80" y="98" width="48" height="26" rx="6" /><rect x="136" y="98" width="48" height="26" rx="6" fill="#212023"/><rect x="192" y="98" width="48" height="26" rx="6" /><rect x="86" y="134" width="36" height="18" rx="5" /><rect x="198" y="134" width="36" height="18" rx="5" /></g><g><rect x="10" y="150" width="80" height="20" rx="10" fill="#212023"/><text x="18" y="164" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#fffdf6">Advanced</text></g></svg></div>
       </div>
-      <div class="wrap">
-        <dl class="course-facts">
-          <div><dt>Estimated time</dt><dd>23 h</dd></div>
-          <div><dt>Structure</dt><dd>5 modules · 21 lessons</dd></div>
-          <div><dt>Level</dt><dd>Advanced</dd></div>
-          <div><dt>Price</dt><dd>Free</dd></div>
-        </dl>
-      </div>
-      <div class="wrap course-body">
-        <div class="course-main">
+      <div class="course-make">
+        <div class="wrap">
+          <section aria-labelledby="make-h">
+            <h2 id="make-h">You'll make</h2>
+            <p class="make-title">Repair café booking board</p>
+            <p>The capstone project: you build it yourself, one milestone at a time.</p>
+          </section>
           <section aria-labelledby="about-h">
             <h2 id="about-h">About this course</h2>
             <p>Go past useState and useEffect: component identity, reducers and state machines, Context, external stores, server-state caching, Actions and optimistic updates, and measured performance work in React 19.</p>
           </section>
+        </div>
+      </div>
+      <div class="wrap course-body">
+        <div class="course-main">
           <section id="syllabus" aria-labelledby="syl-h">
-            <h2 id="syl-h">Syllabus</h2>
-            <ol class="syllabus">
-              <li class="syl-module"><details open>
-                <summary><span class="syl-num">01</span><span class="syl-title"><strong>Component architecture</strong></span><span class="syl-meta small">4 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Render, commit and component identity</li><li>Composition over configuration</li><li>Compound components and controlled APIs</li><li>Custom hooks as the unit of reuse</li></ul>
+            <div class="road-top"><h2 id="syl-h">The path</h2></div>
+            <ol class="road">
+              <li class="road-stop"><details open>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>1. Component architecture</strong><span class="road-meta">4 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Render, commit and component identity</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Composition over configuration</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Compound components and controlled APIs</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Custom hooks as the unit of reuse</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">02</span><span class="syl-title"><strong>Where state lives</strong></span><span class="syl-meta small">5 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Classify state before you store it</li><li>Colocate, lift and derive</li><li>Reducers and state machines</li><li>Immutable updates of nested data</li><li>Context without the re-render tax</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>2. Where state lives</strong><span class="road-meta">5 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Classify state before you store it</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Colocate, lift and derive</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Reducers and state machines</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Immutable updates of nested data</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Context without the re-render tax</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">03</span><span class="syl-title"><strong>Effects and external systems</strong></span><span class="syl-meta small">4 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>You might not need an effect</li><li>Effects that clean up and ignore stale results</li><li>Separating events from effects</li><li>External stores with useSyncExternalStore</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>3. Effects and external systems</strong><span class="road-meta">4 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">You might not need an effect</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Effects that clean up and ignore stale results</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Separating events from effects</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">External stores with useSyncExternalStore</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">04</span><span class="syl-title"><strong>Async and server state</strong></span><span class="syl-meta small">4 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Server state and a minimal query cache</li><li>Suspense, use() and error boundaries</li><li>Actions, useActionState and form status</li><li>Optimistic updates and rollback</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>4. Async and server state</strong><span class="road-meta">4 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Server state and a minimal query cache</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Suspense, use() and error boundaries</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Actions, useActionState and form status</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Optimistic updates and rollback</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">05</span><span class="syl-title"><strong>Performance and scale</strong></span><span class="syl-meta small">4 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Measure first: profilers and performance tracks</li><li>Memoisation and the React Compiler</li><li>Transitions, deferred values and Activity</li><li>Choosing an architecture and testing it</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>5. Performance and scale</strong><span class="road-meta">4 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Measure first: profilers and performance tracks</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Memoisation and the React Compiler</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Transitions, deferred values and Activity</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Choosing an architecture and testing it</span></span></li></ul>
               </details></li>
             </ol>
           </section>
-          <section aria-labelledby="proj-h">
-            <h2 id="proj-h">Capstone project</h2>
-            <p>Repair café booking board</p>
-          </section>
-          <p><a class="btn btn-primary" href="../../#/course/advanced-react-state-management">Open this course <span class="arrow" aria-hidden="true">→</span></a></p>
+          <p><a class="btn" href="../../#/course/advanced-react-state-management">Open this course <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
         <aside class="course-aside" aria-label="Course details">
-          <div class="card-flat">
-            <h2 class="aside-h">Prerequisites</h2>
+          <section>
+            <h2 class="aside-h">Before you start</h2>
             <ul class="link-list"><li><a href="../javascript-fundamentals/">JavaScript Fundamentals</a></li><li><a href="../typescript-professional-development/">TypeScript for Professional Development</a></li></ul>
-          </div>
-          <div class="card-flat">
+          </section>
+          <section>
             <h2 class="aside-h">Skills you'll practise</h2>
             <div class="chips"><span class="chip">Predict when React preserves or resets component state</span><span class="chip">Design component APIs with composition, compound components and custom hooks</span><span class="chip">Model state with reducers and finite state machines that rule out impossible states</span><span class="chip">Synchronise React with external systems using effects and useSyncExternalStore</span><span class="chip">Manage server state with caching, invalidation, Suspense and optimistic updates</span><span class="chip">Measure and improve rendering performance, and test behaviour with Testing Library</span></div>
-          </div>
-          <div class="card-flat">
+          </section>
+          <section>
             <h2 class="aside-h">More in Programming</h2>
             <ul class="link-list"><li><a href="../clean-architecture-maintainable-code/">Clean Architecture and Maintainable Code</a></li><li><a href="../git-and-github/">Git and GitHub</a></li><li><a href="../html-css-foundations/">HTML and CSS Foundations</a></li></ul>
-          </div>
+          </section>
         </aside>
       </div>
     </main>

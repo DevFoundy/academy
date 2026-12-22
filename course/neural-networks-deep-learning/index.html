@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Neural Networks and Deep Learning: free advanced course — DevFoundy Academy</title>
     <meta name="description" content="Derive and implement neural networks yourself: vectorised forward passes, backpropagation, optimisers, regularisation, convolutions and sequence models, then move to PyTorch and study where deep learning fails." />
-    <meta name="theme-color" content="#faf8f1" />
+    <meta name="theme-color" content="#f7f6f4" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href="https://devfoundyacadamy.is-cool.dev/course/neural-networks-deep-learning/" />
@@ -33,7 +33,7 @@
         try { t = localStorage.getItem("devfoundy-theme"); } catch (e) {}
         if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.dataset.theme = t;
-        if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#1a191e";
+        if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#161419";
       })();
     </script>
     <link rel="stylesheet" href="../../assets/css/tokens.css" />
@@ -59,74 +59,71 @@
       </div>
       <div class="wrap course-hero">
         <div>
-          <div class="chips"><span class="chip"><span class="chip-swatch" style="background:var(--school-ai)" aria-hidden="true"></span>Artificial Intelligence</span><span class="chip">Advanced</span></div>
           <h1>Neural Networks and Deep Learning</h1>
           <p class="lead">Build, train and question neural networks from the maths up</p>
+          <p class="course-line">Artificial Intelligence · Advanced · about 15.5 h · 5 modules, 20 lessons · free</p>
           <div class="actions">
             <a class="btn btn-primary" href="../../#/course/neural-networks-deep-learning">Open this course <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-outline" href="#syllabus">View syllabus</a>
+            <a class="btn btn-outline" href="#syllabus">See the path</a>
           </div>
         </div>
-        <div class="course-cover"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art for Neural Networks and Deep Learning" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#ae9de9"/><g opacity="0.16" stroke="#212023" stroke-width="0.6"><line x1="0" y1="0" x2="320" y2="0"/><line x1="0" y1="30" x2="320" y2="30"/><line x1="0" y1="60" x2="320" y2="60"/><line x1="0" y1="90" x2="320" y2="90"/><line x1="0" y1="120" x2="320" y2="120"/><line x1="0" y1="150" x2="320" y2="150"/><line x1="0" y1="180" x2="320" y2="180"/></g><line x1="236.8423286266625" y1="66.85680443421006" x2="161.45802048966289" y2="134.1059347987175" stroke="#212023" stroke-width="1.4"/><line x1="236.8423286266625" y1="66.85680443421006" x2="278.8979839719832" y2="51.7136394046247" stroke="#212023" stroke-width="1.4"/><line x1="236.8423286266625" y1="66.85680443421006" x2="196.41926718875766" y2="68.68684016168118" stroke="#212023" stroke-width="1.4"/><line x1="236.8423286266625" y1="66.85680443421006" x2="202.63146163895726" y2="45.170449409633875" stroke="#212023" stroke-width="1.4"/><line x1="161.45802048966289" y1="134.1059347987175" x2="74.82653336599469" y2="76.05367289856076" stroke="#212023" stroke-width="1.4"/><line x1="161.45802048966289" y1="134.1059347987175" x2="196.41926718875766" y2="68.68684016168118" stroke="#212023" stroke-width="1.4"/><line x1="161.45802048966289" y1="134.1059347987175" x2="202.63146163895726" y2="45.170449409633875" stroke="#212023" stroke-width="1.4"/><line x1="278.8979839719832" y1="51.7136394046247" x2="196.41926718875766" y2="68.68684016168118" stroke="#212023" stroke-width="1.4"/><line x1="278.8979839719832" y1="51.7136394046247" x2="202.63146163895726" y2="45.170449409633875" stroke="#212023" stroke-width="1.4"/><line x1="47.91627934202552" y1="120.76404925435781" x2="74.82653336599469" y2="76.05367289856076" stroke="#212023" stroke-width="1.4"/><line x1="47.91627934202552" y1="120.76404925435781" x2="41.896558199077845" y2="132.59631676599383" stroke="#212023" stroke-width="1.4"/><line x1="47.91627934202552" y1="120.76404925435781" x2="44.98614525422454" y2="120.0428007915616" stroke="#212023" stroke-width="1.4"/><line x1="74.82653336599469" y1="76.05367289856076" x2="41.896558199077845" y2="132.59631676599383" stroke="#212023" stroke-width="1.4"/><line x1="74.82653336599469" y1="76.05367289856076" x2="44.98614525422454" y2="120.0428007915616" stroke="#212023" stroke-width="1.4"/><line x1="196.41926718875766" y1="68.68684016168118" x2="202.63146163895726" y2="45.170449409633875" stroke="#212023" stroke-width="1.4"/><line x1="41.896558199077845" y1="132.59631676599383" x2="44.98614525422454" y2="120.0428007915616" stroke="#212023" stroke-width="1.4"/><circle cx="236.8423286266625" cy="66.85680443421006" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="161.45802048966289" cy="134.1059347987175" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="278.8979839719832" cy="51.7136394046247" r="9" fill="#fb633e" stroke="#212023" stroke-width="1.6"/><circle cx="47.91627934202552" cy="120.76404925435781" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="74.82653336599469" cy="76.05367289856076" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="196.41926718875766" cy="68.68684016168118" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="41.896558199077845" cy="132.59631676599383" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="44.98614525422454" cy="120.0428007915616" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="202.63146163895726" cy="45.170449409633875" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="255.15793189173564" cy="120" r="14" fill="none" stroke="#212023" stroke-width="1" stroke-dasharray="0"/><circle cx="255.15793189173564" cy="120" r="28" fill="none" stroke="#212023" stroke-width="1" stroke-dasharray="3 4"/><circle cx="255.15793189173564" cy="120" r="42" fill="none" stroke="#212023" stroke-width="1" stroke-dasharray="0"/><g><rect x="10" y="150" width="80" height="20" fill="#212023"/><text x="18" y="164" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#fffdf6" letter-spacing="1">ADVANCED</text></g></svg></div>
+        <div class="course-cover"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art for Neural Networks and Deep Learning" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#ae9de9"/><g fill="#212023" opacity="0.09"><path d="M0 128H320V180H0z"/></g><g fill="#fffdf6" stroke="#212023" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="74" y="34" width="22" height="112" rx="11" /><rect x="102" y="41" width="22" height="98" rx="11" fill="#212023"/><rect x="130" y="48" width="22" height="84" rx="11" /><rect x="158" y="55" width="22" height="70" rx="11" fill="#212023"/><rect x="186" y="62" width="22" height="56" rx="11" /><rect x="214" y="69" width="22" height="42" rx="11" fill="#fb633e"/><path d="M40 90h22M250 90h34" fill="none" /></g><g><rect x="10" y="150" width="80" height="20" rx="10" fill="#212023"/><text x="18" y="164" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#fffdf6">Advanced</text></g></svg></div>
       </div>
-      <div class="wrap">
-        <dl class="course-facts">
-          <div><dt>Estimated time</dt><dd>15.5 h</dd></div>
-          <div><dt>Structure</dt><dd>5 modules · 20 lessons</dd></div>
-          <div><dt>Level</dt><dd>Advanced</dd></div>
-          <div><dt>Price</dt><dd>Free</dd></div>
-        </dl>
-      </div>
-      <div class="wrap course-body">
-        <div class="course-main">
+      <div class="course-make">
+        <div class="wrap">
+          <section aria-labelledby="make-h">
+            <h2 id="make-h">You'll make</h2>
+            <p class="make-title">A reproducible numpy MLP for the digits, with an ablation study and a model card</p>
+            <p>The capstone project: you build it yourself, one milestone at a time.</p>
+          </section>
           <section aria-labelledby="about-h">
             <h2 id="about-h">About this course</h2>
             <p>Derive and implement neural networks yourself: vectorised forward passes, backpropagation, optimisers, regularisation, convolutions and sequence models, then move to PyTorch and study where deep learning fails.</p>
           </section>
+        </div>
+      </div>
+      <div class="wrap course-body">
+        <div class="course-main">
           <section id="syllabus" aria-labelledby="syl-h">
-            <h2 id="syl-h">Syllabus</h2>
-            <ol class="syllabus">
-              <li class="syl-module"><details open>
-                <summary><span class="syl-num">01</span><span class="syl-title"><strong>Networks as functions</strong></span><span class="syl-meta small">4 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>The forward pass as matrix algebra</li><li>Activations and why non-linearity matters</li><li>Losses, softmax and numerical stability</li><li>Datasets for deep learning: documentation, licensing and consent</li></ul>
+            <div class="road-top"><h2 id="syl-h">The path</h2></div>
+            <ol class="road">
+              <li class="road-stop"><details open>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>1. Networks as functions</strong><span class="road-meta">4 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">The forward pass as matrix algebra</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Activations and why non-linearity matters</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Losses, softmax and numerical stability</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Datasets for deep learning: documentation, licensing and consent</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">02</span><span class="syl-title"><strong>Backpropagation</strong></span><span class="syl-meta small">4 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>The chain rule and computational graphs</li><li>Backpropagation for an MLP in numpy</li><li>Gradient checking</li><li>Mini-batch SGD, momentum and Adam</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>2. Backpropagation</strong><span class="road-meta">4 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">The chain rule and computational graphs</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Backpropagation for an MLP in numpy</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Gradient checking</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Mini-batch SGD, momentum and Adam</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">03</span><span class="syl-title"><strong>Training well</strong></span><span class="syl-meta small">4 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Initialisation and vanishing or exploding gradients</li><li>Input scaling and normalisation layers</li><li>Regularisation: weight decay, dropout, early stopping and augmentation</li><li>Reproducibility and debugging training</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>3. Training well</strong><span class="road-meta">4 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Initialisation and vanishing or exploding gradients</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Input scaling and normalisation layers</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Regularisation: weight decay, dropout, early stopping and augmentation</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Reproducibility and debugging training</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">04</span><span class="syl-title"><strong>Architectures</strong></span><span class="syl-meta small">4 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Convolution from scratch</li><li>A small CNN on the 8x8 digits</li><li>Sequence models: recurrence and 1D convolution</li><li>Embeddings and autoencoders</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>4. Architectures</strong><span class="road-meta">4 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Convolution from scratch</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">A small CNN on the 8x8 digits</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Sequence models: recurrence and 1D convolution</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Embeddings and autoencoders</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">05</span><span class="syl-title"><strong>Practice and limits</strong></span><span class="syl-meta small">4 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>From numpy to PyTorch</li><li>Evaluation and limitations: shortcuts, adversarial examples and calibration</li><li>Privacy: memorisation, membership inference and DP-SGD</li><li>Compute, cost and when not to use deep learning</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>5. Practice and limits</strong><span class="road-meta">4 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">From numpy to PyTorch</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Evaluation and limitations: shortcuts, adversarial examples and calibration</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Privacy: memorisation, membership inference and DP-SGD</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Compute, cost and when not to use deep learning</span></span></li></ul>
               </details></li>
             </ol>
           </section>
-          <section aria-labelledby="proj-h">
-            <h2 id="proj-h">Capstone project</h2>
-            <p>A reproducible numpy MLP for the digits, with an ablation study and a model card</p>
-          </section>
-          <p><a class="btn btn-primary" href="../../#/course/neural-networks-deep-learning">Open this course <span class="arrow" aria-hidden="true">→</span></a></p>
+          <p><a class="btn" href="../../#/course/neural-networks-deep-learning">Open this course <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
         <aside class="course-aside" aria-label="Course details">
-          <div class="card-flat">
-            <h2 class="aside-h">Prerequisites</h2>
+          <section>
+            <h2 class="aside-h">Before you start</h2>
             <ul class="link-list"><li><a href="../machine-learning-engineering/">Machine Learning Engineering</a></li></ul>
-          </div>
-          <div class="card-flat">
+          </section>
+          <section>
             <h2 class="aside-h">Skills you'll practise</h2>
             <div class="chips"><span class="chip">Implement a multi-layer network&#39;s forward and backward pass in numpy</span><span class="chip">Verify analytic gradients with finite-difference gradient checking</span><span class="chip">Choose and tune optimisers, initialisation, normalisation and regularisation</span><span class="chip">Implement convolution and train a small convolutional network</span><span class="chip">Translate numpy training code into an idiomatic PyTorch training loop</span><span class="chip">Evaluate a network for calibration, robustness, memorisation and fitness for purpose</span></div>
-          </div>
-          <div class="card-flat">
+          </section>
+          <section>
             <h2 class="aside-h">More in AI</h2>
             <ul class="link-list"><li><a href="../prompt-engineering-fundamentals/">Prompt Engineering Fundamentals</a></li><li><a href="../retrieval-augmented-generation/">Retrieval-Augmented Generation (RAG)</a></li><li><a href="../ai-agents-automation/">AI Agent Engineering</a></li></ul>
-          </div>
+          </section>
         </aside>
       </div>
     </main>

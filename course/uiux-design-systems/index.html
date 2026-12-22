@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>UI/UX and Design Systems: free intermediate course — DevFoundy Academy</title>
     <meta name="description" content="Plan, build and govern a design system: audits and principles, DTCG design tokens, themes, intrinsic layout, component APIs, cascade layers, accessible native patterns, versioning and adoption." />
-    <meta name="theme-color" content="#faf8f1" />
+    <meta name="theme-color" content="#f7f6f4" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href="https://devfoundyacadamy.is-cool.dev/course/uiux-design-systems/" />
@@ -33,7 +33,7 @@
         try { t = localStorage.getItem("devfoundy-theme"); } catch (e) {}
         if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.dataset.theme = t;
-        if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#1a191e";
+        if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#161419";
       })();
     </script>
     <link rel="stylesheet" href="../../assets/css/tokens.css" />
@@ -59,74 +59,71 @@
       </div>
       <div class="wrap course-hero">
         <div>
-          <div class="chips"><span class="chip"><span class="chip-swatch" style="background:var(--school-creative)" aria-hidden="true"></span>Creative Technology</span><span class="chip">Intermediate</span></div>
           <h1>UI/UX and Design Systems</h1>
           <p class="lead">Turn good UX practice into tokens, components and shared rules</p>
+          <p class="course-line">Creative Technology · Intermediate · about 22 h · 5 modules, 22 lessons · free</p>
           <div class="actions">
             <a class="btn btn-primary" href="../../#/course/uiux-design-systems">Open this course <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-outline" href="#syllabus">View syllabus</a>
+            <a class="btn btn-outline" href="#syllabus">See the path</a>
           </div>
         </div>
-        <div class="course-cover"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art for UI/UX and Design Systems" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#f398aa"/><g opacity="0.16" stroke="#212023" stroke-width="0.6"><line x1="0" y1="0" x2="320" y2="0"/><line x1="0" y1="30" x2="320" y2="30"/><line x1="0" y1="60" x2="320" y2="60"/><line x1="0" y1="90" x2="320" y2="90"/><line x1="0" y1="120" x2="320" y2="120"/><line x1="0" y1="150" x2="320" y2="150"/><line x1="0" y1="180" x2="320" y2="180"/></g><circle cx="123.14999557100236" cy="90" r="54" fill="#fffdf6" stroke="#212023" stroke-width="1.8"/><rect x="153.14999557100236" y="38" width="96" height="96" fill="none" stroke="#212023" stroke-width="1.8" transform="rotate(10.037189568392932 201.14999557100236 86)"/><path d="M243.14999557100236 160 L293.14999557100236 70 L343.14999557100236 160 Z" fill="#fb633e" stroke="#212023" stroke-width="1.8"/><path d="M30 168 Q 120 124.8670304263942 330 160" fill="none" stroke="#212023" stroke-width="1.4" stroke-dasharray="2 5"/><g><rect x="10" y="150" width="112" height="20" fill="#212023"/><text x="18" y="164" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#fffdf6" letter-spacing="1">INTERMEDIATE</text></g></svg></div>
+        <div class="course-cover"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art for UI/UX and Design Systems" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#f398aa"/><g fill="#212023" opacity="0.09"><path d="M0 128H320V180H0z"/></g><g fill="#fffdf6" stroke="#212023" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="92" y="32" width="60" height="26" rx="13" fill="#212023"/><circle cx="190" cy="45" r="17" fill="#fb633e"/><rect x="92" y="70" width="40" height="40" rx="6" /><rect x="142" y="70" width="40" height="40" rx="20" /><path d="M192 110l19-40 19 40z" fill="#212023"/><rect x="92" y="122" width="138" height="24" rx="5" /><rect x="104" y="131" width="62" height="7" rx="3.5" fill="#212023" stroke="none"/></g><g><rect x="10" y="150" width="112" height="20" rx="10" fill="#212023"/><text x="18" y="164" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#fffdf6">Intermediate</text></g></svg></div>
       </div>
-      <div class="wrap">
-        <dl class="course-facts">
-          <div><dt>Estimated time</dt><dd>22 h</dd></div>
-          <div><dt>Structure</dt><dd>5 modules · 22 lessons</dd></div>
-          <div><dt>Level</dt><dd>Intermediate</dd></div>
-          <div><dt>Price</dt><dd>Free</dd></div>
-        </dl>
-      </div>
-      <div class="wrap course-body">
-        <div class="course-main">
+      <div class="course-make">
+        <div class="wrap">
+          <section aria-labelledby="make-h">
+            <h2 id="make-h">You'll make</h2>
+            <p class="make-title">Ashgrove Valley Libraries: an original design system</p>
+            <p>The capstone project: you build it yourself, one milestone at a time.</p>
+          </section>
           <section aria-labelledby="about-h">
             <h2 id="about-h">About this course</h2>
             <p>Plan, build and govern a design system: audits and principles, DTCG design tokens, themes, intrinsic layout, component APIs, cascade layers, accessible native patterns, versioning and adoption.</p>
           </section>
+        </div>
+      </div>
+      <div class="wrap course-body">
+        <div class="course-main">
           <section id="syllabus" aria-labelledby="syl-h">
-            <h2 id="syl-h">Syllabus</h2>
-            <ol class="syllabus">
-              <li class="syl-module"><details open>
-                <summary><span class="syl-num">01</span><span class="syl-title"><strong>From UX practice to a system</strong></span><span class="syl-meta small">5 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>When a team needs a design system (and when it doesn&#39;t)</li><li>Interface inventory and audit</li><li>Design principles and decision records</li><li>Measuring UX and system impact</li><li>Content design and voice as part of the system</li></ul>
+            <div class="road-top"><h2 id="syl-h">The path</h2></div>
+            <ol class="road">
+              <li class="road-stop"><details open>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>1. From UX practice to a system</strong><span class="road-meta">5 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">When a team needs a design system (and when it doesn&#39;t)</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Interface inventory and audit</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Design principles and decision records</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Measuring UX and system impact</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Content design and voice as part of the system</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">02</span><span class="syl-title"><strong>Design tokens</strong></span><span class="syl-meta small">5 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Token tiers: primitive, semantic and component</li><li>Colour systems with oklch(), color-mix() and themes</li><li>Typography scales and fluid type with clamp()</li><li>Spacing, sizing, radius, elevation and motion tokens</li><li>The DTCG token format and transforming tokens to CSS</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>2. Design tokens</strong><span class="road-meta">5 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Token tiers: primitive, semantic and component</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Colour systems with oklch(), color-mix() and themes</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Typography scales and fluid type with clamp()</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Spacing, sizing, radius, elevation and motion tokens</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">The DTCG token format and transforming tokens to CSS</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">03</span><span class="syl-title"><strong>Responsive layout systems</strong></span><span class="syl-meta small">4 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Intrinsic layout with grid and flexbox</li><li>Layout primitives as reusable components</li><li>Container queries, subgrid and breakpoint strategy</li><li>Responsive images and media</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>3. Responsive layout systems</strong><span class="road-meta">4 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Intrinsic layout with grid and flexbox</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Layout primitives as reusable components</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Container queries, subgrid and breakpoint strategy</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Responsive images and media</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">04</span><span class="syl-title"><strong>Components and maintainable styling</strong></span><span class="syl-meta small">4 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Designing component APIs</li><li>CSS architecture: cascade layers, specificity and public custom properties</li><li>Interaction states and motion</li><li>Accessible patterns built on native elements</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>4. Components and maintainable styling</strong><span class="road-meta">4 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Designing component APIs</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">CSS architecture: cascade layers, specificity and public custom properties</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Interaction states and motion</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Accessible patterns built on native elements</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">05</span><span class="syl-title"><strong>Governance and adoption</strong></span><span class="syl-meta small">4 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Documentation people actually use</li><li>Versioning, deprecation and migration</li><li>Contribution models and design–engineering handoff</li><li>Testing a system and measuring adoption</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>5. Governance and adoption</strong><span class="road-meta">4 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Documentation people actually use</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Versioning, deprecation and migration</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Contribution models and design–engineering handoff</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Testing a system and measuring adoption</span></span></li></ul>
               </details></li>
             </ol>
           </section>
-          <section aria-labelledby="proj-h">
-            <h2 id="proj-h">Capstone project</h2>
-            <p>Ashgrove Valley Libraries: an original design system</p>
-          </section>
-          <p><a class="btn btn-primary" href="../../#/course/uiux-design-systems">Open this course <span class="arrow" aria-hidden="true">→</span></a></p>
+          <p><a class="btn" href="../../#/course/uiux-design-systems">Open this course <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
         <aside class="course-aside" aria-label="Course details">
-          <div class="card-flat">
-            <h2 class="aside-h">Prerequisites</h2>
+          <section>
+            <h2 class="aside-h">Before you start</h2>
             <ul class="link-list"><li><a href="../uiux-fundamentals/">UI/UX Design Fundamentals</a></li><li><a href="../html-css-foundations/">HTML and CSS Foundations</a></li></ul>
-          </div>
-          <div class="card-flat">
+          </section>
+          <section>
             <h2 class="aside-h">Skills you'll practise</h2>
             <div class="chips"><span class="chip">Audit an interface and decide what a design system should contain</span><span class="chip">Write three-tier design tokens in the DTCG 2025.10 format and generate CSS custom properties</span><span class="chip">Build contrast-checked colour themes, type scales and fluid type</span><span class="chip">Compose responsive layouts from intrinsic layout primitives and container queries</span><span class="chip">Design component APIs and CSS architecture with cascade layers</span><span class="chip">Govern a system with documentation, semantic versioning, contribution and testing</span></div>
-          </div>
-          <div class="card-flat">
+          </section>
+          <section>
             <h2 class="aside-h">More in Creative Tech</h2>
             <ul class="link-list"><li><a href="../uiux-fundamentals/">UI/UX Design Fundamentals</a></li></ul>
-          </div>
+          </section>
         </aside>
       </div>
     </main>

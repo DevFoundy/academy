@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>TypeScript for Professional Development: free intermediate course — DevFoundy Academy</title>
     <meta name="description" content="Learn TypeScript the way professional teams use it: strict settings, domain models built from unions and branded types, generics with restraint, validated boundaries, typed errors, migration from JavaScript and type tests in CI." />
-    <meta name="theme-color" content="#faf8f1" />
+    <meta name="theme-color" content="#f7f6f4" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href="https://devfoundyacadamy.is-cool.dev/course/typescript-professional-development/" />
@@ -33,7 +33,7 @@
         try { t = localStorage.getItem("devfoundy-theme"); } catch (e) {}
         if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.dataset.theme = t;
-        if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#1a191e";
+        if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#161419";
       })();
     </script>
     <link rel="stylesheet" href="../../assets/css/tokens.css" />
@@ -59,74 +59,71 @@
       </div>
       <div class="wrap course-hero">
         <div>
-          <div class="chips"><span class="chip"><span class="chip-swatch" style="background:var(--school-programming)" aria-hidden="true"></span>Programming &amp; Software Development</span><span class="chip">Intermediate</span></div>
           <h1>TypeScript for Professional Development</h1>
           <p class="lead">Model domains, type boundaries and ship strict TypeScript in a team</p>
+          <p class="course-line">Programming &amp; Software Development · Intermediate · about 17 h · 5 modules, 22 lessons · free</p>
           <div class="actions">
             <a class="btn btn-primary" href="../../#/course/typescript-professional-development">Open this course <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-outline" href="#syllabus">View syllabus</a>
+            <a class="btn btn-outline" href="#syllabus">See the path</a>
           </div>
         </div>
-        <div class="course-cover"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art for TypeScript for Professional Development" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#c7db7b"/><g opacity="0.16" stroke="#212023" stroke-width="0.6"><line x1="0" y1="0" x2="320" y2="0"/><line x1="0" y1="30" x2="320" y2="30"/><line x1="0" y1="60" x2="320" y2="60"/><line x1="0" y1="90" x2="320" y2="90"/><line x1="0" y1="120" x2="320" y2="120"/><line x1="0" y1="150" x2="320" y2="150"/><line x1="0" y1="180" x2="320" y2="180"/></g><rect x="46" y="34" width="117.79326367890462" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="60" y="51" width="57.63532464392483" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="74" y="68" width="114.16312490822747" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="46" y="85" width="50.89806326199323" height="7" rx="3.5" fill="#fb633e" opacity="1"/><rect x="60" y="102" width="74.16136520681903" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="74" y="119" width="71.83107636868954" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="46" y="136" width="97.80278887832537" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="30" y="20" width="230" height="140" rx="8" fill="none" stroke="#212023" stroke-width="1.6"/><text x="248" y="132" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="800" font-size="74" fill="#fffdf6" stroke="#212023" stroke-width="2" letter-spacing="-6">{}</text><g><rect x="10" y="150" width="112" height="20" fill="#212023"/><text x="18" y="164" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#fffdf6" letter-spacing="1">INTERMEDIATE</text></g></svg></div>
+        <div class="course-cover"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art for TypeScript for Professional Development" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#c7db7b"/><g fill="#212023" opacity="0.09"><path d="M0 128H320V180H0z"/></g><g fill="#fffdf6" stroke="#212023" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="70" y="88" width="180" height="54" rx="8" fill="#212023"/><circle cx="108" cy="115" r="15" /><rect x="146" y="101" width="28" height="28" /><path d="M196 130l16-29 16 29z" /><g transform="translate(0 -56)"><circle cx="108" cy="109" r="15" fill="#fb633e"/><rect x="146" y="95" width="28" height="28" /><path d="M196 124l16-29 16 29z" /></g></g><g><rect x="10" y="150" width="112" height="20" rx="10" fill="#212023"/><text x="18" y="164" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#fffdf6">Intermediate</text></g></svg></div>
       </div>
-      <div class="wrap">
-        <dl class="course-facts">
-          <div><dt>Estimated time</dt><dd>17 h</dd></div>
-          <div><dt>Structure</dt><dd>5 modules · 22 lessons</dd></div>
-          <div><dt>Level</dt><dd>Intermediate</dd></div>
-          <div><dt>Price</dt><dd>Free</dd></div>
-        </dl>
-      </div>
-      <div class="wrap course-body">
-        <div class="course-main">
+      <div class="course-make">
+        <div class="wrap">
+          <section aria-labelledby="make-h">
+            <h2 id="make-h">You'll make</h2>
+            <p class="make-title">Migrate a tool-lending library module to strict TypeScript</p>
+            <p>The capstone project: you build it yourself, one milestone at a time.</p>
+          </section>
           <section aria-labelledby="about-h">
             <h2 id="about-h">About this course</h2>
             <p>Learn TypeScript the way professional teams use it: strict settings, domain models built from unions and branded types, generics with restraint, validated boundaries, typed errors, migration from JavaScript and type tests in CI.</p>
           </section>
+        </div>
+      </div>
+      <div class="wrap course-body">
+        <div class="course-main">
           <section id="syllabus" aria-labelledby="syl-h">
-            <h2 id="syl-h">Syllabus</h2>
-            <ol class="syllabus">
-              <li class="syl-module"><details open>
-                <summary><span class="syl-num">01</span><span class="syl-title"><strong>Foundations for professionals</strong></span><span class="syl-meta small">4 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>What TypeScript is, and what it is not</li><li>Toolchain and tsconfig for TypeScript 6.0 and 7.0</li><li>Inference and annotations at boundaries</li><li>unknown, any and narrowing</li></ul>
+            <div class="road-top"><h2 id="syl-h">The path</h2></div>
+            <ol class="road">
+              <li class="road-stop"><details open>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>1. Foundations for professionals</strong><span class="road-meta">4 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">What TypeScript is, and what it is not</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Toolchain and tsconfig for TypeScript 6.0 and 7.0</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Inference and annotations at boundaries</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">unknown, any and narrowing</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">02</span><span class="syl-title"><strong>Modelling domains</strong></span><span class="syl-meta small">4 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Discriminated unions and exhaustiveness</li><li>Object types, interfaces and type aliases</li><li>Literal types, as const and satisfies</li><li>Branded types and parsing at the boundary</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>2. Modelling domains</strong><span class="road-meta">4 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Discriminated unions and exhaustiveness</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Object types, interfaces and type aliases</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Literal types, as const and satisfies</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Branded types and parsing at the boundary</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">03</span><span class="syl-title"><strong>Generics</strong></span><span class="syl-meta small">4 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Generic functions, constraints and inference control</li><li>Generic types, defaults and typed protocols</li><li>The built-in utility types</li><li>keyof, indexed access and mapped types</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>3. Generics</strong><span class="road-meta">4 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Generic functions, constraints and inference control</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Generic types, defaults and typed protocols</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">The built-in utility types</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">keyof, indexed access and mapped types</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">04</span><span class="syl-title"><strong>Type-level programming with restraint</strong></span><span class="syl-meta small">5 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Conditional types and infer</li><li>Template literal types</li><li>Overloads, unions or generics?</li><li>Type predicates and assertion functions</li><li>When type-level cleverness hurts a team</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>4. Type-level programming with restraint</strong><span class="road-meta">5 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Conditional types and infer</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Template literal types</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Overloads, unions or generics?</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Type predicates and assertion functions</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">When type-level cleverness hurts a team</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">05</span><span class="syl-title"><strong>Professional practice</strong></span><span class="syl-meta small">5 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Typing async code and errors</li><li>Typing the DOM, events and fetch responses</li><li>Migrating from JavaScript incrementally</li><li>Declaration files, publishing and project references</li><li>Testing types, linting and CI</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>5. Professional practice</strong><span class="road-meta">5 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Typing async code and errors</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Typing the DOM, events and fetch responses</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Migrating from JavaScript incrementally</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Declaration files, publishing and project references</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Testing types, linting and CI</span></span></li></ul>
               </details></li>
             </ol>
           </section>
-          <section aria-labelledby="proj-h">
-            <h2 id="proj-h">Capstone project</h2>
-            <p>Migrate a tool-lending library module to strict TypeScript</p>
-          </section>
-          <p><a class="btn btn-primary" href="../../#/course/typescript-professional-development">Open this course <span class="arrow" aria-hidden="true">→</span></a></p>
+          <p><a class="btn" href="../../#/course/typescript-professional-development">Open this course <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
         <aside class="course-aside" aria-label="Course details">
-          <div class="card-flat">
-            <h2 class="aside-h">Prerequisites</h2>
+          <section>
+            <h2 class="aside-h">Before you start</h2>
             <ul class="link-list"><li><a href="../javascript-fundamentals/">JavaScript Fundamentals</a></li></ul>
-          </div>
-          <div class="card-flat">
+          </section>
+          <section>
             <h2 class="aside-h">Skills you'll practise</h2>
             <div class="chips"><span class="chip">Configure a strict TypeScript toolchain for TypeScript 6.0 and 7.0</span><span class="chip">Model domains with discriminated unions, literal types and branded types</span><span class="chip">Write generic functions and types that infer well</span><span class="chip">Validate untrusted data at system boundaries and narrow unknown values</span><span class="chip">Type asynchronous code, errors, DOM access and fetch responses</span><span class="chip">Migrate JavaScript to TypeScript incrementally and publish typed packages</span><span class="chip">Test types and enforce type checking in CI</span></div>
-          </div>
-          <div class="card-flat">
+          </section>
+          <section>
             <h2 class="aside-h">More in Programming</h2>
             <ul class="link-list"><li><a href="../web-accessibility-performance/">Web Accessibility and Performance Engineering</a></li><li><a href="../advanced-react-state-management/">Advanced React and State Management</a></li><li><a href="../clean-architecture-maintainable-code/">Clean Architecture and Maintainable Code</a></li></ul>
-          </div>
+          </section>
         </aside>
       </div>
     </main>
