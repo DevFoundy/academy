@@ -1,32 +1,45 @@
 /* Labs hub and lab pages (each lab module is lazy-loaded). */
 import { esc } from "../core/dom.js";
 import { LABS, LAB_BY_ID } from "../labs/registry.js";
+import { GUIDED, BUGS } from "../labs/guided-exercises.js";
 import { breadcrumbs, arrow } from "../components/ui.js";
 
+/* Drawn from the capsule, like the bloom: ink shapes with one orange part. */
+const art = (body) => `<svg viewBox="0 0 160 100" aria-hidden="true">${body}</svg>`;
+const cap = (x, y, w, h, on = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(w, h) / 2}"${on && ` class="${on}"`}/>`;
 const LAB_ART = {
-  code: `<svg viewBox="0 0 120 70" aria-hidden="true"><rect x="6" y="8" width="108" height="54" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M28 28l-8 7 8 7M52 28l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="68" y="26" width="34" height="4" fill="#fb633e"/><rect x="68" y="36" width="24" height="4" fill="currentColor"/></svg>`,
-  prompt: `<svg viewBox="0 0 120 70" aria-hidden="true"><rect x="8" y="10" width="70" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 40l-4 10 12-10" fill="none" stroke="currentColor" stroke-width="2"/><rect x="44" y="34" width="68" height="26" rx="4" fill="#fb633e"/><rect x="16" y="20" width="44" height="4" fill="currentColor"/></svg>`,
-  ai: `<svg viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 18L60 35L100 18M20 35H100M20 52L60 35L100 52M20 18L60 52M20 52L60 18"/></g>${[18, 35, 52].map((y) => `<circle cx="20" cy="${y}" r="5" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>`).join("")}<circle cx="60" cy="18" r="5" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="35" r="6" fill="#fb633e" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="52" r="5" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>${[18, 35, 52].map((y) => `<circle cx="100" cy="${y}" r="5" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>`).join("")}</svg>`,
-  sql: `<svg viewBox="0 0 120 70" aria-hidden="true"><ellipse cx="38" cy="16" rx="24" ry="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 16v36c0 4 11 7 24 7s24-3 24-7V16M14 34c0 4 11 7 24 7s24-3 24-7" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><rect x="72" y="14" width="40" height="6"/><rect x="72" y="26" width="40" height="4" opacity=".5"/><rect x="72" y="36" width="40" height="4" fill="#fb633e"/><rect x="72" y="46" width="40" height="4" opacity=".5"/></g></svg>`,
-  algorithms: `<svg viewBox="0 0 120 70" aria-hidden="true">${[30, 14, 44, 22, 52, 36, 10].map((h, i) => `<rect x="${12 + i * 14}" y="${62 - h}" width="10" height="${h}" fill="${i === 4 ? "#fb633e" : "currentColor"}"/>`).join("")}</svg>`,
-  debug: `<svg viewBox="0 0 120 70" aria-hidden="true"><ellipse cx="60" cy="38" rx="14" ry="18" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M60 20v36M46 30l-12-6M46 40H32M46 50l-12 6M74 30l12-6M74 40h14M74 50l12 6" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="16" r="6" fill="#fb633e"/></svg>`,
-  architecture: `<svg viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="24" width="26" height="22" rx="3"/><rect x="47" y="24" width="26" height="22" rx="3"/><path d="M88 26c0-4 26-4 26 0v18c0 4-26 4-26 0z"/><path d="M32 35h15M73 35h15"/></g><circle cx="40" cy="35" r="3" fill="#fb633e"/></svg>`,
+  code: art([[24, 58], [40, 72], [40, 44, "on"], [56, 56], [24, 34]].map(([x, w, on], i) => cap(x, 14 + i * 16, w, 9, on)).join("")),
+  prompt: art(`${cap(20, 18, 84, 26)}${cap(56, 54, 84, 26, "on")}<circle cx="30" cy="54" r="5"/><circle cx="130" cy="90" r="4" class="on"/>`),
+  ai: art(`<g class="line"><path d="M34 24 80 50 126 24M34 76l46-26 46 26M34 24v52M126 24v52"/></g>${[[34, 24], [34, 76], [126, 24], [126, 76]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10"/>`).join("")}<circle cx="80" cy="50" r="14" class="on"/>`),
+  sql: art([0, 1, 2, 3].map((i) => [[22, 28], [58, 50], [116, 24]].map(([x, w]) => cap(x, 16 + i * 19, w, 11, i === 2 ? "on" : i ? "soft" : "")).join("")).join("")),
+  algorithms: art([20, 32, 42, 54, 66, 76].map((h, i) => cap(24 + i * 20, 88 - h, 12, h, i === 3 ? "on" : "")).join("")),
+  debug: art(`${cap(24, 16, 90, 9)}${cap(40, 34, 60, 9)}${cap(40, 52, 34, 9, "on")}${cap(84, 57, 30, 9, "on")}${cap(40, 70, 72, 9)}${cap(24, 86, 40, 9)}`),
+  architecture: art(`<g class="line"><path d="M34 50h92"/></g><circle cx="30" cy="50" r="15"/><circle cx="80" cy="50" r="15"/><circle cx="130" cy="50" r="15"/>${cap(48, 45, 18, 10, "on")}`),
 };
 
-export function labIndex({ main }) {
+/** What has been solved so far, for the labs that keep count. */
+function labCount(id, labs) {
+  const count = { code: [labs.codeGuided?.passed, GUIDED.length], sql: [labs.sql?.solved, 6], debug: [labs.debug?.fixed, BUGS.length] }[id];
+  const done = Object.values(count?.[0] || {}).filter(Boolean).length;
+  return done ? `${done} of ${count[1]} solved` : "";
+}
+
+export function labIndex({ main, store }) {
+  const labs = store.get().labs || {};
   main.innerHTML = `
   <div class="wrap page-head">
-    ${breadcrumbs([{ label: "Home", href: "#/" }, { label: "Labs" }])}
-    <p class="label" style="margin-top:1.2rem"><span class="star" aria-hidden="true"></span>Practise by doing</p>
-    <h1>Interactive <em>labs.</em></h1>
-    <p class="lead">Hands-on environments that run entirely in your browser. Lessons link to them, and you can also use them on their own.</p>
+    <h1>Labs</h1>
+    <p class="lead">Places to try things out: write code, query a database, watch an algorithm work. Nothing here is graded, and lessons link to the lab they need.</p>
   </div>
-  <div class="wrap grid grid-3 lab-grid">
-    ${LABS.map(
-      (l) => `<a class="lab-card" href="#/labs/${l.id}"><div class="lab-art">${LAB_ART[l.id] || ""}</div><p class="label">${esc(l.kind)}</p><h2>${esc(l.title)}</h2><p class="muted small">${esc(l.summary)}</p><span class="text-link">Open lab ${arrow}</span></a>`,
-    ).join("")}
-  </div>
-  <div class="wrap"><p class="small muted" style="margin-top:2rem">Python (Pyodide) and SQL (sql.js) runtimes are downloaded from a CDN the first time you use them, then cached by your browser. No code you write is sent to DevFoundy.</p></div>`;
+  <div class="wrap">
+    <ul class="lab-list">
+      ${LABS.map((l) => {
+        const count = labCount(l.id, labs);
+        return `<li><a class="lab-row" href="#/labs/${l.id}"><span class="lab-art">${LAB_ART[l.id] || ""}</span><div class="lab-text"><h2>${esc(l.title)}</h2><span>${esc(l.summary)}</span>${count ? `<span class="lab-count">${count}</span>` : ""}</div>${arrow}</a></li>`;
+      }).join("")}
+    </ul>
+    <p class="small muted lab-foot">Everything runs in your browser, and the code you write isn't sent to DevFoundy. Python and SQL are downloaded the first time you use them, so they need a connection then. The other labs don't.</p>
+  </div>`;
 }
 
 const MODULES = {
@@ -48,8 +61,7 @@ export async function labPage(ctx) {
   ctx.setTitle(lab.title);
   const mod = await MODULES[lab.id]();
   ctx.main.innerHTML = `<div class="wrap page-head lab-head">
-    ${breadcrumbs([{ label: "Home", href: "#/" }, { label: "Labs", href: "#/labs" }, { label: lab.title }])}
-    <p class="label" style="margin-top:1rem"><span class="star" aria-hidden="true"></span>${esc(lab.kind)} lab</p>
+    ${breadcrumbs([{ label: "Labs", href: "#/labs" }, { label: lab.title }])}
     <h1>${esc(lab.title)}</h1>
     <p class="lead">${esc(lab.summary)}</p>
   </div>

@@ -14,9 +14,9 @@ const SCENARIOS = [
     id: "static",
     title: "Loading a static page",
     steps: [
-      ["browser", "cdn", "GET /index.html — the browser asks for the page."],
+      ["browser", "cdn", "GET /index.html: the browser asks for the page."],
       ["cdn", "browser", "200 OK with HTML. The browser parses it and finds CSS and JS links."],
-      ["browser", "cdn", "GET /style.css and /app.js — more requests for the linked files."],
+      ["browser", "cdn", "GET /style.css and /app.js: more requests for the linked files."],
       ["cdn", "browser", "Files arrive; the browser renders the page and runs the JavaScript. No server code ran: a static host just returns files."],
     ],
   },
@@ -65,28 +65,29 @@ export function mount(root, { store }) {
   let step = 0;
   root.innerHTML = `
   <div class="segmented" role="group" aria-label="Scenario">${SCENARIOS.map((s, i) => `<button type="button" data-s="${s.id}" aria-pressed="${i === 0}">${esc(s.title)}</button>`).join("")}</div>
-  <figure class="arch-figure">
+  <figure class="arch-figure" tabindex="0" aria-labelledby="arch-cap">
     <svg viewBox="0 0 720 150" data-svg role="img" aria-labelledby="arch-cap"></svg>
     <figcaption id="arch-cap" class="algo-note" data-cap aria-live="polite"></figcaption>
   </figure>
-  <div class="algo-controls"><button class="btn btn-sm btn-outline" type="button" data-prev>Previous step</button><button class="btn btn-sm btn-primary" type="button" data-next>Next step</button><span class="small muted" data-count></span></div>
+  <div class="algo-controls"><button class="btn btn-outline" type="button" data-prev>Previous step</button><button class="btn btn-primary" type="button" data-next>Next step</button><span class="small muted" data-count></span></div>
   <section class="lab-section" data-quiz></section>`;
   const draw = () => {
     const [from, to, text] = scenario.steps[step];
     const cx = (id) => NODES.find((n) => n.id === id).x + 70;
     const nodes = NODES.map((n) => {
       const active = n.id === from || n.id === to;
-      return `<g><rect x="${n.x}" y="40" width="140" height="62" rx="6" fill="${active ? "var(--blue-soft)" : "var(--surface)"}" stroke="${active ? "var(--blue)" : "var(--line-strong)"}" stroke-width="${active ? 2.5 : 1.2}"/><text x="${n.x + 70}" y="68" text-anchor="middle" font-family="var(--font-display)" font-weight="700" font-size="14" fill="var(--ink)">${esc(n.label)}</text><text x="${n.x + 70}" y="87" text-anchor="middle" font-size="11" fill="var(--muted)">${esc(n.sub)}</text></g>`;
+      return `<g><rect x="${n.x}" y="40" width="140" height="62" rx="22" fill="${active ? "var(--blue-soft)" : "var(--surface)"}" stroke="${active ? "var(--blue)" : "var(--line-strong)"}" stroke-width="${active ? 2.5 : 1.2}"/><text x="${n.x + 70}" y="68" text-anchor="middle" font-family="var(--font-display)" font-weight="700" font-size="14" fill="var(--ink)">${esc(n.label)}</text><text x="${n.x + 70}" y="87" text-anchor="middle" font-size="11" fill="var(--muted)">${esc(n.sub)}</text></g>`;
     }).join("");
     const self = from === to;
     const arrow = self
       ? `<path d="M${cx(from) - 30} 40 C ${cx(from) - 30} 8, ${cx(from) + 30} 8, ${cx(from) + 30} 40" fill="none" stroke="var(--orange)" stroke-width="2.5" marker-end="url(#ah)"/>`
       : `<line x1="${cx(from) + (cx(to) > cx(from) ? 70 : -70)}" y1="${cx(to) > cx(from) ? 118 : 128}" x2="${cx(to) + (cx(to) > cx(from) ? -70 : 70)}" y2="${cx(to) > cx(from) ? 118 : 128}" stroke="var(--orange)" stroke-width="2.5" marker-end="url(#ah)"/>`;
-    $("[data-svg]", root).innerHTML = `<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--orange)"/></marker></defs>${nodes}${arrow}`;
-    $("[data-cap]", root).textContent = `Step ${step + 1}: ${text}`;
-    $("[data-count]", root).textContent = `${step + 1} / ${scenario.steps.length}`;
-    $("[data-prev]", root).disabled = step === 0;
-    $("[data-next]", root).disabled = step === scenario.steps.length - 1;
+    $("[data-svg]", root).innerHTML = `<defs><marker id="ah" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--orange)"/></marker></defs>${nodes}${arrow}`;
+    $("[data-cap]", root).textContent = text;
+    $("[data-count]", root).textContent = `Step ${step + 1} of ${scenario.steps.length}`;
+    // aria-disabled keeps the keyboard focus on a button that has just reached the end
+    $("[data-prev]", root).setAttribute("aria-disabled", String(step === 0));
+    $("[data-next]", root).setAttribute("aria-disabled", String(step === scenario.steps.length - 1));
   };
   root.addEventListener("click", (e) => {
     const s = e.target.closest("[data-s]");
@@ -101,6 +102,7 @@ export function mount(root, { store }) {
   });
   const quiz = $("[data-quiz]", root);
   quiz.innerHTML = exerciseHtml(PLACEMENT, "arch-place");
-  mountExercise(PLACEMENT, quiz.firstElementChild, { onResult: (ok) => ok && store.recordPractice({ kind: "lab", ref: "architecture", label: "Architecture Lab: where should this live?", passed: true }) });
+  const stop = mountExercise(PLACEMENT, quiz.firstElementChild, { onResult: (ok) => ok && store.recordPractice({ kind: "lab", ref: "architecture", label: "Architecture Lab: where should this live?", passed: true }) });
   draw();
+  return stop;
 }

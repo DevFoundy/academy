@@ -14,6 +14,11 @@ export function attemptSeed(prev) {
   return (prev?.attempts || 0) + 1;
 }
 
+/** How many scored questions must be right to pass. The same rule as gradeAssessment. */
+export function neededToPass(scored, passMark = 0.7) {
+  return Math.ceil(scored * passMark - 1e-9);
+}
+
 /**
  * Audit item D7: "Mark as complete" needs an attempt at the lesson's work, so
  * completion is not purely self-declared. A lesson with no exercise and no

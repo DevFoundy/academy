@@ -185,7 +185,7 @@ function temperature(panel) {
       <p class="prompt-quote">“After a long day I like to relax with a cup of …”</p>
       <label class="field"><span>Temperature: <strong data-tval></strong></span><input type="range" min="0" max="2" step="0.05" value="1" data-temp></label>
       <label class="field"><span>Top-p: <strong data-pval></strong></span><input type="range" min="0.1" max="1" step="0.05" value="1" data-topp></label>
-      <div class="actions"><button class="btn btn-sm" type="button" data-sample1>Sample once</button><button class="btn btn-sm btn-outline" type="button" data-sample50>Sample 50 times</button><button class="btn btn-sm btn-ghost" type="button" data-clear>Clear</button></div>
+      <div class="actions"><button class="btn" type="button" data-sample1>Sample once</button><button class="btn btn-outline" type="button" data-sample50>Sample 50 times</button><button class="btn btn-ghost" type="button" data-clear>Clear</button></div>
       <p class="small" data-last aria-live="polite"></p>
     </div>
     <div class="card-flat">
@@ -249,18 +249,17 @@ function neural(panel) {
       <label class="field"><span>Dataset</span><select data-kind><option value="circle">Circle</option><option value="xor">XOR (four corners)</option><option value="linear">Straight line</option></select></label>
       <label class="field"><span>Learning rate: <strong data-lrv>0.50</strong></span><input type="range" min="0.05" max="4" step="0.05" value="0.5" data-lr></label>
       <label class="field"><span>Hidden neurons</span><select data-hidden><option>2</option><option>4</option><option selected>8</option><option>16</option></select></label>
-      <div class="actions"><button class="btn btn-primary btn-sm" type="button" data-train>Train</button><button class="btn btn-sm btn-outline" type="button" data-step>+10 epochs</button><button class="btn btn-sm btn-ghost" type="button" data-reset>Reset weights</button></div>
-      <dl class="nn-stats" data-stats aria-live="polite"></dl>
+      <div class="actions"><button class="btn btn-primary" type="button" data-train>Train</button><button class="btn btn-outline" type="button" data-step>+10 epochs</button><button class="btn btn-ghost" type="button" data-reset>Reset weights</button></div>
+      <dl class="nn-stats" data-stats></dl>
       <svg class="sparkline" viewBox="0 0 200 40" preserveAspectRatio="none" aria-label="Loss over time" role="img"><polyline data-spark fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
       <p class="small muted">Inference: click the plot, or enter coordinates below, to add a test point. The network predicts its class from the current weights. No training happens when you add one.</p>
-      <form class="row small" data-probe-form><label class="field"><span>x (−1 left to 1 right)</span><input type="number" min="-1" max="1" step="0.05" value="0" data-px required></label><label class="field"><span>y (−1 top to 1 bottom)</span><input type="number" min="-1" max="1" step="0.05" value="0" data-py required></label><button class="btn btn-sm btn-outline" type="submit">Add test point</button></form>
+      <form class="row small" data-probe-form><label class="field"><span>x (−1 left to 1 right)</span><input type="number" min="-1" max="1" step="0.05" value="0" data-px required></label><label class="field"><span>y (−1 top to 1 bottom)</span><input type="number" min="-1" max="1" step="0.05" value="0" data-py required></label><button class="btn btn-outline" type="submit">Add test point</button></form>
     </div>
     <div class="nn-canvas-wrap"><canvas width="320" height="320" data-canvas aria-label="Decision regions and training data" role="img"></canvas><ul class="small" data-probes aria-live="polite"></ul></div>
   </div>`;
   const canvas = $("[data-canvas]", panel);
   const ctx = canvas.getContext("2d");
   const toPx = (v) => ((v + 1) / 2) * 320;
-  const css = getComputedStyle(document.documentElement);
   const render = () => {
     const img = ctx.createImageData(320, 320);
     const step = 8;
@@ -365,7 +364,6 @@ function neural(panel) {
     probes.push({ x: clamp($("[data-px]", panel).value), y: clamp($("[data-py]", panel).value) });
     render();
   });
-  void css;
   render();
   return () => toggle(false);
 }

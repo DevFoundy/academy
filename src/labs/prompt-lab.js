@@ -24,9 +24,9 @@ export function mount(root, { store }) {
     <form class="prompt-fields" data-fields aria-label="Prompt builder">
       ${PROMPT_FIELDS.map((f) => `<label class="field"><span>${esc(f.label)}</span><textarea name="${f.id}" rows="${f.id === "context" ? 4 : 3}" placeholder="${esc(f.hint)}">${esc(parts[f.id] || "")}</textarea></label>`).join("")}
       <div class="actions">
-        <button class="btn btn-sm" type="button" data-save>Save as version</button>
-        <button class="btn btn-ghost btn-sm" type="button" data-copy>${icon.copy} Copy prompt</button>
-        <button class="btn btn-ghost btn-sm" type="button" data-reset>Start over</button>
+        <button class="btn" type="button" data-save>Save as version</button>
+        <button class="btn btn-ghost" type="button" data-copy>${icon.copy} Copy prompt</button>
+        <button class="btn btn-ghost" type="button" data-reset>Start over</button>
       </div>
     </form>
     <div class="prompt-side">
@@ -42,7 +42,7 @@ export function mount(root, { store }) {
       <fieldset class="rubric-rate"><legend class="aside-h">Your ratings (1 = poor, 5 = excellent)</legend>
         ${RESPONSE_CRITERIA.map((c) => `<div class="rate-row"><span><strong>${esc(c.label)}</strong><span class="small muted">${esc(c.hint)}</span></span><span class="rate-opts" role="radiogroup" aria-label="${esc(c.label)}">${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="${c.id}" value="${n}"><span>${n}</span></label>`).join("")}</span></div>`).join("")}
       </fieldset>
-      <div class="actions"><button class="btn btn-sm" type="submit">Evaluate</button></div>
+      <div class="actions"><button class="btn" type="submit">Evaluate</button></div>
     </form>
     <div data-eval-out aria-live="polite"></div>
   </section>`;
@@ -90,7 +90,7 @@ export function mount(root, { store }) {
   function drawAnalysis() {
     const a = analyzePrompt(parts);
     $("[data-score]", root).textContent = `${a.score}/${a.total}`;
-    $("[data-checks]", root).innerHTML = a.checks.map((c) => `<li class="${c.ok ? "ok" : "no"}"><span aria-hidden="true">${c.ok ? "✓" : "○"}</span><span><strong>${esc(c.label)}</strong>${c.ok ? "" : `<span class="small muted"> — ${esc(c.detail)}</span>`}</span></li>`).join("");
+    $("[data-checks]", root).innerHTML = a.checks.map((c) => `<li class="${c.ok ? "ok" : "no"}"><span aria-hidden="true">${c.ok ? "✓" : "○"}</span><span><strong>${esc(c.label)}</strong>${c.ok ? "" : `<span class="small muted"> ${esc(c.detail)}</span>`}</span></li>`).join("");
     $("[data-warnings]", root).innerHTML =
       a.warnings.map((w) => `<div class="notice err small"><p>${esc(w)}</p></div>`).join("") +
       (a.vague.length ? `<div class="notice warn small"><p>Vague words to make concrete: ${a.vague.map((v) => `<mark>${esc(v)}</mark>`).join(", ")}. Replace each with something checkable.</p></div>` : "");
@@ -157,7 +157,7 @@ export function mount(root, { store }) {
     $("[data-eval-out]", root).innerHTML = `<div class="card-flat">
       ${auto.length ? `<h3 class="aside-h">Objective checks</h3><ul class="check-results">${auto.map((a) => `<li class="${a.ok ? "ok" : "no"}"><span aria-hidden="true">${a.ok ? "✓" : "✗"}</span><span>${esc(a.text)}</span></li>`).join("")}</ul>` : ""}
       ${avg !== null ? `<p><strong>Your average rating: ${avg}/5</strong> across ${rated.length} criteria.</p>` : `<p class="muted">Rate at least one criterion to get a summary.</p>`}
-      ${weakest.length ? `<p class="small">Weakest: ${weakest.map((w) => esc(w.label)).join(", ")}. Change <em>one</em> part of the prompt that targets this — e.g. add a constraint or format detail — then save a new version and test again.</p>` : ""}
+      ${weakest.length ? `<p class="small">Weakest: ${weakest.map((w) => esc(w.label)).join(", ")}. Change <em>one</em> part of the prompt that targets this, such as a constraint or a format detail. Then save a new version and test again.</p>` : ""}
     </div>`;
     if (avg !== null && versions.length) {
       versions[versions.length - 1] = { ...versions[versions.length - 1], evaluation: { avg, at: Date.now() } };
