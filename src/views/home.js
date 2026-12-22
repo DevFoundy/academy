@@ -1,18 +1,60 @@
 /* Home page. */
-import { esc, formatHours } from "../core/dom.js";
-import { CATALOG, PUBLISHED, CATALOG_BY_ID } from "../data/loader.js";
+import { $, esc } from "../core/dom.js";
+import { PUBLISHED, CATALOG, CATALOG_BY_ID } from "../data/loader.js";
 import { SCHOOLS } from "../data/schools.js";
-import { PATHWAYS } from "../data/pathways.js";
-import { courseCard, progressBar, arrow, courseCode } from "../components/ui.js";
-import { coverSvg } from "../data/covers.js";
+import { PATHWAYS, PATHWAY_BY_ID } from "../data/pathways.js";
+import { QUESTIONS, recommendStart } from "../data/start-guide.js";
+import { RECOMMENDED_ORDER } from "../core/search.js";
+import { courseCard, progressBar, arrow } from "../components/ui.js";
+import { tryExerciseHtml, mountTryExercise } from "../components/try-exercise.js";
 import { courseProgress, resumeLesson, pathwayProgress } from "../core/progress.js";
+import { pathAvailability } from "./paths.js";
 
-const FEATURED_ORDER = ["ai-assisted-development", "python-for-beginners", "intro-to-ai", "html-css-foundations", "databases-sql", "prompt-engineering-fundamentals", "javascript-fundamentals", "git-and-github"];
+/** Three pathways with different goals; the rest are one click away. */
+const HOME_PATHWAYS = ["first-app", "software-developer", "understand-ai"];
+
+/** Where the hero exercise leads: it uses JavaScript, and so does this course, from zero. */
+const NEXT_COURSE = "programming-fundamentals";
+
+/** Guide answers survive a re-render (for example when sign-in status settles). */
+let guide = { answers: {}, asked: false };
+
+function nextLesson() {
+  const course = CATALOG_BY_ID.get(NEXT_COURSE);
+  const lesson = course?.status === "published" ? course.modules[0]?.lessons[0] : null;
+  return lesson
+    ? { href: `#/learn/${course.id}/${lesson.id}`, title: lesson.title, course: course.title }
+    : { href: "#/courses", title: "Choose a course", course: "the Academy" };
+}
+
+const guideForm = () => `
+  <form class="guide" data-guide>
+    ${QUESTIONS.map((q) => `<fieldset><legend>${esc(q.legend)}</legend><div class="guide-options">${q.options
+      .map((o) => `<label class="guide-option"><input type="radio" name="${q.id}" value="${o.id}"${guide.answers[q.id] === o.id ? " checked" : ""} /><span>${esc(o.label)}</span></label>`)
+      .join("")}</div></fieldset>`).join("")}
+    <div class="actions"><button class="btn" type="submit">Suggest a course</button><a class="text-link" href="#/courses">Skip this and browse</a></div>
+  </form>`;
+
+function guideResult(state) {
+  const completed = Object.entries(state.courses).filter(([, c]) => c.completedAt).map(([id]) => id);
+  const { main, backup } = recommendStart(guide.answers, CATALOG, { completed });
+  if (!main) return `<p>You have finished everything we would suggest here. <a class="text-link" href="#/courses">Browse all courses</a></p>`;
+  const pick = (r, label, primary) => `
+    <article class="guide-pick${primary ? " is-main" : ""}">
+      <p class="label">${label}</p>
+      <h3>${esc(r.course.title)}</h3>
+      ${r.course.projectTitle ? `<p class="small"><strong>Final project:</strong> ${esc(r.course.projectTitle)}</p>` : ""}
+      <ul class="plain-list">${r.reasons.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      ${r.missing.length ? `<p class="small">Begin with: ${r.missing.map((m) => `<a class="text-link" href="#/course/${m.id}">${esc(m.title)}</a>`).join(", ")}</p>` : ""}
+      <a class="btn${primary ? "" : " btn-outline"}" href="#/course/${r.course.id}">See the course ${arrow}<span class="sr-only">: ${esc(r.course.title)}</span></a>
+    </article>`;
+  return `<h3 class="sr-only" tabindex="-1" data-guide-heading>Our suggestion</h3>${pick(main, "Start here", true)}${backup ? pick(backup, "Or try this", false) : ""}`;
+}
 
 export default function home({ main, store, setTitle }) {
   setTitle(null);
   const state = store.get();
-  const featured = [...FEATURED_ORDER.map((id) => CATALOG_BY_ID.get(id)).filter((c) => c && c.status === "published"), ...PUBLISHED.filter((c) => !FEATURED_ORDER.includes(c.id))].slice(0, 6);
+  const featured = RECOMMENDED_ORDER.map((id) => CATALOG_BY_ID.get(id)).filter((c) => c?.status === "published");
   const active = Object.entries(state.courses)
     .map(([id, c]) => ({ entry: CATALOG_BY_ID.get(id), c }))
     .filter((x) => x.entry && x.entry.status === "published" && !x.c.completedAt)
@@ -20,38 +62,32 @@ export default function home({ main, store, setTitle }) {
     .slice(0, 3);
   const totalHours = Math.round(PUBLISHED.reduce((s, c) => s + (c.hours || 0), 0));
   const lessonCount = PUBLISHED.reduce((s, c) => s + c.lessons, 0);
-  const byId = CATALOG_BY_ID;
-  const hero = featured[0];
 
   main.innerHTML = `
   <section class="hero wrap">
     <div class="hero-copy">
       <p class="label"><span class="star" aria-hidden="true"></span>DevFoundy Academy · Free and open to everyone</p>
       <h1>Learn the technology. <em>Build the future.</em></h1>
-      <p class="lead">Explore free, practical courses in artificial intelligence, software development, computer science, and creative technology. Learn concepts, practise skills, and build real projects.</p>
+      <p class="lead">Free, practical courses in AI, software, computer science and creative technology. Learn an idea, practise it in your browser, then build something with it.</p>
       <div class="actions">
-        <a class="btn" href="#/courses"><span class="grid-symbol" aria-hidden="true"></span>Explore Courses</a>
-        <a class="btn btn-outline" href="${active.length ? `#/learn/${active[0].entry.id}` : hero ? `#/course/${hero.id}` : "#/courses"}">${active.length ? "Continue learning" : "Start Learning"} ${arrow}</a>
+        ${active.length ? `<a class="btn" href="#/learn/${active[0].entry.id}">Continue learning ${arrow}</a>` : `<button class="btn" type="button" data-try-start>Try a quick exercise ${arrow}</button>`}
+        <a class="text-link" href="#/courses">Browse all ${PUBLISHED.length} courses</a>
       </div>
       <dl class="hero-facts">
-        <div><dt>${PUBLISHED.length}</dt><dd>published courses</dd></div>
-        <div><dt>${lessonCount}</dt><dd>lessons with exercises</dd></div>
-        <div><dt>${totalHours} h</dt><dd>of learning, estimated from content</dd></div>
+        <div><dt>${PUBLISHED.length}</dt><dd>courses</dd></div>
+        <div><dt>${lessonCount.toLocaleString("en")}</dt><dd>lessons</dd></div>
+        <div><dt>${totalHours.toLocaleString("en")} h</dt><dd>of learning, estimated</dd></div>
       </dl>
     </div>
-    ${
-      hero
-        ? `<figure class="hero-print">
-      <a href="#/course/${hero.id}" class="hero-print-link" aria-label="${esc(hero.title)}">${coverSvg({ id: hero.id, school: hero.school, title: hero.title, label: courseCode(hero) })}</a>
-      <figcaption><span>Featured course</span><span>${esc(hero.title)}</span></figcaption>
-    </figure>`
-        : ""
-    }
+    ${tryExerciseHtml()}
   </section>
 
-  <div class="studio-band" aria-label="Schools">
-    <div class="band-inner">${SCHOOLS.map((s, i) => `${i ? "<i aria-hidden=\"true\">✳</i>" : ""}<a href="#/courses?school=${s.id}">${esc(s.short)}</a>`).join("")}</div>
-  </div>
+  <nav class="studio-band" aria-label="Courses by subject">
+    <div class="band-inner">${SCHOOLS.map((s) => {
+      const n = PUBLISHED.filter((c) => c.school === s.id).length;
+      return `<a href="#/courses?school=${s.id}">${esc(s.short)} <span class="band-count">${n}<span class="sr-only"> course${n === 1 ? "" : "s"}</span></span></a>`;
+    }).join("")}</div>
+  </nav>
 
   ${
     active.length
@@ -62,37 +98,32 @@ export default function home({ main, store, setTitle }) {
         const p = courseProgress(entry, c);
         const next = resumeLesson(entry, c);
         const lessonTitle = entry.modules.flatMap((m) => m.lessons).find((l) => l.id === next)?.title || "";
-        return `<article class="card continue-card"><p class="label">${esc(courseCode(entry))}</p><h3>${esc(entry.title)}</h3><p class="muted small">Next: ${esc(lessonTitle)}</p><div class="row">${progressBar(p.lessonPercent, entry.title)}<span class="small">${p.lessonPercent}%</span></div><a class="btn btn-sm" href="#/learn/${entry.id}/${next}">Resume ${arrow}</a></article>`;
+        return `<article class="card continue-card"><h3>${esc(entry.title)}</h3><p class="muted small">Next: ${esc(lessonTitle)}</p><div class="row">${progressBar(p.lessonPercent, entry.title)}<span class="small">${p.lessonPercent}%</span></div><a class="btn btn-sm" href="#/learn/${entry.id}/${next}">Resume ${arrow}</a></article>`;
       })
       .join("")}</div>
   </section>`
       : ""
   }
 
-  <section class="section wrap" aria-labelledby="featured-h">
-    <div class="section-head"><div><p class="label"><span class="star" aria-hidden="true"></span>Published and complete</p><h2 id="featured-h">Featured courses<span class="dot">.</span></h2></div><p>Every published course has a full syllabus, exercises, assessments and a capstone project.</p></div>
-    <div class="grid grid-3">${featured.map((c) => courseCard(c, state)).join("")}</div>
-    <p style="margin-top:1.5rem"><a class="text-link" href="#/courses">See all ${CATALOG.length} courses, including ${CATALOG.length - PUBLISHED.length} in development</a></p>
+  <section class="section wrap" id="start" aria-labelledby="start-h">
+    <div class="section-head"><div><p class="label"><span class="star" aria-hidden="true"></span>Three quick questions</p><h2 id="start-h">Where should I start<span class="dot">?</span></h2></div><p>Answer as many as you like. You get one course, one backup and the reasons for both.</p></div>
+    ${guideForm()}
+    <div class="guide-result" data-guide-result></div>
   </section>
 
-  <section class="section wrap" aria-labelledby="schools-h">
-    <div class="section-head"><div><p class="label">${SCHOOLS.length} schools</p><h2 id="schools-h">Explore by subject<span class="dot">.</span></h2></div><p>The catalogue is organised into ${SCHOOLS.length} schools, from AI fundamentals to learning design.</p></div>
-    <div class="school-grid">${SCHOOLS.map((s) => {
-      const list = CATALOG.filter((c) => c.school === s.id);
-      const pub = list.filter((c) => c.status === "published").length;
-      return `<a class="school-card" href="#/courses?school=${s.id}">
-        <div class="school-art">${coverSvg({ id: `school-${s.id}`, school: s.id })}</div>
-        <div class="school-body"><p class="label">School ${s.letter}</p><h3>${esc(s.name)}</h3><p class="muted small">${esc(s.blurb)}</p><p class="small"><strong>${pub}</strong> published · ${list.length - pub} in development</p></div>
-      </a>`;
-    }).join("")}</div>
+  <section class="section wrap" aria-labelledby="featured-h">
+    <div class="section-head"><div><p class="label">Good first courses</p><h2 id="featured-h">What will you make<span class="dot">?</span></h2></div><p>Every course ends with a project you build yourself.</p></div>
+    <div class="grid grid-3">${featured.map((c) => courseCard(c, state)).join("")}</div>
+    <p class="section-more"><a class="text-link" href="#/courses">See all ${PUBLISHED.length} courses</a></p>
   </section>
 
   <section class="section wrap" aria-labelledby="paths-h">
-    <div class="section-head"><div><p class="label">Structured routes</p><h2 id="paths-h">Learning pathways<span class="dot">.</span></h2></div><p>Follow a sequence of courses towards a concrete goal. Steps still in development are marked.</p></div>
-    <div class="path-list">${PATHWAYS.map((p, i) => {
-      const prog = pathwayProgress(p, byId, state);
-      return `<a class="path-row" href="#/paths/${p.id}"><span class="path-num">${String(i + 1).padStart(2, "0")}</span><span class="path-main"><strong>${esc(p.title)}</strong><span class="muted small">${esc(p.tagline)}</span></span><span class="path-meta small">${prog.total} courses · ${prog.available} available${prog.done ? ` · ${prog.done} done` : ""}</span><span aria-hidden="true">→</span></a>`;
+    <div class="section-head"><div><p class="label">Structured routes</p><h2 id="paths-h">Learning pathways<span class="dot">.</span></h2></div><p>Follow a set of courses towards one clear goal.</p></div>
+    <div class="path-list">${HOME_PATHWAYS.map((id) => PATHWAY_BY_ID.get(id)).filter(Boolean).map((p, i) => {
+      const prog = pathwayProgress(p, CATALOG_BY_ID, state);
+      return `<a class="path-row" href="#/paths/${p.id}"><span class="path-num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><span class="path-main"><strong>${esc(p.title)}</strong><span class="muted small">${esc(p.tagline)}</span></span><span class="path-meta small">${pathAvailability(prog)}${prog.done ? ` · ${prog.done} done` : ""}</span><span aria-hidden="true">→</span></a>`;
     }).join("")}</div>
+    <p class="section-more"><a class="text-link" href="#/paths">See all ${PATHWAYS.length} pathways, including routes for teachers and course designers</a></p>
   </section>
 
   <section class="section wrap how" aria-labelledby="how-h">
@@ -115,4 +146,22 @@ export default function home({ main, store, setTitle }) {
       </div>
     </div>
   </section>`;
+  const exercise = mountTryExercise(main, { next: nextLesson() });
+  $("[data-try-start]", main)?.addEventListener("click", () => {
+    $("[data-try]", main).scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    exercise?.focus();
+  });
+
+  const form = $("[data-guide]", main);
+  const result = $("[data-guide-result]", main);
+  const showResult = () => (result.innerHTML = guide.asked ? guideResult(state) : "");
+  form.addEventListener("change", () => (guide.answers = Object.fromEntries(new FormData(form))));
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    guide.asked = true;
+    showResult();
+    $("[data-guide-heading]", result)?.focus({ preventScroll: true });
+    result.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+  showResult();
 }
