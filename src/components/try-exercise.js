@@ -72,7 +72,7 @@ export const tryExerciseHtml = () => `
     <div class="try-tools">
       <button class="btn btn-primary" type="button" data-try-run>${icon.play} Run</button>
       <button class="btn btn-ghost" type="button" data-try-reset>${icon.reset} Reset</button>
-      <p class="try-hint small muted">Keyboard: press Esc, then Tab, to leave the editor.</p>
+      <p class="try-hint small muted">Esc, then Tab, leaves the editor.</p>
     </div>
     <div class="try-out" data-try-out role="status"></div>
   </section>`;

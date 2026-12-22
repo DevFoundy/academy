@@ -76,7 +76,7 @@ export default function home({ main, store, setTitle }) {
       <dl class="hero-facts">
         <div><dt>${PUBLISHED.length}</dt><dd>courses</dd></div>
         <div><dt>${lessonCount.toLocaleString("en")}</dt><dd>lessons</dd></div>
-        <div><dt>${totalHours.toLocaleString("en")} h</dt><dd>of learning, estimated</dd></div>
+        <div><dt>${totalHours.toLocaleString("en")}</dt><dd>hours, estimated</dd></div>
       </dl>
     </div>
     ${tryExerciseHtml()}
