@@ -137,7 +137,7 @@ mark { background: color-mix(in srgb, var(--orange) 28%, transparent); color: in
 /* ---------- code */
 .code-block { position: relative; margin: 1.2rem 0; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--code-bg); }
 .code-block pre { margin: 0; padding: 1rem 1.1rem; overflow-x: auto; font-size: 0.86rem; line-height: 1.6; tab-size: 2; }
-.code-lang { position: absolute; top: 0.5rem; right: 0.7rem; font: 600 0.74rem/1 var(--font-body); color: var(--muted); }
+.code-lang { position: absolute; top: 0.5rem; right: 0.7rem; font: 600 0.78rem/1 var(--font-body); color: var(--muted); }
 .tok-keyword { color: var(--tok-keyword); font-weight: 600; }
 .tok-string { color: var(--tok-string); }
 .tok-number { color: var(--tok-number); }
@@ -171,6 +171,7 @@ mark { background: color-mix(in srgb, var(--orange) 28%, transparent); color: in
 .table-wrap:focus-visible { border-radius: var(--radius-lg); }
 .table-wrap table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.5; }
 .table-wrap th, .table-wrap td { text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; min-width: 7rem; }
+.table-wrap .col-n { min-width: 0; width: 2.5rem; padding-right: 0; }
 .table-wrap thead th { font: 650 0.88rem/1.35 var(--font-body); color: var(--ink); border-bottom: 1px solid var(--line-strong); vertical-align: bottom; }
 .table-wrap tr:last-child td, .table-wrap tr:last-child th { border-bottom: 0; }
 /* Callouts: a tint for the kind, always named in words by the title. */

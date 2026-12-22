@@ -1,6 +1,6 @@
 /*
  * Mascot companion, avatars, student profile and profile editor.
- * Uses the existing tokens (tokens.css): orange mark, ink, paper, Helvetica + mono labels.
+ * Uses the existing tokens (tokens.css).
  * Motion is short and transform/opacity-only; everything stops under reduced motion.
  */
 
@@ -57,14 +57,21 @@
 .helper-hint .notice, .helper-hint { margin-bottom: 0.6rem; }
 .helper-links { max-height: 260px; overflow: auto; }
 .companion-foot { margin: 0.8rem 0 0; }
-/* Keep the dock from covering the end-of-lesson controls. */
-body.has-companion .learn-main, body.has-companion .learn-side, body.has-companion main > .wrap:last-child { padding-bottom: 6.5rem; }
+.companion-latest { margin: 0 0 0.8rem; padding: 0.6rem 0.85rem; border-radius: 14px 14px 14px 4px; background: var(--panel); font-size: 0.92rem; }
+/* Keep the dock from covering the end of the page. */
+body.has-companion main > .wrap:last-child { padding-bottom: 6.5rem; }
+
+/* In lessons and assessments the companion sits in the page's own bar and only
+   ever opens when asked (components/companion.js, views/learn/shell.js). */
+.companion.is-docked { position: static; display: block; }
+.is-docked .companion-face { width: 44px; height: 44px; border-color: transparent; background: none; box-shadow: none; }
+.is-docked .companion-face:hover, .is-docked .companion-face[aria-expanded="true"] { background: var(--panel); border-color: transparent; box-shadow: none; transform: none; }
+.is-docked .companion-figure { width: 42px; height: 42px; }
+.is-docked .companion-panel { position: absolute; inset: calc(100% + 8px) clamp(0.6rem, 1.6vw, 1.2rem) auto auto; width: min(370px, calc(100vw - 1.2rem)); max-height: min(70vh, 600px); }
 
 @media (max-width: 640px) {
-  .companion { right: 12px; bottom: 12px; }
-  .companion-face { width: 58px; height: 58px; }
-  .companion-figure { width: 54px; height: 54px; }
-  .companion-panel { position: fixed; left: 12px; right: 12px; bottom: 80px; width: auto; max-height: 68vh; }
+  .companion { right: 12px; }
+  .companion:not(.is-docked) .companion-panel { position: fixed; left: 12px; right: 12px; bottom: 80px; width: auto; max-height: 68vh; }
 }
 @media print { .companion { display: none; } }
 
@@ -76,4 +83,4 @@ body.has-companion .learn-main, body.has-companion .learn-side, body.has-compani
 }
 
 /* Clear the phone tab bar. */
-@media (max-width: 860px) { body:not([data-view="learn"]) .companion { bottom: calc(78px + env(safe-area-inset-bottom)); } .companion-face { width: 56px; height: 56px; } .companion-figure { width: 52px; height: 52px; } }
+@media (max-width: 860px) { .companion:not(.is-docked) { bottom: calc(78px + env(safe-area-inset-bottom)); } .companion:not(.is-docked) .companion-face { width: 56px; height: 56px; } .companion:not(.is-docked) .companion-figure { width: 52px; height: 52px; } }

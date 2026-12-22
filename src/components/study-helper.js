@@ -101,7 +101,7 @@ export function lessonHelperActions({ course, module: m, lesson: l, glossary = [
     label: "Next step",
     run: () => `<p>Up next: <strong>${esc(nextLabel)}</strong></p>
       <a class="btn btn-sm" href="${nextHref}" data-c-go>Go to it ${arrow}</a>
-      <p class="small muted">Use “Mark as complete” at the end of the lesson to record your progress.</p>`,
+      <p class="small muted">Use “Complete lesson” at the end of the lesson to record your progress.</p>`,
   });
   return actions;
 }

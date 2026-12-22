@@ -6,7 +6,12 @@
  * The character is cosmetic: with the mascot turned off the dock collapses to a
  * plain "Study helper" button and every helper action still works.
  * Reactions come from mascot/events.js and are only triggered by real events
- * the view reports after grading (see views/learn.js).
+ * the view reports after grading (see views/learn/).
+ *
+ * In lessons, assessments and the capstone the dock is quiet: it sits in the
+ * page's own bar (`data-companion-slot`, see views/learn/shell.js) instead of
+ * floating over the text, it never opens a bubble, and what it would have said
+ * waits at the top of the panel for a learner who opens it.
  */
 import { esc, icon } from "../core/dom.js";
 import { createReactionPolicy } from "../mascot/events.js";
@@ -33,6 +38,7 @@ export function mountCompanion({ store, title = "Study helper", actions = [] }) 
         <button type="button" class="icon-btn" data-c-close aria-label="Close study helper">${icon.close}</button>
       </div>
       ${actions.length ? `<div class="companion-actions" role="group" aria-label="Helper options">${actions.map((a) => `<button type="button" class="chip-btn" data-c-action="${esc(a.id)}" aria-pressed="false">${esc(a.label)}</button>`).join("")}</div>` : ""}
+      <p class="companion-latest" data-c-latest hidden></p>
       <div class="companion-content" data-c-content tabindex="-1"><p class="small muted">${actions.length ? "Pick an option. Everything here comes from this course's own content." : "Nothing to help with on this page yet."}</p></div>
       <p class="companion-foot small muted"><a class="text-link" href="#/profile?edit=mascot">Mascot settings</a></p>
     </div>
@@ -45,8 +51,11 @@ export function mountCompanion({ store, title = "Study helper", actions = [] }) 
       <span class="companion-label">Study helper</span>
     </button>
     <p class="sr-only" data-c-live aria-live="polite"></p>`;
-  document.body.appendChild(root);
-  document.body.classList.add("has-companion");
+  const slot = document.querySelector("[data-companion-slot]");
+  const quiet = !!slot;
+  root.classList.toggle("is-docked", quiet);
+  (slot || document.body).appendChild(root);
+  if (!quiet) document.body.classList.add("has-companion");
 
   const $ = (sel) => root.querySelector(sel);
   const panel = $("[data-c-content]").parentElement;
@@ -90,6 +99,12 @@ export function mountCompanion({ store, title = "Study helper", actions = [] }) 
   /** Show a line. `announce:false` when the page already announces the same news (e.g. quiz feedback). */
   function say(text, { announce = true, hold = false } = {}) {
     if (destroyed || !text) return;
+    if (quiet) {
+      const latest = $("[data-c-latest]");
+      latest.textContent = text;
+      latest.hidden = false;
+      return;
+    }
     clearTimeout(bubbleTimer);
     if (announce) live.textContent = text;
     if (!panel.hidden) return; // the open panel already shows what's happening
@@ -179,7 +194,7 @@ export function mountCompanion({ store, title = "Study helper", actions = [] }) 
       document.removeEventListener("click", onDocClick);
       player?.destroy();
       root.remove();
-      if (!document.querySelector(".companion")) document.body.classList.remove("has-companion");
+      if (!document.querySelector(".companion:not(.is-docked)")) document.body.classList.remove("has-companion");
     },
   };
 }

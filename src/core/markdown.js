@@ -70,11 +70,22 @@ export function renderCode(code, lang = "") {
   return `<div class="code-block">${label}<pre><code class="language-${escapeHtml(lang || "text")}">${highlight(code, lang)}</code></pre></div>`;
 }
 
+/** "Step 2: read `x`" → "<prefix>step-2-read-x", with -2, -3… for repeats. */
+function headingId(text, prefix, seen) {
+  const slug = plainText(text).normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "part";
+  let id = slug;
+  for (let n = 2; seen.has(id); n++) id = `${slug}-${n}`;
+  seen.add(id);
+  return prefix + id;
+}
+
 /**
  * Render markdown to HTML. Options:
  *   headingOffset — shift heading levels (default 0: "##" → <h2>)
+ *   headingIds    — a prefix: gives each heading a stable, unique id made from
+ *                   its text (default none, so fragments never clash with the page)
  */
-export function markdown(src, { headingOffset = 0 } = {}) {
+export function markdown(src, { headingOffset = 0, headingIds = "", _seen = new Set() } = {}) {
   const lines = String(src ?? "").replace(/\r\n?/g, "\n").split("\n");
   const out = [];
   let i = 0;
@@ -106,14 +117,14 @@ export function markdown(src, { headingOffset = 0 } = {}) {
       i++;
       while (i < lines.length && !/^:::\s*$/.test(lines[i])) buf.push(lines[i++]);
       i++;
-      out.push(`<aside class="callout callout-${kind}"><p class="callout-title">${inline(title)}</p>${markdown(buf.join("\n"), { headingOffset })}</aside>`);
+      out.push(`<aside class="callout callout-${kind}"><p class="callout-title">${inline(title)}</p>${markdown(buf.join("\n"), { headingOffset, headingIds, _seen })}</aside>`);
       continue;
     }
 
     const h = /^(#{2,4})\s+(.*)$/.exec(line);
     if (h) {
       const level = Math.min(6, h[1].length + headingOffset);
-      out.push(`<h${level}>${inline(h[2])}</h${level}>`);
+      out.push(`<h${level}${headingIds ? ` id="${headingId(h[2], headingIds, _seen)}"` : ""}>${inline(h[2])}</h${level}>`);
       i++;
       continue;
     }
@@ -128,7 +139,7 @@ export function markdown(src, { headingOffset = 0 } = {}) {
     if (/^>\s?/.test(line)) {
       const buf = [];
       while (i < lines.length && /^>\s?/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, ""));
-      out.push(`<blockquote>${markdown(buf.join("\n"), { headingOffset })}</blockquote>`);
+      out.push(`<blockquote>${markdown(buf.join("\n"), { headingOffset, headingIds, _seen })}</blockquote>`);
       continue;
     }
 

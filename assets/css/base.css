@@ -145,11 +145,6 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 .footer-legal p { max-width: 95ch; margin: 0.35rem 0 0; font-size: 0.78rem; line-height: 1.6; }
 @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-grid > :first-child { grid-column: 1 / -1; } }
 
-/* ---------- static course pages (course/<id>/, built by scripts/build-course-pages.mjs) */
-.syl-lessons.syl-outline { list-style: disc; padding-left: 5.1rem; display: grid; gap: 0.45rem; }
-.syl-outline li::marker { color: var(--line-strong); }
-@media (max-width: 560px) { .syl-lessons.syl-outline { padding-left: 1.6rem; } }
-
 /* ---------- main + transitions */
 main { display: block; min-height: 60vh; outline: none; }
 .view-enter { animation: view-in 0.42s var(--ease) both; }

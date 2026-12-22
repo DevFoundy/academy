@@ -17,6 +17,7 @@ import { CATALOG } from "../src/data/catalog.generated.js";
 import { SCHOOL_BY_ID, LEVEL_LABEL } from "../src/data/schools.js";
 import { coverSvg } from "../src/data/covers.js";
 import { esc, formatHours, plural } from "../src/core/dom.js";
+import { bloom } from "../src/components/bloom.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -62,7 +63,7 @@ export function renderCoursePage(course, { byId, published, footer }) {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${esc(course.title)}: free ${esc(level.toLowerCase())} course — DevFoundy Academy</title>
     <meta name="description" content="${esc(course.summary)}" />
-    <meta name="theme-color" content="#faf8f1" />
+    <meta name="theme-color" content="#f7f6f4" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href="${url}" />
@@ -89,7 +90,7 @@ export function renderCoursePage(course, { byId, published, footer }) {
         try { t = localStorage.getItem("devfoundy-theme"); } catch (e) {}
         if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.dataset.theme = t;
-        if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#1a191e";
+        if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#161419";
       })();
     </script>
     <link rel="stylesheet" href="${UP}assets/css/tokens.css" />
@@ -115,72 +116,69 @@ export function renderCoursePage(course, { byId, published, footer }) {
       </div>
       <div class="wrap course-hero">
         <div>
-          <div class="chips"><span class="chip"><span class="chip-swatch" style="background:${school.color}" aria-hidden="true"></span>${esc(school.name)}</span><span class="chip">${esc(level)}</span></div>
           <h1>${esc(course.title)}</h1>
           <p class="lead">${esc(course.subtitle)}</p>
+          <p class="course-line">${esc(school.name)} · ${esc(level)} · about ${formatHours(course.hours)} · ${plural(course.modules.length, "module")}, ${plural(course.lessons, "lesson")} · free</p>
           <div class="actions">
             <a class="btn btn-primary" href="${appLink}">Open this course <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-outline" href="#syllabus">View syllabus</a>
+            <a class="btn btn-outline" href="#syllabus">See the path</a>
           </div>
         </div>
-        <div class="course-cover">${coverSvg({ id: course.id, school: course.school, title: course.title, label: level.toUpperCase() }).replace(/>\s+</g, "><")}</div>
+        <div class="course-cover">${coverSvg({ id: course.id, school: course.school, title: course.title, label: level }).replace(/>\s+</g, "><")}</div>
       </div>
-      <div class="wrap">
-        <dl class="course-facts">
-          <div><dt>Estimated time</dt><dd>${formatHours(course.hours)}</dd></div>
-          <div><dt>Structure</dt><dd>${plural(course.modules.length, "module")} · ${plural(course.lessons, "lesson")}</dd></div>
-          <div><dt>Level</dt><dd>${esc(level)}</dd></div>
-          <div><dt>Price</dt><dd>Free</dd></div>
-        </dl>
-      </div>
-      <div class="wrap course-body">
-        <div class="course-main">
+      <div class="course-make">
+        <div class="wrap">${
+          course.projectTitle
+            ? `
+          <section aria-labelledby="make-h">
+            <h2 id="make-h">You'll make</h2>
+            <p class="make-title">${esc(course.projectTitle)}</p>
+            <p>The capstone project: you build it yourself, one milestone at a time.</p>
+          </section>`
+            : ""
+        }
           <section aria-labelledby="about-h">
             <h2 id="about-h">About this course</h2>
             <p>${esc(course.summary)}</p>
           </section>
+        </div>
+      </div>
+      <div class="wrap course-body">
+        <div class="course-main">
           <section id="syllabus" aria-labelledby="syl-h">
-            <h2 id="syl-h">Syllabus</h2>
-            <ol class="syllabus">
+            <div class="road-top"><h2 id="syl-h">The path</h2></div>
+            <ol class="road">
 ${course.modules
   .map(
-    (m, i) => `              <li class="syl-module"><details${i === 0 ? " open" : ""}>
-                <summary><span class="syl-num">${String(i + 1).padStart(2, "0")}</span><span class="syl-title"><strong>${esc(m.title)}</strong></span><span class="syl-meta small">${plural(m.lessons.length, "lesson")}</span></summary>
-                <ul class="syl-lessons syl-outline">${m.lessons.map((l) => `<li>${esc(l.title)}</li>`).join("")}</ul>
+    (m, i) => `              <li class="road-stop"><details${i === 0 ? " open" : ""}>
+                <summary>${bloom({ size: 56 })}<span class="road-head"><strong>${i + 1}. ${esc(m.title)}</strong><span class="road-meta">${plural(m.lessons.length, "lesson")} and an assessment</span></span></summary>
+                <ul class="road-steps">${m.lessons.map((l) => `<li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">${esc(l.title)}</span></span></li>`).join("")}</ul>
               </details></li>`,
   )
   .join("\n")}
             </ol>
-          </section>${
-            course.projectTitle
-              ? `
-          <section aria-labelledby="proj-h">
-            <h2 id="proj-h">Capstone project</h2>
-            <p>${esc(course.projectTitle)}</p>
-          </section>`
-              : ""
-          }
-          <p><a class="btn btn-primary" href="${appLink}">Open this course <span class="arrow" aria-hidden="true">→</span></a></p>
+          </section>
+          <p><a class="btn" href="${appLink}">Open this course <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
         <aside class="course-aside" aria-label="Course details">
-          <div class="card-flat">
-            <h2 class="aside-h">Prerequisites</h2>
-            ${prereqs.length ? `<ul class="link-list">${prereqs.map(link).join("")}</ul>` : `<p class="small">No earlier courses required.</p>`}
-          </div>${
+          <section>
+            <h2 class="aside-h">Before you start</h2>
+            ${prereqs.length ? `<ul class="link-list">${prereqs.map(link).join("")}</ul>` : `<p>No earlier courses needed.</p>`}
+          </section>${
             course.skills.length
               ? `
-          <div class="card-flat">
+          <section>
             <h2 class="aside-h">Skills you'll practise</h2>
             <div class="chips">${course.skills.map((k) => `<span class="chip">${esc(k)}</span>`).join("")}</div>
-          </div>`
+          </section>`
               : ""
           }${
             more.length
               ? `
-          <div class="card-flat">
+          <section>
             <h2 class="aside-h">More in ${esc(school.short)}</h2>
             <ul class="link-list">${more.map(link).join("")}</ul>
-          </div>`
+          </section>`
               : ""
           }
         </aside>
