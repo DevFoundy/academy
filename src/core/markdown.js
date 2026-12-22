@@ -67,7 +67,9 @@ function renderTable(rows) {
 
 export function renderCode(code, lang = "") {
   const label = lang ? `<span class="code-lang">${escapeHtml(lang)}</span>` : "";
-  return `<div class="code-block">${label}<pre><code class="language-${escapeHtml(lang || "text")}">${highlight(code, lang)}</code></pre></div>`;
+  // Lines too long for a phone make the block scroll, so the keyboard must reach it.
+  const scrolls = String(code).split("\n").some((line) => line.length > 40);
+  return `<div class="code-block">${label}<pre${scrolls ? ' tabindex="0"' : ""}><code class="language-${escapeHtml(lang || "text")}">${highlight(code, lang)}</code></pre></div>`;
 }
 
 /** "Step 2: read `x`" → "<prefix>step-2-read-x", with -2, -3… for repeats. */

@@ -60,6 +60,7 @@ export async function labPage(ctx) {
   }
   ctx.setTitle(lab.title);
   const mod = await MODULES[lab.id]();
+  if (ctx.isCurrent && !ctx.isCurrent()) return;
   ctx.main.innerHTML = `<div class="wrap page-head lab-head">
     ${breadcrumbs([{ label: "Labs", href: "#/labs" }, { label: lab.title }])}
     <h1>${esc(lab.title)}</h1>

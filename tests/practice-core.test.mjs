@@ -88,7 +88,8 @@ test("an error is traced to the learner's line, or to none", () => {
 test("a query that finds nothing is told how many rows were expected", () => {
   const want = { columns: ["a"], values: [[1], [2]] };
   assert.match(compareSqlResults(null, want).reason, /2 expected/);
-  assert.equal(compareSqlResults(null, { columns: [], values: [] }).ok, true);
+  assert.equal(compareSqlResults(null, { columns: ["n"], values: [] }).ok, true);
+  assert.equal(compareSqlResults(null, { columns: [], values: [] }).ok, false, "no reference result: an empty script must not pass");
 });
 
 test("common errors are explained; unknown ones are left alone", () => {

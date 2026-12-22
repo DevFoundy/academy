@@ -1,20 +1,25 @@
 /* The frame shared by lessons, assessments and the capstone: course contents, access checks, the save prompt. */
 import { $, $$, esc, icon, toast } from "../../core/dom.js";
 import { CATALOG_BY_ID, loadCourse, CourseNotFound } from "../../data/loader.js";
-import { courseProgress, certificateStatus, guestCanOpen } from "../../core/progress.js";
+import { courseProgress, certificateStatus, guestCanOpen, noteCompletion } from "../../core/progress.js";
 import { sequenceAround, finalUnlocked } from "../../core/roadmap.js";
 import { bloom } from "../../components/bloom.js";
 import { loadReader, saveReader, perFrame, readerPanelHtml } from "./reader.js";
 import * as account from "../../services/account.js";
 
-export async function getCourse(id, main) {
+/**
+ * The course, or null when there is nothing to draw: it doesn't exist (this
+ * says so on the page), or the learner has gone to another page meanwhile.
+ */
+export async function getCourse(id, main, isCurrent = () => true) {
   try {
-    return await loadCourse(id);
+    const course = await loadCourse(id);
+    return isCurrent() ? course : null;
   } catch (e) {
     if (e instanceof CourseNotFound) {
       const entry = CATALOG_BY_ID.get(id);
       const { notFound } = await import("../about.js");
-      notFound({ main, path: `/learn/${id}`, message: entry ? `“${entry.title}” is still in development, so its lessons aren't available yet.` : "We couldn't find that course." });
+      if (isCurrent()) notFound({ main, path: `/learn/${id}`, message: entry ? `“${entry.title}” is still in development, so its lessons aren't available yet.` : "We couldn't find that course." });
       return null;
     }
     throw e;
@@ -353,13 +358,9 @@ export function mountSavePrompt(anchor, store) {
 }
 
 export function maybeCompleteCourse(course, store) {
-  const cstate = store.course(course.id);
-  if (!cstate?.completedAt && certificateStatus(course, cstate).eligible) {
-    store.markCourseComplete(course.id);
-    toast(`Course complete! Your certificate for “${course.title}” is ready.`, { timeout: 7000 });
-    return true;
-  }
-  return false;
+  if (!noteCompletion(course, store)) return false;
+  toast(`Course complete! Your certificate for “${course.title}” is ready.`, { timeout: 7000 });
+  return true;
 }
 
 /** The companion explains how to answer each question type the first time the learner reaches one. */

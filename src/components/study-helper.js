@@ -135,7 +135,7 @@ export function projectHelperActions({ course, store }) {
       run: () => {
         const cstate = store.course(course.id);
         const cert = certificateStatus(course, cstate);
-        return cert.eligible || cstate?.completedAt
+        return cert.eligible || store.get().certificates[course.id]
           ? `<p>You've met every requirement.</p><a class="btn btn-sm" href="#/certificate/${course.id}" data-c-go>Get your certificate ${arrow}</a>`
           : `<p class="small">Still to do:</p><ul class="helper-list small">${cert.missing.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
       },

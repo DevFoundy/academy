@@ -52,7 +52,7 @@ function identityHtml(profile, ctx, { photoUrl, bannerUrl, editable = true, size
 function totalsText(st) {
   const parts = [
     st.lessonsDone && `${plural(st.lessonsDone, "lesson")} finished`,
-    st.exercisesPassed && `${plural(st.exercisesPassed, "exercise")} solved`,
+    st.exercisesPassed && `${plural(st.exercisesPassed, "exercise")} finished`,
     st.passed && `${plural(st.passed, "assessment")} passed${st.avgBest !== null ? `, averaging ${st.avgBest}%` : ""}`,
   ].filter(Boolean);
   return parts.join(" · ");

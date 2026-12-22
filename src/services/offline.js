@@ -48,9 +48,15 @@ export function startOffline() {
     try {
       const registration = await navigator.serviceWorker.register(WORKER, { scope: BASE, updateViaCache: "none" });
       const { active } = await navigator.serviceWorker.ready;
+      // "ready" can come before the worker sees this page's requests.
+      if (!navigator.serviceWorker.controller) await new Promise((resolve) => (navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true }), setTimeout(resolve, 5000)));
       // Everything loaded before the worker took over. From here it sees requests itself.
-      const loaded = performance.getEntriesByType("resource").map((e) => e.name);
-      (active || registration.active)?.postMessage({ type: "warm", urls: [BASE, ...new Set(loaded.filter((u) => u.startsWith(BASE)))] });
+      const warm = () => {
+        const loaded = performance.getEntriesByType("resource").map((e) => e.name);
+        (active || registration.active)?.postMessage({ type: "warm", urls: [BASE, ...new Set(loaded.filter((u) => u.startsWith(BASE)))] });
+      };
+      warm();
+      setTimeout(warm, 10_000); // files that were still on their way then aren't listed until they arrive
       setStatus("ready");
     } catch (e) {
       console.warn("Offline copies aren't available:", e);

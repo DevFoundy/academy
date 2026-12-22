@@ -4,7 +4,7 @@ import { CATALOG_BY_ID, loadCourse } from "../data/loader.js";
 import { SCHOOL_BY_ID, LEVEL_LABEL } from "../data/schools.js";
 import { PATHWAYS } from "../data/pathways.js";
 import { coverSvg } from "../data/covers.js";
-import { courseProgress, certificateStatus, guestCanOpen } from "../core/progress.js";
+import { courseProgress, guestCanOpen, noteCompletion } from "../core/progress.js";
 import { nextStep, certificateCriteria, finalUnlocked } from "../core/roadmap.js";
 import { courseStats, lessonMinutes, assessmentMinutes } from "../core/schema.js";
 import { markdown } from "../core/markdown.js";
@@ -71,14 +71,14 @@ function pathHtml(course, cstate, step, guest) {
   const ms = course.project.milestones;
   const msDone = ms.filter((m) => cstate?.project?.milestones?.[m.id]?.done).length;
   const final = cstate?.assessments?.final;
-  const earned = !!cstate?.completedAt || certificateStatus(course, cstate).eligible;
+  const earned = step.key === "certificate";
   const projectState = msDone === ms.length ? "done" : guest ? "signin" : here === "project" ? "current" : "open";
   const finalState = final?.passed ? "done" : guest ? "signin" : !finalUnlocked(course, cstate) ? "locked" : here === "assess:final" ? "current" : "open";
   const certState = earned ? "done" : guest ? "signin" : "locked";
   return `<ol class="road">
     ${modules.join("")}
     ${end({ state: projectState, href: `#/learn/${course.id}/project`, figure: bloom({ percent: (msDone / ms.length) * 100, size: 56 }), title: `Capstone: ${course.project.title}`, text: "Build it yourself, one milestone at a time, and check it against the rubric.", meta: `${msDone ? `${msDone} of ` : ""}${plural(ms.length, "milestone")} · ${formatMinutes(course.project.estimatedMinutes)}` })}
-    ${end({ state: finalState, href: `#/learn/${course.id}/assessment/final`, figure: node(finalState), title: "Final assessment", text: "Questions from every module. It opens when you have passed all the module assessments.", meta: `${course.final.questions.length} questions${final ? `, your best ${final.best}%` : ""} · ${formatMinutes(assessmentMinutes(course.final))}` })}
+    ${end({ state: finalState, href: `#/learn/${course.id}/assessment/final`, figure: node(finalState), title: "Final assessment", text: "Questions from every module. It opens when you have passed all the module assessments.", meta: `${course.final.questions.length} questions${final ? `, your best ${esc(final.best)}%` : ""} · ${formatMinutes(assessmentMinutes(course.final))}` })}
     ${end({ state: certState, href: `#/certificate/${course.id}`, figure: node(certState), title: "Certificate", text: "Issued when every requirement is met.", meta: earned ? "Ready to view" : "See what it needs below" })}
   </ol>`;
 }
@@ -99,7 +99,7 @@ function certificateHtml(course, cstate, guest) {
     <ul class="needs">${rows
       .map(
         (r) => `<li class="need${r.met ? " is-met" : ""}"><span class="node" aria-hidden="true">${r.met ? icon.check : ""}</span><div><h3>${esc(r.title)}<span class="need-count">${r.met ? "Done" : `${r.done} of ${r.total}`}</span></h3><p>${esc(r.detail)}</p>${
-          !r.met && r.done && r.todo.length ? `<p class="need-todo">Still to pass: ${r.todo.map((t) => `<a href="${t.href}">${esc(t.title)}</a>${t.best === null ? "" : ` (best ${t.best}%)`}`).join(", ")}</p>` : ""
+          !r.met && r.done && r.todo.length ? `<p class="need-todo">Still to pass: ${r.todo.map((t) => `<a href="${t.href}">${esc(t.title)}</a>${t.best === null ? "" : ` (best ${esc(t.best)}%)`}`).join(", ")}</p>` : ""
         }</div></li>`,
       )
       .join("")}</ul>
@@ -134,7 +134,7 @@ function draftPage(entry, main, state) {
   </div>`;
 }
 
-export default async function coursePage({ main, params, store, setTitle, guest }) {
+export default async function coursePage({ main, params, store, setTitle, guest, isCurrent = () => true }) {
   const entry = CATALOG_BY_ID.get(params.id);
   const state = store.get();
   if (!entry) {
@@ -145,10 +145,12 @@ export default async function coursePage({ main, params, store, setTitle, guest 
   if (entry.status !== "published") return draftPage(entry, main, state);
 
   const course = await loadCourse(entry.id);
-  const cstate = state.courses[entry.id];
+  if (!isCurrent()) return;
+  noteCompletion(course, store);
+  const cstate = store.get().courses[entry.id];
   const prog = courseProgress(course, cstate);
   const stats = courseStats(course);
-  const step = nextStep(course, cstate, { guest });
+  const step = nextStep(course, cstate, { guest, certified: !!store.get().certificates[course.id] });
   const s = SCHOOL_BY_ID.get(course.school);
   const paths = PATHWAYS.filter((p) => p.courses.includes(course.id));
   const lessonAhead = step.kind === "lesson" && !step.needsSignIn;

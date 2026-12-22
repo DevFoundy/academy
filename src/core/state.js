@@ -41,8 +41,36 @@ const obj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
 const arr = (v) => (Array.isArray(v) ? v : []);
 const num = (v) => (Number.isFinite(v) ? v : 0);
 
+/** Fields that only ever hold a number, wherever they appear in a save. */
+const NUMBERS = new Set([
+  "at", "completedAt", "updatedAt", "enrolledAt", "lastAt", "passedAt", "issuedAt", "goalAt", "onAt",
+  "score", "best", "attempts", "avg", "correct", "total",
+]);
+const isText = (v) => typeof v === "string" || Array.isArray(v);
+/**
+ * Pages print these numbers as they are, so text in their place (from an edited
+ * backup, say) could carry markup. Drop it, at any depth. Healthy data is
+ * returned as it came, not copied. An object under one of these names is kept:
+ * it can be an entry whose id happens to be "score".
+ */
+function numbersOnly(v) {
+  if (!v || typeof v !== "object") return v;
+  let out = v;
+  for (const [k, x] of Object.entries(v)) {
+    const bad = !Array.isArray(v) && NUMBERS.has(k) && isText(x);
+    const y = bad ? undefined : numbersOnly(x);
+    if (y === x) continue;
+    if (out === v) out = Array.isArray(v) ? [...v] : { ...v };
+    if (bad) delete out[k];
+    else out[k] = y;
+  }
+  return out;
+}
+const assessment = (a) => (Number.isFinite(obj(a).best) && Number.isFinite(obj(a).attempts) ? a : { ...obj(a), best: num(obj(a).best), attempts: num(obj(a).attempts) });
+
 /** Coerce anything (old saves, synced docs, imports) into a valid state. */
-export function normalizeState(input) {
+export function normalizeState(raw) {
+  const input = numbersOnly(raw);
   const base = emptyState();
   const s = obj(input);
   base.profile = normalizeProfile(s.profile);
@@ -58,7 +86,7 @@ export function normalizeState(input) {
       undone: obj(src.undone),
       checks: obj(src.checks),
       exercises: obj(src.exercises),
-      assessments: obj(src.assessments),
+      assessments: Object.fromEntries(Object.entries(obj(src.assessments)).map(([k, a]) => [k, assessment(a)])),
       project: { milestones: obj(obj(src.project).milestones) },
       completedAt: num(src.completedAt),
     };

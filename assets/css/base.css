@@ -109,7 +109,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 
 @media (max-width: 1060px) {
   .search-trigger { min-width: 0; }
-  .search-trigger span, .search-trigger kbd { display: none; }
+  .search-trigger kbd { display: none; }
+  .search-trigger span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* still names the button */
   .search-trigger { width: 40px; padding: 0; justify-content: center; border-radius: 50%; }
   .account-chip span:not(.avatar) { display: none; }
   .account-chip { padding: 0 4px; }

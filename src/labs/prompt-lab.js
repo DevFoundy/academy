@@ -106,7 +106,7 @@ export function mount(root, { store }) {
       return;
     }
     host.innerHTML = `<ol class="version-list">${versions
-      .map((v, i) => `<li><span><strong>v${i + 1}</strong> · ${analyzePrompt(v.parts).score}/8 · <span class="muted small">${timeAgo(v.at)}</span>${v.evaluation ? ` · <span class="small">rated ${v.evaluation.avg}/5</span>` : ""}</span><span class="actions"><button class="btn btn-ghost btn-sm" type="button" data-load="${i}">Load</button>${i > 0 ? `<button class="btn btn-ghost btn-sm" type="button" data-diff="${i}">Compare with v${i}</button>` : ""}</span></li>`)
+      .map((v, i) => `<li><span><strong>v${i + 1}</strong> · ${analyzePrompt(v.parts).score}/8 · <span class="muted small">${timeAgo(v.at)}</span>${v.evaluation ? ` · <span class="small">rated ${esc(v.evaluation.avg)}/5</span>` : ""}</span><span class="actions"><button class="btn btn-ghost btn-sm" type="button" data-load="${i}">Load</button>${i > 0 ? `<button class="btn btn-ghost btn-sm" type="button" data-diff="${i}">Compare with v${i}</button>` : ""}</span></li>`)
       .join("")}</ol><div data-diff-out></div>`;
   }
 

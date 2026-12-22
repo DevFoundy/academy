@@ -38,13 +38,14 @@ export function sequenceAround(course, key) {
 /**
  * The one thing to do next, over the whole course and not only its lessons:
  * lessons first, then any assessment, milestone or final still open.
- * `guest`: when module 1 is finished, the next step is signing in.
+ * `certified`: a certificate is already issued, so later changes to the course
+ * don't reopen it. `guest`: when module 1 is finished, the next step is signing in.
  */
-export function nextStep(course, cstate, { guest = false } = {}) {
+export function nextStep(course, cstate, { guest = false, certified = false } = {}) {
   const c = cstate || {};
   const seq = courseSequence(course);
   const step = (key, label) => ({ ...seq.find((x) => x.key === key), label });
-  if (c.completedAt) return step("certificate", "View your certificate");
+  if (certified) return step("certificate", "View your certificate");
 
   const lessons = flatLessons(course).filter((x) => !guest || x.moduleIndex === 0);
   if (lessons.some((x) => !c.lessons?.[x.lesson.id])) {

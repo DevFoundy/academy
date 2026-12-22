@@ -69,10 +69,6 @@ body.has-companion main > .wrap:last-child { padding-bottom: 6.5rem; }
 .is-docked .companion-figure { width: 42px; height: 42px; }
 .is-docked .companion-panel { position: absolute; inset: calc(100% + 8px) clamp(0.6rem, 1.6vw, 1.2rem) auto auto; width: min(370px, calc(100vw - 1.2rem)); max-height: min(70vh, 600px); }
 
-@media (max-width: 640px) {
-  .companion { right: 12px; }
-  .companion:not(.is-docked) .companion-panel { position: fixed; left: 12px; right: 12px; bottom: 80px; width: auto; max-height: 68vh; }
-}
 @media print { .companion { display: none; } }
 
 /* ---------- reduced motion: no entrance animations or hover motion */
@@ -82,5 +78,8 @@ body.has-companion main > .wrap:last-child { padding-bottom: 6.5rem; }
   .companion-face:hover, .ach.is-got:hover .ach-medal { transform: none; }
 }
 
-/* Clear the phone tab bar. */
-@media (max-width: 860px) { .companion:not(.is-docked) { bottom: calc(78px + env(safe-area-inset-bottom)); } .companion:not(.is-docked) .companion-face { width: 56px; height: 56px; } .companion:not(.is-docked) .companion-figure { width: 52px; height: 52px; } }
+/* On small screens a floating figure would sit on top of the text. Lessons keep it, docked in their bar. */
+@media (max-width: 860px) {
+  .companion:not(.is-docked) { display: none; }
+  body.has-companion main > .wrap:last-child { padding-bottom: 0; }
+}

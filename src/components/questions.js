@@ -268,11 +268,11 @@ const verdict = (el, text) => (text ? (el.dataset.verdict = text) : delete el.da
  */
 export function showFeedback(q, el, response, { graded = false } = {}) {
   const fb = el.querySelector(".q-feedback");
-  const answered = isAnswered(q, response);
+  const answered = isAnswered(q, response) && (graded || q.type !== "order" || hasAnswer(q, el));
   if (!answered && !graded) {
     fb.hidden = false;
     fb.className = "q-feedback is-empty";
-    fb.innerHTML = `<p>${q.type === "short" ? "Write at least a sentence before checking." : "Choose or enter an answer first."}</p>`;
+    fb.innerHTML = `<p>${q.type === "short" ? "Write at least a sentence before checking." : q.type === "order" ? "Put the items in order first. They start out mixed up." : "Choose or enter an answer first."}</p>`;
     return { correct: false, scored: q.type !== "short", answered: false };
   }
   const result = gradeQuestion(q, response);

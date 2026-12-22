@@ -290,7 +290,7 @@ function historyHtml(state) {
     .map((p) => {
       const href = link(p);
       const label = esc(p.label || p.ref);
-      return `<li><span class="history-what"><strong>${href ? `<a href="${esc(href)}">${label}</a>` : label}</strong><span class="small muted">${esc(KIND_LABEL[p.kind] || p.kind)} · ${timeAgo(p.at)}</span></span><span class="history-result">${p.score !== undefined ? `${p.score}% · ` : ""}${p.passed ? `<span class="ok-text">${icon.check} Passed</span>` : `<span class="muted">Not yet</span>`}</span></li>`;
+      return `<li><span class="history-what"><strong>${href ? `<a href="${esc(href)}">${label}</a>` : label}</strong><span class="small muted">${esc(KIND_LABEL[p.kind] || p.kind)} · ${timeAgo(p.at)}</span></span><span class="history-result">${p.score !== undefined ? `${esc(p.score)}% · ` : ""}${p.passed ? `<span class="ok-text">${icon.check} Passed</span>` : `<span class="muted">Not yet</span>`}</span></li>`;
     })
     .join("")}</ul>${state.practice.length > 100 ? `<p class="small muted">Showing the latest 100 of ${state.practice.length}.</p>` : ""}`;
 }

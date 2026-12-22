@@ -27,7 +27,7 @@ const COURSE = {
   title: "Demo",
   skills: ["one"],
   modules: [
-    { id: "m1", assessment: { questions: [] }, lessons: [{ id: "a", exercise: {} }, { id: "b", check: [{}] }, { id: "c" }] },
+    { id: "m1", assessment: { questions: [] }, lessons: [{ id: "a", exercise: { type: "code" } }, { id: "b", check: [{}] }, { id: "c" }] },
     { id: "m2", lessons: [{ id: "d" }] },
   ],
   final: { questions: [] },
@@ -45,7 +45,7 @@ test("completion evidence reports what was observed and never claims competency"
   const e = completionEvidence(COURSE, cstate);
   assert.deepEqual(e, {
     lessonsCompleted: 3, lessonsTotal: 4,
-    exercisesAttempted: 1, exercisesPassed: 1, exercisesTotal: 1,
+    exercisesAttempted: 1, exercisesGraded: 1, exercisesPassed: 1, exercisesTotal: 1,
     checksAnswered: 1, checksTotal: 1,
     assessmentsPassed: 2, assessmentsTotal: 2,
     finalBest: 75, finalAttempts: 3,
@@ -53,6 +53,12 @@ test("completion evidence reports what was observed and never claims competency"
     competencyVerified: false,
   });
   assert.equal(completionEvidence(COURSE, undefined).lessonsCompleted, 0, "empty state is safe");
+});
+
+test("a finished reflection is counted as tried, never as passed", () => {
+  const course = { modules: [{ id: "m", lessons: [{ id: "a", exercise: { type: "reflect" } }, { id: "b", exercise: { type: "order" } }] }] };
+  const e = completionEvidence(course, { exercises: { a: { passed: true }, b: { passed: true } } });
+  assert.deepEqual([e.exercisesAttempted, e.exercisesGraded, e.exercisesPassed, e.exercisesTotal], [2, 1, 1, 2]);
 });
 
 test("old progress state still loads and works with the policy", () => {

@@ -13,11 +13,9 @@ import { bloom } from "../../components/bloom.js";
 import { openNote } from "../../core/open-edits.js";
 import { mountCompanion } from "../../components/companion.js";
 import { lessonHelperActions } from "../../components/study-helper.js";
+import { GRADED_EXERCISES } from "../../core/assessment-policy.js";
 import { mountOutline } from "./reader.js";
 import { getCourse, isGuest, watchAccess, curriculum, shell, wantsSavePrompt, mountSavePrompt, maybeCompleteCourse, tipOnFirstFocus } from "./shell.js";
-
-/** Exercise types with a verified right/wrong result (reflections and labs aren't graded). */
-const GRADED_EXERCISES = new Set(["code", "order", "match", "classify", "predict"]);
 
 /** The "new lesson" line is spoken once per browser session, then the mascot just reacts. */
 function firstLessonThisSession() {
@@ -28,14 +26,14 @@ function firstLessonThisSession() {
   return true;
 }
 
-export async function resume({ main, params, store, navigate, guest }) {
-  const course = await getCourse(params.course, main);
+export async function resume({ main, params, store, navigate, guest, isCurrent }) {
+  const course = await getCourse(params.course, main, isCurrent);
   if (!course) return;
   navigate(`#/learn/${course.id}/${resumeLesson(course, store.course(course.id), { guest })}`, { replace: true });
 }
 
-export async function lesson({ main, params, store, setTitle, navigate, guest, background }) {
-  const course = await getCourse(params.course, main);
+export async function lesson({ main, params, store, setTitle, navigate, guest, background, isCurrent }) {
+  const course = await getCourse(params.course, main, isCurrent);
   if (!course) return;
   const found = findLesson(course, params.lesson);
   if (!found) {

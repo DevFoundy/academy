@@ -31,6 +31,9 @@ export function lessonCompletable(lesson, cstate) {
   return !!(c.lessons?.[lesson.id] || c.exercises?.[lesson.id] || c.checks?.[lesson.id]);
 }
 
+/** Exercise types with a verified right/wrong result (reflections and labs aren't graded). */
+export const GRADED_EXERCISES = new Set(["code", "order", "match", "classify", "predict"]);
+
 /**
  * Evidence behind a course completion record (Phase 7). Each line says what the
  * platform actually observed, so a record never implies more than happened.
@@ -39,6 +42,7 @@ export function completionEvidence(course, cstate) {
   const c = cstate || {};
   const lessons = (course.modules || []).flatMap((m) => m.lessons || []);
   const withEx = lessons.filter((l) => l.exercise);
+  const graded = withEx.filter((l) => GRADED_EXERCISES.has(l.exercise.type));
   const withChecks = lessons.filter((l) => (l.check || []).length);
   const assessmentIds = [...(course.modules || []).filter((m) => m.assessment).map((m) => m.id), ...(course.final ? ["final"] : [])];
   const assessments = assessmentIds.map((id) => ({ id, best: c.assessments?.[id]?.best ?? 0, attempts: c.assessments?.[id]?.attempts ?? 0, passed: !!c.assessments?.[id]?.passed }));
@@ -48,7 +52,8 @@ export function completionEvidence(course, cstate) {
     lessonsCompleted: lessons.filter((l) => c.lessons?.[l.id]).length,
     lessonsTotal: lessons.length,
     exercisesAttempted: withEx.filter((l) => c.exercises?.[l.id]).length,
-    exercisesPassed: withEx.filter((l) => c.exercises?.[l.id]?.passed).length,
+    exercisesGraded: graded.length,
+    exercisesPassed: graded.filter((l) => c.exercises?.[l.id]?.passed).length,
     exercisesTotal: withEx.length,
     checksAnswered: withChecks.filter((l) => c.checks?.[l.id]).length,
     checksTotal: withChecks.length,

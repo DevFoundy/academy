@@ -205,6 +205,8 @@ const normCell = (v) => {
  * — when orderMatters — row order are.
  */
 export function compareSqlResults(actual, expected, orderMatters = false) {
+  // Without a reference there is nothing to compare with, and an empty script must not pass.
+  if (!expected.columns.length) return { ok: false, reason: "This one can't be checked: its own reference query returned nothing. Your query ran, and nothing was marked wrong." };
   // sql.js reports a query that matched nothing the same way as a statement that isn't a query.
   if (!actual) return expected.values.length ? { ok: false, reason: `No rows came back; ${expected.values.length} expected. End with a SELECT, and check that its conditions can match some rows.` } : { ok: true };
   if (actual.columns.length !== expected.columns.length)

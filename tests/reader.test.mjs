@@ -64,7 +64,8 @@ test("the next step is exact, all the way to the certificate", () => {
   const built = { ...both, project: { milestones: { p1: { done: true }, p2: { done: true } } } };
   assert.equal(at(built)[0], "assess:final");
   assert.equal(at({ ...built, assessments: { ...both.assessments, final: passed } })[0], "certificate");
-  assert.equal(at({ completedAt: 5 })[0], "certificate");
+  assert.equal(at({ completedAt: 5 }, { certified: true })[0], "certificate", "an issued certificate stands");
+  assert.notEqual(at({ completedAt: 5 })[0], "certificate", "work reopened before a certificate was issued is still to do");
 });
 
 test("guests are kept inside module 1, then invited to sign in", () => {
@@ -83,4 +84,18 @@ test("certificate criteria agree with certificateStatus", () => {
   assert.deepEqual(rows.map((r) => [r.id, r.done, r.total]), [["lessons", 3, 3], ["assessments", 1, 2], ["project", 0, 2], ["final", 0, 1]]);
   assert.deepEqual(rows[1].todo, [{ title: "Two", href: "#/learn/c/assessment/m2", best: 60 }]);
   assert.match(rows[1].detail, /70% to 80%/);
+});
+
+test("a course finished by merging two devices is recorded as complete, once", async () => {
+  const { noteCompletion } = await import("../src/core/progress.js");
+  const { createStore } = await import("../src/core/store.js");
+  const mini = { id: "c", status: "published", final: {}, modules: [{ id: "m", assessment: {}, lessons: [{ id: "a" }] }], project: { milestones: [{ id: "p" }] } };
+  const open = (courses) => createStore({ getItem: () => JSON.stringify({ version: 2, courses }), setItem() {}, removeItem() {} });
+  const passed = { best: 90, attempts: 1, passed: true };
+  const work = { lessons: { a: { completedAt: 1 } }, project: { milestones: { p: { done: true, at: 1 } } } };
+  assert.equal(noteCompletion(mini, open({ c: { ...work, assessments: { m: passed } } })), false);
+  const store = open({ c: { ...work, assessments: { m: passed, final: passed } } });
+  assert.equal(noteCompletion(mini, store), true);
+  assert.ok(store.get().courses.c.completedAt > 0);
+  assert.equal(noteCompletion(mini, store), false);
 });

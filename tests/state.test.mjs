@@ -200,3 +200,17 @@ test("every write — including silent ones like notes — reaches persist hooks
   s.setNote("c1", "a", "again");
   assert.equal(calls, 4);
 });
+
+test("text can't take the place of a number, so a crafted backup carries no markup to the page", () => {
+  const bad = "<img src=x onerror=alert(1)>";
+  const s = normalizeState({
+    practice: [{ id: "x", label: "x", at: 1, score: bad }, { id: "y", at: [bad], score: 80 }],
+    courses: { c: { assessments: { final: { best: bad, attempts: [bad], passed: true }, m: { best: 90, attempts: 2 } }, lessons: { score: { completedAt: 5 } } } },
+    labs: { prompt: { versions: [{ at: 1, parts: { role: "a" }, evaluation: { avg: bad } }] } },
+  });
+  assert.ok(!JSON.stringify(s).includes("<img"));
+  assert.deepEqual(s.practice, [{ id: "x", label: "x", at: 1 }, { id: "y", score: 80 }]);
+  assert.deepEqual(s.courses.c.assessments, { final: { best: 0, attempts: 0, passed: true }, m: { best: 90, attempts: 2 } });
+  assert.deepEqual(s.courses.c.lessons, { score: { completedAt: 5 } }, "a lesson may be called score");
+  assert.deepEqual(s.labs.prompt.versions[0].parts, { role: "a" });
+});

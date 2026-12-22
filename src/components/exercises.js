@@ -351,7 +351,7 @@ export function mountExercise(ex, el, { onResult, notes } = {}) {
       e.preventDefault();
       const qel = $(".question", el);
       const r = showFeedback(q, qel, readResponse(q, qel));
-      onResult?.(!!r.correct);
+      if (r.answered) onResult?.(!!r.correct);
     });
   }
 
@@ -433,6 +433,10 @@ export function mountExercise(ex, el, { onResult, notes } = {}) {
     if (notes) ta.value = notes.read()?.text || "";
     const open = notes && openNote(notes, ta, { autosave: false });
     if (open) cleanups.push(notes.onIncoming(open.incoming));
+    // Kept in this tab until it's saved, so leaving the page doesn't lose it.
+    const unsaved = draft(`reflection:${el.dataset.exercise}`, { owner: account.currentUser()?.uid });
+    ta.value = unsaved.read()?.text || ta.value;
+    ta.addEventListener("input", () => unsaved.write({ text: ta.value }));
     $("[data-exform]", el).addEventListener("submit", (e) => {
       e.preventDefault();
       if (ta.value.trim().length < 20) {
@@ -442,6 +446,7 @@ export function mountExercise(ex, el, { onResult, notes } = {}) {
         return;
       }
       open?.save();
+      unsaved.clear();
       const fb = $("[data-fb]", el);
       fb.hidden = false;
       fb.innerHTML = `<p class="fb-title">What a strong response covers</p><div class="prose small">${markdown(ex.guidance)}</div>${ex.modelAnswer ? `<details><summary>Example response</summary><div class="prose small">${markdown(ex.modelAnswer)}</div></details>` : ""}`;

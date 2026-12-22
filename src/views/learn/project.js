@@ -7,8 +7,8 @@ import { mountCompanion } from "../../components/companion.js";
 import { projectHelperActions } from "../../components/study-helper.js";
 import { getCourse, shell, curriculum, isGuest, watchAccess, maybeCompleteCourse } from "./shell.js";
 
-export async function project({ main, params, store, setTitle }) {
-  const course = await getCourse(params.course, main);
+export async function project({ main, params, store, setTitle, isCurrent }) {
+  const course = await getCourse(params.course, main, isCurrent);
   if (!course) return;
   const p = course.project;
   setTitle(`Capstone: ${p.title} · ${course.title}`);
@@ -18,7 +18,7 @@ export async function project({ main, params, store, setTitle }) {
   const countDone = (state) => p.milestones.filter((x) => isDone(state, x)).length;
   const certHtml = (state) => {
     const cert = certificateStatus(course, state);
-    return `<h2>Certificate</h2>${cert.eligible || state?.completedAt ? `<p>You've met every completion requirement.</p><a class="btn btn-primary" href="#/certificate/${course.id}">Get your certificate ${arrow}</a>` : `<p>What is still needed:</p><ul>${cert.missing.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`}`;
+    return `<h2>Certificate</h2>${cert.eligible || store.get().certificates[course.id] ? `<p>You've met every completion requirement.</p><a class="btn btn-primary" href="#/certificate/${course.id}">Get your certificate ${arrow}</a>` : `<p>What is still needed:</p><ul>${cert.missing.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`}`;
   };
   const centre = `
     <div class="lesson-head">

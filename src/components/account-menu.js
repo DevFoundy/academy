@@ -58,7 +58,7 @@ export function syncToast() {
 export async function signOutWithToast() {
   try {
     const { unsynced } = await account.signOut();
-    toast(unsynced ? "Signed out. Some changes couldn't upload yet. They're kept on this device and will sync next time you sign in here." : "Signed out. This device's copy of your account was removed.", { timeout: unsynced ? 8000 : 3600 });
+    toast(unsynced ? "Signed out. Some changes couldn't upload yet. They're kept on this device and will sync next time you sign in here." : "Signed out. Your progress was removed from this device. Profile photos stay, because they are never uploaded.", { timeout: unsynced ? 8000 : 6000 });
   } catch {
     toast("Couldn't sign out. You're still signed in and nothing was lost. Please try again.");
   }

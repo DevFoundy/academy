@@ -42,7 +42,7 @@ export function achievements(st) {
     a("first-lesson", "First steps", "Complete your first lesson", st.lessonsDone, 1, "1"),
     a("ten-lessons", "Ten lessons in", "Complete 10 lessons", st.lessonsDone, 10, "10"),
     a("fifty-lessons", "Half a hundred", "Complete 50 lessons", st.lessonsDone, 50, "50"),
-    a("hands-on", "Hands on", "Solve an interactive exercise", st.exercisesPassed, 1, "{ }"),
+    a("hands-on", "Hands on", "Finish an interactive exercise", st.exercisesPassed, 1, "{ }"),
     a("assessed", "Assessment passed", "Pass a module or final assessment", st.passed, 1, "✓"),
     a("perfect", "Perfect score", "Score 100% on an assessment", st.perfect, 1, "100"),
     a("notes", "Note taker", "Write notes on 5 lessons", st.notes, 5, "✎"),

@@ -5,7 +5,7 @@
  */
 import { $, esc, formatDate, toast, icon, copyText, plural, brandMark } from "../core/dom.js";
 import { CATALOG_BY_ID, loadCourse } from "../data/loader.js";
-import { certificateStatus } from "../core/progress.js";
+import { certificateStatus, noteCompletion } from "../core/progress.js";
 import { createCertificate, checkFingerprint, certificateChecklist, tidyCertificateId, CERT_ID_PATTERN } from "../core/certificate.js";
 import { completionEvidence } from "../core/assessment-policy.js";
 import { courseStats } from "../core/schema.js";
@@ -18,7 +18,7 @@ function evidenceList(e) {
   if (!e) return "";
   const rows = [
     ["Lessons", `${e.lessonsCompleted} of ${e.lessonsTotal} marked complete by the learner`],
-    ["Practice", `${e.exercisesAttempted} of ${e.exercisesTotal} exercises tried, ${e.exercisesPassed} passed; questions answered in ${e.checksAnswered} of ${e.checksTotal} lessons`],
+    ["Practice", `${e.exercisesAttempted} of ${e.exercisesTotal} exercises tried, ${e.exercisesPassed} of ${e.exercisesGraded} automatically checked ones passed; questions answered in ${e.checksAnswered} of ${e.checksTotal} lessons`],
     ["Assessments", `${e.assessmentsPassed} of ${e.assessmentsTotal} passed, marked automatically${e.finalBest !== null ? `; best final score ${e.finalBest}% in ${plural(e.finalAttempts, "attempt")}` : ""}`],
     ["Capstone", `${e.milestonesSelfReported} of ${e.milestonesTotal} milestones checked off by the learner (self-assessed, not reviewed)`],
   ];
@@ -83,6 +83,7 @@ export async function certificatePage({ main, params, store, setTitle, isCurrent
   }
   const course = await loadCourse(entry.id);
   if (!isCurrent()) return;
+  noteCompletion(course, store);
   setTitle(`Certificate · ${course.title}`);
   const crumbs = breadcrumbs([{ label: "Home", href: "#/" }, { label: course.title, href: `#/course/${course.id}` }, { label: "Certificate" }]);
   const draw = () => {

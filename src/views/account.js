@@ -27,8 +27,10 @@ const COUNTS = [
 ];
 const countLines = (counts) => COUNTS.filter(([k]) => counts[k] > 0).map(([k, say]) => say(counts[k]));
 
+/** A reflection is kept beside its lesson's notes, as "course/lesson:reflection". */
+const lessonOf = (key) => key.replace(/:reflection$/, "");
 function noteTitle(key) {
-  const [courseId, lessonId] = key.split("/");
+  const [courseId, lessonId] = lessonOf(key).split("/");
   const course = CATALOG_BY_ID.get(courseId);
   return course?.modules?.flatMap((m) => m.lessons).find((l) => l.id === lessonId)?.title || lessonId;
 }
@@ -42,7 +44,7 @@ function syncHTML(state) {
     <div>
       <h2 id="sync-h">${esc(d.title)}</h2>
       <p>${esc(d.detail)}</p>
-      ${heavy.length ? `<p class="small">Your longest notes: ${heavy.map((n) => `<a href="#/learn/${esc(n.key)}">${esc(noteTitle(n.key))}</a> (${Math.round(n.bytes / 1000)} KB)`).join(", ")}.</p>` : ""}
+      ${heavy.length ? `<p class="small">Your longest notes: ${heavy.map((n) => `<a href="#/learn/${esc(lessonOf(n.key))}">${esc(noteTitle(n.key))}</a> (${Math.round(n.bytes / 1000)} KB)`).join(", ")}.</p>` : ""}
     </div>
     ${s.auth === "signed-in" ? `<button class="btn ${d.retry ? "" : "btn-outline"} btn-sm" type="button" data-sync ${d.tone === "busy" ? 'aria-disabled="true"' : ""}>${d.retry ? "Retry now" : "Sync now"}</button>` : ""}`;
 }

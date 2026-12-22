@@ -48,7 +48,8 @@ export function mount(root, { store }) {
     <div data-guided hidden></div>`;
   const play = $("[data-play]", root);
   const guided = $("[data-guided]", root);
-  let lang = store.get().labs.code?.lang || "javascript";
+  let lang = store.get().labs.code?.lang;
+  if (!["javascript", "python", "web"].includes(lang)) lang = "javascript"; // nothing saved, or a save from elsewhere
   let stopPreview = null;
   let stopWatching = null;
   let running = null; // the AbortController of the run in progress

@@ -18,8 +18,8 @@ function goTo(el, block = "start") {
 }
 
 export async function assessment(ctx) {
-  const { main, params, store, setTitle, guest } = ctx;
-  const course = await getCourse(params.course, main);
+  const { main, params, store, setTitle, guest, isCurrent } = ctx;
+  const course = await getCourse(params.course, main, isCurrent);
   if (!course) return;
   const isFinal = params.module === "final";
   const m = isFinal ? null : course.modules.find((x) => x.id === params.module);
@@ -48,7 +48,7 @@ export async function assessment(ctx) {
       `<div class="lesson-head">${breadcrumbs([{ label: course.title, href: `#/course/${course.id}` }, { label: "Final assessment" }])}<h1>Final assessment</h1>
       <p class="lead">It covers the whole course, so it opens once every module assessment is passed. You can retake those as many times as you like.</p></div>
       <section class="assess-gate"><h2>${plural(remaining.length, "module")} still to pass</h2>
-      <ol class="assess-todo">${remaining.map((x) => `<li><a href="#/learn/${course.id}/assessment/${x.id}"><span><strong>${esc(x.title)}</strong>${cstate?.assessments?.[x.id] ? `<small>Your best so far: ${cstate.assessments[x.id].best}%</small>` : ""}</span>${arrow}</a></li>`).join("")}</ol></section>`,
+      <ol class="assess-todo">${remaining.map((x) => `<li><a href="#/learn/${course.id}/assessment/${x.id}"><span><strong>${esc(x.title)}</strong>${cstate?.assessments?.[x.id] ? `<small>Your best so far: ${esc(cstate.assessments[x.id].best)}%</small>` : ""}</span>${arrow}</a></li>`).join("")}</ol></section>`,
       null,
     );
     return;
@@ -65,7 +65,7 @@ export async function assessment(ctx) {
       ${breadcrumbs([{ label: course.title, href: `#/course/${course.id}` }, { label: isFinal ? "Final assessment" : `Module ${mi + 1}` }])}
       <h1>${isFinal ? "Final assessment" : "Module assessment"}</h1>
       <p class="lead">${isFinal ? "Questions from the whole course." : `${esc(m.title)}.`} ${plural(total, "question")}. ${scored === total ? `Get ${need} right to pass.` : `Get ${need} of the ${scored} scored ones right to pass; written answers aren't scored.`}</p>
-      <p class="small muted">No time limit. You can retake it straight away, and every question is explained when you submit.${prev ? `<span data-best> Your best so far is ${prev.best}% after ${plural(prev.attempts, "attempt")}.</span>` : ""}</p>
+      <p class="small muted">No time limit. You can retake it straight away, and every question is explained when you submit.${prev ? `<span data-best> Your best so far is ${esc(prev.best)}% after ${plural(prev.attempts, "attempt")}.</span>` : ""}</p>
       ${prev?.passed ? `<p class="badge badge-done">${icon.check} Passed</p>` : ""}
     </div>
     <div data-result></div>
