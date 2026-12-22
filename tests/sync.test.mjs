@@ -6,8 +6,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createStore, STORAGE_KEY, accountKey } from "../src/core/store.js";
-import { createSyncEngine, dirtyKey, hasNestedArray, byteLength } from "../src/core/sync-engine.js";
-import { mergeStates, emptyState, sameState, normalizeState } from "../src/core/state.js";
+import { createSyncEngine, dirtyKey, syncedAtKey, hasNestedArray, byteLength } from "../src/core/sync-engine.js";
+import { mergeStates, emptyState, sameState, normalizeState, canonicalJSON } from "../src/core/state.js";
 
 const memoryStorage = () => {
   const data = {};
@@ -528,4 +528,233 @@ test("fillDisplayName never overwrites a name and never claims to be newer", () 
   s.setDisplayName("Chosen");
   s.fillDisplayName("Auto again");
   assert.equal(s.get().profile.displayName, "Chosen");
+});
+
+/* ------------------------------------------- learning days and review cards */
+const cardsOf = (d) => d.store.get().labs.review?.cards || {};
+const cloudLabs = (cloud) => cloud.docs.get("u").state.labs;
+
+test("learning days, goal and review cards survive full round trips between two devices", async () => {
+  const cloud = fakeCloud();
+  const [mac, phone] = [device(cloud, "mac"), device(cloud, "phone")];
+  await mac.engine.start("u");
+  await phone.engine.start("u");
+  await settle();
+  // Both work offline on the same day, on different and on shared cards.
+  cloud.setOffline("mac", true);
+  cloud.setOffline("phone", true);
+  mac.store.recordReview("c1/l1/aaa", true, { fresh: true });
+  mac.store.recordReview("c1/l1/shared", true, { fresh: true });
+  mac.store.setLessonComplete("c1", "l1");
+  mac.store.setWeeklyGoal(5);
+  phone.store.recordReview("c1/l2/bbb", true, { fresh: true });
+  await new Promise((r) => setTimeout(r, 3)); // the phone answers the shared card later
+  phone.store.recordReview("c1/l1/shared", true, { fresh: true });
+  phone.store.recordReview("c1/l1/shared", false);
+  phone.store.setLessonComplete("c1", "l2");
+  await mac.clock.run();
+  await phone.clock.run();
+  cloud.reconnect("mac");
+  await mac.engine.retry();
+  cloud.reconnect("phone");
+  await phone.engine.retry();
+  await settle();
+  await mac.clock.run();
+  await phone.clock.run();
+
+  assert.ok(sameState(mac.store.get(), phone.store.get()), "both devices end up identical");
+  assert.ok(sameState(cloud.docs.get("u").state, mac.store.get()), "and so does the account");
+  assert.deepEqual(Object.keys(cardsOf(mac)).sort(), ["c1/l1/aaa", "c1/l1/shared", "c1/l2/bbb"]);
+  assert.equal(cardsOf(mac)["c1/l1/shared"].split("|")[3], "2", "the later answer to a shared card wins");
+  const { activity } = mac.store.get().labs;
+  assert.equal(activity.goal, 5);
+  assert.equal(Object.keys(activity.days).length, 1);
+  const writes = cloud.writes();
+  await mac.clock.run();
+  await phone.clock.run();
+  assert.equal(cloud.writes(), writes, "and nobody keeps writing");
+});
+
+/**
+ * A tab still running the version before per-card merging: labs are merged
+ * whole, newest `updatedAt` wins, ties broken by content.
+ */
+function oldClient(cloud) {
+  const newerLab = (a, b) => (!a || !b ? a || b : b.updatedAt > a.updatedAt ? b : a.updatedAt > b.updatedAt ? a : canonicalJSON(b) > canonicalJSON(a) ? b : a);
+  const merge = (a, b) => {
+    const out = mergeStates(a, b);
+    for (const id of Object.keys(out.labs)) out.labs[id] = newerLab(a.labs[id], b.labs[id]);
+    return out;
+  };
+  const backend = cloud.backendFor("old");
+  let state = emptyState();
+  return {
+    get: () => state,
+    edit: (fn) => fn(state),
+    async sync() {
+      const { state: next } = await backend.transact("u", (remote) => {
+        const merged = merge(remote.state, state);
+        return sameState(merged, remote.state) ? null : { state: merged };
+      });
+      state = merge(state, normalizeState(next));
+    },
+  };
+}
+
+test("an open tab on the previous version can't make an up-to-date device lose review cards or days", async () => {
+  const cloud = fakeCloud();
+  const mac = device(cloud, "mac");
+  await mac.engine.start("u");
+  mac.store.recordReview("c1/l1/aaa", true, { fresh: true });
+  await mac.clock.run();
+  const old = oldClient(cloud);
+  await old.sync(); // holds a snapshot with one card
+  mac.store.recordReview("c1/l1/bbb", true, { fresh: true });
+  mac.store.setLessonComplete("c1", "l1");
+  await mac.clock.run();
+  old.edit((s) => (s.notes["c1/l1"] = { text: "from the old tab", updatedAt: Date.now() }));
+  await old.sync();
+  await settle();
+  await mac.clock.run();
+  assert.deepEqual(Object.keys(cloudLabs(cloud).review.cards).sort(), ["c1/l1/aaa", "c1/l1/bbb"], "its older copy loses to the newer one");
+  assert.equal(mac.store.getNote("c1", "l1"), "from the old tab", "and its own work still arrives");
+
+  // The one bad case: two devices' cards were combined, so the old tab's copy has the same time as the union.
+  const at = mac.store.get().labs.review.updatedAt;
+  old.edit((s) => (s.labs.review = { cards: { "c1/l9/zzz": "0|1|1|1" }, updatedAt: at }));
+  await old.sync();
+  await settle();
+  await mac.clock.run();
+  assert.ok(cardsOf(mac)["c1/l1/aaa"] && cardsOf(mac)["c1/l1/bbb"], "the up-to-date device keeps every card");
+  assert.ok(cloudLabs(cloud).review.cards["c1/l1/aaa"], "and puts back anything the old tab dropped from the account");
+});
+
+/* ------------------------------------------------------------- reliability */
+test("3,000 review cards and plenty of notes fit; going over names what is taking the space", async () => {
+  const cloud = fakeCloud();
+  const d = device(cloud, "d");
+  await d.engine.start("u");
+  const cards = Object.fromEntries(Array.from({ length: 3000 }, (_, i) => [`algorithms-data-structures/a-typical-lesson-name-${i % 120}/${(i * 7919).toString(36)}`, "3|1799999999999|1799999999999|12"]));
+  d.store.update((s) => {
+    s.labs.review = { cards, updatedAt: 1 };
+    for (let i = 0; i < 200; i++) s.notes[`c1/l${i}`] = { text: "A useful note. ".repeat(100), updatedAt: 1 };
+  });
+  await d.engine.flush();
+  assert.equal(d.engine.info().status, "synced", d.engine.info().error);
+  assert.equal(Object.keys(cloudLabs(cloud).review.cards).length, 3000);
+  const cardBytes = byteLength(JSON.stringify(cards));
+  assert.ok(cardBytes < 350_000, `3,000 cards take ${cardBytes} bytes`);
+
+  for (let i = 0; i < 12; i++) d.store.setNote("c2", `l${i}`, "x".repeat(49_000));
+  await d.engine.flush();
+  const { status, error } = d.engine.info();
+  assert.equal(status, "error");
+  assert.match(error, /too large to sync: 1,\d{3} KB, and an account holds 900 KB/);
+  assert.match(error, /notes \d{3} KB, review questions 2\d\d KB/);
+  assert.match(error, /saved on this device.*Export a copy, then shorten your longest notes/);
+  // Following the advice works.
+  for (let i = 0; i < 12; i++) d.store.setNote("c2", `l${i}`, "short");
+  await d.engine.flush();
+  assert.equal(d.engine.info().status, "synced");
+});
+
+test("live updates that stop are restarted, so other devices' work keeps arriving", async () => {
+  const cloud = fakeCloud();
+  const inner = cloud.backendFor("d");
+  let subscriptions = 0;
+  let breakIt;
+  const storage = memoryStorage();
+  const store = createStore(storage);
+  const c = clock();
+  const backend = { ...inner, subscribe: (uid, onDoc, onError) => (subscriptions++, (breakIt = onError), inner.subscribe(uid, onDoc)) };
+  const engine = createSyncEngine({ store, backend, storage, setTimer: c.setTimer, clearTimer: c.clearTimer, now: c.now });
+  await engine.start("u");
+  await settle();
+  breakIt(Object.assign(new Error("stream closed"), { code: "internal" }));
+  assert.equal(engine.info().status, "error");
+  assert.equal(engine.needsRetry(), true);
+  await c.run(); // the scheduled retry
+  assert.equal(subscriptions, 2);
+  assert.equal(engine.info().status, "synced");
+  const other = device(cloud, "other");
+  await other.engine.start("u");
+  other.store.setLessonComplete("c1", "elsewhere");
+  await other.clock.run();
+  assert.ok(store.course("c1").lessons.elsewhere);
+});
+
+test("a request that never answers times out instead of hanging sync and sign-out", async () => {
+  const storage = memoryStorage();
+  const store = createStore(storage);
+  const c = clock();
+  let hang = false;
+  const cloud = fakeCloud();
+  const inner = cloud.backendFor("d");
+  const engine = createSyncEngine({ store, storage, backend: { ...inner, transact: (...a) => (hang ? new Promise(() => {}) : inner.transact(...a)) }, setTimer: c.setTimer, clearTimer: c.clearTimer, now: c.now });
+  await engine.start("u");
+  hang = true;
+  store.setLessonComplete("c1", "l1");
+  const stopping = engine.stop({ clearCache: true });
+  await settle();
+  c.run();
+  assert.deepEqual(await stopping, { unsynced: true });
+  assert.ok(JSON.parse(storage.getItem(accountKey("u"))).courses.c1.lessons.l1, "kept on this device");
+});
+
+test("switching account while the first account is still syncing loads the second one", async () => {
+  const cloud = fakeCloud();
+  cloud.docs.set("ben", { rev: 1, state: (() => { const s = createStore(memoryStorage()); s.setLessonComplete("c1", "bens"); return s.get(); })() });
+  let release;
+  let slow = false;
+  const d = device(cloud, "d", { beforeCommit: () => (slow ? new Promise((r) => (release = r)) : null) });
+  await d.engine.start("ana");
+  slow = true;
+  const checking = d.engine.retry(); // nothing to send, but still in the air
+  await d.engine.stop({ clearCache: true });
+  slow = false;
+  const started = d.engine.start("ben");
+  release();
+  await Promise.all([checking, started]);
+  assert.equal(d.engine.info().status, "synced");
+  assert.ok(d.done("c1", "bens"));
+});
+
+test("a deletion that fails leaves live updates running", async () => {
+  const cloud = fakeCloud();
+  const [d, other] = [device(cloud, "d"), device(cloud, "other")];
+  await d.engine.start("u");
+  await other.engine.start("u");
+  cloud.setOffline("d", true);
+  await assert.rejects(d.engine.deleteRemote());
+  cloud.setOffline("d", false);
+  other.store.setLessonComplete("c1", "later");
+  await other.clock.run();
+  assert.ok(d.done("c1", "later"));
+});
+
+test("the last sync time survives a reload and is forgotten with the account's copy", async () => {
+  const cloud = fakeCloud();
+  const d = device(cloud, "d");
+  await d.engine.start("u");
+  const at = d.engine.info().lastSyncedAt;
+  const again = createSyncEngine({ store: createStore(d.storage), backend: { transact: () => Promise.reject(Object.assign(new Error(), { code: "offline" })), subscribe: () => () => {} }, storage: d.storage, setTimer: () => 0, clearTimer() {} });
+  await again.start("u");
+  assert.equal(again.info().status, "offline");
+  assert.ok(again.info().lastSyncedAt >= at && at > 0);
+  await d.engine.stop({ clearCache: true });
+  assert.equal(d.storage.getItem(syncedAtKey("u")), null);
+});
+
+test("a known sync problem stays visible while the learner keeps working", async () => {
+  const cloud = fakeCloud();
+  const d = device(cloud, "d");
+  await d.engine.start("u");
+  const seen = [];
+  d.engine.onChange((i) => seen.push(i.status));
+  d.store.update((s) => void (s.labs.x = { a: [[1]] })); // can't be stored
+  await d.engine.flush();
+  seen.length = 0;
+  for (let i = 0; i < 3; i++) d.store.setNote("c1", "l1", `edit ${i}`);
+  await d.engine.flush();
+  assert.deepEqual([...new Set(seen)], ["error"], "no flicker between saving and failed");
 });
