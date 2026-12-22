@@ -702,7 +702,7 @@ print(sample_ids(IDS, 3, seed=42))
             prompt: "Put the steps of starting an exploratory analysis in a sensible order.",
             items: [
               "Write the question, unit of analysis, population and measure",
-              "Record the data's provenance and drop fields the question does not need",
+              "Record the data's provenance and list the fields the question needs",
               "Load the raw data and print its fingerprint",
               "Inspect shape, types, missing values, categories and ranges",
               "Start cleaning, logging every change in the script",
@@ -1105,7 +1105,7 @@ print(clean_device(" Phone"), to_minutes("1.5 h"))
                 "Some failures may be valid values in another unit, such as \"1.2 kg\"; dropping them loses real data without noticing.",
                 "Correct. Failures fall into different cases (other units, typos, genuine gaps) that need different, logged rules.",
                 "Filling hides the problem and may replace valid values written in another unit with a guess.",
-                "Leaving the column as text means nothing numeric can be computed, and the problem values are still unexamined.",
+                "Leaving the column as text means nothing numeric can be computed, and the problem values are still unexamined. pandas 3 also removed this option, so the call raises a ValueError.",
               ],
               explain: "Coercion is a detector, not a fix. Inspect what failed, then convert units, correct typos or mark genuine gaps, and log each rule.",
             },
