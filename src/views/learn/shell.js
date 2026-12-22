@@ -74,7 +74,7 @@ export function curriculum(course, cstate, current, guest = false) {
   <ol class="cur-end">
     ${item(`#/learn/${course.id}/project`, `Capstone: ${esc(course.project.title)}`, prog.milestonesDone === prog.milestonesTotal, current === "project", needsSignIn("project"), "needs sign-in")}
     ${item(`#/learn/${course.id}/assessment/final`, "Final assessment", !!cstate?.assessments?.final?.passed, current === "assess:final", guest || !finalUnlocked(course, cstate), guest ? "needs sign-in" : "locked")}
-    ${item(`#/certificate/${course.id}`, "Certificate", !!cstate?.completedAt, false, guest || (!certificateStatus(course, cstate).eligible && !cstate?.completedAt), guest ? "needs sign-in" : "locked")}
+    ${item(`#/certificate/${course.id}`, "Certificate", certificateStatus(course, cstate).eligible, false, guest || (!certificateStatus(course, cstate).eligible && !cstate?.completedAt), guest ? "needs sign-in" : "locked")}
   </ol></nav>`;
 }
 

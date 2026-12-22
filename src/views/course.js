@@ -85,9 +85,9 @@ function pathHtml(course, cstate, step, guest) {
 
 /* ------------------------------------------------------ the certificate */
 
-function certificateHtml(course, cstate, guest) {
+function certificateHtml(course, cstate, guest, certified) {
   const rows = certificateCriteria(course, cstate);
-  const earned = !!cstate?.completedAt || rows.every((r) => r.met);
+  const earned = certified || rows.every((r) => r.met);
   const left = rows.filter((r) => !r.met).length;
   return `<section class="cert-needs" id="certificate" aria-labelledby="cert-h">
     <h2 id="cert-h">What the certificate needs</h2>
@@ -197,7 +197,7 @@ export default async function coursePage({ main, params, store, setTitle, guest,
         ${guest ? guestNote(course) : ""}
         ${pathHtml(course, cstate, step, guest)}
       </section>
-      ${certificateHtml(course, cstate, guest)}
+      ${certificateHtml(course, cstate, guest, !!store.get().certificates[course.id])}
     </div>
 
     <aside class="course-aside" aria-label="About this course">

@@ -11,6 +11,8 @@ Existing progress, notes, bookmarks and certificates carry over. No lesson, cour
 - The dashboard shows the next step, learning days and items due for review.
 - Each course has a roadmap, and there are 13 learning pathways (3 new).
 
+- **Seven courses gained a lesson or two, and two gained a project milestone.** If you finished one of these but never issued its certificate, the new part comes first. Certificates already issued stay valid. The courses with new lessons are AI-Assisted Software Development, Algorithms and Data Structures, Databases and SQL, Interactive Tutorial Authoring, Large Language Models Explained, Privacy-Aware Learning Analytics, and Prompt Engineering Fundamentals. The two with a new milestone are Aligning Practice and Assessment, and Community Knowledge Sharing.
+
 ### Added
 
 - Optional spaced repetition of questions from completed lessons.

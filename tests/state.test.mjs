@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { emptyState, normalizeState, migrateLegacy, mergeStates } from "../src/core/state.js";
 import { createStore, STORAGE_KEY, LEGACY_KEY } from "../src/core/store.js";
+import { createCertificate, checkFingerprint } from "../src/core/certificate.js";
 import { courseProgress, resumeLesson, certificateStatus, lessonNeighbours, recommendCourses, pathwayProgress } from "../src/core/progress.js";
 
 const memoryStorage = (init = {}) => {
@@ -213,4 +214,24 @@ test("text can't take the place of a number, so a crafted backup carries no mark
   assert.deepEqual(s.courses.c.assessments, { final: { best: 0, attempts: 0, passed: true }, m: { best: 90, attempts: 2 } });
   assert.deepEqual(s.courses.c.lessons, { score: { completedAt: 5 } }, "a lesson may be called score");
   assert.deepEqual(s.labs.prompt.versions[0].parts, { role: "a" });
+});
+
+test("a healthy save passes through unchanged, and its certificate still verifies", async () => {
+  const cert = await createCertificate({ course: { id: "c", title: "C", skills: ["x"] }, name: "A B", hours: 9.5 });
+  const data = {};
+  const store = createStore({ getItem: (k) => data[k] ?? null, setItem: (k, v) => (data[k] = v), removeItem: (k) => delete data[k] });
+  store.visitLesson("c", "a");
+  store.recordCheck("c", "a", 2, 3);
+  store.recordAssessment("c", "final", { score: 88, percent: 88, passed: true });
+  store.setMilestone("c", "p", true);
+  store.markCourseComplete("c");
+  store.setNote("c", "a", "Note");
+  store.recordPractice({ label: "Q", kind: "lab", score: 75, passed: true });
+  store.saveLab("prompt", { current: { role: "x", format: "y" }, versions: [{ at: 1, parts: { role: "x" }, evaluation: { avg: 4 } }] });
+  store.saveLab("sql", { solved: { a: true } });
+  store.saveCertificate(cert);
+  const saved = JSON.parse(JSON.stringify(store.get()));
+  const again = normalizeState(JSON.parse(JSON.stringify(saved)));
+  assert.deepEqual(JSON.parse(JSON.stringify(again)), saved);
+  assert.equal(await checkFingerprint(again.certificates.c), true);
 });
