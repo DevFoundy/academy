@@ -37,7 +37,7 @@ To update the art, copy the three files from the mascot repo, keep the `ACADEMY:
 | Situation | Where | Motion |
 | --- | --- | --- |
 | Opens Academy (first page of the session, home or dashboard) | `mountWelcomeCompanion` | DF-04 hello peek (new learner) or DF-03 wave (has progress) |
-| Starts a lesson | `views/learn.js` lesson | DF-09 reading. The line is spoken once per session. |
+| Starts a lesson | `views/learn/lesson.js` | DF-09 reading. The line is spoken once per session. |
 | Reaches a coding / interactive exercise | IntersectionObserver on the exercise | DF-08 typing / DF-07 thinking |
 | Opens a hint | exercise Hint button or helper | DF-13 point |
 | Knowledge check answered | after `showFeedback()` grades it | DF-05 (rationed) or DF-14 nod with a happy face; DF-10 encourage when wrong; nothing if unanswered |

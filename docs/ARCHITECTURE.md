@@ -52,6 +52,18 @@ index.html ─► src/main.js ─► router (hash) ─► views/* (lazy) ─► 
 
   This means a stale device can't erase newer progress, and syncing is safe to repeat.
 
+- **Learning days and review:** kept inside `labs.activity` and `labs.review`, because the Firestore rules fix the top-level keys. A run of learning days allows two rest days, and nothing is taken away when it ends.
+- **Imported and synced saves are not trusted:** `normalizeState` drops text found in fields that only hold numbers, and pages escape those values too.
+- **Completing a course:** `noteCompletion` runs on the course, certificate and learning pages, so a course finished by merging two devices is recorded.
+
+## Offline copies
+
+`sw.js` asks the network first and uses a saved copy only when that fails, so a deploy reaches learners at once. `src/services/offline.js` registers it and saves whole courses on request. It is off at localhost unless the address has `?sw=1`. To withdraw it, set `ENABLED = false` in `sw.js` and deploy: each browser then removes the worker and its caches on the next visit.
+
+## Slow pages
+
+A view that waits for a course must check `isCurrent()` before it draws, saves or navigates. Otherwise a page that loads late replaces the one the learner has moved to. `getCourse` in `views/learn/shell.js` does this for the learning pages.
+
 ## Sandboxing learner code
 
 No learner code ever runs on a server.

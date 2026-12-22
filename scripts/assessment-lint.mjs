@@ -9,7 +9,7 @@
  * Pure analysis: never edits content. Used by tests/assessment-cues.test.mjs.
  *
  * Two families of length metric are computed on purpose:
- *  - "audit" metrics are an exact port of docs/academy-audit/evidence/scripts/analyze.mjs
+ *  - "audit" metrics are an exact port of the December 2026 audit script (analyze.mjs, not in this repository)
  *    (raw length; ranks de-duplicated; best of longest#1-3 / shortest#1-3; the
  *    test-wise learner scores 0.5 on every non-choice question). The audit's pass
  *    conditions are stated in these terms, so CI must use them too.
