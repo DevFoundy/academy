@@ -315,6 +315,10 @@
 .cert-course { font: 700 clamp(1.1rem, 3vw, 2.1rem)/1.15 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -0.03em; margin: 0.3rem auto 0.8rem; max-width: 30ch; color: #3339a9; }
 .cert-skills { list-style: none; padding: 0; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: center; max-width: 70ch; }
 .cert-skills li { font-size: clamp(0.55rem, 1vw, 0.72rem); border: 1px solid #cbc7bc; padding: 0.15rem 0.5rem; border-radius: 999px; }
+.cert-evidence { display: grid; grid-template-columns: repeat(auto-fit, minmax(16ch, 1fr)); gap: 0.3rem 1rem; margin: 0.8rem auto 0; max-width: 90ch; text-align: left; }
+.cert-evidence div { display: grid; gap: 0.05rem; }
+.cert-evidence dt { font: 600 0.58rem/1.2 ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: 0.1em; color: #5c585b; }
+.cert-evidence dd { margin: 0; font-size: clamp(0.55rem, 1vw, 0.72rem); line-height: 1.35; }
 .cert-foot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: auto; padding-top: 1rem; border-top: 1px solid #212023; text-align: left; }
 .cert-foot div { display: grid; gap: 0.15rem; font-size: clamp(0.62rem, 1.2vw, 0.85rem); }
 .cert-label { font: 600 0.62rem/1.2 ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: 0.1em; color: #5c585b; }

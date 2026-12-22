@@ -54,6 +54,7 @@ Adaptive systems make decisions about people, so the course treats evaluation an
     knowledge: [
       "Confident JavaScript: functions, objects, arrays and array methods",
       "Comfortable with basic probability: conditional probability, independence and expected value",
+      "Comfortable with exponentials and natural logarithms (e^x and ln x), used from Module 5 onwards",
     ],
   },
   resources: [
@@ -261,7 +262,7 @@ function respondToStep(step, answer) {
 
 Most of this course is about the outer loop, because that is where learner models, item selection and scheduling live. Inner-loop design, such as hint and feedback authoring, is covered in [Interactive Quiz Authoring](#/course/interactive-quiz-authoring). You will return to hints when you add LLM-generated hints with guardrails in the final module.
 
-## Real-world application
+## Where you will meet each kind
 
 Flashcard apps that schedule reviews are macro-adaptive: they decide *when* you see a card. Step-based maths tutors are mainly micro-adaptive: they react to each line of working. Placement tests adapt the starting point once. When you evaluate a product, first ask which loop it adapts and on what evidence. Many "adaptive" products adapt only one dimension, and that is fine if it is the right one.
 
@@ -328,15 +329,15 @@ Treating "adaptive" as a synonym for "uses AI" or "better". Adaptivity is a desi
               type: "single",
               prompt: "Which feature makes a system adaptive in the sense used in this course?",
               options: [
-                "It changes what happens next using evidence from the learner and an explicit rule or model",
-                "It uses a large language model",
+                "It acts on learner evidence through an explicit rule or model",
+                "It uses a large language model to personalise each response",
                 "It lets learners choose the order of topics",
-                "It records every click the learner makes",
+                "It records every click the learner makes for later analysis",
               ],
               answer: 0,
               feedback: [
                 "Correct: evidence, a model or rule, and a decision are the three defining parts.",
-                "Using AI is neither necessary nor sufficient. A simple rule can be adaptive.",
+                "Using AI is neither necessary nor sufficient. A simple rule can be adaptive, and an LLM can be used without any model of the learner.",
                 "Learner choice is personalisation by the learner. The system makes no decision from evidence.",
                 "Recording data without acting on it is not adaptation, and recording every click is rarely proportionate.",
               ],
@@ -348,7 +349,7 @@ Treating "adaptive" as a synonym for "uses AI" or "better". Adaptivity is a desi
               prompt: "How would you describe the app's adaptivity?",
               options: [
                 "Not adaptive at all, because the word list is fixed",
-                "Micro-adaptive feedback only; the sequence is fixed",
+                "Micro-adaptive feedback only; the order is fixed",
                 "Adaptive in pace, because learners move at different speeds",
                 "Fully macro-adaptive, because it reacts to errors",
               ],
@@ -416,7 +417,7 @@ The learner model looks up which skills \`frac-eq-07\` requires in the domain mo
   "learnerId": "learner-0042",
   "modelVersion": "bkt-2026-11-a",
   "skills": {
-    "frac-equivalent": { "pKnown": 0.69, "attempts": 4 },
+    "frac-equivalent": { "pKnown": 0.89, "attempts": 4 },
     "frac-add-unlike": { "pKnown": 0.18, "attempts": 0 }
   }
 }
@@ -450,7 +451,7 @@ Another blur is a learner model that stores every raw event forever "in case it 
 Letting the decision model and the learner model become one function. If "update the estimate" and "choose the next item" are tangled, you cannot evaluate the learner model's predictions separately from the policy's choices. Later in this course you will measure them in different ways: log loss for the learner model, and simulated outcomes for the policy.
 :::
 
-## Real-world application
+## Reading a product through the four components
 
 When you read the documentation of an adaptive product or an open-source tutor, map its parts onto these four components. Missing pieces are informative. A product with no visible domain model may be adapting to engagement rather than skills. A product with no explainable decision model will be hard for teachers to trust or override.`,
           keyTerms: [
@@ -478,7 +479,7 @@ When you read the documentation of an adaptive product or an open-source tutor, 
             pairs: [
               ["The list of skills and which skills each item requires", "Domain model"],
               [
-                "A mastery probability of 0.69 for learner-0042 on equivalent fractions",
+                "A mastery probability of 0.89 for learner-0042 on equivalent fractions",
                 "Learner model",
               ],
               [
@@ -631,14 +632,14 @@ At the prototype stage you can usually claim that the logic is implemented and t
                 "The dashboard should report per day, not per week",
                 "BKT should never be used for mastery decisions",
                 "12% is too small to matter",
-                "The outcome is produced by the system itself, and the definition of mastery changed",
+                "The policy judges itself and the bar was lowered",
               ],
               answer: 3,
               feedback: [
                 "The time unit does not fix circular measurement.",
                 "BKT with a threshold is a standard method. The problem is evaluating it with its own output.",
                 "Size is not the main issue. Even a large increase would be uninterpretable here.",
-                "Correct: lowering the threshold alone makes \"mastered\" more frequent. An independent outcome is needed.",
+                "Correct: the outcome is the system's own output, and lowering the threshold alone makes \"mastered\" more frequent. An independent outcome is needed.",
               ],
               explain: "When the system defines success and the definition changes, the metric cannot show that learning improved. Use an outcome the system did not produce.",
             },
@@ -668,18 +669,18 @@ At the prototype stage you can usually claim that the logic is implemented and t
               "The difficulty of the next item",
               "The learner's self-reported learning style",
               "Which hint is offered on a step",
-              "When a skill is reviewed",
+              "The learner's prior knowledge of the skill",
               "The order in which skills are practised",
             ],
-            answers: [0, 2, 3, 4],
+            answers: [0, 2, 4],
             feedback: [
               "Correct: difficulty is a core adaptive dimension.",
               "A learning style is not something the system changes, and adapting to one is not supported by evidence.",
               "Correct: hints are micro-adaptive support.",
-              "Correct: review timing is pace and sequence adaptation.",
+              "Prior knowledge is something the system estimates and adapts to, not something it changes.",
               "Correct: sequence is adaptive when it depends on evidence.",
             ],
-            explain: "Content, sequence, pace, difficulty, feedback and hints can all adapt. A self-reported style is an input some products use, but matching to it lacks evidential support.",
+            explain: "Content, sequence, pace, difficulty, feedback and hints can all adapt. Prior knowledge and a self-reported style are inputs, not dimensions the system changes, and matching to a style lacks evidential support.",
           },
           {
             type: "single",
@@ -712,14 +713,14 @@ At the prototype stage you can usually claim that the logic is implemented and t
             prompt: "What is the main design problem?",
             options: [
               "React cannot handle conditional rendering",
-              "Adaptive logic is hidden in the interface, where it is untested, unversioned and invisible to teachers",
-              "Two wrong answers is too few to react to",
+              "The rule lives in the interface, untested and unversioned",
+              "Two wrong answers is too little evidence to switch difficulty",
               "Easier items should never be shown",
             ],
             answer: 1,
             feedback: [
               "Conditional rendering is fine technically; the problem is architectural.",
-              "Correct: the rule belongs in the decision model, where it can be tested, logged and explained.",
+              "Correct: the rule is hidden from tests, versioning and teachers. It belongs in the decision model, where it can be tested, logged and explained.",
               "The threshold may be debatable, but the bigger problem is where the rule lives.",
               "Adjusting difficulty is legitimate adaptation.",
             ],
@@ -737,7 +738,7 @@ At the prototype stage you can usually claim that the logic is implemented and t
             options: [
               "It is well established and should be the first adaptive feature you build",
               "It works only for visual learners",
-              "A major review found no adequate evidence that matching instruction to learning styles improves learning",
+              "A major review found no adequate evidence for the matching hypothesis",
               "It is the same thing as adapting to skill mastery",
             ],
             answer: 2,
@@ -833,7 +834,7 @@ const items = [
 
 The second finding matters more than it looks. If \`i4\` is silently ignored, learners will answer it and nothing will be learned from their answers.
 
-## Real-world application
+## Refining KCs with data
 
 Teams usually begin from an existing curriculum or standards document and refine it by looking at data: if learners' errors on two "different" KCs always move together, perhaps they are one KC; if a "single" KC has items with very different error rates, perhaps it is two. Cognitive task analysis, such as interviewing teachers or watching learners think aloud, is another way to find the real steps.
 
@@ -919,14 +920,14 @@ Your KC list is a hypothesis about how the domain works. You will test it later 
               prompt: "Which KC name is best suited to a practice engine that decides what to practise next?",
               options: [
                 "Maths",
-                "Fractions, unit 3",
+                "Fractions: add, subtract, multiply and divide them",
                 "Find the LCM of 4 and 6",
                 "Add two fractions with unlike denominators",
               ],
               answer: 3,
               feedback: [
                 "Far too coarse: an estimate for \"maths\" cannot guide item choice.",
-                "A unit is a container of content, not a capability.",
+                "This is a topic, not one capability: an estimate for all four operations cannot tell you which one to practise.",
                 "Too fine for practice selection: this is a single fact, better handled as a hint or a step.",
                 "Correct: it names an observable capability at a grain that has enough items and gives useful practice advice.",
               ],
@@ -1001,7 +1002,7 @@ Cycles usually come from authoring mistakes: two teams each believed their topic
 Adding every "related" link as a prerequisite. Dense graphs make almost every skill wait for almost every other, so learners are held back for no reason. Add an edge only when you can say: "a learner who has not mastered A will usually fail items on B *because of* A."
 :::
 
-## Real-world application
+## From curriculum maps to a checked graph
 
 Curriculum maps and standards documents often contain implied prerequisites, such as "builds on" notes. Turning them into an explicit DAG lets you check them automatically, sequence practice, and explain to a teacher why a learner has not yet been offered a skill: "waiting for equivalent fractions". Prerequisite structure can also be estimated from learner data, but an authored graph reviewed by teachers is the usual starting point for a prototype.`,
           keyTerms: [
@@ -1111,7 +1112,7 @@ Curriculum maps and standards documents often contain implied prerequisites, suc
               prompt: "What happens, and what should the authoring tool do?",
               options: [
                 "Compare will simply be offered first",
-                "A cycle is created; the tool should reject the edge and name both skills",
+                "A cycle forms: reject the edge, naming both skills",
                 "Nothing; extra edges are harmless",
                 "The engine should randomly choose which edge to keep",
               ],
@@ -1158,7 +1159,7 @@ Curriculum maps and standards documents often contain implied prerequisites, suc
 | add-05 | 0 | 1 |
 | eq-02 | 1 | 0 |
 
-Item \`add-04\` ("Calculate 1/4 + 1/6") requires both skills: you must find equivalent fractions with a common denominator, then add. Item \`add-05\` ("Calculate 3/10 + 1/5, where the common denominator is given") was written to isolate the adding step.
+Item \`add-04\` ("Calculate 1/4 + 1/6") requires both skills: you must find equivalent fractions with a common denominator, then add. Item \`add-05\` ("Calculate 3/10 + 1/5. The rewrite 1/5 = 2/10 is shown, so you only add 3/10 + 2/10") was written to isolate the adding step: because the equivalent fraction is given, it does not require \`frac-equivalent\`.
 
 In code, the Q-matrix is easy to build from item tags, and it is worth building explicitly, because it is what the learner model reads:
 
@@ -1280,14 +1281,14 @@ function singleSkillItems(q, skill) {
               options: [
                 "Wrong answers should never update a learner model",
                 "Q-matrices cannot represent two skills on one item",
-                "The error may come from only one skill, so the other skill's estimate is unfairly lowered",
+                "Only one skill may have caused the error",
                 "Two-skill items are always compensatory",
               ],
               answer: 2,
               feedback: [
                 "Wrong answers are valuable evidence; the question is which skill they are evidence about.",
                 "A Q-matrix row can have any number of 1s.",
-                "Correct: this is the credit-assignment problem.",
+                "Correct: this is the credit-assignment problem. If only one skill failed, the other skill's estimate is lowered unfairly.",
                 "Many multi-skill items are conjunctive: weakness in either skill causes failure.",
               ],
               explain: "With multi-skill items you cannot tell from one wrong answer which skill failed. Single-skill items give cleaner evidence.",
@@ -1310,14 +1311,14 @@ function singleSkillItems(q, skill) {
               "The KC will be mastered faster, which is good",
               "The Q-matrix becomes invalid",
               "Kahn's algorithm will fail",
-              "The learner model will have too little evidence to estimate that KC reliably",
+              "Unreliable KC estimates",
             ],
             answer: 3,
             feedback: [
               "Faster mastery from less evidence usually means a less reliable decision, not better learning.",
               "The matrix is still valid; the column is just thin.",
               "Topological sorting depends on prerequisite edges, not item counts.",
-              "Correct: and learners may see the same two items repeatedly.",
+              "Correct: two items give the learner model too little evidence to estimate that KC reliably, and learners may see the same two items repeatedly.",
             ],
             explain: "A KC needs enough items for repeated practice and reliable estimation. Thin coverage is a content problem to fix before modelling.",
           },
@@ -1350,34 +1351,34 @@ if (indegree[t] === ____) ready.push(t);`,
               "Every KC has at least a minimum number of items",
               "Every KC has exactly one item",
               "Every item requires at least one KC",
-              "Item tags only use defined KC ids",
+              "Every KC is a prerequisite of at least one other KC",
             ],
-            answers: [0, 1, 3, 4],
+            answers: [0, 1, 3],
             feedback: [
               "Correct: cycles make skills unreachable under hard prerequisites.",
               "Correct: thin columns cannot be estimated.",
               "One item per KC is far too few for practice or estimation.",
               "Correct: an empty Q-matrix row means the item's answers inform nothing.",
-              "Correct: undefined tags silently discard evidence.",
+              "Skills that nothing depends on, such as the end goals of a unit, are normal; requiring every KC to be a prerequisite would reject a valid graph.",
             ],
-            explain: "Validate structure (no cycles), mapping (no empty rows, defined tags) and coverage (enough items per KC).",
+            explain: "Validate structure (no cycles), mapping (no empty rows) and coverage (enough items per KC). Skills with no dependants are normal.",
           },
           {
             type: "scenario",
             scenario: "Learners who are strong at equivalent fractions keep getting low estimates for it. On inspection, most equivalent-fraction evidence comes from two-skill items that also need adding with unlike denominators, which many learners find hard.",
             prompt: "What is the best first fix?",
             options: [
-              "Write single-skill equivalent-fraction items and use the two-skill items mainly as integration practice",
-              "Delete the equivalent-fraction KC",
+              "Write single-skill equivalent-fraction items",
+              "Delete the equivalent-fraction KC and merge it into adding",
               "Hide the estimates from teachers",
-              "Lower the mastery threshold for all skills",
+              "Lower the mastery threshold for equivalent fractions",
             ],
             answer: 0,
             feedback: [
-              "Correct: this addresses the credit-assignment problem at its source.",
-              "The KC is real; the evidence about it is contaminated.",
+              "Correct: clean single-skill evidence addresses the credit-assignment problem at its source; the two-skill items can stay as integration practice.",
+              "The KC is real; the evidence about it is contaminated, and merging would hide a skill learners need.",
               "Hiding the estimates removes the signal that revealed the problem.",
-              "A global threshold change hides the problem and affects every skill.",
+              "Lowering the threshold hides contaminated evidence instead of fixing it.",
             ],
             explain: "Multi-skill items blame every required skill for an error. Clean, single-skill evidence fixes the estimate.",
           },
@@ -1465,7 +1466,7 @@ Both rules treat every answer as equally informative. They ignore:
 Choosing N or the window size by intuition and never checking it. "Three in a row feels right" is a hypothesis with measurable consequences. In the next lesson you will measure how often a pure guesser is declared to have mastered a skill under each rule.
 :::
 
-## Real-world application
+## Start from the rule you are replacing
 
 Many practice platforms, and many teachers' own spreadsheets, use rules like these. If your prototype will replace one, implement the existing rule first and use it as the **baseline** in your evaluation. A more complex model has to beat the rule that people already understand, not an imaginary straw man.`,
           keyTerms: [
@@ -1547,16 +1548,16 @@ function windowMastered(responses, window, threshold, minAttempts) {
               prompt: "Why does a rolling-accuracy rule need a minimum number of attempts?",
               options: [
                 "It removes the effect of guessing completely",
-                "Without it, one correct answer gives 100% accuracy and immediate mastery",
-                "It accounts for item difficulty",
-                "It makes the window larger",
+                "Otherwise one correct answer means 100% accuracy",
+                "It accounts for how hard each item in the window is",
+                "It makes the window cover more of the learner's history",
               ],
               answer: 1,
               feedback: [
                 "A minimum reduces the effect of luck but cannot remove guessing.",
-                "Correct: tiny samples give extreme accuracies.",
+                "Correct: tiny samples give extreme accuracies, so one correct answer would mean immediate mastery.",
                 "Neither rule knows anything about item difficulty.",
-                "The window size is a separate setting.",
+                "The window size is a separate setting; a minimum count does not change how far back the window looks.",
               ],
               explain: "Accuracy over very few attempts is extremely noisy, so a minimum sample is needed before any decision.",
             },
@@ -1628,7 +1629,7 @@ So a single parameter, N, trades **false mastery** (stopping too early for guess
 Running a simulation once with an unseeded generator and reporting the number. Different runs give different numbers, and nobody can reproduce yours. Always record the seed and the number of simulated learners, and, where you can, check the result against an exact calculation or a second seed.
 :::
 
-## Real-world application
+## Simulate the learners you worry about
 
 Before deploying any mastery rule, simulate the learners you are most worried about: pure guessers, slow learners, learners who slip often, and learners who already know the material. Report the false mastery rate and the expected over-practice for each. These numbers make the choice of N a visible design decision that teachers and reviewers can question, rather than a hidden constant.
 
@@ -1744,7 +1745,7 @@ function falseMasteryRate(g, n, maxAttempts, learners, seed) {
               options: [
                 "Because seeded generators are cryptographically secure",
                 "Because seeded generators produce truly random numbers",
-                "So anyone can rerun the simulation and get the same numbers",
+                "So anyone can rerun it and get the same numbers",
                 "Because Math.random() is always biased towards 0",
               ],
               answer: 2,
@@ -1761,16 +1762,16 @@ function falseMasteryRate(g, n, maxAttempts, learners, seed) {
               scenario: "A team uses 3-in-a-row mastery on true/false items. Simulation shows that most pure guessers are declared mastered within 20 items.",
               prompt: "Which change most directly addresses the problem?",
               options: [
-                "Reduce the maximum number of items to 5",
+                "Reduce the maximum number of items to 5 so lucky runs have less time",
                 "Show the mastery badge more prominently",
-                "Use a different random seed",
-                "Change the item format to reduce guessing, or require a longer run for this format",
+                "Use a different random seed for the guessers in the simulation",
+                "Reduce guessing in the format or require a longer run",
               ],
               answer: 3,
               feedback: [
                 "Fewer items lowers the chance of a lucky run but also stops genuine learners from showing mastery.",
                 "Presentation does not change the rule's accuracy.",
-                "Changing the seed changes the noise, not the underlying rate.",
+                "Changing the seed changes the noise, not the underlying false-mastery rate the simulation revealed.",
                 "Correct: the false mastery rate depends on the guessing probability and on N.",
               ],
               explain: "With g = 0.5 a short streak is easy to hit by luck. Reduce guessing or require more evidence for that format.",
@@ -1820,20 +1821,20 @@ function falseMasteryRate(g, n, maxAttempts, learners, seed) {
             prompt: "Which of these do N-in-a-row and rolling-accuracy rules ignore? Select all that apply.",
             options: [
               "Slips by learners who know the skill",
-              "Guessing",
+              "Whether the latest answer was correct",
               "The order of recent answers",
               "Item difficulty",
               "Uncertainty in the decision",
             ],
-            answers: [0, 1, 3, 4],
+            answers: [0, 3, 4],
             feedback: [
               "Correct: a slip resets a streak and lowers accuracy like real ignorance.",
-              "Correct: a lucky guess counts like any correct answer.",
+              "Both rules react to the latest answer: it extends or resets a streak and enters the accuracy window.",
               "Both rules do use recency: the streak looks at the latest run and the window at the latest W answers.",
               "Correct: easy and hard items count the same.",
               "Correct: both give a yes or no with no measure of confidence.",
             ],
-            explain: "The rules use recent answers but treat each answer as equally informative and give no confidence.",
+            explain: "The rules use recent answers, including the latest, but treat each answer as equally informative: they cannot tell slips or easy items apart, and they give no confidence.",
           },
           {
             type: "fill",
@@ -1847,14 +1848,14 @@ function falseMasteryRate(g, n, maxAttempts, learners, seed) {
             prompt: "What is the main cost?",
             options: [
               "Pure guessers are declared mastered more often",
-              "Learners who already know the skill need more attempts, because slips reset longer runs",
+              "Knowing learners need more attempts",
               "The PRNG needs a new seed",
-              "The rule becomes impossible to explain",
+              "The rule becomes much harder to explain",
             ],
             answer: 1,
             feedback: [
               "A longer run makes false mastery less likely, not more.",
-              "Correct: longer runs mean more over-practice, especially for learners who slip occasionally.",
+              "Correct: slips reset longer runs, so learners who already know the skill over-practise.",
               "Seeds are about simulation reproducibility, not the rule.",
               "N = 5 is just as explainable as N = 3.",
             ],
@@ -1991,18 +1992,18 @@ console.log(pCorrect.toFixed(2));`,
               prompt: "Which assumptions does standard BKT make? Select all that apply.",
               options: [
                 "Two knowledge states per skill",
-                "Parameters are shared across learners",
+                "Answers on one skill update the other skills",
                 "Item difficulty varies within a skill",
                 "No forgetting once learned",
               ],
-              answers: [0, 1, 3],
+              answers: [0, 3],
               feedback: [
                 "Correct: learned or unlearned.",
-                "Correct: individualised versions relax this.",
+                "Standard BKT tracks each skill separately: an answer updates only the skill its item is tagged with.",
                 "Standard BKT treats all items of a skill alike; difficulty-aware variants exist.",
                 "Correct: the basic model has no forgetting.",
               ],
-              explain: "Basic BKT has two states, no forgetting, items within a skill treated alike, and parameters shared across learners.",
+              explain: "Basic BKT has two states, no forgetting and items within a skill treated alike, and it models each skill separately with parameters shared across learners.",
             },
           ],
           takeaways: [
@@ -2181,7 +2182,7 @@ function bktTrace(responses, p) {
           ],
           takeaways: [
             "BKT first computes P(L | answer) with Bayes' rule, then applies the learning transition.",
-            "A correct answer raises P(L) by the likelihood ratio (1 − S) / G; an incorrect one lowers it.",
+            "A correct answer multiplies the odds of knowing, P(L) / (1 − P(L)), by (1 − S) / G; an incorrect one multiplies them by S / (1 − G).",
             "Test probabilistic code with hand-calculated exact values and with properties, using a tolerance.",
           ],
         },
@@ -2198,6 +2199,10 @@ function bktTrace(responses, p) {
 ## Attempts to mastery
 
 A useful diagnostic is: *if a learner answers every item correctly, how many items until mastery?* With P(L0) = 0.3, T = 0.1, G = 0.2, S = 0.1, the trace of correct answers is 0.6927, 0.9192, 0.9828, so mastery at 0.95 arrives after **3** correct answers. That is the minimum practice the model will ever demand for this skill. If the number is 1, a single lucky answer can end practice. If it is 15, even a perfect learner is held back.
+
+## Fitting parameters by grid search
+
+The simplest fitting method is a **grid search**: fix P(L0) and P(T), try every G and S in 0.05, 0.10, …, 0.50, and keep the pair with the lowest **log loss** (Module 8): the mean of −ln *p* for correct answers and −ln(1 − *p*) for incorrect ones, where *p* is the predicted P(correct). Predict each answer *before* updating with it. Production tools use expectation maximisation, but a grid lets you run a **parameter recovery check**: simulate learners from known parameters, fit, and confirm you get them back. In the exercise, 400 synthetic learners with 12 answers each (G = 0.2, S = 0.1, seed 2026) recover both values.
 
 ## Identifiability: different stories, same data
 
@@ -2224,7 +2229,7 @@ They tell different stories. Model A says many learners arrive knowing the skill
 
 Baker, Corbett and Aleven (2008), in *More accurate student modeling through contextual estimation of slip and guess probabilities*, called a model **theoretically degenerate** when its guess or slip parameter exceeds 0.5. A guess above 0.5 says learners who do *not* know the skill usually answer correctly. A slip above 0.5 says learners who *do* know it usually answer wrongly. Either breaks the meaning of "knowing".
 
-A related check: the model only treats correct answers as evidence *for* knowing when 1 − S > G, that is, G + S < 1. If G + S ≥ 1, a correct answer leaves P(L) the same or *lowers* it, which is absurd.
+A related check: the model only treats correct answers as evidence *for* knowing when 1 − S > G, that is, G + S < 1. If G + S ≥ 1, the evidence step (the posterior) after a correct answer leaves P(L) the same or *lowers* it, which is absurd. The learning transition may still add a little, but none of that comes from the answer.
 
 Practical plausibility checks for fitted parameters:
 
@@ -2238,7 +2243,7 @@ Practical plausibility checks for fitted parameters:
 Accepting fitted parameters because the fit statistic improved. Fitting procedures happily return degenerate values when the data are noisy, the skill is mis-specified in the Q-matrix, or items vary widely in difficulty. Treat implausible parameters as a symptom: inspect the items and the skill definition before you use them for decisions.
 :::
 
-## Real-world application
+## Gate every refit
 
 Run these checks as an automated gate whenever parameters are refitted, and refuse to deploy a parameter set that fails. Log the failure with the skill id, so content authors can look at the items. This is cheaper and safer than discovering, weeks later, that a skill was being "mastered" after one lucky answer.`,
           keyTerms: [
@@ -2267,7 +2272,11 @@ Run these checks as an automated gate whenever parameters are refitted, and refu
    - \`"slip-degenerate"\` if \`pS > 0.5\`
    - \`"no-evidence"\` if \`pG + pS >= 1\`
    Return \`[]\` for plausible parameters.
-2. \`attemptsToMastery(p, threshold, maxAttempts)\`: starting from \`p.pL0\`, apply correct answers until P(L) is at least \`threshold\`. Return the number of answers used (0 if \`pL0\` already meets it), or \`-1\` if the threshold is not reached within \`maxAttempts\`.`,
+2. \`attemptsToMastery(p, threshold, maxAttempts)\`: starting from \`p.pL0\`, apply correct answers until P(L) is at least \`threshold\`. Return the number of answers used (0 if \`pL0\` already meets it), or \`-1\` if the threshold is not reached within \`maxAttempts\`.
+3. \`sequenceLogLoss(sequences, p)\`: \`sequences\` is an array of learners' answer arrays (\`true\` for correct). For each learner start at \`p.pL0\`; for each answer predict P(correct) = P(L)(1 − S) + (1 − P(L))G, add −ln(prediction) if correct or −ln(1 − prediction) if not, then update with \`bktUpdate\`. Return the mean over all answers.
+4. \`fitGuessSlip(sequences, pL0, pT)\`: try every \`pG\` and \`pS\` in 0.05, 0.10, …, 0.50 (compute each as \`i / 20\`), with \`pL0\` and \`pT\` fixed, and return \`{ pG, pS }\` with the lowest \`sequenceLogLoss\`. Loop \`pG\` in the outer loop and keep the first best on ties.
+
+\`mulberry32\` and \`simulateSequences(p, nLearners, nItems, rng)\` are also provided, so you can run a parameter recovery check.`,
             starter: `function bktUpdate(pL, correct, p) {
   const posterior = correct
     ? (pL * (1 - p.pS)) / (pL * (1 - p.pS) + (1 - pL) * p.pG)
@@ -2281,6 +2290,39 @@ function plausibilityIssues(p) {
 
 function attemptsToMastery(p, threshold, maxAttempts) {
   return 1;
+}
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function simulateSequences(p, nLearners, nItems, rng) {
+  const out = [];
+  for (let i = 0; i < nLearners; i++) {
+    let known = rng() < p.pL0;
+    const seq = [];
+    for (let j = 0; j < nItems; j++) {
+      seq.push(rng() < (known ? 1 - p.pS : p.pG));
+      if (!known && rng() < p.pT) known = true;
+    }
+    out.push(seq);
+  }
+  return out;
+}
+
+function sequenceLogLoss(sequences, p) {
+  return 0;
+}
+
+function fitGuessSlip(sequences, pL0, pT) {
+  return { pG: 0.05, pS: 0.05 };
 }`,
             solution: `function bktUpdate(pL, correct, p) {
   const posterior = correct
@@ -2308,6 +2350,59 @@ function attemptsToMastery(p, threshold, maxAttempts) {
     n += 1;
   }
   return n;
+}
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function simulateSequences(p, nLearners, nItems, rng) {
+  const out = [];
+  for (let i = 0; i < nLearners; i++) {
+    let known = rng() < p.pL0;
+    const seq = [];
+    for (let j = 0; j < nItems; j++) {
+      seq.push(rng() < (known ? 1 - p.pS : p.pG));
+      if (!known && rng() < p.pT) known = true;
+    }
+    out.push(seq);
+  }
+  return out;
+}
+
+function sequenceLogLoss(sequences, p) {
+  let total = 0;
+  let n = 0;
+  for (const seq of sequences) {
+    let pL = p.pL0;
+    for (const correct of seq) {
+      const pred = pL * (1 - p.pS) + (1 - pL) * p.pG;
+      total += correct ? -Math.log(pred) : -Math.log(1 - pred);
+      n += 1;
+      pL = bktUpdate(pL, correct, p);
+    }
+  }
+  return total / n;
+}
+
+function fitGuessSlip(sequences, pL0, pT) {
+  let best = null;
+  for (let i = 1; i <= 10; i++) {
+    for (let j = 1; j <= 10; j++) {
+      const pG = i / 20;
+      const pS = j / 20;
+      const loss = sequenceLogLoss(sequences, { pL0, pT, pG, pS });
+      if (best === null || loss < best.loss) best = { pG, pS, loss };
+    }
+  }
+  return { pG: best.pG, pS: best.pS };
 }`,
             tests: [
               {
@@ -2330,10 +2425,23 @@ function attemptsToMastery(p, threshold, maxAttempts) {
                 name: "returns -1 when mastery is unreachable",
                 check: "attemptsToMastery({pL0:0,pT:0,pG:0.2,pS:0.1}, 0.95, 50) === -1",
               },
+              {
+                name: "log loss predicts before updating",
+                check: "Math.abs(sequenceLogLoss([[true, false]], {pL0:0.3,pT:0.1,pG:0.2,pS:0.1}) - (-Math.log(0.41) - Math.log(1 - (0.6927 * 0.9 + 0.3073 * 0.2))) / 2) < 1e-3",
+              },
+              {
+                name: "grid search recovers G = 0.2, S = 0.1 (seed 2026)",
+                check: "(() => { const d = simulateSequences({pL0:0.3,pT:0.1,pG:0.2,pS:0.1}, 400, 12, mulberry32(2026)); const f = fitGuessSlip(d, 0.3, 0.1); return Math.abs(f.pG - 0.2) <= 0.05 + 1e-9 && Math.abs(f.pS - 0.1) <= 0.05 + 1e-9; })()",
+              },
+              {
+                name: "grid search recovers G = 0.35, S = 0.05 (seed 7)",
+                check: "(() => { const d = simulateSequences({pL0:0.3,pT:0.1,pG:0.35,pS:0.05}, 400, 12, mulberry32(7)); const f = fitGuessSlip(d, 0.3, 0.1); return Math.abs(f.pG - 0.35) <= 0.05 + 1e-9 && Math.abs(f.pS - 0.05) <= 0.05 + 1e-9; })()",
+              },
             ],
             hints: [
               "Push issue codes in the stated order with separate if statements, not else-if.",
               "In attemptsToMastery, loop while pL is below the threshold, and stop with -1 once you have used maxAttempts answers.",
+              "In sequenceLogLoss, compute the prediction from pL first, add its cost, and only then call bktUpdate.",
             ],
           },
           check: [
@@ -2342,17 +2450,17 @@ function attemptsToMastery(p, threshold, maxAttempts) {
               scenario: "A refit of a true/false skill returns P(L0) = 0.2, P(T) = 0.08, P(G) = 0.62, P(S) = 0.12. The log-likelihood improved on the old parameters.",
               prompt: "What should the deployment gate do?",
               options: [
-                "Reject it: the guess parameter is degenerate, so investigate the items and skill tags",
+                "Reject it: P(G) is degenerate, so check the items and skill tags",
                 "Set P(G) to 0.5 and deploy",
                 "Accept it: the fit improved, so the parameters must be better",
-                "Accept it but raise the mastery threshold to 0.99",
+                "Accept it but raise the mastery threshold to 0.99 to offset the guessing",
               ],
               answer: 0,
               feedback: [
                 "Correct: P(G) > 0.5 means unlearned learners usually answer correctly, which contradicts the model's meaning.",
                 "Clamping hides the symptom; find out why the data push G so high.",
                 "Fit and meaning are different things; degenerate fits are common with noisy or mis-specified skills.",
-                "A threshold change does not repair a broken parameter.",
+                "A threshold change does not repair a broken parameter: with G above 0.5 the model's meaning is already wrong.",
               ],
               explain: "Degenerate parameters signal a problem with the data, items or skill definition. Gate them out and investigate.",
             },
@@ -2391,7 +2499,7 @@ function attemptsToMastery(p, threshold, maxAttempts) {
           {
             type: "debug",
             language: "javascript",
-            prompt: "This BKT update gives values that are too high after correct answers. Click the faulty line.",
+            prompt: "With P(L) = 0.3, G = 0.2, S = 0.1 and T = 0.1, this BKT update returns about 0.26 after a correct answer, lower than where it started. Click the faulty line.",
             code: `function bktUpdate(pL, correct, p) {
   const post = correct
     ? (pL * p.pS) / (pL * p.pS + (1 - pL) * p.pG)
@@ -2400,7 +2508,7 @@ function attemptsToMastery(p, threshold, maxAttempts) {
 }`,
             answerLine: 3,
             fix: "    ? (pL * (1 - p.pS)) / (pL * (1 - p.pS) + (1 - pL) * p.pG)",
-            explain: "After a correct answer, the learned route is \"knew it and did not slip\", with probability 1 − S, not S.",
+            explain: "After a correct answer, the learned route is \"knew it and did not slip\", with probability 1 − S, not S. With S small the faulty line makes a correct answer look like evidence against knowing: from 0.3 it gives about 0.26 instead of 0.69.",
           },
           {
             type: "single",
@@ -2419,13 +2527,14 @@ function attemptsToMastery(p, threshold, maxAttempts) {
             type: "order",
             prompt: "Put the steps of one BKT update in order.",
             items: [
-              "Read the current P(L) and the skill's parameters",
-              "Observe whether the answer was correct",
+              "Receive the answer event for an item",
+              "Look up the item's skill in the Q-matrix",
+              "Read that skill's current P(L) and parameters",
               "Compute P(L | answer) with Bayes' rule",
               "Apply the learning transition with P(T)",
               "Store the new P(L) with the parameter version",
             ],
-            explain: "Evidence is applied to the belief at the time of answering, then learning is applied, then the result is stored with its version for audit.",
+            explain: "Each step needs the previous one: the event names the item, the Q-matrix gives its skill, the skill gives the prior and parameters, Bayes' rule needs the prior, the transition is applied to the posterior, and the result is stored with its version for audit.",
           },
           {
             type: "multi",
@@ -2450,16 +2559,16 @@ function attemptsToMastery(p, threshold, maxAttempts) {
             scenario: "Two fitted BKT models for the same skill have almost identical log-likelihood on historical data. Model A has P(L0) = 0.4, P(G) = 0.2. Model B has P(L0) = 0.16, P(G) = 0.4. Both have T = 0.1 and S = 0.1.",
             prompt: "What is the most defensible way to choose?",
             options: [
-              "Pick at random; they are equivalent",
-              "Always choose the model with the lower P(L0)",
-              "Use knowledge of the items, such as how guessable the format is, to judge which parameters are plausible",
+              "Pick at random, since equal fit means equivalent models",
+              "Choose the model with the lower P(L0), as the safer prior",
+              "Judge which is plausible from the item format",
               "Average the two parameter sets",
             ],
             answer: 2,
             feedback: [
-              "They make different mastery decisions, so the choice matters.",
-              "There is no general rule favouring lower prior knowledge.",
-              "Correct: when data cannot distinguish models, prior knowledge about the items should.",
+              "They make different mastery decisions, so equal fit does not make them equivalent.",
+              "A lower prior is not automatically safer: it only means more practice, and the data cannot tell you it is right.",
+              "Correct: when data cannot distinguish models, knowledge of the items, such as how guessable the format is, should decide which parameters are plausible.",
               "Averaging parameters produces a third model with no particular justification.",
             ],
             explain: "This is the identifiability problem. Use what you know about the items and population to constrain the parameters.",
@@ -2491,6 +2600,10 @@ function attemptsToMastery(p, threshold, maxAttempts) {
             "Explain why the size of K trades responsiveness against stability",
           ],
           body: `BKT tracks a probability per skill but treats every item in a skill as equally hard. The **Elo rating system**, devised by Arpad Elo for rating chess players, takes a different view: every learner has a **skill** rating, every item has a **difficulty** rating, and each answer is a "match" between the two. Radek Pelánek's survey *Applications of the Elo rating system in adaptive educational systems* (Computers & Education, 2016) describes how this idea is used to estimate learner skill and item difficulty on the fly.
+
+## Maths you need: e, ln and log-odds
+
+This module uses the exponential function e^x (e ≈ 2.718) and its inverse, the natural logarithm ln x. If P is a probability, P / (1 − P) is its **odds** and ln(P / (1 − P)) is its **log-odds**, also called the logit. The **logistic function** 1 / (1 + e^-x) turns log-odds x back into a probability: x = 0 gives 0.5, x = 1 gives about 0.73 and x = −1 gives about 0.27.
 
 ## The expected score
 
@@ -2553,7 +2666,7 @@ K controls how fast ratings move. A large K reacts quickly to new evidence but b
 Updating the item difficulty in the same direction as the learner's skill (\`d + K * surprise\`). A correct answer is evidence that the learner is stronger *and* that the item is easier, so the two updates must have opposite signs. The error produces plausible-looking numbers, so test it explicitly: with the same K, θ + *d* should be unchanged by an update.
 :::
 
-## Real-world application
+## Where Elo fits
 
 Elo-style models are popular in practice systems with large item banks, such as vocabulary or geography practice, because they need no separate calibration study: item difficulties are learned from the same answers that update learners. They estimate a single skill per learner (or per topic), so they say less than BKT about *which* KC is missing, and they assume ability changes gradually, which suits practice better than high-stakes testing.`,
           keyTerms: [
@@ -2622,7 +2735,7 @@ function eloUpdate(theta, difficulty, correct, K) {
                 "Zero, because the learner was expected to fail",
                 "Smaller, because harder items count less",
                 "The same, because both answers were correct",
-                "Much larger, because the correct answer was more surprising",
+                "Larger: the success was more surprising",
               ],
               answer: 3,
               feedback: [
@@ -2778,14 +2891,14 @@ function abilityForTarget(p, a, b) {
               type: "single",
               prompt: "Fitted 2PL parameters show an item with a = −0.4. What is the most likely explanation?",
               options: [
-                "The item is mis-keyed or confusing, so stronger learners tend to get it wrong",
+                "It is probably mis-keyed or misleading",
                 "The item is very hard",
                 "The item is very easy",
                 "Negative discrimination is normal for multiple-choice items",
               ],
               answer: 0,
               feedback: [
-                "Correct: negative discrimination means success falls as ability rises, which points to a flawed item.",
+                "Correct: negative discrimination means success falls as ability rises, so stronger learners tend to get it wrong. That points to a wrong key or a confusing item.",
                 "Hardness is about b, not the sign of a.",
                 "Easiness is about b, not the sign of a.",
                 "It is not normal; it is a red flag to investigate.",
@@ -2857,6 +2970,25 @@ For a weak learner (θ = −1) the easy item i1 is most informative. At θ = 0 a
 If i4 has already been answered, the selector at θ = 0 should move on to i2. A selector that forgets to exclude answered items will serve the same "best" item again and again.
 :::
 
+## Fisher information, test information and standard error
+
+Item information is the **Fisher information** one response carries about θ. Information adds up across items, so the **test information** is the sum, and it sets the **standard error** of θ:
+
+\`\`\`text
+I_test(θ) = I_1(θ) + I_2(θ) + ... + I_n(θ)
+SE(θ) ≈ 1 / sqrt(I_test(θ))
+\`\`\`
+
+From the table, items i2, i4 and i5 at θ = 0 give 0.355 + 0.420 + 0.240 = 1.015, so SE ≈ 0.99: θ is still very uncertain. Adaptive tests often stop once SE falls below a target; 0.3 needs a test information of about 11.
+
+The **3PL** model adds a guessing floor *c*: P(θ) = c + (1 − c) / (1 + e^-a(θ − b)). Its information is:
+
+\`\`\`text
+I(θ) = a^2 * (P - c)^2 * (1 - P) / ((1 - c)^2 * P)
+\`\`\`
+
+Guessing lowers information and moves the peak above *b*: for *a* = 1.2, *b* = 0.2, *c* = 0.25, information at θ = *b* is 0.216 (0.360 without guessing), peaking at about 0.223 near θ = 0.46.
+
 ## Practical constraints
 
 Pure maximum information has well-known side effects, and real selectors add constraints:
@@ -2867,19 +2999,23 @@ Pure maximum information has well-known side effects, and real selectors add con
 
 ## Testing is not practice
 
-Maximum information targets P ≈ 0.5 for a 1PL item: the learner fails about half the time. That is efficient for *measuring*, but practice has a different goal: *learning*, with motivation that depends partly on success. Many practice systems therefore choose items at a target success probability other than 0.5, using the inverse formula from the previous lesson to find the matching difficulty. Which target works best depends on the domain, the learners and the item format. Treat it as a parameter to evaluate rather than a settled fact.
+Maximum information targets P ≈ 0.5 for a 1PL item: the learner fails about half the time. That is efficient for *measuring*, but practice aims at *learning*, with motivation that depends partly on success. Many practice systems therefore target a different success probability. Which target works best depends on the domain, the learners and the item format, so treat it as a parameter to evaluate.
+
+## From a chosen skill to a chosen item
+
+The decision model picks a *skill*, but the interface needs an *item*. Reuse the adaptive-testing machinery with a practice goal: keep the items the Q-matrix tags with that skill, drop answered items, and pick the one whose predicted success probability is closest to your target, breaking ties by id. The exercise's \`nextItem\` does this.
 
 :::warning Common mistake
 Copying an adaptive-testing selector into a practice tool unchanged. A test wants precise measurement quickly; practice wants learning, sustained effort and coverage of the curriculum. Decide which goal your selector serves and say so in the design document.
-:::
-
-## Real-world application
-
-Computerised adaptive tests use information-based selection with exposure and content constraints to shorten tests while keeping precision. In a practice engine you can reuse the same machinery, but with a target-probability rule and a skill filter supplied by the decision model.`,
+:::`,
           keyTerms: [
             {
               term: "Item information",
               definition: "For the 2PL, a²P(1 − P): how much an item reduces uncertainty about ability at a given θ.",
+            },
+            {
+              term: "Test information and standard error",
+              definition: "Test information is the sum of item information over the items answered; the standard error of θ is about 1 divided by its square root.",
             },
             {
               term: "Exposure control",
@@ -2897,7 +3033,8 @@ Computerised adaptive tests use information-based selection with exposure and co
             prompt: `Implement:
 
 1. \`info2pl(theta, a, b)\` returning 2PL item information.
-2. \`selectMaxInfo(theta, items, answeredIds)\` returning the \`id\` of the unanswered item with the highest information at \`theta\`. Items are \`{ id, a, b }\`. If two items tie, keep the one that comes first in \`items\`. Return \`null\` if every item has been answered.`,
+2. \`selectMaxInfo(theta, items, answeredIds)\` returning the \`id\` of the unanswered item with the highest information at \`theta\`. Items are \`{ id, a, b }\`. If two items tie, keep the one that comes first in \`items\`. Return \`null\` if every item has been answered.
+3. \`nextItem(skill, items, theta, target, answeredIds)\` for practice. Items are \`{ id, skill, a, b }\`. Among unanswered items whose \`skill\` matches, return the \`id\` whose 2PL success probability at \`theta\` is closest to \`target\`. If two items are equally close, return the alphabetically first id. Return \`null\` if no item qualifies.`,
             starter: `function info2pl(theta, a, b) {
   const p = 1 / (1 + Math.exp(-a * (theta - b)));
   return p;
@@ -2905,6 +3042,10 @@ Computerised adaptive tests use information-based selection with exposure and co
 
 function selectMaxInfo(theta, items, answeredIds) {
   return items[0].id;
+}
+
+function nextItem(skill, items, theta, target, answeredIds) {
+  return null;
 }`,
             solution: `function info2pl(theta, a, b) {
   const p = 1 / (1 + Math.exp(-a * (theta - b)));
@@ -2919,6 +3060,21 @@ function selectMaxInfo(theta, items, answeredIds) {
     const info = info2pl(theta, item.a, item.b);
     if (info > bestInfo) {
       bestInfo = info;
+      best = item.id;
+    }
+  }
+  return best;
+}
+
+function nextItem(skill, items, theta, target, answeredIds) {
+  let best = null;
+  let bestDiff = Infinity;
+  for (const item of items) {
+    if (item.skill !== skill || answeredIds.includes(item.id)) continue;
+    const p = 1 / (1 + Math.exp(-item.a * (theta - item.b)));
+    const diff = Math.abs(p - target);
+    if (diff < bestDiff || (diff === bestDiff && item.id < best)) {
+      bestDiff = diff;
       best = item.id;
     }
   }
@@ -2941,10 +3097,23 @@ function selectMaxInfo(theta, items, answeredIds) {
                 name: "returns null when all items are answered",
                 check: "selectMaxInfo(0, [{id:'x',a:1,b:0}], ['x']) === null",
               },
+              {
+                name: "nextItem keeps only the chosen skill and picks the item nearest the target",
+                check: "(() => { const bank = [{id:'a1',skill:'add',a:1,b:0},{id:'a2',skill:'add',a:1,b:-1},{id:'e1',skill:'eq',a:1,b:-1.1}]; return nextItem('add', bank, 0, 0.75, []) === 'a2' && nextItem('eq', bank, 0, 0.75, []) === 'e1'; })()",
+              },
+              {
+                name: "nextItem skips answered items",
+                check: "(() => { const bank = [{id:'a1',skill:'add',a:1,b:0},{id:'a2',skill:'add',a:1,b:-1},{id:'e1',skill:'eq',a:1,b:-1.1}]; return nextItem('add', bank, 0, 0.75, ['a2']) === 'a1'; })()",
+              },
+              {
+                name: "nextItem breaks ties by id and returns null when nothing qualifies",
+                check: "(() => { const bank = [{id:'b2',skill:'s',a:1,b:0},{id:'b1',skill:'s',a:1,b:0}]; return nextItem('s', bank, 0, 0.7, []) === 'b1' && nextItem('s', bank, 0, 0.7, ['b1','b2']) === null && nextItem('t', bank, 0, 0.7, []) === null; })()",
+              },
             ],
             hints: [
               "Information is a * a * p * (1 - p).",
               "Loop over items, skip those in answeredIds, and track the best id with a strict > comparison so earlier items win ties.",
+              "In nextItem, compare Math.abs(p - target) and, on an exact tie, keep the smaller id.",
             ],
           },
           check: [
@@ -2954,14 +3123,14 @@ function selectMaxInfo(theta, items, answeredIds) {
               prompt: "What is a reasonable design response?",
               options: [
                 "Remove all items with P below 0.9",
-                "Select items at a higher target success probability and evaluate the effect",
+                "Raise the target success rate and test it",
                 "Hide correctness feedback so learners cannot tell",
                 "Switch to selecting the hardest available item",
               ],
               answer: 1,
               feedback: [
                 "Only very easy items would remove most of the learning challenge.",
-                "Correct: maximum information targets P ≈ 0.5, which suits measurement more than practice. A different target is a design parameter to test.",
+                "Correct: maximum information targets P ≈ 0.5, which suits measurement more than practice. A higher target success probability is a design parameter to evaluate.",
                 "Hiding feedback removes a key learning mechanism and is not honest.",
                 "Harder items would lower success further.",
               ],
@@ -3066,6 +3235,19 @@ function selectMaxInfo(theta, items, answeredIds) {
               "That would need a surprise of −1.",
             ],
             explain: "θ_new = θ + K(y − P) = 0.5 + 0.4 × (0 − 0.5) = 0.3.",
+          },
+          {
+            type: "single",
+            prompt: "A learner has answered three items whose information at the current θ is 0.36, 0.64 and 1.00. What is the standard error of θ?",
+            options: ["0.71", "0.50", "1.41", "1.22"],
+            answer: 0,
+            feedback: [
+              "Correct: test information is 0.36 + 0.64 + 1.00 = 2.0, and SE = 1 / √2.0 ≈ 0.71.",
+              "That is 1 / 2.0: the square root is missing.",
+              "That is √2.0, the reciprocal of the standard error.",
+              "That uses the mean item information, about 0.67, instead of the sum.",
+            ],
+            explain: "Test information is the sum of item information; SE(θ) ≈ 1 / √I_test(θ) = 1 / √2.0 ≈ 0.71.",
           },
         ],
       },
@@ -3548,16 +3730,16 @@ Teachers trust policies they can predict. A short list of ordered rules, each pr
               prompt: "Why might accuracy during practice fall when you switch from blocked to interleaved practice, even if learning improves?",
               options: [
                 "Blocked practice measures accuracy incorrectly",
-                "Interleaving uses harder items",
-                "Interleaving removes feedback",
-                "Learners must now decide which procedure each problem needs, which makes practice harder",
+                "Interleaving uses harder items than blocked practice does",
+                "Interleaving delays feedback until the end of each mixed set",
+                "Learners must now choose the method for each problem",
               ],
               answer: 3,
               feedback: [
                 "Blocked accuracy is measured correctly but can overstate what learners will do on mixed tests.",
                 "The items can be identical; only their order changes.",
-                "Feedback is unaffected by order.",
-                "Correct: choosing the strategy is an extra demand, which lowers in-practice accuracy.",
+                "Feedback is unaffected by order; interleaved items can be marked straight away, just as blocked ones are.",
+                "Correct: choosing the strategy is an extra demand, which makes practice harder and lowers in-practice accuracy.",
               ],
               explain: "Interleaving adds the demand of identifying the problem type, so practice feels harder even when later performance benefits.",
             },
@@ -3620,17 +3802,17 @@ Teachers trust policies they can predict. A short list of ordered rules, each pr
               "Only offer skills whose prerequisites are mastered",
               "Always offer the skill with the most items",
               "Prefer the eligible skill with the lowest P(L)",
-              "Break ties by skill id",
+              "Prefer the eligible skill with the highest P(L)",
             ],
-            answers: [0, 1, 3, 4],
+            answers: [0, 1, 3],
             feedback: [
               "Correct: this adds interleaving.",
               "Correct: prerequisites gate eligibility.",
               "Item count is a content property, not a learning need.",
               "Correct: the weakest eligible skill has most to gain.",
-              "Correct: deterministic tie-breaking makes the policy testable and explainable.",
+              "Highest P(L) offers the skill the learner nearly has; the module's policy is weakest-first, so the lowest P(L) wins.",
             ],
-            explain: "Eligibility from mastery and prerequisites, weakest-first, interleaving and deterministic ties.",
+            explain: "Eligibility from mastery and prerequisites, weakest-first, interleaving and deterministic tie-breaking.",
           },
           {
             type: "scenario",
@@ -3638,14 +3820,14 @@ Teachers trust policies they can predict. A short list of ordered rules, each pr
             prompt: "What is the most defensible interpretation?",
             options: [
               "Interleaving harms learning and should be removed immediately",
-              "Interleaving makes practice harder, so slower in-practice progress does not show that learning got worse; an independent delayed test is needed",
+              "Harder practice slows in-practice progress; run an independent delayed test",
               "Learners are guessing more",
               "The BKT parameters must be degenerate",
             ],
             answer: 1,
             feedback: [
               "That conclusion uses the system's own estimate as the outcome, which is circular.",
-              "Correct: in-practice accuracy and the system's own mastery estimates are not independent measures of learning.",
+              "Correct: slower in-practice progress does not show that learning got worse, because in-practice accuracy and the system's own estimates are not independent measures.",
               "There is no evidence of more guessing; harder practice is a simpler explanation.",
               "Slower rises do not imply G or S above 0.5.",
             ],
@@ -3727,7 +3909,7 @@ They fit badly when the reward is slow (end-of-term outcomes), when the reward i
 Optimising engagement because it is easy to measure. A bandit rewarded for session length will learn to show whatever keeps learners clicking, which may be the easiest items or the most entertaining hints, not the ones that teach. The algorithm will optimise exactly the reward you give it, so choose the reward as carefully as you would choose a test.
 :::
 
-## Real-world application
+## A realistic first bandit
 
 A realistic first use in a practice engine is choosing between two or three teacher-approved explanations or hint wordings for the same step, with a floor on quality, a dashboard showing allocation and results, and a teacher's ability to switch it off. The next lesson covers the ethical safeguards that should surround even this low-risk use.`,
           keyTerms: [
@@ -3830,7 +4012,7 @@ function chooseArm(arms, epsilon, rng) {
               options: [
                 "Choosing whether to show any hints at all to a class before an exam",
                 "Choosing pass or fail marks for a graded assessment",
-                "Choosing between three teacher-approved wordings of the same hint, rewarded by next-step success",
+                "Picking one of three approved hint wordings by next-step success",
                 "Choosing items to maximise time spent in the app",
               ],
               answer: 2,
@@ -3903,7 +4085,7 @@ Verdict: this is research. It needs ethics review, information for families, sch
 Assuming that because the platform's terms of service mention "improving our services", any experiment is covered. Terms of service do not give you the ethical or, in many settings, the legal basis to run research on learners. Ask whether the people affected would reasonably expect this, and get proper review when in doubt.
 :::
 
-## Real-world application
+## Keep an experiment register
 
 Write an **experiment register** for your prototype: each live comparison, its options, its reward, its safeguards, who approved it and when it ends. It costs little, makes audits straightforward, and is the first thing a school or ethics committee will want to see. Designing the full pilot study around an adaptive tool, including consent and outcome measures, is covered in [Build an Educational Tool Pilot](#/course/build-an-educational-tool-pilot).`,
           keyTerms: [
@@ -4125,7 +4307,7 @@ function eloStep(learner, item, correct, alpha, beta) {
               scenario: "A team proposes initialising each new learner's ability from the average ability of previous learners in the same postcode, to \"start them at the right level\".",
               prompt: "What is the strongest objection?",
               options: [
-                "It encodes a group average into individual predictions, so identical answers lead to different practice, and it uses personal data the decision does not need",
+                "It gives individuals a group average, so identical answers get different practice, and it uses personal data the decision does not need",
                 "Averages cannot be computed for small postcodes",
                 "Postcodes change too often",
                 "It would make the Elo step size too large",
@@ -4282,7 +4464,7 @@ P(correct at k) = (1 - S) - (1 - S - G) * (1 - L0) * (1 - T)^k
 \`\`\`
 
 :::example Worked example: validating the simulator
-With P(L0) = 0.3, T = 0.1, G = 0.2, S = 0.1, theory predicts 0.410 for the first item and 0.579 for the fifth (*k* = 4). Simulating 2,000 learners with seed 99 gave 0.399 for the first item and 0.589 for the fifth. Both are within about 0.01, which is the size of sampling error you expect with 2,000 learners. A bug, such as applying the transition before the answer, would shift the first-item accuracy noticeably above 0.41.
+With P(L0) = 0.3, T = 0.1, G = 0.2, S = 0.1, theory predicts 0.410 for the first item and 0.579 for the fifth (*k* = 4). Simulating 2,000 five-item learners from one generator seeded with 99 gave 0.4215 for the first item and 0.5885 for the fifth. Both are within about 0.01, which is the size of sampling error you expect with 2,000 learners. A bug, such as applying the transition before the answer, would shift the first-item accuracy noticeably above 0.41.
 :::
 
 ## Making learners more varied
@@ -4300,7 +4482,7 @@ Each extension is a hypothesis about real learners. Add them because they test s
 Using real learners' records as "test data" for a prototype because they are easier to obtain than designing a simulator. Real records are personal data: using them needs a lawful basis, minimisation and protection, which is the subject of [Privacy-Aware Learning Analytics](#/course/privacy-aware-learning-analytics). For building and debugging a prototype, synthetic learners are safer and more useful, because you control and can see their true state.
 :::
 
-## Real-world application
+## Other uses of a simulator
 
 Teams use simulation to choose thresholds, check that a policy never gets stuck (for example, a learner with very low T who is never allowed to move on and never flagged to a teacher), and produce test fixtures for the decision service. Keep the simulator, its seeds and its parameters in version control next to the policy, so every claim in your design document can be regenerated.`,
           keyTerms: [
@@ -4400,14 +4582,14 @@ function simulateLearner(p, nItems, rng) {
                 "How many items the policy served",
                 "How long the code takes to run",
                 "The log loss of the learner model",
-                "Whether the learner was truly in the learned state when the policy stopped",
+                "The learner's true hidden state",
               ],
               answer: 3,
               feedback: [
                 "Item counts can be measured for real learners too.",
                 "Run time is measurable anywhere.",
                 "Log loss can be computed on real responses.",
-                "Correct: the simulator knows the hidden state because it created it.",
+                "Correct: the simulator knows whether each learner was really in the learned state when the policy stopped, because it created that state.",
               ],
               explain: "Synthetic learners expose their true hidden state, so you can check mastery decisions against the truth.",
             },
@@ -4600,14 +4782,14 @@ function bktPredictions(responses, p) {
               scenario: "A colleague's notebook updates BKT on each answer and then computes P(correct) for that same answer. The resulting log loss is far better than any published model.",
               prompt: "What is wrong?",
               options: [
-                "The prediction has seen the answer it is predicting (leakage)",
+                "Leakage: it has seen the answer",
                 "BKT cannot be evaluated with log loss",
                 "Nothing; BKT is simply very good",
                 "Log loss should be replaced by accuracy",
               ],
               answer: 0,
               feedback: [
-                "Correct: predict from the state before the update, then update.",
+                "Correct: the prediction has seen the answer it is predicting. Predict from the state before the update, then update.",
                 "Log loss is a standard metric for BKT predictions.",
                 "Results that look too good usually signal leakage.",
                 "Accuracy would hide the problem, not fix it.",
@@ -4650,17 +4832,17 @@ Compare two policies for one skill:
 - **Fixed:** every learner gets 20 items.
 - **Adaptive:** run BKT on the learner's answers and stop when P(L) ≥ 0.95, with a cap of 30 items.
 
-For each synthetic learner, record how many items they received and whether they were *truly* in the learned state when practice ended. Use the same seed for both policies, so each policy faces the same population of starting states.
+For each synthetic learner, record how many items they received and whether they were *truly* in the learned state when practice ended. To make both policies face the same starting states, give each learner its own generator, for example \`mulberry32(seed * 100003 + i)\` for learner \`i\`, and create it afresh for each policy. Reusing one seeded stream for a whole run is not enough: the two policies draw different numbers of random values per learner, so their streams drift apart after the first learner. In one check (seed 1, 500 learners, adaptive policy against 20 fixed items), a shared stream gave the same starting state for only 58% of learners; per-learner generators gave 100%.
 
 :::example Worked example: matched simulation
-Learners generated from P(L0) = 0.3, T = 0.1, G = 0.2, S = 0.1, and the adaptive policy using those same parameters. Five seeds, 500 learners each:
+Learners generated from P(L0) = 0.3, T = 0.1, G = 0.2, S = 0.1, and the adaptive policy using those same parameters. Seeds 1 to 5, 500 learners each, one generator per learner as above:
 
 | Policy | Mean items per learner | Share truly learned at stop |
 |---|---|---|
-| Fixed, 20 items | 20 | 0.88 to 0.93 |
-| Adaptive, stop at 0.95 | 9.4 to 9.7 | 0.93 to 0.96 |
+| Fixed, 20 items | 20 | 0.88 to 0.94 |
+| Adaptive, stop at 0.95 | 8.9 to 9.9 | 0.93 to 0.95 |
 
-The adaptive policy used about half the items and stopped with at least as many learners truly in the learned state. Reporting a range across seeds, rather than one run, shows how much of the difference is noise.
+The adaptive policy used about half the items and stopped with at least as many learners truly in the learned state: on each seed its share was higher than the fixed policy's on the same learners. Reporting a range across seeds, rather than one run, shows how much of the difference is noise.
 :::
 
 ## The circularity problem
@@ -4671,9 +4853,9 @@ The honest response is to test the policy against learners generated by a **diff
 
 | Simulated world (true parameters) | Adaptive mean items | Adaptive share truly learned | Fixed share truly learned |
 |---|---|---|---|
-| Matches the policy | 9.4 to 9.7 | 0.93 to 0.96 | 0.88 to 0.93 |
-| Guessing is easier than assumed (true G = 0.35) | 7.9 to 8.5 | 0.85 to 0.88 | 0.88 to 0.93 |
-| Learning is slower than assumed (true T = 0.03) | 14.9 to 15.8 | 0.68 to 0.70 | 0.63 to 0.64 |
+| Matches the policy | 8.9 to 9.9 | 0.93 to 0.95 | 0.88 to 0.94 |
+| Guessing is easier than assumed (true G = 0.35) | 7.7 to 8.6 | 0.84 to 0.86 | 0.88 to 0.94 |
+| Learning is slower than assumed (true T = 0.03) | 14.1 to 15.5 | 0.68 to 0.71 | 0.61 to 0.66 |
 
 When guessing is underestimated, lucky answers push P(L) over the threshold too early, and the adaptive policy now stops learners *less* reliably than the fixed sequence. When learning is slower than assumed, both policies leave many learners unlearned; the adaptive policy keeps going longer for struggling learners, but about three in ten still have not learned when it stops or hits the cap. That group should be flagged to a teacher, not silently passed or silently stuck.
 
@@ -4823,15 +5005,15 @@ function summarise(results) {
               type: "single",
               prompt: "Why is a simulation where learners are generated by the same BKT parameters the policy uses weak evidence that the policy works?",
               options: [
-                "The sample size is always too small",
-                "The world behaves exactly as the policy assumes, so the test cannot reveal what happens when the assumptions are wrong",
+                "Simulated samples are usually too small to show a difference",
+                "The world behaves exactly as the policy assumes",
                 "BKT cannot generate data",
                 "Seeds make the results random",
               ],
               answer: 1,
               feedback: [
                 "Sample size can be made large in simulation; that is not the issue.",
-                "Correct: a matched simulation mainly checks internal consistency.",
+                "Correct: a matched simulation mainly checks internal consistency, so it cannot reveal what happens when the assumptions are wrong.",
                 "BKT can be run generatively, as in this module.",
                 "Seeds make results reproducible, not random.",
               ],
@@ -4904,17 +5086,17 @@ function summarise(results) {
             scenario: "You have 400 synthetic learners with 12 answers each. A teammate randomly assigns 80% of all individual answers to training and 20% to testing.",
             prompt: "What is the problem?",
             options: [
-              "80/20 is the wrong ratio",
-              "The test set is too large",
+              "80/20 is the wrong ratio for 400 learners",
+              "The test set is too large to be useful",
               "Synthetic data cannot be split",
-              "The same learners appear in training and test, so results will be optimistic for new learners",
+              "The same learners are in both sets",
             ],
             answer: 3,
             feedback: [
               "The ratio is reasonable; the unit of splitting is the issue.",
               "Size is not the problem.",
               "Synthetic data can and should be split like real data.",
-              "Correct: split by learner so the test set contains only unseen learners.",
+              "Correct: the same learners appear in training and test, so results will be optimistic for new learners. Split by learner.",
             ],
             explain: "Split by learner, because the deployed model will meet learners it has never seen.",
           },
@@ -4924,8 +5106,8 @@ function summarise(results) {
             items: [
               "Validate the simulator against analytical predictions",
               "Run both policies on the same seeded synthetic population",
-              "Repeat across several seeds and record the range",
-              "Re-run with misspecified learner worlds",
+              "Repeat the comparison across several seeds and record the range",
+              "Re-run that multi-seed comparison in misspecified learner worlds",
               "Report assumptions and limits, and plan a pilot",
             ],
             explain: "Check the simulator, compare fairly, measure variation, test robustness, then report honestly and move to a pilot.",
@@ -5006,6 +5188,10 @@ In a small synthetic audit, group A has 4 answers with mean prediction 0.75 and 
 Real audits need far more data per group than this, plus uncertainty estimates, but the shape of the check is the same.
 :::
 
+## Matching means is not enough
+
+Equal mean prediction and observed rate is only the weakest form of calibration, called **calibration-in-the-large**, because errors can cancel. Suppose a model says 0.9 for two answers, one right and one wrong, and 0.1 for two more, also one right and one wrong. The mean prediction is 0.5 and the observed rate is 0.5, a gap of 0, yet each prediction is off by 0.4. So also **bin** the predictions, for example 0–0.2, 0.2–0.4 and so on, and compare the mean prediction with the observed rate inside each bin, separately for each group. Plotting one against the other gives a **reliability diagram**; a well-calibrated model lies close to the diagonal. Each bin needs enough answers, so this check needs more data than the group-level one.
+
 Calibration is one fairness lens among several. You can also compare log loss per group, how many items each group needs to reach mastery, and how often each group is blocked by prerequisites. Different fairness criteria can conflict, so decide which ones matter for your decisions and say why.
 
 ## Feedback loops
@@ -5032,6 +5218,10 @@ Auditing by group needs group labels, which are often sensitive personal data. C
               definition: "Agreement between predicted probabilities and observed outcome rates, overall or within a group.",
             },
             {
+              term: "Calibration-in-the-large",
+              definition: "Only the mean prediction matching the observed rate; the weakest form of calibration, because errors in different ranges can cancel.",
+            },
+            {
               term: "Differential item functioning (DIF)",
               definition: "When an item is harder or easier for one group than another at the same underlying skill level.",
             },
@@ -5047,7 +5237,8 @@ Auditing by group needs group labels, which are often sensitive personal data. C
             prompt: `Implement:
 
 1. \`groupReport(rows)\` for rows \`{ group, pred, correct }\`. Return an object with one key per group containing \`{ n, meanPred, observed, gap }\`, where \`observed\` is the share of correct answers and \`gap = meanPred - observed\`.
-2. \`largestGapGroup(report, minN)\` returning the group name with the largest absolute gap among groups with \`n >= minN\` (ties go to the alphabetically first group), or \`null\` if no group qualifies.`,
+2. \`largestGapGroup(report, minN)\` returning the group name with the largest absolute gap among groups with \`n >= minN\` (ties go to the alphabetically first group), or \`null\` if no group qualifies.
+3. \`binReport(rows, bins)\` for a binned check. Split [0, 1] into \`bins\` equal-width bins; a row goes in bin \`Math.min(bins - 1, Math.floor(pred * bins))\`. Return an array of length \`bins\` whose entries are \`{ n, meanPred, observed, gap }\`, or \`null\` for an empty bin.`,
             starter: `function groupReport(rows) {
   const report = {};
   for (const r of rows) {
@@ -5058,6 +5249,10 @@ Auditing by group needs group labels, which are often sensitive personal data. C
 
 function largestGapGroup(report, minN) {
   return Object.keys(report)[0] || null;
+}
+
+function binReport(rows, bins) {
+  return [];
 }`,
             solution: `function groupReport(rows) {
   const acc = {};
@@ -5084,6 +5279,22 @@ function largestGapGroup(report, minN) {
     if (best === null || Math.abs(report[g].gap) > Math.abs(report[best].gap)) best = g;
   }
   return best;
+}
+
+function binReport(rows, bins) {
+  const acc = Array.from({ length: bins }, () => ({ n: 0, sumPred: 0, correct: 0 }));
+  for (const r of rows) {
+    const k = Math.min(bins - 1, Math.floor(r.pred * bins));
+    acc[k].n += 1;
+    acc[k].sumPred += r.pred;
+    if (r.correct) acc[k].correct += 1;
+  }
+  return acc.map((a) => {
+    if (a.n === 0) return null;
+    const meanPred = a.sumPred / a.n;
+    const observed = a.correct / a.n;
+    return { n: a.n, meanPred, observed, gap: meanPred - observed };
+  });
 }`,
             tests: [
               {
@@ -5098,10 +5309,19 @@ function largestGapGroup(report, minN) {
                 name: "returns null when no group is large enough",
                 check: "largestGapGroup(groupReport([{group:'A',pred:0.5,correct:true}]), 5) === null",
               },
+              {
+                name: "bins reveal miscalibration that a zero overall gap hides",
+                check: "(() => { const rows = [{group:'A',pred:0.9,correct:true},{group:'A',pred:0.9,correct:false},{group:'A',pred:0.1,correct:true},{group:'A',pred:0.1,correct:false}]; const g = groupReport(rows); const b = binReport(rows, 5); return Math.abs(g.A.gap) < 1e-9 && b.length === 5 && Math.abs(b[0].gap + 0.4) < 1e-9 && Math.abs(b[4].gap - 0.4) < 1e-9 && b[1] === null && b[2] === null && b[3] === null; })()",
+              },
+              {
+                name: "a prediction of exactly 1 goes in the last bin",
+                check: "(() => { const b = binReport([{group:'A',pred:1,correct:true},{group:'A',pred:0.85,correct:false}], 5); return b[4].n === 2 && Math.abs(b[4].observed - 0.5) < 1e-9; })()",
+              },
             ],
             hints: [
               "Accumulate n, the sum of predictions and the count of correct answers per group, then divide.",
               "Iterate over sorted group names and use a strict > on absolute gaps so ties keep the alphabetically first group.",
+              "In binReport, build one accumulator per bin with Array.from, then map empty bins to null.",
             ],
           },
           check: [
@@ -5110,14 +5330,14 @@ function largestGapGroup(report, minN) {
               scenario: "An audit on synthetic data shows the learner model under-predicts group B by 0.2. The policy gives learners with low estimates easier items.",
               prompt: "What risk should you flag?",
               options: [
-                "A feedback loop: group B gets fewer hard items, so the evidence that would correct the estimate is never collected",
+                "A self-reinforcing feedback loop",
                 "There is no risk because the average gap across groups is small",
                 "The model is over-confident about group B",
                 "Group B will master skills too quickly",
               ],
               answer: 0,
               feedback: [
-                "Correct: the policy's own choices starve the model of corrective evidence.",
+                "Correct: group B gets fewer hard items, so the evidence that would correct the estimate is never collected and the under-prediction persists.",
                 "Averages can hide large gaps for particular groups.",
                 "Under-prediction means predictions are too low, not too confident.",
                 "Under-prediction slows progress; it does not speed it up.",
@@ -5185,7 +5405,7 @@ Data minimisation means collecting data that is adequate, relevant and limited t
 {
   "learnerId": "learner-0042",
   "skill": "frac-equivalent",
-  "pKnown": 0.69,
+  "pKnown": 0.89,
   "attempts": 4,
   "lastPracticed": "2026-11-03",
   "paramsVersion": "bkt-2026-11-a"
@@ -5260,14 +5480,14 @@ The full treatment of lawful bases, retention and analytics privacy is in [Priva
               prompt: "A teacher unlocks \"adding unlike fractions\" for a learner despite an unmastered prerequisite. How should the system handle it?",
               options: [
                 "Ignore it, because the model knows best",
-                "Record it as an override event with scope, respect it in decisions and show it as the reason in the log",
+                "Record it as a scoped override, respect it and show it in the log",
                 "Apply it silently and permanently",
                 "Delete the prerequisite edge for every learner",
               ],
               answer: 1,
               feedback: [
                 "Teachers often know things the model cannot; ignoring them erodes trust and harms learners.",
-                "Correct: overrides are first-class, recorded, scoped and visible.",
+                "Correct: overrides are first-class events: recorded with scope, respected by the policy and shown as the reason in the decision log.",
                 "Silent, permanent changes are impossible to audit or review.",
                 "One override is evidence to review the edge, not a reason to change it for everyone.",
               ],
@@ -5514,10 +5734,10 @@ A teacher override is an event. The decision service checks for an active overri
 \`\`\`
 
 :::example Worked example: one request, end to end
-1. The interface posts answer event \`evt-9f31\`. Ingestion has not seen it, so the learner-model service updates \`frac-equivalent\` from 0.62 to 0.69 and stores it with \`bkt-2026-11-a\`.
+1. The interface posts answer event \`evt-9f31\`. Ingestion has not seen it, so the learner-model service updates \`frac-equivalent\` from 0.62 to 0.89 and stores it with \`bkt-2026-11-a\`.
 2. The network retries and \`evt-9f31\` arrives again. Ingestion recognises the id and ignores it. Without this check, the estimate would jump again on the same answer.
-3. The interface requests a decision. No override is active for \`learner-0042\`, so the policy runs and returns \`frac-add-like\` with its reason.
-4. The decision service appends entry 913 to the log. Entries are never edited; a correction is a new entry that refers to the old one.
+3. The interface requests a decision. No override is active for \`learner-0042\`, so the policy runs and chooses \`frac-add-like\` with its reason.
+4. The decision service appends entry 913 to the log, then returns the decision to the interface. Entries are never edited; a correction is a new entry that refers to the old one.
 5. The teacher dashboard shows the new decision and its reason.
 :::
 
@@ -5615,14 +5835,14 @@ function decide(store, learnerId, policy) {
               options: [
                 "So teachers cannot see past decisions",
                 "Because databases cannot update rows",
-                "So any past decision can be reconstructed exactly as it was made, with its inputs and versions",
+                "To keep an exact audit trail",
                 "To make the log smaller",
               ],
               answer: 2,
               feedback: [
                 "Teachers should be able to see decisions and reasons.",
                 "Databases can update rows; append-only is a deliberate design choice.",
-                "Correct: editing entries destroys the audit trail.",
+                "Correct: with no edits, any past decision can be reconstructed exactly as it was made, with its inputs and versions.",
                 "Append-only logs grow; size is managed with retention, not edits.",
               ],
               explain: "Append-only logs preserve history for audit and debugging; corrections are new entries.",
@@ -5716,7 +5936,7 @@ function decide(store, learnerId, policy) {
                 "Maximum data collection so the model can improve later",
                 "A large language model choosing every item",
                 "A matched simulation presented as proof that learners will learn faster",
-                "Tested algorithms, offline simulation including misspecified worlds, teacher override, minimal data and an auditable decision log",
+                "Tested algorithms, simulation with misspecified worlds, teacher override, minimal data and an auditable log",
               ],
               answer: 3,
               feedback: [
@@ -5780,15 +6000,15 @@ function decide(store, learnerId, policy) {
               "Letting learners choose among recommended activities",
               "Recording teacher overrides with a reason and end date",
               "Hiding the learner model so learners are not distracted",
-              "Showing learners mastery bands instead of raw probabilities",
+              "Showing learners their raw P(L) to three decimals",
               "Letting learners contest an estimate with a short challenge set",
             ],
-            answers: [0, 1, 3, 4],
+            answers: [0, 1, 4],
             feedback: [
               "Correct: meaningful choice supports agency.",
               "Correct: transparent, scoped overrides support accountability.",
               "Hiding the model removes the chance to notice and correct errors.",
-              "Correct: bands avoid false precision.",
+              "Raw probabilities to three decimals suggest false precision; bands are more honest and easier to act on.",
               "Correct: it respects the learner and gives the model new evidence.",
             ],
             explain: "Open models, meaningful choices, challenges and recorded overrides support agency and transparency.",
@@ -5798,16 +6018,16 @@ function decide(store, learnerId, policy) {
             prompt: "Which LLM hint safeguard is enforced outside the model?",
             options: [
               "Using a larger model",
-              "A token-level check that blocks hints containing an accepted answer, with an authored fallback",
-              "Asking the model to rate its own confidence",
-              "Telling the model to be careful",
+              "A code check that blocks hints containing the answer",
+              "Asking the model to rate its own confidence before replying",
+              "Instructing the model in its system prompt to withhold answers",
             ],
             answer: 1,
             feedback: [
               "Model size does not guarantee rule-following.",
-              "Correct: it runs in your code regardless of what the model does.",
+              "Correct: the check runs in your code regardless of what the model does, with an authored fallback.",
               "Self-rated confidence is not a reliable control.",
-              "Instructions influence but do not enforce behaviour.",
+              "Instructions influence but do not enforce behaviour; they run inside the model.",
             ],
             explain: "Guardrails must be enforced in the surrounding system, with safe fallbacks.",
           },
@@ -5857,7 +6077,7 @@ You will deliver:
       "The learner model (BKT or Elo) has unit tests that check at least six hand-calculated values with a stated tolerance, plus at least two property tests",
       "A plausibility gate rejects BKT parameters with guess or slip above 0.5 or guess plus slip of at least 1 (or, for Elo, documents and tests its step-size rule), and is run on every parameter set used",
       "The next-item policy respects prerequisites, uses mastery estimates, is deterministic for a given state, and returns a reason string and policy version with every decision",
-      "The simulation uses a seeded PRNG, compares the adaptive policy with a fixed sequence on the same synthetic populations, reports mean items and share truly learned across at least 5 seeds, and includes at least two misspecified worlds",
+      "The simulation uses a seeded PRNG, compares the adaptive policy with a fixed sequence on the same synthetic populations (one generator per learner, so both policies see identical starting states), reports mean items and share truly learned across at least 5 seeds, and includes at least two misspecified worlds",
       "Every decision is appended to a decision log with learner id, skill or item, reason, and policy and parameter versions; teacher overrides take precedence and are logged",
       "The responsible-AI review includes a per-group calibration audit on synthetic groups with a minimum group size, a data inventory marking each item as needed or not collected, and a statement of what the simulation cannot show",
     ],
@@ -6033,7 +6253,7 @@ You will deliver:
           "The claim should be in hours, not percentages",
           "Mastery cannot be measured",
           "35% is too precise",
-          "The outcome is produced by the system itself and there is no stated comparison",
+          "The system defines the outcome and there is no comparison",
         ],
         answer: 3,
         feedback: [
@@ -6056,14 +6276,14 @@ You will deliver:
         type: "single",
         prompt: "Why are single-skill items valuable in a Q-matrix?",
         options: [
-          "They give clean evidence about one KC, avoiding the credit-assignment problem",
+          "They give clean evidence about one KC",
           "They are always easier",
           "They make the prerequisite graph acyclic",
           "They remove the need for a learner model",
         ],
         answer: 0,
         feedback: [
-          "Correct: a response to a single-skill item is evidence about that skill alone.",
+          "Correct: a response to a single-skill item is evidence about that skill alone, so there is no credit-assignment problem.",
           "Difficulty is unrelated to the number of skills.",
           "Cycles concern prerequisite edges, not items.",
           "You still need a model to turn evidence into estimates.",
@@ -6092,13 +6312,13 @@ You will deliver:
       {
         type: "multi",
         prompt: "Which fitted BKT parameter sets are implausible? Select all that apply.",
-        options: ["G = 0.25, S = 0.08", "G = 0.55, S = 0.05", "G = 0.4, S = 0.65", "G = 0.3, S = 0.7"],
-        answers: [1, 2, 3],
+        options: ["G = 0.25, S = 0.08", "G = 0.55, S = 0.05", "G = 0.4, S = 0.65", "G = 0.3, S = 0.2"],
+        answers: [1, 2],
         feedback: [
           "Plausible, for example four-option multiple choice.",
           "Correct: guess above 0.5 is degenerate.",
           "Correct: slip above 0.5 is degenerate, and G + S is above 1.",
-          "Correct: slip above 0.5, and G + S = 1 so correct answers carry no evidence.",
+          "Plausible: both are below 0.5 and G + S is well below 1.",
         ],
         explain: "Reject guess or slip above 0.5 and G + S of at least 1.",
       },
@@ -6112,7 +6332,7 @@ You will deliver:
 }`,
         answerLine: 3,
         fix: "  return a * a * p * (1 - p);",
-        explain: "2PL item information is a²P(1 − P); without a² every item looks like a 1PL item.",
+        explain: "2PL item information is a²P(1 − P). Without a², the function returns P(1 − P), which ignores how much steeper items sharpen measurement: every item's peak information becomes 0.25.",
       },
       {
         type: "single",
@@ -6145,14 +6365,14 @@ You will deliver:
         scenario: "A team wants to use a bandit to choose between showing learners a worked example or no support at all, rewarded by session length, in the weeks before a graded exam.",
         prompt: "What is wrong with this plan?",
         options: [
-          "One option withholds support, the reward is an engagement proxy, and the stakes are high",
+          "Withheld support, an engagement reward and high stakes",
           "Nothing, as long as the PRNG is seeded",
           "Bandits cannot handle two options",
-          "Session length is too slow a reward",
+          "Session length is too slow a reward to learn from in time",
         ],
         answer: 0,
         feedback: [
-          "Correct: it fails the quality floor, reward alignment and low-stakes conditions.",
+          "Correct: one option withholds support, session length is an engagement proxy and the stakes are high, so it fails the quality floor, reward alignment and low-stakes conditions.",
           "Seeding makes simulations reproducible; it does not make an experiment ethical.",
           "Two-armed bandits are standard.",
           "Speed is not the main issue; alignment with learning is.",
@@ -6166,7 +6386,7 @@ You will deliver:
           "Unit-test the algorithms against hand-calculated values",
           "Validate the synthetic learner simulator against analytical predictions",
           "Compare adaptive and fixed policies across seeds and misspecified worlds",
-          "Audit per-group calibration and feedback-loop risks",
+          "Using the comparison's simulated decisions, audit per-group outcomes and feedback-loop risks",
           "Run a small, ethical pilot with an independent outcome",
         ],
         explain: "Check correctness, then the simulator, then policies under varied assumptions, then fairness, and only then real learners in a pilot.",
@@ -6176,14 +6396,14 @@ You will deliver:
         prompt: "Why should training and test data for a learner model be split by learner?",
         options: [
           "Because log loss requires it mathematically",
-          "Because the deployed model will meet learners it has never seen, and row-level splits leak learner-specific information",
+          "So the test set holds only unseen learners",
           "Because it makes the test set larger",
           "Because synthetic learners cannot be split by row",
         ],
         answer: 1,
         feedback: [
           "Log loss can be computed on any split; the issue is leakage.",
-          "Correct: learner-level splits give realistic estimates for new learners.",
+          "Correct: the deployed model will meet learners it has never seen, and row-level splits leak learner-specific information.",
           "Split size is independent of the unit of splitting.",
           "Synthetic data can be split either way; learner-level is the honest choice.",
         ],

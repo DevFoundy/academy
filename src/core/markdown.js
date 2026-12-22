@@ -20,24 +20,40 @@ export function safeUrl(url) {
   return null;
 }
 
-/** Inline formatting on a single line of text. */
+/**
+ * Inline formatting on a single line of text.
+ *
+ * Code spans are swapped for placeholders first, so bold, italic and link
+ * syntax can wrap them (**`x`**, [see `y`](…)), while their contents are never
+ * treated as markup. The placeholders use U+0000, which escapeHtml never emits.
+ */
 export function inline(text) {
-  const parts = String(text ?? "").split(/(`[^`]+`)/g);
-  return parts
-    .map((part) => {
-      if (/^`[^`]+`$/.test(part)) return `<code>${escapeHtml(part.slice(1, -1))}</code>`;
-      let s = escapeHtml(part);
-      s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, url) => {
-        const href = safeUrl(url.replace(/&amp;/g, "&"));
-        if (!href) return label;
-        const ext = href.startsWith("https://");
-        return `<a href="${escapeHtml(href)}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ""}>${label}${ext ? '<span class="sr-only"> (opens in a new tab)</span>' : ""}</a>`;
-      });
-      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-      s = s.replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?![*\w])/g, "$1<em>$2</em>");
-      return s;
-    })
-    .join("");
+  const codes = [];
+  const masked = String(text ?? "").replace(/`([^`]+)`/g, (m, code) => `\u0000${codes.push(code) - 1}\u0000`);
+  let s = escapeHtml(masked);
+  // Link destinations may contain one level of balanced parentheses, as CommonMark allows (e.g. DOIs like 10.1016/0047-2484(92)90081-J).
+  s = s.replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g, (m, label, url) => {
+    const href = safeUrl(url.replace(/&amp;/g, "&"));
+    if (!href) return label;
+    const ext = href.startsWith("https://");
+    return `<a href="${escapeHtml(href)}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ""}>${label}${ext ? '<span class="sr-only"> (opens in a new tab)</span>' : ""}</a>`;
+  });
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?![*\w])/g, "$1<em>$2</em>");
+  return s.replace(/\u0000(\d+)\u0000/g, (m, i) => `<code>${escapeHtml(codes[+i])}</code>`);
+}
+
+/** Markdown inline text reduced to plain words, e.g. for screen-reader legends (callers escape it). */
+export function plainText(text) {
+  return String(text ?? "")
+    .replace(/^~~~[^\n]*\n[\s\S]*?^~~~[ \t]*$/gm, " ")
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/\[([^\]]+)\]\((?:[^()\s]|\([^()\s]*\))+\)/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?![*\w])/g, "$1$2")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function renderTable(rows) {
@@ -64,19 +80,21 @@ export function markdown(src, { headingOffset = 0 } = {}) {
   let i = 0;
   const isBlank = (l) => /^\s*$/.test(l);
   const startsBlock = (l) =>
-    /^```/.test(l) || /^#{2,4}\s/.test(l) || /^\s*[-*]\s+/.test(l) || /^\s*\d+[.)]\s+/.test(l) || /^>\s?/.test(l) || /^:::/.test(l) || /^\s*\|.*\|\s*$/.test(l);
+    /^(```|~~~)/.test(l) || /^#{2,4}\s/.test(l) || /^\s*[-*]\s+/.test(l) || /^\s*\d+[.)]\s+/.test(l) || /^>\s?/.test(l) || /^:::/.test(l) || /^\s*\|.*\|\s*$/.test(l);
 
   while (i < lines.length) {
     const line = lines[i];
     if (isBlank(line)) { i++; continue; }
 
-    const fence = /^```\s*([\w+-]*)\s*$/.exec(line);
+    // ``` or ~~~; a block closes only on its own marker, so ~~~ can wrap text containing ```.
+    const fence = /^(```|~~~)\s*([\w+-]*)\s*$/.exec(line);
     if (fence) {
       const buf = [];
+      const close = new RegExp(`^${fence[1]}\\s*$`);
       i++;
-      while (i < lines.length && !/^```\s*$/.test(lines[i])) buf.push(lines[i++]);
+      while (i < lines.length && !close.test(lines[i])) buf.push(lines[i++]);
       i++; // closing fence
-      out.push(renderCode(buf.join("\n"), fence[1]));
+      out.push(renderCode(buf.join("\n"), fence[2]));
       continue;
     }
 

@@ -9,6 +9,7 @@ import { lessonMinutes } from "../core/schema.js";
 import { markdown, inline } from "../core/markdown.js";
 import { gradeAssessment } from "../core/scoring.js";
 import { questionHtml, wireQuestions, readResponse, showFeedback, lockQuestion } from "../components/questions.js";
+import { attemptSeed, lessonCompletable } from "../core/assessment-policy.js";
 import { exerciseHtml, mountExercise } from "../components/exercises.js";
 import { breadcrumbs, progressBar, arrow } from "../components/ui.js";
 import { openNote } from "../core/open-edits.js";
@@ -191,6 +192,8 @@ export async function lesson({ main, params, store, setTitle, navigate, guest, b
   const cstate = store.course(course.id);
   const nb = lessonNeighbours(course, l.id);
   const done = !!cstate?.lessons?.[l.id];
+  const completable = lessonCompletable(l, cstate);
+  const gateReason = l.exercise ? "Try the exercise or answer the knowledge checks first." : "Answer the knowledge checks first.";
   const isLastInModule = m.lessons[m.lessons.length - 1].id === l.id;
   const nextHref = isLastInModule ? `#/learn/${course.id}/assessment/${m.id}` : `#/learn/${course.id}/${nb.next.lesson.id}`;
   const nextLabel = isLastInModule ? "Module assessment" : nb.next.lesson.title;
@@ -228,11 +231,11 @@ export async function lesson({ main, params, store, setTitle, navigate, guest, b
     <nav class="lesson-nav" aria-label="Lesson navigation">
       ${nb.prev ? `<a class="btn btn-ghost" href="#/learn/${course.id}/${nb.prev.lesson.id}">${icon.arrowLeft}<span><small>Previous</small>${esc(nb.prev.lesson.title)}</span></a>` : `<span></span>`}
       <div class="lesson-nav-right">
-        <button class="btn btn-outline" type="button" data-complete aria-pressed="${done}">${done ? `${icon.check} Completed` : "Mark as complete"}</button>
-        <a class="btn ${done ? "btn-primary" : ""}" href="${nextHref}" data-next>${done ? "" : "Complete & "}continue<span class="sr-only">: ${esc(nextLabel)}</span> ${arrow}</a>
+        <button class="btn btn-outline" type="button" data-complete aria-pressed="${done}"${completable ? "" : ` aria-disabled="true" aria-describedby="complete-why"`}>${done ? `${icon.check} Completed` : "Mark as complete"}</button>
+        <a class="btn ${done ? "btn-primary" : ""}" href="${nextHref}" data-next>${done || !completable ? "" : "Complete & "}${done || !completable ? "Continue" : "continue"}<span class="sr-only">: ${esc(nextLabel)}</span> ${arrow}</a>
       </div>
     </nav>
-    <p class="small muted lesson-next-hint">Up next: ${esc(nextLabel)}. ${guest ? "Every lesson in this module is open, so take them in any order." : "You can move between lessons freely — completing a lesson only records your progress."}</p>`;
+    <p class="small muted lesson-next-hint"><span id="complete-why" data-complete-why>${completable ? "" : `${gateReason} `}</span>Up next: ${esc(nextLabel)}. ${guest ? "Every lesson in this module is open, so take them in any order." : "You can move between lessons freely — completing a lesson only records your progress."}</p>`;
 
   const resources = [...(l.resources || []), ...course.resources.slice(0, 4)];
   const side = `
@@ -269,6 +272,16 @@ export async function lesson({ main, params, store, setTitle, navigate, guest, b
   });
   cleanups.push(() => companion.destroy());
   companion.react("lesson-start", { hasExercise: !!l.exercise }, { silent: !firstLessonThisSession() });
+  // D7: completion needs an attempt at the lesson's work.
+  function unlockCompletion() {
+    const btn = $("[data-complete]", learn);
+    if (!btn || !btn.hasAttribute("aria-disabled")) return;
+    btn.removeAttribute("aria-disabled");
+    btn.removeAttribute("aria-describedby");
+    $("[data-complete-why]", learn).textContent = "";
+    const next = $("[data-next]", learn);
+    if (next && !store.course(course.id)?.lessons?.[l.id]) next.firstChild.textContent = "Complete & continue";
+  }
 
   // Exercise
   if (l.exercise) {
@@ -278,6 +291,7 @@ export async function lesson({ main, params, store, setTitle, navigate, guest, b
         onResult: (passed) => {
           store.recordExercise(course.id, l.id, passed, `${course.title}: ${l.exercise.title}`);
           if (GRADED_EXERCISES.has(l.exercise.type)) companion.react("exercise-result", { passed }, { announce: false });
+          unlockCompletion();
         },
         notes: noteAccess(store, course.id, `${l.id}:reflection`),
       }),
@@ -317,7 +331,10 @@ export async function lesson({ main, params, store, setTitle, navigate, guest, b
     companion.react("check-result", { correct: r.correct, type: q.type, answered: r.answered }, { announce: false });
     btn.textContent = "Try again";
     btn.dataset.retry = "1";
-    if (checkResults.size === l.check.length) store.recordCheck(course.id, l.id, [...checkResults.values()].filter(Boolean).length, l.check.length);
+    if (checkResults.size === l.check.length) {
+      store.recordCheck(course.id, l.id, [...checkResults.values()].filter(Boolean).length, l.check.length);
+      unlockCompletion();
+    }
   });
 
   // Bookmark
@@ -350,6 +367,10 @@ export async function lesson({ main, params, store, setTitle, navigate, guest, b
     }),
   );
   $("[data-complete]", learn).addEventListener("click", (e) => {
+    if (e.currentTarget.getAttribute("aria-disabled") === "true") {
+      toast(gateReason);
+      return;
+    }
     const now = e.currentTarget.getAttribute("aria-pressed") !== "true";
     const finishedCourse = markDone(now);
     if (finishedCourse) companion.react("course-complete", { title: course.title });
@@ -359,7 +380,7 @@ export async function lesson({ main, params, store, setTitle, navigate, guest, b
     toast(now ? "Lesson marked complete" : "Marked as not complete");
   });
   $("[data-next]", learn).addEventListener("click", () => {
-    if (!store.course(course.id)?.lessons?.[l.id]) markDone(true);
+    if (!store.course(course.id)?.lessons?.[l.id] && lessonCompletable(l, store.course(course.id))) markDone(true);
   });
 
   // Side tabs
@@ -501,16 +522,20 @@ export async function assessment({ main, params, store, setTitle, guest }) {
     return;
   }
 
+  const seed = attemptSeed(prev);
+  const policy = "Unlimited attempts, no waiting. Every question is explained as soon as you submit, and the options are reshuffled each time you retake.";
+
   const centre = `
     <div class="lesson-head">
       ${breadcrumbs([{ label: course.title, href: `#/course/${course.id}` }, { label: isFinal ? "Final assessment" : `Module ${mi + 1}` }])}
       <p class="label">${isFinal ? "Covers the whole course" : `Module ${mi + 1} · ${esc(m.title)}`}</p>
       <h1>${isFinal ? "Final assessment" : "Module assessment"}</h1>
-      <p class="lead">${a.questions.length} questions · pass mark ${Math.round(passMark * 100)}% of ${scored} scored questions · unlimited attempts${prev ? ` · your best: ${prev.best}% (${plural(prev.attempts, "attempt")})` : ""}</p>
+      <p class="lead">${a.questions.length} questions · pass mark ${Math.round(passMark * 100)}% of ${scored} scored questions${prev ? ` · your best: ${prev.best}% (${plural(prev.attempts, "attempt")})` : ""}</p>
+      <p class="small muted">${policy}</p>
       ${prev?.passed ? `<p class="badge badge-done">${icon.check} Passed</p>` : ""}
     </div>
     <form data-assessment novalidate>
-      ${a.questions.map((q, i) => questionHtml(q, `a-${id}-${i}`, { number: i + 1, total: a.questions.length })).join("")}
+      ${a.questions.map((q, i) => questionHtml(q, `a-${id}-t${seed}-${i}`, { number: i + 1, total: a.questions.length })).join("")}
       <div class="assess-submit"><button class="btn btn-primary" type="submit">Submit answers</button><span class="small muted" data-unanswered aria-live="polite"></span></div>
     </form>
     <div data-result></div>`;
@@ -540,6 +565,7 @@ export async function assessment({ main, params, store, setTitle, guest }) {
       return;
     }
     const result = gradeAssessment(a.questions, responses, passMark);
+    $("[data-unanswered]", form).textContent = ""; // D6: the "submit again" prompt no longer applies once graded
     a.questions.forEach((q, i) => {
       showFeedback(q, qels[i], responses[i]);
       lockQuestion(qels[i]);
@@ -559,6 +585,7 @@ export async function assessment({ main, params, store, setTitle, guest }) {
         <div>
           <h2>${result.passed ? "Passed" : "Not passed yet"} — ${result.correct} of ${result.total} correct</h2>
           <p>${result.passed ? "Well done. Review any questions you missed below; explanations are shown under each one." : `You need ${Math.round(passMark * 100)}% to pass. Read the explanations for questions ${wrong.join(", ")}, revisit the related lessons, then try again.`}</p>
+          ${result.passed ? "" : `<p class="small">${isFinal ? course.modules.map((x, j) => `<a href="#/learn/${course.id}/${x.lessons[0].id}">Module ${j + 1}</a>`).join(" · ") : m.lessons.map((x) => `<a href="#/learn/${course.id}/${x.id}">${esc(x.title)}</a>`).join(" · ")}</p>`}
           <div class="actions">${result.passed ? `<a class="btn btn-primary" href="${nextHref}">${nextLabel} ${arrow}</a>` : ""}<button class="btn btn-outline" type="button" data-retry>Retake assessment</button>${wrong.length ? `<button class="btn btn-ghost" type="button" data-jump="${wrong[0]}">Review first missed question</button>` : ""}</div>
         </div>
       </section>`;

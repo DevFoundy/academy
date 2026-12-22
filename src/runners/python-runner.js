@@ -61,17 +61,40 @@ function getWorker() {
 
 export const pythonIsWarm = () => warm;
 
-export function runPython(code, tests = [], { timeout = 8000, firstLoadTimeout = 90000 } = {}) {
+/**
+ * Audit item D4: a cold load was measured at 83 s, so the first-load limit is 180 s.
+ * Kept as a named export so the test suite can pin it.
+ */
+export const FIRST_LOAD_TIMEOUT_MS = 180000;
+
+let warming = null;
+/**
+ * Start downloading the runtime before the learner presses Run (called when a
+ * lesson with a Python exercise opens). Skipped when the browser asks to save data.
+ */
+export function warmPython() {
+  if (warm || warming) return warming;
+  if (typeof navigator !== "undefined" && navigator.connection?.saveData) return null;
+  warming = runPython("", []).finally(() => { warming = null; });
+  return warming;
+}
+
+export function runPython(code, tests = [], { timeout = 8000, firstLoadTimeout = FIRST_LOAD_TIMEOUT_MS } = {}) {
   return new Promise((resolve) => {
     const id = nextId++;
     const w = getWorker();
-    const limit = warm ? timeout : firstLoadTimeout;
+    const wasWarm = warm;
+    const limit = wasWarm ? timeout : firstLoadTimeout;
     const timer = setTimeout(() => {
       pending.delete(id);
       worker?.terminate();
       worker = null;
       warm = false;
-      resolve({ output: "", error: warm ? `Your code ran for more than ${timeout / 1000} seconds and was stopped. Check for a loop that never ends.` : "Python took too long to start or run. Check your connection, then try again.", results: [], timedOut: true });
+      const stopped = { output: "", error: wasWarm ? `Your code ran for more than ${timeout / 1000} seconds and was stopped. Check for a loop that never ends.` : "Python took too long to start or run. Check your connection, then try again.", results: [], timedOut: true };
+      // Other runs queued on the terminated worker (e.g. a warm-up) would never hear back.
+      pending.forEach((p) => p({ ...stopped, error: "Python was restarted. Run your code again." }));
+      pending.clear();
+      resolve(stopped);
     }, limit);
     pending.set(id, (r) => {
       clearTimeout(timer);

@@ -50,7 +50,7 @@ The last module covers diagrams, docs-as-code workflows, changelogs, semantic ve
     courses: [],
     knowledge: [
       "Some familiarity with software projects, such as having installed a tool or library by following its instructions",
-      "Able to read short JavaScript or Python examples (the code exercises are small and include hints)",
+      "Able to write short JavaScript or Python functions (the code exercises are small; regular expressions are introduced with hints)",
     ],
   },
   resources: [
@@ -187,17 +187,17 @@ If you can't answer them, you are not ready to write yet. Talk to a reader, look
                 "A colleague says: \"Our code is clean and well named, so we don't need documentation. Anyone can read the source.\"",
               prompt: "Which response best reflects this lesson?",
               options: [
-                "Clean code helps, but it cannot record why decisions were made, what is promised to users, or how to install and use the project",
+                "Clean code helps, but it can't record reasons, promises or setup",
                 "They are right: if the code is clean enough, documentation is unnecessary",
                 "They are wrong: clean code makes no difference to how much documentation you need",
-                "Documentation only matters for projects with paying customers",
+                "Documentation matters mainly for projects that have paying customers",
               ],
               answer: 0,
               feedback: [
                 "Correct: code shows what a program does, but not the reasons, the promises or the user's task.",
                 "Even perfectly clean code cannot tell a user how to install it or why a limit exists.",
                 "Clean code does reduce the need for some comments, so it does make a difference.",
-                "Open-source users, teammates and your future self all need documentation, paid or not.",
+                "Open-source users, teammates and your future self all need documentation, whether anyone pays or not.",
               ],
               explain: "Readable code reduces some documentation needs, but reasons, guarantees, setup and history must be written down.",
             },
@@ -446,7 +446,18 @@ Write a short plan that splits this material into separate pages. For each page,
 - **Identifies explanation** for why cron syntax was chosen, and possibly for how the JSON fallback works.
 - **Places the JSON history appropriately**, for example in explanation, a migration how-to guide, or the changelog, not in the main procedure.
 - **Justifies the first page with reader needs**, for example: "the how-to guide first, because adding a job is the task every user has". A good answer may suggest a tutorial later if new users struggle.
-- Gives each page a title that names its reader's goal or topic, not a vague title like "Scheduler".`,
+- Gives each page a title that names its reader's goal or topic, not a vague title like "Scheduler".
+
+**Score your answer.** Give yourself one tick for each "yes":
+
+1. Did you put the steps for adding a job (create \`jobs.yaml\`, restart) on a how-to page of their own?
+2. Did you handle the Docker variation as a marked branch or a separate how-to guide?
+3. Did you put the field facts (\`name\`, \`cron\`, \`max_runtime\` and its default) on a reference page?
+4. Did you put the reason for choosing cron syntax on an explanation page?
+5. Did you keep the JSON history out of the main procedure?
+6. Did you choose a first page and justify it by what most readers need?
+
+Six ticks: strong. Four or five: revise using the points you missed. Three or fewer: reread "Two questions, four types", then try again.`,
           },
           check: [
             {
@@ -455,14 +466,14 @@ Write a short plan that splits this material into separate pages. For each page,
               prompt: "Which page would answer this best?",
               options: [
                 "An explanation of the design choice and its trade-offs",
-                "A tutorial that has users rewrite a sample file",
+                "A tutorial that has users rewrite a sample file so they see the behaviour",
                 "A reference entry for the write function",
                 "A longer README introduction",
               ],
               answer: 0,
               feedback: [
                 "Correct: \"why\" questions call for explanation of reasons and trade-offs.",
-                "A tutorial teaches by doing; it won't answer a question about design reasons.",
+                "A tutorial teaches by doing; it doesn't address a question about design reasons.",
                 "Reference states what the function does, not why it was designed that way.",
                 "The README should stay short and route readers; a design discussion belongs in its own page.",
               ],
@@ -521,15 +532,15 @@ Write a short plan that splits this material into separate pages. For each page,
             type: "single",
             prompt: "Why can an outdated page be worse than a missing one?",
             options: [
-              "Readers trust it and follow wrong instructions, then lose trust in the rest of the documentation",
-              "Search engines penalise projects with old pages",
+              "Readers trust and follow its wrong steps, then distrust the other pages too",
+              "Search engines rank projects with old pages lower, so fewer readers find the docs",
               "Outdated pages make the repository too large",
-              "Readers never notice missing pages, so gaps cause no problems",
+              "Readers rarely notice missing pages, so gaps cause few real problems",
             ],
             answer: 0,
             feedback: [
               "Correct: wrong instructions mislead confidently, and the damage to trust spreads to other pages.",
-              "This lesson makes no claim about search rankings; the problem is the effect on readers.",
+              "This lesson makes no claim about search rankings. The problem is the effect on readers who find the page.",
               "Text files are tiny; size is not the issue.",
               "Gaps do cause problems, such as repeated questions and guessing. They are just less misleading than wrong pages.",
             ],
@@ -540,17 +551,17 @@ Write a short plan that splits this material into separate pages. For each page,
             scenario: "Your project's tutorial has a step that says: \"Choose a database. If you use PostgreSQL, run command A. If you use MySQL, run command B. If you use SQLite, skip this step.\"",
             prompt: "What is the best improvement?",
             options: [
-              "Pick one database for the tutorial, say so in the prerequisites, and move the other options to how-to guides",
-              "Add a fourth branch for MongoDB so more readers are covered",
+              "Use one database in the tutorial and move the others to how-to guides",
+              "Add a fourth branch for MongoDB, so that more readers find the database they use",
               "Move the step to the end of the tutorial",
-              "Replace the commands with a link to each database's website",
+              "Replace the commands with links to each database's own install instructions",
             ],
             answer: 0,
             feedback: [
-              "Correct: tutorials remove choices so beginners stay on a path that is known to work.",
-              "More branches give beginners more ways to get lost.",
+              "Correct: tutorials remove choices so beginners stay on a path that is known to work. Name the chosen database in the prerequisites.",
+              "More branches give beginners more ways to get lost. Covering every reader is the job of how-to guides.",
               "Moving the step doesn't remove the choice, and later steps probably depend on it.",
-              "Sending beginners away mid-tutorial breaks the guided path.",
+              "Sending beginners away mid-tutorial breaks the guided path, and the choice is still there.",
             ],
             explain: "Branching suits how-to guides. A tutorial should follow one tested path.",
           },
@@ -615,7 +626,7 @@ Here is a paragraph from a fictional deployment guide:
 
 > It should be noted that prior to the initiation of the deployment process, the utilisation of the staging environment for the purposes of verification is required, and in the event that errors are encountered, the deployment should be terminated.
 
-It has fifty words, no visible actor and one long sentence. Rewrite it in four steps:
+It has 39 words, no visible actor and one long sentence. Rewrite it in four steps:
 
 1. **Find the actions:** verify on staging, and stop if there are errors.
 2. **Name the actor:** the reader, so use "you" or the imperative.
@@ -677,7 +688,18 @@ One possible rewrite:
 2. When you have access, read the README and set the environment variables it lists. If they are missing, the setup script fails.
 3. Run the setup script in the \`tools\` folder.
 
-Your list of changes should mention at least: active voice or imperative, splitting into steps, correcting the order, and replacing wordy phrases.`,
+Your list of changes should mention at least: active voice or imperative, splitting into steps, correcting the order, and replacing wordy phrases.
+
+**Score your rewrite.** Give yourself one tick for each "yes":
+
+1. Is every instruction in the imperative, with the reader as the actor?
+2. Is the content split into numbered steps, one action each?
+3. Does reading the README and setting the variables come *before* running the script?
+4. Is the two-day wait stated early enough for the reader to plan around it?
+5. Have "in order to facilitate", "prior to" and "executed" gone or been replaced with plain words?
+6. Does your rewrite say what happens if the environment variables are missing?
+
+Six ticks: strong. Four or five: revise using the points you missed. Three or fewer: reread "A worked rewrite", then try again.`,
           },
           check: [
             {
@@ -703,19 +725,19 @@ Your list of changes should mention at least: active voice or imperative, splitt
               scenario: "A release note says: \"The legacy API was disabled.\" Readers are asking whether they need to do anything.",
               prompt: "What is the main problem with the sentence?",
               options: [
-                "The passive voice hides who disabled it and what the reader must do",
+                "It doesn't say who made the change or what readers must do next",
                 "It is too short to be a sentence",
-                "It should use the word \"deactivated\" instead of \"disabled\"",
-                "Release notes should never mention APIs",
+                "It should say \"deactivated\", which is the more precise term for an API change",
+                "Release notes should describe user-facing features, not internal API changes",
               ],
               answer: 0,
               feedback: [
-                "Correct: an active sentence with a clear action, such as \"We disabled the legacy API. Switch your calls to version 2 before 1 March.\", answers the readers' question.",
+                "Correct: these are two separate gaps. Active voice (\"We disabled the legacy API.\") fixes the first; an explicit action (\"Switch your calls to version 2 before 1 March.\") fixes the second.",
                 "Short sentences are good. The issue is missing information, not length.",
                 "Swapping synonyms doesn't fix the missing actor or the missing action.",
-                "Release notes often need to mention API changes; that is part of their job.",
+                "An API that readers call is user-facing for them. Announcing API changes is part of a release note's job.",
               ],
-              explain: "Passive voice can hide the actor and the consequence. Say who did what and what the reader should do.",
+              explain: "The sentence has two gaps. The passive voice hides who acted, and nothing tells readers what to do. Say who did what, then give the reader's action.",
             },
           ],
           takeaways: [
@@ -749,7 +771,7 @@ If your key point is in the last sentence of the fourth paragraph, many readers 
 - **Page:** start with what the page is for and who it is for. "This guide shows you how to restore a database from a backup. You need administrator access."
 - **Section:** the heading names the task or topic; the first sentence says the main point.
 - **Paragraph:** open with a topic sentence that states the paragraph's point, then support it.
-- **Sentence:** put the key words early. "Back up your data before you upgrade" is stronger than "Before you upgrade, which you should do in a maintenance window, back up your data."
+- **Sentence:** put the key words early. "Restart the server to apply your changes" is stronger than "In order for the changes that you have made to take effect, restart the server." The fault in the weaker version is the long inserted clause that delays the point, not the condition: a short condition or goal still goes first, as in "To apply your changes, restart the server."
 - **Warnings:** put them *before* the step they apply to. A warning after a destructive command arrives too late.
 
 Compare these two versions of the same step:
@@ -853,8 +875,8 @@ This simple splitter is fooled by abbreviations such as "e.g.", which is one rea
               type: "single",
               prompt: "Where should a warning about data loss go in a numbered procedure?",
               options: [
-                "Immediately before the step that causes the data loss",
-                "Immediately after the step that causes the data loss",
+                "Directly before the step that causes data loss",
+                "Directly after the step that causes the data loss",
                 "In a troubleshooting section at the end of the page",
                 "In the page's footer, so it doesn't interrupt the steps",
               ],
@@ -1084,15 +1106,15 @@ def check_terms(text, word_list):
             options: [
               "When the actor is unknown or truly irrelevant to the reader",
               "Whenever you want the text to sound more formal",
-              "In every instruction, so the reader doesn't feel ordered around",
-              "Never: passive voice is a grammatical error",
+              "In instructions generally, so the reader doesn't feel ordered around",
+              "Rarely: most style guides treat passive voice as a grammatical error",
             ],
             answer: 0,
             feedback: [
               "Correct: \"The file was last modified in 2024\" is fine because the actor doesn't matter.",
               "Formality is not a reason. It usually costs clarity.",
               "Instructions should be imperative, so the reader knows they are the actor.",
-              "Passive voice is grammatical. The advice is to use it deliberately, not by default.",
+              "Passive voice is grammatical, and style guides don't call it an error. The advice is to use it deliberately, not by default.",
             ],
             explain: "Use the active voice by default and the passive deliberately, when the actor doesn't matter.",
           },
@@ -1104,6 +1126,7 @@ def check_terms(text, word_list):
               "When the client sends the request to the server, it logs it.",
               "The release is planned for 05/06/2027.",
               "Run the tests before you open a pull request.",
+              "Select Save, then close the settings window.",
             ],
             answers: [0, 1, 2],
             feedback: [
@@ -1111,6 +1134,7 @@ def check_terms(text, word_list):
               "Yes: it is unclear what \"it\" refers to in each case.",
               "Yes: the date could mean 5 June or 6 May depending on the reader's country.",
               "No: this is short, literal and unambiguous.",
+              "No: it is short, literal and names each action, so it translates cleanly.",
             ],
             explain: "Idioms, unclear pronouns and ambiguous numeric dates are common obstacles for global readers.",
           },
@@ -1166,9 +1190,9 @@ Small projects can merge some of these. A library might fold configuration into 
 
 ## A worked example
 
-Here is a complete README for a small command-line tool. The commands are indented four spaces, which Markdown also renders as a code block. In a real README you would usually put them in a fenced code block.
+Here is the Markdown source of a complete README for a small command-line tool. Options are code-formatted with backticks, and other pages are reached through descriptive Markdown links. The commands sit in fenced code blocks, so readers can copy them exactly.
 
-\`\`\`markdown
+~~~markdown
 # tally
 
 tally counts how often each word appears in a text file and prints
@@ -1181,20 +1205,25 @@ You need Python 3.9 or later.
 1. Download tally.py into a folder.
 2. In that folder, run:
 
-        python3 tally.py notes.txt --top 3
+   \`\`\`bash
+   python3 tally.py notes.txt --top 3
+   \`\`\`
 
    You should see the three most common words, for example:
 
-            12  the
-             7  and
-             5  report
+   \`\`\`text
+       12  the
+        7  and
+        5  report
+   \`\`\`
 
 ## Usage
 
-- Show more words: --top 20
-- Treat "The" and "the" as different words: --case-sensitive
+- Show more words: \`--top 20\`
+- Treat "The" and "the" as different words: \`--case-sensitive\`
 
-See docs/how-to.md for common tasks and docs/reference.md for every option.
+See [the how-to guides](docs/how-to.md) for common tasks and
+[the reference](docs/reference.md) for every option.
 
 ## Configuration
 
@@ -1209,12 +1238,12 @@ tally has no configuration file. All options are command-line flags.
 
 ## Contributing
 
-Bug reports and pull requests are welcome. See CONTRIBUTING.md.
+Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
-MIT. See the LICENSE file.
-\`\`\`
+MIT. See the [LICENSE](LICENSE) file.
+~~~
 
 Notice what it does *not* contain: a history of the project, every option in detail, or a long installation guide for every operating system. Those belong in other pages, linked from here.
 
@@ -1285,7 +1314,7 @@ Teams often add a small check to their build that fails if the README loses a re
               options: [
                 "pdfsplit splits a PDF into one file per page from the command line.",
                 "pdfsplit is a powerful, modern, flexible solution for all your document needs.",
-                "Welcome to the pdfsplit repository! Read on to learn more.",
+                "Welcome to the pdfsplit repository! Read on to learn what it can do for you.",
                 "pdfsplit was started in 2021 as a weekend project.",
               ],
               answer: 0,
@@ -1305,6 +1334,7 @@ Teams often add a small check to their build that fails if the README loses a re
                 "The expected output of the first command",
                 "Testing it in a clean environment before each release",
                 "Describing every configuration option inside the quick start",
+                "A badge showing how many stars the repository has on GitHub",
               ],
               answers: [0, 1, 2],
               feedback: [
@@ -1312,6 +1342,7 @@ Teams often add a small check to their build that fails if the README loses a re
                 "Yes: readers can tell whether it worked.",
                 "Yes: your own machine hides missing steps that a newcomer will hit.",
                 "No: that belongs in reference. A quick start should be the shortest path to a first result.",
+                "No: popularity says nothing about whether the quick start works on a reader's machine.",
               ],
               explain: "A trustworthy quick start is short, states its prerequisites, shows expected output and is tested where newcomers start.",
             },
@@ -1422,14 +1453,14 @@ A tutorial isn't finished until someone new has followed it to the end without h
               options: [
                 "Thank them, note it as a tutorial bug, and update the step to name the folder",
                 "Tell them which folder, then carry on with the test",
-                "Assume they are less experienced than your real audience and ignore it",
+                "Assume they are less experienced than your real audience, and leave the step as is",
                 "Add a general warning at the top that readers should know their way around a terminal",
               ],
               answer: 0,
               feedback: [
                 "Correct: hesitation in a cold run is exactly the evidence you are looking for.",
                 "Helping during a cold run hides the problem. Note it, and only help if they are completely stuck.",
-                "If a tester can't tell, many readers can't either. That is what the test is for.",
+                "If a tester can't tell, many readers can't either. That is exactly what the test is for.",
                 "A general warning doesn't fix the missing information in step 5.",
               ],
               explain: "Every hesitation in a cold run points to a gap in the instructions. Fix the step itself.",
@@ -1438,17 +1469,17 @@ A tutorial isn't finished until someone new has followed it to the end without h
               type: "single",
               prompt: "Why should every tutorial step include an expected result?",
               options: [
-                "So learners can confirm a step worked and catch mistakes close to where they happened",
+                "So learners can confirm each step worked and catch mistakes early",
                 "To make the tutorial longer and look more thorough",
-                "Because search engines index command output",
-                "So that learners can skip running the commands",
+                "Because the output doubles as reference documentation for each command",
+                "So learners can read the output instead of running the commands themselves",
               ],
               answer: 0,
               feedback: [
                 "Correct: an early mismatch is far easier to diagnose than a failure five steps later.",
                 "Length isn't the goal. Expected results are about confidence and error detection.",
-                "This isn't about search engines; it is about the learner's progress.",
-                "Learners should still run the commands; that is how they learn.",
+                "Expected results are about the learner's progress. Describing what a command does is the job of reference.",
+                "Learners should still run the commands; doing it is how they learn, and how they find out whether it works for them.",
               ],
               explain: "Expected results let learners check progress step by step, so problems surface close to their cause.",
             },
@@ -1560,7 +1591,18 @@ Write a how-to guide from this thread. Include a goal-based title, a one-sentenc
 - **Includes troubleshooting built from the thread**, for example: symptom "the server still starts on 3000", cause "the server wasn't restarted", fix "restart it". Another good entry: symptom "login redirects to port 3000", cause "\`CALLBACK_URL\` still uses the old port".
 - Uses exact names (\`PORT\`, \`CALLBACK_URL\`, \`.env.example\`) consistently, and imperative, active sentences.
 
-The key insight is that a chat thread records the order in which problems were *discovered*. A guide must give the order in which steps are *performed*.`,
+The key insight is that a chat thread records the order in which problems were *discovered*. A guide must give the order in which steps are *performed*.
+
+**Score your guide.** Give yourself one tick for each "yes":
+
+1. Does the title name the reader's goal?
+2. Is there a one-sentence introduction and a list of prerequisites?
+3. Are the steps numbered in the order they are performed, starting with copying \`.env.example\` if needed?
+4. Do you set both \`PORT\` and \`CALLBACK_URL\` before the restart?
+5. Is there a verification step that checks the login redirect?
+6. Is there at least one troubleshooting entry with a symptom, cause and fix?
+
+Six ticks: strong. Four or five: revise using the points you missed. Three or fewer: reread "The shape of a how-to guide", then try again.`,
           },
           check: [
             {
@@ -1586,17 +1628,17 @@ The key insight is that a chat thread records the order in which problems were *
               scenario: "Users keep reporting the error \"ECONNREFUSED 127.0.0.1:5432\" when following your setup guide. It happens when the database isn't running.",
               prompt: "How should the troubleshooting entry be written?",
               options: [
-                "Headed with the exact error text, then the cause (the database isn't running) and the command to start it",
+                "Headed with the exact error, then the cause and the start command",
                 "Headed \"Database problems\", with a paragraph about how databases work",
-                "As a note telling readers to contact support for any errors",
-                "As a list of every possible network error the app could produce",
+                "As a note asking readers to contact support whenever they see any error",
+                "As a list of all the network errors the app could produce, with causes",
               ],
               answer: 0,
               feedback: [
                 "Correct: readers search for what they see, then need the cause and the fix.",
                 "A vague heading is hard to find, and an explanation of databases doesn't fix the error.",
                 "This turns an easy, known fix into a support request.",
-                "A long list of unrelated errors makes this one harder to find.",
+                "A long list of unrelated errors makes this one harder to find, and readers search for the text they actually see.",
               ],
               explain: "Organise troubleshooting by symptom, quote the exact error, and give the cause and fix.",
             },
@@ -1613,17 +1655,14 @@ The key insight is that a chat thread records the order in which problems were *
         questions: [
           {
             type: "order",
-            prompt: "Put these README sections in a sensible order, from top to bottom.",
+            prompt: "Following the section order in this lesson's README list, put these four sections from top to bottom.",
             items: [
               "Project name and one-sentence purpose",
               "Quick start with prerequisites and expected output",
               "Usage of the most common tasks",
-              "Configuration",
-              "Limitations and known issues",
-              "Contributing",
               "Licence",
             ],
-            explain: "Readers first need to know what the project is, then how to start, then how to use and configure it. Limitations, contributing and licence information come last.",
+            explain: "Readers first need to know what the project is, then how to get a first result, then how to do common tasks. The licence comes at the end. Other sections, such as configuration and limitations, can move or merge in small projects, so they are left out here.",
           },
           {
             type: "debug",
@@ -1651,16 +1690,16 @@ python -m reportgen --config config.yml`,
             scenario: "Your tutorial works perfectly every time you run it. A new team member follows it and fails at step 2, because a command-line tool you installed months ago is missing on their laptop.",
             prompt: "What should you change?",
             options: [
-              "Add the tool, with a version, to the prerequisites, and test future changes in a clean environment",
-              "Nothing: the new team member should have had the tool installed",
-              "Add an explanation of how the tool works to step 2",
+              "Add the tool and version to the prerequisites; test in a clean environment",
+              "Nothing: team members are expected to have the standard tools installed already",
+              "Add a paragraph to step 2 that explains what the tool does and why it is needed",
               "Move step 2 to the end of the tutorial",
             ],
             answer: 0,
             feedback: [
               "Correct: the tutorial depended on something it never mentioned, and a clean environment would have revealed it.",
-              "The tutorial is responsible for the learner's success; unstated requirements are the tutorial's fault.",
-              "Explanation doesn't install the missing tool.",
+              "The tutorial is responsible for the learner's success. A requirement it never states is the tutorial's fault, and outside readers won't share your team's setup.",
+              "Explanation doesn't install the missing tool, and the learner still fails at step 2.",
               "Later steps may depend on it, and the tool would still be missing.",
             ],
             explain: "Your own machine hides dependencies. State them as prerequisites and test in a clean environment.",
@@ -1671,17 +1710,17 @@ python -m reportgen --config config.yml`,
             options: [
               "A how-to guide can include branches for different situations",
               "A how-to guide assumes the reader already knows the basics",
-              "A how-to guide's title names the reader's goal",
-              "A how-to guide never has numbered steps",
+              "A how-to guide's goal comes from the reader, not the author",
+              "A how-to guide uses paragraphs of prose rather than numbered steps",
             ],
             answers: [0, 1, 2],
             feedback: [
               "Yes: real-world variations are fine in a how-to guide, but tutorials avoid them.",
               "Yes: tutorials are for learners; how-to guides are for people doing their work.",
-              "Yes: readers find how-to guides by searching for what they want to achieve.",
-              "No: both usually have numbered steps. The difference is the reader's need.",
+              "Yes: in a tutorial the author chooses the task so learning goes smoothly; a how-to guide starts from what the reader needs to get done.",
+              "No: both usually have numbered steps. The difference is the reader's need, not the format.",
             ],
-            explain: "Both use steps, but a how-to guide serves a competent reader's own goal and can branch.",
+            explain: "Both use steps. A how-to guide serves a competent reader's own goal and can branch; a tutorial follows a task the author chose for a learner.",
           },
           {
             type: "short",
@@ -1770,6 +1809,62 @@ Readers copy examples. An example that doesn't run is worse than none, because i
 
 Python's built-in \`doctest\` module can run examples written in the interactive \`>>>\` style above and report any whose output doesn't match. Other ecosystems have similar tools, and many teams simply run every example in their test suite. Either way, the build tells you when an example breaks.
 
+## HTTP endpoints
+
+Reference for a web API needs the same parts, plus a few that HTTP adds: the **method and path**, how to **authenticate**, where each parameter goes (path, query or body), the **response body**, and the **status codes** the endpoint can return. Here is an entry for a fictional web version of \`tally\`:
+
+### GET /v1/files/{file_id}/top-words
+
+Return the most common words in a file you have uploaded, most common first.
+
+**Authentication:** a bearer token in the \`Authorization\` header.
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| \`file_id\` | path | string | Yes | The ID returned when the file was uploaded. |
+| \`n\` | query | integer | No, default 10 | How many words to return, 1 to 100. |
+
+**Response 200** (\`application/json\`):
+
+\`\`\`json
+{ "words": [ { "word": "the", "count": 2 }, { "word": "cat", "count": 1 } ] }
+\`\`\`
+
+**Errors:** \`400\` if \`n\` is outside 1 to 100; \`401\` if the token is missing or invalid; \`404\` if no file has that ID.
+
+Many teams also describe an HTTP API in an **OpenAPI** document: a machine-readable description in YAML or JSON, defined by the [OpenAPI Specification](https://spec.openapis.org/oas/). Documentation tools can render it as reference pages, and test tools can check requests against it. This fragment describes the same endpoint (authentication is left out to keep it short):
+
+\`\`\`yaml
+openapi: 3.1.1
+info:
+  title: Tally API
+  version: 1.1.0
+paths:
+  /v1/files/{file_id}/top-words:
+    get:
+      summary: Return the most common words in an uploaded file
+      parameters:
+        - name: file_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: n
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+      responses:
+        "200":
+          description: The most common words, most common first
+        "404":
+          description: No file has that ID
+\`\`\`
+
+Two rules from the specification catch many first attempts: every \`{name}\` in a path needs a matching parameter with \`in: path\` and \`required: true\`, and every response needs a \`description\`. Status codes are quoted, as in \`"200"\`, so YAML and JSON treat them the same way. Like any generated reference, the rendered pages are only as good as the descriptions you write.
+
 ## Misconception: "Generated reference is complete documentation"
 
 Tools can generate reference pages from docstrings and documentation comments, which keeps the reference close to the code. That is a good practice, but generation only copies what you wrote. If a parameter has no description, the generated page shows an empty cell. Generated pages also lack the overview a reader needs to find their way: which class to start with, and how the pieces relate. Treat generated reference as one part of the documentation set, and review the comments it is built from like any other documentation.
@@ -1833,16 +1928,16 @@ Return an object with three arrays:
               type: "single",
               prompt: "A reference entry says: \"timeout: the timeout value.\" What is the most important missing information?",
               options: [
-                "The unit, such as seconds, plus the type, the default and what happens when it is reached",
+                "The unit, type and default, and what happens when the timeout is hit",
                 "The history of why a timeout was added",
-                "A tutorial that teaches what timeouts are",
+                "A short tutorial section that teaches what timeouts are and why they matter",
                 "The name of the developer who wrote the function",
               ],
               answer: 0,
               feedback: [
                 "Correct: without a unit and default, readers have to guess or experiment.",
                 "History belongs in an explanation or the changelog, not reference.",
-                "Teaching belongs in a tutorial or explanation; reference states the facts.",
+                "Teaching belongs in a tutorial or explanation, linked from reference; the entry itself must state the facts.",
                 "Authorship is in version control; it doesn't help a caller use the function.",
               ],
               explain: "Reference should state units, types, defaults and behaviour so callers don't have to guess.",
@@ -1864,6 +1959,24 @@ Return an object with three arrays:
                 "No: realistic values show how the function is actually used.",
               ],
               explain: "Complete, realistic, tested examples with output stay correct and teach the real use.",
+            },
+            {
+              type: "single",
+              prompt: "An OpenAPI document lists the path `/v1/files/{file_id}/top-words`. What must its parameters include?",
+              options: [
+                "A parameter named file_id, with in: path and required: true",
+                "A query parameter named file_id, so callers can send ?file_id=",
+                "Nothing extra: tools read the ID from the braces in the path itself",
+                "A file_id field in the request body, where a GET request carries its IDs",
+              ],
+              answer: 0,
+              feedback: [
+                "Correct: the specification requires every templated name in a path to match a path parameter, and path parameters must be marked required.",
+                "The ID is part of the path, not the query string. A query parameter with the same name doesn't describe the path template.",
+                "The braces only mark where the value goes. The document must still declare the parameter, its location and its type.",
+                "GET requests normally have no body, and this ID is part of the path, so it is declared as a path parameter.",
+              ],
+              explain: "In OpenAPI, each {name} in a path needs a matching parameter with in: path and required: true.",
             },
           ],
           takeaways: [
@@ -1947,6 +2060,8 @@ function topWords(counts, n = 10) {
 
 Many editors read JSDoc comments and show them when you hover over a call, so a good comment helps every caller while they type.
 
+The return type \`[string, number]\` is a tuple: an array of exactly two items. Tuple syntax comes from TypeScript, which understands JSDoc types in JavaScript files. The original JSDoc tool's type syntax has no tuple form, so if you generate pages with it, write \`Array<Array<(string|number)>>\` instead and describe the pairs in words.
+
 ## Misconception: "The docstring should describe the code"
 
 A docstring is written for the **caller**, who wants to use the function without reading its body. "Loop over the counts and sort them" describes the implementation, which may change tomorrow. "Return the n most common words" describes the promise, which should stay stable. Implementation notes for maintainers belong in comments inside the function, which the next lesson covers.
@@ -2029,7 +2144,7 @@ def parse_duration(text):
               prompt: "Which one-line docstring follows PEP 257?",
               options: [
                 "\"\"\"Return the user's display name.\"\"\"",
-                "\"\"\"Returns the user's display name\"\"\"",
+                "\"\"\"Returns the display name of the user\"\"\"",
                 "\"\"\"get_display_name(user) -> str\"\"\"",
                 "'''This function gets the display name of the user.'''",
               ],
@@ -2147,7 +2262,7 @@ Delete it. Version control remembers old versions, and commented-out blocks conf
 
 ## To-do comments
 
-A to-do comment marks work that hasn't been done yet. By convention it starts with the marker word "to do" written in capitals as one word, which is why developers talk about "TODOs". A bare marker followed by "fix this" tends to sit untouched for years: nobody owns it, and nobody can tell what "this" means.
+A to-do comment marks work that hasn't been done yet. By convention it starts with \`TODO\`, which is why developers talk about "TODOs". A bare marker followed by "fix this" tends to sit untouched for years: nobody owns it, and nobody can tell what "this" means.
 
 A useful to-do comment answers three questions:
 
@@ -2252,7 +2367,7 @@ function fetchWithRetry(request) {
             code: `def area(radius):
     """____ the area of a circle with the given radius."""
     return 3.14159 * radius ** 2`,
-            accept: ["Return", "Calculate", "Compute"],
+            accept: ["Return", "Calculate", "Compute", "Get", "Find", "Give"],
             explain: "PEP 257 asks for a command, such as \"Return\" or \"Calculate\", rather than a description such as \"Returns\".",
           },
           {
@@ -2263,6 +2378,7 @@ function fetchWithRetry(request) {
               "Whether it is required, and its default if not",
               "Its units or allowed values, where relevant",
               "The name of the person who added it",
+              "A step-by-step example of building an app that uses it",
             ],
             answers: [0, 1, 2],
             feedback: [
@@ -2270,6 +2386,7 @@ function fetchWithRetry(request) {
               "Yes: callers need to know whether they can omit it, and what happens if they do.",
               "Yes: missing units are one of the most common causes of misuse.",
               "No: authorship is recorded in version control and doesn't help callers.",
+              "No: a walkthrough belongs in a tutorial or how-to guide. Reference links to it.",
             ],
             explain: "Type, requirement, default and units or allowed values are what callers need to pass a parameter correctly.",
           },
@@ -2424,24 +2541,35 @@ Write (1) alt text of one or two sentences, and (2) a full text description that
   - The orders service has its own database; so does the users service.
   - The orders service sends messages to the payment provider, which is outside our system.
 - **Conveys the meaning of the dashed line and colour in words** ("outside our system"), because colour and line style are invisible to some readers.
-- **Keeping it accurate:** store the diagram's editable source (or a diagrams-as-code version, such as Mermaid) in the repository and update it in the same pull request as architecture changes. Adding a caption with the version or date also helps.`,
+- **Keeping it accurate:** store the diagram's editable source (or a diagrams-as-code version, such as Mermaid) in the repository and update it in the same pull request as architecture changes. Adding a caption with the version or date also helps.
+
+**Score your answer.** Give yourself one tick for each "yes":
+
+1. Is your alt text one or two sentences that state the diagram's purpose and main structure?
+2. Does it avoid describing appearance, such as boxes, arrows or colours?
+3. Does your text description name all eight components?
+4. Does it give every connection, with its direction?
+5. Does it say in words that the payment provider is outside your system?
+6. Did you name a concrete way to keep the diagram accurate, such as storing its source in the repository?
+
+Six ticks: strong. Four or five: revise using the points you missed. Three or fewer: reread "Alt text and text descriptions", then try again.`,
           },
           check: [
             {
               type: "single",
               prompt: "A guide shows the installation command only as a screenshot of a terminal. What is the main problem?",
               options: [
-                "Readers can't copy, search or easily translate the command, and screen readers can't read it",
-                "Screenshots make pages load slightly slower",
-                "Terminal screenshots should always use a dark theme",
-                "There is no problem as long as the screenshot is sharp",
+                "Readers can't copy or search it, and screen readers can't read it",
+                "Screenshots make pages load more slowly, especially for readers on mobile data",
+                "Terminal screenshots should use a dark theme to match most terminals",
+                "There is no problem as long as the screenshot is sharp and the text is large",
               ],
               answer: 0,
               feedback: [
                 "Correct: commands belong in text, where readers can copy them and every reader can access them.",
                 "Load time is minor compared with readers being unable to use the command.",
                 "Theme is a style choice; the problem is that the command isn't text.",
-                "Sharpness doesn't make the command copyable or accessible.",
+                "Sharpness and size don't make the command copyable, searchable or readable by a screen reader.",
               ],
               explain: "Put commands, code and error messages in text. Use images only for what text can't show.",
             },
@@ -2540,6 +2668,32 @@ Common checks that run on every pull request include:
 - **Running examples**, so code samples still work.
 - **Style and spelling checks**, often built on a word list like the one in Module 2.
 
+Each check has well-known tools. These are examples, not requirements; choose what fits your project's languages:
+
+| Check | Example tools |
+|---|---|
+| Build the site | [MkDocs](https://www.mkdocs.org/) (\`mkdocs build --strict\` stops on any warning), Sphinx |
+| Generate reference | Sphinx's [autodoc](https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html) extension for Python docstrings, [TypeDoc](https://typedoc.org/) for TypeScript comments |
+| Lint the Markdown | [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2) |
+| Check prose style | [Vale](https://vale.sh/), configured with a \`.vale.ini\` file |
+| Check links | [lychee](https://github.com/lycheeverse/lychee) (\`--offline\` checks only local files) |
+| Run examples | Python's \`doctest\`, or your normal test suite |
+
+A continuous integration job can run them as one short script. \`set -e\` makes the script stop, and the job fail, at the first command that reports a problem:
+
+\`\`\`bash
+set -e
+pip install mkdocs
+mkdocs build --strict
+npx markdownlint-cli2 "docs/**/*.md" "#node_modules"
+vale sync
+vale docs/
+lychee --offline README.md docs/*.md
+python3 -m doctest tally.py
+\`\`\`
+
+This assumes an \`mkdocs.yml\` and a \`.vale.ini\` in the repository root. The last line runs the \`>>>\` examples in \`tally.py\`'s docstrings.
+
 ## Link checking in practice
 
 Links break in three common ways:
@@ -2611,17 +2765,17 @@ In a docs-as-code workflow, a change isn't finished until its documentation is u
               scenario: "A pull request adds a required `--region` option to a command. The code and tests are updated, but the command's reference page and the README quick start are not.",
               prompt: "In a docs-as-code workflow, what should happen?",
               options: [
-                "The reviewer asks for the reference page and quick start to be updated in the same pull request",
+                "The reviewer asks for both docs to be updated in this pull request",
                 "The change is merged, and a technical writer updates the docs at the end of the quarter",
                 "The change is merged, because documentation lives in a separate process",
-                "The reviewer rejects the feature because it changes the command",
+                "The reviewer rejects the feature, because changing a command's options breaks users",
               ],
               answer: 0,
               feedback: [
                 "Correct: documentation is part of the change, so it is reviewed and merged with it.",
                 "Until then, the quick start fails for every new user, because the required option is missing.",
                 "Keeping docs in the same repository and review process is the point of docs-as-code.",
-                "The feature may be fine. The problem is the missing documentation.",
+                "The feature may be fine. The problem is the missing documentation, which the same pull request can fix.",
               ],
               explain: "Docs-as-code treats documentation as part of the change: updated, reviewed and merged together.",
             },
@@ -2681,9 +2835,13 @@ This project follows Semantic Versioning.
 ### Added
 - First stable release: count words in a UTF-8 text file and print the
   most common ones with --top.
+
+[Unreleased]: https://github.com/example/tally/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/example/tally/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/example/tally/releases/tag/v1.0.0
 \`\`\`
 
-This is the changelog of the small \`tally\` word counter used throughout this course. A **Deprecated** section would appear in the same way, listing features that still work but will be removed.
+This is the changelog of the small \`tally\` word counter used throughout this course. The last three lines are Markdown link definitions, as in Keep a Changelog's own example: they turn each bracketed heading into a link that compares that release with the previous one. A **Deprecated** section would appear in the same way, listing features that still work but will be removed.
 
 ## Misconception: "The changelog is just the commit log"
 
@@ -2710,7 +2868,7 @@ A **deprecation** announces that something still works but will be removed. The 
 - **what to use instead**
 - **when it will be removed**, if known
 
-Put the notice where users will see it: in the reference entry, in the changelog's **Deprecated** section, and often as a warning at runtime. Python's \`warnings\` module has a \`DeprecationWarning\` category for this. In JavaScript, the JSDoc \`@deprecated\` tag marks it in the documentation.
+Put the notice where users will see it: in the reference entry, in the changelog's **Deprecated** section, and often as a warning at runtime. Python's \`warnings\` module has a \`DeprecationWarning\` category for this. By default Python shows a \`DeprecationWarning\` only when it is triggered by code in \`__main__\` or while tests run under a runner such as \`unittest\`, so it reaches developers who use your library rather than the people running an application. For warnings that end users of an application must see, the documentation recommends \`FutureWarning\`. In JavaScript, the JSDoc \`@deprecated\` tag marks it in the documentation.
 
 ## Release notes
 
@@ -2884,16 +3042,16 @@ function nextVersion(version, commits) {
             type: "single",
             prompt: "What is the best alt text for an architecture diagram in a README?",
             options: [
-              "Architecture: the web app calls the API, which stores data in PostgreSQL and sends emails through a mail service.",
+              "Architecture: the web app calls the API, which uses PostgreSQL and a mail service.",
               "architecture.png",
-              "A diagram with four coloured boxes connected by arrows",
+              "Diagram of four coloured boxes: a blue box on the left with arrows to three grey boxes",
               "Click to enlarge",
             ],
             answer: 0,
             feedback: [
               "Correct: it conveys the components and how they connect.",
               "A file name tells the reader nothing about the content.",
-              "It describes appearance, not the information.",
+              "It describes appearance, not the information. A reader who can't see it still doesn't know what connects to what.",
               "It describes an interaction, not the image.",
             ],
             explain: "Alt text should convey the information the image carries.",
@@ -2921,16 +3079,16 @@ function nextVersion(version, commits) {
             scenario: "Your docs build checks external links on every pull request. Contributors complain that unrelated pull requests often fail because some external site was briefly unreachable.",
             prompt: "What is the most sensible change?",
             options: [
-              "Keep failing on broken internal links, but check external links on a schedule and report problems separately",
+              "Fail only on broken internal links; check external links on a schedule",
               "Turn off all link checking",
-              "Remove every external link from the documentation",
+              "Remove external links from the docs and mention the sites by name instead",
               "Keep the current setup and ask contributors to re-run the build until it passes",
             ],
             answer: 0,
             feedback: [
-              "Correct: internal links are under your control; external failures are often temporary and unrelated to the change.",
+              "Correct: internal links are under your control, so block on them. External failures are often temporary and unrelated to the change, so check them on a schedule and report them separately.",
               "Broken internal links would then reach readers unnoticed.",
-              "External references are often valuable. The problem is when and how they are checked.",
+              "External references are valuable, and a name without a link makes readers search. The problem is when and how links are checked.",
               "Flaky checks teach people to ignore failures, including real ones.",
             ],
             explain: "Block on what the change controls; monitor external links separately.",
@@ -3000,7 +3158,9 @@ if __name__ == "__main__":
 
 Run it with \`python3 tally.py yourfile.txt --top 5\`. Explore its behaviour before you write: try an empty file, \`--top 0\`, a missing file, and text with hyphens and accented letters. Some of what you find belongs in the reference, and some in the README's limitations.
 
-Your documentation set has five parts, stored as Markdown files in a Git repository: \`README.md\`, a tutorial, a how-to guide, a reference page and \`CHANGELOG.md\`. Then you'll have one person review it and a different person follow your tutorial cold, and you'll revise it based on what you learn.`,
+Your documentation set has five parts, stored as Markdown files in a Git repository: \`README.md\`, a tutorial, a how-to guide, a reference page and \`CHANGELOG.md\`. Then you'll have one person review it and a different person follow your tutorial cold, and you'll revise it based on what you learn.
+
+**Working alone?** If you can't find a reviewer or a cold tester, take the solo route. Wait at least a day, then follow your tutorial in a fresh environment that has never run the project, such as a new user account, a new virtual machine or a fresh container with only Python installed. Copy every command from the rendered page rather than from memory, and record your screen or write down each place you hesitate or see a different result. Then review the whole set against the requirements and rubric below, in writing, as if it were someone else's work. A self-test can't fully replace a fresh reader, so the solo route can reach at most *proficient* for evidence of testing and review.`,
     requirements: [
       "README.md states the project's purpose in its first sentence and has sections for quick start (with prerequisites and expected output), usage, configuration, limitations, contributing and licence",
       "The tutorial promises an outcome, lists prerequisites, and has numbered steps with one action and an expected result each, ending with a summary and next steps",
@@ -3054,7 +3214,7 @@ Your documentation set has five parts, stored as Markdown files in a Git reposit
       {
         id: "review-and-cold-test",
         title: "Review, cold test and revise",
-        description: "Ask one person to review the whole set and a different person, who has not seen the project, to follow the tutorial while you watch without helping. Revise and record what changed.",
+        description: "Ask one person to review the whole set and a different person, who has not seen the project, to follow the tutorial while you watch without helping. If you are working alone, use the solo route in the brief: a recorded self cold run in a fresh environment and a written self-review against the rubric. Revise and record what changed.",
         checks: [
           "You have written notes from the cold test listing every hesitation, question or mismatched result",
           "Each reviewer comment and cold-test note is either fixed or answered with a reason",
@@ -3126,7 +3286,7 @@ Your documentation set has five parts, stored as Markdown files in a Git reposit
         criterion: "Evidence of testing and review",
         levels: {
           excellent: "Cold-test notes and review comments are recorded, each is resolved or answered, and the revisions are visible in the commit history.",
-          proficient: "A review and a cold test took place and led to changes, but the notes or the record of changes are incomplete.",
+          proficient: "A review and a cold test took place and led to changes, but the notes or the record of changes are incomplete; or the solo route was completed in full, with a recorded fresh-environment run, a written self-review and the resulting changes committed.",
           developing: "No cold test or review took place, or its findings were not acted on.",
         },
       },
@@ -3209,7 +3369,7 @@ Your documentation set has five parts, stored as Markdown files in a Git reposit
       {
         type: "fill",
         prompt: "To avoid confusing international readers, write the date 4 March 2026 in ISO 8601 form as ____.",
-        accept: ["2026-03-04"],
+        accept: ["2026-03-04", "20260304"],
         explain: "ISO 8601 puts year, month and day in that order: 2026-03-04. Spelling out the month also avoids ambiguity.",
       },
       {
@@ -3242,16 +3402,16 @@ Your documentation set has five parts, stored as Markdown files in a Git reposit
         scenario: "Your README has grown to 4,000 words. The quick start is now three screens down, below a project history and a full table of every configuration option.",
         prompt: "What is the best fix?",
         options: [
-          "Move the history and the option table to their own pages, link to them, and bring the quick start near the top",
-          "Add a table of contents and leave everything else as it is",
-          "Delete the configuration documentation entirely",
+          "Move the history and option table to linked pages and lift the quick start",
+          "Add a table of contents at the top so readers can jump to the quick start",
+          "Delete the configuration table, since readers can find each option in the code",
           "Split the README into README1.md and README2.md",
         ],
         answer: 0,
         feedback: [
           "Correct: the README becomes a landing page again, and the detail lives in explanation and reference pages.",
           "A table of contents helps a little, but the README is still trying to be a manual.",
-          "Readers need the configuration reference; it just belongs on its own page.",
+          "Readers need the configuration reference, and source code is no substitute. It just belongs on its own page.",
           "Arbitrary splitting doesn't organise content by reader need.",
         ],
         explain: "A README is a landing page: purpose and quick start near the top, with links to fuller documentation.",
@@ -3317,6 +3477,7 @@ function waitForServer(timeout = 30) {}`,
           "The version in which it was deprecated",
           "When it is planned to be removed, if known",
           "Who on the team originally wrote it",
+          "A full history of every change to its signature",
         ],
         answers: [0, 1, 2],
         feedback: [
@@ -3324,6 +3485,7 @@ function waitForServer(timeout = 30) {}`,
           "Yes: it tells readers whether their version is affected.",
           "Yes: it tells readers how long they have to migrate.",
           "No: authorship doesn't help readers migrate.",
+          "No: the signature's history belongs in the changelog, not in the deprecation notice.",
         ],
         explain: "A useful deprecation notice says what, since when, what to use instead and when it will be removed.",
       },

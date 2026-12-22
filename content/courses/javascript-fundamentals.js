@@ -190,8 +190,8 @@ The code exercises run in a sandbox that provides the language plus \`console.lo
               prompt: "A tutorial's code runs fine in the browser console, but `node app.js` fails with `ReferenceError: document is not defined`. Why?",
               options: [
                 "document is a browser API, and Node.js doesn't provide it",
-                "Node.js uses an older version of the JavaScript language",
-                "document must be imported with require in Node.js",
+                "Node.js runs an older version of the JavaScript language than browsers",
+                "document must be imported with require before Node.js can use it",
                 "The file needs a .mjs extension to use document",
               ],
               answer: 0,
@@ -347,14 +347,14 @@ console.log(count, total);`,
               prompt: "What does `console.log(limit); let limit = 3;` do?",
               options: [
                 "Throws a ReferenceError",
-                "Prints undefined",
+                "Prints undefined, because let is hoisted",
                 "Prints 3",
                 "Prints null",
               ],
               answer: 0,
               feedback: [
                 "Correct: limit is in its temporal dead zone until the let line runs.",
-                "That's what var would do. let variables are not set to undefined in advance.",
+                "let is hoisted, but unlike var it isn't set to undefined in advance, so reading it early throws.",
                 "The assignment hasn't run yet when the log executes.",
                 "JavaScript never sets variables to null automatically.",
               ],
@@ -382,6 +382,10 @@ console.log(count, total);`,
             "Convert text input to numbers and detect invalid input",
           ],
           body: `Many JavaScript bugs aren't logic errors. They are surprises about what a value really is, or about what happens when two values of different types meet. This lesson removes those surprises.
+
+:::note Coming from Programming Fundamentals?
+[Values and types](#/learn/programming-fundamentals/values-and-types), [Comparisons and equality](#/learn/programming-fundamentals/comparisons-and-equality) and [Logic and truthiness](#/learn/programming-fundamentals/logic-and-truthiness) introduced \`typeof\`, \`===\`, \`NaN\` and falsy values. Treat those parts of this lesson as a quick review. The new material is the full set of primitive types (including \`bigint\` and \`symbol\`), the exact checks \`Object.is\` and \`Number.isInteger\`, and how \`parseInt\` differs from \`Number\`.
+:::
 
 ## Primitives and objects
 
@@ -419,18 +423,28 @@ With \`===\`, the first five lines all become false, because values of different
 
 \`NaN\` ("not a number") is the result of failed numeric operations, such as \`Number("abc")\`. Because it never equals itself, test for it with \`Number.isNaN(value)\`. Avoid the older global \`isNaN\`, which converts its argument first, so \`isNaN("hello")\` is \`true\` even though "hello" is a string, not NaN.
 
+Two more exact checks are worth knowing. \`Object.is(a, b)\` works like \`===\` except in its two odd cases: it treats \`NaN\` as equal to itself and tells \`0\` and \`-0\` apart. \`Number.isInteger(value)\` is true only for whole numbers of type number, which makes it a good check for quantities:
+
+\`\`\`javascript
+Object.is(NaN, NaN);     // true   (NaN === NaN is false)
+Object.is(0, -0);        // false  (0 === -0 is true)
+Number.isInteger(3);     // true
+Number.isInteger(2.5);   // false
+Number.isInteger("3");   // false  (a string, so no conversion)
+\`\`\`
+
 ## Truthy and falsy
 
 In an \`if\` condition, or with \`!\`, \`&&\` and \`||\`, every value is treated as true or false. Eight values you will meet are **falsy**: \`false\`, \`0\`, \`-0\`, \`0n\`, \`""\` (empty string), \`null\`, \`undefined\` and \`NaN\`. Everything else is **truthy**, including \`"0"\`, \`"false"\`, \`[]\` and \`{}\`.
 
 :::warning Misconception: "|| gives a default when a value is missing"
-\`||\` replaces every falsy value, not just missing ones. If a user's saved volume is \`0\`, then \`volume || 50\` turns their deliberate choice into 50. Use the **nullish coalescing** operator \`??\`, which only replaces \`null\` and \`undefined\`.
+\`||\` replaces every falsy value, not just missing ones. If a user's saved tip is \`0\`, then \`tip || 15\` turns their deliberate choice into 15. Use the **nullish coalescing** operator \`??\`, which only replaces \`null\` and \`undefined\`.
 :::
 
 \`\`\`javascript
-const saved = 0;
-console.log(saved || 50); // 50  (0 is falsy, so it was replaced)
-console.log(saved ?? 50); // 0   (only null or undefined are replaced)
+const tip = 0;
+console.log(tip || 15); // 15  (0 is falsy, so it was replaced)
+console.log(tip ?? 15); // 0   (only null or undefined are replaced)
 \`\`\`
 
 The same trap appears in conditions: \`if (!quantity)\` treats a quantity of 0 as "nothing entered".
@@ -492,27 +506,34 @@ The starter uses \`||\`, which looks fine until someone enters 0. Run it first t
           check: [
             {
               type: "multi",
-              prompt: "Which of these values are falsy? Select all that apply.",
-              options: ["0", "\"0\"", "\"\"", "[]", "null", "NaN"],
-              answers: [0, 2, 4, 5],
-              feedback: [
-                "Yes: the number 0 is falsy.",
-                "No: \"0\" is a non-empty string, so it is truthy.",
-                "Yes: the empty string is falsy.",
-                "No: every object, including an empty array, is truthy.",
-                "Yes: null is falsy.",
-                "Yes: NaN is falsy.",
+              prompt: "Programming Fundamentals covered 0, \"\" and null. Which of these less familiar values are falsy in JavaScript? Select all that apply.",
+              options: [
+                "0n",
+                "\"false\"",
+                "-0",
+                "{}",
+                "undefined",
+                "\" \"",
               ],
-              explain: "The falsy values are false, 0, -0, 0n, \"\", null, undefined and NaN. Non-empty strings, including \"0\", and ordinary objects, including empty arrays, are truthy.",
+              answers: [0,2,4],
+              feedback: [
+                "Yes: 0n, the bigint zero, is falsy like the number 0.",
+                "No: \"false\" is a non-empty string, so it is truthy whatever it says.",
+                "Yes: negative zero is falsy, just like 0.",
+                "No: every object, including an empty one, is truthy.",
+                "Yes: undefined is falsy.",
+                "No: a string containing a space is not empty, so it is truthy.",
+              ],
+              explain: "The falsy values are false, 0, -0, 0n, \"\", null, undefined and NaN. Any non-empty string, even \"false\" or \" \", and any object, even {} or [], is truthy.",
             },
             {
               type: "single",
-              prompt: "A form gives you `const a = \"5\";`. What is `a + 1`?",
+              prompt: "A form gives you `const qty = \"5\";`. What is `qty + 1`?",
               options: ["\"51\"", "6", "NaN", "TypeError"],
               answer: 0,
               feedback: [
                 "Correct: + joins strings when either side is a string.",
-                "That needs a conversion first: Number(a) + 1 is 6.",
+                "That needs a conversion first: Number(qty) + 1 is 6.",
                 "NaN would come from a failed numeric conversion, not from joining strings.",
                 "JavaScript converts rather than throwing here, which is why these bugs are easy to miss.",
               ],
@@ -575,17 +596,17 @@ The starter uses \`||\`, which looks fine until someone enters 0. Run it first t
             scenario: "A colleague writes `if (input == 0) { showError(\"Please enter a value\"); }` to catch an empty text field. Users report the error also appears when they type 0.",
             prompt: "What explains the behaviour, and what is the better check?",
             options: [
-              "== converts \"\" and \"0\" to the number 0, so both match; check text.trim() === \"\" instead",
+              "== turns both \"\" and \"0\" into 0; test input.trim() === \"\" instead",
               "== is fine; the bug must be in showError",
               "Text fields return numbers, so input == 0 is the only way to test for empty",
-              "Replace == with = so the comparison is exact",
+              "Replace == with = so the comparison is exact and only matches empty input",
             ],
             answer: 0,
             feedback: [
-              "Correct: loose equality converts strings to numbers, and both \"\" and \"0\" become 0.",
+              "Correct: loose equality converts strings to numbers, and both \"\" and \"0\" become 0. Testing the trimmed text for \"\" with === only matches an empty field.",
               "The condition is true for \"0\", so showError is being called correctly by a wrong condition.",
               "Text fields always give strings. That is exactly why the conversion surprises people.",
-              "A single = is assignment, which would make things worse.",
+              "A single = is assignment, which would make things worse: the condition would no longer compare anything.",
             ],
             explain: "\"\" == 0 and \"0\" == 0 are both true because == converts strings to numbers. Test for empty text directly and compare with ===.",
           },
@@ -629,6 +650,19 @@ The starter uses \`||\`, which looks fine until someone enters 0. Run it first t
               "Accidental reassignment becomes an error",
               "let marks the variables that genuinely change",
             ],
+          },
+          {
+            type: "single",
+            prompt: "Which of these is part of the JavaScript language itself, so every engine has it, rather than an API supplied by the host environment?",
+            options: ["Array.prototype.map", "document.querySelector", "localStorage.setItem", "process.argv"],
+            answer: 0,
+            feedback: [
+              "Correct: arrays and their methods are defined by ECMAScript, so browsers, Node.js and any other engine provide them.",
+              "document exists because a browser has a page to represent. Node.js has no document.",
+              "localStorage is browser storage that the page's host provides; it isn't part of the language.",
+              "process is supplied by Node.js to describe the running program; browsers don't have it.",
+            ],
+            explain: "The language (ECMAScript) defines values, syntax and built-ins such as arrays, JSON and promises. Hosts add their own APIs: browsers add document and localStorage, and Node.js adds process and its modules.",
           },
         ],
       },
@@ -807,15 +841,15 @@ const average = (...numbers) => {
               options: [
                 "It throws a SyntaxError when the code is loaded",
                 "It returns { x: 1, y: 2 }",
-                "It returns undefined",
-                "It returns [1, 2]",
+                "It returns undefined, because the arrow has no return statement",
+                "It returns 2, the last value inside the braces",
               ],
               answer: 0,
               feedback: [
                 "Correct: the braces are read as a block. \"x: x\" parses as a label, but the comma that follows isn't valid inside a block, so the code doesn't even load. With a single property it would load and silently return undefined. Either way, wrap the object in parentheses.",
                 "To return an object you need parentheses: => ({ x: x, y: y }).",
-                "That's what happens with a single property, such as => { x: x }. With two properties, the comma makes it a syntax error instead.",
-                "Nothing here creates an array.",
+                "That's what happens with a single property, such as => { x: x }. With two properties, the comma makes it a syntax error before anything can run.",
+                "That's how the comma operator behaves inside an expression. Here the braces start a block, and the code after the comma isn't valid there, so nothing loads.",
               ],
               explain: "Curly braces after => start a block body. Wrap an object literal in parentheses to return it from an arrow function.",
             },
@@ -1004,10 +1038,10 @@ function createCounter(start = 0, step = 1) {
               scenario: "A teammate wants a quiz score that other code can read but can't set directly. They currently use `let score = 0;` at the top of the file, and several files change it.",
               prompt: "Which design uses a closure to protect the score?",
               options: [
-                "A createScore() function holding let score inside, returning addPoint() and current() methods",
+                "A createScore() function holding let score, returning addPoint() and current()",
                 "Rename the variable to _score so people know not to touch it",
                 "Make it const score = 0 so nobody can change it",
-                "Store the score in an object property so it's easier to find",
+                "Store the score in an object property so it's easier to find and to update safely",
               ],
               answer: 0,
               feedback: [
@@ -1183,14 +1217,14 @@ function atLeast(min) {
               type: "single",
               prompt: "What is wrong with `setTimeout(showReminder(), 5000);`?",
               options: [
-                "showReminder runs immediately, and its return value is passed to setTimeout instead of the function",
-                "Nothing: it shows the reminder after five seconds",
-                "setTimeout needs the delay as the first argument",
+                "It calls showReminder now and passes its result",
+                "Nothing: it shows the reminder after five seconds, as intended",
+                "setTimeout needs the delay as the first argument and the callback second",
                 "showReminder must be written as an arrow function to be used as a callback",
               ],
               answer: 0,
               feedback: [
-                "Correct: the parentheses call it now. Pass showReminder without parentheses.",
+                "Correct: the parentheses call it immediately, and setTimeout receives its return value instead of the function. Pass showReminder without parentheses.",
                 "The parentheses run showReminder at once; nothing useful happens after five seconds.",
                 "The callback comes first and the delay second, so the order here is right.",
                 "Any function value can be a callback, whether it was declared or written as an arrow.",
@@ -1204,14 +1238,14 @@ function atLeast(min) {
                 "function twice(fn) { fn(); fn(); }",
                 "const isAtLeast = (min) => (n) => n >= min;",
                 "function add(a, b) { return a + b; }",
-                "[1, 2, 3].forEach",
+                "const double = (n) => n * 2;",
               ],
-              answers: [0, 1, 3],
+              answers: [0,1],
               feedback: [
                 "Yes: it takes a function as an argument.",
                 "Yes: it returns a function.",
                 "No: it takes and returns numbers only.",
-                "Yes: forEach takes a callback.",
+                "No: being written as an arrow doesn't make a function higher-order. It takes a number and returns a number.",
               ],
               explain: "A higher-order function takes a function, returns a function, or both.",
             },
@@ -1235,7 +1269,7 @@ function atLeast(min) {
             prompt: "What happens when this runs? `console.log(square(3)); const square = (n) => n * n;`",
             options: [
               "ReferenceError, because square is in its temporal dead zone",
-              "It prints 9, because functions are hoisted",
+              "It prints 9, because functions are hoisted to the top of their scope",
               "It prints undefined",
               "TypeError: square is not a function",
             ],
@@ -1268,7 +1302,7 @@ function setUpSaveButton(button, noteId) {
             language: "javascript",
             prompt: "Complete the arrow function so `toUser(\"Ada\")` returns the object `{ name: \"Ada\" }`.",
             code: "const toUser = (name) => ____;",
-            accept: ["({ name })", "({ name: name })", "({name})", "({name: name})"],
+            accept: ["({ name })", "({ name: name })", "({name})", "({name: name})", "({ name, })", "({ name: name, })"],
             explain: "An object literal returned from an arrow function must be wrapped in parentheses, or the braces are read as a block body.",
           },
           {
@@ -1276,9 +1310,9 @@ function setUpSaveButton(button, noteId) {
             scenario: "Two buttons on a page each use `createCounter()` to count their own clicks. Clicking button A three times makes button B show 3 as well.",
             prompt: "What is the most likely cause?",
             options: [
-              "The count variable is declared outside createCounter, so both counters share it",
+              "count is declared outside createCounter, so both counters share it",
               "Closures always share state between instances",
-              "The two buttons have the same id attribute",
+              "The two buttons have the same id attribute, so both listeners update one counter",
               "createCounter should be an arrow function",
             ],
             answer: 0,
@@ -1517,14 +1551,14 @@ function summarize({ name, plan = "free" }) {
               scenario: "You make `const draft = { ...quiz };` and then run `draft.questions.push(newQuestion);`. Later you notice the original `quiz.questions` also contains the new question.",
               prompt: "Why, and what is the fix?",
               options: [
-                "Spread is shallow, so questions is shared; use { ...quiz, questions: [...quiz.questions, newQuestion] }",
-                "Spread doesn't copy anything; use Object.assign instead",
-                "push always changes every copy of an array; use concat on the original",
+                "Spread is shallow, so questions is shared; also copy the questions array",
+                "Spread doesn't copy anything; use Object.assign({}, quiz) to get a real copy",
+                "push changes every array made from the same source; use concat on the original",
                 "quiz must be declared with let for the copy to work",
               ],
               answer: 0,
               feedback: [
-                "Correct: copy each level you change.",
+                "Correct: copy each level you change, for example { ...quiz, questions: [...quiz.questions, newQuestion] }.",
                 "Spread does copy the top level. Object.assign({}, quiz) is also shallow, so it would behave the same.",
                 "push only changes the one array it is called on; here both objects point to that one array.",
                 "let vs const affects reassignment, not how copies work.",
@@ -1592,7 +1626,16 @@ Read a chain from top to bottom as a sentence: "take the orders, keep the paid o
 
 ## reduce needs a starting value
 
-\`reduce\` calls your callback with an **accumulator** (the result so far) and the current item, and the callback returns the new accumulator. The second argument to \`reduce\` is the starting value. If you leave it out, the first *item* becomes the starting value, which causes two bugs. With objects, the sum starts from an object and the \`+\` turns everything into a string such as \`"[object Object]45300"\`. With an empty array, \`reduce\` throws \`TypeError: Reduce of empty array with no initial value\`. Always pass the initial value, such as \`0\` for sums or \`{}\` for grouping.
+\`reduce\` calls your callback with an **accumulator** (the result so far) and the current item, and the callback returns the new accumulator. The second argument to \`reduce\` is the starting value. If you leave it out, the first *item* becomes the starting value, which causes two bugs. With objects, the sum starts from an object and the \`+\` turns everything into a string such as \`"[object Object]45300"\`. With an empty array, \`reduce\` throws \`TypeError: Reduce of empty array with no initial value\`. Always pass the initial value, such as \`0\` for sums or \`{}\` for grouping. With \`{}\`, the accumulator can be a tally that counts items by a key:
+
+\`\`\`javascript
+const topics = ["arrays", "dom", "arrays"];
+const counts = topics.reduce((tally, topic) => {
+  tally[topic] = (tally[topic] ?? 0) + 1;
+  return tally;
+}, {});
+// { arrays: 2, dom: 1 }
+\`\`\`
 
 ## map is not forEach
 
@@ -1906,7 +1949,7 @@ function loadSettings(text) {
               options: [
                 "The string \"1970-01-01T00:00:00.000Z\"",
                 "A Date object for 1 January 1970",
-                "undefined, because dates are dropped",
+                "undefined, because JSON.stringify drops Date values",
                 "The number 0",
               ],
               answer: 0,
@@ -1950,7 +1993,7 @@ function loadSettings(text) {
           {
             type: "debug",
             language: "javascript",
-            prompt: "Adding an item to the copy also changes the original cart. Click the line that causes it.",
+            prompt: "Adding an item to the copy also changes the original cart. Click the line that modifies an array the original cart still uses.",
             code: `function addItem(cart, item) {
   const updated = { ...cart };
   updated.items.push(item);
@@ -1958,7 +2001,7 @@ function loadSettings(text) {
 }`,
             answerLine: 3,
             fix: "  updated.items = [...cart.items, item];",
-            explain: "The spread copy is shallow, so updated.items is the same array as cart.items. Creating a new array leaves the original untouched.",
+            explain: "The spread on line 2 only copies the top level, which is fine on its own: nothing has changed yet. Line 3 is where the shared array changes, because updated.items is still the same array as cart.items. Building a new array on that line leaves the original untouched.",
           },
           {
             type: "multi",
@@ -1978,7 +2021,7 @@ function loadSettings(text) {
           {
             type: "fill",
             prompt: "To turn the JSON text in `saved` back into an object, you call JSON.____(saved).",
-            accept: ["parse", "JSON.parse", "parse()"],
+            accept: ["parse", "JSON.parse", "parse()", "JSON.parse()"],
             explain: "JSON.parse reads JSON text and returns the value it describes. JSON.stringify goes the other way.",
           },
           {
@@ -1986,14 +2029,14 @@ function loadSettings(text) {
             scenario: "Your app runs `const prefs = JSON.parse(localStorage.getItem(\"prefs\"));` on start-up. After an update changed how prefs are saved, some users get a blank page and the console shows `SyntaxError: Unexpected token`.",
             prompt: "What is the best fix?",
             options: [
-              "Wrap the parse in try/catch, check the result's shape, and fall back to default preferences",
-              "Ask affected users to clear their browser data",
-              "Replace JSON.parse with eval, which accepts more formats",
+              "Wrap the parse in try/catch, check its shape, and fall back to defaults",
+              "Ask affected users to clear their browser data so the old format is removed",
+              "Replace JSON.parse with eval, which accepts more formats than strict JSON",
               "Remove the line, since preferences are optional",
             ],
             answer: 0,
             feedback: [
-              "Correct: stored text is outside your control, so parse it defensively and recover.",
+              "Correct: stored text is outside your control, so parse it defensively and recover with default preferences.",
               "That puts the burden on users and doesn't stop it happening again.",
               "eval runs arbitrary code from storage, which is a serious security risk.",
               "That throws away a working feature instead of handling bad data.",
@@ -2182,17 +2225,17 @@ function renderComment(element, comment) {
               scenario: "A profile page shows a greeting with `greeting.innerHTML = \"Welcome back, \" + user.displayName;`. Users choose their own display names.",
               prompt: "What is the problem, and what is the fix?",
               options: [
-                "A display name containing HTML, such as an <img> with onerror, would run code; use textContent",
-                "There's no problem, because script tags inserted with innerHTML don't run",
+                "Names with HTML, like an <img> with onerror, would run code; use textContent",
+                "There's no problem, because script tags inserted with innerHTML don't run at all",
                 "innerHTML is slow; use innerText for speed",
-                "The + operator can't join strings to user data; use a template literal",
+                "Names could contain HTML; limit them to 30 characters with .slice(0, 30) first",
               ],
               answer: 0,
               feedback: [
-                "Correct: user-controlled text must never be parsed as HTML.",
+                "Correct: user-controlled text must never be parsed as HTML. textContent always treats it as text.",
                 "Event-handler attributes like onerror do run, so no script tag is needed for an attack.",
                 "Speed isn't the issue, and innerText is actually slower than textContent.",
-                "Template literals build the same string; the danger is innerHTML parsing it.",
+                "A length limit doesn't stop injection: <img src=x onerror=alert(1)> is only 28 characters. Use textContent so the name is never parsed as HTML.",
               ],
               explain: "innerHTML parses its string as HTML, so user-controlled text can inject elements with event handlers. textContent always treats the string as text.",
             },
@@ -2201,7 +2244,7 @@ function renderComment(element, comment) {
               prompt: "`document.querySelectorAll(\".task\").map((li) => li.textContent)` throws `TypeError: ... .map is not a function`. Why?",
               options: [
                 "querySelectorAll returns a NodeList, which has forEach but no map",
-                "No elements matched, so it returned null",
+                "No elements matched, so querySelectorAll returned null instead of a list",
                 "map can't be used with arrow functions",
                 "textContent is not available on li elements",
               ],
@@ -2262,12 +2305,12 @@ You may see older code that uses HTML attributes such as \`onclick="like()"\`, o
 | \`input\` | The value of a field changes, on every keystroke |
 | \`change\` | A field's change is committed, such as when a text field loses focus or a checkbox is ticked |
 | \`keydown\` | A key is pressed |
-| \`submit\` | A form is submitted, by button or by pressing Enter in a field |
+| \`submit\` | A form is submitted by a button, by pressing Enter in a field or by \`form.requestSubmit()\`, after built-in validation passes |
 
 ## Forms: listen for submit, not click
 
 :::warning Misconception: "handle the form by listening for clicks on the submit button"
-A click listener on the button runs *before* the browser's built-in validation, so it fires even when required fields are empty. It also isn't the one place every submission passes through, and the browser's **default action** for a submitted form is still to send it and load a new page, which wipes out your script's work. The \`submit\` event on the form fires for every way of submitting (a button click or Enter in a field), and only after built-in validation has passed. Listen for \`submit\` on the form itself, and call \`event.preventDefault()\` to cancel the default action.
+A click listener on the button runs *before* the browser's built-in validation, so it fires even when required fields are empty. It also isn't the one place every submission passes through, and the browser's **default action** for a submitted form is still to send it and load a new page, which wipes out your script's work. Pressing Enter in a field doesn't get around a click listener (the browser treats it as a click on the form's default submit button), but a script calling \`form.requestSubmit()\` never clicks the button at all. The \`submit\` event on the form fires however the user submits it, and for \`requestSubmit()\`, but only after built-in validation has passed. (The older \`form.submit()\` method skips both validation and the \`submit\` event, so avoid it here.) Listen for \`submit\` on the form itself, and call \`event.preventDefault()\` to cancel the default action.
 :::
 
 \`\`\`javascript
@@ -2381,14 +2424,14 @@ The grader checks the structure of your HTML and the presence of the key calls i
               options: [
                 "event.preventDefault() at the start of the submit listener",
                 "A click listener on the submit button as well",
-                "The defer attribute on the form",
+                "return false at the end of the addEventListener callback",
                 "Changing the input's type to search",
               ],
               answer: 0,
               feedback: [
                 "Correct: without it, the browser carries out its default action and loads a new page.",
                 "A second listener wouldn't stop the default submission.",
-                "defer is an attribute for scripts, not forms.",
+                "Listeners added with addEventListener ignore their return value, so return false doesn't cancel the submission. Call event.preventDefault().",
                 "The input type doesn't affect whether the form reloads the page.",
               ],
               explain: "Submitting a form makes the browser navigate by default. preventDefault cancels that so your script can handle the data.",
@@ -2501,6 +2544,24 @@ function render() {
 
 \`applyAction\` is a **pure function**: it returns a result based only on its inputs and doesn't change anything outside itself. Pure functions are easy to test without a browser, which is exactly what you will do in this lesson's exercise. All the DOM code then lives in \`render\`, so there is one place to look when the page looks wrong.
 
+## Keep keyboard focus after a re-render
+
+Rebuilding the list removes the elements inside it, including the button that had keyboard focus. Focus then falls back to the page body, and a keyboard user has to Tab through the page again to get back. Note which item was focused before rendering, and focus its replacement afterwards:
+
+\`\`\`javascript
+function render() {
+  const focused = document.activeElement.closest("[data-id]");
+  const focusedId = focused ? focused.dataset.id : null;
+  list.replaceChildren(...state.tasks.map(renderTask));
+  if (focusedId) {
+    const again = list.querySelector(\`[data-id="\${focusedId}"] button\`);
+    if (again) again.focus();
+  }
+}
+\`\`\`
+
+If the item has gone, for example after a delete, move focus somewhere sensible instead, such as the next item or the list's heading. Check this with the keyboard alone: after every action, you should still know where you are.
+
 ## Saving state
 
 \`localStorage\` keeps strings in the browser, per website, after the page is closed. Save the state as JSON after every change, and load it safely at startup with the pattern from the JSON lesson:
@@ -2600,10 +2661,10 @@ The starter works on the screen but mutates the state, which makes changes hard 
               scenario: "A to-do app attaches click listeners with `document.querySelectorAll(\".delete\").forEach(...)` when the page loads. Deleting works for the starting tasks, but not for tasks the user adds afterwards.",
               prompt: "What is the best fix?",
               options: [
-                "Use one delegated listener on the list and find the button with event.target.closest(\".delete\")",
-                "Run the querySelectorAll code again every second",
-                "Use onclick attributes in the HTML for each new task",
-                "Call stopPropagation in each listener",
+                "One listener on the list, using event.target.closest(\".delete\")",
+                "Run the querySelectorAll code again every second so new buttons get listeners",
+                "Use onclick attributes in the HTML that you build for each new task",
+                "Call stopPropagation in each listener so clicks reach the new buttons",
               ],
               answer: 0,
               feedback: [
@@ -2636,17 +2697,17 @@ The starter works on the screen but mutates the state, which makes changes hard 
             scenario: "A chat app shows messages with `messageEl.innerHTML = \"<strong>\" + msg.author + \"</strong>: \" + msg.text;`. A tester sends the message `<img src=x onerror=\"alert(document.cookie)\">`.",
             prompt: "What happens, and what is the right fix?",
             options: [
-              "The image fails to load and the onerror code runs in every reader's browser; build the elements and set text with textContent",
+              "The onerror code runs in every reader's browser; build elements and use textContent",
               "Nothing, because inserted HTML can't run scripts",
               "The message is shown as plain text, so no fix is needed",
-              "The browser blocks it automatically; just add a warning in the console",
+              "Just the tester sees the alert; remove <img> tags from incoming messages",
             ],
             answer: 0,
             feedback: [
-              "Correct: this is cross-site scripting. Create a <strong> element for the author and use textContent for both parts.",
+              "Correct: the image fails to load, so onerror runs. This is cross-site scripting. Create a <strong> element for the author and use textContent for both parts.",
               "Inserted <script> tags don't run, but event-handler attributes like onerror do.",
               "innerHTML parses the text as HTML, so an <img> element is created.",
-              "Browsers don't block event handlers in HTML you insert yourself.",
+              "Every reader whose browser displays the message runs the onerror code. Removing <img> tags also misses other elements with event handlers; use textContent.",
             ],
             explain: "innerHTML turns untrusted text into real elements, including their event handlers. Using textContent keeps text as text.",
           },
@@ -2686,6 +2747,7 @@ buttons.addEventListener("click", removeItem);`,
             type: "fill",
             prompt: "Inside a submit listener, calling event.____() stops the browser from submitting the form and loading a new page.",
             accept: ["preventDefault", "preventDefault()", "event.preventDefault()"],
+            caseSensitive: true,
             explain: "preventDefault cancels the event's default action, here the form submission and navigation.",
           },
           {
@@ -2704,19 +2766,19 @@ buttons.addEventListener("click", removeItem);`,
             type: "single",
             prompt: "Why is it better to listen for `submit` on a form than for `click` on its submit button?",
             options: [
-              "submit also fires when the user presses Enter in a field, and it's where preventDefault stops the page reload",
-              "click events don't bubble, but submit events do",
-              "Buttons inside forms can't have click listeners",
-              "submit fires before the user finishes typing",
+              "submit fires only after built-in validation passes, however the user submits the form",
+              "A click listener on the button misses forms that are submitted by pressing Enter in a field",
+              "click events don't bubble up to the form, but submit events do bubble",
+              "Buttons inside forms can't have their own click listeners attached",
             ],
             answer: 0,
             feedback: [
-              "Correct: the form's submit event covers every way of submitting it.",
-              "click events do bubble. The issue is that clicking isn't the only way to submit.",
-              "Buttons can have click listeners; they just don't capture every submission.",
-              "submit fires when the form is submitted, not while typing.",
+              "Correct: whether the user clicks the button or presses Enter, the submit event fires once the browser has checked required fields and types, so it is one place to handle the form.",
+              "Pressing Enter in a field fires click on the form's default submit button, so a click listener does run. The real problems are that click runs before validation and doesn't cover submissions that skip the button.",
+              "click events do bubble. The issue is that click runs before validation and isn't the only way to submit.",
+              "Buttons can have click listeners; they just aren't the one place every submission passes through.",
             ],
-            explain: "A form can be submitted by Enter as well as by clicking, and the submit event fires only after built-in validation passes. Listening for submit on the form handles every submission in one place.",
+            explain: "Pressing Enter in a field fires click on the default submit button, so Enter isn't the difference. A click listener runs before the browser's built-in validation, so it fires even when required fields are empty, and it misses submissions that don't go through the button, such as form.requestSubmit() from a script. The submit event fires only after validation passes, whichever way the user submits (and for requestSubmit()), which makes it the one place to handle the form. Only the older form.submit() method skips both validation and the event.",
           },
           {
             type: "short",
@@ -2839,8 +2901,8 @@ log.push("D");`,
               type: "single",
               prompt: "A button's click handler runs a loop that takes three seconds. What does the user experience during those three seconds?",
               options: [
-                "The page is frozen: other clicks, timers and screen updates wait until the loop finishes",
-                "The loop runs in the background while the page stays responsive",
+                "The page freezes: clicks, timers and repaints wait until the loop ends",
+                "The loop runs in the background on another thread, so the page stays responsive",
                 "The browser runs other click handlers in parallel with the loop",
                 "Timers still fire on time, but clicks are delayed",
               ],
@@ -2857,16 +2919,16 @@ log.push("D");`,
               type: "single",
               prompt: "In a promise chain, the second `.then` callback throws an error. What happens next?",
               options: [
-                "The remaining then callbacks are skipped and the next catch receives the error",
-                "The error is ignored and the next then runs with undefined",
-                "The whole program crashes immediately",
-                "The first then runs again",
+                "Later thens are skipped; the next catch gets the error",
+                "The error is ignored and the next then runs with undefined as its value",
+                "The whole program stops at once, as it would for a synchronous throw",
+                "The first then runs again with the same value, as a retry",
               ],
               answer: 0,
               feedback: [
                 "Correct: a throw rejects the promise returned by that then, and the rejection travels to the next catch.",
                 "Errors aren't ignored; they turn the chain into a rejected one.",
-                "A rejection is handled by catch. Only an unhandled rejection is reported as an error.",
+                "A rejection is handled by the next catch. Only an unhandled rejection is reported as an error.",
                 "Promises settle once, and callbacks never re-run.",
               ],
               explain: "Throwing inside then rejects that step's promise. Rejections skip forward to the nearest catch.",
@@ -3031,17 +3093,17 @@ function loadMessage(response) {
               scenario: "`const data = await (await fetch(\"/api/scores\")).json();` works in testing. In production, the server sometimes returns 503 Service Unavailable with an HTML page, and users see `SyntaxError: Unexpected token '<'` in the console.",
               prompt: "What is the underlying mistake?",
               options: [
-                "The code doesn't check response.ok, so it tries to parse the HTML error page as JSON",
-                "fetch should have rejected on the 503, so the browser is faulty",
+                "It never checks response.ok, so it parses the HTML error page as JSON",
+                "fetch should have rejected on the 503, so the browser's fetch is faulty",
                 "The await keywords are in the wrong order",
-                "json() can't read responses larger than a few kilobytes",
+                "json() requires a Content-Type: application/json header, and the 503 page lacks one",
               ],
               answer: 0,
               feedback: [
                 "Correct: a 503 is a completed request; check ok before reading the body as data.",
                 "fetch is behaving as specified: it only rejects when the request can't complete.",
                 "The awaits are fine; the response status is never checked.",
-                "json() has no such size limit; the body simply isn't JSON.",
+                "json() ignores the Content-Type header and tries to parse any body. It fails here because the body is an HTML page, not JSON.",
               ],
               explain: "HTTP error statuses don't make fetch reject. Check response.ok and handle the error before calling json().",
             },
@@ -3049,14 +3111,14 @@ function loadMessage(response) {
               type: "single",
               prompt: "Two independent requests are written as `const a = await getA(); const b = await getB();`. Each takes about one second. Roughly how long does this take, and how could it be faster?",
               options: [
-                "About two seconds; use await Promise.all([getA(), getB()]) to run them at the same time",
+                "About two seconds; Promise.all([getA(), getB()]) lets them overlap",
                 "About one second, because await runs requests in parallel automatically",
                 "About two seconds, and nothing can make it faster in the browser",
                 "It never finishes, because two awaits in a row deadlock",
               ],
               answer: 0,
               feedback: [
-                "Correct: starting both before waiting lets them overlap.",
+                "Correct: starting both before waiting lets them overlap, so the pair takes about one second.",
                 "Each await waits before the next line runs, so getB doesn't start until getA finishes.",
                 "Promise.all lets both requests be in progress at once.",
                 "Sequential awaits are fine; they're just slower than necessary here.",
@@ -3282,6 +3344,8 @@ A \`catch\` that ignores the error doesn't fix anything. It hides the symptom, a
 
 ## A debugging method
 
+This is the same method as [Systematic debugging](#/learn/programming-fundamentals/systematic-debugging) in Programming Fundamentals, applied with the browser's tools.
+
 1. **Reproduce** the bug reliably, and note the exact steps.
 2. **Read** the error message and stack trace, starting at the first line in your code.
 3. **Form a hypothesis**: "the index goes past the last question".
@@ -3379,14 +3443,14 @@ function checkQuantity(text) {
               scenario: "A teammate wraps the whole start-up function in `try { ... } catch (e) {}` because the app \"sometimes shows a blank screen\". The blank screen still happens, but now nothing appears in the console.",
               prompt: "What should they do instead?",
               options: [
-                "Remove the empty catch, read the error and stack trace, and handle errors only where the app can recover",
-                "Add a second try/catch around the first",
-                "Replace the catch with finally so the error is ignored more cleanly",
-                "Reload the page automatically whenever an error occurs",
+                "Remove the empty catch, read the error, and catch only where it can recover",
+                "Add a second try/catch around the first so that any missed errors are caught",
+                "Replace catch with finally, which ignores the error more cleanly and keeps the app running",
+                "Reload the page automatically whenever an error occurs, so users never see the blank screen",
               ],
               answer: 0,
               feedback: [
-                "Correct: the error message is the most useful evidence they have, and the empty catch threw it away.",
+                "Correct: the error message and stack trace are the most useful evidence they have, and the empty catch threw them away.",
                 "More catching hides more information; it doesn't fix the cause.",
                 "finally doesn't handle errors; without catch, the error would propagate (which would at least be visible).",
                 "Reloading hides the symptom and may loop forever.",
@@ -3434,14 +3498,14 @@ function checkQuantity(text) {
             scenario: "A weather widget uses `try { const res = await fetch(url); const data = await res.json(); show(data); } catch { showError(); }`. When the weather service returns 404 with the JSON body `{\"error\":\"city not found\"}`, the widget shows \"undefined°C\" instead of the error message.",
             prompt: "Why isn't the catch block running?",
             options: [
-              "fetch fulfils on a 404, and the body is valid JSON, so nothing throws; check res.ok and throw if it's false",
-              "catch blocks don't work with await",
+              "fetch fulfils on a 404 and the JSON is valid, so nothing throws; check res.ok",
+              "catch blocks don't work with await; use .catch() on the fetch promise instead",
               "json() swallows errors from the server",
-              "The catch needs an error parameter, catch (error), to run",
+              "The catch block needs an error parameter, as in catch (error), before it can run",
             ],
             answer: 0,
             feedback: [
-              "Correct: nothing in the try block failed, as far as JavaScript can tell.",
+              "Correct: nothing in the try block failed, as far as JavaScript can tell. Check res.ok and throw if it's false.",
               "try/catch works with await; rejected promises throw at the await.",
               "json() parsed the body successfully because it was valid JSON.",
               "The parameter is optional; catch {} still runs on errors.",
@@ -3461,14 +3525,14 @@ function checkQuantity(text) {
             prompt: "Which statements about ES modules are true? Select all that apply.",
             options: [
               "A module's top-level variables are private unless exported",
-              "Module scripts are deferred automatically",
+              "A module imported by three files runs its code three times",
               "An imported variable can be reassigned by the importing file",
               "In the browser, import paths like \"./state.js\" include the ./ and the extension",
             ],
-            answers: [0, 1, 3],
+            answers: [0,3],
             feedback: [
               "True: each module has its own scope.",
-              "True: type=\"module\" scripts run after parsing.",
+              "False: each module runs only once, however many files import it, and they all share that one instance.",
               "False: imports are read-only live bindings.",
               "True: browser import paths are URLs.",
             ],
@@ -3491,7 +3555,7 @@ function checkQuantity(text) {
             type: "single",
             prompt: "What does this do? `try { setTimeout(() => { throw new Error(\"late\"); }, 100); } catch (e) { console.log(\"caught\"); }`",
             options: [
-              "The error is not caught: the try block has finished by the time the timer callback throws",
+              "Not caught: the try block has finished before the timer callback throws",
               "It prints \"caught\" after 100 ms",
               "It prints \"caught\" immediately",
               "setTimeout refuses callbacks that can throw",
@@ -3534,7 +3598,46 @@ Structure the code the way Module 5 recommends:
 - **storage.js:** saving and loading progress with \`localStorage\` and JSON
 - **main.js:** loads saved state, sets up event listeners, and on each event updates the state, re-renders and saves
 
-Serve the folder with a local web server while you work, because module scripts don't load from \`file://\` addresses in most browsers.`,
+## Setting up
+
+Make a project folder for \`index.html\`, \`styles.css\` and the four modules. Module scripts don't load from \`file://\` addresses in most browsers, so serve the folder from a local web server while you work. You ran files with Node.js in Module 1, so you can use this small server. Save it as \`serve.mjs\` in the project folder:
+
+\`\`\`javascript
+// serve.mjs: run with  node serve.mjs  then open http://localhost:8000
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { extname, join, normalize } from "node:path";
+
+const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json" };
+
+createServer(async (req, res) => {
+  try {
+    const path = normalize(decodeURIComponent(new URL(req.url, "http://localhost").pathname));
+    const file = join(process.cwd(), path === "/" ? "index.html" : path);
+    const body = await readFile(file);
+    res.writeHead(200, { "Content-Type": types[extname(file)] ?? "application/octet-stream" });
+    res.end(body);
+  } catch {
+    res.writeHead(404).end("Not found");
+  }
+}).listen(8000, "localhost", () => console.log("Open http://localhost:8000 (Ctrl+C to stop)"));
+\`\`\`
+
+Open a terminal in the project folder, run \`node serve.mjs\` and open http://localhost:8000 in your browser. Press Ctrl+C in the terminal to stop the server. If you have Python 3 instead, \`python3 -m http.server 8000 --bind 127.0.0.1\` does the same job. After each change, save the file and reload the page, with the developer tools console open so you see errors as soon as they happen.
+
+## Starter CSS
+
+The requirements need visible states for right and wrong answers and a focus outline keyboard users can see. This stylesheet provides them. Link it from \`index.html\` with \`<link rel="stylesheet" href="styles.css">\`, then add the classes from render.js with \`classList\`, as in Module 4:
+
+\`\`\`css
+.choice { display: block; width: 100%; margin: 0.5rem 0; padding: 0.75rem; border: 2px solid #5f6368; border-radius: 6px; background: #fff; color: #1a1a1a; font: inherit; text-align: left; }
+.choice.is-correct { border-color: #1e7b34; background: #e6f4ea; }
+.choice.is-incorrect { border-color: #b3261e; background: #fdecea; }
+.choice:disabled { cursor: default; }
+button:focus-visible, input:focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; }
+\`\`\`
+
+Colour alone isn't enough, so also add text such as "Correct" or "Incorrect" to the chosen button or the status message.`,
     requirements: [
       "The app shows one card at a time: its prompt, its answer choices as real <button> elements, and its position, such as \"Question 3 of 10\".",
       "Choosing an answer marks it correct or incorrect both visually and in text, disables the other choices for that card, and updates the score.",
@@ -3574,6 +3677,7 @@ Serve the folder with a local web server while you work, because module scripts 
         description: "Write render.js to draw the current card, choices, score and summary from the state. In main.js, add one delegated click listener for the choices, a Next button handler, and a Restart handler, each following event, then state update, then render.",
         checks: [
           "You can complete the whole deck with the mouse and see a correct summary",
+          "After answering with the keyboard, focus is on a control in the quiz (such as Next), never lost to the page body",
           "Choices for an answered card are disabled and the correct one is highlighted",
           "Searching your code for innerHTML finds no use with card or user text",
         ],
@@ -3678,20 +3782,20 @@ Serve the folder with a local web server while you work, because module scripts 
     questions: [
       {
         type: "scenario",
-        scenario: "A music app restores the saved volume with `const volume = Number(localStorage.getItem(\"volume\")) || 50;`. A user who muted the app (volume 0) finds it at 50 every time they return.",
+        scenario: "A study timer restores the break length with `const breakMins = Number(localStorage.getItem(\"breakMins\")) || 5;`. A user who switched breaks off (0 minutes) gets 5-minute breaks every time they return.",
         prompt: "What is the cause, and what is a correct version?",
         options: [
-          "|| replaces the falsy 0; check whether anything was saved first, then convert the saved text with Number",
-          "localStorage can't store 0, so save the volume as \"zero\" instead",
-          "Number() turns 0 into NaN; use parseInt instead",
-          "|| only works with strings; convert to a string first",
+          "0 is falsy, so || swaps it for 5; test for null, then convert with Number",
+          "localStorage can't store the number 0, so save the setting as the text \"off\" instead",
+          "Number() turns the saved \"0\" into NaN, so use parseInt to convert it instead",
+          "0 is falsy, so || swaps it for 5; just replace || 5 with ?? 5 in the same line",
         ],
         answer: 0,
         feedback: [
-          "Correct: for example, const saved = localStorage.getItem(\"volume\"); const volume = saved === null ? 50 : Number(saved);",
+          "Correct: for example, const saved = localStorage.getItem(\"breakMins\"); const breakMins = saved === null ? 5 : Number(saved);",
           "localStorage stores the string \"0\" perfectly well; the problem is how it's read back.",
           "Number(\"0\") is 0, not NaN. The problem is that 0 is falsy.",
-          "|| works with any values; it treats every falsy value as missing.",
+          "Number(null) is 0, not null, so ?? never supplies the default, and a user with nothing saved gets 0-minute breaks. Test the raw getItem result for null instead.",
         ],
         explain: "0 is falsy, so || replaces it. Test for null (nothing saved) explicitly, or use ?? on a value that is null when missing.",
       },
@@ -3731,7 +3835,7 @@ Serve the folder with a local web server while you work, because module scripts 
         language: "javascript",
         prompt: "`handleClick` is a function. Fill the blank so the browser calls it on every click, rather than calling it once now.",
         code: "button.addEventListener(\"click\", ____);",
-        accept: ["handleClick", "() => handleClick()", "(event) => handleClick(event)"],
+        accept: ["handleClick", "() => handleClick()", "(event) => handleClick(event)", "event => handleClick(event)", "(e) => handleClick(e)", "e => handleClick(e)", "() => { handleClick(); }", "() => { handleClick() }", "(event) => { handleClick(event); }", "(e) => { handleClick(e); }"],
         explain: "Pass the function itself, without parentheses. handleClick() would run immediately and pass its return value as the listener.",
       },
       {
@@ -3755,15 +3859,16 @@ Serve the folder with a local web server while you work, because module scripts 
       {
         type: "debug",
         language: "javascript",
-        prompt: "`totalPoints([])` and lists with no correct results throw a TypeError. Click the faulty line.",
-        code: `function totalPoints(results) {
-  return results
-    .filter((r) => r.correct)
-    .reduce((sum, r) => sum + r.points);
+        prompt: "`countByTopic(results)` should return a tally such as `{ arrays: 2, dom: 1 }`. Instead, running it in a module throws `TypeError: Cannot create property 'arrays' on number '0'`. Click the faulty line.",
+        code: `function countByTopic(results) {
+  return results.reduce((counts, r) => {
+    counts[r.topic] = (counts[r.topic] ?? 0) + 1;
+    return counts;
+  }, 0);
 }`,
-        answerLine: 4,
-        fix: "    .reduce((sum, r) => sum + r.points, 0);",
-        explain: "Without an initial value, reduce throws on an empty array, and with objects the first accumulator would be an object rather than a number. Pass 0 as the starting value.",
+        answerLine: 5,
+        fix: "  }, {});",
+        explain: "The starting value has to match the kind of result you want. A tally is an object, so start from {}. Starting from 0 makes the accumulator a number, and modules (which run in strict mode) refuse to add properties to a number.",
       },
       {
         type: "multi",
@@ -3787,17 +3892,17 @@ Serve the folder with a local web server while you work, because module scripts 
         type: "single",
         prompt: "In a delegated click handler on a list, why use `event.target.closest(\"button[data-action]\")` instead of `event.target`?",
         options: [
-          "The click may start on an element inside the button, such as an icon, so you walk up to the button itself",
-          "event.target is always the list, so it never identifies the button",
-          "closest makes the event bubble faster",
-          "event.target is only set for keyboard events",
+          "The click may start on an icon inside the button, so walk up to the button",
+          "event.target is always the list itself, so it never identifies which button",
+          "closest stops the click event from bubbling past the button up to the list itself",
+          "event.target is null whenever the click lands on an icon inside the button element",
         ],
         answer: 0,
         feedback: [
           "Correct: closest finds the nearest matching ancestor, or null if the click wasn't on an action button.",
           "That describes event.currentTarget. event.target is where the click started.",
-          "closest doesn't affect bubbling; it searches the element's ancestors.",
-          "event.target is set for every event.",
+          "closest doesn't affect bubbling or propagation. It only searches up from an element through its ancestors.",
+          "event.target is the icon element itself, not null. That is why you walk up from it with closest.",
         ],
         explain: "event.target is the innermost element clicked. closest walks up from there to the element you actually care about.",
       },
@@ -3805,6 +3910,7 @@ Serve the folder with a local web server while you work, because module scripts 
         type: "fill",
         prompt: "An element has the attribute `data-card-id=\"12\"`. In JavaScript you read it as element.dataset.____.",
         accept: ["cardId", "cardId;"],
+        caseSensitive: true,
         explain: "dataset converts data-* names from dash-separated to camelCase, so data-card-id becomes dataset.cardId. The value is the string \"12\".",
       },
       {
@@ -3843,14 +3949,14 @@ Serve the folder with a local web server while you work, because module scripts 
         scenario: "A dashboard fetches `/api/stats`. When the server is overloaded it returns 500 with a JSON body `{\"error\":\"busy\"}`, and the dashboard shows \"undefined visitors\" with no error message.",
         prompt: "What change makes the dashboard show its error message?",
         options: [
-          "After the fetch, check response.ok and throw an Error when it is false, so the catch block runs",
+          "Check response.ok after the fetch and throw an Error if it is false",
           "Wrap the fetch in a second try/catch",
-          "Use response.text() instead of response.json()",
-          "Add a .catch to the fetch call, because fetch rejects on 500",
+          "Use response.text() instead of response.json() so the error body is read",
+          "Add a .catch to the fetch call, because fetch rejects on a 500 status",
         ],
         answer: 0,
         feedback: [
-          "Correct: a 500 response is a completed request, so you must turn the bad status into an error yourself.",
+          "Correct: a 500 response is a completed request, so you must turn the bad status into an error yourself; then the catch block runs.",
           "Nothing throws, so more try/catch blocks won't help.",
           "The body is valid JSON; reading it as text doesn't change the logic error.",
           "fetch doesn't reject on HTTP error statuses, so that catch would never run.",
@@ -3861,15 +3967,15 @@ Serve the folder with a local web server while you work, because module scripts 
         type: "single",
         prompt: "You open index.html by double-clicking it. The console shows an error saying main.js, loaded with `<script type=\"module\">`, was blocked. What is the right fix?",
         options: [
-          "Serve the folder with a local web server and open the page through http://localhost",
-          "Remove type=\"module\" and keep the import statements",
+          "Run a local web server in the project folder and load the page from http://localhost",
+          "Remove type=\"module\" and keep the import statements in main.js as they are",
           "Move the script tag to the end of the body",
           "Rename main.js to main.mjs",
         ],
         answer: 0,
         feedback: [
           "Correct: module scripts follow the same request rules as fetch, which most browsers don't allow from file:// pages.",
-          "Classic scripts can't use import statements, so this causes a SyntaxError.",
+          "Classic scripts can't use import statements, so main.js would fail with a SyntaxError.",
           "Position doesn't change how the browser treats file:// requests.",
           "The extension doesn't change where the page was loaded from.",
         ],
@@ -3885,6 +3991,19 @@ Serve the folder with a local web server while you work, because module scripts 
           "Queued callbacks only run once the current code has finished",
           "Microtasks such as promise callbacks run before timer callbacks",
         ],
+      },
+      {
+        type: "multi",
+        prompt: "A helper module must work unchanged in the browser and in Node.js. Which of these can it use without checking which environment it runs in? Select all that apply.",
+        options: ["JSON.parse", "Promise.all", "document.title", "process.env"],
+        answers: [0, 1],
+        feedback: [
+          "Yes: JSON is part of the language, so every engine has it.",
+          "Yes: promises are defined by the language, not by a host.",
+          "No: document comes from the browser; Node.js has no page to describe.",
+          "No: process is a Node.js API; browsers don't provide it.",
+        ],
+        explain: "Code that has to run anywhere should stick to the language's own built-ins. document belongs to browsers and process to Node.js.",
       },
     ],
   },

@@ -12,7 +12,7 @@ export default {
 
 This course is about measuring a learning community well. You will start with what success means, using logic models and theories of change to connect what you do with the outcomes you hope for. You will look hard at engagement metrics, Goodhart's law and the attention economy, then choose a small, balanced set of indicators covering learning, belonging, progression, newcomer retention, contribution diversity and wellbeing.
 
-The middle of the course is practical and technical. You will plan for consent, data minimisation and small-group suppression; design surveys and interviews that people can answer honestly; and analyse participation data with cohort tables, rates rather than raw counts, and distributions rather than single averages. Six JavaScript exercises have you build these analyses yourself, and illustrative case studies show where Simpson's paradox and survivorship bias catch out careful people.
+The middle of the course is practical and technical. You will plan for consent, data minimisation and small-group suppression; design surveys and interviews that people can answer honestly; and analyse participation data with cohort tables, rates rather than raw counts, and distributions rather than single averages. Six optional JavaScript coding extensions let you build these analyses yourself; each also gives a no-code route with the same synthetic data, so you can complete the course without programming. If you take the coding route and your JavaScript is rusty, [JavaScript Fundamentals](#/course/javascript-fundamentals) is good preparation. Illustrative case studies show where Simpson's paradox and survivorship bias catch out careful people.
 
 The last part turns evidence into care and action: recognising burnout, overload and silent drop-off, reporting with honest uncertainty, sharing findings back with the community and running small pilots. The capstone is a measurement framework and pilot analysis for a real community, or a clearly labelled synthetic one, shared back with the people it is about.`,
   school: "education",
@@ -63,7 +63,7 @@ The last part turns evidence into care and action: recognising burnout, overload
     courses: ["community-challenge-design"],
     knowledge: [
       "Experience of running, organising or helping lead a learning community, club, cohort or project",
-      "Basic JavaScript: functions, arrays, objects and loops (for the six code exercises)",
+      "Only for the six optional coding extensions: JavaScript functions, arrays and objects, map, filter, reduce and some, Set, Object.values, spread syntax and sort with a comparator. Each extension also has a no-code route, so you can complete the course without programming",
       "Comfort with percentages and simple averages; no statistics background is needed",
     ],
   },
@@ -216,10 +216,10 @@ A learning community succeeds when people learn and thrive. Count activity as co
                 "A bootcamp's community channel had twice as many messages in week three as in week two. The organiser wants to report this to the board as evidence that the community is thriving.",
               prompt: "What is the best response?",
               options: [
-                "Report it as it stands: more messages in a learning channel means more learning is happening for more people",
-                "Report it, but convert it to messages per learner so it is fairer",
-                "Find out what the messages were about before treating the rise as good or bad news",
-                "Ignore message counts entirely; they have no use at all",
+                "Report the doubling to the board as clear evidence that more learning is happening for more learners",
+                "Report it, but first convert the weekly totals into messages per learner",
+                "Find out what the messages were about before judging the rise",
+                "Drop message counts from all reporting and stop tracking channel activity",
               ],
               answer: 2,
               feedback: [
@@ -234,7 +234,7 @@ A learning community succeeds when people learn and thrive. Count activity as co
               type: "single",
               prompt: "Which of these is an outcome statement rather than an activity or output?",
               options: [
-                "Members attended an average of three sessions each this term, and most stayed until the very end",
+                "Members attended an average of three sessions each this term",
                 "By the end of term, most newcomers can explain their own project to a peer",
                 "The community published twenty new answers in its FAQ",
                 "The welcome channel received a message from every newcomer",
@@ -325,12 +325,11 @@ External factors we don't control: [...]
 What we will measure at each stage: [output / short / medium / long]
 \`\`\`
 
-## Common mistakes
+## Try this
 
-- **Putting outputs in the outcome columns.** "Forty sessions delivered" is an output. Ask "so what changed for people?" until you reach an outcome.
-- **Leaving out assumptions.** The arrows are where your theory can fail. Unwritten assumptions are untested assumptions.
-- **Making it huge.** A logic model with forty boxes is unreadable. One page, a handful of items per column.
-- **Treating it as fixed.** Revise it as you learn. A logic model is a working hypothesis, not a contract.
+A fictional reading circle's draft logic model lists "twelve weekly sessions run" in its medium-term outcomes column. Where does that item belong, and what could replace it? Keep asking "so what changed for people?" until you reach a change in people.
+
+*Answer:* the sessions are an output. Asking "so what?" gives a short-term outcome, such as members keeping up with a chapter a week, and then a medium-term one, such as members discussing a book's argument with confidence. The link between those two is an assumption to write down and test.
 
 :::key A logic model is a hypothesis you can test
 Build it backwards from the outcomes you care about, write down the assumptions behind each arrow, and measure the stage you are actually making claims about.
@@ -360,15 +359,15 @@ Build it backwards from the outcomes you care about, write down the assumptions 
               type: "single",
               prompt: "Why should you usually build a logic model from right to left, starting with outcomes?",
               options: [
-                "Because funders and boards always require the outcome columns to be completed before anything else is written",
-                "Because inputs are not important until outcomes are agreed",
-                "Because it forces you to ask whether each activity actually leads to outcomes you care about",
-                "Because outcomes are the easiest part to measure",
+                "Because funders and boards expect the outcome columns to be completed before anything else",
+                "Because inputs such as volunteer time cannot be estimated until outcomes are agreed",
+                "Because it makes you check that each activity leads to an outcome you value",
+                "Because outcomes are the easiest part of the model to measure",
               ],
               answer: 2,
               feedback: [
                 "Some funders do ask for this, but the reason to work backwards is what it does to your thinking.",
-                "Inputs matter. Working backwards just stops you starting from them and justifying whatever you already do.",
+                "Inputs can be estimated at any point. Working backwards just stops you starting from them and justifying whatever you already do.",
                 "Correct: starting from outcomes tests whether each activity earns its place, instead of justifying existing habits.",
                 "Outcomes are usually the hardest part to measure, not the easiest.",
               ],
@@ -506,7 +505,7 @@ A theory of change makes your reasoning testable. Write down the assumptions, pr
                 "The one that is easiest to measure with existing platform data",
                 "The one that is most important to the pathway and that you are least sure about",
                 "The one that most members already agree with",
-                "The one closest to the long-term goal, because assumptions near the goal always matter most whatever their uncertainty",
+                "The one closest to the long-term goal, since those links matter most",
               ],
               answer: 1,
               feedback: [
@@ -523,14 +522,14 @@ A theory of change makes your reasoning testable. Write down the assumptions, pr
                 "A community's theory of change assumes that members who attend a monthly showcase grow in confidence. Interviews suggest that several quieter members find the showcase stressful and have stopped attending.",
               prompt: "What is the most appropriate response?",
               options: [
-                "Keep the theory as it is, because the showcase remains popular with most members and overall attendance is still healthy",
-                "Stop collecting interview data because it conflicts with attendance figures",
-                "Make attendance at the showcase compulsory so that everyone gains confidence",
-                "Revise the theory: the link holds for some members but not others, so explore alternative formats and test again",
+                "Keep the theory unchanged and run the showcase as before",
+                "Stop the interviews and rely on the showcase attendance figures from now on",
+                "Make showcase attendance compulsory for every member, including the quieter ones",
+                "Revise the theory: the link holds for some members but not others, so try other formats and test again",
               ],
               answer: 3,
               feedback: [
-                "Popularity with some members doesn't rescue the assumption for the members it is failing.",
+                "Running the showcase as before ignores the evidence that the assumption is failing quieter members.",
                 "Dropping inconvenient evidence is exactly the habit a theory of change is meant to prevent.",
                 "Compelling stressed members to attend is likely to harm wellbeing and belonging.",
                 "Correct: evidence has shown the assumption only partly holds, so the theory should change and the new version should be tested.",
@@ -558,7 +557,7 @@ A theory of change makes your reasoning testable. Write down the assumptions, pr
             prompt: "What is the most important gap in this report?",
             options: [
               "It does not include the number of reactions in the chat",
-              "It has no evidence about outcomes, such as what students learned or how they felt about asking for help",
+              "It says nothing about outcomes, such as what students learned",
               "It should report attendance as a weekly figure instead of a termly total",
               "It does not compare the scheme with similar peer-learning schemes at other universities, so the faculty has no benchmark",
             ],
@@ -579,6 +578,7 @@ A theory of change makes your reasoning testable. Write down the assumptions, pr
               "Newcomers say they know who to ask when stuck",
               "Members complete a small project of their own",
               "Members go on to mentor the next intake",
+              "Volunteers run a weekly drop-in help session",
             ],
             answers: [1, 2, 3],
             feedback: [
@@ -586,21 +586,22 @@ A theory of change makes your reasoning testable. Write down the assumptions, pr
               "Yes: a short-term change in how newcomers feel and what they know.",
               "Yes: a medium-term change in what members can do.",
               "Yes: a longer-term change in members' progression.",
+              "No: a drop-in session is an activity the community runs, not a change in people.",
             ],
-            explain: "Outcomes describe changes in people. Delivering a buddy to each newcomer is an output, however valuable.",
+            explain: "Outcomes describe changes in people. Matching a buddy to each newcomer and running a drop-in are outputs and activities, however valuable.",
           },
           {
             type: "single",
             prompt: "In a logic model, what are assumptions?",
             options: [
-              "The resources a community starts with",
+              "The resources, such as volunteer time and meeting space, that a community starts with",
               "Things outside the community's control that affect outcomes, such as exam timetables or the job market",
               "The beliefs that link one stage to the next, which might turn out to be wrong",
-              "The targets the community has agreed to meet",
+              "The targets the community has agreed to meet for each outcome by the end of the year",
             ],
             answer: 2,
             feedback: [
-              "Resources are inputs.",
+              "Resources such as time and space are inputs.",
               "Those are external factors.",
               "Correct: assumptions hold the arrows together and are where a theory can fail.",
               "Targets are not part of a logic model's structure, and treating measures as targets has risks you'll meet in module 2.",
@@ -748,14 +749,14 @@ Any number rewarded for its own sake will drift away from what it measured. Use 
               options: [
                 "Those contributors are acting in bad faith and should be banned from the project",
                 "The count has become a target, so people are raising it in the cheapest way available",
-                "Smaller changes are always better practice, so the leaderboard has improved the project's habits",
+                "Small changes are easier to review, so the leaderboard has nudged the project towards better habits",
                 "The leaderboard needs a more detailed rulebook that defines exactly what counts as one change",
               ],
               answer: 1,
               feedback: [
                 "Most gaming is a sensible response to what is rewarded, not malice. Banning people would punish a problem the project created.",
                 "Correct: this is Goodhart's law in action. The measure became a target and drifted away from the goal.",
-                "Small, focused changes can be good, but splitting one fix artificially adds review work without improving anything.",
+                "Genuinely small, focused changes can be easier to review, but splitting one fix artificially adds review work without improving anything.",
                 "More rules usually invite more creative gaming. Reducing the pressure on the number works better.",
               ],
               explain: "Once a count is rewarded, people find the cheapest way to raise it. The fix is to stop treating it as a target, not to blame individuals or add rules.",
@@ -764,10 +765,10 @@ Any number rewarded for its own sake will drift away from what it measured. Use 
               type: "single",
               prompt: "Which change most reduces the risk that a help forum's \"answers posted\" measure distorts behaviour?",
               options: [
-                "Showing each volunteer's answer count on their public profile so that effort is visible",
-                "Raising the monthly target so that volunteers have to work harder to reach it",
-                "Tracking it privately alongside a paired measure of whether askers say they understood",
-                "Counting only answers longer than fifty words, so that one-line replies are excluded",
+                "Showing each volunteer's running answer count on their public profile page",
+                "Raising the monthly answer target for every volunteer by a quarter",
+                "Tracking it privately, paired with whether askers say they understood",
+                "Counting only answers longer than fifty words towards the monthly total",
               ],
               answer: 2,
               feedback: [
@@ -785,6 +786,8 @@ Any number rewarded for its own sake will drift away from what it measured. Use 
             "Use measures as diagnostics, pair them, keep them close to outcomes, aggregate rather than rank, and retire them when they distort.",
           ],
           resources: [
+            { title: "Strathern (1997), 'Improving ratings': audit in the British University system", url: "https://doi.org/10.1002/(SICI)1234-981X(199707)5:3<305::AID-EURO184>3.0.CO;2-4", note: "European Review 5(3), 305-321. Source of the common 'when a measure becomes a target' phrasing" },
+            { title: "Campbell (1979), Assessing the impact of planned social change", url: "https://doi.org/10.1016/0149-7189(79)90048-X", note: "Evaluation and Program Planning 2(1), 67-90. The argument now called Campbell's law" },
             { title: "Goodhart's law (Wikipedia)", url: "https://en.wikipedia.org/wiki/Goodhart%27s_law", note: "History of the idea and related laws, including Campbell's law" },
             { title: "Self-determination theory (Wikipedia)", url: "https://en.wikipedia.org/wiki/Self-determination_theory", note: "Background on autonomy, competence and relatedness, and how external control can affect motivation" },
           ],
@@ -848,13 +851,6 @@ Can it distinguish good from bad change?       [yes / no / with context]
 Verdict: [keep as decision metric / keep as context / retire]
 \`\`\`
 
-## Common mistakes
-
-- **Celebrating cumulative totals.** They hide decline. Report figures for a period, ideally as rates.
-- **Copying a platform's default dashboard.** Defaults reflect the platform's purpose, not yours.
-- **Assuming more time means more learning.** In a learning community, efficient help and time away to practise are often signs of success.
-- **Keeping a metric because it looks good.** Keep it only if it informs a decision or tests an assumption.
-
 :::key Ask what you would do differently
 A metric earns its place by changing decisions. Replace flattering totals with rates tied to outcomes, and remember that a learning community's purpose is not to hold attention.
 :::`,
@@ -886,17 +882,17 @@ A metric earns its place by changing decisions. Replace flattering totals with r
               type: "single",
               prompt: "A community's \"total members\" has risen every month for a year. Why might this be misleading?",
               options: [
-                "Because member counts are always inflated by spam and duplicate accounts that most platforms fail to detect and remove",
+                "Because member counts are inflated by spam and duplicate accounts that platforms fail to remove",
                 "Because a cumulative total can only rise, so it can hide a community that is shrinking in active participation",
                 "Because member counts should be reported weekly rather than monthly to be accurate",
-                "Because the figure should be converted into a percentage of the country's population",
+                "Because the figure means nothing until it is compared with similar communities",
               ],
               answer: 1,
               feedback: [
                 "Spam accounts can inflate counts, but the deeper problem is that a total since launch can never fall.",
                 "Correct: totals since launch never go down, so they hide falling activity or retention.",
                 "Reporting more often doesn't fix a cumulative measure; it would still only rise.",
-                "A population percentage would add nothing useful for running a learning community.",
+                "Benchmarks can help, but a cumulative total would still hide decline in any comparison.",
               ],
               explain: "Cumulative totals only go up. Report figures for a period, ideally as rates, so that decline is visible.",
             },
@@ -906,16 +902,16 @@ A metric earns its place by changing decisions. Replace flattering totals with r
                 "A coding community's platform offers a dashboard showing average session length. The organisers are pleased that it has grown from 12 to 25 minutes.",
               prompt: "What is the most sensible interpretation?",
               options: [
-                "Longer sessions mean members are learning more, so the change is good news worth celebrating in the newsletter",
-                "Session length must be falling somewhere else, so the dashboard is probably broken",
-                "It is ambiguous: members may be more engaged, or more stuck; check what changed before celebrating",
+                "The rise shows that members are learning more than they were before",
+                "The rise must come from a few very long sessions rather than from most members",
+                "It is ambiguous: members may be more engaged or more stuck",
                 "Average session length is a reliable measure of belonging and should become a target",
               ],
               answer: 2,
               feedback: [
-                "Longer time can mean deeper work, but in a learning space it can also mean confusion or distraction.",
-                "There is no reason to think the data are wrong; the issue is interpretation.",
-                "Correct: time-based engagement is ambiguous in a learning community. Look for what caused the change.",
+                "The rise doesn't show more learning: longer time can mean deeper work, but in a learning space it can also mean confusion or distraction.",
+                "A few long sessions could be the cause, but nothing here shows it, and the figure would be ambiguous either way.",
+                "Correct: time-based engagement is ambiguous in a learning community. Look for what caused the change before celebrating.",
                 "Time on platform doesn't measure belonging, and making it a target would invite Goodhart effects.",
               ],
               explain: "Time on platform comes from attention-economy thinking. In a learning community it is ambiguous, so investigate before interpreting.",
@@ -1047,16 +1043,16 @@ What members see about their own activity shapes how they feel and act. Measure 
               prompt: "Why can visible activity tracking reduce the very behaviour a learning community needs?",
               options: [
                 "Because members who feel watched may stop asking basic questions or admitting confusion in public",
-                "Because tracking software always slows down the platform for members on weaker connections",
-                "Because the Hawthorne effect proves that observed people always perform worse than unobserved people",
-                "Because tracking is against the law in every country, which exposes the community to legal risk",
+                "Because tracking scripts slow the platform down for members on weaker connections",
+                "Because the Hawthorne effect shows that observed people perform worse than others",
+                "Because tracking activity breaks data protection law and exposes the community to fines",
               ],
               answer: 0,
               feedback: [
                 "Correct: a sense of surveillance can chill the risk-taking learning depends on.",
                 "Performance is not the main concern; the effect on how people behave is.",
-                "The Hawthorne studies are debated and don't show anything so absolute; the useful point is that observation changes behaviour.",
-                "Rules vary by place and situation, and this course doesn't give legal advice. The point here is behavioural.",
+                "The Hawthorne studies are debated and don't show that observed people do worse; the useful point is that observation changes behaviour.",
+                "Data protection law can apply to tracking without banning it, and this course doesn't give legal advice. The point here is behavioural.",
               ],
               explain: "When people feel watched and judged, they may withdraw from the open, imperfect participation that learning needs.",
             },
@@ -1067,6 +1063,7 @@ What members see about their own activity shapes how they feel and act. Measure 
             "Measure at group level, keep individual data private and optional, make rest legitimate and avoid guilt.",
           ],
           resources: [
+            { title: "McCambridge, Witton and Elbourne (2014), Systematic review of the Hawthorne effect", url: "https://doi.org/10.1016/j.jclinepi.2013.08.015", note: "Journal of Clinical Epidemiology 67(3). Why the effect is debated and what the evidence does and doesn't show" },
             { title: "Dark pattern (Wikipedia)", url: "https://en.wikipedia.org/wiki/Dark_pattern", note: "Definition, history and common types of dark patterns" },
             { title: "Hawthorne effect (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hawthorne_effect", note: "The original studies and the debate about how to interpret them" },
           ],
@@ -1081,10 +1078,10 @@ What members see about their own activity shapes how they feel and act. Measure 
               "A study-group network sets each group a target of \"80% of members posting every week\". Within a month most groups hit the target, but organisers notice many posts are just \"checking in!\" with nothing else.",
             prompt: "What has most likely happened?",
             options: [
-              "The target worked as intended: members are now far more engaged with each other than they were before",
+              "The target worked: members are now far more engaged with each other",
               "The measure became a target, and members raised it in the cheapest way available",
               "Members are being deliberately dishonest and should be warned about it",
-              "The target was too low and should be raised to every member posting every day",
+              "The target was too low and should be raised to daily posting",
             ],
             answer: 1,
             feedback: [
@@ -1102,32 +1099,34 @@ What members see about their own activity shapes how they feel and act. Measure 
               "It is a cumulative total since the community began",
               "It is reported for a specific period as a rate with a clear denominator",
               "Nobody can say what they would do differently if it halved",
-              "It rises whether participation is healthy or confused",
+              "It moves up and down a lot from one month to the next",
+              "It is calculated automatically by the community platform",
             ],
-            answers: [0, 2, 3],
+            answers: [0, 2],
             feedback: [
               "Yes: cumulative totals only go up and hide decline.",
               "No: a rate for a period with a denominator is a feature of a decision-useful metric.",
               "Yes: a metric that informs no decision is decoration.",
-              "Yes: if it can't distinguish good change from bad, it can't guide you.",
+              "No: volatility doesn't make a metric vanity. A decision-useful rate can swing, especially in a small community; the question is whether it can show decline and inform a decision.",
+              "No: how a figure is collected doesn't decide whether it is vanity; what matters is whether it informs a decision and can show decline.",
             ],
-            explain: "Vanity metrics are cumulative, decision-free or unable to distinguish healthy from unhealthy change.",
+            explain: "Vanity metrics are cumulative or decision-free, so they can't show decline or guide action. Month-to-month swings and automatic collection don't make a metric vanity on their own.",
           },
           {
             type: "single",
             prompt: "Why are metrics such as time on site a poor fit for judging a learning community?",
             options: [
-              "Because they are technically difficult to collect on most community platforms",
-              "Because members always underreport the time they spend learning on platforms",
-              "Because they were designed to measure captured attention, and learning often happens away from the platform",
-              "Because time on site counts as personal data, which no learning community is ever allowed to collect in any circumstances",
+              "Because they are technically difficult to collect reliably on most community platforms",
+              "Because members underreport the time they spend learning on platforms",
+              "Because they measure captured attention, and learning often happens elsewhere",
+              "Because time on site is personal data, which a learning community may not collect without consent",
             ],
             answer: 2,
             feedback: [
               "Platforms usually collect them automatically; ease is not the issue.",
               "Time on site is usually logged automatically, not self-reported.",
               "Correct: these metrics come from attention-funded business models, and a learning community's success often involves less time on the platform.",
-              "Usage data can be personal data and needs care, but the main problem is that the measure doesn't fit the purpose.",
+              "Usage data can be personal data and needs care, but the lawful basis isn't always consent, and the main problem is that the measure doesn't fit the purpose.",
             ],
             explain: "Attention metrics fit businesses that sell attention. In learning, efficient help and time away to practise can be signs of success.",
           },
@@ -1269,7 +1268,7 @@ Choose a small set of indicators that covers learning, belonging, progression, n
                 "A community decides to judge itself only by newcomer retention. Soon after, organisers start sending frequent reminder messages to newcomers who miss a session.",
               prompt: "Which addition to the indicator set would best reveal whether this is causing harm?",
               options: [
-                "A belonging or wellbeing measure, such as whether newcomers feel welcome rather than pressured",
+                "A belonging measure, such as whether newcomers feel welcome rather than pressured",
                 "A second retention measure covering a longer period, such as twelve weeks instead of four",
                 "A count of the total number of reminder messages sent to newcomers each month by organisers",
                 "The total number of members since the community was founded, to show the board how much it has grown overall",
@@ -1287,14 +1286,14 @@ Choose a small set of indicators that covers learning, belonging, progression, n
               type: "single",
               prompt: "What is the main reason to keep an indicator set small?",
               options: [
-                "Because most statistical software cannot handle more than a handful of indicators in one analysis at a time",
+                "Because analysis tools struggle when many indicators are combined in one analysis",
                 "Because every indicator costs effort to define, collect, check and discuss, and large sets go unread",
                 "Because funders are not interested in more than three numbers from any community",
                 "Because small communities are not allowed to collect more than a few kinds of data",
               ],
               answer: 1,
               feedback: [
-                "Software is not the constraint; human time and attention are.",
+                "Tools are not the constraint; human time and attention are.",
                 "Correct: a small set that people actually discuss is worth more than a large dashboard nobody reads.",
                 "Funders vary, and the reason for a small set is about your own use, not theirs.",
                 "There is no such rule; the reason is practical and ethical, not a ban.",
@@ -1376,12 +1375,11 @@ How it could be gamed:            [...]
 Change log:                       [date, what changed, old figures recalculated? y/n]
 \`\`\`
 
-## Common mistakes
+## Worked misconception
 
-- **Reporting a percentage without its parts.** Always be able to say "x out of y". Better still, report both.
-- **Treating "undefined" as zero.** An empty denominator means there is nothing to report, not a failure.
-- **Including people who haven't had time.** It biases the rate downwards. Wait until each person has had the full window.
-- **Changing definitions silently.** Record every change and recalculate earlier figures if you can.
+*The wrong analysis:* 30 newcomers joined this term. Six joined in the fortnight before the export, and none of them has returned yet. Of the other 24, twelve returned within four weeks. The organiser reports first-month return as 12 out of 30, or 40%.
+
+*The corrected analysis:* the six recent joiners haven't had the full four weeks, so their outcome is unknown, not a failure. They are censored and leave the denominator until next period. The indicator is 12 out of 24, which is 50%, reported as "12 of 24 (50%)" with a note that six newer members will be counted next time.
 
 :::key If you can't write the denominator, you don't have an indicator yet
 Define who is counted, out of whom, over what window and from which source, decide the edge cases in advance, and keep the definition stable.
@@ -1395,7 +1393,9 @@ Define who is counted, out of whom, over what window and from which source, deci
             type: "code",
             language: "javascript",
             title: "Implement the first-month return indicator",
-            prompt: `A fictional study group defines **first-month return** like this:
+            prompt: `**Optional coding extension.** You can complete the course without writing code. **No-code route:** copy the six sample newcomers below into a spreadsheet or onto paper and apply the definition by hand for weeks 1 to 6, with data up to week 10. Check yourself: the denominator is 5 (newcomer e joined outside the period), the numerator is 3 (a, d and f returned in the four weeks after joining; b attended only in its joining week), so the result is 3 out of 5, or 60%.
+
+A fictional study group defines **first-month return** like this:
 
 - **Denominator:** newcomers who joined between \`fromWeek\` and \`toWeek\` (inclusive), **excluding** anyone who has not yet had a full four weeks after joining, that is, anyone where \`joinedWeek + 4 > lastWeek\`.
 - **Numerator:** those newcomers who attended at least one session in the four weeks **after** the week they joined (\`joinedWeek + 1\` to \`joinedWeek + 4\`). Attending in the joining week itself does not count.
@@ -1491,7 +1491,7 @@ console.log(firstMonthReturn(sample, 1, 6, 8));
                 "Last term your group's newcomer retention was reported as 72%. This term it is 41%. You discover the definition changed between terms from \"still in the chat group\" to \"attended a session within a month\".",
               prompt: "What is the most honest way to report this?",
               options: [
-                "Report that retention has collapsed since last term, and propose an urgent recovery plan to the committee at its next meeting",
+                "Report that retention has collapsed and propose an urgent recovery plan",
                 "Report this term's figure alone and leave the old one out to avoid any confusion",
                 "Switch back to the old definition this term so the comparison continues to look favourable",
                 "Explain that the definition changed, recalculate last term with the new definition if possible, and compare like with like",
@@ -1570,12 +1570,11 @@ Qualitative source (explain both):       [interviews / open comments / stories]
 What would make us drop the leading signal: [...]
 \`\`\`
 
-## Common mistakes
+## Worked misconception
 
-- **Trusting a leading indicator forever.** Check it against lagging outcomes when they arrive.
-- **Turning leading indicators into targets.** They move fast, which makes them easy to push and easy to game.
-- **Treating qualitative evidence as optional decoration.** It often explains what the numbers cannot.
-- **Hearing only enthusiasts.** Seek out people who drifted away; their stories test your theory hardest.
+*The wrong analysis:* a study group starts watching "newcomers who get a reply within 24 hours". Volunteers work hard at it, the figure rises from 60% to 90%, and the organiser reports that belonging has improved.
+
+*The corrected analysis:* a leading indicator is a prediction, not the outcome. Once people push it up, it may stop predicting anything: a quick but curt reply counts as much as a welcoming one. Check it against the lagging measure when it arrives, such as end-of-term agreement with "I feel I belong here", and read a sample of the replies themselves.
 
 :::key Act early, judge later, and ask why
 Use leading signals to act in time, lagging measures to judge what worked, and qualitative evidence to understand both. Keep checking that the leading signals still predict what you care about.
@@ -1609,14 +1608,14 @@ Use leading signals to act in time, lagging measures to judge what worked, and q
               prompt: "What is the main risk of relying on a leading indicator?",
               options: [
                 "The assumed link between the leading indicator and the outcome you care about may not hold",
-                "Leading indicators always arrive too late to help the current cohort of members, so they are only useful next year",
-                "Leading indicators can only be measured with expensive specialist software",
+                "Leading indicators arrive too late to help the current cohort of members",
+                "Leading indicators need expensive specialist software to measure",
                 "Leading indicators measure outcomes directly, so they are too slow to act on",
               ],
               answer: 0,
               feedback: [
                 "Correct: a leading indicator is only as good as its link to the outcome, which needs checking.",
-                "That describes lagging indicators, not leading ones.",
+                "Arriving late describes lagging indicators, not leading ones.",
                 "Many leading indicators come from simple records or a single survey item.",
                 "Leading indicators are indirect and early; lagging indicators are direct and late.",
               ],
@@ -1630,15 +1629,15 @@ Use leading signals to act in time, lagging measures to judge what worked, and q
               options: [
                 "Ten interviews are far too many for a small community to analyse properly",
                 "Active members are likely to exaggerate, so their answers cannot be trusted at all",
-                "Interviews are not valid evidence for decisions; only survey numbers from a large sample should be used to judge a community",
-                "It hears only from people the community is working for, missing those who drifted away and may tell a different story",
+                "Interviews are anecdotes; decisions about a community need survey numbers from a large sample",
+                "It misses members who drifted away, who may tell a different story",
               ],
               answer: 3,
               feedback: [
                 "Ten short interviews are manageable for many communities; the issue is who is selected.",
                 "Active members' views are valuable; the problem is that they are not the whole picture.",
                 "Qualitative evidence gathered with care is valuable, and it explains what numbers cannot.",
-                "Correct: selecting only enthusiasts is a form of survivorship bias; people who left test the theory hardest.",
+                "Correct: selecting only enthusiasts hears from people the community is working for. It is a form of survivorship bias; people who left test the theory hardest.",
               ],
               explain: "Qualitative evidence needs a sensible selection, including people who drifted away, or it will flatter the community.",
             },
@@ -1663,9 +1662,9 @@ Use leading signals to act in time, lagging measures to judge what worked, and q
             prompt: "What is the best advice?",
             options: [
               "Replace it with a small balanced set of outcome-linked indicators, used as diagnostics",
-              "Keep it, but raise the target to 100% so that the club becomes really ambitious this year",
-              "Keep it, but measure it daily rather than weekly so the committee can react faster to any change",
-              "Keep it, but publish each member's personal posting figure so people can track their own progress",
+              "Keep it, but raise the target from a 50% increase to a 100% increase this year",
+              "Keep it, but measure it daily rather than weekly and review it at every committee meeting",
+              "Keep it, but publish each member's personal weekly posting figure on the club noticeboard",
             ],
             answer: 0,
             feedback: [
@@ -1684,15 +1683,19 @@ Use leading signals to act in time, lagging measures to judge what worked, and q
               "The numerator, described in plain words",
               "The denominator, described in plain words",
               "The time window and data source",
+              "A comparison with the same figure from another community",
+              "Inclusion and exclusion rules, such as whether staff accounts count",
             ],
-            answers: [1, 2, 3],
+            answers: [1, 2, 3, 5],
             feedback: [
               "No: a definition describes what is measured; a target is a separate decision, and often a risky one.",
               "Yes: who or what is counted as meeting the condition.",
               "Yes: out of whom, which determines what the rate means.",
               "Yes: without these, two people can compute different figures from the same data.",
+              "No: a benchmark may be useful context later, but it isn't part of defining what you measure.",
+              "Yes: without inclusion rules, test accounts, staff or returning members can quietly change the figure.",
             ],
-            explain: "A definition needs numerator, denominator, inclusion rules, time window and source. A target is not part of the definition.",
+            explain: "A definition needs numerator, denominator, inclusion rules, time window and source. Targets and benchmarks are separate decisions, not part of the definition.",
           },
           {
             type: "single",
@@ -1715,7 +1718,7 @@ Use leading signals to act in time, lagging measures to judge what worked, and q
           {
             type: "fill",
             prompt: "An early measure believed to predict a later outcome, such as getting a reply within two days, is called a ____ indicator.",
-            accept: ["leading", "lead", "leading-edge"],
+            accept: ["leading", "lead"],
             explain: "Leading indicators come early and help you act in time, but rest on an assumed link to the outcome.",
           },
           {
@@ -1723,12 +1726,12 @@ Use leading signals to act in time, lagging measures to judge what worked, and q
             prompt: "Put these steps for calculating a \"returned within four weeks\" indicator in the correct order.",
             items: [
               "Write the definition in plain words, including the time window",
-              "Select newcomers who joined in the reporting period",
-              "Remove anyone who has not yet had the full four weeks",
-              "Count how many of the remaining newcomers returned within four weeks",
+              "Build the denominator: newcomers who joined in the period and have had the full four weeks",
+              "Count how many of those newcomers returned within four weeks",
+              "Divide the count by the denominator, or record \"nothing to report\" if the denominator is empty",
               "Report the result as \"x out of y\" with the percentage",
             ],
-            explain: "Define first, then build the denominator (period, then censoring), then count the numerator among them, and report both parts.",
+            explain: "Define first. The denominator comes next, because the count is taken among those newcomers (the period and full-window conditions are one filter, as in the lesson's solution). You can only divide once you have both parts, guarding against an empty denominator, and then you report both parts.",
           },
           {
             type: "short",
@@ -1809,12 +1812,11 @@ Your choice:  Taking part is optional. Saying no changes nothing about your plac
 Questions:    Contact [name / role].
 \`\`\`
 
-## Common mistakes
+## Try this
 
-- **Treating a tick box as consent.** Consent needs understanding and a real choice, not just a click.
-- **Ignoring power.** A request from someone who grades, appraises or selects you is not a neutral request.
-- **Bundling uses together.** Ask separately for separate purposes, especially linking data sets.
-- **Assuming automatic data needs no explanation.** Even where consent isn't the basis, tell people what you collect and why.
+A sign-up form has a single box: "I agree to the community's use of my data". It covers the newsletter, attendance analysis and linking survey answers to activity logs. Would you treat a tick here as meaningful consent to the linking? Decide before reading on.
+
+*Answer:* no. The uses are bundled, so a member who wants the newsletter has no way to refuse the linking, which is the use most people would not expect. Ask separately for separate purposes, explain the linking in plain words, and make refusing it free of consequences.
 
 :::key No surprises, no pressure
 Tell people plainly what you collect, why and who sees it; make declining genuinely free; and take extra care when the person asking holds power over the person answering.
@@ -1851,7 +1853,7 @@ Tell people plainly what you collect, why and who sees it; make declining genuin
               options: [
                 "Ask mentors to collect feedback from their own mentees at the end of each session",
                 "Use a named form so that the coordinator can follow up any problems with each mentee personally",
-                "Make completing the form a condition of receiving a reference, so that every mentee responds and the coordinator hears from the whole scheme",
+                "Make completing the form a condition of receiving a reference, so every mentee responds",
                 "Have the coordinator collect anonymous responses, share only grouped results and state that declining has no effect",
               ],
               answer: 3,
@@ -1867,16 +1869,16 @@ Tell people plainly what you collect, why and who sees it; make declining genuin
               type: "single",
               prompt: "Your platform automatically logs when members view each page. Members never agreed to this specifically. What does this lesson suggest?",
               options: [
-                "Tell members plainly what is logged and how it is used, and stop any use that would surprise them",
-                "Nothing; automatic platform data doesn't need to be explained to anyone",
-                "Delete the entire community platform, because any automatic logging is unethical",
+                "Explain plainly what is logged and why, and stop uses that would surprise members",
+                "Nothing, as long as the logs are stored securely and kept private",
+                "Pause the logging until every member has given explicit consent for it to be collected",
                 "Use the logs freely for any purpose, because members accepted the platform's terms of service when they signed up",
               ],
               answer: 0,
               feedback: [
                 "Correct: even where consent isn't the basis, transparency and the \"no surprises\" test still apply.",
-                "Automatic collection is exactly where members are most likely to be surprised.",
-                "Some logging may be necessary or harmless; the point is transparency and restraint.",
+                "Security matters, but members can still be surprised by what is logged and how it is used. Telling them is the point.",
+                "Consent is one possible basis but not the only one, and some logging may be necessary. This lesson asks for transparency and restraint.",
                 "Long terms that nobody reads don't make every use unsurprising or appropriate.",
               ],
               explain: "Apply the \"no surprises\" test to automatic data: tell members what is collected and avoid uses they would not expect.",
@@ -1966,18 +1968,34 @@ Minimise what you collect, keep it for as short a time as you can, treat pseudon
             { term: "k-anonymity", definition: "A privacy idea in which each combination of quasi-identifiers in released data is shared by at least k people." },
           ],
           exercise: {
-            type: "match",
-            title: "Match each risk to a minimisation technique",
-            prompt: "Match each data-handling risk in a small community survey to the technique that most directly reduces it.",
-            pairs: [
-              ["Exact date of birth is collected but only used to check whether timing suits different ages", "Replace it with an optional age band"],
-              ["Analysts need to follow the same members across two surveys", "Pseudonymise with codes and keep the key separately with one named person"],
-              ["Open comments mention other members by name", "Redact names and identifying details before quoting"],
-              ["Region plus years of experience could single out one member", "Coarsen or remove quasi-identifiers until each combination fits several people"],
-              ["Raw responses sit in a shared drive indefinitely", "Set and act on a deletion date for raw data"],
-            ],
-            explain:
-              "Each technique reduces a specific risk: coarsening reduces precision you don't need, pseudonymisation supports follow-up while limiting exposure, redaction protects people named in free text, checking combinations prevents re-identification, and deletion dates limit how long data can leak.",
+            type: "reflect",
+            title: "Check a breakdown for re-identification and coarsen it",
+            prompt: `A fictional 30-member community wants to publish survey results broken down by region and years of experience. Its data ethics plan says every published combination must describe at least **k = 3** people. The synthetic counts of respondents are:
+
+| Region | Under 1 year | 1 to 5 years | Over 5 years |
+|---|---|---|---|
+| North | 4 | 3 | 1 |
+| South | 5 | 4 | 2 |
+| East | 2 | 3 | 1 |
+| West | 3 | 1 | 1 |
+
+1. List every cell that breaks the k = 3 rule. How many are there?
+2. Propose a coarsened breakdown in which every cell describes at least 3 people, and show the new counts.
+3. Say what your coarsening loses, and how you would decide whether the breakdown is still worth publishing.`,
+            guidance: `Check your answer:
+
+- **Six cells break the rule:** North over 5 years (1), South over 5 years (2), East under 1 year (2), East over 5 years (1), West 1 to 5 years (1) and West over 5 years (1).
+- **Merging experience into two bands is not enough on its own.** "Under 1 year" and "1 year or more" gives North 4 and 4, South 5 and 6, East 2 and 4, West 3 and 2, so East and West still each have a cell of 2.
+- **Workable options include:**
+  - experience alone: 14, 11 and 5;
+  - region alone: 8, 11, 6 and 5;
+  - two regions by two bands. North and East together give 6 and 8; South and West together give 8 and 8.
+
+A strong answer:
+
+- **Justifies the choice by purpose.** If the question is about newcomers, experience alone keeps the comparison that matters.
+- **Names what is lost**, such as regional differences, and says so in the method note.
+- **Treats k = 3 as a floor, not a target.** In a group this small, fewer breakdowns is often the honest choice.`,
           },
           check: [
             {
@@ -1986,7 +2004,7 @@ Minimise what you collect, keep it for as short a time as you can, treat pseudon
               options: [
                 "As anonymous data, because no names or email addresses appear anywhere in the survey file itself",
                 "As public data, because the codes are meaningless to anyone outside the community",
-                "As personal data, because it is pseudonymised and can still be linked back to people",
+                "As personal data, because it is pseudonymised and can be linked back",
                 "As deleted data, because the original names have been removed from the file",
               ],
               answer: 2,
@@ -2004,16 +2022,16 @@ Minimise what you collect, keep it for as short a time as you can, treat pseudon
                 "A twenty-member online study group plans to publish survey results broken down by time zone and years of experience. Only one member lives in a particular time zone.",
               prompt: "What is the main risk, and the best response?",
               options: [
-                "There is no risk, because no names will appear anywhere in the published results",
+                "There is no identification risk in results that contain no names",
                 "That member's answers can be identified; combine or remove the breakdown so no group describes one or two people",
-                "The risk is low, because other members are unlikely to be interested enough to read through the detailed breakdowns at all",
+                "The risk is low and the breakdown can be published unchanged",
                 "The breakdown is fine as long as the raw data is deleted after the results are published",
               ],
               answer: 1,
               feedback: [
-                "Names aren't needed; the time zone alone points to one person.",
+                "Leaving out names isn't enough; the time zone alone points to one person.",
                 "Correct: in a small group, a single quasi-identifier can identify someone. Coarsen or remove it.",
-                "Interest isn't the test; anyone who reads the results can identify the member.",
+                "The risk is high, not low: anyone who reads the results can identify the member from the time zone.",
                 "Deleting raw data later doesn't undo what the published breakdown reveals.",
               ],
               explain: "In small communities, quasi-identifiers can single people out. Coarsen or remove breakdowns so each group contains several people.",
@@ -2025,6 +2043,7 @@ Minimise what you collect, keep it for as short a time as you can, treat pseudon
             "In small communities, combinations of quasi-identifiers can identify anyone, so ask how many people each row could describe.",
           ],
           resources: [
+            { title: "Sweeney (2002), k-anonymity: a model for protecting privacy", url: "https://doi.org/10.1142/S0218488502001648", note: "International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems 10(5), 557-570. The original k-anonymity paper" },
             { title: "Data minimization (Wikipedia)", url: "https://en.wikipedia.org/wiki/Data_minimization", note: "The principle and how it appears in data protection frameworks" },
             { title: "Personal data (Wikipedia)", url: "https://en.wikipedia.org/wiki/Personal_data", note: "Direct and indirect identification, and pseudonymous data" },
           ],
@@ -2055,7 +2074,9 @@ Apply the threshold to the number of people a figure is based on, not only to th
 
 Hiding one small group is not always enough. If you publish a total and every group except one, anyone can work out the hidden group by subtraction. Suppose 40 members answered, and you publish groups of 22, 9 and 6, with one group marked "fewer than 5". Readers can calculate that the hidden group has 3 members, and if you also publish the overall average, they may be able to estimate those three people's answers.
 
-The standard response is **complementary suppression**: when only one group falls below the threshold, also hide the next smallest group, so that neither can be recovered by subtraction. Statistical agencies use far more sophisticated disclosure-control methods, but this simple rule catches the most common leak in small community reports. In the exercise you will implement it.
+The standard response is **complementary suppression**: when only one group falls below the threshold, also hide the next smallest group, so that neither can be recovered by subtraction.
+
+Hiding two or more small groups is not automatically safe either. Suppose 32 members answered and you publish 20 and 9, hiding two groups of 1 and 2. Readers can subtract to learn that the hidden groups total 3 people, which is itself below the threshold. So the complete rule is: **keep hiding the next smallest group until at least two groups are hidden and the hidden groups together reach the threshold**, or combine the small groups into an "other" group that does. If your report has a two-way table (for example year of study by format), the same subtraction works along every row and every column, so check both directions. Statistical agencies use far more sophisticated disclosure-control methods, but this rule catches the most common leaks in small community reports. In the exercise you will implement it.
 
 ## Who sees what
 
@@ -2082,7 +2103,7 @@ Ama suppresses the postgraduate figure. Because the report also shows a total, s
 \`\`\`text
 Release rules: [collection name]
 Threshold: no figure, chart or quote based on fewer than [n] people.
-If one group is below threshold: combine it with a neighbouring group, or also hide the next smallest.
+If any group is below threshold: combine small groups, or keep hiding the next smallest until 2+ groups are hidden and they total at least [n].
 Totals: check every published total for subtraction leaks.
 Quotes: redact names and details; never quote from a group below threshold.
 Access tiers:  Raw: [names], until [date].  Working: [names].  Published: [audience].
@@ -2101,19 +2122,21 @@ Set a threshold in advance, combine or suppress small groups, watch for subtract
 :::`,
           keyTerms: [
             { term: "Aggregation threshold", definition: "A minimum group size below which results are suppressed or combined." },
-            { term: "Complementary suppression", definition: "Hiding an extra group so that a suppressed group cannot be worked out by subtracting the others from a total." },
+            { term: "Complementary suppression", definition: "Hiding extra groups so that no suppressed group, or sum of suppressed groups below the threshold, can be worked out by subtracting the others from a total." },
             { term: "Access tiers", definition: "Levels of data access, such as raw, working and published, each limited to the people who need it." },
           ],
           exercise: {
             type: "code",
             language: "javascript",
             title: "Suppress small groups safely",
-            prompt: `Write \`suppressSmallGroups(groups, threshold)\`. It receives an array such as \`[{ label: "Year 1", count: 12 }, ...]\` and returns a **new** array, in the **same order**, where each item is \`{ label, count }\` and \`count\` is replaced by \`null\` for suppressed groups.
+            prompt: `**Optional coding extension.** You can complete the course without writing code. **No-code route:** apply the rules below by hand to Year 1: 12, Year 2: 3, Year 3: 9, Year 4: 6 with a threshold of 5. Check yourself: Year 2 is hidden by rule 1; one hidden group is not enough, so the next-smallest, Year 4, is hidden too; the hidden counts total 9, which meets the threshold, so Year 1 and Year 3 are published.
+
+Write \`suppressSmallGroups(groups, threshold)\`. It receives an array such as \`[{ label: "Year 1", count: 12 }, ...]\` and returns a **new** array, in the **same order**, where each item is \`{ label, count }\` and \`count\` is replaced by \`null\` for suppressed groups.
 
 Rules:
 
 1. Suppress every group whose \`count\` is below \`threshold\`. A count equal to the threshold is kept.
-2. **Complementary suppression:** if exactly one group was suppressed by rule 1, also suppress the smallest of the remaining groups, so the hidden one can't be recovered by subtraction from a total.
+2. **Complementary suppression:** if any group was suppressed by rule 1, keep suppressing the smallest remaining group until **at least two** groups are suppressed **and** the suppressed counts add up to at least \`threshold\` (or no groups remain). Otherwise a hidden group, or the combined size of the hidden groups, could be recovered by subtraction from a total.
 3. Do not change the input array or its objects.
 
 The starter simply drops small groups, which both hides that they exist and leaves the subtraction leak open. All data here is synthetic.`,
@@ -2130,11 +2153,14 @@ console.log(suppressSmallGroups([
 `,
             solution: `function suppressSmallGroups(groups, threshold) {
   const hidden = new Set(groups.filter((g) => g.count < threshold).map((g) => g.label));
-  if (hidden.size === 1) {
+  if (hidden.size > 0) {
     const remaining = groups
       .filter((g) => !hidden.has(g.label))
       .sort((a, b) => a.count - b.count);
-    if (remaining.length > 0) hidden.add(remaining[0].label);
+    const hiddenTotal = () => groups.filter((g) => hidden.has(g.label)).reduce((sum, g) => sum + g.count, 0);
+    while ((hidden.size < 2 || hiddenTotal() < threshold) && remaining.length > 0) {
+      hidden.add(remaining.shift().label);
+    }
   }
   return groups.map((g) => ({ label: g.label, count: hidden.has(g.label) ? null : g.count }));
 }
@@ -2149,6 +2175,8 @@ console.log(suppressSmallGroups([
             tests: [
               { name: "two small groups are both hidden; others kept in order", check: "JSON.stringify(suppressSmallGroups([{label:'A',count:12},{label:'B',count:3},{label:'C',count:7},{label:'D',count:2}], 5)) === JSON.stringify([{label:'A',count:12},{label:'B',count:null},{label:'C',count:7},{label:'D',count:null}])" },
               { name: "one small group also hides the next smallest", check: "JSON.stringify(suppressSmallGroups([{label:'A',count:12},{label:'B',count:3},{label:'C',count:7},{label:'D',count:9}], 5)) === JSON.stringify([{label:'A',count:12},{label:'B',count:null},{label:'C',count:null},{label:'D',count:9}])" },
+              { name: "two tiny groups that together stay below the threshold also hide the next smallest", check: "JSON.stringify(suppressSmallGroups([{label:'A',count:20},{label:'B',count:1},{label:'C',count:2},{label:'D',count:9}], 5)) === JSON.stringify([{label:'A',count:20},{label:'B',count:null},{label:'C',count:null},{label:'D',count:null}])" },
+              { name: "no published total can reveal a hidden group or a hidden sum below the threshold", check: "(() => { const g=[{label:'A',count:20},{label:'B',count:1},{label:'C',count:2}]; const r=suppressSmallGroups(g,5); const hid=g.filter((x,i)=>r[i].count===null); return hid.length>=2 && hid.reduce((s,x)=>s+x.count,0)>=5; })()" },
               { name: "no small groups leaves everything visible", check: "JSON.stringify(suppressSmallGroups([{label:'A',count:12},{label:'B',count:8}], 5)) === JSON.stringify([{label:'A',count:12},{label:'B',count:8}])" },
               { name: "a count equal to the threshold is kept", check: "JSON.stringify(suppressSmallGroups([{label:'A',count:5},{label:'B',count:6}], 5)) === JSON.stringify([{label:'A',count:5},{label:'B',count:6}])" },
               { name: "uses the threshold it is given", check: "JSON.stringify(suppressSmallGroups([{label:'A',count:8},{label:'B',count:30},{label:'C',count:9}], 10)) === JSON.stringify([{label:'A',count:null},{label:'B',count:30},{label:'C',count:null}])" },
@@ -2156,7 +2184,7 @@ console.log(suppressSmallGroups([
             ],
             hints: [
               "First collect the labels of groups below the threshold, for example in a Set.",
-              "If exactly one label was collected, sort a copy of the other groups by count and add the smallest one's label.",
+              "If any label was collected, sort a copy of the other groups by count, then keep adding the smallest one's label while fewer than two are hidden or the hidden counts add up to less than the threshold.",
               "Build the result with groups.map(...) so the order is kept and the input objects are not changed.",
             ],
           },
@@ -2167,14 +2195,14 @@ console.log(suppressSmallGroups([
                 "A report shows 30 respondents in total and lists four groups: 14, 8, 5 and one marked \"fewer than 5\". The threshold is 5.",
               prompt: "What is the problem?",
               options: [
-                "Readers can subtract to find the hidden group's size, so a second group should also be hidden or groups combined",
-                "Nothing; the small group has been hidden exactly as the threshold requires",
-                "The threshold should be lowered to 3 so that all four groups can be shown in full",
-                "The total should be rounded to the nearest ten, so that readers can no longer do any arithmetic with the published group sizes",
+                "Subtraction reveals the hidden group, so hide a second group or combine groups",
+                "Nothing; the small group is hidden as the threshold requires",
+                "The threshold should be lowered to 3 after all, so that every group can be shown in full",
+                "The total should be rounded to the nearest ten so that readers can no longer subtract",
               ],
               answer: 0,
               feedback: [
-                "Correct: 30 minus 14, 8 and 5 reveals the hidden group has 3 respondents. Complementary suppression or combining closes the leak.",
+                "Correct: 30 minus 14, 8 and 5 reveals the hidden group has 3 respondents. Hiding the next-smallest group too (3 + 5 = 8, at least the threshold) or combining groups closes the leak.",
                 "One cell was hidden, but the total makes it recoverable by subtraction.",
                 "Changing the threshold after seeing results defeats its purpose.",
                 "Rounding is one disclosure-control technique, but it doesn't fit this report well and wasn't planned in advance; combining or complementary suppression is simpler.",
@@ -2188,14 +2216,14 @@ console.log(suppressSmallGroups([
                 "All organisers and moderators, so that anyone can follow up a concerning answer",
                 "Any member who asks, in the interest of full transparency about the community",
                 "One or two named people, for a limited time stated in the data notice",
-                "Nobody at all; raw responses should never be stored, even briefly",
+                "Nobody; responses should be aggregated automatically before anyone sees them",
               ],
               answer: 2,
               feedback: [
                 "Wide access increases exposure. Concerns can be handled through a defined route by the named people.",
                 "Transparency means publishing aggregated results and explaining methods, not sharing individual answers.",
                 "Correct: raw data stays with very few named people, for a limited time.",
-                "Someone usually has to handle raw data briefly to analyse it; the aim is to limit who and for how long.",
+                "Someone usually has to handle raw data briefly to check and analyse it; the aim is to limit who and for how long.",
               ],
               explain: "Use access tiers: raw data with one or two named people for a limited time, working data with the analysis team, published results for everyone.",
             },
@@ -2216,10 +2244,10 @@ console.log(suppressSmallGroups([
               "A bootcamp instructor plans to ask her current students, by name, how inclusive they find her sessions, the week before final grades are decided.",
             prompt: "What is the most important change to make?",
             options: [
-              "Make the form longer so that students have more space to explain their views in detail",
+              "Make the form longer, adding open text boxes for detailed answers after every single question",
               "Collect responses anonymously through someone without grading power, after grades are released",
-              "Ask the questions in person instead, so that the instructor can clarify anything confusing",
-              "Offer extra credit to every student who completes the form, so that the response rate is as high as possible",
+              "Ask the same questions face to face in one-to-one meetings during the final week instead",
+              "Offer extra credit to every student who completes the form",
             ],
             answer: 1,
             feedback: [
@@ -2235,24 +2263,26 @@ console.log(suppressSmallGroups([
             prompt: "In a thirty-member community, which published details could identify an individual? Select all that apply.",
             options: [
               "Results for \"members in the Pacific time zone\" when only one member lives there",
-              "A quote attributed to \"our only member who joined this month\"",
+              "An unattributed quote about a theme that nine members raised in interviews",
               "The overall share of respondents who agreed with a belonging statement",
               "Average scores for \"members with over ten years' experience\" when two such members responded",
+              "Results for \"members who joined this year\" when twelve such members responded",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 3],
             feedback: [
               "Yes: a group of one is that person.",
-              "Yes: the description identifies the speaker even without a name.",
+              "No: a quote with no identifying description, on a theme many people raised, doesn't point to one person. Check the wording itself for identifying details before publishing.",
               "No: an overall figure across all respondents doesn't single anyone out, assuming the group is above threshold.",
               "Yes: a group of two below a sensible threshold exposes both people's answers.",
+              "No: a group of twelve is above a sensible threshold, so on its own it doesn't single anyone out.",
             ],
-            explain: "In small communities, groups of one or two and descriptive quotes can identify people. Apply a threshold to every breakdown and quote.",
+            explain: "In small communities, groups of one or two can identify people. Apply a threshold to every breakdown, and check quotes for identifying descriptions as well as names.",
           },
           {
             type: "single",
             prompt: "Which is the best example of data minimisation for a survey that only needs to check whether session times suit people of different ages?",
             options: [
-              "Collect an optional age band and report it only for groups above the threshold",
+              "Collect an optional age band and report only groups above the threshold",
               "Collect exact dates of birth so that the age analysis is as precise as possible",
               "Collect dates of birth and home postcodes in case a future analysis needs them",
               "Collect full names and ages so that organisers can follow up with individuals",
@@ -2269,7 +2299,7 @@ console.log(suppressSmallGroups([
           {
             type: "fill",
             prompt: "Replacing names with codes, while a separate key can still link the codes back to people, is called ____.",
-            accept: ["pseudonymisation", "pseudonymization", "pseudonymising", "pseudonymizing", "pseudonymity"],
+            accept: ["pseudonymisation", "pseudonymization", "pseudonymising", "pseudonymizing"],
             explain: "Pseudonymisation reduces risk but the data can still be linked back, so it remains personal data.",
           },
           {
@@ -2279,7 +2309,7 @@ console.log(suppressSmallGroups([
               "Write the threshold into the data ethics plan before collecting data",
               "Calculate results for each group from the working data",
               "Combine or suppress any group below the threshold",
-              "If exactly one group is hidden, check totals for subtraction leaks and hide or combine another",
+              "Check totals for subtraction leaks and hide or combine more groups until the hidden ones reach the threshold",
               "Publish the aggregated results with a note explaining the threshold",
             ],
             explain: "Decide the rule in advance, calculate, apply the threshold, close subtraction leaks, then publish with a transparent note.",
@@ -2288,11 +2318,11 @@ console.log(suppressSmallGroups([
             type: "short",
             prompt: "A colleague says: \"Our survey is anonymous, so it's fine to publish results for every group, however small.\" Explain why you disagree, and what you would do instead.",
             modelAnswer:
-              "Removing names doesn't make small groups safe. In a small community, a group with one or two people in it, such as the only member in a time zone, effectively identifies those people, so publishing their group's result reveals their answers. Totals can also let readers work out a hidden group by subtraction. I would set a minimum group size in advance, combine or suppress any group below it, hide a second group or combine groups if only one is hidden and a total is shown, apply the same rule to charts and quotes, and explain the rule in the report.",
+              "Removing names doesn't make small groups safe. In a small community, a group with one or two people in it, such as the only member in a time zone, effectively identifies those people, so publishing their group's result reveals their answers. Totals can also let readers work out a hidden group by subtraction. I would set a minimum group size in advance, combine or suppress any group below it, hide or combine further groups whenever a total would let readers recover a hidden group or a hidden sum below the threshold, apply the same rule to charts and quotes, and explain the rule in the report.",
             keyPoints: [
               "Anonymous responses can still be identified through small groups or combinations of details",
               "A threshold should be set in advance and applied to every breakdown",
-              "Totals can reveal a single hidden group by subtraction, so use complementary suppression or combining",
+              "Totals can reveal a hidden group, or the combined size of hidden groups, by subtraction, so use complementary suppression or combining",
               "The rule should cover quotes and charts and be explained in the report",
             ],
           },
@@ -2338,7 +2368,7 @@ Every item in a survey should earn its place. Before writing any questions, list
 |---|---|---|
 | Double-barrelled | "Mentors are friendly and knowledgeable" | Two separate items |
 | Leading | "How much did you enjoy our excellent sessions?" | "How useful were the sessions for you?" |
-| Absolute | "I always feel welcome" | "I usually feel welcome here" |
+| Absolute | "I always feel welcome" | "I feel welcome here" (or ask how often, with a frequency scale) |
 | Double negative | "I don't feel unable to ask questions" | "I feel able to ask questions" |
 | Vague time frame | "Do you attend regularly?" | "How many sessions did you attend this month?" |
 | Jargon | "Rate the efficacy of the onboarding pathway" | "How easy was it to get started?" |
@@ -2354,7 +2384,7 @@ A note on one popular question: the **Net Promoter Score** asks how likely peopl
 :::example Illustrative scenario: Ngozi's first draft
 Ngozi, a fictional organiser of a weekend coding club for teenagers run with a local charity, drafts an end-of-term survey with twenty-four questions. She maps each one to the club's indicator set and finds that only nine relate to any indicator. She cuts the rest.
 
-Two members of the youth panel test the remaining items aloud, with the charity's agreement and following its safeguarding and consent procedures. One stumbles on "Mentors are patient and clear": her mentor was patient but not always clear, and she didn't know how to answer. Another reads "I always feel welcome" and says, "Nobody *always* feels welcome." Ngozi splits the first item, softens the second to "usually", adds "prefer not to say" to the question about home access to a computer, and moves it to the end.
+Two members of the youth panel test the remaining items aloud, with the charity's agreement and following its safeguarding and consent procedures. One stumbles on "Mentors are patient and clear": her mentor was patient but not always clear, and she didn't know how to answer. Another reads "I always feel welcome" and says, "Nobody *always* feels welcome." Ngozi splits the first item, rewrites the second as "I feel welcome here", adds "prefer not to say" to the question about home access to a computer, and moves it to the end.
 :::
 
 ## Template: survey item bank
@@ -2410,7 +2440,7 @@ Ask only what serves an indicator, write one clear idea per item, label every sc
               options: [
                 "Because it is far too short for respondents to understand what it means",
                 "Because organisation is not something members are able to judge fairly",
-                "Because it should be an open question rather than a Likert item in every case",
+                "Because it should be an open question rather than a Likert item",
                 "Because it asks about two things at once, so an answer can't be interpreted",
               ],
               answer: 3,
@@ -2429,7 +2459,7 @@ Ask only what serves an indicator, write one clear idea per item, label every sc
               prompt: "What is a better way to report it?",
               options: [
                 "Report the average to two decimal places, such as 3.74, so that the figure is more precise",
-                "Report the share of respondents who agree or strongly agree, and show the full distribution",
+                "Report the share who agree or strongly agree, and show the full distribution",
                 "Convert the average score into a percentage of the maximum possible, then report that figure",
                 "Report only the most common answer, since that best represents what most members think",
               ],
@@ -2514,12 +2544,11 @@ Plan to hear from missing voices:    [exit question / interviews / other format]
 Reminders sent: [number, dates]  (limit: one)
 \`\`\`
 
-## Common mistakes
+## Worked misconception
 
-- **Treating response rate as the whole story.** Check who responded, not just how many.
-- **Surveying only current members.** Those who left hold some of the most important information.
-- **Chasing responses with pressure.** Repeated reminders and conditions on access undermine both consent and honesty.
-- **Ignoring social desirability.** If people are answering to someone they know, expect kinder answers than they really feel.
+*The wrong analysis:* at the end of a session, the organiser asks each person face to face whether they enjoyed it. Nineteen of twenty say yes, and the report says satisfaction is 95%.
+
+*The corrected analysis:* people answering someone they like, in front of others, give kinder answers than they feel. This is social desirability, and the 95% says little. Ask the same question anonymously, collected by someone without a stake in the answer, and compare who responded with everyone who attended.
 
 :::key Ask who didn't answer
 A survey speaks for its respondents, not for everyone. Compare respondents with the whole group, look for the voices that are missing, and improve response by respect rather than pressure.
@@ -2530,18 +2559,33 @@ A survey speaks for its respondents, not for everyone. Compare respondents with 
             { term: "Social desirability bias", definition: "The tendency to give answers that seem acceptable or expected rather than entirely accurate." },
           ],
           exercise: {
-            type: "match",
-            title: "Match each bias to a mitigation",
-            prompt: "Match each problem in a community survey to the step that most directly reduces it.",
-            pairs: [
-              ["Respondents are mostly long-standing, regular attenders", "Compare respondents with everyone invited and report the gap"],
-              ["People who dropped out are never asked", "Add a short, optional exit question for people who leave"],
-              ["Members give kind answers because the organiser they like is asking", "Have someone else collect responses anonymously"],
-              ["People mostly remember last week's great session", "Ask about a specific recent period and typical experiences"],
-              ["Members are asked to complete four surveys a term", "Combine and shorten surveys, asking only what serves an indicator"],
-            ],
-            explain:
-              "Representativeness checks reveal non-response bias; exit questions reach the people a current-member survey misses; anonymous collection by a neutral person reduces social desirability; specific time frames reduce recall bias; and fewer, shorter surveys reduce fatigue.",
+            type: "reflect",
+            title: "Compare respondents with everyone invited",
+            prompt: `A fictional community invited all **60** members to its termly survey and received **30** responses. The coordinator already knows two facts about everyone invited, without the survey:
+
+| Known characteristic | Among all invited | Among respondents |
+|---|---|---|
+| Regular attenders (most sessions) | 36 | 24 |
+| Joined this year | 20 | 8 |
+
+The data is synthetic.
+
+1. Calculate the response rate.
+2. For each characteristic, calculate its share among everyone invited and among respondents, and the gap in percentage points.
+3. Calculate the response rate within regular attenders and within everyone else.
+4. Write the one or two sentences you would put in the report, and name one step to reach the under-represented group next time.`,
+            guidance: `Check your answer:
+
+- **Response rate:** 30 of 60, or 50%.
+- **Regular attenders:** 60% of those invited (36 of 60) but 80% of respondents (24 of 30), a gap of +20 percentage points.
+- **Joined this year:** 33% of those invited (20 of 60) but 27% of respondents (8 of 30), a gap of about −7 points.
+- **Within-group response rates:** 67% for regular attenders (24 of 36) against 25% for everyone else (6 of 24).
+
+A strong report sentence:
+
+- **Gives the counts and the direction of the gap**, for example: "Regular attenders made up 80% of responses but 60% of members, so these results mainly reflect people who come to most sessions."
+- **Doesn't claim the results represent everyone** just because half responded.
+- **Proposes a proportionate step**, such as a short exit or check-in question for occasional attenders, or a neutral person asking them directly. It doesn't weight answers from a handful of people.`,
           },
           check: [
             {
@@ -2550,8 +2594,8 @@ A survey speaks for its respondents, not for everyone. Compare respondents with 
                 "A community survey gets a response rate of more than three-quarters. The organiser concludes that the results must represent everyone.",
               prompt: "What is the best reply?",
               options: [
-                "Agree; a high response rate rules out any meaningful bias in the results, so they can be reported to the committee exactly as they stand",
-                "Disagree; only a full response from every member can ever produce usable survey results",
+                "Agree; a high response rate rules out any meaningful bias in the results",
+                "Disagree; with a quarter of members missing, the results should not be reported",
                 "Agree, but suggest raising the rate further with several reminders to the people who didn't answer",
                 "A high rate helps, but check whether the non-respondents differ in ways that matter, such as being newer or less active",
               ],
@@ -2568,16 +2612,16 @@ A survey speaks for its respondents, not for everyone. Compare respondents with 
               type: "single",
               prompt: "Which approach best increases responses from members who are struggling or drifting away?",
               options: [
-                "Make completing the survey a condition of accessing next term's materials",
+                "Make completing the survey a condition of accessing next term's learning materials",
                 "Send daily reminders until every member has responded to the survey",
-                "Keep it short, explain how results were used last time, and add an optional exit question",
+                "Keep it short, show what changed last time, and add an optional exit question",
                 "Offer a prize draw, open only to members who attended every single session this term, to reward their commitment",
               ],
               answer: 2,
               feedback: [
                 "Conditions on access remove voluntary choice and may produce rushed or dishonest answers.",
                 "Repeated reminders are pressure and can push struggling members further away.",
-                "Correct: brevity, visible use of feedback and a route for leavers all help without coercion.",
+                "Correct: brevity, visible use of earlier feedback and a route for leavers all help without coercion.",
                 "This rewards the most engaged members and excludes exactly the people you most need to hear from.",
               ],
               explain: "Improve response through respect: short surveys, closing the loop, good timing, accessibility and a way to hear from people who left.",
@@ -2619,6 +2663,20 @@ You are not trying to be statistically representative with eight conversations. 
 ## Doing it ethically
 
 Everything from module 4 applies, often more strongly, because interviews are personal and identifiable. Explain the purpose, how notes will be kept and used, and that people can skip questions or stop. Ask before recording; notes are often enough. If possible, the interviewer should not be the organiser whose work is being discussed. Quotes in reports should be redacted and never come from a group so small that the speaker is obvious. If someone discloses harm or risk, follow your organisation's safeguarding policy and tell your designated contact; don't investigate yourself.
+
+:::warning If an interview uncovers a risk to someone's safety
+Follow your organisation's policy and local law; this is a summary, not a substitute.
+
+- **If anyone is in immediate danger, call emergency services.**
+- **If someone says they are thinking about suicide or self-harm,** stop the interview and ask them directly whether they are safe right now. Samaritans notes that asking directly can protect someone, because it gives them permission to say how they feel.
+- **Stay with them**, in person or on the call, while they are at immediate risk.
+- **Give them a crisis line**, for example Samaritans on 116 123 in the UK, or call or text 988 in the US. Elsewhere, [Find A Helpline](https://findahelpline.com/) lists free local services.
+- **Don't promise to keep it secret.** Explain who you need to tell.
+- **Pass the concern to your designated contact the same day.**
+- **If interviewees may be under 18,** plan before the first interview how your organisation's safeguarding policy applies: who may interview them, whether a second adult must be present, what parental or carer agreement is needed, and how notes about them are stored.
+
+[Samaritans' guidance on supporting someone with suicidal thoughts](https://www.samaritans.org/how-we-can-help/if-youre-worried-about-someone-else/supporting-someone-suicidal-thoughts/) explains why asking directly helps.
+:::
 
 ## From notes to themes
 
@@ -2662,15 +2720,15 @@ Core 3:    "What has changed for you since you joined, if anything?"
 Probes:    "Can you say more?" / "What made it feel that way?" / "Can you give an example?"
 Closing:   "Is there anything I should have asked but didn't?"
 After:     note themes within 24 hours; redact names; store notes per the data plan.
-If harm or risk is disclosed: follow the safeguarding policy and tell [designated contact].
+If anyone is in immediate danger: call emergency services. If harm, risk or thoughts of self-harm are disclosed: stop, ask about safety,
+           give a crisis line, follow the safeguarding policy and tell [designated contact] the same day. Under-18s: [policy steps].
 \`\`\`
 
-## Common mistakes
+## Worked misconception
 
-- **Interviewing only enthusiasts.** Choose for range, including people who left.
-- **Leading questions.** Ask open questions and neutral probes.
-- **Cherry-picking quotes.** Check themes against all the data and report counter-examples.
-- **Hiding disagreement between methods.** Disagreement between survey and interviews is evidence to explore.
+*The wrong analysis:* the survey says 70% of respondents feel able to ask questions, but four of six interviewees describe being afraid to ask in the main channel. The coordinator reports only the survey figure because "interviews are just anecdotes".
+
+*The corrected analysis:* disagreement between methods is a finding. Report both, check who each method reached (perhaps newer members were under-represented among survey respondents), and treat the gap as the question for the next round rather than choosing the more comfortable answer.
 
 :::key Numbers say what; conversations say why
 Use semi-structured interviews with a varied, ethically handled sample, analyse them into themes you check against all the data, and combine them with numbers in a deliberate mixed-methods design.
@@ -2686,8 +2744,7 @@ Use semi-structured interviews with a varied, ethically handled sample, analyse 
             prompt: "Put these steps of Mateo's explanatory interview study in a sensible order.",
             items: [
               "Notice a pattern in the survey that needs explaining",
-              "Write an interview guide with open questions and neutral probes",
-              "Choose a varied sample, including people who stopped attending",
+              "Plan the interview guide (open questions, neutral probes) and a varied sample, including people who stopped attending",
               "Explain the purpose and how notes will be used, and ask before recording",
               "Run the interviews with a volunteer who is not evaluating their own work",
               "Code the notes and group the codes into themes",
@@ -2722,15 +2779,15 @@ Use semi-structured interviews with a varied, ethically handled sample, analyse 
               prompt: "How should you treat this disagreement?",
               options: [
                 "As a finding to investigate, for example by checking who responded to the survey and how common cancellations are",
-                "Trust the survey, because it has more respondents than the interviews have participants",
-                "Trust the interviews, because personal stories are always more accurate than survey numbers",
-                "Leave the interview findings out of the final report, because they conflict with the main survey result and would confuse readers",
+                "Trust the survey result over the interviews and report high satisfaction with mentoring",
+                "Trust the interviews over the survey and report that the mentoring is failing",
+                "Leave the cancellation stories out of the final report and present the high survey satisfaction score as the headline",
               ],
               answer: 0,
               feedback: [
                 "Correct: disagreement between methods is evidence. It may reveal who the survey missed or a problem the survey didn't ask about.",
-                "More respondents doesn't make the survey right about something it may not have measured.",
-                "Neither method is always more accurate; each sees different things.",
+                "The survey's larger sample doesn't make it right about something it may not have measured, such as cancellations.",
+                "Stories can reveal things surveys miss, but neither method is more accurate in general; each sees different things.",
                 "Hiding inconvenient evidence undermines the whole evaluation.",
               ],
               explain: "In mixed methods, disagreement is a finding. Investigate it rather than choosing the more convenient source.",
@@ -2775,32 +2832,34 @@ Use semi-structured interviews with a varied, ethically handled sample, analyse 
             options: [
               "Saying how long it takes and keeping it short",
               "Sharing what changed after the last survey",
-              "Sending one friendly reminder",
+              "Adding extra optional questions so that everyone finds something relevant",
               "Making the survey a condition of joining next term's sessions",
+              "Sending a reminder every day until people respond",
             ],
-            answers: [0, 1, 2],
+            answers: [0, 1],
             feedback: [
               "Yes: respect for people's time increases completion.",
               "Yes: closing the loop shows that answering is worthwhile.",
-              "Yes: one reminder is helpful; more becomes pressure.",
+              "No: extra questions make the survey longer, which lowers completion even when they are optional. Keep it short and ask only what a decision needs.",
               "No: making it a condition removes voluntary choice and can produce rushed or dishonest answers.",
+              "No: daily reminders become pressure and can push struggling members further away. One friendly reminder is enough.",
             ],
-            explain: "Respectful practices such as brevity, closing the loop and a single reminder improve response without coercion.",
+            explain: "Respectful practices such as brevity and closing the loop improve response without coercion. A longer survey, conditions on membership and repeated reminders work against it.",
           },
           {
             type: "single",
             prompt: "A survey is sent only to people still registered at the end of term. Which problem does this create?",
             options: [
-              "Acquiescence bias, because people who are still current members tend to agree with every statement put to them",
-              "Recall bias, because people remember only the most recent sessions they attended",
+              "Acquiescence bias in the answers given by the members who are still registered at the end",
+              "Recall bias about the sessions that took place in the first weeks of the term",
               "People who left during the term are never heard, so results may look better than reality",
-              "Order effects, because the questions are always presented in the same order",
+              "Order effects from presenting every question to every member in the same fixed sequence",
             ],
             answer: 2,
             feedback: [
               "Acquiescence is a tendency to agree, not a problem of who is surveyed.",
               "Recall bias affects how people answer, not who is asked.",
-              "Correct: this is non-response from leavers, a form of survivorship bias.",
+              "Correct: leavers were never invited, a coverage gap and a form of survivorship bias.",
               "Order effects concern question sequence, not the selection of respondents.",
             ],
             explain: "Surveying only those who stayed systematically excludes the people most likely to report problems.",
@@ -2863,7 +2922,7 @@ That simple shift answers questions totals cannot: Do people who joined after we
 
 A cohort retention table has one row per cohort and one column per period since joining. Each cell holds the share of that cohort that was active in that period.
 
-| Cohort | Size | Week 1 | Week 2 | Week 3 | Week 4 |
+| Cohort (month joined) | Size | Month 1 | Month 2 | Month 3 | Month 4 |
 |---|---|---|---|---|---|
 | January | 20 | 60% | 45% | 40% | 35% |
 | February | 24 | 63% | 50% | 42% | 38% |
@@ -2874,11 +2933,11 @@ A cohort retention table has one row per cohort and one column per period since 
 
 There are three ways to read it:
 
-- **Down a column** compares cohorts at the same age. Week-2 retention is higher for the March and April cohorts than for January and February.
+- **Down a column** compares cohorts at the same age. Month-2 retention is higher for the March and April cohorts than for January and February.
 - **Along a row** follows one cohort over time and shows where people drop away.
-- **Along a diagonal** picks out cells that happened in the same calendar week. If one diagonal is low for every cohort, look for a calendar cause, such as exams or a public holiday.
+- **Along a diagonal** picks out cells from the same calendar period, as long as cohorts and columns use the same period (monthly cohorts with monthly columns, as here, or weekly with weekly). If one diagonal is low for every cohort, look for a calendar cause, such as exams or a public holiday.
 
-Notice the empty cells for recent cohorts. April's newcomers have not yet reached week 3, so those cells are **unknown, not zero**. Writing 0% there would invent a collapse that never happened.
+Notice the empty cells for recent cohorts. April's newcomers have not yet reached month 3, so those cells are **unknown, not zero**. Writing 0% there would invent a collapse that never happened.
 
 ## Defining "active"
 
@@ -2906,7 +2965,7 @@ Periods measured:          [weeks / months since joining], up to [n]
 "Active" in a period means: [e.g. attended a session OR posted a question/answer]
 Cells: share of cohort active, shown with cohort size. Unknown future cells left blank.
 Threshold: cohorts smaller than [n] are combined or not published.
-Read: columns (cohorts at same age), rows (drop-off), diagonals (calendar effects).
+Read: columns (cohorts at same age), rows (drop-off), diagonals (calendar effects, when cohort and column periods match).
 \`\`\`
 
 ## Common mistakes
@@ -2928,7 +2987,9 @@ Cohort tables compare groups at the same age in the community, show where people
             type: "code",
             language: "javascript",
             title: "Build a cohort retention table",
-            prompt: `Write \`retentionTable(members, weeks)\`. Each member looks like \`{ cohort: "2026-09", activeWeeks: [0, 1, 3] }\`, where \`activeWeeks\` lists the weeks since joining in which they were active (week 0 is the week they joined).
+            prompt: `**Optional coding extension.** You can complete the course without writing code. **No-code route:** in a spreadsheet, put one member per row (cohort, then a 1 or 0 for each week since joining) and use a pivot table or AVERAGE per cohort. Check yourself with these six synthetic members: 2026-09 has four members active in weeks [0,1,2], [0,1], [0] and [0,2]; 2026-10 has two active in [0,1,2] and [0,2]. Weeks 1 and 2 give 50% and 50% for 2026-09 (size 4), and 50% and 100% for 2026-10 (size 2).
+
+Write \`retentionTable(members, weeks)\`. Each member looks like \`{ cohort: "2026-09", activeWeeks: [0, 1, 3] }\`, where \`activeWeeks\` lists the weeks since joining in which they were active (week 0 is the week they joined).
 
 Return an array with one row per cohort, **sorted by cohort label**, where each row is \`{ cohort, size, rates }\`:
 
@@ -3005,12 +3066,12 @@ console.log(retentionTable([
             {
               type: "scenario",
               scenario:
-                "In a cohort table, every cohort shows a dip in the cell that falls in the last week of December, whatever month the cohort joined.",
+                "In a cohort table with weekly cohorts and weekly columns, every cohort shows a dip in the cell that falls in the last week of December, whatever week the cohort joined.",
               prompt: "What does this pattern most likely indicate?",
               options: [
                 "The December cohort had a worse onboarding experience than any of the cohorts that joined before it",
                 "Retention is falling permanently across the whole community from now on",
-                "The table must contain a data error, because dips cannot affect several cohorts",
+                "The table probably has a data error, because one bad week shouldn't affect several different cohorts",
                 "A calendar effect, such as the holiday period, affecting everyone at the same time",
               ],
               answer: 3,
@@ -3018,9 +3079,9 @@ console.log(retentionTable([
                 "A problem with one cohort would show in that cohort's row, not in the same calendar week across all rows.",
                 "A dip confined to one calendar week, followed by recovery, isn't a permanent decline.",
                 "Calendar effects are a normal reason for a dip across cohorts; there is no need to assume an error.",
-                "Correct: a dip along a diagonal, the same calendar week for every cohort, points to a calendar cause.",
+                "Correct: with weekly cohorts and weekly columns, a diagonal is the same calendar week for every cohort, so a dip there points to a calendar cause.",
               ],
-              explain: "Diagonals in a cohort table share a calendar date. A dip there across cohorts suggests a calendar effect rather than an experience problem.",
+              explain: "When cohorts and columns use the same period, diagonals in a cohort table share a calendar period. A dip there across cohorts suggests a calendar effect rather than an experience problem.",
             },
             {
               type: "single",
@@ -3112,12 +3173,11 @@ Comparison: [group X] vs [group Y] on [indicator]
 7. Claim we can make: [descriptive only / plausible contribution / none yet]
 \`\`\`
 
-## Common mistakes
+## Try this
 
-- **Comparing counts across groups of different sizes.** Use rates with a stated denominator.
-- **Averaging percentages.** Add up the parts, then divide.
-- **Trusting the overall comparison alone.** Check within subgroups when the groups differ in composition.
-- **Slicing until something shows up.** Choose splits for a reason, keep groups above threshold, and report what you tried.
+Group A had 30 completions this term and Group B had 18. Which group did better? Decide before reading on.
+
+*Answer:* you can't tell from counts. If Group A enrolled 100 people and Group B enrolled 40, the completion rates are 30% and 45%, so Group B did better. Ask "out of how many?" first, and if the groups differ in who they include, compare within subgroups too.
 
 :::key Same question, fair denominators, comparable groups
 Use rates rather than counts, combine by adding parts rather than averaging percentages, and when groups differ in who is in them, compare like with like before drawing any conclusion.
@@ -3131,7 +3191,9 @@ Use rates rather than counts, combine by adding parts rather than averaging perc
             type: "code",
             language: "javascript",
             title: "Compute fair completion rates and spot the paradox",
-            prompt: `Each row of a synthetic dataset looks like \`{ format: "online", segment: "new", completed: 11, enrolled: 50 }\`.
+            prompt: `**Optional coding extension.** You can complete the course without writing code. **No-code route:** using the four rows in the starter, add up \`completed\` and \`enrolled\` for each format before dividing, then compare formats within each segment. Check yourself: online is 146 of 200 (73%) and in-person 92 of 200 (46%) overall, yet in-person is higher within each segment (new: 30% against 22%; returning: 94% against 90%).
+
+Each row of a synthetic dataset looks like \`{ format: "online", segment: "new", completed: 11, enrolled: 50 }\`.
 
 Write \`completionRates(rows, key)\`. It groups the rows by \`row[key]\` (for example \`"format"\` or \`"segment"\`) and returns an object mapping each group to its completion rate as a whole-number percentage. Compute each rate by **adding up \`completed\` and \`enrolled\` across the group's rows first, then dividing**. If a group's total \`enrolled\` is 0, its rate is \`null\`.
 
@@ -3206,7 +3268,7 @@ console.log(completionRates(rows.filter((r) => r.segment === "returning"), "form
               prompt: "Group A has 10 members and 30% completion. Group B has 90 members and 70% completion. What is the combined completion rate?",
               options: [
                 "50%, which is the simple average of the two groups' completion rates",
-                "66%, from adding completions and members before dividing",
+                "66%: add completions and members, then divide",
                 "70%, because group B is the larger of the two groups",
                 "It cannot be calculated from the information given here",
               ],
@@ -3225,10 +3287,10 @@ console.log(completionRates(rows.filter((r) => r.segment === "returning"), "form
                 "Mentored learners have a lower overall completion rate than unmentored learners. But mentors are offered first to learners who say they are struggling.",
               prompt: "What is the most sensible conclusion?",
               options: [
-                "Mentoring lowers completion, so the scheme should be closed down before next term begins",
-                "The figures must be wrong, because mentoring can only ever help the learners who receive it",
-                "Compare mentored and unmentored learners with similar starting difficulty before drawing any conclusion",
-                "Report the overall comparison only, since splitting the data into groups would just confuse the committee",
+                "Mentoring itself lowers completion rates for the learners who are given a mentor",
+                "The completion figures were probably calculated wrongly for the mentored group",
+                "Compare mentored and unmentored learners with similar starting difficulty",
+                "Report just the overall comparison to the committee and leave the subgroups out",
               ],
               answer: 2,
               feedback: [
@@ -3246,6 +3308,7 @@ console.log(completionRates(rows.filter((r) => r.segment === "returning"), "form
             "Simpson's paradox can reverse a comparison when groups differ in composition; compare like with like.",
           ],
           resources: [
+            { title: "Bickel, Hammel and O'Connell (1975), Sex bias in graduate admissions: data from Berkeley", url: "https://doi.org/10.1126/science.187.4175.398", note: "Science 187(4175), 398-404. The primary source for the Berkeley admissions example" },
             { title: "Simpson's paradox (Wikipedia)", url: "https://en.wikipedia.org/wiki/Simpson%27s_paradox", note: "Explanation and examples, including the Berkeley admissions case" },
           ],
         },
@@ -3330,7 +3393,9 @@ Use medians and distributions for uneven participation, keep the zeros in, and d
             type: "code",
             language: "javascript",
             title: "Summarise a skewed distribution",
-            prompt: `Write \`summarise(values)\`, which takes an array of numbers (for example, answers per member this month) and returns \`{ n, mean, median }\`:
+            prompt: `**Optional coding extension.** You can complete the course without writing code. **No-code route:** for the answers per member 2, 0, 1, 40, 3, 1, work out n, the mean and the median by hand or with a spreadsheet's AVERAGE and MEDIAN. Check yourself: n is 6, the mean is 7.8, and the median is 1.5 (the sorted values are 0, 1, 1, 2, 3, 40), so one very active member pulls the mean far above a typical member.
+
+Write \`summarise(values)\`, which takes an array of numbers (for example, answers per member this month) and returns \`{ n, mean, median }\`:
 
 - \`n\` is the number of values
 - \`mean\` is rounded to **one decimal place**
@@ -3435,7 +3500,7 @@ console.log(summarise([0, 0, 1, 1, 1, 2, 2, 3, 5, 40]));
             options: [
               "The evening sessions are better and the weekend sessions should be cut",
               "Simpson's paradox: the overall comparison reflects who attends each session, so compare within groups",
-              "The data must be wrong, because a format can't be better in every group and yet worse overall at the same time",
+              "The data is probably wrong, since a format can't do better in each group yet worse overall",
               "Return rates can't be compared between sessions held on different days of the week",
             ],
             answer: 1,
@@ -3471,7 +3536,7 @@ console.log(summarise([0, 0, 1, 1, 1, 2, 2, 3, 5, 40]));
             options: [
               "Nothing; 60% is the correct overall completion rate for the two groups",
               "The report should have used the median of the two rates instead of the mean",
-              "The percentages were averaged; adding completions and people gives 70%",
+              "The rates were averaged; adding the counts gives 70%",
               "The groups are too small to calculate an overall rate for at all",
             ],
             answer: 2,
@@ -3647,7 +3712,7 @@ Burnout grows from sustained, unmanaged load. Notice overload patterns, ask rath
               prompt: "Which change most directly reduces the risk of overload returning after a volunteer steps back from a role?",
               options: [
                 "Thank the volunteer publicly for everything they did for the community",
-                "Give every important role clear limits, a named backup and a regular handover point",
+                "Give each important role clear limits, a named backup and a handover point",
                 "Recruit one new volunteer to take on all of the departing volunteer's roles at once",
                 "Ask the remaining volunteers to work a little harder for a few weeks to fill the gap",
               ],
@@ -3667,6 +3732,8 @@ Burnout grows from sustained, unmanaged load. Notice overload patterns, ask rath
             "Respond with structure (limits, backups, rotation, easy stepping back) as well as kind conversation.",
           ],
           resources: [
+            { title: "World Health Organization: Burn-out an 'occupational phenomenon'", url: "https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases", note: "The ICD-11 description of burn-out and its three dimensions" },
+            { title: "Maslach and Leiter (2016), Understanding the burnout experience", url: "https://doi.org/10.1002/wps.20311", note: "World Psychiatry 15(2), 103-111. A review of burnout research by the researchers behind its best-known measure" },
             { title: "Occupational burnout (Wikipedia)", url: "https://en.wikipedia.org/wiki/Occupational_burnout", note: "Background on burnout and how it is described" },
             { title: "Volunteering (Wikipedia)", url: "https://en.wikipedia.org/wiki/Volunteering", note: "Background on volunteering and volunteer roles" },
           ],
@@ -3756,7 +3823,9 @@ Measure top-N share, people for half and distinct contributors, interpret them i
             type: "code",
             language: "javascript",
             title: "Measure contribution concentration",
-            prompt: `A synthetic log lists one pseudonymous contributor code per answer, for example \`["p1", "p2", "p1", ...]\`.
+            prompt: `**Optional coding extension.** You can complete the course without writing code. **No-code route:** tally this synthetic log by hand: p1 six times, p2 three times, p3, p4 and p5 once each (12 answers). Sort the tallies from largest to smallest. Check yourself: the top two contributors made 9 of 12 answers (75%), and one person (p1, with 6) accounts for at least half.
+
+A synthetic log lists one pseudonymous contributor code per answer, for example \`["p1", "p2", "p1", ...]\`.
 
 Write two functions:
 
@@ -3841,9 +3910,9 @@ console.log(topShare(log, 1), topShare(log, 2), peopleForHalf(log));
                 "A coordinator wants to share the concentration analysis with the whole community by posting a ranked list of everyone's answer counts.",
               prompt: "What would you recommend instead?",
               options: [
-                "Post the ranked list, but only include the top ten names so that the other members are not embarrassed by low counts",
-                "Post the full list, because transparency about effort is always good for a community",
-                "Don't share anything about concentration with the community at all, ever",
+                "Post the ranked list, but include only the top ten names",
+                "Post the full list, because transparency about effort builds trust",
+                "Keep concentration findings among the organisers and share nothing",
                 "Share group-level facts without names, such as \"five people gave 70% of answers\", and use details privately",
               ],
               answer: 3,
@@ -3930,12 +3999,11 @@ Rules: one message only; no guilt; no messages triggered by an individual's inac
 Leaver insights reviewed by: [name], every [period]; changes shared with members.
 \`\`\`
 
-## Common mistakes
+## Worked misconception
 
-- **Treating every departure as failure.** Some leaving is success. Look for problems you could fix.
-- **Profiling individuals.** Churn scores and inactivity-triggered nudges are surveillance and often wrong.
-- **Chasing.** Repeated messages feel like pressure. One door-open message, then respect their choice.
-- **Never asking why.** A short, optional exit question is cheap and often decisive.
+*The wrong analysis:* the platform flags anyone inactive for three weeks, and the organiser sends each of them "We've noticed you've been quiet. Is everything OK?", then a second message a week later. Replies are few, so the organiser concludes people don't care.
+
+*The corrected analysis:* inactivity-triggered messages tell people they are being watched, and a second message turns an invitation into pressure. Silence is a choice to respect, not evidence of not caring. Look first for a systemic cause in the cohort table, fix it, and send one door-open message at a planned check-in that everyone receives.
 
 :::key Fix the cliff, not the person
 Read drop-off at group level, separate healthy leaving from fixable problems, change the experience, and follow up with one kind, door-open message at a planned moment.
@@ -3965,16 +4033,16 @@ Read drop-off at group level, separate healthy leaving from fixable problems, ch
               type: "single",
               prompt: "A platform offers to flag members at \"high risk of leaving\" and send them automatic nudges. Why does this lesson advise against it?",
               options: [
-                "Because predictions are always perfectly accurate, so the nudges would be unnecessary",
+                "Because automated nudges work best when they come from a named person rather than a system",
                 "Because it profiles individuals, can feel like surveillance and misses systemic causes",
-                "Because members who are likely to leave should simply be removed from the community",
-                "Because automatic nudges are against the law in every country where communities operate",
+                "Because members flagged as likely to leave have usually decided already, so nudges arrive too late",
+                "Because automated nudges break data protection law wherever communities operate",
               ],
               answer: 1,
               feedback: [
-                "Predictions like these are often wrong, especially for people with irregular lives.",
+                "Who sends a nudge matters less than the profiling behind it; the lesson's concern is surveillance and missed causes.",
                 "Correct: profiling and automated nudges add pressure and stigma, and fixing causes helps more people.",
-                "Removing people is the opposite of a humane response.",
+                "Timing isn't the lesson's objection. Predictions like these are often wrong, and profiling individuals ignores systemic causes.",
                 "This course doesn't give legal advice; the concern is ethical and practical.",
               ],
               explain: "Churn scoring profiles individuals and invites pressure. Fixing the experience at group level helps everyone.",
@@ -3985,9 +4053,9 @@ Read drop-off at group level, separate healthy leaving from fixable problems, ch
                 "A learner who attended for three months stops coming after completing the group's final project. In a short exit note, they say they have started a new job using what they learned.",
               prompt: "How should the community treat this departure?",
               options: [
-                "As a failure, and send several reminders encouraging them to stay involved",
+                "As a failure, and send several reminders encouraging them to stay involved in the group",
                 "As evidence that the final project is too hard and should be made easier",
-                "As a healthy departure, and perhaps invite them to share their story or help future learners if they'd like",
+                "As a healthy departure, perhaps with an optional invitation to share their story",
                 "As a problem to hide, by leaving them out of the cohort table altogether so the retention figures look better",
               ],
               answer: 2,
@@ -4018,7 +4086,7 @@ Read drop-off at group level, separate healthy leaving from fixable problems, ch
             options: [
               "A private, kind check-in about load, followed by agreeing what to hand over and adding backups",
               "Publicly thank them as the community's most dedicated volunteer at the next session",
-              "Start tracking their online hours each week so that the team knows exactly how much they are really doing",
+              "Start tracking their weekly online hours so the team knows their real load",
               "Tell them they are burning out and should see a professional about their stress",
             ],
             answer: 0,
@@ -4054,7 +4122,7 @@ Read drop-off at group level, separate healthy leaving from fixable problems, ch
             options: [
               "An alert sent to organisers each time a particular member hasn't logged in for a whole week",
               "A churn-risk score calculated for every member of the community",
-              "A list of members ranked by how recently each of them was last active",
+              "A list of members ranked by how recently each of them was last active on the platform",
               "A cohort table showing at which week each cohort's participation falls",
             ],
             answer: 3,
@@ -4078,11 +4146,10 @@ Read drop-off at group level, separate healthy leaving from fixable problems, ch
             items: [
               "Count contributions per pseudonymous contributor for the period",
               "Compute the top-N share and people for half, by function",
-              "Compare with last period and with community size",
-              "Read volunteers' workload check-ins for context",
-              "Report group-level facts without names and agree any action",
+              "Compare those figures with last period and with community size",
+              "Add context from volunteers' workload check-ins, then report group-level facts without names and agree any action",
             ],
-            explain: "Count, compute, compare over time, add the human context, then report without names and act.",
+            explain: "You need counts before you can compute concentration, and computed figures before you can compare them over time. The human context from workload check-ins is read alongside the comparison when you report, without names, and agree any action.",
           },
           {
             type: "short",
@@ -4175,13 +4242,6 @@ Text summary for screen readers: [...]
 If it moves up / down, we will: [...]
 \`\`\`
 
-## Common mistakes
-
-- **Accepting tool defaults.** Defaults choose axes, colours and metrics for you. Check each one.
-- **Rates without counts.** Always show what a percentage is out of.
-- **No annotations.** Without notes, readers mistake method changes for real change.
-- **Dramatic titles.** Let careful wording and the data do the work.
-
 :::key A dashboard should be readable without its author
 Show only indicators you will act on, start bars at zero, put counts beside rates, label definitions and changes, and make every chart accessible.
 :::`,
@@ -4191,18 +4251,25 @@ Show only indicators you will act on, start bars at zero, put counts beside rate
             { term: "Dashboard tile", definition: "One chart or figure on a dashboard, ideally linked to a defined indicator with its count, definition and owner." },
           ],
           exercise: {
-            type: "match",
-            title: "Match each misleading practice to its fix",
-            prompt: "Match each misleading dashboard practice to the honest design habit that fixes it.",
-            pairs: [
-              ["A bar chart whose axis starts at 70%", "Start the bars at zero and let the real difference show"],
-              ["\"Retention: 50%\" with no other information", "Show the count behind the rate, such as \"50% (2 of 4)\""],
-              ["A sudden fall that coincides with a change in survey wording", "Annotate the chart where the definition or method changed"],
-              ["A \"total members since launch\" line climbing every month", "Replace it with a rate for each period, such as newcomers returning within four weeks"],
-              ["Good and bad months shown only by green and red bars", "Add labels or patterns and a text summary so meaning doesn't rely on colour"],
-            ],
-            explain:
-              "Each fix removes a way the chart could mislead: zero-based bars show true proportions, counts reveal small numbers, annotations separate method changes from real change, rates replace cumulative totals, and labels and text summaries make the chart readable for everyone.",
+            type: "reflect",
+            title: "Measure how much a truncated axis exaggerates",
+            prompt: `A fictional community dashboard shows two bars: **Group A, 82% (41 of 50)** and **Group B, 77% (23 of 30)** felt able to ask for help. The vertical axis starts at **70%**, not zero.
+
+1. How tall does each bar look above the axis, and how many times taller does Group A's bar appear than Group B's?
+2. What is the real ratio of the two percentages, and the real difference in percentage points?
+3. How many more people in Group B would have had to agree for Group B to reach or pass 82%?
+4. Rewrite the chart's title and label so that a reader gets an honest picture.`,
+            guidance: `Check your answer:
+
+- **Apparent bar heights:** 12 and 7 points above the axis, so Group A's bar looks about 1.7 times as tall as Group B's.
+- **Real comparison:** 82 ÷ 77 is about 1.06, so Group A's figure is about 6% higher, a difference of 5 percentage points.
+- **People-to-flip:** in a group of 30, each person is about 3.3 points. Two more people agreeing would give 25 of 30, or 83%. One more would give 24 of 30, or 80%. The visible "gap" rests on two people's answers.
+
+A strong rewrite:
+
+- **Starts the bars at zero**, or uses a dot plot with the scale clearly marked.
+- **Shows the counts beside the percentages.**
+- **Uses a title that states the size of the difference without drama**, for example: "Both groups mostly felt able to ask for help (82% of 50; 77% of 30). The difference is two people's answers."`,
           },
           check: [
             {
@@ -4212,8 +4279,8 @@ Show only indicators you will act on, start bars at zero, put counts beside rate
               prompt: "What is the most important thing to add before this is discussed?",
               options: [
                 "The count behind each figure, because 100% might mean two out of two",
-                "A bright green arrow and a celebratory headline to mark the improvement",
-                "A forecast showing the rate staying at 100% for the rest of the year",
+                "A green arrow and a headline celebrating the jump",
+                "A forecast of the rate staying at 100% for the rest of the year",
                 "A comparison with the national average return rate for all online communities",
               ],
               answer: 0,
@@ -4268,7 +4335,7 @@ Show only indicators you will act on, start bars at zero, put counts beside rate
 
 With twelve respondents, one person changing their answer moves a percentage by more than eight points. With five, it moves by twenty. Month-to-month changes in small groups are often just **noise**: the ordinary variation you get from who happened to attend, respond or have a hard week. A change from 58% to 75% agreement, based on about a dozen responses each time, might reflect a real improvement or simply two or three different people answering.
 
-Formal statistics offers tools such as **confidence intervals**, which give a range of values that are plausible given the data. You don't need them for most community decisions, but the underlying idea is essential: **if you asked a different but similar group, you could easily get a noticeably different figure**, and the smaller the group, the bigger that difference could be.
+Formal statistics offers tools such as **confidence intervals**, which give a range of values that are plausible given the data. For example, 9 of 12 is 75%, but a standard 95% interval for that result, the Wilson interval (Wilson, 1927), runs from about 47% to 91%. You don't need the formula for most community decisions. A plainer check is to count **people-to-flip**: if 9 of 12 agree in one group and 7 of 12 in another, two people answering differently would erase the gap. The underlying idea is essential: **if you asked a different but similar group, you could easily get a noticeably different figure**, and the smaller the group, the bigger that difference could be.
 
 ## Plain ways to show uncertainty
 
@@ -4346,6 +4413,12 @@ Small numbers swing. Show counts, look at several periods, watch for regression 
           },
           check: [
             {
+              type: "fill",
+              prompt: "In a small pilot, 9 of 12 newcomers in study pods and 7 of 12 newcomers without pods say they can ask for help. The smallest number of people who would need to answer differently for the gap to disappear is ____.",
+              accept: ["2", "two"],
+              explain: "One change leaves a gap (8 against 7, or 9 against 8). Two changes close it, for example one person in each group (8 against 8). A gap that two people's answers can erase is far too small to claim that pods work.",
+            },
+            {
               type: "scenario",
               scenario:
                 "After a particularly bad month for unanswered questions, a community starts a new answer rota. Next month, unanswered questions fall back to roughly their usual level.",
@@ -4388,6 +4461,9 @@ Small numbers swing. Show counts, look at several periods, watch for regression 
             "In small groups, one person can move a percentage by many points; treat month-to-month changes as possible noise.",
             "Show counts, round sensibly, look at several periods and watch for regression to the mean.",
             "Match claims to evidence using the claim ladder; routine data rarely supports causal claims.",
+          ],
+          resources: [
+            { title: "Wilson (1927), Probable inference, the law of succession, and statistical inference", url: "https://doi.org/10.1080/01621459.1927.10502953", note: "Journal of the American Statistical Association 22(158), 209-212. The interval used in this lesson's 9-of-12 example" },
           ],
         },
         {
@@ -4515,9 +4591,9 @@ Share results back promptly and plainly, including bad news and uncertainty, pro
                 "An organiser prepares two reports: a member share-back that mentions a drop in volunteer wellbeing, and a funder report that leaves it out \"to keep the funding safe\".",
               prompt: "What is the main problem?",
               options: [
-                "Nothing is wrong; funders only need to hear about the positive outcomes they are paying for, not the problems",
+                "Nothing is wrong; funders need to hear about the positive outcomes they are paying for, not problems",
                 "The member share-back should also leave out the wellbeing drop for consistency",
-                "Both reports should be cancelled until wellbeing has recovered completely",
+                "Both reports should be cancelled until wellbeing has fully recovered",
                 "The two audiences are getting different truths; emphasis can differ, but the facts should not",
               ],
               answer: 3,
@@ -4546,17 +4622,17 @@ Share results back promptly and plainly, including bad news and uncertainty, pro
               "A bar chart in a committee pack shows this term's belonging bar at less than half the height of last term's. The vertical axis starts at 65%. The underlying figures are 74% and 68%, from about twenty responses each.",
             prompt: "What should the committee be told?",
             options: [
-              "Belonging has more than halved since last term, and urgent action is needed before the next term begins in September",
+              "Belonging has more than halved since last term, so urgent action is needed",
               "The axis exaggerates a small change that may be within normal variation, so redraw from zero with counts",
               "The chart is fine, because the percentages are printed somewhere in the appendix",
-              "Bar charts should never be used for survey results, so the chart should be deleted",
+              "Bar charts are unsuitable for survey results, so the chart should be replaced",
             ],
             answer: 1,
             feedback: [
               "The real change is six points from about twenty responses, not a halving.",
               "Correct: the truncated axis distorts the picture; zero-based bars with counts show it honestly.",
               "Readers judge the chart by what they see, not by figures they may never find.",
-              "Bar charts are fine when the axis starts at zero.",
+              "Bar charts suit survey results when the axis starts at zero; the axis is the problem, not the chart type.",
             ],
             explain: "Truncated axes on bar charts exaggerate differences. Start at zero, show counts, and consider normal variation.",
           },
@@ -4568,6 +4644,7 @@ Share results back promptly and plainly, including bad news and uncertainty, pro
               "Reporting \"75.00%\" to show that the analysis was precise",
               "Annotating charts where definitions or methods changed",
               "Saying which groups responded less",
+              "Leaving the method notes out so the report stays short",
             ],
             answers: [0, 2, 3],
             feedback: [
@@ -4575,24 +4652,25 @@ Share results back promptly and plainly, including bad news and uncertainty, pro
               "No: extra decimals from small samples are false precision.",
               "Yes: annotations stop method changes being read as real change.",
               "Yes: readers need to know who the findings may not represent.",
+              "No: short reports are good, but method notes tell readers how far to trust the figures.",
             ],
-            explain: "Counts, annotations and honesty about who responded make reports more trustworthy; false precision does the opposite.",
+            explain: "Counts, annotations and honesty about who responded make reports more trustworthy; false precision and hidden methods do the opposite.",
           },
           {
             type: "single",
             prompt: "Members with a mentor report higher confidence than members without one. Which claim is best supported by this alone?",
             options: [
-              "Having a mentor is associated with higher reported confidence in this group",
+              "Having a mentor is linked with higher confidence in this group",
               "Mentoring causes higher confidence, so every member should be given one",
               "Confidence causes people to seek mentors, so mentoring itself has no effect",
-              "The result is meaningless and should not be reported to anyone at all",
+              "The groups may differ in other ways, so the result should not be reported",
             ],
             answer: 0,
             feedback: [
               "Correct: an association is what the data shows; other explanations remain possible.",
               "Causation needs stronger evidence; mentored members may differ in other ways.",
               "This is one possible explanation, but the data can't establish it either.",
-              "An association is worth reporting, with appropriate caution.",
+              "Possible differences are a reason to report the association with caution, not to withhold it.",
             ],
             explain: "Routine comparisons support association, not causation. Climb the claim ladder only as far as the evidence allows.",
           },
@@ -4699,12 +4777,11 @@ Ethics: low-risk? [y]  nothing helpful withheld? [y]  members told? [y]  new dat
 Decision options at the end: keep / adapt / drop / test further
 \`\`\`
 
-## Common mistakes
+## Worked misconception
 
-- **Deciding what counts as success afterwards.** Write criteria and stopping rules first.
-- **Trusting before-and-after.** Use a comparison group or staggered roll-out wherever you can.
-- **Over-reading small pilots.** They show feasibility and direction, not proof.
-- **Testing manipulative designs.** Some experiments shouldn't be run at all.
+*The wrong analysis:* study pods are tried with eight newcomers in March. Six of the eight say they can ask for help, against five of eight in February without pods. The team announces that pods work and rolls them out everywhere.
+
+*The corrected analysis:* the difference is one person out of eight, well within normal month-to-month variation, and no success criteria were written in advance. The pilot shows that pods are feasible and welcome, not that they work. Set criteria now and compare with a group that starts pods later.
 
 :::key Try it small, compare fairly, decide in advance
 Pilots let you learn safely. Set the question, measures, success criteria and stopping rules first, use a fair comparison, keep experiments low-risk and transparent, and read the results modestly.
@@ -4737,16 +4814,16 @@ Pilots let you learn safely. Set the question, measures, success criteria and st
                 "A community introduces a new welcome call for every newcomer in January and finds that newcomer return rates are higher in January than in December.",
               prompt: "What is the main weakness of this evidence?",
               options: [
-                "Welcome calls are far too expensive in volunteer time to be worth evaluating carefully at all, whatever they achieve",
+                "Welcome calls are too expensive in volunteer time to be worth evaluating carefully, whatever they achieve",
                 "It compares one month with another, so the season or different newcomers could explain the difference",
-                "Return rates should never be used as an indicator in any pilot evaluation",
+                "Return rates measure activity, so they cannot show whether a pilot worked",
                 "January is too early in the year for any pilot results to be considered reliable",
               ],
               answer: 1,
               feedback: [
                 "Cost matters for the decision, but the question here is about the strength of the evidence.",
                 "Correct: before-and-after comparisons can't separate the change from seasonal or other differences.",
-                "Return rates can be a useful indicator when defined carefully.",
+                "Returning is a reasonable indicator when it is defined carefully; the weakness is the comparison, not the measure.",
                 "The month itself isn't the issue; the lack of a fair comparison is.",
               ],
               explain: "Before-and-after comparisons are weak because many things change at once. Use a comparison group or staggered roll-out.",
@@ -4890,9 +4967,9 @@ Turn findings into recorded decisions that weigh evidence, values, capacity and 
               prompt: "Which factor does this lesson suggest giving particular weight to when prioritising changes?",
               options: [
                 "Whether the change will produce the biggest rise in total activity numbers",
-                "Whether the change helps the members the community currently serves least well",
+                "Whether the change helps the members currently served least well",
                 "Whether the change can be announced as a major new initiative to the community",
-                "Whether the change requires a new dashboard tile to track its success",
+                "Whether the change needs a new dashboard tile to track it",
               ],
               answer: 1,
               feedback: [
@@ -4911,8 +4988,8 @@ Turn findings into recorded decisions that weigh evidence, values, capacity and 
               options: [
                 "Keep it, because removing an indicator might look to members as if the community has something it wants to hide",
                 "Keep it, but set a higher target so that it becomes more motivating for members",
-                "Replace it with \"minutes per member\", which is harder for members to game",
-                "Retire it, record why in the decision record, and keep only indicators that inform decisions",
+                "Replace it with \"minutes per member\" instead",
+                "Retire it, and record in the decision record why it was retired",
               ],
               answer: 3,
               feedback: [
@@ -5009,12 +5086,6 @@ Measurement framework: [community]            Version: [date]
 9. Pilot plan, decision records, review date    (Module 9)
 \`\`\`
 
-## Common mistakes
-
-- **Measuring everything at once.** Start with the one or two gaps that matter most.
-- **Building a framework nobody else understands.** Write it so a new volunteer could pick it up.
-- **Forgetting to review.** A framework is a living document; put a review date on it.
-
 ## Where next
 
 - [Launch a Supportive Learning Club](#/course/launch-supportive-learning-club): bring measurement, wellbeing and sustainable community management together in a full launch plan.
@@ -5049,19 +5120,19 @@ Measurement framework: [community]            Version: [date]
               type: "scenario",
               scenario:
                 "A community has a polished dashboard of activity metrics, sends its annual survey only to current members and has never shared results back.",
-              prompt: "Which two changes would most improve its measurement practice?",
+              prompt: "Which set of changes would most improve its measurement practice?",
               options: [
                 "Add several more activity charts to the dashboard, and survey current members twice a year instead of only once",
                 "Publish a leaderboard of the most active members and add streaks to the platform",
                 "Replace activity tiles with a few outcome-linked indicators, and hear from leavers and share findings back",
-                "Stop measuring anything at all, because measurement always harms communities",
+                "Stop measuring for a year, then rebuild the dashboard from scratch",
               ],
               answer: 2,
               feedback: [
                 "More activity data and more surveys of the same people repeat the existing problems.",
                 "Leaderboards and streaks are pressure mechanics that distort participation.",
                 "Correct: outcome-linked indicators fix what is measured, and hearing from leavers and sharing back fix who is heard and trust.",
-                "Measurement done well helps communities; the aim is to do it responsibly, not abandon it.",
+                "Pausing everything throws away useful evidence; the aim is to measure the right things responsibly, not to start over blind.",
               ],
               explain: "Focus on outcomes rather than activity, include the people who left, and close the loop with members.",
             },
@@ -5069,9 +5140,9 @@ Measurement framework: [community]            Version: [date]
               type: "single",
               prompt: "Which thread runs through every stage of this course?",
               options: [
-                "Judge communities by outcomes in people, put people before data and be honest about uncertainty",
-                "Collect as much data as possible from every member so that no important pattern is ever missed by organisers",
-                "Use the most advanced statistical methods available for every analysis",
+                "Judge by outcomes, put people before data, and be honest about uncertainty",
+                "Collect as much data as possible from members so that no important pattern is missed",
+                "Use the most advanced statistical methods available, so that each analysis is rigorous",
                 "Maximise engagement first, then look for learning outcomes afterwards",
               ],
               answer: 0,
@@ -5103,7 +5174,7 @@ Measurement framework: [community]            Version: [date]
               "Start circles in all eight groups at once and compare this term with last term",
               "Start circles only in the groups whose organisers are most enthusiastic about them",
               "Ask members at the end whether they think the circles helped them finish",
-              "Stagger the start across groups, deciding the measures and success criteria first",
+              "Stagger the start across groups, with success criteria set first",
             ],
             answer: 3,
             feedback: [
@@ -5122,23 +5193,27 @@ Measurement framework: [community]            Version: [date]
               "Testing only low-risk variations",
               "Telling members what is being tried and how it will be judged",
               "Stopping if signs of harm appear, whatever the plan said",
+              "Writing down what would count as success before it starts",
+              "Rolling the change out to the whole community at once so nobody misses out",
             ],
-            answers: [1, 2, 3],
+            answers: [1, 2, 3, 4],
             feedback: [
               "No: testing manipulative messages is a dark pattern, whatever the results.",
               "Yes: experiments should not risk members' wellbeing.",
               "Yes: transparency is part of ethical experimentation.",
               "Yes: stopping rules protect members.",
+              "Yes: criteria set in advance keep the evaluation honest and let the pilot genuinely surprise you.",
+              "No: a pilot is small and time-limited on purpose, so that anything that goes wrong affects few people and you learn before committing.",
             ],
-            explain: "Ethical pilots are low-risk, transparent, never manipulative and stopped if harm appears.",
+            explain: "Ethical pilots are small, low-risk, transparent, judged against criteria set in advance, never manipulative and stopped if harm appears.",
           },
           {
             type: "single",
             prompt: "Why should a pilot's success criteria be written down before it starts?",
             options: [
-              "So that it is impossible to change the pilot once it has started",
+              "So that the pilot cannot be changed once it has started",
               "So that organisers can't reinterpret whatever happens as success afterwards",
-              "Because funders require every community pilot to have a fixed numerical target agreed in advance",
+              "Because funders require community pilots to have a fixed numerical target agreed in advance",
               "So that members know what results they are expected to produce",
             ],
             answer: 1,
@@ -5394,7 +5469,7 @@ Keep everything in a format your community could actually use, such as a shared 
         prompt: "What is the most important improvement?",
         options: [
           "Add the number of reactions and emoji, so that the activity picture is more complete",
-          "Report outcomes for members, such as skills and belonging, with activity as context",
+          "Report member outcomes, such as skills and belonging, with activity as context",
           "Convert the totals into daily averages so that the figures look more consistent over time",
           "Compare the message count with other coding communities so that readers have a benchmark",
         ],
@@ -5411,7 +5486,7 @@ Keep everything in a format your community could actually use, such as a shared 
         type: "single",
         prompt: "Your theory of change assumes that newcomers who get a reply within two days are more likely to stay. What is the best use of this assumption?",
         options: [
-          "Set a firm target that every newcomer must post at least once within two days of joining the community",
+          "Set a target for newcomers to post within two days of joining",
           "Treat it as settled, since it seems obviously true to the organisers",
           "Use reply time as a leading indicator, and later check whether quick replies are linked to staying",
           "Ignore reply times, because only lagging outcomes matter in evaluation",
@@ -5434,7 +5509,7 @@ Keep everything in a format your community could actually use, such as a shared 
           "Goodhart's law: the measure became a target and was met in the cheapest way",
           "Simpson's paradox: the groups contain different mixes of members, which distorts the comparison",
           "Survivorship bias: only the members who stayed were counted",
-          "Regression to the mean: unusually low check-in rates returned to normal",
+          "Regression to the mean: unusually low check-in rates have simply returned to normal",
         ],
         answer: 0,
         feedback: [
@@ -5474,8 +5549,8 @@ Keep everything in a format your community could actually use, such as a shared 
         prompt: "You calculate \"returned within four weeks\" on data exported today. Several newcomers joined last week. How should they be handled?",
         options: [
           "Count them as not returned, because they haven't come back yet",
-          "Count them as returned, to avoid discouraging the organisers",
-          "Leave them out until they have had the full four weeks, and say so in the definition",
+          "Count them as returned, so that the organisers aren't discouraged by a low figure",
+          "Leave them out until they've had four full weeks, and note the rule",
           "Estimate whether each of them will return using the average return rate of earlier cohorts",
         ],
         answer: 2,
@@ -5512,16 +5587,16 @@ Keep everything in a format your community could actually use, such as a shared 
         prompt: "A mentor collects feedback about their own mentoring from their mentees using a named form, just before writing their references. What is the main ethical problem?",
         options: [
           "The form is probably too short to gather useful feedback",
-          "The power the mentor holds over references makes it hard for mentees to answer freely",
-          "Named forms are never allowed in learning communities",
-          "Feedback about mentoring should only ever be collected through one-to-one interviews, never through forms",
+          "The mentor's power over references makes it hard to answer freely",
+          "Named forms make the data personal, so it has to be stored under stricter rules",
+          "Mentees should be interviewed one to one instead, so they can explain their feedback fully",
         ],
         answer: 1,
         feedback: [
           "Length isn't the issue; who is asking, and when, is.",
           "Correct: when the asker holds power over the respondent, consent and honesty are compromised.",
-          "Named forms can be appropriate in some situations; the problem here is power and timing.",
-          "Surveys can work well if collected by someone neutral and anonymously.",
+          "Named data does need care, but the main ethical problem is the power the mentor holds and the timing.",
+          "Face-to-face questioning by the same mentor makes candour even harder; the problem is who asks and when.",
         ],
         explain: "Power relationships change the meaning of consent. Separate collection from the person with power, and make it anonymous.",
       },
@@ -5558,7 +5633,7 @@ Keep everything in a format your community could actually use, such as a shared 
         prompt: "Monthly forum answers per member are mostly 0 to 3, but two members give over 60 each. Which summary best describes a typical member?",
         options: [
           "The median, shown with the range or a simple chart of the distribution",
-          "The mean, because it is the only summary that includes every single member's contribution",
+          "The mean, because it is the one summary that takes account of each member's contribution",
           "The maximum, because it shows what is possible",
           "The total, because it shows the community's overall effort",
         ],
@@ -5579,14 +5654,14 @@ Keep everything in a format your community could actually use, such as a shared 
         options: [
           "Nothing, because the service level is excellent and the members' figures prove it",
           "Publish a leaderboard thanking the top helpers to encourage others to compete with them",
-          "Check in privately with the tired helper, and build a rota, backups and guides so more people can answer",
-          "Ask the two main helpers to commit to even faster replies next term, so that the forum's high standards are kept",
+          "Check in privately, then share the load with a rota, backups and guides",
+          "Ask the two main helpers to commit to even faster replies to keep standards high",
         ],
         answer: 2,
         feedback: [
           "Good service built on two people is fragile, and one of them is signalling overload.",
           "Leaderboards add pressure and turn a health measure into a competition.",
-          "Correct: respond to the person kindly and change the structure so the load is shared.",
+          "Correct: respond to the tired helper kindly and change the structure so more people can answer.",
           "This increases the load on exactly the people at risk.",
         ],
         explain: "High concentration signals fragility and overload. Respond with a private check-in and structural change, not rankings or more pressure.",

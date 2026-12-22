@@ -55,6 +55,7 @@ The final modules are practical. You design a small evaluation for your own sett
     knowledge: [
       "Means and standard deviations: what they are and roughly how they are calculated",
       "Reading simple charts and tables of results",
+      "For the three coding exercises (effect sizes, sample size and analysis): writing short JavaScript functions with loops, arrays and Math functions, as taught in Programming Fundamentals. If you don't code, use the hints and the Show a solution button, and work through the same formulas by hand or in a spreadsheet",
     ],
   },
   resources: [
@@ -1025,7 +1026,7 @@ With only 16 schools, the trust also accepts that the estimate will be imprecise
                 "Randomising individual pupils makes a post-test unnecessary, because allocation alone shows the effect",
                 "Pupils cannot be randomised for ethical reasons, because every child is entitled to the same teaching",
                 "Individual randomisation always needs more pupils than cluster randomisation",
-                "The technique is used with the whole class, so pupils in both groups would experience it",
+                "The technique is used with the whole class, so the pupils in both groups would experience it",
               ],
               answer: 3,
               feedback: [
@@ -1228,7 +1229,8 @@ console.log(treatedChange - comparisonChange);`,
               "Differential attrition, where more low scorers drop out of one group",
               "Contamination, where control teachers use the new materials",
               "Analysing only the pupils who attended most sessions",
-              "Collecting a pre-test from every pupil before they are allocated to a group",
+              "Pre-testing every pupil before allocation",
+              "Allocating whole classes rather than individual pupils",
             ],
             answers: [0, 1, 2],
             feedback: [
@@ -1236,8 +1238,9 @@ console.log(treatedChange - comparisonChange);`,
               "Correct: contamination shrinks the difference between groups, biasing the estimate towards zero.",
               "Correct: selecting on attendance replaces a randomised comparison with a self-selected one.",
               "A pre-test before allocation is good practice. It helps check balance and improves precision.",
+              "Cluster randomisation is a legitimate design. It costs precision, so the analysis must account for clustering, but it does not bias the comparison.",
             ],
-            explain: "Randomisation protects the comparison at allocation. Attrition, contamination and per-protocol selection can each undo that protection.",
+            explain: "Randomisation protects the comparison at allocation. Attrition, contamination and per-protocol selection can each undo that protection. Pre-testing and cluster allocation are design choices, not sources of bias.",
           },
           {
             type: "fill",
@@ -1561,7 +1564,7 @@ Without these steps, marker disagreement would have added noise that could hide 
                 "Longer tests always produce larger effects, as pupils have more chances to show gains",
                 "A longer test is automatically more valid for any purpose, whatever its content",
                 "The intervention group will try harder on a longer test, making its advantage clearer",
-                "More items reduce the influence of each item's random error, so scores are more reliable",
+                "More items reduce the influence of each item's random error, so the scores are more reliable",
               ],
               answer: 3,
               feedback: [
@@ -1744,7 +1747,7 @@ If Ms Ruiz had tested only the intervention group, she would have reported +8 an
             scenario: "A fictional phonics programme reports a large effect on a word-reading test designed by the programme's authors, using the programme's own word lists. An independent standardised reading test showed a small effect.",
             prompt: "Which interpretation is most defensible?",
             options: [
-              "Pupils learned the taught words well, but the evidence for wider reading improvement is much weaker",
+              "Pupils learned the taught words; reading gains are small, as the independent test shows",
               "The programme has a large effect on reading in general, as its authors' test shows",
               "Both results are meaningless, because two tests of the same programme should not disagree",
               "The standardised test must be faulty, because it missed the gains the programme's own test found",
@@ -1766,6 +1769,7 @@ If Ms Ruiz had tested only the intervention group, she would have reported +8 an
               "Letting each marker interpret the criteria in their own way",
               "Adding more good-quality items that measure the same skill",
               "Using a rubric with clear descriptors and exemplars",
+              "Cutting the test to a few items so pupils stay focused",
             ],
             answers: [0, 2, 3],
             feedback: [
@@ -1773,8 +1777,9 @@ If Ms Ruiz had tested only the intervention group, she would have reported +8 an
               "Individual interpretation increases disagreement and so lowers reliability.",
               "Correct: more items reduce the influence of any one item's random error.",
               "Correct: clear criteria reduce disagreement between markers.",
+              "Fewer items usually lower reliability, because each item's random error carries more weight. Fatigue is better handled by splitting the sitting.",
             ],
-            explain: "Reliability improves when random error shrinks: more items, clearer criteria and consistent marking all help.",
+            explain: "Reliability improves when random error shrinks: more items, clearer criteria and consistent marking all help. Cutting items or leaving criteria to each marker adds noise.",
           },
           {
             type: "single",
@@ -2179,7 +2184,7 @@ Imagine Priya, who chairs a fictional trust's curriculum committee. She is shown
               options: [
                 "The board member is right: effects under 0.2 are too small to justify any spending",
                 "The effect is large, because finding it across 60 schools makes it more impressive",
-                "For a causal study with a standardised test, 0.10 is medium by Kraft's benchmarks, and at £8 may be good value",
+                "By Kraft's benchmarks for causal studies, 0.10 is a medium effect, and at £8 may be good value",
                 "Effect sizes from a single trial cannot be interpreted without a meta-analysis to compare against",
               ],
               answer: 2,
@@ -2462,7 +2467,7 @@ function withAttrition(n, rate) {
             options: [
               "One sampled only low attainers, the other a whole year group",
               "One used a researcher-made test and the other a standardised test",
-              "Both reported Hedges' g, rounded to two decimal places, with confidence intervals",
+              "Both studies reported Hedges' g, to two decimals, with intervals",
               "One compared with no teaching, the other with a strong alternative",
             ],
             answers: [0, 1, 3],
@@ -2807,7 +2812,7 @@ Imagine a fictional meta-analysis of a "peer explanation" strategy with six stud
                 "Journals routinely ask authors to inflate their effect sizes before they will accept a paper",
                 "Meta-analysts only include studies with negative results, to avoid looking biased",
                 "Published studies always use larger samples than unpublished ones, which produces larger effects",
-                "Positive, significant results are more likely to be published, so lucky large effects are over-represented",
+                "Positive, significant results are more likely to be published, which means lucky large effects are over-represented",
               ],
               answer: 3,
               feedback: [
@@ -3007,7 +3012,7 @@ The summaries made his shortlist better. They didn't make the decision for him.
             options: [
               "Most included studies use researcher-made outcome measures",
               "Small studies report much larger effects than large studies",
-              "Effects are reported separately for randomised studies with standardised outcomes",
+              "Effects are reported separately for the randomised studies",
               "Studies of very different interventions are averaged together",
             ],
             answers: [0, 1, 3],
@@ -3031,9 +3036,9 @@ The summaries made his shortlist better. They didn't make the decision for him.
             prompt: "What is the best advice?",
             options: [
               "Adopt only the approach with the single highest estimate, to focus the schools' effort",
-              "Use it to shortlist, then check programme-level evidence, cost and fit, and evaluate locally",
+              "Use it to shortlist, then check programme evidence, cost and fit and evaluate locally",
               "Adopt all three immediately, because the summary has already done the evaluation",
-              "Ignore the summary and pick approaches teachers enjoy, since enthusiasm drives success",
+              "Ignore the summary and pick approaches teachers enjoy",
             ],
             answer: 1,
             feedback: [
@@ -3346,7 +3351,7 @@ console.log(costPerTenth);`,
                 "They are equally cost-effective, as Y's extra cost buys a proportionally larger effect",
                 "Y is more cost-effective because its effect is two and a half times larger",
                 "Cost-effectiveness cannot be calculated from single studies without a meta-analysis",
-                "X costs £20 and Y £80 per 0.1 SD, so X is more cost-effective despite Y's larger effect",
+                "X costs £20 and Y £80 per 0.1 SD, which means X is more cost-effective despite Y's larger effect",
               ],
               answer: 3,
               feedback: [
@@ -3520,7 +3525,8 @@ Imagine a fictional tutoring programme. A pilot in four schools, run by the desi
               "Quality of delivery: how skilfully sessions were run",
               "Adherence: whether the intended activities were carried out",
               "Dose: how many sessions learners actually received",
-              "Effect size: how much learners' outcomes improved relative to the comparison group",
+              "Effect size: how much learners' outcomes improved",
+              "Cost: how much the programme spent per learner",
             ],
             answers: [0, 1, 2],
             feedback: [
@@ -3528,6 +3534,7 @@ Imagine a fictional tutoring programme. A pilot in four schools, run by the desi
               "Correct: adherence checks whether core activities happened.",
               "Correct: dose is often the most revealing fidelity measure.",
               "Effect size is an outcome, not a dimension of fidelity.",
+              "Cost matters for the decision, but it describes resources, not whether the programme was delivered as intended.",
             ],
             explain: "Fidelity describes delivery: adherence, dose, quality and participant responsiveness. Outcomes are measured separately.",
           },
@@ -3537,7 +3544,7 @@ Imagine a fictional tutoring programme. A pilot in four schools, run by the desi
             prompt: "How should an evaluator classify this change?",
             options: [
               "Irrelevant to the evaluation, because the outcome measure has not changed",
-              "Drift: it removes the delay that is a core component of the programme's mechanism",
+              "Drift, because it removes the delay that is a core component of the programme's mechanism",
               "Improved fidelity, because the quizzes are now more closely linked to what was just taught",
               "Harmless adaptation, because the quiz still happens every week as the programme requires",
             ],
@@ -3574,7 +3581,7 @@ Imagine a fictional tutoring programme. A pilot in four schools, run by the desi
             scenario: "A fictional pilot in three schools, using the designers' own test, reports an effect of 0.40. The scale-up, randomised across 45 schools with a standardised test, reports 0.07 with a confidence interval from −0.03 to 0.17.",
             prompt: "Which reading is most defensible?",
             options: [
-              "The scale-up is the better guide to likely impact; design, measure and delivery explain much of the gap",
+              "The scale-up is the better guide; design, measure and delivery explain much of the gap",
               "The scale-up proves the programme does not work, since its interval reaches below zero",
               "The pilot proves the programme works; the scale-up must have been badly run in many schools",
               "The true effect is the average of the two results, about 0.24, since both are valid studies",
@@ -3857,7 +3864,7 @@ Imagine Mr Patel, a fictional Year 8 maths teacher, who plans to compare two hom
               options: [
                 "Consent is unnecessary for any evaluation of teaching, because improving her own teaching is part of her job",
                 "The main concern is low take-up; she should offer extra marks to students who agree to take part",
-                "Students may not feel free to refuse her; an independent colleague should collect consent, with marks unaffected",
+                "Students may not feel free to refuse her; an independent colleague should collect consent",
                 "There is no concern, because students are adults who can decide for themselves and say no to staff",
               ],
               answer: 2,
@@ -3873,7 +3880,7 @@ Imagine Mr Patel, a fictional Year 8 maths teacher, who plans to compare two hom
               type: "single",
               prompt: "When is it most justifiable to randomly withhold an intervention from some learners for a term?",
               options: [
-                "When its benefit is genuinely uncertain, the comparison group gets normal provision now and the intervention later",
+                "When the benefit is genuinely uncertain and the comparison group keeps normal provision until its turn",
                 "When the intervention is already known to be highly effective for these learners, so the trial will confirm it",
                 "Whenever the evaluator wants a cleaner comparison than matching or a before-and-after design could ever give",
                 "Never, because randomly withholding any intervention from some learners is always unfair to those learners",
@@ -4060,7 +4067,7 @@ function cohensDFromScores(treated, control) {
               prompt: "What should the reader ask for first?",
               options: [
                 "A list of every learner's name, so the results can be checked against school records",
-                "Group sizes, the confidence interval and how many learners were missing from each group",
+                "Group sizes, the confidence interval and missing learners in each group",
                 "Nothing more: an effect of d = 0.65 is large enough to be convincing on its own",
                 "The effect size to three decimal places, so its exact size is clear to readers",
               ],
@@ -4129,6 +4136,7 @@ function cohensDFromScores(treated, control) {
               "Collecting only the variables the analysis will use",
               "Emailing the full spreadsheet with names to colleagues for comment",
               "Replacing names with codes in the analysis file",
+              "Keeping a backup of the named data on a personal laptop",
             ],
             answers: [0, 1, 3],
             feedback: [
@@ -4136,6 +4144,7 @@ function cohensDFromScores(treated, control) {
               "Correct: data minimisation limits what can go wrong.",
               "Sending identifiable data by email increases the risk of exposure.",
               "Correct: pseudonymisation reduces the risk if the file is exposed.",
+              "A personal device sits outside the organisation's access controls. Backups belong on the secure system.",
             ],
             explain: "Pseudonymisation, minimisation and secure storage are core data protection practices.",
           },
@@ -4144,7 +4153,7 @@ function cohensDFromScores(treated, control) {
             prompt: "A teacher-researcher's pupils are asked in class by their own teacher whether they want to take part in an evaluation. Why is this a concern?",
             options: [
               "It breaks randomisation, because the teacher learns which pupils will be in each group",
-              "Pupils may not feel free to refuse their own teacher, so consent may not be voluntary",
+              "Pupils may not feel free to refuse their teacher, so the consent may not be voluntary",
               "It makes the effect size larger, because consent given in class always inflates test scores",
               "Pupils are not allowed to know about evaluations, as knowing would change how they behave",
             ],
@@ -4169,7 +4178,7 @@ function cohensDFromScores(treated, control) {
             prompt: "Which summary is most honest?",
             options: [
               "The intervention has a medium-to-large effect of 0.55, well above typical school trials",
-              "The pilot cannot establish an effect: the interval includes zero, and uneven attrition could bias it",
+              "The pilot cannot establish an effect, as the interval includes zero and attrition was uneven",
               "The intervention is harmful, because the interval includes negative values",
               "The missing pupils don't matter, because the effect is positive and the groups were randomised",
             ],
@@ -4315,7 +4324,7 @@ console.log(effect.toFixed(2));`,
               scenario: "A governor reads the Brookside case study and says: \"The phonics check shows an effect of 0.62, so we should report that as the headline.\"",
               prompt: "What is the best response?",
               options: [
-                "The pre-set primary outcome is the standardised test; a programme-made phonics check naturally shows larger effects",
+                "Keep the pre-set standardised test as the headline, since programme-made checks often show larger effects",
                 "Report the average of 0.33 and 0.62 as the headline, so that both the reading test and phonics check count",
                 "Agree, because the largest effect is the most accurate picture of what the programme achieved",
                 "Report neither, because two outcomes that disagree this much cannot both be trusted",
@@ -4335,7 +4344,7 @@ console.log(effect.toFixed(2));`,
               options: [
                 "The national SD is always wrong for a local study, because it describes different pupils",
                 "Dividing by a larger SD makes the effect larger, so the local SD must be the larger one",
-                "The local sample was selected for low attainment, so its scores vary less than nationally",
+                "The local sample was selected for low attainment, so the scores vary less than nationally",
                 "Local tests are always easier than national ones, so local scores cluster together",
               ],
               answer: 2,
@@ -4567,7 +4576,7 @@ Answer each prompt from memory first, then check the relevant lesson. Retrieval 
 
 ## Recommended next courses
 
-- [Design an Evidence Informed Lesson](#/course/design-an-evidence-informed-lesson), the final course in this track, applies the evidence-reading skills from this course to planning teaching.
+- [Design an Evidence-Informed Lesson](#/course/design-an-evidence-informed-lesson), the final course in this track, applies the evidence-reading skills from this course to planning teaching.
 - [Instructional Design track](#/courses?track=Instructional%20Design) for designing courses and materials whose outcomes you can then evaluate.
 - [Teaching & Facilitation](#/courses?track=Teaching%20%26%20Facilitation) for classroom and workshop practice.
 - [Educational Technology](#/courses?track=Educational%20Technology) for digital tools, many of which make phased roll-outs and outcome data easier to collect.
@@ -4635,7 +4644,7 @@ Answer each prompt from memory first, then check the relevant lesson. Retrieval 
               prompt: "Following this course's revision guide, which is the best way to revise the effect size formulas?",
               options: [
                 "Copy the formulas out neatly three times in a row, checking each copy against the lesson notes",
-                "Highlight the formulas in the lesson and colour-code each part so it stands out",
+                "Highlight the formulas in the lesson and colour-code each part",
                 "Reread the whole lesson several times on the same evening until the formulas feel familiar",
                 "Write them from memory on a blank page, check against the lesson, and repeat after a few days",
               ],
@@ -4695,7 +4704,7 @@ Answer each prompt from memory first, then check the relevant lesson. Retrieval 
             type: "multi",
             prompt: "Which factors should influence a decision after an imprecise but positive pilot? Select all that apply.",
             options: [
-              "Whether the point estimate is above 0.2, regardless of anything else",
+              "Whether the point estimate alone is above 0.2",
               "The strength of external evidence for the approach",
               "The full range of the confidence interval",
               "The cost and reversibility of continuing",
@@ -5050,7 +5059,7 @@ Then write a report of about 1,500 to 2,500 words for the college's curriculum c
           "Researcher-made tests are always unreliable, because they are not trialled on large samples first",
           "Standardised tests cannot detect any effects of a single intervention, because they are too broad",
           "Researcher-made tests always use a different scale from 0 to 100",
-          "Researcher-made tests are usually closely aligned to the intervention and are associated with larger effects",
+          "Researcher-made tests are usually aligned to the intervention, so they often show larger effects",
         ],
         answer: 3,
         feedback: [
@@ -5130,8 +5139,9 @@ Then write a report of about 1,500 to 2,500 words for the college's curriculum c
         options: [
           "The weakest pupils drop out of the intervention group but not the comparison group",
           "A two-week study with an exciting new tool and no follow-up",
-          "Comparison teachers borrow the intervention's materials and use them in their own lessons",
+          "Comparison teachers borrow the intervention's materials",
           "Teachers who volunteered are compared with teachers who did not",
+          "Analysing every pupil in the group they were allocated to",
         ],
         answers: [0, 1, 3],
         feedback: [
@@ -5139,8 +5149,9 @@ Then write a report of about 1,500 to 2,500 words for the college's curriculum c
           "Correct: novelty can boost short-term results.",
           "Contamination usually shrinks the measured difference, so it deflates rather than inflates.",
           "Correct: volunteers often differ in ways that also improve outcomes.",
+          "Intention-to-treat analysis keeps the randomised comparison intact. If anything it gives a smaller estimate than analysing only attenders.",
         ],
-        explain: "Module 5: reason about the direction of each threat.",
+        explain: "Module 5: reason about the direction of each threat. Attrition, novelty and volunteer comparisons flatter the intervention; contamination and intention-to-treat analysis do not.",
       },
       {
         type: "scenario",
@@ -5168,7 +5179,7 @@ Then write a report of about 1,500 to 2,500 words for the college's curriculum c
         options: [
           "Both cost £40 per 0.1 SD, because Q's extra cost buys a proportionally larger effect",
           "Cost-effectiveness cannot be compared without knowing pupils' names",
-          "P costs £40 and Q £160 per 0.1 SD, so P is more cost-effective despite its smaller effect",
+          "P costs £40 and Q £160 per 0.1 SD, which means P is more cost-effective despite its smaller effect",
           "Q is more cost-effective, because its effect is two and a half times as large as P's",
         ],
         answer: 2,

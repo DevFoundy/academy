@@ -23,8 +23,11 @@ const isArr = (v) => Array.isArray(v);
 const isInt = (v) => Number.isInteger(v);
 
 /** Count words in markdown/plain text, ignoring fenced code (code is timed separately). */
+/** Tilde fences (~~~) let a lesson show a code block that itself contains ``` (e.g. a README). */
+const TILDE_FENCE = /^~~~[^\n]*\n([\s\S]*?)^~~~[ \t]*$/gm;
+
 export function countWords(text = "") {
-  const prose = String(text).replace(/```[\s\S]*?```/g, " ");
+  const prose = String(text).replace(TILDE_FENCE, " ").replace(/```[\s\S]*?```/g, " ");
   const m = prose.match(/[A-Za-z0-9À-ɏ'’-]+/g);
   return m ? m.length : 0;
 }
@@ -32,7 +35,8 @@ export function countWords(text = "") {
 /** Count lines inside fenced code blocks. */
 export function countCodeLines(text = "") {
   let lines = 0;
-  for (const block of String(text).matchAll(/```[^\n]*\n([\s\S]*?)```/g)) lines += block[1].split("\n").length;
+  for (const block of String(text).matchAll(TILDE_FENCE)) lines += block[1].split("\n").length;
+  for (const block of String(text).replace(TILDE_FENCE, " ").matchAll(/```[^\n]*\n([\s\S]*?)```/g)) lines += block[1].split("\n").length;
   return lines;
 }
 
@@ -64,7 +68,7 @@ export function courseStats(course) {
   const lessonMins = lessons.reduce((s, l) => s + lessonMinutes(l), 0);
   const assessMins =
     (course.modules || []).reduce((s, m) => s + assessmentMinutes(m.assessment), 0) + assessmentMinutes(course.final);
-  const projectMins = course.project ? Math.min(1200, Math.max(30, course.project.estimatedMinutes || 120)) : 0;
+  const projectMins = course.project ? Math.min(2400, Math.max(30, course.project.estimatedMinutes || 120)) : 0;
   const words = lessons.reduce((s, l) => s + countWords(l.body), 0);
   const questions =
     lessons.reduce((s, l) => s + (l.check || []).length, 0) +
@@ -114,6 +118,13 @@ export function validateQuestion(q, path, errors) {
   if (!QUESTION_TYPES.includes(q.type)) return errors.push(`${path}.type "${q.type}" is not one of ${QUESTION_TYPES.join(", ")}`);
   if (!isStr(q.prompt)) errors.push(`${path}.prompt is required`);
   if (q.type !== "short" && !isStr(q.explain)) errors.push(`${path}.explain is required (why the answer is right)`);
+  // Prompts render as one line of inline markdown, so fenced code would show raw ```.
+  if (/```/.test(String(q.prompt || ""))) errors.push(`${path}.prompt must not contain fenced code; put it in \`code\` with \`language\``);
+  if (q.code !== undefined && !["code", "debug"].includes(q.type)) {
+    if (!["single", "scenario", "multi", "order", "short"].includes(q.type)) errors.push(`${path}.code is not shown for ${q.type} questions`);
+    else if (!isStr(q.code)) errors.push(`${path}.code must be a non-empty string`);
+    if (q.language !== undefined && !CODE_LANGUAGES.includes(q.language) && q.language !== "text") errors.push(`${path}.language invalid`);
+  }
   switch (q.type) {
     case "single":
     case "scenario":
@@ -287,7 +298,7 @@ export function validateCourse(course, { knownCourseIds } = {}) {
       if (!isStr(r.criterion) || !r.levels || !isStr(r.levels.excellent) || !isStr(r.levels.proficient) || !isStr(r.levels.developing))
         errors.push(`project.rubric[${i}] needs criterion and levels {excellent, proficient, developing}`);
     });
-    if (!(p.estimatedMinutes >= 30 && p.estimatedMinutes <= 1200)) errors.push("project.estimatedMinutes must be 30–1200");
+    if (!(p.estimatedMinutes >= 30 && p.estimatedMinutes <= 2400)) errors.push("project.estimatedMinutes must be 30–2400");
   }
   validateAssessment(c.final, "final", errors, 8);
 

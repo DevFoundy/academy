@@ -252,7 +252,8 @@ function neural(panel) {
       <div class="actions"><button class="btn btn-primary btn-sm" type="button" data-train>Train</button><button class="btn btn-sm btn-outline" type="button" data-step>+10 epochs</button><button class="btn btn-sm btn-ghost" type="button" data-reset>Reset weights</button></div>
       <dl class="nn-stats" data-stats aria-live="polite"></dl>
       <svg class="sparkline" viewBox="0 0 200 40" preserveAspectRatio="none" aria-label="Loss over time" role="img"><polyline data-spark fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-      <p class="small muted">Inference: click the plot to add a test point. The network predicts its class from the current weights. No training happens when you click.</p>
+      <p class="small muted">Inference: click the plot, or enter coordinates below, to add a test point. The network predicts its class from the current weights. No training happens when you add one.</p>
+      <form class="row small" data-probe-form><label class="field"><span>x (−1 left to 1 right)</span><input type="number" min="-1" max="1" step="0.05" value="0" data-px required></label><label class="field"><span>y (−1 top to 1 bottom)</span><input type="number" min="-1" max="1" step="0.05" value="0" data-py required></label><button class="btn btn-sm btn-outline" type="submit">Add test point</button></form>
     </div>
     <div class="nn-canvas-wrap"><canvas width="320" height="320" data-canvas aria-label="Decision regions and training data" role="img"></canvas><ul class="small" data-probes aria-live="polite"></ul></div>
   </div>`;
@@ -355,6 +356,13 @@ function neural(panel) {
   canvas.addEventListener("click", (e) => {
     const r = canvas.getBoundingClientRect();
     probes.push({ x: ((e.clientX - r.left) / r.width) * 2 - 1, y: ((e.clientY - r.top) / r.height) * 2 - 1 });
+    render();
+  });
+  // Audit intro-to-ai-15: a keyboard route for inference, same coordinates as the plot.
+  $("[data-probe-form]", panel).addEventListener("submit", (e) => {
+    e.preventDefault();
+    const clamp = (v) => Math.max(-1, Math.min(1, Number(v) || 0));
+    probes.push({ x: clamp($("[data-px]", panel).value), y: clamp($("[data-py]", panel).value) });
     render();
   });
   void css;

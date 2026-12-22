@@ -99,13 +99,15 @@ export function mountExercise(ex, el, { onResult, notes } = {}) {
     let hintIndex = 0;
     let previewStop = null;
 
+    if (ex.language === "python") import("../runners/python-runner.js").then((m) => m.warmPython()).catch(() => {});
     const run = async () => {
       runBtn.disabled = true;
       const label = runBtn.innerHTML;
       runBtn.innerHTML = `<span class="spinner small-spin" aria-hidden="true"></span> Running…`;
       out.hidden = false;
       out.className = "ex-output is-running";
-      out.innerHTML = `<p class="muted small" role="status">${ex.language === "python" ? "Running Python… (the first run downloads the Python runtime, about 10 MB, then it's cached)" : ex.language === "sql" ? "Running your query against the sample database…" : "Running…"}</p>`;
+      const py = ex.language === "python" ? await import("../runners/python-runner.js").catch(() => null) : null;
+      out.innerHTML = `<p class="muted small" role="status">${ex.language === "python" ? (py?.pythonIsWarm() ? "Running Python…" : "Loading Python (first time only, about 10–30 MB; this can take a minute on a slow connection)…") : ex.language === "sql" ? "Running your query against the sample database…" : "Running…"}</p>`;
       try {
         const code = editor.get();
         if (ex.language === "javascript") {

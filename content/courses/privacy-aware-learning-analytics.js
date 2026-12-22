@@ -66,13 +66,13 @@ Every exercise uses synthetic learners such as \`learner-0042\`, and most run fo
   resources: [
     {
       title: "GDPR Article 5: Principles relating to processing of personal data",
-      url: "https://gdpr-info.eu/art-5-gdpr/",
-      note: "The principles the course turns into engineering requirements",
+      url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      note: "Official text on EUR-Lex; see Article 5. The principles the course turns into engineering requirements",
     },
     {
       title: "GDPR Article 35: Data protection impact assessment",
-      url: "https://gdpr-info.eu/art-35-gdpr/",
-      note: "When a DPIA is required and what it must contain",
+      url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      note: "Official text on EUR-Lex; see Article 35. When a DPIA is required and what it must contain",
     },
     {
       title: "ICO: Data protection impact assessments",
@@ -343,16 +343,16 @@ Start every analytics feature by writing the question in one sentence, naming wh
               type: "single",
               prompt: "Which feature of the 2011 definition most clearly separates learning analytics from ordinary data collection?",
               options: [
-                "Its purpose: understanding and improving learning and learning environments",
+                "Its purpose: understanding and improving learning",
                 "Its focus on clickstream events",
-                "Its reliance on large datasets",
+                "Its reliance on large datasets gathered across many courses and institutions",
                 "Its use of machine learning",
               ],
               answer: 0,
               feedback: [
                 "Correct: the definition is anchored in purpose. Data collected with no link to improving learning does not qualify.",
                 "Events are one source among many. The definition is about purpose, not data type.",
-                "Small datasets, such as one class's quiz results, are still learning analytics.",
+                "Small datasets, such as one class's quiz results, are still learning analytics. Scale is not part of the definition.",
                 "Most learning analytics uses simple counts and charts. Machine learning is not part of the definition.",
               ],
               explain: "The definition ties the activity to understanding and improving learning. That purpose is what makes it learning analytics, and what everything else in the course depends on.",
@@ -362,10 +362,10 @@ Start every analytics feature by writing the question in one sentence, naming wh
               scenario: "A product manager proposes logging every mouse movement on the platform \"in case it is useful for analytics later\".",
               prompt: "What is the main problem with this proposal?",
               options: [
-                "Mouse movements are too large to store",
-                "It has no declared purpose, so necessity, access and retention cannot be judged",
+                "Mouse movements are too large to store at the scale of a whole platform",
+                "No purpose is declared, so nothing limits what is kept",
                 "Mouse data cannot be analysed with SQL",
-                "It is only a problem if the data is shared outside the college",
+                "It becomes a problem when the data is shared outside the college",
               ],
               answer: 1,
               feedback: [
@@ -424,7 +424,7 @@ A redesign that serves the original goal of helping tutors spot learners who nee
 
 Each decision in the engagement-score story was locally sensible. Hourly updates are "more accurate". Showing all tutors is "simpler". Combining signals is "more holistic". Harms emerge from the system, not from any single bad actor. That is why this course relies on structured tools, such as purpose maps, impact assessments and testable requirements, rather than on everyone simply being careful.
 
-:::warning Common mistake
+:::warning Harm is not only a breach
 Treating harm as only a security problem. Encryption and passwords prevent breaches, the sixth category. They do nothing about surveillance, chilling effects, profiling, bias or function creep, which all happen to data that is perfectly secure and used exactly as designed.
 :::
 
@@ -478,13 +478,20 @@ When you review an analytics proposal, go through the six categories one by one 
             {
               type: "multi",
               prompt: "Which harms can occur even if the data is perfectly secure and never leaves the institution? Select all that apply.",
-              options: ["External data breach", "Biased profiling", "Function creep", "Chilling effects"],
+              options: [
+                "External data breach",
+                "Biased profiling",
+                "Function creep",
+                "Chilling effects",
+                "Records lost when a server fails without a backup",
+              ],
               answers: [1, 2, 3],
               feedback: [
                 "A breach is, by definition, a failure of security, so it does not fit the condition.",
                 "Correct: a biased model harms people through its normal, authorised use.",
                 "Correct: reuse for a new purpose happens inside the institution.",
                 "Correct: learners change behaviour because they know they are measured, regardless of security.",
+                "Losing data through a hardware failure is a failure of security (availability), so it does not fit the condition.",
               ],
               explain: "Security controls address breaches. Surveillance, chilling effects, profiling, bias and function creep arise from authorised, intended use, so they need design and governance controls instead.",
             },
@@ -612,17 +619,17 @@ Most invasive monitoring has a proportionate alternative that serves the same go
               type: "single",
               prompt: "Why is learner consent often a weak safeguard for compulsory learning analytics?",
               options: [
-                "Consent forms are too long to read",
-                "Learners always agree, so consent adds nothing",
+                "Consent forms are too long and too technical for most learners to read properly",
+                "Consent can be withdrawn at any time, which would leave gaps in the analytics data",
                 "Learners depend on the institution, so they cannot freely refuse",
-                "Consent only applies to medical data",
+                "Consent is a lawful basis reserved for special category data such as health",
               ],
               answer: 2,
               feedback: [
-                "Long forms are a problem, but even a short form cannot fix the imbalance of power.",
-                "Not all learners agree; the issue is that refusing is not a real option for many of them.",
+                "Long forms are a problem, but even a short, clear form cannot fix the imbalance of power.",
+                "Withdrawal is a feature of valid consent, not the reason it is weak. The problem is that many learners cannot freely refuse in the first place.",
                 "Correct: where refusing could affect their studies, a learner's agreement is not a free choice.",
-                "Consent can apply to any personal data; that is not the reason.",
+                "Consent can be a basis for any personal data; that is not the reason it is weak here.",
               ],
               explain: "Consent must be freely given to be meaningful. When the learner depends on the institution, refusing carries a cost, so analytics must instead be justified as necessary and proportionate.",
             },
@@ -656,8 +663,8 @@ Most invasive monitoring has a proportionate alternative that serves the same go
             options: [
               "Send each learner who scored low an automatic message",
               "Build the per-learner predictive model as proposed",
-              "Collect video playback events for every learner at one-second resolution",
-              "Compare aggregated quiz 2 score distributions for this year and last year",
+              "Collect video playback events for all learners at one-second resolution",
+              "Compare this year's aggregated quiz 2 scores with last year's",
             ],
             answer: 3,
             feedback: [
@@ -687,17 +694,19 @@ Most invasive monitoring has a proportionate alternative that serves the same go
             options: [
               "Report only aggregated topic trends to the course team",
               "Do not score or rank learners on the number of posts",
-              "Tell learners clearly what forum data is analysed and why",
+              "Tell learners the analysis covers topic trends, not individual scores",
               "Display each learner's post count next to their name",
+              "Keep the forum analysis secret so learners do not change how they post",
             ],
             answers: [0, 1, 2],
             feedback: [
               "Correct: aggregated topic trends help the course team without judging individuals.",
               "Correct: removing per-learner scoring removes the pressure to perform for the metric.",
-              "Correct: transparency reduces uncertainty, which is a major driver of self-censorship.",
+              "Correct: saying what is and is not measured removes the uncertainty behind self-censorship, provided the analysis really is aggregate.",
               "Public post counts invite comparison and gaming, which increases chilling effects.",
+              "Secret monitoring makes uncertainty worse, and learners who suspect it self-censor more. It also breaks transparency duties.",
             ],
-            explain: "Chilling effects come from feeling individually measured. Avoiding per-learner scores, explaining processing and aggregating reduce them.",
+            explain: "Chilling effects come from feeling individually measured. Aggregating, avoiding per-learner scores and telling learners that no individual is scored reduce them. Transparency about individual scoring alone could increase them.",
           },
           {
             type: "fill",
@@ -777,7 +786,7 @@ Larkspur's dashboard has these settings when a tutor creates a course:
   "individualViewsEnabled": true,
   "retentionDays": 1825,
   "minGroupSize": 1,
-  "shareWithVendorForResearch": true
+  "shareWithThirdParties": true
 }
 \`\`\`
 
@@ -788,7 +797,7 @@ Every one of these defaults favours data over learners. A privacy-by-default ver
   "individualViewsEnabled": false,
   "retentionDays": 365,
   "minGroupSize": 5,
-  "shareWithVendorForResearch": false
+  "shareWithThirdParties": false
 }
 \`\`\`
 
@@ -853,35 +862,37 @@ Principles become useful when they produce decisions. In design reviews, take on
               type: "multi",
               prompt: "Article 25(2) applies data protection by default to which dimensions? Select all that apply.",
               options: [
-                "The colour scheme of the dashboard",
-                "Its accessibility",
+                "The security of the data",
+                "The lawful basis chosen for the processing",
                 "The amount of data collected",
                 "The period of storage",
+                "The accuracy of the data",
               ],
-              answers: [1, 2, 3],
+              answers: [2, 3],
               feedback: [
-                "Visual design is not one of the dimensions. The fourth is the extent of processing.",
-                "Correct: data should not by default be accessible to an indefinite number of people.",
+                "Security is required by other provisions, such as Article 32. It is not one of the Article 25(2) dimensions.",
+                "The lawful basis is chosen under Article 6. It is not one of the dimensions Article 25(2) names for defaults.",
                 "Correct: only necessary data should be collected by default.",
                 "Correct: storage should be no longer than necessary by default.",
+                "Accuracy is an Article 5 principle, but it is not one of the dimensions Article 25(2) names for defaults.",
               ],
-              explain: "Article 25(2) names the amount of data collected, the extent of processing, the period of storage and accessibility.",
+              explain: "Article 25(2) names four dimensions: the amount of data collected, the extent of processing, the period of storage and accessibility.",
             },
             {
               type: "single",
               prompt: "Which piece of evidence best demonstrates accountability for a dashboard's small-group rule?",
               options: [
                 "The fact that nobody has complained",
-                "An automated test that fails if any group below the threshold is rendered",
+                "An automated test that fails if a group below the threshold is rendered",
                 "A verbal assurance from the developer who built it",
-                "A statement in the privacy policy that the college values privacy",
+                "A statement in the privacy policy that the dashboard hides small groups of learners",
               ],
               answer: 1,
               feedback: [
                 "Absence of complaints is not evidence: affected learners may not know.",
                 "Correct: an automated, repeatable test is evidence that the control exists and works.",
                 "Assurances cannot be checked and do not survive staff changes.",
-                "A statement of values is not evidence that any control works.",
+                "A policy statement says what should happen; it is not evidence that the control works.",
               ],
               explain: "Accountability means being able to demonstrate compliance. Tests, logs and documented assessments are demonstrable; intentions are not.",
             },
@@ -895,8 +906,8 @@ Principles become useful when they produce decisions. In design reviews, take on
           resources: [
             {
               title: "GDPR Article 25: Data protection by design and by default",
-              url: "https://gdpr-info.eu/art-25-gdpr/",
-              note: "Full text of the by-design and by-default duty",
+              url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+              note: "Official text on EUR-Lex; see Article 25. Full text of the by-design and by-default duty",
             },
           ],
         },
@@ -935,7 +946,8 @@ const SCHEMA = {
 };
 
 function ingest(event) {
-  const allowed = SCHEMA[event.type];
+  // Object.hasOwn: a plain lookup would also find inherited names such as "constructor".
+  const allowed = Object.hasOwn(SCHEMA, event.type) ? SCHEMA[event.type] : null;
   if (!allowed) return null; // unregistered event type: reject
   const stored = { type: event.type };
   for (const field of allowed) {
@@ -963,7 +975,7 @@ The incoming event carried an IP address and an email address. Neither is needed
 Goal: "Do not show tiny groups on the dashboard." Requirement: "Any dashboard cell computed from fewer than 5 distinct learners is displayed as 'fewer than 5' and its value is not sent to the browser." Test: build a synthetic course with a group of 3 learners, render the dashboard data, assert that the response contains no numeric value for that group. The phrase "not sent to the browser" matters: hiding a number with CSS still lets anyone read it from the network response.
 :::
 
-:::warning Common mistake
+:::warning Requirements that stop at the screen
 Writing requirements only about the user interface. Privacy requirements must hold at the data layer and the API, because people can bypass the interface. A suppressed cell that still arrives in the JSON response is not suppressed.
 :::
 
@@ -1108,18 +1120,18 @@ function checkDefaults(config) {
             prompt: "Which are good examples of privacy-protective defaults for a new course analytics dashboard? Select all that apply.",
             options: [
               "Groups smaller than the policy threshold suppressed",
-              "A retention period set to the shortest that meets the purpose",
-              "Individual-learner views switched off until deliberately enabled",
+              "Individual-learner views switched on, so tutors can find who needs help",
+              "Every event field collected now, so later questions can be answered",
               "Data shared with the vendor for product research unless the tutor opts out",
             ],
-            answers: [0, 1, 2],
+            answers: [0],
             feedback: [
               "Correct: small-cell suppression is on from the start.",
-              "Correct: storage period is one of the dimensions Article 25(2) names.",
-              "Correct: more intrusive views require a deliberate, recorded decision.",
+              "More intrusive views should be off until someone deliberately enables them for a stated purpose, not on by default.",
+              "Collecting everything in case it is useful later is the opposite of a protective default: by default only necessary data is collected.",
               "This is an opt-out, so the default is permissive. Sharing should be off by default.",
             ],
-            explain: "By default, only necessary data is collected, processed, stored and made accessible. Permissive settings should require an active choice.",
+            explain: "By default, only necessary data is collected, processed, stored and made accessible. Permissive settings, such as individual views or vendor sharing, should require an active choice.",
           },
           {
             type: "fill",
@@ -1132,7 +1144,7 @@ function checkDefaults(config) {
             language: "javascript",
             prompt: "Complete the condition so that the function rejects events whose type is not in the schema.",
             code: `function ingest(event, schema) {
-  const allowed = schema[event.type];
+  const allowed = Object.hasOwn(schema, event.type) ? schema[event.type] : undefined;
   if (____) return null;
   // ...copy allowed fields
 }`,
@@ -1141,11 +1153,11 @@ function checkDefaults(config) {
               "allowed === undefined",
               "allowed == undefined",
               "allowed == null",
-              "!schema[event.type]",
               "typeof allowed === \"undefined\"",
               "typeof allowed === 'undefined'",
+              "!Object.hasOwn(schema, event.type)",
             ],
-            explain: "If the type has no entry in the schema, allowed is undefined, and the event should be rejected.",
+            explain: "If the type has no own entry in the schema, allowed is undefined, and the event should be rejected. Checking own properties matters: schema[event.type] or event.type in schema would treat inherited keys such as \"constructor\" as known types.",
           },
           {
             type: "debug",
@@ -1167,17 +1179,17 @@ function checkDefaults(config) {
             scenario: "A dashboard hides groups of fewer than five learners by setting `display: none` on those table cells. The full counts are still included in the JSON the browser downloads.",
             prompt: "Does this meet the requirement \"groups below five are not disclosed\"?",
             options: [
-              "No: anyone can read the counts from the network response or page source",
+              "No: the counts can still be read from the network response",
               "Yes, as long as the dashboard requires a log-in",
               "Yes: the numbers are not visible on screen",
-              "No, but only because CSS can be disabled on mobile devices",
+              "No, because a screen reader would still announce the hidden numbers",
             ],
             answer: 0,
             feedback: [
-              "Correct: suppression must happen on the server, before data is sent.",
+              "Correct: anyone can read the counts from the network response or page source. Suppression must happen on the server, before data is sent.",
               "Logged-in users are exactly the people who could read the hidden numbers.",
               "Visibility on screen is not the same as non-disclosure; the data has been sent.",
-              "The core problem is that the data was sent at all, on any device.",
+              "display: none also hides content from screen readers. The real problem is that the data was sent at all.",
             ],
             explain: "Privacy requirements must be enforced at the data and API layers. Interface-only controls are bypassed by inspecting the response.",
           },
@@ -1235,7 +1247,7 @@ An engineer reading the guidance carefully would raise a flag: the data was disc
 
 Schools may disclose **directory information**, such as a name or enrolment status, without consent if they have given public notice and allowed parents and eligible students to opt out (34 CFR 99.37). FERPA also allows release of records after removing PII, once a **reasonable determination** has been made that a student's identity is not personally identifiable, taking into account single or multiple releases and other reasonably available information (34 CFR 99.31(b)(1)). This is why small-cell suppression, covered in Module 7, matters to US institutions: a table with a cell of one student can identify that student.
 
-:::warning Common mistake
+:::warning Overstating FERPA
 Overstating the law in either direction. "FERPA forbids all analytics" is false; schools routinely analyse their own records and use providers under the exceptions. "FERPA does not apply to us because we are a vendor" is also misleading; the vendor's use of the data is constrained by the conditions of the disclosure. Describe only what you can point to in the official guidance.
 :::
 
@@ -1306,10 +1318,10 @@ When you build analytics for a US school, ask early: are we acting as a school o
               type: "single",
               prompt: "A 17-year-old high school student's mother asks to inspect the analytics records the school holds about her child. Under FERPA, who generally holds the right to inspect?",
               options: [
-                "The vendor that hosts the data decides",
-                "The parent, because the student is under 18 and not in postsecondary education",
-                "The student only, because the records are about the student",
-                "Nobody: analytics data can never be an education record",
+                "The vendor, because it hosts and maintains the analytics records",
+                "The parent, as the student is not yet an eligible student",
+                "The student, because the records are about the student",
+                "Nobody, because analytics logs are not education records under FERPA",
               ],
               answer: 1,
               feedback: [
@@ -1351,7 +1363,13 @@ According to the FTC's official guidance, COPPA applies to operators of commerci
 
 The core obligation is that operators must generally obtain **verifiable parental consent** before collecting personal information from a child, unless one of the Rule's exceptions applies. The Rule also covers notices, parents' ability to review and delete their child's information, data security and data retention.
 
-The FTC amended the COPPA Rule in 2025; the amendments were published in the Federal Register on 22 April 2025. Before relying on any specific requirement, check the current Rule and the FTC's guidance pages, which the FTC itself recommends.
+The FTC amended the COPPA Rule in 2025. The amendments were published in the Federal Register on 22 April 2025 and took effect on 23 June 2025, and regulated operators had until **22 April 2026** to comply with most of them. Three changes matter most for learning analytics:
+
+- **Separate consent for third-party disclosure.** Where disclosure to third parties is not integral to the service, parents must be able to consent to collection without consenting to disclosure, and the operator needs separate verifiable parental consent for the disclosure (16 CFR 312.5(a)(2)).
+- **A written data retention policy.** Operators may keep a child's information only as long as reasonably necessary for the purposes it was collected for, not indefinitely, under a written policy stating those purposes, the business need and a deletion timeframe (16 CFR 312.10). Module 8's retention schedule applies the same discipline.
+- **A written information security programme**, with safeguards appropriate to the sensitivity of children's information (16 CFR 312.8).
+
+Before relying on any specific requirement, check the current Rule and the FTC's guidance pages, which the FTC itself recommends.
 
 ## COPPA and schools
 
@@ -1414,7 +1432,7 @@ Many US states also have their own student privacy laws that add further limits.
                 category: "Within the school's educational consent",
               },
               {
-                text: "Letting the school review and delete a pupil's information on request",
+                text: "Storing pupils' spelling attempts so the teacher can see progress over the term",
                 category: "Within the school's educational consent",
               },
               {
@@ -1450,17 +1468,17 @@ Many US states also have their own student privacy laws that add further limits.
               scenario: "An operator's terms of service say: \"The school is solely responsible for complying with COPPA.\"",
               prompt: "How does this compare with the FTC's guidance?",
               options: [
-                "It is correct: schools are always responsible for COPPA",
+                "It is correct, because the school consented on parents' behalf, so the duty passes to it",
                 "It does not matter, because COPPA does not apply to schools",
-                "It conflicts: the FTC says the operator is responsible for complying with the Rule",
-                "It is correct only for schools with more than 1,000 pupils",
+                "It conflicts: the FTC says the operator is responsible for compliance",
+                "It is acceptable if the school agreed to the terms when signing up",
               ],
               answer: 2,
               feedback: [
                 "COPPA regulates operators; a school consenting on parents' behalf does not take on the operator's duties.",
                 "COPPA does apply to the operator; the school's role is about consent.",
                 "Correct: the FTC's guidance says operators should not shift COPPA responsibility to schools.",
-                "No such size threshold exists in the guidance.",
+                "Contract terms cannot move the operator's duties under the Rule to the school; the FTC says the operator remains responsible.",
               ],
               explain: "Under COPPA the operator is responsible for compliance, including notices, review and deletion tools and limits on commercial use.",
             },
@@ -1469,9 +1487,14 @@ Many US states also have their own student privacy laws that add further limits.
             "COPPA applies to operators of online services directed to children under 13, or with actual knowledge of collecting their personal information.",
             "Operators generally need verifiable parental consent before collecting a child's personal information.",
             "A school can consent on parents' behalf only within the educational context, never for the operator's commercial purposes.",
-            "The Rule was amended in 2025, so always check the FTC's current guidance before relying on details.",
+            "The 2025 amendments, with compliance required from 22 April 2026, add separate consent for third-party disclosure, a written retention policy and a written security programme; check the FTC's current guidance before relying on details.",
           ],
           resources: [
+            {
+              title: "Children's Online Privacy Protection Rule: final rule (Federal Register, 22 April 2025)",
+              url: "https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule",
+              note: "The 2025 amendments, with the effective and compliance dates and the amended text of 16 CFR Part 312",
+            },
             {
               title: "FTC: Complying with COPPA, Frequently Asked Questions",
               url: "https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions",
@@ -1487,39 +1510,38 @@ Many US states also have their own student privacy laws that add further limits.
             "Explain why consent is often not the right lawful basis for learning analytics",
             "Identify the GDPR provisions most relevant to children, special category data and automated decisions",
           ],
-          body: `The **General Data Protection Regulation (GDPR)** applies across the European Union and the European Economic Area. The UK retained it in domestic law as the **UK GDPR**, alongside the Data Protection Act 2018, and has since amended it, notably through the Data (Use and Access) Act 2025. The core is shared, but details now differ, so check the Information Commissioner's Office (ICO) for UK specifics. This is orientation, not legal advice.
+          body: `The **General Data Protection Regulation (GDPR)** applies across the European Union and the European Economic Area. The UK keeps its own version, the **UK GDPR**, alongside the Data Protection Act 2018, and amended it through the Data (Use and Access) Act 2025, so check the Information Commissioner's Office (ICO) for UK specifics. This is orientation, not legal advice.
 
-The GDPR covers **personal data**: any information relating to an identified or identifiable living person. Learner ids, activity logs, grades, predictions and pseudonymised records are all personal data. **Processing** means any operation on it, from collecting to deleting.
+The GDPR covers **personal data**: any information relating to an identified or identifiable living person. Learner ids, activity logs, grades and predictions are personal data, and so are pseudonymised records for anyone who holds the key or can otherwise re-identify them. **Processing** means any operation on it, from collecting to deleting.
 
 ## Controllers and processors
-
-The GDPR assigns responsibility by role:
 
 - A **controller** determines the purposes and means of the processing (Article 4(7)). A college that decides to run an early-warning dashboard is the controller.
 - A **processor** processes personal data on behalf of the controller (Article 4(8)). A hosting company or an analytics vendor that works only on the college's documented instructions is typically a processor.
 
-Article 28 says controllers may use only processors that provide sufficient guarantees, under a binding contract. Among other things, the processor must act only on documented instructions, keep staff bound by confidentiality, implement security, follow rules on sub-processors, delete or return the data at the end, and allow audits. If a vendor starts deciding its own purposes for the data, such as training a product for other customers, it may be acting as a controller for that processing.
+Article 28 requires a binding contract under which the processor, among other things, acts only on documented instructions, keeps the data secure, follows rules on sub-processors, deletes or returns the data at the end and allows audits. A vendor that decides its own purposes, such as training a product for other customers, may be acting as a controller for that processing.
 
-Roles are GDPR concepts. FERPA's "school official" is a different concept in a different law; do not assume they map onto each other.
+FERPA's "school official" is a different concept in a different law; do not map it onto these roles.
 
 ## Lawful basis, and why consent is often the wrong one
 
-Article 6(1) lists six lawful bases: consent, contract, legal obligation, vital interests, public task and legitimate interests. Every processing activity needs one, and two points matter most here.
+The EU GDPR's Article 6(1) lists six lawful bases: consent, contract, legal obligation, vital interests, public task and legitimate interests. The UK GDPR now has a seventh: the Data (Use and Access) Act 2025 (section 70) added **recognised legitimate interests**, in force from 5 February 2026. It is limited to the conditions in the UK GDPR's Annex 1, so check the ICO before assuming it fits. Every processing activity needs a basis. Two points matter most.
 
 First, **consent is often inappropriate in education**. Recital 43 says consent is not a valid basis where there is a clear imbalance between the person and the controller, giving public authorities as an example. Public institutions usually rely on **public task** (Article 6(1)(e)). Article 6 also says legitimate interests cannot be used by public authorities in performing their tasks.
 
-Second, **an opt-out is not consent**. Where processing relies on public task or legitimate interests, Article 21 gives people a **right to object** on grounds relating to their particular situation; the controller must then stop unless it can show compelling legitimate grounds that override the person's interests. Offering a clear way to object, or a voluntary opt-out from non-essential analytics, is good practice, but it does not turn the processing into consent-based processing.
+Second, **an opt-out is not consent**. Where processing relies on public task or legitimate interests, Article 21 gives people a **right to object**, and the controller must then stop unless it shows compelling legitimate grounds that override the person's interests. A clear way to object, or a voluntary opt-out from non-essential analytics, is good practice, but it does not make the processing consent-based.
 
-Whatever the basis, **transparency** is required. Article 12 says information must be concise, transparent, intelligible and easily accessible, in clear and plain language, particularly for information addressed to a child.
+Whatever the basis, **transparency** is required: Article 12 asks for concise, intelligible information in clear and plain language, particularly for children.
 
 ## Children, special category data and automated decisions
 
-- **Children.** The GDPR's recitals say children merit specific protection. Article 8 sets an age for a child's own consent to online services offered directly to them: 16 by default, which member states may lower to no less than 13; the UK uses 13. Article 8 applies only when consent is the lawful basis, so it is often not engaged in school analytics. In the UK, the ICO's Age appropriate design code (the Children's code) sets standards for online services likely to be accessed by children.
-- **Special category data.** Article 9(1) lists racial or ethnic origin, political opinions, religious or philosophical beliefs, trade union membership, genetic data, biometric data used to identify someone, health data, and data about sex life or sexual orientation. Processing these is prohibited unless an Article 9(2) condition applies. Disability and support-plan data in education is often health data.
-- **Automated decisions.** EU GDPR Article 22 gives people a right not to be subject to a decision based solely on automated processing, including profiling, that has legal or similarly significant effects, with safeguards such as human intervention and the right to contest. In the UK, the Data (Use and Access) Act 2025 replaced Article 22 with new provisions (Articles 22A to 22D), and the ICO has been updating its guidance, so check the current ICO pages.
+- **Children.** Article 8 sets an age for a child's own consent to online services offered directly to them: 16 by default, which member states may lower to no less than 13; the UK uses 13. Article 8 applies only when consent is the lawful basis, so it is often not engaged in school analytics. In the UK, the ICO's Children's code also sets standards for online services likely to be accessed by children.
+- **Special category data.** Article 9(1) lists special categories such as racial or ethnic origin, religious beliefs, health data, biometric data used to identify someone and sexual orientation. Processing these is prohibited unless an Article 9(2) condition applies. Disability and support-plan data in education is often health data.
+- **Automated decisions.** EU GDPR Article 22 gives people a right not to be subject to a decision based solely on automated processing, including profiling, that has legal or similarly significant effects, with safeguards such as human intervention and the right to contest. In the UK, the Data (Use and Access) Act 2025 (section 80) replaced Article 22 with new provisions (Articles 22A to 22D), in force from 5 February 2026, so check the ICO's current guidance.
+- **AI systems (EU).** The AI Act (Regulation (EU) 2024/1689) makes AI systems that decide admission, evaluate learning outcomes, assess the level of education or monitor students during tests **high-risk** (Annex III, point 3), and Article 5(1)(f) **prohibits** inferring emotions in education institutions, except for medical or safety reasons. Check the current application dates (Article 113), and ask your legal adviser whether a system is in scope.
 
 :::example Worked example: describing an early-warning system accurately
-A careful one-paragraph summary for Larkspur's EU campus might read: "The college is the controller; the analytics vendor is a processor under an Article 28 contract. The proposed lawful basis is public task, to be confirmed by the data protection officer. No special category data is used. Flags are reviewed by a tutor before any action, so no decision is based solely on automated processing. Learners are told about the processing in a plain-language notice and can object." No sentence claims more than the facts support.
+A careful summary for Larkspur's EU campus might read: "The college is the controller and the vendor a processor under an Article 28 contract. The proposed basis is public task, to be confirmed by the data protection officer. No special category data is used. A tutor reviews every flag before any action, so no decision is solely automated. Learners get a plain-language notice and can object." No sentence claims more than the facts support.
 :::
 
 :::warning Common mistake
@@ -1528,7 +1550,7 @@ Reaching for consent because it sounds respectful. Invalid consent gives false l
 
 ## Other jurisdictions
 
-Many other countries and states have data protection laws with similar ideas, such as Brazil's LGPD, India's Digital Personal Data Protection Act 2023, Australia's Privacy Act 1988 and Canada's PIPEDA, as well as US state laws. The principles transfer well; the legal details do not, so confirm which laws apply with your legal team.`,
+Laws such as Brazil's LGPD, India's DPDP Act 2023 and Canada's PIPEDA share these ideas but differ in detail, so confirm which apply with your legal team.`,
           keyTerms: [
             {
               term: "Controller",
@@ -1586,14 +1608,14 @@ Many other countries and states have data protection laws with similar ideas, su
               prompt: "Which statements about consent and learning analytics are accurate? Select all that apply.",
               options: [
                 "Transparency is required whatever the lawful basis",
-                "Public institutions often rely on public task as their lawful basis",
+                "Consent is the safest basis, because learners can withdraw it whenever they like",
                 "An opt-out from analytics is the same as asking for consent",
                 "Recital 43 says consent is not a valid basis where there is a clear imbalance between the person and the controller",
               ],
-              answers: [0, 1, 3],
+              answers: [0, 3],
               feedback: [
                 "Correct: Article 12 and the transparency principle apply regardless of basis.",
-                "Correct: Article 6(1)(e) is commonly used by public bodies for their core tasks.",
+                "Being able to withdraw does not make consent free when learners depend on the institution. Public institutions often rely on public task instead.",
                 "An opt-out relates to the right to object. Consent requires a freely given, specific, informed and unambiguous indication.",
                 "Correct: this is why consent is often inappropriate in education.",
               ],
@@ -1603,19 +1625,38 @@ Many other countries and states have data protection laws with similar ideas, su
               type: "single",
               prompt: "When is GDPR Article 8, on the age of a child's consent, engaged?",
               options: [
-                "Only when special category data is processed",
-                "Only for children over 16",
-                "Whenever a school processes any child's data",
-                "When consent is the lawful basis for an online service offered directly to a child",
+                "Whenever special category data about a child, such as health data, is processed",
+                "For children aged 16 and over",
+                "Whenever a school processes the personal data of any pupil under the age of 16",
+                "When consent is the basis for an online service offered directly to a child",
               ],
               answer: 3,
               feedback: [
                 "Special category data is governed by Article 9, not Article 8.",
                 "Article 8 concerns children below the consent age, which is 16 by default and can be lowered to 13.",
-                "Schools usually rely on other bases, so Article 8 is often not engaged.",
-                "Correct: Article 8 applies where Article 6(1)(a), consent, is the basis for such services.",
+                "Schools usually rely on other bases, so Article 8 is often not engaged, whatever the pupil's age.",
+                "Correct: Article 8 applies only where consent is the lawful basis for such services.",
               ],
               explain: "Article 8 sets conditions for a child's consent to online services offered directly to them, so it only matters where consent is the lawful basis.",
+            },
+            {
+              type: "scenario",
+              scenario: "Larkspur's EU campus plans an AI system that predicts each learner's module grade and uses the prediction to choose which practice tasks they get next.",
+              prompt: "How does the EU AI Act most likely classify this system?",
+              options: [
+                "As high-risk under Annex III, point 3, because it evaluates learning outcomes",
+                "As a prohibited practice under Article 5, because it profiles learners",
+                "As outside the Act, which in education targets emotion recognition",
+                "As minimal risk, because a tutor reviews predictions before acting on them",
+              ],
+              answer: 0,
+              feedback: [
+                "Correct: Annex III, point 3, lists systems that evaluate learning outcomes, including when the outcomes steer the learning process. Confirm the classification with your legal adviser.",
+                "Profiling alone is not one of the Article 5 prohibitions. The education prohibition concerns inferring emotions.",
+                "The Act names several education uses as high-risk in Annex III, not only emotion recognition, which Article 5 prohibits.",
+                "Human review is one of the duties for high-risk systems; it does not move the system out of Annex III.",
+              ],
+              explain: "Annex III, point 3, makes AI systems that determine admission, evaluate learning outcomes, assess the level of education or monitor students during tests high-risk. High-risk systems need risk management, data governance, human oversight and documentation.",
             },
           ],
           takeaways: [
@@ -1627,13 +1668,28 @@ Many other countries and states have data protection laws with similar ideas, su
           resources: [
             {
               title: "GDPR Article 6: Lawfulness of processing",
-              url: "https://gdpr-info.eu/art-6-gdpr/",
-              note: "The six lawful bases",
+              url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+              note: "Official text on EUR-Lex; see Article 6. The six lawful bases",
             },
             {
               title: "GDPR Article 28: Processor",
-              url: "https://gdpr-info.eu/art-28-gdpr/",
-              note: "What a controller–processor contract must include",
+              url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+              note: "Official text on EUR-Lex; see Article 28. What a controller–processor contract must include",
+            },
+            {
+              title: "UK GDPR (legislation.gov.uk)",
+              url: "https://www.legislation.gov.uk/eur/2016/679/contents",
+              note: "The UK GDPR as amended, including Article 6(1)(ea) recognised legitimate interests and Annex 1",
+            },
+            {
+              title: "Data (Use and Access) Act 2025 (legislation.gov.uk)",
+              url: "https://www.legislation.gov.uk/ukpga/2025/18/contents",
+              note: "Section 70 (lawful processing) and section 80 (automated decision-making), with commencement notes",
+            },
+            {
+              title: "EU AI Act, Regulation (EU) 2024/1689",
+              url: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+              note: "Official text on EUR-Lex; see Article 5(1)(f), Article 113 and Annex III, point 3",
             },
           ],
         },
@@ -1646,17 +1702,17 @@ Many other countries and states have data protection laws with similar ideas, su
             scenario: "A US college uses an analytics vendor under FERPA's school official exception. The vendor proposes using the college's student activity data to train a model it will sell to other institutions.",
             prompt: "What is the most appropriate engineering response?",
             options: [
-              "Pause the pipeline, document the data flow and escalate: the use appears to go beyond the purposes of the disclosure",
-              "Proceed, because the vendor already has the data",
-              "Proceed, because FERPA only applies to paper records",
-              "Proceed after removing names, because that always makes data non-identifiable",
+              "Pause and escalate: the use appears to exceed the disclosure's purpose",
+              "Proceed, because the vendor already holds the data lawfully under its contract",
+              "Proceed, because a school official may use the data for any service it provides",
+              "Proceed after removing names, since de-identified data falls outside FERPA",
             ],
             answer: 0,
             feedback: [
-              "Correct: outside parties acting as school officials may use PII only for the purposes of the disclosure. Engineers should flag and escalate rather than decide.",
+              "Correct: outside parties acting as school officials may use PII only for the purposes of the disclosure. Engineers should document the flow, flag and escalate rather than decide.",
               "Holding data lawfully for one purpose does not authorise other uses.",
-              "FERPA covers education records in any medium, including electronic records.",
-              "Removing names alone often leaves data identifiable, and de-identification requires a reasonable determination.",
+              "The school official exception limits the provider to the purposes of the disclosure, not any service it chooses to offer.",
+              "Removing names alone often leaves data identifiable, and de-identification under FERPA requires a reasonable determination.",
             ],
             explain: "The school official exception limits the provider's use to the purposes of the disclosure. Reuse for the vendor's own product is a red flag to escalate.",
           },
@@ -1666,8 +1722,8 @@ Many other countries and states have data protection laws with similar ideas, su
             options: [
               "Any use the operator describes in its privacy policy",
               "Use for the school's educational purposes and benefit",
-              "Any use, if the teacher agrees",
-              "Advertising, as long as it is age-appropriate",
+              "Any use that the class teacher has reviewed and agreed to",
+              "Advertising to pupils, as long as it is age-appropriate",
             ],
             answer: 1,
             feedback: [
@@ -1683,18 +1739,20 @@ Many other countries and states have data protection laws with similar ideas, su
             prompt: "Which of these are special category data under GDPR Article 9(1)? Select all that apply.",
             options: [
               "Data concerning health, such as a disability support plan",
-              "Religious beliefs",
+              "Criminal convictions",
               "Quiz scores",
               "Ethnic origin",
+              "Free school meal eligibility",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 3],
             feedback: [
               "Correct: health data is special category data.",
-              "Correct: religious or philosophical beliefs are listed.",
+              "Criminal offence data has its own rules in Article 10. It is not in the Article 9(1) list.",
               "Quiz scores are personal data but not special category data.",
               "Correct: racial or ethnic origin is listed.",
+              "Free school meal eligibility is sensitive and needs care, but it is not in the Article 9(1) list.",
             ],
-            explain: "Article 9(1) lists racial or ethnic origin, political opinions, religious or philosophical beliefs, trade union membership, genetic data, biometric data for identification, health data, and sex life or sexual orientation.",
+            explain: "Article 9(1) lists racial or ethnic origin, political opinions, religious or philosophical beliefs, trade union membership, genetic data, biometric data for identification, health data, and sex life or sexual orientation. Criminal offence data is covered separately by Article 10.",
           },
           {
             type: "fill",
@@ -1707,16 +1765,16 @@ Many other countries and states have data protection laws with similar ideas, su
             prompt: "Under FERPA, when do a student's rights transfer from the parents to the student?",
             options: [
               "When the student turns 13",
-              "When the student turns 16",
-              "When the student turns 18 or attends a postsecondary institution at any age",
-              "Only when the student graduates",
+              "When the student turns 16 and can consent to online services",
+              "At 18, or on entering postsecondary education at any age",
+              "When the student leaves high school, whether or not they continue studying",
             ],
             answer: 2,
             feedback: [
               "13 is COPPA's age threshold, not FERPA's.",
               "16 is the GDPR's default age for a child's consent under Article 8, not a FERPA rule.",
               "Correct: the student then becomes an eligible student.",
-              "Rights transfer earlier, at 18 or on entering postsecondary education.",
+              "Leaving school is not the trigger. Rights transfer at 18 or on attending a postsecondary institution.",
             ],
             explain: "FERPA rights transfer to an eligible student at 18 or on attending a postsecondary institution at any age.",
           },
@@ -1735,19 +1793,38 @@ Many other countries and states have data protection laws with similar ideas, su
             type: "single",
             prompt: "Which statement about the UK rules on automated decision-making is accurate?",
             options: [
-              "The UK never had any rules on automated decision-making",
-              "UK rules are identical to EU GDPR Article 22 and will never change",
-              "Automated decisions about learners are always banned in the UK",
-              "The Data (Use and Access) Act 2025 replaced UK GDPR Article 22 with new provisions, so engineers should check the ICO's current guidance",
+              "UK rules on automated decisions stopped applying when the UK left the EU",
+              "UK rules still match EU GDPR Article 22 word for word, so EU guidance applies",
+              "Since 2025, solely automated decisions about learners are banned outright in the UK",
+              "The Data (Use and Access) Act 2025 replaced UK GDPR Article 22; check ICO guidance",
             ],
             answer: 3,
             feedback: [
-              "The UK GDPR included Article 22 before the 2025 changes.",
-              "The UK rules have diverged from the EU text since 2025.",
+              "The UK GDPR kept Article 22 after the UK left the EU, until the 2025 changes.",
+              "The UK text has diverged from the EU text: the Act's replacement articles have been in force since 5 February 2026.",
               "Neither the EU nor the UK rules impose a blanket ban; they set conditions and safeguards.",
-              "Correct: the Act introduced Articles 22A to 22D, and the ICO has been updating its guidance.",
+              "Correct: the Act introduced Articles 22A to 22D, and the ICO has been updating its guidance, so engineers should check it.",
             ],
-            explain: "UK law on automated decision-making changed in 2025. Describe it at the level you can verify and check the ICO for current detail.",
+            explain: "The Data (Use and Access) Act 2025 changed UK law on automated decision-making, with the new articles in force from 5 February 2026. Describe it at the level you can verify and check the ICO for current detail.",
+          },
+          {
+            type: "scenario",
+            scenario: "A vendor offers Larkspur's EU campus a webcam add-on that infers each learner's emotions, such as boredom or frustration, from their facial expressions during live online classes, so tutors can see who is disengaged.",
+            prompt: "How does the EU AI Act most likely treat this feature?",
+            options: [
+              "As a prohibited practice: it infers learners' emotions in education",
+              "As allowed, if learners give consent before each class begins",
+              "As high-risk, so allowed once the vendor completes its documentation",
+              "As outside the Act, because a frown or a smile is just an expression",
+            ],
+            answer: 0,
+            feedback: [
+              "Correct: Article 5(1)(f) prohibits AI systems that infer emotions in education institutions, except for medical or safety reasons. Flag it and involve your legal adviser.",
+              "Consent does not lift an Article 5 prohibition, and consent is a weak basis in education anyway.",
+              "Prohibited practices are not high-risk systems that documentation can make acceptable; they are not allowed at all.",
+              "The Act's recitals exclude the mere detection of expressions, but not their use to infer emotions, which is what this add-on does.",
+            ],
+            explain: "The AI Act's prohibitions, which have applied since 2 February 2025, include inferring emotions in workplaces and education institutions, except for medical or safety reasons.",
           },
         ],
       },
@@ -1891,10 +1968,10 @@ Code can then enforce rules such as "no direct identifiers in the analytics ware
               scenario: "An analyst removes name, email and student number from a dataset of 300 learners but keeps exact date of birth, postcode and gender.",
               prompt: "What is the most accurate description of the result?",
               options: [
-                "Still likely to be identifiable, because the remaining quasi-identifiers combine to single out most learners",
-                "Identifiable only if it includes special category data",
-                "Anonymous, because all direct identifiers have been removed",
-                "Anonymous, as long as it is stored securely",
+                "Still identifiable, because the remaining fields combine to single people out",
+                "Identifiable if it includes special category data, otherwise anonymous",
+                "Anonymous, because all of the direct identifiers have been removed from the dataset",
+                "Anonymous, as long as it is stored securely and access is logged",
               ],
               answer: 0,
               feedback: [
@@ -1915,8 +1992,8 @@ Code can then enforce rules such as "no direct identifiers in the analytics ware
           resources: [
             {
               title: "GDPR Article 9: Processing of special categories of personal data",
-              url: "https://gdpr-info.eu/art-9-gdpr/",
-              note: "The list of special categories and the conditions for processing them",
+              url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+              note: "Official text on EUR-Lex; see Article 9. The list of special categories and the conditions for processing them",
             },
           ],
         },
@@ -1985,7 +2062,7 @@ A flow **crosses a trust boundary** when its source and destination are in diffe
 For each flow, ask three questions in order. Does it cross a boundary? Does it carry any field the data dictionary classes as personal? Does the destination have an agreement? Only \`f3\` answers yes, yes, no. Your exercise automates exactly this review, so it can run every time someone adds a flow.
 :::
 
-:::warning Common mistake
+:::warning Missing the side channels
 Drawing only the intended flows. Real systems also copy data into logs, error trackers, analytics scripts in the browser, backups and test environments. Each copy is a flow and a store. Ask "where else does this field end up?" for every direct identifier.
 :::
 
@@ -2068,17 +2145,17 @@ Return an array of the \`id\`s of flows that (1) cross a trust boundary, meaning
               type: "single",
               prompt: "Why is a data-flow diagram stored as structured data more useful than a drawing alone?",
               options: [
-                "Structured data is always more accurate than a drawing",
-                "Code can check it automatically and it can be reviewed with the pipeline changes",
-                "Regulators only accept JSON diagrams",
-                "It removes the need for an impact assessment",
+                "A structured file is more accurate because it is generated from the live system",
+                "Code can check it and it is reviewed with pipeline changes",
+                "Regulators expect DFDs to be submitted as JSON",
+                "It can replace the written impact assessment for routine flows",
               ],
               answer: 1,
               feedback: [
-                "Accuracy depends on maintenance; structured data simply makes checking and maintenance easier.",
+                "A structured file is written and maintained by people too, so it is only as accurate as its upkeep. What it adds is that code can check it.",
                 "Correct: machine-readable flows can be validated on every change, so the diagram stays honest.",
                 "No regulator requires a particular file format.",
-                "The DFD feeds the impact assessment; it does not replace it.",
+                "The DFD feeds the impact assessment; it does not replace it, even for routine flows.",
               ],
               explain: "Diagrams-as-data can be version-controlled, reviewed and checked by code, so gaps are caught when flows change.",
             },
@@ -2238,14 +2315,14 @@ function unjustifiedFields(fields, purposes) {
               prompt: "Which purpose statement is specific enough to limit what data is collected?",
               options: [
                 "Enable future innovation in teaching",
-                "Support data-driven decision-making across the college",
+                "Support data-driven decision-making by tutors, managers and support services across the college",
                 "Help personal tutors notice their own learners who have missed two or more deadlines",
                 "Improve the learning experience",
               ],
               answer: 2,
               feedback: [
                 "Future innovation is open-ended and justifies collecting everything.",
-                "This describes an aspiration, not a purpose with a decision and a user.",
+                "Listing several groups of staff does not make it specific: it names no decision and no signal, so it limits nothing.",
                 "Correct: it names the decision, who makes it and the signal needed, so most fields clearly do not belong.",
                 "Almost any field could be argued to improve the experience, so it limits nothing.",
               ],
@@ -2271,6 +2348,7 @@ function unjustifiedFields(fields, purposes) {
               "Home postcode",
               "Institutional email address",
               "Date of birth",
+              "Student number",
             ],
             answers: [0, 1, 3],
             feedback: [
@@ -2278,23 +2356,24 @@ function unjustifiedFields(fields, purposes) {
               "Correct: location fields are classic quasi-identifiers.",
               "An email address is a direct identifier: it identifies the person on its own.",
               "Correct: birth date narrows the population sharply, especially combined with other fields.",
+              "A student number is a direct identifier: it points to one learner on its own, so it is removed rather than generalised.",
             ],
-            explain: "Quasi-identifiers do not identify alone but combine to single people out. Email is a direct identifier.",
+            explain: "Quasi-identifiers do not identify alone but combine to single people out. Email addresses and student numbers are direct identifiers.",
           },
           {
             type: "scenario",
             scenario: "Larkspur's DFD shows the analytics warehouse sending a nightly file of learnerEmail and riskScore to a text-messaging company. The DFD shows no agreement with that company.",
             prompt: "What should happen before this flow goes live?",
             options: [
-              "Move the company inside the trust boundary on the diagram",
-              "Nothing, because risk scores are not personal data",
-              "Nothing, because the file is sent over an encrypted connection",
-              "Confirm the purpose and minimal fields, and put a processor agreement in place, or remove the flow",
+              "Redraw the company inside the trust boundary, since it works for the college",
+              "Nothing, because a risk score is an inference, not data supplied by the learner",
+              "Nothing, because the file is sent over an encrypted connection each night",
+              "Confirm the purpose and minimal fields, and sign a processor agreement or remove the flow",
             ],
             answer: 3,
             feedback: [
               "Redrawing the diagram does not change who controls the company's systems.",
-              "A risk score linked to an email address is personal data, and inferred data at that.",
+              "A risk score linked to an email address is personal data, and inferred data is still personal data.",
               "Encryption in transit protects the transfer but does not provide a contract or a purpose.",
               "Correct: a personal data flow crossing a trust boundary needs a justified purpose, minimal fields and an agreement.",
             ],
@@ -2336,12 +2415,11 @@ function unjustifiedFields(fields, purposes) {
             prompt: "Order the steps for adding a new field to Larkspur's analytics events.",
             items: [
               "Write the purpose that needs the field and the decision it informs",
-              "Classify the field in the data dictionary",
-              "Add the field and purpose to the purpose register",
+              "Classify the field and add it, with its purpose, to the purpose register",
               "Add the field to the ingestion allowlist",
               "Run the automated check that every collected field has a purpose",
             ],
-            explain: "Purpose comes first, then classification and registration, then the technical change, then the automated check that proves the register and schema agree.",
+            explain: "Purpose comes first, then classifying and registering the field (one step: the register entry records the classification), then the technical change, then the automated check that proves the register and schema agree.",
           },
         ],
       },
@@ -2448,13 +2526,15 @@ Keep the DPIA in the same repository or wiki as the design docs, link each mitig
                 "A systematic description of the processing and its purposes",
                 "An assessment of necessity and proportionality",
                 "An assessment of risks to people's rights and freedoms",
+                "A record of the views of every learner affected",
               ],
               answers: [1, 2, 3],
               feedback: [
                 "Financial return is not a DPIA requirement; the assessment is about risks to people.",
-                "Correct: this is Article 35(7)(a).",
-                "Correct: this is Article 35(7)(b).",
-                "Correct: this is Article 35(7)(c). The fourth required item is the measures to address the risks.",
+                "Correct: this is the first item Article 35(7) lists.",
+                "Correct: this is the second item Article 35(7) lists.",
+                "Correct: this is the third item Article 35(7) lists. The fourth required item is the measures to address the risks.",
+                "Article 35(9) asks controllers to seek the views of the people affected where appropriate. It is not one of the Article 35(7) minimum contents.",
               ],
               explain: "Article 35(7) requires a description, a necessity and proportionality assessment, a risk assessment and the measures to address the risks.",
             },
@@ -2468,8 +2548,8 @@ Keep the DPIA in the same repository or wiki as the design docs, link each mitig
           resources: [
             {
               title: "GDPR Article 35: Data protection impact assessment",
-              url: "https://gdpr-info.eu/art-35-gdpr/",
-              note: "When a DPIA is required and its minimum contents",
+              url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+              note: "Official text on EUR-Lex; see Article 35. When a DPIA is required and its minimum contents",
             },
             {
               title: "ICO: Data protection impact assessments",
@@ -2526,7 +2606,7 @@ Risk: a predictive flag is shown to learners' tutors, and learners from some gro
 If a residual risk stays **high** after all reasonable measures, the DPIA must be escalated: the feature is redesigned or dropped, or, under the GDPR, the regulator is consulted before processing.
 :::
 
-:::warning Common mistake
+:::warning Scoring the wrong likelihood
 Scoring the likelihood of an incident happening anywhere, instead of its likelihood for this processing. Or the reverse: rating severity low because "only a few learners" are affected. Severity is about the impact on each affected person. A severe harm to five learners is still severe.
 :::
 
@@ -2621,16 +2701,16 @@ function assessRegister(risks) {
               prompt: "Which is the best-formed DPIA risk statement?",
               options: [
                 "GDPR non-compliance",
-                "Because flags are visible to all tutors, a tutor outside the course may see a learner flagged, leading to stigma in other classes",
-                "Reputational damage to the college",
-                "Privacy breach",
+                "Flags visible to all tutors may lead tutors outside the course to stigmatise a learner",
+                "A breach of the analytics warehouse could lead to regulatory fines and reputational damage for the college",
+                "Learners may be harmed by the early-warning flags",
               ],
               answer: 1,
               feedback: [
                 "Non-compliance is a consequence for the organisation, not a described harm to people.",
                 "Correct: it names a source, an event and an impact on people, so it can be scored and mitigated.",
-                "A DPIA assesses risks to individuals, not to the organisation's reputation.",
-                "Too vague to score or to point at a mitigation.",
+                "This describes consequences for the college. A DPIA assesses risks to the people the data is about.",
+                "Too vague: it names no source or event, so it cannot be scored or pointed at a mitigation.",
               ],
               explain: "Risk statements should describe a source, an event and an impact on the people concerned.",
             },
@@ -2639,17 +2719,17 @@ function assessRegister(risks) {
               scenario: "After all reasonable measures, a risk in Larkspur's DPIA still scores likelihood 2 and severity 3.",
               prompt: "Using this lesson's bands, what is the residual rating and what should happen?",
               options: [
-                "Medium (6): proceed if the DPO is informed by email",
-                "Medium (5): proceed and review next year",
-                "High (6): escalate, redesign or drop the feature, or consult the regulator before processing",
-                "Low (6): proceed, because all measures are in place",
+                "Medium (6): proceed once the DPO has been informed of the risk in writing",
+                "Medium (5): proceed and review the risk at the next annual DPIA review",
+                "High (6): escalate, redesign or drop it, or consult the regulator",
+                "High (6): proceed, because all reasonable measures are already in place",
               ],
               answer: 2,
               feedback: [
                 "6 is high, and informing the DPO is not a substitute for escalation.",
                 "2 × 3 is 6, not 5, and 6 falls in the high band.",
-                "Correct: 2 × 3 = 6, which is high. A residual high risk must be escalated.",
-                "A score of 6 is high in this scheme, not low.",
+                "Correct: 2 × 3 = 6, which is high. A residual high risk must be escalated before processing.",
+                "The rating is right, but a residual high risk cannot simply be accepted because the measures are exhausted; it must be escalated.",
               ],
               explain: "Residual high risks require escalation: redesign, abandon, or prior consultation with the supervisory authority under the GDPR.",
             },
@@ -2749,14 +2829,14 @@ Keep the DPIA alive. Each term, re-run the bias audit, review the risk register,
               type: "single",
               prompt: "In the worked DPIA, why did the team launch with a rule rather than the predictive model?",
               options: [
-                "The model was too expensive to host",
-                "Predictive models are illegal in education",
+                "The model needed more staff time to maintain than the college could provide",
+                "Predictive models are banned in education under the GDPR's rules on profiling",
                 "The rule uses more data and is therefore more accurate",
-                "The simpler, more transparent rule met the purpose almost as well, so the model was not shown to be necessary",
+                "The rule met the purpose almost as well, so the model was not shown to be necessary",
               ],
               answer: 3,
               feedback: [
-                "Cost was not the reason given; necessity and proportionality were.",
+                "Running costs were not the reason given; necessity and proportionality were.",
                 "Predictive models are not banned; they need stronger justification and safeguards.",
                 "The rule uses less data, not more.",
                 "Correct: necessity means using the less intrusive option when it achieves the purpose.",
@@ -2779,17 +2859,17 @@ Keep the DPIA alive. Each term, re-run the bias audit, review the risk register,
             type: "single",
             prompt: "Which situation does GDPR Article 35(3) list as always requiring a DPIA?",
             options: [
-              "Systematic and extensive evaluation of personal aspects by automated processing, including profiling, used for decisions with legal or similarly significant effects",
-              "Any processing of learners' names",
+              "Systematic, extensive automated evaluation, including profiling, used for significant decisions",
+              "Any processing of children's personal data by a school or college",
               "Processing that has already been running for more than a year",
-              "Any use of a spreadsheet",
+              "Large-scale processing of any personal data for statistical or research purposes",
             ],
             answer: 0,
             feedback: [
-              "Correct: this is Article 35(3)(a).",
-              "Names alone do not trigger a mandatory DPIA, although a DPIA may still be good practice.",
+              "Correct: this is the first case Article 35(3) lists: systematic and extensive automated evaluation, including profiling, on which decisions with legal or similarly significant effects are based.",
+              "Children's data calls for care and may make a DPIA good practice, but it is not one of the cases Article 35(3) lists.",
               "Duration is not a trigger. A DPIA should come before processing starts.",
-              "The tool is irrelevant; the risk of the processing matters.",
+              "Article 35(3) lists large-scale processing of special category data, not of any personal data, and research use is not itself a trigger.",
             ],
             explain: "Article 35(3) covers significant automated evaluation including profiling, large-scale special category data, and large-scale systematic monitoring of public areas.",
           },
@@ -2812,17 +2892,17 @@ Keep the DPIA alive. Each term, re-run the bias audit, review the risk register,
             scenario: "A DPIA risk reads: \"Risk: data breach. Likelihood 3, severity 3. Measure: encryption. Residual: likelihood 1, severity 1.\"",
             prompt: "What is the main weakness?",
             options: [
-              "Likelihood should always be scored 3",
-              "The risk is vague and encryption is claimed to reduce severity without explanation",
-              "Breaches are not a DPIA concern",
-              "Encryption never reduces any risk",
+              "Likelihood and severity should be scored after the measures are chosen",
+              "The risk is vague and the scores drop with no reasoning",
+              "Breach risks belong in the security plan rather than in a DPIA",
+              "Encryption cannot reduce a breach risk, so the residual score is wrong",
             ],
             answer: 1,
             feedback: [
-              "Likelihood depends on the risk and the design.",
-              "Correct: the statement lacks a source, event and impact, and the scores move without reasoning. Encryption may reduce likelihood of exposure, but the impact on a person if data is exposed is unchanged.",
-              "Breaches are a legitimate DPIA risk.",
-              "Encryption can reduce the likelihood of exposure; the issue is the unexplained scoring.",
+              "A DPIA scores the risk before and after measures, so both sets of scores belong there.",
+              "Correct: the statement lacks a source, event and impact, and the scores move without reasoning. Encryption may reduce the likelihood of exposure, but the impact on a person if data is exposed is unchanged.",
+              "Breaches are a legitimate DPIA risk, alongside the security plan.",
+              "Encryption can reduce the likelihood of exposure; the issue is the unexplained drop in both scores, especially severity.",
             ],
             explain: "Risks must be specific, and each measure should say which factor it reduces and why. Mitigations rarely reduce both factors to the minimum.",
           },
@@ -2868,7 +2948,7 @@ Keep the DPIA alive. Each term, re-run the bias audit, review the risk register,
           id: "keyed-pseudonymisation",
           title: "Pseudonymisation with keyed hashing",
           objectives: [
-            "Explain what pseudonymisation is and why pseudonymised data is still personal data",
+            "Explain what pseudonymisation is and why pseudonymised data is still personal data for the controller who holds the key",
             "Demonstrate why a plain hash of an email address can be reversed by guessing",
             "Describe how keyed hashing (HMAC) and key management prevent that attack",
           ],
@@ -2877,6 +2957,8 @@ Keep the DPIA alive. Each term, re-run the bias audit, review the risk register,
 ## What pseudonymisation is, legally and technically
 
 GDPR Article 4(5) defines pseudonymisation as processing personal data so that it can no longer be attributed to a specific person **without the use of additional information**, provided that information is kept separately and protected by technical and organisational measures. Recital 26 adds the crucial consequence: pseudonymised data that could be attributed to a person using additional information is **still personal data**. Pseudonymisation is a valuable safety measure, explicitly mentioned in Article 25, but it does not take data outside data protection law.
+
+That statement is about **you**, the controller who holds the key. In *EDPS v SRB* (Case C-413/23 P, judgment of 4 September 2025, decided under the parallel rules for EU institutions), the Court of Justice held that pseudonymised data is not personal data in every case and for every person: for a recipient who cannot lift the pseudonymisation or otherwise reasonably identify people, it may not be. For your team it stays personal data, and sharing it is still processing under the law. Whether it is personal data in a recipient's hands is a question for your data protection officer.
 
 Technically there are two common approaches:
 
@@ -3021,17 +3103,17 @@ function reidentify(pseudonyms, candidates, hashFn) {
               type: "single",
               prompt: "Why does replacing emails with SHA-256 hashes fail to protect learners when the attacker has a class list?",
               options: [
-                "SHA-256 can be run backwards with the right software",
+                "SHA-256 is an old algorithm with known collisions, so hashes can be decoded",
                 "SHA-256 outputs contain the original email in plain text",
                 "The attacker can hash every email on the list and match the results",
-                "Hashes are always shorter than emails",
+                "The hashes are shorter than the emails, so different learners can end up sharing one",
               ],
               answer: 2,
               feedback: [
-                "SHA-256 cannot be inverted directly; it does not need to be for this attack to work.",
+                "SHA-256 has no known practical collisions and cannot be inverted; it does not need to be for this attack to work.",
                 "Hash outputs do not contain the input.",
                 "Correct: this is a dictionary attack. A small, guessable input space defeats an unkeyed hash.",
-                "Length is irrelevant to the attack.",
+                "Accidental collisions between learners are vanishingly unlikely with SHA-256. The problem is that guessed emails can be hashed and matched.",
               ],
               explain: "One-way functions do not help when the inputs are guessable. A secret key is needed so that the attacker cannot compute pseudonyms for guesses.",
             },
@@ -3043,6 +3125,7 @@ function reidentify(pseudonyms, candidates, hashFn) {
                 "Store the key in a secrets manager, separate from the data",
                 "Commit the key to the repository so every service uses the same value",
                 "Use different keys for datasets that should not be joinable",
+                "Use a short key that staff can remember and type in",
               ],
               answers: [0, 1, 3],
               feedback: [
@@ -3050,12 +3133,13 @@ function reidentify(pseudonyms, candidates, hashFn) {
                 "Correct: the key is the whole defence, so it must be protected and separated.",
                 "A key in a repository is readable by anyone with repository access, which defeats the purpose.",
                 "Correct: per-purpose keys prevent linking datasets on the pseudonym.",
+                "A short, memorable key can be guessed, which brings back the dictionary attack. Use a long random key held in a secrets manager.",
               ],
               explain: "Protect and separate the key, scope keys to purposes and normalise inputs for consistent pseudonyms.",
             },
           ],
           takeaways: [
-            "Pseudonymisation keeps records linkable without names, but pseudonymised data is still personal data.",
+            "Pseudonymisation keeps records linkable without names, but pseudonymised data remains personal data for the controller who holds the key.",
             "Plain hashes of guessable identifiers such as emails are reversed by dictionary attacks.",
             "Use a keyed construction such as HMAC and protect the key like a password.",
             "Per-purpose keys and logged re-identification services enforce purpose limitation technically.",
@@ -3063,8 +3147,8 @@ function reidentify(pseudonyms, candidates, hashFn) {
           resources: [
             {
               title: "GDPR Recital 26: Not applicable to anonymous data",
-              url: "https://gdpr-info.eu/recitals/no-26/",
-              note: "Why pseudonymised data remains personal data",
+              url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+              note: "Official text on EUR-Lex; see Recital 26. Why pseudonymised data is personal data for anyone who can re-attribute it",
             },
             {
               title: "Node.js crypto.createHmac",
@@ -3139,7 +3223,7 @@ k-anonymity protects against being **singled out by quasi-identifiers**. It does
 - **Choosing the quasi-identifiers.** If you forget a column an attacker could use, such as enrolment date, k is overstated.
 - **Multiple releases.** Two releases that are each k-anonymous can be combined to narrow classes down. FERPA's de-identification standard explicitly asks institutions to take into account single or multiple releases.
 
-:::warning Common mistake
+:::warning k is not a certificate
 Treating "k = 5" as a certificate of anonymity. k-anonymity is one measurable property of one table under one choice of quasi-identifiers. It is a useful check and a good release gate, but it is not proof that nobody can be identified.
 :::
 
@@ -3241,9 +3325,9 @@ function riskyRecords(records, qids, k) {
               prompt: "What can an attacker learn about a known learner who belongs to that class?",
               options: [
                 "Their name, from the table itself",
-                "Only their age band",
-                "Nothing, because the table is 4-anonymous",
-                "That they failed, even without knowing which row is theirs",
+                "Their age band, which the table shows",
+                "Nothing, because at least four learners share each combination of values",
+                "That they failed, without knowing which row is theirs",
               ],
               answer: 3,
               feedback: [
@@ -3408,17 +3492,17 @@ function releaseWithK(records, k) {
               type: "single",
               prompt: "Why must direct identifiers be removed before generalising quasi-identifiers?",
               options: [
-                "Otherwise the records still identify people directly, so generalisation achieves nothing",
+                "The records would still identify people directly",
                 "Direct identifiers are needed to compute equivalence classes",
-                "Generalisation functions cannot process text fields",
-                "Removing identifiers increases k automatically to 5",
+                "Generalisation functions fail on text fields such as names and emails",
+                "Removing them first raises k, so less generalisation is needed later",
               ],
               answer: 0,
               feedback: [
-                "Correct: a name in the record identifies the person regardless of how vague the age band is.",
+                "Correct: a name in the record identifies the person however vague the age band is, so generalisation achieves nothing.",
                 "Classes are computed on quasi-identifiers only.",
-                "Generalisation works on text too, such as postcodes.",
-                "Removing identifiers does not change the quasi-identifier classes or k.",
+                "Generalisation works on text too, such as postcodes; direct identifiers are removed, not generalised.",
+                "Removing direct identifiers does not change the quasi-identifier classes, so k is unchanged.",
               ],
               explain: "De-identification starts by removing direct identifiers. Generalisation then addresses the quasi-identifiers that remain.",
             },
@@ -3448,7 +3532,7 @@ function releaseWithK(records, k) {
               "It is anonymous data outside the GDPR",
               "It is still personal data",
               "It is special category data",
-              "It is personal data only if the key is stored on the same server",
+              "It is personal data if the key is stored on the same server, anonymous otherwise",
             ],
             answer: 1,
             feedback: [
@@ -3464,16 +3548,16 @@ function releaseWithK(records, k) {
             scenario: "A team shares a dataset where each learner id is `sha256(\"larkspur\" + email)`. The string \"larkspur\" is a constant in the public GitHub repository of the pipeline.",
             prompt: "How well does this protect learners?",
             options: [
-              "Well: the added string makes it a keyed hash",
-              "Perfectly, as long as emails are lower-cased first",
-              "Poorly: anyone with the repository and a list of emails can run a dictionary attack",
-              "Well: SHA-256 cannot be reversed",
+              "Well: prefixing the constant turns the hash into a keyed hash",
+              "Well enough, provided emails are lower-cased and trimmed first",
+              "Poorly: the public constant lets anyone hash guessed emails",
+              "Well: SHA-256 cannot be reversed, so no email can be recovered",
             ],
             answer: 2,
             feedback: [
               "A keyed hash needs a secret key; a published constant is not one.",
               "Normalisation helps consistency, not secrecy.",
-              "Correct: a public 'salt' is not a secret, so the hash is effectively unkeyed.",
+              "Correct: a public 'salt' is not a secret, so anyone with the repository and a list of emails can run a dictionary attack.",
               "Irreversibility does not help when inputs can be guessed and hashed.",
             ],
             explain: "Keyed pseudonymisation is only as strong as the secrecy of the key. Use HMAC with a protected key.",
@@ -3481,7 +3565,7 @@ function releaseWithK(records, k) {
           {
             type: "fill",
             prompt: "A table in which every combination of quasi-identifier values is shared by at least k records is called ____.",
-            accept: ["k-anonymous", "k anonymous", "kanonymous"],
+            accept: ["k-anonymous", "k anonymous", "kanonymous", "k-anonymity", "k anonymity"],
             explain: "k-anonymity is measured by the size of the smallest equivalence class.",
           },
           {
@@ -3507,14 +3591,14 @@ function releaseWithK(records, k) {
               "A class where every record has the same sensitive value reveals that value",
               "Forgetting a quasi-identifier column overstates k",
               "Combining several separately k-anonymous releases can narrow classes",
-              "It cannot be computed for tables with more than 100 rows",
+              "It offers no protection once an attacker knows a learner's quasi-identifiers",
             ],
             answers: [0, 1, 2],
             feedback: [
               "Correct: this is the homogeneity attack that l-diversity addresses.",
               "Correct: k depends on the chosen quasi-identifiers.",
               "Correct: multiple releases can be combined, which is why FERPA's standard considers them.",
-              "k is a grouping calculation that scales to large tables.",
+              "Knowing a learner's quasi-identifiers is exactly the attack k-anonymity is designed for: it still leaves at least k candidate rows.",
             ],
             explain: "k-anonymity protects against singling out on the chosen quasi-identifiers, not against attribute disclosure, multiple releases or unmodelled knowledge.",
           },
@@ -3575,6 +3659,8 @@ Counts A 2, B 1, C 20, D 30, total 53, k = 5.
 This loses a lot of information, which is the honest cost of publishing a total over small groups. Often the better design is to merge small categories ("A or B") before publishing.
 :::
 
+Sometimes there is nothing left to hide. Take passed 0, failed 3, total 3, k = 5. "Failed" is suppressed, but the only other cell is a zero, so a reader computes failed = 3 − 0 = 3, and the zero itself says that nobody passed. When the non-zero cells run out before the rule is met, hide the zero cells as well. If that leaves every cell hidden, the table is too small to publish safely: withhold the total too, or merge the group into a larger one before publishing.
+
 ## Zeros, rounding and attribute disclosure
 
 A zero can disclose too. "Learners who passed: 0" for a group tells you that every member failed, even though no single person is named. Whether to suppress zeros depends on what the count means; for counts of an outcome within a known group, treat zeros with the same care as small counts. Some organisations also round published counts, for example to the nearest 5, to blur differences, but rounding alone can often be undone with enough related tables.
@@ -3618,9 +3704,10 @@ Implement suppression in one shared server-side function that every dashboard, e
 Return a new array in the **same order**, each item \`{ label, count, status }\`:
 
 1. **Primary**: any cell with \`0 < count < k\` gets \`status: "primary"\`.
-2. **Complementary**: if at least one cell is primary-suppressed, keep adding the **smallest** remaining shown cell with \`count > 0\` (the first one if tied) as \`status: "secondary"\`, until at least two cells are suppressed **and** the suppressed counts add up to at least \`k\`, or no candidates remain.
-3. Every other cell has \`status: "shown"\`.
-4. Suppressed cells must have \`count: null\` in the output, so the value is never sent.`,
+2. **Complementary**: if at least one cell is primary-suppressed, keep adding the **smallest** remaining shown cell with \`count > 0\` (the first one if tied) as \`status: "secondary"\`, until at least two cells are suppressed **and** the suppressed counts add up to at least \`k\`.
+3. **Fallback**: if no non-zero shown cell is left before rule 2 is met, mark every remaining shown cell (these are zeros) as \`"secondary"\` too, so no hidden value can be worked out from the total.
+4. Every other cell has \`status: "shown"\`.
+5. Suppressed cells must have \`count: null\` in the output, so the value is never sent.`,
             starter: `function suppressCells(cells, k) {
   return cells.map((c) => ({ label: c.label, count: c.count, status: "shown" }));
 }`,
@@ -3635,7 +3722,11 @@ Return a new array in the **same order**, each item \`{ label, count, status }\`
       for (const c of out) {
         if (c.status === "shown" && c.count > 0 && (pick === null || c.count < pick.count)) pick = c;
       }
-      if (pick === null) break;
+      if (pick === null) {
+        // Fallback: nothing non-zero is left, so hide the zeros too.
+        for (const c of out) if (c.status === "shown") c.status = "secondary";
+        break;
+      }
       pick.status = "secondary";
     }
   }
@@ -3659,14 +3750,22 @@ Return a new array in the **same order**, each item \`{ label, count, status }\`
                 check: "suppressCells([{ label: \"A\", count: 12 }, { label: \"B\", count: 3 }, { label: \"C\", count: 9 }], 5).filter((c) => c.status !== \"shown\").every((c) => c.count === null)",
               },
               {
-                name: "does not choose zero cells as complementary cells",
+                name: "hides zero cells when nothing else is left, so a hidden value cannot be derived from the total",
+                check: "JSON.stringify(suppressCells([{ label: \"passed\", count: 0 }, { label: \"failed\", count: 3 }], 5).map((c) => c.status)) === JSON.stringify([\"secondary\", \"primary\"])",
+              },
+              {
+                name: "two small cells are hidden together with enough people to reach k",
+                check: "JSON.stringify(suppressCells([{ label: \"A\", count: 20 }, { label: \"B\", count: 1 }, { label: \"C\", count: 2 }], 5).map((c) => c.status)) === JSON.stringify([\"secondary\", \"primary\", \"primary\"])",
+              },
+              {
+                name: "does not choose zero cells as complementary cells while a non-zero cell is available",
                 check: "JSON.stringify(suppressCells([{ label: \"A\", count: 0 }, { label: \"B\", count: 4 }, { label: \"C\", count: 6 }, { label: \"D\", count: 8 }], 5).map((c) => c.status)) === JSON.stringify([\"shown\", \"primary\", \"secondary\", \"shown\"])",
               },
             ],
             hints: [
               "Work on a copy of the cells with a status field, then null out suppressed counts at the end.",
               "Use a loop: while fewer than two cells are hidden or their total is below k, mark the smallest shown non-zero cell as secondary.",
-              "Stop the loop if no candidate cell remains, so it always ends.",
+              "If no non-zero shown cell remains, hide the remaining zero cells and stop, so the loop always ends.",
             ],
           },
           check: [
@@ -3675,15 +3774,15 @@ Return a new array in the **same order**, each item \`{ label, count, status }\`
               scenario: "A dashboard suppresses one grade band of 3 learners but still shows the other bands and the module total.",
               prompt: "What is the problem?",
               options: [
-                "Grade bands are not personal data",
+                "Grade bands are aggregate statistics, so they are not personal data",
                 "The total should be suppressed instead of the small cell",
-                "There is no problem, because the small cell is hidden",
-                "The suppressed count can be recovered by subtracting the shown bands from the total",
+                "There is no problem, because the small cell is below the threshold and hidden",
+                "Subtracting the shown bands from the total reveals it",
               ],
               answer: 3,
               feedback: [
-                "Counts about small groups of identifiable learners can disclose personal information.",
-                "Hiding the total is one possible fix, but the problem statement is that the value is derivable.",
+                "Counts about small groups of identifiable learners can disclose personal information, even though they are aggregates.",
+                "Hiding the total is one possible fix, but the problem is that the hidden value can be derived.",
                 "Hiding one cell is pointless if arithmetic recovers it.",
                 "Correct: complementary suppression is needed so the value cannot be derived.",
               ],
@@ -3757,7 +3856,7 @@ GROUP BY c.code;
 
 A \`CASE\` with no \`ELSE\` returns \`NULL\`, so suppressed groups carry no value. The front end shows "fewer than 3 graded learners" for those rows. Remember the previous lesson: if this table also publishes a total, complementary suppression is still needed.
 
-:::warning Common mistake
+:::warning Filtering too late
 Applying the threshold in application code after fetching every group's value. The values have then left the database, can appear in logs and caches, and depend on every caller remembering the rule. Put the rule in the query or in a database view that analysts are required to use.
 :::
 
@@ -3974,17 +4073,17 @@ function noiseBound(scale, confidence) {
               type: "single",
               prompt: "What happens to the Laplace noise scale for a count if epsilon is halved from 1 to 0.5?",
               options: [
-                "It halves, giving weaker privacy",
+                "It halves, so the counts become more accurate and privacy weaker",
                 "It doubles, giving stronger privacy and less accurate counts",
                 "It stays the same, because sensitivity is unchanged",
-                "It becomes zero",
+                "It doubles, giving weaker privacy and more accurate counts",
               ],
               answer: 1,
               feedback: [
                 "That is the effect of doubling ε, not halving it.",
                 "Correct: b = sensitivity / ε, so halving ε doubles b.",
                 "ε is in the formula, so the scale changes.",
-                "Zero noise would mean no privacy protection at all.",
+                "The scale does double, but more noise means stronger privacy and less accurate counts, not the reverse.",
               ],
               explain: "The scale is inversely proportional to ε. Smaller ε means more noise and stronger privacy.",
             },
@@ -3993,17 +4092,17 @@ function noiseBound(scale, confidence) {
               scenario: "An analyst adds Laplace noise with scale 1/ε to the weekly count of clickstream events in a course, reasoning that \"counts have sensitivity 1\".",
               prompt: "What is wrong?",
               options: [
-                "Laplace noise cannot be added to counts",
-                "The scale should be ε, not 1/ε",
-                "One learner can produce many events, so the event count's sensitivity is not 1 unless contributions are bounded",
-                "Nothing: all counts have sensitivity 1",
+                "Laplace noise suits averages; counts need the Gaussian mechanism instead",
+                "The scale should be ε rather than 1/ε, because smaller ε means less noise",
+                "Each learner can add many events, so sensitivity is not 1 without a cap",
+                "Nothing: a count has sensitivity 1, so a Laplace scale of 1/ε is right",
               ],
               answer: 2,
               feedback: [
                 "Counts are the classic use of the Laplace mechanism.",
-                "The scale is sensitivity / ε, which is 1/ε only when sensitivity is 1.",
+                "The scale is sensitivity / ε, and smaller ε means more noise, not less.",
                 "Correct: the unit of privacy is the learner, and an unbounded number of events per learner means unbounded sensitivity.",
-                "Only counts where each person contributes at most 1 have sensitivity 1.",
+                "Only counts where each person contributes at most 1 have sensitivity 1. This counts events, not learners.",
               ],
               explain: "Count learners, not events, or cap each learner's contribution. The sensitivity is then 1 or the cap respectively.",
             },
@@ -4203,9 +4302,9 @@ function createBudget(total) {
               prompt: "What has happened?",
               options: [
                 "The user has spent their personal budget, but other users are unaffected",
-                "The noise grows with each reload, so the average gets worse",
+                "The noise grows with each reload, so the average drifts further from the truth",
                 "Nothing: each answer is private, so the average is private",
-                "The total privacy loss is about ε = 20, and the average is close to the true count",
+                "About ε = 20 has been spent, and the average is near the true count",
               ],
               answer: 3,
               feedback: [
@@ -4244,17 +4343,17 @@ function createBudget(total) {
             type: "single",
             prompt: "A dashboard shows \"Learners in Data Science: 41\" and, with a filter, \"Learners in Data Science aged under 35: 40\". Both are above the threshold of 5. What can a viewer learn?",
             options: [
-              "That exactly one Data Science learner is 35 or over, which may identify them",
-              "Only the average age of the cohort",
+              "That exactly one Data Science learner is 35 or over",
+              "The average age of the cohort",
               "Nothing, because both counts are above the threshold",
-              "The names of all 41 learners",
+              "That most Data Science learners are under 35, but nobody in particular",
             ],
             answer: 0,
             feedback: [
-              "Correct: this is a differencing attack across overlapping filters.",
+              "Correct: this is a differencing attack across overlapping filters, and the one learner may be identifiable.",
               "No average is published; the difference reveals a group of one.",
               "Thresholds protect each cell, not the difference between related cells.",
-              "Counts alone do not reveal names, but the difference singles out one learner.",
+              "The difference is not harmless: it singles out one learner aged 35 or over.",
             ],
             explain: "Overlapping filters let viewers subtract counts. Limit filter combinations, check differences or use differential privacy.",
           },
@@ -4281,17 +4380,17 @@ HAVING ____ >= 3;`,
             options: [
               "It is a property of the mechanism that produces releases, not of a dataset",
               "Rounding and clamping a DP output weakens its guarantee",
-              "The ε values of releases about the same people add up under sequential composition",
-              "For a count of learners, the sensitivity is 1",
+              "Adding noise once makes every later query on the data private",
+              "A smaller ε gives more accurate releases",
             ],
-            answers: [0, 2, 3],
+            answers: [0],
             feedback: [
               "Correct: DP describes how outputs are produced.",
               "Post-processing does not weaken the guarantee.",
-              "Correct: which is why a privacy budget is needed.",
-              "Correct: one learner changes such a count by at most 1.",
+              "Each new noisy release spends more budget, and ε values for the same people add up under sequential composition.",
+              "Smaller ε means more noise: stronger privacy and less accurate releases.",
             ],
-            explain: "DP is a mechanism property; counts of people have sensitivity 1; post-processing is free; ε composes across releases.",
+            explain: "DP is a mechanism property; post-processing is free; each fresh release spends budget because ε composes; smaller ε trades accuracy for privacy.",
           },
           {
             type: "single",
@@ -4466,14 +4565,14 @@ SELECT * FROM analyst_grades WHERE grade IS NOT NULL;`,
               options: [
                 "Failed attempts to access data outside a user's role",
                 "The full contents of every record viewed",
-                "The declared purpose of a bulk export",
+                "A copy of each exported file, kept in the log for review",
                 "Which user viewed a learner's flag, and when",
               ],
-              answers: [0, 2, 3],
+              answers: [0, 3],
               feedback: [
                 "Correct: denied attempts can reveal misuse or misconfiguration.",
                 "Copying the data into the log creates a second, often less protected, copy.",
-                "Correct: purpose supports later review of whether access was justified.",
+                "Storing the exported data in the log duplicates it. Record who exported what, when and for which declared purpose instead.",
                 "Correct: individual record access is exactly what accountability needs.",
               ],
               explain: "Log actor, action, resource, time and purpose, including denied attempts, without duplicating the sensitive data itself.",
@@ -4541,7 +4640,7 @@ console.log(ageInDays("2026-09-01", "2026-12-01")); // 91
 With a 90-day schedule for raw events, a record created on 1 September is 91 days old on 1 December, so it is deleted.
 :::
 
-:::warning Common mistake
+:::warning A gap that defaults to keep
 Defaulting to "keep" when the schedule has no entry for a record type. That turns every gap in the inventory into indefinite retention. Unclassified data should raise a flag for review, not quietly survive.
 :::
 
@@ -4729,17 +4828,17 @@ Run a tabletop exercise each year: "an analyst's laptop with a pseudonymised ext
               type: "single",
               prompt: "Under GDPR Article 33, when must a controller generally notify the supervisory authority of a personal data breach?",
               options: [
-                "Only if more than 1,000 people are affected",
-                "Within 30 days, once the investigation is complete",
-                "Only if the data was special category data",
-                "Without undue delay and, where feasible, not later than 72 hours after becoming aware of it, unless it is unlikely to result in a risk to people",
+                "Within 72 hours, where more than 1,000 people's records are affected by the breach",
+                "Within 30 days of discovering it, once the internal investigation is complete and the facts are confirmed",
+                "Within 72 hours of the breach itself happening, whether or not the controller has yet become aware of it",
+                "Without undue delay and within 72 hours of awareness where feasible, unless risk is unlikely",
               ],
               answer: 3,
               feedback: [
                 "There is no numeric threshold; the test is risk to people.",
                 "The clock runs from awareness, not from the end of the investigation, and the deadline is 72 hours where feasible.",
-                "Any personal data breach can require notification if it poses a risk.",
-                "Correct: this is the Article 33(1) rule.",
+                "The 72-hour clock runs from when the controller becomes aware of the breach, not from when it happened.",
+                "Correct: this is the Article 33(1) rule. Notification is not needed if the breach is unlikely to result in a risk to people.",
               ],
               explain: "Article 33 sets the 72-hour expectation from awareness, with an exception for breaches unlikely to result in risk. Article 34 covers telling the people affected when the risk is high.",
             },
@@ -4753,13 +4852,176 @@ Run a tabletop exercise each year: "an analyst's laptop with a pseudonymised ext
           resources: [
             {
               title: "GDPR Article 33: Notification of a personal data breach to the supervisory authority",
-              url: "https://gdpr-info.eu/art-33-gdpr/",
-              note: "The 72-hour notification rule",
+              url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+              note: "Official text on EUR-Lex; see Article 33. The 72-hour notification rule",
             },
             {
               title: "GDPR Article 34: Communication of a personal data breach to the data subject",
-              url: "https://gdpr-info.eu/art-34-gdpr/",
-              note: "When affected people must be told",
+              url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+              note: "Official text on EUR-Lex; see Article 34. When affected people must be told",
+            },
+          ],
+        },
+        {
+          id: "access-function-and-audit-entries",
+          title: "Coding an access check that logs every decision",
+          objectives: [
+            "Implement a deny-by-default access check for individual learner data from a role table",
+            "Write an audit entry for every access decision, including refusals, without copying record contents",
+            "Test access rules with both permitted and refused cases",
+          ],
+          body: `Lesson 8.1 described least privilege and audit logs as policy. The capstone asks you to prove them in code: a tutor who requests a learner outside their tutor group must be refused, and the refusal must be logged without copying the learner's data. This lesson turns the role table into a small function you can test.
+
+## One function, two outputs
+
+Put every request for individual learner data through a single **access function**. Given who is asking, what they ask for and the tutor-group roster, it returns two things:
+
+- **allowed**: a yes or no decision;
+- **logEntry**: an audit record of the decision, written whether the answer is yes or no.
+
+Keeping the decision and the log in one place means no code path can grant access without leaving a trace. If the dashboard, the export job and the support lookup each made their own check, one of them would eventually forget to log.
+
+## Rules from the role table
+
+Derive the rules from the purpose register and Lesson 8.1's role table, and **deny by default**:
+
+- A **tutor** may view a learner only if the learner is in that tutor's own group on the roster.
+- A **learner** may view only their own records.
+- Every other role is refused here. The course team works with suppressed aggregates and the analyst with the pseudonymised view, so neither should come through a record-level route at all.
+- A request with no declared purpose is refused, because the audit trail could not show why the access was needed.
+
+Two details make the rules robust. First, look up the roster with an **own-property check** such as \`Object.hasOwn(roster, user.id)\`. A plain \`roster[user.id]\` treats inherited keys such as \`"constructor"\` as if they were tutors, the same trap as the ingestion allowlist in Module 2. Second, write the rule as "allowed only when a condition is met", not "denied when something looks wrong", so a role you forgot is refused rather than admitted.
+
+## What goes in the log entry
+
+Record the **actor**, their **role**, the **action**, the **resource**, the **learner reference**, the **declared purpose** and the **decision**. Record the learner as a reference or pseudonym, never as the record itself. The request may arrive with the flag, the grade or the notes attached; none of that belongs in the log. Denied attempts are the most important entries of all: they are how a review spots a tutor browsing other groups or a misconfigured role.
+
+:::example Worked example: a denied request
+Tutor t-07 teaches group B. A request arrives for learner-0042, who is in group A, to view the at-risk flag "for support". The function finds that learner-0042 is not in t-07's group and refuses. It returns \`allowed: false\` and a log entry naming t-07, the tutor role, the view action, the flag resource, learner-0042, the purpose "for support" and the denial. The flag's value never appears in the entry. The weekly access review later asks t-07's manager whether the request made sense.
+:::
+
+:::warning Common mistake
+Logging only successful views. A log that records grants but not refusals cannot show who tried to look where they should not, which is often the first sign of misuse or of a role that has been set up wrongly.
+:::
+
+## Testing it
+
+Write tests for the refusals as well as the grants: a tutor viewing their own tutee, a tutor viewing another group, a missing purpose, an unexpected role, an inherited key used as a user id, and a check that no record contents appear in the log. These are exactly the cases the capstone's access test asks you to demonstrate.`,
+          keyTerms: [
+            {
+              term: "Access function",
+              definition: "A single function that every request for individual learner data passes through, returning a decision and an audit entry.",
+            },
+            {
+              term: "Deny by default",
+              definition: "Writing access rules so that anything not explicitly allowed is refused, including roles nobody thought about.",
+            },
+          ],
+          exercise: {
+            type: "code",
+            language: "javascript",
+            title: "Deny, log, never copy",
+            prompt: `Implement \`canAccess(user, request, roster)\` for Larkspur's tutor dashboard.
+
+- \`user\` is \`{ id, role }\`. \`request\` is \`{ learnerRef, resource, purpose }\` and may also carry a \`record\` with the learner's data. \`roster\` maps each tutor's id to an array of the learner references in their group.
+- Allow a \`"tutor"\` only if \`roster\` has an **own** entry for the tutor's id that includes \`request.learnerRef\`. Allow a \`"learner"\` only if \`user.id === request.learnerRef\`. Refuse every other role.
+- Refuse any request whose \`purpose\` is missing or blank.
+- Return \`{ allowed, logEntry }\`, where \`logEntry\` is \`{ actor, role, action: "view", resource, learnerRef, purpose, allowed }\`. The log entry must never contain the record or any of its contents.`,
+            starter: `function canAccess(user, request, roster) {
+  // 1. Work out the purpose; refuse if it is missing or blank
+  // 2. Decide: tutors see their own group, learners see themselves, everyone else is refused
+  // 3. Build the log entry from the request's reference fields, never from request.record
+  return { allowed: false, logEntry: {} };
+}`,
+            solution: `function canAccess(user, request, roster) {
+  const purpose = typeof request.purpose === "string" ? request.purpose.trim() : "";
+  let allowed = false;
+  if (purpose) {
+    if (user.role === "tutor") {
+      allowed = Object.hasOwn(roster, user.id) && roster[user.id].includes(request.learnerRef);
+    } else if (user.role === "learner") {
+      allowed = user.id === request.learnerRef;
+    }
+  }
+  const logEntry = {
+    actor: user.id,
+    role: user.role,
+    action: "view",
+    resource: request.resource,
+    learnerRef: request.learnerRef,
+    purpose,
+    allowed,
+  };
+  return { allowed, logEntry };
+}`,
+            tests: [
+              {
+                name: "a tutor can view their own tutee",
+                check: "canAccess({ id: \"t-07\", role: \"tutor\" }, { learnerRef: \"learner-0042\", resource: \"flag\", purpose: \"support\" }, { \"t-07\": [\"learner-0042\"] }).allowed === true",
+              },
+              {
+                name: "a tutor is refused a learner in another group",
+                check: "canAccess({ id: \"t-07\", role: \"tutor\" }, { learnerRef: \"learner-0099\", resource: \"flag\", purpose: \"support\" }, { \"t-07\": [\"learner-0042\"], \"t-08\": [\"learner-0099\"] }).allowed === false",
+              },
+              {
+                name: "a refusal is still logged with actor, learner and decision",
+                check: "(() => { const r = canAccess({ id: \"t-07\", role: \"tutor\" }, { learnerRef: \"learner-0099\", resource: \"flag\", purpose: \"support\" }, { \"t-07\": [\"learner-0042\"] }); const e = r.logEntry; return e.actor === \"t-07\" && e.role === \"tutor\" && e.action === \"view\" && e.resource === \"flag\" && e.learnerRef === \"learner-0099\" && e.purpose === \"support\" && e.allowed === false; })()",
+              },
+              {
+                name: "the log entry never contains the record's contents",
+                check: "(() => { const r = canAccess({ id: \"t-07\", role: \"tutor\" }, { learnerRef: \"learner-0042\", resource: \"flag\", purpose: \"support\", record: { flag: \"at risk\", grade: 41 } }, { \"t-07\": [\"learner-0042\"] }); const s = JSON.stringify(r.logEntry); return r.allowed === true && !s.includes(\"at risk\") && !s.includes(\"41\") && !Object.hasOwn(r.logEntry, \"record\"); })()",
+              },
+              {
+                name: "a missing or blank purpose is refused",
+                check: "canAccess({ id: \"t-07\", role: \"tutor\" }, { learnerRef: \"learner-0042\", resource: \"flag\", purpose: \"  \" }, { \"t-07\": [\"learner-0042\"] }).allowed === false && canAccess({ id: \"t-07\", role: \"tutor\" }, { learnerRef: \"learner-0042\", resource: \"flag\" }, { \"t-07\": [\"learner-0042\"] }).allowed === false",
+              },
+              {
+                name: "learners see only themselves and other roles are refused",
+                check: "canAccess({ id: \"learner-0042\", role: \"learner\" }, { learnerRef: \"learner-0042\", resource: \"flag\", purpose: \"own view\" }, {}).allowed === true && canAccess({ id: \"learner-0042\", role: \"learner\" }, { learnerRef: \"learner-0043\", resource: \"flag\", purpose: \"own view\" }, {}).allowed === false && canAccess({ id: \"a-01\", role: \"analyst\" }, { learnerRef: \"learner-0042\", resource: \"flag\", purpose: \"analysis\" }, {}).allowed === false",
+              },
+              {
+                name: "inherited keys such as constructor are not treated as tutors",
+                check: "(() => { try { return [\"constructor\", \"toString\", \"__proto__\"].every((id) => canAccess({ id, role: \"tutor\" }, { learnerRef: \"learner-0042\", resource: \"flag\", purpose: \"support\" }, { \"t-07\": [\"learner-0042\"] }).allowed === false); } catch (e) { return false; } })()",
+              },
+            ],
+            hints: [
+              "Start with allowed = false and only set it to true inside the two permitted branches.",
+              "Object.hasOwn(roster, user.id) is false for \"constructor\" even though roster.constructor exists.",
+              "Build logEntry field by field from user and request; do not spread the request into it.",
+            ],
+          },
+          check: [
+            {
+              type: "scenario",
+              scenario: "A tutor asks the dashboard for the at-risk flag of a learner who is not in their tutor group. The access function refuses the request.",
+              prompt: "What should the access function write to the audit log?",
+              options: [
+                "An entry naming the tutor, learner reference, resource, purpose and the refusal",
+                "Nothing, because the refusal means no data was disclosed",
+                "A copy of the requested record, so reviewers can see exactly what was at risk",
+                "An entry once the same tutor has been refused three times in one day",
+              ],
+              answer: 0,
+              feedback: [
+                "Correct: refusals are how reviews spot browsing or misconfigured roles, and the entry needs references, not contents.",
+                "Refused attempts are among the most useful entries: they can reveal misuse or a role set up wrongly.",
+                "Copying the record into the log creates a second, often less protected, copy of learner data.",
+                "Waiting for repeats hides single attempts that a review should see; log every decision.",
+              ],
+              explain: "Log every access decision, granted or refused, with actor, role, action, resource, learner reference, purpose and outcome, and never the record's contents.",
+            },
+          ],
+          takeaways: [
+            "Route every request for individual learner data through one access function that returns a decision and an audit entry.",
+            "Deny by default: allow only the cases the role table permits, and refuse requests with no declared purpose.",
+            "Log refusals as well as grants, using references rather than record contents.",
+            "Use own-property checks for lookups such as rosters so inherited keys cannot pass.",
+          ],
+          resources: [
+            {
+              title: "GDPR Article 32: Security of processing",
+              url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+              note: "Official text on EUR-Lex; see Article 32 on appropriate technical and organisational measures",
             },
           ],
         },
@@ -4772,17 +5034,17 @@ Run a tabletop exercise each year: "an analyst's laptop with a pseudonymised ext
             scenario: "Larkspur's analysts have read access to the base `students` table \"in case they need it\", although their purpose needs only pseudonymised grades.",
             prompt: "Which change best applies least privilege?",
             options: [
-              "Grant analysts access to a pseudonymised view only, and remove base-table access",
+              "Give analysts a pseudonymised view only and remove base-table access",
               "Ask analysts to promise not to look at names",
-              "Encrypt the students table at rest",
-              "Give every analyst a separate copy of the students table",
+              "Encrypt the students table at rest and rotate the key regularly",
+              "Give each analyst a filtered copy of the table without names",
             ],
             answer: 0,
             feedback: [
               "Correct: the view exposes exactly what the purpose needs and nothing else.",
               "A promise is not a technical control and cannot be audited.",
               "Encryption at rest does not restrict what authorised users can see.",
-              "Copies multiply the exposure rather than reducing it.",
+              "Copies multiply the exposure, and removing names alone leaves other identifiers in place.",
             ],
             explain: "Least privilege means granting only what the role's purpose needs. A pseudonymised view enforces that inside the database.",
           },
@@ -4820,24 +5082,24 @@ Run a tabletop exercise each year: "an analyst's laptop with a pseudonymised ext
   return ageDays > limit ? "remove" : "keep";
 }`,
             answerLine: 3,
-            fix: "  if (!(record.type in schedule)) return \"review\";",
-            explain: "Defaulting a missing period to Infinity silently keeps unclassified records forever. Unscheduled types should be flagged for review.",
+            fix: "  if (!Object.hasOwn(schedule, record.type)) return \"review\"; const limit = schedule[record.type];",
+            explain: "Defaulting a missing period to Infinity silently keeps unclassified records forever. Unscheduled types should be flagged for review, and the corrected line must still define limit for the next line. Object.hasOwn also stops inherited keys such as \"constructor\" from counting as scheduled.",
           },
           {
             type: "single",
             prompt: "A vendor's terms allow it to use your learners' data to train models it sells to other institutions. What does this suggest?",
             options: [
-              "This is required for the dashboard to work",
-              "The vendor determines its own purposes for that processing, which goes beyond acting only on your instructions",
-              "The vendor is a processor, so nothing needs checking",
-              "It is acceptable as long as the data is encrypted",
+              "Model training is a normal processor service that improves the dashboard",
+              "The vendor sets its own purposes, beyond acting on your instructions",
+              "The vendor remains a processor, because it uses just the data you gave it",
+              "It is acceptable if the data is pseudonymised before the vendor trains on it",
             ],
             answer: 1,
             feedback: [
-              "Your dashboard does not need models trained for other customers.",
+              "Your dashboard does not need models trained for other customers; that serves the vendor's own product.",
               "Correct: deciding its own purposes points towards a controller role for that processing, which needs scrutiny and may be unacceptable.",
-              "A processor acts only on documented instructions; product training for others is the vendor's own purpose.",
-              "Encryption does not change whether the purpose is legitimate.",
+              "A processor acts only on documented instructions; product training for others is the vendor's own purpose, whatever data it uses.",
+              "Pseudonymising first does not change whether the purpose is legitimate, and for you, holding the key, the data is still personal data.",
             ],
             explain: "Under Article 28 a processor acts on documented instructions. Using data for its own products is a red flag to resolve in the contract and the DPIA.",
           },
@@ -5033,16 +5295,16 @@ Generate the notice from the purpose register and retention schedule, so that it
               scenario: "A college offers an \"opt out of analytics\" switch that hides the learner's dashboard but keeps collecting and processing the same data for tutors.",
               prompt: "What is wrong with this design?",
               options: [
-                "Opt-outs are never allowed in education",
+                "Opt-outs are not appropriate for analytics run under public task",
                 "The switch should be on by default",
-                "The opt-out does not stop the processing it appears to control, which is misleading",
-                "Nothing: hiding the dashboard is what opt-out means",
+                "It does not stop the processing it appears to control",
+                "Nothing, because the learner no longer sees the dashboard they opted out of",
               ],
               answer: 2,
               feedback: [
-                "Opt-outs are appropriate for non-essential analytics.",
+                "Opt-outs are appropriate for non-essential analytics, whatever the lawful basis.",
                 "The default is not the core problem; the switch does not do what it says.",
-                "Correct: an opt-out must change the processing, and the notice must say exactly what it covers.",
+                "Correct: an opt-out must change the processing, and the notice must say exactly what it covers. Otherwise it is misleading.",
                 "Learners reasonably expect opting out to stop the analytics, not only the display.",
               ],
               explain: "Choices must be real: an opt-out should stop the relevant processing, and the notice must be honest about what remains essential.",
@@ -5057,8 +5319,8 @@ Generate the notice from the purpose register and retention schedule, so that it
           resources: [
             {
               title: "GDPR Article 12: Transparent information, communication and modalities",
-              url: "https://gdpr-info.eu/art-12-gdpr/",
-              note: "Clear and plain language, especially for children",
+              url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+              note: "Official text on EUR-Lex; see Article 12. Clear and plain language, especially for children",
             },
           ],
         },
@@ -5107,7 +5369,7 @@ The redesign answers the actual teaching question, which is whether learners are
 
 Suppressed cells need an explicit, accessible label, not an empty space, so screen reader users and people reading exports understand that the value is withheld for privacy rather than missing. Where values are noisy, say so in the legend, and avoid charts that imply precision, such as many decimal places or tiny differences shown with strong colour contrasts. Where you show a range, show it in text as well as visually.
 
-:::warning Common mistake
+:::warning The convenience toggle
 Adding a "show individual learners" toggle to every aggregate chart "for convenience". It turns every group view into an individual view for every user with access to the chart. Individual views should be separate, role-restricted and logged.
 :::
 
@@ -5174,15 +5436,15 @@ Write the dashboard specification as a table of panels with question, decision, 
               type: "single",
               prompt: "Why replace an \"engagement leaderboard\" with on-time submission rates per tutorial group?",
               options: [
-                "Tutorial groups never contain small numbers of learners",
-                "Submission rates are always more accurate than any other metric",
+                "Submission rates per group can be published without any small-cell checks",
+                "Submission data is more accurate than clickstream engagement data",
                 "Leaderboards are technically harder to build",
-                "It answers the teaching question without ranking or exposing individual learners",
+                "It answers the teaching question without ranking or exposing individuals",
               ],
               answer: 3,
               feedback: [
-                "Groups can be small, which is why suppression still applies.",
-                "Accuracy varies; the point is purpose and proportionality.",
+                "Groups can be small, so suppression still applies.",
+                "Accuracy is not the point; the redesign keeps the purpose and removes the ranking.",
                 "Leaderboards are easy to build; the problem is their effect on learners.",
                 "Correct: the redesign keeps the purpose and removes the harm of ranking.",
               ],
@@ -5212,7 +5474,8 @@ Write the dashboard specification as a table of panels with question, decision, 
 - **Data and features.** Which inputs are used, and could any act as proxies for protected characteristics? Study times, postcodes and device types can all correlate with income, caring responsibilities or disability.
 - **Performance by group.** Does the model make more errors, or different kinds of errors, for some groups?
 - **Use and safeguards.** Who sees the output, what they may and may not do with it, and how learners can contest it.
-- **Legal context.** Under EU GDPR Article 22, decisions based solely on automated processing with legal or similarly significant effects carry specific restrictions and safeguards; UK rules were restructured in 2025. A human-in-the-loop design keeps the model's output as one input into a human decision.
+- **Legal context.** Under EU GDPR Article 22, decisions based solely on automated processing with legal or similarly significant effects carry specific restrictions and safeguards; in the UK, the Data (Use and Access) Act 2025 replaced Article 22 with Articles 22A to 22D from 5 February 2026. A human-in-the-loop design keeps the model's output as one input into a human decision.
+- **EU AI Act.** An AI system that evaluates learning outcomes, or steers learning with them, is listed as high-risk in Annex III, point 3, of the AI Act (Regulation (EU) 2024/1689), which brings duties such as risk management, data governance, human oversight and documentation. Inferring learners' emotions in an education institution is prohibited by Article 5(1)(f), except for medical or safety reasons. Ask your legal adviser whether your model is in scope and which application dates apply now.
 - **Monitoring.** How performance and fairness will be checked each term, and what triggers a pause.
 
 ## Auditing for unequal error
@@ -5254,7 +5517,7 @@ function rates(rows) {
 
 When groups have different underlying rates of needing support, it is generally not possible to equalise every fairness metric at once. Teams must decide which errors matter most in their context, for example avoiding stigmatising false positives, and document that choice. Small groups make rates unstable, so report group sizes and treat differences in tiny groups with caution.
 
-Auditing for bias may itself require processing data about protected characteristics, some of it special category data. That use needs its own justification in the DPIA, strict access control and separation from the operational model, and it should use the minimum data for the audit.
+Auditing for bias may itself require processing data about protected characteristics, some of it special category data. Recording a reason in the DPIA is not enough on its own: the Article 9(1) prohibition still applies, so the processing needs one of the Article 9(2) conditions. In the UK, the Data Protection Act 2018 sets out conditions such as "equality of opportunity or treatment" (Schedule 1, paragraph 8), which covers data on racial or ethnic origin, religious or philosophical beliefs, health and sexual orientation. In the EU, Article 10(5) of the AI Act lets providers of high-risk AI systems exceptionally process special category data for bias detection and correction, under strict conditions. Which condition fits is a question for your data protection officer. Record it in the DPIA, keep the audit data under strict access control and separate from the operational model, and use the minimum data the audit needs.
 
 :::warning Common mistake
 Removing protected characteristics from the model's inputs and declaring it fair. Other features can act as proxies, and without group data you cannot even measure whether the model treats groups differently. "Fairness through unawareness" is not an audit.
@@ -5359,17 +5622,17 @@ function maxGap(audit, metric) {
               scenario: "An at-risk model has the same false negative rate for two groups, but a false positive rate of 0.10 for one and 0.30 for the other.",
               prompt: "What does this mean for learners?",
               options: [
-                "Both groups' struggling learners are found equally often, but learners in the second group are wrongly flagged three times as often",
+                "Struggling learners are found equally, but the second group gets three times the false alarms",
                 "The model is fair because overall accuracy is the same",
-                "There is no disparity because false positives do not harm anyone",
-                "The second group's struggling learners are missed more often",
+                "There is no disparity, because false positives lead to supportive contact",
+                "The second group's struggling learners are missed three times as often as the first group's",
               ],
               answer: 0,
               feedback: [
                 "Correct: equal FNR, unequal FPR means unequal false alarms and the stigma that comes with them.",
                 "Equal overall accuracy can hide very different error patterns by group.",
-                "False positives bring unnecessary interventions, labels and changed expectations.",
-                "Missed learners are measured by FNR, which is equal here.",
+                "False positives bring unnecessary interventions, labels and changed expectations, even when the contact is supportive.",
+                "Missed learners are measured by FNR, which is equal here. The threefold gap is in false positives.",
               ],
               explain: "Compare error types by group. Unequal false positive rates mean some learners bear more of the cost of wrong flags.",
             },
@@ -5383,8 +5646,8 @@ function maxGap(audit, metric) {
           resources: [
             {
               title: "GDPR Article 22: Automated individual decision-making, including profiling",
-              url: "https://gdpr-info.eu/art-22-gdpr/",
-              note: "EU rules on solely automated decisions with significant effects",
+              url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+              note: "Official text on EUR-Lex; see Article 22. EU rules on solely automated decisions with significant effects",
             },
           ],
         },
@@ -5410,7 +5673,7 @@ function maxGap(audit, metric) {
 
 **5. DPIA.** Required for likely high-risk processing; contains a description, necessity and proportionality, risks and measures. Score risks as likelihood × severity before and after mitigation, and escalate residual high risks. The best outcomes change the design.
 
-**6. De-identification.** Pseudonymise with a keyed hash such as HMAC; plain hashes of emails fall to dictionary attacks, and pseudonymised data is still personal data. Measure k-anonymity, know its limits, and improve it with generalisation and suppression.
+**6. De-identification.** Pseudonymise with a keyed hash such as HMAC; plain hashes of emails fall to dictionary attacks, and pseudonymised data remains personal data for you as the key holder. Measure k-anonymity, know its limits, and improve it with generalisation and suppression.
 
 **7. Safe aggregates.** Suppress small cells, with complementary suppression where totals appear, and watch for differencing. Enforce thresholds in SQL on the right count. Differential privacy adds Laplace noise with scale sensitivity / ε, with the learner as the unit of privacy, under a privacy budget.
 
@@ -5476,19 +5739,19 @@ function maxGap(audit, metric) {
               type: "multi",
               prompt: "Which statements summarise the course's approach correctly? Select all that apply.",
               options: [
-                "Differential privacy guarantees depend on the unit of privacy, ε and budget accounting",
-                "Pseudonymised data is still personal data",
+                "Differential privacy protects a dataset once noise has been added to it",
+                "Consent is usually the strongest lawful basis for compulsory analytics",
                 "A k-anonymous table is guaranteed to be anonymous",
                 "Purpose comes first and drives minimisation, access, retention and transparency",
               ],
-              answers: [0, 1, 3],
+              answers: [3],
               feedback: [
-                "Correct: a DP claim without these details cannot be evaluated.",
-                "Correct: it can be re-attributed with additional information.",
+                "Differential privacy is a property of the mechanism that produces releases, and its guarantee depends on the unit of privacy, ε and budget accounting. It is not a state a dataset reaches.",
+                "The course argues the opposite: where learners depend on the institution, consent is often not freely given, so another basis is usually more appropriate.",
                 "k-anonymity is one measurable property with known limits, not a guarantee of anonymity.",
                 "Correct: every control in the course depends on a declared purpose.",
               ],
-              explain: "Purpose drives everything; pseudonymisation and k-anonymity reduce risk without guaranteeing anonymity; DP guarantees are precise but depend on their parameters.",
+              explain: "Purpose drives everything; consent is often a weak basis where learners depend on the institution; k-anonymity reduces risk without guaranteeing anonymity; DP is a property of a release mechanism and depends on its parameters.",
             },
           ],
           takeaways: [
@@ -5507,7 +5770,7 @@ function maxGap(audit, metric) {
             prompt: "Which notice sentence best meets Article 12's call for clear and plain language?",
             options: [
               "Data may be processed for purposes connected with the provision of educational services",
-              "Your personal tutor sees whether you have submitted assignments on time, so they can offer help if you fall behind",
+              "Your tutor sees if you submit on time, so they can offer help if you fall behind",
               "Personal data is processed in accordance with applicable legislation",
               "We use your data to improve learning",
             ],
@@ -5526,15 +5789,17 @@ function maxGap(audit, metric) {
             options: [
               "Successful challenges feed into reviewing the rule or model",
               "A named role reviews the request within a stated time",
-              "The learner can see the flag and the signals behind it",
+              "The learner is shown the flag once the review has finished",
               "Learners must first get their tutor's permission to complain",
+              "An automatic reply confirms the flag once the system rechecks it",
             ],
-            answers: [0, 1, 2],
+            answers: [0, 1],
             feedback: [
               "Correct: patterns of errors should improve the system.",
               "Correct: accountability needs an owner and a timescale.",
-              "Correct: you cannot contest what you cannot see.",
+              "Learners need to see the flag and the signals behind it before the review, because you cannot contest what you cannot see.",
               "A gatekeeper discourages challenges, especially when the tutor is involved.",
+              "Re-running the same system is not a review. A contest route needs a human who can overturn the flag.",
             ],
             explain: "Contestability needs visibility, an accessible route, timely human review and a feedback loop.",
           },
@@ -5543,16 +5808,16 @@ function maxGap(audit, metric) {
             scenario: "A model is 85% accurate for both full-time and part-time learners. Its false positive rate is 0.08 for full-time and 0.24 for part-time learners.",
             prompt: "What should the ethics review conclude?",
             options: [
-              "The model should be launched and reviewed after a year",
-              "False positive rates do not matter for supportive interventions",
-              "Part-time learners bear three times the rate of wrong flags; investigate features such as time-of-day before any launch",
+              "Launch, then monitor the false positive gap and review it after a year",
+              "Wrong flags matter little here, because the interventions are supportive",
+              "Part-time learners get three times the wrong flags; investigate features first",
               "The model is fair because accuracy is equal",
             ],
             answer: 2,
             feedback: [
               "A known disparity should be addressed before launch, not after a year of harm.",
               "Wrong flags bring stigma and changed expectations even when the intervention is supportive.",
-              "Correct: equal accuracy hides unequal error types, and proxy features are a likely cause.",
+              "Correct: equal accuracy hides unequal error types, and proxy features such as time-of-day are a likely cause. Investigate before any launch.",
               "Equal accuracy does not imply equal treatment.",
             ],
             explain: "Audit error types by group. A large false positive disparity is a reason to fix the model before use.",
@@ -5773,32 +6038,39 @@ This is a design and engineering exercise, not legal advice. Where a legal quest
         scenario: "A course team asks which lecture videos learners abandon early so they can re-edit them. An engineer proposes per-learner viewing histories visible to all tutors.",
         prompt: "What is the most proportionate design?",
         options: [
-          "Daily emails to learners who stop videos early",
+          "Automatic daily emails prompting learners who stop videos early to return",
           "A leaderboard of learners by minutes watched",
-          "Per-learner viewing histories for all tutors",
-          "Aggregated per-video completion rates for the course team, with small groups suppressed",
+          "Per-learner viewing histories, visible to each learner's own tutor",
+          "Aggregated per-video completion rates, with small groups suppressed",
         ],
         answer: 3,
         feedback: [
           "This is prescriptive action on individuals that the purpose does not require.",
           "Rankings answer no course-improvement question and expose individuals.",
-          "Individual histories exceed what the question needs and add surveillance.",
-          "Correct: a descriptive aggregate answers the course-improvement question.",
+          "Limiting who sees them helps, but individual histories still exceed what a re-editing question needs.",
+          "Correct: a descriptive aggregate for the course team answers the course-improvement question.",
         ],
         explain: "Choose the least intrusive analysis that answers the actual question; here, aggregated descriptive statistics.",
       },
       {
         type: "multi",
-        prompt: "Which harms can arise from learning analytics even when the data is perfectly secure? Select all that apply.",
-        options: ["External breach", "Chilling effects", "Function creep", "Biased profiling"],
-        answers: [1, 2, 3],
-        feedback: [
-          "A breach is a failure of security by definition.",
-          "Correct: measurement changes behaviour regardless of security.",
-          "Correct: reuse for new purposes happens inside the institution.",
-          "Correct: a biased model harms through normal use.",
+        prompt: "Which of these risks do security controls such as encryption and access logging mainly address? Select all that apply.",
+        options: [
+          "A stolen laptop holding an unencrypted export",
+          "An attacker reading the warehouse with a leaked password",
+          "Learners posting less because they feel watched",
+          "Attendance data later reused for discipline",
+          "A model that wrongly flags one group more often",
         ],
-        explain: "Only breaches are mainly a security problem; the other harms come from authorised, intended use.",
+        answers: [0, 1],
+        feedback: [
+          "Correct: this is a breach, and encryption at rest and access controls reduce it.",
+          "Correct: this is unauthorised access, which access control, monitoring and logging address.",
+          "A chilling effect comes from authorised, intended measurement, so security controls do not remove it.",
+          "Function creep happens inside the institution through authorised use; it needs purpose limits and governance.",
+          "Bias arises from normal use of the model; it needs fairness audits, not security controls.",
+        ],
+        explain: "Only breaches are mainly a security problem. Chilling effects, function creep and biased profiling come from authorised, intended use, so they need design and governance controls.",
       },
       {
         type: "single",
@@ -5819,7 +6091,7 @@ This is a design and engineering exercise, not legal advice. Where a legal quest
         prompt: "According to the FTC's COPPA guidance on schools, what is the position?",
         options: [
           "The school's consent covers any use the vendor lists in its terms",
-          "The school's consent is limited to the educational context and does not cover the operator's commercial use",
+          "School consent covers only the educational context, not the operator's commercial use",
           "COPPA does not apply because a school is involved",
           "It is allowed if the ads are age-appropriate",
         ],
@@ -5834,21 +6106,21 @@ This is a design and engineering exercise, not legal advice. Where a legal quest
       },
       {
         type: "single",
-        prompt: "Under FERPA, who generally holds the rights over a 19-year-old university student's education records?",
+        prompt: "A 16-year-old takes a dual-enrolment course at a community college while still attending high school. Under FERPA, who generally holds the rights over the college's records of that course?",
         options: [
-          "The university's analytics vendor",
-          "Nobody, because the student is an adult",
-          "The student",
-          "The parents",
+          "Her parents, because she is still under 18",
+          "The college, because it maintains the records",
+          "The student, as she is attending a postsecondary institution",
+          "Her parents, because she is also still enrolled at her high school",
         ],
         answer: 2,
         feedback: [
-          "A vendor acting as a school official holds no FERPA rights over the records.",
-          "FERPA rights continue; they belong to the eligible student.",
-          "Correct: rights transfer to the eligible student at 18 or on attending a postsecondary institution.",
-          "Parents' rights transfer to the student once they become an eligible student.",
+          "Age is not the only trigger: rights transfer at 18 or on attending a postsecondary institution at any age.",
+          "The institution maintains the records, but the FERPA rights belong to the parent or eligible student.",
+          "Correct: attending a postsecondary institution makes her an eligible student for those records, whatever her age.",
+          "Her high school enrolment does not change who holds rights over the college's records; attending the college makes her an eligible student for them.",
         ],
-        explain: "An eligible student, 18 or in postsecondary education, holds FERPA rights over their own records.",
+        explain: "A student becomes an eligible student at 18 or on attending a postsecondary institution at any age. Check how your institution handles dual enrolment with its FERPA lead.",
       },
       {
         type: "fill",
@@ -5884,38 +6156,38 @@ This is a design and engineering exercise, not legal advice. Where a legal quest
         type: "single",
         prompt: "Why does keyed hashing (HMAC) protect pseudonyms where a plain SHA-256 hash of an email does not?",
         options: [
-          "HMAC encrypts the email so it can be decrypted later",
-          "SHA-256 is not a real hash function",
-          "HMAC outputs are longer, so they cannot be compared",
-          "Without the secret key, an attacker cannot compute the pseudonym for guessed emails",
+          "HMAC encrypts the email, so the key holder can read it back",
+          "SHA-256 has known collisions that let attackers reverse it",
+          "HMAC adds a random salt to each email, so equal emails produce different outputs",
+          "Without the key, an attacker cannot hash guessed emails to match",
         ],
         answer: 3,
         feedback: [
           "HMAC is not encryption and cannot be decrypted.",
-          "SHA-256 is a standard cryptographic hash; the issue is guessable inputs.",
-          "Length is irrelevant; outputs can be compared regardless.",
-          "Correct: the dictionary attack needs the ability to hash guesses, which the key prevents.",
+          "SHA-256 has no known practical collisions and cannot be reversed; the issue is guessable inputs.",
+          "HMAC is deterministic: the same email and key always give the same pseudonym, which is what makes joins possible.",
+          "Correct: the dictionary attack needs the ability to hash guesses, which the secret key prevents.",
         ],
         explain: "Keyed hashing defeats dictionary attacks as long as the key stays secret.",
       },
       {
         type: "scenario",
-        scenario: "A released table is 5-anonymous on age band, district and programme. In one class of five learners, all five failed the module.",
-        prompt: "What does this illustrate?",
+        scenario: "A college releases a table of support uptake that is 3-anonymous on programme and age band. In the class for Nursing learners aged 40 and over, all three learners receive mental-health support.",
+        prompt: "Which change most directly addresses this weakness?",
         options: [
-          "Attribute disclosure through a homogeneous class, a limit of k-anonymity",
-          "That k should be lowered to 1",
-          "That the table is fully anonymous",
-          "A breach of encryption",
+          "Require at least two distinct support values in every class",
+          "Raise k from 3 to 5 and change nothing else",
+          "Encrypt the released file before publishing it",
+          "Replace programme names with codes in the released table",
         ],
         answer: 0,
         feedback: [
-          "Correct: anyone known to be in the class is known to have failed.",
-          "Lowering k makes singling out easier, not harder.",
-          "k-anonymity does not guarantee anonymity of sensitive attributes.",
-          "No encryption is involved.",
+          "Correct: this is l-diversity. Requiring variety in the sensitive value stops a class from revealing it for everyone in it.",
+          "A larger class can still share one sensitive value, so raising k does not guarantee protection against homogeneity.",
+          "Encryption protects the file in storage and transit, not what its intended readers can infer from it.",
+          "Codes hide labels, not the pattern: anyone who knows a learner's programme and age band still learns their support status.",
         ],
-        explain: "k-anonymity prevents singling out a row, not learning a value shared by the whole class. l-diversity addresses this.",
+        explain: "k-anonymity prevents singling out a row, not learning a value shared by a whole class. l-diversity, which requires variety in sensitive values within each class, addresses homogeneity.",
       },
       {
         type: "code",
@@ -5930,16 +6202,21 @@ ____ COUNT(grade) >= 5;`,
       },
       {
         type: "single",
-        prompt: "For a count of learners with sensitivity 1, what Laplace scale corresponds to ε = 0.2?",
-        options: ["0.2", "5", "0.5", "2"],
+        prompt: "A count of events is published where each learner's contribution is capped at 3 events. Using b = sensitivity / ε, what Laplace scale does it need at ε = 0.5?",
+        options: [
+          "2",
+          "6",
+          "1.5",
+          "0.17",
+        ],
         answer: 1,
         feedback: [
-          "That is ε, not the scale.",
-          "Correct: b = 1 / 0.2 = 5, with a 95% bound of about ±15.",
-          "That would be the scale at ε = 2.",
-          "That would be the scale at ε = 0.5.",
+          "That is 1 / 0.5, which assumes sensitivity 1. With a cap of 3, one learner can change the count by up to 3.",
+          "Correct: the cap makes the sensitivity 3, so b = 3 / 0.5 = 6.",
+          "That multiplies the cap by ε instead of dividing by it.",
+          "That divides ε by the sensitivity, which inverts the formula.",
         ],
-        explain: "The Laplace scale is sensitivity / ε.",
+        explain: "Capping each learner's contribution bounds the sensitivity at the cap. Here b = 3 / 0.5 = 6.",
       },
       {
         type: "multi",
@@ -5949,6 +6226,7 @@ ____ COUNT(grade) >= 5;`,
           "Legal holds as documented exceptions",
           "Deletion that reaches derived data, backups and vendor copies",
           "Keeping unscheduled record types indefinitely by default",
+          "Immediate deletion when a learner leaves, even if a legal hold applies",
         ],
         answers: [0, 1, 2],
         feedback: [
@@ -5956,27 +6234,28 @@ ____ COUNT(grade) >= 5;`,
           "Correct: holds pause deletion for specific records only.",
           "Correct: deletion must follow the data wherever it went.",
           "Unscheduled types should be flagged for review, not kept by default.",
+          "A legal hold pauses deletion for the records it covers; deleting them anyway can breach the hold.",
         ],
         explain: "Retention needs a schedule, full-reach deletion, documented holds and review of unclassified data.",
       },
       {
         type: "scenario",
-        scenario: "An at-risk model shows equal overall accuracy for two groups, but its false positive rate is 0.3 for part-time learners and 0.1 for full-time learners.",
+        scenario: "An at-risk model has the same false positive rate for learners with and without a declared disability, but it misses 40% of struggling disabled learners and 15% of other struggling learners.",
         prompt: "What should happen before launch?",
         options: [
-          "Hide the false positive rates from the ethics board",
-          "Launch, because accuracy is equal",
-          "Investigate likely proxy features, address the disparity and document the trade-offs",
-          "Remove the part-time learners from the dataset",
+          "Launch, because the false positive rates are equal across both groups",
+          "Find out why disabled learners are missed, and fix it first",
+          "Launch, because missed learners are not flagged, so they come to no harm",
+          "Remove disability from the model's inputs, then launch without more checks",
         ],
-        answer: 2,
+        answer: 1,
         feedback: [
-          "Concealing results defeats the purpose of ethics review.",
-          "Equal accuracy can hide unequal error types.",
-          "Correct: unequal false alarms mean one group bears more stigma; fix it before use.",
-          "Excluding a group removes them from support and hides the problem.",
+          "Equal false positive rates can hide unequal false negative rates; this model fails one group far more often.",
+          "Correct: missed learners lose support they need, and the gap falls on disabled learners. Investigate proxies and data quality, address the gap and record the trade-offs before use.",
+          "Being missed is a harm: those learners do not get the support the system exists to offer.",
+          "Dropping the attribute does not remove proxies for it, and it makes the gap harder to audit. Re-audit after any change.",
         ],
-        explain: "Audit error types by group and act on disparities before deployment.",
+        explain: "Audit both error types by group. A large false negative gap means one group is denied support, so fix it before deployment. Using disability data for the audit itself needs an Article 9(2) condition.",
       },
       {
         type: "short",

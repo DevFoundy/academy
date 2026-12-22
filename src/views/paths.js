@@ -2,7 +2,7 @@
 import { esc, formatHours, icon } from "../core/dom.js";
 import { CATALOG_BY_ID } from "../data/loader.js";
 import { PATHWAYS, PATHWAY_BY_ID } from "../data/pathways.js";
-import { pathwayProgress, courseProgress } from "../core/progress.js";
+import { pathwayProgress, pathwayAvailability } from "../core/progress.js";
 import { breadcrumbs, progressBar, arrow, schoolChip, levelChip } from "../components/ui.js";
 import { coverSvg } from "../data/covers.js";
 import { AUDIENCES, audienceOfPathway } from "../core/search.js";
@@ -17,12 +17,13 @@ export function pathList({ main, store }) {
   const state = store.get();
   const card = (p) => {
     const prog = pathwayProgress(p, CATALOG_BY_ID, state);
-    const hours = prog.steps.reduce((s, x) => s + (x.course?.hours || 0), 0);
+    const hours = prog.steps.reduce((s, x) => s + (x.published ? x.course?.hours || 0 : 0), 0);
+    const avail = pathwayAvailability(prog);
     return `<article class="path-card card">
         <div class="path-strip">${prog.steps.filter((s) => s.published).slice(0, 6).map(({ course: c }) => `<span class="path-thumb" title="${esc(c.title)}">${coverSvg({ id: c.id, school: c.school })}</span>`).join("")}</div>
         <h3><a href="#/paths/${p.id}">${esc(p.title)}</a></h3>
         <p class="muted">${esc(p.tagline)}</p>
-        <p class="small">${pathAvailability(prog)} · about ${Math.round(hours)} h</p>
+        <p class="small">${avail.partial ? `<span data-partial>${esc(avail.label)}</span>` : pathAvailability(prog)} · about ${Math.round(hours)} h</p>
         <div class="row small">${progressBar(prog.percent, `${p.title} progress`)}<span>${prog.percent}%</span></div>
       </article>`;
   };
@@ -47,13 +48,15 @@ export function pathDetail({ main, params, store, setTitle }) {
   const firstOpen = prog.steps.find((s) => s.published && !s.done);
   const ready = prog.steps.filter((s) => s.published);
   const upcoming = prog.steps.filter((s) => s.course && !s.published);
+  const avail = pathwayAvailability(prog);
   main.innerHTML = `
   <div class="wrap page-head">
     ${breadcrumbs([{ label: "Home", href: "#/" }, { label: "Pathways", href: "#/paths" }, { label: p.title }])}
     <p class="label" style="margin-top:1.2rem">Pathway · ${pathAvailability(prog)}</p>
     <h1>${esc(p.title)}</h1>
     <p class="lead">${esc(p.tagline)}</p>
-    <p><strong>Outcome:</strong> ${esc(p.outcome)}</p>
+    ${avail.partial ? `<p><span class="badge badge-draft" data-partial>${esc(avail.label)}</span></p>` : ""}
+    <p><strong>${avail.outcomeLabel}:</strong> ${esc(p.outcome)}</p>
     <div class="row" style="max-width:520px">${progressBar(prog.percent, "Pathway progress")}<span class="small">${prog.done}/${prog.available} published courses complete</span></div>
     ${firstOpen ? `<div class="actions" style="margin-top:1.2rem"><a class="btn btn-primary" href="#/course/${firstOpen.id}">${firstOpen.started ? "Continue with" : "Start with"} ${esc(firstOpen.course.title)} ${arrow}</a><a class="btn btn-outline" href="#/courses?path=${p.id}">See in catalogue</a></div>` : ""}
   </div>

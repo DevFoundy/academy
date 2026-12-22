@@ -22,8 +22,15 @@ export function makeCertificateId(randomBytes) {
 
 export const CERT_ID_PATTERN = /^DFA-[0-9A-HJKMNP-TV-Z]{5}-[0-9A-HJKMNP-TV-Z]{5}-[0-9A-HJKMNP-TV-Z]{5}$/;
 
+/**
+ * Fields covered by the fingerprint. Version 2 records (from 2026-12) also cover
+ * the evidence summary; records without `v` keep the original payload, so every
+ * record issued before then still checks out.
+ */
 export function canonicalPayload(cert) {
-  return JSON.stringify([cert.id, cert.courseId, cert.courseTitle, cert.name, cert.issuedAt, (cert.skills || []).join("|")]);
+  const base = [cert.id, cert.courseId, cert.courseTitle, cert.name, cert.issuedAt, (cert.skills || []).join("|")];
+  if (cert.v === 2) base.push(2, JSON.stringify(Object.entries(cert.evidence || {}).sort(([a], [b]) => (a < b ? -1 : 1))));
+  return JSON.stringify(base);
 }
 
 /** SHA-256 fingerprint of the record. Detects accidental edits, not forgery — it is not a signature. */
@@ -33,8 +40,9 @@ export async function fingerprint(cert) {
   return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-export async function createCertificate({ course, name, hours, issuedAt = Date.now(), randomBytes }) {
+export async function createCertificate({ course, name, hours, evidence = null, issuedAt = Date.now(), randomBytes }) {
   const cert = {
+    ...(evidence ? { v: 2 } : {}),
     id: makeCertificateId(randomBytes),
     courseId: course.id,
     courseTitle: course.title,
@@ -44,6 +52,7 @@ export async function createCertificate({ course, name, hours, issuedAt = Date.n
     hours: hours ?? null,
     issuer: "DevFoundy Academy",
     kind: "self-issued",
+    ...(evidence ? { evidence } : {}),
   };
   cert.fingerprint = await fingerprint(cert);
   return cert;

@@ -52,6 +52,7 @@ The last module covers course materials such as documents, slides, PDFs and math
     knowledge: [
       "Basic web familiarity: you have used a learning platform or website and seen a page of HTML",
       "Helpful but not required: the HTML basics from HTML & CSS Foundations",
+      "Only for the three optional coding extensions (contrast checker, quiz timing rules, prioritising findings): basic JavaScript, such as functions, if/else, arrays and objects from JavaScript Fundamentals. Each has a non-code alternative.",
     ],
   },
   resources: [
@@ -330,6 +331,7 @@ When a team reviews a new course before launch, add one question to the checklis
                 "A fix to a shared template improves every page built from it",
                 "Many learners never disclose a disability",
                 "Accommodations are no longer needed once a course is accessible",
+                "It lets the course skip testing with disabled learners",
               ],
               answers: [0, 1, 2],
               explain: "Non-disclosure, template-wide fixes and the delay of retrofitting all favour building accessibility in. Accommodations still matter for individual needs.",
@@ -338,6 +340,7 @@ When a team reviews a new course before launch, add one question to the checklis
                 "Correct. Barriers in templates multiply; so do fixes.",
                 "Correct. Learners may not identify as disabled or may fear stigma.",
                 "Incorrect. Some needs are individual, such as extra time agreed for a specific learner, so accommodations remain important.",
+                "Incorrect. Built-in accessibility still needs checking with disabled learners, because design intentions miss real barriers.",
               ],
             },
           ],
@@ -535,10 +538,11 @@ Several matter directly to learning platforms. Sticky headers can hide focused l
 
 ## The legal context, at a high level
 
-Many countries have laws that require public bodies, education providers or businesses to avoid discriminating against disabled people, and many accessibility regulations name WCAG as the technical standard. Two examples, at the time of writing:
+Many countries have laws that require public bodies, education providers or businesses to avoid discriminating against disabled people, and many accessibility regulations name WCAG as the technical standard. Three examples, as of December 2026:
 
-- In the UK, the Equality Act 2010 sets general duties, and the Public Sector Bodies (Websites and Mobile Applications) (No. 2) Accessibility Regulations 2018 require public sector websites to meet WCAG 2.2 Level AA. Primary and secondary schools and nurseries are partially exempt, but must still make essential content, such as forms parents need, accessible.
-- In the United States, a 2024 Department of Justice rule under Title II of the Americans with Disabilities Act adopts WCAG 2.1 Level AA for web content and mobile apps of state and local governments, which includes public schools, community colleges and public universities. Compliance dates are phased by population size and have been revised, so check ada.gov for the current dates.
+- In the UK, the Equality Act 2010 sets general duties, and the Public Sector Bodies (Websites and Mobile Applications) (No. 2) Accessibility Regulations 2018 cover public sector websites and mobile apps. GOV.UK guidance on the regulations (last updated September 2024) says these must meet WCAG 2.2 Level AA and publish an accessibility statement. Primary and secondary schools and nurseries are partially exempt, but must still make the content people need to use their services accessible, such as a form for school meal preferences, and must still publish a statement.
+- In the United States, a 2024 Department of Justice rule under Title II of the Americans with Disabilities Act adopts WCAG 2.1 Level AA for web content and mobile apps of state and local governments, which includes public schools, community colleges and public universities. Compliance dates are phased by population size and have been revised: after an interim final rule published on 20 April 2026, ada.gov lists 26 April 2027 for entities serving a total population of 50,000 or more, and 26 April 2028 for smaller entities and special district governments. Dates can change again, so check ada.gov.
+- In the European Union, the European Accessibility Act sets accessibility requirements for a range of products and services, including e-books, e-commerce and banking services. Member States had to bring it into national law by June 2022; check the European Commission's pages and your national law for what applies to you and from when.
 
 :::warning Common mistake
 "We meet WCAG, so we are legally safe and every learner is included." Conformance is strong evidence of good practice, but laws differ between countries and change over time, and a page can conform while still being hard to use for a particular learner. This course is not legal advice; ask your institution's accessibility or legal team which rules apply to you.
@@ -607,15 +611,15 @@ When a policy says "accessible", ask three questions: which standard, which vers
               type: "single",
               prompt: "A course team claims Level AA conformance for its quiz pages. What does that require?",
               options: [
-                "Meeting most criteria, as long as automated tools report no errors",
+                "Meeting most Level A and AA criteria, as long as an automated checker reports no errors",
                 "Meeting every Level AAA criterion",
-                "Meeting every Level A and Level AA criterion for the full pages and complete processes",
+                "Meeting every Level A and AA criterion for full pages and complete processes",
                 "Meeting every Level AA criterion, but Level A criteria are optional",
               ],
               answer: 2,
               explain: "Each level includes the levels below it, and conformance applies to full pages and complete processes.",
               feedback: [
-                "Incorrect. Automated tools cannot test every criterion, and conformance is not \"most\".",
+                "Incorrect. Automated tools cannot test every criterion, and conformance means all of them, not most.",
                 "Incorrect. AAA is a higher level that is rarely required for whole sites.",
                 "Correct. Level AA means all A and AA criteria, for the whole page and the whole process.",
                 "Incorrect. AA includes all Level A criteria.",
@@ -645,6 +649,11 @@ When a policy says "accessible", ask three questions: which standard, which vers
               url: "https://www.ada.gov/resources/2024-03-08-web-rule/",
               note: "US Department of Justice summary of the ADA Title II web rule",
             },
+            {
+              title: "European Accessibility Act (European Commission)",
+              url: "https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/union-equality-strategy-rights-persons-disabilities-2021-2030/european-accessibility-act_en",
+              note: "European Commission overview of the products and services the Act covers",
+            },
           ],
         },
       ],
@@ -657,9 +666,9 @@ When a policy says "accessible", ask three questions: which standard, which vers
             scenario: "A tutor notices that learner-0318 (synthetic), who is hard of hearing, scored poorly on a week where all new content was delivered in an uncaptioned recorded lecture.",
             options: [
               "Ask the learner to provide medical evidence before anything changes",
-              "Suggest the learner sits closer to the speakers next time",
-              "Offer the learner a lower pass mark for that week",
-              "Provide accurate captions and a transcript for the lecture, and for future lectures by default",
+              "Suggest the learner sits closer to the speakers at the next lecture",
+              "Offer the learner a lower pass mark for that week's quiz to compensate",
+              "Caption this lecture, and future lectures by default",
             ],
             answer: 3,
             explain: "The barrier is the uncaptioned video. Fixing it, and making captions the default, removes the barrier for this learner and others.",
@@ -667,7 +676,7 @@ When a policy says "accessible", ask three questions: which standard, which vers
               "Captions are a design fix that need no evidence; requiring it delays access.",
               "This puts the burden on the learner and does not fix the missing captions.",
               "Lowering the standard does not give the learner access to the content.",
-              "Correct. The fix targets the design and helps future learners too.",
+              "Correct. Fixing the design removes the barrier now and for future learners too.",
             ],
           },
           {
@@ -678,6 +687,7 @@ When a policy says "accessible", ask three questions: which standard, which vers
               "Reading on a phone in bright sunlight",
               "Having one hand occupied while studying",
               "Watching a lecture on a train with no headphones",
+              "A broken arm in a cast for six weeks",
             ],
             answers: [1, 2, 3],
             explain: "Situational barriers come from circumstances. A long-term visual impairment is a permanent barrier.",
@@ -686,6 +696,7 @@ When a policy says "accessible", ask three questions: which standard, which vers
               "Correct. Glare reduces effective contrast.",
               "Correct. Circumstances limit input to one hand.",
               "Correct. The environment prevents use of audio.",
+              "Incorrect. This is a temporary impairment; situational barriers come from the environment or circumstances.",
             ],
           },
           {
@@ -700,7 +711,7 @@ When a policy says "accessible", ask three questions: which standard, which vers
             answer: 0,
             explain: "Browsers expose roles, names, states and values through the accessibility tree, which assistive technology reads.",
             feedback: [
-              "Correct.",
+              "Correct: browsers expose role, name, state and value through the accessibility tree, which is what assistive technology reads.",
               "Visible text alone does not tell a user that something is a button or a checkbox.",
               "An onclick handler does not create a role or keyboard support.",
               "Visual styling is not exposed as role or name.",
@@ -731,7 +742,7 @@ When a policy says "accessible", ask three questions: which standard, which vers
             explain: "4.1.1 Parsing is obsolete and removed from WCAG 2.2.",
             feedback: [
               "Name, Role, Value remains a Level A criterion.",
-              "Correct.",
+              "Correct: WCAG 2.2 marks 4.1.1 Parsing as obsolete and removed.",
               "Focus Visible remains a Level AA criterion.",
               "Contrast (Minimum) remains a Level AA criterion.",
             ],
@@ -791,7 +802,7 @@ The same photo can need different alt text on different pages. A photo of a micr
 <img src="IMG_4021_final_v2.jpg">
 \`\`\`
 
-A missing alt attribute is always a failure. An empty one is a deliberate statement that the image carries no information.
+In practice, treat a missing alt attribute as a failure: without it, many screen readers read out the file name. An empty one is a deliberate statement that the image carries no information.
 
 ## Complex images: charts and diagrams
 
@@ -945,24 +956,24 @@ Use these synthetic results for the table: Group A 64%, Group B 71%, Group C 77%
               prompt: "What is the best text alternative?",
               scenario: "A statistics lesson includes a scatter plot of 40 synthetic learners' study hours against exam score, showing a positive relationship with two outliers.",
               options: [
-                "alt=\"Scatter plot\"",
-                "Alt text listing all 40 points",
-                "alt=\"\" because the text already discusses correlation",
-                "A short alt summarising the positive relationship and outliers, plus a data table or description near the chart",
+                "alt=\"Scatter plot of study hours against exam score\"",
+                "Alt text listing all 40 data points, so nothing is lost for screen reader users",
+                "alt=\"\" because the lesson text already discusses correlation in general",
+                "A short alt giving the trend and outliers, plus a nearby data table",
               ],
               answer: 3,
               explain: "Complex images need a short summary in alt and the full information in text nearby.",
               feedback: [
-                "This names the chart type but not what it shows.",
+                "This names the chart and its axes but not what it shows.",
                 "Forty values in one attribute are hard to follow and cannot be navigated.",
-                "The chart carries specific information, such as the outliers, so it is not decorative.",
+                "General discussion of correlation does not convey this chart's data, such as its outliers, so it is not decorative.",
                 "Correct. The summary gives the message and the table gives the detail.",
               ],
             },
           ],
           takeaways: [
             "Alt text conveys the purpose of an image in its context, not its appearance.",
-            "Decorative images get alt=\"\"; a missing alt attribute is always a failure.",
+            "Decorative images get alt=\"\"; treat a missing alt attribute as a failure.",
             "Charts and diagrams need a short alt plus a fuller description or data table near the image.",
           ],
           resources: [
@@ -1182,7 +1193,7 @@ Build captioning into the production workflow: record, generate draft captions, 
 
 ## Contrast thresholds
 
-**1.4.3 Contrast (Minimum)** (Level AA) requires a contrast ratio of at least **4.5:1** for text, and at least **3:1** for large-scale text, defined as at least 18 point, or 14 point bold (roughly 24 CSS pixels, or about 18.5 CSS pixels bold). Logos and text in inactive or purely decorative elements are exempt. **1.4.11 Non-text Contrast** (Level AA) asks for 3:1 for the visual parts of interface components, such as input borders and focus indicators, and for graphical objects needed to understand content, such as chart lines.
+**1.4.3 Contrast (Minimum)** (Level AA) requires a contrast ratio of at least **4.5:1** for text, and at least **3:1** for large-scale text, defined as at least 18 point, or 14 point bold (roughly 24 CSS pixels, or about 18.67 CSS pixels bold, that is 14 × 4/3). Logos and text in inactive or purely decorative elements are exempt. **1.4.11 Non-text Contrast** (Level AA) asks for 3:1 for the visual parts of interface components, such as input borders and focus indicators, and for graphical objects needed to understand content, such as chart lines.
 
 The thresholds are exact: Understanding WCAG states that a computed ratio of 4.499:1 does **not** meet 4.5:1. Never round up.
 
@@ -1243,8 +1254,10 @@ Learning platforms let teachers pick theme colours. A small contrast function li
           exercise: {
             type: "code",
             language: "javascript",
-            title: "Build a contrast checker for course themes",
-            prompt: `A course theme editor needs to warn teachers about low-contrast colour pairs. Colours arrive as strings in the form \`"#rrggbb"\` (six hex digits, upper or lower case).
+            title: "Optional coding extension: Build a contrast checker for course themes",
+            prompt: `**Optional coding extension.** This exercise needs basic JavaScript (functions, if/else, arrays and objects). Not writing code? Do this instead: take three colour pairs from a course theme you use (or #767676, #999999 and #ffffff text, each on a #0b5394 or #ffffff background), measure each ratio with a contrast checker, such as the one in your browser's developer tools, and record in a table: the pair, its ratio, normal or large text, and whether it meets 4.5:1 or 3:1 without rounding.
+
+A course theme editor needs to warn teachers about low-contrast colour pairs. Colours arrive as strings in the form \`"#rrggbb"\` (six hex digits, upper or lower case).
 
 Implement:
 
@@ -1323,16 +1336,16 @@ function passesAA(foreground, background, isLargeText) {
               prompt: "A colour pair computes to a contrast ratio of 4.497:1 for body text. Does it meet 1.4.3 Contrast (Minimum)?",
               options: [
                 "Yes, because it rounds to 4.5:1",
-                "No, because the ratio must be at least 4.5:1 without rounding",
-                "Yes, because only large text has a threshold",
+                "No, it must be at least 4.5:1, and ratios are not rounded",
+                "Yes, because body text set at 16px or above counts as large-scale text",
                 "It depends on the font family only",
               ],
               answer: 1,
               explain: "The thresholds are exact; Understanding WCAG says values must not be rounded up.",
               feedback: [
                 "Rounding is not allowed; 4.497 is below 4.5.",
-                "Correct.",
-                "Normal text needs 4.5:1; large text needs 3:1.",
+                "Correct: 4.497 is below the 4.5:1 minimum for normal text, and Understanding WCAG says ratios are not rounded up.",
+                "Large-scale text starts at 18 point (about 24px), or 14 point bold; 16px body text needs 4.5:1.",
                 "Size and weight decide which threshold applies, but 4.497 fails the 4.5 threshold either way for body text.",
               ],
             },
@@ -1343,15 +1356,15 @@ function passesAA(foreground, background, isLargeText) {
                 "Add the text \"Correct\" or \"Incorrect\" to each answer",
                 "Make the green brighter",
                 "Add an icon with a text alternative, such as a tick labelled \"Correct\"",
-                "Use thicker borders in the same two colours",
+                "Use thicker borders in the same two colours so the difference is easier to see",
               ],
               answers: [0, 2],
               explain: "1.4.1 needs a non-colour cue. Text or an icon with a text alternative provides one; changing the colours or border thickness alone does not.",
               feedback: [
                 "Correct. Text is a cue that does not depend on colour.",
-                "Still colour only.",
+                "Still colour only: learners who cannot tell the colours apart get no other cue.",
                 "Correct, as long as the icon has a text alternative.",
-                "Learners still have to tell red from green.",
+                "Thicker borders are easier to see, but learners still have to tell red from green.",
               ],
             },
           ],
@@ -1395,8 +1408,8 @@ function passesAA(foreground, background, isLargeText) {
             options: [
               "alt=\"\" since the stages are covered later in the video",
               "alt=\"Mitosis diagram\"",
-              "A short alt naming the diagram and its five stages, plus an ordered list describing each stage after the figure",
-              "Alt text containing a 300-word description",
+              "A short alt naming the five stages, with an ordered list describing them below",
+              "Alt text containing a full 300-word description of every stage and arrow in the diagram",
             ],
             answer: 2,
             explain: "A complex diagram needs a short alt and a structured description nearby. An ordered list matches the sequence.",
@@ -1404,17 +1417,18 @@ function passesAA(foreground, background, isLargeText) {
               "The diagram carries information on this page, so it is not decorative.",
               "This identifies the image but conveys none of its content.",
               "Correct. The list is navigable and keeps the order.",
-              "Long alt text cannot be navigated and is hard to review.",
+              "Long alt text cannot be navigated by item and is hard to review or update.",
             ],
           },
           {
             type: "multi",
             prompt: "Which are true for a prerecorded lecture video to meet WCAG 2.2 Level AA? Select all that apply.",
             options: [
-              "A transcript alone is enough at Level AA in every case",
+              "A transcript alone is enough at Level AA",
               "It needs audio description where important visual information is not in the audio",
               "It needs captions",
               "Integrated description in the narration can mean no separate description is needed",
+              "It needs sign language interpretation at Level AA",
             ],
             answers: [1, 2, 3],
             explain: "1.2.2 requires captions and 1.2.5 requires audio description at AA. If the narration already describes the visuals, there is nothing left to describe.",
@@ -1423,6 +1437,7 @@ function passesAA(foreground, background, isLargeText) {
               "Correct. 1.2.5 Audio Description (Prerecorded) is Level AA.",
               "Correct. 1.2.2 Captions (Prerecorded) is Level A.",
               "Correct. Describing visuals as you present covers the description need.",
+              "Incorrect. 1.2.6 Sign Language (Prerecorded) is Level AAA, so it is not required for AA.",
             ],
           },
           {
@@ -1443,10 +1458,10 @@ function passesAA(foreground, background, isLargeText) {
             type: "single",
             prompt: "Heading text is 24 CSS pixels, regular weight, with a contrast ratio of 3.4:1 against its background. Does it meet 1.4.3?",
             options: [
-              "Yes, because headings are exempt",
-              "No, because all text needs 4.5:1",
+              "Yes, because headings are exempt from the contrast minimum",
+              "No, because all text on a learning page needs at least 4.5:1",
               "No, because headings need 7:1",
-              "Yes, because 24px is large-scale text and needs only 3:1",
+              "Yes, 24px counts as large-scale text, which needs 3:1",
             ],
             answer: 3,
             explain: "18 point is about 24 CSS pixels, so this is large-scale text, which needs at least 3:1.",
@@ -1454,7 +1469,7 @@ function passesAA(foreground, background, isLargeText) {
               "Headings are not exempt; logos and decorative text are.",
               "Large-scale text has the lower 3:1 threshold.",
               "7:1 is the AAA enhanced threshold for normal text, not the AA rule.",
-              "Correct.",
+              "Correct: 18 point is about 24 CSS pixels, so this is large-scale text and 3.4:1 clears the 3:1 minimum.",
             ],
           },
         ],
@@ -1548,6 +1563,32 @@ A sequencing activity asks learners to drag four steps of the water cycle into o
 \`\`\`
 
 Buttons work with Tab and Enter, with a single tap or click, with switch access and with voice commands such as "click Move up". Announce the new position in a status message, which you meet in the forms lesson.
+
+A short script makes the buttons work. One click listener on the list handles every button: \`insertBefore\` moves the item, \`button.focus()\` keeps focus on the button that was pressed, and a \`role="status"\` paragraph that exists when the page loads announces the new position.
+
+\`\`\`html
+<p id="cycle-status" role="status"></p>
+<script>
+  const list = document.getElementById("cycle-steps");
+  const status = document.getElementById("cycle-status");
+  list.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    const item = button.closest("li");
+    if (button.textContent === "Move up" && item.previousElementSibling) {
+      list.insertBefore(item, item.previousElementSibling);
+    } else if (button.textContent === "Move down" && item.nextElementSibling) {
+      list.insertBefore(item.nextElementSibling, item);
+    }
+    button.focus();
+    const items = Array.from(list.children);
+    const name = item.firstChild.textContent.trim();
+    status.textContent = name + " moved to position " + (items.indexOf(item) + 1) + " of " + items.length;
+  });
+</script>
+\`\`\`
+
+If you do not write JavaScript, you can still design the activity: build the markup and describe this behaviour in words. The capstone accepts either.
 :::
 
 :::warning Common mistake
@@ -1692,15 +1733,15 @@ Before publishing a course page, put your mouse away and complete the page's mai
               type: "single",
               prompt: "A developer adds tabindex=\"1\" to the \"Submit\" button so keyboard users reach it quickly. What is the problem?",
               options: [
-                "Positive tabindex moves the button ahead of everything else, breaking a meaningful focus order",
+                "Positive tabindex puts it ahead of everything else, breaking the focus order",
                 "Nothing, it is a recommended shortcut",
-                "Screen readers will not announce the button",
+                "Screen readers will stop announcing the button's label and role",
                 "The button can no longer be clicked with a mouse",
               ],
               answer: 0,
               explain: "Positive tabindex values jump the element to the front of the tab order, which breaks 2.4.3 Focus Order expectations.",
               feedback: [
-                "Correct.",
+                "Correct: a positive tabindex jumps the button to the front of the tab order, so focus no longer follows the page.",
                 "Positive tabindex values are discouraged.",
                 "The button is still announced; the problem is the order.",
                 "Mouse use is unaffected.",
@@ -1708,12 +1749,13 @@ Before publishing a course page, put your mouse away and complete the page's mai
             },
             {
               type: "multi",
-              prompt: "Which of these are failures of a WCAG 2.2 Level AA criterion? Select all that apply.",
+              prompt: "Which of these would stop a page conforming at WCAG 2.2 Level AA? Select all that apply.",
               options: [
                 "A matching activity works only by dragging, with no button or click-to-place alternative",
                 "A sticky footer completely covers the focused \"Next\" link",
                 "Focus moves into an embedded maths editor and Tab cannot leave it",
                 "Focus outlines use a 3px solid outline with strong contrast",
+                "Answer buttons are 24 by 24 CSS pixels with no extra spacing",
               ],
               answers: [0, 1, 2],
               explain: "These fail 2.4.11 Focus Not Obscured (Minimum), 2.1.2 No Keyboard Trap and 2.5.7 Dragging Movements (and 2.1.1 Keyboard). A strong outline is good practice.",
@@ -1722,6 +1764,7 @@ Before publishing a course page, put your mouse away and complete the page's mai
                 "Correct: 2.4.11 Focus Not Obscured (Minimum).",
                 "Correct: 2.1.2 No Keyboard Trap.",
                 "Incorrect. This is how visible focus should look.",
+                "Incorrect. 2.5.8 Target Size (Minimum) asks for at least 24 by 24 CSS pixels, so this size meets it.",
               ],
             },
           ],
@@ -1821,8 +1864,10 @@ When you set up a timed activity, write down why it is timed. If the reason is n
           exercise: {
             type: "code",
             language: "javascript",
-            title: "Timing rules for a quiz engine",
-            prompt: `Implement two functions for a quiz engine. All learners are synthetic.
+            title: "Optional coding extension: Timing rules for a quiz engine",
+            prompt: `**Optional coding extension.** This exercise needs basic JavaScript (functions, if/else, arrays and objects). Not writing code? Do this instead: write the two rules below as decision tables. In the first, give the limit for a 20-minute quiz for a learner with no accommodation, an untimed learner, a 1.5 multiplier and a 0.8 multiplier. In the second, decide whether each of three policies meets 2.2.1: no controls at all; the learner can turn the limit off; a warning with 60 seconds to respond and three extensions.
+
+Implement two functions for a quiz engine. All learners are synthetic.
 
 1. \`effectiveLimitMinutes(baseMinutes, accommodation)\` returns the time limit for one learner.
    - \`accommodation\` is \`null\` (no accommodation), \`{ untimed: true }\` or \`{ multiplier: number }\`.
@@ -1886,17 +1931,17 @@ function meetsTimingAdjustable(policy) {
               prompt: "Which change best meets 2.2.1 and the learners' needs?",
               scenario: "A history course has a 15-minute timed quiz on the causes of a war. It tests understanding, not speed. Two synthetic learners have agreed extra-time accommodations, which the teacher keeps forgetting to apply.",
               options: [
-                "Turn on webcam proctoring so the limit can be shortened",
-                "Apply each learner's stored time accommodation automatically, and let any learner extend or turn off the limit because speed is not being assessed",
-                "Keep the limit and remind the teacher to adjust it each time",
+                "Turn on webcam proctoring so the time limit can be shortened and enforced fairly",
+                "Apply stored accommodations automatically and allow extension or turning off",
+                "Keep the limit, and send the teacher an automatic reminder to adjust it before each quiz",
                 "Remove the quiz from the course",
               ],
               answer: 1,
               explain: "The limit is not essential, so it should be adjustable, and stored accommodations should apply automatically.",
               feedback: [
-                "Surveillance adds barriers and privacy risk and does not address timing.",
-                "Correct.",
-                "Relying on memory is exactly what is failing.",
+                "Surveillance adds barriers and privacy risk and does nothing to make the timing adjustable.",
+                "Correct: speed is not being assessed, so the limit should be adjustable, and stored accommodations should not depend on memory.",
+                "A reminder still relies on someone acting each time, and other learners still cannot adjust the limit.",
                 "Removing assessment avoids the problem instead of solving it.",
               ],
             },
@@ -1914,7 +1959,7 @@ function meetsTimingAdjustable(policy) {
               feedback: [
                 "Advancing slides are movement, not flashing more than three times a second.",
                 "Contrast concerns colour, not movement.",
-                "Correct.",
+                "Correct: moving content that lasts over five seconds alongside other content needs a way to pause, stop or hide it.",
                 "Redundant Entry concerns re-entering information.",
               ],
             },
@@ -1948,8 +1993,8 @@ function meetsTimingAdjustable(policy) {
             items: [
               "Put the mouse away and load the page",
               "Press Tab once and check that a skip link appears and works",
-              "Tab through the page, checking that focus is always visible and the order makes sense",
-              "Answer every question and operate every control with the keyboard",
+              "Tab through the whole page once without activating anything, checking that focus is visible and the order makes sense",
+              "On a second pass, answer every question and operate every control with the keyboard",
               "Submit the quiz and check that focus moves to the result or error message",
             ],
             explain: "Start without a mouse, check the bypass mechanism first, then focus visibility and order, then operation of every control, and finally the end of the process.",
@@ -1978,7 +2023,7 @@ function meetsTimingAdjustable(policy) {
               "This is not a valid tabindex value.",
               "Positive values force the element to the front of the tab order.",
               "This adds the element to the natural tab order.",
-              "Correct.",
+              "Correct: -1 removes it from the tab sequence but still allows element.focus() from script.",
             ],
           },
           {
@@ -1992,7 +2037,7 @@ function meetsTimingAdjustable(policy) {
             prompt: "Does this timing policy meet 2.2.1 Timing Adjustable?",
             scenario: "A practice quiz has a 20-minute limit. Two minutes before the end, a dialog warns the learner and offers \"Add 10 minutes\". The learner has 60 seconds to respond and can extend up to three times. The limit cannot be turned off or adjusted in advance, and speed is not being tested.",
             options: [
-              "No, because the learner can extend only three times; the extend option needs at least ten",
+              "No, because the extend option must allow at least ten extensions",
               "No, because the warning must come 20 minutes before the end",
               "Yes, because there is a warning and 60 seconds to respond",
               "Yes, because practice quizzes are exempt",
@@ -2000,7 +2045,7 @@ function meetsTimingAdjustable(policy) {
             answer: 0,
             explain: "The extend option needs a warning, at least 20 seconds to respond and at least ten extensions. Three extensions are not enough, and no other option applies.",
             feedback: [
-              "Correct.",
+              "Correct: the extend option needs a warning, at least 20 seconds to respond and at least ten extensions; three is not enough.",
               "The 20 seconds is the minimum time to respond to the warning, not how early it appears.",
               "The warning and response time are fine, but the number of extensions is not.",
               "There is no exemption for practice quizzes.",
@@ -2008,20 +2053,22 @@ function meetsTimingAdjustable(policy) {
           },
           {
             type: "multi",
-            prompt: "Which design choices reduce motion and flashing risks? Select all that apply.",
+            prompt: "Which design choices help meet the WCAG 2.2 motion and flashing criteria? Select all that apply.",
             options: [
               "Respecting the prefers-reduced-motion media query",
               "Adding a pause button to an auto-advancing carousel",
-              "Making animations loop forever so learners can see them again",
+              "Making animations loop continuously so learners can see them again",
               "Ensuring nothing flashes more than three times in any one second",
+              "Showing a warning before a video that contains flashing",
             ],
             answers: [0, 1, 3],
-            explain: "Reduced-motion support, pause controls and the three-flash limit all reduce risk. Endless looping without a control increases it.",
+            explain: "Reduced-motion support, pause controls and the three-flash limit all help meet the motion and flashing criteria. A warning does not make flashing content conform to 2.3.1, and endless looping without a control can fail 2.2.2.",
             feedback: [
-              "Correct.",
+              "Correct: honouring the user's reduced-motion setting cuts non-essential animation.",
               "Correct; this addresses 2.2.2 Pause, Stop, Hide.",
-              "Endless motion without a pause control can fail 2.2.2.",
-              "Correct; this is 2.3.1.",
+              "Continuous motion without a pause control can fail 2.2.2.",
+              "Correct: this keeps flashing within the 2.3.1 Three Flashes threshold.",
+              "Incorrect. A warning does not make the content safe; 2.3.1 needs the flashing itself to stay under the threshold.",
             ],
           },
         ],
@@ -2215,7 +2262,7 @@ Create a course template that fixes the navigation order, the position of the he
               explain: "Components with the same function should be identified consistently across pages.",
               feedback: [
                 "Contrast concerns colour.",
-                "Correct.",
+                "Correct: components with the same function across pages should be identified consistently.",
                 "Bypass Blocks concerns skipping repeated content.",
                 "Captions concern media.",
               ],
@@ -2398,18 +2445,18 @@ Test every form in a course twice: once filled in correctly with the keyboard on
               type: "single",
               prompt: "Why should a radio-button question be wrapped in a fieldset with a legend?",
               options: [
-                "Because radio buttons do not work outside a fieldset",
-                "So the browser validates the answer",
-                "So the question is announced with the options and the group is programmatically related",
-                "So the radio buttons get a border",
+                "Because radio buttons cannot share a name attribute outside a fieldset",
+                "So the browser checks that one option is selected before submitting",
+                "So the question is announced with the options as one group",
+                "So the radio buttons get a visible border that helps learners find them",
               ],
               answer: 2,
               explain: "The legend names the group, and screen readers announce it with the options, meeting 1.3.1 and 3.3.2.",
               feedback: [
-                "Radio buttons work without a fieldset; they are just not grouped for assistive technology.",
-                "Fieldset does not add validation.",
-                "Correct.",
-                "The default border is styling, not the reason.",
+                "Radio buttons share a name and work without a fieldset; they are just not grouped for assistive technology.",
+                "A fieldset adds no validation; the required attribute does that.",
+                "Correct: the legend names the group, so screen readers announce the question with the options, meeting 1.3.1 and 3.3.2.",
+                "The default border is styling, which is not the accessibility reason.",
               ],
             },
             {
@@ -2419,8 +2466,8 @@ Test every form in a course twice: once filled in correctly with the keyboard on
               options: [
                 "Make the text red",
                 "Show a modal dialog that must be closed",
-                "Move focus to the message each time it updates",
-                "Put the message in an element with role=\"status\" that exists when the page loads",
+                "Move keyboard focus to the message each time the draft is saved",
+                "Put the message in a role=\"status\" element present when the page loads",
               ],
               answer: 3,
               explain: "role=\"status\" lets assistive technology announce the update politely without moving focus, which meets 4.1.3.",
@@ -2428,7 +2475,7 @@ Test every form in a course twice: once filled in correctly with the keyboard on
                 "Colour does not make it perceivable to screen readers.",
                 "A modal every two minutes is disruptive.",
                 "Moving focus interrupts writing and counts as a change of context.",
-                "Correct.",
+                "Correct: a status region that exists at load is announced politely without moving focus, meeting 4.1.3.",
               ],
             },
           ],
@@ -2466,7 +2513,7 @@ Test every form in a course twice: once filled in correctly with the keyboard on
 Native elements carry roles and behaviour that assistive technology understands:
 
 - \`<button>\`, \`<a href>\`, \`<input>\`, \`<select>\` and \`<details>\` come with roles, focus and keyboard support.
-- \`<h1>\` to \`<h6>\` create a heading outline that screen reader users jump through. Use one \`<h1>\` for the page topic and do not skip levels going down.
+- \`<h1>\` to \`<h6>\` create a heading outline that screen reader users jump through. Use one \`<h1>\` for the page topic and do not skip levels going down. Skipping a level is not itself a WCAG failure, but it confuses navigation, so this course treats it as a defect.
 - \`<ul>\`, \`<ol>\` and \`<table>\` with \`<th>\` expose structure such as "list, 5 items" or "column 2 of 3".
 
 ## Landmarks
@@ -2657,15 +2704,15 @@ When you review a plugin or template, open the browser's accessibility inspector
                 "Use a native <button> (or <details> and <summary>) instead",
                 "Add aria-hidden=\"true\" so screen readers ignore it",
                 "Add aria-label=\"button\" to the div",
-                "Add role=\"button\" and tabindex=\"0\" to the div",
+                "Add role=\"button\" and tabindex=\"0\" to the div, so it is focusable",
               ],
               answer: 0,
               explain: "A native element already has the role and keyboard behaviour, so you should use it rather than repurposing a div with ARIA.",
               feedback: [
-                "Correct.",
+                "Correct: native elements already provide the role, focus and keyboard behaviour, which is what the first rule of ARIA asks for.",
                 "Hiding an interactive control from assistive technology makes it unusable for screen reader users.",
                 "This gives a misleading name and no role or behaviour.",
-                "This still needs Enter and Space handling and is the pattern the first rule warns against.",
+                "This still needs Enter and Space handling in script, and it is the pattern the first rule warns against.",
               ],
             },
             {
@@ -2675,15 +2722,17 @@ When you review a plugin or template, open the browser's accessibility inspector
                 "aria-label=\"Close transcript\"",
                 "Visually hidden text inside the button",
                 "aria-labelledby pointing to visible text \"Close transcript\"",
+                "aria-describedby pointing to the text \"Close transcript\"",
                 "A title-cased CSS class such as .CloseTranscript",
               ],
               answers: [0, 1, 2],
-              explain: "aria-label, aria-labelledby and text content (even if visually hidden) all contribute to the accessible name; CSS class names do not.",
+              explain: "aria-label, aria-labelledby and text content (even if visually hidden) all contribute to the accessible name; aria-describedby gives a description, and CSS class names give nothing.",
               feedback: [
-                "Correct.",
+                "Correct: aria-label sets the accessible name directly.",
                 "Correct; text content names the button even when it is visually hidden with CSS.",
-                "Correct.",
-                "Class names are never exposed as names.",
+                "Correct: aria-labelledby takes the name from the referenced visible text.",
+                "Incorrect. aria-describedby adds a description, announced after the name; it does not supply the name.",
+                "Incorrect. CSS class names are not exposed to assistive technology.",
               ],
             },
           ],
@@ -2730,24 +2779,24 @@ When you review a plugin or template, open the browser's accessibility inspector
             language: "html",
             code: `<input type="email" id="email" aria-invalid="true" ____="email-error">
 <p id="email-error">Error: enter an email address such as amara@example.org.</p>`,
-            accept: ["aria-describedby"],
-            explain: "aria-describedby points to the id of the element whose text describes the field, so the error is read when focus reaches it.",
+            accept: ["aria-describedby", "aria-errormessage"],
+            explain: "aria-describedby points to the id of the element whose text describes the field, so the error is read when focus reaches it. aria-errormessage, used with aria-invalid=\"true\", is the ARIA attribute made for this and is also accepted; check how the screen readers your learners use support it.",
           },
           {
             type: "single",
             prompt: "Which statement about ARIA is correct?",
             options: [
-              "role=\"button\" makes a div focusable and keyboard operable",
-              "ARIA changes what assistive technology is told but adds no behaviour",
-              "Every element should have an aria-label",
+              "Adding role=\"button\" makes a div focusable and operable with Enter and Space",
+              "ARIA changes what assistive technology is told, not behaviour",
+              "Interactive elements with visible text should also get a matching aria-label",
               "ARIA is required for WCAG conformance",
             ],
             answer: 1,
             explain: "ARIA only changes the accessibility tree; focus and keyboard behaviour must come from native elements or script.",
             feedback: [
-              "A role adds no focusability or key handling.",
-              "Correct.",
-              "Unnecessary aria-labels can override good visible names and confuse voice control users.",
+              "A role adds no focusability or key handling; you would still need tabindex and script.",
+              "Correct: ARIA only changes the accessibility tree; focus and keyboard behaviour must come from native elements or script.",
+              "An aria-label can override a good visible name and confuse voice control users who say what they see.",
               "Native HTML often meets the criteria with no ARIA at all.",
             ],
           },
@@ -2757,17 +2806,17 @@ When you review a plugin or template, open the browser's accessibility inspector
             scenario: "A final exam submits all answers the moment the learner presses Enter in the last text field. Learners cannot review or change answers afterwards.",
             options: [
               "Add a red border to unanswered questions",
-              "Shorten the exam",
-              "Add a \"Review your answers\" page that lets learners check and change answers before confirming submission",
-              "Make the submit button larger",
+              "Add a confirmation alert() after submission",
+              "Add a review page where learners can check and change answers before confirming",
+              "Make the submit button larger and move it away from the last field",
             ],
             answer: 2,
             explain: "Test submissions must be reversible, checked or reviewable and confirmable before they are final.",
             feedback: [
               "Colour alone fails 1.4.1 and does not allow review.",
-              "Length is unrelated to error prevention.",
-              "Correct.",
-              "Target size does not prevent accidental submission.",
+              "A message after submission is too late: the answers are already final and cannot be checked or changed.",
+              "Correct: a review-and-confirm step lets learners check and correct answers before the submission is final.",
+              "Pressing Enter in the last field still submits wherever the button is, and learners still cannot review or change answers.",
             ],
           },
           {
@@ -2775,17 +2824,17 @@ When you review a plugin or template, open the browser's accessibility inspector
             prompt: "Which are good practice for assignment instructions under the Understandable principle? Select all that apply.",
             options: [
               "Front-load the action and give the deadline with its time zone",
-              "Use different words for the same action on different pages, to keep it interesting",
+              "Vary the wording for the same action from page to page",
               "Write link text that says where the link goes",
               "Use numbered steps for a sequence",
             ],
             answers: [0, 2, 3],
             explain: "Clear, specific, consistent wording and descriptive links help every learner; varying names for the same action breaks 3.2.4.",
             feedback: [
-              "Correct.",
-              "Consistent identification matters more than variety.",
-              "Correct; this meets 2.4.4.",
-              "Correct.",
+              "Correct: learners see what to do and by when, without converting time zones.",
+              "Incorrect. 3.2.4 Consistent Identification asks for the same name for the same function everywhere, so varied wording works against it.",
+              "Correct: descriptive link text meets 2.4.4 Link Purpose (In Context).",
+              "Correct: numbered steps show the order and how many steps remain.",
             ],
           },
           {
@@ -2972,7 +3021,7 @@ Keep the explanatory paragraph that follows the formula.`,
               type: "single",
               prompt: "A tutor uploads a reading pack as a scanned PDF. A screen reader user reports the file is \"empty\". What is the underlying problem?",
               options: [
-                "The screen reader does not support PDF",
+                "The screen reader cannot open PDF files that are stored inside a learning platform",
                 "The file is too large",
                 "The PDF needs a password",
                 "The PDF has no text layer or tags; it is a picture of pages",
@@ -2980,10 +3029,10 @@ Keep the explanatory paragraph that follows the formula.`,
               answer: 3,
               explain: "Scanned pages are images. They need OCR, checking and tagging, or an accessible alternative format.",
               feedback: [
-                "Screen readers can read tagged PDFs with text.",
+                "Screen readers can read tagged PDFs with real text, inside or outside a platform.",
                 "Size does not remove text.",
                 "Nothing suggests a password.",
-                "Correct.",
+                "Correct: scanned pages are images, so there is no text for a screen reader until OCR and tagging are done.",
               ],
             },
             {
@@ -2993,15 +3042,17 @@ Keep the explanatory paragraph that follows the formula.`,
                 "Providing the original file or an HTML version alongside a PDF export",
                 "A unique title on every slide using the layout's title field",
                 "Checking the reading order of text boxes",
-                "Putting key definitions in images so they cannot be edited",
+                "Exporting only a PDF of the slides, because it preserves the layout",
+                "Putting key definitions in images so their formatting stays fixed",
               ],
               answers: [0, 1, 2],
-              explain: "Unique titles, a correct reading order and accessible formats help; text in images is a barrier.",
+              explain: "Unique titles, a correct reading order and an editable or HTML format help; a PDF-only export and text in images are barriers.",
               feedback: [
-                "Correct.",
-                "Correct.",
-                "Correct.",
-                "Images of text cannot be resized, searched or reliably read.",
+                "Correct: learners can then use the format that works with their own tools.",
+                "Correct: real slide titles give each slide a name that screen readers can list and navigate.",
+                "Correct: text boxes added later can be read out of order unless the order is checked.",
+                "Incorrect. A PDF export alone often loses tags and reading order; offer the original or HTML too.",
+                "Incorrect. Images of text cannot be resized, searched or reliably read by screen readers.",
               ],
             },
           ],
@@ -3095,8 +3146,10 @@ Store findings as data, not only as prose. A spreadsheet or a JSON file lets you
           exercise: {
             type: "code",
             language: "javascript",
-            title: "Prioritise audit findings",
-            prompt: `Each audit finding is an object such as \`{ id: "F3", sc: "2.1.1", level: "A", severity: "critical" }\`.
+            title: "Optional coding extension: Prioritise audit findings",
+            prompt: `**Optional coding extension.** This exercise needs basic JavaScript (functions, if/else, arrays and objects). Not writing code? Do this instead: write five findings from your own course in a spreadsheet with their criterion, level and severity, sort them by severity and then level (keeping the original order for ties), and count them per WCAG principle using the first digit of each criterion number.
+
+Each audit finding is an object such as \`{ id: "F3", sc: "2.1.1", level: "A", severity: "critical" }\`.
 
 Implement:
 
@@ -3193,9 +3246,9 @@ const sample = [
               answers: [0, 2],
               explain: "Missing attributes and labels are detectable in the DOM. Accuracy of alt text and captions needs human judgement.",
               feedback: [
-                "Correct.",
+                "Correct: a missing programmatic label is detectable in the DOM.",
                 "Caption accuracy needs a person to compare with the audio.",
-                "Correct.",
+                "Correct: a missing alt attribute is detectable in the markup.",
                 "A tool sees that alt exists, not whether it is meaningful.",
               ],
             },
@@ -3332,36 +3385,36 @@ Close every audit with two lists: the remediation plan, which brings the course 
             {
               type: "scenario",
               prompt: "Which item should come first in the remediation plan?",
-              scenario: "An audit of a course found: (a) the quiz template's submit control is a div that keyboard users cannot activate, on every quiz; (b) a decorative footer image has alt text \"footer\"; (c) a week 9 handout lacks heading styles; (d) one link in an archived news item says \"read more\".",
+              scenario: "An audit of a course found four issues: the quiz template's submit control is a div that keyboard users cannot activate, on every quiz; a decorative footer image has alt text \"footer\"; a week 9 handout lacks heading styles; and one link in an archived news item says \"read more\".",
               options: [
-                "(a) the quiz template submit control",
-                "(c) the week 9 handout",
-                "(b) the footer image",
-                "(d) the archived link",
+                "The quiz template's submit control",
+                "The week 9 handout without heading styles",
+                "The footer image, because it appears on every page",
+                "The archived \"read more\" link, as it is quickest to fix",
               ],
               answer: 0,
-              explain: "(a) blocks a core task for keyboard users on every quiz, and one template fix closes it everywhere.",
+              explain: "The quiz template's submit control blocks a core task for keyboard users on every quiz, and one template fix closes it everywhere.",
               feedback: [
-                "Correct.",
+                "Correct: it blocks a core task for keyboard users on every quiz, and one template fix closes it everywhere.",
                 "A real issue, but less severe and limited to one file.",
-                "Worth fixing, but it is a minor annoyance.",
-                "Low impact in rarely used content.",
+                "It appears widely, but an extra word of alt text is a minor annoyance, not a blocker.",
+                "Quick wins matter less than blockers; this is low impact in rarely used content.",
               ],
             },
             {
               type: "single",
               prompt: "Which statement best distinguishes UDL from WCAG?",
               options: [
-                "UDL is a legal requirement and WCAG is optional",
-                "WCAG defines testable accessibility criteria for content; UDL is a framework for designing flexible learning",
+                "UDL is the legal requirement in most countries, and WCAG is optional guidance",
+                "WCAG sets testable content criteria; UDL guides flexible learning design",
                 "UDL is the newer version of WCAG",
-                "They are the same thing with different names",
+                "They are the same framework, and UDL is simply the education sector's name for WCAG",
               ],
               answer: 1,
               explain: "WCAG is a technical standard with success criteria; UDL guides pedagogical design and cannot be conformed to.",
               feedback: [
-                "Laws usually cite WCAG, not UDL.",
-                "Correct.",
+                "Laws and procurement rules usually cite WCAG, not UDL.",
+                "Correct: WCAG is a technical standard with success criteria; UDL guides pedagogical design and cannot be conformed to.",
                 "They come from different organisations and serve different purposes.",
                 "They address different questions and complement each other.",
               ],
@@ -3474,16 +3527,16 @@ For prompt 2, \`#888888\` on white is about 3.54:1. It passes only for large tex
               options: [
                 "It conforms to WCAG 2.2 Level AA",
                 "Captions and alt text are accurate",
-                "Detectable issues are gone, but manual keyboard, screen reader and content checks are still needed",
-                "It is fully accessible to every learner",
+                "Detectable issues are gone, but manual checks are still needed",
+                "It is accessible to learners who use assistive technology",
               ],
               answer: 2,
               explain: "Automated tools cannot judge meaning, order, accuracy or clarity, so manual checks remain essential.",
               feedback: [
                 "Many criteria cannot be tested automatically.",
                 "Tools cannot judge accuracy.",
-                "Correct.",
-                "No tool or standard can guarantee that.",
+                "Correct: automated tools cannot judge meaning, order, accuracy or clarity, so manual keyboard, screen reader and content checks are still required.",
+                "A clean automated result says nothing about whether assistive technology users can complete their tasks.",
               ],
             },
           ],
@@ -3501,18 +3554,18 @@ For prompt 2, \`#888888\` on white is about 3.54:1. It passes only for large tex
             type: "single",
             prompt: "Which is the most accessible primary format for a weekly reading handout in a learning platform?",
             options: [
-              "A slide deck with the text in images",
-              "A screenshot of the handout pasted into the page",
+              "A slide deck exported as images, so the layout looks identical on every device",
+              "A screenshot of each handout page pasted into the platform, with a caption",
               "A scanned PDF of the printed handout",
-              "An HTML page in the platform with headings, alt text and real lists, with a tagged PDF as an extra download",
+              "An HTML page with headings, alt text and lists, plus a tagged PDF",
             ],
             answer: 3,
             explain: "HTML reflows, works with learners' own tools and carries structure; a tagged PDF can be an additional format.",
             feedback: [
-              "Text in images is a barrier.",
-              "Images of text cannot be read by screen readers or resized cleanly.",
+              "Images of text cannot be read by screen readers, searched or resized cleanly.",
+              "A caption does not replace the text; screenshots cannot be read by screen readers or reflowed.",
               "Scanned PDFs have no text for screen readers.",
-              "Correct.",
+              "Correct: HTML reflows, carries structure and works with learners' own tools; a tagged PDF can be an extra format.",
             ],
           },
           {
@@ -3527,18 +3580,20 @@ For prompt 2, \`#888888\` on white is about 3.54:1. It passes only for large tex
             type: "multi",
             prompt: "Which details belong in a well-recorded audit finding? Select all that apply.",
             options: [
-              "The names and diagnoses of learners who complained",
+              "The learner ID of each person affected, to follow up",
               "A severity rating based on impact",
               "The WCAG success criterion and level",
               "Steps to reproduce and who is affected",
+              "The automated checker's overall score for the page",
             ],
             answers: [1, 2, 3],
-            explain: "Findings need a criterion, severity, reproduction steps, impact, fix and status. Personal or medical details about learners do not belong in them.",
+            explain: "Findings need a criterion, severity, reproduction steps, impact, fix and status. Identifiers or medical details about learners do not belong in them, and a page-level score does not describe a barrier.",
             feedback: [
-              "This is sensitive personal data and is not needed to fix the barrier.",
-              "Correct.",
-              "Correct.",
-              "Correct.",
+              "Incorrect. Findings describe barriers, not people; learner identifiers are personal data the fix does not need, and follow-up belongs in a separate, protected process.",
+              "Correct: severity based on impact sets the order of fixes.",
+              "Correct: the criterion and level link the finding to the standard you are auditing against.",
+              "Correct: reproduction steps let someone confirm the fix, and the affected groups show the impact.",
+              "Incorrect. An overall score does not describe this barrier or how to fix it.",
             ],
           },
           {
@@ -3558,18 +3613,18 @@ For prompt 2, \`#888888\` on white is about 3.54:1. It passes only for large tex
             prompt: "What is the best plan?",
             scenario: "You have found the same missing form labels on the quiz pages of all 12 modules. Each module is maintained by a different author, but all quiz pages are generated from one platform template.",
             options: [
-              "Fix the template, then retest a sample of quiz pages from several modules",
+              "Fix the template, then retest sample pages",
               "Ask each of the 12 authors to fix their own quiz pages",
-              "Add a note to the accessibility statement and leave it",
-              "Turn off the quizzes until next year",
+              "Add the issue to the accessibility statement and plan to fix it next year",
+              "Turn off the quizzes until all 12 authors have fixed their pages",
             ],
             answer: 0,
             explain: "Fixing at the source closes the finding across every module at once; retesting a sample verifies it.",
             feedback: [
-              "Correct.",
+              "Correct: fixing the shared template closes the finding in every module at once, and a sample retest verifies it.",
               "Slow and inconsistent; the cause is the template.",
-              "Statements disclose problems; they do not fix them.",
-              "Removing assessment is disproportionate when one template fix is available.",
+              "Statements disclose problems; they do not fix them, and a year is a long wait when one fix is available.",
+              "Removing assessment is disproportionate, and the authors cannot fix a problem that lives in the template.",
             ],
           },
           {
@@ -3577,7 +3632,7 @@ For prompt 2, \`#888888\` on white is about 3.54:1. It passes only for large tex
             prompt: "Which practice is appropriate when involving disabled learners in testing a course?",
             options: [
               "Testing only with non-disabled staff using a screen reader for the first time",
-              "Paying participants and letting them use their own assistive technology and settings",
+              "Paying participants and letting them use their own assistive technology",
               "Using real learners' grades as test data so it feels realistic",
               "Asking participants to share their medical diagnosis",
             ],
@@ -3585,7 +3640,7 @@ For prompt 2, \`#888888\` on white is about 3.54:1. It passes only for large tex
             explain: "Fair pay and participants' own setups produce realistic findings and respect their expertise.",
             feedback: [
               "Novice screen reader use by staff does not represent experienced users.",
-              "Correct.",
+              "Correct: fair pay respects participants' expertise, and their own setups produce realistic findings.",
               "Use synthetic data, never real learners' records.",
               "Unnecessary and intrusive; ask about tools and settings instead.",
             ],
@@ -3703,7 +3758,7 @@ Use only synthetic data throughout. If you test with other people, do not record
         checks: [
           "The page passes your automated checker with no errors",
           "You can complete every task on the page with the keyboard alone and always see focus",
-          "Every colour pair you changed passes your contrast function",
+          "Every colour pair you changed passes your contrast function or a contrast checker",
         ],
       },
       {
@@ -3740,11 +3795,11 @@ Use only synthetic data throughout. If you test with other people, do not record
       {
         name: "Food chain without dragging",
         steps: "Reorder the food chain using only the keyboard, then using only single clicks or taps.",
-        expected: "Move up and Move down buttons (or an equivalent) reorder the items in both cases, and the new position is announced through a status message.",
+        expected: "Move up and Move down buttons (or an equivalent) reorder the items in both cases, and the new position is announced through a status message. The worked script in the keyboard lesson does this; if you do not write JavaScript, a markup prototype with a written behaviour spec (what moves, where focus goes, what is announced) is accepted.",
       },
       {
         name: "Contrast of the transcript note",
-        steps: "Run your contrastRatio function on the note's new text colour and its background.",
+        steps: "Run your contrastRatio function, or a contrast checker if you did not do the coding extension, on the note's new text colour and its background.",
         expected: "The ratio is at least 4.5:1; the original #999999 on white (about 2.85:1) is listed as a finding.",
       },
       {
@@ -3824,18 +3879,18 @@ Use only synthetic data throughout. If you test with other people, do not record
         prompt: "Which response reflects the social model of disability?",
         scenario: "learner-0107 (synthetic) has a broken wrist and cannot complete a drag-and-drop activity that counts towards their grade.",
         options: [
-          "Excuse the learner from the activity",
-          "Ask the learner to wait until their wrist heals",
-          "Add keyboard and single-pointer alternatives to the activity so it works without dragging",
-          "Let a classmate complete it for them",
+          "Excuse the learner from the activity and reweight their other grades",
+          "Ask the learner to complete it later, once their wrist has healed",
+          "Add keyboard and single-pointer alternatives to dragging",
+          "Let a classmate do the dragging while the learner gives directions",
         ],
         answer: 2,
         explain: "The barrier is the drag-only design; changing the design removes it for this learner and others.",
         feedback: [
           "This removes the learning opportunity instead of the barrier.",
-          "Delays learning and ignores the design problem.",
-          "Correct.",
-          "The learner should be able to do their own work.",
+          "This delays learning and leaves the design problem in place for others.",
+          "Correct: the barrier is the drag-only design, and alternatives remove it for this learner and others.",
+          "The learner should be able to work independently, and the drag-only barrier remains.",
         ],
       },
       {
@@ -3843,17 +3898,17 @@ Use only synthetic data throughout. If you test with other people, do not record
         prompt: "What does a screen reader rely on to announce \"Submit quiz, button\"?",
         options: [
           "The page's URL",
-          "The CSS class name",
-          "The button's colour",
+          "The CSS class name, such as .submit-button",
+          "The button's colour and the icon drawn inside it",
           "The accessibility tree's role and name",
         ],
         answer: 3,
         explain: "The browser exposes role and accessible name through the accessibility tree.",
         feedback: [
           "The URL does not describe controls.",
-          "Class names are not exposed.",
-          "Colour is not exposed as role or name.",
-          "Correct.",
+          "Class names are not exposed to assistive technology.",
+          "Colour and drawn icons are not exposed as a role or name.",
+          "Correct: the browser exposes role and accessible name through the accessibility tree, which the screen reader reads.",
         ],
       },
       {
@@ -3867,7 +3922,12 @@ Use only synthetic data throughout. If you test with other people, do not record
         ],
         answers: [1, 2, 3],
         explain: "Target Size (Minimum), Redundant Entry and Focus Not Obscured (Minimum) are new in 2.2; Contrast (Minimum) dates from earlier versions.",
-        feedback: ["1.4.3 was already in WCAG 2.0.", "Correct.", "Correct.", "Correct."],
+        feedback: [
+          "1.4.3 was already in WCAG 2.0.",
+          "Correct: Focus Not Obscured (Minimum) is new in WCAG 2.2, at Level AA.",
+          "Correct: Target Size (Minimum) is new in WCAG 2.2, at Level AA.",
+          "Correct: Redundant Entry is new in WCAG 2.2, at Level A.",
+        ],
       },
       {
         type: "fill",
@@ -3887,7 +3947,7 @@ Use only synthetic data throughout. If you test with other people, do not record
         answer: 0,
         explain: "An empty alt tells assistive technology to skip the image.",
         feedback: [
-          "Correct.",
+          "Correct: an empty alt tells assistive technology to skip a purely decorative image.",
           "This adds noise for an image with no information.",
           "Missing alt fails 1.1.1.",
           "Verbose and still noise.",
@@ -3905,10 +3965,10 @@ Use only synthetic data throughout. If you test with other people, do not record
         answer: 1,
         explain: "1.2.5 requires audio description for prerecorded video at Level AA.",
         feedback: [
-          "Unrelated to media.",
-          "Correct.",
+          "Use of Color concerns colour cues, not media.",
+          "Correct: 1.2.5 requires audio description for prerecorded video at Level AA.",
           "Captions convey audio, not visuals.",
-          "Concerns moving content.",
+          "Pause, Stop, Hide concerns moving content.",
         ],
       },
       {
@@ -3924,7 +3984,7 @@ Use only synthetic data throughout. If you test with other people, do not record
         prompt: "Body text has a computed contrast ratio of 4.48:1 against its background. What is the correct verdict for 1.4.3?",
         options: [
           "Pass, because it rounds to 4.5",
-          "It cannot be judged without AAA testing",
+          "It cannot be judged until the text is also tested against the AAA 7:1 threshold",
           "Fail, because 4.48 is below 4.5 and ratios are not rounded",
           "Pass, because 3:1 applies to all text",
         ],
@@ -3932,8 +3992,8 @@ Use only synthetic data throughout. If you test with other people, do not record
         explain: "Normal text needs at least 4.5:1, and values are never rounded up.",
         feedback: [
           "Rounding is not allowed.",
-          "AA has its own threshold.",
-          "Correct.",
+          "AA has its own threshold, so the AAA level is not needed for this verdict.",
+          "Correct: normal text needs at least 4.5:1 and ratios are not rounded up, so 4.48 fails.",
           "3:1 is for large-scale text only.",
         ],
       },
@@ -3947,7 +4007,7 @@ Use only synthetic data throughout. If you test with other people, do not record
   <div class="submit" onclick="submitQuiz()">Submit answers</div>
 </main>`,
         answerLine: 4,
-        fix: "  <button type=\"submit\">Submit answers</button>",
+        fix: "  <button type=\"button\" onclick=\"submitQuiz()\">Submit answers</button>",
         explain: "A div with onclick is not focusable or keyboard operable; a native button is.",
       },
       {
@@ -3955,18 +4015,18 @@ Use only synthetic data throughout. If you test with other people, do not record
         prompt: "Which design best meets 2.2.1 Timing Adjustable?",
         scenario: "A 20-minute knowledge quiz (speed is not assessed) is used by learners with stored time accommodations of 1.25 and 1.5, and some learners with untimed assessments.",
         options: [
-          "Require webcam monitoring for learners with extra time",
+          "Require webcam monitoring for learners with extra time, to protect integrity",
           "Keep a fixed 20 minutes for fairness",
-          "Halve the time so everyone finishes faster",
-          "Apply stored accommodations automatically and let any learner turn off or extend the limit",
+          "Give everyone a fixed 30 minutes instead of 20",
+          "Apply stored accommodations automatically and let anyone extend or turn off the limit",
         ],
         answer: 3,
         explain: "The limit is not essential, so it must be adjustable, and stored accommodations should apply automatically.",
         feedback: [
           "Surveillance is intrusive, adds barriers and does not address timing.",
           "A fixed non-essential limit fails 2.2.1.",
-          "Shortening makes things worse.",
-          "Correct.",
+          "A longer fixed limit is still not adjustable, and may still be too short for some learners.",
+          "Correct: the limit is not essential, so it must be adjustable, and stored accommodations should apply automatically.",
         ],
       },
       {
@@ -3974,35 +4034,35 @@ Use only synthetic data throughout. If you test with other people, do not record
         prompt: "Which elements does an accessible radio-button quiz question need? Select all that apply.",
         options: [
           "A fieldset",
-          "A placeholder attribute on each radio button",
+          "A placeholder on each radio button",
           "A label linked to each radio button",
           "A legend containing the question",
         ],
         answers: [0, 2, 3],
         explain: "Fieldset and legend group and name the question; labels name each option. Radio buttons do not use the placeholder attribute.",
         feedback: [
-          "Correct.",
-          "The placeholder attribute does not apply to radio buttons and is never a label.",
-          "Correct.",
-          "Correct.",
+          "Correct: the fieldset groups the radio buttons as one question.",
+          "Radio buttons do not take a placeholder, and a placeholder is never a substitute for a label.",
+          "Correct: each option needs its own label so it is announced and clickable.",
+          "Correct: the legend names the group, so the question is read with the options.",
         ],
       },
       {
         type: "single",
         prompt: "What does the first rule of ARIA advise?",
         options: [
-          "Use a native HTML element or attribute with the needed semantics and behaviour instead of repurposing another element with ARIA",
-          "Add ARIA roles to every element",
-          "Use ARIA only for colours and fonts",
-          "Never use ARIA under any circumstances",
+          "Prefer native HTML over repurposing elements with ARIA",
+          "Add ARIA roles to interactive elements so their purpose is announced",
+          "Add ARIA to native elements to make their roles explicit",
+          "Use ARIA attributes in place of HTML ones, since screen readers prefer ARIA",
         ],
         answer: 0,
         explain: "Native elements bring roles and behaviour; ARIA should fill gaps HTML cannot.",
         feedback: [
-          "Correct.",
+          "Correct: native elements bring roles and keyboard behaviour; ARIA should fill gaps HTML cannot.",
           "Unnecessary ARIA can override good native semantics.",
-          "ARIA has nothing to do with visual styling.",
-          "ARIA is useful for states such as aria-expanded where HTML has no equivalent.",
+          "Native elements already expose their roles; repeating them is redundant and can introduce mistakes.",
+          "Screen readers read the same accessibility tree either way; native HTML is preferred because it brings behaviour too.",
         ],
       },
       {
@@ -4020,16 +4080,16 @@ Use only synthetic data throughout. If you test with other people, do not record
         type: "single",
         prompt: "Which statement about UDL is accurate?",
         options: [
-          "UDL is a W3C standard that replaces WCAG",
-          "UDL, from CAST, guides flexible learning design through multiple means of engagement, representation, and action and expression",
-          "UDL only applies to learners with disclosed disabilities",
-          "A course conforms to UDL by passing an automated checker",
+          "UDL is a W3C standard that replaces WCAG for learning platforms",
+          "UDL, from CAST, is a framework for designing flexible learning for all",
+          "UDL applies only to learners who have disclosed a disability to the school",
+          "A course conforms to UDL once it passes an automated accessibility checker",
         ],
         answer: 1,
         explain: "UDL is CAST's design framework for all learners; it complements, not replaces, WCAG.",
         feedback: [
           "UDL is from CAST and is not a technical standard.",
-          "Correct.",
+          "Correct: UDL is CAST's design framework for the full range of learners; it complements WCAG rather than replacing it.",
           "UDL is designed for the full range of learners.",
           "UDL cannot be checked automatically or conformed to.",
         ],

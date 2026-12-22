@@ -3,7 +3,7 @@
  * Used by lesson knowledge checks (immediate feedback) and assessments.
  */
 import { esc, icon } from "../core/dom.js";
-import { markdown, inline, renderCode } from "../core/markdown.js";
+import { markdown, inline, plainText, renderCode } from "../core/markdown.js";
 import { highlight } from "../core/highlight.js";
 import { gradeQuestion, isAnswered, shuffleSeeded, hashString, optionOrder } from "../core/scoring.js";
 
@@ -39,10 +39,10 @@ export function questionHtml(q, key, { number, total, mode = "assessment" } = {}
     case "scenario":
     case "single":
       body = `${q.type === "scenario" ? `<div class="q-scenario">${markdown(q.scenario)}</div>` : ""}${q.code ? renderCode(q.code, q.language) : ""}
-      <fieldset class="q-options"><legend class="sr-only">${esc(q.prompt)}</legend>${optionsHtml(q, key, { multi: false })}</fieldset>`;
+      <fieldset class="q-options"><legend class="sr-only">${esc(plainText(q.prompt))}</legend>${optionsHtml(q, key, { multi: false })}</fieldset>`;
       break;
     case "multi":
-      body = `${q.code ? renderCode(q.code, q.language) : ""}<fieldset class="q-options"><legend class="sr-only">${esc(q.prompt)} (select all that apply)</legend>${optionsHtml(q, key, { multi: true })}</fieldset>`;
+      body = `${q.code ? renderCode(q.code, q.language) : ""}<fieldset class="q-options"><legend class="sr-only">${esc(plainText(q.prompt))} (select all that apply)</legend>${optionsHtml(q, key, { multi: true })}</fieldset>`;
       break;
     case "fill":
       body = `<label class="field q-fill"><span class="sr-only">Your answer</span><input name="${key}" autocomplete="off" spellcheck="false" placeholder="Type your answer" /></label>`;
@@ -59,7 +59,7 @@ export function questionHtml(q, key, { number, total, mode = "assessment" } = {}
     }
     case "order": {
       const items = shuffleSeeded(q.items, hashString(key + q.prompt));
-      body = `<ol class="order-list" data-key="${key}" aria-label="Items to order. Use the up and down buttons to move each item.">${items
+      body = `${q.code ? renderCode(q.code, q.language) : ""}<ol class="order-list" data-key="${key}" aria-label="Items to order. Use the up and down buttons to move each item.">${items
         .map(
           (it) => `<li class="order-item" data-value="${esc(it)}"><span class="order-text">${inline(it)}</span><span class="order-btns"><button type="button" class="icon-btn order-up" aria-label="Move “${esc(it)}” up">${icon.up}</button><button type="button" class="icon-btn order-down" aria-label="Move “${esc(it)}” down">${icon.down}</button></span></li>`,
         )
@@ -67,7 +67,7 @@ export function questionHtml(q, key, { number, total, mode = "assessment" } = {}
       break;
     }
     case "short":
-      body = `<label class="field"><span class="sr-only">Your answer</span><textarea name="${key}" rows="4" placeholder="Write a few sentences in your own words"></textarea></label><p class="small muted">Written answers aren't auto-graded. After you submit, compare your answer with the model answer and key points.</p>`;
+      body = `${q.code ? renderCode(q.code, q.language) : ""}<label class="field"><span class="sr-only">Your answer</span><textarea name="${key}" rows="4" placeholder="Write a few sentences in your own words"></textarea></label><p class="small muted">Written answers aren't auto-graded. After you submit, compare your answer with the model answer and key points.</p>`;
       break;
   }
   return `<div class="question" data-qkey="${key}" data-type="${q.type}">${head}${prompt}${body}<div class="q-feedback" aria-live="polite" hidden></div>${mode === "check" ? `<div class="actions q-actions"><button type="button" class="btn btn-sm" data-check="${key}">Check answer</button></div>` : ""}</div>`;

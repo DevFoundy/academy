@@ -57,7 +57,8 @@ The capstone is a complete interactive quiz on a topic you choose, with its own 
   prerequisites: {
     courses: [],
     knowledge: [
-      "Able to read short JavaScript functions with variables, arrays, objects, loops and if statements (the JavaScript Fundamentals course is a good preparation)",
+      "Able to write short JavaScript functions with variables, arrays, objects, loops and if statements (complete JavaScript Fundamentals first if you have not)",
+      "For the item-analysis exercise: basic Python lists and functions (the capstone lets you do the same analysis in JavaScript instead)",
       "Basic familiarity with HTML elements and attributes (HTML and CSS Foundations covers this)",
     ],
   },
@@ -301,17 +302,17 @@ Grading every practice quiz. When each formative quiz counts towards a grade, le
               scenario: "A teacher uses the same ten questions twice: once as a practice quiz with feedback in week 2, and again as part of the end-of-term exam.",
               prompt: "Which statement is most accurate?",
               options: [
-                "The questions are formative in week 2 and summative in the exam, because the purpose depends on how the results are used",
-                "The questions must be formative, because they were written for practice",
-                "The questions must be summative, because they appear in an exam",
-                "Reusing questions is never acceptable, so the purpose cannot be decided",
+                "Formative in week 2 and summative in the exam: purpose depends on how results are used",
+                "Formative in both, because they were written for practice and reusing them does not change that",
+                "Summative in both, because the same questions later decide part of the final grade",
+                "Neither: a question's purpose is fixed by its format, not by when it is used",
               ],
               answer: 0,
               feedback: [
                 "Correct: purpose comes from use. Feedback and another try make it formative; a recorded judgement makes it summative.",
                 "Where a question was written does not fix its purpose; its use does.",
                 "Appearing in an exam later does not change what the week-2 practice was for.",
-                "Reuse has trade-offs, such as learners memorising answers, but it does not make purpose undecidable.",
+                "Format does not fix purpose: the same multiple-choice item can be formative or summative depending on use.",
               ],
               explain: "A question is not formative or summative in itself. Its purpose depends on what is done with the result.",
             },
@@ -319,15 +320,15 @@ Grading every practice quiz. When each formative quiz counts towards a grade, le
               type: "single",
               prompt: "Which description of retrieval practice is the most accurate?",
               options: [
-                "Rereading notes is just as effective as answering questions about them",
-                "Recalling material from memory tends to improve later retention, especially with feedback and spacing, though the benefit varies",
-                "Retrieval practice only works when the quiz is graded",
-                "Taking a quiz always doubles how much a learner remembers",
+                "Rereading notes is just as effective as answering questions about them, if the time spent is equal",
+                "Recalling from memory tends to improve retention, though the size of the benefit varies",
+                "Retrieval practice depends on grading: ungraded quizzes give little benefit because learners do not try",
+                "Taking a quiz roughly doubles how much a learner remembers, according to research",
               ],
               answer: 1,
               feedback: [
-                "Research on the testing effect finds that retrieval tends to beat rereading for later recall.",
-                "Correct: this states the finding and its conditions without inventing numbers.",
+                "Research on the testing effect finds that retrieval tends to beat rereading for later recall, even for equal study time.",
+                "Correct: this states the finding and its limits without inventing numbers.",
                 "Low-stakes practice is usually recommended; grading is not what makes it work.",
                 "No reliable source supports a fixed multiplier like this; effects vary between studies.",
               ],
@@ -498,10 +499,10 @@ Return an object with three properties:
               type: "single",
               prompt: "Which objective is written in the most measurable way?",
               options: [
-                "Understand averages",
+                "Understand how averages work",
                 "Appreciate why averages matter",
                 "Calculate the mean of a list of up to ten numbers",
-                "Be familiar with descriptive statistics",
+                "Be familiar with the main descriptive statistics",
               ],
               answer: 2,
               feedback: [
@@ -517,14 +518,14 @@ Return an object with three properties:
               scenario: "A course's objectives are mostly at the apply and analyse levels. The end-of-course quiz has 20 questions, and every one asks learners to recall a definition.",
               prompt: "What is the main problem?",
               options: [
-                "Definitions should never appear in quizzes",
-                "The quiz is too short to be reliable",
-                "There is no problem as long as the questions are clearly written",
-                "The quiz is misaligned: it measures recall, not the application and analysis the objectives promise",
+                "The quiz should mix in harder recall questions so the scores spread out more",
+                "The quiz is too short: twenty questions cannot reliably cover a whole course",
+                "There is no problem, as long as the questions are clearly written",
+                "The quiz is misaligned: it tests recall, not the application the objectives promise",
               ],
               answer: 3,
               feedback: [
-                "Recall questions are fine when an objective is at the remember level.",
+                "Harder recall questions still measure recall; the objectives ask for application and analysis.",
                 "Twenty questions may be fine; the issue is what they measure, not how many there are.",
                 "Clear wording cannot fix a mismatch between what is measured and what is claimed.",
                 "Correct: a high score would not show that learners can apply or analyse anything.",
@@ -658,6 +659,7 @@ Choosing the type first because it is easy to auto-score. Converting "justify yo
                 "Qualifiers such as \"always\" and \"never\" act as clues",
                 "They cannot be scored automatically",
                 "Knowing a statement is false does not show the learner knows what is true",
+                "They take longer to write than other question types",
               ],
               answers: [0, 1, 3],
               feedback: [
@@ -665,6 +667,7 @@ Choosing the type first because it is easy to auto-score. Converting "justify yo
                 "Yes: test-wise learners know absolute statements are usually false.",
                 "No: true/false is one of the easiest types to score automatically.",
                 "Yes: rejecting a wrong claim is weaker evidence than producing the right one.",
+                "No: true/false items are among the quickest to write; their weaknesses are guessing, clue words and shallow evidence.",
               ],
               explain: "True/false items are easy to score but invite guessing, rely on clue words and give shallow evidence.",
             },
@@ -715,7 +718,7 @@ Choosing the type first because it is easy to auto-score. Converting "justify yo
           {
             type: "fill",
             prompt: "A plan that lists how many quiz items each objective should get, written before the items, is called a ____.",
-            accept: ["blueprint", "test blueprint", "test specification", "assessment blueprint"],
+            accept: ["blueprint", "test blueprint", "test specification", "assessment blueprint", "table of specifications", "test specifications"],
             explain: "A blueprint (or test specification) plans the number and level of items per objective.",
           },
           {
@@ -724,7 +727,7 @@ Choosing the type first because it is easy to auto-score. Converting "justify yo
             items: [
               "Write measurable objectives",
               "Draw up a blueprint of items per objective",
-              "Choose a question type for each objective",
+              "Choose a question type for each blueprint row, from its objective's verb",
               "Write the items and tag each with its objective",
               "Run a coverage check against the blueprint",
             ],
@@ -734,10 +737,10 @@ Choosing the type first because it is easy to auto-score. Converting "justify yo
             type: "single",
             prompt: "Which objective is best measured with a numeric question with a tolerance?",
             options: [
-              "Put the steps of solving a speed problem in order",
-              "Identify all the units of speed in a list",
-              "Calculate the speed of a car from distance and time, correct to one decimal place",
-              "Explain why speed is a rate",
+              "Put the steps of solving a speed problem in the correct order, from data to answer",
+              "Identify every unit of speed in a list that mixes speed, distance and time units",
+              "Calculate a car's speed from distance and time, to one decimal place",
+              "Explain why speed is a rate, using an example from a car journey",
             ],
             answer: 2,
             feedback: [
@@ -903,8 +906,8 @@ Writing the correct answer first and then inventing "something wrong" for the re
               prompt: "Which stem passes the cover-the-options test?",
               options: [
                 "HTML forms:",
-                "Radio buttons and the fieldset element:",
-                "Which of the following statements is correct?",
+                "Radio buttons, checkboxes and the fieldset element in HTML forms:",
+                "Which of the following statements about radio buttons is correct?",
                 "Which HTML element should wrap a group of related radio buttons?",
               ],
               answer: 3,
@@ -920,16 +923,16 @@ Writing the correct answer first and then inventing "something wrong" for the re
               type: "single",
               prompt: "Why are distractors based on misconceptions more useful than random wrong answers?",
               options: [
-                "A learner's choice reveals which misconception they hold, and feedback can address it",
-                "They guarantee that every learner gets the question wrong",
-                "They remove the need for a correct answer",
+                "Choosing one reveals the misconception a learner holds, so feedback can address it",
+                "They make the item harder, which raises the quiz's reliability",
+                "They let the item be scored with partial credit for near-misses",
                 "They make the question longer, which makes it harder",
               ],
               answer: 0,
               feedback: [
                 "Correct: each distractor becomes a diagnostic signal with targeted feedback.",
-                "Learners who have the knowledge should still choose the key.",
-                "Every choice item still needs a correct answer.",
+                "Harder is not the aim: learners who have the knowledge should still choose the key, and difficulty alone does not make a quiz reliable.",
+                "Single-choice items are scored right or wrong; the value of a misconception distractor is what it reveals.",
                 "Length is not the goal; extra length can even add unwanted reading load.",
               ],
               explain: "Misconception-based distractors are chosen by learners who hold that misconception, which tells you what to reteach.",
@@ -1089,14 +1092,14 @@ Return \`[]\` when no rule applies.`,
               scenario: "A stem reads: \"A device that converts direct current to alternating current is called an ...\" The options are: (a) transformer (b) rectifier (c) inverter (d) generator.",
               prompt: "Which cue does this item contain?",
               options: [
-                "An \"all of the above\" cue",
-                "A grammatical cue: \"an\" fits only the options that start with a vowel",
-                "No cue: the item is well written",
+                "An incomplete stem: it fails the cover-the-options test",
+                "A grammatical cue: only one option fits the article \"an\"",
+                "No cue: every option is a plausible single-word device name",
                 "A length cue: the key is much longer than the others",
               ],
               answer: 1,
               feedback: [
-                "There is no \"all of the above\" option.",
+                "The stem passes: an expert could say \"inverter\" with the options hidden. The giveaway is the article at the end.",
                 "Correct: only \"inverter\" starts with a vowel, so \"an\" gives the key away to anyone who notices the grammar.",
                 "The article at the end of the stem gives information that has nothing to do with electronics.",
                 "The options are all single words of similar length.",
@@ -1253,14 +1256,14 @@ Return an object \`{ correct, message }\`:
                 "Incorrect.",
                 "Don't worry, maths is hard for everyone.",
                 "15 is the sum. Divide it by how many values there are.",
-                "Incorrect. The answer is 5.",
+                "Incorrect. The mean of 2, 4 and 9 is 5, so check your working.",
               ],
               answer: 2,
               feedback: [
                 "Verification alone does not say what went wrong.",
                 "Comments about the person rather than the task rarely help the learner fix the error.",
                 "Correct: it names the probable error and points to the fix.",
-                "This gives the answer but not the reason, so the misconception may return.",
+                "This gives the answer and a vague nudge, but not the reason, so the misconception may return.",
               ],
               explain: "Elaborated, task-focused feedback that names the misconception helps the learner correct it.",
             },
@@ -1268,16 +1271,16 @@ Return an object \`{ correct, message }\`:
               type: "multi",
               prompt: "Which are good hints for \"What is the mean of 2, 4 and 9?\" Select all that apply.",
               options: [
-                "Try again.",
+                "Try again and check your arithmetic carefully.",
                 "After adding the values, what do you divide by?",
-                "The answer is 5.",
+                "Add 2, 4 and 9 to get 15, then divide by 3 to get 5.",
                 "How many values are in the list?",
               ],
               answers: [1, 3],
               feedback: [
                 "No: this gives the learner nothing new to work with.",
                 "Yes: it nudges the learner towards the division step.",
-                "No: this is the answer, not a hint.",
+                "No: this is a worked solution. It gives the answer away, so save it for after the last attempt.",
                 "Yes: it points to the missing step without giving the answer away.",
               ],
               explain: "A hint makes the next attempt easier without revealing the answer.",
@@ -1299,17 +1302,17 @@ Return an object \`{ correct, message }\`:
             scenario: "An item asks: \"Which of these is a renewable energy source?\" The options are: (a) Coal (b) Natural gas (c) Solar power, which is generated from sunlight and will not run out on human timescales (d) Oil.",
             prompt: "What is the most important flaw?",
             options: [
-              "A grammatical cue in the stem",
-              "It uses \"none of the above\"",
-              "The stem fails the cover-the-options test",
-              "A length cue: the key is much longer and more detailed than the distractors",
+              "A grammatical cue: \"a\" in the stem fits only some of the options",
+              "A word-repeat cue: the key repeats \"renewable\" from the stem",
+              "The stem fails the cover-the-options test, so it cannot be answered alone",
+              "A length cue: the key is far more detailed than the distractors",
             ],
             answer: 3,
             feedback: [
               "The stem's grammar fits all four options.",
-              "There is no \"none of the above\" option.",
-              "The stem is a complete question that an expert could answer without options.",
-              "Correct: the extra detail on (c) makes it stand out to a test-wise learner.",
+              "The key does not contain \"renewable\". It stands out through its extra detail instead.",
+              "The stem is a complete question that an expert could answer without seeing the options.",
+              "Correct: the extra detail on the solar option makes it stand out to a test-wise learner.",
             ],
             explain: "When only the key carries qualifications and detail, length becomes a cue. Make the options similar in length.",
           },
@@ -1318,14 +1321,14 @@ Return an object \`{ correct, message }\`:
             prompt: "Which is the best replacement for an item whose options end with \"All of the above\"?",
             options: [
               "A multiple-response item asking learners to select every correct option",
-              "A true/false item for each option, scored together",
+              "The same item with \"Both A and B\" instead of \"All of the above\"",
               "The same item with \"All of the above\" moved to the first position",
               "The same item with \"None of the above\" instead",
             ],
             answer: 0,
             feedback: [
               "Correct: multiple response asks learners to judge every option, which is what \"all of the above\" was trying to do.",
-              "This multiplies the guessing problem of true/false.",
+              "This still lets partial knowledge find the key, and the letter references break when options are shuffled.",
               "Moving it does not stop learners choosing it after spotting two correct options.",
               "\"None of the above\" has its own problems and changes the meaning.",
             ],
@@ -1370,7 +1373,7 @@ Return an object \`{ correct, message }\`:
             options: [
               "Another hint and a third attempt, repeated until they get it right",
               "The feedback for their choice and a worked solution showing every step",
-              "Nothing until the quiz closes for everyone",
+              "Nothing until the quiz closes, so learners cannot share the solution",
               "Only the word \"Incorrect\"",
             ],
             answer: 1,
@@ -1566,14 +1569,14 @@ function validateItem(item) {
               type: "single",
               prompt: "Why should an answer key list option ids rather than option positions?",
               options: [
-                "Positions cannot be stored in JSON",
-                "Learners can see positions but not ids",
-                "Shuffling or reordering options changes positions but not ids, so an id-based key stays correct",
-                "Ids take up less storage than numbers",
+                "Positions are counted differently in each browser",
+                "Learners can see option positions, so a position-based key could leak the answer",
+                "Shuffling changes positions but not ids, so an id-based key stays correct",
+                "Ids are shorter than positions, so the key takes up less storage in each attempt",
               ],
               answer: 2,
               feedback: [
-                "JSON stores numbers perfectly well; the problem is that positions change.",
+                "Every browser counts array positions the same way. The problem is that positions change when options are shuffled.",
                 "Visibility is not the reason; a position-based key breaks when order changes.",
                 "Correct: ids are stable, positions are not.",
                 "Storage size is not the issue; correctness is.",
@@ -1584,10 +1587,10 @@ function validateItem(item) {
               type: "single",
               prompt: "What is QTI mainly used for?",
               options: [
-                "Proctoring learners through their webcams",
-                "Storing learner passwords securely",
-                "Scoring essays automatically",
-                "Exchanging assessment items, tests and results between different systems",
+                "Proctoring learners through their webcams during high-stakes tests",
+                "Storing learner passwords and sign-in details securely across systems",
+                "Scoring open-ended essay answers automatically against a model answer",
+                "Exchanging items, tests and results between different systems",
               ],
               answer: 3,
               feedback: [
@@ -1789,16 +1792,16 @@ First, clean the selection: remove duplicates and ignore ids that are not option
               prompt: "What effect should they expect?",
               options: [
                 "Scores fall, because penalties make the rule stricter than all-or-nothing",
-                "Learners with partial knowledge earn some marks, so average scores usually rise and fewer scores are exactly zero",
-                "Learners who select every option now get full marks",
-                "Every learner's score stays the same",
+                "Partial knowledge earns some marks, so averages usually rise",
+                "Learners who tick every option now earn full marks on those items",
+                "Scores stay the same, because only the scoring rule changed, not the answers",
               ],
               answer: 1,
               feedback: [
                 "Partial credit with a floor of zero never gives less than all-or-nothing on an item.",
                 "Correct: partly right responses now earn credit instead of zero.",
                 "Penalties exist precisely to stop this.",
-                "Any learner with a partly correct response will see a change.",
+                "Changing the rule changes the score: any learner with a partly correct response will see a difference.",
               ],
               explain: "With a floor of zero, partial credit is never lower than all-or-nothing on a given item, so partial knowledge is rewarded.",
             },
@@ -1978,31 +1981,36 @@ function scoreOrdering(item, response) {
             {
               type: "single",
               prompt: "A numeric item has value 50 and a relative tolerance of 0.1. Which response is accepted?",
-              options: ["44", "56", "54.5", "60"],
+              options: [
+                "44",
+                "56.5",
+                "54.5",
+                "60.25",
+              ],
               answer: 2,
               feedback: [
                 "44 is 6 away, more than the allowed 5.",
-                "56 is 6 away, more than the allowed 5.",
+                "56.5 is 6.5 away, more than the allowed 5.",
                 "Correct: 10% of 50 is 5, so 45 to 55 is accepted, and 54.5 is inside it.",
-                "60 is 10 away, twice the allowed difference.",
+                "60.25 is more than 10 away, twice the allowed difference.",
               ],
               explain: "Relative tolerance scales with the value: 0.1 × 50 = 5, so the accepted range is 45 to 55.",
             },
             {
               type: "scenario",
-              scenario: "A chemistry quiz asks for the formula of carbon monoxide. The scoring code lowercases every answer before comparing it with the key \"CO\".",
+              scenario: "A chemistry quiz asks for the formula of carbon monoxide. The scoring code lowercases both the learner's answer and the key \"CO\" before comparing them.",
               prompt: "What is the problem?",
               options: [
-                "Lowercasing is slow and should be avoided",
-                "There is no problem: case never matters in typed answers",
+                "Lowercasing should happen only on the key, not on the learner's answer",
+                "There is no problem: typed answers are usually case-insensitive",
                 "Correct answers will be rejected because the key is in capitals",
-                "\"Co\" (cobalt) would be accepted, because lowercasing erases a distinction that matters in chemistry",
+                "\"Co\" (cobalt) would be accepted, because case matters in chemical formulas",
               ],
               answer: 3,
               feedback: [
-                "Speed is not the issue; correctness is.",
+                "Lowercasing only the key would reject the correct \"CO\"; the real problem is that case carries meaning here.",
                 "Case matters in chemical formulas, unit symbols and some code.",
-                "The key is normalised too, so \"CO\" would still match.",
+                "Both sides are lowercased, so \"CO\" still matches the key.",
                 "Correct: over-normalisation accepts a different answer. Case sensitivity should be an item setting here.",
               ],
               explain: "Normalisation should remove differences that do not matter, never ones that do.",
@@ -2043,16 +2051,16 @@ function scoreOrdering(item, response) {
             type: "single",
             prompt: "Why should items, quizzes and attempts be stored as separate records?",
             options: [
-              "An item fixed once is fixed in every quiz that uses it, and attempts can be analysed without copying question text",
-              "Learners are not allowed to see item ids",
-              "JSON cannot store nested objects",
-              "It makes each quiz load faster in every case",
+              "An item fixed once is fixed everywhere, and attempts can be analysed cleanly",
+              "Learners are not allowed to see item ids, so ids must live in a separate record",
+              "Storing them together would let learners see each other's attempts",
+              "It makes each quiz load faster, because the browser fetches only the items it needs",
             ],
             answer: 0,
             feedback: [
               "Correct: separation avoids duplicated data and keeps analysis clean.",
               "Item ids are not secret; this is not the reason.",
-              "JSON nests objects without any problem.",
+              "Who can see attempts depends on access control, not on how records are split.",
               "Performance may or may not improve; the main benefit is consistency.",
             ],
             explain: "Separating items, quizzes and attempts means each fact is stored once and can be reused and analysed.",
@@ -2080,7 +2088,7 @@ function scoreOrdering(item, response) {
             prompt: "Complete the numeric check so that floating-point error does not reject answers exactly on the boundary.",
             language: "javascript",
             code: "return Math.abs(n - item.value) <= allowed + ____ ? 1 : 0;",
-            accept: ["1e-9", "1e-10", "1e-12", "0.000000001"],
+            accept: ["1e-9", "1e-10", "1e-12", "0.000000001", "1e-8", "1e-7", "1e-6"],
             explain: "A tiny allowance such as 1e-9 absorbs binary floating-point error, so 9.76 and 9.86 are both accepted for 9.81 ± 0.05.",
           },
           {
@@ -2094,9 +2102,9 @@ function scoreOrdering(item, response) {
             scenario: "An ordering item's key is A, B, C, D, E. A learner answers E, A, B, C, D: they knew the order of A to D but put E first.",
             prompt: "What does position scoring give, and what does it suggest?",
             options: [
-              "4 out of 5, because four items are in the right relative order",
-              "0 out of 5; position scoring can be harsh, so consider an adjacent-pairs rule for this item",
-              "5 out of 5, because all the items are present",
+              "4 out of 5, because A to D keep their order and only E is out of place",
+              "0 out of 5; position scoring is harsh here, so consider adjacent pairs",
+              "5 out of 5, because every item appears exactly once in the answer",
               "1 out of 5, because E is in a valid position",
             ],
             answer: 1,
@@ -2293,17 +2301,17 @@ function shuffleOptions(item, seed) {
               type: "single",
               prompt: "Why use a seeded PRNG instead of Math.random() for shuffling quiz options?",
               options: [
-                "Seeded generators are more secure than Math.random()",
-                "Seeded generators make every learner see the same order",
-                "The same seed reproduces the same order, so shuffles can be tested and an attempt can be recreated exactly",
-                "Math.random() cannot produce numbers between 0 and 1",
+                "Seeded generators are harder to predict, so learners cannot work out the order",
+                "Seeded generators give every learner the same order, which keeps the quiz fair",
+                "The same seed gives the same order, so shuffles can be tested and recreated",
+                "Math.random() is too slow to shuffle long option lists",
               ],
               answer: 2,
               feedback: [
                 "Seeded generators are predictable by design, so they are not a security feature.",
                 "Learners get different seeds, so they see different orders; the same seed reproduces one learner's order.",
                 "Correct: reproducibility is the point, for tests, reviews and refreshes.",
-                "Math.random() returns numbers from 0 up to (but not including) 1.",
+                "Math.random() is fast. The problem is that it cannot be seeded, so its order cannot be recreated.",
               ],
               explain: "Storing the seed with the attempt lets you recreate exactly what a learner saw and test shuffles deterministically.",
             },
@@ -2312,7 +2320,7 @@ function shuffleOptions(item, seed) {
               prompt: "Which option lists should usually NOT be shuffled? Select all that apply.",
               options: [
                 "Numeric options such as 10, 20, 50, 100",
-                "Four unrelated capital cities",
+                "Four unrelated capital cities, such as Lima, Oslo, Cairo and Hanoi",
                 "A rating scale from \"strongly disagree\" to \"strongly agree\"",
                 "Options where one says \"both A and B\"",
               ],
@@ -2517,9 +2525,9 @@ function drawQuiz(pools, blueprint, seed) {
               prompt: "What should the quiz author do?",
               options: [
                 "Give learners who drew the hard item an extra mark each",
-                "Nothing: random assignment makes any pool fair",
+                "Nothing: random assignment means every learner had the same chance of the hard item",
                 "Delete the four easier items so everyone gets the hard one",
-                "Investigate the 0.38 item and move or rewrite it, because learners who draw it are disadvantaged",
+                "Investigate the 0.38 item and move or rewrite it",
               ],
               answer: 3,
               feedback: [
@@ -2602,6 +2610,83 @@ form.addEventListener("submit", (event) => {
 \`\`\`
 
 (\`scoreItem\` stands for a function that chooses the right scorer by item type.) Because the engine never reads the DOM, every rule you wrote in Module 3 can be tested without a browser, and you could reuse the same engine behind a different interface, such as a mobile app.
+
+## Worked pattern: render, remember attempts, summarise
+
+The capstone asks for three more pieces. The first builds one choice item as native controls. It uses \`textContent\`, never \`innerHTML\`, for item text, so a stem that contains \`<\` or a script tag is shown as text rather than run. The second counts tries per item for a formative quiz. A \`Map\` is safer than a plain object here, because an item id such as \`constructor\` cannot collide with a built-in property.
+
+\`\`\`javascript
+// ui.js
+function renderChoiceItem(item) {
+  const fieldset = document.createElement("fieldset");
+  const legend = document.createElement("legend");
+  legend.textContent = item.stem;
+  fieldset.append(legend);
+  const inputType = item.type === "multiple" ? "checkbox" : "radio";
+  for (const option of item.options) {
+    const inputId = item.id + "-" + option.id;
+    const input = document.createElement("input");
+    input.type = inputType;
+    input.name = item.id;
+    input.value = option.id;
+    input.id = inputId;
+    const label = document.createElement("label");
+    label.htmlFor = inputId;
+    label.textContent = option.text;
+    fieldset.append(input, label);
+  }
+  return fieldset;
+}
+const attempts = new Map();
+function recordAttempt(itemId) {
+  const tries = (attempts.get(itemId) || 0) + 1;
+  attempts.set(itemId, tries);
+  return tries;
+}
+\`\`\`
+
+The third is pure engine code, so it lives in \`engine.js\` and gives the per-objective results for the summary:
+
+\`\`\`javascript
+// engine.js
+function summarise(results, items) {
+  const byObjective = new Map();
+  for (const item of items) {
+    const result = results.find((r) => r.id === item.id);
+    const entry = byObjective.get(item.objective) || { score: 0, max: 0 };
+    entry.score += result ? result.score : 0;
+    entry.max += 1;
+    byObjective.set(item.objective, entry);
+  }
+  return Object.fromEntries(byObjective);
+}
+\`\`\`
+
+## Running your engine tests with node --test
+
+Node.js (version 20 or later) has a built-in test runner. Add a \`package.json\` containing \`{ "type": "module" }\`, put \`export\` in front of each engine function, and write a test file whose name ends in \`.test.js\`:
+
+\`\`\`javascript
+// engine.test.js
+import { test } from "node:test";
+import assert from "node:assert";
+import { summarise } from "./engine.js";
+
+test("summarise totals scores per objective", () => {
+  const items = [
+    { id: "q1", objective: "obj-1" },
+    { id: "q2", objective: "obj-2" },
+    { id: "q3", objective: "obj-2" },
+  ];
+  const results = [{ id: "q1", score: 1 }, { id: "q2", score: 0.5 }, { id: "q3", score: 1 }];
+  assert.deepStrictEqual(summarise(results, items), {
+    "obj-1": { score: 1, max: 1 },
+    "obj-2": { score: 1.5, max: 2 },
+  });
+});
+\`\`\`
+
+Run \`node --test\` in the folder. It finds every \`.test.js\` file, runs each \`test\`, and prints the pass and fail counts. No browser is needed, because the engine never touches the page.
 
 :::warning Common mistake
 Building options from \`div\` elements with click handlers. They look like radio buttons but are not focusable, are not announced as choices, and ignore the arrow keys. Recreating native behaviour with ARIA is possible but easy to get wrong. Use real \`input\` elements and style them.
@@ -2728,16 +2813,16 @@ If form elements and attributes are new to you, [HTML and CSS Foundations](#/cou
               type: "single",
               prompt: "After a learner submits, the text \"Correct\" appears in a paragraph, but screen reader users hear nothing. What is the most likely fix?",
               options: [
-                "Give the paragraph role=\"status\" (or aria-live=\"polite\") and keep it in the page before updating its text",
-                "Make the text green",
-                "Move keyboard focus to the browser's address bar",
+                "Give the paragraph role=\"status\" and keep it in the page before updating it",
+                "Make the text green and bold so the change is easier to notice",
+                "Add aria-label=\"Quiz feedback\" to the paragraph before it updates",
                 "Show the feedback in an alert() dialog after every question",
               ],
               answer: 0,
               feedback: [
                 "Correct: a live region announces the change without moving focus.",
-                "Colour does nothing for screen readers and should never be the only signal.",
-                "Moving focus away from the quiz disorients users and announces nothing useful.",
+                "Colour and weight do nothing for screen readers, and colour should never be the only signal.",
+                "A label names an element but does not make changes to its content announced; that needs a live region.",
                 "Repeated dialogs interrupt everyone and are heavy-handed for routine feedback.",
               ],
               explain: "Status messages must be programmatically announced. A live region that exists before its content changes does this politely.",
@@ -2746,14 +2831,14 @@ If form elements and attributes are new to you, [HTML and CSS Foundations](#/cou
               type: "single",
               prompt: "Why keep scoring logic out of the code that reads and updates the page?",
               options: [
-                "Browsers cannot run scoring code",
-                "Pure engine functions can be tested without a browser and reused with a different interface",
-                "Screen readers cannot read pages that contain scoring code",
+                "Keeping them apart stops learners changing their score in developer tools",
+                "Engine functions can then be tested without a browser and reused",
+                "Screen readers cannot read pages whose scripts mix scoring and display code",
                 "It makes the HTML file smaller",
               ],
               answer: 1,
               feedback: [
-                "Browsers run JavaScript; the point is testability and reuse.",
+                "Any code that runs in the browser can be changed in developer tools. Separation is for testing and reuse, not security.",
                 "Correct: separation makes the rules testable and portable.",
                 "Screen readers read the rendered page, not the scripts.",
                 "File size is not the reason.",
@@ -2804,10 +2889,10 @@ If form elements and attributes are new to you, [HTML and CSS Foundations](#/cou
             type: "single",
             prompt: "What should an attempt record store so that a teacher can later see exactly the options order a learner saw?",
             options: [
-              "The time of day",
+              "The time of day the attempt started",
               "A screenshot of every question",
               "The seed used for that attempt's shuffles",
-              "The learner's browser version",
+              "The learner's browser and its version",
             ],
             answer: 2,
             feedback: [
@@ -2823,16 +2908,16 @@ If form elements and attributes are new to you, [HTML and CSS Foundations](#/cou
             scenario: "A quiz draws one item from a pool of three for \"convert a fraction to a decimal\". Item 1 uses 1/4, item 2 uses 3/8, and item 3 asks learners to convert 5/7 to three decimal places with long division.",
             prompt: "What is the main fairness concern?",
             options: [
-              "Random drawing is never acceptable in a quiz",
-              "Fractions should only be tested with true/false items",
-              "The pool is too large",
-              "Item 3 is likely to be much harder, so learners who draw it are disadvantaged",
+              "Random drawing means learners see different items, which is unfair in itself",
+              "Fraction conversion should be tested with a numeric item instead of a pool",
+              "The pool is too small: three items are easy for learners to share",
+              "Item 3 is much harder, so learners who draw it are disadvantaged",
             ],
             answer: 3,
             feedback: [
-              "Random drawing is fine with equivalent items.",
-              "The question type is not the issue.",
-              "Three items is small, if anything.",
+              "Random drawing is fine when the items are equivalent.",
+              "The question type is not the issue; the difference in difficulty is.",
+              "A small pool can be shared, but the fairness concern here is unequal difficulty.",
               "Correct: pool items must be of similar difficulty to be interchangeable.",
             ],
             explain: "Learners receiving different items is fair only when the items are equivalent in objective and difficulty.",
@@ -3020,8 +3105,8 @@ Adding a tight time limit to "stop cheating". It mainly penalises slower readers
               scenario: "An engine stores accommodations. One developer proposes a field \"diagnosis\" with values such as \"dyslexia\"; another proposes \"timeMultiplier\" with values such as 1.5.",
               prompt: "Which design is better, and why?",
               options: [
-                "Neither: accommodations should be handled by giving everyone unlimited time",
-                "timeMultiplier, because the engine only needs the adjustment, and storing health information it does not need is a privacy risk",
+                "Neither: give everyone unlimited time instead",
+                "timeMultiplier: the engine needs the adjustment, not sensitive health data",
                 "diagnosis, because the engine can then choose the right multiplier automatically",
                 "Both, so that reports can show which conditions take longest",
               ],
@@ -3235,15 +3320,15 @@ def discrimination(scores, fraction=0.27):
               type: "single",
               prompt: "An item has p = 0.45 and D = −0.3. What should you do first?",
               options: [
-                "Delete the item immediately",
-                "Make the item worth more marks",
-                "Check the answer key and read the item for ambiguity, because weaker learners did better than stronger ones",
-                "Nothing: a negative D means the item is hard",
+                "Delete the item, since negative D proves it is flawed",
+                "Keep it, since p = 0.45 shows it is at a good difficulty",
+                "Check the key and read the item for ambiguity",
+                "Nothing: a negative D just means the item is hard",
               ],
               answer: 2,
               feedback: [
-                "Statistics tell you where to look; a person should decide after reading the item.",
-                "Increasing the weight of a suspect item would make things worse.",
+                "Negative D is a strong signal, not proof; a person should decide after reading the item.",
+                "A good p says nothing about discrimination; negative D is the warning sign.",
                 "Correct: negative discrimination is a strong signal of a miskey or an ambiguous item.",
                 "Difficulty is p; a negative D is about who gets it right, not how many.",
               ],
@@ -3254,14 +3339,14 @@ def discrimination(scores, fraction=0.27):
               scenario: "A quiz was taken by eight learners. One item has D = 0.25, just below a guide's \"0.3 is good\" rule of thumb.",
               prompt: "What is the most reasonable interpretation?",
               options: [
-                "The item is perfect, because D is positive",
-                "The item is definitely flawed and must be rewritten",
-                "D cannot be calculated with fewer than 100 learners",
-                "With eight learners the estimate is very noisy, so treat it as a prompt to read the item, not as proof of a flaw",
+                "The item is fine, because any positive D shows it discriminates well",
+                "The item is flawed, because it falls below the 0.3 rule of thumb",
+                "D cannot be calculated meaningfully with fewer than 100 learners",
+                "With eight learners D is noisy: use it as a prompt to read the item",
               ],
               answer: 3,
               feedback: [
-                "Positive D is good, but this says nothing about whether the item is perfect.",
+                "A positive D is encouraging, but with eight learners it is too unstable to settle anything.",
                 "Rules of thumb are not thresholds for automatic action, especially with tiny samples.",
                 "D can be calculated for any group; it is just less stable for small ones.",
                 "Correct: one learner's answer can move D a lot in a group this small.",
@@ -3394,9 +3479,9 @@ Answer these from memory before checking earlier lessons:
             prompt: "What should the engine do?",
             options: [
               "Record the learner's diagnosis so the engine can work out the extra time",
-              "Apply a time multiplier of 1.5 for that learner, giving 60 minutes, and store only the multiplier",
+              "Apply a 1.5 time multiplier (60 minutes) and store only the multiplier",
               "Ask the learner to email the teacher if time runs out",
-              "Keep 40 minutes for everyone so that the quiz is identical",
+              "Keep 40 minutes for everyone so that the quiz is identical for all learners",
             ],
             answer: 1,
             feedback: [
@@ -3477,7 +3562,7 @@ Your submission has three parts:
 2. **An item-writing review.** A short written review (one to two pages) of your own items against this course's checklist: alignment to objectives, complete stems, misconception-based distractors, cues and feedback quality. Show at least two items before and after revision.
 3. **An item analysis.** Create a synthetic response dataset for at least 20 invented learners (ids such as \`learner-0001\`, no real people), calculate p and D for every item in JavaScript or Python, and write a short interpretation that names which items you would review and why, with appropriate caution about sample size.
 
-Store everything in a folder or Git repository. The Academy cannot inspect your files, so you check your own milestones against the criteria below. Ask a colleague or friend to try the quiz if you can.`,
+The lesson "An accessible quiz form with a separate engine" shows the rendering, attempt-counting, summary and \`node --test\` patterns you need. Store everything in a folder or Git repository. The Academy cannot inspect your files, so you check your own milestones against the criteria below. Ask a colleague or friend to try the quiz if you can.`,
     requirements: [
       "The quiz has at least 3 written learning objectives and at least 8 items, every item tagged with an objective, and a coverage check confirms every objective has at least one item",
       "Items are stored as JSON-compatible objects with stable option ids, an id-based answer key, per-option feedback, a hint and a worked solution, and they pass your validateItem function",
@@ -3617,7 +3702,7 @@ Store everything in a folder or Git repository. The Academy cannot inspect your 
         },
       },
     ],
-    estimatedMinutes: 165,
+    estimatedMinutes: 480,
     stretch: [
       "Draw the quiz from item pools by blueprint, with the seed stored in an attempt record that can be replayed",
       "Add parameterised numeric items whose values are generated from the attempt seed",
@@ -3659,10 +3744,10 @@ Store everything in a folder or Git repository. The Academy cannot inspect your 
         type: "single",
         prompt: "Why is \"All of the above\" a weak option?",
         options: [
-          "It is too long to read",
-          "A learner who spots two correct options can choose it without checking the others",
-          "It is always the wrong answer",
-          "It cannot be scored automatically",
+          "It makes the option list longer and adds reading load",
+          "Spotting two correct options is enough to choose it without checking the rest",
+          "It is usually the wrong answer, so learners learn to ignore it",
+          "It is harder to score automatically than other options",
         ],
         answer: 1,
         feedback: [
@@ -3678,17 +3763,17 @@ Store everything in a folder or Git repository. The Academy cannot inspect your 
         scenario: "You ask \"What is 30% of 50?\" as a fill-in question and collect answers: 15 (correct), 1500, 35 and 20.",
         prompt: "How should you use these answers when you convert the item to single choice?",
         options: [
-          "Use only the correct answer and three joke options",
-          "Make every option correct so that no learner is discouraged",
-          "Use the common wrong answers as distractors, each with feedback addressing the error behind it",
-          "Discard them and invent new distractors that nobody chose",
+          "Keep 15 and add three options far from it, so the key is easy to recognise",
+          "Turn each wrong answer into its own true/false item instead",
+          "Use the common wrong answers as distractors, with feedback on each error",
+          "Discard them and write new distractors, since real errors embarrass learners",
         ],
         answer: 2,
         feedback: [
-          "Joke options are eliminated instantly, which raises the guessing rate.",
-          "An item with every option correct measures nothing.",
+          "Options far from the key are eliminated instantly, which raises the guessing rate.",
+          "That abandons the single-choice item. The wrong answers are most useful as its distractors, each with feedback.",
           "Correct: real errors make the most plausible, diagnostic distractors.",
-          "Invented options are often implausible and diagnose nothing.",
+          "Invented options are often implausible and diagnose nothing; real errors are the most useful.",
         ],
         explain: "Responses to an open version of a question are the best source of misconception-based distractors.",
       },
@@ -3712,7 +3797,7 @@ Store everything in a folder or Git repository. The Academy cannot inspect your 
       },
       {
         type: "debug",
-        prompt: "This numeric scorer marks an empty answer as correct when the correct value is 0. Click the line with the bug.",
+        prompt: "This numeric scorer marks an empty answer as correct when the correct value is 0. Click the line where the empty answer is turned into a valid number.",
         language: "javascript",
         code: `function scoreNumeric(item, response) {
   const n = Number(response);
@@ -3754,10 +3839,10 @@ Store everything in a folder or Git repository. The Academy cannot inspect your 
         type: "multi",
         prompt: "Which make quiz feedback accessible to screen reader users? Select all that apply.",
         options: [
-          "Stating \"Correct\" or \"Not quite\" in text rather than only changing colour",
-          "Writing feedback into an element with role=\"status\" that exists before it changes",
+          "Saying \"Correct\" or \"Not quite\" in text, not only in colour",
+          "Writing feedback into a role=\"status\" region that already exists",
           "Moving focus to the top of the page after every answer",
-          "Showing a green or red border only",
+          "Showing a green border for correct answers and a red border for incorrect ones",
         ],
         answers: [0, 1],
         feedback: [
@@ -3773,9 +3858,9 @@ Store everything in a folder or Git repository. The Academy cannot inspect your 
         scenario: "A learner complains that question 4 on their attempt had \"two right answers\". The quiz draws items from pools and shuffles options.",
         prompt: "What lets the teacher see exactly what the learner saw?",
         options: [
-          "The attempt's stored seed and item versions, which regenerate the same draw and option order",
+          "The attempt's stored seed and item versions",
           "Nothing: randomised quizzes cannot be reconstructed",
-          "Running the quiz again with Math.random()",
+          "Running the quiz again with Math.random() and the same settings",
           "Asking the learner to describe the question from memory",
         ],
         answer: 0,
@@ -3804,9 +3889,9 @@ Store everything in a folder or Git repository. The Academy cannot inspect your 
         prompt: "Which situation falls under WCAG 2.2.1's essential exception for time limits?",
         options: [
           "A chemistry quiz where the author wants to discourage looking things up",
-          "A typing-speed test, where extending the time would invalidate what is measured",
+          "A typing-speed test, where speed is the skill being measured",
           "A weekly practice quiz with a 10-minute limit to keep sessions short",
-          "Any quiz that counts towards a final grade",
+          "Any quiz that counts towards a final grade, where fairness matters most",
         ],
         answer: 1,
         feedback: [

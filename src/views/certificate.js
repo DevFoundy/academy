@@ -7,21 +7,36 @@ import { $, esc, formatDate, toast, icon, copyText } from "../core/dom.js";
 import { CATALOG_BY_ID, loadCourse } from "../data/loader.js";
 import { certificateStatus } from "../core/progress.js";
 import { createCertificate, checkFingerprint, CERT_ID_PATTERN } from "../core/certificate.js";
+import { completionEvidence } from "../core/assessment-policy.js";
 import { courseStats } from "../core/schema.js";
 import { breadcrumbs, arrow } from "../components/ui.js";
 import { brandMark } from "../core/dom.js";
 import * as account from "../services/account.js";
 
+/** What the platform observed, line by line (records issued from 2026-12 only). */
+function evidenceList(e) {
+  if (!e) return "";
+  const rows = [
+    ["Lessons", `${e.lessonsCompleted} of ${e.lessonsTotal} marked complete after attempting their activities`],
+    ["Practice", `${e.exercisesAttempted} of ${e.exercisesTotal} exercises attempted (${e.exercisesPassed} passed); knowledge checks answered in ${e.checksAnswered} of ${e.checksTotal} lessons`],
+    ["Assessments", `${e.assessmentsPassed} of ${e.assessmentsTotal} passed${e.finalBest !== null ? `; final best ${e.finalBest}% in ${e.finalAttempts} attempt${e.finalAttempts === 1 ? "" : "s"}` : ""} (automatically marked)`],
+    ["Capstone", `${e.milestonesSelfReported} of ${e.milestonesTotal} milestones self-reported; not reviewed`],
+    ["Competency", "Not independently assessed"],
+  ];
+  return `<dl class="cert-evidence">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
+}
+
 function certificateArticle(cert, { verified = false } = {}) {
-  return `<article class="certificate" aria-label="Certificate of completion">
+  return `<article class="certificate" aria-label="Course completion record">
     <div class="cert-inner">
       <div class="cert-top">${brandMark}<span class="cert-brand">DevFoundy<span class="dot">.</span> Academy</span><span class="cert-id">${esc(cert.id)}</span></div>
-      <p class="cert-kicker">Certificate of completion</p>
+      <p class="cert-kicker">Course completion record</p>
       <p class="cert-presented">This records that</p>
       <p class="cert-name">${esc(cert.name)}</p>
       <p class="cert-presented">completed the course</p>
       <h1 class="cert-course">${esc(cert.courseTitle)}</h1>
-      ${cert.skills?.length ? `<ul class="cert-skills">${cert.skills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
+      ${cert.skills?.length ? `<p class="cert-label">Course topics</p><ul class="cert-skills">${cert.skills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
+      ${evidenceList(cert.evidence)}
       <div class="cert-foot">
         <div><span class="cert-label">Completed</span><strong>${formatDate(cert.issuedAt)}</strong></div>
         <div><span class="cert-label">Issued by</span><strong>DevFoundy Academy</strong><span class="cert-small">devfoundy.github.io/academy</span></div>
@@ -30,7 +45,7 @@ function certificateArticle(cert, { verified = false } = {}) {
       <p class="cert-disclaimer">${
         verified
           ? "This record was issued by DevFoundy Academy's verification service. DevFoundy Academy is not an accredited institution; this certificate is not an academic or professional qualification."
-          : "Issued in the learner's browser after they completed all lessons, passed every assessment and self-reported completion of the capstone milestones. It has not been independently verified. DevFoundy Academy is not an accredited institution; this certificate is not an academic or professional qualification."
+          : "Issued in the learner's browser after they completed all lessons, passed every automatically marked assessment and self-reported completion of the capstone milestones. It records course completion, not demonstrated competency, and has not been independently verified. DevFoundy Academy is not an accredited institution; this record is not an academic or professional qualification."
       }</p>
     </div>
   </article>`;
@@ -83,7 +98,7 @@ export async function certificatePage({ main, params, store, setTitle }) {
       <p class="lead">Choose the name to print on your certificate. You can use any display name.</p>
       <form class="card" data-issue>
         <label class="field"><span>Name on certificate</span><input name="name" required maxlength="80" value="${esc(state.profile.displayName || account.currentUser()?.displayName || "")}" autocomplete="name" /></label>
-        <p class="small muted">Your certificate will say it is a <strong>self-issued completion record</strong>: it was generated in your browser and has not been independently verified. DevFoundy Academy is not an accredited institution.</p>
+        <p class="small muted">This is a <strong>self-issued course completion record</strong>: it lists what you completed and how assessments went, was generated in your browser and has not been independently verified. It does not certify competency, and DevFoundy Academy is not an accredited institution.</p>
         <div class="actions"><button class="btn btn-primary" type="submit">Issue my certificate</button></div>
       </form>
     </div>`;
@@ -92,7 +107,7 @@ export async function certificatePage({ main, params, store, setTitle }) {
       const name = e.target.name.value.trim();
       if (!name) return;
       if (!store.get().profile.displayName) store.setDisplayName(name);
-      const cert = await createCertificate({ course, name, hours: courseStats(course).hours });
+      const cert = await createCertificate({ course, name, hours: courseStats(course).hours, evidence: completionEvidence(course, store.get().courses[course.id]) });
       store.saveCertificate(cert);
       toast("Certificate issued");
       draw();

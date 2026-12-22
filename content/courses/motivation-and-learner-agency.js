@@ -55,6 +55,7 @@ The capstone asks you to diagnose motivation in a real learner group, or in your
     knowledge: [
       "Comfortable reading short articles in English",
       "Access to a learner group you teach or support, or a subject you are studying yourself, to apply the ideas to",
+      "Optional: basic JavaScript for two short exercises; each also has a no-code route, and no coding is needed elsewhere in the course",
     ],
   },
   resources: [
@@ -82,6 +83,26 @@ The capstone asks you to diagnose motivation in a real learner group, or in your
       title: "Sisk et al. (2018), To what extent and under which circumstances are growth mind-sets important to academic achievement? Two meta-analyses",
       url: "https://doi.org/10.1177/0956797617739704",
       note: "Two meta-analyses that give a sober view of growth mindset effects",
+    },
+    {
+      title: "Macnamara & Burgoyne (2023), Do growth mindset interventions impact students' academic achievement? A systematic review and meta-analysis",
+      url: "https://doi.org/10.1037/bul0000352",
+      note: "63 studies: a very small average effect (d = 0.05) that was not significant after correcting for publication bias",
+    },
+    {
+      title: "Burnette et al. (2023), A systematic review and meta-analysis of growth mindset interventions: for whom, how, and why might such interventions work?",
+      url: "https://doi.org/10.1037/bul0000368",
+      note: "A small effect on achievement (d = 0.14) for groups expected to benefit, with faithful delivery, and wide variation between studies",
+    },
+    {
+      title: "Li & Bates (2019), Testing the role of growth mindset on response to setbacks, educational attainment, and cognitive ability",
+      url: "https://doi.org/10.1037/xge0000669",
+      note: "A replication of Mueller and Dweck (1998) with 9- to 13-year-olds that found little or no effect of the praise manipulation",
+    },
+    {
+      title: "Cameron & Pierce (1994), Reinforcement, reward, and intrinsic motivation: a meta-analysis",
+      url: "https://doi.org/10.3102/00346543064003363",
+      note: "A critic's meta-analysis that found only a minimal undermining effect, limited to expected tangible rewards for doing a task",
     },
     {
       title: "Zimmerman (2002), Becoming a self-regulated learner: an overview",
@@ -434,7 +455,7 @@ Over the next few weeks she listens for a shift in reasons, from "I'll get a det
               options: [
                 "It will make the modules feel too easy once they become a race between teams, which undermines competence",
                 "It relies on pressure and comparison, which may push staff towards controlled rather than self-endorsed reasons",
-                "There is no risk, because any extrinsic motivation, including pressure from a league table, is as good as intrinsic motivation",
+                "Any extrinsic motivation, including pressure from a league table, is as good as intrinsic, so there is no real risk",
                 "It supports relatedness by grouping staff into teams that work towards a shared goal, so there is little risk",
               ],
               answer: 1,
@@ -577,8 +598,8 @@ Two pieces of advice in this lesson are reasoned design advice, not tested findi
               prompt: "Which option is most likely to build learners' self-efficacy?",
               options: [
                 "Send daily emails saying \"You've got this!\"",
-                "Play an inspiring video of a famous programmer describing how they overcame early failures",
-                "Give a talk explaining that programming is hard and that many people fail in the first week",
+                "Play a video of a famous programmer overcoming early failures, so each learner believes they can too",
+                "Give a talk explaining that programming is hard, which prepares them for failing in the first week",
                 "Restructure day one so every learner builds a small working program, with help on hand",
               ],
               answer: 3,
@@ -635,7 +656,7 @@ Two pieces of advice in this lesson are reasoned design advice, not tested findi
           },
           {
             type: "fill",
-            prompt: "In self-determination theory, the process by which a learner comes to endorse, as their own, a reason that started outside them is called ____.",
+            prompt: "In self-determination theory, the overall process of moving along the regulation continuum, by which a learner gradually takes in a reason that started outside them and makes it their own, is called ____.",
             accept: ["internalisation", "internalization"],
             explain: "Internalisation describes the move from controlled reasons, such as avoiding punishment, towards identified and integrated reasons the learner endorses.",
           },
@@ -677,14 +698,14 @@ Two pieces of advice in this lesson are reasoned design advice, not tested findi
             prompt: "A teacher says, \"I give my class lots of autonomy: they can work on whatever they like, with no plan.\" How would self-determination theory view this?",
             options: [
               "It confuses autonomy with no structure: autonomy means endorsing what you do, which a clear, well-explained plan can support",
-              "It is ideal, because autonomy means complete freedom from plans, deadlines and teacher direction",
+              "Autonomy means complete freedom from plans and deadlines, so SDT would see this class as ideal",
               "Autonomy does not matter in SDT, which treats competence as the only need that affects motivation",
-              "It is harmful, because any increase in autonomy reduces competence, so learners should be given as little choice as possible",
+              "Any increase in choice reduces competence, so SDT would see this class as harmful",
             ],
             answer: 0,
             feedback: [
               "Correct: in SDT, autonomy is about endorsement, not about having no plan.",
-              "SDT does not define autonomy as complete freedom.",
+              "SDT does not define autonomy as complete freedom. Autonomy means endorsing what you do, and structure can support it.",
               "Autonomy is one of SDT's three basic needs.",
               "Autonomy and competence are both needs. Supporting one need not harm the other.",
             ],
@@ -744,7 +765,7 @@ Deci, Koestner and Ryan (1999) carried out a meta-analysis, a study that pools t
 
 So "rewards" is not one thing. A promised prize for doing an activity and a sincere comment on what a learner did well push in different directions.
 
-The size and generality of the undermining effect has been debated. It also follows from the logic of the effect that it concerns intrinsic interest: for a task that nobody would choose freely, there is little interest to undermine. That is why the popular slogan "rewards always backfire" is best labelled **Contested**.
+The size and generality of the undermining effect has been debated. It also follows from the logic of the effect that it concerns intrinsic interest: for a task that nobody would choose freely, there is little interest to undermine. That is why the popular slogan "rewards always backfire" is labelled **Unsupported**: the course's own evidence shows rewards that do not backfire. What is genuinely **Contested** is how large and general the undermining effect of expected, tangible rewards is. Cameron and Pierce (1994), for example, found it minimal.
 
 ## Reward systems reward what they measure
 
@@ -776,7 +797,8 @@ The new scheme relies on informational feedback and social connection rather tha
 
 - **Established**: In Lepper, Greene and Nisbett (1973), children who expected a reward for drawing later chose to draw less in free play than children who received no reward or an unexpected one.
 - **Established**: Reward systems can reward behaviour other than the behaviour intended, as Kerr (1975) argued, so the exact rule matters.
-- **Contested**: The general claim that rewards always undermine intrinsic motivation. Deci, Koestner and Ryan (1999) linked undermining to expected, tangible rewards for doing a task, while positive verbal feedback tended to help, and the size and generality of the effect has been debated.`,
+- **Contested**: How large and general the undermining effect of expected, tangible rewards is. Deci, Koestner and Ryan (1999) linked undermining to expected, tangible rewards for doing a task, while critics such as Cameron and Pierce (1994) found the effect minimal.
+- **Unsupported**: The blanket claim that rewards always undermine intrinsic motivation. Unexpected rewards and positive verbal feedback did not undermine it (Deci, Koestner & Ryan, 1999).`,
           keyTerms: [
             {
               term: "Overjustification effect",
@@ -795,7 +817,7 @@ The new scheme relies on informational feedback and social connection rather tha
             type: "predict",
             title: "Who tops the leaderboard?",
             language: "javascript",
-            prompt: "A learning platform gives points to rank learners on a weekly leaderboard. The designers hoped the points would reward learning. Read the code and type exactly what it prints.",
+            prompt: "A learning platform gives points to rank learners on a weekly leaderboard. The designers hoped the points would reward learning. Read the code and type exactly what it prints. (No-code route: the platform gives 10 points per login and 5 points per quiz passed. Work out each learner's points and type the top learner's name and points, separated by a space.)",
             code: `const learners = [
   { name: "Ana", logins: 30, quizzesPassed: 2 },
   { name: "Ben", logins: 8, quizzesPassed: 9 },
@@ -817,10 +839,10 @@ console.log(ranked[0].name + " " + ranked[0].points);`,
               scenario: "Imagine two after-school art clubs for children who enjoy painting. In Club A, children are told at the start, \"Everyone who paints today gets a prize.\" In Club B, children paint as usual and are surprised with the same prize at the end.",
               prompt: "Based on Lepper, Greene and Nisbett (1973), what would you predict about later free-time painting?",
               options: [
-                "There will be no difference, because the prize was the same",
-                "Both clubs will paint more later, because both received prizes",
+                "There will be no difference between the two clubs later",
+                "Both clubs will choose to paint more later than before",
                 "Club A children may choose to paint less later than Club B children",
-                "Club B children may choose to paint less later, because the surprise prize confuses them",
+                "Club B children, who got the surprise prize, may choose to paint less later than Club A",
               ],
               answer: 2,
               feedback: [
@@ -837,22 +859,22 @@ console.log(ranked[0].name + " " + ranked[0].points);`,
               options: [
                 "Nothing: the meta-analysis found that all forms of reward, including praise, undermine motivation",
                 "Positive verbal feedback tended to enhance intrinsic motivation, so stopping it removes something helpful",
-                "Verbal feedback has no effect either way on intrinsic motivation, so the decision makes no real difference",
-                "Only money undermines motivation, so the manager should replace the verbal feedback with cash bonuses instead",
+                "Positive verbal feedback had no effect either way on intrinsic motivation, so this decision makes no difference",
+                "Only expected cash bonuses avoid undermining motivation, so this manager should switch from verbal praise to cash",
               ],
               answer: 1,
               feedback: [
                 "The meta-analysis distinguished kinds of reward; it did not find that all of them undermine.",
                 "Correct: the meta-analysis linked undermining to expected, tangible, task-contingent rewards, while positive verbal feedback tended to help.",
-                "Positive verbal feedback tended to enhance intrinsic motivation, so it does make a difference.",
-                "Expected, tangible rewards are the kind most linked to undermining, so switching to cash bonuses moves in the wrong direction.",
+                "Positive verbal feedback tended to enhance intrinsic motivation, so stopping it does make a difference.",
+                "It was the other way round: expected, tangible rewards were the kind most linked to undermining, and positive verbal feedback tended to help.",
               ],
               explain: "\"Rewards\" covers very different things. Sincere, informative feedback is not the same as a promised prize for doing a task.",
             },
           ],
           takeaways: [
             "Expected, tangible rewards for doing an enjoyable task can reduce later free-choice interest: the overjustification effect.",
-            "Positive verbal feedback tended to enhance intrinsic motivation, and the \"rewards always backfire\" claim is contested.",
+            "Positive verbal feedback tended to enhance intrinsic motivation, so the \"rewards always backfire\" claim is unsupported; the size of the undermining effect is contested.",
             "Before using any reward, check what it actually rewards: systems often reward A while hoping for B.",
           ],
         },
@@ -979,9 +1001,9 @@ The caution about learning goals for people still acquiring a skill is reasoned 
               prompt: "Which change best applies Locke and Latham's findings?",
               options: [
                 "Tell her that the test is very important to her future, so she must try much harder with the practice questions",
-                "Set a goal of 500 questions by Sunday, because the research shows that harder goals are always better",
+                "Set her a goal of 500 practice questions by Sunday, far beyond anything she has done before",
                 "Agree a specific, challenging goal she accepts, such as 40 questions by Sunday, and show her a score after each set",
-                "Leave the goal vague and let her decide each day how much to do, so that she doesn't feel pressured",
+                "Leave the goal vague and let her decide each day how much practice to do, with no target at all",
               ],
               answer: 2,
               feedback: [
@@ -997,9 +1019,9 @@ The caution about learning goals for people still acquiring a skill is reasoned 
               prompt: "A teacher says, \"My class has a mastery culture. The poster on the wall says Mistakes Help Us Learn.\" Yet she reads out test scores in rank order each week. What would Ames (1992) suggest?",
               options: [
                 "Everyday practices such as public ranking send a performance message, whatever the poster says",
-                "Ranking is neutral information about results, so it does not affect the classroom's goal structure",
+                "Ranking is neutral information about results and has no effect on the classroom's goal structure",
                 "Goal structures are set by learners' personalities and home backgrounds, not by teachers' practices",
-                "The poster is enough to create a mastery goal structure, as long as the teacher refers to it often",
+                "The poster is enough on its own to create a mastery goal structure if the teacher refers to it often",
               ],
               answer: 0,
               feedback: [
@@ -1025,7 +1047,7 @@ The caution about learning goals for people still acquiring a skill is reasoned 
             "Evaluate the evidence from Sisk et al. (2018) and Yeager et al. (2019)",
             "Evaluate common praise advice and identify overhyped mindset practices",
           ],
-          body: `Few ideas from psychology have spread through schools as fast as growth mindset. Posters say "Mistakes help me learn" and "I can't do it yet". Some schools have run whole-staff training days on it. So what does the evidence support, and what has been overhyped?
+          body: `Few ideas from psychology have spread through schools as fast as growth mindset. Posters say "Mistakes help me learn" and "I can't do it yet". So what does the evidence support, and what has been overhyped?
 
 ## The claims
 
@@ -1043,11 +1065,13 @@ Sisk and colleagues (2018) carried out two meta-analyses. They found a weak over
 
 Yeager and colleagues (2019) tested a short online intervention in a US national sample. It produced a small average improvement in grades among lower-achieving students. Effects depended on school context, including peer norms, so the same message may land differently in different schools.
 
-Together these give a sober picture. Claim 1 holds, but weakly. Claim 2 holds for some learners, by small amounts, in some contexts. Claim 3 goes well beyond the evidence.
+In 2023, two meta-analyses in *Psychological Bulletin* disagreed. Macnamara and Burgoyne pooled 63 studies and found a very small average effect on achievement (d = 0.05) that was not significant after correcting for publication bias, nor in the highest-quality studies. Burnette and colleagues found a small effect (d = 0.14) for the groups expected to benefit most when interventions were delivered as intended, with wide variation between studies.
+
+Together these give a sober picture. Claim 1 holds, but weakly. Claim 2 is contested: average effects are small at best, and researchers disagree whether they are reliably above zero, and for whom. Claim 3 goes well beyond the evidence.
 
 ## Praise
 
-Mueller and Dweck (1998) ran experiments with children. Those praised for their intelligence, rather than their effort, showed less persistence and worse performance after a setback. This is the source of the popular advice to "praise the process, not the person". The advice is plausible and cheap to follow, but how much difference it makes in everyday classrooms is contested.
+Mueller and Dweck (1998) ran experiments with children. Those praised for their intelligence, rather than their effort, showed less persistence and worse performance after a setback. This is the source of the popular advice to "praise the process, not the person". A replication with 9- to 13-year-olds in China (Li and Bates, 2019) found little or no effect of the same praise manipulation on persistence and motivation. The advice is plausible and cheap to follow, but how much difference it makes is contested.
 
 ## What is overhyped
 
@@ -1059,30 +1083,24 @@ Mueller and Dweck (1998) ran experiments with children. Those praised for their 
 
 Imagine Mr Adeyemi, head of maths in a secondary school, who is asked to fund a whole-school growth mindset campaign: posters, an assembly and a staff training day. He compares the plan with the evidence:
 
-1. **Who might benefit most?** The evidence points to lower-achieving students, so a blanket campaign may spread effort thinly.
+1. **Who might benefit most?** Some studies point to lower-achieving students, so a blanket campaign may spread effort thinly.
 2. **What has been tested?** Short, carefully designed interventions, not posters and assemblies.
 3. **What does context need?** Yeager and colleagues found that effects depended on peer norms. In a school where pupils mock classmates who ask questions, classroom practices such as how mistakes are handled may need to change alongside any message.
 4. **What will he measure?** Grades and course choices among lower-attaining pupils, not just survey answers about mindset.
 
-He proposes a smaller plan. Maths teachers agree to treat mistakes as material for discussion and to give feedback that names the strategy, and the department uses a short, evidence-based mindset activity with the classes most likely to benefit. He presents it as a modest bet, not a transformation.
-
-## Real-world applications
-
-- **Classroom:** Feedback names the strategy ("drawing a diagram helped you there") rather than the trait ("you're a natural").
-- **Tutoring:** A tutor pairs any message about effort with a concrete new strategy to try.
-- **Workplace:** A manager avoids calling staff "naturally talented" and discusses what they did that worked.
+He proposes a smaller plan. Maths teachers agree to treat mistakes as material for discussion and to give feedback that names the strategy, and the department trials a short, carefully designed mindset activity with the classes most likely to benefit. He presents it as a modest bet, not a transformation.
 
 ## Common misconceptions
 
-- **"Growth mindset has been debunked."** Average effects are small, not zero, and may matter for some groups.
+- **"Growth mindset has been debunked."** Average effects are small at best, and researchers disagree whether they are reliably above zero. "Debunked" and "proven" both overstate the case.
 - **"Growth mindset means effort is all that matters."** The idea includes strategies and help, not just trying harder.
 - **"Telling learners about growth mindset is enough."** Context, including peer norms and how mistakes are treated, matters.
 
 ## How strong is the evidence?
 
-- **Established**: The overall relationship between mindset and achievement is weak, and average intervention effects are small, possibly larger for lower-achieving or lower-income students (Sisk et al., 2018).
-- **Established**: A short online intervention produced a small improvement in grades among lower-achieving students in a US national sample, with effects depending on school context (Yeager et al., 2019).
-- **Contested**: How much praise wording matters in everyday settings. Mueller and Dweck (1998) found that intelligence praise reduced persistence after a setback in experiments with children, but the size of the effect in real classrooms is debated.
+- **Established**: The overall relationship between mindset and achievement is weak, and average intervention effects on achievement are small at best (Sisk et al., 2018; Macnamara & Burgoyne, 2023; Burnette et al., 2023).
+- **Contested**: Whether intervention effects are reliably above zero, and for whom. Macnamara and Burgoyne (2023) found no significant effect after correcting for publication bias. Burnette et al. (2023) found small effects for targeted groups. Yeager et al. (2019) found a small improvement in grades among lower-achieving students in a US national sample, depending on school context.
+- **Contested**: How much praise wording matters. Mueller and Dweck (1998) found that intelligence praise reduced persistence after a setback in experiments with children, but a replication found little or no effect (Li & Bates, 2019).
 - **Unsupported**: Claims that posters, assemblies or slogans on their own transform achievement.`,
           keyTerms: [
             {
@@ -1113,8 +1131,8 @@ He proposes a smaller plan. Maths teachers agree to treat mistakes as material f
                 category: "Established",
               },
               {
-                text: "A short online intervention gave lower-achieving students a small boost in grades in a US national sample",
-                category: "Established",
+                text: "Whether mindset interventions reliably raise achievement above zero, and for whom",
+                category: "Contested",
               },
               {
                 text: "How much praise wording matters in everyday classrooms",
@@ -1129,7 +1147,7 @@ He proposes a smaller plan. Maths teachers agree to treat mistakes as material f
                 category: "Unsupported",
               },
             ],
-            explain: "Sisk et al. (2018) and Yeager et al. (2019) support small, context-dependent effects. The size of praise effects in real classrooms is debated. Posters were not tested, and Yeager et al. found effects depended on school context, so \"equally well everywhere\" runs against the evidence.",
+            explain: "The meta-analyses agree that average effects are small at best, but disagree whether they are reliably above zero (Macnamara & Burgoyne, 2023; Burnette et al., 2023). The size of praise effects is debated. Posters were not tested, and Yeager et al. found effects depended on school context, so \"equally well everywhere\" runs against the evidence.",
           },
           check: [
             {
@@ -1137,19 +1155,19 @@ He proposes a smaller plan. Maths teachers agree to treat mistakes as material f
               scenario: "Imagine a training company that advertises: \"Our one-day growth mindset workshop will close your school's attainment gap.\"",
               prompt: "Which response best reflects the evidence in this lesson?",
               options: [
-                "Reject growth mindset entirely, because it has been debunked and so cannot help any group of pupils",
+                "Growth mindset has been debunked, so no group of pupils can benefit and it should be rejected",
                 "Accept the claim, provided the workshop leaves every classroom with growth mindset posters to keep the message alive",
-                "Accept the claim, because growth mindset is well established and a one-day workshop is enough to change pupils' beliefs",
-                "Be sceptical: studies found small average effects, possibly larger for some groups, and dependent on context",
+                "Growth mindset is well established, so a single one-day workshop should be enough to change pupils' beliefs and close gaps",
+                "Be sceptical: studies found small average effects at best, possibly larger for some groups, and dependent on context",
               ],
               answer: 3,
               feedback: [
-                "Small is not zero, and some groups may benefit, so \"debunked\" overstates the case.",
+                "Researchers disagree whether effects are reliably above zero, and some groups may benefit, so \"debunked\" overstates the case.",
                 "Posters were not what the studies tested.",
-                "The concept is real, but the evidence shows small average effects, not large transformations.",
+                "The concept is real, but the evidence shows small average effects, not large transformations from one workshop.",
                 "Correct: small, context-dependent effects do not support a promise to close attainment gaps.",
               ],
-              explain: "Sisk et al. (2018) and Yeager et al. (2019) support modest, targeted expectations, not sweeping promises.",
+              explain: "The meta-analyses (Sisk et al., 2018; Macnamara & Burgoyne, 2023; Burnette et al., 2023) support modest, targeted expectations at most, not sweeping promises.",
             },
             {
               type: "multi",
@@ -1167,11 +1185,11 @@ He proposes a smaller plan. Maths teachers agree to treat mistakes as material f
                 "Correct: it names a specific checking process.",
                 "This praises intelligence rather than what the pupil did.",
               ],
-              explain: "Process praise names what the learner did. Mueller and Dweck (1998) found intelligence praise was followed by less persistence after a setback, although how much this matters in everyday classrooms is contested.",
+              explain: "Process praise names what the learner did. Mueller and Dweck (1998) found intelligence praise was followed by less persistence after a setback, although a replication found little or no effect (Li & Bates, 2019), so how much this matters is contested.",
             },
           ],
           takeaways: [
-            "Growth mindset effects are real but small on average, and may be larger for lower-achieving or lower-income students.",
+            "Growth mindset intervention effects are small at best; whether they are reliably above zero, and for whom, is contested.",
             "Effects depend on context, including peer norms, so messages alone are not enough.",
             "Praising process over traits is plausible and cheap, but its size is contested; posters and slogans are unsupported.",
           ],
@@ -1186,7 +1204,7 @@ He proposes a smaller plan. Maths teachers agree to treat mistakes as material f
             prompt: "Which idea best explains this?",
             options: [
               "Kerr (1975): the system rewards closing tickets while hoping for solved problems",
-              "Self-efficacy: staff doubt they can solve the harder problems, so they avoid tackling them properly",
+              "Self-efficacy: staff doubt they can solve the harder problems and avoid tackling them properly",
               "Growth mindset: staff lack the belief that their problem-solving skills can improve with effort",
               "The overjustification effect: the bonus reduced staff's intrinsic interest in fixing IT problems",
             ],
@@ -1225,6 +1243,7 @@ He proposes a smaller plan. Maths teachers agree to treat mistakes as material f
               "A tangible reward for reaching the goal",
               "Enough ability to reach the goal",
               "Commitment to the goal",
+              "Public ranking of each person's progress",
             ],
             answers: [0, 2, 3],
             feedback: [
@@ -1232,6 +1251,7 @@ He proposes a smaller plan. Maths teachers agree to treat mistakes as material f
               "Locke and Latham did not name a reward as a condition.",
               "Correct: goals far beyond ability lead to frustration.",
               "Correct: a goal the person doesn't accept has little effect.",
+              "Public comparison is not one of the conditions, and the lesson warns it can discourage everyone but those near the top.",
             ],
             explain: "Commitment, feedback and ability are the conditions under which specific, challenging goals tend to raise performance.",
           },
@@ -1240,10 +1260,10 @@ He proposes a smaller plan. Maths teachers agree to treat mistakes as material f
             scenario: "Imagine a university lecturer who posts a ranked list of quiz scores after each tutorial and praises the top three by name. Several weaker students stop attempting the quizzes.",
             prompt: "Which change would most shift the class towards a mastery goal structure?",
             options: [
-              "Remove the quizzes altogether so that nobody feels judged or compared with others",
+              "Remove the quizzes altogether, along with any marks or scores for the rest of the term",
               "Return scores privately with one specific improvement point, and allow a retake after feedback",
-              "Add a prize for the top scorer so that every student has something to aim for",
-              "Post the ranked list less often, perhaps once a term, so that comparison feels less frequent",
+              "Add a prize each week for the top scorer on the quiz, announced to the whole class",
+              "Keep the ranked list but post it less often, perhaps once a term instead of after every weekly quiz",
             ],
             answer: 1,
             feedback: [
@@ -1270,7 +1290,7 @@ He proposes a smaller plan. Maths teachers agree to treat mistakes as material f
               "Effects were possibly larger for lower-achieving students, not higher-achieving ones.",
               "The relationship was weak, not absent.",
             ],
-            explain: "Sisk et al. (2018) gives a sober view: real but small effects, with possible benefits for some groups.",
+            explain: "Sisk et al. (2018) gives a sober view: small effects, with possible benefits for some groups. Later meta-analyses disagree on whether intervention effects are reliably above zero.",
           },
           {
             type: "fill",
@@ -1384,7 +1404,7 @@ A planner, journal or app can only help if learners actually use the cycle. That
               options: [
                 "Forethought: she doesn't set clear goals before revising",
                 "Performance: she doesn't put in enough effort during her revision sessions",
-                "None: her approach is fully self-regulated, so the problem lies elsewhere",
+                "None: her approach is already fully self-regulated across all three phases",
                 "Self-reflection: she doesn't explain her results or change her approach",
               ],
               answer: 3,
@@ -1505,7 +1525,9 @@ The calculation is simple. Subtract the actual score from the predicted score fo
             type: "code",
             language: "javascript",
             title: "Measure calibration",
-            prompt: `Write two functions.
+            prompt: `**Optional coding exercise.** No-code route: on paper or in a spreadsheet, subtract each actual score from the predicted score, average the differences, and apply the labels in step 2. The same calculation appears in the final assessment.
+
+Write two functions.
 
 1. \`calibrationBias(predicted, actual)\` takes two arrays of the same length (predicted scores and actual scores) and returns the **average of predicted minus actual**. For Leon, \`calibrationBias([17, 16, 15, 14], [11, 12, 13, 13])\` should return \`3.25\`.
 2. \`calibrationLabel(bias)\` returns \`"overconfident"\` if the bias is greater than 1, \`"underconfident"\` if it is less than -1, and \`"well calibrated"\` otherwise.`,
@@ -1584,10 +1606,10 @@ function calibrationLabel(bias) {
               scenario: "Imagine Jess, who has read her history notes three times and says she is \"definitely ready\" for tomorrow's test. Her last two test scores were well below her predictions.",
               prompt: "What is the best next step for Jess?",
               options: [
-                "Read the notes a fourth time, slowly and carefully, so that she can be completely sure she knows them",
-                "Trust her feeling of being ready, because she knows her own mind better than any test can show",
+                "Read through the notes a fourth time, slowly and carefully, until she feels completely sure she knows them",
+                "Trust her feeling of being ready over any practice test, and go to bed early tonight",
                 "Close her notes, answer practice questions from memory, and use the results to decide what to study",
-                "Stop revising tonight, because overconfidence is a fixed trait and her predictions can't be improved",
+                "Accept that her overconfidence is a fixed trait that no amount of practice or feedback is going to change",
               ],
               answer: 2,
               feedback: [
@@ -1745,7 +1767,7 @@ The caution that too much choice can demotivate learners is reasoned design advi
                 "Remove all choice and assign everyone the same theme, the same set of photos and the same editing style",
                 "Keep the brief open, but add a penalty for anyone who has not submitted a portfolio by the final deadline",
                 "Offer three themes or a pitched alternative, require five photos using two taught techniques, and give mid-point feedback",
-                "Add more options, such as twenty themes and ten styles, so that every learner can find a project they love",
+                "Add more options, such as twenty themes and ten styles, and leave every learner to pick a project they love",
               ],
               answer: 2,
               feedback: [
@@ -1763,16 +1785,18 @@ The caution that too much choice can demotivate learners is reasoned design advi
                 "Offering choices that connect the work to learners' goals",
                 "Acknowledging that a task may feel boring",
                 "Explaining why a task matters",
-                "Removing all deadlines and structure",
+                "Leaving learners to set their own deadlines and steps",
+                "Saying \"You must, or else\" to keep everyone on task",
               ],
               answers: [0, 1, 2],
               feedback: [
                 "Correct: meaningful choices let learners make the task their own.",
                 "Correct: acknowledging feelings respects the learner's perspective.",
                 "Correct: a rationale helps learners endorse the task.",
-                "Autonomy is not the absence of structure, and removing it can undermine competence.",
+                "Autonomy is not the absence of structure. Novices left to set everything can flounder, which undermines competence.",
+                "This is controlling language. Autonomy support uses informational language, such as \"Here's what will help you improve\".",
               ],
-              explain: "Autonomy support helps learners endorse what they are doing. It works well alongside clear structure.",
+              explain: "Autonomy support helps learners endorse what they are doing: rationales, acknowledged feelings and meaningful choices. It works alongside clear structure, and it avoids controlling language.",
             },
           ],
           takeaways: [
@@ -1815,7 +1839,7 @@ The caution that too much choice can demotivate learners is reasoned design advi
             prompt: "In Hacker et al. (2000), which students tended to overestimate their test scores?",
             options: [
               "Lower-performing students",
-              "All students equally",
+              "All students, to about the same degree",
               "Higher-performing students",
               "No students: predictions were accurate across the board",
             ],
@@ -1861,6 +1885,7 @@ The caution that too much choice can demotivate learners is reasoned design advi
               "Two or three options that all practise the target skill",
               "A completely open brief with no deadlines, to maximise freedom",
               "A clear frame with checkpoints and feedback",
+              "A long menu of ten different projects to pick from",
             ],
             answers: [0, 1, 3],
             feedback: [
@@ -1868,6 +1893,7 @@ The caution that too much choice can demotivate learners is reasoned design advi
               "Correct: a short menu keeps the cost of choosing low while giving ownership.",
               "Unstructured freedom can leave novices floundering, which threatens competence.",
               "Correct: structure keeps novices able to succeed.",
+              "A long menu raises the cost of choosing, and novices may not know which project is realistic.",
             ],
             explain: "Autonomy support works best inside structure: meaningful, limited choices with reasons, steps and feedback.",
           },
@@ -2026,7 +2052,7 @@ The survey items in this lesson draw on established frameworks but are not a val
               prompt: "A colleague says, \"There's no point teaching these pupils fractions until they're motivated.\" Which response best reflects this lesson?",
               options: [
                 "Success can build motivation: a well-designed first success raises self-efficacy, which supports effort",
-                "The colleague is right: motivation must always come first, because pupils will not learn what they do not care about",
+                "The colleague is right: motivation must always come first, so teaching these pupils fractions now is wasted",
                 "Only rewards can create motivation in pupils like these, so offer a prize for each fractions topic completed",
                 "Motivation is irrelevant to learning, so teach fractions now and ignore how pupils feel about them",
               ],
@@ -2112,7 +2138,7 @@ Imagine Nadia, a learning designer, reviewing a client's draft "motivation strat
 
 - **Established**: Mastery experiences are usually the strongest source of self-efficacy (Bandura, 1977), which counts against "motivation must come first".
 - **Established**: Positive verbal feedback tended to enhance intrinsic motivation, and expected, tangible, task-contingent rewards tended to undermine it (Deci, Koestner and Ryan, 1999).
-- **Contested**: How much praise wording matters in everyday classrooms, based on Mueller and Dweck (1998).
+- **Contested**: How much praise wording matters in everyday classrooms, based on Mueller and Dweck (1998) and a replication that found little or no effect (Li & Bates, 2019).
 - **Unsupported**: That digital natives learn in a fundamentally different way, and that gamification reliably fixes engagement.`,
           keyTerms: [
             {
@@ -2177,9 +2203,9 @@ Imagine Nadia, a learning designer, reviewing a client's draft "motivation strat
               prompt: "A colleague says, \"Praise always helps, so I tell every pupil they're brilliant.\" Which response is best supported?",
               options: [
                 "Praise always harms motivation, so stop praising pupils and give them marks and targets instead",
-                "Praise has no effect at all on motivation, so it makes no difference what you say to pupils",
+                "Praise has no effect at all on motivation, whatever words you use or whoever receives it",
                 "Positive feedback can help, but praise naming what the pupil did is safer than calling them brilliant",
-                "Calling pupils brilliant is the most effective kind of praise, because it builds their belief in their ability",
+                "Calling pupils brilliant is the most effective kind of praise for building their belief in their own ability",
               ],
               answer: 2,
               feedback: [
@@ -2212,7 +2238,7 @@ The big idea of the course is that "motivation" is not one quantity. It is a set
 
 **Module 1** gave you three lenses. Expectancy–value theory (Wigfield and Eccles, 2000) asks: can I do it, is it worth it, and what will it cost me? Self-determination theory (Ryan and Deci, 2000) asks whether a setting supports autonomy, competence and relatedness, and shows that extrinsic motivation ranges from controlled to self-endorsed. Self-efficacy (Bandura, 1977) is a task-specific belief in your own capability, built most strongly through mastery experiences.
 
-**Module 2** tested popular levers against those lenses. Expected, tangible rewards for doing a task tended to undermine free-choice interest, while positive verbal feedback tended to help, and the "rewards always backfire" claim is contested. Reward systems often reward the wrong thing (Kerr, 1975). Specific, challenging goals usually beat "do your best", given commitment, feedback and ability, and classroom practices create mastery or performance goal structures. Growth mindset effects are real but small on average and depend on context.
+**Module 2** tested popular levers against those lenses. Expected, tangible rewards for doing a task tended to undermine free-choice interest, while positive verbal feedback tended to help, so the "rewards always backfire" claim is unsupported, while the size of the undermining effect is contested. Reward systems often reward the wrong thing (Kerr, 1975). Specific, challenging goals usually beat "do your best", given commitment, feedback and ability, and classroom practices create mastery or performance goal structures. Growth mindset intervention effects are small at best, and whether they are reliably above zero, and for whom, is contested.
 
 **Module 3** moved from motivation to agency. The self-regulated learning cycle (forethought, performance, self-reflection) can be taught. Learners' judgements of their own knowledge are often off, especially for lower performers, and calibration improves when predictions are compared with evidence. Choice supports autonomy when it is meaningful and sits inside a structure that keeps learners able to succeed.
 
@@ -2294,16 +2320,16 @@ In related tracks, browse [Teaching & Facilitation](#/courses?track=Teaching%20%
               scenario: "Imagine a manager who says: \"My team hates the new compliance training. I'll add a leaderboard and a prize for the fastest finisher.\"",
               prompt: "Using the whole course, what is the best first step?",
               options: [
-                "Add the leaderboard, because competition motivates everyone and shows who is taking the training seriously",
-                "Add the prize, because rewards always increase motivation, and rewarding the fastest finisher will get everyone to finish sooner",
-                "Do nothing, because motivation is a fixed trait that training design can't change",
+                "Add the leaderboard and use it to show everyone who is taking the training seriously",
+                "Add the prize for the fastest finisher and expect it to get every member of staff through the training sooner and more keenly",
+                "Treat motivation as a fixed trait that no change to the training design can affect",
                 "Find out whether the problem is expectancy, value, cost, competence, autonomy or belonging before choosing a support",
               ],
               answer: 3,
               feedback: [
                 "Public comparison signals a performance goal structure and may discourage those near the bottom.",
                 "Expected, tangible rewards can undermine interest and may reward the wrong behaviour, such as rushing.",
-                "The course has shown many supports that can help once you know the problem.",
+                "Motivation is not fixed. The course has shown many supports that can help once you know the problem.",
                 "Correct: diagnose first. A prize for speed may reward rushing, and a leaderboard signals a performance goal structure.",
               ],
               explain: "\"Hates the training\" could mean low value, high cost or low competence. Each needs a different support, and a prize for speed rewards rushing rather than learning.",
@@ -2315,7 +2341,7 @@ In related tracks, browse [Teaching & Facilitation](#/courses?track=Teaching%20%
                 "Highlight the key points in each lesson and review the highlights before you need them",
                 "Answer the revision prompts from memory over several spaced sessions, checking answers each time",
                 "Copy out the glossary several times in one sitting until every definition feels familiar",
-                "Reread every lesson once the night before you need it, so it is fresh in your mind",
+                "Reread every lesson once on the night before you need it, in a single long sitting",
               ],
               answer: 1,
               feedback: [
@@ -2357,7 +2383,7 @@ In related tracks, browse [Teaching & Facilitation](#/courses?track=Teaching%20%
             scenario: "Imagine a confident, capable new member of a university study group who says the work is interesting and manageable. She stopped attending after the second week, saying, \"Everyone else already knew each other.\"",
             prompt: "Which support best matches the diagnosis?",
             options: [
-              "Give her easier tasks to build her confidence",
+              "Give her easier tasks, so her confidence grows",
               "Pair her with a study partner and use structured introductions so she is known in the group",
               "Explain why the course content is useful, linking each topic to her degree and later career",
               "Offer a prize for attendance, such as a voucher for anyone who comes to every remaining session",
@@ -2378,14 +2404,14 @@ In related tracks, browse [Teaching & Facilitation](#/courses?track=Teaching%20%
               "Writing about the material's relevance to one's own life raised interest and grades, especially for students with low expectations",
               "It helped only students who already had high expectations of success, and did nothing for those with low ones",
               "It had no measurable effect on students' interest in science or on their grades in the course",
-              "It raised interest in science but lowered grades, because the writing took time away from studying the content",
+              "It raised students' interest in science but lowered their grades on the course content",
             ],
             answer: 0,
             feedback: [
               "Correct: interest and grades rose, especially for students with low expectations of success.",
               "The benefit was especially for students with low expectations, not high ones.",
               "The study did find effects on interest and grades.",
-              "Both interest and grades rose.",
+              "Grades did not fall: both interest and grades rose, especially for students with low expectations.",
             ],
             explain: "Utility-value writing is a cheap, evidence-based support for value problems, and it seems to help most where expectancy is low.",
           },
@@ -2409,6 +2435,7 @@ In related tracks, browse [Teaching & Facilitation](#/courses?track=Teaching%20%
               "Adding points and badges reliably fixes engagement",
               "Motivation must always come before learning",
               "Learners who grew up with smartphones learn in a fundamentally different way",
+              "Average effects of growth mindset interventions on achievement are small",
             ],
             answers: [1, 2, 3],
             feedback: [
@@ -2416,8 +2443,9 @@ In related tracks, browse [Teaching & Facilitation](#/courses?track=Teaching%20%
               "Correct: there is no good evidence for this as a blanket claim, and reward research suggests ways it can misfire.",
               "Correct: success can build motivation, so the one-way rule is unsupported.",
               "Correct: there is no good evidence for the strong digital natives claim.",
+              "This is Established: the meta-analyses agree that average effects are small at best. Whether they are reliably above zero is the Contested part.",
             ],
-            explain: "The goal-setting claim is well supported. The other three are slogans that overgeneralise.",
+            explain: "The goal-setting claim and the small size of mindset effects are well supported. The other three are slogans that overgeneralise.",
           },
           {
             type: "fill",
@@ -2598,10 +2626,10 @@ A one-week trial cannot prove that a support works. Treat it as an honest first 
         scenario: "Imagine a Year 9 pupil who says: \"I'm good at science and I could pass easily. I just don't see what any of this has to do with me.\"",
         prompt: "Which diagnosis and support fit best?",
         options: [
-          "Low expectancy; easier tasks so that she builds confidence in her science ability",
+          "Low expectancy; easier tasks and extra reassurance about her ability in science",
           "Low value; a task where she writes about how the topic relates to her own life",
-          "High cost; shorter homework so that science takes less of her time each week",
-          "Low belonging; a new seating plan so that she sits with friends in science lessons",
+          "High cost; shorter science homework and fewer tasks for her each week",
+          "Low belonging; a new seating plan that puts her with friends in science lessons",
         ],
         answer: 1,
         feedback: [
@@ -2654,16 +2682,16 @@ A one-week trial cannot prove that a support works. Treat it as an honest first 
         scenario: "Imagine a library that runs a summer reading challenge for children who already love reading. Version A promises a toy for every five books read. Version B has no promised prizes; librarians chat with each child about the books they choose.",
         prompt: "Based on Lepper, Greene and Nisbett (1973) and Deci, Koestner and Ryan (1999), which risk applies mainly to Version A?",
         options: [
-          "Version B will reduce reading, because without a promised reward children have no reason to read",
+          "Version B will lead the children to read less in their own free time over the following weeks",
           "An expected, tangible reward for reading may reduce children's later free-choice reading",
-          "Version A has no risks, because rewards always increase motivation for children of this age",
+          "Version A carries no risk of any kind for children of this age, even those who already love reading",
           "Talking about books may undermine children's interest",
         ],
         answer: 1,
         feedback: [
-          "Children who already love reading have their own reasons to read.",
+          "Children who already love reading have their own reasons to read; a promised reward is not needed.",
           "Correct: expected, tangible, task-contingent rewards were the kind linked to undermining, though the effect's size is debated.",
-          "Rewards do not always increase motivation, and expected ones carry this risk.",
+          "Expected, tangible rewards carry exactly this risk for children who already enjoy an activity.",
           "Positive, informational conversation is closer to verbal feedback, which tended to enhance intrinsic motivation.",
         ],
         explain: "The overjustification effect is linked to expected rewards, and children who already love reading have intrinsic interest that could be undermined. Version A may also reward short books (Kerr, 1975).",
@@ -2674,7 +2702,7 @@ A one-week trial cannot prove that a support works. Treat it as an honest first 
         options: [
           "Announce a prize for the top performer on the sales reports this month",
           "Agree a specific, challenging target the trainee accepts, within their ability, with weekly feedback",
-          "Keep the goal vague to reduce pressure, so the trainee can settle in at their own pace",
+          "Keep the goal vague and let the trainee settle in at their own pace this month",
           "Set a target double what the best person in the team achieves, to stretch the trainee as far as possible",
         ],
         answer: 1,
@@ -2691,19 +2719,19 @@ A one-week trial cannot prove that a support works. Treat it as an honest first 
         scenario: "Imagine a school governor who says: \"Growth mindset is proven. If we put the posters up in every classroom, our results will rise.\"",
         prompt: "Which response best reflects the evidence?",
         options: [
-          "Growth mindset has been debunked by large studies, so the school should ignore it and take the posters down",
+          "The school should take all the posters down and treat growth mindset as an idea that large studies have debunked",
           "Posters work as long as they are colourful and placed where pupils will see them every day",
-          "Mindset interventions had small average effects that varied with context, and posters were not what was tested",
-          "The governor is right, because Sisk et al. (2018) found large effects on results for students of all backgrounds",
+          "Mindset interventions had small average effects at best that varied with context, and posters were not tested",
+          "The governor is right that Sisk et al. (2018) found large effects on exam results for students of all backgrounds",
         ],
         answer: 2,
         feedback: [
-          "Small is not zero, so \"debunked\" overstates the case.",
+          "Researchers disagree whether effects are reliably above zero, so \"debunked\" overstates the case as much as \"proven\" does.",
           "The studies tested designed interventions, not posters.",
-          "Correct: this reflects Sisk et al. (2018) and Yeager et al. (2019) without overstating or dismissing the evidence.",
+          "Correct: this reflects the meta-analyses and Yeager et al. (2019) without overstating or dismissing the evidence.",
           "Sisk et al. found small average effects, not large ones for all students.",
         ],
-        explain: "Label poster-based claims Unsupported, and the small, context-dependent effects of designed interventions Established.",
+        explain: "Label poster-based claims Unsupported. That average effects of designed interventions are small is Established; whether they are reliably above zero, and for whom, is Contested.",
       },
       {
         type: "scenario",
@@ -2711,9 +2739,9 @@ A one-week trial cannot prove that a support works. Treat it as an honest first 
         prompt: "What is the most useful advice for Mo?",
         options: [
           "Test himself from memory during sessions, and use the gaps to decide what to study",
-          "Stop reflecting after tests, because it takes time he could spend rereading his notes",
+          "Stop reflecting after his tests and spend that time rereading all of his notes instead",
           "Plan each session in more detail, with a fixed time for every topic he needs to cover",
-          "Reread until the notes feel even more familiar, because familiarity shows he has learnt them",
+          "Keep rereading until his notes feel familiar enough to count as proof that he has learnt them",
         ],
         answer: 0,
         feedback: [
@@ -2738,7 +2766,7 @@ A one-week trial cannot prove that a support works. Treat it as an honest first 
           "The same open brief, with a penalty for anyone who submits after the six-week deadline",
           "A short menu of project options or a pitched idea, a clear rationale, and two checkpoints with feedback",
           "A longer list of fifty possible project ideas in different formats, so every learner can find one that suits them",
-          "One compulsory project for everyone, with no choice, so that nobody has to decide what to do",
+          "One compulsory project for everyone, with no choice and nothing for anyone to decide",
         ],
         answer: 1,
         feedback: [
@@ -2772,30 +2800,34 @@ A one-week trial cannot prove that a support works. Treat it as an honest first 
           "Gamification reliably fixes engagement",
           "Learners who grew up with digital technology learn in a fundamentally different way",
           "Praise always helps",
+          "Rewards always undermine intrinsic motivation",
+          "Process praise helps more than trait praise in everyday classrooms",
         ],
-        answers: [1, 2, 3],
+        answers: [1,  2,  3,  4],
         feedback: [
-          "This describes the meta-analysis's finding accurately; it is the broader \"rewards always backfire\" reading that is contested.",
+          "This describes the meta-analysis's finding accurately. The broader \"rewards always backfire\" reading is the unsupported claim, and only the size of the effect is contested.",
           "Correct: there is no good evidence for this as a general claim.",
           "Correct: the strong digital natives claim is unsupported.",
           "Correct: the kind of praise matters, so \"always\" is unsupported.",
+          "Correct: unexpected rewards and positive verbal feedback did not undermine it, so the blanket claim is Unsupported.",
+          "The course labels this Contested: Mueller and Dweck found an effect in experiments, a replication found little or none, and its classroom size is debated.",
         ],
-        explain: "Separate what a study found from slogans built on it. The meta-analysis finding is established; blanket claims about gamification, praise and digital natives are not.",
+        explain: "Separate what a study found from slogans built on it. The meta-analysis finding is established and the size of praise effects is contested; blanket claims about rewards, gamification, praise and digital natives are unsupported.",
       },
       {
         type: "single",
         prompt: "A tutor says, \"I'll wait until my struggling learners are motivated before I give them anything challenging.\" What does this course suggest?",
         options: [
-          "Offer a cash reward to create motivation first, then introduce challenging tasks once they are keen",
+          "Offer a cash reward first, so these learners are keen before any challenging task is introduced",
           "Give the hardest task first to test their commitment and show who is ready to be stretched",
-          "Waiting is right, because motivation must always come first and challenge too early will only discourage them",
+          "Waiting is right, so this tutor should hold back challenge until the learners feel motivated",
           "Design an early, genuine success now: mastery experiences build self-efficacy, so success can build motivation",
         ],
         answer: 3,
         feedback: [
           "An expected, tangible reward has known risks and does not address low expectancy.",
           "A task far beyond their ability is more likely to confirm low expectancy.",
-          "\"Motivation must come first\" is unsupported as a strict rule.",
+          "\"Motivation must come first\" is unsupported as a strict rule; early success can build motivation.",
           "Correct: reasoning from Bandura (1977), success can feed motivation rather than only follow it.",
         ],
         explain: "Motivation and achievement can feed each other. A well-designed first success gives learners evidence that they can do the work.",

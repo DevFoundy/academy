@@ -13,7 +13,7 @@ export default {
 
 This course teaches you to write learning outcomes that are specific, observable and honest about what they promise. You will separate goals from outcomes, place outcomes on Anderson and Krathwohl's revised Bloom's taxonomy, add conditions and criteria with the ABCD format, and rewrite vague statements that lean on words such as "understand" and "appreciate". You will also write outcomes for skills and attitudes, and keep outcomes inclusive by separating the goal from the means of showing it.
 
-The last module brings the pieces together. You will build linked course, module and lesson outcomes, review them against a quality checklist, and record them in a learning outcome worksheet you can reuse on any project. The capstone asks you to write and self-review a complete outcome set for a short course in a fictional organisation.`,
+The last module brings the pieces together. You will build linked course, module and lesson outcomes, review them against a quality checklist, and record them in a learning outcome worksheet you can reuse on any project. The capstone asks you to write and self-review a complete outcome set for a short course in a fictional organisation. Because writing outcomes is a performance, the capstone, judged against its rubric, is the main evidence for the writing objectives; the module checks and the short written answers in the final assessment are practice and self-checks on the way.`,
   audience: "New and aspiring instructional designers, teachers, trainers and subject experts who write courses, lessons or workshops and want outcomes that guide teaching and assessment.",
   updated: "2026-12",
   tags: [
@@ -42,18 +42,25 @@ The last module brings the pieces together. You will build linked course, module
     "Classify learning outcomes by cognitive process and knowledge type using Bloom's revised taxonomy",
     "Write learning outcomes that state audience, observable behaviour, condition and degree",
     "Rewrite outcomes built on unobservable verbs into measurable statements at an appropriate level",
-    "Write skill, affective and means-neutral inclusive outcomes that can be assessed honestly",
-    "Construct a linked set of course, module and lesson outcomes and review it against a quality checklist",
+    "Write a skill outcome that states process and product criteria",
+    "Write an affective outcome as an observable choice, with an honest decision about whether to assess it",
+    "Rewrite a means-tied outcome so that learners can show the same goal in more than one way",
+    "Construct a traceable set of course, module and lesson outcomes that passes the quality checklist",
   ],
   prerequisites: {
     courses: [],
     knowledge: [
       "Comfortable reading and writing short paragraphs in English",
       "Some experience of teaching, training, coaching or explaining a task to others, formal or informal",
-      "No coding needed: one optional exercise uses beginner-level JavaScript and includes hints",
+      "No coding needed: one optional stretch task in the capstone uses beginner-level JavaScript",
     ],
   },
   resources: [
+    {
+      title: "Krathwohl (2002), A Revision of Bloom's Taxonomy: An Overview",
+      url: "https://doi.org/10.1207/s15430421tip4104_2",
+      note: "Theory Into Practice 41(4), 212–218. A short primary overview of the revision by one of its authors (publisher page; may need library access)",
+    },
     {
       title: "Bloom's taxonomy (Wikipedia)",
       url: "https://en.wikipedia.org/wiki/Bloom%27s_taxonomy",
@@ -302,7 +309,7 @@ Instructional designers do this sorting job on almost every project. Subject exp
               options: [
                 "Yes, as long as each topic is followed by the word \"awareness\", for example \"phishing awareness\".",
                 "No. Outcomes should be written only after the course is finished and delivered, once you know exactly what was taught and what learners found hard.",
-                "They are topics. Ask what staff must be able to do with each one, such as \"turn on multi-factor authentication\", and write those as outcomes.",
+                "They are topics. Ask what staff must do with each, such as \"turn on multi-factor authentication\", and write that.",
                 "Yes. Topics are the standard way to state outcomes on a course page, and staff can see at a glance what the course covers.",
               ],
               answer: 2,
@@ -472,15 +479,15 @@ Learner-centred outcomes appear wherever learning is promised to someone: on cou
               scenario: "A bootcamp's draft says: \"Students will pair-program a to-do app.\" The lead instructor insists this is the most important part of the week and must stay.",
               prompt: "How should you handle it?",
               options: [
-                "Delete it, because activities do not belong in a course plan and the instructor can run pairing informally.",
-                "Keep it as an outcome as written, because it names something students actively do and the instructor says it matters most.",
-                "Change it to \"You will pair-program a to-do app\" so that it is learner-centred and speaks directly to the students.",
+                "Delete it from the course plan and let the instructor run pair programming informally, outside the written outcomes.",
+                "Keep it as the week's main outcome exactly as written, and assess it by checking that every pair finishes a working to-do app by Friday.",
+                "Rewrite it in the second person as \"You will pair-program a to-do app\" and list it as the week's learner-centred outcome.",
                 "Keep the pairing as an activity, and write the outcome it serves, such as \"Resolve a merge conflict without losing either person's changes\".",
               ],
               answer: 3,
               feedback: [
-                "Activities belong in the plan; they just are not outcomes.",
-                "It names a task during the week, not a capability learners keep afterwards.",
+                "Activities belong in the plan; they just are not outcomes. Deleting it loses practice the instructor rightly values.",
+                "A finished app shows the task was done, not which capability students keep afterwards: it is still an activity.",
                 "Changing the pronoun does not turn an activity into an outcome.",
                 "Correct: the activity stays in the plan, and the outcome states the capability it builds.",
               ],
@@ -591,17 +598,30 @@ Designers often share a one-page stage 1 with the sponsor and subject expert bef
             },
           ],
           exercise: {
-            type: "order",
-            title: "Put backward design in order",
-            prompt: "Arrange these planning steps in the order backward design recommends.",
-            items: [
-              "Agree the long-term goal the course serves",
-              "Write specific, observable learning outcomes for that goal",
-              "Decide what evidence will show each outcome has been achieved",
-              "Plan the practice and teaching that prepare learners for that evidence",
-              "Build the materials and media for the planned activities",
-            ],
-            explain: "Backward design starts from results (the goal and the outcomes), then decides on evidence, and only then plans activities and builds materials. Building materials first is the forward planning that leads to activity-focused or coverage-focused design.",
+            type: "reflect",
+            title: "Draft stage 1 for the Digital Helpers course",
+            prompt: `Read the capstone brief for Fernhill Libraries' Digital Helpers course (in the course's Capstone project section). Then draft a one-page stage 1 with the four elements from this lesson:
+
+1. **Long-term goal:** what helpers should do with customers after the course ends.
+2. **Big idea:** the idea that lets helpers handle requests the course never covered.
+3. **Knowledge and skills:** what helpers must know and be able to do.
+4. **Outcomes:** two or three draft course outcomes, each starting with an observable verb.
+
+Add one line on how your first outcome would shape stage 2: what evidence would show it?
+
+This is the first milestone of the capstone, so keep your draft.`,
+            guidance: `A strong draft:
+
+- states a long-term goal about what helpers do with customers at the desk, not what the course covers;
+- names a big idea that transfers to new requests, such as helping customers do things themselves while keeping their data under their control;
+- separates knowledge (for example, which tasks need a password) from skills (guiding a customer through a task on their own device);
+- writes outcomes with observable verbs and no "understand", "know", "appreciate" or "be aware of";
+- links at least one outcome to evidence that matches it, such as an observed role-play rather than a quiz.`,
+            modelAnswer: `- **Long-term goal:** Helpers help customers complete everyday online tasks on their own devices, so that customers can do the task again without help.
+- **Big idea:** Good digital help builds the customer's independence; the customer stays in control of their device and their data.
+- **Knowledge and skills:** which common tasks need a password or personal data; the steps for borrowing an e-book and printing from a phone; how to tell a scam message; how to explain steps in plain language.
+- **Draft outcomes:** (1) Guide a customer through borrowing an e-book on their own phone without taking the phone from them. (2) Point out the warning signs in a suspected scam message a customer brings to the desk. (3) Decline, politely and with a reason, a customer's request to type in their password for them.
+- **Stage 2 link:** Outcome 1 would be evidenced by an observed role-play with a colleague playing a customer, judged against a short checklist.`,
           },
           check: [
             {
@@ -690,6 +710,7 @@ Designers often share a one-page stage 1 with the sponsor and subject expert bef
               "It cannot be assessed except by checking attendance",
               "Nobody could tell from it what a learner should be able to do differently",
               "It describes an activity during the course, not a capability afterwards",
+              "Its gap is a missing standard, which \"with at least 90% attendance\" would supply",
             ],
             answers: [1, 2, 3],
             feedback: [
@@ -697,6 +718,7 @@ Designers often share a one-page stage 1 with the sponsor and subject expert bef
               "Yes: the only evidence it implies is that the learner turned up and took part.",
               "Yes: it gives no indication of the capability the workshop should build.",
               "Yes: participating is a task inside the course.",
+              "No: a standard attached to attendance still measures turning up, so the outcome would still name no capability.",
             ],
             explain: "\"Participate in\" describes attendance and effort. A useful outcome would state what learners can do because of the workshop.",
           },
@@ -705,10 +727,10 @@ Designers often share a one-page stage 1 with the sponsor and subject expert bef
             scenario: "A university lecturer writes the module outline in this order: (1) list the twelve weekly topics, (2) prepare lectures, (3) write the exam in week 10, (4) add learning outcomes to the module handbook at the end, copied from the lecture titles.",
             prompt: "Which change would best apply backward design?",
             options: [
-              "Keep the order but write the exam earlier, in week 1, so that students know from the start what it covers.",
-              "Keep the order but reword the outcomes in the handbook so that each one starts with an observable action verb from Bloom's list.",
-              "Reduce the number of weekly topics from twelve to ten so that each lecture has more time for practice.",
-              "Write the goal and outcomes first, decide what evidence would show each one, then plan the weekly topics and lectures.",
+              "Keep the order but write the exam in week 1 and share it with students on the first day of the module.",
+              "Keep the order but reword the handbook outcomes to start with observable action verbs from Bloom's list.",
+              "Reduce the weekly topics from twelve to ten and add a practice session to the end of each lecture.",
+              "Write the outcomes first, decide what evidence shows each, then plan topics and lectures.",
             ],
             answer: 3,
             feedback: [
@@ -737,8 +759,8 @@ Designers often share a one-page stage 1 with the sponsor and subject expert bef
           },
           {
             type: "short",
-            prompt: "A retail trainer's plan lists the topic \"The store's returns policy\". Rewrite it as one learner-centred learning outcome and say in one sentence why your version is more useful than the topic.",
-            modelAnswer: "\"Process a standard refund on the till's returns screen with no errors.\" Unlike the topic, it states what the associate must be able to do at the end, which tells the trainer what to include and what to observe as evidence.",
+            prompt: "A library's induction plan for desk staff lists the topic \"The lost-book policy\". Rewrite it as one learner-centred learning outcome and say in one sentence why your version is more useful than the topic.",
+            modelAnswer: "\"Charge a borrower the correct replacement fee for a lost book on the library system, following the lost-book policy.\" Unlike the topic, it states what desk staff must be able to do at the end, which tells the trainer what to include and what to observe as evidence.",
             keyPoints: [
               "The rewrite starts with a verb naming an action the learner performs",
               "It describes a capability at the end, not a topic or an activity",
@@ -782,6 +804,8 @@ In 2001 Lorin Anderson and David Krathwohl led a group of cognitive psychologist
 | Analyse | Breaks material into parts and works out how they relate | Differentiating, organising, attributing | Separate the relevant facts from the irrelevant ones in a long customer complaint |
 | Evaluate | Makes judgements against criteria or standards | Checking, critiquing | Judge which of two draft rotas better meets the staffing rules, giving reasons |
 | Create | Puts elements together into a new, coherent whole | Generating, planning, producing | Design a seating plan that meets three stated learner needs |
+
+Two of the sub-processes come up often in workplace outcomes. **Executing** is carrying out a known procedure on a familiar task, such as using the ward formula for a routine dose. **Implementing** is choosing and using a procedure for an unfamiliar task, where learners must first recognise which procedure fits. Both are Apply. When learners must also justify their choice against criteria, the outcome moves up to Evaluate.
 
 ## The task decides the level, not the verb
 
@@ -840,7 +864,7 @@ Designers use the six processes when they write outcomes, when they check that a
             categories: ["Remember", "Understand", "Apply", "Analyse", "Evaluate", "Create"],
             items: [
               {
-                text: "List the steps of the fire evacuation procedure from memory",
+                text: "Recall the four emergency phone numbers on the staff card",
                 category: "Remember",
               },
               {
@@ -848,7 +872,7 @@ Designers use the six processes when they write outcomes, when they check that a
                 category: "Remember",
               },
               {
-                text: "Summarise a two-page safety notice you have not seen before in three sentences of your own",
+                text: "Paraphrase a new policy update for colleagues in two sentences of your own",
                 category: "Understand",
               },
               {
@@ -864,7 +888,7 @@ Designers use the six processes when they write outcomes, when they check that a
                 category: "Apply",
               },
               {
-                text: "Separate the relevant from the irrelevant details in an unfamiliar customer complaint email",
+                text: "Pick out which facts in an unfamiliar insurance claim affect whether it is covered",
                 category: "Analyse",
               },
               {
@@ -876,7 +900,7 @@ Designers use the six processes when they write outcomes, when they check that a
                 category: "Evaluate",
               },
               {
-                text: "Judge which of two proposed rotas better meets the staffing rules, giving reasons",
+                text: "Judge which of two supplier quotes better meets the purchasing policy, giving reasons",
                 category: "Evaluate",
               },
               {
@@ -936,6 +960,11 @@ Designers use the six processes when they write outcomes, when they check that a
               note: "The original taxonomy and the 2001 revision",
             },
             {
+              title: "Krathwohl (2002), A Revision of Bloom's Taxonomy: An Overview",
+              url: "https://doi.org/10.1207/s15430421tip4104_2",
+              note: "Theory Into Practice 41(4), 212–218. A short primary overview of the revision by one of its authors (publisher page; may need library access)",
+            },
+            {
               title: "Bloom's Taxonomy (Vanderbilt University Center for Teaching)",
               url: "https://cft.vanderbilt.edu/guides-sub-pages/blooms-taxonomy/",
               note: "Example verbs and teaching uses of each level",
@@ -961,7 +990,7 @@ Designers use the six processes when they write outcomes, when they check that a
 | Procedural | How to do something: skills, techniques and methods, plus knowing when to use each | The steps for resetting a password; when to use a median rather than a mean |
 | Metacognitive | Knowledge of thinking itself, including awareness of your own: strategies, task demands and self-knowledge | Knowing you tend to rush the last question of a test; strategies for checking your own reading |
 
-A simple way to find the type is to look at the noun in an outcome. The verb tells you the cognitive process; the thing being worked on tells you the knowledge type.
+A simple way to find the type is to look at the noun in an outcome. The verb usually points to the cognitive process (check it against the task); the thing being worked on points to the knowledge type.
 
 ## The taxonomy table
 
@@ -989,7 +1018,7 @@ Placed in the table, they look like this:
 | Procedural | | | O3 | | O4 | |
 | Metacognitive | | | | | | |
 
-O4 sits in the Procedural row because knowing *when* to use a procedure is procedural knowledge, and in the Evaluate column because learners judge which measure fits. The empty Metacognitive row stands out. First-year students often struggle to check their own work, so the lecturer adds **O6**: "Check your own answers to a problem set using estimation, and record which errors the check caught" (Metacognitive, Evaluate).
+O4 sits in the Procedural row because knowing *when* to use a procedure is procedural knowledge, and in the Evaluate column because learners must justify which measure fits. Without "justify the choice", choosing a measure for a new data set would be implementing, at Apply. The empty Metacognitive row stands out. First-year students often struggle to check their own work, so the lecturer adds **O6**: "Check your own answers to a problem set using estimation, and record which errors the check caught" (Metacognitive, Evaluate).
 :::
 
 ## Misconception: "Factual knowledge means the Remember level"
@@ -1071,12 +1100,12 @@ Designers use the taxonomy table to audit outcome sets before building content, 
               ],
               answer: 0,
               feedback: [
-                "Correct: knowing when to use each method is procedural knowledge, and judging between options against criteria is Evaluate.",
+                "Correct: knowing when to use each method is procedural knowledge, and having to justify the choice against criteria makes it Evaluate.",
                 "Learners are not recalling a fact; they are judging between methods for a new task.",
                 "The outcome asks for a judgement about methods, not an explanation of a concept.",
                 "The outcome is not about learners' awareness of their own thinking, and nothing new is being created.",
               ],
-              explain: "Choosing and justifying a method for a new task combines procedural knowledge with the Evaluate process.",
+              explain: "Choosing a method for a new task on its own would be implementing, at Apply. The demand to justify the choice against criteria moves the outcome to Evaluate.",
             },
             {
               type: "single",
@@ -1099,7 +1128,7 @@ Designers use the taxonomy table to audit outcome sets before building content, 
           ],
           takeaways: [
             "The revision separates four knowledge types (factual, conceptual, procedural, metacognitive) from the six cognitive processes.",
-            "The verb points to the cognitive process; the thing being worked on points to the knowledge type.",
+            "The verb usually points to the cognitive process, so check it against the task; the thing being worked on points to the knowledge type.",
             "The taxonomy table shows clusters and gaps in an outcome set that a list hides.",
           ],
         },
@@ -1126,7 +1155,7 @@ Two mistakes are common:
 
 Two questions sharpen the choice.
 
-**Will learners meet the exact situation they practised, or a new one?** Recalling a procedure is Remember. Carrying it out on a familiar case is Apply. Sorting an unfamiliar, messy case into what matters and what does not is Analyse.
+**Will learners meet the exact situation they practised, or a new one?** Recalling a procedure is Remember. Carrying it out on a familiar case is Apply (executing). Choosing and using the right procedure for an unfamiliar case is still Apply (implementing). The task moves to Analyse only when learners must break messy material into parts, such as sorting what matters in a case from what does not.
 
 **What support will they have?** If staff always work with a checklist or other job aid (job aids are covered in [Microlearning Production](#/course/microlearning-production)), there may be no reason to make them memorise the steps. The outcome can be to apply the procedure *using* the checklist. The condition changes the level, and the next module shows how to write conditions into outcomes.
 
@@ -1215,7 +1244,7 @@ Designers usually confirm levels with the people who see the real performance: l
               options: [
                 "Use both verbs in one outcome, \"Evaluate and process a refund\", so that it covers the basic task and looks rigorous.",
                 "Lower it to \"List the steps of a refund\" so that it is easier to assess reliably in a short written quiz.",
-                "Keep the Apply outcome, because associates perform refunds; add an Evaluate outcome only if their job includes judging the process.",
+                "Keep the Apply outcome, since associates perform refunds; add Evaluate only if their job includes judging refunds.",
                 "Change it to Evaluate, because higher taxonomy levels make a course look more rigorous and the manager is more likely to approve it.",
               ],
               answer: 2,
@@ -1230,13 +1259,13 @@ Designers usually confirm levels with the people who see the real performance: l
             {
               type: "single",
               prompt: "Learners practise identifying hazards in five photos of a warehouse. The assessment uses the same five photos. Which process does the assessment mainly test?",
-              options: ["Remember", "Analyse", "Evaluate", "Create"],
+              options: ["Remember", "Analyse", "Evaluate", "Understand"],
               answer: 0,
               feedback: [
                 "Correct: learners have already seen the answers, so they can rely on recall.",
                 "Analyse would need new photos that learners must break down themselves.",
                 "Evaluate would need a judgement against criteria, such as ranking hazards by risk.",
-                "Nothing new is being produced.",
+                "Understand, such as classifying hazards, would also need photos that learners have not seen before.",
               ],
               explain: "Without novelty, a task that looks like analysis is answered from memory. Use new material to assess higher levels.",
             },
@@ -1254,13 +1283,13 @@ Designers usually confirm levels with the people who see the real performance: l
           {
             type: "single",
             prompt: "A hospital course outcome reads: \"Given an unfamiliar patient history, separate the details relevant to falls risk from those that are not.\" Which cognitive process does it target?",
-            options: ["Remember", "Apply", "Analyse", "Create"],
+            options: ["Remember", "Apply", "Analyse", "Evaluate"],
             answer: 2,
             feedback: [
               "The history is unfamiliar, so learners cannot answer from memory.",
               "Learners are not carrying out a set procedure; they are breaking material into parts.",
               "Correct: separating relevant from irrelevant information in new material is differentiating, a form of Analyse.",
-              "Nothing new is being produced.",
+              "Evaluate means judging against criteria, such as rating overall falls risk; separating relevant details is differentiating.",
             ],
             explain: "Differentiating relevant from irrelevant parts of unfamiliar material is Analyse in the revised taxonomy.",
           },
@@ -1290,7 +1319,7 @@ Designers usually confirm levels with the people who see the real performance: l
               "The set is balanced, because it uses two different knowledge types and stays focused on core content.",
               "The tutorial should add Create outcomes so that every column of the table is used at least once.",
               "Procedural knowledge cannot be assessed reliably in a software tutorial, so these six outcomes should be removed.",
-              "The outcomes only ask users to recall procedures they will need to perform, so most should move to Apply.",
+              "Users must perform these procedures, so most outcomes should move from Remember to Apply.",
             ],
             answer: 3,
             feedback: [
@@ -1319,16 +1348,16 @@ Designers usually confirm levels with the people who see the real performance: l
             prompt: "What change would best make the test assess interpreting rather than recall?",
             options: [
               "Use new line graphs that learners have not seen, on familiar kinds of data.",
-              "Use the same graphs but give learners less time.",
-              "Change the verb in the outcome from \"interpret\" to \"evaluate\" so that the test feels harder.",
-              "Ask learners to copy the graphs accurately.",
+              "Use the same three graphs but halve the time allowed on the test.",
+              "Change the verb in the outcome from \"interpret\" to \"evaluate\" and keep the same three graphs.",
+              "Use the same three graphs but ask learners to describe each one in their own words.",
             ],
             answer: 0,
             feedback: [
               "Correct: novelty means learners must construct meaning rather than recall answers.",
-              "Less time tests speed of recall, not interpretation.",
-              "Changing the verb does not change the task, and would inflate the level.",
-              "Copying a graph does not require interpreting it.",
+              "Learners who remember the answers still just recall them, only faster, so this tests speed of recall rather than interpretation.",
+              "Changing the verb does not change the task: with the same graphs, learners still recall answers, and the level is inflated.",
+              "Describing graphs learners have already discussed can still come from memory; interpreting needs graphs they have not seen.",
             ],
             explain: "A task sits at Remember when learners have seen the answer. New material makes the test assess interpreting, which is Understand.",
           },
@@ -1348,7 +1377,7 @@ Designers usually confirm levels with the people who see the real performance: l
             "Apply the observer test to decide whether an outcome describes something you could see or inspect",
             "Replace an unobservable verb with an observable verb at the intended level",
           ],
-          body: `An outcome is measurable when someone else could watch the learner, or inspect what the learner produced, and agree whether the outcome was achieved. Everything depends on the verb. "Calculate", "list", "assemble" and "explain" name things you can see or hear. "Understand", "know" and "appreciate" name states inside the learner's head, which nobody can observe directly.
+          body: `An outcome is measurable when someone else could watch the learner, or inspect what the learner produced, and agree whether the outcome was achieved. The verb is where measurability starts. "Calculate", "list", "assemble" and "explain" name things you can see or hear. "Understand", "know" and "appreciate" name states inside the learner's head, which nobody can observe directly.
 
 ## Why "understand" fails as an outcome verb
 
@@ -1598,61 +1627,28 @@ Designers rarely publish all four parts on every learner-facing outcome, because
             },
           ],
           exercise: {
-            type: "classify",
-            title: "Sort the ABCD components",
-            prompt: "Each phrase comes from a different learning outcome. Decide which ABCD component it is.",
-            categories: ["Audience", "Behaviour", "Condition", "Degree"],
-            items: [
-              {
-                text: "Year 9 science students",
-                category: "Audience",
-              },
-              {
-                text: "Newly appointed shift supervisors",
-                category: "Audience",
-              },
-              {
-                text: "Volunteers on the charity's helpline",
-                category: "Audience",
-              },
-              {
-                text: "will calculate the change due to a customer",
-                category: "Behaviour",
-              },
-              {
-                text: "will apply a sling to a training partner's arm",
-                category: "Behaviour",
-              },
-              {
-                text: "will write a summary of the meeting's decisions",
-                category: "Behaviour",
-              },
-              {
-                text: "given a till float and a price list",
-                category: "Condition",
-              },
-              {
-                text: "using only the first aid kit provided",
-                category: "Condition",
-              },
-              {
-                text: "without referring to notes",
-                category: "Condition",
-              },
-              {
-                text: "with no errors across ten transactions",
-                category: "Degree",
-              },
-              {
-                text: "meeting every point on the first aid observation checklist",
-                category: "Degree",
-              },
-              {
-                text: "within 24 hours of the meeting and in under 200 words",
-                category: "Degree",
-              },
-            ],
-            explain: "The audience says who; the behaviour is the observable action; the condition describes tools, information, support or setting; the degree states how well, how fast or how much counts as acceptable.",
+            type: "reflect",
+            title: "Write an ABCD outcome for a real task",
+            prompt: `The manager's notes in the capstone brief (Fernhill Libraries' Digital Helpers course) say staff should "know the e-book app inside out". Customers' most common request is help borrowing their first e-book on their own phone.
+
+1. Write one outcome for front-desk staff and volunteers in the ABCD format.
+2. Label its audience, behaviour, condition and degree.
+3. In one or two sentences, explain why you chose that condition and that degree: what in the real task makes them the right ones?`,
+            guidance: `A strong answer:
+
+- names the audience as the people the course is for (front-desk staff and volunteers), not the customers;
+- uses an observable behaviour about helping a customer, not "know the app";
+- states a condition that changes the performance, such as the customer's own phone and a library card, rather than "in the training room";
+- takes the degree from the real task (the customer borrows the e-book and can open it, within a time a queue allows) instead of an arbitrary percentage;
+- explains the choices by pointing to the real situation at the desk.`,
+            modelAnswer: `"Given a customer's own phone and library card, front-desk staff and volunteers will guide the customer through borrowing an e-book on the library app, so that the customer opens the e-book themselves, within ten minutes."
+
+- Audience: front-desk staff and volunteers.
+- Behaviour: guide the customer through borrowing an e-book on the library app.
+- Condition: given the customer's own phone and library card.
+- Degree: the customer opens the e-book themselves, within ten minutes.
+
+I chose the customer's own phone because phones differ and helpers rarely see a familiar one at the desk. The degree comes from the real aim: the customer, not the helper, should be able to borrow, and ten minutes is about as long as a helper can spend while others wait.`,
           },
           check: [
             {
@@ -1770,17 +1766,29 @@ Designers rewrite outcomes in conversation with the people who own them, not alo
             },
           ],
           exercise: {
-            type: "order",
-            title: "Order the rewriting process",
-            prompt: "Put the steps for rewriting a vague outcome into the recommended order.",
-            items: [
-              "Find the vague verb, vague object or compound statement",
-              "List what you would see or hear if a learner had achieved it",
-              "Choose the most important performance and the level the need demands",
-              "Add a condition and a degree where they change what counts as success",
-              "Check the rewrite against the original intent and the planned evidence",
-            ],
-            explain: "You diagnose the problem first, then generate observable options, choose and set the level, add precision, and finally check that the rewrite still means what the owner intended and can be assessed.",
+            type: "reflect",
+            title: "Rewrite a vague outcome with the five steps",
+            prompt: `The service manager's notes in the capstone brief (Fernhill Libraries' Digital Helpers course) say that staff should "be aware of data protection". The data protection lead's concern is that some helpers type customers' passwords in for them.
+
+Rewrite this statement as a measurable outcome, working through the five steps from this lesson. Write one or two lines for each step:
+
+1. Find the vague verb, vague object or compound.
+2. List what you would see or hear if a helper had achieved it.
+3. Choose the most important performance and the level the need demands.
+4. Add a condition and a degree where they change what counts as success.
+5. Check the rewrite against the original intent and the evidence you would collect.`,
+            guidance: `A strong answer:
+
+- names "be aware of" as the vague verb and "data protection" as a vague object;
+- lists several observable behaviours (for example, keeps the customer in control of their device, does not ask for or type passwords, explains why, points to the library's guidance);
+- chooses one performance at the level the job needs, usually applying a rule in a live situation rather than recalling it;
+- adds a realistic condition (a customer asks for help logging in) and a degree from the real rule (on every occasion, not "80% of the time");
+- checks the result against the data protection lead's concern and names evidence, such as an observed role-play.`,
+            modelAnswer: `1. "Be aware of" is unobservable, and "data protection" is too broad to act on.
+2. I would see helpers leave the phone in the customer's hands, decline to type a password, explain why, and show the customer where to reset a forgotten password.
+3. The key performance is guiding a customer through a login without handling their password: Apply, because helpers use the rule in a live situation.
+4. Condition: when a customer asks for help logging in to an online account at the desk. Degree: on every occasion, explaining the reason in plain words.
+5. Rewrite: "When a customer asks for help logging in to an online account, guide them through it without asking for, seeing or typing their password, and explain why in plain words." This meets the data protection lead's concern and can be assessed by an observed role-play.`,
           },
           check: [
             {
@@ -1833,21 +1841,21 @@ Designers rewrite outcomes in conversation with the people who own them, not alo
         questions: [
           {
             type: "single",
-            prompt: "Which outcome is measurable as written?",
+            prompt: "Complaint handlers must file every incoming customer email under the right complaint category. Which outcome states that performance best?",
             options: [
-              "Be familiar with the complaint categories and the types of email that belong in each",
+              "List the eight complaint categories from memory, in the order they appear in the guide",
               "Appreciate why accurate complaint categories matter to the team, to managers and to customers",
-              "Know the complaint categories well enough to use them confidently in daily work",
+              "Sort five sample emails into complaint categories, getting at least half of them right",
               "Sort ten customer emails into the correct complaint categories using the category guide",
             ],
             answer: 3,
             feedback: [
-              "Familiarity is an inner state; it names nothing to observe.",
-              "Appreciation is an attitude; it does not describe a performance.",
-              "\"Know well\" is still unobservable, however emphatic.",
-              "Correct: sorting produces an answer anyone can check against the guide.",
+              "Observable, but recalling the list is Remember; the job is applying the categories to real emails.",
+              "Appreciation is an attitude; it does not describe a performance anyone could observe.",
+              "The right performance, but \"at least half\" is an arbitrary standard far below a job where every email must be filed correctly.",
+              "Correct: it names the real performance, a realistic condition and a standard anyone can check against the guide.",
             ],
-            explain: "A measurable outcome names a performance that can be observed or inspected, such as sorting emails.",
+            explain: "A strong outcome names the performance the job needs, at the right level, with a standard taken from the real task. Being observable is necessary but not enough.",
           },
           {
             type: "multi",
@@ -1867,31 +1875,31 @@ Designers rewrite outcomes in conversation with the people who own them, not alo
             scenario: "A secondary-school department's scheme of work contains: \"Pupils will understand how to use a microscope and appreciate its importance in biology.\"",
             prompt: "Which rewrite is best?",
             options: [
-              "Use a microscope to look at a range of prepared slides and appreciate its importance in biology.",
-              "Focus a light microscope on a prepared slide and draw the cells at two magnifications, labelling each magnification.",
-              "Understand how to set up and use a light microscope correctly and safely when looking at prepared slides in class.",
+              "Use a microscope to look at a range of prepared slides during the practical lessons this term.",
+              "Using a light microscope and a prepared slide, draw the cells at ×100 and ×400, labelling three visible cell structures.",
+              "List the parts of a light microscope and the steps for focusing it on a slide, in the correct order.",
               "Explain the importance of microscopes in biology, using examples of discoveries they made possible.",
             ],
             answer: 1,
             feedback: [
-              "It keeps the compound structure and the unobservable \"appreciate\".",
-              "Correct: it names observable performances, adds a condition and gives a standard for the drawing.",
-              "The vague verb is still there.",
+              "Observable, but it describes an activity during the lessons, with no standard and nothing to show the skill at the end.",
+              "Correct: it names one observable performance, a condition (the microscope and a prepared slide) and a standard for the drawings.",
+              "Observable, but listing parts and steps is knowledge about the skill; it does not show that pupils can use a microscope.",
               "Measurable, but it drops the practical skill the department clearly wanted.",
             ],
             explain: "A good rewrite captures the intended performance with observable verbs, a condition and a standard, without losing the original intent.",
           },
           {
-            type: "order",
-            prompt: "Arrange these versions of an outcome from least to most precise.",
-            items: [
-              "Understand the returns policy",
-              "Explain the returns policy",
-              "Explain the returns policy to a customer",
-              "Explain a refused return to a customer in a role-play, using the policy wording",
-              "Explain a refused return to a customer in a role-play, using the policy wording and meeting every point on the observation checklist",
+            type: "short",
+            prompt: "A leisure centre's outcome for reception staff reads: \"Understand the membership cancellation policy.\" Rewrite it four times, each version more precise than the last: (1) replace the verb with an observable one; (2) make the object and context clearer; (3) add a condition; (4) add a degree.",
+            modelAnswer: "1. \"Explain the membership cancellation policy.\"\n2. \"Explain to a member why their cancellation request cannot take effect until the end of the notice period.\"\n3. \"In a role-play at the reception desk, using the policy leaflet, explain to a member why their cancellation request cannot take effect until the end of the notice period.\"\n4. \"In a role-play at the reception desk, using the policy leaflet, explain to a member why their cancellation request cannot take effect until the end of the notice period, covering every point on the observation checklist.\"",
+            keyPoints: [
+              "Version 1 swaps \"understand\" for an observable verb at a sensible level, such as explain or process",
+              "Version 2 narrows the object and context, for example a specific case explained to a member",
+              "Version 3 adds a condition that changes the performance, such as a role-play using the leaflet",
+              "Version 4 adds a degree that comes from a real standard, such as every point on a checklist",
+              "Each version keeps the earlier additions, so precision builds up rather than changing the task",
             ],
-            explain: "Each version adds precision: an observable verb, then an audience for the explanation, then a condition, then a degree.",
           },
           {
             type: "fill",
@@ -1996,49 +2004,33 @@ Skill outcomes underpin apprenticeships, clinical skills training, trades qualif
             },
           ],
           exercise: {
-            type: "classify",
-            title: "Condition, process or product?",
-            prompt: "Each phrase comes from a skill outcome or its checklist. Decide what role it plays.",
-            categories: ["Condition", "Process criterion", "Product criterion"],
-            items: [
-              {
-                text: "using the workshop's standard tool kit",
-                category: "Condition",
-              },
-              {
-                text: "on a training mannequin in the skills lab",
-                category: "Condition",
-              },
-              {
-                text: "with a supervisor present but not prompting",
-                category: "Condition",
-              },
-              {
-                text: "checks the tyre for the cause of the puncture before refitting",
-                category: "Process criterion",
-              },
-              {
-                text: "lifts the box with a straight back, keeping the load close to the body",
-                category: "Process criterion",
-              },
-              {
-                text: "follows the hand hygiene steps in the correct order",
-                category: "Process criterion",
-              },
-              {
-                text: "the repaired tube holds its pressure overnight",
-                category: "Product criterion",
-              },
-              {
-                text: "the finished loaf is evenly baked with no raw centre",
-                category: "Product criterion",
-              },
-              {
-                text: "the spreadsheet formula returns the correct total for every test row",
-                category: "Product criterion",
-              },
-            ],
-            explain: "Conditions describe the tools, setting and support. Process criteria describe how the task is carried out. Product criteria describe the quality of the result. Many skills need both kinds of criteria.",
+            type: "reflect",
+            title: "Write a skill outcome with process and product criteria",
+            prompt: `Use the capstone brief for Fernhill Libraries' Digital Helpers course. Choose one task a helper performs with a customer, such as helping a customer print a document from their own phone on the library printer.
+
+1. Fill in the four rows of the table from the worked example for that task: whole task, conditions, process criteria and product criteria.
+2. Write the final skill outcome as one sentence.
+3. Write one earlier lesson outcome for the same skill, pitched at an earlier stage such as imitation or manipulation.
+
+Keep this draft: you can reuse it as the skill outcome the capstone asks for.`,
+            guidance: `A strong answer:
+
+- names the **whole task** a helper performs with a customer, not a fragment such as "open the print app";
+- states **realistic conditions**: the customer's own device, the library printer, and how much support the helper has;
+- gives at least two **process criteria** about how the task is done, including one about the customer keeping control of their phone and passwords, which the brief flags as a risk;
+- gives at least one **product criterion** about the result, such as the right pages printed and the customer able to repeat it;
+- writes the final outcome as one performance with an observable verb, not "know how to help with printing";
+- pitches the earlier lesson outcome lower, for example with a demonstration or prompts.`,
+            modelAnswer: `| Element | Decision |
+|---|---|
+| Whole task | Help a customer print a document from their own phone on the branch printer |
+| Conditions | Customer's own phone, branch printer and print guide card; supervisor available but not prompting |
+| Process criteria | Customer holds and operates the phone throughout; helper never asks for or types a password; helper checks the customer's print settings before they send |
+| Product criteria | The right pages print once; the customer can say how they would do it next time |
+
+**Final outcome:** "Using the branch printer and print guide card, and without prompts, help a customer print a document from their own phone, meeting every process and product point on the helper checklist."
+
+**Earlier lesson outcome:** "Print a one-page document from a practice phone on the branch printer, following a colleague's demonstration."`,
           },
           check: [
             {
@@ -2046,7 +2038,7 @@ Skill outcomes underpin apprenticeships, clinical skills training, trades qualif
               scenario: "A warehouse's manual handling course ends with a written test: \"Describe the five steps of a safe lift.\" Injury reports show staff still lift badly.",
               prompt: "What change to the outcome and evidence would best address this?",
               options: [
-                "State the outcome as performing safe lifts of typical loads, and assess it by observing staff against a process checklist.",
+                "Make the outcome performing safe lifts of typical loads, assessed by observing staff with a checklist.",
                 "Make the written test longer and more detailed, asking staff to describe ten steps of a safe lift instead of five.",
                 "Raise the pass mark on the written test to 100%, so that staff must describe each of the five steps correctly.",
                 "Add a short video demonstrating a safe lift to the course before the test, so that staff can see each of the five steps in action.",
@@ -2063,10 +2055,10 @@ Skill outcomes underpin apprenticeships, clinical skills training, trades qualif
             {
               type: "single",
               prompt: "In a cookery course, \"the sauce coats the back of a spoon without splitting\" is an example of which kind of criterion?",
-              options: ["Audience", "Condition", "Process criterion", "Product criterion"],
+              options: ["Behaviour", "Condition", "Process criterion", "Product criterion"],
               answer: 3,
               feedback: [
-                "The audience is who performs the outcome.",
+                "The behaviour is what the learner does, such as making the sauce; this phrase judges the finished sauce.",
                 "A condition would describe the setting or tools, such as \"in the training kitchen\".",
                 "A process criterion would describe how the sauce is made, such as whisking continuously.",
                 "Correct: it describes the quality of the finished result.",
@@ -2302,32 +2294,37 @@ Designers apply this check during outcome reviews, usually with one question on 
             },
           ],
           exercise: {
-            type: "match",
-            title: "Match each outcome to its means-neutral rewrite",
-            prompt: "Each outcome on the left locks in a means that is not the real goal. Match it to the rewrite that keeps the goal and the standard.",
-            pairs: [
-              [
-                "Write a one-page essay explaining why vaccines need cold storage",
-                "Explain why vaccines need cold storage, in writing, aloud or as an annotated diagram",
-              ],
-              [
-                "Give a five-minute talk arguing for a new recycling scheme",
-                "Argue for a new recycling scheme, supporting the case with at least three pieces of evidence",
-              ],
-              [
-                "Draw a labelled diagram of the heart by hand",
-                "Label the chambers and valves of the heart on a diagram, using any drawing or labelling method",
-              ],
-              [
-                "Type up the meeting notes in the word processor within ten minutes",
-                "Summarise the meeting's decisions and actions accurately for colleagues who missed it",
-              ],
-              [
-                "Watch the training video and list the four hazards it shows",
-                "Identify the four hazards in the kitchen scenario, presented as video with audio description or as illustrated text",
-              ],
+            type: "classify",
+            title: "Is the means part of the goal?",
+            prompt: "Each outcome names a means, and the course it belongs to is in brackets. Decide whether that means is part of the goal, so it stays, or only a means, so the outcome should be rewritten to allow other ways of showing the same goal.",
+            categories: ["Means is part of the goal: keep it", "Means only: rewrite it"],
+            items: [
+              {
+                text: "Write a one-page essay explaining why vaccines need cold storage (science unit on immunisation)",
+                category: "Means only: rewrite it",
+              },
+              {
+                text: "Give a five-minute spoken case for a new recycling scheme (public speaking course)",
+                category: "Means is part of the goal: keep it",
+              },
+              {
+                text: "Draw a labelled diagram of the heart by hand (biology unit on circulation)",
+                category: "Means only: rewrite it",
+              },
+              {
+                text: "Type the minutes of a live meeting in the word processor as it happens (training for council minute-takers)",
+                category: "Means is part of the goal: keep it",
+              },
+              {
+                text: "Watch the training video and list the four hazards it shows (kitchen food safety course)",
+                category: "Means only: rewrite it",
+              },
+              {
+                text: "Explain the returns policy to a customer over the phone (contact centre induction)",
+                category: "Means is part of the goal: keep it",
+              },
             ],
-            explain: "Each rewrite keeps the real goal and its standard, and removes a means (an essay, a talk, hand drawing, typing speed, a video only) that was never the point of the outcome.",
+            explain: "Ask whether a learner who reached the goal another way would have achieved what the course is for. Speaking is the point of a public speaking course, live typing is the minute-taker's job, and phone calls are the contact centre's work, so those means stay. An essay, hand drawing or a video-only source is incidental in the other three, so those outcomes should state the goal and the standard and allow other ways of showing them, at the same level.",
           },
           check: [
             {
@@ -2337,7 +2334,7 @@ Designers apply this check during outcome reviews, usually with one question on 
               options: [
                 "Remove the word count and the referencing requirement, so that the essay is easier to complete for first-year students who find writing hard.",
                 "Replace \"write\" with \"understand\" so that the outcome no longer specifies the means and any format can be accepted.",
-                "Keep the essay, because writing is the goal of this module, and check that details such as time limits do not add needless barriers.",
+                "Keep the essay, because writing is this module's goal, and check that details like time limits add no needless barriers.",
                 "Allow the presentation, because every outcome should offer a choice of means and students can still argue a clear thesis.",
               ],
               answer: 2,
@@ -2394,13 +2391,13 @@ Designers apply this check during outcome reviews, usually with one question on 
           {
             type: "single",
             prompt: "A hairdressing course outcome reads: \"Using the salon's equipment, cut a client's hair to a one-length bob that is even on both sides when checked in the mirror.\" What does \"even on both sides\" provide?",
-            options: ["A condition", "A process criterion", "A product criterion", "An affective standard"],
+            options: ["A condition", "A process criterion", "A product criterion", "The behaviour"],
             answer: 2,
             feedback: [
               "The condition is \"using the salon's equipment\".",
               "A process criterion would describe how the cut is done, such as sectioning the hair first.",
               "Correct: it judges the finished result.",
-              "Nothing here concerns attitudes or values.",
+              "The behaviour is \"cut a client's hair to a one-length bob\"; \"even on both sides\" judges the finished cut.",
             ],
             explain: "Product criteria describe the quality of the result. Here, the cut must be even on both sides.",
           },
@@ -2427,16 +2424,16 @@ Designers apply this check during outcome reviews, usually with one question on 
             scenario: "A software company's onboarding course has the outcome: \"Watch the 20-minute product demo video and answer ten questions about it.\" Some new staff use screen readers, and some prefer to explore the product directly.",
             prompt: "Which revision best separates goal from means?",
             options: [
-              "Complete the five core tasks in the product's test account, such as creating a project and inviting a teammate.",
+              "Complete five core tasks in the product's test account, such as inviting a teammate.",
               "Watch the 20-minute demo video twice, with captions or a transcript if needed, and answer twenty questions about it.",
-              "Understand the product's core features and how they help customers in their daily work.",
+              "Describe the product's five core features in order, in writing or aloud, after watching the demo.",
               "Answer ten questions about the product's core features in under five minutes, in writing or aloud.",
             ],
             answer: 0,
             feedback: [
               "Correct: the goal is using the product, and this outcome states it directly, whatever resources staff use to learn.",
               "This doubles down on the video as the means, which was never the goal.",
-              "This removes the means but also removes measurability.",
+              "This is observable, but describing features is knowledge about the product; the goal is using it.",
               "A time limit adds a barrier unrelated to the goal and still does not show that staff can use the product.",
             ],
             explain: "The real goal is to use the product. Stating that as the outcome removes the video as a required means.",
@@ -2449,7 +2446,7 @@ Designers apply this check during outcome reviews, usually with one question on 
           },
           {
             type: "fill",
-            prompt: "A support worker explains to a mentor how they weigh a client's right to take risks against their duty of care, and which they put first in different situations. In Krathwohl's affective taxonomy, this shows the ____ level.",
+            prompt: "A trainee reporter explains to an editor how they weigh the public's right to know against a private person's wish to stay out of the news, and which they put first in different kinds of story. In Krathwohl's affective taxonomy, this shows the ____ level.",
             accept: ["organisation", "organization"],
             explain: "Bringing different values together and resolving conflicts between them is the organisation level, which sits above valuing and below characterisation.",
           },
@@ -2567,23 +2564,23 @@ Designers usually draft course outcomes first, then module outcomes, then lesson
             pairs: [
               [
                 "Write a role description that states the tasks, time commitment and support offered",
-                "Recruit volunteers by writing and posting role descriptions that attract suitable applicants",
+                "Attract suitable applicants when the charity needs more helpers",
               ],
               [
                 "Run a first-day safety walk-through using the induction checklist",
-                "Induct new volunteers so that they can start their role safely",
+                "Prepare newcomers to start work without putting themselves or others at risk",
               ],
               [
                 "Build a monthly rota in the scheduling tool with no unfilled shifts",
-                "Schedule volunteers to cover every planned shift",
+                "Make sure every planned session has enough people to run",
               ],
               [
                 "Choose a form of thanks for three volunteers based on what each has said they prefer",
-                "Recognise volunteers' contributions in ways they value",
+                "Recognise each person's contribution in ways they value",
               ],
               [
                 "Record a conduct concern on the incident form, including the facts the procedure requires",
-                "Handle a concern about a volunteer's conduct, following the charity's procedure",
+                "Respond to reports of unacceptable behaviour in line with the charity's policy",
               ],
             ],
             explain: "Each lesson outcome is a smaller, more specific step towards one module outcome. Tracing them like this is how you find orphans (lesson outcomes with no match) and unsupported module outcomes (with no lesson beneath them).",
@@ -2594,14 +2591,14 @@ Designers usually draft course outcomes first, then module outcomes, then lesson
               scenario: "A subject expert asks to add a lesson called \"The history of our company\" to a sales induction. None of the course or module outcomes mentions company history.",
               prompt: "What does the outcome hierarchy suggest you do?",
               options: [
-                "Add the lesson, because more content makes the course more complete and the subject expert knows the material well.",
-                "Add a new course outcome, \"Appreciate the company's history\", so that the lesson has something to support.",
-                "Add the lesson and give it no outcomes, since it is only background.",
+                "Add the lesson to the core path after the product modules, and ask the expert to keep it short and engaging.",
+                "Add a new course outcome, \"Appreciate the company's history\", and link the lesson to it on the worksheet.",
+                "Add the lesson to the core path and leave its outcome column empty on the worksheet.",
                 "Ask which outcome the lesson would support; if none, offer it as optional background rather than a core lesson.",
               ],
               answer: 3,
               feedback: [
-                "Extra content without a purpose adds time and load without helping learners reach the outcomes.",
+                "However short it is, content that supports no outcome adds time and load without helping learners reach the outcomes.",
                 "Inventing a vague outcome to justify content reverses backward design.",
                 "A core lesson with no outcome cannot be aligned or assessed, and it still costs learners time.",
                 "Correct: a lesson that supports no outcome is an orphan, so it belongs outside the core path unless a real need is found.",
@@ -2688,7 +2685,7 @@ The author accepted all three comments and logged the changes in the worksheet.
 
 ## What automation can and cannot do
 
-Item 2 is mechanical enough for software. A short script can scan every outcome for "understand", "know", "be aware of" and similar phrases, and many designers run one over long outcome lists. The rest of the checklist needs judgement. No script can tell whether "process a refund" is the right level for a till operator, or whether an essay is the goal or just the means. The optional exercise below asks you to write that first-pass check.
+Item 2 is mechanical enough for software. A short script can scan every outcome for "understand", "know", "be aware of" and similar phrases, and many designers run one over long outcome lists. The rest of the checklist needs judgement. No script can tell whether "process a refund" is the right level for a till operator, or whether an essay is the goal or just the means. The exercise below asks you to do that human part of the review. If you write some JavaScript, the capstone's stretch tasks include building the first-pass check.
 
 ## Misconception: "If it passes the checklist, it's the right outcome"
 
@@ -2712,77 +2709,27 @@ Teams often attach the checklist to their outcome worksheet so that every outcom
             },
           ],
           exercise: {
-            type: "code",
-            language: "javascript",
-            title: "Optional: automate the vague-verb check",
-            prompt: `**Optional, for learners who write some JavaScript.** If you don't code, try reading the hints and the solution to see how a first-pass check works, or skip this exercise. Nothing later depends on it.
+            type: "reflect",
+            title: "Review three draft outcomes with the checklist",
+            prompt: `A colleague has drafted three outcomes for Fernhill Libraries' Digital Helpers course (the capstone brief) and asks you to review them before the service manager sees them:
 
-Write a function \`findVagueVerbs(outcome)\` that returns the vague verbs and phrases from the \`VAGUE\` list that appear in the outcome string.
+1. Staff will know how to borrow e-books on the library app.
+2. Help customers set up an email account, print from their phones and spot scam messages.
+3. Write a 300-word guide to the library's data protection policy.
 
-- Matching ignores case: "Understand" and "UNDERSTAND" both count.
-- Match whole words only: "Learners" must not count as "learn", and "knowledge" must not count as "know".
-- Multi-word phrases such as "be aware of" must be found too.
-- Return each phrase at most once, in the same order as the \`VAGUE\` list. Return an empty array if there are none.`,
-            starter: `// The vague verbs and phrases to look for, in the order results should be returned.
-const VAGUE = ["understand", "know", "learn", "appreciate", "be aware of", "be familiar with"];
+Write one review comment for each problem you find, in the format **Item N: "quoted words"; suggested fix**, using the checklist numbers from this lesson. Then write the revised outcome you would suggest for each draft. Assume, as the brief says, that helpers talk customers through tasks at the front desk.`,
+            guidance: `A strong review:
 
-function findVagueVerbs(outcome) {
-  // 1. Make a lowercase copy of the outcome.
-  // 2. Replace every character that is not a letter with a space,
-  //    and add a space at the start and end.
-  // 3. For each phrase in VAGUE, check whether " " + phrase + " " appears.
-  // 4. Return an array of the phrases you found.
-  return [];
-}`,
-            solution: `// The vague verbs and phrases to look for, in the order results should be returned.
-const VAGUE = ["understand", "know", "learn", "appreciate", "be aware of", "be familiar with"];
+- names the checklist number for every comment (for example item 2, observable verb; item 3, one performance; item 8, means-neutral);
+- quotes the exact words that cause the problem, so the author can find them;
+- proposes a specific fix rather than "needs work";
+- catches all three problems: "know" in draft 1, three performances in draft 2, and in draft 3 a written guide that is not what helpers do with customers (item 8, or item 5 if you argue the level is wrong);
+- suggests revisions that keep the real goal from the brief, such as helping customers without handling their passwords.`,
+            modelAnswer: `**Draft 1.** Item 2: "know how to" is not observable; suggest "Talk a customer through borrowing an e-book on the library app on their own phone, without taking the phone from them."
 
-function findVagueVerbs(outcome) {
-  const text = " " + outcome.toLowerCase().replace(/[^a-z]+/g, " ") + " ";
-  const found = [];
-  for (const phrase of VAGUE) {
-    if (text.includes(" " + phrase + " ")) {
-      found.push(phrase);
-    }
-  }
-  return found;
-}`,
-            tests: [
-              {
-                name: "finds a single vague verb",
-                check: "JSON.stringify(findVagueVerbs('Understand the returns policy')) === JSON.stringify(['understand'])",
-              },
-              {
-                name: "ignores case",
-                check: "JSON.stringify(findVagueVerbs('KNOW the fire exits')) === JSON.stringify(['know'])",
-              },
-              {
-                name: "finds multi-word phrases",
-                check: "JSON.stringify(findVagueVerbs('Be aware of phishing and be familiar with the reporting tool')) === JSON.stringify(['be aware of', 'be familiar with'])",
-              },
-              {
-                name: "ignores words that merely contain a vague verb",
-                check: "JSON.stringify(findVagueVerbs('Learners will describe the knowledge base')) === JSON.stringify([])",
-              },
-              {
-                name: "handles punctuation next to a verb",
-                check: "JSON.stringify(findVagueVerbs('Students will understand, appreciate and value safety.')) === JSON.stringify(['understand', 'appreciate'])",
-              },
-              {
-                name: "returns list order with no duplicates",
-                check: "JSON.stringify(findVagueVerbs('Learn to know, and know to learn')) === JSON.stringify(['know', 'learn'])",
-              },
-              {
-                name: "returns an empty array for a measurable outcome",
-                check: "JSON.stringify(findVagueVerbs('Calculate the VAT on an invoice')) === JSON.stringify([])",
-              },
-            ],
-            hints: [
-              "Start with const text = outcome.toLowerCase(); and work on that copy.",
-              "outcome.toLowerCase().replace(/[^a-z]+/g, \" \") turns every run of punctuation, digits or spaces into a single space. Then add a space at both ends: \" \" + ... + \" \".",
-              "With spaces around every word, text.includes(\" learn \") is true for \"learn\" but false for \"learners\", because \"learners\" is not followed by a space straight after \"learn\".",
-              "Loop through VAGUE in order with for (const phrase of VAGUE), push each phrase you find into an array, and return the array. Because you loop through the list once, each phrase appears at most once and in list order.",
-            ],
+**Draft 2.** Item 3: "set up an email account, print from their phones and spot scam messages" is three performances; split into three outcomes, for example "Guide a customer through setting up an email account without typing their password for them."
+
+**Draft 3.** Item 8: "Write a 300-word guide" locks in writing, but helpers explain things to customers face to face; suggest "Explain to a customer in under two minutes why staff will not type in their password, using the library's data protection guidance."`,
           },
           check: [
             {
@@ -2790,10 +2737,10 @@ function findVagueVerbs(outcome) {
               scenario: "A colleague's outcome reads: \"Write a two-page report evaluating the new rota system.\" The job requires team leaders to recommend changes to the rota in a short team meeting.",
               prompt: "Which checklist item gives the most useful comment?",
               options: [
-                "Item 10: the outcome is not traceable, because it does not clearly support a higher module or course outcome.",
-                "Item 3: the outcome contains two performances, writing a report and evaluating a rota, so it should be split.",
+                "Item 10: the outcome is not traceable and needs a clear link to a higher module outcome or course outcome.",
+                "Item 3: the outcome contains two performances, writing a report and evaluating a rota, and should be split.",
                 "Item 8: the two-page report locks in a means, but team leaders recommend rota changes aloud in a meeting.",
-                "Item 2: \"evaluating\" is not an observable verb, so it should be replaced with one that names a visible action.",
+                "Item 2: \"evaluating\" is not an observable verb and should be replaced with one that names a visible action.",
               ],
               answer: 2,
               feedback: [
@@ -2831,14 +2778,9 @@ function findVagueVerbs(outcome) {
           ],
           resources: [
             {
-              title: "Peer review (Wikipedia)",
-              url: "https://en.wikipedia.org/wiki/Peer_review",
-              note: "General background on review by peers",
-            },
-            {
               title: "JavaScript Guide (MDN)",
               url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
-              note: "For the optional code exercise",
+              note: "For the optional capstone stretch task that automates the vague-verb check",
             },
           ],
         },
@@ -3057,8 +2999,8 @@ After those, the Builder courses, beginning with [Microlearning Production](#/co
             prompt: "Each problem comes from a real draft. Match it to the tool from this course that addresses it best.",
             pairs: [
               [
-                "A course plan lists only topics such as \"Health and safety\"",
-                "Ask what learners must be able to do with each topic, and write outcomes",
+                "A course plan lists only headings such as \"Health and safety\"",
+                "Ask what learners must be able to do with each one, and write outcomes",
               ],
               [
                 "An outcome says \"Appreciate the importance of data protection\"",
@@ -3078,7 +3020,7 @@ After those, the Builder courses, beginning with [Microlearning Production](#/co
               ],
               [
                 "A lesson about company history supports no module outcome",
-                "Trace the outcome hierarchy and cut or move the orphan",
+                "Trace the hierarchy and cut or move the orphan",
               ],
             ],
             explain: "Each tool targets one kind of problem: writing outcomes from topics, the observer test for vague verbs, level choice for inflation, real standards for arbitrary degrees, goal-versus-means for inclusion, and the hierarchy for orphans.",
@@ -3089,16 +3031,16 @@ After those, the Builder courses, beginning with [Microlearning Production](#/co
               scenario: "After piloting your course, you find that learners cannot reach the degree in outcome M2.3 (\"correct decision on every case in a set of ten\") within the time available, although they improve steadily.",
               prompt: "What is the best response?",
               options: [
-                "Lower the degree to 50% so that most learners pass, without checking what standard the job actually requires.",
+                "Lower the degree to seven correct decisions out of ten for every future cohort.",
                 "Investigate whether the degree, time or practice needs to change, revise the outcome or plan if justified, and record why.",
-                "Keep the outcome exactly as it is, because changing an outcome once a course has started would undermine the whole design.",
-                "Delete the outcome so that learners are not failed, and cover the topic in an optional extra lesson instead.",
+                "Keep the outcome, plan and degree exactly as they are for the rest of this course run, and review them at next year's update.",
+                "Delete the outcome from the course and cover the decision cases in an optional extra lesson instead.",
               ],
               answer: 1,
               feedback: [
-                "An arbitrary lower number ignores the real standard, which may be safety-critical.",
+                "An arbitrary lower number ignores the standard the job requires, which may be safety-critical.",
                 "Correct: outcomes are living decisions; revise them when evidence justifies it, and record the reason.",
-                "Outcomes should change when you learn something important about them.",
+                "Outcomes are living decisions: waiting a year leaves learners working towards a degree the pilot has already questioned.",
                 "Deleting a needed outcome removes the capability the job requires.",
               ],
               explain: "Revise outcomes when evidence shows a problem, check against the real standard, and record what changed and why.",
@@ -3110,14 +3052,14 @@ After those, the Builder courses, beginning with [Microlearning Production](#/co
                 "Aligning Practice and Assessment",
                 "Curriculum Mapping Studio",
                 "Lesson Storyboarding",
-                "Writing Measurable Learning Outcomes again",
+                "Evaluating Learning Interventions",
               ],
               answer: 0,
               feedback: [
                 "Correct: it covers stages 2 and 3 of backward design, including aligned practice, assessment and rubrics.",
                 "Curriculum mapping works at programme level, across many courses.",
                 "Storyboarding turns outcomes into lessons and screens; it is not mainly about assessment.",
-                "You already have the outcomes; the next step is evidence and practice.",
+                "Evaluating interventions judges whether a course or programme worked; it does not cover designing practice and assessments for your outcomes.",
               ],
               explain: "Aligning Practice and Assessment picks up where this course stops: designing evidence and practice for your outcomes.",
             },
@@ -3173,17 +3115,17 @@ After those, the Builder courses, beginning with [Microlearning Production](#/co
             scenario: "You have finished the worksheet for a short course. The Supports column is complete, but the Level column shows every outcome at Remember, and the long-term goal is \"resolve customer billing queries on the first call\".",
             prompt: "What should you do next?",
             options: [
-              "Move the long-term goal down to Remember so that it matches the outcomes, and simplify the course to fit.",
+              "Rewrite the long-term goal at the Remember level, such as \"list the billing query types\", and simplify the course.",
               "Revisit the outcomes: resolving queries needs Apply and Evaluate outcomes, such as calculating refunds and deciding when to escalate.",
-              "Nothing: the Supports column is complete, so the hierarchy is sound and the outcome set is fine as it is.",
-              "Add a Create outcome, such as designing a new billing letter for customers, so that the set looks balanced across the levels.",
+              "Nothing needs to change in the outcome set, and building can start from the completed worksheet next week.",
+              "Add a Create outcome, such as designing a new billing letter for customers, and keep the existing Remember outcomes as they are.",
             ],
             answer: 1,
             feedback: [
               "The goal comes from the real need; the outcomes should rise to meet it.",
               "Correct: the levels do not match what the long-term goal requires.",
               "Traceability is only one check; the levels are clearly too low for the goal.",
-              "Adding a level for its own sake is inflation; the need is Apply and Evaluate.",
+              "A Create outcome the job does not need is inflation, and the Remember outcomes still fall short of the goal; the need is Apply and Evaluate.",
             ],
             explain: "A complete hierarchy can still have the wrong levels. Compare the levels with the long-term goal.",
           },
@@ -3207,7 +3149,7 @@ After those, the Builder courses, beginning with [Microlearning Production](#/co
           {
             type: "short",
             prompt: "Explain why a script that flags vague verbs cannot replace human review of an outcome set. Give one example of a problem the script would miss.",
-            modelAnswer: "A script can only find listed words and patterns. It cannot judge whether an outcome's level matches the real need, whether a means such as a written essay is part of the goal, or whether the outcome is the right one for the job. For example, \"Evaluate the till's closing screen\" passes a vague-verb scan but is set too high for staff who only need to close the till.",
+            modelAnswer: "A script can only find listed words and patterns. It cannot judge whether an outcome's level matches the real need, whether a means such as a written essay is part of the goal, or whether the outcome is the right one for the job. For example, \"Evaluate the design of the stock-ordering form\" passes a vague-verb scan but is set too high for shop staff who only need to fill the form in.",
             keyPoints: [
               "States that a script detects only words or patterns, not meaning",
               "Names at least one judgement a script cannot make, such as level, means or relevance",
@@ -3305,7 +3247,7 @@ You are writing for two readers: the service manager, who will approve the outco
     testCases: [
       {
         name: "Vague-verb scan",
-        steps: "Search every outcome in the worksheet for understand, know, learn, appreciate, be aware of and be familiar with, by hand or with your findVagueVerbs function. Ignore the quoted manager's notes.",
+        steps: "Search every outcome in the worksheet for understand, know, learn, appreciate, be aware of and be familiar with, by hand, with your editor's find tool or with a short script. Ignore the quoted manager's notes.",
         expected: "No outcome contains any of the listed words or phrases.",
       },
       {
@@ -3325,8 +3267,8 @@ You are writing for two readers: the service manager, who will approve the outco
       },
       {
         name: "Stranger test",
-        steps: "Give three outcomes, without explanation, to someone who has not seen the brief. Ask them to describe what a learner who achieved each one would be seen doing.",
-        expected: "Their descriptions match what you intended; any mismatch is logged and the outcome revised.",
+        steps: "Give three outcomes, without explanation, to someone who has not seen the brief. Ask them to describe what a learner who achieved each one would be seen doing. Working alone? Put the outcomes aside for at least a day, then read them cold, without the brief, and write down what you would expect to see a learner do.",
+        expected: "The descriptions (theirs, or your own cold reading) match what you intended; any mismatch is logged and the outcome revised.",
       },
     ],
     rubric: [
@@ -3382,7 +3324,7 @@ You are writing for two readers: the service manager, who will approve the outco
     estimatedMinutes: 195,
     stretch: [
       "Ask a colleague to peer review your outcome set using the protocol from the checklist lesson, and log how you responded to each comment",
-      "Extend your findVagueVerbs function to also flag outcomes containing \"and\" for a human to check as possible compounds, and run it over your worksheet",
+      "If you code, write a findVagueVerbs(outcome) function in JavaScript that returns the listed vague words and phrases an outcome contains, extend it to flag outcomes containing \"and\" for a human to check as possible compounds, and run it over your worksheet",
       "Write the learner-facing versions of your course outcomes in plain language and test them with someone from the intended audience",
       "Draft a one-paragraph note to the service manager explaining, without jargon, why her original notes were rewritten",
     ],
@@ -3395,9 +3337,9 @@ You are writing for two readers: the service manager, who will approve the outco
         scenario: "A university library asks you to design a research-skills workshop. The brief reads: \"Aims: develop confident researchers. Content: databases, referencing, evaluating sources. Students will understand how to search effectively.\"",
         prompt: "Which response best sorts the brief?",
         options: [
-          "All three lines are learning outcomes and can be used as written, because together they cover the aim, the content and the result.",
-          "The content list is the set of outcomes, because it names what students will learn; the other lines can be deleted.",
-          "\"Understand how to search effectively\" is the only measurable statement in the brief, so the aim and the content list can be set aside.",
+          "All three lines are learning outcomes and can go on the course page as written, one each for the aim, the content and the result.",
+          "The content list is the set of outcomes, and the aim and the \"understand\" line can be deleted from the brief.",
+          "\"Understand how to search effectively\" is the one measurable outcome in the brief, and the aim and the content list are only background notes.",
           "\"Develop confident researchers\" is a goal, the content list is topics, and \"understand how to search effectively\" is a vague outcome to rewrite.",
         ],
         answer: 3,
@@ -3414,17 +3356,17 @@ You are writing for two readers: the service manager, who will approve the outco
         scenario: "A subject expert for a coding bootcamp says: \"Let's write the end-of-week quiz first, then build lessons that cover its answers. That's backward design, right?\"",
         prompt: "What is the most accurate reply?",
         options: [
-          "Not quite: backward design starts with the outcomes, then chooses evidence that shows them, and only then plans lessons.",
-          "Yes: writing any test first is backward design, because the lessons are then built to cover what is assessed.",
+          "Not quite: backward design starts from the outcomes, then the evidence, and plans lessons last.",
+          "Yes: writing the test first and then building lessons to cover its answers is what backward design means.",
           "No: backward design means planning the lessons first, then working backwards to write the assessment at the very end of the process.",
-          "Yes, as long as the quiz has at least twenty questions so that it covers all of the week's content.",
+          "Yes, provided each quiz question is checked against the week's list of topics before the lessons are built.",
         ],
         answer: 0,
         feedback: [
           "Correct: evidence is chosen to show the agreed outcomes, so the outcomes must come first.",
-          "A test written before the outcomes may not show anything the course needs.",
+          "Backward design starts from the outcomes; a test written before them may not show anything the course needs.",
           "That is forward planning, the reverse of backward design.",
-          "The number of questions is irrelevant if the evidence does not match the outcomes.",
+          "Topics are not outcomes: checking the quiz against a topic list still skips agreeing what learners must be able to do.",
         ],
         explain: "Backward design runs from desired results, to acceptable evidence, to learning experiences.",
       },
@@ -3432,19 +3374,19 @@ You are writing for two readers: the service manager, who will approve the outco
         type: "scenario",
         scenario: "In a coding bootcamp, learners debug three practice programs in class. The assessment asks them to find the bugs in the same three programs.",
         prompt: "Which cognitive process does the assessment mainly test?",
-        options: ["Remember", "Apply", "Analyse", "Create"],
+        options: ["Remember", "Apply", "Analyse", "Evaluate"],
         answer: 0,
         feedback: [
           "Correct: learners have already found these bugs, so they can rely on memory.",
           "Apply would need learners to use a debugging procedure on a new program.",
           "Analyse would need unfamiliar programs that learners must break down themselves.",
-          "Nothing new is being written.",
+          "Evaluate, such as checking code for errors, would need programs that learners have not already checked in class.",
         ],
         explain: "Without novelty, a task that looks like analysis is answered from memory, which is Remember.",
       },
       {
         type: "single",
-        prompt: "Where does \"Explain why a database index can speed up searches but slow down inserts\" sit in the taxonomy table?",
+        prompt: "Where does \"Explain, in your own words and for a database not covered in class, why an index can speed up searches but slow down inserts\" sit in the taxonomy table?",
         options: [
           "Metacognitive knowledge, Evaluate",
           "Conceptual knowledge, Understand",
@@ -3465,16 +3407,16 @@ You are writing for two readers: the service manager, who will approve the outco
         scenario: "A course's worksheet has three course outcomes. C3 is \"Plan a weekly menu that meets a client's dietary needs\". No module or lesson outcome mentions menus or planning.",
         prompt: "What is the problem, and what should happen?",
         options: [
-          "C3 is an orphan; delete it, because it supports nothing above it and no lesson currently teaches menu planning.",
-          "There is no problem, because course outcomes do not need support from module or lesson outcomes.",
-          "C3 should be rewritten as \"Understand menu planning\" to make it easier to support with the existing modules and lessons.",
-          "C3 is unsupported; add module and lesson outcomes that build towards it, or remove it if the course cannot teach it.",
+          "C3 is an orphan outcome and should be deleted from the worksheet, along with any mention of menu planning.",
+          "Leave C3 unchanged, with no module or lesson outcomes beneath it, and assess it in the final project.",
+          "C3 should be rewritten as \"List the main food groups\" and linked to the existing nutrition lessons.",
+          "C3 is unsupported: add module and lesson outcomes that build to it, or drop it if it cannot be taught.",
         ],
         answer: 3,
         feedback: [
           "An orphan is a lower-level outcome that supports nothing above it; C3 is the reverse.",
-          "Every course outcome must be supported, or learners are never taught it.",
-          "Making it vague hides the gap instead of fixing it.",
+          "A course outcome with nothing beneath it is never taught, so the final project would assess something learners were not helped to learn.",
+          "Lowering the outcome to fit the current lessons hides the gap and drops the need the course was meant to meet.",
           "Correct: a course outcome with nothing beneath it is promised but never taught.",
         ],
         explain: "Trace the hierarchy in both directions: lower outcomes must support something, and higher outcomes must be supported.",
@@ -3484,16 +3426,16 @@ You are writing for two readers: the service manager, who will approve the outco
         scenario: "A charity's draft outcome for volunteer drivers reads: \"Volunteers will be familiar with the vehicle safety checks.\" The transport manager says drivers must do the checks before every journey.",
         prompt: "Which rewrite is best?",
         options: [
-          "Be aware of the importance of carrying out vehicle safety checks before each journey.",
-          "Understand all the vehicle safety checks thoroughly, including why each one matters for passengers' safety.",
+          "Carry out the minibus safety checks once during the course, getting 80% of the items right.",
+          "Carry out the pre-journey checks on the minibus while a trainer reads out each step in turn.",
           "Carry out the pre-journey checks on the minibus using the checklist, recording any fault before driving.",
           "Describe the pre-journey vehicle safety checks in order, explaining what each one is for.",
         ],
         answer: 2,
         feedback: [
-          "\"Be aware of\" is still unobservable.",
-          "\"Understand thoroughly\" is emphatic but still names nothing to observe.",
-          "Correct: it names the real performance, a condition and a standard.",
+          "Observable, but a one-off check at 80% allows missed items; the real standard is every check before every journey.",
+          "The right task, but with a trainer prompting each step it does not show that drivers can do the checks alone before a journey.",
+          "Correct: it names the real performance, its condition (the minibus and the checklist) and a requirement to record any fault before driving.",
           "Describing the checks is a cognitive outcome about the skill, not doing the checks.",
         ],
         explain: "The observer test leads to the real performance: carrying out the checks to a standard.",
@@ -3527,15 +3469,15 @@ You are writing for two readers: the service manager, who will approve the outco
         scenario: "A first aid course ends with a written test: \"List the steps of putting someone in the recovery position.\" The course outcome is \"Place an unresponsive, breathing casualty in the recovery position.\"",
         prompt: "What is the main problem?",
         options: [
-          "The outcome is unmeasurable, because physical skills such as positioning a casualty cannot be observed reliably.",
-          "The test is fine, because a learner who can list the steps in the correct order has shown that they could carry them out.",
-          "The outcome should be rewritten as \"List the steps of putting someone in the recovery position\" so that it matches the test.",
+          "The outcome is unmeasurable, and the course should aim for learners to know the recovery position instead.",
+          "The test already fits the outcome, and the course only needs a second written question on when to use the recovery position on a real casualty.",
+          "The outcome should be rewritten as \"List the steps of putting someone in the recovery position\" and the test left unchanged.",
           "The test measures knowledge about the skill, not the skill; the evidence should be an observed performance on a mannequin against a checklist.",
         ],
         answer: 3,
         feedback: [
-          "Physical skills are highly observable; they just need an observation, not a written list.",
-          "Knowing the steps and performing them are different capabilities.",
+          "The outcome is measurable: positioning a casualty is highly observable, and only needs an observation rather than a written list.",
+          "Knowing the steps and performing them are different capabilities; another written question still does not observe the skill.",
           "Changing the outcome to fit a weak test reverses backward design and loses the real need.",
           "Correct: skill outcomes need observed performance with process and product criteria.",
         ],
@@ -3546,14 +3488,14 @@ You are writing for two readers: the service manager, who will approve the outco
         scenario: "A council wants its housing officers to \"value tenants' dignity\". The designer proposes three outcomes: an assessed behaviour (introduce themselves and explain the purpose of every home visit), an ungraded reflective log, and supervisor feedback over six months.",
         prompt: "How would you judge this approach?",
         options: [
-          "Weak: the outcomes should use \"appreciate\" instead, because they are about attitudes and feelings rather than skills.",
-          "Sound: it assesses a required behaviour, supports valuing through reflection, and gathers evidence over time without grading values.",
+          "Weak: officers should instead be scored on tenants' ratings of how respected they felt after each visit.",
+          "Sound: it assesses a required behaviour, supports reflection, and gathers evidence over time without grading values.",
           "Weak: values should be graded in a final exam like any other outcome, so that officers take the aim seriously.",
           "Weak: affective aims cannot be written as outcomes, so all three should be removed and replaced with a short briefing on the council's dignity policy.",
         ],
         answer: 1,
         feedback: [
-          "\"Appreciate\" is unobservable whatever the domain.",
+          "Tenant ratings can be useful feedback, but scoring officers on them grades an attitude indirectly and depends on things officers do not control.",
           "Correct: this is an honest way to handle an affective aim.",
           "Grading values in an exam measures knowledge about them and encourages learners to perform attitudes.",
           "Affective aims can be written as observable choices; removing them loses something important.",
@@ -3565,16 +3507,16 @@ You are writing for two readers: the service manager, who will approve the outco
         scenario: "A secondary-school science outcome reads: \"Write a lab report explaining why the reaction rate increased with temperature.\" The department's goal for this unit is reasoning about reaction rates; lab report writing is taught in a separate unit.",
         prompt: "What is the best revision?",
         options: [
-          "Explain why the reaction rate increased with temperature, using the experiment's data, in writing, aloud or as an annotated graph.",
+          "Explain why the rate increased with temperature, using the experiment's data, in writing, aloud or as an annotated graph.",
           "Keep it as written, because written reports are always the most rigorous evidence and students need the extra writing practice.",
-          "Understand why reaction rates increase with temperature, using the data from the class experiment.",
+          "Explain why the rate increased with temperature, using the experiment's data, in a report on the school's template.",
           "Write a longer lab report of at least 1,000 words, so that students have room to explain the change in reaction rate in more depth.",
         ],
         answer: 0,
         feedback: [
           "Correct: it keeps the goal and standard, and frees the means, because report writing is not this unit's goal.",
           "The report format adds a barrier unrelated to this unit's goal.",
-          "This removes the means but makes the outcome unmeasurable.",
+          "This keeps the report template, a means the unit neither teaches nor needs, so it still adds an unrelated barrier.",
           "A longer report adds even more of a means that is not the goal.",
         ],
         explain: "When the means is not the goal, state the goal and allow more than one way of showing it, keeping the same standard.",
@@ -3584,6 +3526,28 @@ You are writing for two readers: the service manager, who will approve the outco
         prompt: "In the ABCD format, the standard of acceptable performance, such as \"with no errors in ten transactions\", is called the ____.",
         accept: ["degree", "the degree"],
         explain: "D stands for Degree, which matches Mager's criterion.",
+      },
+      {
+        type: "short",
+        prompt: "A housing charity sends volunteers alone to visit tenants at home. Its draft outcome reads: \"Volunteers will be aware of the lone-working rules.\" The rules say volunteers check in on the charity's app before entering a home and check out within 15 minutes of leaving. Rewrite the draft as one ABCD outcome, then label its audience, behaviour, condition and degree.",
+        modelAnswer: "\"Given a scheduled home visit and the charity's lone-working app, home-visit volunteers will check in before entering the home and check out within 15 minutes of leaving, on every visit.\"\n\n- Audience: home-visit volunteers.\n- Behaviour: check in and check out on the app.\n- Condition: given a scheduled home visit and the lone-working app.\n- Degree: before entering and within 15 minutes of leaving, on every visit.",
+        keyPoints: [
+          "The behaviour is an observable action, such as check in, follow or report, instead of \"be aware of\"",
+          "The condition names the real situation and tools, such as a scheduled visit and the app",
+          "The degree comes from the rules (timing, every visit) rather than an arbitrary score such as 80%",
+          "It is one performance, and each of the four parts is labelled correctly",
+        ],
+      },
+      {
+        type: "short",
+        prompt: "A geography unit's goal is explaining how landforms develop; extended writing is taught and assessed in English lessons. Its outcome reads: \"Write a 500-word essay explaining how a river meander forms.\" Write a means-neutral version of the outcome, then say in one sentence whether the essay is part of the goal and why.",
+        modelAnswer: "\"Explain how a river meander forms, including erosion on the outer bend and deposition on the inner bend, in writing, aloud or as an annotated diagram.\" The essay is not part of the goal: the unit is about explaining landforms, and extended writing is assessed elsewhere, so requiring it adds a barrier without adding evidence.",
+        keyPoints: [
+          "The rewrite keeps the same performance and level (explaining how the meander forms), not a lower one such as labelling a diagram",
+          "It keeps a standard by naming what the explanation must include, such as erosion and deposition",
+          "It allows more than one way to show the explanation, or states that any clear format is accepted",
+          "The judgement says the essay is not the goal, giving the reason that writing is assessed in another subject",
+        ],
       },
     ],
   },

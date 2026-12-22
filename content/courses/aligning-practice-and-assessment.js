@@ -13,7 +13,9 @@ export default {
 
 This course teaches you to line them up. You will use John Biggs's idea of constructive alignment and stage 2 of Wiggins and McTighe's backward design to decide what evidence each outcome needs. You will separate formative and summative purposes, and check assessments for validity, reliability and fairness in practical terms, without statistics. You will design practice that matches each outcome's verb, level and conditions, using retrieval, spacing, scaffolding and fading.
 
-You will then write the assessment itself: multiple-choice items with plausible distractors, performance tasks and analytic or holistic rubrics. The last module brings it together in a reusable assessment alignment matrix, which you will use to find and fix gaps and to remove barriers that stop some learners showing what they can do. The capstone asks you to build a matrix, practice activities and a summative assessment with a rubric for one module of a fictional organisation's course.`,
+You will then write the assessment itself: multiple-choice items with plausible distractors, performance tasks and analytic or holistic rubrics. The last module brings it together in a reusable assessment alignment matrix, which you will use to find and fix gaps and to remove barriers that stop some learners showing what they can do. The capstone asks you to build a matrix, practice activities and a summative assessment with a rubric for one module of a fictional organisation's course.
+
+The final quiz checks your judgement and includes three short written tasks, which you compare with model answers. A quiz cannot show that you can design a whole aligned module, so the capstone, scored against its rubric, is the summative evidence for the objectives about designing practice, writing items and rubrics, constructing a matrix and revising an assessment.`,
   audience: "New and aspiring instructional designers, teachers, trainers and subject experts who have written learning outcomes and now need practice activities and assessments that match them.",
   updated: "2026-12",
   tags: [
@@ -242,7 +244,9 @@ Biggs's idea has two halves. The "constructive" half says that learners build th
 
 All three rows name the same act: checking a real label against a recipe. That is alignment. The verb, the thinking level and the conditions match.
 
-Biggs also pointed out that assessment has a strong pull on behaviour. Learners study for what they expect to be assessed on, an effect he called **backwash**. If the assessment rewards recall, learners will memorise, however much the activities invite deeper work. Alignment turns this pull into an advantage: when the assessment asks for the outcome itself, studying for the test and learning the outcome become the same thing.
+Biggs also pointed out that assessment has a strong pull on behaviour. Learners study for what they expect to be assessed on, an effect known as **backwash**, which Biggs made central to his argument. If the assessment rewards recall, learners will memorise, however much the activities invite deeper work. Alignment turns this pull into an advantage: when the assessment asks for the outcome itself, studying for the test and learning the outcome become the same thing.
+
+Biggs paired constructive alignment with his **SOLO taxonomy** (Structure of the Observed Learning Outcome), which describes levels of understanding from isolated facts to connected, extended reasoning. This course uses Bloom's revised taxonomy instead, for continuity with the outcomes course. The alignment logic is the same with either.
 
 ## Where this fits in backward design
 
@@ -360,7 +364,7 @@ Designers use the three questions in reviews with subject experts, who often pro
               scenario: "An HR team's outcome reads: \"Set up a new employee's account in the HR system, including access permissions, without help.\" The training is a slideshow of each screen. The assessment asks learners to drag labels onto a screenshot to name each screen.",
               prompt: "What is the main alignment problem?",
               options: [
-                "The assessment should be longer, with more screenshots to label, so that it covers every screen.",
+                "The assessment should be longer, labelling every screen used to set up an account.",
                 "The slideshow should be replaced with a video so that it is more engaging.",
                 "Training and test stop at recognising screens; neither asks learners to set up an account.",
                 "The outcome is too hard for new HR staff and should be lowered to recognising the screens.",
@@ -409,6 +413,11 @@ Designers use the three questions in reviews with subject experts, who often pro
               title: "Backward design (Wikipedia)",
               url: "https://en.wikipedia.org/wiki/Backward_design",
               note: "The three stages of backward design",
+            },
+            {
+              title: "Biggs (1996), Enhancing teaching through constructive alignment, Higher Education 32",
+              url: "https://doi.org/10.1007/BF00138871",
+              note: "The primary source for constructive alignment",
             },
           ],
         },
@@ -545,9 +554,9 @@ Designers often run a quick symptom review when they inherit a course: read the 
               prompt: "A course's pass rate rose sharply after the assessment was changed from an observed task to a short quiz. What is the most reasonable first conclusion?",
               options: [
                 "The course has become better aligned, because a higher pass rate shows more learners reached the outcome.",
-                "The quiz may sit below the outcome, so check it against the outcome's level and performance.",
+                "The quiz may sit below the outcome, so it should be checked against the outcome's level and performance.",
                 "Learners have become more capable since the change.",
-                "Observed tasks are always unreliable, so a quiz that is marked the same way for everyone is an improvement.",
+                "Observed tasks are unreliable because markers differ, so a quiz marked the same way for everyone is better.",
               ],
               answer: 1,
               feedback: [
@@ -664,7 +673,7 @@ Many designers keep the matrix as the first page of a design document, so that s
               prompt: "What does reading the summative column suggest?",
               options: [
                 "The column is fine, because quizzes are quick to mark and every learner sits the same questions under the same conditions.",
-                "The quizzes are unlikely to show Analyse, Evaluate or applied performance, so some rows need different tasks.",
+                "The quizzes are unlikely to show Analyse, Evaluate or applied performance, so the affected rows need different tasks.",
                 "The outcomes should be rewritten at Remember so that they match the quizzes.",
                 "The practice column must also be changed to quizzes, so that practice matches assessment.",
               ],
@@ -727,6 +736,7 @@ Many designers keep the matrix as the first page of a design document, so that s
               "Staff pass the course but managers see the same errors on the job",
               "Learners say the final assignment asked for something they had never practised",
               "Learners practise the same task they are later assessed on, with feedback",
+              "Most learners score above the pass mark on the final test",
             ],
             answers: [0, 1, 2],
             feedback: [
@@ -734,6 +744,7 @@ Many designers keep the matrix as the first page of a design document, so that s
               "Yes: this suggests the assessment sits below or beside the real performance.",
               "Yes: this points to an unpractised assessment.",
               "No: practising the assessed performance with feedback is what alignment looks like.",
+              "No: high scores on their own say nothing about alignment; they only matter if the test matches the outcome and the job.",
             ],
             explain: "Misalignment shows up as gaps between what is practised, what is assessed and what the outcome or the job demands.",
           },
@@ -770,7 +781,7 @@ Many designers keep the matrix as the first page of a design document, so that s
           {
             type: "fill",
             prompt: "Biggs used the word ____ for the effect that assessment has on what and how learners study.",
-            accept: ["backwash", "wash-back", "washback", "back-wash"],
+            accept: ["backwash", "wash-back", "washback", "back-wash", "wash back"],
             explain: "Backwash describes how learners study for the assessment they expect. Aligned assessment turns this effect to the course's advantage.",
           },
           {
@@ -920,7 +931,7 @@ Designers often find formative checks missing from inherited courses, especially
               scenario: "A sales academy runs a weekly ten-question quiz. Scores are added to a league table on the office wall, and nothing else happens. Managers call it \"our formative assessment\".",
               prompt: "What is the most accurate comment?",
               options: [
-                "It is not formative yet: nobody uses the results to change learning.",
+                "It is not formative yet, because nobody uses the results to change learning.",
                 "It is formative, because the quiz is short and frequent.",
                 "It is summative, because any quiz that produces a score is summative, whatever happens to the score afterwards.",
                 "It is formative, because it is not part of a final grade and so the stakes are low.",
@@ -940,7 +951,7 @@ Designers often find formative checks missing from inherited courses, especially
               options: [
                 "Give each draft a grade but no comments, so that learners know exactly where they stand before the deadline.",
                 "Return comments after the final deadline, so that learners can use them next term.",
-                "Return comments, based on the final criteria, in time for learners to revise.",
+                "Return comments on the final criteria in time, so that learners can revise.",
                 "Make the draft compulsory and count it towards the final grade, so that every learner takes it seriously.",
               ],
               answer: 2,
@@ -998,7 +1009,7 @@ Assessment specialists use the word **construct** for the capability you intend 
 - Cultural references or local knowledge that some learners lack
 - Information shown only by colour
 
-A barrier makes capable learners fail. Its mirror image, a **cue** that lets learners pass without the capability, such as a give-away in a question's wording, is just as damaging. Both put something other than the outcome into the score.
+Measurement specialists call the resulting score distortion **construct-irrelevant variance**. A barrier makes capable learners fail. Its mirror image, a **cue** that lets learners pass without the capability, such as a give-away in a question's wording, is just as damaging. Both put something other than the outcome into the score.
 
 ## Worked example: a warehouse forklift check
 
@@ -1029,6 +1040,16 @@ Notice what stays: reading and completing the check sheet. That is part of the j
 | Could a capable learner fail for a reason unrelated to the outcome? | A construct-irrelevant barrier |
 | Could a learner pass without the capability? | Cues, guessing or copying |
 | Do the criteria reflect the outcome's degree? | The pass standard is arbitrary |
+
+## Can you trust that the evidence is the learner's own?
+
+Validity also depends on **authenticity**: whether the work you judge was produced by the learner, under the conditions the outcome assumes. Unsupervised tasks, such as a take-home report, can be completed with help from another person or a generative AI tool. If the outcome is the learner's own analysis, that hidden help threatens validity in the same way a cue does. Practical responses include:
+
+- **Collect process evidence.** Ask for drafts, or hold a short oral follow-up where the learner explains their choices.
+- **Add a supervised component.** Pair the take-home work with a short in-session task on the same outcome.
+- **Use local or personal material.** A task built on the learner's own workplace or data is harder to hand to someone else.
+
+Where AI tools are part of the real job, the outcome can include them; then judge how well the learner directs and checks the tool.
 
 ## Misconception: "If it looks relevant, it is valid"
 
@@ -1142,6 +1163,25 @@ Validity checks are part of every assessment review. Designers trial new tasks w
               ],
               explain: "Validity asks whether results mean what you will use them to mean.",
             },
+            {
+              type: "scenario",
+              scenario: "A college replaces a supervised exam with a 48-hour take-home report for the outcome \"Analyse a set of sales figures and recommend one action, with reasons.\" Staff worry that some reports may be written mostly by a generative AI tool.",
+              prompt: "Which change best protects the validity of the evidence?",
+              options: [
+                "Add a short oral follow-up in which learners explain their reasoning",
+                "Run every report through an AI-detection tool and fail any it flags",
+                "Shorten the deadline to 24 hours so there is less time to get help",
+                "Ban AI tools in the instructions and trust learners to follow them",
+              ],
+              answer: 0,
+              feedback: [
+                "Correct: explaining and defending the recommendation is process evidence that the analysis is the learner's own.",
+                "A flag from a tool is one unexplained signal; it does not show what the learner can do, so it cannot replace evidence of the outcome.",
+                "Less time adds time pressure the outcome does not ask for, and help can still be used within 24 hours.",
+                "An instruction gives no evidence that the work is the learner's own; the evidence itself has to show it.",
+              ],
+              explain: "Authenticity is part of validity. Process evidence, such as an oral follow-up, shows whether learners can do the analysis themselves.",
+            },
           ],
           takeaways: [
             "Validity asks whether results can be trusted for the decision you want to make about the outcome.",
@@ -1203,8 +1243,8 @@ You do not need statistics to improve any of these. You need clear criteria, sha
 An energy supplier's contact centre assesses new advisers on recorded calls. Three team leaders score calls on five criteria, from 1 to 5. A quality review finds that the same call received 4, 2 and 3 for "rapport".
 
 1. **Rewrite the criterion.** "Builds rapport" becomes: uses the customer's name, acknowledges how the customer feels before solving the problem, and does not interrupt.
-2. **Choose anchors.** The quality lead picks four recorded calls that clearly show levels 1, 3 and 5, with notes on why.
-3. **Calibrate.** Before each month's marking, the team leaders score two shared calls separately, then compare and discuss until they agree on the reasons.
+2. **Pick candidate samples.** The quality lead picks three recorded calls that seem to show levels 1, 3 and 5.
+3. **Calibrate and agree anchors.** The team leaders score the three calls separately, then compare and discuss until they agree on the reasons. The calls they agree on become anchors, kept with notes on why. Before each month's marking, they repeat this with two new shared calls.
 4. **Double-mark.** A second team leader marks a sample of each leader's calls, and large disagreements go to the quality lead.
 
 The next review finds that scores for the same call now differ by no more than one point, and disagreements come with reasons that can be discussed.
@@ -1342,14 +1382,14 @@ Schools, colleges and awarding bodies run moderation as a routine. Workplace sig
             prompt: "How should these quizzes be described?",
             options: [
               "Summative, because every quiz is scored and the scores are kept by the training lead",
-              "Neither, because they are online",
+              "Neither: they are practice activities, so they are not assessment at all",
               "Formative, because the results are used to change the next day's teaching",
               "Summative, because they come at the end of each training day rather than during it",
             ],
             answer: 2,
             feedback: [
               "Scoring does not decide purpose; use of the results does.",
-              "The medium does not affect purpose.",
+              "Any check whose results are used is assessment; here the results change the next day's teaching.",
               "Correct: the results guide what happens next in learning.",
               "Timing within the course does not make a check summative; a recorded decision would.",
             ],
@@ -1362,7 +1402,7 @@ Schools, colleges and awarding bodies run moderation as a routine. Workplace sig
               "Answers must be dragged precisely onto small targets",
               "A countdown timer gives 20 seconds per photo, although mechanics inspect bikes without time pressure",
               "Photos show a range of faults across brakes, gears and tyres",
-              "Faulty parts are marked only by a red outline that some learners cannot distinguish",
+              "The part to inspect in each photo is shown only by a red outline that some learners cannot distinguish",
             ],
             answers: [0, 1, 3],
             feedback: [
@@ -1396,12 +1436,12 @@ Schools, colleges and awarding bodies run moderation as a routine. Workplace sig
             prompt: "Put these steps for calibrating a marking team in a sensible order.",
             items: [
               "Rewrite each criterion in observable terms",
-              "Select anchor samples that show each level",
+              "Choose real samples that span the levels of the rewritten criteria",
               "Have each marker score the same samples on their own",
               "Compare scores and discuss the reasons for differences",
-              "Begin live marking, double-marking a sample",
+              "Agree anchor samples for each level, then begin live marking with double-marking of a sample",
             ],
-            explain: "Clear criteria and anchors come first; independent scoring reveals differences; discussion builds a shared standard; double-marking keeps it during live marking.",
+            explain: "Samples are chosen against the rewritten criteria; independent scoring reveals differences; discussion builds a shared standard; only then are anchors agreed, and double-marking keeps the standard during live marking. This is the same calibration order as in the rubrics lesson.",
           },
           {
             type: "fill",
@@ -1490,7 +1530,7 @@ Active learning matters, and most courses need more of it. But activity alone do
 
 ## In practice
 
-A simple habit keeps practice honest: next to every activity in a lesson plan or storyboard, write the outcome it serves and the level it practises. Activities that serve no outcome are cut or justified. Outcomes with no whole-task practice get some. Designers often find that this one column removes a fifth of a draft and makes the rest far more focused.`,
+A simple habit keeps practice honest: next to every activity in a lesson plan or storyboard, write the outcome it serves and the level it practises. Activities that serve no outcome are cut or justified. Outcomes with no whole-task practice get some. Designers often find that this one column removes a noticeable share of a draft and makes the rest far more focused.`,
           keyTerms: [
             {
               term: "Whole-task practice",
@@ -1562,7 +1602,7 @@ A simple habit keeps practice honest: next to every activity in a lesson plan or
               options: [
                 "A longer quiz covering every rule in the design guide, including the rarely used ones",
                 "A recording of the senior officer's talk so learners can watch it again before deciding",
-                "A glossary of planning terms",
+                "A glossary of planning terms, so officers can read the design guide faster",
                 "Practice assessing past applications and writing recommendations, with feedback",
               ],
               answer: 3,
@@ -1607,7 +1647,7 @@ A simple habit keeps practice honest: next to every activity in a lesson plan or
             "Distinguish retrieval activities from re-exposure activities such as re-reading",
             "Plan a spaced schedule of low-stakes retrieval for a module's key knowledge and procedures",
           ],
-          body: `The last lesson asked what learners practise. This one asks how practice is arranged over time. Two findings from research on learning are among the best established and most useful for designers: **retrieval practice** and **spaced practice**. The Academy's Learning Science track explores the research behind them in more depth. This lesson focuses on how to design with them.
+          body: `The last lesson asked what learners practise. This one asks how practice is arranged over time. Two findings from research on learning are among the best established and most useful for designers: **retrieval practice** and **spaced practice**. [Designing Practice Activities](#/course/designing-practice-activities) and [Spaced Practice Planning](#/course/spaced-practice-planning) explore the research behind them in more depth. This lesson focuses on how to design with them.
 
 ## Retrieval practice
 
@@ -1776,6 +1816,26 @@ Designers build retrieval into starter questions at the beginning of sessions, s
               url: "https://en.wikipedia.org/wiki/Spaced_repetition",
               note: "Spacing and its use in flashcard systems",
             },
+            {
+              title: "Roediger and Karpicke (2006), Test-enhanced learning, Psychological Science 17",
+              url: "https://doi.org/10.1111/j.1467-9280.2006.01693.x",
+              note: "Primary experiments on the testing effect",
+            },
+            {
+              title: "Cepeda et al. (2006), Distributed practice in verbal recall tasks, Psychological Bulletin 132",
+              url: "https://doi.org/10.1037/0033-2909.132.3.354",
+              note: "A meta-analysis of the spacing effect",
+            },
+            {
+              title: "Rowland (2014), The effect of testing versus restudy on retention, Psychological Bulletin 140",
+              url: "https://doi.org/10.1037/a0037559",
+              note: "A meta-analysis of the testing effect",
+            },
+            {
+              title: "Dunlosky et al. (2013), Improving students' learning with effective learning techniques, Psychological Science in the Public Interest 14",
+              url: "https://doi.org/10.1177/1529100612453266",
+              note: "A review of ten study techniques that rates practice testing and distributed practice the most useful",
+            },
           ],
         },
         {
@@ -1825,7 +1885,7 @@ The summative task is an end-of-unit practical write-up done without any writing
 | 4 | Pupils write a conclusion with the checklist only | Checklist |
 | 5 (formative) | Pupils write a conclusion with no supports, then peer-check against the criteria | None during writing |
 
-Lesson 5 matches the summative conditions, so pupils have practised exactly what they will be judged on. Pupils who struggled in lesson 5 get one more scaffolded attempt before the summative task.
+Lesson 5 matches the summative conditions, so pupils have practised exactly what they will be judged on. Pupils who struggled in lesson 5 get one more scaffolded attempt, followed by a further unsupported attempt, so their last practice also matches the summative conditions.
 :::
 
 ## Deciding when to fade
@@ -1858,35 +1918,44 @@ Scaffolding and fading appear in apprenticeships, where a mentor gradually steps
             },
           ],
           exercise: {
-            type: "order",
-            title: "Put a fading sequence in order",
-            prompt: "A university module's outcome is **\"Format a reference list in the department's referencing style, using the style guide.\"** Put these practice tasks in order from most to least supported.",
-            items: [
-              "Study a worked reference list with each element labelled",
-              "Complete a reference list where half the entries are already formatted",
-              "Format a reference list from scratch using the style guide and a checklist",
-              "Format a reference list using the style guide only, then self-check against the criteria",
-              "Format the reference list for your own essay sources using the style guide only, as in the summative task",
-            ],
-            explain: "The sequence moves from a full model, to a partly completed example, to whole-task practice with a checklist, to the style guide alone. The final task matches the summative condition: the style guide is allowed, but no other support.",
+            type: "reflect",
+            title: "Plan a fading sequence for one outcome",
+            prompt: "Choose one outcome that learners must perform. Use one from your capstone module (for Wheelhouse, M2.2 \"Repair a punctured inner tube…\" works well) or from a course you know. First state the summative conditions: which tools, job aids or help are allowed. Then write a fading sequence of four or five practice steps as a table with three columns: step, what learners do, and the support that remains. Finish with one sentence on the evidence that tells you a group is ready to lose the next support.",
+            guidance: `A strong plan:
+
+- States the summative conditions before the sequence
+- Starts with a full model or worked example and removes one support at a time
+- Keeps the real, whole task at every step, rather than switching to an easier task
+- Ends with at least one attempt under exactly the summative conditions, for every learner
+- Names the evidence, such as a formative check, that decides when a support is removed`,
+            modelAnswer: `**Outcome M2.2:** repair a punctured inner tube so that the tyre is seated and holds pressure. **Summative conditions:** a standard wheel, the workshop's tools, no prompt card, no help, pressure re-checked at the end of the session.
+
+| Step | What learners do | Support remaining |
+|---|---|---|
+| 1 | Watch a mentor repair a tube while explaining each step aloud, then label the steps on a photo sequence | Full model |
+| 2 | Repair a tube with the mentor prompting at the tyre-lever and seating steps | Prompt card and mentor prompts |
+| 3 | Repair a tube with the prompt card only; the mentor checks the seating afterwards | Prompt card |
+| 4 | Repair a tube with no card or prompts; a peer re-checks the pressure at the end of the session | None, as in the sign-off |
+
+A learner moves to the next step when the mentor's check finds no pinched tube and a correctly seated tyre. Anyone who repeats step 3 still finishes with an unsupported step 4 before the sign-off.`,
           },
           check: [
             {
               type: "scenario",
-              scenario: "New warehouse pickers practise for two weeks with a laminated card listing the steps of the picking procedure. In their sign-off assessment, the card is removed. Many fail, although they did well in practice.",
+              scenario: "New warehouse pickers practise for two weeks with a laminated card listing the steps of the picking procedure. Pickers do not carry the card on the warehouse floor, and in their sign-off assessment it is removed. Many fail, although they did well in practice.",
               prompt: "What should the designer change?",
               options: [
                 "Fade the card in week 2, so the last practice is without it, as in the assessment.",
                 "Remove the card from the very first practice session, so pickers never come to rely on it.",
                 "Allow the card in the assessment for everyone, since it was used throughout the practice.",
-                "Make the assessment shorter.",
+                "Add a third week of practice with the card, so the steps become automatic.",
               ],
               answer: 0,
               feedback: [
                 "Correct: the scaffold was never faded, so practice did not match the assessment conditions.",
                 "Removing all support at the start may overwhelm beginners; scaffolding is useful early on.",
-                "This changes the outcome's conditions; check first whether the card is genuinely available on the job.",
-                "Length is not the problem; the condition mismatch is.",
+                "Pickers do not have the card on the warehouse floor, so allowing it would no longer match the job's conditions.",
+                "More practice with the card still ends with support that the assessment removes, so the mismatch stays.",
               ],
               explain: "The last practice should match the conditions of the summative assessment.",
             },
@@ -1894,14 +1963,14 @@ Scaffolding and fading appear in apprenticeships, where a mentor gradually steps
               type: "single",
               prompt: "Which statement best describes the difference between scaffolding a task and simplifying it?",
               options: [
-                "Scaffolding uses technology; simplifying uses paper.",
+                "Scaffolding is given by a tutor; simplifying is built into the materials.",
                 "Scaffolding adds temporary support to the real task; simplifying changes the task itself.",
                 "Scaffolding is for beginners; simplifying is for experts.",
                 "There is no real difference, because both make the task easier for the learner to complete.",
               ],
               answer: 1,
               feedback: [
-                "Both can use any medium.",
+                "Both can come from a tutor or from materials; the difference is whether the real task is kept.",
                 "Correct: scaffolding keeps the real task and is removed over time; a permanently simplified task assesses a different outcome.",
                 "Simplified tasks are usually used with beginners too; the difference is whether the real task is kept.",
                 "Both make the task more manageable, but only scaffolding keeps the real task and fades.",
@@ -1925,6 +1994,11 @@ Scaffolding and fading appear in apprenticeships, where a mentor gradually steps
               url: "https://en.wikipedia.org/wiki/Worked-example_effect",
               note: "Background on worked examples and fading",
             },
+            {
+              title: "Wood, Bruner and Ross (1976), The role of tutoring in problem solving, Journal of Child Psychology and Psychiatry 17",
+              url: "https://doi.org/10.1111/j.1469-7610.1976.tb00381.x",
+              note: "The paper that introduced scaffolding",
+            },
           ],
         },
       ],
@@ -1939,7 +2013,7 @@ Scaffolding and fading appear in apprenticeships, where a mentor gradually steps
               "The game is not competitive enough to keep new advisers engaged during practice.",
               "It practises recalling facts, not recommending and justifying an account.",
               "It should use the bank's real interest rates instead of sample ones.",
-              "It is too difficult for new advisers who have not yet learned the product range.",
+              "It is too difficult for advisers who have not yet learned to recommend accounts.",
             ],
             answer: 1,
             feedback: [
@@ -1958,13 +2032,17 @@ Scaffolding and fading appear in apprenticeships, where a mentor gradually steps
               "Carrying out a procedure from memory, then checking it against the job aid",
               "Re-watching last week's recorded session",
               "Starting a session with three no-notes questions on last week's content",
+              "Highlighting the key steps in the procedure manual",
+              "Sketching the process flow from memory, then comparing it with the manual",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 1, 3, 5],
             feedback: [
               "Yes: explaining without notes requires retrieval.",
               "Yes: performing from memory before checking is retrieval of a procedure.",
               "No: re-watching is re-exposure.",
               "Yes: learners must bring the answers back from memory.",
+              "No: highlighting works on text that is in front of you, so nothing is brought back from memory.",
+              "Yes: drawing the flow from memory before checking it is retrieval, even though no question is asked.",
             ],
             explain: "Retrieval practice asks learners to produce an answer or performance from memory before checking.",
           },
@@ -1974,7 +2052,7 @@ Scaffolding and fading appear in apprenticeships, where a mentor gradually steps
             options: [
               "The manual, a checklist and hints, so learners feel confident",
               "Nothing at all, to make the assessment feel easy by comparison",
-              "Whatever each learner prefers",
+              "Whatever supports each learner asks for, as in earlier sessions",
               "The manual only, matching the assessment conditions",
             ],
             answer: 3,
@@ -2000,7 +2078,7 @@ Scaffolding and fading appear in apprenticeships, where a mentor gradually steps
           {
             type: "fill",
             prompt: "Removing scaffolding step by step, until learners perform under the outcome's conditions, is called ____.",
-            accept: ["fading", "faded guidance", "fading guidance"],
+            accept: ["fading", "faded guidance", "fading guidance", "fading scaffolding", "scaffold fading", "fading the scaffolding"],
             explain: "Fading removes supports one at a time so that the last practice matches the assessment conditions.",
           },
           {
@@ -2085,10 +2163,10 @@ Problems: it tests recall of a definition, not responding to an email. The artic
 >
 > - A. Click the link to see whether the page looks genuine
 > - B. Reply to the sender and ask whether the email is real
-> - C. Forward the email to your team to warn them
-> - D. Report the email with the Report Phishing button, without clicking the link
+> - C. Forward the email to your whole team to warn them
+> - D. Report the email with the Report Phishing button
 
-Each distractor is a mistake staff really make: checking the page, replying to the sender, forwarding the message. The options are parallel, and the item asks learners to apply the procedure to a case.
+Each distractor is a mistake staff really make: checking the page, replying to the sender, forwarding the message. The options are parallel in length and form, and the item asks learners to apply the procedure to a case.
 :::
 
 ## Misconception: "Multiple choice can only test recall"
@@ -2097,7 +2175,7 @@ Scenario stems let selected-response items test whether learners can apply a rul
 
 ## In practice
 
-Teams usually have a second person review every item before use, using the cover test and the cue table. After a pilot, they look at how often each distractor was chosen. A distractor nobody chooses is doing no work and should be rewritten from a real misconception.`,
+A second person usually reviews every item before use, with the cover test and the cue table. After a pilot, two figures show how each item works. **Facility** is the proportion of learners who chose the key; items almost everyone or no one gets right tell you little. **Discrimination** asks whether high scorers overall choose the key more often than low scorers; if not, the item may be ambiguous or wrongly keyed. A distractor nobody chooses does no work; rewrite it from a real misconception.`,
           keyTerms: [
             {
               term: "Selected-response item",
@@ -2121,66 +2199,37 @@ Teams usually have a second person review every item before use, using the cover
             },
           ],
           exercise: {
-            type: "classify",
-            title: "Diagnose the item-writing feature",
-            prompt: "Each description comes from a review of multiple-choice items. Sort it into the kind of feature it is.",
-            categories: [
-              "Cue that gives the answer away",
-              "Weak distractor",
-              "Unclear or negative stem",
-              "Sound practice",
-            ],
-            items: [
-              {
-                text: "The stem ends with \"an\" and only the key begins with a vowel",
-                category: "Cue that gives the answer away",
-              },
-              {
-                text: "The key is always the longest, most carefully qualified option",
-                category: "Cue that gives the answer away",
-              },
-              {
-                text: "\"All of the above\" is offered, so spotting two correct options is enough",
-                category: "Cue that gives the answer away",
-              },
-              {
-                text: "One option is a joke that no learner would seriously choose",
-                category: "Weak distractor",
-              },
-              {
-                text: "A distractor comes from an unrelated topic that nobody would confuse with the answer",
-                category: "Weak distractor",
-              },
-              {
-                text: "Nobody in the pilot chose one of the distractors",
-                category: "Weak distractor",
-              },
-              {
-                text: "The stem asks: \"Which of these is not an incorrect way to store chemicals?\"",
-                category: "Unclear or negative stem",
-              },
-              {
-                text: "The stem is just the words \"Fire safety:\" followed by four statements",
-                category: "Unclear or negative stem",
-              },
-              {
-                text: "The stem asks two separate questions at once",
-                category: "Unclear or negative stem",
-              },
-              {
-                text: "Distractors are built from wrong answers learners gave to an open version of the question",
-                category: "Sound practice",
-              },
-              {
-                text: "A capable learner could answer the stem with the options covered",
-                category: "Sound practice",
-              },
-              {
-                text: "All options are similar in length and grammatical form",
-                category: "Sound practice",
-              },
-            ],
-            explain: "Cues let learners find the answer without the capability. Weak distractors are implausible, so they do no work. Unclear stems test reading rather than the outcome. Sound practice produces items where only the capability leads to the key.",
+            type: "reflect",
+            title: "Rewrite a flawed item",
+            prompt: `A café chain's food-safety course has the outcome **"Decide what to do with chilled food found outside the fridge, using the kitchen's time rule."** The kitchen's rule is that chilled food left out for more than two hours is thrown away. A reviewer finds this item in the quiz:
+
+> Which of these is NOT a correct way to handle food?
+>
+> - A. Throw away chilled food that has been left out for more than two hours, as the kitchen's time rule states
+> - B. Wash your hands
+> - C. Cook food
+> - D. All of the above
+
+List every flaw you can find. Then rewrite the item for the outcome: a scenario stem, a key and three distractors built from mistakes kitchen staff really make, with parallel options.`,
+            guidance: `A strong answer:
+
+- Names the flaws: a negative stem; a stem that poses no case, so it tests recall rather than the decision; a key far longer and more detailed than the other options; two distractors unrelated to the outcome; and "All of the above"
+- Writes a stem that sets up a realistic case and can be answered with the options covered
+- Has one key that the kitchen's rule makes clearly correct
+- Builds each distractor from a real mistake, such as re-chilling the food or trusting a look-and-smell check
+- Keeps the options similar in length and grammatical form, with no "all" or "none of the above"`,
+            modelAnswer: `**Flaws:** the negative stem asks learners to find the one wrong option among right ones; "handle food" poses no case, so the item tests recall rather than the decision; the key is far longer and more detailed than the rest; "Wash your hands" and "Cook food" have nothing to do with the outcome; and "All of the above" lets learners answer by spotting two plausible options.
+
+**Rewrite:**
+
+> At 3pm you find a tray of chilled sandwiches on the counter. The label shows they came out of the fridge at 12:30pm. What should you do?
+>
+> - A. Put them back in the fridge so they chill again before sale
+> - B. Check whether they still smell and look fresh, then decide
+> - C. Throw them away, because they have been out for over two hours
+> - D. Sell them first, before any sandwiches from the fridge
+
+The key is C. Each distractor is a mistake staff make: re-chilling, trusting a look-and-smell check, and selling the oldest stock first.`,
           },
           check: [
             {
@@ -2227,6 +2276,11 @@ D. All of the above`,
               title: "Multiple choice (Wikipedia)",
               url: "https://en.wikipedia.org/wiki/Multiple_choice",
               note: "Structure of multiple-choice items and common item-writing advice",
+            },
+            {
+              title: "Haladyna, Downing and Rodriguez (2002), A review of multiple-choice item-writing guidelines, Applied Measurement in Education 15",
+              url: "https://doi.org/10.1207/S15324818AME1503_5",
+              note: "The research review behind most item-writing guidelines",
             },
           ],
         },
@@ -2322,27 +2376,27 @@ Designers write performance task briefs alongside the rubric, test them with one
             },
           ],
           exercise: {
-            type: "match",
-            title: "Match the GRASPS elements",
-            prompt: "A garden centre is writing a performance task for its weekend plant advisers. Match each GRASPS element to the part of the task brief it describes.",
-            pairs: [
-              [
-                "Goal",
-                "Help the customer choose plants that will thrive in a shady garden with clay soil",
-              ],
-              ["Role", "You are the weekend plant adviser on the shop floor"],
-              ["Audience", "A first-time gardener with a small budget"],
-              ["Situation", "A busy Saturday; the customer arrives with photos of the garden"],
-              [
-                "Product or performance",
-                "A spoken recommendation and a short written plant list for the customer",
-              ],
-              [
-                "Standards",
-                "Plants suit the conditions, the list fits the budget and the advice avoids jargon",
-              ],
-            ],
-            explain: "GRASPS makes each part of a performance task explicit: the purpose, the learner's role, who the work is for, the conditions, the evidence to be produced and how it will be judged.",
+            type: "reflect",
+            title: "Write a GRASPS brief",
+            prompt: "The garden centre's weekend plant advisers have a second outcome: **\"Handle a customer's return of a plant that died within the 12-month guarantee, applying the returns policy and suggesting how to avoid the problem next time.\"** Write a performance task brief for it, with one line for each GRASPS element. Then add a task bank of two equivalent versions of the customer's case. If you are working on the capstone, write the same six lines for one Wheelhouse outcome that learners must perform.",
+            guidance: `A strong brief:
+
+- States a goal that is the outcome's result, not a training activity
+- Makes the role and the audience specific, including who plays the customer and what they are like
+- Builds the outcome's conditions into the situation, such as a busy shop, the real returns policy and the till
+- Says exactly what will be observed or collected as the performance or product
+- Links the standards to criteria taken from the outcome, which a second assessor could check
+- Gives task-bank versions that differ in the case but demand the same performance`,
+            modelAnswer: `| Element | Specification |
+|---|---|
+| Goal | Resolve the return within the returns policy and leave the customer with one practical tip |
+| Role | You are the weekend plant adviser at the customer service desk |
+| Audience | A disappointed regular customer, played by a trained colleague |
+| Situation | Saturday afternoon; the customer brings the dead plant and a receipt; the returns policy sheet and the till are available |
+| Product or performance | The spoken conversation, plus the completed return on the till |
+| Standards | Returns checklist: guarantee confirmed against the receipt date, correct refund or replacement offered, likely cause asked about, one care tip linked to that cause, till record accurate |
+
+**Task bank:** (1) a shade-loving plant placed in full sun, receipt four months old; (2) a plant overwatered in a pot with no drainage hole, receipt eleven months old. Both need the same checks, decision and advice.`,
           },
           check: [
             {
@@ -2467,7 +2521,11 @@ Even a well-written rubric is read differently by different people until they ha
 2. Each marker scores them separately with the rubric.
 3. Markers compare scores and discuss the reasons for any differences.
 4. Where a descriptor caused the disagreement, reword it.
-5. Agree anchor samples for each level and keep them with the rubric.
+5. Agree anchor samples for each level of the final wording and keep them with the rubric.
+
+## Setting the pass standard
+
+A rubric describes levels; it does not say which combination of levels is a pass. Start from the outcome's degree: if the outcome says "with no errors", one error is Not yet. Then test the standard with a borderline-learner judgement. In a simplified **Angoff method**, each expert pictures a learner who only just deserves to pass and estimates what that learner would achieve on each criterion or item; the averaged estimates suggest the cut score. Write the result as a decision rule, such as "no criterion at Not yet", so every marker applies the same standard.
 
 ## Misconception: "A rubric makes marking objective"
 
@@ -2499,30 +2557,21 @@ Share the rubric with learners before the task, and use the same rubric for form
             },
           ],
           exercise: {
-            type: "match",
-            title: "Match the rubric terms",
-            prompt: "Match each rubric term to the example or description that fits it.",
-            pairs: [
-              ["Criterion", "\"Handling the objection\""],
-              [
-                "Level descriptor",
-                "\"Acknowledges the objection and answers it with a relevant fact or benefit\"",
-              ],
-              ["Analytic rubric", "Four criteria, each scored Not yet, Meets or Exceeds"],
-              [
-                "Holistic rubric",
-                "One judgement, Pass or Refer, based on a combined description of each level",
-              ],
-              [
-                "Anchor sample",
-                "A recorded pitch kept with the rubric to show what Meets looks like",
-              ],
-              [
-                "Calibration",
-                "Tutors score the same three pitches separately, then discuss their differences",
-              ],
-            ],
-            explain: "Criteria name what matters; descriptors describe each level; analytic rubrics score criteria separately while holistic rubrics give one judgement; anchors and calibration help markers read the rubric the same way.",
+            type: "reflect",
+            title: "Write level descriptors for one criterion",
+            prompt: "The hotel check-in task from the previous lesson needs an analytic rubric. Write three level descriptors (Not yet, Meets and Exceeds) for the criterion **\"Keeping the guest informed\"**. Each descriptor should name something an assessor could see or hear during the check-in. If you are working on the capstone, then write the same three levels for one criterion of your own rubric.",
+            guidance: `Strong descriptors:
+
+- Name behaviour an assessor could tick while watching, with no empty comparatives such as "good" or "very"
+- Stay parallel: each level describes the same aspects, and only the quality changes
+- Set Meets at the outcome's own standard
+- Make Exceeds add a quality the outcome values, not just more of the same
+- Describe what Not yet actually looks like, rather than saying "does not meet the standard"`,
+            modelAnswer: `| Not yet | Meets | Exceeds |
+|---|---|---|
+| Works on the booking problem without telling the guest what is wrong or how long it will take | Before starting, tells the guest what the problem is, what will be done and roughly how long it will take | As Meets, and updates the guest at each step and checks they are happy with the solution before finishing |
+
+Each level describes the same aspects (what the guest is told, and when), so an assessor can see what changes from one level to the next.`,
           },
           check: [
             {
@@ -2596,7 +2645,13 @@ D. In the staff room, decanted into a smaller bottle`,
           },
           {
             type: "short",
-            prompt: "A food hygiene course has the outcome \"Store a delivered cleaning chemical safely in a café.\" Its quiz contains this item: \"Bleach should be stored: A. In a locked cupboard away from food, in its original labelled container, B. On a shelf, C. In the fridge, D. All of the above.\" Rewrite the item so that it tests the outcome without cues, and say in one sentence what you changed and why.",
+            prompt: "A food hygiene course has the outcome \"Store a delivered cleaning chemical safely in a café.\" Its quiz contains the item shown. Rewrite the item so that it tests the outcome without cues, and say in one sentence what you changed and why.",
+            language: "text",
+            code: `Bleach should be stored:
+A. In a locked cupboard away from food, in its original labelled container
+B. On a shelf
+C. In the fridge
+D. All of the above`,
             modelAnswer: "\"A delivery of bleach arrives during the lunchtime rush. Where should you put it? A. On the shelf above the preparation area, where staff can reach it quickly B. Under the sink, next to the dishwasher tablets C. In the locked chemical cupboard, in its original container D. In a smaller, unlabelled spray bottle in the staff room.\" I gave the stem a realistic situation with one clear question, replaced the implausible fridge option and \"All of the above\" with mistakes staff really make, and made the options similar in length so that the key does not stand out.",
             keyPoints: [
               "The stem poses one clear problem, ideally set in a realistic situation",
@@ -2650,7 +2705,7 @@ D. In the staff room, decanted into a smaller bottle`,
               "Each marker scores the samples separately",
               "Markers compare scores and discuss reasons for differences",
               "Reword any descriptor that caused disagreement",
-              "Agree anchor samples for each level and keep them with the rubric",
+              "Agree anchor samples for each level of the reworded rubric and keep them with it",
             ],
             explain: "Independent scoring reveals differences; discussion exposes their causes; rewording and anchors fix them for future marking.",
           },
@@ -2828,6 +2883,8 @@ Most of these are visible in the matrix itself. Orphans are the exception: they 
 4. **Check the levels.** For each summative task, ask what learners actually do, and compare it with the outcome's level.
 5. **Prioritise.** Rank the findings by consequence.
 6. **Fix and log.** Record each fix and the reason, so that reviewers can follow your decisions.
+
+Steps 1 to 4 look at the matrix from different angles, so you can run them in any order. All four must be finished before you prioritise, because you cannot rank findings you have not yet found. Fixes follow the ranking, so the most serious gaps are fixed first, and each fix is logged once it is made, while the reason is fresh.
 
 ## Prioritising
 
@@ -3135,16 +3192,16 @@ Design universally first, then handle individual accommodations for what remains
               prompt: "What is the best response?",
               options: [
                 "Refuse, because every learner must take the same format for the assessment to be fair.",
-                "Allow it, and consider offering a spoken option to all, with the same criteria.",
+                "Allow it, since writing is not part of the outcome, and keep the same criteria.",
                 "Allow it, but lower the pass mark, because spoken answers are easier than writing.",
-                "Excuse her from the assessment.",
+                "Excuse her from the essay and pass her on her coursework instead.",
               ],
               answer: 1,
               feedback: [
                 "Identical format is not the same as fairness when the format is not part of the outcome.",
                 "Correct: the outcome is about explaining to a customer, which is arguably done better aloud. The same criteria keep the standard.",
                 "Changing the pass mark is a modification, and there is no reason to lower the standard.",
-                "Excusing her removes the evidence of an outcome she can show in another format.",
+                "Passing her without the assessment removes the evidence of an outcome she can show in another format.",
               ],
               explain: "When the format is not part of the outcome, offer options and keep the criteria and standard the same.",
             },
@@ -3243,6 +3300,10 @@ A dental practice trains new receptionists. One outcome is: "Book an emergency a
 7. **Audit.** The row has practice, a formative check and a summative task at Apply level, with no orphans.
 :::
 
+## Your summative evidence
+
+This course follows its own advice. The module quizzes and the final check judgement and recognition, and the final's short written tasks give you practice producing an item, descriptors and a matrix row. None of that shows that you can design an aligned module. The capstone does: it is the summative evidence for designing practice, writing items and rubrics, constructing a matrix and revising an assessment. Score it against its rubric, apply the decision rule and record the result, as the last milestone asks.
+
 ## Misconception: "Alignment is a one-off check"
 
 Courses drift. Someone adds a quiz question, a practice activity is cut for time, an outcome is reworded after a policy change. Each change can break alignment without anyone noticing. Keep the matrix with the course, update it whenever the course changes, and audit it at each review.
@@ -3262,7 +3323,7 @@ Every later design task in this track starts from an aligned matrix, so these sk
 - [Scenario Based Learning Design](#/course/scenario-based-learning-design), to build decision-based practice and assessment.
 - [Blended Learning Journeys](#/course/blended-learning-journeys), to align practice and assessment across online and face-to-face modes.
 
-Later, [Curriculum Mapping Studio](#/course/curriculum-mapping-studio) extends the alignment matrix to whole programmes, and [Instructional Quality Reviews](#/course/instructional-quality-reviews) turns the audit into a full review process. The Academy's Learning Science track is a natural companion if you want to explore the research on retrieval, spacing and feedback in more depth.`,
+Later, [Curriculum Mapping Studio](#/course/curriculum-mapping-studio) extends the alignment matrix to whole programmes, and [Instructional Quality Reviews](#/course/instructional-quality-reviews) turns the audit into a full review process. For the research behind practice design, [Designing Practice Activities](#/course/designing-practice-activities) goes deeper into matching practice to its target, and [Spaced Practice Planning](#/course/spaced-practice-planning) covers retrieval and spacing schedules in detail.`,
           keyTerms: [
             {
               term: "Revision checklist",
@@ -3311,10 +3372,10 @@ Later, [Curriculum Mapping Studio](#/course/curriculum-mapping-studio) extends t
               scenario: "A year after launch, a course has gained two new quiz questions and lost one practice role-play to save time. Nobody has looked at the alignment matrix since the course was built.",
               prompt: "What is the best next step?",
               options: [
-                "Update the matrix and audit it, starting with the outcome that lost its role-play",
+                "Update the matrix and audit it, since the changes may have broken its alignment",
                 "Nothing, because the course was aligned when it launched and has passed its reviews",
                 "Add more quiz questions to make up for the lost role-play practice",
-                "Rebuild the whole course from scratch",
+                "Rebuild the course from scratch, since patching would leave other drift",
               ],
               answer: 0,
               feedback: [
@@ -3380,6 +3441,7 @@ Later, [Curriculum Mapping Studio](#/course/curriculum-mapping-studio) extends t
               "Removing the hardest outcome from one learner's assessment",
               "A scribe for a learner who cannot write by hand, in a geography exam",
               "A screen reader for an online safety quiz, with the same questions and pass mark",
+              "Giving one learner a simpler case study to analyse than the others get",
             ],
             answers: [0, 2, 3],
             feedback: [
@@ -3387,6 +3449,7 @@ Later, [Curriculum Mapping Studio](#/course/curriculum-mapping-studio) extends t
               "No: removing an outcome changes what is assessed, so it is a modification.",
               "Yes: handwriting is not part of a geography outcome, so a scribe is an accommodation.",
               "Yes: it changes how the quiz is accessed, not what is assessed.",
+              "No: a simpler case lowers the demand of the task, so it changes the standard and is a modification.",
             ],
             explain: "Accommodations change how learners are assessed; modifications change what is assessed or the standard.",
           },
@@ -3396,7 +3459,7 @@ Later, [Curriculum Mapping Studio](#/course/curriculum-mapping-studio) extends t
             prompt: "What does the audit suggest?",
             options: [
               "The design is balanced, because every outcome has the same weight and the same task.",
-              "The refund outcome should be deleted, because it does not fit the role-play format.",
+              "The refund outcome should be deleted, because the role-play has no till to use.",
               "The role-play should be replaced with a quiz for all four outcomes.",
               "The refund evidence misses its conditions; add a till task with its own criteria.",
             ],
@@ -3413,13 +3476,12 @@ Later, [Curriculum Mapping Studio](#/course/curriculum-mapping-studio) extends t
             type: "order",
             prompt: "Put the steps of an alignment audit in order.",
             items: [
-              "Read every row for empty cells and level drops",
-              "Read every column for monotony and missing formative checks",
-              "List everything in the materials and find its row, to expose orphans",
-              "Prioritise the findings by consequence",
-              "Fix each gap and record the reason in the audit log",
+              "Find the gaps: read rows and columns, run the reverse check and check each summative task's level",
+              "Rank all the findings by their consequences",
+              "Fix the gaps, starting with the highest-ranked",
+              "Record each fix and its reason in the audit log",
             ],
-            explain: "Rows, columns and the reverse check find the gaps; prioritising and logging make the fixes deliberate and reviewable.",
+            explain: "You cannot rank findings until every check has been run; fixes follow the ranking; each fix is logged once it is made, with its reason.",
           },
           {
             type: "fill",
@@ -3458,7 +3520,9 @@ At the moment, volunteers watch an experienced mechanic for one Saturday and the
 
 Your job is to design **aligned practice and assessment for Module 2**: an assessment alignment matrix, practice activities and formative checks, and a summative assessment with a rubric. You may substitute your own module and outcomes if you have a real project, as long as it has at least four outcomes, including at least one that learners must perform.
 
-You are writing for two readers: the workshop lead, who will approve the design, and the experienced volunteers who will run practice and assessment. Where the brief is unclear, state your assumption rather than inventing facts about Wheelhouse.`,
+You are writing for two readers: the workshop lead, who will approve the design, and the experienced volunteers who will run practice and assessment. Where the brief is unclear, state your assumption rather than inventing facts about Wheelhouse.
+
+**How this is judged.** The capstone, scored against the rubric below, is the summative evidence for this course's objectives on designing practice, writing items and rubrics, constructing a matrix and revising an assessment. Use this decision rule: your design meets the standard when no criterion is at Developing and Alignment of evidence is at Proficient or above. Record your scores and the result in the last milestone.`,
     requirements: [
       "An assessment alignment matrix with one row per module outcome and all eight template columns completed, with weights adding up to 100% and any outcome that must be met in full clearly marked",
       "A practice plan for every outcome that ends under the summative conditions, including a fading sequence for at least two outcomes and spaced retrieval for at least one",
@@ -3530,6 +3594,16 @@ You are writing for two readers: the workshop lead, who will approve the design,
           "The audit log has at least four entries, each with a gap type and a reason",
         ],
       },
+      {
+        id: "self-score-against-the-rubric",
+        title: "Self-score against the rubric and record the result",
+        description: "About 15 minutes. Score your design against each rubric criterion, quoting the part of your work that justifies each level. Apply the decision rule from the brief and record the result with the date. If you can, ask a colleague to score one criterion independently and compare.",
+        checks: [
+          "Every rubric criterion has a level and a quoted piece of evidence from your design",
+          "The decision rule is applied: no criterion at Developing, and Alignment of evidence at Proficient or above",
+          "Every criterion below Excellent has one planned revision",
+        ],
+      },
     ],
     testCases: [
       {
@@ -3562,32 +3636,32 @@ You are writing for two readers: the workshop lead, who will approve the design,
       {
         criterion: "Alignment of evidence",
         levels: {
-          excellent: "Every summative task matches its outcome's performance, level and conditions, with separate criteria per outcome and weights justified by safety and importance.",
-          proficient: "Evidence matches most outcomes; one task sits slightly below an outcome's level or conditions, or weights are not fully justified.",
-          developing: "Several outcomes are assessed with evidence below their level, or the design relies on recall of part names.",
+          excellent: "Every summative task matches its outcome's performance, level and conditions; each outcome has its own criteria; each weight has a stated reason linked to safety or importance.",
+          proficient: "All but one summative task match their outcome's performance, level and conditions, or one weight has no stated reason.",
+          developing: "Two or more outcomes are assessed below their level or conditions, or the design relies on recall of part names.",
         },
       },
       {
         criterion: "Practice design",
         levels: {
-          excellent: "Practice rehearses each outcome's own performance, fades to the summative conditions, and includes well-placed spaced retrieval and formative checks with clear follow-up.",
-          proficient: "Practice matches the outcomes and fades, but spacing or the follow-up to formative checks is thin.",
+          excellent: "Every outcome's last practice matches the summative conditions; spaced retrieval appears for at least one outcome; every formative check names who acts on the result and what they do.",
+          proficient: "Every outcome's last practice matches the summative conditions, but spaced retrieval is missing or one or two formative checks do not name who acts.",
           developing: "Practice is mostly watching or recall, scaffolds stay in place until the assessment, or formative checks are missing.",
         },
       },
       {
         criterion: "Selected-response item quality",
         levels: {
-          excellent: "Items use scenario stems, pass the cover test, have parallel options and distractors built from the listed mistakes, with keys spread across positions.",
-          proficient: "Items are sound, with one or two minor weaknesses such as a slightly longer key or one weak distractor.",
+          excellent: "Every item uses a scenario stem, passes the cover test, has options within about 10 characters of each other and distractors from the listed mistakes; keys are spread across positions.",
+          proficient: "Every item passes the cover test, but one or two items have a key more than 10 characters longer than any other option, or a distractor not drawn from a listed mistake.",
           developing: "Items test definitions only, or contain cues such as \"all of the above\", grammatical giveaways or implausible distractors.",
         },
       },
       {
         criterion: "Performance task and rubric",
         levels: {
-          excellent: "The GRASPS brief is complete, the task bank samples the outcomes' range, descriptors are observable and parallel, and the calibration plan is practical.",
-          proficient: "The brief and rubric are usable; a few descriptors use vague wording or the task bank is small.",
+          excellent: "The brief states all six GRASPS elements; the task bank has at least two versions with different cases; every descriptor is observable and parallel; the calibration plan names the samples, the markers and how disagreements are resolved.",
+          proficient: "The brief states all six GRASPS elements and the rubric has at least four criteria, but up to two descriptors are not observable, or the task bank has one version.",
           developing: "The brief leaves conditions or standards unclear, or the rubric relies on empty comparatives.",
         },
       },
@@ -3595,7 +3669,7 @@ You are writing for two readers: the workshop lead, who will approve the design,
         criterion: "Validity, fairness and access",
         levels: {
           excellent: "Construct-irrelevant barriers are found and removed without lowering the standard, and accommodations and modifications are correctly distinguished.",
-          proficient: "Main barriers are addressed; one demand that is not part of the outcome remains or one adjustment is misclassified.",
+          proficient: "At least three barriers are removed, but one demand that is not part of the outcome remains or one adjustment is misclassified.",
           developing: "Barriers such as reading load or noise are not considered, or the standard is lowered to make the assessment accessible.",
         },
       },
@@ -3603,12 +3677,12 @@ You are writing for two readers: the workshop lead, who will approve the design,
         criterion: "Audit and revision",
         levels: {
           excellent: "The audit uses rows, columns and a reverse check, prioritises by consequence and logs real changes with reasons.",
-          proficient: "The audit is complete and the log meets the minimum, but some reasons are thin.",
-          developing: "The audit is partial or a formality, and the log records few or cosmetic changes.",
+          proficient: "The audit uses rows, columns and a reverse check and the log has four entries, but one or more entries give no reason.",
+          developing: "The audit skips the rows, the columns or the reverse check, or the log has fewer than four entries or records only cosmetic changes.",
         },
       },
     ],
-    estimatedMinutes: 225,
+    estimatedMinutes: 240,
     stretch: [
       "Store your matrix as a JavaScript array and run your findUnassessedOutcomes function on it, then extend the function to flag outcomes that are assessed but never practised",
       "Pilot your selected-response items with three people, record which distractors they chose, and rewrite any distractor nobody picked",
@@ -3681,7 +3755,7 @@ You are writing for two readers: the workshop lead, who will approve the design,
         prompt: "What is the main threat to validity?",
         options: [
           "A construct-irrelevant barrier: the missing editor adds an unrelated demand",
-          "Construct underrepresentation: the test asks for too few functions to sample the outcome",
+          "Construct underrepresentation: without an editor, the test samples too few functions",
           "A reliability problem: markers may disagree",
           "There is no threat, because writing code by hand is harder",
         ],
@@ -3719,14 +3793,14 @@ You are writing for two readers: the workshop lead, who will approve the design,
         options: [
           "Test the checklist more often, so staff can recite all five points without hesitation",
           "Have staff judge real websites for sample questions, with reasons and feedback",
-          "Show a video of a librarian explaining the checklist",
+          "Show a video of a librarian applying the checklist to a website",
           "Print the checklist on a poster in the staff room",
         ],
         answer: 1,
         feedback: [
           "Perfect recall of the checklist is still recall, not evaluation.",
           "Correct: staff practise the outcome's own performance, judging real sources and giving reasons.",
-          "Watching an explanation is re-exposure, not practice of evaluating.",
+          "Watching someone else judge a website is re-exposure, not practice of evaluating.",
           "A poster may help as a job aid, but it is not practice.",
         ],
         explain: "Practice should rehearse the outcome's performance at its level, here judging real websites with reasons.",
@@ -3738,7 +3812,7 @@ You are writing for two readers: the workshop lead, who will approve the design,
         options: [
           "Re-show the day-1 slides each week so the procedure stays fresh in everyone's mind",
           "Hand out the procedure leaflet again at the end of the month",
-          "Use a few minutes weekly for no-notes questions and demonstrations, with feedback",
+          "Run weekly no-notes questions and demos with feedback, so that staff recall it",
           "Add a long written test at the end of day 1 so that staff take the procedure seriously",
         ],
         answer: 2,
@@ -3758,17 +3832,23 @@ You are writing for two readers: the workshop lead, who will approve the design,
       },
       {
         type: "multi",
-        prompt: "A quiz item reads: \"Fire alarms:\" with options \"A. Evacuate using the nearest safe exit, closing doors behind you and helping visitors, as the fire plan describes\", \"B. Finish the session\", \"C. Collect your belongings\", \"D. All of the above\". Which changes would most improve it? Select all that apply.",
+        prompt: "A quiz contains the item shown. Which changes would most improve it? Select all that apply.",
+        language: "text",
+        code: `Fire alarms:
+A. Evacuate using the nearest safe exit, closing doors behind you and helping visitors, as the fire plan describes
+B. Finish the session
+C. Collect your belongings
+D. All of the above`,
         options: [
-          "Add a fifth option to make guessing harder",
-          "Rewrite the stem as one clear question, such as \"A fire alarm sounds during a training session. What should you do first?\"",
-          "Move the key to option D so that it is less predictable",
-          "Replace \"All of the above\" with a distractor based on a real mistake, and make the options similar in length",
+          "Add a fifth option, so that a learner who guesses is right less often",
+          "Rewrite the stem as one clear question about what to do first",
+          "Move the key to the last position so that it is less predictable",
+          "Replace \"All of the above\" with a real mistake and make options parallel",
         ],
         answers: [1, 3],
         feedback: [
           "Another option does not fix the problems already present.",
-          "Yes: \"Fire alarms:\" poses no problem, so learners must guess what is being asked.",
+          "Yes: \"Fire alarms:\" poses no problem, so learners must guess what is being asked. A stem such as \"A fire alarm sounds during a training session. What should you do first?\" fixes this.",
           "Moving the key does nothing about the unclear stem or the longest-option cue.",
           "Yes: \"All of the above\" is a cue, and the key is much longer and more detailed than the other options.",
         ],
@@ -3798,7 +3878,7 @@ You are writing for two readers: the workshop lead, who will approve the design,
         scenario: "An adult literacy course assesses the outcome \"Read a short workplace notice and answer questions about its main points.\" A learner asks for the notice to be read aloud to her.",
         prompt: "How should this request be treated?",
         options: [
-          "As an accommodation, because reading aloud never changes what is assessed",
+          "As an accommodation, because reading aloud changes access, not what is assessed",
           "As a universal design feature, to be offered to every learner",
           "As unnecessary, because the learner can ask questions instead",
           "As a modification, because reading is the outcome being assessed",
@@ -3817,13 +3897,46 @@ You are writing for two readers: the workshop lead, who will approve the design,
         prompt: "Put these steps for building an assessment alignment matrix in order.",
         items: [
           "Enter the module outcomes with IDs and classify each Bloom level",
-          "Choose summative evidence and criteria for each outcome",
-          "Set weights from each outcome's importance to the long-term goal",
+          "Choose summative evidence, criteria and weights for each outcome",
           "Design a formative check for each outcome that previews the criteria",
           "Plan practice that fades to the summative conditions",
           "Audit rows and columns and record assumptions",
         ],
-        explain: "Backward design runs from results, to evidence and weights, to formative checks, to practice, and finishes with an audit.",
+        explain: "Backward design runs from results, to evidence with its criteria and weights, to formative checks that preview those criteria, to practice that works back from the checks, and finishes with an audit.",
+      },
+      {
+        type: "short",
+        prompt: "A library's outcome for new desk staff is \"Decide whether a visitor can borrow an item, using the loan rules on the desk card.\" The card says: reference books cannot be borrowed; members with fines over £5 cannot borrow until they pay; temporary cards allow up to three loans. New staff often lend reference books, ignore fines and refuse temporary-card holders. Write a multiple-choice item for this outcome: a scenario stem, a key and three distractors built from these mistakes.",
+        modelAnswer: "Stem: \"A visitor with a temporary card, no fines and two books on loan asks to borrow a reference atlas. What should you do?\" A. Lend the atlas, because the card allows up to three loans. B. Refuse, because temporary-card holders cannot borrow anything. C. Explain that reference books cannot be borrowed and decline the loan. D. Ask the visitor to clear any fines first, then lend the atlas. Key: C. Each distractor is one of the listed mistakes: lending a reference book, refusing a temporary card, and applying the fines rule where it does not apply.",
+        keyPoints: [
+          "The stem is a realistic case that calls for the loan decision and can be answered with the options covered",
+          "Exactly one option is correct under the desk card's rules",
+          "Each distractor comes from one of the listed mistakes",
+          "Options are parallel in length and form, with no \"all of the above\" or grammatical cue",
+        ],
+      },
+      {
+        type: "short",
+        prompt: "A delivery company's outcome for call-centre staff is \"Explain a delayed delivery to a customer on the phone and agree a next step within policy.\" Write a Not yet descriptor and a Meets descriptor for the rubric criterion \"Agreeing a next step\".",
+        modelAnswer: "Not yet: ends the call without a next step, or offers one the customer has not agreed to or that the policy does not allow. Meets: offers at least one option the policy allows, such as a new delivery date or a refund, confirms which one the customer chooses and repeats it back before ending the call.",
+        keyPoints: [
+          "Both descriptors name behaviour an assessor could hear on the call",
+          "The two levels describe the same aspects, so the difference between them is clear",
+          "Neither descriptor relies on empty comparatives such as \"good\" or \"clear\"",
+          "Meets reflects the outcome's standard, including staying within policy",
+        ],
+      },
+      {
+        type: "short",
+        prompt: "A bank's outcome for new branch staff is \"Help a customer set up mobile banking on their own phone, without handling the phone or seeing the customer's passcode.\" Complete one alignment matrix row for it: level, practice activities, formative check, summative assessment, and evidence and criteria.",
+        modelAnswer: "Level: Apply. Practice: role-plays with a colleague acting as the customer, first with the setup guide and a coach prompting, then with the guide only, then with no prompts, as in the assessment. Formative check: a coach observes one role-play, marks it against the summative checklist and tells the learner which steps to repeat. Summative assessment: an observed role-play with a trained colleague using a test phone. Evidence and criteria: the customer completes setup on their own phone; the staff member never touches the phone or sees the passcode; each instruction is one step the customer can follow; setup finishes within the appointment time.",
+        keyPoints: [
+          "The level matches the outcome's performance (Apply: carrying out a procedure with a customer)",
+          "Practice rehearses the same performance and fades to the summative conditions",
+          "The formative check uses the summative criteria and says who acts on the result",
+          "The summative evidence is an observed performance, not a recall quiz",
+          "The criteria are observable and include the security condition from the outcome",
+        ],
       },
     ],
   },

@@ -9,7 +9,7 @@ export default {
 
 This course treats practice as something you design. Module 1 sets out what makes practice work: active effort rather than exposure, alignment with the performance you actually want, and a level of difficulty that keeps learners succeeding most of the time while still making them think. Module 2 turns to retrieval-based activities: low-stakes quizzes, well-written recall prompts and flashcards, and generative tasks such as self-explanation and teach-back. Module 3 shows how to move learners from studying worked examples to solving problems on their own through completion problems, fading and contrasting cases.
 
-Module 4 covers how to mix practice: when interleaving helps, when it does not, and how to build an interleaved problem set, including a short JavaScript exercise. Module 5 builds feedback loops into practice with sensible feedback timing, progressive hints and self-checking. Module 6 brings everything together into a practice sequence for a unit, and shows you how to pilot it and use simple data to improve it.
+Module 4 covers how to mix practice: when interleaving helps, when it does not, and how to build an interleaved problem set. Modules 4 and 6 include three short, optional JavaScript exercises, each with a no-code route. Module 5 builds feedback loops into practice with sensible feedback timing, progressive hints and self-checking. Module 6 brings everything together into a practice sequence for a unit, and shows you how to pilot it and use simple data to improve it.
 
 Every teaching lesson labels its claims as **Established**, **Contested** or **Unsupported**. The capstone asks you to build, pilot and revise a complete practice-activity set for a unit you teach or study.`,
   school: "education",
@@ -56,6 +56,7 @@ Every teaching lesson labels its claims as **Established**, **Contested** or **U
     knowledge: [
       "Familiar with retrieval practice and the testing effect",
       "A unit or topic you teach, train or study, to apply the ideas to",
+      "Optional: able to read and write simple JavaScript (functions, loops, arrays, objects) for three optional exercises, each of which also has a no-code route",
     ],
   },
   resources: [
@@ -236,7 +237,7 @@ He redesigns the session:
 3. **Role-play in pairs.** Three short calls each, with a partner using a checklist to give feedback (30 minutes).
 4. **Targeted repeat.** Each trainee replays the step they found hardest (12 minutes).
 
-Production minutes rise from about 10 to about 45, and every task targets a part of the real job. The expert model is still there, but it now serves the practice.
+Production minutes rise from about 10 to roughly 35 to 45, depending on whether you count time spent giving checklist feedback to a partner, and every task targets a part of the real job. The expert model is still there, but it now serves the practice.
 
 ## Real-world applications
 
@@ -723,7 +724,7 @@ Next week she will check each part again.
             prompt: "How should the designer describe this difficulty?",
             options: [
               "Desirable, because the task matches the target performance exactly, which is what aligned practice should do",
-              "Undesirable: lacking prerequisites, learners search blindly instead of doing the target thinking",
+              "Undesirable, because without the basics learners search blindly instead of doing the target thinking",
               "Desirable: struggling is always good for learning, so learners giving up is simply part of the process",
               "Neither: difficulty has no effect on learning, only the total time spent on the task does",
             ],
@@ -847,7 +848,7 @@ He runs the quiz like this:
               prompt: "Which change would most improve this quiz as a learning activity?",
               options: [
                 "Increase the number of questions and add a time limit so learners work more quickly",
-                "Show an explanation for each answer, and include some items from earlier modules",
+                "Explain each answer, and include earlier modules' items so the retrieval is spaced",
                 "Replace all questions with true-or-false items so learners finish faster",
                 "Make the quiz count towards a certificate so learners take every question seriously",
               ],
@@ -1658,7 +1659,7 @@ Next, he varies the surface while keeping the structure: salaries in a small com
 
 - **Established**: Novices tend to categorise problems by surface features, experts by underlying principles (Chi et al., 1981).
 - **Established**: Comparing two analogous cases side by side promotes an abstract schema and better transfer than studying cases separately (Gick & Holyoak, 1983; Gentner et al., 2003).
-- **Contested**: How large and general the benefit of analysing contrasting cases before instruction is. Schwartz and Bransford (1998) found it helped students learn more from a later lecture, but that is one study, and the benefit will depend on the material and the quality of the cases.`,
+- **Contested**: How large and general the benefit of analysing contrasting cases before instruction is. Schwartz and Bransford (1998) found it helped students learn more from a later lecture, but the evidence comes mainly from one research group and a few small experiments, and the benefit will depend on the material and the quality of the cases.`,
           keyTerms: [
             {
               term: "Surface feature",
@@ -1760,7 +1761,7 @@ Next, he varies the surface while keeping the structure: salaries in a small com
             prompt: "Why can studying worked examples be more productive for novices than solving the same problems from scratch?",
             options: [
               "Worked examples are shorter than problems, so learners finish sooner and have more time left over for other topics",
-              "Novices solving problems unaided often search in ways that use up the working memory needed to learn the pattern",
+              "Unaided novices often search in ways that use up working memory, so they have little left to learn the pattern",
               "Novices do not need to practise at all once they have seen a clear, complete example",
               "Problems are only useful for experts, who already know which method each one needs",
             ],
@@ -1951,7 +1952,7 @@ She warns the class that the new homework will feel harder and that they may get
 const blocked = ["A", "A", "A", "B", "B", "B", "C", "C", "C"];
 const mixed = ["A", "B", "C", "A", "B", "C", "A", "B", "C"];
 console.log(countSwitches(blocked), countSwitches(mixed));`,
-            prompt: "This function counts how many times the problem type changes from one item to the next. What does the program print?",
+            prompt: "This function counts how many times the problem type changes from one item to the next. What does the program print? (No-code route: count the type changes in each list by hand. The program prints the two counts, separated by a space.)",
             accept: ["2 8"],
             explain: "The blocked sequence changes type only twice (A to B, then B to C), so learners decide which method to use only twice in nine items. The interleaved sequence changes type at every one of its eight transitions, so every item demands that decision. That decision is what interleaving trains.",
           },
@@ -1964,7 +1965,7 @@ console.log(countSwitches(blocked), countSwitches(mixed));`,
                 "Remove the hardest claim types from the practice until trainees' scores recover",
                 "Let each trainee choose the order of practice they prefer, so they stay motivated",
                 "Switch back to blocked practice, because the lower practice scores show interleaving is not working here",
-                "Keep the interleaved practice, judge it by a delayed test, and explain to trainees why it feels harder",
+                "Keep interleaving, since gains often show later; test after a delay and explain why it feels harder",
               ],
               answer: 3,
               feedback: [
@@ -2091,7 +2092,9 @@ The result is R1, T1, R2, T2, R3, Z1: every neighbour differs, and the items wit
             type: "code",
             language: "javascript",
             title: "Interleave a problem set",
-            prompt: `Write \`interleave(groups)\`. \`groups\` is an object whose keys are problem types and whose values are arrays of problem IDs, for example \`{ rectangle: ["R1", "R2"], triangle: ["T1"] }\`.
+            prompt: `**Optional coding extension.** No-code route: apply the greedy rule by hand to four rectangle, three triangle and two circle problems (R1 to R4, T1 to T3, C1 to C2), listed in that order. Check your order against this answer: R1, T1, R2, T2, R3, C1, R4, T3, C2.
+
+Write \`interleave(groups)\`. \`groups\` is an object whose keys are problem types and whose values are arrays of problem IDs, for example \`{ rectangle: ["R1", "R2"], triangle: ["T1"] }\`.
 
 Return one array containing every problem ID exactly once, such that:
 
@@ -2882,7 +2885,7 @@ Two patterns stand out. Four of the seven errors are knowledge gaps, two on back
               prompt: "A learner predicts 90% on a practice test and scores 60%. According to Hacker et al. (2000), what pattern does this fit, and what should they do?",
               options: [
                 "All students overestimate equally, whatever their ability, so the prediction step is pointless and can be dropped",
-                "Lower performers tend to overestimate; they should judge readiness by practice-test results, not feelings",
+                "Lower performers tend to overestimate, so they should judge readiness by test results, not feelings",
                 "The test must have been unfair or badly written, so the score should be ignored and the prediction trusted",
                 "The learner is a poor student and should give up on this subject and choose another",
               ],
@@ -3124,7 +3127,7 @@ Luis adds two decision points. After session 3, if fewer than about 70% of learn
               prompt: "Why does Luis schedule retrieval quizzes on the unit in weeks 6 and 10?",
               options: [
                 "Because the unit was not finished in time and the remaining content needed covering",
-                "Learners need the skill later, and spaced review supports long-term retention",
+                "Because learners need the skill later, and spaced review supports retention",
                 "To give each learner a grade on the unit for their end-of-course certificate",
                 "Because interleaving requires exactly two reviews of every unit once it has ended",
               ],
@@ -3227,7 +3230,9 @@ He changes one thing per item, labels the new version, and will pilot it again w
             type: "code",
             language: "javascript",
             title: "Calculate item difficulty and flag items",
-            prompt: `Pilot results are stored as an array of learners. Each learner is an array of 1s (correct) and 0s (incorrect), one per item, in the same order.
+            prompt: `**Optional coding extension.** No-code route: put the pilot scores in a spreadsheet with one row per learner and one column per item, enter \`=AVERAGE(...)\` under each column to get its difficulty, and flag any item below your lower or above your upper threshold.
+
+Pilot results are stored as an array of learners. Each learner is an array of 1s (correct) and 0s (incorrect), one per item, in the same order.
 
 1. Write \`itemDifficulty(scores)\` that returns an array with the proportion of learners who got each item right, rounded to 2 decimal places (use \`Math.round(p * 100) / 100\`).
 2. Write \`flagItems(scores, low, high)\` that returns the **item numbers, starting at 1**, whose difficulty is below \`low\` or above \`high\`.
@@ -3404,7 +3409,7 @@ Answer each prompt from memory before checking the module. Write your answers, t
 - [Misconception Diagnosis](#/course/misconception-diagnosis): build on the error analysis from your pilots.
 - [Learning Transfer Research](#/course/learning-transfer-research): explore why skills do and do not transfer to new settings.
 - [Evaluating Learning Interventions](#/course/evaluating-learning-interventions): move from small pilots to more rigorous evaluation.
-- [Design an Evidence Informed Lesson](#/course/design-an-evidence-informed-lesson): bring the whole track together in one lesson design.
+- [Design an Evidence-Informed Lesson](#/course/design-an-evidence-informed-lesson): bring the whole track together in one lesson design.
 
 To apply these ideas to whole courses and live teaching, browse the [Instructional Design track](#/courses?track=Instructional%20Design) and [Teaching & Facilitation](#/courses?track=Teaching%20%26%20Facilitation).`,
           keyTerms: [
@@ -3989,7 +3994,7 @@ The Academy cannot inspect your pack. Use the milestones' checks, the test cases
       },
       {
         type: "multi",
-        prompt: "Which of these claims would this course label as **Established**? Select all that apply.",
+        prompt: "Which of these claims would this course label as Established? Select all that apply.",
         options: [
           "Interleaving improves learning for every kind of material",
           "Practice alone, given enough hours, explains expert performance",

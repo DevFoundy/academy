@@ -73,7 +73,7 @@ function renderHeader() {
   const sync = account.syncStatus().sync;
   const avatar = avatarHtml({ profile, name, photoUrl: profile.avatar === "photo" ? mediaUrl(store.key(), "avatar") : null, googleUrl: signedIn ? user?.photoURL : null, size: 30 });
   $("#nav-actions").innerHTML = `
-    <button class="search-trigger" type="button" data-open-search aria-label="Search courses and lessons (Ctrl+K)">${icon.search}<span>Search courses…</span><kbd>⌘K</kbd></button>
+    <button class="search-trigger" type="button" data-open-search>${icon.search}<span>Search courses…</span> <kbd>⌘K</kbd><span class="sr-only"> (or Ctrl+K): courses and lessons</span></button>
     <button class="icon-btn" type="button" data-theme-toggle>${icon.moon}${icon.sun}</button>
     ${
       signedIn

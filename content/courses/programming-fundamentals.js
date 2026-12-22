@@ -185,17 +185,17 @@ console.log("Remove the tea bag");
               type: "single",
               prompt: "A learner types `Console.log(\"Hello\");` and the program stops with an error. What is the most likely reason?",
               options: [
-                "JavaScript is case-sensitive, so Console is a different name from console",
-                "The computer is busy and should be restarted",
-                "console.log can only print numbers",
-                "The text needs to be shorter",
+                "JavaScript is case-sensitive: Console is not console",
+                "console.log needs single quotes around the text, not double quotes",
+                "A semicolon is not allowed at the end of a console.log call",
+                "The browser blocks console output until the whole page has loaded",
               ],
               answer: 0,
               feedback: [
                 "Correct: console and Console are different names, and only console exists.",
-                "The computer did exactly what it was told; the instruction names something that doesn't exist.",
-                "console.log prints text, numbers and other values.",
-                "Length has nothing to do with it; the name is wrong.",
+                "Single and double quotes both make strings in JavaScript, so the quote style is not the problem.",
+                "Semicolons are allowed, and common, at the end of a statement; the error comes from the name.",
+                "Console output does not wait for the page; the program stopped because Console is not a known name.",
               ],
               explain: "Computers follow instructions exactly. A one-letter difference in a name is a different instruction.",
             },
@@ -204,17 +204,17 @@ console.log("Remove the tea bag");
               scenario: "You need a program that works out the total cost of a shopping list, adds 10% tax and prints a receipt. You are not sure where to start.",
               prompt: "Which first step reflects decomposition?",
               options: [
-                "Split the task into smaller steps: add up the prices, work out the tax, add them, print the result",
-                "Start typing code and fix problems as they appear",
+                "Split it into steps: add the prices, work out the tax, add them, print",
+                "Start typing code straight away and fix each problem as it appears on screen",
                 "Look for a single built-in command that prints receipts",
-                "Write the whole program as one long statement",
+                "Write the whole program as one long statement so that no step gets lost",
               ],
               answer: 0,
               feedback: [
                 "Correct: each small step is easy to solve and to check on its own.",
                 "Typing without a plan usually means rewriting later, because you discover the steps by accident.",
                 "Languages don't come with a receipt command; you build it from smaller steps.",
-                "One long statement is hard to write, read and check.",
+                "One long statement is hard to write, read and check; separate steps are easier to get right.",
               ],
               explain: "Decomposition turns one hard problem into several easy ones that you can solve and test separately.",
             },
@@ -511,18 +511,18 @@ console.log("Total fruit: " + total);
             prompt: "What is the best fix?",
             options: [
               "Declare total with let, because its value has to change",
-              "Remove the declaration so total is never declared",
+              "Remove the const keyword so total becomes an undeclared global variable",
               "Change the + to a - so the value stays the same",
               "Wrap the update in quotation marks",
             ],
             answer: 0,
             feedback: [
               "Correct: let is for names whose value changes; const is for names that never get a new value.",
-              "Using a name that was never declared causes a different error, or a hidden bug in older code.",
+              "Using a name that was never declared causes a ReferenceError in modern code, or a hidden global bug in older code.",
               "Any reassignment of a const fails, whatever the operator, and subtracting gives the wrong total.",
               "That would turn the code into a string literal, so the total would never be updated.",
             ],
-            explain: "const prevents reassignment, which is exactly what a running total needs. Use let for values that change.",
+            explain: "const prevents reassignment, but a running total has to be reassigned on every update. Use let for values that change.",
           },
           {
             type: "multi",
@@ -530,14 +530,14 @@ console.log("Total fruit: " + total);
             options: [
               "typeof \"3.5\" is \"string\"",
               "0.1 + 0.2 prints exactly 0.3",
-              "true and false are the only boolean values",
+              "\"5\" * 2 is \"52\", because * joins strings",
               "typeof null is \"object\" because of a historical quirk",
             ],
-            answers: [0, 2, 3],
+            answers: [0,3],
             feedback: [
               "Yes: quotation marks make it a string.",
               "No: it prints 0.30000000000000004 because 0.1 can't be stored exactly in binary.",
-              "Yes: booleans have exactly two values.",
+              "No: only + joins strings. * converts \"5\" to a number, so the result is the number 10.",
               "Yes: it's a long-standing quirk kept for compatibility.",
             ],
             explain: "Types come from how a value is written, not what it looks like. Decimal arithmetic in binary is approximate, and typeof null is a known exception.",
@@ -690,17 +690,17 @@ console.log(a > b, a > "9", a == 10, a === 10);`,
               type: "single",
               prompt: "A program has `if (role = \"admin\") { ... }`. What actually happens?",
               options: [
-                "role is set to \"admin\" and the block always runs",
-                "The block runs only if role is \"admin\"",
-                "The block never runs",
-                "JavaScript automatically corrects it to ===",
+                "role becomes \"admin\" and the block always runs",
+                "The block runs only if role already equals \"admin\", as with ===",
+                "A SyntaxError stops the program, because = is not allowed in a condition",
+                "The block is skipped, because an assignment has no true or false value",
               ],
               answer: 0,
               feedback: [
                 "Correct: = assigns, and a non-empty string counts as true, so the condition always passes and every user is now an admin.",
                 "That's what === would do. A single = assigns instead of comparing.",
-                "The assigned value \"admin\" counts as true, so the block does run.",
-                "JavaScript never rewrites your code; it does exactly what you wrote.",
+                "JavaScript accepts an assignment inside if (...); that's why this bug is easy to miss.",
+                "The assignment produces the assigned value, \"admin\", which counts as true, so the block does run.",
               ],
               explain: "A single = is assignment. To compare, use ===.",
             },
@@ -879,16 +879,16 @@ The function below is supposed to return the right price for any age, but the co
               type: "single",
               prompt: "In an if / else if / else chain, two conditions are both true. Which blocks run?",
               options: [
-                "Only the block of the first true condition",
-                "Both blocks, in order",
-                "Only the block of the last true condition",
-                "Neither, because the conditions conflict",
+                "Just the first one whose condition is true",
+                "Both blocks, in the order they appear in the chain",
+                "Only the last true one, because later conditions override earlier ones",
+                "Neither, because JavaScript rejects conditions that overlap",
               ],
               answer: 0,
               feedback: [
                 "Correct: the chain stops at the first true condition.",
                 "That would happen with separate if statements, not an else if chain.",
-                "JavaScript checks from the top and stops at the first match.",
+                "JavaScript checks from the top and stops at the first match; later conditions are never checked.",
                 "Overlapping conditions are allowed; the first match wins.",
               ],
               explain: "An else if chain runs at most one block: the first whose condition is true.",
@@ -897,13 +897,18 @@ The function below is supposed to return the right price for any age, but the co
               type: "scenario",
               scenario: "A shop gives free shipping on orders of 50 or more. The code is `if (total > 50) { shipping = 0; }`. You test with totals of 20 and 80 and both work.",
               prompt: "Which test would reveal the bug?",
-              options: ["A total of exactly 50", "A total of 1000", "A total of 0", "A total of 79"],
+              options: [
+                "A total of exactly 50",
+                "A very large total such as 1000",
+                "A total of 0",
+                "A total of 49.99, just under the limit",
+              ],
               answer: 0,
               feedback: [
                 "Correct: 50 should get free shipping, but 50 > 50 is false. The condition needs >=.",
                 "1000 is far from the boundary and behaves correctly.",
                 "0 correctly pays shipping, so it doesn't reveal the bug.",
-                "79 is inside the free range and behaves correctly.",
+                "49.99 should pay shipping, and it does, so this test passes. The bug sits on the value 50 itself.",
               ],
               explain: "Bugs in comparisons hide at the boundary. Test the exact value where the rule changes.",
             },
@@ -1097,15 +1102,15 @@ function canBook(age, hasCard) {
             type: "single",
             prompt: "Why do most JavaScript style guides recommend === over ==?",
             options: [
-              "=== never converts types, so its result is predictable",
-              "=== runs much faster on all computers",
+              "=== compares without converting types",
+              "=== runs much faster, which matters in large loops",
               "== has been removed from modern JavaScript",
               "=== can compare more kinds of values",
             ],
             answer: 0,
             feedback: [
-              "Correct: strict equality only returns true when type and value both match.",
-              "Speed is not the reason; predictability is.",
+              "Correct: strict equality only returns true when type and value both match, so its result is predictable.",
+              "Speed is not the reason; any difference is tiny. Predictability is the reason.",
               "== still works; it's just easy to misuse.",
               "Both operators can compare any values.",
             ],
@@ -1353,17 +1358,17 @@ Use a \`while\` loop. Make sure something inside the loop changes \`saved\`, or 
               scenario: "A learner's page freezes when they run their code: `let i = 0; while (i < 5) { console.log(i); }`",
               prompt: "What is wrong?",
               options: [
-                "Nothing changes i inside the loop, so i < 5 stays true forever",
+                "Nothing in the loop changes i",
                 "console.log can't print numbers inside a loop",
                 "The condition should use = instead of <",
-                "while loops can only run up to 4 times",
+                "i should start at 1",
               ],
               answer: 0,
               feedback: [
-                "Correct: without i = i + 1 (or similar), the condition never becomes false.",
+                "Correct: without i = i + 1 (or similar), i < 5 stays true forever.",
                 "console.log prints numbers fine; the problem is the loop never ends.",
                 "= would assign, not compare, and wouldn't fix the missing update.",
-                "There's no such limit; loops run as long as the condition is true.",
+                "Starting at 1 changes nothing: i still never changes, so the loop still never ends.",
               ],
               explain: "Every loop needs something in its body that moves it towards making the condition false.",
             },
@@ -1530,17 +1535,17 @@ The loop is already written. You need to add the check and update the accumulato
               type: "single",
               prompt: "A function is meant to add up all the prices in a basket, but it always returns just the last price. What is the most likely cause?",
               options: [
-                "The total variable is created inside the loop, so it resets every iteration",
-                "The loop runs too many times",
-                "+= only works with whole numbers",
-                "The prices should be added in reverse order",
+                "total is created inside the loop, so it resets each time",
+                "The loop starts at index 1, so it skips the first price in the basket",
+                "+= replaces the stored value instead of adding to it when used on numbers",
+                "The return statement is inside the loop, so it returns on the first pass",
               ],
               answer: 0,
               feedback: [
                 "Correct: an accumulator must be created once, before the loop.",
-                "Extra iterations wouldn't produce exactly the last price.",
-                "+= works with any numbers, including decimals.",
-                "Addition gives the same total in any order.",
+                "Skipping the first price would give the sum of the others, not just the last price.",
+                "+= adds to the existing value: total += price means total = total + price.",
+                "Returning on the first pass would give the first price, not the last one.",
               ],
               explain: "If the accumulator is reset on each iteration, only the final value survives.",
             },
@@ -1735,17 +1740,17 @@ function reverseText(text) {
             scenario: "You need to keep asking a game player for a move until they choose a valid square. You don't know how many tries it will take.",
             prompt: "Which loop fits best?",
             options: [
-              "A while loop, because you only know when to stop, not how many times to repeat",
-              "A for loop counting from 1 to 10",
-              "No loop: copy the question code ten times",
-              "A for loop counting down from 10 to 0",
+              "A while loop: you know when to stop, not how many times",
+              "A for loop from 1 to 10, since ten tries is enough for most players",
+              "A for loop counting down from 10, so the player sees the tries remaining",
+              "No loop: repeat the question code once for each square on the board",
             ],
             answer: 0,
             feedback: [
               "Correct: while loops suit \"repeat until something changes\".",
-              "A fixed count of 10 might be too many or too few.",
-              "Copying code is error-prone and still gives a fixed number of tries.",
+              "A fixed count of 10 might be too many or too few; you can't know in advance.",
               "Counting down is still a fixed number of repetitions.",
+              "Copying code is error-prone and still gives a fixed number of tries.",
             ],
             explain: "Use for when you know how many repetitions you need, and while when you only know the stopping condition.",
           },
@@ -2125,14 +2130,14 @@ function applyDiscount(price, rate) {
               options: [
                 "A ReferenceError, because total only exists inside the function",
                 "It prints 5",
-                "It prints undefined",
+                "It prints undefined, because the function has already finished running",
                 "It prints 0",
               ],
               answer: 0,
               feedback: [
                 "Correct: variables declared inside a function are local to it.",
                 "Outer code can't see variables declared inside a function.",
-                "undefined is printed for declared-but-unset variables; total isn't declared out here at all.",
+                "undefined is printed for declared-but-unset variables; total isn't declared out here at all, so you get an error.",
                 "Variables don't default to 0 in JavaScript.",
               ],
               explain: "Scope is one-way: inner code can see outer variables, but not the other way round.",
@@ -2334,16 +2339,16 @@ function biggestExpense(expenses) {
               type: "single",
               prompt: "`const list = [\"a\", \"b\", \"c\"]; list.push(\"d\");` What happens?",
               options: [
-                "It works: list now has four items, because const only stops reassigning the name",
-                "TypeError, because list was declared with const",
-                "It replaces \"c\" with \"d\"",
-                "Nothing, because const arrays are frozen",
+                "It works: list now has four items",
+                "TypeError, because items can't be added to a const array",
+                "It replaces \"c\" with \"d\", since const fixes the array's length",
+                "Nothing happens, because const arrays are frozen and push is ignored",
               ],
               answer: 0,
               feedback: [
-                "Correct: const prevents list = somethingElse, but the array itself can still change.",
+                "Correct: const only stops you reassigning the name (list = somethingElse); the array itself can still change.",
                 "Only reassigning the name (list = ...) causes that error.",
-                "push adds to the end; it doesn't replace anything.",
+                "push adds to the end; const does not fix the length, so nothing is replaced.",
                 "const does not freeze arrays or objects.",
               ],
               explain: "const fixes which array the name refers to, not the array's contents.",
@@ -2384,6 +2389,20 @@ function biggestExpense(expenses) {
 
 These patterns are so common that arrays have built-in methods for each one: \`map\`, \`filter\` and \`reduce\`. Each takes a **function** describing what to do with one item, and the method takes care of the loop. A function passed to another function like this is called a **callback**.
 
+## A callback is just a function
+
+You can pass any function you have already written, by name and without parentheses:
+
+\`\`\`javascript
+function addTax(price) {
+  return price * 1.5;
+}
+
+console.log([10, 25, 4].map(addTax)); // [15, 37.5, 6]
+\`\`\`
+
+\`map\` calls \`addTax\` for you, once per item. Writing \`addTax()\` with parentheses would call it immediately, with no price. Most code skips the separate name and writes the function in place as an **arrow function**: \`(price) => price * 1.5\` means "take \`price\` and return \`price * 1.5\`". The examples below use that shorter form.
+
 ## map: transform every item
 
 \`\`\`javascript
@@ -2422,6 +2441,18 @@ console.log(total); // 322
 \`\`\`
 
 It takes two arguments: a function and a **starting value**, here 0. The function receives the running result (\`sum\`) and the current item (\`score\`) and returns the new running result. Compare it with the loop version: \`let sum = 0\` is the starting value, and \`sum = sum + score\` is the function body.
+
+Tracing it step by step shows the running result being handed from one call to the next:
+
+| Call | \`sum\` (running result) | \`score\` | Returns |
+| --- | --- | --- | --- |
+| 1 | 0 (the starting value) | 45 | 45 |
+| 2 | 45 | 82 | 127 |
+| 3 | 127 | 67 | 194 |
+| 4 | 194 | 90 | 284 |
+| 5 | 284 | 38 | 322 |
+
+The value returned by the last call, 322, is the result of \`reduce\`.
 
 ## Chaining
 
@@ -2581,15 +2612,15 @@ function stockValue(products) {
             options: [
               "Make vat return amount * 0.2 instead of printing it",
               "Print total with console.log as well",
-              "Convert price with Number() before calling vat",
-              "Declare total with let instead of const",
+              "Convert price with Number() before calling vat, so + adds numbers",
+              "Declare total with let instead of const so it can be updated later",
             ],
             answer: 0,
             feedback: [
               "Correct: vat returns undefined, and price + undefined is NaN.",
               "Printing NaN doesn't fix the calculation.",
-              "price is already a number; the problem is the missing return value.",
-              "let vs const has nothing to do with the NaN.",
+              "price is already a number; the problem is that vat gives back undefined.",
+              "let vs const has nothing to do with the NaN; the value being added is undefined.",
             ],
             explain: "A function that only prints gives back undefined. Calculating functions should return their result.",
           },
@@ -2949,17 +2980,17 @@ The function has three bugs. Use the method from this lesson: run the tests, pic
               type: "single",
               prompt: "Why is `console.log(\"total after loop:\", total)` better than `console.log(total)` when debugging?",
               options: [
-                "With several logs in the output, the label tells you which value is which and where it was printed",
-                "Labelled logs run faster",
+                "The label shows which value is which, and where it was logged",
+                "Labelled logs stay in the console after a reload; unlabelled ones don't",
                 "console.log only works with two arguments",
-                "Labels make the program's result more accurate",
+                "Labels make the logged number more precise, so rounding shows up",
               ],
               answer: 0,
               feedback: [
-                "Correct: unlabelled numbers quickly become impossible to interpret.",
-                "Speed isn't the point; clarity of evidence is.",
+                "Correct: with several logs in the output, unlabelled numbers quickly become impossible to interpret.",
+                "Reloading treats every log the same way; the label only helps you read the output.",
                 "console.log accepts any number of arguments, including one.",
-                "Logging only observes; it doesn't change results.",
+                "Logging only observes; a label doesn't change how the number is stored or shown.",
               ],
               explain: "Debugging output is evidence. Labels make it readable and tie each value to a place in the code.",
             },
@@ -2990,23 +3021,30 @@ The function has three bugs. Use the method from this lesson: run the tests, pic
 Compare these two functions, which do the same thing:
 
 \`\`\`javascript
-function f(a, b) {
+function f(a) {
   let t = 0;
-  for (const x of a) t += x.q * x.p;
-  return t > b ? t * 0.9 : t;
+  for (const x of a) t += x.quantity * x.price;
+  return t > 50 ? t * 0.9 : t;
 }
 \`\`\`
 
 \`\`\`javascript
 const BULK_DISCOUNT_THRESHOLD = 50;
+const BULK_DISCOUNT_RATE = 0.1;
 
 function orderTotal(items) {
-  const subtotal = sumLineTotals(items);
-  return applyBulkDiscount(subtotal);
+  let subtotal = 0;
+  for (const item of items) {
+    subtotal += item.quantity * item.price;
+  }
+  if (subtotal > BULK_DISCOUNT_THRESHOLD) {
+    return subtotal * (1 - BULK_DISCOUNT_RATE);
+  }
+  return subtotal;
 }
 \`\`\`
 
-The first is shorter. It also needs you to work out what \`a\`, \`t\`, \`q\` and \`p\` mean, why the number 0.9 is there and what \`b\` is. The second reads almost like a sentence, and each helper can be understood on its own. Fewer characters doesn't mean simpler. Simple code is code that takes the least effort to *understand*.
+The first is shorter. It also needs you to work out what \`a\`, \`t\` and \`x\` mean, and why the numbers 50 and 0.9 are there. The second reads almost like a sentence, and each helper can be understood on its own. Fewer characters doesn't mean simpler. Simple code is code that takes the least effort to *understand*.
 
 ## Names
 
@@ -3049,8 +3087,9 @@ Anyone who can read JavaScript can see that. Worse, when the code changes and th
 // Prices are stored in whole cents to avoid floating-point rounding errors.
 const priceInCents = 1999;
 
-// The bank's file format puts the newest transaction first, so reverse it.
-const transactions = rawTransactions.reverse();
+// The bank's file format puts the newest transaction first, so reverse a copy.
+// reverse() changes an array in place, so copy first to leave the original alone.
+const transactions = [...rawTransactions].reverse();
 \`\`\`
 
 If you need a comment to explain *what* a block of code does, first try to make the code explain itself: extract the block into a function with a descriptive name.
@@ -3175,16 +3214,16 @@ function receipt(items) {
             type: "single",
             prompt: "`ReferenceError: totalPrice is not defined` appears, but you're sure you declared `totalPrice`. Which is the most likely explanation?",
             options: [
-              "It was declared inside a different block or function, so it's out of scope here, or the name is spelled differently",
-              "The value of totalPrice is 0",
-              "totalPrice was declared with const",
+              "It's out of scope here (declared in another block or function), or misspelled",
+              "The value of totalPrice is 0, and JavaScript treats 0 as not defined",
+              "totalPrice was declared with const, which stops it being read until it is reassigned",
               "The browser needs restarting",
             ],
             answer: 0,
             feedback: [
               "Correct: ReferenceErrors mean the name isn't visible where it's used.",
-              "A variable holding 0 is still defined.",
-              "const variables can be read anywhere in their scope.",
+              "A variable holding 0 is still defined; 0 is falsy, but that is a different idea.",
+              "const variables can be read anywhere in their scope; const only stops reassignment.",
               "The error is about your code, not the browser.",
             ],
             explain: "A ReferenceError means the name doesn't exist at that point, usually because of scope or a typo.",
@@ -3211,8 +3250,8 @@ function receipt(items) {
             scenario: "A function returns wrong totals for some customers. A teammate starts changing operators and loop bounds at random, re-running after each change. After an hour one customer's total is right, but they can't explain why.",
             prompt: "What would have been a better approach?",
             options: [
-              "Reproduce with one specific failing customer, compare expected and actual, form a hypothesis and test it before changing code",
-              "Keep making random changes until every customer's total is right",
+              "Reproduce one failing case, compare expected and actual, then test a hypothesis",
+              "Keep making small random changes, re-running after each, until every customer's total is right",
               "Rewrite the function from scratch without looking at the old one",
               "Remove the customers whose totals are wrong from the data",
             ],
@@ -3423,10 +3462,10 @@ This project brings together every module: values and types, conditions, loops, 
         scenario: "You must write a program that finds the cheapest flight in a list of prices. You haven't started coding.",
         prompt: "Which plan is an algorithm a computer could follow?",
         options: [
-          "Remember the first price as cheapest so far; compare each remaining price and keep it if it is lower; report the cheapest so far at the end",
-          "Look at the list and pick the one that seems lowest",
-          "Sort the prices by feel and take the first",
-          "Ask the user which price is cheapest",
+          "Keep the lowest price seen so far; compare each next price; report it at the end",
+          "Look over the whole list and pick whichever price seems lowest at a glance, then print it",
+          "Sort the prices roughly by feel into cheap and dear groups, then take the first cheap one",
+          "Ask the user to type in which price is the cheapest, then print the value they entered",
         ],
         answer: 0,
         feedback: [
@@ -3509,16 +3548,16 @@ if (orderTotal > 30) {
         scenario: "A function `addItem(item)` pushes into a global array `cart` and also updates a global `cartTotal`. Tests pass when run one at a time but fail when run together.",
         prompt: "What is the most likely cause, and the best improvement?",
         options: [
-          "Each test changes shared global state that the next test sees; make the function take the cart as a parameter and return a result",
-          "Tests can't be run together in JavaScript",
-          "The array should be declared with let instead of const",
-          "push is unreliable when called many times",
+          "Tests share global state; pass the cart in and return a result",
+          "Tests can't run together in JavaScript; each test needs its own separate program",
+          "cart should be declared with let instead of const, because const arrays can't be emptied",
+          "push is unreliable when called many times quickly, so it drops items between tests",
         ],
         answer: 0,
         feedback: [
-          "Correct: side effects on globals connect the tests; a pure function keeps each test independent.",
+          "Correct: each test changes shared global state that the next test sees; a pure function keeps each test independent.",
           "Tests can run together fine when functions don't share hidden state.",
-          "let vs const doesn't change the fact that the same array is shared.",
+          "const arrays can be emptied and changed; const only stops reassignment. Either way, every test would still share the same global array.",
           "push is reliable; the problem is that every call changes the same shared data.",
         ],
         explain: "Global state creates hidden connections between calls. Passing data in and returning results makes behaviour predictable.",
@@ -3568,21 +3607,21 @@ if (orderTotal > 30) {
       },
       {
         type: "multi",
-        prompt: "A function is named `doStuff(d)` and contains `if (d > 7) { fee = d * 0.25; }`. Which changes improve readability? Select all that apply.",
+        prompt: "A function is named `doStuff(d)` and contains `if (d > 7) { fee = d * 0.25; }`. Which changes make it more readable without changing what it does? Select all that apply.",
         options: [
           "Rename the function to calculateLateFee and the parameter to daysOverdue",
           "Replace 7 and 0.25 with named constants such as GRACE_PERIOD_DAYS and DAILY_LATE_FEE",
           "Add the comment // if d is more than 7",
           "Return the fee instead of setting an outside variable",
         ],
-        answers: [0, 1, 3],
+        answers: [0,1],
         feedback: [
-          "Yes: the names now say what the function and value mean.",
-          "Yes: the rules get names and a single place to change.",
-          "No: the comment repeats the code.",
-          "Yes: returning makes the function pure, easier to test and easier to reuse.",
+          "Yes: the names now say what the function and value mean, and the behaviour is unchanged.",
+          "Yes: the rules get names and a single place to change, and the behaviour is unchanged.",
+          "No: the comment repeats the code and adds nothing.",
+          "No: this is often a good change, but it changes behaviour. Code that reads fee afterwards would break, so it is a redesign, not a readability-only change.",
         ],
-        explain: "Descriptive names, named constants and returning results make code clearer. Comments that restate the code don't help.",
+        explain: "Descriptive names and named constants make code clearer without changing what it does. Returning a value instead of setting a variable can be an improvement, but it changes the function's behaviour, so callers must change too.",
       },
       {
         type: "short",

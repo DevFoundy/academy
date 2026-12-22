@@ -67,6 +67,10 @@ You will then specify interactions, feedback and branching precisely enough to b
     { title: "Making Audio and Video Media Accessible (W3C WAI)", url: "https://www.w3.org/WAI/media/av/", note: "Captions, transcripts and audio description for media in lessons" },
     { title: "Web Content Accessibility Guidelines (WCAG) 2.2", url: "https://www.w3.org/TR/WCAG22/", note: "The W3C standard referenced by accessibility annotations" },
     { title: "Universal Design for Learning Guidelines (CAST)", url: "https://udlguidelines.cast.org/", note: "CAST's framework for engagement, representation, and action and expression" },
+    { title: "Mayer, R. E. (2020). Multimedia Learning (3rd ed.). Cambridge University Press", url: "https://doi.org/10.1017/9781316941355", note: "Primary source for the multimedia principles used in Module 3" },
+    { title: "Merrill, M. D. (2002). First principles of instruction. Educational Technology Research and Development, 50(3), 43–59", url: "https://doi.org/10.1007/BF02505024", note: "Primary source for Merrill's First Principles" },
+    { title: "Sweller, J., van Merriënboer, J. J. G., & Paas, F. (2019). Cognitive architecture and instructional design: 20 years later. Educational Psychology Review, 31(2), 261–292", url: "https://doi.org/10.1007/s10648-019-09465-5", note: "Review of cognitive load theory and its design effects" },
+    { title: "Pashler, H., McDaniel, M., Rohrer, D., & Bjork, R. (2008). Learning styles: Concepts and evidence. Psychological Science in the Public Interest, 9(3), 105–119", url: "https://doi.org/10.1111/j.1539-6053.2009.01038.x", note: "The review behind the course's statement that matching teaching to learning styles lacks good evidence" },
   ],
   glossary: [
     { term: "Storyboard", definition: "A frame-by-frame specification of a lesson that sets out what learners see, hear and do on each screen or scene, with notes for the people who will build and review it." },
@@ -181,7 +185,7 @@ On most e-learning projects, the design document is approved first, lesson plans
               { text: "Frame 07: learner drags each item to a bin; on correct drop, bin outline turns solid and a tick appears", category: "Storyboard" },
               { text: "Frame 12 alt text: \"Bar chart: complaints fell each month from January to June\"", category: "Storyboard" },
               { text: "NARRATOR (warm, unhurried): \"Let's start with the problem Sam faced on her first day.\"", category: "Script" },
-              { text: "Pronunciation note: \"Ngozi\" is said en-GOH-zee", category: "Script" },
+              { text: "Voice artist's copy, line 14: NGOZI (en-GOH-zee): \"Welcome to your first shift.\"", category: "Script" },
             ],
             explain:
               "Design documents hold course-wide decisions. Lesson plans hold the sequence, timing and materials for one lesson. Storyboards hold frame-level detail: what appears, what learners do, feedback and accessibility notes. Scripts hold the spoken words and directions for delivering them.",
@@ -812,14 +816,14 @@ Designers often chunk on paper or sticky notes before storyboarding: one note pe
               options: [
                 "Procedural order",
                 "Known to unknown",
-                "Random order, to keep learners alert",
+                "Simple to complex",
                 "Complex to simple",
               ],
               answer: 0,
               feedback: [
                 "Correct: the real task is done in the same order every time, so teaching follows it.",
                 "This can help, but the task's own fixed order is the stronger guide here.",
-                "Random order hides the dependencies in a fixed process.",
+                "Pick, pack and label are not easier and harder cases of one skill; they are steps of one fixed process.",
                 "Starting with complex cases adds load before learners have the basics.",
               ],
               explain: "When a process is always done in the same order, procedural order makes the lesson mirror the job.",
@@ -965,7 +969,7 @@ A quick cognitive load review of a storyboard asks three questions of every fram
           {
             type: "scenario",
             scenario:
-              "A coding bootcamp lesson on writing a loop starts with three frames defining terms, then two frames of syntax rules, then a quiz. Learners never see a program that does anything useful.",
+              "A coding bootcamp lesson on writing a loop starts with three frames defining terms, then two frames of syntax rules, then a narrated demonstration of a loop printing the numbers 1 to 5, then a quiz. Learners never see a program that does anything useful.",
             prompt: "Which of Merrill's principles is most clearly missing?",
             options: [
               "Activation",
@@ -978,7 +982,7 @@ A quick cognitive load review of a storyboard asks three questions of every fram
               "Recalling prior knowledge would help, but the larger gap is the absence of a real task.",
               "Correct: the lesson is built around topics, not around a real task such as processing a list of orders.",
               "Integration matters too, but the lesson first needs a real task to integrate.",
-              "Syntax is presented; what is missing is a real problem that gives it purpose.",
+              "A demonstration is there: the narrated loop shows the syntax working. What is missing is a real problem that gives it purpose.",
             ],
             explain: "Merrill's first principle is that learning is promoted when it is centred on real-world tasks or problems.",
           },
@@ -1028,14 +1032,14 @@ A quick cognitive load review of a storyboard asks three questions of every fram
               "Known to unknown; suitable because the learners have made beds before",
               "Simple to complex; unsuitable because cleaning is harder than checking",
               "Procedural order; suitable because the real task follows these stages",
-              "Random order; unsuitable because it has no logic",
+              "Prerequisite order; unsuitable because no stage depends on another",
             ],
             answer: 2,
             feedback: [
               "The chunks follow the stages of the task rather than moving from familiar to new.",
               "The chunks are not arranged by difficulty.",
               "Correct: the chunks mirror the order of the real task, which suits a process done the same way each time.",
-              "The order clearly follows the task.",
+              "The stages do depend on each other, since you cannot make a bed you have not stripped, and the chunks follow the job's own order.",
             ],
             explain: "When a process is always done in the same order, procedural order makes the lesson mirror the job.",
           },
@@ -1178,7 +1182,7 @@ Storyboard writers apply these principles column by column. The narration column
               feedback: [
                 "Modality is about graphics with printed text; here there is no graphic.",
                 "Segmenting is about breaking up long continuous explanations, not about bullets.",
-                "Correct: Mayer notes that the redundancy and modality principles are weaker when there is no graphic to look at.",
+                "Correct: with no graphic, the modality principle does not apply and redundancy is weaker, so short key points on screen are reasonable.",
                 "Nothing says the bullets appear before the narration.",
               ],
               explain: "The modality and redundancy principles are about competing for the eyes while looking at a graphic. With no graphic, short key points on screen are reasonable.",
@@ -1226,6 +1230,7 @@ The casual column fails in several ways. Jokes date quickly, may not translate, 
 - **Say numbers simply.** "About two weeks", not "10–14 working days (excluding bank holidays)", unless the exact figure matters.
 - **Mark pronunciation.** Add notes for names, product names and technical terms.
 - **Read it aloud.** If you stumble, the narrator will too.
+- **Time it.** Read a few frames aloud at your narrator's pace and time them. Words divided by minutes gives that narrator's rate. Use it to set a word budget for the rest of the lesson, leaving time for interactions and feedback.
 
 On-screen text has different rules. It is scanned, not heard: keep it short, use headings and lists, and choose plain words. Plain language guidance from governments, such as the [US federal plain language guidelines](https://www.plainlanguage.gov/guidelines/) and the [GOV.UK writing guidance](https://www.gov.uk/guidance/content-design/writing-for-gov-uk), applies well to both.
 
@@ -1257,22 +1262,32 @@ Designers often agree a short voice guide with the sponsor: who "we" is, whether
             { term: "Plain language", definition: "Writing that the intended reader can understand the first time they read or hear it." },
           ],
           exercise: {
-            type: "classify",
-            title: "Conversational, formal or too casual?",
-            prompt: "Classify each line of narration from a bank's mobile app tutorial.",
-            categories: ["Conversational and clear", "Too formal or impersonal", "Too casual or distracting"],
-            items: [
-              { text: "\"Tap Payments, then choose who you want to pay.\"", category: "Conversational and clear" },
-              { text: "\"If you're not sure, you can cancel before you confirm. Nothing is sent until then.\"", category: "Conversational and clear" },
-              { text: "\"We'll text you a code. Type it in to finish.\"", category: "Conversational and clear" },
-              { text: "\"The payee details must be verified by the account holder prior to authorisation.\"", category: "Too formal or impersonal" },
-              { text: "\"Users are advised that transactions cannot be reversed following confirmation.\"", category: "Too formal or impersonal" },
-              { text: "\"It should be noted that the code expires after a period of time.\"", category: "Too formal or impersonal" },
-              { text: "\"Ka-ching! Money's on its way, you legend!\"", category: "Too casual or distracting" },
-              { text: "\"Paying people is easier than choosing pizza toppings, am I right?\"", category: "Too casual or distracting" },
-            ],
-            explain:
-              "Conversational narration speaks directly to the learner in short, active sentences. Formal narration uses passive constructions and third-person references such as \"users\" and \"the account holder\". Too-casual narration adds jokes and slang that distract, date quickly and may not translate.",
+            type: "reflect",
+            title: "Rewrite narration for the ear",
+            prompt: `**Part 1.** These lines come from a bank's mobile app tutorial. Rewrite each one so that a learner could follow it by listening once:
+
+1. "The payee details must be verified by the account holder prior to authorisation."
+2. "Users are advised that transactions cannot be reversed following confirmation."
+3. "It should be noted that the code expires after a period of time."
+
+**Part 2.** Write two to four sentences of narration for the opening frame of your Brackenford storyboard, where a new volunteer lifts a swollen tin out of a donations crate. Read everything aloud once, and fix anything you stumble over.`,
+            guidance: `A strong response:
+
+- Speaks to the learner as "you" and uses active verbs ("Check the name", not "details must be verified")
+- Keeps one idea per sentence and puts the point first
+- Keeps the meaning of each original line, including the warning that a confirmed payment cannot be reversed
+- Replaces vague phrases with what the listener needs to know: "after a period of time" becomes the real time, confirmed with the SME
+- Avoids jokes, slang, brackets and abbreviations that a narrator cannot say
+- In Part 2, opens with the real problem a volunteer faces, and contains nothing that sounds odd when read aloud`,
+            modelAnswer: `**Part 1**
+
+1. "Check the name and account details before you confirm the payment."
+2. "Once you confirm a payment, you can't cancel it, so check it first."
+3. "Your code runs out after ten minutes, so type it in straight away." (Ten minutes is a placeholder: confirm the real time with the bank's SME.)
+
+**Part 2**
+
+"You've just lifted this tin out of the donations crate. Look at the ends: they're bulging. Would you put it in a family's parcel? Let's find out how to decide."`,
           },
           check: [
             {
@@ -1368,6 +1383,25 @@ The designer rewrites it:
 The electrician photo was cut (coherence), labels sit beside their symbols (spatial contiguity), and outlines guide the eye as the narration moves on (signalling). The SME can now check every label, and the designer knows exactly what to draw.
 :::
 
+## Storyboarding video
+
+When a frame will be filmed rather than built, the storyboard has two more jobs: telling the camera operator what to shoot, and timing it. A **two-column AV script** puts what is seen on the left and what is heard on the right:
+
+| Video | Audio |
+|---|---|
+| Wide shot: the sorting table, volunteers at work | NARRATOR: "Every donation passes through this table." |
+| Close-up: hands turning a tin to show a dent on the seam | NARRATOR: "Check the seam first. A dent here means reject." |
+
+A **shot list** turns the script into a filming plan, one row per shot:
+
+| Shot | Type | Subject and action | Duration | Audio |
+|---|---|---|---|---|
+| S03 | Close-up | Volunteer turns a tin to show the seam | 4 seconds | Narration, line 2 |
+
+Choose the shot type from what learners must notice. A **wide shot** shows the whole setting and who is where. A **medium shot** shows a person from about the waist up, for explaining or talking. A **close-up** shows a detail, such as a label or a hand position. For video frames, add a duration column to the storyboard so that the total running time can be checked against the plan.
+
+Anyone who can be identified on film should sign a consent (release) form before filming, and any music, stock footage or photo needs a licence that covers how the lesson will be used. Record both in the developer notes.
+
 ## Misconception: "Visual learners need more pictures"
 
 The idea that each person has a learning style, such as visual or auditory, and learns best when teaching matches it, is widespread. Research reviews have not found good evidence that matching instruction to a preferred style improves learning, and "learning styles" is widely treated as a myth. What the evidence does support is that well-chosen words and pictures together help most learners. Choose visuals because the content needs them, such as a diagram for a structure or an animation for a process, not because some learners are "visual".
@@ -1400,6 +1434,24 @@ A strong visuals column says what the image shows, what learners should notice, 
           },
           check: [
             {
+              type: "single",
+              prompt: "A filmed frame must show new volunteers exactly where to look for a dent on a tin's seam. Which shot should the shot list specify?",
+              options: [
+                "A close-up of the tin's seam in a volunteer's hands",
+                "A wide shot of the sorting table with several volunteers at work",
+                "A medium shot of a volunteer explaining the checking guide",
+                "A medium shot of a volunteer holding the tin up at chest height",
+              ],
+              answer: 0,
+              feedback: [
+                "Correct: a close-up shows the detail learners must notice, the dent and where it sits on the seam.",
+                "A wide shot sets the scene, but the dent would be too small to see.",
+                "A medium shot suits explanation, but the seam is the thing learners need to see.",
+                "Holding the tin up helps a little, but at this distance the seam is still too small to check.",
+              ],
+              explain: "Choose the shot type from what learners must notice: a close-up for a detail such as a seam or a label.",
+            },
+            {
               type: "scenario",
               scenario:
                 "A frame on safe lifting shows a large stock photo of a sunny warehouse, plays light background music, and has a small diagram of foot and back position in the corner.",
@@ -1407,14 +1459,14 @@ A strong visuals column says what the image shows, what learners should notice, 
               options: [
                 "Make the diagram the main visual, and remove the stock photo and music",
                 "Add a second stock photo of the warehouse so the screen looks balanced",
-                "Make the music louder so it is clearly a deliberate part of the design",
+                "Keep the photo, but make the diagram larger and add a caption under it",
                 "Keep everything, and add on-screen text explaining the lifting position",
               ],
               answer: 0,
               feedback: [
                 "Correct: it removes extraneous material and gives the teaching visual the space.",
                 "Another decorative photo adds more competition for attention.",
-                "Louder music adds more extraneous sound.",
+                "A larger diagram helps, but the decorative photo and the music still compete with it for attention.",
                 "More text adds load without removing the distractions.",
               ],
               explain: "Coherence means excluding words, pictures and sounds that do not support learning.",
@@ -1625,22 +1677,36 @@ Many teams keep a library of interaction patterns with pre-agreed keyboard behav
             { term: "Timing adjustable", definition: "WCAG 2.2 success criterion 2.2.1: users can turn off, adjust or extend time limits, with some exceptions." },
           ],
           exercise: {
-            type: "classify",
-            title: "Buildable, or would the developer have to guess?",
-            prompt: "Each line is part of an interaction specification. Decide whether a developer could build it as written, or would have to guess.",
-            categories: ["Buildable as written", "Developer would have to guess"],
-            items: [
-              { text: "Submit is disabled until one option is selected; after Submit, the options are locked", category: "Buildable as written" },
-              { text: "Two attempts. After the second incorrect attempt, the correct answer is highlighted with the word \"Correct\" and an explanation", category: "Buildable as written" },
-              { text: "Keyboard: Tab between options, Space to select, Enter to submit", category: "Buildable as written" },
-              { text: "Each card can be dragged, or selected and then placed by selecting a zone", category: "Buildable as written" },
-              { text: "Learner completes the activity", category: "Developer would have to guess" },
-              { text: "Make it interactive and fun", category: "Developer would have to guess" },
-              { text: "Feedback as appropriate", category: "Developer would have to guess" },
-              { text: "Learner drags the items to the right places", category: "Developer would have to guess" },
-            ],
-            explain:
-              "Buildable lines name the elements, the rules, the states, the attempts and the keyboard or non-drag route. Lines such as \"feedback as appropriate\" or \"the right places\" leave the developer to invent content and logic that should have been decided in the storyboard.",
+            type: "reflect",
+            title: "Turn a wish into a specification",
+            prompt: `A first draft of frame 07 in your Brackenford storyboard has this in its interaction column:
+
+> Learner drags the items to the right places.
+
+Rewrite it as a full interaction specification, using the checklist in this lesson. Use six donated items and Brackenford's three decisions from the capstone brief: Accept, Coordinator check and Reject. Marta has asked for a timer, so decide what your specification says about timing, and why.`,
+            guidance: `A strong specification:
+
+- Covers every checklist row: purpose, starting state, learner actions, rules, states, attempts, feedback, navigation, keyboard, alternatives, timing and tracking
+- Names the actual items and the correct decision for each, taken from Brackenford's checking guide, including at least one item for a Coordinator check
+- Gives a way to place items without dragging, such as selecting an item and then a decision (WCAG 2.2 success criterion 2.5.7)
+- States a keyboard route, including how to pick up, place and cancel
+- Sets no time limit, or lets learners turn it off or extend it (success criterion 2.2.1), and gives Marta a reason
+- Shows states with an icon or word as well as colour
+- Leaves nothing for the developer to guess, such as "as appropriate" or "the right places"`,
+            modelAnswer: `| Element | Specification |
+|---|---|
+| Purpose | Practise sorting donations with the checking guide (the lesson outcome) |
+| Starting state | Six item cards above three zones labelled Accept, Coordinator check and Reject: tin of beans, in date and undamaged; tin with a dent on the seam; packet of pasta past its best-before date; yoghurt past its use-by date; tin with a small dent on its side, away from the seam; opened packet of rice. Check is disabled until all six are placed |
+| Learner actions | Move a card by dragging, or by selecting the card and then a zone. Cards can be moved again before Check |
+| Rules | Accept: beans. Coordinator check: pasta, tin dented on its side. Reject: tin dented on the seam, yoghurt, opened rice |
+| States | Default; selected (thick outline and the word "Selected"); placed. After Check: tick icon and "Correct", or cross icon and "Not this one" |
+| Attempts | Two. After the first, only incorrect cards return to the top. After the second, every card moves to its correct zone and shows its reason |
+| Feedback | One line per item from the frame 07 feedback table, for example "A dent on the seam can break the seal, so this tin is rejected" |
+| Navigation | Continue appears after the final feedback and goes to frame 08 |
+| Keyboard | Tab moves between cards and zones; Enter or Space selects a card, then places it in a zone; Escape cancels |
+| Alternatives | Every move can be made by selecting the card and then the zone, with no dragging |
+| Timing | No time limit. Reply to Marta: a timer adds stress for volunteers who use magnification or read in an additional language, and the goal is safe sorting, not speed |
+| Tracking | Not scored; completion recorded |`,
           },
           check: [
             {
@@ -1754,18 +1820,24 @@ Designers often write feedback with the SME, because the SME knows why people ma
             { term: "Feedback table", definition: "A storyboard table listing each option, whether it is correct, the feedback on each attempt and what happens next." },
           ],
           exercise: {
-            type: "match",
-            title: "Match each choice to its feedback",
-            prompt: "A hospital catering lesson asks: \"A patient's tray card says 'nut allergy'. The dessert label is missing. What do you do?\" Match each choice to the feedback written for it.",
-            pairs: [
-              ["Serve the dessert, because most desserts don't contain nuts", "Most is not all. With an allergy, an unlabelled item can't be assumed safe."],
-              ["Ask the patient whether they think it's safe", "The patient can't see the ingredients either, so this moves the risk to them."],
-              ["Hold the dessert and check the recipe record with the kitchen", "Right. When a label is missing, check the record before serving anything to a patient with an allergy."],
-              ["Scrape off any visible nuts and serve it", "Traces can remain even when nothing is visible, so this doesn't remove the risk."],
-              ["Throw the dessert away and serve nothing", "Safe, but the patient goes without. Checking the record could find a safe option."],
-            ],
-            explain:
-              "Each piece of feedback addresses the reasoning behind its choice: an unsafe assumption, a shift of risk to the patient, the correct check, a misunderstanding about traces, and an over-cautious choice that misses a better option.",
+            type: "reflect",
+            title: "Write a feedback table",
+            prompt: `Frame 09 of your Brackenford storyboard asks: "A tin of soup is in date and sealed, but has a small dent on its side, away from the seam. Where does it go?" The options are Accept, Coordinator check and Reject.
+
+Write the feedback table for this question, with one row per option and these columns: Option, Correct?, Misconception, Feedback on the first attempt, Feedback on the second attempt, and Go to.`,
+            guidance: `A strong feedback table:
+
+- Has a row for every option, with only Coordinator check marked correct, because Brackenford's guide sends dents that are not on the seam to the coordinator
+- Names, in the misconception column, a real error behind each wrong option, such as "any dent makes a tin unsafe"
+- Gives wrong options first-attempt feedback that addresses that reasoning and points learners back to the evidence without giving the answer away
+- Gives the answer and the reason in second-attempt feedback
+- Explains why the correct option is right, so that learners who guessed still learn the rule
+- Gives every row a Go to, and uses short sentences addressed to "you"`,
+            modelAnswer: `| Option | Correct? | Misconception | First attempt | Second attempt | Go to |
+|---|---|---|---|---|---|
+| Accept | No | "Sealed and in date means it's fine" | Look at the tin again. Dates and seals aren't the only things to check. | Not quite. Any dent needs a decision. This one is away from the seam, so the coordinator checks it. | First attempt: try again. Second attempt: F10 |
+| Coordinator check | Yes | None | Right. The dent isn't on the seam, so Marta checks it before it goes in a parcel. | Same as the first attempt | F10 |
+| Reject | No | "Any dent makes a tin unsafe" | Look at where the dent is. Not every dent means the tin is unsafe. | Not quite. Only dents on the seam are rejected. A dent on the side goes to the coordinator. | First attempt: try again. Second attempt: F10 |`,
           },
           check: [
             {
@@ -1848,7 +1920,7 @@ Never reuse an ID, and never renumber after review starts. If you insert a frame
 | F06B | B Repeat that nothing can be done | Guest asks for the manager | F06C |
 | F06C | Continue | — | F08 |
 | F07 | Continue | Debrief: what worked | F09 |
-| F08 | Retry from F05 | Debrief: escalating before trying to help | F05 |
+| F08 | Retry from F05 | Debrief: why the duty manager was needed | F05 |
 
 ## Flowcharts
 
@@ -1900,7 +1972,7 @@ Designers trace paths with the SME in the review meeting, reading each path alou
               "F05 (first attempt): guest complains about noise",
               "F06B: guest becomes angrier",
               "F06C: duty manager arrives",
-              "F08: debrief on escalating before trying to help",
+              "F08: debrief on why the duty manager was needed",
               "F05 (retry): guest complains about noise",
               "F06A: guest calms down",
               "F07: debrief on what worked",
@@ -2027,11 +2099,10 @@ Designers trace paths with the SME in the review meeting, reading each path alou
             items: [
               "Assign stable IDs to the main frames and each branch",
               "Write the branching table with choices, consequences and Go to frames",
-              "Draw a flowchart from the table for reviewers",
               "Trace every path from start to end and fix dead ends and loops",
               "Walk the SME through each path as a story in review",
             ],
-            explain: "IDs come first so the table can refer to them; the flowchart is drawn from the table; paths are traced before review so the SME sees a working map.",
+            explain: "IDs come first so the table can refer to them; the table records every route; paths are traced from the table before review, so the SME walks through a map with no dead ends or endless loops.",
           },
           {
             type: "scenario",
@@ -2074,7 +2145,7 @@ Designers trace paths with the SME in the review meeting, reading each path alou
 
 Two frameworks sit behind the column. **WCAG 2.2**, the W3C's Web Content Accessibility Guidelines, sets testable success criteria for digital content. **CAST's Universal Design for Learning (UDL) guidelines** go further than access: they ask designers to offer multiple means of engagement, representation, and action and expression, so that the lesson works for the widest range of learners from the start. Captions, alt text and keyboard routes are where UDL's representation and action principles become concrete on a frame.
 
-## Five annotations for every frame
+## Six annotations for every frame
 
 **1. Text alternatives (WCAG 1.1.1 Non-text Content).** Every image needs a decision. The [W3C images tutorial](https://www.w3.org/WAI/tutorials/images/) sorts images into types:
 
@@ -2085,13 +2156,15 @@ Two frameworks sit behind the column. **WCAG 2.2**, the W3C's Web Content Access
 | Functional | What the control does | Magnifier icon on a button: "Search" |
 | Complex | A short alt plus a full description or data table nearby | Chart alt: "Visitor numbers by month, 2026"; data table below |
 
-**2. Captions and transcripts.** Narrated video needs captions (WCAG 1.2.2 Captions (Prerecorded)). Audio-only content needs a transcript. If a video shows important information that the narration does not mention, you also need audio description or a media alternative, so the easiest fix is in the storyboard: write narration that says what is being shown. See the W3C guidance on [captions](https://www.w3.org/WAI/media/av/captions/) and [transcripts](https://www.w3.org/WAI/media/av/transcripts/).
+**2. Captions and transcripts.** Narrated video needs captions (WCAG 1.2.2 Captions (Prerecorded)). Audio-only content needs a transcript. If a video shows important information that the narration does not mention, level A (WCAG 1.2.3) accepts audio description or a full text alternative, but level AA (WCAG 1.2.5) requires audio description. The cheapest route is in the storyboard: write narration that says what is being shown, which W3C calls integrated description. See the W3C guidance on [captions](https://www.w3.org/WAI/media/av/captions/), [transcripts](https://www.w3.org/WAI/media/av/transcripts/) and [description](https://www.w3.org/WAI/media/av/description/).
 
-**3. Reading order (WCAG 1.3.2 Meaningful Sequence).** List the order in which a screen reader or keyboard user should meet the content: heading, instructions, image, question, options, Submit. Developers can then set the order deliberately instead of inheriting it from how things were drawn.
+**3. Reading order (WCAG 1.3.2 Meaningful Sequence, and for keyboard focus 2.4.3 Focus Order).** List the order in which a screen reader or keyboard user should meet the content: heading, instructions, image, question, options, Submit. Developers can then set the order deliberately instead of inheriting it from how things were drawn.
 
 **4. Keyboard operation (WCAG 2.1.1 Keyboard).** State how every interaction works without a mouse, where focus starts, and where it moves after feedback. See [Understanding Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html).
 
 **5. Colour not used alone (WCAG 1.4.1 Use of Color).** If colour carries meaning, such as right and wrong, required fields or lines on a chart, add words, icons or patterns. See [Understanding Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html).
+
+**6. Visual and mobile (level AA).** Note what must hold on a phone or under magnification: text contrast of at least 4.5:1, or 3:1 for large text (1.4.3 Contrast (Minimum)); text that enlarges to 200% (1.4.4 Resize Text) and reflows without sideways scrolling at 320 CSS pixels wide (1.4.10 Reflow); a visible focus indicator (2.4.7 Focus Visible); and touch targets of at least 24 by 24 CSS pixels unless they are spaced apart (2.5.8 Target Size (Minimum)).
 
 ## Worked example: a museum induction
 
@@ -2124,22 +2197,26 @@ Many teams make the accessibility notes column mandatory: a frame cannot go to r
             { term: "Universal Design for Learning (UDL)", definition: "CAST's framework of multiple means of engagement, representation, and action and expression." },
           ],
           exercise: {
-            type: "classify",
-            title: "Complete or incomplete?",
-            prompt: "Each line is an accessibility annotation from a storyboard. Decide whether it is complete enough for a developer and reviewer to act on.",
-            categories: ["Complete", "Incomplete"],
-            items: [
-              { text: "Alt: \"Bar chart: complaints fell from 40 in January to 18 in June.\" Data table provided below the chart", category: "Complete" },
-              { text: "Background photo of the office: decorative, skip for screen readers", category: "Complete" },
-              { text: "Reading order: heading, scenario text, photo, question, options A to C, Submit", category: "Complete" },
-              { text: "Correct answers show a green tick and the word \"Correct\"; wrong answers show a red cross and \"Not quite\"", category: "Complete" },
-              { text: "Alt: \"Image\"", category: "Incomplete" },
-              { text: "Video: make accessible", category: "Incomplete" },
-              { text: "Keyboard: as normal", category: "Incomplete" },
-              { text: "Required fields are shown in red", category: "Incomplete" },
-            ],
-            explain:
-              "Complete annotations state exactly what to provide: the meaning of an image, a decorative decision, an order, or a non-colour cue. Incomplete ones leave the decision to someone else (\"make accessible\", \"as normal\"), describe nothing (\"Image\"), or rely on colour alone.",
+            type: "reflect",
+            title: "Annotate a chart frame",
+            prompt: `Suppose Marta gives you last month's figures for frame 04 of your storyboard. Donations were rejected because they were past their use-by date (42), damaged tins (25), opened or unsealed packets (18), and home-made or unlabelled food (15). The frame shows these as a bar chart, with the use-by bar in red and the others in grey. The narration says: "Most of what we reject is past its use-by date."
+
+Write the accessibility notes for this frame: alt text, data table, captions and transcript, reading order, keyboard, colour, and the visual and mobile checks.`,
+            guidance: `Strong notes:
+
+- Give alt text that states the chart's message, not its appearance, in one or two sentences
+- Provide a data table with all four figures near the chart, so the full values are available as text
+- List a reading order from the heading through the chart and table to the control that moves on
+- Show the important bar with a label or value as well as red, so colour is not the only cue
+- Cover text contrast (SC 1.4.3), reflow at 320 CSS pixels (SC 1.4.10) and the target size of any control (SC 2.5.8) in the visual and mobile note
+- Leave no cell blank: where nothing is needed, the note says so`,
+            modelAnswer: `- **Alt text:** "Bar chart of last month's rejected donations: past use-by date is the largest group, 42 of 100."
+- **Data table:** Below the chart, a two-column table, Reason and Number: past use-by date, 42; damaged tins, 25; opened or unsealed packets, 18; home-made or unlabelled food, 15.
+- **Captions and transcript:** Narration captioned; transcript linked below the frame.
+- **Reading order:** Heading, chart, data table, Continue.
+- **Keyboard:** Continue is the only control; focus moves to it after the table.
+- **Colour:** The use-by bar is red and also labelled "Past use-by: 42"; every bar shows its value.
+- **Visual and mobile:** Labels and table text at least 4.5:1 against the background; chart and table fit a 320 CSS pixel width without sideways scrolling; Continue at least 24 by 24 CSS pixels.`,
           },
           check: [
             {
@@ -2645,15 +2722,15 @@ If you need to strengthen the outcomes your storyboards start from, revisit [Wri
           },
           {
             type: "order",
-            prompt: "Put these storyboard versions in the order they would normally occur.",
+            prompt: "Put these stages in a storyboard's life in the order they would normally occur.",
             items: [
-              "v0.1 first full draft",
-              "v0.2 revised after round 1 SME review",
-              "v0.3 revised after round 2 review by all readers",
-              "v1.0 signed off",
-              "v1.1 approved change after pilot testing",
+              "Text outline sent to the SME for an accuracy check",
+              "Full storyboard sent to the SME, developer, accessibility reviewer and sponsor",
+              "Storyboard revised so that reviewers can check their comments were resolved",
+              "Storyboard signed off and frozen for the build",
+              "Approved change request made after pilot testing",
             ],
-            explain: "Drafts are numbered below 1.0, sign-off creates v1.0, and approved changes after sign-off increment from there.",
+            explain: "The SME checks the outline first; the full storyboard then goes to every reader; a revision lets reviewers confirm their comments were resolved before sign-off; after sign-off the storyboard is frozen, so later changes need an approved change request.",
           },
           {
             type: "fill",
@@ -2664,22 +2741,22 @@ If you need to strengthen the outcomes your storyboards start from, revisit [Wri
           {
             type: "scenario",
             scenario:
-              "An SME comments on a draft: \"Please put all the narration on screen as well, so learners don't miss anything.\" The lesson is narrated animation with short labels on screen.",
-            prompt: "What is the best response to log?",
+              "Frame 06 of a food-safety lesson explains how to read a date label. The storyboard specifies narration, captions and a transcript learners can turn on, and a labelled close-up photo of a real label beside the narration.",
+            prompt: "Which UDL principle does this decision mainly apply?",
             options: [
-              "Accept without discussion, and print the full narration beside every animation, because the SME is the expert",
-              "Delete the comment from the log without replying, because it conflicts with Mayer's redundancy principle",
-              "Decline as stated, giving the redundancy reason, and offer captions and a transcript learners can choose",
-              "Remove the narration completely and put all the words on screen, so everyone reads the same text",
+              "Engagement, because a choice of formats keeps learners interested and motivated",
+              "Representation, because the same content reaches learners in more than one form",
+              "Action and expression, because learners can respond in whichever way suits them",
+              "It is a disability accommodation, which sits outside UDL's three principles",
             ],
-            answer: 2,
+            answer: 1,
             feedback: [
-              "SMEs are content experts; design comments still need a reasoned response.",
-              "Every comment is logged and answered, even when declined.",
-              "Correct: it explains the reason and addresses the SME's underlying concern in a better way.",
-              "This loses the benefits of narration with graphics for most learners.",
+              "Engagement is about interest, effort and self-regulation. This frame changes how the content is presented, not why or how hard learners try.",
+              "Correct: narration, optional captions, a transcript and a labelled photo give multiple means of representation of the same content.",
+              "Action and expression is about how learners respond and show what they know. Nothing here changes how learners answer.",
+              "UDL plans for the widest range of learners from the start. Captions and transcripts help many learners, not only disabled learners, and they are a representation decision.",
             ],
-            explain: "Log every comment, respond with a reason, and look for a way to meet the concern behind it.",
+            explain: "UDL's representation principle asks for content in more than one form, such as narration with captions, a transcript and a labelled image.",
           },
           {
             type: "single",
@@ -2741,7 +2818,7 @@ Where the brief does not tell you something, state your assumption in a short no
       "Narration and on-screen text that apply the modality, redundancy, temporal contiguity, segmenting and personalisation principles, and visuals described with a stated purpose that apply coherence, signalling and spatial contiguity",
       "At least two fully specified interactions, each with a keyboard route, a non-drag alternative where relevant, timing decisions and a feedback table with explanatory feedback for every option or item",
       "At least one branch recorded in a branching table with stable frame IDs and a Go to for every choice",
-      "Accessibility notes on every frame covering text alternatives, captions and transcript, reading order, keyboard operation and use of colour, with \"None needed\" or \"Decorative\" written wherever that is the decision",
+      "Accessibility notes on every frame covering text alternatives, captions and transcript, reading order, keyboard operation, use of colour, and visual and mobile needs, with \"None needed\" or \"Decorative\" written wherever that is the decision",
       "A recorded SME review round: all six of Marta's comments in a comment log with type, response and status, the storyboard moved from v0.1 to v0.2, and a change log that references comment IDs",
     ],
     milestones: [
@@ -2772,7 +2849,7 @@ Where the brief does not tell you something, state your assumption in a short no
         checks: [
           "No frame prints the full narration on screen by default",
           "Every visual has a stated purpose, and labels sit beside the things they name",
-          "Narration uses \"you\", short sentences and active verbs, and has been read aloud",
+          "Narration uses \"you\", short sentences and active verbs, and has been read aloud and timed against a word budget that fits about ten minutes with the interactions",
         ],
       },
       {
@@ -2788,11 +2865,12 @@ Where the brief does not tell you something, state your assumption in a short no
       {
         id: "accessibility-annotations",
         title: "Annotate for accessibility",
-        description: "About 25 minutes. Complete the accessibility notes column for every frame, covering text alternatives, captions and transcript, reading order, keyboard operation and use of colour.",
+        description: "About 25 minutes. Complete the accessibility notes column for every frame, covering text alternatives, captions and transcript, reading order, keyboard operation, use of colour, and visual and mobile needs.",
         checks: [
           "Every image has a text alternative stating its meaning, or is marked decorative",
           "No frame uses colour as the only way to show meaning",
           "No accessibility cell is blank",
+          "The visual and mobile notes cover text contrast, reflow at 320 CSS pixels and the target size of every control",
         ],
       },
       {
@@ -2951,16 +3029,16 @@ Where the brief does not tell you something, state your assumption in a short no
           "Frame F06 shows two suppliers' price lists. Frame F07 asks, \"Which supplier is cheaper for 50 units?\" Learners keep going back to F06.",
         prompt: "What is the best fix?",
         options: [
-          "Add background music to F07 to make it more engaging",
+          "Add a Back button on F07 so learners can return to F06",
           "Make learners memorise the price lists in a separate frame",
-          "Remove the question, because it is too hard",
+          "Shorten the price lists on F06 to the lines learners need",
           "Show both price lists on F07 beside the question",
         ],
         answer: 3,
         feedback: [
-          "Music adds extraneous load and does not fix the problem.",
+          "A Back button makes the trip easier, but learners still have to hold figures in mind between frames.",
           "Memorising figures is not the skill being practised.",
-          "The comparison is the point of the practice.",
+          "Shorter lists help, but the figures are still on a different frame from the question.",
           "Correct: information needed together should be visible together, which removes extraneous load.",
         ],
         explain: "Holding information across frames adds extraneous load. Keep it on the frame where it is used.",
@@ -2986,22 +3064,22 @@ Where the brief does not tell you something, state your assumption in a short no
       {
         type: "scenario",
         scenario:
-          "A software tutorial shows a screen recording of six steps. The narrator describes each step as it happens, and the full narration text is also printed in a box under the video.",
-        prompt: "Which principle does the box break, and what should replace it?",
+          "A bank's branching table reads: F03, choice A \"Ask for photo ID\", go to F04A. F03, choice B \"Pay out without ID\", go to F04B. F04A, Continue, go to F06. F04B, \"Retry from F03\", go to F03. F06, Continue, Go to left blank.",
+        prompt: "You trace every path before review. What should you fix?",
         options: [
-          "Redundancy; remove the box and provide optional captions and a transcript",
-          "Temporal contiguity; move the narration to the end so learners watch the steps first",
-          "Signalling; make the box bigger and bold its key words so learners know where to look",
-          "Personalisation; rewrite the box in the third person so it reads as formal documentation",
+          "Limit the F04B retry, for example to once, and add a Go to for F06",
+          "Draw a flowchart from the table, because a table alone cannot show where a path loops",
+          "Leave F06 blank, since the developer can infer its destination from the frame order",
+          "Delete the F04B retry so that learners who choose B go straight on to F06",
         ],
         answer: 0,
         feedback: [
-          "Correct: identical narration and text beside a graphic is redundant by default; optional captions meet access needs.",
-          "The narration is already in time with the video; moving it would break temporal contiguity.",
-          "A bigger box makes the redundancy more prominent.",
-          "Third person would break personalisation, and the box would still duplicate the narration.",
+          "Correct: the retry has no limit, so a learner could circle forever, and F06 has no route onwards, which is a dead end.",
+          "A flowchart is an overview drawn from the table. Tracing the table already shows the loop and the gap, and a drawing fixes neither.",
+          "A blank Go to forces the developer to guess. Every choice needs a written destination.",
+          "Removing the retry ends the loop but takes away a chance to practise, and F06 still has no Go to.",
         ],
-        explain: "Do not print the narration by default. Give learners captions and a transcript they can choose to use.",
+        explain: "Trace every path in the table: each retry needs a limit and every choice needs a Go to.",
       },
       {
         type: "single",
@@ -3029,14 +3107,14 @@ Where the brief does not tell you something, state your assumption in a short no
         options: [
           "Add a second stock photo of volunteers so both halves of the screen are visually balanced",
           "Keep the layout, and make the key larger and bold so learners can find each number quickly",
-          "Keep the layout, and add calm background music so new volunteers feel welcome",
+          "Keep the photo, and move the key up beside the tin diagram",
           "Cut the stock photo, make the tin diagram the main visual, and label its parts directly",
         ],
         answer: 3,
         feedback: [
           "More decorative images add more competition for attention.",
           "A bigger key is easier to read, but learners still look back and forth between numbers and parts.",
-          "Music adds extraneous sound.",
+          "A closer key helps a little, but learners still match numbers to parts, and the decorative photo stays.",
           "Correct: it applies coherence (cut the decoration) and spatial contiguity (labels beside their parts).",
         ],
         explain: "Cut visuals that do not teach, and put labels beside the parts of the picture they describe.",
