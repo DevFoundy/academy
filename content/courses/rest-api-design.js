@@ -102,11 +102,15 @@ The capstone is an event-booking API in Node.js with an OpenAPI 3.1 contract, sc
     },
     {
       term: "Safe method",
-      definition: "A method whose semantics are essentially read-only: GET, HEAD, OPTIONS, TRACE.",
+      definition: "A method whose semantics are essentially read-only: GET, HEAD, OPTIONS and TRACE in RFC 9110, and QUERY in RFC 10008.",
     },
     {
       term: "Idempotent method",
       definition: "A method whose intended effect is the same whether sent once or many times: PUT, DELETE and the safe methods.",
+    },
+    {
+      term: "QUERY method",
+      definition: "RFC 10008 (June 2026): a safe, idempotent and cacheable method that carries the query in the request body.",
     },
     {
       term: "JSON Merge Patch",
@@ -231,7 +235,7 @@ Here is the same feature designed two ways.
 \`\`\`text
 RPC-style                              Resource-oriented
 POST /api {"op":"createBooking",...}   POST /bookings            -> 201 + Location: /bookings/981
-POST /api {"op":"getBooking","id":9}   GET  /bookings/981        -> 200 (cacheable, ETag)
+POST /api {"op":"getBooking","id":981} GET  /bookings/981        -> 200 (cacheable, ETag)
 POST /api {"op":"cancelBooking",...}   POST /bookings/981/cancellation -> 201
 always 200 {"ok":false,"err":"nope"}   404 / 409 / 422 application/problem+json
 \`\`\`
@@ -364,7 +368,7 @@ You already know what an HTTP request is. This course is about the *contract* yo
 
 ## Three properties
 
-**Safe** (RFC 9110 §9.2.1): the method is essentially read-only. The client does not request, and does not expect, any state change. The safe methods are \`GET\`, \`HEAD\`, \`OPTIONS\` and \`TRACE\`. A server may still log the request or count it, but the *client* is not asking for a change and is not responsible for one. Crawlers, link prefetchers and caches rely on this. A \`GET /bookings/9/cancel\` link will eventually be "clicked" by something that is not a person.
+**Safe** (RFC 9110 §9.2.1): the method is essentially read-only. The client does not request, and does not expect, any state change. RFC 9110 defines \`GET\`, \`HEAD\`, \`OPTIONS\` and \`TRACE\` as safe. A server may still log the request or count it, but the *client* is not asking for a change and is not responsible for one. Crawlers, link prefetchers and caches rely on this. A \`GET /bookings/9/cancel\` link will eventually be "clicked" by something that is not a person.
 
 **Idempotent** (§9.2.2): sending the same request once or ten times has the same *intended effect* on the server. \`PUT\`, \`DELETE\` and all safe methods are idempotent. This is what lets a client retry automatically after a timeout, when it cannot know whether the first attempt arrived. Note the wording: the *effect* is the same, not the response. Deleting an already-deleted resource may return \`404\` the second time. The server state, "it is gone", is identical.
 
@@ -378,6 +382,9 @@ You already know what an HTTP request is. This course is about the *contract* yo
 | DELETE | no | yes | Remove the resource |
 | POST | no | no | Create a subordinate resource, or run a process |
 | PATCH | no | no (not by definition) | Apply a partial modification |
+| QUERY | yes | yes | Read with a request body, such as a complex search |
+
+\`QUERY\` is the newcomer: RFC 10008 (June 2026) defines it as safe, idempotent and cacheable. Support in clients, proxies and frameworks still varies, so check yours before relying on it.
 
 \`POST\` is not idempotent, so a naive retry can create two bookings. Module 4 fixes this with idempotency keys.
 
@@ -397,7 +404,7 @@ A successful \`PUT\` means a later \`GET\` of the same URL should return an equi
 - Arrays are replaced whole. You cannot append one element.
 - Nested objects merge recursively.
 
-This is the algorithm from RFC 7396, section 2, written in JavaScript. It was run against the examples in the RFC's appendix.
+This is the algorithm from RFC 7396, section 2, written in JavaScript. It was run against the examples in the RFC's appendix. It adds one safety rule: a key named \`__proto__\` is skipped, because assigning it would let a client change the prototype of the result.
 
 \`\`\`javascript
 // JSON Merge Patch (RFC 7396): the algorithm from section 2, in JavaScript.
@@ -410,6 +417,7 @@ export function applyMergePatch(target, patch) {
       ? { ...target }
       : {};
   for (const [key, value] of Object.entries(patch)) {
+    if (key === "__proto__") continue; // assigning it would change the result's prototype
     if (value === null) delete result[key]; // null means "remove this member"
     else result[key] = applyMergePatch(result[key], value);
   }
@@ -435,7 +443,7 @@ The next lesson looks at modelling those resources and their URLs.`,
           keyTerms: [
             {
               term: "Safe method",
-              definition: "A method whose semantics are essentially read-only: GET, HEAD, OPTIONS, TRACE.",
+              definition: "A method whose semantics are essentially read-only: GET, HEAD, OPTIONS and TRACE in RFC 9110, and QUERY in RFC 10008.",
             },
             {
               term: "Idempotent method",
@@ -454,7 +462,8 @@ The next lesson looks at modelling those resources and their URLs.`,
 
 - If \`patch\` is not a plain object (it is a string, number, array or \`null\`), return \`patch\` itself.
 - Otherwise start from a **copy** of \`target\` (or \`{}\` if \`target\` is not a plain object). Do not mutate \`target\`.
-- For each member of \`patch\`: if its value is \`null\`, delete that key from the result; otherwise set it to \`applyMergePatch(result[key], value)\`.
+- For each member of \`patch\`: if its value is \`null\`, delete that key from the result; otherwise set it to \`applyMergePatch(result[key], value)\`, even when the key is new.
+- Skip a key named \`__proto__\`, so a patch cannot change the prototype of the result.
 
 This runs on plain objects, exactly as it would inside a PATCH handler after the body is parsed.`,
             starter: `function applyMergePatch(target, patch) {
@@ -466,6 +475,7 @@ This runs on plain objects, exactly as it would inside a PATCH handler after the
   const isObj = target !== null && typeof target === "object" && !Array.isArray(target);
   const result = isObj ? { ...target } : {};
   for (const key of Object.keys(patch)) {
+    if (key === "__proto__") continue;
     const value = patch[key];
     if (value === null) delete result[key];
     else result[key] = applyMergePatch(result[key], value);
@@ -501,6 +511,18 @@ This runs on plain objects, exactly as it would inside a PATCH handler after the
               {
                 name: "does not mutate the target",
                 check: "(() => { const t = {a:{b:1}}; applyMergePatch(t, {a:{b:2}}); return t.a.b === 1; })()",
+              },
+              {
+                name: "nulls inside a new nested member are removed too",
+                check: "JSON.stringify(applyMergePatch({}, {a:{bb:{ccc:null}}})) === '{\"a\":{\"bb\":{}}}'",
+              },
+              {
+                name: "an array target is replaced by an object",
+                check: "JSON.stringify(applyMergePatch([1,2], {a:'b', c:null})) === '{\"a\":\"b\"}'",
+              },
+              {
+                name: "a __proto__ key is ignored",
+                check: "applyMergePatch({}, JSON.parse('{\"__proto__\":{\"isAdmin\":true}}')).isAdmin === undefined",
               },
             ],
             hints: [
@@ -559,6 +581,11 @@ This runs on plain objects, exactly as it would inside a PATCH handler after the
               title: "RFC 7396: JSON Merge Patch",
               url: "https://www.rfc-editor.org/rfc/rfc7396.html",
               note: "The merge patch algorithm and examples",
+            },
+            {
+              title: "RFC 10008: The HTTP QUERY Method",
+              url: "https://www.rfc-editor.org/rfc/rfc10008.html",
+              note: "Proposed Standard, June 2026",
             },
           ],
         },
@@ -650,7 +677,7 @@ Return:
 - \`{ status: 405, headers: { Allow: "GET, PATCH" } }\` when some patterns match the path but none has the method. List the allowed methods in route order, joined by \`", "\`.
 - \`{ status: 404 }\` when no pattern matches the path.
 
-Segments must match one-for-one, so \`/events/1/extra\` does not match \`/events/:eventId\`.`,
+Segments must match one-for-one, so \`/events/1/extra\` does not match \`/events/:eventId\`. A parameter must not be empty, so \`/events/\` does not match it either.`,
             starter: `function matchRoute(routes, req) {
   // your code
 }
@@ -684,7 +711,7 @@ function matchRoute(routes, req) {
             tests: [
               {
                 name: "matches and extracts params",
-                check: "(() => { const r = matchRoute([{method:'GET', pattern:'/events/:eventId'}], {method:'GET', path:'/events/42'}); return r.status === 200 && r.params.eventId === '42'; })()",
+                check: "(() => { const r = matchRoute([{method:'GET', pattern:'/events/:eventId'}], {method:'GET', path:'/events/42'}); return r.status === 200 && r.params.eventId === '42' && r.route.pattern === '/events/:eventId'; })()",
               },
               {
                 name: "multiple params",
@@ -701,6 +728,10 @@ function matchRoute(routes, req) {
               {
                 name: "extra segments do not match",
                 check: "matchRoute([{method:'GET', pattern:'/events/:id'}], {method:'GET', path:'/events/1/extra'}).status === 404",
+              },
+              {
+                name: "a parameter cannot be empty",
+                check: "matchRoute([{method:'GET', pattern:'/events/:id'}], {method:'GET', path:'/events/'}).status === 404",
               },
               {
                 name: "static routes match exactly",
@@ -809,14 +840,13 @@ This Node.js server, built with \`node:http\` and the shared helpers from Lesson
 \`\`\`javascript
 // events-status.mjs: status codes that say exactly what happened.
 import { createServer } from "node:http";
-import { send, problem, readJson, withErrors } from "./http-helpers.mjs";
+import { send, problem, parseUrl, readJson, withErrors } from "./http-helpers.mjs";
 
 const events = new Map();
 let nextId = 1;
 
 async function handler(req, res) {
-  const url = new URL(req.url, "http://localhost");
-  const match = url.pathname.match(/^\\/events(?:\\/(\\d+))?$/);
+  const match = parseUrl(req).pathname.match(/^\\/events(?:\\/(\\d+))?$/);
   if (!match) return problem(res, 404, { title: "Not Found" });
   const id = match[1];
 
@@ -824,7 +854,8 @@ async function handler(req, res) {
     if (req.method === "GET") return send(res, 200, { items: [...events.values()] });
     if (req.method === "POST") {
       const body = await readJson(req); // 415, 413 or 400 if the body is unusable
-      if (typeof body.title !== "string" || body.title.trim() === "") {
+      // body?.title: the JSON value null is valid JSON, and null.title would throw.
+      if (typeof body?.title !== "string" || body.title.trim() === "") {
         return problem(res, 422, {
           title: "Unprocessable Content",
           detail: "title must be a non-empty string.",
@@ -855,6 +886,7 @@ Things to notice:
 
 - \`readJson\` (Lesson 7) throws \`415\`, \`413\` or \`400\` before any business logic runs.
 - A blank title is well-formed JSON that breaks a rule, so the handler answers \`422\`, not \`400\`.
+- \`null\` is valid JSON too, so the check reads \`body?.title\`. With \`body.title\`, a body of \`null\` would throw, and a client error would be reported as \`500\`.
 - \`201\` comes with \`Location\`, and \`405\` comes with \`Allow\`.
 - \`DELETE\` returns \`204\` even when the event is already gone. Some APIs return \`404\` the second time. Both are defensible because the *state* is the same. Pick one and document it.
 
@@ -894,7 +926,7 @@ Custom codes like \`460\`, or reusing \`418\` as a joke, confuse every generic t
           check: [
             {
               type: "scenario",
-              scenario: "Alice is signed in and requests `GET /bookings/982`. Booking 982 exists but belongs to Bob.",
+              scenario: "Alice is signed in and requests `GET /bookings/982`. Booking 982 exists but belongs to Bob. The API must not reveal which bookings other people have.",
               prompt: "Which response is usually best?",
               options: [
                 "404 Not Found, identical to the response for a missing booking",
@@ -960,22 +992,23 @@ Custom codes like \`460\`, or reusing \`418\` as a joke, confuse every generic t
             explain: "Idempotent methods (PUT, DELETE and the safe methods) can be retried after an ambiguous failure.",
           },
           {
-            type: "single",
-            prompt: "What does `Cache-Control: no-cache` on a response actually mean?",
+            type: "scenario",
+            scenario: "`POST /events` creates event 7. The client must open the new event next, and your team wants to stay free to change its URL patterns later.",
+            prompt: "Which response serves this client best?",
             options: [
-              "The response must not be written to any cache at all",
-              "Only the browser may cache it, and shared caches must not",
-              "It may be stored but must be revalidated before every reuse",
-              "It is simply shorthand for Cache-Control: max-age=0",
+              "200 with the ID in the body, so the client can build the URL",
+              "201 with `Location: /events/7` and the new event in the body",
+              "202 with `Location: /events/7`, because creation takes work",
+              "204 with no body, because the client already knows what it sent",
             ],
-            answer: 2,
+            answer: 1,
             feedback: [
-              "That is no-store.",
-              "That is private.",
-              "Correct. no-cache requires successful validation with the origin before a stored response is reused.",
-              "max-age=0 marks a response stale at once, which is similar in effect, but no-cache is defined as a revalidation requirement in its own right.",
+              "Building URLs from IDs hard-codes your URL pattern in every client, so you can no longer change it.",
+              "Correct. 201 says a resource was created, and Location names it, so the client follows a link instead of building one.",
+              "202 means the work is not finished and might still fail. Here the event already exists.",
+              "The client does not know the new ID or URL, and a 204 with nothing else leaves it unable to find the event.",
             ],
-            explain: "RFC 9111 §5.2.2.4: no-cache allows storage but forbids reuse without successful validation. no-store forbids storage.",
+            explain: "RFC 9110 §15.3.2: a 201 identifies the primary resource it created with Location. Following it keeps clients independent of your URL structure.",
           },
           {
             type: "debug",
@@ -1081,7 +1114,7 @@ Custom codes like \`460\`, or reusing \`418\` as a joke, confuse every generic t
 The OpenAPI Specification (OAS) is a vendor-neutral format, in YAML or JSON, for describing HTTP APIs. From one document, tools can generate reference docs, client SDKs and server stubs, validate requests, and run contract tests. Since version 3.1, OpenAPI Schema Objects are aligned with JSON Schema Draft 2020-12. That means the same schema language you use for validation describes your payloads.
 
 :::note Versions as of December 2026
-The OpenAPI Initiative publishes the specs at spec.openapis.org. The 3.2 line is the newest (3.2.0 was published on 19 September 2025, and a 3.2.1 patch is listed). It adds features such as a \`query\` operation for the HTTP QUERY method and \`additionalOperations\` for other methods. This course writes 3.1.x documents (\`openapi: 3.1.1\`, published 24 October 2024) because support for 3.2 still varies between tools. Check that your validator, docs generator and SDK generator support 3.2 before you switch the \`openapi\` field.
+The OpenAPI Initiative publishes the specs at spec.openapis.org. The 3.2 line is the newest (3.2.0 was published on 19 September 2025, and 3.2.1 followed on 10 September 2026). It adds features such as a \`query\` operation for the HTTP QUERY method and \`additionalOperations\` for other methods. This course writes 3.1.x documents (\`openapi: 3.1.2\`, published 19 September 2025) because support for 3.2 still varies between tools. Check that your validator, docs generator and SDK generator support 3.2 before you switch the \`openapi\` field.
 :::
 
 ## Contract-first vs code-first
@@ -1093,10 +1126,10 @@ Contract-first costs a little more up front. It pays back because API design dis
 
 ## A contract for creating and reading bookings
 
-This is a trimmed version of the capstone contract. It was parsed with the \`yaml\` package and validated as OpenAPI 3.1 with \`@readme/openapi-parser\`.
+This is a trimmed version of the capstone contract. It was parsed with the \`yaml\` package, and its structure was checked with Redocly's OpenAPI linter. To stay short, it leaves out the \`500\` response and the headers that errors carry, such as \`WWW-Authenticate\` and \`Retry-After\`.
 
 \`\`\`yaml
-openapi: 3.1.1
+openapi: 3.1.2
 info:
   title: Event Booking API
   version: 1.0.0
@@ -1125,11 +1158,14 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Booking" }
-        "422":
-          description: Invalid or unexpected fields
-          content:
-            application/problem+json:
-              schema: { $ref: "#/components/schemas/Problem" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "413": { $ref: "#/components/responses/Problem" }
+        "415": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
   /bookings/{bookingId}:
     get:
       operationId: getBooking
@@ -1146,17 +1182,22 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Booking" }
-        "404":
-          description: No such booking, or not yours
-          content:
-            application/problem+json:
-              schema: { $ref: "#/components/schemas/Problem" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
 components:
   securitySchemes:
     apiKey:
       type: apiKey
       in: header
       name: X-API-Key
+  responses:
+    Problem:
+      description: An error, described as Problem Details
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
   schemas:
     CreateBooking:
       type: object
@@ -1189,7 +1230,7 @@ Read it top-down:
 
 - \`paths\` maps each URL template to its operations. Path parameters such as \`{bookingId}\` must be declared with \`in: path\` and \`required: true\`.
 - \`requestBody\` declares the media type and schema of what the client sends. Note \`additionalProperties: false\`, which says unknown fields are not allowed. Lesson 6 enforces it at runtime.
-- \`responses\` lists each status code the operation can return, including the errors, with their media types. \`application/problem+json\` comes from Lesson 7.
+- \`responses\` lists each status code the operation can return, including the errors, with their media types. The errors share one entry in \`components/responses\`. \`application/problem+json\` comes from Lesson 7.
 - \`components/schemas\` holds reusable schemas, and \`$ref\` points at them. \`components/securitySchemes\` declares how clients authenticate. Here it is an API key in the \`X-API-Key\` header, and each operation opts in with \`security\`.
 - \`operationId\` gives each operation a stable name that code generators use for method names. Renaming it breaks generated SDKs, even though the HTTP traffic is unchanged.
 
@@ -1278,8 +1319,8 @@ In Lesson 20 you will check real responses from a running server against this ex
           ],
           resources: [
             {
-              title: "OpenAPI Specification 3.1.1",
-              url: "https://spec.openapis.org/oas/v3.1.1.html",
+              title: "OpenAPI Specification 3.1.2",
+              url: "https://spec.openapis.org/oas/v3.1.2.html",
               note: "The version used in this course",
             },
             {
@@ -1345,17 +1386,21 @@ export const CreateBooking = z.strictObject({
   note: z.string().max(280).optional(),
 });
 
+// JSON Pointer (RFC 6901): "~" and "/" inside a key are escaped. "" means the whole body.
+const pointer = (path) =>
+  path.map((p) => "/" + String(p).replaceAll("~", "~0").replaceAll("/", "~1")).join("");
+
 export function parseCreateBooking(body) {
   const result = CreateBooking.safeParse(body);
   if (result.success) return result.data;
   throw new HttpError(422, {
     title: "Unprocessable Content",
     detail: "The booking request has invalid or unexpected fields.",
-    errors: result.error.issues.map((issue) => ({
-      pointer: issue.path.map((p) => "/" + p).join(""), // "" means the whole body
-      code: issue.code,
-      ...(issue.code === "unrecognized_keys" ? { keys: issue.keys } : {}),
-    })),
+    errors: result.error.issues.flatMap((issue) =>
+      issue.code === "unrecognized_keys" // one issue lists every unknown key: report each
+        ? issue.keys.map((key) => ({ pointer: pointer([...issue.path, key]), code: "unknown_field" }))
+        : [{ pointer: pointer(issue.path), code: issue.code }],
+    ),
   });
 }
 \`\`\`
@@ -1375,11 +1420,14 @@ Tested against a running server, a request with \`"status": "confirmed", "priceC
   "status": 422,
   "title": "Unprocessable Content",
   "detail": "The booking request has invalid or unexpected fields.",
-  "errors": [{ "pointer": "", "code": "unrecognized_keys", "keys": ["status", "priceCents"] }]
+  "errors": [
+    { "pointer": "/status", "code": "unknown_field" },
+    { "pointer": "/priceCents", "code": "unknown_field" }
+  ]
 }
 \`\`\`
 
-\`{"eventId": 7, "seats": 11}\` gives two errors, with pointers \`/eventId\` (a number instead of a string) and \`/seats\` (above the maximum). Each pointer is a JSON Pointer (RFC 6901), so a client can highlight the right form field.
+\`{"eventId": 7, "seats": 11}\` gives two errors, with pointers \`/eventId\` (a number instead of a string) and \`/seats\` (above the maximum). Each pointer is a JSON Pointer (RFC 6901), so a client can highlight the right form field. Zod reports all unknown keys as one issue, so the code turns each key into its own error.
 
 ## Reject or strip unknown fields?
 
@@ -1397,7 +1445,7 @@ Schema validation is the first layer, not the only one.
 - **Size limits before parsing.** The \`readJson\` helper (Lesson 7) refuses bodies over 16 KB with \`413\` *before* calling \`JSON.parse\`, so a 500 MB body cannot exhaust memory. That is OWASP API4:2023, Unrestricted Resource Consumption.
 - **Media type.** Accept only the types you document, and answer \`415\` otherwise.
 - **Bounded strings and arrays.** Every string needs a \`max\`, and every array needs a \`max\` length. Unbounded fields become storage-cost and denial-of-service problems.
-- **Business rules after shape.** "Seats must not exceed remaining capacity" needs the database, so check it after parsing and answer \`409 Conflict\` if it fails.
+- **Business rules after shape.** "Seats must not exceed remaining capacity" needs the database, so it comes after parsing. Check and book in one statement (Lesson 15), and answer \`409 Conflict\` if it fails.
 - **Output filtering too.** Build response objects from an explicit list of fields (\`{ id, eventId, seats, status }\`), never by serialising the database row. That closes the *read* half of API3.
 
 :::warning Client-side validation is a convenience
@@ -1426,7 +1474,7 @@ Validation in the browser or mobile app improves the user experience. It protect
 Allowed fields: \`eventId\` (required, a string of digits), \`seats\` (required, an integer from 1 to 10) and \`note\` (optional, a string of at most 280 characters).
 
 - If everything is valid, return \`{ ok: true, value }\`, where \`value\` contains **only** the allowed fields that were present.
-- Otherwise return \`{ ok: false, problem }\`, where \`problem\` is \`{ type: "about:blank", status: 422, title: "Unprocessable Content", errors }\`. \`errors\` is an array of \`{ pointer, code }\` with \`pointer\` like \`"/seats"\`. Use code \`"unknown_field"\` for each field that is not allowed, \`"required"\` for a missing required field, and \`"invalid"\` for a wrong type or range.
+- Otherwise return \`{ ok: false, problem }\`, where \`problem\` is \`{ type: "about:blank", status: 422, title: "Unprocessable Content", errors }\`. \`errors\` is an array of \`{ pointer, code }\` with \`pointer\` like \`"/seats"\`. In a field name, write \`~\` as \`~0\` and \`/\` as \`~1\`, as RFC 6901 requires. Use code \`"unknown_field"\` for each field that is not allowed, \`"required"\` for a missing required field, and \`"invalid"\` for a wrong type or range.
 - If \`body\` is not a plain object (null, an array or a primitive), return one error with pointer \`""\` and code \`"invalid"\`.
 
 Report errors in this order: unknown fields (in the body's key order), then \`eventId\`, \`seats\`, \`note\`.`,
@@ -1440,7 +1488,7 @@ Report errors in this order: unknown fields (in the body's key order), then \`ev
   const allowed = ["eventId", "seats", "note"];
   const errors = [];
   for (const key of Object.keys(body)) {
-    if (!allowed.includes(key)) errors.push({ pointer: "/" + key, code: "unknown_field" });
+    if (!allowed.includes(key)) errors.push({ pointer: "/" + key.replaceAll("~", "~0").replaceAll("/", "~1"), code: "unknown_field" });
   }
   if (!("eventId" in body)) errors.push({ pointer: "/eventId", code: "required" });
   else if (typeof body.eventId !== "string" || !/^\\d+$/.test(body.eventId)) errors.push({ pointer: "/eventId", code: "invalid" });
@@ -1476,11 +1524,23 @@ Report errors in this order: unknown fields (in the body's key order), then \`ev
               },
               {
                 name: "wrong types and ranges are invalid",
-                check: "JSON.stringify(validateCreateBooking({eventId:7, seats:2.5}).problem.errors.map(e => e.pointer)) === JSON.stringify(['/eventId', '/seats'])",
+                check: "JSON.stringify(validateCreateBooking({eventId:7, seats:2.5, note:5}).problem.errors.map(e => [e.pointer, e.code])) === JSON.stringify([['/eventId','invalid'], ['/seats','invalid'], ['/note','invalid']])",
               },
               {
                 name: "seats above 10 is invalid",
                 check: "validateCreateBooking({eventId:'7', seats:11}).ok === false",
+              },
+              {
+                name: "seats of 0 or below is invalid",
+                check: "[0, -1].every(seats => { const r = validateCreateBooking({eventId:'7', seats}); return r.ok === false && r.problem.errors.length === 1 && r.problem.errors[0].pointer === '/seats' && r.problem.errors[0].code === 'invalid'; })",
+              },
+              {
+                name: "eventId must be only digits",
+                check: "['abc', '7 OR 1=1', ''].every(eventId => { const r = validateCreateBooking({eventId, seats:1}); return r.ok === false && r.problem.errors[0].pointer === '/eventId' && r.problem.errors[0].code === 'invalid'; })",
+              },
+              {
+                name: "special characters in a pointer are escaped",
+                check: "validateCreateBooking({eventId:'7', seats:1, 'a/b~c':1}).problem.errors[0].pointer === '/a~1b~0c'",
               },
               {
                 name: "long note is invalid",
@@ -1488,7 +1548,7 @@ Report errors in this order: unknown fields (in the body's key order), then \`ev
               },
               {
                 name: "non-object body",
-                check: "validateCreateBooking([1]).problem.errors[0].pointer === '' && validateCreateBooking(null).ok === false",
+                check: "[[1], null, 'text', 5].every(b => { const r = validateCreateBooking(b); return r.ok === false && r.problem.errors.length === 1 && r.problem.errors[0].pointer === '' && r.problem.errors[0].code === 'invalid'; })",
               },
             ],
             hints: [
@@ -1610,19 +1670,20 @@ Every server example in this course uses these helpers. They were executed in ev
 // http-helpers.mjs: small helpers shared by every handler in this course.
 export function send(res, status, body, headers = {}) {
   const hasBody = body !== undefined && status !== 204 && status !== 304;
+  const text = hasBody ? JSON.stringify(body) : undefined; // first: if this throws, nothing was sent
   res.writeHead(status, {
     ...(hasBody ? { "Content-Type": "application/json" } : {}),
     ...headers,
   });
-  res.end(hasBody ? JSON.stringify(body) : undefined);
+  res.end(text);
 }
 
 // RFC 9457 Problem Details. "type" defaults to about:blank, whose
 // title should be the standard reason phrase for the status code.
 export function problem(res, status, fields = {}, headers = {}) {
-  const body = { type: "about:blank", status, ...fields };
+  const text = JSON.stringify({ type: "about:blank", status, ...fields });
   res.writeHead(status, { "Content-Type": "application/problem+json", ...headers });
-  res.end(JSON.stringify(body));
+  res.end(text);
 }
 
 export class HttpError extends Error {
@@ -1634,16 +1695,31 @@ export class HttpError extends Error {
   }
 }
 
-// Read and parse a JSON body, enforcing a media type and a size limit.
-export async function readJson(req, { limit = 16 * 1024 } = {}) {
-  const type = (req.headers["content-type"] || "").split(";")[0].trim();
-  if (type !== "application/json" && type !== "application/merge-patch+json") {
-    throw new HttpError(415, { title: "Unsupported Media Type" });
+// Parse the request target. One that is not a valid URL is a client error.
+export function parseUrl(req) {
+  try {
+    // A client may also send the whole URL as the target: GET http://host/events/1
+    return new URL(req.url.startsWith("/") ? \`http://localhost\${req.url}\` : req.url);
+  } catch {
+    throw new HttpError(400, { title: "Bad Request", detail: "Invalid request target." });
   }
+}
+
+// Media types are case-insensitive (RFC 9110 §8.3.1).
+export function requireMediaType(req, accept) {
+  const type = (req.headers["content-type"] || "").split(";")[0].trim().toLowerCase();
+  if (type !== accept) throw new HttpError(415, { title: "Unsupported Media Type" });
+}
+
+// Read and parse a JSON body, enforcing a media type and a size limit.
+export async function readJson(req, { limit = 16 * 1024, accept = "application/json" } = {}) {
+  requireMediaType(req, accept);
+  if (Number(req.headers["content-length"]) > limit) throw new HttpError(413, { title: "Content Too Large" });
   let size = 0;
   const chunks = [];
-  for await (const chunk of req) {
-    size += chunk.length;
+  // Without destroyOnReturn: false, leaving the loop early cuts the connection before the 413 is sent.
+  for await (const chunk of req.iterator({ destroyOnReturn: false })) {
+    size += chunk.length; // a chunked body has no Content-Length, so count as well
     if (size > limit) throw new HttpError(413, { title: "Content Too Large" });
     chunks.push(chunk);
   }
@@ -1661,8 +1737,10 @@ export function withErrors(handler, log = console.error) {
     try {
       await handler(req, res);
     } catch (err) {
-      if (err instanceof HttpError) return problem(res, err.status, err.fields, err.headers);
-      log(err);
+      const expected = err instanceof HttpError;
+      if (!expected) log(err);
+      if (res.headersSent) return res.destroy(); // too late to send an error body
+      if (expected) return problem(res, err.status, err.fields, err.headers);
       problem(res, 500, { title: "Internal Server Error" });
     }
   };
@@ -1674,7 +1752,9 @@ How it fits together:
 - Handlers **throw** \`HttpError\` for expected failures, such as a validation problem, a missing precondition or a rate limit. They never format error bodies themselves, so every error has the same shape.
 - \`withErrors\` turns an \`HttpError\` into a Problem Details response, including any extra headers such as \`Retry-After\` or \`WWW-Authenticate\`.
 - Anything *else* thrown is a bug or an outage. The client gets a bare \`500\` with \`title: "Internal Server Error"\` and nothing more. The real error goes to the log function. A test checks that a thrown \`SQLITE_CONSTRAINT …\` message reaches the log and not the response.
-- \`readJson\` enforces the media type (\`415\`), a size limit (\`413\`) and JSON syntax (\`400\`) in that order, before any business logic sees the body.
+- \`readJson\` enforces the media type (\`415\`), a size limit (\`413\`) and JSON syntax (\`400\`) in that order, before any business logic sees the body. Each handler names the one media type it accepts.
+- After a \`413\`, Node.js discards the rest of the body, so the client can still read the answer. A proxy may cut the connection instead, so test with a body just over the limit.
+- \`send\` and \`problem\` build the text before they write the headers. If a handler fails after the headers have gone out, no error body can follow, so \`withErrors\` closes the connection.
 
 ## Errors from other layers
 
@@ -1725,7 +1805,7 @@ Every response has \`headers["Content-Type"] === "application/problem+json"\`.`,
             tests: [
               {
                 name: "validation becomes 422 with errors",
-                check: "(() => { const r = toProblem({kind:'validation', errors:[{pointer:'/seats'}]}); return r.status === 422 && r.body.status === 422 && r.body.errors[0].pointer === '/seats'; })()",
+                check: "(() => { const r = toProblem({kind:'validation', errors:[{pointer:'/seats'}]}); return r.status === 422 && r.body.status === 422 && r.body.type === 'about:blank' && r.body.title === 'Unprocessable Content' && r.body.errors[0].pointer === '/seats'; })()",
               },
               {
                 name: "content type is problem+json",
@@ -1733,15 +1813,15 @@ Every response has \`headers["Content-Type"] === "application/problem+json"\`.`,
               },
               {
                 name: "custom type with extension member",
-                check: "(() => { const b = toProblem({kind:'event_full', remaining:3}).body; return b.type === 'https://api.example.test/problems/event-full' && b.remainingSeats === 3 && b.status === 409 && b.detail === 'Only 3 seats remain.'; })()",
+                check: "(() => { const r = toProblem({kind:'event_full', remaining:3}), b = r.body; return r.status === 409 && b.title === 'Event is full' && b.type === 'https://api.example.test/problems/event-full' && b.remainingSeats === 3 && b.status === 409 && b.detail === 'Only 3 seats remain.'; })()",
               },
               {
                 name: "429 carries Retry-After",
-                check: "(() => { const r = toProblem({kind:'rate_limited', retryAfter:30}); return r.status === 429 && r.headers['Retry-After'] === '30' && r.body.title === 'Too Many Requests'; })()",
+                check: "(() => { const r = toProblem({kind:'rate_limited', retryAfter:30}); return r.status === 429 && r.headers['Retry-After'] === '30' && r.body.status === 429 && r.body.type === 'about:blank' && r.body.title === 'Too Many Requests'; })()",
               },
               {
                 name: "unknown errors leak nothing",
-                check: "JSON.stringify(toProblem({message:'SQLITE_CONSTRAINT at db.js:42', stack:'...'}).body) === JSON.stringify({type:'about:blank', title:'Internal Server Error', status:500})",
+                check: "(() => { const b = toProblem({message:'SQLITE_CONSTRAINT at db.js:42', stack:'...'}).body; return Object.keys(b).sort().join() === 'status,title,type' && b.type === 'about:blank' && b.title === 'Internal Server Error' && b.status === 500; })()",
               },
               {
                 name: "handles a null error",
@@ -2027,7 +2107,7 @@ Before RFC 9745 was published, many APIs sent \`Deprecation: true\` from earlier
           },
           {
             type: "fill",
-            prompt: "RFC 9457 Problem Details responses use the media type application/____+json.",
+            prompt: "RFC 9457 registers a media type for JSON error bodies. Complete it: application/____+json.",
             accept: ["problem"],
             explain: "The media types are application/problem+json and application/problem+xml.",
           },
@@ -2185,7 +2265,7 @@ OAuth 2.0 is about *delegated authorization*. It does not, by itself, tell a cli
 
 - Credentials go in **headers**, never in URLs. RFC 6750 says bearer tokens SHOULD NOT be passed in page URLs. The OWASP cheat sheet says passwords, tokens and API keys should not appear in URLs, because URLs are logged everywhere.
 - Use HTTPS everywhere. A bearer credential is usable by *anyone* who holds it.
-- Return \`401\` with a \`WWW-Authenticate\` challenge when credentials are missing or invalid, and \`403\` when they are valid but insufficient.`,
+- Return \`401\` with a \`WWW-Authenticate\` challenge when credentials are missing or invalid, and \`403\` when they are valid but insufficient. \`Bearer\` is a registered scheme. API keys have none, so APIs choose a name, such as \`WWW-Authenticate: ApiKey realm="bookings"\`.`,
           keyTerms: [
             {
               term: "Authorization server",
@@ -2317,7 +2397,7 @@ RFC 9068 (October 2021) profiles JWTs for OAuth 2.0 access tokens. It requires t
 
 ## The checks, and the attacks they stop
 
-RFC 8725, the JWT Best Current Practices (BCP 225, February 2020), and RFC 9068 section 4 give the validation rules. Every one of them maps to a real class of bug:
+RFC 8725, the JWT Best Current Practices (BCP 225, February 2020), and RFC 9068 section 4 give the validation rules. (A revision of RFC 8725 is approved and in the RFC Editor queue as of December 2026, so check for its new number.) Every one of them maps to a real class of bug:
 
 1. **Pin the algorithm.** The library must use the algorithm *you* configure, never whatever the token's \`alg\` header says. Two classic attacks exploit trusting the header. With \`alg: "none"\`, an unsigned token is accepted. In **algorithm confusion**, a token is signed with HS256 using the server's *public* RSA key as the HMAC secret, and a naive verifier that "uses the key it has" with the attacker's chosen algorithm accepts it.
 2. **Verify the signature** with keys that belong to the expected issuer. In production, that means the issuer's published public keys (a JWKS document), selected by \`kid\`.
@@ -2339,31 +2419,42 @@ Do not write JWT verification by hand. This example uses \`jose\`, a widely used
 import { jwtVerify } from "jose";
 import { HttpError } from "./http-helpers.mjs";
 
-// Local development only. In production the authorization server signs with a
-// private key and you verify with its public keys (createRemoteJWKSet).
-const key = new TextEncoder().encode(process.env.JWT_SECRET || "dev-only-change-me");
+const unauthorized = (challenge) =>
+  new HttpError(401, { title: "Unauthorized" }, { "WWW-Authenticate": challenge });
 
-export async function authenticate(req) {
-  const header = req.headers.authorization || "";
-  const [scheme, token] = header.split(" ");
-  if (scheme !== "Bearer" || !token) {
-    throw new HttpError(401, { title: "Unauthorized" }, { "WWW-Authenticate": 'Bearer realm="bookings"' });
-  }
-  try {
-    const { payload } = await jwtVerify(token, key, {
-      algorithms: ["HS256"], // never let the token's header choose
-      issuer: "https://auth.example.test",
-      audience: "https://api.example.test",
-      typ: "at+jwt", // RFC 9068 access-token type
-      requiredClaims: ["sub", "exp"],
-      clockTolerance: 30, // seconds of allowed clock skew
-    });
-    return { userId: payload.sub, scopes: String(payload.scope || "").split(" ").filter(Boolean) };
-  } catch {
-    throw new HttpError(401, { title: "Unauthorized" }, {
-      "WWW-Authenticate": 'Bearer realm="bookings", error="invalid_token"',
-    });
-  }
+// jose error codes that mean "this token is bad", not "we failed to check it".
+const BAD_TOKEN = /^ERR_(JWT|JWS)_|^ERR_JOSE_(ALG_NOT_ALLOWED|NOT_SUPPORTED)$|^ERR_JWKS_NO_MATCHING_KEY$/;
+
+// secret is config.jwtSecret from loadConfig (Lesson 20), which refuses to start without one.
+// A shared secret is for local development. In production the authorization server signs
+// with a private key and you verify with its public keys (createRemoteJWKSet).
+export function createJwtAuthenticate(db, secret, log = console.error) {
+  const key = new TextEncoder().encode(secret);
+  const findUser = db.prepare("SELECT id, role FROM users WHERE id = ?");
+
+  return async function authenticate(req) {
+    const [scheme, token] = (req.headers.authorization || "").split(" ");
+    if (scheme.toLowerCase() !== "bearer" || !token) throw unauthorized('Bearer realm="bookings"');
+    let payload;
+    try {
+      ({ payload } = await jwtVerify(token, key, {
+        algorithms: ["HS256"], // never let the token's header choose
+        issuer: "https://auth.example.test",
+        audience: "https://api.example.test",
+        typ: "at+jwt", // RFC 9068 access-token type
+        requiredClaims: ["sub", "exp"],
+        clockTolerance: 30, // seconds of allowed clock skew
+      }));
+    } catch (err) {
+      if (!BAD_TOKEN.test(err.code)) throw err; // for example, the key server is down: not a 401
+      log(\`token rejected: \${err.code}\`);
+      throw unauthorized('Bearer realm="bookings", error="invalid_token"');
+    }
+    const user = findUser.get(payload.sub); // the role comes from your database
+    if (!user) throw unauthorized('Bearer realm="bookings", error="invalid_token"');
+    const scopes = String(payload.scope || "").split(" ").filter(Boolean);
+    return { id: user.id, role: user.role, scopes };
+  };
 }
 \`\`\`
 
@@ -2372,7 +2463,9 @@ Some details:
 - \`algorithms: ["HS256"]\` is the pin. A token signed with HS512, even with the right key, is rejected.
 - HS256 with a shared secret keeps the example self-contained and local. With a real identity provider you would verify asymmetric signatures (RS256, ES256 or EdDSA) against the provider's JWKS endpoint, using \`createRemoteJWKSet\`, so your API never holds a signing key.
 - With no credentials at all, the \`401\` challenge has no \`error\` attribute. With a bad token, it says \`error="invalid_token"\`. That matches RFC 6750 section 3.
-- The error response never says *which* check failed. Log that on the server, and tell the client only that the token is invalid.
+- The error response never says *which* check failed. The code logs the library's error code on the server, and tells the client only that the token is invalid.
+- Only errors that mean "bad token" become \`401\`. If the key server is down, the error is rethrown and becomes a \`500\`, because the client did nothing wrong.
+- \`authenticate\` returns \`{ id, role, scopes }\`. The role is read from your own \`users\` table, so a role change works at once. Every server in this course expects this shape, and Lesson 12 returns the same one for API keys.
 
 ## Revocation: the cost of self-contained tokens
 
@@ -2483,6 +2576,26 @@ Return \`{ ok: true, sub }\` or \`{ ok: false, reason }\`, checking **in this or
                 name: "subject required",
                 check: "checkToken({header:{alg:'RS256', typ:'at+jwt'}, payload:{iss:'x', aud:'y', exp:10}}, {algorithms:['RS256'], issuer:'x', audience:'y', now:0, leeway:0}).reason === 'sub'",
               },
+              {
+                name: "an empty subject is rejected",
+                check: "checkToken({header:{alg:'RS256', typ:'at+jwt'}, payload:{iss:'https://auth.example.test', aud:'https://api.example.test', exp:10, sub:''}}, {algorithms:['RS256'], issuer:'https://auth.example.test', audience:'https://api.example.test', now:0, leeway:0}).reason === 'sub'",
+              },
+              {
+                name: "a longer audience that starts with ours is rejected",
+                check: "checkToken({header:{alg:'RS256', typ:'at+jwt'}, payload:{iss:'https://auth.example.test', aud:'https://api.example.test.evil', exp:10, sub:'s'}}, {algorithms:['RS256'], issuer:'https://auth.example.test', audience:'https://api.example.test', now:0, leeway:0}).reason === 'aud'",
+              },
+              {
+                name: "a longer issuer that starts with ours is rejected",
+                check: "checkToken({header:{alg:'RS256', typ:'at+jwt'}, payload:{iss:'https://auth.example.test.evil', aud:'https://api.example.test', exp:10, sub:'s'}}, {algorithms:['RS256'], issuer:'https://auth.example.test', audience:'https://api.example.test', now:0, leeway:0}).reason === 'iss'",
+              },
+              {
+                name: "exactly exp + leeway is too late",
+                check: "checkToken({header:{alg:'RS256', typ:'at+jwt'}, payload:{iss:'https://auth.example.test', aud:'https://api.example.test', exp:1000, sub:'s'}}, {algorithms:['RS256'], issuer:'https://auth.example.test', audience:'https://api.example.test', now:1030, leeway:30}).reason === 'exp'",
+              },
+              {
+                name: "leeway also applies to nbf",
+                check: "checkToken({header:{alg:'RS256', typ:'at+jwt'}, payload:{iss:'https://auth.example.test', aud:'https://api.example.test', exp:5000, nbf:2000, sub:'s'}}, {algorithms:['RS256'], issuer:'https://auth.example.test', audience:'https://api.example.test', now:1970, leeway:30}).ok === true",
+              },
             ],
             hints: [
               "Normalise `aud` to an array first: `Array.isArray(a) ? a : [a]`.",
@@ -2584,8 +2697,16 @@ The most robust pattern scopes the *query* by the caller's identity, so there is
 \`\`\`javascript
 // bookings-authz.mjs: object-level and function-level checks in every handler.
 import { createServer } from "node:http";
-import { send, problem, withErrors, HttpError } from "./http-helpers.mjs";
+import { send, problem, parseUrl, withErrors, HttpError } from "./http-helpers.mjs";
 
+export function requireScope(user, scope) {
+  if (!user.scopes.includes(scope)) {
+    throw new HttpError(403, { title: "Forbidden", detail: \`This needs the \${scope} scope.\` });
+  }
+}
+
+// authenticate(req) returns { id, role, scopes } or throws a 401. Lesson 10 builds one
+// for JWTs, and Lesson 12 builds one for API keys.
 export function createBookingsServer({ db, authenticate }) {
   const findOwnBooking = db.prepare(
     "SELECT id, event_id AS eventId, seats, status FROM bookings WHERE id = ? AND user_id = ?",
@@ -2593,20 +2714,24 @@ export function createBookingsServer({ db, authenticate }) {
   const deleteEvent = db.prepare("DELETE FROM events WHERE id = ?");
 
   return createServer(withErrors(async (req, res) => {
-    const user = await authenticate(req); // throws 401 if there is no valid identity
-    const { pathname } = new URL(req.url, "http://localhost");
+    const user = await authenticate(req);
+    const { pathname } = parseUrl(req);
 
     let m = pathname.match(/^\\/bookings\\/(\\d+)$/);
-    if (m && req.method === "GET") {
+    if (m) {
+      if (req.method !== "GET") return problem(res, 405, { title: "Method Not Allowed" }, { Allow: "GET" });
+      requireScope(user, "bookings:read");
       // Object-level check (API1:2023) inside the query itself:
       // another user's booking is indistinguishable from a missing one.
       const booking = findOwnBooking.get(m[1], user.id);
       if (!booking) return problem(res, 404, { title: "Not Found" });
-      return send(res, 200, booking);
+      return send(res, 200, { ...booking, id: String(booking.id), eventId: String(booking.eventId) });
     }
 
     m = pathname.match(/^\\/admin\\/events\\/(\\d+)$/);
-    if (m && req.method === "DELETE") {
+    if (m) {
+      if (req.method !== "DELETE") return problem(res, 405, { title: "Method Not Allowed" }, { Allow: "DELETE" });
+      requireScope(user, "events:write");
       // Function-level check (API5:2023): the route exists, the caller may not use it.
       if (user.role !== "admin") throw new HttpError(403, { title: "Forbidden" });
       deleteEvent.run(m[1]);
@@ -2622,6 +2747,7 @@ This was run against a real SQLite database (\`node:sqlite\`) behind a real HTTP
 - Alice reading her own booking gets \`200\`.
 - Alice reading Bob's booking gets \`404\`, and the response body is byte-for-byte identical to reading a booking that does not exist. That is deliberate. A \`403\` would confirm that booking 11 exists. RFC 9110 explicitly allows \`404\` for a server that does not want to disclose existence.
 - A member calling the admin delete route gets \`403\`, and the event survives. The admin gets \`204\`.
+- A known path with another method gets \`405\` with \`Allow\`, as in Lesson 3.
 
 :::note node:sqlite naming
 The examples use \`Database\` from \`node:sqlite\`. In Node.js 26.11 the class was renamed from \`DatabaseSync\`, which remains as a documentation-deprecated alias. On Node.js versions before 26.11 (from 22.13 onwards), import \`DatabaseSync\` instead. As of December 2026 the module has stability 1.2, Release candidate, and needs no flag.
@@ -2641,9 +2767,9 @@ Protect functions with **deny-by-default**: every route declares the permission 
 
 Real decisions usually combine three questions:
 
-1. **Does the client have the scope?** A token with \`bookings:read\` must not be able to cancel. If not, answer \`403\` with \`error="insufficient_scope"\` (RFC 6750).
+1. **Does the client have the scope?** A token with \`bookings:read\` must not be able to cancel. If not, answer \`403\`. For bearer tokens, RFC 6750 adds a challenge with \`error="insufficient_scope"\`.
 2. **Does the user's role allow this function?** A member versus an organiser versus an admin. If not, answer \`403\`.
-3. **Does the user have a relationship to this object?** They own the booking, or they organise the event it belongs to. If not, answer \`404\`, so existence stays hidden.
+3. **Does the user have a relationship to this object?** They own the booking, or they organise the event it belongs to. If not, answer \`404\`, so existence stays hidden. If they may see the object but not do this to it, \`403\` reveals nothing new.
 
 Write that decision as one small, pure function per resource type, such as \`canReadBooking(user, booking)\`, and test it exhaustively. It is the cheapest high-value test you will ever write. This lesson's exercise builds one.
 
@@ -2733,6 +2859,22 @@ Rules, applied in this order:
                 name: "organiser of another event gets 404",
                 check: "authorizeBooking({id:'p', role:'organiser', scopes:['bookings:read']}, {id:1, userId:'a', eventOrganiserId:'o'}, 'read') === 404",
               },
+              {
+                name: "an admin still gets 404 for a missing booking",
+                check: "authorizeBooking({id:'z', role:'admin', scopes:['bookings:read']}, null, 'read') === 404",
+              },
+              {
+                name: "an admin without the write scope cannot cancel",
+                check: "authorizeBooking({id:'z', role:'admin', scopes:['bookings:read']}, {id:1, userId:'a', eventOrganiserId:'o'}, 'cancel') === 403",
+              },
+              {
+                name: "reading needs a scope too, even for the owner",
+                check: "authorizeBooking({id:'a', role:'member', scopes:[]}, {id:1, userId:'a', eventOrganiserId:'o'}, 'read') === 403",
+              },
+              {
+                name: "the scope is checked before the booking",
+                check: "authorizeBooking({id:'a', role:'member', scopes:[]}, null, 'read') === 403",
+              },
             ],
             hints: [
               "Follow the rules strictly in order and return at the first one that decides.",
@@ -2753,7 +2895,7 @@ Rules, applied in this order:
 }`,
               answerLine: 4,
               fix: "  const invoice = db.prepare(\"SELECT * FROM invoices WHERE id = ? AND user_id = ?\").get(id, user.id);",
-              explain: "The query loads any invoice by ID. Scoping it by the caller's ID makes another user's invoice indistinguishable from a missing one.",
+              explain: "The query loads any invoice by ID, and nothing after it asks who the caller is. A check after the load would also work, but scoping the query itself cannot be forgotten, and it makes another user's invoice indistinguishable from a missing one.",
             },
             {
               type: "single",
@@ -2811,29 +2953,41 @@ Why plain SHA-256 here, when [Cybersecurity Fundamentals](#/course/cybersecurity
 \`\`\`javascript
 // api-keys.mjs: issue, store and check API keys without storing the keys.
 import { randomBytes, createHash } from "node:crypto";
+import { HttpError } from "./http-helpers.mjs";
 
 const sha256 = (s) => createHash("sha256").update(s).digest("hex");
 
-export function issueApiKey(db, userId) {
+export function issueApiKey(db, userId, scopes = ["bookings:read"]) {
   const id = randomBytes(4).toString("hex"); // public, lets you find and revoke the key
   const secret = randomBytes(32).toString("base64url"); // 256 bits of randomness
   const plaintext = \`bk_\${id}_\${secret}\`; // show once, never store
-  db.prepare("INSERT INTO api_keys (id, user_id, key_hash, revoked) VALUES (?, ?, ?, 0)")
-    .run(id, userId, sha256(plaintext));
+  db.prepare("INSERT INTO api_keys (id, user_id, key_hash, scopes, revoked) VALUES (?, ?, ?, ?, 0)")
+    .run(id, userId, sha256(plaintext), scopes.join(" "));
   return plaintext;
 }
 
 export function lookupApiKey(db, presented) {
   const m = /^bk_([0-9a-f]{8})_[A-Za-z0-9_-]{43}$/.exec(presented || "");
   if (!m) return null;
-  const row = db.prepare("SELECT user_id AS userId, key_hash AS keyHash, revoked FROM api_keys WHERE id = ?").get(m[1]);
+  const row = db.prepare(\`
+    SELECT users.id, users.role, scopes, key_hash AS keyHash, revoked
+    FROM api_keys JOIN users ON users.id = api_keys.user_id WHERE api_keys.id = ?\`).get(m[1]);
   // Compare hashes, not secrets: a timing difference on a hash reveals nothing useful.
   if (!row || row.revoked || row.keyHash !== sha256(presented)) return null;
-  return { userId: row.userId };
+  return { id: row.id, role: row.role, scopes: row.scopes.split(" ").filter(Boolean) };
+}
+
+// The same shape as the JWT version in Lesson 10, so any server can use either.
+export function createApiKeyAuthenticate(db) {
+  return async function authenticate(req) {
+    const user = lookupApiKey(db, req.headers["x-api-key"]);
+    if (user) return user;
+    throw new HttpError(401, { title: "Unauthorized" }, { "WWW-Authenticate": 'ApiKey realm="bookings"' });
+  };
 }
 
 // Never let credentials reach the logs.
-const SENSITIVE = new Set(["authorization", "cookie", "x-api-key"]);
+const SENSITIVE = new Set(["authorization", "proxy-authorization", "cookie", "x-api-key"]);
 export function redactHeaders(headers) {
   return Object.fromEntries(
     Object.entries(headers).map(([k, v]) => [k, SENSITIVE.has(k.toLowerCase()) ? "[REDACTED]" : v]),
@@ -2845,6 +2999,7 @@ Design choices, each tested:
 
 - **A public key ID inside the key** (\`bk_<id>_<secret>\`). The server looks up one row by ID, instead of hashing and scanning, and support staff can refer to a key without seeing it. The prefix also makes leaked keys easy to spot with secret scanners.
 - **Format check before the database.** Malformed input such as \`example-api-key-123\` is rejected without a query.
+- **Scopes are stored with the key**, and the role comes from its owner. \`lookupApiKey\` returns \`{ id, role, scopes }\`, the same shape as Lesson 10, so the Lesson 11 server accepts either kind of credential.
 - **Revocation is a column**, checked on every lookup. A revoked key stops working on the next request.
 - The comparison is between *hashes* of the presented key and the stored hash. A timing difference there tells an attacker nothing useful about the key.
 
@@ -2853,8 +3008,8 @@ Design choices, each tested:
 Your process needs secrets of its own, such as a database password, a JWT verification key or a webhook signing secret. The rules:
 
 - **Read them from the environment** (\`process.env.JWT_SECRET\`), injected at deploy time by your platform or a secret manager. Never read them from a file in the repository.
-- **Fail fast in production** if a required secret is missing (see \`loadConfig\` in Lesson 20), rather than silently falling back to a development value.
-- **Development defaults must look fake**: \`dev-only-change-me\`, never something that might be a real credential.
+- **Fail fast** if a required secret is missing (see \`loadConfig\` in Lesson 20). Allow a development value only when the environment says explicitly that it is development.
+- **Development defaults must look fake**: \`dev-only-change-me-dev-only-change-me\` (long enough for an HS256 key, which needs 32 bytes), never something that might be a real credential.
 - **Prefer a secret manager** for production. Your cloud provider's service or a tool like Vault adds access control, audit logs and rotation, and gives secrets to the process at runtime.
 - **Least privilege per secret.** The API's database user needs \`SELECT/INSERT/UPDATE\` on its own tables, not superuser rights.
 
@@ -2943,6 +3098,14 @@ If a key leaks, revoke it first, then investigate. Look up its ID in your logs t
                 name: "copies method and path",
                 check: "(() => { const e = toLogEntry({method:'POST', path:'/bookings', headers:{}, query:{}}); return e.method === 'POST' && e.path === '/bookings'; })()",
               },
+              {
+                name: "redacts proxy-authorization",
+                check: "toLogEntry({method:'GET', path:'/x', headers:{'Proxy-Authorization':'Basic x'}, query:{}}).headers['Proxy-Authorization'] === '[REDACTED]'",
+              },
+              {
+                name: "redacts every listed query parameter",
+                check: "(() => { const q = toLogEntry({method:'GET', path:'/x', headers:{}, query:{token:'t', apikey:'k', Password:'p'}}).query; return q.token === '[REDACTED]' && q.apikey === '[REDACTED]' && q.Password === '[REDACTED]'; })()",
+              },
             ],
             hints: [
               "Write one helper that copies an object and replaces values whose lower-cased key is in a list.",
@@ -2990,7 +3153,7 @@ If a key leaks, revoke it first, then investigate. Look up its ID in your logs t
           ],
           takeaways: [
             "Store issued API keys as hashes with a public key ID; show the plaintext once.",
-            "Load your own secrets from the environment or a secret manager, and refuse to start without them in production.",
+            "Load your own secrets from the environment or a secret manager, and refuse to start without them.",
             "Plan rotation with overlap, and redact credentials before anything reaches a log.",
           ],
           resources: [
@@ -3111,22 +3274,23 @@ If a key leaks, revoke it first, then investigate. Look up its ID in your logs t
             explain: "Never log credentials. Redact at the source, in the logging helper.",
           },
           {
-            type: "single",
-            prompt: "A member calls `GET /bookings/77` for a booking that exists but belongs to someone else. They have the right scope. What should the response be?",
+            type: "scenario",
+            scenario: "Organisers may read the bookings for their own events, but only the member who booked, or an admin, may cancel. An organiser opens booking 77 for her event, then sends a cancellation for it. Her token has the `bookings:write` scope.",
+            prompt: "What should the response be?",
             options: [
-              "401, because their credentials do not cover this booking",
-              "403, with a detail naming the booking's real owner",
+              "401, because her credentials do not cover cancellation",
+              "403, because she can see the booking but not cancel it",
               "404, the same as for a booking that does not exist",
-              "200, with the owner's personal fields left out",
+              "409, because the booking belongs to another member",
             ],
-            answer: 2,
+            answer: 1,
             feedback: [
-              "401 means the server does not know who is calling.",
-              "Naming the owner leaks personal data, and 403 confirms the booking exists.",
-              "Correct. Not-found and not-yours look identical, so existence stays hidden.",
-              "Partial data about someone else's booking is still a BOLA leak.",
+              "401 means the server does not know who is calling. Her token is valid.",
+              "Correct. She has already read the booking, so 403 reveals nothing new and tells her plainly that this action is not hers.",
+              "404 hides that a booking exists. She has already seen this one, so a 404 would only confuse her.",
+              "409 is for a conflict with the booking's state, such as cancelling it twice. Here the caller lacks permission.",
             ],
-            explain: "Hide other users' objects behind 404 (RFC 9110 permits it), and keep 403 for functions.",
+            explain: "Use 404 when the caller may not know that the object exists, and 403 when they may see it but not do this to it.",
           },
         ],
       },
@@ -3155,7 +3319,7 @@ The familiar version is \`GET /events?limit=20&offset=40\`, implemented with \`L
 
 ## Keyset (cursor) pagination
 
-Keyset pagination remembers *where you stopped*, not how many rows you skipped: "give me 20 events that sort after (startsAt = 2027-01-03T18:00Z, id = 812)". With an index on the sort columns, every page costs the same, and inserts elsewhere cannot shift your position. Two rules make it correct:
+Keyset pagination remembers *where you stopped*, not how many rows you skipped: "give me 20 events that sort after (startsAt = 2027-01-03T18:00Z, id = 812)". With an index on the sort columns, and a query that can use it, every page costs about the same, and inserts elsewhere cannot shift your position. Two rules make it correct:
 
 - **The sort key must be unique**, so add a tiebreaker. Many events start at 18:00, so order by \`(starts_at, id)\`, never by \`starts_at\` alone. Otherwise rows with equal timestamps can be skipped or repeated at page boundaries.
 - **The cursor must be opaque to clients.** Encode the position (here base64url of a small JSON object). Clients must pass it back unchanged and must not build or parse it. That leaves you free to change what is inside.
@@ -3163,6 +3327,11 @@ Keyset pagination remembers *where you stopped*, not how many rows you skipped: 
 \`\`\`javascript
 // list-events.mjs: keyset (cursor) pagination with an allow-listed filter.
 import { HttpError } from "./http-helpers.mjs";
+
+// The indexes that make every page a short seek, with and without the city filter.
+export const EVENT_INDEXES = \`
+  CREATE INDEX IF NOT EXISTS events_by_start ON events (starts_at, id);
+  CREATE INDEX IF NOT EXISTS events_by_city ON events (city, starts_at, id)\`;
 
 const encodeCursor = (row) =>
   Buffer.from(JSON.stringify({ s: row.startsAt, i: row.id })).toString("base64url");
@@ -3188,12 +3357,22 @@ export function listEvents(db, searchParams) {
   }
   const after = searchParams.get("cursor") ? decodeCursor(searchParams.get("cursor")) : null;
 
+  // Add each condition only when it applies. The fragments are fixed text; values are bound.
+  const where = [];
+  const params = { n: limit + 1 };
+  if (city !== null) {
+    where.push("city = :city");
+    params.city = city;
+  }
+  if (after) {
+    where.push("(starts_at, id) > (:s, :i)");
+    Object.assign(params, after);
+  }
   const rows = db.prepare(\`
     SELECT id, title, city, starts_at AS startsAt FROM events
-    WHERE (:city IS NULL OR city = :city)
-      AND (:s IS NULL OR (starts_at, id) > (:s, :i))
+    \${where.length ? \`WHERE \${where.join(" AND ")}\` : ""}
     ORDER BY starts_at, id
-    LIMIT :n\`).all({ city, s: after?.s ?? null, i: after?.i ?? null, n: limit + 1 });
+    LIMIT :n\`).all(params);
 
   const hasMore = rows.length > limit; // fetched one extra row to find out
   const items = rows.slice(0, limit);
@@ -3212,6 +3391,13 @@ export function linkHeader(path, searchParams, next) {
 The test for this code ran against SQLite through a real HTTP server. It walked 25 events in pages of 7 by following \`Link\` headers. It inserted a new early event *mid-walk*, and asserted that every original row appeared exactly once, in order, across 4 pages. It also checked that a garbage cursor and an unknown city give \`400\`, that \`limit=-5\` is clamped to 1, and that \`limit=1000\` is clamped to 100.
 
 Points worth copying:
+
+- **Add a condition only when it applies.** One query with \`(:s IS NULL OR (starts_at, id) > (:s, :i))\` looks tidier, but the \`OR\` stops SQLite seeking in the index, so deep pages become slow again. \`EXPLAIN QUERY PLAN\` shows the difference:
+
+\`\`\`text
+with OR:    SCAN events USING INDEX events_by_start
+as above:   SEARCH events USING INDEX events_by_start (starts_at>?)
+\`\`\`
 
 - **Fetch \`limit + 1\` rows.** The extra row tells you whether a next page exists without a separate \`COUNT(*)\`.
 - **Row-value comparison** \`(starts_at, id) > (:s, :i)\` expresses "after this position" in one predicate. SQLite and PostgreSQL both support it. For more on indexes, see [Databases and SQL](#/course/databases-sql).
@@ -3328,6 +3514,10 @@ function page(items, cursor, limit) {
                 check: "(() => { const it = []; for (let k = 0; k < 23; k++) it.push({id:k+1, startsAt:'2027-01-0' + (k % 4)}); let c = null, seen = []; do { const p = page(it, c, 5); seen.push(...p.items.map(x => x.id)); c = p.next; } while (c); return seen.length === 23 && new Set(seen).size === 23; })()",
               },
               {
+                name: "an exactly full last page has no next cursor",
+                check: "(() => { const it = [1,2,3,4].map(k => ({id:k, startsAt:'x'})); const p2 = page(it, page(it, null, 2).next, 2); return p2.items.length === 2 && p2.next === null; })()",
+              },
+              {
                 name: "invalid cursor is a 400",
                 check: "page([], 'garbage', 5).error === 400",
               },
@@ -3441,6 +3631,8 @@ The \`Idempotency-Key\` header is specified in an IETF Internet-Draft, *draft-ie
 
 ## An implementation on SQLite
 
+The dangerous moment is between making the booking and saving its result. If the process dies there, or the save fails, the server has booked but does not remember it. So this version commits the key, the booking and the stored response in **one transaction**.
+
 \`\`\`javascript
 // idempotency.mjs: make POST /bookings safe to retry.
 import { createHash } from "node:crypto";
@@ -3451,7 +3643,6 @@ export const IDEMPOTENCY_SQL = \`
     user_id TEXT NOT NULL,
     key TEXT NOT NULL,
     fingerprint TEXT NOT NULL,
-    state TEXT NOT NULL CHECK (state IN ('processing', 'done')),
     response TEXT,
     created_at INTEGER NOT NULL,
     PRIMARY KEY (user_id, key)
@@ -3461,36 +3652,39 @@ export function fingerprint(method, path, body) {
   return createHash("sha256").update(\`\${method} \${path} \${JSON.stringify(body)}\`).digest("hex");
 }
 
-export async function withIdempotency(db, { userId, key, print }, operation) {
+// operation must be synchronous and must only change this database. The key, the booking
+// and the stored response then commit together, or not at all.
+export function withIdempotency(db, { userId, key, print }, operation) {
   if (!key || key.length > 64) {
     throw new HttpError(400, { title: "Bad Request", detail: "Send an Idempotency-Key header (max 64 chars)." });
   }
-  // Claim the key atomically. Only one request can insert this row.
-  const claimed = db.prepare(\`
-    INSERT INTO idempotency_keys (user_id, key, fingerprint, state, created_at)
-    VALUES (?, ?, ?, 'processing', ?) ON CONFLICT DO NOTHING\`)
-    .run(userId, key, print, Date.now()).changes === 1;
-
-  if (!claimed) {
-    const row = db.prepare("SELECT fingerprint, state, response FROM idempotency_keys WHERE user_id = ? AND key = ?")
-      .get(userId, key);
-    if (row.fingerprint !== print) {
-      throw new HttpError(422, { title: "Unprocessable Content", detail: "Idempotency-Key reused with a different request." });
-    }
-    if (row.state === "processing") {
-      throw new HttpError(409, { title: "Conflict", detail: "The original request is still being processed." });
-    }
-    return JSON.parse(row.response); // replay the stored result, do not run again
-  }
-
+  db.exec("BEGIN IMMEDIATE"); // one writer at a time: a duplicate waits here
   try {
-    const result = await operation(); // { status, body, headers }
-    db.prepare("UPDATE idempotency_keys SET state = 'done', response = ? WHERE user_id = ? AND key = ?")
-      .run(JSON.stringify(result), userId, key);
+    // Claim the key atomically. Only one request can insert this row.
+    const claimed = db.prepare(\`
+      INSERT INTO idempotency_keys (user_id, key, fingerprint, created_at)
+      VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING\`)
+      .run(userId, key, print, Date.now()).changes === 1;
+
+    let result;
+    if (claimed) {
+      result = operation(); // { status, body, headers }
+      if (typeof result?.then === "function") throw new TypeError("operation must be synchronous");
+      db.prepare("UPDATE idempotency_keys SET response = ? WHERE user_id = ? AND key = ?")
+        .run(JSON.stringify(result), userId, key);
+    } else {
+      const row = db.prepare("SELECT fingerprint, response FROM idempotency_keys WHERE user_id = ? AND key = ?")
+        .get(userId, key);
+      if (row.fingerprint !== print) {
+        throw new HttpError(422, { title: "Unprocessable Content", detail: "Idempotency-Key reused with a different request." });
+      }
+      result = JSON.parse(row.response); // replay the stored result, do not run again
+    }
+    db.exec("COMMIT");
     return result;
   } catch (err) {
-    // Failed before completing: release the key so the client can retry.
-    db.prepare("DELETE FROM idempotency_keys WHERE user_id = ? AND key = ?").run(userId, key);
+    // Undo the booking and the key together, so a retry starts clean.
+    if (db.isTransaction) db.exec("ROLLBACK");
     throw err;
   }
 }
@@ -3499,11 +3693,14 @@ export async function withIdempotency(db, { userId, key, print }, operation) {
 The handler wraps the real work:
 
 \`\`\`javascript
-const result = await withIdempotency(db,
+const user = await authenticate(req);      // Lesson 10, or Lesson 12 for API keys
+requireScope(user, "bookings:write");      // Lesson 11
+const input = parseCreateBooking(await readJson(req)); // finish all waiting before the transaction
+const result = withIdempotency(db,
   { userId: user.id, key: req.headers["idempotency-key"], print: fingerprint("POST", "/bookings", input) },
-  async () => {
-    const id = insertBooking(user.id, input);
-    return { status: 201, body: { id, ...input }, headers: { Location: \`/bookings/\${id}\` } };
+  () => {
+    const id = bookSeats(db, user.id, input); // Lesson 15: checks capacity and inserts the row
+    return { status: 201, body: { id, ...input, status: "confirmed" }, headers: { Location: \`/bookings/\${id}\` } };
   });
 send(res, result.status, result.body, result.headers);
 \`\`\`
@@ -3513,25 +3710,28 @@ The tests ran this behind a real HTTP server and checked each rule:
 - A retry with the same key returned an identical \`201\` body and \`Location\`, and the bookings table still had one row.
 - The same key from a *different user* was independent.
 - A missing key gave \`400\`, and a reused key with \`seats: 3\` instead of \`2\` gave \`422\`.
-- A duplicate sent while the first request was held mid-operation got \`409\`, and the first request then completed normally.
-- An operation that threw left no key row behind, so the client could retry.
+- Twenty copies sent at once to two server processes got the same \`201\`, and made one booking. Here a duplicate waits and is then replayed, so it never needs the draft's \`409\`.
+- When saving the response failed, the booking was rolled back too. The retry made exactly one booking.
+- The process was killed after the booking but before the commit, and again after the commit but before the reply. Both times, a retry after the restart left exactly one booking.
 
 ## Why each design decision matters
 
-**Claim the key atomically, before doing the work.** \`INSERT … ON CONFLICT DO NOTHING\` on a primary key means only one request can win the claim. Checking with \`SELECT\` and *then* inserting has a race window where two concurrent retries both see "no key" and both book. In PostgreSQL the same pattern works with \`ON CONFLICT DO NOTHING\` too. The [PostgreSQL course](#/course/postgresql-engineering) covers the transaction details.
+**Claim the key atomically, before doing the work.** \`INSERT … ON CONFLICT DO NOTHING\` on a primary key means only one request can win the claim. Checking with \`SELECT\` and *then* inserting has a race window where two concurrent retries both see "no key" and both book. In PostgreSQL the same pattern works too. The [PostgreSQL course](#/course/postgresql-engineering) covers the transaction details.
 
 **Store the response, not just "done".** A retry must get the same answer as the original, including the new resource's ID and \`Location\`, or the client cannot continue.
 
-**Release the key on failure, before committing anything.** If the operation failed without side effects, the client should be able to retry with the same key. If it failed *after* side effects, such as a payment captured but the booking insert failed, you need a transaction or a recorded outcome. Deleting the key there would allow a double charge. A crash is the third case: the row stays in \`processing\`, and every retry gets \`409\`. Decide how long a claim may stay open, and check what really happened before you let another request take it over. Keep the operation and the key update in one database transaction when they share a database.
+**Commit everything together.** If anything fails, \`ROLLBACK\` removes the booking and the key, so a retry starts clean. That includes refusals: an "Event is full" \`409\` is not stored, so the same key is tried afresh. Do not delete the key by hand: if only the save failed, the retry would book again. Keep the operation synchronous, because an \`await\` inside the transaction would let other requests on the same connection join it. Open the database with a \`timeout\`, such as \`new Database(path, { timeout: 2000 })\`. The default is 0, so a second process would fail at once instead of waiting.
+
+**Effects outside the database need more.** You cannot roll back a card payment. Commit a key marked \`processing\` first, answer duplicates with \`409\`, and pass your own idempotency key to the payment provider. After a crash the key stays \`processing\`. Ask the provider what happened before you finish or release it.
 
 **Scope and expire keys.** Scope by user so two customers' UUIDs can never collide. Expire rows after a documented window, such as 24 hours. A periodic \`DELETE … WHERE created_at < ?\` keeps the table small.
 
-**Fingerprint carefully.** Hash a *canonical* form of the request. The example hashes the parsed and validated input, so whitespace differences do not matter. Field order still does, so either sort keys or hash the parsed object consistently.
+**Fingerprint carefully.** Hash a *canonical* form of the request. The example hashes the parsed and validated input, so whitespace does not matter. Nor does field order, because Zod returns keys in schema order. If you hash the raw body, sort the keys first.
 
 ## The client side
 
 - Generate the key **once per user intent**, such as one click of "Book", and reuse it for every retry of that intent.
-- Retry only on network errors, \`409\`, \`429\` and \`5xx\`, with exponential backoff and jitter. Never retry \`400\` or \`422\` unchanged.
+- Retry only on network errors, \`429\` and \`5xx\`, with exponential backoff and jitter. Retry a \`409\` only if its problem \`type\` says the original is still in progress, not if the event is full. Never retry \`400\` or \`422\` unchanged.
 - Never reuse a key for a different request.
 
 :::tip Prefer natural idempotency when you have it
@@ -3602,6 +3802,10 @@ Behaviour:
                 check: "(() => { const s = createIdempotencyStore(); let n = 0; const r = s.handle('u', '', 'f', () => { n++; return { status: 201 }; }); return r.status === 400 && n === 0; })()",
               },
               {
+                name: "an undefined key is 400 and does not run",
+                check: "(() => { const s = createIdempotencyStore(); let n = 0; const r = s.handle('u', undefined, 'f', () => { n++; return { status: 201 }; }); return r.status === 400 && n === 0; })()",
+              },
+              {
                 name: "different fingerprint is 422",
                 check: "(() => { const s = createIdempotencyStore(); s.handle('u', 'k', 'f1', () => ({ status: 201 })); return s.handle('u', 'k', 'f2', () => ({ status: 201 })).status === 422; })()",
               },
@@ -3668,7 +3872,8 @@ Behaviour:
           ],
           takeaways: [
             "Idempotency keys make POST retries safe by replaying the stored result of the first attempt.",
-            "Claim keys atomically, scope them per account, fingerprint the request, and expire them.",
+            "Claim keys atomically, and commit the key, the work and the stored response in one transaction.",
+            "Scope keys per account, fingerprint the request, and expire old keys.",
             "The Idempotency-Key header is an IETF draft as of December 2026, so document the behaviour you implement.",
           ],
           resources: [
@@ -3714,9 +3919,10 @@ This server uses a \`version\` column as the ETag source and JSON Merge Patch fr
 \`\`\`javascript
 // event-concurrency.mjs: optimistic concurrency with ETag and If-Match.
 import { createServer } from "node:http";
-import { send, problem, readJson, withErrors, HttpError } from "./http-helpers.mjs";
+import { send, problem, parseUrl, requireMediaType, readJson, withErrors, HttpError } from "./http-helpers.mjs";
 import { applyMergePatch } from "./merge-patch.mjs";
 
+const MERGE_PATCH = "application/merge-patch+json";
 const etagOf = (row) => \`"v\${row.version}"\`; // strong validator: changes on every write
 
 function ifMatchSatisfied(header, current) {
@@ -3732,7 +3938,8 @@ export function createEventsServer(db) {
   );
 
   return createServer(withErrors(async (req, res) => {
-    const m = new URL(req.url, "http://localhost").pathname.match(/^\\/events\\/(\\d+)$/);
+    // Real code: authenticate first, and let only the event's organiser PATCH (Lesson 11).
+    const m = parseUrl(req).pathname.match(/^\\/events\\/(\\d+)$/);
     const row = m && get.get(m[1]);
     if (!row) return problem(res, 404, { title: "Not Found" });
     const { version, ...event } = row;
@@ -3740,12 +3947,14 @@ export function createEventsServer(db) {
     if (req.method === "GET") return send(res, 200, event, { ETag: etagOf(row) });
     if (req.method !== "PATCH") return problem(res, 405, { title: "Method Not Allowed" }, { Allow: "GET, PATCH" });
 
+    requireMediaType(req, MERGE_PATCH); // known from the headers, so it comes before If-Match
     const ifMatch = req.headers["if-match"];
     if (!ifMatch) throw new HttpError(428, { title: "Precondition Required", detail: "Send If-Match with the ETag you last saw." });
     if (!ifMatchSatisfied(ifMatch, etagOf(row))) throw new HttpError(412, { title: "Precondition Failed" });
 
-    const patched = applyMergePatch(event, await readJson(req));
-    if (typeof patched.title !== "string" || !Number.isInteger(patched.capacity) || patched.capacity < 0) {
+    const patched = applyMergePatch(event, await readJson(req, { accept: MERGE_PATCH }));
+    // patched?.title: a patch of null replaces the whole event with null.
+    if (typeof patched?.title !== "string" || !Number.isInteger(patched.capacity) || patched.capacity < 0) {
       throw new HttpError(422, { title: "Unprocessable Content" });
     }
     // Compare-and-set: if someone else wrote since our read, zero rows change.
@@ -3758,7 +3967,7 @@ export function createEventsServer(db) {
 }
 \`\`\`
 
-The test played the Alice-and-Bob story against a running server. A \`PATCH\` with no \`If-Match\` got \`428\`. Alice's patch with \`"v1"\` got \`200\` and the new ETag \`"v2"\`. Bob's patch with the stale \`"v1"\` got \`412\`. A weak \`W/"v2"\` also got \`412\` because of strong comparison. A list \`"v9", "v2"\` matched, \`*\` passed the precondition, and the final state contained Alice's title and the later capacity, with no lost update.
+The test played the Alice-and-Bob story against a running server. A \`text/plain\` body got \`415\` even with a stale tag: RFC 9110 §13.2.1 puts checks that need only the headers before preconditions. A \`PATCH\` with no \`If-Match\` got \`428\`. Alice's patch with \`"v1"\` got \`200\` and the new ETag \`"v2"\`. Bob's patch with the stale \`"v1"\` got \`412\`. A weak \`W/"v2"\` also got \`412\` because of strong comparison. A list \`"v9", "v2"\` matched, \`*\` passed the precondition, and the final state contained Alice's title and the later capacity, with no lost update.
 
 ## Check-then-act is not enough on its own
 
@@ -3772,6 +3981,53 @@ WHERE id = ? AND version = ?
 Why both? Between reading the row and writing it, another request could commit. If the \`UPDATE\` only said \`WHERE id = ?\`, two requests that both passed the \`If-Match\` check could both write, which is the lost update again in a smaller window. Putting the version in the \`WHERE\` clause makes the write a **compare-and-set**. Zero changed rows means someone else won, so we answer \`412\`. The header check gives a fast, clear answer. The \`WHERE\` clause gives correctness.
 
 This is **optimistic** concurrency: no locks are held while the user thinks, and conflicts are detected at write time. It suits APIs well, because HTTP requests are independent and a user may take minutes between read and write. Pessimistic locking (\`SELECT … FOR UPDATE\`) holds a database lock and only makes sense *within* a single short request. Locking and isolation levels are covered in the [PostgreSQL course](#/course/postgresql-engineering).
+
+## Capacity: the same race, the same cure
+
+Selling seats has the same gap. If you \`SELECT\` the free seats and then insert a booking, two requests can both see the last seat and both take it. Put the check inside the write. Here \`events\` has a \`booked\` column next to \`capacity\`. These are the tables that the lesson code uses, apart from the two created in Lessons 14 and 16:
+
+\`\`\`sql
+-- schema.sql: the tables that the lessons share. Foreign keys are left out to keep it short.
+CREATE TABLE users    (id TEXT PRIMARY KEY, role TEXT NOT NULL);
+CREATE TABLE api_keys (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, key_hash TEXT NOT NULL,
+                       scopes TEXT NOT NULL, revoked INTEGER NOT NULL);
+CREATE TABLE events   (id INTEGER PRIMARY KEY, title TEXT NOT NULL, city TEXT NOT NULL,
+                       starts_at TEXT NOT NULL, capacity INTEGER NOT NULL,
+                       booked INTEGER NOT NULL DEFAULT 0, version INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE bookings (id INTEGER PRIMARY KEY, user_id TEXT NOT NULL, event_id INTEGER NOT NULL,
+                       seats INTEGER NOT NULL, note TEXT, status TEXT NOT NULL);
+\`\`\`
+
+The booking function changes \`events\` first:
+
+\`\`\`javascript
+// book-seats.mjs: never sell more seats than exist. Call it inside withIdempotency (Lesson 14).
+import { HttpError } from "./http-helpers.mjs";
+
+export function bookSeats(db, userId, { eventId, seats, note }) {
+  // The check and the change are one statement, so no other request can get between them.
+  const taken = db.prepare(
+    "UPDATE events SET booked = booked + :seats WHERE id = :eventId AND booked + :seats <= capacity",
+  ).run({ seats, eventId });
+  if (taken.changes === 0) {
+    const event = db.prepare("SELECT capacity - booked AS remaining FROM events WHERE id = ?").get(eventId);
+    if (!event) {
+      throw new HttpError(422, { title: "Unprocessable Content", errors: [{ pointer: "/eventId", code: "unknown_event" }] });
+    }
+    throw new HttpError(409, {
+      type: "https://api.example.test/problems/event-full",
+      title: "Event is full",
+      remainingSeats: event.remaining,
+    });
+  }
+  const { lastInsertRowid } = db.prepare(
+    "INSERT INTO bookings (user_id, event_id, seats, note, status) VALUES (?, ?, ?, ?, 'confirmed')",
+  ).run(userId, eventId, seats, note ?? null);
+  return String(lastInsertRowid);
+}
+\`\`\`
+
+Zero changed rows means there are not enough seats, or no such event. The code looks up which, and answers \`409\` or \`422\`. Run it inside the transaction from Lesson 14, so the seat count, the booking and the stored response commit together. Ten parallel requests for the last two seats gave exactly two \`201\`s and eight \`409\`s. Cancelling must subtract the seats in the same way, and lowering \`capacity\` must not go below \`booked\`. The \`PATCH\` handler above does not check that, so add it before you combine the two.
 
 ## Precondition order and other conditionals
 
@@ -3858,6 +4114,10 @@ Return \`null\` if the write may proceed, or a status number:
                 name: "If-None-Match * creates only",
                 check: "checkWritePreconditions({method:'PUT', headers:{'if-none-match':'*'}}, null) === null && checkWritePreconditions({method:'PUT', headers:{'if-none-match':'*'}}, '\"v1\"') === 412",
               },
+              {
+                name: "both headers are evaluated",
+                check: "checkWritePreconditions({method:'PUT', headers:{'if-match':'\"v1\"', 'if-none-match':'*'}}, '\"v1\"') === 412",
+              },
             ],
             hints: [
               "Handle the \"neither header\" case first.",
@@ -3907,6 +4167,7 @@ Return \`null\` if the write may proceed, or a status number:
             "Return an ETag on every read and write, and require If-Match for updates (428 if missing).",
             "If-Match uses the strong comparison; a stale or weak tag gets 412.",
             "Back the header check with a compare-and-set write so the race window disappears.",
+            "Check capacity inside the UPDATE that takes the seats, never in a separate SELECT.",
           ],
           resources: [
             {
@@ -3934,30 +4195,37 @@ RFC 9110 §15.3.3 defines \`202 Accepted\` for exactly this: the request was acc
 // exports-async.mjs: a long-running operation as a status resource.
 import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
-import { send, problem, withErrors } from "./http-helpers.mjs";
+import { send, problem, parseUrl, withErrors } from "./http-helpers.mjs";
 
-export const jobs = new Map();
+const jobs = new Map(); // id -> { userId, job }. Real code: a table.
 
-export const server = createServer(withErrors(async (req, res) => {
-  const { pathname } = new URL(req.url, "http://localhost");
-  if (pathname === "/exports" && req.method === "POST") {
-    const id = randomUUID();
-    jobs.set(id, { id, state: "pending", createdAt: new Date().toISOString() });
-    // Real code: put { id } on a queue. A worker does the export, then calls finishExport.
-    return send(res, 202, jobs.get(id), { Location: \`/exports/\${id}\`, "Retry-After": "5" });
-  }
-  const m = pathname.match(/^\\/exports\\/([0-9a-f-]{36})$/);
-  if (m && req.method === "GET") {
-    const job = jobs.get(m[1]);
-    if (!job) return problem(res, 404, { title: "Not Found" });
-    const retry = job.state === "pending" ? { "Retry-After": "5" } : {};
-    return send(res, 200, job, retry);
-  }
-  return problem(res, 404, { title: "Not Found" });
-}));
+export function createExportsServer({ authenticate }) {
+  return createServer(withErrors(async (req, res) => {
+    const user = await authenticate(req);
+    const { pathname } = parseUrl(req);
+    if (pathname === "/exports") {
+      if (req.method !== "POST") return problem(res, 405, { title: "Method Not Allowed" }, { Allow: "POST" });
+      const id = randomUUID();
+      const job = { id, state: "pending", createdAt: new Date().toISOString() };
+      jobs.set(id, { userId: user.id, job });
+      // Real code: put { id } on a queue. A worker does the export, then calls finishExport.
+      return send(res, 202, job, { Location: \`/exports/\${id}\`, "Retry-After": "5" });
+    }
+    const m = pathname.match(/^\\/exports\\/([0-9a-f-]{36})$/);
+    if (m) {
+      if (req.method !== "GET") return problem(res, 405, { title: "Method Not Allowed" }, { Allow: "GET" });
+      const found = jobs.get(m[1]);
+      // Someone else's export looks the same as a missing one (Lesson 11).
+      if (found?.userId !== user.id) return problem(res, 404, { title: "Not Found" });
+      const retry = found.job.state === "pending" ? { "Retry-After": "5" } : {};
+      return send(res, 200, found.job, retry);
+    }
+    return problem(res, 404, { title: "Not Found" });
+  }));
+}
 
 export function finishExport(id, fileUrl) {
-  Object.assign(jobs.get(id), { state: "succeeded", result: { href: fileUrl } });
+  Object.assign(jobs.get(id).job, { state: "succeeded", result: { href: fileUrl } });
 }
 \`\`\`
 
@@ -3976,7 +4244,7 @@ Design notes:
 - **Link to the result** rather than embedding it. The status resource stays small, and the file can have its own caching and authorization.
 - **\`Retry-After\` on the status response** tells polling clients how long to wait. RFC 9110 defines \`Retry-After\` for \`503\` and redirects. Using it on \`202\` and \`200\` as a polling hint is a widespread convention, not something RFC 9110 specifies for those codes, so document it.
 - **Make the \`POST\` idempotent** with an Idempotency-Key (Lesson 14). Otherwise a retried request starts a second export.
-- **Authorize the status resource like any other.** \`/exports/{id}\` is an object ID, so the BOLA rules apply.
+- **Authorize the status resource like any other.** \`/exports/{id}\` is an object ID, so the BOLA rules apply. The code stores the owner and answers \`404\` to everyone else.
 
 ## Webhooks: let the server call the client
 
@@ -3987,51 +4255,70 @@ Polling is simple but wasteful. **Webhooks** reverse the direction: the client r
 The sender computes an HMAC over the delivery ID, a timestamp and the exact raw body, using a secret shared with that subscriber. The receiver recomputes it and compares.
 
 \`\`\`javascript
-// webhooks.mjs: sign outgoing webhooks, verify incoming ones.
+// webhooks.mjs: sign outgoing webhooks, verify and store incoming ones.
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-const hmac = (secret, data) => createHmac("sha256", secret).update(data).digest("hex");
+const sign = (secret, id, timestamp, rawBody) =>
+  createHmac("sha256", secret).update(\`\${id}.\${timestamp}.\`).update(rawBody).digest();
 
 // Sender: sign the id, the timestamp and the exact bytes of the body together.
+// Every retry keeps the same id but is signed again with a new timestamp.
 export function signWebhook(secret, { id, timestamp, rawBody }) {
-  return \`t=\${timestamp},v1=\${hmac(secret, \`\${id}.\${timestamp}.\${rawBody}\`)}\`;
+  return \`t=\${timestamp},v1=\${sign(secret, id, timestamp, rawBody).toString("hex")}\`;
 }
 
-// Receiver: returns true only for a fresh, authentic, first-time delivery.
-export function verifyWebhook(secret, { id, signature, rawBody, now, seen, toleranceSec = 300 }) {
+// Receiver, step 1: is this delivery authentic and fresh? A repeat can be both.
+export function verifyWebhook(secret, { id, signature, rawBody, now, toleranceSec = 300 }) {
   const parts = Object.fromEntries(String(signature).split(",").map((p) => p.split("=")));
   const timestamp = Number(parts.t);
   if (!Number.isInteger(timestamp) || !parts.v1) return false;
   if (Math.abs(now - timestamp) > toleranceSec) return false; // too old (or from the future)
 
-  const expected = Buffer.from(hmac(secret, \`\${id}.\${timestamp}.\${rawBody}\`), "hex");
+  const expected = sign(secret, id, timestamp, rawBody);
   const given = Buffer.from(parts.v1, "hex");
   // timingSafeEqual throws on different lengths, so check length first.
-  if (given.length !== expected.length || !timingSafeEqual(given, expected)) return false;
+  return given.length === expected.length && timingSafeEqual(given, expected);
+}
 
-  if (seen.has(id)) return false; // replay of a delivery we already processed
-  seen.add(id); // real code: a store with expiry slightly longer than the tolerance
-  return true;
+export const WEBHOOK_SQL = \`
+  CREATE TABLE IF NOT EXISTS webhook_events (
+    id TEXT PRIMARY KEY,
+    body TEXT NOT NULL,
+    received_at INTEGER NOT NULL,
+    processed_at INTEGER
+  )\`;
+
+// Receiver, step 2: store the event and its id in one statement, then answer.
+// Returns the status to send. A worker processes rows where processed_at is null.
+export function receiveWebhook(db, secret, delivery) {
+  if (!verifyWebhook(secret, delivery)) return 400;
+  db.prepare("INSERT INTO webhook_events (id, body, received_at) VALUES (?, ?, ?) ON CONFLICT DO NOTHING")
+    .run(delivery.id, String(delivery.rawBody), delivery.now);
+  return 204; // the same answer for a repeat, so the sender stops retrying
 }
 \`\`\`
 
 Each line defends against something, and each defence was tested:
 
 - **HMAC over the raw bytes.** Verify *before* parsing JSON, against the body exactly as received. Re-serialising parsed JSON can change whitespace or key order and break the signature. A tampered body fails.
-- **A timestamp in the signed data, plus a tolerance window** (5 minutes here). A captured delivery replayed an hour later fails, even though its signature is genuine.
-- **The delivery ID in the signed data, plus a store of seen IDs.** This blocks replays *inside* the window. The seen-ID store only needs to remember IDs for slightly longer than the tolerance, because older deliveries are rejected by timestamp anyway.
+- **A timestamp in the signed data, plus a tolerance window** (5 minutes here). A captured delivery replayed an hour later fails, even though its signature is genuine. This check is one subtraction, so it runs before the HMAC, which must hash the whole body.
+- **The delivery ID in the signed data, plus a unique ID column.** A repeat inside the window has a genuine signature, so \`verifyWebhook\` accepts it. The primary key then stops it being stored twice.
 - **Constant-time comparison** with \`crypto.timingSafeEqual\`, so response timing does not reveal how many bytes of a forged signature were right. It throws if the two buffers have different lengths, so check the length first. A truncated signature returns \`false\` instead of crashing the receiver.
-- **Wrong secret, wrong ID, malformed header** all return \`false\`.
+- **Wrong secret, wrong ID, malformed header** all return \`false\`, and the receiver answers \`400\`.
 
 ### Delivery semantics
 
-- **At-least-once, not exactly-once.** Networks fail, so senders retry. Receivers must be idempotent, keyed on the delivery or event ID. The seen-ID check above doubles as deduplication.
+- **At-least-once, not exactly-once.** Networks fail, so senders retry, and receivers must ignore repeats by ID. Each retry keeps its ID but is signed with a new timestamp. If the sender reused the old signature, a late retry would always be rejected and the event lost.
+- **Answer \`2xx\` to a repeat.** An error would make the sender try again.
+- **Store only after verifying, and before answering.** A forged event stored first could take a real event's ID. If you answer \`2xx\` and then crash before storing, the sender will not try again.
+- **Store the event and its ID together.** If you record the ID first and crash before storing the event, the retry looks like a repeat and the event is lost.
+- **Keep IDs for the sender's whole retry period**, often days. The 5-minute tolerance is not enough, because a retry hours later carries a fresh timestamp. Even for replays alone you need twice the tolerance, because a timestamp may be 5 minutes in the future as well as the past.
 - **Retry with backoff** on timeouts and \`5xx\`, for a bounded period, then mark the subscription unhealthy and tell its owner.
-- **Acknowledge fast.** Receivers should verify, store the event, return \`2xx\`, and do the slow work asynchronously. A receiver that takes 30 seconds to answer will be retried while it is still working.
+- **Acknowledge fast.** Verify, store, return \`2xx\`, and let a worker do the slow work afterwards. If the answer is late, the sender times out and sends the event again. The worker should save its result and set \`processed_at\` in one transaction.
 - **Order is not guaranteed.** \`booking.cancelled\` can arrive before \`booking.confirmed\`. Include a timestamp or version so receivers can ignore stale events, or send "thin" events that tell the receiver to \`GET\` the current state.
 
 :::warning Webhook URLs are an SSRF surface
-A subscriber chooses the URL, and your servers call it. An attacker can register \`http://169.254.169.254/…\` or an internal hostname and make your infrastructure call it. That is **API7:2023 Server Side Request Forgery** in the OWASP API Top 10. Require HTTPS, resolve the host and refuse private, loopback and link-local addresses, and send webhooks from an isolated network egress.
+A subscriber chooses the URL, and your servers call it. An attacker can register \`http://169.254.169.254/…\` or an internal hostname and make your infrastructure call it. That is **API7:2023 Server Side Request Forgery** in the OWASP API Top 10. Require HTTPS, resolve the host and refuse private, loopback and link-local addresses. Do this on every delivery, connect to the address you checked rather than resolving the name again, and do not follow redirects. Send webhooks from an isolated network egress.
 :::`,
           keyTerms: [
             {
@@ -4054,16 +4341,16 @@ A subscriber chooses the URL, and your servers call it. An attacker can register
           exercise: {
             type: "order",
             title: "Verify an incoming webhook",
-            prompt: "Put the receiver's steps in a safe order.",
+            prompt: "Put the receiver's steps in a safe order. Do the cheaper check first, and leave slow work until after the answer.",
             items: [
-              "Read the raw request body as bytes, without parsing it",
+              "Read the signature header and the raw body bytes, without parsing the body",
               "Reject the request if the signed timestamp is outside the tolerance window",
               "Recompute the HMAC over id, timestamp and raw body and compare in constant time",
-              "Reject the delivery if its id has already been processed",
-              "Store the event and return 2xx quickly",
-              "Process the event asynchronously",
+              "Insert the event under its id, doing nothing if that id is already stored",
+              "Return 2xx quickly, for a new event and for a repeat",
+              "Let a worker process newly stored events",
             ],
-            explain: "Verify against the exact bytes before parsing. The cheap timestamp check comes before the HMAC, and the replay check only after authenticity is proven. Acknowledge quickly and do slow work afterwards, because senders retry slow receivers.",
+            explain: "Both checks need the header, so read it first. The timestamp check is cheaper than the HMAC, so it comes next. Store only after both pass, or a forged event could take a real id. Store before you answer, or a crash could lose an event that the sender thinks you have. Slow work comes last, because a late answer makes the sender retry.",
           },
           check: [
             {
@@ -4090,7 +4377,7 @@ A subscriber chooses the URL, and your servers call it. An attacker can register
               options: [
                 "Requiring the sender's User-Agent to match a known value",
                 "Comparing signatures with crypto.timingSafeEqual",
-                "Remembering processed delivery ids and rejecting repeats",
+                "Remembering stored delivery ids and ignoring repeats",
                 "Including a timestamp in the signed data and rejecting old ones",
               ],
               answers: [2, 3],
@@ -4105,7 +4392,7 @@ A subscriber chooses the URL, and your servers call it. An attacker can register
           ],
           takeaways: [
             "Return 202 with Location to a status resource for slow work, and make the POST idempotent.",
-            "Sign webhooks with HMAC over id, timestamp and raw body; verify in constant time and reject stale or repeated deliveries.",
+            "Sign webhooks with HMAC over id, timestamp and raw body; verify in constant time, reject stale deliveries, and answer 2xx to repeats without processing them again.",
             "Webhooks are at-least-once and unordered, and subscriber URLs are an SSRF risk.",
           ],
           resources: [
@@ -4289,13 +4576,13 @@ When a cached response is stale, the cache can *revalidate* instead of downloadi
 import { createHash } from "node:crypto";
 import { send } from "./http-helpers.mjs";
 
-export function sendCacheable(req, res, body, { maxAge = 60, isPrivate = false } = {}) {
-  const json = JSON.stringify(body);
-  const etag = \`"\${createHash("sha256").update(json).digest("base64url").slice(0, 22)}"\`;
+const hashTag = (body) =>
+  \`"\${createHash("sha256").update(JSON.stringify(body)).digest("base64url").slice(0, 22)}"\`;
+
+export function sendCacheable(req, res, body, { maxAge = 60, isPrivate = false, etag = hashTag(body) } = {}) {
   const headers = {
     ETag: etag,
     "Cache-Control": \`\${isPrivate ? "private" : "public"}, max-age=\${maxAge}\`,
-    Vary: "Accept-Encoding, Accept-Language",
   };
   // If-None-Match uses weak comparison: ignore any W/ prefix on either side.
   const strip = (t) => t.trim().replace(/^W\\//, "");
@@ -4307,18 +4594,19 @@ export function sendCacheable(req, res, body, { maxAge = 60, isPrivate = false }
 }
 \`\`\`
 
-Tested against a running server: the first request got \`200\` with an ETag, \`public, max-age=60\` and a \`Vary\` header. Sending the ETag back gave \`304\` with an empty body. A list containing the weak form of the tag also gave \`304\`. After the event changed, the same ETag got \`200\` and a new tag.
+Tested against a running server: the first request got \`200\` with an ETag and \`public, max-age=60\`. Sending the ETag back gave \`304\` with an empty body. A list containing the weak form of the tag also gave \`304\`. After the event changed, the same ETag got \`200\` and a new tag.
 
 Notes on this design:
 
 - **A content hash as ETag** is simple and always correct, but you still build the full response to hash it. You save bandwidth, not CPU. A version column, as in Lesson 15, can answer \`304\` before loading the whole object.
+- **Use one ETag per resource.** If clients send the tag back in \`If-Match\`, pass the version tag in as \`etag\`. A hash here and a version there would never match, so every update would get \`412\`.
 - **Send the same caching headers on the \`304\`** as on the \`200\`, so caches refresh their metadata.
 
 ## Vary: the cache key
 
 A cache normally keys on method and URL. If your response depends on a request header, for example \`Accept-Language\` for localised titles or \`Accept-Encoding\` for gzip, you must say so with \`Vary\` (RFC 9111 §4.1). Otherwise a cache can serve the Japanese response to a French client. Two rules:
 
-- \`Vary\` on every header the response *really* depends on.
+- \`Vary\` on every header the response *really* depends on. The function above uses none, so it sends no \`Vary\`.
 - Do **not** \`Vary: Authorization\` as a way to cache per-user data in a shared cache. Use \`private\` instead. Varying on high-cardinality headers fills caches with single-use entries.
 
 ## What should not be cached
@@ -4381,7 +4669,7 @@ Return a response modelled as \`{ status, headers, body }\`:
               },
               {
                 name: "304 on a matching tag, no body",
-                check: "(() => { const r = conditionalGet({headers:{'if-none-match':'\"a\"'}}, {etag:'\"a\"', body:{id:1}}); return r.status === 304 && r.body === undefined && r.headers.ETag === '\"a\"'; })()",
+                check: "(() => { const r = conditionalGet({headers:{'if-none-match':'\"a\"'}}, {etag:'\"a\"', body:{id:1}}); return r.status === 304 && r.body === undefined && r.headers.ETag === '\"a\"' && r.headers['Cache-Control'] === 'public, max-age=60'; })()",
               },
               {
                 name: "weak comparison",
@@ -4488,6 +4776,8 @@ export function createLimiter({ capacity, refillPerSec, now = () => Date.now() /
   const buckets = new Map(); // real code: a shared store such as Redis, with expiry
 
   return function take(clientId, cost = 1) {
+    // A cost above capacity could never succeed, so Retry-After would be a lie.
+    if (cost > capacity) throw new RangeError(\`cost \${cost} is above capacity \${capacity}\`);
     const t = now();
     const b = buckets.get(clientId) ?? { tokens: capacity, at: t };
     b.tokens = Math.min(capacity, b.tokens + (t - b.at) * refillPerSec);
@@ -4505,7 +4795,7 @@ export function createLimiter({ capacity, refillPerSec, now = () => Date.now() /
 }
 \`\`\`
 
-Passing \`now\` in as a function is what makes this testable. The test drove a fake clock through a real server. A capacity of 3 allowed a burst of 3 requests, and the fourth got \`429\` with \`Retry-After: 2\`. At 0.5 tokens per second, one token takes 2 seconds. A different API key was unaffected. Advancing the clock by 2 seconds allowed exactly one more request. After a long idle period, the bucket was full again but no fuller than capacity.
+Passing \`now\` in as a function is what makes this testable. The test drove a fake clock through a real server. A capacity of 3 allowed a burst of 3 requests, and the fourth got \`429\` with \`Retry-After: 2\`. At 0.5 tokens per second, one token takes 2 seconds. A different API key was unaffected. Advancing the clock by 2 seconds allowed exactly one more request. After a long idle period, the bucket was full again but no fuller than capacity. A cost above the capacity is a configuration mistake, so the limiter throws instead of asking the client to wait for something that can never succeed.
 
 ## 429 and Retry-After
 
@@ -4622,6 +4912,14 @@ Return only what clients need. Big responses cost serialisation time, bandwidth 
                 name: "partial refill rounds Retry-After up",
                 check: "(() => { const t = createLimiter({capacity:1, refillPerSec:0.25}); t('a',0); return t('a',1).retryAfter === 3; })()",
               },
+              {
+                name: "polling every second does not add extra tokens",
+                check: "(() => { const t = createLimiter({capacity:1, refillPerSec:0.125}); let n = 0; for (let s = 0; s < 64; s++) if (t('a', s).allowed) n++; return n === 8; })()",
+              },
+              {
+                name: "part of a token left over is kept",
+                check: "(() => { const t = createLimiter({capacity:3, refillPerSec:0.5}); t('a',0); t('a',0); t('a',0); return t('a',3).allowed === true && t('a',4).allowed === true; })()",
+              },
             ],
             hints: [
               "Store `{ tokens, at }` per client in the Map.",
@@ -4699,7 +4997,7 @@ Return only what clients need. Big responses cost serialisation time, bandwidth 
 
 - **Collect only what the feature needs.** A booking needs a contact email. It probably does not need a date of birth. Every field you accept is a field you must protect, retain correctly and eventually delete.
 - **Return only what the caller needs.** A public event page can show "42 attendees", not the attendee list. An organiser's attendee list may need names, but not home addresses. Design separate representations per audience rather than one "full" object with fields hidden in the UI. Hidden fields are still in the JSON, which is API3:2023 again.
-- **Avoid personal data in URLs.** \`/users/by-email/alice@example.test\` puts an email address into access logs, proxy logs, browser history and analytics. Use opaque IDs in paths. If you must search by email, use a \`POST\` search endpoint or a query parameter that you deliberately strip from logs.
+- **Avoid personal data in URLs.** \`/users/by-email/alice@example.test\` puts an email address into access logs, proxy logs, browser history and analytics. Use opaque IDs in paths. If you must search by email, use \`QUERY\` where your stack supports it (Lesson 2), otherwise a \`POST\` search endpoint.
 - **Separate identifiers from identity.** Internal IDs, pseudonymous IDs in analytics, and real names in one tightly controlled table mean that most systems never touch the real identity at all.
 
 ## Logging without leaking
@@ -4712,22 +5010,25 @@ A safer request log records the route *template*, not the raw URL, and a *pseudo
 // request-log.mjs: one structured line per request, with no personal data in it.
 import { createHmac } from "node:crypto";
 
-const PSEUDONYM_KEY = process.env.LOG_PSEUDONYM_KEY || "dev-only-change-me";
-
-export function logLine({ method, route, status, ms, userId }) {
-  return JSON.stringify({
-    at: new Date().toISOString(),
-    method,
-    route, // the template "/bookings/:id", not the raw URL with its query string
-    status,
-    ms: Math.round(ms),
-    // A keyed hash lets you correlate one user's requests without storing who they are.
-    user: userId ? createHmac("sha256", PSEUDONYM_KEY).update(String(userId)).digest("hex").slice(0, 16) : null,
-  });
+// pseudonymKey is config.logPseudonymKey from loadConfig (Lesson 20). There is no default:
+// with a key everyone knows, anyone could reverse the pseudonyms.
+export function createLogLine(pseudonymKey) {
+  if (!pseudonymKey) throw new Error("a pseudonym key is required");
+  return function logLine({ method, route, status, ms, userId }) {
+    return JSON.stringify({
+      at: new Date().toISOString(),
+      method,
+      route, // the template "/bookings/:id", not the raw URL with its query string
+      status,
+      ms: Math.round(ms),
+      // A keyed hash lets you correlate one user's requests without storing who they are.
+      user: userId ? createHmac("sha256", pseudonymKey).update(String(userId)).digest("hex").slice(0, 16) : null,
+    });
+  };
 }
 \`\`\`
 
-Tested: the line contains \`"/bookings/:id"\`, the status and a rounded duration. The user field is 16 hex characters, the same for the same user, and the string \`alice\` appears nowhere in the output. Why a *keyed* hash (HMAC) rather than plain SHA-256? Emails and user IDs are guessable. Anyone with a list of customer emails could hash them all and reverse an unkeyed hash. With a secret key, only systems holding that key can link the pseudonym back.
+Tested: the line contains \`"/bookings/:id"\`, the status and a rounded duration. The user field is 16 hex characters, the same for the same user, and the string \`alice\` appears nowhere in the output. Why a *keyed* hash (HMAC) rather than plain SHA-256? Emails and user IDs are guessable. Anyone with a list of customer emails could hash them all and reverse an unkeyed hash. With a secret key, only systems holding that key can link the pseudonym back. So the function has no default key.
 
 More rules:
 
@@ -4839,7 +5140,7 @@ Which personal fields does this endpoint accept, return, log and cache, and for 
               answer: 1,
               feedback: [
                 "Encoding is a minor technical detail, not the privacy problem.",
-                "Correct. URLs are copied into many systems with weak controls. Use opaque IDs in paths, and a POST search or a log-stripped parameter for email lookups.",
+                "Correct. URLs are copied into many systems with weak controls. Use opaque IDs in paths, and a QUERY or POST search for email lookups.",
                 "Uniqueness is a data-model question, not the privacy risk.",
                 "TLS encrypts the whole request line, path and query alike. The problem is every system that stores URLs after decryption.",
               ],
@@ -4878,7 +5179,7 @@ Which personal fields does this endpoint accept, return, log and cache, and for 
 
 - **Unit tests for pure decisions.** Authorization rules, status-code choice, cursor encoding, precondition evaluation, rate-limit arithmetic. Most of this course's exercises are exactly these functions. They are fast and exhaustive, and they need no network.
 - **Integration tests through real HTTP.** Start the server in-process on a real port, send real requests with \`fetch\`, and assert status codes, headers and bodies. This catches what unit tests miss: a missing \`Location\`, a \`Content-Type\` of \`application/json\` on an error, middleware in the wrong order. Every server example in this course was tested this way with \`node:test\`.
-- **Contract tests.** Check that real responses match the published OpenAPI document. A field renamed in code but not in the contract fails the build.
+- **Contract tests.** Check that real responses match the published OpenAPI document. A required field renamed in code but not in the contract fails the build. The test below is also stricter than the contract, so a renamed optional field or a leaked column fails too.
 - **Security regression tests.** Two-user BOLA tests, a \`PATCH\` with extra privileged fields, an expired token, an oversized body. Write one for every bug you fix.
 
 ## An integration test with node:test
@@ -4910,7 +5211,7 @@ Run it with \`node --test\`. Node.js has \`fetch\` built in, so there are no tes
 
 ## Contract tests against the OpenAPI document
 
-This helper looks up the documented response for the actual status code, checks the media type and documented headers, and validates the body against the schema. It uses Ajv, a JSON Schema validator that supports Draft 2020-12, which OpenAPI 3.1 schemas build on.
+This helper looks up the documented response for the actual status code, checks the media type and documented headers, and validates the body against the schema. The \`Booking\` schema allows extra properties, so clients must stay tolerant. The test does not: \`unevaluatedProperties: false\` makes any undocumented field an error. It uses Ajv, a JSON Schema validator that supports Draft 2020-12, which OpenAPI 3.1 schemas build on.
 
 \`\`\`javascript
 // contract.mjs: check real responses against the OpenAPI document.
@@ -4922,8 +5223,11 @@ const doc = parse(readFileSync(new URL("./openapi.yaml", import.meta.url), "utf8
 const ajv = new Ajv2020({ strict: false, allErrors: true });
 ajv.addSchema({ $id: "openapi", components: doc.components });
 
+// Follow a reference such as "#/components/responses/Problem".
+const deref = (x) => (x?.$ref ? x.$ref.slice(2).split("/").reduce((node, name) => node[name], doc) : x);
+
 export async function assertMatchesContract(response, path, method) {
-  const spec = doc.paths[path][method].responses[String(response.status)];
+  const spec = deref(doc.paths[path][method].responses[String(response.status)]);
   if (!spec) throw new Error(\`\${method} \${path}: status \${response.status} is not in the contract\`);
   const [mediaType, { schema }] = Object.entries(spec.content ?? {})[0] ?? [null, {}];
   const contentType = (response.headers.get("content-type") || "").split(";")[0];
@@ -4932,28 +5236,43 @@ export async function assertMatchesContract(response, path, method) {
     if (!response.headers.has(name)) throw new Error(\`missing header \${name}\`);
   }
   if (schema) {
-    const validate = ajv.compile({ $ref: \`openapi\${schema.$ref}\` });
+    // Stricter than the contract: an undocumented field fails here, so a renamed optional
+    // field or a leaked column is caught. Problem Details may carry extension members.
+    const allowExtra = mediaType === "application/problem+json";
+    const validate = ajv.compile({ $ref: \`openapi\${schema.$ref}\`, unevaluatedProperties: allowExtra });
     if (!validate(await response.json())) throw new Error(ajv.errorsText(validate.errors));
   }
 }
 \`\`\`
 
-Tested: a valid \`201\` and a \`422\` from a running server both passed. A response missing its \`Location\` header failed. A response with \`status: "CONFIRMED"\`, which is not in the enum, failed. A \`415\` that the contract does not mention failed with "status 415 is not in the contract". That last one is useful. It tells you either the contract is incomplete or the server does something nobody agreed to.
+Tested: a valid \`201\` and a \`422\` from a running server both passed. A response missing its \`Location\` header failed. A response with \`status: "CONFIRMED"\`, which is not in the enum, failed. So did one that called \`note\` \`comment\`, and one that leaked \`userId\`. With the \`415\` entry removed from the contract, a \`text/plain\` request failed with "status 415 is not in the contract". That last one is useful. It tells you either the contract is incomplete or the server does something nobody agreed to.
 
 ## Configuration from the environment
 
-Read configuration once, validate it, and fail at startup rather than on the first request:
+Read configuration once, validate it, and fail at startup rather than on the first request. Defaults exist only when \`NODE_ENV\` is \`development\`:
 
 \`\`\`javascript
 // config.mjs: read configuration once, from the environment, and fail fast.
+const DEV_ONLY = "dev-only-change-me-dev-only-change-me"; // printed in a course, so never a real secret
+
 export function loadConfig(env = process.env) {
+  const dev = env.NODE_ENV === "development"; // the only way to get the defaults below
+  const secret = (name) => {
+    const value = env[name] ?? (dev ? DEV_ONLY : "");
+    // RFC 7518 §3.2: an HS256 key needs at least 256 bits (32 bytes).
+    if (Buffer.byteLength(value) < 32) throw new Error(\`\${name} must be at least 32 bytes\`);
+    if (!dev && value === DEV_ONLY) throw new Error(\`\${name} is still the development value\`);
+    return value;
+  };
   const port = Number(env.PORT ?? 8830);
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("PORT must be 1-65535");
-  if (env.NODE_ENV === "production" && !env.JWT_SECRET) throw new Error("JWT_SECRET is required in production");
+  const dbPath = env.DB_PATH ?? (dev ? ":memory:" : "");
+  if (!dbPath) throw new Error("DB_PATH is required"); // :memory: would lose every booking on restart
   return Object.freeze({
     port,
-    dbPath: env.DB_PATH ?? ":memory:",
-    jwtSecret: env.JWT_SECRET ?? "dev-only-change-me",
+    dbPath,
+    jwtSecret: secret("JWT_SECRET"),
+    logPseudonymKey: secret("LOG_PSEUDONYM_KEY"),
   });
 }
 \`\`\`
@@ -5017,7 +5336,7 @@ Examples were run on Node.js 26.12 (December 2026). If you use an older release 
 
 ## Before you deploy
 
-- Every required secret comes from the environment or a secret manager, and production refuses to start without it.
+- Every required secret comes from the environment or a secret manager, and the process refuses to start without it.
 - Logs are structured, redacted and pseudonymised (Lessons 12 and 19).
 - Rate limits use shared state if you run more than one instance.
 - The OpenAPI document is published, and the contract tests run in CI.
@@ -5217,6 +5536,24 @@ Examples were run on Node.js 26.12 (December 2026). If you use an older release 
             ],
             explain: "Requests-per-second limits protect infrastructure; business-flow limits protect fairness and revenue.",
           },
+          {
+            type: "single",
+            prompt: "What does `Cache-Control: no-cache` on a response actually mean?",
+            options: [
+              "The response must not be written to any cache at all",
+              "Only the browser may cache it, and shared caches must not",
+              "It may be stored but must be revalidated before every reuse",
+              "It is simply shorthand for Cache-Control: max-age=0",
+            ],
+            answer: 2,
+            feedback: [
+              "That is no-store.",
+              "That is private.",
+              "Correct. no-cache requires successful validation with the origin before a stored response is reused.",
+              "max-age=0 marks a response stale at once, which is similar in effect, but no-cache is defined as a revalidation requirement in its own right.",
+            ],
+            explain: "RFC 9111 §5.2.2.4: no-cache allows storage but forbids reuse without successful validation. no-store forbids storage.",
+          },
         ],
       },
     },
@@ -5225,7 +5562,7 @@ Examples were run on Node.js 26.12 (December 2026). If you use an older release 
     title: "Event-booking REST API",
     brief: `Build the booking API for a small venue network. Organisers publish events with a capacity; members book seats; nobody may read or change another member's bookings; and partner systems retry requests over unreliable networks.
 
-You will deliver a Node.js service (use \`node:http\` or Hono) backed by \`node:sqlite\`, with an OpenAPI 3.1 contract, and a \`node:test\` suite that starts the server on a local port and exercises every requirement through real HTTP. Everything runs locally and free: no cloud account, no paid service. Use obviously fake development secrets such as \`dev-only-change-me\`, read from environment variables.
+You will deliver a Node.js service (use \`node:http\` or Hono) backed by \`node:sqlite\`, with an OpenAPI 3.1 contract, and a \`node:test\` suite that starts the server on a local port and exercises every requirement through real HTTP. Everything runs locally and free: no cloud account, no paid service. Use obviously fake development secrets such as \`dev-only-change-me-dev-only-change-me\`, read from environment variables.
 
 Suggested resources: \`/events\` (public list with cursor pagination and a city filter), \`/events/{eventId}\` (read; organisers update with ETag concurrency), \`/bookings\` (create with an Idempotency-Key; list the caller's own bookings), \`/bookings/{bookingId}\` (read the caller's own booking) and \`/bookings/{bookingId}/cancellation\`. Authenticate with API keys stored as hashes, or with locally signed JWT access tokens. Reuse and extend the code from the lessons, but make the whole thing your own and keep it consistent.`,
     requirements: [
@@ -5270,8 +5607,9 @@ Suggested resources: \`/events\` (public list with cursor pagination and a city 
         checks: [
           "A test walks every event by following Link headers and sees each exactly once, even when an event is inserted mid-walk",
           "Sending the same booking twice with one Idempotency-Key creates one booking and returns identical 201 responses",
-          "Two updates with the same stale ETag: the first returns 200 and the second returns 412",
+          "Two updates sent with the same, initially current ETag: the first returns 200 and the second returns 412",
           "Booking more seats than remain returns 409 with a custom problem type",
+          "Ten parallel one-seat bookings for the last two seats: exactly two return 201, and the rest return 409",
         ],
       },
       {
@@ -5316,6 +5654,11 @@ Suggested resources: \`/events\` (public list with cursor pagination and a city 
         name: "Rate limit",
         steps: "Send requests with one key faster than its refill rate until rejected, then one request with a second key.",
         expected: "429 with Retry-After and a Problem Details body for the first key; 200 for the second key.",
+      },
+      {
+        name: "Failed save does not double-book",
+        steps: "Make the write that stores the idempotent response fail once, for example with a temporary SQLite trigger. POST /bookings, remove the fault, then retry with the same key.",
+        expected: "500 first, with no booking left behind, then 201. The database has exactly one booking.",
       },
     ],
     rubric: [
@@ -5363,7 +5706,7 @@ Suggested resources: \`/events\` (public list with cursor pagination and a city 
     estimatedMinutes: 780,
     stretch: [
       "Generate request validators from the OpenAPI schemas so contract and runtime cannot disagree",
-      "Add a webhook for booking.confirmed, signed with HMAC, with a receiver that rejects stale and replayed deliveries",
+      "Add a webhook for booking.confirmed, signed with HMAC, with a receiver that rejects stale deliveries and stores a repeated one only once",
       "Add an export endpoint that returns 202 and a status resource",
       "Send Deprecation, Sunset and Link headers on a deliberately deprecated v1 endpoint",
       "Emit the draft RateLimit and RateLimit-Policy headers, and document which draft revision you follow",
@@ -5413,13 +5756,13 @@ Suggested resources: \`/events\` (public list with cursor pagination and a city 
         type: "order",
         prompt: "Order these checks for a `PATCH /events/{id}` request. As RFC 9110 requires, evaluate preconditions after the normal request checks and before processing the request content.",
         items: [
-          "Authenticate the caller and reject invalid credentials with 401",
+          "Authenticate the caller (401) and reject an unsupported Content-Type (415)",
           "Load the event scoped to the caller's permissions, or 404",
           "Require If-Match (428) and compare it with the current ETag (412)",
-          "Parse and validate the merge patch result (415, 400, 422)",
+          "Parse and validate the merge patch result (400, 422)",
           "Apply a compare-and-set update and return 200 with the new ETag",
         ],
-        explain: "Identity first, then the object the identity may see, then preconditions on that object, then the body, and the write last, guarded again by the version.",
+        explain: "Identity and the other header checks first, then the object the identity may see, then preconditions on that object, then the body, and the write last, guarded again by the version.",
       },
       {
         type: "fill",
@@ -5430,11 +5773,11 @@ Suggested resources: \`/events\` (public list with cursor pagination and a city 
       {
         type: "scenario",
         scenario: "Your OpenAPI document says `status` is `confirmed` or `cancelled`. You want to add `waitlisted` next month without a new API version.",
-        prompt: "What makes this safe?",
+        prompt: "What makes this safe for clients that are already in use?",
         options: [
           "Listing waitlisted in the schema before the server sends it",
           "Having documented from the start that enums are open",
-          "Bumping the openapi field from 3.1.1 to 3.2.0 in the document",
+          "Bumping the openapi field from 3.1.2 to 3.2.1 in the document",
           "Adding `additionalProperties: false` to the Booking schema",
         ],
         answer: 1,
@@ -5468,7 +5811,7 @@ Suggested resources: \`/events\` (public list with cursor pagination and a city 
         options: [
           "Accept only algorithms configured in code, never the header's choice",
           "Require aud to contain this API's identifier",
-          "Reject tokens whose typ is not at+jwt",
+          "Reject tokens whose typ is not at+jwt (or application/at+jwt)",
           "Accept alg none for internal service-to-service calls",
           "Trust an ID token if its signature and issuer are valid",
         ],
