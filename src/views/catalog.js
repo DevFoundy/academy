@@ -5,6 +5,8 @@ import { SCHOOLS, LEVEL_LABEL, SCHOOL_BY_ID } from "../data/schools.js";
 import { PATHWAYS } from "../data/pathways.js";
 import { AUDIENCES, catalogView, changeFilter, facetCounts, nearestCourses, relaxations, sortResults, suggestQuery, filtersFromQuery, queryFromFilters, isDevelopmentStatus, DURATION_BUCKETS } from "../core/search.js";
 import { courseCard, breadcrumbs } from "../components/ui.js";
+import { offerFounderNote } from "../components/founder-note.js";
+import { NOTICE_SCHOOL } from "../data/professional-notice.js";
 
 const PAGE_SIZE = 12;
 
@@ -179,10 +181,12 @@ export default function catalog({ main, query, store, setTitle }) {
   }
 
   function update(next) {
+    const entered = next.school === NOTICE_SCHOOL && filters.school !== NOTICE_SCHOOL;
     filters = next;
     history.replaceState(null, "", `#/courses${queryFromFilters(filters)}`);
     updateTitle();
     draw();
+    if (entered) offerFounderNote(); // filtering changes the address without a navigation, so the router never sees it
   }
 
   form.addEventListener("submit", (e) => e.preventDefault());
