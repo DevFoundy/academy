@@ -662,7 +662,7 @@ University teaching centres, volunteer networks and companies use the same patte
                 "Average the two judgements and record the trainee as halfway between the levels",
                 "Ask the two observers to discuss the trainee until they agree, then record the agreed level",
                 "Rewrite the descriptors so the levels differ in observable behaviour",
-                "Use only the more experienced observer's judgement in future, since experience makes ratings more reliable",
+                "Use only the more experienced observer's judgement",
               ],
               answer: 2,
               feedback: [
@@ -678,8 +678,8 @@ University teaching centres, volunteer networks and companies use the same patte
               prompt: "What should the \"Ready\" level of a facilitator competency describe?",
               options: [
                 "Whatever level a trainee reaches by the end of the training course",
-                "The level of the programme's most experienced facilitator, so that standards stay high",
-                "Flawless performance in every situation the role could involve, so that participants are never let down",
+                "The level shown by the programme's most experienced facilitator",
+                "Flawless performance in every situation the role could involve, including rare and difficult ones",
                 "Safe, effective performance with the programme's usual support, without needing prompts",
               ],
               answer: 3,
@@ -730,7 +730,7 @@ University teaching centres, volunteer networks and companies use the same patte
               "Train on guiding and role limits; report the Wi-Fi gap to the manager",
               "Focus training on guiding without taking over and leave the boundaries for volunteers to pick up on the job",
               "Build training on all three findings, including a section on running sessions without Wi-Fi",
-              "Postpone training until the Wi-Fi is fixed, since otherwise volunteers cannot practise",
+              "Postpone training until the Wi-Fi is fixed in both branches",
             ],
             answer: 0,
             feedback: [
@@ -747,7 +747,7 @@ University teaching centres, volunteer networks and companies use the same patte
             options: [
               "Tailors activities to each participant's learning style",
               "Asks a participant to demonstrate a step on their own device before moving on",
-              "Is confident and enthusiastic in front of a group",
+              "Is confident, enthusiastic and comfortable when speaking in front of a group",
               "Uses each participant's name when inviting them to contribute",
             ],
             answers: [0, 2],
@@ -894,7 +894,7 @@ A company preparing engineers for internal workshops, a youth charity training s
               prompt: "What should you do first?",
               options: [
                 "Replace the adult learning theory section with an interactive game, since tutors seem to learn better when engaged",
-                "Keep the induction, because tutors rate it highly, and address tutor talk later through informal advice",
+                "Keep the induction as it is and address tutor talk later through informal advice",
                 "Add a session on reducing tutor talk to the existing day, with tips from experienced tutors",
                 "Define what new tutors should do in lessons and what evidence would show it, before changing any content",
               ],
@@ -1052,10 +1052,10 @@ The same matrix helps a company justify its workshop-leader programme to manager
               scenario: "Your draft programme for coding-club leads includes the outcome \"Respond appropriately if a child discloses something worrying\". Your only planned evidence is a ten-question multiple-choice quiz at the end of the course.",
               prompt: "What change would most improve the evidence for this outcome?",
               options: [
-                "Make the quiz longer and harder so it covers more disclosure situations and more of the safeguarding policy",
+                "Make the quiz longer and harder, with more disclosure situations and policy questions",
                 "Name the behaviours in the outcome and add scenarios and a rehearsal",
                 "Wait until a lead meets a real disclosure, then review with them how they handled it",
-                "Remove the outcome, since disclosures are rare and a first response cannot be observed in training",
+                "Remove the outcome and rely on the written policy",
               ],
               answer: 1,
               feedback: [
@@ -1072,7 +1072,7 @@ The same matrix helps a company justify its workshop-leader programme to manager
               options: [
                 "Cut it or make it optional, and use the time for practice linked to an outcome",
                 "Write a new outcome about the history of the field so that the talk has a row in the matrix",
-                "Keep it, because background knowledge about the field is always useful to facilitators",
+                "Keep it as background knowledge for facilitators",
                 "Shorten it to 30 minutes and add discussion questions so trainees engage with it",
               ],
               answer: 0,
@@ -1138,8 +1138,8 @@ Esi at Codeworks has new club leads starting in six weeks. Volunteers have told 
 | 6 | Lead a club with a coach observing; sign-off conversation | Readiness observation |
 | Ongoing | Monthly online meet-up; termly refresher | — |
 
-4. **She checks the load.** Two evenings, one Saturday, two club visits and about an hour of reading. It is demanding but within what volunteers offered, and every live hour includes practice.
-5. **She checks the dependencies.** Shadowing and co-facilitation need experienced leads and real clubs in weeks 3 and 5, so she books those slots before recruiting trainees. She also shows the draft map to two current leads, who point out that week 4 falls in a school holiday; she moves the Saturday forward a week.
+4. **She checks the load.** One evening, one Saturday morning, three club visits and about an hour of reading, with the second evening kept free as a catch-up. The club visits use the weekly slot that leads have already committed to, so the training fits what volunteers offered, and every live session includes practice.
+5. **She checks the dependencies.** Shadowing and co-facilitation need experienced leads and real clubs in weeks 3 and 5, so she books those slots before recruiting trainees. She also shows the draft map to two current leads, who point out that week 4 falls in a school holiday. No club visit is planned for that week, so the Saturday can stay where it is.
 
 ## Common mistakes
 
@@ -1205,9 +1205,9 @@ A company might run its map over a month of lunchtimes, a university over the fi
               prompt: "What is the best way to respond?",
               options: [
                 "Accept the plan but ask volunteers to read the handbook and watch a model session before their first session",
-                "Accept the plan and fill the Saturday with as much content as possible, since it is the only chance",
+                "Accept the plan and fill the Saturday with as much content as possible from the handbook",
                 "Keep the Saturday, then add one coached co-led session before anyone leads alone",
-                "Insist on a ten-week programme instead, because spaced practice is essential for skills to stick",
+                "Insist on a ten-week programme with spaced practice instead",
               ],
               answer: 2,
               feedback: [
@@ -1264,7 +1264,7 @@ A company might run its map over a month of lunchtimes, a university over the fi
             options: [
               "Add a section to the talk on why hands-on practice matters, with examples from good workshops",
               "Replace the quiz with a longer scenario-based quiz on adult learning principles",
-              "Keep the talk but add a hands-on exercise at the end, so that engineers can try out one of the principles",
+              "Keep the talk but add a hands-on exercise on one of the principles at the end",
               "Define participant results first, with observed practice as evidence",
             ],
             answer: 3,
@@ -1451,7 +1451,7 @@ Company trainers can model how they open a workshop; university developers can s
               prompt: "What change to your modelling is most likely to help?",
               options: [
                 "Give the assistants a written list of debugging tips, including \"let the learner keep the keyboard\"",
-                "Run the same demonstration again more slowly, so the assistants can follow each step",
+                "Run the same demonstration again at a slower pace, step by step",
                 "Tell the assistants they did it wrong and should copy your demonstration exactly",
                 "Repeat it with a look-for (\"Watch who holds the keyboard\") and pauses to explain your choices",
               ],
@@ -1586,7 +1586,7 @@ Microteaching suits volunteer clubs, graduate teaching assistant programmes, boo
                 "Pause and ask the peer for one moment linked to a look-for and one change for the re-teach",
                 "Remind the group that feedback must always include three criticisms as well as some praise",
                 "Step in with your own detailed critique so that the GTA leaves with something useful",
-                "Let it go, because positive feedback builds confidence in new teaching assistants",
+                "Let it go and thank the peer for building the GTA's confidence",
               ],
               answer: 0,
               feedback: [
@@ -1788,8 +1788,8 @@ Companies can rehearse a hostile question in a workshop, libraries a frustrated 
             options: [
               "Tell Tomas firmly that he was too fast and needs to slow down in his re-teach",
               "Ask the observer for one specific moment, then let Tomas choose a change",
-              "Move on, since Tomas is satisfied and further feedback might knock his confidence",
-              "Ask the group to rate Tomas's pace from 1 to 5 so that he can see how his peers experienced it",
+              "Move on to the next person and leave Tomas's confidence intact",
+              "Ask the group to rate Tomas's pace from 1 to 5 and share the average with him",
             ],
             answer: 1,
             feedback: [
@@ -1806,8 +1806,8 @@ Companies can rehearse a hostile question in a workshop, libraries a frustrated 
             prompt: "What should the feedback after the re-teach focus on?",
             options: [
               "Acknowledge the pauses, then suggest asking participants to show the step on screen before moving on",
-              "Point out every remaining issue in his delivery so that he has a full picture for next time",
-              "Praise the clear improvement and stop there, so that he ends the round on a high",
+              "Point out every remaining issue in his delivery, in the order they came up",
+              "Praise the clear improvement and end the round there",
               "Tell him the pauses made the demonstration too slow and suggest pausing only at key steps",
             ],
             answer: 0,
@@ -1841,10 +1841,10 @@ Companies can rehearse a hostile question in a workshop, libraries a frustrated 
             type: "multi",
             prompt: "Which safeguards belong in a role-play rehearsal of a difficult moment? Select all that apply.",
             options: [
-              "Keeping everyone in role until the end of the day so that the emotions stay realistic",
-              "The option to observe instead of act",
+              "Keeping everyone in role until the end of the day",
+              "The option to observe instead of act, with no reason asked",
               "Invented characters and scenarios, never real cases",
-              "Asking the person who has experienced a similar situation to play the target, for realism",
+              "Asking someone with a similar experience to play the target",
             ],
             answers: [1, 2],
             feedback: [
@@ -1868,7 +1868,7 @@ Companies can rehearse a hostile question in a workshop, libraries a frustrated 
             options: [
               "Hand out a list of the techniques used after the session, with a short description of each",
               "Ask trainees to take notes on everything the trainer does so nothing is missed",
-              "Make the model session longer so that trainees see a wider range of techniques",
+              "Make the model session longer and include a wider range of techniques",
               "Split it into short segments, each with a look-for and a pause to narrate decisions",
             ],
             answer: 3,
@@ -2296,7 +2296,7 @@ The coach's notes include: "Asked 'Does everyone understand?' four times, no rep
               scenario: "During a coaching observation of a trainee youth-club session leader, you see him swap personal social media details with a 14-year-old participant who asked for help with a project. Your organisation's policy forbids private contact with participants. The rest of the session is excellent.",
               prompt: "How should you handle this in your feedback?",
               options: [
-                "Leave it out of the feedback, since this was a coaching observation rather than an assessment of his conduct",
+                "Leave it out and keep the coaching feedback to his facilitation",
                 "Raise it first and follow the reporting process, then give feedback",
                 "Start with the many strengths and mention the contact briefly at the end, so he does not feel attacked",
                 "Mention it as one of several areas for growth in your written notes, alongside his strengths",
@@ -2345,7 +2345,7 @@ The coach's notes include: "Asked 'Does everyone understand?' four times, no rep
             prompt: "What should you do before the debrief?",
             options: [
               "Find the times, quotes and counts behind each impression",
-              "Turn the impressions into scores out of five so the assistant can see where they stand",
+              "Turn the impressions into scores out of five",
               "Ask another observer who watched part of the session whether they agree with your impressions",
               "Use the notes as they are, since the impressions are accurate and the assistant will recognise them",
             ],
@@ -2553,7 +2553,7 @@ Volunteer clubs, university tutorials, company workshops and open-source communi
               scenario: "During training, a trainee workshop leader asks: \"If someone breaks the code of conduct in my session, can I just ban them from future workshops?\"",
               prompt: "What is the best answer to give in training?",
               options: [
-                "Say yes, because the leader saw what happened and knows the situation and the people best",
+                "Say yes, if the leader saw the breach in person",
                 "Say that leaders should never intervene themselves and should only report the incident afterwards",
                 "Say it depends on how serious the breach is, and leave the trainee to judge each case",
                 "Explain that leaders act in the moment; bans follow a report",
@@ -2862,7 +2862,7 @@ Universities training tutors, volunteer networks, companies and open-source proj
               scenario: "Planning a training day for volunteer tutors, a colleague suggests asking the one trainee who uses a wheelchair to lead the session on accessibility, \"because she knows what it's like\".",
               prompt: "What is the best response?",
               options: [
-                "Drop the accessibility session, since she can advise other tutors informally when it comes up",
+                "Drop the session and let her advise other tutors informally",
                 "Agree, because lived experience is the best teacher and she can make the session feel more real",
                 "Have the trainer lead it; privately say she may contribute if she wishes",
                 "Ask her in front of the group, so that it feels like an honour rather than a burden",
@@ -2910,7 +2910,7 @@ Universities training tutors, volunteer networks, companies and open-source proj
             scenario: "A new club lead, three weeks after sign-off, calls you. A child told her last week that an older cousin \"does things that scare me\". The lead reassured the child, promised to keep it between them, and has told nobody until now. She wanted to \"get more details first\".",
             prompt: "As programme lead, what is the most important thing to do now?",
             options: [
-              "Ask the lead to gather more details from the child at the next club, so that the report is accurate and complete",
+              "Ask the lead to gather more details from the child at the next club before reporting it",
               "Refer it to the designated contact now and help her record the child's words",
               "Reassure the lead that she handled it kindly and that the child probably meant something minor",
               "Remove the lead from the programme immediately and ask a senior lead to take over her club",
@@ -2951,6 +2951,8 @@ Universities training tutors, volunteer networks, companies and open-source proj
               "Scenarios that trainees place on the map and discuss",
               "A one-page map of urgency levels, actions and contacts, built from your own policy",
               "Clear limits on the facilitator's role, with serious breaches passed to a named person after a report",
+                "Permission for facilitators to decide bans on the spot when they witnessed the breach",
+                "Practice in questioning people to establish whether a concern is true",
             ],
             answers: [0, 1, 2, 3],
             feedback: [
@@ -2958,6 +2960,8 @@ Universities training tutors, volunteer networks, companies and open-source proj
               "Yes. Scenarios check judgement and surface misconceptions.",
               "Yes. A short map built from your own policy is usable under pressure.",
               "Yes. Facilitators respond in the moment, but enforcement is usually decided by a named person or group after a report.",
+                "No. Seeing the breach does not give a facilitator the authority to decide consequences. They act in the moment and report, and the named person or group decides.",
+                "No. Facilitators record and pass on concerns. Working out what happened is for the people named in the policy, and untrained questioning can cause harm.",
             ],
             explain: "Escalation training gives trainees a usable map, practice in applying it, and clear limits on their role, including an independent route.",
           },
@@ -3421,7 +3425,7 @@ University GTA programmes, bootcamps, company workshop schemes and volunteer clu
               prompt: "What is the most appropriate next step?",
               options: [
                 "Extend his support plan for as long as it takes, because he is enthusiastic and well liked by the children",
-                "Sign him off anyway, since he has tried hard and the other criteria are met",
+                "Sign him off anyway and ask a colleague to keep an eye on him",
                 "Stop contacting him and let him drift away, to spare him an awkward conversation",
                 "Close his route to leading clubs, explain why, and offer another role",
               ],
@@ -3685,7 +3689,7 @@ Volunteer clubs, libraries, university tutorials, company workshops and open-sou
                 "The new lead loses practice; agree in advance when to step in",
                 "The new lead should have been signed off later; the programme should extend initial training",
                 "The children learn that the experienced lead is in charge, which helps the new lead to settle them later",
-                "The session improves and the new lead learns by watching, so the programme needs no change",
+                "The session improves and the new lead learns by watching; the programme can stay as it is",
               ],
               answer: 0,
               feedback: [
@@ -3826,9 +3830,9 @@ Library networks across branches, university tutors across departments, company 
               prompt: "What change is most likely to revive it?",
               options: [
                 "Build shorter calls around members' real problems, with case clinics",
-                "Close the community, since leaders clearly don't need it and the time can go elsewhere",
+                "Close the community and use the time elsewhere",
                 "Make attendance at the monthly call compulsory for all workshop leaders in the company",
-                "Book more prominent guest speakers from outside the company so that the calls feel worth attending",
+                "Book more prominent guest speakers from outside the company and advertise them early",
               ],
               answer: 0,
               feedback: [
@@ -4031,7 +4035,7 @@ Universities can refresh tutors at the start of each term, companies when tools 
             prompt: "What would make the shadowing more useful?",
             options: [
               "Let the new volunteer help participants during the session instead of just observing",
-              "Skip shadowing, since the new volunteer has already been signed off as ready",
+              "Skip shadowing and let the new volunteer start alone",
               "Ask the new volunteer to take detailed notes on everything the experienced volunteer says and does",
               "Give one or two look-fors, and have two decisions explained afterwards",
             ],
@@ -4616,12 +4620,12 @@ Use the capstone to design and pilot a real programme. Then build the habits tha
             options: [
               "Report only the Level 1 ratings, which can clearly be attributed to the training itself",
               "Report the gain, name the new council form as another factor, and add Level 3 evidence",
-              "Claim that the training caused the improvement, since that is what the funder has asked for",
+              "Claim that the training caused the improvement",
               "Leave out the Level 4 evidence, because it cannot prove that the training caused the change",
             ],
             answer: 1,
             feedback: [
-              "Ratings answer a different question. The funder asked about participants.",
+              "Ratings show how trainees felt about the training. The funder asked about participants.",
               "Reporting the improvement against the baseline, naming the council's form as another likely factor and presenting the training as one contributor, supported by Level 3 observations of volunteers guiding participants, is honest about attribution and still makes a reasonable case. The funder can trust the report.",
               "Overclaiming may be found out, and it damages trust in future reports.",
               "Results are relevant evidence even without proof of causation. Leaving them out hides useful information.",
@@ -4783,7 +4787,7 @@ Plan for about **780 minutes** (13 hours), spread over several weeks: needs anal
         description: "Write the safety and conduct module plan, the readiness criteria and process, and the evaluation plan.",
         checks: [
           "The escalation map includes a route that does not go through the facilitator",
-          "No more than about a third of your readiness criteria are gates, and every gate protects participants or defines the core of the role",
+          "Your gate list is short, usually no more than about five, and every gate protects participants or defines the core of the role",
           "Each Kirkpatrick level has at least one question linked to a named decision, and the plan states how small-group anonymity will be protected",
         ],
       },
@@ -4890,8 +4894,8 @@ Plan for about **780 minutes** (13 hours), spread over several weeks: needs anal
         scenario: "A bootcamp asks you to \"train our teaching assistants in classroom management, because learners complain that TAs are hard to get hold of\". You observe three practice sessions and find that TAs move around well, but there are four TAs for 60 learners, and the help-request queue tool is broken.",
         prompt: "What should you recommend?",
         options: [
-          "Recommend no action, because the TAs are already circulating well and doing their job",
-          "Deliver the classroom management training as requested, since that is the agreed brief",
+          "Recommend no action and praise the TAs for how well they circulate",
+          "Deliver the classroom management training as set out in the agreed brief",
           "Train TAs to move faster between learners and to deal with the quickest questions first",
           "Report the ratio and broken queue tool to those who can fix them; train only on gaps you saw",
         ],
@@ -4998,7 +5002,7 @@ Plan for about **780 minutes** (13 hours), spread over several weeks: needs anal
           "Replace the impressions with low-inference evidence on the agreed look-for, with times",
           "Ask a few participants afterwards whether they felt lost, and add their answers to the notes",
           "Add a score out of ten for each impression so the feedback looks more objective",
-          "Use the notes as they are, since they are honest and the trainee asked for feedback",
+          "Use the notes as they are and talk her through each impression in turn",
         ],
         answer: 0,
         feedback: [

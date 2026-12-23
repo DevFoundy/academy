@@ -336,9 +336,9 @@ The same distinctions matter in a coding bootcamp, where mentors approve pull re
               prompt: "Which change is most likely to make your comments get used?",
               options: [
                 "Return comments without the score, ask learners to reply with what they will change, then release it",
-                "Write longer, more detailed comments and put the most important points in bold so they cannot be missed",
+                "Write longer, more detailed comments, and put the most important points in bold at the top of the page",
                 "Raise scores slightly so that learners feel encouraged to read further",
-                "Remove comments altogether, since learners do not read them, and return scores only to save everyone time",
+                "Remove comments altogether, return scores only, and use the time saved to mark the next projects sooner",
               ],
               answer: 0,
               feedback: [
@@ -655,9 +655,9 @@ In a volunteer coding club, ask young coders to show you the one change they mad
               prompt: "What is the most effective change?",
               options: [
                 "Add a weekly task in which learners fix one priority issue from the last assignment and note the change",
-                "Stop writing detailed comments, since the topics change every week, and give a short overall summary instead",
-                "Write even more detailed comments so that learners can come back to them when revising for the final exam",
-                "Return comments faster, on the same day as submission, so they are fresh when learners start the next topic",
+                "Stop writing detailed comments on a course whose topics change every week, and give a short overall summary instead",
+                "Write even more detailed comments, which learners can come back to later when revising for the final exam",
+                "Return comments faster, on the same day as submission, while the work is still fresh in learners' minds",
               ],
               answer: 0,
               feedback: [
@@ -673,7 +673,7 @@ In a volunteer coding club, ask young coders to show you the one change they mad
               prompt: "A learner's 600-word report contains the same referencing error eleven times. What is the most useful way to comment?",
               options: [
                 "Correct all eleven instances so the learner can see the right format",
-                "Leave it this time, since referencing matters less than the content of the report",
+                "Leave it this time, and comment only on the content and structure of the report",
                 "Explain one instance fully and ask the learner to find and fix the other ten",
                 "Add a summary note at the end saying that referencing errors appear throughout",
               ],
@@ -704,7 +704,7 @@ In a volunteer coding club, ask young coders to show you the one change they mad
             prompt: "What is the best first step to improve the team's feedback?",
             options: [
               "Tell mentors their comments are too generic and ask them to write more detailed, specific feedback from now on",
-              "Ban generic positive comments such as \"Awesome!\", since praise on its own carries no information",
+              "Ban generic positive comments such as \"Awesome!\" and ask mentors to write only about what needs to change next",
               "Ask mentors to add a score out of 10 to every project, so members know exactly where they stand",
               "Compare two anonymised comments with the team, one praise-only and one naming what worked and a next step",
             ],
@@ -951,7 +951,7 @@ In a writing centre, tutors can quote a sentence and name the criterion it does 
               options: [
                 "So learners can tell which changes are required and which are optional",
                 "So reviewers can keep comments short and avoid explaining the reasons for each one",
-                "Because learners should act only on must-fix comments and can safely ignore the rest",
+                "To show learners which comments they should act on and which they can safely ignore",
                 "To make reviews look more formal and consistent across the whole team",
               ],
               answer: 0,
@@ -1088,7 +1088,7 @@ Feedforward is valuable wherever tasks follow each other without revisions: week
                 "\"Next time, write your key message as one sentence before building slides, then check each slide supports it.\"",
                 "\"Slide 6 had too much text, so the audience would have been reading instead of listening to you.\"",
                 "\"Well done on finishing on time, and on handling the questions at the end so calmly.\"",
-                "\"Your presentation lacked a clear key message, so it was hard to tell what you wanted the audience to remember.\"",
+                "\"Your presentation lacked a clear key message, and the audience was left unsure what you most wanted them to remember.\"",
               ],
               answer: 0,
               feedback: [
@@ -1286,7 +1286,7 @@ Bootcamp mentors use the same structure when a final project will not pass, and 
             prompt: "How should you change your feedback?",
             options: [
               "Rewrite one of their functions with good comments and send it to them as a model to copy",
-              "Repeat the same correction, this time in bold at the top of the review, so that it finally stands out to them",
+              "Repeat the same correction in the next review, this time in bold and at the very top of the page where they will see it",
               "Give feedforward: before submitting next week, find the line a reader would most question and comment on why",
               "Stop mentioning it for now, since the learner does not seem interested, and focus on other issues",
             ],
@@ -1334,10 +1334,10 @@ Bootcamp mentors use the same structure when a final project will not pass, and 
             type: "single",
             prompt: "A learner becomes upset when told their project has not passed, and says they worked harder than anyone. What is the best response?",
             options: [
-              "Change the result to a pass this time, since they clearly worked hard and that effort deserves to be recognised",
+              "Change the result to a pass this time, and tell them that their hard work has been recognised in the decision",
               "Promise to look at it again later to calm the situation, without intending to change anything",
               "Acknowledge the feelings, explain the judgement is about the work, and move to what would change the outcome",
-              "Explain firmly that effort is not part of the criteria, and end the meeting there so that emotions can settle",
+              "Explain firmly that effort is not part of the criteria, and end the meeting there until emotions have settled",
             ],
             answer: 2,
             feedback: [
@@ -1473,7 +1473,7 @@ A university writing centre might use a single-point rubric for draft feedback a
                 "Have two mentors score every portfolio and average their scores to smooth out disagreement",
                 "Ask mentors to discuss each disputed portfolio until they reach agreement on a level",
                 "Agree and record a best-fit rule, such as: nothing above level 2 if core accessibility or functionality is missing",
-                "Remove visual design from the descriptors so that mentors focus on the accessibility and functionality requirements instead",
+                "Remove visual design from the descriptors, and have mentors score only the accessibility and functionality requirements",
               ],
               answer: 2,
               feedback: [
@@ -1657,9 +1657,9 @@ These faults appear everywhere: in university marking schemes, apprenticeship st
               prompt: "What should the team do?",
               options: [
                 "Give both learners level 4 this time, since each meets part of the intent, and revisit the rubric later",
-                "Raise the threshold to 15 tests for level 4 so that the distinction between learners is clearer",
+                "Raise the level 4 threshold to 15 tests, and move level 3 up to 10 tests",
                 "Rewrite the descriptor to describe coverage of normal cases, edge cases and expected errors, then rescore both",
-                "Follow the rubric as written and give the first learner level 4, since consistency with the published wording matters most",
+                "Follow the rubric as published, give the first learner level 4, and leave the wording alone until the next review of the course",
               ],
               answer: 2,
               feedback: [
@@ -1792,7 +1792,7 @@ An apprenticeship team can keep annotated anchor portfolios for each competency.
               scenario: "A writing programme gives new markers one anchor essay per grade, chosen by the programme director, with no notes. In the first marking round, new markers' grades vary widely on essays near the middle grades.",
               prompt: "What change would most improve consistency?",
               options: [
-                "Remove the anchors altogether, so that markers rely on the grade descriptors and on their own professional judgement",
+                "Remove the anchors altogether, and ask markers to rely on the grade descriptors and their own professional judgement",
                 "Replace the anchors with a longer and more detailed written description of each grade for markers to work from",
                 "Ask the director to choose clearer, more impressive anchor essays that show each grade at its best",
                 "Add team-agreed boundary anchors near the middle grades, annotated to say why each is not a grade higher or lower",
@@ -2042,7 +2042,7 @@ University departments see these patterns when several teaching assistants mark 
               scenario: "A mentor's scores across ten shared samples have the same average as the team's agreed levels. Looking closer, you see they gave only 2s and 3s, while the agreed levels include three 1s and two 4s. The mentor says, \"My average is spot on, so I'm well calibrated.\"",
               prompt: "What is the most helpful response?",
               options: [
-                "Adjust their 3s to 4s and their 2s to 1s in the records, so that their spread of scores matches the team's",
+                "Adjust their 3s to 4s and their 2s to 1s in the records until their spread of scores matches the team's",
                 "Agree that their average shows they are calibrated, and check their scores again at the end of term",
                 "Tell them that their scores show they are too lenient with weaker learners",
                 "Show them the samples agreed at levels 1 and 4 beside their scores, and look at those anchors together",
@@ -2060,8 +2060,8 @@ University departments see these patterns when several teaching assistants mark 
               type: "single",
               prompt: "A severe rater ranks work in the same order as colleagues but one level lower. Why does this still matter?",
               options: [
-                "It means the rater's judgement of quality is unreliable",
-                "It only matters if the rater is new and still learning the rubric",
+                "It means the rater's judgement of quality cannot be relied on for any learner",
+                "It only matters if the rater is new to the team and still learning the rubric",
                 "It does not matter much, because the ranking of the work is still correct",
                 "For learners near a boundary, a one-level shift changes the outcome",
               ],
@@ -2197,7 +2197,7 @@ University marking teams often mark anonymously for exactly these reasons. Hirin
                 "Score one criterion across all twenty projects, with its anchors open, before moving to the next",
                 "Score each project in one sitting, all criteria at once, to get a complete picture of the work",
                 "Ask mentors to score more quickly so first impressions dominate less",
-                "Add more criteria to the rubric, so that each project's strengths and weaknesses show up separately",
+                "Add more criteria to the rubric, and ask mentors to spend longer on each project before they score it",
               ],
               answer: 0,
               feedback: [
@@ -2354,7 +2354,7 @@ Drift matters wherever judgements are spread over time: apprenticeship assessors
               options: [
                 "Shared drift, or the anchor no longer fits the brief; decide which, record it and recalibrate on anchors",
                 "Nothing needs to change, because agreement between mentors has stayed high all term",
-                "High agreement proves the team is accurate, so the anchor must be the problem; replace it with a current project",
+                "The anchor itself is at fault; replace it with a current level 3 project and leave the team's scoring as it is",
                 "One mentor has influenced the others over the term; identify who it is and retrain them",
               ],
               answer: 0,
@@ -2370,8 +2370,8 @@ Drift matters wherever judgements are spread over time: apprenticeship assessors
               type: "single",
               prompt: "What is a control sample?",
               options: [
-                "A task that every learner must complete, so that results can be compared",
-                "The first piece of work each rater scores in a session, used to warm up",
+                "A task that every learner must complete as the basis for comparing results between groups",
+                "The first piece of work each rater scores in a session, used to warm up before the real marking",
                 "A piece of work marked by the most senior rater only, which then serves as the reference score",
                 "A piece of work with an agreed level, mixed unlabelled into marking to detect drift",
               ],
@@ -2402,7 +2402,7 @@ Drift matters wherever judgements are spread over time: apprenticeship assessors
             prompt: "What is the best way to settle it?",
             options: [
               "Average their scores for every project, so each mentor's view counts equally",
-              "Accept Ben's scores, since learners benefit from encouragement while they are still developing their skills",
+              "Accept Ben's scores for all eight projects, and ask Ama to add a level to everything she marks from now on",
               "Accept Ama's scores, since high standards protect quality and the reputation of the programme",
               "Compare both sets with the agreed anchors and descriptors, and discuss where each departs from them",
             ],
@@ -2421,7 +2421,7 @@ Drift matters wherever judgements are spread over time: apprenticeship assessors
             prompt: "What should the team change first?",
             options: [
               "Shorten sessions, add breaks and put an unlabelled control essay in each batch",
-              "Add a fixed number of marks to every Friday essay so that the averages match across the week",
+              "Add a fixed number of marks to every Friday essay until the averages match across the week",
               "Ask markers to be more generous on Fridays to balance out the difference in marks",
               "Stop marking on Fridays and spread the work across the other four days",
             ],
@@ -2590,7 +2590,7 @@ Writing centres use calibration to align tutors' advice before term. Bootcamps c
               prompt: "What should you do?",
               options: [
                 "Tell the experienced mentor they are being unfair to colleagues and ask them to hold back for the moment",
-                "Record level 4 and move on, since the most experienced mentor is the most likely to be right about it",
+                "Record level 4, the view of the most experienced mentor in the team, and move straight on to the next sample",
                 "Thank them, then ask those who scored 2 to give their evidence first, before hearing the case for 4",
                 "Ask everyone to vote again by a show of hands, now that they have heard the strongest argument",
               ],
@@ -2608,9 +2608,9 @@ Writing centres use calibration to align tutors' advice before term. Bootcamps c
               prompt: "Why should raters score samples independently before any discussion?",
               options: [
                 "So the scores show each rater's own judgement and where real disagreements lie",
-                "So that the session runs faster, with less time spent talking",
-                "So that raters can check their scores against the anchors and copy the closest one",
-                "So that the facilitator can identify the weakest rater in the team and support them",
+                "To make the session run faster, with less time spent talking",
+                "To give raters a chance to check their scores against the anchors and copy the closest one",
+                "To help the facilitator identify the weakest rater in the team and offer them support",
               ],
               answer: 0,
               feedback: [
@@ -2757,10 +2757,10 @@ Percentage agreement is enough for most mentor teams: a bootcamp checking whethe
               scenario: "After a calibration session, a programme lead reports to managers: \"Mentor agreement is now 92%.\" You know the team uses a four-level scale, the figure is adjacent agreement, and exact agreement is 54%. Most of the remaining exact disagreements are between levels 2 and 3, which is the pass line.",
               prompt: "What is the most responsible way to report this?",
               options: [
-                "Average the two figures and report 73%, so that managers get a single number that balances both measures",
-                "Report the 54% only, since it is the stricter figure and the least likely to make the team look better than it is",
+                "Average the two figures and report 73% to managers as a single, balanced measure of agreement",
+                "Report the 54% only, and tell managers that the 92% figure they were given earlier was a mistake and should be disregarded",
                 "Report both figures, defined, with sample and rater numbers, and say most disagreement sits at the pass line",
-                "Report the 92% only, since it is accurate, was calculated correctly and is the figure managers asked for",
+                "Report the 92% only, and keep the exact agreement figure for internal discussion within the mentor team",
               ],
               answer: 2,
               feedback: [
@@ -2838,7 +2838,7 @@ The top line is how far the raters did better than chance. The bottom line is ho
 5. **Expected agreement.** pe = 0.30 + 0.20 = **0.50**.
 6. **Kappa.** (0.80 − 0.50) ÷ (1 − 0.50) = 0.30 ÷ 0.50 = **0.60**.
 
-The mentors agree on 80% of projects, but half of that level of agreement would be expected by chance, given how often each says "pass". Kappa tells you they achieved 60% of the possible improvement over chance.
+The mentors agree on 80% of projects, but agreement on 50% of projects would be expected by chance alone, given how often each says "pass". Kappa tells you they achieved 60% of the possible improvement over chance.
 
 ## Interpreting kappa
 
@@ -2921,7 +2921,7 @@ Kappa is most useful for high-stakes binary decisions, such as pass/not yet at a
               prompt: "What is the best explanation to give?",
               options: [
                 "Kappa of about 0.4 shows the mentors are poorly calibrated across the board, so run a full recalibration on every criterion",
-                "Recalculate kappa using the combined pass total from both mentors, since their individual rates are so similar",
+                "Recalculate kappa using one combined pass total for both mentors in place of their two individual pass rates",
                 "Both mentors pass almost everything, so chance agreement is high; kappa is low because they split on the rare not-yets",
                 "Kappa is unreliable when one category dominates, so report only the 90% agreement figure",
               ],
@@ -2966,7 +2966,7 @@ Kappa is most useful for high-stakes binary decisions, such as pass/not yet at a
             options: [
               "Without independent scores first, real disagreement stays hidden and whoever speaks first anchors the rest",
               "Projected samples are hard to read in detail on a shared screen, so mentors will miss evidence in the work",
-              "Group discussion always produces worse decisions than individual scoring, so it should be left out of calibration",
+              "Group discussion produces worse decisions than individual scoring, and should be left out of calibration altogether",
               "Six mentors is too many for one session; split them into pairs that each agree a score",
             ],
             answer: 0,
@@ -2983,8 +2983,8 @@ Kappa is most useful for high-stakes binary decisions, such as pass/not yet at a
             scenario: "In the calibration session from the previous question, scores for sample 3 are 1, 2, 2, 4, 4 and 4. Discussion is getting heated, and someone suggests, \"Let's just call it a 3 and move on.\"",
             prompt: "What should the facilitator do?",
             options: [
-              "Go with 4, since it is the most common score and three mentors chose it independently before any discussion",
-              "Agree a 3, since it is the midpoint of all the scores, ends the argument and lets the session move on to the remaining samples",
+              "Go with 4, the most common score, which three mentors chose independently before any discussion",
+              "Agree a 3, the midpoint of all the scores, note in the log that opinions were divided, and move on to the remaining samples",
               "Ask a low and a high scorer to point to the evidence and descriptor words behind their scores, then decide and log it",
               "Skip sample 3 and leave it out of the log, since a project this divisive is probably atypical",
             ],
@@ -3167,7 +3167,7 @@ Apprenticeship progress reviews, bootcamp one-to-ones, code review walk-throughs
               scenario: "You open a feedback conversation by asking an apprentice, \"Which part of your report are you least happy with?\" They say the conclusion is weak. You had planned to focus on missing evidence in the method section, and you have not noticed a problem with the conclusion.",
               prompt: "What is the best next move?",
               options: [
-                "Drop your point about the method and spend the whole session on the conclusion instead, since the learner raised it",
+                "Drop your point about the method and spend the whole session on the conclusion that the learner raised as their concern",
                 "Explain that self-assessment is not part of this review and move on to your planned points",
                 "Ask what makes the conclusion weak, look at it together against the criteria, then raise the method evidence too",
                 "Say the conclusion is fine and move straight to your planned point about the method evidence",
@@ -3325,9 +3325,9 @@ Open-source maintainers face pushback in public review threads, apprenticeship a
               prompt: "What should you do?",
               options: [
                 "Ask the learner to resubmit the project with the tests moved into the unit folder",
-                "Keep the original score, since changing it after release might encourage other learners to argue about theirs",
+                "Keep the original score, and explain that results cannot be changed once they have been released to the learners",
                 "Thank them, say plainly you missed the folder, rescore testing on the full evidence and update your feedback",
-                "Rescore, but add that the tests should have been easier to find, so the learner shares the blame",
+                "Rescore, but add a note that the tests should have been much easier to find",
               ],
               answer: 2,
               feedback: [
@@ -3476,10 +3476,10 @@ In a secondary school, a teacher can have students compare two anonymous answers
               scenario: "You ask learners in an online data course to self-assess their projects before submitting, by giving themselves a score out of 10. Most give themselves 7 or 8 regardless of quality, and their self-assessments do not match your judgements.",
               prompt: "What change would make self-assessment more useful?",
               options: [
-                "Drop self-assessment for now, since learners cannot yet judge their own work with any accuracy",
+                "Drop self-assessment until the end of the course, and rely only on your own judgement of the work",
                 "Tell learners their self-assessments are inaccurate and ask them to be more honest and critical",
                 "Have learners compare two exemplars against the rubric, then self-assess each criterion",
-                "Switch to a 100-point scale so that learners can rate the quality of their own work with more precision",
+                "Switch to a 100-point scale, and ask learners to rate the quality of their own work more precisely",
               ],
               answer: 2,
               feedback: [
@@ -3583,8 +3583,8 @@ In a secondary school, a teacher can have students compare two anonymous answers
             options: [
               "Change the feedback, because the same evidence from a calm learner would change your view",
               "Ask the learner to put the objection in writing, with references to the work, before you consider it",
-              "Change the feedback only if the learner is clearly upset about the result",
-              "Keep the feedback, because changing it would encourage other learners to argue",
+              "Change the feedback only if the learner is clearly upset or unhappy about the result they received",
+              "Keep the feedback, because changing it would encourage other learners to argue about theirs",
             ],
             answer: 0,
             feedback: [
@@ -3603,13 +3603,15 @@ In a secondary school, a teacher can have students compare two anonymous answers
               "Structured peer review using the rubric",
               "Waiting for the mentor's comments and reading them once the grade is released",
               "Memorising the wording of each rubric descriptor",
+                "Comparing a draft with exemplars, then self-assessing it against each criterion",
             ],
-            answers: [1],
+            answers: [1, 4],
             feedback: [
               "No. A bare grade gives learners nothing to judge with.",
               "Yes. Reviewing others' work with the rubric builds judgement.",
               "No. Waiting for and reading the mentor's verdict is passive: the learner receives a judgement rather than making one.",
               "No. Knowing the wording helps, but judgement develops by applying criteria to real work, such as exemplars or a peer's draft.",
+                "Yes. Comparing with exemplars and applying the criteria to their own draft makes learners practise judging quality.",
             ],
             explain: "Evaluative judgement grows when learners actively compare work with criteria and examples, as in structured peer review, self-assessment with evidence or ranking exemplars. Receiving judgements or memorising wording does not exercise it.",
           },
@@ -3744,9 +3746,9 @@ Bootcamps whose mentors work for hiring partners, open-source projects where mai
               scenario: "You are a bootcamp mentor. Your company has a referral scheme that pays employees a bonus when a recommended candidate is hired. One of your mentees, who is strong but not the strongest, asks you to refer them.",
               prompt: "What is the most appropriate response?",
               options: [
-                "Refer only your strongest mentees, so the bonus cannot sway you, without telling anyone about it",
+                "Refer only your strongest mentees, keep the bonus scheme to yourself, and say nothing about it to your lead or the others",
                 "Tell your lead about the scheme, explain to the mentee how you'll handle it, and apply your usual criteria",
-                "Refer them quietly, since a referral helps the mentee and the bonus is just a company benefit",
+                "Refer them quietly, and treat the bonus as an ordinary company benefit that nobody needs to hear about",
                 "Refuse to refer any mentee from now on, without explaining why, to avoid any question of bias",
               ],
               answer: 1,
@@ -3766,6 +3768,7 @@ Bootcamps whose mentors work for hiring partners, open-source projects where mai
                 "Scoring or signing off the learner's work",
                 "Knowing the learner's personal difficulties",
                 "Writing references or making introductions",
+                "Sharing free learning resources with the whole cohort",
               ],
               answers: [0, 1, 2, 3],
               feedback: [
@@ -3773,6 +3776,7 @@ Bootcamps whose mentors work for hiring partners, open-source projects where mai
                 "Yes. Judgement over outcomes is a central source of power.",
                 "Yes. Information about a learner's circumstances can be misused, even unintentionally.",
                 "Yes. Access to opportunities gives mentors influence over learners' futures.",
+                "No. Open resources give everyone the same help, and nothing the learner needs depends on the mentor's goodwill or judgement.",
               ],
               explain: "Mentors' power comes from judgement, access, knowledge and information. Recognising it helps you use it carefully.",
             },
@@ -3922,7 +3926,7 @@ Online cohorts, apprenticeships, writing centres and open-source mentoring schem
               type: "single",
               prompt: "A 14-year-old member of your coding club asks to message you on a personal messaging app. What should you do?",
               options: [
-                "Agree, as long as you only talk about coding and keep the conversation professional",
+                "Agree, as long as you both talk only about coding and keep the conversation professional at all times",
                 "Decline, explain you only use the club's approved group channels, and tell the coordinator",
                 "Ignore the request and say nothing to anyone, so that it doesn't become a bigger issue",
                 "Agree, but delete the messages afterwards so that nothing personal is kept on your own phone",
@@ -4092,9 +4096,9 @@ Bootcamp mentors, apprenticeship assessors, writing centre tutors and open-sourc
             prompt: "What should you do?",
             options: [
               "Score it slightly lower to make sure you are not being lenient",
-              "Score it as fairly as you can and say nothing, since the project is anonymised and nobody told you whose it is",
+              "Score it as fairly as you can, say nothing to anyone, and treat it as just another anonymised project",
               "Tell the facilitator you recognise the project and ask for your score on it to be excluded",
-              "Score it, then mention the connection to the facilitator after the session so they can decide what to do",
+              "Score it with the others, then mention the connection to the facilitator after the session has finished",
             ],
             answer: 2,
             feedback: [
@@ -4110,8 +4114,8 @@ Bootcamp mentors, apprenticeship assessors, writing centre tutors and open-sourc
             scenario: "In a calibration meeting, a mentor starts explaining a sample's low score by describing the learner's family problems and mental health in detail.",
             prompt: "As facilitator, what should you do?",
             options: [
-              "Record the details in the calibration log, so that future mentors understand the context of the score",
-              "Adjust the score upwards to reflect the learner's circumstances, since the work was clearly produced under real strain",
+              "Record the details in the calibration log as background for any mentor who marks this learner in future",
+              "Adjust the score upwards to reflect the learner's circumstances, and note in the log that the work was produced under strain",
               "Let them continue, since the context helps everyone understand why the work came out as it did",
               "Gently stop the discussion, refocus on the work against the criteria, and suggest the proper route for welfare concerns",
             ],
@@ -4287,10 +4291,10 @@ Universities onboarding new teaching assistants each term, apprenticeship provid
               scenario: "A university department hires four new teaching assistants two days before a large marking round. The convenor suggests they each sit with an experienced marker for an hour and then start marking.",
               prompt: "What is the most effective change, given the time available?",
               options: [
-                "Ask the new markers to read the rubric and the anchors overnight and then start marking",
+                "Ask the new markers to read the rubric, the anchors and some marked scripts overnight and then start marking",
                 "Have them score a practice set against agreed levels and anchors, then second-mark their pass-line scripts",
                 "Postpone the marking round until the new markers have completed a full term of structured training and shadowing",
-                "Keep the plan, since an hour with an experienced marker will pass on the team's standard",
+                "Keep the plan, since an hour beside an experienced marker will pass on the team's standard and answer their questions",
               ],
               answer: 1,
               feedback: [
@@ -4450,7 +4454,7 @@ Any team that makes repeated judgements about learners' work over time, from a w
               prompt: "What should you do?",
               options: [
                 "Change the three results to \"not yet\" yourself, since second marking is a check",
-                "Report the colleague to the programme lead as inaccurate, so that their other marking can be checked",
+                "Report the colleague to the programme lead as inaccurate, and ask for all of their other marking to be checked as well",
                 "Leave the results as they are, since the colleague marked them first and knows the projects best",
                 "Discuss them with your colleague against descriptors and anchors, use a third marker if needed, and record the outcome",
               ],
@@ -4528,7 +4532,7 @@ You are ready to lead calibration in your team if you can:
 
 ## Spaced revision plan
 
-Revisiting ideas several times, spread out, helps them stick far better than one long review.
+Revisiting ideas several times, spread out, generally helps you remember them better than one long review.
 
 | When | What to do |
 |---|---|
@@ -4618,7 +4622,7 @@ Your next step is the capstone: run a real calibration exercise with at least th
                 "Drift and turnover: check the log and anchors still exist, onboard new mentors, recalibrate and schedule simple monitoring",
                 "Assign each learner to one mentor for the whole course so results are at least consistent for each learner",
                 "Learners are complaining because their results are lower; explain the standard to them more clearly",
-                "The first calibration must have failed, so the team should replace the rubric entirely and start again",
+                "The first calibration must have failed; replace the rubric entirely and start again with the current team",
               ],
               answer: 0,
               feedback: [
@@ -4966,8 +4970,8 @@ Plan for about **720 minutes (12 hours)** in total, spread over two to three wee
         prompt: "What change would make the comments most likely to be used?",
         options: [
           "Return comments without a grade and ask each student to reply with two changes they will make",
-          "Add more comments, so that students cannot miss the most important points anywhere in the draft",
-          "Drop the comments and give only the predicted grade, since students say they ignore them anyway",
+          "Add more comments, and repeat the most important points at both the top and the end of each draft",
+          "Drop the comments that students say they ignore, and return only the predicted grade on each draft",
           "Make the predicted grade more precise, so students know exactly where they stand",
         ],
         answer: 0,

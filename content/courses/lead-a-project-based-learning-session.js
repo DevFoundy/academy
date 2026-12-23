@@ -314,7 +314,7 @@ The same distinction applies beyond school. A bootcamp that teaches four weeks o
                 "Replace the model house with a research presentation on the history of electricity to make the project more academic",
                 "Keep the plan but add a reflection sheet after the model house, so pupils think about what they learned",
                 "Frame the unit with a driving question about lighting a camping shelter safely, teaching circuits as teams need them",
-                "Keep the plan; displaying the model houses at parents' evening makes it a public product, so it counts as PBL",
+                "Keep the plan, and count the display of model houses at parents' evening as the project's public product",
               ],
               answer: 2,
               feedback: [
@@ -460,9 +460,9 @@ In technical teams, problem-based cases suit fast reasoning practice: a new oper
               prompt: "What should Rosa do?",
               options: [
                 "Use several short problem-based cases in which small groups reason, identify learning issues and reconvene",
-                "Run the leaflet project, because a real audience in the waiting room makes it more authentic than any case study",
-                "Give a lecture on deterioration, since neither a project nor a set of cases fits into a single day",
-                "Run the leaflet project in the morning and some cases in the afternoon, so both approaches are covered",
+                "Run the leaflet project, and use the waiting room as a real audience that no case study could offer the nurses",
+                "Give a full-day lecture on deterioration that covers as many different presentations as the time available allows",
+                "Run the leaflet project in the morning and a few short cases in the afternoon, so both approaches are covered",
               ],
               answer: 0,
               feedback: [
@@ -595,9 +595,9 @@ A volunteer coding club for 11- to 14-year-olds can run a project such as "Make 
               scenario: "A volunteer coding club leader wants to start the very first session of the year, for eleven new members aged 11 to 13 who have never programmed, with a project: \"Build an app that helps our town reduce litter\". Teams will have laptops and a block-based coding tool.",
               prompt: "What is the most likely outcome, and the best adjustment?",
               options: [
-                "Members will be bored by any teaching, so the leader should drop the project and run tutorials only for the whole year",
-                "Members will succeed, because block-based tools remove the difficulty of syntax, so no adjustment is needed",
-                "Members learn more from struggling unaided, so the leader should keep the project but forbid helpers from intervening",
+                "Members will find any project too hard, whatever support they get; drop it and run tutorials only for the whole year",
+                "Members will succeed; block-based tools remove the difficulty of syntax, and no adjustment to the leader's plan is needed",
+                "Members will learn more from struggling unaided; keep the project exactly as it is, but forbid helpers from intervening",
                 "Most will stall, so teach a few core moves with worked examples and practice first, then launch a small project",
               ],
               answer: 3,
@@ -615,7 +615,7 @@ A volunteer coding club for 11- to 14-year-olds can run a project such as "Make 
               options: [
                 "Project-based learning has been shown not to work in controlled studies and is best avoided in most settings",
                 "Project-based learning reliably outperforms direct instruction for all learners, goals and subject areas",
-                "There is too little research on project-based learning to say anything, so the choice is a matter of taste",
+                "There is too little research on project-based learning to say anything useful, and the choice is a matter of taste",
                 "Outcomes depend heavily on design; well-scaffolded projects tend to do much better than loosely guided ones",
               ],
               answer: 3,
@@ -643,10 +643,10 @@ A volunteer coding club for 11- to 14-year-olds can run a project such as "Make 
             scenario: "Kemi runs a 10-week evening course in small-business bookkeeping for adults. In week 9 she plans a \"project\": each learner makes a poster summarising the bookkeeping rules covered in weeks 1 to 8. Her manager has asked her to \"move towards project-based learning\" next term.",
             prompt: "Which redesign best answers the manager's request?",
             options: [
-              "Remove the week-9 project and add more practice exercises, since adults tend to prefer direct instruction",
+              "Remove the week-9 project, and use the time for more practice exercises on the rules covered in weeks 1 to 8",
               "Frame the course around setting up a simple bookkeeping system for a local market trader, teaching rules as needed",
               "Keep the weekly lessons, but swap the poster for a group presentation on the same rules to make it more active",
-              "Keep the poster, but display the posters at the community centre so that the work has a real public audience",
+              "Keep the poster, but display the finished posters at the community centre for members of the public to see at the end of term",
             ],
             answer: 1,
             feedback: [
@@ -662,7 +662,7 @@ A volunteer coding club for 11- to 14-year-olds can run a project such as "Make 
             scenario: "A data-skills programme for council staff has two goals for a three-week block: staff should be able to clean messy data, and they should be able to present a finding to a service manager. All participants already completed an introductory spreadsheet course with good results.",
             prompt: "Which design is most likely to serve both goals?",
             options: [
-              "A hackathon on the first day with prizes for the best dashboard, then no further sessions, so momentum stays high",
+              "Hold a hackathon on the first day with prizes for the best dashboard, then run no further sessions and let the momentum carry people forward",
               "Teams clean real anonymised service data to answer a manager's question and brief the manager, with mini-lessons as needed",
               "Three weeks of daily cleaning exercises on practice datasets, followed by a written test, so cleaning skills are secure first",
               "A series of lectures on data quality, with the presentation goal postponed to a later course on communication",
@@ -706,9 +706,9 @@ A volunteer coding club for 11- to 14-year-olds can run a project such as "Make 
             type: "single",
             prompt: "In problem-based learning, what are \"learning issues\"?",
             options: [
-              "The learning objectives the tutor announces at the start of each case so the group knows what to study",
+              "The learning objectives that the tutor announces at the start of each case as a guide to what to study",
               "Problems with learners' behaviour or participation that the tutor must address during the case",
-              "Weaknesses in the group's final product that the tutor and peers identify during critique",
+              "Weaknesses in the group's final product that the tutor and peers identify when they critique it",
               "The questions a group identifies that it must research before it can make progress on its case",
             ],
             answer: 3,
@@ -855,8 +855,8 @@ Driving questions work well outside schools. In workplace onboarding: "How can w
               prompt: "What is the best next step?",
               options: [
                 "Keep it, but add a list of ten approved topics, each linked to a local service, for students to choose from",
-                "Replace it with \"What are the steps in designing a survey?\" so that it is clearly aligned to the goal",
-                "Keep it, because a broad question gives students maximum voice and choice, which raises their motivation",
+                "Replace it with \"What are the steps in designing a survey?\", which matches the wording of the goal",
+                "Keep it, and give students complete freedom to choose whatever topic they find most motivating",
                 "Narrow it to a specific local question that requires a survey, then test it on two students",
               ],
               answer: 3,
@@ -999,9 +999,9 @@ In a workplace programme, a recommendation memo to a real decision-maker is ofte
               scenario: "In a Year 8 science project on healthy eating, teams have three weeks to answer \"How can we persuade younger pupils to eat more vegetables at lunch?\" Two teams decide to make a short film. After a week, both teams have storyboards, costumes and a filming schedule, but neither can explain what a balanced meal contains.",
               prompt: "What should the teacher do?",
               options: [
-                "Ban films and make every team produce a poster instead, since posters keep the focus on content",
+                "Ban films, and make every team produce a poster with a fixed amount of nutrition content on it",
                 "Conference with each film team and set a checkpoint: a one-page nutrition plan before filming continues",
-                "Let them continue, since a film is the product most likely to persuade younger pupils to eat more vegetables",
+                "Let them continue, and judge at the end of the project whether the film persuades younger pupils to eat more vegetables",
                 "Take over the nutrition content and give the film teams a ready-written script to perform",
               ],
               answer: 1,
@@ -1130,9 +1130,9 @@ In a bootcamp, a two-day "mini-project" with two goals and one critique round ca
               scenario: "A bootcamp instructor plans a three-hour project session with these goals: build a REST API, write unit tests, deploy to the cloud, design a database schema, present to an employer panel, and improve teamwork.",
               prompt: "What is the most likely outcome, and the best change?",
               options: [
-                "Teams will rise to the challenge, because ambitious goals motivate learners and mirror real workplace pressure",
-                "Teams will be fine if the instructor provides complete starter code for every part, so they can focus on joining it up",
-                "Teams will struggle, so the instructor should drop the project and lecture on all six topics instead",
+                "Teams will rise to the challenge; keep all six goals and tell them the pace mirrors a real workplace",
+                "Teams will be fine with complete starter code for every part, which leaves them only the job of joining the pieces together",
+                "Teams will struggle; drop the project and lecture on all six topics within the same three hours instead",
                 "Teams will rush and learn little well, so cut to two or three goals, such as building and testing two endpoints",
               ],
               answer: 3,
@@ -1181,7 +1181,7 @@ In a bootcamp, a two-day "mini-project" with two goals and one critique round ca
               "It is too difficult for language learners; replace it with a vocabulary list of common workplace phrases",
               "It is fine, but learners should answer it in a group presentation rather than an essay, to practise speaking",
               "It has an expected answer and does not need the email goal; revise it around emails local employers want",
-              "It is too short; add more detail about the kinds of workplace so learners know which context to write about",
+              "It is too short; add more detail about the kinds of workplace, the people involved and the messages they send each other",
             ],
             answer: 2,
             feedback: [
@@ -1198,8 +1198,8 @@ In a bootcamp, a two-day "mini-project" with two goals and one critique round ca
             prompt: "What is the most responsible way to keep the project authentic?",
             options: [
               "Let teams set up new personal accounts to publish their posts, keeping the club's own accounts safe",
-              "Give teams the account passwords for the week so the project is fully real and they own the results",
-              "Drop the social media idea entirely, because publishing anything by under-16s is too risky to manage",
+              "Give teams the account passwords for the week, and let them publish whatever they judge to be welcoming",
+              "Drop the social media idea entirely, and have teams write a report about online communication instead",
               "Teams draft posts for staff to review, and staff publish approved posts under the club's safety policies",
             ],
             answer: 3,
@@ -1213,7 +1213,7 @@ In a bootcamp, a two-day "mini-project" with two goals and one critique round ca
           },
           {
             type: "order",
-            prompt: "Put these steps for designing a project into a sensible order.",
+            prompt: "Put these steps for designing a project into a sensible order. Write criteria as soon as there is a product to judge, and decide what to cut only when you can see the whole design.",
             items: [
               "Identify the learners and what they already know",
               "Write two to four learning goals",
@@ -1382,7 +1382,7 @@ In a bootcamp sprint, milestones map naturally onto stand-ups and pull requests:
               prompt: "What should the facilitator do?",
               options: [
                 "Keep the schedule as planned and let teams present unfinished work, which is honest about the process",
-                "Skip critique and revision so that teams have time to finish their products before the managers arrive",
+                "Skip critique and revision, and give teams all of that time to finish their products before the managers arrive",
                 "Ask the managers to come back next week, so teams can finish properly and present their best work",
                 "Use the cut list: shrink products to their core, run a shorter critique and revision, and start on time",
               ],
@@ -1399,10 +1399,10 @@ In a bootcamp sprint, milestones map naturally onto stand-ups and pull requests:
               type: "single",
               prompt: "Which is the best-written milestone?",
               options: [
-                "Teams have started work on their product and feel confident about the next step",
-                "Research phase complete for every team, so that building can begin next session",
+                "Teams have started work on their product and feel confident about what they need to do next",
+                "Research phase complete for every team, with everyone ready to begin building next session",
                 "Each team has three user needs, each with an interview quote, on its planning sheet",
-                "Teams are making good progress towards their final product, as judged by the facilitator",
+                "Teams are making good progress towards their final product in the judgement of the facilitator",
               ],
               answer: 2,
               feedback: [
@@ -1533,8 +1533,8 @@ In a workplace analytics project, an on-demand "15 minutes on lookups" session c
               scenario: "In a Year 10 project on reducing heat in the school grounds, teams are planning measurements. A teacher notices that two teams are about to measure temperature in the sun at one site and in the shade at another, which would make their comparison meaningless.",
               prompt: "What is the best response?",
               options: [
-                "Stop the whole class for a 30-minute lecture on experimental design, since other teams may make the same error",
-                "Say nothing, so they discover the problem for themselves when their data make no sense",
+                "Stop the whole class for a 30-minute lecture on experimental design before anyone is allowed to measure anything",
+                "Say nothing, and let them discover the problem for themselves when their data make no sense",
                 "Rewrite both teams' plans for them, adding a matched site in the sun and in the shade",
                 "Give those two teams a short mini-lesson on fair comparisons with a worked example, then have them revise",
               ],
@@ -1554,7 +1554,7 @@ In a workplace analytics project, an on-demand "15 minutes on lookups" session c
                 "Learners can compare them and identify what makes work good, rather than copying one model",
                 "It takes less preparation time, because rough examples do not need to be polished",
                 "Learners generally prefer seeing more examples, which keeps them motivated during the project",
-                "It avoids the need for success criteria, since learners can see the standard for themselves",
+                "It replaces the success criteria, which learners can work out for themselves from the samples",
               ],
               answer: 0,
               feedback: [
@@ -1667,13 +1667,13 @@ A bootcamp working with a charity needs controls for real data, such as anonymis
                 "Follow school policy on pupil images, so consents are gathered, names removed and staff publish via a school account",
                 "Ask pupils to make their own accounts private before uploading, so only friends and family can see the videos",
                 "Cancel publication entirely and show the videos only in class, which removes the risk of exposure altogether",
-                "Keep the plan, since pupils already post videos online in their own time and know how the platforms work",
+                "Keep the plan, and leave publishing to pupils who already post videos online in their own time",
               ],
               answer: 0,
               feedback: [
                 "Checking the school's policies on publishing images of pupils, gathering the required consents, removing full names and having staff publish through an approved school account keeps the real audience while identifying information and consent are handled properly. Pupils still get the motivation of public work without being exposed.",
                 "Private accounts limit the audience, but the school still has no oversight of what is published or of consent for classmates who appear in the videos.",
-                "This removes the risk but also the public audience. It may be necessary if consent cannot be obtained, but it is not the first option to reach for.",
+                "This removes the risk but also the public audience. It may be necessary if consent cannot be obtained, but safer ways to publish should be tried before that.",
                 "Pupils' private habits do not make school-directed publishing safe or compliant. Publishing names and faces without consent could breach policy and put pupils at risk.",
               ],
               explain: "Online risks are part of a project's risk assessment. Keep the authentic audience where you can, and follow your organisation's policy and the law where you work on consent and publishing.",
@@ -1713,9 +1713,9 @@ A bootcamp working with a charity needs controls for real data, such as anonymis
             prompt: "What is the most likely problem, and the best fix?",
             options: [
               "Teams will not enjoy a four-week project; add a prize for the best presentation to keep motivation up",
-              "Teams will finish too early; remove the research milestone so they get straight to the product",
+              "Teams will finish too early; remove the research milestone and have them start on the product at once",
               "Teams will drift, then rush; add checkable weekly milestones, including a peer critique before the end",
-              "There is no problem, because adult staff can manage their own time across a four-week project",
+              "There is no problem; adult staff can manage their own time across a four-week project without any checkpoints",
             ],
             answer: 2,
             feedback: [
@@ -1788,10 +1788,10 @@ A bootcamp working with a charity needs controls for real data, such as anonymis
             type: "single",
             prompt: "Which approach to point-of-need teaching is most likely to keep a project from becoming a dessert project?",
             options: [
-              "Avoid all explicit teaching so the project stays learner-led and teams build their own understanding",
+              "Avoid all explicit teaching, and let teams build their own understanding as the project unfolds week by week",
               "Teach all the content in the first week so teams are fully prepared before the project starts",
               "Plan mini-lessons from the goals in advance and deliver each when the project creates the need",
-              "Teach only when a learner asks a direct question, so that teaching always follows real curiosity",
+              "Teach only when a learner asks a direct question, and let their curiosity decide what gets covered",
             ],
             answer: 2,
             feedback: [
@@ -1917,10 +1917,10 @@ In a coding bootcamp, a short video call with the partner showing a real pain po
               scenario: "A bootcamp instructor's launch plan starts with 15 minutes on the project rubric, deadlines and team allocations, then a video call with the charity partner, then the driving question.",
               prompt: "What would most improve the launch?",
               options: [
-                "Keep the order, because learners need to know how they will be assessed before they invest effort in anything",
+                "Keep the order, and tell learners that the assessment details matter more than anything else in the launch",
                 "Cut the partner call to save time and add more detail on the rubric, so expectations are clear from the start",
                 "Open with the partner's call and the driving question, collect questions, and move logistics to the end",
-                "Add a short quiz on the rubric so learners remember the criteria when they start planning",
+                "Add a short quiz on the rubric before teams begin planning, with a prize for the highest score",
               ],
               answer: 2,
               feedback: [
@@ -2042,8 +2042,8 @@ In a three-hour session, the list can be a set of sticky notes on a flip chart, 
               options: [
                 "Run all her planned mini-lessons now, back to back, so no team is held up later by a gap",
                 "Revisit the list for five minutes so teams see their progress, then announce the mini-lesson several need",
-                "Give each stuck team the answers to its questions directly, so that no session time is lost",
-                "Erase the list and start a fresh one, since the session has moved on to new questions",
+                "Give each stuck team the answers to its questions directly, and move everyone on to the next stage",
+                "Erase the list, and start a fresh one with the questions teams are asking today",
               ],
               answer: 1,
               feedback: [
@@ -2176,10 +2176,10 @@ In a three-hour session, the agreement can be four lines on an index card, agree
               scenario: "A secondary teacher lets pupils choose their own teams for a three-week project. Two friendship groups of five form quickly, and three pupils who are newer to the school are left standing at the side.",
               prompt: "What should the teacher do?",
               options: [
-                "Let pupils who are left out work individually on the same project, so they are not forced into a group",
+                "Let the pupils who are left out work individually on the same project, at their own pace",
                 "Let the teams of five stand, and add the three pupils to whichever teams have space",
                 "Pause, explain teams will be balanced groups of three or four, collect quick preferences and form the teams",
-                "Put the three remaining pupils together as their own team, since they are all new and can support each other",
+                "Put the three remaining pupils together as their own team, and let the two friendship groups stay exactly as they are",
               ],
               answer: 2,
               feedback: [
@@ -2227,7 +2227,7 @@ In a three-hour session, the agreement can be four lines on an index card, agree
               "Have a care worker describe tasks residents struggle with, then ask members what they would need to find out",
               "Show a longer video with more examples from different countries, so members can see the full range of possible designs",
               "Give members a reading on assistive technology to complete before the next session, to build background",
-              "Ask members to vote on whether they like the project, so that they feel ownership of it from the start",
+              "Ask members to vote on whether they like the project, and change the question if most of them do not",
             ],
             answer: 0,
             feedback: [
@@ -2243,10 +2243,10 @@ In a three-hour session, the agreement can be four lines on an index card, agree
             scenario: "During team-agreement writing in an adult evening class, one team writes under \"if someone doesn't do their part\": \"We'll just do it for them so the project doesn't suffer.\"",
             prompt: "What is the best facilitator response?",
             options: [
-              "Accept it, because the team is being kind and adults can sort out their own workload",
+              "Accept it; the team is being kind, and adults can sort out their own workload",
               "Ask what that would mean for everyone, and help them write a ladder that starts with a conversation",
               "Tell the team that consequences are not needed for adults, who will usually do their part",
-              "Rewrite the section for them with a clear, strict penalty so that expectations are unmistakable to everyone",
+              "Rewrite the section for them with a clear, strict penalty that applies to any member who misses a task",
             ],
             answer: 1,
             feedback: [
@@ -2302,7 +2302,7 @@ In a three-hour session, the agreement can be four lines on an index card, agree
             prompt: "For a first project with a new group of 20 learners, which team formation method is usually most suitable?",
             options: [
               "Learners state preferences, and the facilitator forms balanced teams of three or four so no one is isolated",
-              "One large team of 20, so that everyone is included and nobody feels left out",
+              "One large team of 20, in which everyone is included and nobody feels left out",
               "Learners choose freely, in any team size, so that they start with people they trust",
               "The facilitator forms teams alphabetically, which is quick and seen as neutral by learners",
             ],
@@ -2432,10 +2432,10 @@ In a workplace project, the facilitator may also be the learners' manager, which
               scenario: "Twenty minutes into team work in a Year 9 project, a teacher has spent the whole time helping one team that keeps calling her over. The other five teams have not seen her. One quiet team has done almost nothing.",
               prompt: "What should she do next?",
               options: [
-                "Leave all teams alone for the rest of the session so they learn independence and stop relying on her",
+                "Leave all the teams alone for the rest of the session, and let them learn to rely on each other and not on her",
                 "Give the first team a specific question to try, check the project board, then visit the quiet team",
-                "Stay with the first team until they are fully unstuck, since they clearly need her most right now",
-                "Return to the front and teach the whole class the next step, so that every team gets the same help",
+                "Stay with the first team until they are fully unstuck, and visit the others in the next session",
+                "Return to the front and teach the whole class the next step, whether or not every team has reached it",
               ],
               answer: 1,
               feedback: [
@@ -2564,10 +2564,10 @@ In a three-hour session with six teams, plan one short conference per team in th
               scenario: "In a conference, a university team says their survey shows that students \"don't like the library\". Their questions include \"Don't you agree the library is outdated?\" The lecturer can see the leading question immediately.",
               prompt: "What is the best next move?",
               options: [
-                "Rewrite the question for them so they can move on to collecting data before the session ends",
+                "Rewrite the question for them on the spot, and let them get on with collecting data before the session ends",
                 "Ask how someone who loves the library might answer, and what a neutral version would look like",
                 "Tell the team clearly that their survey is invalid and must be redone before they collect more data",
-                "Say nothing, because the team will find out at the presentation and remember the lesson better",
+                "Say nothing now, and let the team find out about the flawed question when they present their results",
               ],
               answer: 1,
               feedback: [
@@ -2584,7 +2584,7 @@ In a three-hour session with six teams, plan one short conference per team in th
               options: [
                 "Don't you think a bar chart would show this comparison more clearly than a table?",
                 "Why did you choose that threshold, and what would change if it were higher?",
-                "Have you finished the chart, and is it ready to go on the final slide?",
+                "Have you finished the chart yet, and is it ready to go on the final slide on Friday?",
                 "Are you on track to have everything ready for the showing on Friday?",
               ],
               answer: 1,
@@ -2696,7 +2696,7 @@ In workplace projects, conflicts often mirror workplace hierarchies: a senior co
               scenario: "In a workplace project, a team of four analysts has been \"working on the data\" for most of a three-hour session. When the facilitator conferences, they show a spreadsheet with dozens of tabs, five half-finished charts and no recommendation. Each member has added a new question they find interesting.",
               prompt: "What is the most likely diagnosis, and the best response?",
               options: [
-                "A knowledge gap: run a mini-lesson on choosing chart types so they can finish their charts",
+                "A knowledge gap: run a mini-lesson on choosing chart types before they go any further with their charts",
                 "An interpersonal conflict: hold a facilitated conversation about how they work together",
                 "A scope problem: help them return to the driving question, pick one analysis and park the rest",
                 "A motivation problem: remind them that the manager is coming in an hour and expects a recommendation",
@@ -2715,9 +2715,9 @@ In workplace projects, conflicts often mirror workplace hierarchies: a senior co
               prompt: "A team member has contributed almost nothing for a week. What should the facilitator do first?",
               options: [
                 "Talk with the learner privately to find out what is getting in the way",
-                "Ask the rest of the team to cover the learner's tasks so the project stays on track",
-                "Remove the learner from the team so the others are not held back",
-                "Reduce the learner's grade to reflect their contribution",
+                "Ask the rest of the team to cover the learner's tasks and keep the project on track",
+                "Remove the learner from the team, and have the others finish the work",
+                "Reduce the learner's grade straight away to reflect how little they have contributed",
               ],
               answer: 0,
               feedback: [
@@ -2744,10 +2744,10 @@ In workplace projects, conflicts often mirror workplace hierarchies: a senior co
             scenario: "**Facilitation simulation, part 1 of 3.** You are facilitating a Saturday makerspace session in which teams design an everyday aid for a resident of Elm Court care home. Team Grip has three members: Aaron, a retired engineer; Maya, 15; and Jun, 16. Twenty minutes in, Aaron has already modelled a complete jar-opener in the CAD software. Maya and Jun are watching his screen and have said almost nothing. Their interview notes from the resident are unopened on the table.",
             prompt: "What do you do?",
             options: [
-              "Move Aaron to another team where his expertise is needed, so that Maya and Jun can work on their own",
-              "Tell Aaron privately to stop working so the teenagers can catch up and take over the design",
+              "Move Aaron to another team that could use his expertise, and leave Maya and Jun to work on their own",
+              "Tell Aaron privately to stop working, and have the teenagers take over the design from the very beginning",
               "Conference: ask Maya and Jun to lead on the resident's notes, and Aaron to teach them the CAD steps",
-              "Praise Aaron's model and move on, since the team is clearly ahead and the others can learn by watching",
+              "Praise Aaron's model and move on to other teams, leaving Maya and Jun to learn by watching him work on it",
             ],
             answer: 2,
             feedback: [
@@ -2763,8 +2763,8 @@ In workplace projects, conflicts often mirror workplace hierarchies: a senior co
             scenario: "**Facilitation simulation, part 2 of 3.** Later in the same session, after your conference, Maya and Jun read the interview notes. The resident, Mrs Okonkwo, said opening jars is fine because staff help, but she hates not being able to turn the pages of her large-print books, which has stopped her reading. Maya wants to switch to a page-turning aid. Aaron says the jar-opener is nearly finished and they should \"just polish it\". The discussion is getting tense.",
             prompt: "What do you do?",
             options: [
-              "Side with Aaron, because time is short and a finished jar-opener beats an unfinished page-turner",
-              "Side with Maya, because she is right that the resident's need comes first and time is running out",
+              "Side with Aaron, and have the team present the finished jar-opener at the end of the session",
+              "Side with Maya, and tell Aaron that the resident's need comes first and that the jar-opener must be dropped",
               "Suggest they build both, with Aaron finishing the jar-opener and Maya starting the page-turner",
               "Have each member make a one-minute case from the interview notes, then use the team's decision rule",
             ],
@@ -2785,7 +2785,7 @@ In workplace projects, conflicts often mirror workplace hierarchies: a senior co
               "Give him a ten-minute guided CAD task at the side, then agree he will model a small part the team needs",
               "Tell him phones are not allowed during project time and he must rejoin the team straight away",
               "Let him off the CAD work and ask him to make the team's poster instead, which plays to his strengths",
-              "Tell the team that Jun is struggling and ask Maya to teach him, since she picked it up quickly",
+              "Tell the team that Jun is struggling, and ask Maya, who picked it up quickly, to teach him",
             ],
             answer: 0,
             feedback: [
@@ -2944,7 +2944,7 @@ In a three-hour session, one hinge question after the main mini-lesson and one "
               scenario: "After a mini-lesson on fair testing in a Year 8 project, a teacher asks a hinge question. Nearly half the class choose the same wrong option, which treats changing two variables at once as a fair test.",
               prompt: "What should the teacher do?",
               options: [
-                "Move on, because teams will learn about fair testing when their experiments do not work",
+                "Move on, and let teams learn about fair testing from experiments that do not work as planned",
                 "See each pupil who got it wrong individually over the next week, so others are not held up",
                 "Record the results as marks for the project grade, so pupils take the hinge question seriously",
                 "Re-teach fair testing now with a different worked example, then ask a second hinge question",
@@ -3076,8 +3076,8 @@ Gallery critique works with sticky notes in a room or with comments on a shared 
               prompt: "What is the best facilitator response?",
               options: [
                 "Ask the reviewer privately to rewrite it against the norms, then check in with the author",
-                "Delete the comment and say nothing, to avoid a conflict that could distract the whole team",
-                "Stop the session and give the whole group a long talk about respect, so everyone hears the same message",
+                "Delete the comment and say nothing about it, and let the two learners move on with the session",
+                "Stop the session and give the whole group a long talk about respect and professional behaviour",
                 "Tell the author that feedback is part of professional life and they should not take it personally",
               ],
               answer: 0,
@@ -3218,10 +3218,10 @@ In workplace programmes, an individual "teach-back" in which each participant ex
               scenario: "A workplace trainer assesses a team project with a single team grade. After the showing, a team member privately tells her that one colleague did almost nothing but will receive the same certificate of competence.",
               prompt: "What is the best change for the next run of the programme?",
               options: [
-                "Let teams decide by secret vote which members have earned the certificate, since they saw the work",
+                "Let teams decide by secret vote which of their own members have earned the certificate on each project",
                 "Add individual evidence, such as each person explaining part of the work, alongside the team grade",
                 "Drop teamwork and have every participant complete the whole project individually",
-                "Keep the single team grade, since workplaces value teamwork and colleagues share responsibility",
+                "Keep the single team grade, and remind participants that workplaces value shared responsibility",
               ],
               answer: 1,
               feedback: [
@@ -3238,7 +3238,7 @@ In workplace programmes, an individual "teach-back" in which each participant ex
               options: [
                 "Uses evidence well and effectively throughout the report to support recommendations",
                 "Each recommendation cites at least one specific finding from the team's own data",
-                "Good use of evidence, showing clear understanding of the data and its meaning",
+                "Good use of evidence, showing a clear and confident understanding of the data and its meaning",
                 "Includes a references section listing all sources the team consulted",
               ],
               answer: 1,
@@ -3266,8 +3266,8 @@ In workplace programmes, an individual "teach-back" in which each participant ex
             scenario: "In a gallery critique at a university, most notes on the posters say things like \"Looks great!\" and \"Nice colours\". Teams have nothing to act on, and the revision time is spent tidying fonts.",
             prompt: "What should the lecturer change next time?",
             options: [
-              "Let students give feedback orally instead of in writing, so they can explain their points",
-              "Drop critique, since students are not yet able to give useful feedback on each other's posters",
+              "Let students give their feedback orally instead of in writing, with each team going round in turn",
+              "Drop critique, and have the lecturer write the feedback on every poster instead of the students",
               "Ask students to give each poster a mark out of ten, so teams can see clearly where they stand",
               "Model helpful and unhelpful notes, require each note to name a criterion, and give sentence starters",
             ],
@@ -3286,8 +3286,8 @@ In workplace programmes, an individual "teach-back" in which each participant ex
             prompt: "What is the best response?",
             options: [
               "Ignore it and record the product's grade against all the criteria as normal",
-              "Lower the whole team's grade for the product, since it does not reflect shared understanding",
-              "Tell the member who built it not to work overnight again, so the others have a chance to contribute",
+              "Lower the whole team's grade for the product, and record that the members did not share the work",
+              "Tell the member who built it not to work overnight again, and leave the work as it stands for this project",
               "Have the builder walk the other two through it, then each makes and explains a small change",
             ],
             answer: 3,
@@ -3468,7 +3468,7 @@ In a bootcamp, a demo to the partner and two of its users gives real reactions. 
                 "Ask guests to judge and award a prize to the best project, which gives them a clear job to do on the day",
                 "Have the teacher present each project to the guests while pupils stand beside their work",
                 "Send guests a brief in advance with what to look for and questions to ask, plus feedback cards on the day",
-                "Invite more guests so that more pupils get attention and conversations spread more evenly across the room",
+                "Invite more guests from a wider range of businesses, and spread them evenly across the room at the start of the event",
               ],
               answer: 2,
               feedback: [
@@ -3483,8 +3483,8 @@ In a bootcamp, a demo to the partner and two of its users gives real reactions. 
               type: "single",
               prompt: "A learner is very anxious about presenting to the project partner. What is the best approach?",
               options: [
-                "Let a more confident teammate present the learner's part for them, so the team still makes a strong impression",
-                "Excuse the learner from the showing altogether, since anxiety will stop them showing what they know",
+                "Let a more confident teammate present the learner's part for them, and thank the learner for their other work",
+                "Excuse the learner from the showing altogether, and grade them on the written work they have done",
                 "Agree a role that still involves explaining part of the work, such as running the demonstration",
                 "Require the learner to present the whole product to build confidence through exposure",
               ],
@@ -3600,8 +3600,8 @@ The same principles apply to a bootcamp demo day with employers, a university po
               prompt: "What should the instructor do?",
               options: [
                 "Prompt the team to switch to their screenshots and explain what went wrong and how they would fix it",
-                "Take over and debug the app live, since the instructor can fix it fastest and rescue the team's showing",
-                "Explain the team's app to the guests on their behalf, so the guests still understand what was built",
+                "Take over and debug the app live in front of the guests, then hand it back to the team once it works",
+                "Explain the team's app to the guests on their behalf, and describe what it would normally have shown",
                 "Apologise to the guests and move to the next team, leaving this team out to spare their embarrassment",
               ],
               answer: 0,
@@ -3618,9 +3618,9 @@ The same principles apply to a bootcamp demo day with employers, a university po
               prompt: "Which is the most important safety principle when members of the public attend a showing with under-18s?",
               options: [
                 "Follow your organisation's policy on supervision, photography and personal information",
-                "Rely on parents in the audience to supervise, since they know the young people best",
-                "Ask guests not to talk to the young people directly, to avoid any safeguarding concerns",
-                "Allow photos as long as faces are blurred later, so the event can still be shared online",
+                "Rely on parents in the audience, who know the young people best, to supervise them during the event",
+                "Ask guests not to talk to the young people directly, and to put any questions to staff instead",
+                "Allow photos to be taken freely, and blur the young people's faces before sharing them online",
               ],
               answer: 0,
               feedback: [
@@ -3731,7 +3731,7 @@ In a workplace programme, ask participants to write how they will apply one tech
               prompt: "What would produce more useful reflection next time?",
               options: [
                 "Protect fifteen minutes for individual written reflection with evidence, then a brief pair discussion",
-                "Skip reflection and spend the time on more presentations, which participants find more engaging",
+                "Skip reflection and spend the time on more presentations, which most participants find far more engaging",
                 "Ask the same question, but go round the room and ask each participant in turn",
                 "Send an online satisfaction survey the next day, so participants can answer honestly and in their own time",
               ],
@@ -3749,8 +3749,8 @@ In a workplace programme, ask participants to write how they will apply one tech
               prompt: "Which reflection prompt is most likely to consolidate content learning?",
               options: [
                 "How well did your team work together, and what would you change next time?",
-                "What did you enjoy most about the project, and why did it stand out?",
-                "Rate the project from 1 to 5 and add a comment explaining your rating",
+                "What did you enjoy most about the project, and why did that part stand out for you?",
+                "Rate the project from 1 to 5, and add a short comment explaining your rating",
                 "Explain one idea you now understand, using an example from your project",
               ],
               answer: 3,
@@ -3778,8 +3778,8 @@ In a workplace programme, ask participants to write how they will apply one tech
             scenario: "A community makerspace is publishing a short online article about members' designs for care home residents. A draft includes a photo of a resident using a prototype and her first name, and photos of two 15-year-old members.",
             prompt: "What should the coordinator do before publishing?",
             options: [
-              "Publish it, since the article is positive and celebrates everyone, and members are proud of it",
-              "Ask the teenage members whether they are happy to be shown, since it is their work being celebrated",
+              "Publish it; the article is positive, celebrates everyone, and members are proud of their designs",
+              "Ask the teenage members whether they are happy to be shown, and publish their photos if both of them say yes",
               "Check both organisations' policies, confirm the consents they require, and remove anything not covered",
               "Remove all photos and names entirely, without checking whether consent exists, to be completely safe",
             ],
@@ -3797,10 +3797,10 @@ In a workplace programme, ask participants to write how they will apply one tech
             scenario: "During a university poster session, a visiting professor tells a student team, \"Your sample is far too small for any of this to mean anything,\" and walks away. The team is visibly deflated.",
             prompt: "What is the best response from the lecturer?",
             options: [
-              "Agree with the professor in front of the team, since the sample really is small and they need to hear it",
+              "Agree with the professor in front of the team, and tell them to expect comments like this at a conference",
               "Join the team, acknowledge it felt harsh, and help them work out what their sample size means",
               "Follow the professor and ask them to come back and apologise to the team",
-              "Tell the team to ignore the comment because the professor is not their assessor and saw only the poster",
+              "Tell the team to ignore the comment and carry on presenting to other visitors as if nothing had happened",
             ],
             answer: 1,
             feedback: [
@@ -3985,10 +3985,10 @@ In a bootcamp, a short unaided coding task at the end of a project is a strong i
               scenario: "After a project, a facilitator writes in her report: \"The project was a great success. Learners were highly engaged and the partner loved the final products.\" Her manager asks whether learners met the three learning goals.",
               prompt: "What should the facilitator do?",
               options: [
-                "Add more positive quotes from learners and the partner to the report, so the success is clearly documented",
+                "Add more positive quotes from learners and the partner to the report as further proof of the project's success",
                 "Send learners a short test now on each of the three learning goals",
                 "Go back to the individual evidence she collected and report against each goal, including goals not fully met",
-                "Explain that engagement is the best measure of learning in project-based work, so the report already answers it",
+                "Explain that engagement is the best measure of learning in project-based work, and leave the report as it is",
               ],
               answer: 2,
               feedback: [
@@ -4003,10 +4003,10 @@ In a bootcamp, a short unaided coding task at the end of a project is a strong i
               type: "single",
               prompt: "A team product scored highly, but two of the four members could not explain its key analysis. What is the most reasonable interpretation?",
               options: [
-                "The product score proves that all four members learned the content, since they all worked on it",
+                "The product score proves that all four members learned the content they worked on together",
                 "The two members were probably nervous, so their explanations can be set aside in the evaluation",
                 "The knowledge was concentrated in two members, so the product overstates the whole team's learning",
-                "The rubric is wrong and should be changed so that product scores match what members can explain",
+                "The rubric is wrong and should be changed until product scores match what members can explain",
               ],
               answer: 2,
               feedback: [
@@ -4131,8 +4131,8 @@ In workplace training, the evaluation report is often what secures funding for a
               scenario: "A bootcamp instructor's evaluation shows three problems: teams ran out of time for revision, two teams' partners were unclear about what they would receive, and learners rated one mini-lesson as confusing. He has a week before the next cohort starts.",
               prompt: "What is the best approach to redesign?",
               options: [
-                "Ask the next cohort what they would like to change before deciding anything, so the redesign has their buy-in",
-                "Change nothing, since one cohort is too small a sample to act on and the problems may not recur",
+                "Ask the next cohort what they would like to change, and leave every redesign decision until they have all answered",
+                "Change nothing until several more cohorts have finished and reported exactly the same problems",
                 "Prioritise the changes with the strongest evidence and impact, make them, and plan to check them next time",
                 "Rebuild the whole project from scratch with a new partner and a new driving question",
               ],
@@ -4149,9 +4149,9 @@ In workplace training, the evaluation report is often what secures funding for a
               type: "single",
               prompt: "Why should an evaluation report include a limitations section?",
               options: [
-                "It is required so that the report reaches the expected length and looks complete",
-                "It replaces the need for separate redesign decisions, since it already lists what went wrong",
-                "It is where you list the learners who did not do well, so they can be supported next time",
+                "It brings the report up to the expected length and makes it look complete",
+                "It replaces separate redesign decisions by listing everything that went wrong in the project",
+                "It lists the learners who did not do well and need more support next time the project runs",
                 "It states what the evidence cannot show, so readers do not overinterpret the results",
               ],
               answer: 3,
@@ -4286,8 +4286,8 @@ Whatever your setting, a school, a bootcamp, a university, a makerspace or a wor
               scenario: "A facilitator finishes this course and wants to prepare for her capstone in six weeks. She plans to reread all eight modules the weekend before the session.",
               prompt: "What would serve her better?",
               options: [
-                "Skip revision, since she passed the module assessments and the material is still fresh in her mind",
-                "Reread all eight modules twice instead of once, so the content is as familiar as possible on the day",
+                "Skip revision, and rely on having passed the module assessments while the material was still fresh",
+                "Reread all eight modules twice instead of once, and highlight the most important parts of the text each time",
                 "Spread retrieval sessions over six weeks, drafting plan sections from memory, so gaps show up early",
                 "Watch videos of other people's projects the weekend before, so she has a vivid picture of good practice",
               ],
@@ -4334,8 +4334,8 @@ Whatever your setting, a school, a bootcamp, a university, a makerspace or a wor
             scenario: "A secondary teacher's evaluation of a project relies on a feedback form (\"Did you enjoy it?\") and the team product scores. Her head of department asks how she knows pupils learned the science.",
             prompt: "What should she add next time?",
             options: [
-              "Photos of the exhibition and of teams at work, to show how engaged the pupils were",
-              "A prize for the best team product, judged against the science criteria by a guest",
+              "Photos of the exhibition and of teams at work, to show how engaged the pupils were in the project",
+              "A prize for the best team product, judged against the science criteria by a guest from industry",
               "A longer feedback survey with more questions about which activities pupils enjoyed and valued",
               "A short before-and-after probe on the key idea and an individual question at the showing",
             ],
@@ -4354,7 +4354,7 @@ Whatever your setting, a school, a bootcamp, a university, a makerspace or a wor
             prompt: "What is the best response for the evaluation and redesign?",
             options: [
               "Record the cost honestly and redesign the partnership to need less of her time, agreed in writing",
-              "Leave it out of the report, since the learners benefited and the partner's role was voluntary",
+              "Leave it out of the report, and thank her for taking on what was always a voluntary role in the project",
               "Thank her warmly and look for a new partner next time, so no one person carries the load",
               "Ask learners to contact her directly with questions instead, so she need not attend sessions",
             ],
@@ -4621,9 +4621,9 @@ Plan for about **900 minutes (15 hours)** in total:
         scenario: "A charity asks you to run a two-day \"project-based\" course in which complete beginners build a simple website for the charity's new campaign. None of the eight participants has written any HTML.",
         prompt: "What is the best design?",
         options: [
-          "Give participants a finished website and ask them to change the text, so the charity gets a site quickly",
+          "Give participants a finished website, and ask them only to replace the text and pictures with the charity's own",
           "Start the project immediately so participants learn by discovering how websites work for themselves",
-          "Teach HTML and CSS for both days and drop the project, since beginners need a solid grounding first",
+          "Teach HTML and CSS for both days, drop the project, and let the charity build the website itself later",
           "Teach core HTML and CSS with worked examples on the first morning, then run a scaffolded project with templates",
         ],
         answer: 3,
@@ -4640,7 +4640,7 @@ Plan for about **900 minutes (15 hours)** in total:
         prompt: "Which feature most distinguishes project-based learning from a dessert project?",
         options: [
           "The project lasts several weeks rather than a single day, which gives time for deep work",
-          "Learners work in teams and share responsibility for a single final product",
+          "Learners work in teams and share responsibility for a single final product and its presentation",
           "The project involves building a physical product that people can see and handle",
           "The project is how the content is taught, not something done after it is taught",
         ],
@@ -4658,10 +4658,10 @@ Plan for about **900 minutes (15 hours)** in total:
         scenario: "A workplace trainer's draft driving question for a one-day project with new managers is \"What makes a good leader?\" Her goal is that managers can run a structured one-to-one meeting with a team member.",
         prompt: "What is the best revision?",
         options: [
-          "\"How can we improve leadership across the whole company so that every team member feels valued and heard?\"",
+          "\"How can we improve leadership across the whole company and help every team member to feel valued and heard?\"",
           "\"How can we design a one-to-one meeting plan that a new team member in our department would find useful?\"",
           "\"What are the five steps of a one-to-one meeting that every new manager should follow?\"",
-          "Keep the question, because it is open and engaging, and managers will bring their own experiences to it",
+          "Keep the question, which is open and engaging, and let managers answer it from their own experiences",
         ],
         answer: 1,
         feedback: [
@@ -4698,10 +4698,10 @@ Plan for about **900 minutes (15 hours)** in total:
         scenario: "A university project involves students interviewing members of the public in a town centre about their use of local parks. The plan says students will go out in pairs and record interviews on their phones.",
         prompt: "What should the lecturer address in the risk assessment before the project starts?",
         options: [
-          "Only physical safety in the town centre, because the interviewees are adults who have chosen to take part",
+          "Only physical safety in the town centre, which is the main risk when the interviewees are all adults",
           "Personal safety in public, consent and data handling for recordings, and the university policies that apply",
-          "Cancel the interviews and use an online survey instead, since that removes nearly all the risks of working in public",
-          "Nothing extra, since students are adults and can be trusted to manage themselves sensibly",
+          "Cancel the interviews and use an online survey instead, which removes nearly all the risks of working in public",
+          "Nothing extra; students are adults and can be trusted to manage themselves sensibly",
         ],
         answer: 1,
         feedback: [
@@ -4717,7 +4717,7 @@ Plan for about **900 minutes (15 hours)** in total:
         scenario: "You launch a project in a bootcamp by reading out a real message from a local charity describing a problem with its volunteer rota. Learners immediately start asking questions, but you have planned to spend the next 15 minutes explaining the rubric and deadlines.",
         prompt: "What should you do?",
         options: [
-          "Answer each question in full as it comes, so that learners' curiosity is rewarded straight away",
+          "Answer each question in full as it comes, and return to the rubric and deadlines when the questions run out",
           "Ask learners to hold their questions until after the rubric and deadlines, so nothing important is missed",
           "Capture their questions as the start of the need-to-know list and move the logistics to the end",
           "Skip the rubric and deadlines entirely and go straight into team work",
@@ -4737,7 +4737,7 @@ Plan for about **900 minutes (15 hours)** in total:
         options: [
           "Let the team vote on whether to remove them from the project team",
           "Reduce the learner's grade straight away to keep things fair",
-          "Ask teammates to cover the work so the deadline is still met",
+          "Ask teammates to cover the work and meet the deadline without the learner",
           "Talk with the learner privately to understand what is going on",
         ],
         answer: 3,
@@ -4756,7 +4756,7 @@ Plan for about **900 minutes (15 hours)** in total:
         options: [
           "Tell them the guest arrives in an hour and they must hurry to pull their analyses together",
           "Split the team into individuals so each can finish their own analysis and present it separately",
-          "Run a mini-lesson on analysis techniques so they can complete all five analyses more efficiently",
+          "Run a mini-lesson on analysis techniques, and have them complete all five analyses before the guest arrives",
           "Diagnose a scope problem: have them reread the driving question, pick one analysis and park the rest",
         ],
         answer: 3,
@@ -4794,9 +4794,9 @@ Plan for about **900 minutes (15 hours)** in total:
         prompt: "What should the facilitator change for future runs?",
         options: [
           "Add individual evidence, such as an unaided question on the data analysis, alongside the product grade",
-          "Lower the team's product grade to reflect the two members' gaps, so the grade matches what was learned",
+          "Lower the team's product grade whenever a member's reflection shows gaps in what they learned",
           "Remove reflections from the assessment, since they create confusion about what grades mean",
-          "Assign the data part to the strongest member in every team, so the analysis is always reliable",
+          "Assign the data part to the strongest member in every team, and let the others work on the design and presentation",
         ],
         answer: 0,
         feedback: [
@@ -4832,8 +4832,8 @@ Plan for about **900 minutes (15 hours)** in total:
         options: [
           "Stop the showcase immediately and ask all families to take their children home",
           "Explain the club's photography policy, ask the parent not to post the photos, and offer consented ones",
-          "Ask the children at each stand whether they mind being photographed, since it is their own image being shared",
-          "Allow it, since the event is public, the parent means well and families often share such photos",
+          "Ask the children at each stand whether they mind being photographed, and let the parent post the photos if they agree",
+          "Allow it; the event is public, the parent means well, and families often share photos like these",
         ],
         answer: 1,
         feedback: [
