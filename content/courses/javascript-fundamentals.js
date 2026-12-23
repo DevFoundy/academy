@@ -90,9 +90,11 @@ An engine on its own can't do much that is visible. It has no screen, no files a
 | Feature | Comes from | Available in |
 |---|---|---|
 | \`Array\`, \`JSON\`, \`Promise\`, \`Math\` | The language | Everywhere JavaScript runs |
-| \`document\`, \`window\`, \`localStorage\` | The browser | Browsers only |
+| \`document\`, \`window\` | The browser | Browsers only |
 | \`process\`, the \`node:fs\` module | Node.js | Node.js only |
 | \`console\`, \`setTimeout\`, \`fetch\` | Both hosts provide their own | Browsers and recent Node.js |
+
+\`localStorage\` began as a browser API. Recent Node.js versions also have it, but it only works there when you start Node with a storage file.
 
 :::warning Misconception: "console.log is part of JavaScript"
 It isn't in the ECMAScript standard at all. Browsers and Node.js each provide a \`console\` object, so it feels universal. The same is true of \`setTimeout\`. This distinction matters when you copy a browser tutorial into a Node.js script and get \`ReferenceError: document is not defined\`. The language is the same; the host is different, and Node.js has no page to give you.
@@ -157,13 +159,13 @@ The code exercises run in a sandbox that provides the language plus \`console.lo
               { text: "[3, 1, 2].map((n) => n * 2)", category: "The language (works everywhere)" },
               { text: "Promise.resolve(42)", category: "The language (works everywhere)" },
               { text: "document.querySelector(\"h1\")", category: "Browser API" },
-              { text: "localStorage.setItem(\"theme\", \"dark\")", category: "Browser API" },
+              { text: "history.back()", category: "Browser API" },
               { text: "window.alert(\"Saved\")", category: "Browser API" },
               { text: "process.argv", category: "Node.js API" },
               { text: "import { readFile } from \"node:fs/promises\"", category: "Node.js API" },
             ],
             explain:
-              "JSON, arrays and promises are defined by ECMAScript, so every engine has them. document, localStorage and window exist because a browser has a page and storage to offer. process and the node:fs modules exist because Node.js runs on a computer with command-line arguments and files.",
+              "JSON, arrays and promises are defined by ECMAScript, so every engine has them. document, history and window exist because a browser has a page and a tab with a history. process and the node:fs modules exist because Node.js runs on a computer with command-line arguments and files.",
           },
           check: [
             {
@@ -1012,7 +1014,7 @@ function createCounter(start = 0, step = 1) {
               { name: "uses start and step", check: "(() => { const c = createCounter(10, 5); return c.next() === 15 && c.next() === 20; })()" },
               { name: "reset() returns to start", check: "(() => { const c = createCounter(3); c.next(); c.next(); return c.reset() === 3 && c.next() === 4; })()" },
               { name: "two counters don't affect each other", check: "(() => { const a = createCounter(); const b = createCounter(100); a.next(); a.next(); return b.next() === 101 && a.next() === 3; })()" },
-              { name: "the count is not exposed as a property", check: "Object.keys(createCounter()).join(',') === 'next,reset'" },
+              { name: "the count is not exposed as a property", check: "(() => { const c = createCounter(); return !('count' in c) && Object.values(c).every((v) => typeof v === 'function'); })()" },
             ],
             hints: [
               "Move the count variable inside createCounter.",
@@ -1326,16 +1328,16 @@ function setUpSaveButton(button, noteId) {
           },
           {
             type: "single",
-            prompt: "What does `[\"1\", \"2\", \"3\"].map(parseInt)` return?",
-            options: ["[1, NaN, NaN]", "[1, 2, 3]", "[\"1\", \"2\", \"3\"]", "[NaN, NaN, NaN]"],
+            prompt: "What does `[\"10\", \"10\", \"10\"].map(parseInt)` return?",
+            options: ["[10, NaN, 2]", "[10, 10, 10]", "[\"10\", \"10\", \"10\"]", "[10, NaN, NaN]"],
             answer: 0,
             feedback: [
-              "Correct: map passes the index as parseInt's radix argument.",
+              "Correct: map passes the index as parseInt's radix, giving bases 0, 1 and 2.",
               "That's what .map(Number) or .map((s) => parseInt(s, 10)) would return.",
               "map returns the callback's results, not the original strings.",
-              "Index 0 is treated as \"no radix given\", so the first item still parses as 1.",
+              "Base 2 is valid and \"10\" is a binary number, so the third result is 2.",
             ],
-            explain: "map calls its callback with (item, index, array). parseInt treats the index as the number base, so \"2\" is parsed in base 1 and \"3\" in base 2.",
+            explain: "map calls its callback with (item, index, array). parseInt treats the index as the number base: 0 means base 10 here, 1 is not a valid base, and \"10\" in base 2 is 2.",
           },
           {
             type: "fill",
@@ -2022,6 +2024,7 @@ function loadSettings(text) {
             type: "fill",
             prompt: "To turn the JSON text in `saved` back into an object, you call JSON.____(saved).",
             accept: ["parse", "JSON.parse", "parse()", "JSON.parse()"],
+            caseSensitive: true,
             explain: "JSON.parse reads JSON text and returns the value it describes. JSON.stringify goes the other way.",
           },
           {
@@ -2373,7 +2376,11 @@ Native elements such as \`<button>\` and \`<a href>\` are keyboard-accessible au
 - a \`<p id="message">\` with \`aria-live="polite"\` for feedback
 - a \`<script>\` at the end that listens for the form's \`submit\` event, calls \`preventDefault()\`, and shows a thank-you message with \`textContent\`
 
-The grader checks the structure of your HTML and the presence of the key calls in your script.`,
+The grader checks the structure of your HTML and looks for the key calls as text in your script. It does **not** run the script, so passing doesn't prove the form works. Check these yourself:
+
+- submitting with a valid email shows the thank-you message without reloading the page
+- the listener is on the form's \`submit\` event, not the button's \`click\`
+- the message is set with \`textContent\``,
             starter: `<form>
   Email
   <input>
@@ -2406,10 +2413,10 @@ The grader checks the structure of your HTML and the presence of the key calls i
               { description: "An email input with id, name, type and required", selector: "form#signup input#email[name=\"email\"][type=\"email\"][required]" },
               { description: "A submit button inside the form", selector: "form#signup button[type=\"submit\"]" },
               { description: "A polite live region with id=\"message\"", selector: "#message[aria-live=\"polite\"]" },
-              { description: "A script that adds an event listener", selector: "script", text: "addEventListener" },
+              { description: "A script that adds an event listener", selector: "script", text: ".addEventListener(" },
               { description: "The script listens for submit", selector: "script", text: "submit" },
-              { description: "The script calls preventDefault", selector: "script", text: "preventDefault" },
-              { description: "The script uses textContent for the message", selector: "script", text: "textContent" },
+              { description: "The script calls preventDefault", selector: "script", text: ".preventDefault(" },
+              { description: "The script uses textContent for the message", selector: "script", text: ".textContent" },
             ],
             hints: [
               "Add id=\"email\" and name=\"email\" to the input, and for=\"email\" to a new label.",
@@ -2494,8 +2501,8 @@ Because events bubble, one listener on a container can handle events for all of 
 <ul id="tasks">
   <li data-id="1">
     <span>Buy milk</span>
-    <button data-action="toggle">Done</button>
-    <button data-action="remove">Delete</button>
+    <button type="button" data-action="toggle" aria-pressed="false" aria-label="Done: Buy milk">Done</button>
+    <button type="button" data-action="remove" aria-label="Delete Buy milk">Delete</button>
   </li>
 </ul>
 \`\`\`
@@ -2537,10 +2544,38 @@ function dispatch(action) {
   save();
 }
 
+// Each item needs data-id and the two buttons that the listener looks for.
+function renderTask(task) {
+  const li = document.createElement("li");
+  li.dataset.id = task.id;
+  li.classList.toggle("is-done", task.done);
+
+  const title = document.createElement("span");
+  title.textContent = task.title;
+
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.dataset.action = "toggle";
+  toggle.textContent = "Done";
+  toggle.setAttribute("aria-label", \`Done: \${task.title}\`);
+  toggle.setAttribute("aria-pressed", String(task.done));
+
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.dataset.action = "remove";
+  remove.textContent = "Delete";
+  remove.setAttribute("aria-label", \`Delete \${task.title}\`);
+
+  li.append(title, toggle, remove);
+  return li;
+}
+
 function render() {
   list.replaceChildren(...state.tasks.map(renderTask));
 }
 \`\`\`
+
+Every row has the same two visible words, so the \`aria-label\` attributes give each button a name that includes its task. \`aria-pressed\` tells a screen reader whether the task is done, which the \`is-done\` class alone doesn't.
 
 \`applyAction\` is a **pure function**: it returns a result based only on its inputs and doesn't change anything outside itself. Pure functions are easy to test without a browser, which is exactly what you will do in this lesson's exercise. All the DOM code then lives in \`render\`, so there is one place to look when the page looks wrong.
 
@@ -2828,6 +2863,17 @@ The delay is a *minimum*, not a promise to run at that moment. After 0 milliseco
 
 The first style of asynchronous JavaScript was to pass a callback that the host calls when the work is done. It works, but each step that depends on the previous one must be nested inside it, and every level needs its own error handling. Deeply nested callbacks are hard to read and easy to get wrong, which is why **promises** were added to the language.
 
+\`\`\`javascript
+// loadUser and loadScores are imaginary functions that call you back later
+loadUser(7, (userError, user) => {
+  if (userError) return console.error(userError);
+  loadScores(user, (scoreError, scores) => {
+    if (scoreError) return console.error(scoreError);   // handled again
+    console.log(scores);
+  });
+});
+\`\`\`
+
 ## Promises
 
 A **promise** is an object that stands for a result that isn't available yet. It starts **pending** and then settles exactly once: **fulfilled** with a value, or **rejected** with an error. You attach callbacks with \`.then\` (for the value), \`.catch\` (for the error) and \`.finally\` (runs either way).
@@ -2847,9 +2893,21 @@ wait(500)
   .finally(() => console.log("done either way"));
 \`\`\`
 
+\`wait\` shows how to make a promise yourself. \`new Promise((resolve, reject) => { ... })\` runs your function straight away and hands it two functions: call \`resolve(value)\` to fulfil the promise, or \`reject(error)\` to reject it. Here \`setTimeout\` calls \`resolve\` when the time is up, and nothing can fail, so \`reject\` is left out. You only need the constructor to wrap older callback code; \`fetch\` and most modern APIs already return promises.
+
 Each \`.then\` returns a new promise, which is why calls can be chained. Whatever a callback returns becomes the value for the next step. If the callback returns another promise, the chain waits for it. If any step throws an error or returns a rejected promise, the chain skips ahead to the next \`.catch\`, so one \`.catch\` at the end handles failures from every step.
 
 A common bug is forgetting to \`return\` a promise inside \`.then\`. The chain then moves on immediately instead of waiting, and errors from the forgotten promise never reach your \`.catch\`.
+
+\`\`\`javascript
+wait(100)
+  .then(() => { wait(500); })        // no return: the chain does not wait
+  .then(() => console.log("too early"));
+
+wait(100)
+  .then(() => { return wait(500); }) // returned: the chain waits
+  .then(() => console.log("after both waits"));
+\`\`\`
 
 ## Microtasks run before timers
 
@@ -3030,6 +3088,34 @@ const [questions2, settings2] = await Promise.all([
 ]);
 \`\`\`
 
+## Try it yourself
+
+This lesson's exercise can check how an async function starts its work, but it can't wait for the result. So practise the whole pattern in your browser's console first. These two stand-ins return promises, like real requests:
+
+\`\`\`javascript
+const getDeck = async () => ["cat", "dog"];
+const getScores = async () => { throw new Error("503"); };
+\`\`\`
+
+Write \`summary(getA, getB)\`. It starts both at once, waits for them and returns \`"2 and 2 items"\` with the real lengths, or \`"Couldn't load"\` if either fails. Then compare it with this version:
+
+\`\`\`javascript
+async function summary(getA, getB) {
+  try {
+    const [a, b] = await Promise.all([getA(), getB()]);
+    return \`\${a.length} and \${b.length} items\`;
+  } catch (error) {
+    console.error(error);
+    return "Couldn't load";
+  }
+}
+
+console.log(await summary(getDeck, getDeck));   // 2 and 2 items
+console.log(await summary(getDeck, getScores)); // Couldn't load
+\`\`\`
+
+Now remove the \`await\` before \`Promise.all\` and run both calls again. Even the first returns \`"Couldn't load"\`, because a promise can't be unpacked like an array, and \`catch\` handles the \`TypeError\`.
+
 ## Developing with fetch
 
 Browsers apply security rules to requests. Requests to another website only succeed if that site allows it, a rule called **CORS** (cross-origin resource sharing). Many browsers also refuse \`fetch\` requests from a page opened directly from your files (a \`file://\` address). While developing, serve your project folder with a small local web server and open it through \`http://localhost\`.`,
@@ -3043,10 +3129,11 @@ Browsers apply security rules to requests. Requests to another website only succ
             type: "code",
             language: "javascript",
             title: "Handle a response correctly",
-            prompt: `Exercises can't wait for real network requests, so this one focuses on the decisions you make *after* \`await fetch(...)\` returns. A simplified response here is an object like \`{ ok: true, status: 200, text: '{"questions":[1,2]}' }\`. (A real Response gives you the body with \`await response.json()\`.)
+            prompt: `The tests here can't wait for a promise to settle, so the first two functions cover the decisions you make *after* \`await fetch(...)\` returns, and the third is checked on how it starts its work. A simplified response here is an object like \`{ ok: true, status: 200, text: '{"questions":[1,2]}' }\`. (A real Response gives you the body with \`await response.json()\`.)
 
 - \`readResponse(response)\` throws an \`Error\` whose message includes the status code when \`ok\` is false. Otherwise it returns the parsed JSON from \`text\`.
-- \`loadMessage(response)\` returns \`"Loaded 2 questions"\` (with the real count) on success, and \`"Sorry, the quiz couldn't be loaded."\` if anything goes wrong.`,
+- \`loadMessage(response)\` returns \`"Loaded 2 questions"\` (with the real count) on success, and \`"Sorry, the quiz couldn't be loaded."\` if anything goes wrong.
+- \`loadBoth(getQuestions, getSettings)\` is an \`async\` function. Both arguments are functions that return a promise. It starts both at once, waits for both, and returns \`{ questions, settings }\`. The starter waits for the first before it starts the second. The tests check that it returns a promise and starts both straight away. To check the values it returns, try it in your browser's console.`,
             starter: `function readResponse(response) {
   return JSON.parse(response.text);
 }
@@ -3054,6 +3141,12 @@ Browsers apply security rules to requests. Requests to another website only succ
 function loadMessage(response) {
   const quiz = readResponse(response);
   return \`Loaded \${quiz.questions.length} questions\`;
+}
+
+async function loadBoth(getQuestions, getSettings) {
+  const questions = await getQuestions();
+  const settings = await getSettings();
+  return { questions, settings };
 }
 `,
             solution: `function readResponse(response) {
@@ -3072,6 +3165,11 @@ function loadMessage(response) {
     return "Sorry, the quiz couldn't be loaded.";
   }
 }
+
+async function loadBoth(getQuestions, getSettings) {
+  const [questions, settings] = await Promise.all([getQuestions(), getSettings()]);
+  return { questions, settings };
+}
 `,
             tests: [
               { name: "returns parsed data for an ok response", check: "readResponse({ ok: true, status: 200, text: '{\"questions\":[1,2]}' }).questions.length === 2" },
@@ -3080,11 +3178,14 @@ function loadMessage(response) {
               { name: "loadMessage reports the number of questions", check: "loadMessage({ ok: true, status: 200, text: '{\"questions\":[1,2,3]}' }) === 'Loaded 3 questions'" },
               { name: "loadMessage handles a failed request", check: "loadMessage({ ok: false, status: 404, text: 'Not found' }) === \"Sorry, the quiz couldn't be loaded.\"" },
               { name: "loadMessage handles invalid JSON", check: "loadMessage({ ok: true, status: 200, text: '<!doctype html>' }) === \"Sorry, the quiz couldn't be loaded.\"" },
+              { name: "loadBoth returns a promise", check: "loadBoth(() => new Promise(() => {}), () => new Promise(() => {})) instanceof Promise" },
+              { name: "loadBoth starts both requests before waiting for either", check: "(() => { const started = []; loadBoth(() => { started.push('questions'); return new Promise(() => {}); }, () => { started.push('settings'); return new Promise(() => {}); }); return started.includes('questions') && started.includes('settings'); })()" },
             ],
             hints: [
               "Check response.ok first and throw new Error(...) with response.status in the message.",
               "In loadMessage, wrap the call to readResponse in try/catch.",
               "Return the friendly message from the catch block.",
+              "In loadBoth, call both functions inside one Promise.all([...]) and await that.",
             ],
           },
           check: [
@@ -3211,7 +3312,7 @@ When a score is wrong, you look in state.js. When the page looks wrong but the s
 
 ## Modules in Node.js
 
-Node.js supports the same \`import\` and \`export\` syntax in files ending in \`.mjs\`, or in any \`.js\` file when the project's package.json contains \`"type": "module"\`. You'll also meet the older Node.js system, **CommonJS**, which uses \`require()\` and \`module.exports\`. Recognise it when you see it, but use ES modules in new code.`,
+Node.js supports the same \`import\` and \`export\` syntax in files ending in \`.mjs\`, and in \`.js\` files when the project's package.json contains \`"type": "module"\`. Recent versions can also detect the syntax in a \`.js\` file when no type is set, but stating the type is clearer. You'll also meet the older Node.js system, **CommonJS**, which uses \`require()\` and \`module.exports\`. Recognise it when you see it, but use ES modules in new code.`,
           keyTerms: [
             { term: "ES module", definition: "A JavaScript file with its own scope that shares values with export and import." },
             { term: "Named export", definition: "An export imported by its exact name in braces, such as import { score } from \"./a.js\"." },
@@ -3415,7 +3516,7 @@ function checkQuantity(text) {
               { name: "\"abc\" and \"\" throw RangeErrors", check: "['abc', ''].every((t) => { try { parseQuantity(t); return false; } catch (e) { return e instanceof RangeError; } })" },
               { name: "a number instead of text throws a TypeError", check: "(() => { try { parseQuantity(5); return false; } catch (e) { return e instanceof TypeError; } })()" },
               { name: "checkQuantity returns ok for valid input", check: "(() => { const r = checkQuantity('7'); return r.ok === true && r.value === 7; })()" },
-              { name: "checkQuantity reports the RangeError message", check: "(() => { const r = checkQuantity('100'); return r.ok === false && r.message.includes('1 to 99'); })()" },
+              { name: "checkQuantity reports the RangeError message", check: "(() => { let m; try { parseQuantity('100'); } catch (e) { m = e.message; } const r = checkQuantity('100'); return r.ok === false && typeof m === 'string' && m.length > 0 && r.message === m; })()" },
               { name: "checkQuantity re-throws other errors", check: "(() => { try { checkQuantity(42); return false; } catch (e) { return e instanceof TypeError; } })()" },
             ],
             hints: [
@@ -3436,7 +3537,7 @@ function checkQuantity(text) {
                 "total exists and is initialised, so it isn't a ReferenceError.",
                 "No number is out of range here.",
               ],
-              explain: "Assigning to a const binding is an operation the value's binding doesn't support, reported as a TypeError.",
+              explain: "A const binding can't be reassigned, and JavaScript reports the attempt as a TypeError.",
             },
             {
               type: "scenario",
@@ -3475,9 +3576,9 @@ function checkQuantity(text) {
         questions: [
           {
             type: "order",
-            prompt: "This code runs: `console.log(\"start\"); setTimeout(() => console.log(\"timeout\"), 0); Promise.resolve().then(() => console.log(\"promise\")); console.log(\"end\");` Put the printed lines in order.",
-            items: ["start", "end", "promise", "timeout"],
-            explain: "Synchronous code finishes first (start, end). Then the microtask queue runs the promise callback. The timer callback is an ordinary task and runs last.",
+            prompt: "This code runs: `console.log(\"start\"); setTimeout(() => console.log(\"timeout\"), 0); console.log(\"middle\"); Promise.resolve().then(() => console.log(\"first\")).then(() => console.log(\"second\")); console.log(\"end\");` Put the printed lines in order.",
+            items: ["start", "middle", "end", "first", "second", "timeout"],
+            explain: "Synchronous code finishes first (start, middle, end). Then the microtask queue runs both promise callbacks, including the one queued by the first. The timer callback is an ordinary task and runs last.",
           },
           {
             type: "debug",
@@ -3587,20 +3688,20 @@ function checkQuantity(text) {
   ],
   project: {
     title: "Flashcard quiz app",
-    brief: `A study group wants a flashcard quiz that runs in the browser with no server or sign-up. Learners work through a deck one card at a time, choose an answer, see immediately whether they were right, and get a summary at the end. They also want to add their own cards, and to close the tab and pick up where they left off.
+    brief: `A study group wants a flashcard quiz that runs in the browser with no back end or sign-up. Learners work through a deck one card at a time, choose an answer, see immediately whether they were right, and get a summary at the end. They also want to add their own cards, and to close the tab and pick up where they left off.
 
-Build it with HTML, CSS and plain JavaScript modules, with no frameworks or libraries. Start with a deck of at least eight cards stored in a module. Each card has a prompt, the correct answer and two or three wrong answers.
+Build it with HTML, CSS and plain JavaScript modules, with no frameworks or libraries. Start with a deck of at least eight cards stored in a \`deck.json\` file and loaded with \`fetch\`. Each card has a prompt, the correct answer and two or three wrong answers.
 
 Structure the code the way Module 5 recommends:
 
 - **state.js:** the state object and pure functions that update it (answer a card, go to the next card, restart, add a card, compute the score)
 - **render.js:** functions that draw the current state into the page
 - **storage.js:** saving and loading progress with \`localStorage\` and JSON
-- **main.js:** loads saved state, sets up event listeners, and on each event updates the state, re-renders and saves
+- **main.js:** loads the deck and saved state, sets up event listeners, and on each event updates the state, re-renders and saves
 
 ## Setting up
 
-Make a project folder for \`index.html\`, \`styles.css\` and the four modules. Module scripts don't load from \`file://\` addresses in most browsers, so serve the folder from a local web server while you work. You ran files with Node.js in Module 1, so you can use this small server. Save it as \`serve.mjs\` in the project folder:
+Make a project folder for \`index.html\`, \`styles.css\`, \`deck.json\` and the four modules. Module scripts don't load from \`file://\` addresses in most browsers, so serve the folder from a local web server while you work. You ran files with Node.js in Module 1, so you can use this small server. Save it as \`serve.mjs\` in the project folder:
 
 \`\`\`javascript
 // serve.mjs: run with  node serve.mjs  then open http://localhost:8000
@@ -3612,8 +3713,8 @@ const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
 
 createServer(async (req, res) => {
   try {
-    const path = normalize(decodeURIComponent(new URL(req.url, "http://localhost").pathname));
-    const file = join(process.cwd(), path === "/" ? "index.html" : path);
+    const path = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+    const file = join(process.cwd(), normalize(path === "/" ? "/index.html" : path));
     const body = await readFile(file);
     res.writeHead(200, { "Content-Type": types[extname(file)] ?? "application/octet-stream" });
     res.end(body);
@@ -3639,12 +3740,13 @@ button:focus-visible, input:focus-visible { outline: 3px solid #1a5fb4; outline-
 
 Colour alone isn't enough, so also add text such as "Correct" or "Incorrect" to the chosen button or the status message.`,
     requirements: [
+      "main.js loads the starting deck from deck.json with fetch and await, shows a loading message while it waits, checks response.ok, and uses try/catch to show an error message if loading fails.",
       "The app shows one card at a time: its prompt, its answer choices as real <button> elements, and its position, such as \"Question 3 of 10\".",
       "Choosing an answer marks it correct or incorrect both visually and in text, disables the other choices for that card, and updates the score.",
       "A Next button moves to the next card; after the last card, a summary shows the score as a number and a percentage, with a Restart button.",
       "All app data lives in one state object, and every state update is a pure function in state.js that returns a new object without mutating its input.",
       "Answer clicks are handled by a single delegated listener on the choices container, using data-* attributes to identify the choice.",
-      "Keyboard users can answer with the number keys 1 to 4, move on with Enter when Next is available, and reach every control with Tab.",
+      "Keyboard users can answer with the number keys 1 to 4, move on with Enter when Next is available, and reach every control with Tab. Shortcuts are ignored while focus is in a form field, and one press of Enter on a focused button advances only one card (let the button's own click handle it).",
       "An \"Add a card\" form with labelled fields validates its input (no empty fields, and the correct answer may not repeat a wrong answer), uses preventDefault, and adds the card to the deck.",
       "Progress (current card, answers given and custom cards) and the best score are saved to localStorage and restored on reload; missing or corrupted saved data falls back to a fresh start without errors.",
       "All text that comes from cards or users is displayed with textContent or text nodes; innerHTML is never used with that text.",
@@ -3654,7 +3756,7 @@ Colour alone isn't enough, so also add text such as "Correct" or "Incorrect" to 
       {
         id: "markup-data-and-modules",
         title: "Markup, data and modules",
-        description: "Create index.html with the main areas (card, choices, Next button, status message, summary and the add-card form), a data module with at least eight cards, and main.js loaded with type=\"module\".",
+        description: "Create index.html with the main areas (card, choices, Next button, status message, summary and the add-card form), a deck.json file with at least eight cards, and main.js loaded with type=\"module\" that fetches the deck.",
         checks: [
           "The page loads over http://localhost with no errors in the console",
           "Logging the deck from main.js shows at least eight cards, each with a prompt, an answer and wrong answers",
@@ -3704,6 +3806,11 @@ Colour alone isn't enough, so also add text such as "Correct" or "Incorrect" to 
       },
     ],
     testCases: [
+      {
+        name: "Deck fails to load",
+        steps: "Temporarily rename deck.json, clear the app's saved data, then reload the page.",
+        expected: "An error message appears on the page and is announced, and the console shows no uncaught errors.",
+      },
       {
         name: "Answering correctly",
         steps: "Start a fresh quiz. Click the correct choice on the first card.",
@@ -3755,7 +3862,7 @@ Colour alone isn't enough, so also add text such as "Correct" or "Incorrect" to 
       {
         criterion: "Safety and robustness",
         levels: {
-          excellent: "All untrusted text uses textContent; saved data is parsed with try/catch and shape checks; form input is validated; no console errors in any test case.",
+          excellent: "All untrusted text uses textContent; saved data is parsed with try/catch and shape checks; form input is validated; a failed deck load shows a clear error; no uncaught errors in any test case.",
           proficient: "Text is rendered safely and saved data is parsed defensively, with minor gaps in validation.",
           developing: "innerHTML is used with card or user text, or bad saved data can crash the app.",
         },
@@ -3771,7 +3878,7 @@ Colour alone isn't enough, so also add text such as "Correct" or "Incorrect" to 
     ],
     estimatedMinutes: 420,
     stretch: [
-      "Load the starting deck from a JSON file with fetch, showing loading and error states and checking response.ok.",
+      "Add a Retry button that loads the deck again after a failed request, without reloading the page.",
       "Shuffle the deck without mutating it, and offer to replay only the cards answered incorrectly.",
       "Support several named decks, each with its own saved progress and best score.",
       "Let learners export their custom cards as JSON text and import them again, validating the imported data.",
@@ -3835,7 +3942,7 @@ Colour alone isn't enough, so also add text such as "Correct" or "Incorrect" to 
         language: "javascript",
         prompt: "`handleClick` is a function. Fill the blank so the browser calls it on every click, rather than calling it once now.",
         code: "button.addEventListener(\"click\", ____);",
-        accept: ["handleClick", "() => handleClick()", "(event) => handleClick(event)", "event => handleClick(event)", "(e) => handleClick(e)", "e => handleClick(e)", "() => { handleClick(); }", "() => { handleClick() }", "(event) => { handleClick(event); }", "(e) => { handleClick(e); }"],
+        accept: ["handleClick", "() => handleClick()", "(event) => handleClick(event)", "event => handleClick(event)", "(e) => handleClick(e)", "e => handleClick(e)", "() => { handleClick(); }", "() => { handleClick() }", "(event) => { handleClick(event); }", "(e) => { handleClick(e); }", "(event) => { handleClick(event) }", "(e) => { handleClick(e) }", "(evt) => handleClick(evt)", "evt => handleClick(evt)", "function () { handleClick(); }", "function () { handleClick() }", "function (event) { handleClick(event); }", "function (event) { handleClick(event) }", "function (e) { handleClick(e); }", "function (e) { handleClick(e) }"],
         explain: "Pass the function itself, without parentheses. handleClick() would run immediately and pass its return value as the listener.",
       },
       {
@@ -3927,7 +4034,7 @@ Colour alone isn't enough, so also add text such as "Correct" or "Incorrect" to 
         feedback: [
           "Correct: the structure is built from elements, and the names are only ever treated as text.",
           "Attacks don't need <script> tags; attributes like onerror run code too. Filtering is easy to get wrong.",
-          "A short payload such as <img src=x onerror=alert(1)> fits easily.",
+          "A length limit doesn't make text safe: it isn't escaping, short payloads exist, and <img src=x onerror=alert(1)> is only 28 characters.",
           "That would display the <td> tags as literal text instead of creating cells.",
         ],
         explain: "Build structure with createElement and put untrusted text in with textContent. Never mix untrusted text into innerHTML.",

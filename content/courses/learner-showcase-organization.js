@@ -201,14 +201,14 @@ Preparing to explain work forces learners to recall, organise and evaluate it. A
               options: [
                 "Agree, because visitors expect high-quality work and a short programme is easier to run",
                 "Welcome work in progress too, because preparing to present is itself learning",
-                "Suggest cancelling the showcase, since some learners will feel left out whichever approach you take",
+                "Invite everyone, but ask them to wait until their projects are finished",
                 "Agree, but give the other learners certificates of attendance so that nobody feels excluded",
               ],
               answer: 1,
               feedback: [
                 "A short programme is easier, but limiting it to polished work removes the learning benefit for most learners.",
                 "Correct: preparing to present helps learners recall, organise and evaluate their work, so more learners should get the chance.",
-                "Cancelling removes the benefit for everyone. The issue is who gets to present, not whether to hold the event.",
+                "Open to all, but waiting for finished work still shuts out learners who would gain from explaining work in progress.",
                 "Certificates don't replace the learning that comes from preparing and presenting.",
               ],
               explain: "Showcases help presenters learn, so restricting them to polished work removes the benefit from the learners who would gain most.",
@@ -337,16 +337,18 @@ Recognition supports competence and relatedness when it is specific and reaches 
               { text: "Online gallery entries are introduced alongside live talks", category: "Likely to build belonging" },
               { text: "Presenters are ranked on a leaderboard displayed during the event", category: "Likely to undermine belonging" },
               { text: "Recognition mentions growth from each learner's own starting point", category: "Likely to build belonging" },
+              { text: "A \"most improved\" prize is the only recognition given on the night", category: "Likely to undermine belonging" },
+              { text: "A small award is judged against published criteria, and every presenter also gets a specific comment", category: "Likely to build belonging" },
             ],
             explain:
-              "Practices that reach everyone and name specific effort, growth or contribution support competence and relatedness. Single prizes, public rankings and polish-only rules concentrate recognition on a few people and turn learning into a contest.",
+              "Practices that reach everyone and name specific effort, growth or contribution support competence and relatedness. Single prizes, public rankings and polish-only rules concentrate recognition on a few people and turn learning into a contest. That includes a prize for improvement when nobody else is recognised. A small award does less harm when its criteria are published and everyone still gets specific recognition.",
           },
           check: [
             {
               type: "single",
               prompt: "Which piece of recognition is most likely to feel believable and useful to a presenter?",
               options: [
-                "\"Brilliant work, everyone loved it, you're clearly one of the most talented people in the whole group!\"",
+                "\"Brilliant work. You're clearly one of the most talented people in the group.\"",
                 "\"You explained why you rejected your first design, and that helped me rethink mine.\"",
                 "\"Well done for taking part.\"",
                 "\"You came second in the audience vote.\"",
@@ -970,7 +972,7 @@ List every cost, protect access and safety costs first, and check venues and pla
 
 Start with the event date and work backwards. For a modest showcase with a dozen or so presenters, a timeline might look like this. Adjust it to your own context: a small online gallery needs less lead time, and a large public event needs more.
 
-- **8 to 10 weeks before**: agree the purpose and goals; choose the format; book the venue or platform; name the core team.
+- **8 to 10 weeks before**: agree the purpose and goals; choose the format; book the venue or platform; name the core team; provisionally book captioning and, for public events or anyone who uses it, sign language interpretation, checking each provider's notice and cancellation terms.
 - **6 to 8 weeks before**: open the call for presenters; start the risk and safeguarding plan.
 - **4 to 5 weeks before**: close the call; confirm presenters; publish the programme; open registration with an optional access question.
 - **2 to 3 weeks before**: presenter rehearsals and coaching; confirm volunteers and roles; finalise the access plan.
@@ -980,7 +982,7 @@ Start with the event date and work backwards. For a modest showcase with a dozen
 
 Working backwards shows you quickly whether the date is realistic. If it is four weeks away and the call for presenters hasn't opened, you either simplify the event or move the date.
 
-Leave **buffers**. Things slip: a presenter withdraws, a captioner cancels, a room booking is double-booked. A week of slack before the day is worth more than any extra feature.
+Leave **buffers**. Things slip: a presenter withdraws, a captioner cancels, a room booking is double-booked. Some slack between tasks, for example between closing the call and publishing the programme, is worth more than any extra feature.
 
 ## Who needs what, and when
 
@@ -1019,6 +1021,8 @@ Each line follows the same pattern, "When. Audience. Message. Channel. Owner.", 
 Communications timeline for [event name], on [date]
 
 -8 weeks. Venue. Booking, numbers, layout, access needs. Email. Owner: [name].
+-8 weeks. Captioner or interpreter. Date, times, format, notice and cancellation
+  terms. Email. Owner: [name].
 -7 weeks. Presenters. Open call, how to apply, deadline. [Channel]. Owner: [name].
 -4 weeks. Presenters. Confirmation, format, rehearsal dates, consent. Email. Owner: [name].
 -4 weeks. Attendees. Programme, registration, access information, code of conduct,
@@ -1048,7 +1052,7 @@ Work backwards from the date, leave buffers, and give every task and message an 
             title: "Draft your communications timeline",
             prompt: `Choose an event you might run, or use a modest learner showcase eight weeks from today.
 
-1. Starting from the event date, work backwards and set a date for each of these: booking the venue or platform, opening and closing the call, confirming presenters, publishing the programme with access information, rehearsals, the volunteer briefing, the dry run and reminders, and the thank-you and survey.
+1. Starting from the event date, work backwards and set a date for each of these: booking the venue or platform and any captioner or interpreter, opening and closing the call, confirming presenters, publishing the programme with access information, rehearsals, the volunteer briefing, the dry run and reminders, and the thank-you and survey.
 2. For each date, write one line using the template in this lesson: audience, message, channel and owner.
 3. Mark where you have left a buffer, and say which single task would cause the most trouble if it slipped.
 
@@ -1092,14 +1096,14 @@ A model line might read: "-4 weeks. Audience: attendees. Message: programme, reg
               options: [
                 "Because writing it once saves answering the same request many times",
                 "Because venues require published access details before they confirm a booking",
-                "Because it saves organisers from having to think about access needs at all on the day of the event itself",
+                "Because it replaces the access question on the registration form",
                 "Because people need to plan ahead and shouldn't have to ask",
               ],
               answer: 3,
               feedback: [
                 "It may save effort, but the main reason is the attendee's need to plan.",
                 "Some venues may ask for it, but that isn't the main reason: attendees need to plan.",
-                "Organisers still need to think about access on the day. Publishing details helps people plan.",
+                "You still need an optional access question, because published details can't cover every need.",
                 "Correct: publishing it in advance lets people with access needs plan journeys and energy without having to ask.",
               ],
               explain: "Publishing access information up front respects people's need to plan and removes the burden of asking.",
@@ -1140,16 +1144,16 @@ A model line might read: "-4 weeks. Audience: attendees. Message: programme, reg
             prompt: "Which of these should you check when visiting a venue for a showcase? Select all that apply.",
             options: [
               "Step-free access from the street and accessible toilets",
-              "Whether the venue has hosted well-known speakers",
-              "Whether there is a quiet room nearby",
-              "Whether the room's decor suits the theme of the event",
+              "Whether the venue's website calls it accessible, so you can skip walking the route",
+              "Whether there is a quiet room nearby where anyone can step out and rest",
+              "Whether the largest room can fit extra seats by narrowing the aisles",
             ],
             answers: [0, 2],
             feedback: [
               "Yes: these determine whether everyone can get in and stay.",
-              "A venue's reputation doesn't tell you whether people can get in, move around and take part.",
+              "A general claim can hide a heavy door, a single step or a broken lift. Walk the route yourself.",
               "Yes: a quiet room lets anyone take a break.",
-              "Decor is a nice-to-have. It doesn't affect whether people can take part.",
+              "Narrow aisles block wheelchair users and slow an evacuation. Check that seating leaves clear routes.",
             ],
             explain: "Venue checks focus on access, comfort, practical needs and safety.",
           },
@@ -1198,14 +1202,14 @@ A model line might read: "-4 weeks. Audience: attendees. Message: programme, reg
               "Attendees are asking for more than an event page needs to cover; reply only to those who ask",
               "These questions are rare, so answer each one individually by email and leave the published event page exactly as it is",
               "The event page has gaps: publish these details and add them to the reminder",
-              "Cancel photography to avoid future questions",
+              "Keep the page short and answer all three in the welcome announcement on the day",
             ],
             answer: 2,
             feedback: [
               "These are reasonable questions that many people will have but not ask.",
               "Several people asking suggests many more wondered. Publishing the answers helps everyone.",
               "Correct: published information should answer these practical questions, so update the page and the reminder.",
-              "Photography may be fine with consent. The real gap is missing information.",
+              "People need step-free, family and photo details before they decide to come, so an announcement on the day is too late.",
             ],
             explain: "Repeated practical questions show gaps in the event information. Publish the answers for everyone.",
           },
@@ -1281,6 +1285,7 @@ Ways to take part (choose one):
 
 How to apply: send us your project's name and two or three sentences about it,
 by [form link / message to name / talking to name], by [closing date].
+[If places are limited] Also tell us: have you presented here before? (yes / no)
 [We'll find a place for everyone who applies. / We have [number] places; here's how we'll choose: link]
 
 Support: rehearsal slots on [dates], a slide template, and help from [name].
@@ -1484,14 +1489,16 @@ Make room for everyone if you can. When you must choose, use published criteria 
               { text: "Publishing the criteria in the open call", category: "Fair selection" },
               { text: "Choosing the projects that look most professional", category: "Gatekeeping" },
               { text: "Adding a poster session so that everyone who applied has a place", category: "Fair selection" },
-              { text: "Giving the last slot to a friend of the organiser without scoring", category: "Gatekeeping" },
+              { text: "Two reviewers agreeing on the ten proposals that felt strongest, then noting their reasons", category: "Gatekeeping" },
+              { text: "Giving priority to applicants who haven't presented before, as the call said", category: "Fair selection" },
+              { text: "Adding technical difficulty as a criterion after reading the applications, to separate close scores", category: "Gatekeeping" },
               { text: "Two reviewers scoring applications with names removed", category: "Fair selection" },
               { text: "Requiring applicants to have presented somewhere before", category: "Gatekeeping" },
               { text: "Asking an applicant to remove classmates' personal data from their slides, and keeping their place", category: "Fair selection" },
               { text: "Not replying to people who weren't selected", category: "Gatekeeping" },
             ],
             explain:
-              "Fair selection includes people where possible, uses published criteria from the event's goals, reviews consistently and curates for safety. Gatekeeping filters for polish, experience or familiarity, and leaves people without answers or alternatives.",
+              "Fair selection includes people where possible, uses published criteria from the event's goals, reviews consistently and curates for safety. Gatekeeping filters for polish, experience or familiarity, and leaves people without answers or alternatives. Two reviewers and written reasons don't make a choice fair if the criteria were never agreed, or changed after the applications were read.",
           },
           check: [
             {
@@ -1655,17 +1662,17 @@ Use rehearsal for timing, clarity, technology and familiarity. Ask what feedback
                 "At rehearsal, a first-time presenter runs well over time, has dense slides, speaks quickly and is visibly anxious. You have noted eight things that could be improved.",
               prompt: "What is the best way to give feedback?",
               options: [
-                "Give all eight points in writing, so that they have a complete list of everything to work on before the day",
-                "Say only that it was great, to protect their confidence",
+                "Give all eight points in writing, so they have a complete list to work through before the day",
+                "Praise what went well now, and send the problems by message once they feel calmer",
                 "Ask what they want feedback on, name one strength, and suggest the one or two most useful changes",
-                "Suggest that they don't present this time",
+                "Move them to a poster table, where time limits and nerves matter less",
               ],
               answer: 2,
               feedback: [
                 "A complete list is likely to overwhelm an anxious presenter just before the event.",
-                "Empty praise doesn't help them finish on time or be understood.",
+                "Naming strengths is good, but a later list of problems gives them no chance to ask or choose what to work on.",
                 "Correct: invited, specific and limited feedback improves the talk without overwhelming them.",
-                "Nerves and long talks are normal and fixable. The presenter should decide whether to go ahead.",
+                "You can offer a different format, but nerves and long talks are fixable and the choice is the presenter's.",
               ],
               explain: "Ask first, name a specific strength, and limit changes to the one or two that matter most.",
             },
@@ -1696,7 +1703,7 @@ Use rehearsal for timing, clarity, technology and familiarity. Ask what feedback
             "Support nerves with practical options and a no-penalty way to change format or withdraw. This is not medical advice.",
           ],
           resources: [
-            { title: "Making Events Accessible (W3C WAI)", url: "https://www.w3.org/WAI/teach-advocate/accessible-presentations/", note: "Includes guidance for speakers that is useful to share at rehearsal" },
+            { title: "Making Events Accessible (W3C WAI)", url: "https://www.w3.org/WAI/teach-advocate/accessible-presentations/", note: "Includes guidance for speakers that is useful to share before rehearsal" },
           ],
         },
       ],
@@ -1763,15 +1770,15 @@ Use rehearsal for timing, clarity, technology and familiarity. Ask what feedback
             type: "single",
             prompt: "A presenter is worried about audience questions. Which preparation helps most?",
             options: [
-              "Tell them to avoid taking any questions at all, since the audience will understand and won't mind",
-              "Ask the host to tell the audience beforehand to avoid any difficult questions",
+              "Offer to answer the audience's questions on their behalf while they stand beside you",
+              "Ask the host to collect questions on cards and pass on only the easy ones",
               "Write a full script of answers for them to memorise",
               "Rehearse likely questions, allow \"I don't know\", let the host step in",
             ],
             answer: 3,
             feedback: [
-              "Questions are a valuable part of the learning; with preparation most presenters can handle them.",
-              "You can't control every question, and genuine curiosity should be welcome.",
+              "This takes the learning and the ownership away from the presenter, and they stay just as unprepared.",
+              "Filtering to easy questions removes useful ones and teaches the presenter nothing about handling them.",
               "Memorised answers are fragile and add pressure.",
               "Correct: practice, permission not to know, and a protective host make questions manageable.",
             ],
@@ -1911,7 +1918,7 @@ Plan step-free routes, microphones, captions, seating, quiet space and online al
               options: [
                 "Because many people who need them won't ask, and some will simply not come",
                 "Because asking people about their needs breaches data protection law",
-                "Because default arrangements make it unnecessary to ask anyone anything about access at all",
+                "Because good defaults cover every need, so no access question is required",
                 "Because it is cheaper to provide everything than to ask",
               ],
               answer: 0,
@@ -1966,7 +1973,7 @@ Plan step-free routes, microphones, captions, seating, quiet space and online al
 Rosa, a fictional first-time presenter, gives a five-minute talk with light grey text on a white background. Her key chart shows which method worked only by colouring it green and the other red, and she says "as you can see, this one clearly wins". Her demo video has no captions, and her online gallery entry is a photo of her poster with no description. List every barrier you can spot, then check your list against the lesson.
 :::
 
-An accessible venue is only half the job. If a talk relies on a chart nobody describes, or a poster's text is too small to read from a wheelchair, people are still left out. Presenters at a learner showcase usually haven't thought about this before, so the organiser's role is to make accessible presenting normal and easy, mainly through simple guidance shared at rehearsal.
+An accessible venue is only half the job. If a talk relies on a chart nobody describes, or a poster's text is too small to read from a wheelchair, people are still left out. Presenters at a learner showcase usually haven't thought about this before, so the organiser's role is to make accessible presenting normal and easy, mainly through simple guidance sent when you confirm presenters and checked at rehearsal.
 
 The W3C Web Accessibility Initiative publishes guidance on making presentations and events accessible. Its advice for speakers is practical and short enough to share with presenters. The ideas below follow the same spirit.
 
@@ -1982,7 +1989,7 @@ The W3C Web Accessibility Initiative publishes guidance on making presentations 
 ## Slides
 
 - Use **large text** and a simple layout, with plenty of space.
-- Ensure **strong contrast** between text and background. Light grey on white looks elegant but is hard for many people to read.
+- Ensure **strong contrast** between text and background. Light grey on white looks elegant but is hard for many people to read. For online materials, WCAG 2.2 level AA asks for a contrast ratio of at least 4.5:1 for normal text and 3:1 for large text (at least 18 point, or 14 point bold). A free contrast checker will measure it.
 - **Don't rely on colour alone** to carry meaning. A line chart with a red line and a green line should also label the lines.
 - Keep text short. Slides support the talk; they are not the talk.
 - Share the slides in an accessible format before or straight after the session, with text that screen readers can read rather than images of text.
@@ -2041,7 +2048,7 @@ Online gallery entry
 ## Common mistakes
 
 - **Saying "as you can see".** Not everyone can. Describe what matters in words.
-- **Leaving accessibility until the day.** Share the checklist at rehearsal, when there is time to change slides and posters.
+- **Leaving accessibility until the day.** Share the checklist when you confirm presenters, and review materials at rehearsal, while there is still time to change slides and posters.
 - **Treating accessibility as a test learners can fail.** Offer templates and help. The goal is an accessible event, not a perfect score.
 - **Relying on colour alone.** Labels and patterns keep charts readable for everyone.
 
@@ -2067,23 +2074,25 @@ Coach presenters to describe visuals, use the microphone and explain jargon. Che
               { text: "Gallery images with short descriptions of what they show", category: "Helps accessibility" },
               { text: "A demo video with flashing transitions", category: "Creates a barrier" },
               { text: "A large-print summary next to a poster", category: "Helps accessibility" },
+              { text: "A red line and a green line on a chart, each labelled with its name", category: "Helps accessibility" },
+              { text: "Slides shared after the talk as a picture of each page", category: "Creates a barrier" },
             ],
             explain:
-              "Accessible presenting puts important information into words, uses strong contrast and labels, avoids flashing content and offers alternative formats. Practices that rely on sight, colour or hearing alone create barriers.",
+              "Accessible presenting puts important information into words, uses strong contrast and labels, avoids flashing content and offers alternative formats. Practices that rely on sight, colour or hearing alone create barriers. Red and green lines are fine once labels carry the meaning too, but screen readers can't read text inside a picture of a slide.",
           },
           check: [
             {
               type: "single",
               prompt: "A presenter's slide shows a chart of results. Which way of presenting it is most accessible?",
               options: [
-                "\"As you can see, the results speak for themselves, so I'll move straight on to the next slide.\"",
+                "\"As you can see from the two bars, the change made a clear difference to scores.\"",
                 "\"This chart shows that scores rose from about 40 to about 70 after the change.\"",
                 "Leaving the chart up longer without comment",
                 "Adding a colour-coded legend beside the chart",
               ],
               answer: 1,
               feedback: [
-                "This relies on everyone seeing and interpreting the chart.",
+                "It mentions the result but not the figures or direction, so people who can't see the bars miss the point.",
                 "Correct: describing the key point in words makes it available to everyone.",
                 "More time helps some sighted readers, but the meaning is still only visual.",
                 "A legend still asks people to see and match colours; the meaning stays visual unless you say it in words.",
@@ -2096,15 +2105,15 @@ Coach presenters to describe visuals, use the microphone and explain jargon. Che
                 "A learner submits an online gallery entry with three screenshots and a video, but no image descriptions and no captions. The gallery opens in four days.",
               prompt: "What is the best response?",
               options: [
-                "Reject the entry because it doesn't meet the accessibility guidelines that apply to every gallery entry",
-                "Publish it as it is, since the learner is a beginner",
+                "Hold the entry back until the learner has fixed every gap themselves",
+                "Publish it on time, and add descriptions if a visitor asks for them",
                 "Write the descriptions and captions yourself before it opens, without asking",
                 "Send a short template and offer help to add descriptions and captions",
               ],
               answer: 3,
               feedback: [
-                "Rejection turns accessibility into a hurdle and excludes the learner.",
-                "Publishing as it is leaves some visitors unable to use the entry.",
+                "Without help, this turns accessibility into a hurdle and may exclude the learner.",
+                "Until someone asks, some visitors can't use the entry, and many will leave without asking.",
                 "Doing it without asking removes the learner's ownership and their chance to learn.",
                 "Correct: support makes the entry accessible and teaches a useful skill.",
               ],
@@ -2241,16 +2250,16 @@ Choose times that exclude the fewest people, keep to time with breaks, provide a
                 "An organiser schedules a showcase on a weekday at 5.30 pm, runs for three hours without a break, and finishes 40 minutes late.",
               prompt: "Which change would do most for inclusion?",
               options: [
-                "Make the event longer next time so that it doesn't feel rushed and people have more time to talk",
+                "Publish a later finish time, so that the programme no longer overruns",
                 "Serve better food and drink, so people have energy for three hours",
-                "Add more short talks so the energy stays high and nobody gets bored",
+                "Move it to a Saturday morning, since weekday evenings are hard",
                 "Ask members which times suit, add breaks, and finish on time",
               ],
               answer: 3,
               feedback: [
-                "Longer events without breaks are harder for many people.",
+                "An honest finish time helps planning, but a longer event with no break is harder for many people.",
                 "Food may be welcome, but it doesn't fix timing, breaks or overrunning.",
-                "More talks would make the session longer and more tiring.",
+                "A guess about times may exclude other members, and it leaves the missing break and late finish in place.",
                 "Correct: a time that suits members, regular breaks and a reliable finish let more people take part.",
               ],
               explain: "Timing, breaks and finishing on time determine who can come and stay.",
@@ -2295,15 +2304,15 @@ Choose times that exclude the fewest people, keep to time with breaks, provide a
             options: [
               "Accessible design is essential for some people and useful for many more",
               "Accessibility matters most at large public events, where more disabled people attend",
-              "Accessibility is mainly about meeting legal requirements, so it is best handled by lawyers rather than organisers",
-              "Accessibility is mainly about wheelchair access",
+              "Accessibility is best arranged once registration shows that someone needs it",
+              "Accessibility means meeting the requests that attendees send in beforehand",
             ],
             answer: 0,
             feedback: [
               "Correct: captions, step-free access and clear materials help disabled people and many others.",
               "Members of small communities have access needs too, and many needs are invisible.",
-              "Organisers make most of the practical decisions that determine access, and this course is not legal advice.",
-              "Access covers hearing, sight, cognition, sensory needs and much more.",
+              "Venues, captioners and materials are fixed early, and some people will not register if access looks unplanned.",
+              "Asking helps, but many people never ask. Build in access from the start and then ask what else would help.",
             ],
             explain: "Accessibility is essential for some and useful for many, and it covers a wide range of needs.",
           },
@@ -2311,7 +2320,7 @@ Choose times that exclude the fewest people, keep to time with breaks, provide a
             type: "multi",
             prompt: "Which of these should a hybrid showcase include? Select all that apply.",
             options: [
-              "Cameras required for all online attendees",
+              "Online questions saved in the chat for the end, if time allows",
               "A named remote host who reads out online questions",
               "Microphones for every speaker, including audience members asking questions",
               "Live captions",
@@ -2319,7 +2328,7 @@ Choose times that exclude the fewest people, keep to time with breaks, provide a
             ],
             answers: [1, 2, 3],
             feedback: [
-              "Requiring cameras excludes people with slow connections or who prefer not to be seen.",
+              "Questions left to spare time are often dropped, so online attendees cannot take part on equal terms.",
               "Yes: a remote host keeps online participants included.",
               "Yes: otherwise the online audience can't hear questions.",
               "Yes: captions help many people in the room and online.",
@@ -2333,16 +2342,16 @@ Choose times that exclude the fewest people, keep to time with breaks, provide a
               "Your registration form currently asks: \"Do you have a disability? If yes, please describe your condition.\" The answers are visible to all volunteers.",
             prompt: "How should you change it?",
             options: [
-              "Keep it, because detailed information helps volunteers plan",
-              "Remove it entirely, since asking anything about access is intrusive",
-              "Make it compulsory so that you have complete information about everyone",
+              "Make the question optional, and keep sharing the described conditions with volunteers",
+              "Ask only for a yes or no on disability, then follow up with each person who says yes",
+              "Ask what would help, keep answers visible to all volunteers, and keep them for next year",
               "Ask optionally what would help, not why; limit who sees answers; delete them afterwards",
             ],
             answer: 3,
             feedback: [
-              "Volunteers need to know what to arrange, not people's diagnoses, and wide visibility breaches privacy.",
-              "An optional, well-designed question helps you meet needs you couldn't anticipate.",
-              "Compulsory disclosure is intrusive and collects data you don't need.",
+              "Volunteers need to know what to arrange, not people's conditions, and wide visibility breaches privacy.",
+              "A yes or no still asks about disability and tells you nothing about what to arrange.",
+              "Asking about needs is right, but wide visibility and keeping answers go beyond what the event requires.",
               "Correct: ask about needs, not conditions, share only what's necessary and keep data minimal.",
             ],
             explain: "Ask optionally what would help, never require an explanation, limit access to answers and delete them after the event.",
@@ -2370,17 +2379,17 @@ Choose times that exclude the fewest people, keep to time with breaks, provide a
               "A presenter's poster has small grey text on a pale background and a key chart that uses colour alone. The showcase is in three days.",
             prompt: "What is the best advice?",
             options: [
-              "Leave it, since visitors can lean in to read the text and ask about the chart if they need to",
+              "Keep the poster as it is and add a code linking to a larger online copy",
               "Enlarge and darken the key text, label the chart lines, and print a large-print summary",
-              "Replace the poster with a video",
-              "Remove the chart entirely",
+              "Enlarge the title and headings, and make the two chart colours much brighter",
+              "Ask the presenter to stand by the poster and explain the text and chart on request",
             ],
             answer: 1,
             feedback: [
-              "This puts the burden on visitors, and some can't lean in or won't ask.",
+              "Not everyone has a suitable phone, and the online copy keeps the same grey text and colour-only chart.",
               "Correct: these quick changes make the poster readable for far more people.",
-              "A video brings its own access needs and is a big change at short notice.",
-              "The chart may be central to the work; labelling it fixes the problem.",
+              "The body text stays hard to read, and brighter colours still carry the meaning by colour alone.",
+              "Explaining helps, but it makes visitors ask and leaves the poster unreadable when the presenter is busy.",
             ],
             explain: "Large, high-contrast text, labels instead of colour alone, and an alternative format make posters accessible.",
           },
@@ -2498,16 +2507,16 @@ Adapt your community's code for the event's spaces, make it and the reporting ro
                 "A volunteer at a showcase receives a report that one attendee has been following another around the room. The volunteer knows the accused attendee well.",
               prompt: "What should the volunteer do?",
               options: [
-                "Go and ask the accused attendee for their side of the story before deciding whether to take it any further",
+                "Ask the accused attendee for their side before deciding whether to pass it on",
                 "Check the reporter is safe, record the facts and pass it to the named responder",
-                "Tell the person reporting that they've probably misunderstood, since the attendee is a friend",
+                "Have a quiet word with the attendee, since a friend can settle it informally",
                 "Wait until the end of the event to see whether it happens again",
               ],
               answer: 1,
               feedback: [
                 "This is investigating, which is not the receiver's role and can make things worse.",
                 "Correct: safety, facts and passing it on are the receiver's job, whoever is involved.",
-                "Dismissing a report because you know the person discourages reporting and may leave someone at risk.",
+                "Handling it privately as a friend is a conflict of interest, leaves no record and may put the reporter at risk.",
                 "Waiting leaves the person reporting exposed to the behaviour.",
               ],
               explain: "The receiver ensures safety, listens, records and passes on. Personal relationships don't change that.",
@@ -2598,7 +2607,7 @@ When children or young people present or attend, take extra care, and follow you
 If anyone, adult or child, raises a concern about a young person's safety, pass it to the designated safeguarding contact at once. Don't investigate, and don't promise to keep it secret.
 
 :::example Illustrative scenario: Amira's family showcase
-Amira, a fictional teacher, organises a coding club showcase at a primary school, with families invited. Following the school's safeguarding policy, the invitation explains that the school's photographer will take photos only of pupils whose parents or carers have given consent, that names won't appear with any images, and that families are asked not to post photos showing other people's children.
+Amira, a fictional teacher, organises a coding club showcase at a primary school, with families invited. Following the school's safeguarding policy, the invitation explains that the school's photographer will take photos only of pupils whose parents or carers have given consent and who have agreed themselves on the day, that names won't appear with any images, and that families are asked not to post photos showing other people's children.
 
 A week after the event, one parent emails to say that their family has a reason to keep their child off the internet, and that they had misunderstood the form. Amira removes the photo from the school newsletter page within the hour, confirms that it has been deleted, thanks the parent and reviews the form wording so that it is clearer next time.
 :::
@@ -2670,14 +2679,14 @@ A model notice might read: "Our photographer, Sam, will take photos only of peop
               prompt: "What should you do?",
               options: [
                 "Ask her to explain why before deciding",
-                "Explain that the photo can't be changed because the other people in it are happy with it and want it to stay",
+                "Ask the others in the photo first, and remove it if they all agree",
                 "Crop her out next month when you next update the website",
                 "Remove or edit the photo promptly, confirm it's done, and thank her for telling you",
               ],
               answer: 3,
               feedback: [
                 "People don't need to justify withdrawing consent, and some reasons are sensitive.",
-                "Her consent matters regardless of others' views.",
+                "Her consent doesn't depend on the others' views, and waiting for them delays the removal.",
                 "Delay leaves her exposed. Takedowns should be prompt.",
                 "Correct: withdrawal should be quick, simple and require no explanation.",
               ],
@@ -2889,17 +2898,17 @@ List the likely and serious risks, decide controls with owners, name incident ro
               type: "single",
               prompt: "Which entry belongs in an incident log?",
               options: [
-                "\"Attendee B seemed like a troublemaker from the moment he arrived, and nobody will be surprised.\"",
-                "\"Felt the event lead overreacted.\"",
+                "\"14:20, poster area: attendee B was harassing attendee A again. He had seemed aggressive since he arrived, so volunteer C told the conduct responder.\"",
+                "\"Attendee A was upset after a disagreement with attendee B this afternoon. Volunteer C dealt with it, and both of them stayed until the end.\"",
                 "\"14:20, poster area: attendee A reported that attendee B touched her arm twice after she asked him to stop. Volunteer C passed report to conduct responder at 14:25.\"",
-                "\"Nothing serious, sorted.\"",
+                "\"14:25: one conduct report received in the poster area and passed on. Nothing serious, and no further action is needed.\"",
               ],
               answer: 2,
               feedback: [
-                "This is an opinion about a person, not a record of facts.",
-                "This is an opinion, not a fact about the incident.",
+                "It has a time and place, but \"harassing\" and \"aggressive\" are judgements. It never says what was reported or seen.",
+                "It leaves out the exact time and place, what was reported and what volunteer C did.",
                 "Correct: time, place, what was reported, by whom, and what was done.",
-                "This gives no facts and can't support any follow-up.",
+                "It judges how serious the report was without recording what was said, so it can't support any follow-up.",
               ],
               explain: "Incident logs record facts and actions: when, where, what was reported or seen, and what was done.",
             },
@@ -2965,16 +2974,16 @@ List the likely and serious risks, decide controls with owners, name incident ro
             prompt: "What should happen first?",
             options: [
               "The online moderator removes the participant, stops their sharing, then logs it",
-              "The presenter carries on and ignores it, so it gets no attention",
+              "The moderator sends the participant a private warning and waits to see if they stop",
               "The host ends the event immediately for everyone",
-              "Someone in the chat asks the participant to stop",
+              "The moderator notes the time and name for the log, then removes the participant",
             ],
             answer: 0,
             feedback: [
               "Correct: the moderator's role is to stop the disruption quickly using the platform's controls, then record it.",
-              "Ignoring it leaves everyone exposed to harmful content.",
+              "A warning leaves the images on screen while you wait.",
               "Ending the event may sometimes be necessary, but removing the participant is the first, proportionate step.",
-              "Asking politely is unlikely to work and leaves the content on screen.",
+              "Recording matters, but it comes after the harm is stopped, not before.",
             ],
             explain: "A named online moderator with the right controls should act at once, then record what was done.",
           },
@@ -2982,19 +2991,19 @@ List the likely and serious risks, decide controls with owners, name incident ro
             type: "multi",
             prompt: "Which of these make photo consent at an event informed and freely given? Select all that apply.",
             options: [
-              "Making photo consent a condition of attending",
+              "A sign at the entrance saying that coming in means agreeing to photos",
               "Explaining where photos will be used and for how long",
               "Defaulting to no photos unless someone opts in",
               "Offering a way to withdraw consent after the event",
-              "Treating anyone who doesn't object as having agreed",
+              "A pre-ticked photo box at registration",
             ],
             answers: [1, 2, 3],
             feedback: [
-              "Consent that is required to attend is not freely given.",
+              "A notice gives no real choice: anyone who minds has to stay away. It is not informed, freely given consent.",
               "Yes: people need to know what they are agreeing to.",
               "Yes: opt-in protects people without making them stand out.",
               "Yes: consent can be withdrawn, and there should be a route to do so.",
-              "This is opt-out. Silence is not informed agreement, and it makes people who mind stand out.",
+              "A pre-ticked box is opt-out. Doing nothing is not agreement.",
             ],
             explain: "Informed consent means people know what, where and for how long, can say no freely and can change their mind.",
           },
@@ -3028,7 +3037,7 @@ List the likely and serious risks, decide controls with owners, name incident ro
             answer: 2,
             feedback: [
               "This is investigating, and contacting the family may not be appropriate. The policy and the designated contact decide next steps.",
-              "Investigating is not the volunteer's role and may make things worse.",
+              "Detailed questioning is investigating. It can distress the young person and harm any later enquiry.",
               "Correct: escalate promptly to the designated contact and follow the policy.",
               "Waiting could leave a young person at risk. Deciding whether a concern is real is the designated contact's job, not the volunteer's.",
             ],
@@ -3042,14 +3051,14 @@ List the likely and serious risks, decide controls with owners, name incident ro
             options: [
               "Nothing; she should raise it with Max directly, in private, at the end of the event",
               "Add a second reporting route for concerns about the lead organiser",
-              "Withdraw the code of conduct for this event and write a new one from scratch afterwards",
+              "Keep Max as the only contact, and add a promise that he will treat complaints about himself fairly",
               "Swap Max for a shared organisers' inbox that Max also reads",
             ],
             answer: 1,
             feedback: [
               "Asking someone to report a concern to the person it is about is unsafe and discourages reporting.",
               "Correct: a second named route lets people report concerns about any organiser, including the lead.",
-              "The code needs fixing, not withdrawing; people need a working route to report now.",
+              "Nobody should judge a complaint about themselves, and a promise does not make people feel safe to report.",
               "A shared inbox that Max reads still sends a concern about Max to Max; the code needs a route that doesn't involve him.",
             ],
             explain: "Every code needs at least two reporting routes, so that people can report concerns about anyone, including organisers.",
@@ -3137,46 +3146,53 @@ Each segment is a short block of "Field: value" lines, so it reads the same on a
 Run-of-show: [event name], [date]
 Event lead: [name, contact]
 
-09:00 Set-up, tech and caption check
+09:00-09:30 Set-up, tech and caption check
   Owner: [tech lead]
   Needs: [projector, mics, adapters]
   Plan B: [backup laptop ready]
 
-09:40 Volunteer briefing
+09:30-09:40 Buffer
+
+09:40-09:55 Volunteer briefing
   Owner: [event lead]
   Needs: [roles card, run-of-show]
   Notes: [include exits, evacuation and how to report]
 
-10:00 Doors open, registration
+10:00-10:15 Doors open, registration
   Owner: [greeters]
   Needs: [stickers, programmes]
   Notes: [point out the quiet room]
 
-10:15 Welcome, code of conduct, photo rules
+10:15-10:20 Welcome, code of conduct, photo rules
   Owner: [host]
   Needs: [mic, slide]
   Notes: [30-second script]
 
-10:20 Talks 1-4
+10:20-10:50 Talks 1-4
   Owner: [host, timekeeper]
   Needs: [time cards]
   Plan B: [presenter absent: move the next one up]
 
-11:00 Break
+10:50-11:00 Buffer
+
+11:00-11:15 Break
   Owner: [volunteer lead]
   Notes: [publish the finish time]
+  Plan B: [running late: shorten the break to 10 minutes and the close to 5]
 
-11:15 Poster session
+11:15-11:55 Poster session
   Owner: [access lead]
   Needs: [seating at tables]
   Notes: [check aisles are clear]
 
-12:00 Close: thanks, feedback link
+11:55-12:00 Buffer
+
+12:00-12:15 Close: thanks, feedback link
   Owner: [host]
   Needs: [QR code and link]
   Notes: [finish on time]
 
-12:15 Pack-down, close online room
+12:15-12:45 Pack-down, close online room
   Owner: [tech lead]
   Needs: [checklist]
   Notes: [incident log to the event lead]
@@ -3221,14 +3237,14 @@ Write a run-of-show from set-up to pack-down with owners and plan Bs, make roles
               prompt: "What is the best response, if the run-of-show has a plan for this?",
               options: [
                 "Tell the remaining presenters to cut their talks in half without warning",
-                "Drop the last presenter from the programme so that everyone else can keep to their full time",
+                "Move the last presenter to the online gallery, so the others keep their time",
                 "Let the event overrun by 15 minutes, since people will understand",
                 "Follow the plan: shorten the break and the closing remarks",
               ],
               answer: 3,
               feedback: [
                 "Cutting talks on the spot is stressful and unfair to presenters who rehearsed.",
-                "Dropping a presenter is far worse than shortening other segments.",
+                "Taking away a live slot someone prepared for is far worse than shortening other segments.",
                 "Overrunning breaks plans people made around the published finish time.",
                 "Correct: deciding in advance what to shorten protects presenters and the finish time.",
               ],
@@ -3540,16 +3556,16 @@ Version: [number]. Last reviewed: [date].
               prompt: "What should the organiser prioritise before the event?",
               options: [
                 "Publish access information, set an opt-in photo policy, name the safeguarding contact",
-                "Add more presenters to make the programme even stronger",
+                "Send reminders now, and answer access or photo questions as attendees raise them",
                 "Rehearse the run-of-show timings with each presenter",
-                "Plan the post-event survey questions",
+                "Plan survey questions that will show whether access and safety were good enough",
               ],
               answer: 0,
               feedback: [
                 "Correct: these gaps affect whether people can attend, are protected and know who to turn to.",
-                "The programme is already strong. The gaps are in access and safety.",
+                "Waiting for questions puts the burden on attendees, and some will stay away instead of asking.",
                 "The run-of-show is already strong; the gaps that matter are access information, the photo policy and the safeguarding contact.",
-                "The survey matters, but access and safety come first.",
+                "A survey finds the gaps after people have been affected. You already know them, so close them first.",
               ],
               explain: "Access and safety gaps come before refinements to an already strong programme.",
             },
@@ -3557,10 +3573,10 @@ Version: [number]. Last reviewed: [date].
               type: "single",
               prompt: "Which thread runs through every part of a good educational event plan?",
               options: [
-                "Maximising attendance numbers",
+                "Reaching as many attendees as possible within the budget and the venue",
                 "Making each presentation as polished as possible, so that visitors leave impressed",
                 "Learning first, access by default, and safety through clear roles and policy",
-                "Keeping all decisions with the lead organiser so that the plan stays consistent from start to finish",
+                "Keeping decisions with the lead organiser, so that the plan stays consistent",
               ],
               answer: 2,
               feedback: [
@@ -3589,14 +3605,14 @@ Version: [number]. Last reviewed: [date].
             prompt: "What is the best next step?",
             options: [
               "Log each problem with an owner and a fix, and update the run-of-show",
-              "Cancel the event and tell presenters it will be rescheduled for next term",
+              "Brief the volunteers on all three, so that whoever is nearest can deal with them on the day",
               "Hold a second full dry run next week to see whether the problems repeat",
               "Ask the presenter to bring a different laptop, and leave the other issues for the day",
             ],
             answer: 0,
             feedback: [
               "Correct: finding and fixing these problems is exactly what the dry run is for.",
-              "These are ordinary, fixable problems, and postponing to next term is out of proportion. The dry run has done its job.",
+              "Knowing about a fault is not the same as fixing it, and a job that belongs to whoever is nearest belongs to nobody.",
               "Re-running without fixing anything wastes the time; log each problem with an owner and a fix first.",
               "This fixes one problem and leaves the echo and the locked quiet room to go wrong on the day.",
             ],
@@ -3699,7 +3715,7 @@ Use the templates from the lessons as starting points, but adapt every part to y
 
 **Safeguarding and privacy.** Frame every safeguarding element as following your organisation's safeguarding policy and local law, and name a designated safeguarding contact (or note clearly that one must be confirmed before the event). Don't include anyone's private details in your plan, and don't photograph or record anyone during the dry run without their agreement. Nothing in this project is legal advice.
 
-**Time.** The milestone descriptions give a rough time for each part. Together they add up to about seven hours, which you can spread over several sessions.`,
+**Time.** The milestone descriptions give a rough time for each part. Together they add up to about seven hours. Allow about another hour for the test cases, and spread the work over several sessions.`,
     requirements: [
       "A purpose card names the primary audience, gives a one-sentence purpose statement, two to four concrete goals, and two to four success signs based on learning, wellbeing and access rather than attendance alone",
       "The format choice is justified against the goals, offers presenters some choice of exposure (for example talk, poster or gallery), and fits the expected numbers, access needs and budget",
@@ -3707,7 +3723,7 @@ Use the templates from the lessons as starting points, but adapt every part to y
       "A backwards timeline and communications plan cover presenters, attendees, volunteers and the venue or host, with dates, channels and a named owner for every task and message",
       "The open call is in plain language, welcomes work in progress, asks for little, offers at least two routes to apply, explains selection and support, and invites access needs privately; any selection criteria follow from the event's goals",
       "The accessibility and inclusion plan covers the venue or platform, captions, accessible presenter materials, timing and breaks, a quiet space, cost and food, and several ways to take part, and includes published access information",
-      "The risk and safeguarding plan includes an event code of conduct section with at least two reporting routes, an opt-in photo and recording approach with a takedown route, arrangements for minors that follow the organisation's safeguarding policy and local law, a risk register with controls and owners for at least six risks, and named incident roles with backups",
+      "The risk and safeguarding plan includes an event code of conduct section with at least two reporting routes, an opt-in photo and recording approach with a takedown route, arrangements for minors that follow the organisation's safeguarding policy and local law, a risk register with controls and owners for at least six risks, named incident roles with backups, and for in-person events the evacuation procedure, assembly point and support for people who cannot use stairs or hear the alarm (online-only events instead say how the event is stopped and attendees are told)",
       "The run-of-show runs from set-up to pack-down with times, owners, needs and contingencies, and the plan includes a volunteer briefing",
       "A dry run has been carried out with at least one other person (or a clearly labelled simulation), and at least three specific revisions are recorded",
       "The follow-up plan includes structured feedback for presenters, a short optional survey with a stated purpose and minimal data, an archive plan based on specific consent, and a retrospective date",
@@ -3730,7 +3746,7 @@ Use the templates from the lessons as starting points, but adapt every part to y
         checks: [
           "Access and safety costs are marked essential and protected from cuts",
           "Every checklist item for the venue or platform is marked yes, no or unknown, with a plan for each no",
-          "Every task and message in the timeline has a date and a named owner, and there is at least a week of buffer before the event",
+          "Every task and message in the timeline has a date and a named owner, and at least one buffer is marked between tasks before the event",
         ],
       },
       {
@@ -3762,7 +3778,7 @@ Use the templates from the lessons as starting points, but adapt every part to y
           "Photos and recordings are opt-in, and there is a named takedown contact",
           "Safeguarding is framed as following the organisation's policy and local law, with a named designated safeguarding contact or a note that one must be confirmed",
           "The risk register has at least six risks across physical, online, safeguarding, wellbeing and operational categories, each with controls and an owner",
-          "The plan states the venue's evacuation procedure and assembly point, and how people who cannot use stairs or cannot hear the alarm will be helped to leave",
+          "For in-person events, the plan states the venue's evacuation procedure and assembly point, and how people who cannot use stairs or cannot hear the alarm will be helped to leave; for online-only events, it states how the event is stopped and attendees are told",
         ],
       },
       {
@@ -3851,7 +3867,7 @@ Use the templates from the lessons as starting points, but adapt every part to y
       {
         criterion: "Safety and safeguarding",
         levels: {
-          excellent: "The code of conduct section, opt-in consent with takedown, arrangements for minors, risk register and incident roles are complete, framed around the organisation's policy and local law, with escalation rather than investigation.",
+          excellent: "The code of conduct section, opt-in consent with takedown, arrangements for minors, risk register, incident roles and evacuation or event-stop plan are complete, framed around the organisation's policy and local law, with escalation rather than investigation.",
           proficient: "Safety and safeguarding are covered, but one element is unclear, such as a missing backup role or a risk without a control.",
           developing: "Key elements are missing, consent is opt-out, or the plan implies volunteers should investigate concerns themselves.",
         },
@@ -3873,7 +3889,7 @@ Use the templates from the lessons as starting points, but adapt every part to y
         },
       },
     ],
-    estimatedMinutes: 420,
+    estimatedMinutes: 480,
     stretch: [
       "Run the event for real, then hold the retrospective with at least two other people and publish a \"you said, we did\" note",
       "Plan a hybrid version of the event, including a remote host role, and test it with one person joining online during the dry run",
@@ -3908,16 +3924,16 @@ Use the templates from the lessons as starting points, but adapt every part to y
         prompt: "Which recognition is most consistent with self-determination theory?",
         options: [
           "A specific note to each presenter about what they did well",
-          "A ranked leaderboard of presenters shown on the big screen throughout the whole event",
-          "A large cash prize for the best project, to reward real effort",
-          "A thank-you to the organisers by name, since they did the most work",
+          "A printed certificate with the same wording for every person who presented",
+          "A public shout-out for the two presenters whose talks went most smoothly",
+          "A points score for each presenter, revealed to them one by one at the close",
         ],
         answer: 0,
         feedback: [
           "Correct: specific recognition for everyone supports competence and relatedness.",
-          "Public rankings can feel controlling and shift attention to winning.",
-          "Large extrinsic rewards can shift attention from the work itself, and only one person receives it.",
-          "Recognition should reach presenters and helpers, not only organisers.",
+          "It reaches everyone, but it says nothing about what each person did well, so it does little for competence.",
+          "It rewards polish, reaches only two people and turns the others into an audience.",
+          "Scores put attention on rank and control, even when they are shared privately.",
         ],
         explain: "Specific recognition that reaches everyone supports competence and relatedness without turning the event into a contest.",
       },
@@ -3925,17 +3941,17 @@ Use the templates from the lessons as starting points, but adapt every part to y
         type: "multi",
         prompt: "A widely spread online community wants a showcase where everyone can take part and nobody has to present live. Which choices fit? Select all that apply.",
         options: [
-          "A single live session at the organisers' preferred time, with cameras required",
+          "One live session at the most popular time, recorded for the others",
           "An online gallery open for a week, with written comments",
           "Optional live lightning talks at two different times",
-          "A rule that only members who can attend live may submit work",
+          "Live talks at two different times, with every member giving one",
         ],
         answers: [1, 2],
         feedback: [
-          "This suits only some time zones and adds pressure.",
+          "A recording lets people watch, but those in other time zones can't take part.",
           "Yes: the gallery is asynchronous and low-stakes.",
           "Yes: optional sessions at different times serve those who want to speak.",
-          "No: this excludes the people the goals are meant to include.",
+          "Two times help with time zones, but this makes live presenting compulsory.",
         ],
         explain: "Asynchronous formats and optional live sessions at varied times meet both goals.",
       },
@@ -3946,7 +3962,7 @@ Use the templates from the lessons as starting points, but adapt every part to y
           "Agree purpose and format, and book the venue or platform",
           "Open the call for presenters",
           "Confirm presenters and publish the programme with access information",
-          "Hold rehearsals and brief volunteers",
+          "Hold rehearsals and confirm volunteer roles",
           "Run the dry run and send reminders",
           "Send thanks and the survey after the event",
         ],
@@ -3994,16 +4010,16 @@ Use the templates from the lessons as starting points, but adapt every part to y
         type: "multi",
         prompt: "Which practices make a talk at a showcase more accessible? Select all that apply.",
         options: [
-          "Saying \"as you can see\" and moving on",
+          "Reading each slide's text aloud and leaving the charts to speak for themselves",
           "Describing the key point of each chart in words",
-          "Relying on colour alone to show which line is which",
+          "Adding a key that matches each line's colour to its name",
           "Repeating audience questions into the microphone",
         ],
         answers: [1, 3],
         feedback: [
-          "Not everyone can see the screen. Describe what matters.",
+          "The charts often carry the main point. Say what they show.",
           "Yes: this makes visual information available to everyone.",
-          "No: label lines too, so meaning doesn't depend on colour.",
+          "A colour key still depends on telling the colours apart. Label the lines directly or vary their style.",
           "Yes: this helps people who can't hear the question, captioners and online participants.",
         ],
         explain: "Accessible talks put visual information into words, label rather than rely on colour, and make every question audible.",
@@ -4020,17 +4036,17 @@ Use the templates from the lessons as starting points, but adapt every part to y
           "Teenagers will present at a library showcase, with families invited. A volunteer offers to photograph everything and post the best photos, with names, on the club's public page that evening.",
         prompt: "What is the best response?",
         options: [
-          "Follow the library's policy and local law: opt-in photos, consent as required, no names, checks first",
-          "Agree, since families will enjoy the photos and can ask for takedowns later",
-          "Agree, but post photos without names",
-          "Ban photography and recordings at this and future events",
+          "Use opt-in photos with required consent, no names, and checks before posting",
+          "Agree to photos of anyone whose parent has not objected, and check them first",
+          "Agree to opt-in photos, posted with first names only after a quick check",
+          "Post unnamed photos tonight, with a clear way for families to ask for removal",
         ],
         answer: 0,
         feedback: [
           "Correct: young people's images need extra care under the organisation's policy, with consent, no identifying details and a check before anything is shared.",
-          "Posting first and relying on takedowns exposes young people to risk.",
-          "Removing names helps, but consent and the policy still apply.",
-          "Photos can be done well with consent; a blanket ban isn't necessary.",
+          "Not objecting is not consent. Ask families to opt in before any photo is taken or shared.",
+          "Opt-in and checking are right, but first names beside a face can still identify a young person on a public page.",
+          "Removal after posting comes too late: images may already be copied, and consent is needed first.",
         ],
         explain: "When minors take part, follow your organisation's safeguarding policy and local law: opt-in, consent as required, no identifying details and checks before publishing.",
       },
@@ -4040,15 +4056,15 @@ Use the templates from the lessons as starting points, but adapt every part to y
           "During the poster session, a teenager tells a volunteer that an adult attendee asked for her phone number and has been following her around the room. She asks the volunteer not to tell anyone.",
         prompt: "What should the volunteer do?",
         options: [
-          "Keep it secret as she asked, and quietly keep a close eye on the adult yourself for the rest of the event",
-          "Confront the adult and ask them to explain themselves",
+          "Ask her for the full story first, so that what you pass to the safeguarding contact is complete",
+          "Tell only the event lead for now, and decide together after the event whether to take it further",
           "Check she's safe, say it can't stay secret, and tell the safeguarding contact now",
           "Tell her to stay close to her family, and report it to the safeguarding contact once the event ends",
         ],
         answer: 2,
         feedback: [
-          "Promising secrecy could leave her at risk, and watching the adult isn't enough.",
-          "Investigating or confronting is not the volunteer's role and could make things worse.",
+          "Gathering the full story is investigating. Note what she says in her words and escalate at once.",
+          "Concerns go to the designated safeguarding contact straight away, not to a later discussion.",
           "Correct: immediate safety, honesty about confidentiality, a note of the facts and prompt escalation to the designated contact.",
           "The right person, but too late: delaying escalation leaves a young person at risk for the rest of the event.",
         ],
@@ -4059,16 +4075,16 @@ Use the templates from the lessons as starting points, but adapt every part to y
         prompt: "Which of these belong in an event risk register? Select all that apply.",
         options: [
           "Each risk's likelihood and severity",
-          "Opinions about which attendees are likely to cause trouble",
+          "A full account of each safeguarding concern that is raised on the day",
           "A control and a named owner for each risk",
-          "A list of every attendee's medical conditions",
+          "Names of people with access needs",
         ],
         answers: [0, 2],
         feedback: [
           "Yes: rating likelihood and severity helps you focus on what matters.",
-          "No: a risk register is about hazards and controls, not judgements about individuals.",
+          "Concerns are recorded confidentially and go to the safeguarding contact. The register is for hazards and controls.",
           "Yes: controls without owners don't happen.",
-          "No: this is sensitive personal data you don't need in a risk register.",
+          "This is sensitive personal data. A register can name the risk and the control without naming people.",
         ],
         explain: "A risk register lists hazards, who could be harmed, likelihood, severity, controls and owners, without personal data or opinions about people.",
       },
@@ -4077,15 +4093,15 @@ Use the templates from the lessons as starting points, but adapt every part to y
         prompt: "A week before a hybrid showcase, what should a focused dry run include?",
         options: [
           "A full run-through of each talk, in order, in front of an invited audience",
-          "A check that the venue booking is confirmed",
-          "A practice of the closing speech",
-          "The opening, a few transitions, the technology, the access route and a walk-through of incident roles",
+          "A test of the projector, microphones and online link, with nothing else",
+          "A read-through of the run-of-show at a desk, away from the venue and platform",
+          "The opening, some transitions, the technology, access route and incident roles",
         ],
         answer: 3,
         feedback: [
           "Presenters rehearse separately. The dry run focuses on the moving parts most likely to fail.",
-          "A booking check is far too little.",
-          "The close matters, but most failures happen at transitions and with technology.",
+          "Technology matters, but this misses transitions, the access route and who does what in an incident.",
+          "Reading the plan finds gaps on paper, but not an echo, a locked room or a failed connection.",
           "Correct: these are the parts most likely to go wrong on the day.",
         ],
         explain: "A dry run tests the event's key moments, technology, access route and incident roles so that problems can be fixed in advance.",
@@ -4098,15 +4114,15 @@ Use the templates from the lessons as starting points, but adapt every part to y
         options: [
           "Go ahead with all three, since more data and more recordings will help future events and the wider community",
           "Ask presenters about archiving, send a short optional survey with minimal data, and hold a retrospective",
-          "Archive everything but delete the survey",
-          "Skip all follow-up, since the event is over",
+          "Archive unless presenters object, make the survey optional, and hold a retrospective",
+          "Ask presenters about archiving, keep the long survey but make it optional, and skip the retrospective",
         ],
         answer: 1,
         feedback: [
           "Archiving without specific consent and collecting unnecessary personal data both cause problems.",
           "Correct: consent for archiving, a short respectful survey and a retrospective turn the day into lasting learning.",
-          "Archiving without asking still ignores the scope of presenters' consent.",
-          "Follow-up is where the community learns how to improve.",
+          "Silence is not consent: an archive is a new use that each presenter needs to agree to.",
+          "A long survey that asks for names and addresses still collects too much, and lessons are lost without a retrospective.",
         ],
         explain: "Archive only with specific consent, keep surveys short, optional and minimal, and always hold a retrospective.",
       },

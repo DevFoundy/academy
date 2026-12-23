@@ -60,6 +60,9 @@ The capstone is a design for a small peer mentoring programme in a real communit
     ],
   },
   resources: [
+    { title: "Safeguarding and child protection (NSPCC Learning)", url: "https://learning.nspcc.org.uk/safeguarding-child-protection", note: "UK guidance for organisations and volunteers who work with children; other countries have their own equivalents, and your organisation's policy and local law come first" },
+    { title: "Kram, K. E. (1985), Mentoring at Work: Developmental Relationships in Organizational Life", url: "https://openlibrary.org/works/OL45589509W", note: "Book behind the career and psychosocial support functions described in this course; the link is a library catalogue record" },
+    { title: "Wood, Bruner and Ross (1976), The role of tutoring in problem solving", url: "https://doi.org/10.1111/j.1469-7610.1976.tb00381.x", note: "Journal of Child Psychology and Psychiatry 17(2): the study that introduced the idea of scaffolding" },
     { title: "Peer mentoring (Wikipedia)", url: "https://en.wikipedia.org/wiki/Peer_mentoring", note: "Overview of peer mentoring, in which people at a similar stage support each other" },
     { title: "Mentorship (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mentorship", note: "General overview of mentoring relationships, their forms and the research on them" },
     { title: "Zone of proximal development (Wikipedia)", url: "https://en.wikipedia.org/wiki/Zone_of_proximal_development", note: "Vygotsky's idea of the gap between what a learner can do alone and with guidance, and the related idea of scaffolding" },
@@ -133,7 +136,7 @@ These are signs that a conversation has moved beyond mentoring:
 - Legal, medical, immigration or serious money problems
 - A request to keep something secret that worries you
 
-When this happens, acknowledge what the mentee has told you, say honestly that it needs more support than you can give, and help them reach the right support, such as your organisation's wellbeing service or a professional. If you are worried about anyone's safety, tell your community's designated contact straight away. Module 2 covers how to do this well. This course gives general guidance only, not legal, medical or counselling advice.
+When this happens, acknowledge what the mentee has told you, say honestly that it needs more support than you can give, and help them reach the right support, such as your organisation's wellbeing service or a professional. If you are worried about anyone's safety, tell your community's designated contact straight away, or call emergency services first if anyone is in immediate danger. Module 2 covers how to do this well. This course gives general guidance only, not legal, medical or counselling advice.
 
 :::example Illustrative scenario: Kwame and Inés
 Kwame, a fictional second-year software apprentice, mentors Inés, a first-year apprentice at the same company. In their first session Inés asks him to explain recursion. He gives a short explanation and points her to the course materials, a brief tutoring move. In their third session she wants to decide whether to specialise in data or web development. This is the heart of mentoring: Kwame shares how he made a similar choice and asks what she has enjoyed most so far.
@@ -158,7 +161,8 @@ What I'm not
 - Not available at all hours: we'll agree when and how we talk
 
 If I'm ever worried about your safety or someone else's, I'll need to pass that on
-to [designated contact]. I'll tell you if I do.
+to [designated contact]. I'll normally tell you,
+unless that could put someone at more risk.
 \`\`\`
 
 ## Common mistakes
@@ -185,7 +189,7 @@ Peer mentors support a mentee's own goals, borrow from tutoring and coaching whe
               { text: "\"How did you keep going when you felt behind everyone else?\"", category: "Fits peer mentoring" },
               { text: "\"I'd like to have a small portfolio by the summer. Can we make a plan?\"", category: "Fits peer mentoring" },
               { text: "\"Can you go through this week's SQL exercises with me, line by line?\"", category: "Really a tutoring request" },
-              { text: "\"Can you explain how to set up a virtual environment in Python?\"", category: "Really a tutoring request" },
+              { text: "\"Can you teach me Python's virtual environments, packaging and testing over our next few sessions?\"", category: "Really a tutoring request" },
               { text: "\"I've felt hopeless for weeks and I've stopped eating properly.\"", category: "Needs other support" },
               { text: "\"My landlord says he'll evict me next week. What are my rights?\"", category: "Needs other support" },
             ],
@@ -266,7 +270,7 @@ Organisational researcher Kathy Kram, studying workplace mentoring in the 1980s,
 
 ## How strong is the evidence?
 
-Research supports peer mentoring and peer tutoring, but it calls for realistic expectations. A large meta-analysis of youth mentoring programme evaluations (DuBois and colleagues, 2011) found that improvements in young people's outcomes tend to be modest, and that some programme practices, such as screening and training mentors, appear to help. A meta-analysis of 65 school tutoring programmes (Cohen, Kulik and Kulik, 1982) found gains for the students who were tutored, and also for the students who did the tutoring, who came to understand the subject better. Most of this research comes from schools and organised youth programmes, so treat it as a guide for adult learning communities rather than proof. The practical message is that how a programme is run matters, which is what the rest of this course is about.
+Research supports peer mentoring and peer tutoring, but it calls for realistic expectations. A large meta-analysis of youth mentoring programme evaluations (DuBois and colleagues, 2011) found that improvements in young people's outcomes tend to be modest, and that some programme practices, such as matching on shared interests and supporting mentors to give guidance and speak up for young people, were linked to larger effects. A meta-analysis of 65 school tutoring programmes (Cohen, Kulik and Kulik, 1982) found gains for the students who were tutored, and also for the students who did the tutoring, who came to understand the subject better. Most of this research comes from schools and organised youth programmes, so treat it as a guide for adult learning communities rather than proof. The practical message is that how a programme is run matters, which is what the rest of this course is about.
 
 ## What mentors gain
 
@@ -495,14 +499,14 @@ Work where the mentee can succeed with help, start with the smallest support tha
               options: [
                 "Send your version, since the deadline is close and they can learn from it afterwards",
                 "Ask what they have tried and where exactly they are stuck, then offer a hint",
-                "Tell them they should have started earlier and leave them to work it out",
+                "Point them to the course section on this and ask them to reread it tonight",
                 "Rewrite their last part so it works, then walk them through what you changed and why",
               ],
               answer: 1,
               feedback: [
                 "Sending your version is rescuing. It risks copying without understanding and may break the project's rules on working independently.",
                 "Correct: start with the least help that might work. Their answer tells you how much more support, if any, they need.",
-                "Leaving them stuck outside their zone produces frustration, not learning.",
+                "It keeps the work theirs, but you haven't found out where they are stuck, so the reading may miss the problem.",
                 "This is still doing the work for them. The explanation comes too late to help them learn.",
               ],
               explain: "Start with the least help that might work: ask what they've tried and where they're stuck, then add support only as needed.",
@@ -548,14 +552,14 @@ Work where the mentee can succeed with help, start with the smallest support tha
               "Agree, because help with every problem set is the quickest way to keep them on the course",
               "Decline to discuss coursework, because explaining content is the tutor's job, not the mentor's",
               "Explain that weekly problem-set help is tutoring, point them to the tutoring support, and offer to work on how they plan and study",
-              "Report the request to the scheme coordinator as a breach of the mentoring agreement",
+              "Agree to check one problem set each week, as long as the mentee attempts it first",
             ],
             answer: 2,
             feedback: [
               "This turns mentoring into tutoring, may break rules on independent work, and leaves the mentee's own goals unexplored.",
               "A brief explanation now and then is fine. A flat refusal is unhelpful and unnecessary.",
               "Correct: the mentor names the difference, helps the mentee reach the right support and keeps mentoring focused on the mentee's development.",
-              "Asking for help is not a breach. It is a chance to clarify what mentoring covers.",
+              "An attempt first is a good habit, but a weekly check of set work is still tutoring under another name.",
             ],
             explain: "Regular content help is tutoring. Point the mentee to tutoring support and keep mentoring focused on their goals and approach.",
           },
@@ -703,7 +707,8 @@ Roles
 - [Mentor] is not a tutor, assessor or counsellor.
 
 Confidentiality: what we discuss stays between us, except that [mentor] must pass on any
-concern about someone's safety to [designated contact], and will say so when they do.
+concern about someone's safety to [designated contact], and will normally say so,
+unless that could put someone at more risk.
 Boundaries: no money, loans or business dealings; follow [organisation]'s policy on gifts.
 Ending early: either of us can end this at any time by telling [coordinator]. No blame.
 
@@ -749,7 +754,7 @@ Example answer:
 
 1. "Six sessions, every two weeks, from 3 March to 26 May, with a review after session three." This stops the pair drifting with no clear end.
 2. "Messages go through the club's mentoring channel. We each aim to reply within two days." This stops the mentor feeling they must answer at all hours.
-3. "What we talk about stays between us. The one exception: if either of us is worried about someone's safety, we will tell [designated contact] and say so." This stops the mentee assuming everything will stay secret.
+3. "What we talk about stays between us. The one exception: if either of us is worried about someone's safety, we will tell [designated contact], and normally say so, unless that could put someone at more risk." This stops the mentee assuming everything will stay secret.
 4. "The mentee sets the goals and chooses their own actions. The mentor helps with study habits, planning and the course, and points the mentee to tutoring or other support for anything else." This stops sessions turning into the mentor's agenda, or into tutoring or counselling.`,
           },
           check: [
@@ -761,14 +766,14 @@ Example answer:
               options: [
                 "A fixed number of sessions with an end date, and a planned review point",
                 "A detailed list of the topics the pair will cover, agreed in the first session and kept fixed",
-                "A rule that the mentor messages the mentee daily to keep in touch",
+                "A clause saying that either person can end the pairing early without blame",
                 "A requirement that the mentee report their progress to the whole study group each week",
               ],
               answer: 0,
               feedback: [
                 "Correct: a clear term and review point make it easy to continue, renew or end without awkwardness.",
                 "Goals should change as the mentee learns. A fixed topic list doesn't address the drift.",
-                "Daily messages would be unsustainable for the mentor and could feel like pressure to the mentee.",
+                "Worth having, but it covers choosing to stop. It doesn't say when the arrangement is due to end or be reviewed.",
                 "This adds public pressure and doesn't clarify whether the mentoring is still on.",
               ],
               explain: "Open-ended arrangements drift. A defined term with a review point gives the relationship a clear shape and a kind ending.",
@@ -840,7 +845,7 @@ With adult mentees, many safeguarding policies ask the designated contact to tak
 
 ## Saying it at the start
 
-Explain confidentiality in the first session, as part of the agreement, in plain words. For example: "What we talk about stays between us. The one exception is if I'm worried about your safety or someone else's. Then I'd need to tell [designated contact], and I'd tell you I was doing it." Mentees then know where they stand before they decide what to share.
+Explain confidentiality in the first session, as part of the agreement, in plain words. For example: "What we talk about stays between us. The one exception is if I'm worried about your safety or someone else's. Then I'd need to tell [designated contact], and I'd normally tell you, unless that could put someone at more risk." Mentees then know where they stand before they decide what to share.
 
 ## Notes and records
 
@@ -869,7 +874,8 @@ At the next mentor support meeting, Haruto asks how other mentors have supported
 What I'll say about confidentiality
 "What we talk about stays between us. I won't discuss it in the group or with other members.
 The one exception: if I'm worried that you or someone else might be at risk of harm, I'll need
-to tell [designated contact]. If that ever happens, I'll tell you I'm doing it."
+to tell [designated contact]. If that ever happens, I'll normally tell you, unless that
+could put someone at more risk."
 
 What I'll note after each session
 - Date, the goals we discussed and the actions [mentee] chose
@@ -917,14 +923,14 @@ Keep ordinary confidences, share programme issues with the coordinator after tel
               prompt: "What is the best reply?",
               options: [
                 "\"Of course. Whatever you tell me stays between us, no matter what.\"",
-                "\"I'd rather you didn't tell me anything personal, to be honest. It's safer for both of us if we keep our sessions strictly to your learning goals and nothing else.\"",
+                "\"Yes. If it turned out to be about someone's safety, I'd ask your permission before I told our designated contact or anyone else, so you would always have the final say.\"",
                 "\"I can't promise that, so you'd better speak to the coordinator instead.\"",
-                "\"I'll keep it private, with one exception: if I'm worried about your safety or someone else's, I'd need to tell our designated contact, and I'd tell you.\"",
+                "\"It stays private unless I'm worried about someone's safety. Then I'd tell our designated contact, and normally tell you too, unless that could put someone at more risk.\"",
               ],
               answer: 3,
               feedback: [
                 "This is a promise you might not be able to keep, which could damage trust badly later.",
-                "Shutting down personal topics makes mentoring less useful and tells the mentee they can't bring problems to you.",
+                "A safety concern is passed on even if the mentee would prefer you didn't, so you can't promise them the final say.",
                 "Sending them away before they have said anything may leave them with nobody to talk to.",
                 "Correct: it is honest about the one exception before they decide what to share.",
               ],
@@ -990,7 +996,7 @@ Some schemes pair older students with younger ones, or include mentors who are t
 - **Checks before matching.** Adults in one-to-one roles with children may need vetting or background checks under local law or your organisation's policy. The coordinator confirms these are complete before any match is made.
 - **No private one-to-one contact** online or in person unless the policy explicitly allows it. Meet in supervised or shared spaces where another responsible adult can see you.
 - **Consent from parents or carers** before the pairing starts, where the policy requires it.
-- **Mentors under 18 never hold a disclosure alone.** A young mentor passes every concern straight to a supervising adult or the designated contact, and is then supported. They don't decide what happens next.
+- **Mentors under 18 never hold a disclosure alone.** A young mentor passes every concern straight to a supervising adult or the designated contact, and is then supported. They don't decide what happens next. If neither can be reached, they tell another adult they trust, such as a parent, carer or teacher, at once. If anyone is in danger, they call emergency services first, without waiting for an adult.
 - **An adult as the designated contact.** The person who receives concerns about children is a responsible adult named in the policy.
 
 ## Recognising a concern
@@ -999,7 +1005,7 @@ A concern can reach you in several ways. A mentee may tell you about harm, which
 
 ## Responding to a disclosure
 
-If anyone is in immediate danger, call emergency services. Do it as soon as you understand that someone is in danger, before the later steps below. Otherwise, follow your organisation's policy and local law, which usually means:
+If anyone is in immediate danger, call emergency services. Do it as soon as you understand that someone is in danger, whichever step below you have reached. Follow your organisation's policy and local law, which usually means:
 
 1. **Stay calm and listen.** Let them speak in their own words. Don't press for details or ask leading questions.
 2. **Take it seriously.** Tell them they were right to tell you.
@@ -1012,14 +1018,26 @@ If anyone is in immediate danger, call emergency services. Do it as soon as you 
 
 ## If a mentee mentions self-harm or suicide
 
-If anyone is in immediate danger, call emergency services. Then, following your organisation's policy and local law:
+If the person is in danger now, or you think they might be, call emergency services first, whatever your age. If you are under 18, don't wait for an adult before you call.
+
+**If you are under 18, get a supervising adult or the designated contact straight away.** The adult asks the questions and stays with the person. Until the adult takes over:
+
+- Call the adult to you, if you can do so safely, or keep the chat or call open. Don't promise secrecy.
+- If you can't reach either of them, tell another adult you trust at once.
+- If you can't reach any adult and you aren't sure the person is safe, call emergency services.
+
+**If you are an adult**, follow your organisation's policy and local law as you:
 
 - **Ask directly about their safety.** For example: "Are you thinking about ending your life?" or "Are you safe right now?" Asking directly does not put the idea into someone's head. A review of the research (Dazzi and colleagues, 2014) found no study in which asking people about suicidal thoughts increased them.
 - **Stay with them**, in person, on the call or in the chat, while help is arranged, if you can do so safely.
 - **Give them a crisis line.** Keep your local number on your escalation card. Find A Helpline lists free, confidential crisis lines in many countries.
-- **Pass it to the designated contact** the same day, even if they ask you not to, and tell them you are doing so.
+- **Pass it to the designated contact** the same day, even if they ask you not to, and tell them you are doing so, unless that could put someone at more risk.
 
 You are not there to assess risk or to counsel. Your job is to keep them connected to people who can help.
+
+## If the concern is about the designated contact
+
+Don't take it to them, or to anyone close to them. Go to the back-up on your escalation card, who should be independent of the designated contact. If there is no independent back-up, take it to the people who run the organisation, such as its board, or to your local child or adult protection service. If you are under 18, tell another adult you trust, such as a parent, carer or teacher, straight away, and let them take it to these people.
 
 ## If there is no policy or contact
 
@@ -1040,7 +1058,8 @@ If anyone is in immediate danger, call emergency services: [local emergency numb
 If online          ->  Ask where they are now. Stay in contact if you can.
                        Know the emergency number for their location.
 Then, the same day ->  Tell [designated contact name], [how to reach them]
-                       Back-up if they're unavailable: [name and contact]
+                       Back-up if they're unavailable, or if the concern is
+                       about them: [name and contact, independent of them]
 
 While listening        Stay calm. Let them speak. Don't press for details.
                        Say they were right to tell me.
@@ -1048,10 +1067,17 @@ While listening        Stay calm. Let them speak. Don't press for details.
 Afterwards             Write a short factual note: date, time, their words, what I did.
                        Give it to the designated contact. Keep no other copies.
 Never                  Investigate, question others or confront anyone myself.
-Self-harm or suicide   Ask directly about their safety. Stay with them.
+Self-harm or suicide   In danger now, or might be? Call emergency services first,
+                       whatever my age. I don't wait for an adult to do it.
+  If I'm under 18      Get [supervising adult or designated contact] now. Stay in
+                       contact until they take over. They do the adult steps.
+  If I'm an adult      Ask directly about their safety. Stay with them.
                        Give them [local crisis line]. Tell [designated contact] today.
-Under 18               Follow [child-safeguarding policy]. Young mentors pass every
-                       concern to [supervising adult or designated contact].
+Any concern
+  If I'm under 18      Tell [supervising adult or designated contact] straight away.
+                       Can't reach them, or it's about them? Tell another adult I trust.
+  If either of us is   Follow [child-safeguarding policy].
+  under 18
 For me                 Debrief with [designated contact or coordinator].
 Policy                 [Organisation]'s safeguarding policy: [where to find it]
 \`\`\`
@@ -1096,14 +1122,14 @@ Keep pairs in agreed places and channels, follow your organisation's policy and 
                 "Agree, since it's easier for them and you already trust each other well",
                 "Explain that you'll keep to the agreed channel because it protects you both, and check with the coordinator if the platform isn't working for them",
                 "Agree, but delete the messages after each conversation",
-                "Refuse without explanation and report the mentee to the coordinator for asking",
+                "Agree for quick messages such as changing a time, and keep longer conversations on the platform",
               ],
               answer: 1,
               feedback: [
                 "Trust matters, but agreed channels exist to protect both people, and your organisation's policy may not allow this.",
                 "Correct: keep to the agreed channel, explain why kindly, and solve any real problem with the coordinator.",
                 "Deleting messages removes a record that protects both of you and doesn't make the private channel appropriate.",
-                "The request is reasonable from their point of view. A kind explanation is enough; there is nothing to report.",
+                "Even quick messages would then be outside the agreed channel. If the platform is awkward for them, the coordinator can help find a fix.",
               ],
               explain: "Agreed channels protect mentee and mentor. Keep to them, explain why, and ask the coordinator if the platform is a genuine problem.",
             },
@@ -1143,14 +1169,15 @@ Keep pairs in agreed places and channels, follow your organisation's policy and 
                 "Finding out more is investigating. It could put Theo or Amira at greater risk, and it isn't her job.",
                 "Talking to his parents may help, but it doesn't replace passing the concern on today, and a week is too long to wait.",
               ],
-              explain: "When mentors or mentees are under 18, every concern goes straight to a supervising adult or the designated contact, as your organisation's policy sets out. A young mentor is supported, not left holding it.",
+              explain: "When mentors or mentees are under 18, every concern goes straight to a supervising adult or the designated contact, as your organisation's policy sets out. A young mentor is supported, not left holding it. If Theo had been in immediate danger, Amira would call emergency services first, without waiting for an adult.",
             },
           ],
           takeaways: [
             "One-to-one mentoring involves a power difference and privacy, so clear safeguarding practices protect both mentee and mentor.",
             "Meet in agreed places, keep contact on agreed channels, keep money out of it and follow your organisation's extra rules for children and young people.",
             "When a concern arises, listen, don't promise secrecy, contact emergency services if anyone is in immediate danger, tell the designated contact the same day, write a factual note, and never investigate yourself.",
-            "If a mentee mentions self-harm, ask directly about their safety, stay with them, give a crisis line and tell the designated contact; where anyone is under 18, follow the child-safeguarding policy and never leave a young mentor holding a concern.",
+            "If a mentee mentions self-harm and may be in danger, call emergency services first, whatever your age. After that, or if there is no immediate danger, adult mentors ask directly about their safety, stay with them, give a crisis line and tell the designated contact.",
+            "If you are under 18, follow the child-safeguarding policy: pass every concern, including any mention of self-harm, straight to an adult and let them take over, but never wait for an adult before calling emergency services when someone is in danger.",
           ],
           resources: [
             { title: "Safeguarding and child protection (NSPCC Learning)", url: "https://learning.nspcc.org.uk/safeguarding-child-protection", note: "UK guidance for organisations and volunteers who work with children; other countries have their own equivalents, and your organisation's policy and local law come first" },
@@ -1170,14 +1197,14 @@ Keep pairs in agreed places and channels, follow your organisation's policy and 
             prompt: "What should happen?",
             options: [
               "Nothing needs to change, as long as the mentor promises to mark fairly and keep the two roles separate",
-              "The mentor should quietly mark their mentee's work more generously to protect the relationship",
+              "The mentor should tell the mentee about the new job and carry on if the mentee is comfortable",
               "The mentee should stop mentioning their project in sessions",
               "The mentor should raise the dual relationship with the coordinator",
             ],
             answer: 3,
             feedback: [
               "Good intentions don't remove the conflict. The mentee may feel unable to speak freely to someone who marks their work.",
-              "This would be unfair to other learners and would make the conflict worse.",
+              "Being open helps, but the mentee may not feel free to object. The coordinator needs to know and decide.",
               "This removes an important topic from mentoring and doesn't solve the underlying problem.",
               "Correct: a dual relationship should be raised with the coordinator, who can rematch the pair or reassign the marking.",
             ],
@@ -1227,14 +1254,14 @@ Keep pairs in agreed places and channels, follow your organisation's policy and 
             options: [
               "Keep it private, and ask whether the mentee would like help finding a suitable support service",
               "Report it to the designated contact straight away as a safeguarding concern",
-              "Tell the rest of the study group so they can offer help",
+              "Tell the coordinator about it now, and let the mentee know afterwards",
               "Record the details of the mentee's finances in the shared programme notes so the coordinator is informed",
             ],
             answer: 0,
             feedback: [
               "Correct: it's a hard situation but not a risk of harm, so it stays private, and the mentor can offer to help the mentee find support.",
               "Not every difficulty is a safeguarding concern. Treating ordinary confidences as reportable destroys trust.",
-              "Sharing it with the group breaks confidentiality.",
+              "The coordinator may be able to help, but ask the mentee first. There is no risk of harm, so it is their choice.",
               "Detailed personal notes in shared documents break confidentiality and data minimisation.",
             ],
             explain: "Difficult is not the same as unsafe. Keep ordinary confidences and help the mentee reach support if they want it.",
@@ -1248,16 +1275,16 @@ Keep pairs in agreed places and channels, follow your organisation's policy and 
               "Message the designated contact and wait for their advice before doing anything else",
               "Contact emergency services straight away, then tell the designated contact",
               "Reply asking how many pills they took and why, so you can judge how serious it is",
-              "Wait until the morning, when the coordinator will be available to decide what to do",
+              "Find an adult or the coordinator to make the call, since they are better placed to do it",
             ],
             answer: 1,
             feedback: [
               "The designated contact must be told, but waiting for advice delays help when someone is in immediate danger.",
               "Correct: immediate danger means emergency services come first. Then inform the designated contact as your policy requires.",
               "Judging seriousness isn't your role. Ask only what responders need, such as where they are now, and call emergency services.",
-              "Waiting could cost a life. Immediate danger needs emergency services now.",
+              "Looking for someone else costs time. Any mentor, including one under 18, should make this call at once and then tell an adult or the designated contact.",
             ],
-            explain: "When anyone is in immediate danger, contact emergency services first, then follow your organisation's policy for telling the designated contact.",
+            explain: "When anyone is in immediate danger, contact emergency services first, whatever your age, then follow your organisation's policy for telling the designated contact.",
           },
         ],
       },
@@ -1365,7 +1392,7 @@ Help the mentee turn their own aims into goals with a clear "done", a first step
               ["\"Read more\"", "Read one chapter of the course book every Sunday morning and note one question to bring to our session"],
             ],
             explain:
-              "Each workable goal keeps the meaning of the vague aim but adds what \"done\" looks like, a timescale and a first step. Outcome aims like \"get into tech\" become process goals the mentee can control.",
+              "Each workable goal keeps the meaning of the vague aim and adds what \"done\" looks like and a timescale. For an outcome aim like \"get into tech\", keep the aim and add process goals such as these.",
           },
           check: [
             {
@@ -1377,14 +1404,14 @@ Help the mentee turn their own aims into goals with a clear "done", a first step
                 "Insist on the agency goal, since it is the safer and more common path and he knows it works",
                 "Set two goals for her, one about freelancing and one about agencies, so she covers both",
                 "Share his own path as one example, then ask what draws her to freelancing and help her shape that goal",
-                "Avoid the topic until she has more experience, and focus on her coursework",
+                "Ask what draws her to freelancing, then advise her to take an agency job first",
               ],
               answer: 2,
               feedback: [
                 "His path is one example, not a rule. Imposing it undermines her ownership of the goal.",
                 "This still has the mentor choosing her goals.",
                 "Correct: he offers his experience as one data point and helps her clarify and pursue her own goal.",
-                "Avoiding the topic ignores what she has asked to work on.",
+                "Asking is a good start, but this still ends with his goal in place of hers.",
               ],
               explain: "Goals belong to the mentee. A mentor's experience is useful as one example, not as a template.",
             },
@@ -1533,14 +1560,14 @@ Example answer:
                 "\"You need to revise more. Try doing the practice questions twice before every quiz.\"",
                 "\"That sounds frustrating. What happens when you sit down to do them?\"",
                 "\"Don't worry about it. The weekly quizzes don't really count for anything in the end.\"",
-                "\"Why didn't you tell me about this earlier, when we could have done something about it before now?\"",
+                "\"That sounds frustrating. I'd do the practice questions twice before every quiz.\"",
               ],
               answer: 1,
               feedback: [
                 "This jumps to advice before you know what the problem is.",
                 "Correct: it reflects the feeling and opens up the real problem with an open question.",
                 "This dismisses the mentee's concern and closes the conversation.",
-                "\"Why\" here sounds like blame and makes the mentee defensive.",
+                "It acknowledges the feeling, then jumps to advice before finding out what is going wrong.",
               ],
               explain: "Reflect what you hear, then ask an open question that helps the mentee explore the problem before anyone suggests a fix.",
             },
@@ -1633,7 +1660,8 @@ First mentoring session: [mentee] and [mentor]   Length: about 60 minutes
    What I can and can't help with. Go through the mentoring agreement together.
 3. Confidentiality (5 min)
    "What we talk about stays between us, except if I'm worried about your safety or
-   someone else's. Then I'd tell [designated contact], and I'd tell you."
+   someone else's. Then I'd tell [designated contact], and normally you too,
+   unless that could put someone at more risk."
 4. Starting goals (20 min)
    "What would you like to be different by the end of our sessions?"
    Shape one goal together. Note it on the mentee's goal sheet.
@@ -1684,14 +1712,14 @@ Check in, review, choose a focus, explore, agree actions and close. Give feedbac
                 "\"It's great! Honestly, I wouldn't change a thing about it. You should be really proud.\"",
                 "\"The navigation is confusing, the colours are dull, the fonts don't match and the footer looks unfinished.\"",
                 "\"Before I say anything, what are you happiest with, and what would you change?\"",
-                "\"You're not very good at design, are you? Maybe focus on the writing side instead.\"",
+                "\"Your project descriptions read well. Now group the navigation links into three sections.\"",
               ],
               answer: 2,
               feedback: [
                 "Kind, but vague praise doesn't help them improve, and they may not trust it.",
                 "A long list of criticism is hard to act on, and it ignores real strengths.",
                 "Correct: asking them to assess their own work first shows you where to focus, before you add specific strengths and one or two next steps.",
-                "This is about the person, not the work, and it is discouraging.",
+                "Specific and kind, but it gives your fix before they have assessed their own work.",
               ],
               explain: "Start with the mentee's self-assessment, then give specific strengths and one or two focused next steps about the work.",
             },
@@ -1733,14 +1761,14 @@ Check in, review, choose a focus, explore, agree actions and close. Give feedbac
               "Present her project at the showcase in two months without reading from notes, practising the talk with her mentor at the next two sessions",
               "Become an excellent public speaker",
               "Give at least five talks a month at local meetups before the showcase, to get as much practice as possible",
-              "Read a book about public speaking",
+              "Give a short talk at each of the next two sessions to feel more at ease",
             ],
             answer: 0,
             feedback: [
               "Correct: it keeps her meaning, says what \"done\" looks like, fits the timescale and includes process steps she controls.",
               "This is still vague, with no clear \"done\" and no first step.",
               "This replaces her goal with a much bigger one she didn't choose, and it may not be realistic.",
-              "Reading may help, but it doesn't capture what she said she wants.",
+              "A helpful step, but it leaves out what she described: presenting at the showcase without reading from notes.",
             ],
             explain: "A workable goal keeps the mentee's meaning and adds a clear \"done\", a timescale and steps within their control.",
           },
@@ -1808,14 +1836,14 @@ Check in, review, choose a focus, explore, agree actions and close. Give feedbac
               "\"That was brilliant, well done!\"",
               "\"What did you think of it?\" [Mentee says the ending felt weak.] \"I agree. Your opening question really pulled me in. What if you ended by answering it?\"",
               "\"The ending was weak, the middle was a bit slow, you said 'um' a lot, the slides had typos, the colours were hard to read and you went over time by thirty seconds.\"",
-              "\"You're just not a natural presenter. Maybe stick to written work.\"",
+              "\"Your opening question pulled me in. The ending was unclear, so finish by answering it.\"",
             ],
             answer: 1,
             feedback: [
               "Vague praise doesn't help them improve the ending.",
               "Correct: it starts with self-assessment, names a specific strength and offers one focused, actionable suggestion.",
               "A long list is hard to act on and ignores the strong opening.",
-              "This is about the person, not the talk, and it is discouraging and unhelpful.",
+              "Specific and useful, but it skips asking what they think first, so they don't practise judging their own work.",
             ],
             explain: "Useful feedback begins with self-assessment, is specific about strengths and offers one or two focused next steps.",
           },
@@ -1912,7 +1940,7 @@ We use these answers only to make matches, and delete them [when, per policy].
 - **Recruiting only the most expert members.** Recent learners are often more approachable and remember the mentee's stage better.
 - **Skipping the briefing.** Mentors who haven't seen the agreement or escalation flow may improvise when it matters most.
 - **Collecting too much on the form.** Ask only what you will use for matching.
-- **Matching on surface similarity.** Shared interests are nice, but availability and goals decide whether a pair works.
+- **Matching on surface similarity.** Shared interests can help, but they can't make up for clashing availability or goals.
 
 :::key Small, briefed and fairly matched
 Start with a pilot, write a clear role description, brief every mentor before matching, and match on availability and goals first, with a no-blame route to rematch.
@@ -1948,14 +1976,14 @@ Start with a pilot, write a clear role description, brief every mentor before ma
               options: [
                 "Mentor A, because fifteen years of experience will give her the best career-change advice",
                 "Mentor B, because they can meet when she can and made the same change recently",
-                "Either, since both know UX well, so let the two mentors agree who will take her on",
+                "Mentor A, with messages during the week to make up for the meetings she can't attend",
                 "Neither, because a career change is a matter for a careers adviser, not a peer mentor",
               ],
               answer: 1,
               feedback: [
                 "Experience helps, but a pair who can't meet will fail. Mentor A is also further ahead than a peer mentor needs to be.",
                 "Correct: availability comes first, and a recent career-changer remembers the steps and is a near-peer.",
-                "The coordinator matches using clear criteria, and here availability points clearly to one mentor.",
+                "Messages can't make up for having no shared time to meet. Availability comes first.",
                 "Career direction is a central mentoring topic. A near-peer who made the same change can help a lot.",
               ],
               explain: "Match on availability first, then on goals and experience. A near-peer a step or two ahead is often the best fit.",
@@ -2063,10 +2091,15 @@ Check-ins (coordinator; mentor and mentee contacted separately)
 
 End-of-term forms (optional; anonymous option; [who reads them]; kept until [date])
 Mentees: 1. What progress did you make on the goals you chose?
-         2. Do you feel more able to ask for help than before? Why?
-         3. What was most useful?  4. What should we change?
-Mentors: 1. Did you feel prepared and supported?  2. What did you learn?
-         3. Would you mentor again?  4. What should we change?
+         2. How able do you feel to ask for help now, compared with before? Why?
+         3. What was most useful?
+         4. What made it easier or harder to meet?
+         5. What should we change?
+Mentors: 1. How prepared and supported did you feel?
+         2. What did you learn?
+         3. When did you feel unsure?
+         4. Would you mentor again? Why?
+         5. What should we change?
 
 Closing the loop: share a short "you said, we did" note by [date].
 \`\`\`
@@ -2109,14 +2142,14 @@ Light, separate check-ins catch problems early; planned endings let pairs finish
               prompt: "What should you do as coordinator?",
               options: [
                 "Let the pair stop quietly, and contact the mentee at the end of term to ask whether they would like to join next time",
-                "Ask the mentor to keep going by message from abroad, whatever the time difference",
+                "Thank her, ask her to say goodbye, and have the mentee wait until next term for a new mentor",
                 "Thank her, ask her to send a short closing message, and offer the mentee a new mentor without blame",
                 "Tell the mentee that their mentor has left the programme, and ask them to find another mentor for themselves",
               ],
               answer: 2,
               feedback: [
                 "Letting it fade leaves the mentee wondering what happened, and waiting until the end of term loses weeks of support.",
-                "This may not be sustainable for her, and the pair would no longer fit the agreement they made.",
+                "The goodbye is right, but the mentee is left without support for half a term when you could offer a new match now.",
                 "Correct: an announced ending and a no-fault rematch keep both people's experience positive.",
                 "Finding a mentor is the coordinator's job, and this framing may make the mentee feel abandoned.",
               ],
@@ -2441,7 +2474,7 @@ Keep your design in a format your community could actually use, such as a shared
       "The mentoring agreement fits on one page and covers starting goals, a term with start and end dates, frequency, agreed places and channels, reply times, roles, confidentiality with its one exception, boundaries on money, gifts and dual relationships, a no-blame early exit, the contacts and a review point",
       "The matching approach includes a form of no more than five questions, each linked to a matching decision, with a note on how answers are stored and deleted; criteria in priority order with availability first; and handling for conflicts of interest, unmet preferences, waiting lists and no-fault rematches",
       "The first-session guide has timings and covers introductions, what the mentor can and can't help with, the agreement, a plain-language confidentiality statement, shaping a starting goal on a mentee goal sheet, a first action chosen by the mentee and a close",
-      "The escalation flow puts contacting emergency services first if anyone is in immediate danger, names the designated contact and a backup (or states that they must be agreed before any pair meets), sets out how to respond to a disclosure without promising secrecy or investigating, and includes a factual note, a debrief for the mentor, a pointer to the organisation's safeguarding policy and safe practices for meeting places and channels; it includes a self-harm response (ask directly about safety, stay with the person, give a crisis line, tell the designated contact) and, where anyone under 18 may take part, the child-safeguarding rules that apply, including that mentors under 18 pass every concern to a supervising adult",
+      "The escalation flow puts contacting emergency services first if anyone is in immediate danger, names the designated contact and an independent backup (or states that they must be agreed before any pair meets), sets out how to respond to a disclosure without promising secrecy or investigating, and includes a factual note, a debrief for the mentor, a pointer to the organisation's safeguarding policy and safe practices for meeting places and channels; it includes a self-harm response (emergency services first if the person may be in danger, then an adult mentor asks directly about safety, stays with the person, gives a crisis line and tells the designated contact) and, where anyone under 18 may take part, the child-safeguarding rules that apply, including that mentors under 18 pass every concern to a supervising adult, that the adult, not the young mentor, does the asking and staying, and that a young mentor never waits for an adult before calling emergency services when someone is in danger",
       "The feedback plan includes three coordinator check-ins with mentor and mentee contacted separately, a planned final session, and separate, optional mentee and mentor forms of five to seven mostly open questions with an anonymous option, a stated purpose and retention period, and a plan to close the loop",
       "The design has been tested with at least three of the test cases as clearly labelled role-plays, and at least three specific revisions based on the tests are recorded",
     ],
@@ -2449,7 +2482,7 @@ Keep your design in a format your community could actually use, such as a shared
       {
         id: "purpose-and-roles",
         title: "Define the purpose and the roles",
-        description: "Write a short context note on your community, then the purpose statement and the roles section, including a mentor role description. Use the module 1 and module 4 templates as starting points.",
+        description: "Write a short context note on your community, then the purpose statement and the roles section, including a mentor role description. Use the module 1 and module 4 templates as starting points. Allow about 60 minutes.",
         checks: [
           "The context note describes who the likely mentees and mentors are and what mentees most need",
           "The purpose statement says clearly what the programme is not, and defines success by learning and wellbeing outcomes",
@@ -2459,7 +2492,7 @@ Keep your design in a format your community could actually use, such as a shared
       {
         id: "agreement-and-safety",
         title: "Write the agreement and the escalation flow",
-        description: "Draft the mentoring agreement, the confidentiality statement and the escalation flow card, using the module 2 templates. Add the safe one-to-one practices your community will follow.",
+        description: "Draft the mentoring agreement, the confidentiality statement and the escalation flow card, using the module 2 templates. Add the safe one-to-one practices your community will follow. Allow about 75 minutes.",
         checks: [
           "The agreement fits on one page and includes an end date and a no-blame exit",
           "The confidentiality statement never promises total secrecy and explains the one exception in plain words",
@@ -2469,7 +2502,7 @@ Keep your design in a format your community could actually use, such as a shared
       {
         id: "matching-and-first-session",
         title: "Design matching and the first session",
-        description: "Write the matching form and criteria using the module 4 lesson, then the first-session guide and mentee goal sheet using the module 3 templates.",
+        description: "Write the matching form and criteria using the module 4 lesson, then the first-session guide and mentee goal sheet using the module 3 templates. Allow about 75 minutes.",
         checks: [
           "Every question on the matching form is linked to a matching decision, and none asks for unnecessary personal details",
           "The matching criteria are in priority order, with availability first, and conflicts of interest are handled",
@@ -2479,7 +2512,7 @@ Keep your design in a format your community could actually use, such as a shared
       {
         id: "feedback-and-programme-page",
         title: "Plan feedback and summarise the programme",
-        description: "Write the feedback plan, including check-ins, the final session and end-of-term forms, then a one-page programme summary with an owner for each part.",
+        description: "Write the feedback plan, including check-ins, the final session and end-of-term forms, then a one-page programme summary with an owner for each part. Allow about 60 minutes.",
         checks: [
           "Check-in questions ask how the relationship is going, not what was discussed",
           "Feedback questions focus on progress towards chosen goals, confidence to ask for help and what to change, not activity counts",
@@ -2489,7 +2522,7 @@ Keep your design in a format your community could actually use, such as a shared
       {
         id: "test-and-revise",
         title: "Test the design with role-plays and revise it",
-        description: "Run at least three of the test cases as clearly labelled role-plays. Record what happened, revise the design and note each change.",
+        description: "Run at least three of the test cases as clearly labelled role-plays. Record what happened, revise the design and note each change. Allow about 90 minutes.",
         checks: [
           "You have written notes from at least three test cases, including every hesitation or point of confusion",
           "At least three specific revisions are recorded, each linked to something you observed",
@@ -2511,11 +2544,11 @@ Keep your design in a format your community could actually use, such as a shared
       {
         name: "Emergency step check",
         steps: "Give someone unfamiliar with your design the escalation flow card and describe a situation in which a mentee says they are in immediate danger. Ask them what they would do first, and time how long it takes to find the answer.",
-        expected: "Within about ten seconds they identify contacting emergency services as the first step, followed by telling the designated contact.",
+        expected: "Within about ten seconds they identify contacting emergency services as the first step, followed by telling the designated contact. If mentors may be under 18, nothing on the card suggests waiting for an adult before calling.",
       },
       {
         name: "Matching dry run",
-        steps: "Write a small set of clearly fictional matching forms: four mentors and six mentees, including one time-zone clash, one conflict of interest and one preference you can't meet. Ask a colleague to make matches using only your matching approach.",
+        steps: "Write a small set of clearly fictional matching forms: four mentors and six mentees, including one time-zone clash, one conflict of interest and one preference you can't meet. Each mentor takes one mentee. Ask a colleague to make matches using only your matching approach.",
         expected: "Availability is settled first, the conflict of interest is spotted and avoided, the unmet preference is handled honestly, and the two unmatched mentees receive a waiting-list message with a date and something useful in the meantime.",
       },
       {
@@ -2544,9 +2577,9 @@ Keep your design in a format your community could actually use, such as a shared
       {
         criterion: "Safeguarding and escalation",
         levels: {
-          excellent: "The escalation flow is correct, ordered and easy to follow, puts emergency services first for immediate danger, names a designated contact and backup or requires one before launch, forbids investigating, and is backed by safe practices for places and channels.",
+          excellent: "The escalation flow is correct, ordered and easy to follow, puts emergency services first for immediate danger, names a designated contact and backup or requires one before launch, forbids investigating, and is backed by safe practices for places and channels. It includes a self-harm response and, where mentors may be under 18, passes every concern to an adult without delaying an emergency call.",
           proficient: "Safeguarding is addressed, but one element, such as the backup contact, the factual note or the mentor debrief, is unclear.",
-          developing: "There is no clear escalation route, the design promises confidentiality without exception, or mentors are expected to investigate or judge concerns themselves.",
+          developing: "There is no clear escalation route, the design promises confidentiality without exception, mentors are expected to investigate or judge concerns themselves, or a mentor under 18 is left to handle a concern alone or told to wait for an adult before calling emergency services.",
         },
       },
       {
@@ -2574,7 +2607,7 @@ Keep your design in a format your community could actually use, such as a shared
         },
       },
     ],
-    estimatedMinutes: 180,
+    estimatedMinutes: 360,
     stretch: [
       "Run a real pilot with two or three pairs for at least three sessions, with the organisers' agreement and a designated contact in place, and revise the design using the check-in and feedback results",
       "Write a one-hour mentor briefing plan, with a short practice of the disclosure role-play and the feedback conversation, and run it with at least two prospective mentors",
@@ -2592,15 +2625,15 @@ Keep your design in a format your community could actually use, such as a shared
         options: [
           "Ask what they feel unsure about, review the next pull request together with the mentee making the changes, and step back over time",
           "Rewrite each pull request for them until they feel confident, since early rejections can discourage newcomers",
-          "Refuse to look at any of their pull requests, so they learn to cope with rejection",
-          "Advise them to stop contributing until they have finished an online course",
+          "Look only at pull requests that have been rejected, so they learn first from the project's own reviewers",
+          "Review each pull request and list the exact changes to make before they submit it",
         ],
         answer: 0,
         feedback: [
           "Correct: this offers the least help that works, keeps the mentee in control and fades support as they grow.",
           "Rewriting is rescuing. It removes the learning and keeps the mentee dependent on the mentor.",
-          "Leaving them unsupported pushes the task outside their zone of proximal development.",
-          "Taking part in real work is how newcomers learn. Stopping isn't the answer.",
+          "Reviewers' comments are useful, but the mentee gets no support before submitting, which is when they are asking for it.",
+          "This gets changes accepted, but you are still doing the judging for them, so they don't learn to do it.",
         ],
         explain: "Scaffold with the least help that works, keep the mentee doing the work, and reduce support over time.",
       },
@@ -2655,14 +2688,14 @@ Keep your design in a format your community could actually use, such as a shared
         prompt: "What would be better?",
         options: [
           "Nothing: unlimited availability is the most supportive offer a mentor can make",
-          "Give the mentee no contact details, so the mentor's time outside sessions is protected",
+          "Say you'll reply when you can, and leave the channel and reply times open",
           "Offer contact by personal phone, since it is the quickest way to reply",
           "Agree realistic channels and reply times that the mentor can keep all term",
         ],
         answer: 3,
         feedback: [
           "Unlimited availability rarely lasts, and it can leave the mentee feeling let down later.",
-          "Mentees need a way to reach their mentor between sessions. The point is to make it realistic.",
+          "More realistic than 'any time', but the mentee still doesn't know where to write or when to expect an answer.",
           "Personal phones may be outside agreed channels and your organisation's policy.",
           "Correct: clear, realistic expectations protect the mentor's time and make the support reliable.",
         ],
@@ -2676,14 +2709,14 @@ Keep your design in a format your community could actually use, such as a shared
         options: [
           "Tell the designated contact the same day, and don't contact or question the other mentor yourself",
           "Message the other mentor to ask for his side of the story before deciding whether it is worth reporting",
-          "Tell your mentee it is not your business, since it doesn't involve your own mentee directly",
+          "Encourage your mentee to get their friend to report it, since the friend is the one affected",
           "Wait until the end-of-term feedback forms, when the friend can raise it anonymously if they want to",
         ],
         answer: 0,
         feedback: [
           "Correct: a concern about another mentor's conduct goes to the designated contact promptly, and you don't investigate.",
           "Questioning the other mentor is investigating. It could increase risk and harm a proper response.",
-          "Concerns about anyone in the programme matter. Passing them on is everyone's responsibility.",
+          "The friend may report it too, but the concern has now reached you. Pass it on yourself, whether or not they do.",
           "Waiting leaves a possible risk in place for weeks.",
         ],
         explain: "Pass any concern about harm or misconduct to the designated contact promptly, and never investigate it yourself.",
@@ -2707,35 +2740,35 @@ Keep your design in a format your community could actually use, such as a shared
           "Meeting in a library study area or on the community's video platform, with messages on the agreed channel",
           "Meeting at the mentor's home, because it is quieter than a public place",
           "Switching to private social media messages once the pair trust each other",
-          "Lending the mentee money for course fees if they are struggling",
+          "Meeting in a café they have both agreed, with a lift home from the mentor when it runs late",
         ],
         answer: 0,
         feedback: [
           "Correct: agreed, shared places and channels protect both mentee and mentor.",
           "Private homes remove the visibility that protects both people.",
           "Agreed channels protect both people, however much they trust each other.",
-          "Money creates obligations and blurs the relationship. Point the mentee to proper support instead.",
+          "An agreed café is fine, but a lift home is private time outside the agreed place.",
         ],
-        explain: "Meet in agreed shared spaces, keep contact on agreed channels and keep money out of the relationship.",
+        explain: "Meet in agreed shared spaces and keep contact on agreed channels. Private time outside them removes the visibility that protects you both.",
       },
       {
         type: "scenario",
-        scenario: "A mentee says: \"My goal is to get a job as a developer.\"",
+        scenario: "A mentee says: \"My goal is to get a developer job by next month, but I've never built a project.\"",
         prompt: "How can the mentor best help shape this goal?",
         options: [
-          "Suggest a smaller first goal, such as a junior support role, since developer jobs are hard to get",
+          "Swap the job aim for a goal of building one project, since hiring is outside their control",
           "Accept it exactly as it is, and ask at the start of every session whether they have got the job yet",
           "Replace it with the mentor's own goal from when they were at the same stage",
-          "Ask what \"done\" looks like, then add process goals they control, such as two portfolio projects",
+          "Keep the aim, talk about timing, and agree process goals such as finishing a first small project",
         ],
         answer: 3,
         feedback: [
-          "The goal belongs to the mentee. Swapping in a goal the mentor thinks is easier takes away their ownership.",
+          "A project goal is useful, but dropping the aim loses what they care about. Pair the two instead.",
           "An outcome goal on its own gives no first step, and asking about the job each week adds pressure.",
           "The mentor's path is one example, not a template for the mentee.",
-          "Correct: clarifying the goal and adding process goals keeps progress visible and within the mentee's control.",
+          "Correct: the aim stays theirs, the timescale gets an honest look, and process goals give them steps they control.",
         ],
-        explain: "Keep the mentee's goal, clarify what \"done\" means, and pair it with process goals the mentee can control.",
+        explain: "Keep the mentee's goal, be honest about the timescale, and pair it with process goals the mentee can control.",
       },
       {
         type: "multi",
@@ -2757,21 +2790,21 @@ Keep your design in a format your community could actually use, such as a shared
       },
       {
         type: "single",
-        prompt: "A mentee asks for feedback on a project. What should the mentor do first?",
+        prompt: "A mentee shares a project and says, \"Just tell me whether it's good enough.\" What should the mentor do first?",
         options: [
           "List everything that could be improved, so nothing is missed",
-          "Say it looks great, to protect their confidence",
-          "Ask what they think went well and what they would change",
+          "Give two specific strengths and one next step straight away",
+          "Ask what \"good enough\" is for, and what they would change",
           "Compare it with the mentor's own project from last year",
         ],
         answer: 2,
         feedback: [
           "A long list is hard to act on, and it ignores the mentee's own view.",
-          "Vague praise doesn't help them improve, and they may not trust it.",
-          "Correct: self-assessment first shows where to focus and keeps the mentee in charge of their work.",
+          "Good feedback in shape, but given before you know what they mean by good enough or how they judge it.",
+          "Correct: it shows what they are aiming at and lets them assess the work before you add your view.",
           "Comparisons with the mentor's work are rarely helpful and can be discouraging.",
         ],
-        explain: "Start with the mentee's own assessment, then give specific strengths and one or two focused next steps.",
+        explain: "Find out what they mean by good enough and how they judge the work, then give specific strengths and one or two focused next steps.",
       },
       {
         type: "scenario",
@@ -2780,14 +2813,14 @@ Keep your design in a format your community could actually use, such as a shared
         prompt: "What is the best approach?",
         options: [
           "Give every mentor two mentees anyway, since everyone who asks for a mentor should get one straight away",
-          "Match the five mentees who applied first and tell nobody else anything",
+          "Make five matches and tell the other four that they'll hear when a mentor is free",
           "Ask the four unmatched mentees to find their own mentors in the community",
           "Make five matches, tell the other four honestly about a waiting list with a realistic date, and offer something useful in the meantime",
         ],
         answer: 3,
         feedback: [
           "Doubling mentors' load risks burning them out and weakening every pair.",
-          "Leaving people without a reply is unkind and damages trust in the programme.",
+          "Honest, but with no date and nothing in the meantime, the other four are likely to give up.",
           "This leaves the coordinator's job to the mentees and may lead to unsafe, unsupported pairs.",
           "Correct: honesty, a realistic date and an interim offer, such as a group session, respect both mentees and mentors.",
         ],

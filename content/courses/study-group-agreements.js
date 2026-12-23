@@ -188,18 +188,19 @@ Groups always have norms. Surface them, choose the few that affect who can take 
           exercise: {
             type: "classify",
             title: "Implicit or explicit?",
-            prompt: "Each statement describes a norm in a study group. Decide whether it is an implicit norm (followed but unstated) or an explicit norm (stated so that everyone can see it).",
+            prompt: "Each statement describes a norm in a study group. Decide whether it is an implicit norm (never stated) or an explicit norm (said out loud or written down). Judge how members learn about the norm, not how well they follow it.",
             categories: ["Implicit norm", "Explicit norm"],
             items: [
               { text: "Everyone somehow knows that the organiser's opinion settles any debate", category: "Implicit norm" },
-              { text: "The pinned post says: \"Cameras are optional in every session.\"", category: "Explicit norm" },
+              { text: "Latecomers are asked in the agreement to say hello when they join, though hardly anyone does", category: "Explicit norm" },
+              { text: "Latecomers slip in silently, whatever the agreement asks, because that is what the regulars do", category: "Implicit norm" },
+              { text: "Cameras are optional, as newcomers learn from their welcome message", category: "Explicit norm" },
               { text: "Members who missed a session tend not to ask what happened, because it feels awkward", category: "Implicit norm" },
-              { text: "The agreement says the timekeeper gives a five-minute warning before the end", category: "Explicit norm" },
-              { text: "Regulars sit together at the front, and newcomers end up at the back", category: "Implicit norm" },
-              { text: "At the start of each session the facilitator says that basic questions are welcome at any point", category: "Explicit norm" },
+              { text: "Basic questions are welcome at any point, and each facilitator opens the session by reminding people", category: "Explicit norm" },
+              { text: "Regulars answer first and newcomers wait, and it has worked that way for so long that nobody mentions it", category: "Implicit norm" },
             ],
             explain:
-              "An explicit norm has been stated so that everyone can see it. An implicit norm is visible only in behaviour, so newcomers have to decode it. Several of the implicit norms here are ones a group would probably not choose on purpose.",
+              "An explicit norm has been stated, even if people ignore it. An implicit norm is visible only in behaviour, so newcomers have to decode it. The two latecomer norms show how an unwritten habit can replace a written clause: when that happens, the group should either follow the clause or change it.",
           },
           check: [
             {
@@ -376,7 +377,7 @@ Groups change. Use a short draft to reduce uncertainty while forming, the agreem
               type: "single",
               prompt: "Why is it usually better to write a short draft agreement while a group is forming, rather than the full agreement?",
               options: [
-                "Because members don't yet know what they need, so a short draft reduces uncertainty now and can grow as real norms emerge",
+                "Because members don't yet know what they need; a short draft can grow as real norms emerge",
                 "Because members in the forming stage are too new to be trusted with drafting",
                 "Because short agreements are easier to remember than long ones",
                 "Because the organiser should observe for several weeks and then write the full agreement alone",
@@ -775,7 +776,7 @@ Model rewrite for clause 4: "Before each session, skim the chapter headings and 
               prompt: "What is the most useful suggestion to make?",
               options: [
                 "Keep it, but reduce it to one missed session before a member loses their place",
-                "Replace it with a realistic attendance clause that explains how to let people know, how to catch up and that people are welcome back",
+                "Replace it with a realistic clause on letting people know, catching up and coming back",
                 "Remove attendance from the agreement altogether and leave it to each member's judgement",
                 "Keep it, but let the organiser grant exceptions to members who give a good reason",
               ],
@@ -955,7 +956,7 @@ Rotate a few clearly described roles so no one carries the group, and agree whic
               options: [
                 "The group discusses the messages openly in the chat so that everyone can give their view",
                 "The organiser quietly deletes the post to protect both people's privacy and says no more about it",
-                "The member is encouraged to raise it privately with the named contact, who follows the group's reporting path and the organisation's policy",
+                "The member is encouraged to tell the named contact privately, who follows the reporting path",
                 "Someone replies in the chat asking both members to sort it out between themselves",
               ],
               answer: 2,
@@ -1143,7 +1144,7 @@ Pick a method that fits each decision, make room for quieter and absent voices, 
             prompt: "Which agreement approach best fits this lesson?",
             options: [
               "Require full preparation of the set chapter before a member can join the session",
-              "Agree a floor almost everyone can meet in a hard week, a usual level, an optional extra level, and a permission to come anyway",
+              "Agree a floor for hard weeks, a usual level and an optional extra, and say to come anyway",
               "Leave preparation out of the agreement and let each member decide what to do",
               "Split into a fully prepared group and a lighter-touch group, and ask members to choose",
             ],
@@ -1444,9 +1445,9 @@ Volunteer organisers are not investigators. Gathering evidence, questioning peop
 Follow your organisation's policy and local law. These steps are a minimum, not a substitute for training:
 
 1. If anyone is in immediate danger, call emergency services.
-2. Ask directly and calmly whether they are safe right now and whether they are thinking about harming themselves.
+2. Ask directly and calmly whether they are safe right now and whether they are thinking about harming themselves or ending their life.
 3. Stay with them, in person or on the call or chat, while you get help. Don't promise to keep it secret.
-4. Give them the details of a crisis line or support service for where they are. Keep your organisation's list, or your country's helpline details, with the group's reporting path so you aren't searching in the moment.
+4. Give them the details of a crisis line or support service for where they are. Keep your organisation's list, or your country's helpline details, with the group's reporting path so you aren't searching in the moment. The template below has a line for it.
 5. Pass the concern promptly to your designated contact, and record what was said and what you did.
 
 ## If members may be under 18
@@ -1491,6 +1492,7 @@ as far as is appropriate. Retaliating against anyone who raises a concern is not
 Privacy: we share reports only with people who need to know. If we're worried someone
 may be at risk of harm, we will pass the concern to [designated safeguarding contact],
 following [organisation]'s policy. If anyone is in immediate danger, call emergency services first.
+If someone may harm themselves: [local crisis line or support service].
 
 Consequences: a private word, a formal warning, temporary removal, permanent removal.
 Serious harm may skip steps. Decisions are made by [roles], not by a group vote.
@@ -1592,7 +1594,7 @@ Model answer for part 2: "If anyone is in immediate danger, I call emergency ser
 ## Why adapt rather than invent
 
 - **Tested wording.** Published codes have been used, criticised and revised by many communities. Their wording has already met many of the arguments your group would otherwise meet for the first time during a dispute.
-- **Fewer gaps.** A fresh draft tends to cover the problems its authors have already seen. Published codes cover situations you haven't thought of yet, such as retaliation, behaviour in private messages or representing the group in public.
+- **Fewer gaps.** A fresh draft tends to cover the problems its authors have already seen. Published codes cover situations you may not have thought of, such as representing the group in public. Check what yours leaves out, too.
 - **Enforcement built in.** Good codes don't stop at standards; they say how breaches are handled.
 - **Recognisable.** Members who have taken part in other communities may already know the code, which makes it easier to understand and trust.
 - **Less effort.** Your group's energy is better spent on the parts only you can write: contacts, scope, and how the code fits your setting.
@@ -1607,7 +1609,7 @@ The Contributor Covenant is a code of conduct widely used in open-source project
 | Encouraged Behaviors | Behaviour the community asks for, such as respecting different views, taking responsibility and repairing harm |
 | Restricted Behaviors | Concrete examples of unacceptable behaviour, such as harassment, character attacks, stereotyping, sexualisation, violating confidentiality and endangerment |
 | Other Restrictions | Further limits, such as impersonation and failing to credit sources |
-| Reporting an Issue | How to report, with a placeholder for your reporting method, and a commitment to handle reports privately and with care for safety and confidentiality |
+| Reporting an Issue | How to report, with a placeholder for your reporting method, and a commitment that moderators investigate all reports, keeping safety and confidentiality a priority |
 | Addressing and Repairing Harm | A ladder of responses: Warning, Temporarily Limited Activities, Temporary Suspension and Permanent Ban, with steps that can be skipped for serious harm |
 | Scope | That it applies in all community spaces, and when someone officially represents the community |
 | Attribution | Where the text comes from and its licence (CC BY-SA 4.0) |
@@ -1622,20 +1624,22 @@ Other well-known examples include the Mozilla Community Participation Guidelines
 
 1. **Check what already applies.** Before choosing a code, find out whether your host organisation already has one you must use or align with. If it does, start there.
 2. **Read the whole thing.** Understand what each section does before changing anything.
-3. **Fill in the placeholders.** The Contributor Covenant leaves the reporting method for you to complete (search the text for "[NOTE"). A code with an unfilled placeholder has no working reporting path.
+3. **Fill in the placeholders.** Search the Contributor Covenant for "[NOTE". One note asks for your reporting method, and one asks you to edit the enforcement section to match your own process. Act on both, then delete the notes. A code with no reporting method has no working reporting path.
 4. **Fit the scope to your spaces.** Name your actual channels, sessions and events.
 5. **Adjust the language, not the protections.** You might change "ban" to "removal from the group", or add a plain-language summary at the top. Don't delete protections because they seem unlikely to be needed.
-6. **Add your organisation's contacts.** Add your designated safeguarding contact and any policies your host organisation requires.
-7. **Keep the attribution.** Keep the attribution section the code asks for, and note that you adapted it. The Contributor Covenant is licensed under CC BY-SA 4.0; check the code's own website for its current terms.
-8. **Ratify it with the group.** Even an adopted code should go through your decision process, so members understand it and own it.
-9. **Link it from the agreement.** Keep the code and the study group agreement as separate documents that point to each other.
+6. **Check what is missing.** The Contributor Covenant 3.0 has no clause against retaliation, and it does not say whether private messages between members are covered. Add both yourself.
+7. **Match the investigation wording to your group.** The Covenant says moderators will investigate all reports. Volunteer organisers are not investigators, so say that safeguarding concerns, threats and possible crimes go to the designated contact and are not investigated by volunteers.
+8. **Add your organisation's contacts.** Add your designated safeguarding contact and any policies your host organisation requires.
+9. **Keep the attribution.** Keep the attribution section the code asks for, and note that you adapted it. The Contributor Covenant is licensed under CC BY-SA 4.0; check the code's own website for its current terms.
+10. **Ratify it with the group.** Even an adopted code should go through your decision process, so members understand it and own it.
+11. **Link it from the agreement.** Keep the code and the study group agreement as separate documents that point to each other.
 
 If your group works on GitHub, its documentation explains how to add a code of conduct to a repository, including from a template.
 
 :::example Illustrative scenario: adapting for a university peer-learning group
 Ayesha, a fictional student leader, runs a peer-learning group for first-year engineering students. Her first attempt at guidelines is a list of six "don'ts" she wrote in an evening. A friend suggests the Contributor Covenant instead.
 
-Ayesha keeps its pledge, its lists of encouraged and restricted behaviour, its ladder for addressing harm and its attribution. She fills in two contacts, herself and a staff adviser from the students' union, changes "ban" to "removal from the group", adds the university's own conduct policy and support services, and lists the group's spaces: weekly sessions, the group chat and the shared drive. She adds a five-line plain-language summary at the top. The group reads it together, raises one objection about the reporting form asking for names, which Ayesha makes optional, and ratifies it by consent.
+Ayesha keeps its pledge, its lists of encouraged and restricted behaviour, its ladder for addressing harm and its attribution. She fills in two contacts, herself and a staff adviser from the students' union, changes "ban" to "removal from the group", adds a no-retaliation clause, names the university's designated safeguarding contact and sends safety concerns there rather than investigating them herself, adds the university's own conduct policy and support services, and lists the group's spaces: weekly sessions, the group chat, private messages between members about the group and the shared drive. She adds a five-line plain-language summary at the top. The group reads it together, raises one objection about the reporting form asking for names, which Ayesha makes optional, and ratifies it by consent.
 :::
 
 ## Template: adaptation checklist
@@ -1649,6 +1653,8 @@ Adapting [code name and version] for [group name]
 [ ] Named at least two contacts, one ideally outside the group
 [ ] Listed our actual spaces in the scope
 [ ] Changed wording to fit our setting without removing protections
+[ ] Added what the code leaves out, such as no retaliation and private messages
+[ ] Edited any investigation and enforcement wording to match what we can do
 [ ] Added our designated safeguarding contact and relevant policies
 [ ] Kept the attribution section and noted that we adapted it
 [ ] Added a short plain-language summary
@@ -1685,7 +1691,8 @@ Adapt a well-tested code: fill its placeholders, fit its scope and language to y
 - **Fills every placeholder**, especially the reporting contact method, and names at least two contacts, ideally one outside the group.
 - **Lists the community's actual spaces** in the scope, including private messages and events if relevant.
 - **Adjusts wording without removing protections**, for example by changing "ban" to "removal" while keeping every rung of the ladder.
-- **Defends a protection that seems unnecessary**, such as the clause against retaliation, by explaining what could happen without it.
+- **Defends a protection that seems unnecessary**, such as the restriction on violating confidentiality, by explaining what could happen without it.
+- **Adds what is missing**: a no-retaliation clause, whether private messages are covered, and investigation wording that fits what volunteers can safely do.
 - **Keeps the attribution** and notes that the code was adapted.
 - **Plans ratification with the group** using a named decision method, rather than simply announcing the code.`,
           },
@@ -1695,7 +1702,7 @@ Adapt a well-tested code: fill its placeholders, fit its scope and language to y
               prompt: "Which part of the study group's documents is it usually best to write entirely in the group's own words, rather than adapting a template?",
               options: [
                 "The enforcement guidelines for serious harassment",
-                "The study group agreement about purpose, preparation and roles",
+                "The agreement about purpose, preparation and roles",
                 "The list of unacceptable behaviour",
                 "The scope statement, drafted from a blank page",
               ],
@@ -1732,7 +1739,7 @@ Adapt a well-tested code: fill its placeholders, fit its scope and language to y
           takeaways: [
             "Write the agreement in your own words, but adapt the code of conduct from a well-tested template.",
             "The Contributor Covenant 3.0 covers a pledge, encouraged and restricted behaviour, other restrictions, reporting, a four-rung ladder for addressing and repairing harm, scope and attribution.",
-            "When adapting, fill placeholders, fit scope and wording, keep protections and attribution, align with your organisation and ratify together.",
+            "When adapting, fill placeholders, fit scope and wording, keep protections and attribution, add what the code leaves out, align with your organisation and ratify together.",
           ],
           resources: [
             { title: "Contributor Covenant 3.0", url: "https://www.contributor-covenant.org/version/3/0/code_of_conduct/", note: "The full text of the code discussed in this lesson (current version, checked December 2026)" },
@@ -1771,8 +1778,8 @@ Adapt a well-tested code: fill its placeholders, fit its scope and language to y
             options: [
               "Promise to keep it secret, because breaking a confidence would damage trust in the group",
               "Ask a few trusted members quietly what they have noticed, to be sure before passing it on",
-              "Explain kindly that they can't keep it secret, write down what was said, and pass it promptly to the designated safeguarding contact",
-              "Confront the person the concern is about so that they can explain themselves",
+              "Say kindly that it can't stay secret, note what was said and tell the safeguarding contact promptly",
+              "Confront the person the concern is about, so that they can explain themselves before it goes further",
             ],
             answer: 2,
             feedback: [
@@ -2103,9 +2110,9 @@ Assume good intent, use light reminders in the moment, talk privately and early 
               prompt: "What is the best immediate response from the facilitator?",
               options: [
                 "Stop the session and tell the member in front of everyone that their behaviour is unacceptable",
-                "Give a light, general reminder of the agreement and hand the turn back to the newer member, then talk privately afterwards if it continues",
+                "Remind everyone lightly of the agreement and hand the turn back to her; talk privately if it continues",
                 "Say nothing during the session to avoid awkwardness, then raise it at the next scheduled review",
-                "Report the member through the guidelines' reporting path straight away",
+                "Report the member straight away through the guidelines' reporting path, so there is a record of it",
               ],
               answer: 1,
               feedback: [
@@ -2442,6 +2449,7 @@ Ratified by [method] on [date]. Next review: [date].
       "The consequences ladder has at least four proportionate steps, states that serious harm can skip steps, and says who decides (not a group vote)",
       "The living-agreement plan includes a newcomer introduction with three key points and reasons, a first review about a month after adoption, a regular review schedule, at least three review triggers and a change note",
       "The pack was drafted with members and ratified by the stated decision method, with the real group or a clearly labelled role-play, and at least three revisions from testing are recorded",
+      "Where members may be under 18, the pack states that the host organisation's child-safeguarding policy applies, who may message young members privately, what consent and supervision are needed, and that the designated contact is a responsible adult named under that policy",
     ],
     milestones: [
       {
@@ -2472,6 +2480,8 @@ Ratified by [method] on [date]. Next review: [date].
           "Every placeholder in the adapted code is filled in, and its attribution is kept",
           "The reporting path names two contacts and the designated safeguarding contact, and explains confidentiality limits",
           "The consequences ladder says serious harm can skip steps and that decisions are not made by a group vote",
+          "The adapted code forbids retaliation, says whether private messages are covered, and does not promise investigations that volunteers should not carry out",
+          "Where members may be under 18, the pack applies the host's child-safeguarding policy, including private messaging, consent, supervision and a responsible adult contact",
         ],
       },
       {
@@ -2550,7 +2560,7 @@ Ratified by [method] on [date]. Next review: [date].
       {
         criterion: "Proportion and safeguarding",
         levels: {
-          excellent: "The consequences ladder is proportionate, lets serious harm skip steps, keeps conduct decisions away from group votes, and aligns with the host organisation's policy and designated contact.",
+          excellent: "The consequences ladder is proportionate, lets serious harm skip steps, keeps conduct decisions away from group votes, and aligns with the host organisation's policy and designated contact, including its child-safeguarding rules where members may be under 18.",
           proficient: "The ladder is reasonable, but one element, such as who decides or how serious harm is handled, is unclear.",
           developing: "Consequences are missing, rigid or decided by vote, or safety concerns are handled within the group.",
         },
@@ -2624,17 +2634,17 @@ Ratified by [method] on [date]. Next review: [date].
         type: "multi",
         prompt: "Which of these clauses would help build psychological safety in a study group? Select all that apply.",
         options: [
-          "\"Please keep all discussions positive and avoid disagreements.\"",
-          "\"We challenge ideas, not people, including the organiser's.\"",
-          "\"Only ask a question once you're sure it hasn't been asked before.\"",
-          "\"Not knowing yet is normal. We say 'thanks' when someone points out a mistake.\"",
+          "\"Take disagreements to the organiser privately, never during a session.\"",
+          "\"Anyone can ask us to go back over a step, without giving a reason.\"",
+          "\"Show your own attempt before you ask for help, so questions are well prepared.\"",
+          "\"Whoever is leading says when they are unsure, and we check it together.\"",
         ],
         answers: [1, 3],
         feedback: [
-          "No: discouraging disagreement makes it riskier to raise concerns or different views.",
-          "Yes: it protects disagreement and makes clear that status doesn't shield ideas.",
-          "No: this adds a hurdle before asking, which makes asking riskier.",
-          "Yes: it normalises not knowing and makes correction safe.",
+          "No: it keeps disagreement out of sight and teaches members that open challenge is unwelcome.",
+          "Yes: it gives permission to say you are lost, with no need to justify it.",
+          "No: it sounds sensible, but someone too lost to make an attempt cannot ask at all.",
+          "Yes: when the person leading admits doubt, others find it safer to do the same.",
         ],
         explain: "Safety clauses grant permission to take the risks learning depends on: asking, admitting mistakes and disagreeing.",
       },
@@ -2647,60 +2657,62 @@ Ratified by [method] on [date]. Next review: [date].
       {
         type: "scenario",
         scenario:
-          "A study group's draft agreement says: \"Members must complete all assigned problems before every session.\" Several members work shifts or care for relatives.",
-        prompt: "How would you improve this clause?",
+          "A study group has drafted two clauses. A: \"Post one question or a short summary in the chat before the session starts.\" B: \"Be considerate about preparation and do your fair share.\"",
+        prompt: "Which judgement about the two clauses is right?",
         options: [
-          "Keep it, and add that members who don't complete the problems should sit out the session",
-          "Replace it with a preparation floor almost everyone can manage in a hard week, usual and extra levels, and permission to come anyway",
-          "Delete it and leave preparation out of the agreement, so nobody feels pressured",
-          "Keep it, but enforce it just for members without shift work or caring duties",
+          "B is stronger, because it leaves room for members whose weeks differ from each other",
+          "A passes the specificity test and B fails, since members could disagree about whether B was met",
+          "A is the weaker one, because naming an action leaves members no room to use their judgement",
+          "Both pass, because most members would broadly understand what each one is asking them to do",
         ],
         answer: 1,
         feedback: [
-          "This pushes out the members under most pressure, who often need the group most.",
-          "Correct: a realistic floor keeps everyone taking part, while extra levels serve members with more time.",
-          "Leaving preparation unsaid keeps the friction implicit.",
-          "Different rules for different members are unfair and require people to disclose private circumstances.",
+          "Room for different weeks comes from a low, clear floor. B only hides what is expected.",
+          "Correct: anyone can see whether something was posted, but \"considerate\" and \"fair share\" can be read many ways.",
+          "A clear, small action is what lets members know they have done enough.",
+          "A broad sense of the meaning is not enough. Two members need to agree on whether it was followed.",
         ],
-        explain: "Preparation clauses work best as a realistic floor with optional extra levels and permission to come anyway.",
-      },
-      {
-        type: "single",
-        prompt: "Which statement best describes the facilitator's role in a study group session?",
-        options: [
-          "The facilitator guides the process, sharing turns and keeping the session on purpose, without needing to be the expert",
-          "The facilitator is whichever member knows the material best, and their job is to teach it clearly to everyone else in the group",
-          "The facilitator decides alone when each discussion ends",
-          "The facilitator records everything that is said in the session",
-        ],
-        answer: 0,
-        feedback: [
-          "Correct: facilitation is about process, which is why any member can learn to do it.",
-          "Expertise isn't required. Treating the facilitator as the teacher discourages others from taking the role.",
-          "Making time visible is the timekeeper's job, and the group decides.",
-          "Recording key points is the note-taker's job, and notes shouldn't be a transcript.",
-        ],
-        explain: "Facilitators look after process, not content; timekeepers make time visible; note-takers record what matters.",
+        explain: "Apply the specificity test: two members should agree on whether a clause was followed.",
       },
       {
         type: "scenario",
         scenario:
-          "A ten-person online group needs to agree which weekly time to meet. Members are spread across five time zones, and the largest cluster is in one region.",
+          "In a consent round, the proposal is that everyone posts a summary on the evening of each session. One member objects: \"I go straight to a night shift, so I could never do that.\"",
+        prompt: "What should the facilitator do next?",
+        options: [
+          "Amend the proposal to meet the objection, for example by allowing until the next day, and ask again",
+          "Put the proposal to a majority vote, since only one member has a problem with the timing",
+          "Adopt the clause as written and record the objection, so it can be raised at the next review",
+          "Drop summaries altogether, because a clause with an objection against it cannot be adopted",
+        ],
+        answer: 0,
+        feedback: [
+          "Correct: a reasoned objection is used to improve the proposal, and then the group is asked again.",
+          "Switching to a vote overrides the objection that consent is meant to protect.",
+          "Recording it does not help a member who cannot follow the clause from the first week.",
+          "An objection asks for a change. It does not end the proposal.",
+        ],
+        explain: "With consent, amend the proposal to meet a reasoned objection and ask again.",
+      },
+      {
+        type: "scenario",
+        scenario:
+          "A revision group has four topics left before the exam and will cover all of them in the next month. With ten minutes of the session left, members need to pick which topic comes first. Any of the four would work.",
         prompt: "Which decision method fits best, and why?",
         options: [
-          "Majority vote, because it is quick, transparent and gives the largest cluster the most say",
-          "Let the organiser choose, since they can see everyone's availability",
-          "Consent, so the time is amended until nobody has a reasoned objection that it excludes them",
-          "Consensus with no fallback, continuing to discuss for as long as it takes until everyone's favourite time turns out to be the same",
+          "Consent, because every group decision should be tested for reasoned objections first",
+          "Consensus, because everyone needs to support the topic actively for it to go well",
+          "Majority vote, because little is at stake and every option on the list is acceptable",
+          "The organiser's choice, because ten minutes is too short for the group to decide",
         ],
         answer: 2,
         feedback: [
-          "A majority could pick a time that makes it impossible for others to attend at all.",
-          "Imposing a time ignores the people it would exclude, and they get no chance to object.",
-          "Correct: consent protects people from being excluded while allowing a \"good enough for now\" decision.",
-          "Waiting for everyone's favourite time to match may never end, and quieter members may give in.",
+          "Consent protects people from being harmed or excluded by a decision. Nobody is here, since every topic will be covered.",
+          "Consensus builds ownership but takes time, and the order of four agreed topics does not need it.",
+          "Correct: a vote is quick and clear, and nobody loses out because all four topics are coming anyway.",
+          "A show of hands takes a minute. Handing the choice to one person gives up a decision the group can easily share.",
         ],
-        explain: "Where a decision could exclude people, consent lets the group find an option nobody has a reasoned objection to.",
+        explain: "Match the method to the decision. A majority vote suits low-stakes choices with several acceptable options; save consent for decisions that could exclude or harm someone.",
       },
       {
         type: "multi",
@@ -2745,7 +2757,7 @@ Ratified by [method] on [date]. Next review: [date].
       {
         type: "scenario",
         prompt: "Which response best fits a graduated consequences ladder?",
-        scenario: "An illustrative scenario: in a study group that has adopted guidelines based on the Contributor Covenant, Marek, a fictional member, posts a sarcastic comment mocking another member's question. It is the first time anyone has raised a concern about him, nobody was threatened, and the member who was mocked has told an organiser it upset them.",
+        scenario: "An illustrative scenario: in a study group whose guidelines use the four-step consequences ladder from this course, Marek, a fictional member, posts a sarcastic comment mocking another member's question. It is the first time anyone has raised a concern about him, nobody was threatened, and the member who was mocked has told an organiser it upset them.",
         options: [
           "Remove Marek from the group straight away and announce the decision to everyone",
           "A private word naming the behaviour, its impact and the expectation, noted in case it recurs",
@@ -2756,7 +2768,7 @@ Ratified by [method] on [date]. Next review: [date].
         feedback: [
           "Removal is for serious or repeated harm. Jumping to it for a first, low-harm breach makes the ladder feel arbitrary and discourages people from reporting.",
           "Correct: a first, low-harm breach usually starts at the lowest rung, a private correction that is specific about behaviour, impact and expectation, recorded so that a repeat can move up the ladder.",
-          "Public votes turn a conduct matter into a trial, expose both people and are not how codes such as the Contributor Covenant handle enforcement.",
+          "Public votes turn a conduct matter into a trial, expose both people and are not how a fair ladder works: designated people decide.",
           "Waiting is not a rung on the ladder. The guidelines cover mocking other members, and the person affected has raised it; ignoring it tells everyone watching that the guidelines are not enforced.",
         ],
         explain: "A consequences ladder matches the response to the harm and the history. A first, low-harm breach starts with a private, specific correction, and repeated or serious behaviour moves up through warnings, temporary removal and permanent removal. Anything involving risk of harm goes straight to the designated contact.",
@@ -2775,22 +2787,22 @@ Ratified by [method] on [date]. Next review: [date].
       {
         type: "scenario",
         scenario:
-          "A regular member has started arriving twenty minutes late every week and chatting loudly when they arrive. Others are getting irritated, but nobody has said anything yet.",
-        prompt: "What is the best first step?",
+          "Two weeks ago a facilitator spoke privately with a member who mocks newcomers' questions. The member called it a joke, and yesterday did it again. The group uses the four-step consequences ladder.",
+        prompt: "What is the best next step?",
         options: [
-          "Raise it in the main group chat and invite everyone to share how they feel about lateness",
-          "Report the member through the guidelines' reporting path as a formal conduct matter",
-          "Wait to see whether it continues until the end of term before saying anything to them",
-          "Talk privately and soon, mention the agreement and ask whether something has changed",
+          "Have another private chat, worded more gently so that the member does not feel targeted",
+          "Remove the member for a month straight away, since the first conversation was dismissed",
+          "Ask the group at the next session to decide together how the member should be dealt with",
+          "Have the designated people give a clear written warning saying what must change",
         ],
         answer: 3,
         feedback: [
-          "Public discussion embarrasses the member and can turn irritation into a pile-on.",
-          "This is a small breach of how the group works, not a guidelines matter like harassment.",
-          "Waiting lets irritation build and denies the member a chance to adjust.",
-          "Correct: an early, private and curious conversation is kind and often reveals a simple fix.",
+          "The same step has already been tried and dismissed, so repeating it more softly signals that nothing will follow.",
+          "Temporary removal is a later rung. Nothing here suggests harm serious enough to skip the warning.",
+          "Conduct decisions are made by designated people, not by the group.",
+          "Correct: after a private word fails, the next rung is a formal warning that states what will follow if it continues.",
         ],
-        explain: "Small breaches are best handled early, privately and with curiosity, before frustration builds.",
+        explain: "Move up the ladder one step when a private word has not worked, unless the harm is serious enough to skip steps.",
       },
       {
         type: "short",

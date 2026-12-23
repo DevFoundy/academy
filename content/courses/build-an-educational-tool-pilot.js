@@ -386,7 +386,7 @@ A discovery interview is not a pitch and not a survey read aloud. It is a guided
 
 Follow-ups such as "Can you give me an example?" and "What happened next?" do more work than any prepared question. Avoid leading questions ("Wouldn't it be useful if...?"), double-barrelled questions ("Is the feedback slow and unhelpful?") and hypotheticals about your idea.
 
-Interviewing **learners** needs extra care. Children may say what they think an adult wants to hear, and there is a clear power imbalance. Talk to them in pairs or small groups in a familiar space, with a member of school staff aware of the session, use simple language, and make it genuinely easy to say "I don't want to answer that".
+Interviewing **learners** needs extra care. Children may say what they think an adult wants to hear, and there is a clear power imbalance. Talk to them in pairs or small groups in a familiar space, with a member of school staff aware of the session, use simple language, and make it genuinely easy to say "I don't want to answer that". Before any interview with pupils, agree with the school what consent from parents or carers is needed, and ask each pupil for their own assent (see the safeguarding and consent lesson).
 
 ## Observation with consent
 
@@ -775,7 +775,7 @@ function triangulate(notes, minSources) {
               "No: this is a leading question about a solution.",
               "Yes: a genuine option to decline respects the child and improves honesty.",
               "Yes: groups in a familiar space reduce the power imbalance and pressure on each child.",
-              "Yes: sessions with children should follow the school's safeguarding procedures.",
+              "Yes: sessions with children follow the school's safeguarding procedures. Staff awareness is not enough alone: agree parental consent with the school and ask each pupil for assent.",
               "No: a one-to-one session with an unfamiliar adult in a closed room increases the power imbalance and pressure on the child; talk with pupils in pairs or small groups in a familiar space.",
             ],
             explain: "Learner interviews need care for power imbalance and safeguarding, and should avoid leading questions just like teacher interviews.",
@@ -1458,7 +1458,7 @@ function scoreRisks(risks) {
           },
           {
             type: "code",
-            prompt: "Complete the condition so a lower-is-better indicator is \"near\" when it is above the threshold but within the amber margin.",
+            prompt: "Complete the condition so a lower-is-better indicator is \"near\" when it is above the threshold but within the amber margin. The variables are value, threshold and amberMargin.",
             language: "javascript",
             code: `if (value <= threshold) status = "met";
 else if (value <= ____) status = "near";
@@ -1529,7 +1529,7 @@ else status = "not met";`,
 
 ## Who is responsible for what
 
-Under the UK GDPR and EU GDPR, the organisation that decides why and how personal data is processed is the **controller**. In most school pilots that is the school or trust. A company or team that processes the data on the school's instructions is a **processor**, and Article 28 requires a written contract setting out what the processor may do, including what happens to the data when the service ends. In the United States, schools work under FERPA and, for children under 13 using online services, COPPA. The details differ, but the practical message is the same: the school must be able to explain and justify every piece of data the tool collects. The US Department of Education's Student Privacy Policy Office publishes guidance for schools and vendors.
+Under the UK GDPR and EU GDPR, the organisation that decides why and how personal data is processed is the **controller**. In most school pilots that is the school or trust. A company or team that processes the data on the school's instructions is a **processor**, and Article 28 requires a written contract setting out what the processor may do, including what happens to the data when the service ends. In the United States, FERPA governs how schools handle education records. COPPA puts duties on operators of online services, which may include you, when they collect personal information from children under 13. Check the current FTC rule, amended in 2025, with the school. The details differ, but the practical message is the same: the school must be able to explain and justify every piece of data the tool collects. The US Department of Education's Student Privacy Policy Office publishes guidance for schools and vendors.
 
 ## Privacy by design and by default
 
@@ -1549,6 +1549,7 @@ A data inventory lists every field the tool stores, with its purpose, category a
 [
   { "name": "learnerId", "category": "pseudonymous", "purpose": "link attempts to a learner within a class", "retentionDays": 120 },
   { "name": "classCode", "category": "pseudonymous", "purpose": "group learners for teacher summaries", "retentionDays": 120 },
+  { "name": "joiningCodeHash", "category": "pseudonymous", "purpose": "let a learner sign in with the code on their card", "retentionDays": 120 },
   { "name": "itemId", "category": "learning", "purpose": "identify the question answered", "retentionDays": 120 },
   { "name": "answerChoice", "category": "learning", "purpose": "detect common misconceptions", "retentionDays": 120 },
   { "name": "email", "category": "direct-identifier", "purpose": "", "retentionDays": null }
@@ -1562,7 +1563,7 @@ The last row should jump out. Nobody can say why the tool needs pupils' email ad
 A **data protection impact assessment (DPIA)** is required under Article 35 when processing is likely to result in a high risk to people's rights and freedoms. Regulators' guidance lists innovative technology and processing children's data among the factors that point towards needing one, so many schools ask for a DPIA for any new edtech tool. Article 35(7) sets out the minimum content: a systematic description of the processing and its purposes, an assessment of necessity and proportionality, an assessment of the risks to individuals, and the measures to address those risks. Article 35(9) adds that, where appropriate, the controller should seek the views of the people affected or their representatives.
 
 :::example Mini-DPIA extract for the fractions pilot
-**Processing.** Eight classes, about 220 pupils aged 11-12, answer five multiple-choice fractions questions at the start of some lessons. The tool stores pseudonymous learner ids, class codes, item ids, answer choices and timestamps for 120 days.
+**Processing.** Eight classes, about 220 pupils aged 11-12, answer five multiple-choice fractions questions at the start of some lessons. The tool stores pseudonymous learner ids, class codes, hashed joining codes for sign-in, item ids, answer choices and timestamps for 120 days.
 
 **Necessity and proportionality.** Answer choices are needed to detect misconceptions. Timestamps are needed for the setup-time indicator. Names and emails are not needed and are not collected.
 
@@ -1688,14 +1689,14 @@ function auditInventory(fields) {
               type: "multi",
               prompt: "Which belong in a DPIA according to Article 35(7)? Select all that apply.",
               options: [
-                "The tool's marketing plan",
+                "The signed consent of each person whose data is processed",
                 "A systematic description of the processing and its purposes",
                 "An assessment of risks to the people whose data is processed",
                 "An assessment of necessity and proportionality",
               ],
               answers: [1, 2, 3],
               feedback: [
-                "No: marketing is not part of a DPIA.",
+                "No: a DPIA assesses the processing. Article 35(7) does not ask for consent forms, and consent may not be the lawful basis.",
                 "Yes: the article requires a systematic description of the processing and its purposes.",
                 "Yes: the article requires a risk assessment, and then the measures to address those risks.",
                 "Yes: the article requires an assessment of whether the processing is necessary and proportionate.",
@@ -2010,7 +2011,7 @@ Schools and districts rarely let a tool in without checks, and those checks take
 Ask each school for its process at the first meeting and plan backwards from the pilot start date. Approvals commonly take several weeks and can stall at the end of a term.
 
 :::note Piloting an AI tool
-If the tool uses AI, for example to write feedback or to judge pupils' answers, add four things to your approvals and DPIA: who checks the AI's output before it reaches pupils, and how often (human oversight); how pupils and teachers are told that AI is involved and what it can get wrong; extra data risks, such as pupils' work being sent to a model provider or used to train its models; and whether the use is regulated. The [European Commission's AI Act page](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai), for example, lists AI used in education institutions that may determine access to education, such as scoring exams, as high-risk. Rules and their start dates differ between countries and are still changing, so ask the school's data protection officer which apply before the pilot starts.
+If the tool uses AI, for example to write feedback or to judge pupils' answers, add four things to your approvals and DPIA: who checks the AI's output before it reaches pupils, and how often (human oversight); how pupils and teachers are told that AI is involved and what it can get wrong; extra data risks, such as pupils' work being sent to a model provider or used to train its models; and whether the use is regulated. The [European Commission's AI Act page](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai), for example, lists several education uses as high-risk in Annex III, point 3, including AI used to decide admission, to evaluate learning outcomes (including to steer what a learner does next), to assess the level of education a person can access, or to monitor behaviour in tests. Rules and their start dates differ between countries and are still changing, so ask the school's data protection officer which apply before the pilot starts.
 :::
 
 :::warning Common mistake
@@ -2272,6 +2273,18 @@ console.log(received.size); // 1
 
 The browser side must also keep its queue in order and stop at the first failure, so that events are never applied out of sequence. You will build that outbox in the exercise. In a real browser you would persist the queue in IndexedDB; here it lives in memory so you can test the logic.
 
+The exercise also uses a synchronous \`send\`. A real send is asynchronous: make \`flush\` \`async\` and write \`if (!(await send(next))) break;\`, and do not start a second flush while one is running. Without \`await\`, \`send\` returns a Promise, which counts as true, so failed events are deleted. If \`send\` uses \`fetch\`, return \`response.ok\`, and return \`false\` if \`fetch\` throws: \`fetch\` does not reject on error statuses such as 401 or 500. Decide too what happens to an event the server rejects permanently. Set it aside and report it, or it will block the queue.
+
+## Who can see what
+
+A class code identifies a class. It must never, on its own, give access to results.
+
+- Teachers sign in before they see any summary.
+- Pupils sign in with the class code plus a private **joining code**, or with the school's single sign-on. The teacher gives each pupil a printed card with their joining code.
+- The server works out the pseudonymous \`learnerId\` from that sign-in. It never trusts a \`learnerId\` sent by the browser, so a pupil can write only their own answers.
+- On every request, the server checks which class the caller may write to or read.
+- Limit repeated attempts, so that codes cannot be guessed.
+
 :::warning Common mistake
 Choosing the architecture you would want for a national product: microservices, a message bus, real-time dashboards. Each component adds hosting costs, security review and failure modes, and a pilot with eight classes gains nothing from them. Choose the simplest design that meets the pilot's questions and protections, and write down what you would change at scale.
 :::
@@ -2409,7 +2422,7 @@ Wherever the API runs, confirm where data is stored and who can access it, becau
           title: "A minimal data model and event-logging plan",
           objectives: [
             "Design a minimal data model for a pilot using pseudonymous identifiers",
-            "Write an event-logging plan in which every event serves an indicator",
+            "Write an event-logging plan in which every event serves a named indicator, pilot question or tool function",
             "Validate events against the plan in JavaScript, rejecting fields that are not allowed",
           ],
           body: `Logging is where good privacy intentions most often collapse. It is tempting to "log everything and decide later". For a pilot, the opposite rule works better: **log only what answers a pilot question or keeps the tool running**, and make the logging plan explicit enough that code can enforce it. For the theory and standards behind learning events, including xAPI's actor-verb-object statements and Caliper, see [Learning Event Data Models](#/course/learning-event-data-models). This lesson applies those ideas to the narrow needs of a pilot.
@@ -2420,13 +2433,13 @@ The fractions pilot needs five entities:
 
 | Entity | Key fields | Notes |
 |---|---|---|
-| Class | classCode, siteId | Class codes are random, such as \`7F-K2Q\`, not "Mr Smith's set 3" |
-| Learner | learnerId, classCode | Pseudonymous, such as \`learner-0042\`; the teacher holds the lookup |
+| Class | classCode, siteId | Class codes are random, such as \`K7Q-M4X\`, not "Mr Smith's set 3" |
+| Learner | learnerId, classCode, joiningCodeHash | Pseudonymous, such as \`learner-0042\`; the teacher holds the lookup. The joining code is for sign-in only: store a hash of it, and never put it in an event |
 | Item | itemId, correct choice, misconception tags | Content, not personal data |
 | Session | sessionId, learnerId, start and end time | One practice check |
 | Attempt | sessionId, itemId, choice, correct | The core learning evidence |
 
-Nothing here records names, emails, free text or device fingerprints. Each choice is deliberate and appears in the data inventory from the previous module.
+Nothing here records names, emails, free text or device fingerprints. Each choice is deliberate. Add each of these fields, including session ids and timestamps, to your data inventory.
 
 ## From indicators to events
 
@@ -2444,7 +2457,7 @@ Work backwards from the logic model. For each indicator, ask which event, if any
 }
 \`\`\`
 
-Every event names the indicators it **serves**. An event that serves nothing is a candidate for deletion. Notice that \`summary.viewed\` records the class, not which teacher looked or for how long: the pilot needs to know whether summaries are used, not to monitor teachers.
+Every event names what it **serves**: an indicator from the logic model, a tool function or a further pilot question. Here, \`misconception-summary\` is the teacher's class summary, \`completion-rate\` asks whether pupils finish the check and \`teacher-uses-summary\` asks whether the summary is opened. The third indicator, \`lessons-adapted\`, comes from the teacher's log, so it needs no event. An event that serves nothing is a candidate for deletion. Notice that \`summary.viewed\` records the class, not which teacher looked or for how long: the pilot needs to know whether summaries are used, not to monitor teachers.
 
 :::example Tracing one indicator
 The indicator **median-setup-minutes** (lower is better, threshold 5) needs the time from the start of the lesson to the first \`session.started\` event in each class. The plan already records \`timestamp\` and \`classCode\` on \`session.started\`. The lesson start time comes from the teacher's short log, not from tracking anything else. No new event is needed, and no keystrokes, mouse movements or idle times are collected.
@@ -2471,7 +2484,7 @@ Teams that write their event plan down early find later stages much easier. The 
           keyTerms: [
             {
               term: "Event-logging plan",
-              definition: "A specification of which events a tool records, their required fields and the indicators each serves.",
+              definition: "A specification of which events a tool records, their required fields and the indicator, pilot question or tool function each serves.",
             },
             {
               term: "Allowed-field list",
@@ -2530,7 +2543,7 @@ function validateEvent(event, plan) {
             tests: [
               {
                 name: "a valid event has no errors",
-                check: "validateEvent({ name: 'session.started', eventId: 'e1', learnerId: 'learner-0042', classCode: '7F-K2Q', sessionId: 's1', timestamp: '2026-11-03T09:05:00Z' }, plan).length === 0",
+                check: "validateEvent({ name: 'session.started', eventId: 'e1', learnerId: 'learner-0042', classCode: 'K7Q-M4X', sessionId: 's1', timestamp: '2026-11-03T09:05:00Z' }, plan).length === 0",
               },
               {
                 name: "unknown events are rejected on their own",
@@ -2542,7 +2555,7 @@ function validateEvent(event, plan) {
               },
               {
                 name: "fields outside the allowed list are forbidden",
-                check: "validateEvent({ name: 'session.started', eventId: 'e1', learnerId: 'learner-0042', classCode: '7F-K2Q', sessionId: 's1', timestamp: '2026-11-03T09:05:00Z', pupilName: 'Amara' }, plan).join(',') === 'forbidden:pupilName'",
+                check: "validateEvent({ name: 'session.started', eventId: 'e1', learnerId: 'learner-0042', classCode: 'K7Q-M4X', sessionId: 's1', timestamp: '2026-11-03T09:05:00Z', pupilName: 'Amara' }, plan).join(',') === 'forbidden:pupilName'",
               },
               {
                 name: "timestamps must be valid UTC strings",
@@ -2595,7 +2608,7 @@ function validateEvent(event, plan) {
           ],
           takeaways: [
             "Model only the entities the pilot needs, with pseudonymous ids and random class codes.",
-            "Every event in the logging plan names the indicators it serves.",
+            "Every event in the logging plan names the indicator, pilot question or tool function it serves.",
             "Enforce the plan in code: reject unknown events, missing fields and fields outside an allow-list.",
             "Do not collect invasive behavioural data to proxy engagement.",
           ],
@@ -2612,14 +2625,14 @@ function validateEvent(event, plan) {
 
 ## Standalone or integrated?
 
-A **standalone** tool is a website pupils open directly, usually with a class code or the school's single sign-on. An **integrated** tool launches from inside the school's learning platform, usually through the **Learning Tools Interoperability (LTI)** standard from 1EdTech. LTI 1.3 builds on OAuth 2.0 and OpenID Connect, and the LTI Advantage services add capabilities such as deep linking content into a course, returning scores to the gradebook and retrieving class membership. The details belong in [Learning Content Interoperability](#/course/learning-content-interoperability), and how schools set up and run their platforms is covered in [Learning Platform Basics](#/course/learning-platform-basics). The pilot question is which to choose:
+A **standalone** tool is a website pupils open directly, usually with a class code and a private joining code, or the school's single sign-on. An **integrated** tool launches from inside the school's learning platform, usually through the **Learning Tools Interoperability (LTI)** standard from 1EdTech. LTI 1.3 builds on OAuth 2.0 and OpenID Connect, and the LTI Advantage services add capabilities such as deep linking content into a course, returning scores to the gradebook and retrieving class membership. The details belong in [Learning Content Interoperability](#/course/learning-content-interoperability), and how schools set up and run their platforms is covered in [Learning Platform Basics](#/course/learning-platform-basics). The pilot question is which to choose:
 
 | Consideration | Standalone with class codes | LTI integration |
 |---|---|---|
 | Time to build | Days | Weeks, including platform registration and testing |
 | School approval | Usually simpler | Needs the platform administrator's cooperation at each site |
-| Sign-in for pupils | Class code or school single sign-on | Seamless from the platform |
-| Rostering | Teacher shares a code; no roster import | Membership available from the platform |
+| Sign-in for pupils | Class code plus joining code, or school single sign-on | Seamless from the platform |
+| Rostering | Teacher hands out joining cards; no roster import | Membership available from the platform |
 | Data shared with you | Only what the tool collects | Platform may send identifiers and roles; minimise what you store |
 
 For a first feasibility pilot, standalone is usually the right choice: it keeps the build small and avoids depending on each school's platform configuration. If the pilot succeeds, integration becomes a likely requirement for scale, and a second pilot can test it. Rostering standards such as 1EdTech's OneRoster matter at that stage too.
@@ -2629,7 +2642,7 @@ For a first feasibility pilot, standalone is usually the right choice: it keeps 
 A **feature flag** (or toggle) is configuration that switches behaviour on or off without deploying new code. Pete Hodgson's widely cited article distinguishes release toggles, experiment toggles, operational toggles and permission toggles. Pilots use all four:
 
 - **Release:** a new summary design is built but switched off until it is tested.
-- **Experiment:** half of the classes see version A of the feedback and half see version B.
+- **Experiment:** half of the classes see version A of the feedback and half see version B. With only a few classes, a percentage hash can split very unevenly, so assign classes to the two versions from a recorded random list, balanced within each school.
 - **Operational:** a **kill switch** disables a feature everywhere in seconds if it misbehaves.
 - **Permission:** a feature is enabled only for sites that have completed approval.
 
@@ -2982,19 +2995,19 @@ function summarise(attempts, items) {
               type: "multi",
               prompt: "Which make the core logic easier to test? Select all that apply.",
               options: [
-                "Adding a test each time the pilot finds a bug",
+                "Passing items and attempts in as arguments, not reading them from the page",
                 "Mixing the summary calculation into the button click handler",
                 "Keeping it in pure functions with no network or storage calls",
                 "Relying on clicking through the check in the browser as a pupil would",
               ],
               answers: [0, 2],
               feedback: [
-                "Yes: regression tests stop the same bug coming back.",
+                "Yes: inputs passed as arguments can be supplied directly by a test.",
                 "No: logic inside UI handlers is hard to test in isolation.",
                 "Yes: pure functions can be tested with plain data.",
                 "No: click-through testing is useful, but it is slow and cannot isolate the summary logic the way unit tests on pure functions can.",
               ],
-              explain: "Pure functions, rules written as tests and regression tests make the most important feature safe to change.",
+              explain: "Pure functions that take their inputs as arguments are easy to test. Rules written as tests and regression tests then keep the most important feature safe to change.",
             },
           ],
           takeaways: [
@@ -3302,7 +3315,7 @@ Lab-style usability tests with one participant at a time are valuable, but a pil
 Plan two kinds of session before launch:
 
 1. **Teacher walkthroughs** (one or two teachers each): set up a class, run a check and read the summary, while thinking aloud. Time the setup.
-2. **A classroom rehearsal** with one consenting class, ideally the teacher who will run the pilot, with a team member observing silently and timing each phase.
+2. **A classroom rehearsal** with one consenting class, ideally the teacher who will run the pilot, with a team member observing silently and timing each phase. Hold it only after the school has signed off the DPIA, IT approval, safeguarding briefing and consent arrangements, or use made-up accounts that record nothing about real pupils.
 
 ## Rating severity
 
@@ -3311,7 +3324,7 @@ Each problem found gets a severity rating so you can decide what to fix. A commo
 :::example Triage after a rehearsal
 | Finding | Severity | Decision |
 |---|---|---|
-| Class codes like \`7F-K2Q\` were mistyped by 6 of 28 pupils (O and 0, I and 1 confused) | 3 | Fix before launch: remove ambiguous characters from codes |
+| Class codes like \`7O-I10\` were mistyped by 6 of 28 pupils (O and 0, I and 1 confused) | 3 | Fix before launch: remove ambiguous characters from codes |
 | Screen reader announced feedback only after focus left the button | 4 | Fix before launch: use a status region |
 | Teacher could not find the summary from the home page within 1 minute | 3 | Fix before launch: add a direct link |
 | Pupils wanted a progress bar | 1 | Log for later; not needed for any pilot question |
@@ -3525,7 +3538,7 @@ A **failure mode** list asks, for each part of the system, "How could this fail,
 | Failure | Detection | Response | Owner |
 |---|---|---|---|
 | API down during a lesson | Health check alert; outbox shows pending events | Pupils keep answering offline; status message to teachers; restore within the lesson if possible | Tech lead |
-| Single sign-on fails at a school | Teacher reports via support channel | Fall back to class codes, which are prepared in advance | Pilot lead |
+| Single sign-on fails at a school | Teacher reports via support channel | Fall back to class codes and joining cards, which are prepared in advance | Pilot lead |
 | Wrong data appears in a summary | Daily quality report; teacher report | Disable the summary with its kill switch; investigate; tell affected teachers | Tech lead |
 | Suspected personal data breach | Any team member | Follow the incident plan; inform the school (the controller) immediately | Pilot lead |
 
@@ -3972,7 +3985,7 @@ Problems in a live lesson cannot wait for an email reply tomorrow. Set up channe
 | Something is wrong in the summary | Support form or email | By the end of the next school day |
 | Question about how to use a feature | Quick-start guide, FAQ, weekly check-in | Next check-in |
 | Safeguarding concern | The school's designated safeguarding lead, immediately | Immediately, via the school's procedure |
-| Suspected data breach | Pilot lead and the school's data protection contact | Same day |
+| Suspected data breach | Pilot lead and the school's data protection contact | Immediately |
 
 Every support contact is also data: log the date, site, category and resolution (without pupil details). Patterns in support requests are some of the most useful feasibility evidence you will collect.
 
@@ -4032,10 +4045,10 @@ Agree a predictable rhythm: weekly check-ins with teachers, a short fortnightly 
               ],
               [
                 "A spreadsheet of pseudonym mappings was emailed to the wrong person",
-                "Pilot lead and the school's data protection contact, same day",
+                "Pilot lead and the school's data protection contact, immediately",
               ],
             ],
-            explain: "Live-lesson failures need minutes; data accuracy problems need prompt investigation; how-to questions can wait for guides or check-ins. Safeguarding goes straight to the school's procedure, and possible data breaches go to the people responsible for incident handling the same day.",
+            explain: "Live-lesson failures need minutes; data accuracy problems need prompt investigation; how-to questions can wait for guides or check-ins. Safeguarding goes straight to the school's procedure, and possible data breaches go to the pilot lead and the school's data protection contact immediately.",
           },
           check: [
             {
@@ -4060,7 +4073,7 @@ Agree a predictable rhythm: weekly check-ins with teachers, a short fortnightly 
               type: "multi",
               prompt: "Which belong in good teacher onboarding for a pilot? Select all that apply.",
               options: [
-                "A 90-page manual to read before the first lesson",
+                "A full guide to every feature, to be read before the first lesson",
                 "A hands-on session on the teacher's own devices",
                 "A first-lesson script including how pupils can opt out of the evaluation",
                 "Clear expectations about how often to use the tool and what to log",
@@ -4068,7 +4081,7 @@ Agree a predictable rhythm: weekly check-ins with teachers, a short fortnightly 
               ],
               answers: [1, 2, 3],
               feedback: [
-                "No: long manuals ignore teacher workload and are rarely read.",
+                "No: teachers need only what the first lesson requires; a one-page quick-start guide respects their workload.",
                 "Yes: practising on real devices surfaces problems early.",
                 "Yes: it helps teachers explain the pilot honestly to pupils.",
                 "Yes: clear expectations make fidelity measurable and fair.",
@@ -4113,7 +4126,11 @@ Notice what is missing: no per-pupil league tables, no "least active learners" l
 Even aggregate data can identify people when groups are small. If a weekly report shows "class 7F: 1 learner used the tool", everyone in the room may know who that was. **Small-cell suppression** hides counts below a threshold, often called *k*. A threshold of 5 is common in education reporting, though the right value depends on context and your organisation's policy.
 
 :::example A suppressed weekly report
+This example and the exercise use short labels such as 7F so you can follow them easily. In a real pilot, each class would appear under its random class code.
+
 Raw distinct-learner counts for week 3: class 7F 24, class 7G 3, class 8B 0. With k = 5, the report shows 7F as 24, 7G as "fewer than 5" and 8B as "fewer than 5". A zero is suppressed too, because "nobody used it" can be as revealing as "one person did", and because consistent rules are harder to reverse-engineer than ad hoc ones. The monitoring question (is 7G using the tool?) is still answered: barely, which prompts a check-in with the teacher.
+
+A real report must start from the class list, so that a class with no sessions at all still appears.
 :::
 
 ## Incident handling
@@ -4167,7 +4184,9 @@ Responding to a quiet week by adding more tracking. If usage drops, the answer i
 - \`learners\` is the number of **distinct** learners for that class and week, or \`null\` when that number is below \`k\`.
 - \`suppressed\` is \`true\` when the count was hidden.
 
-Sort rows by \`classCode\` alphabetically, then by \`week\` ascending.`,
+Sort rows by \`classCode\` alphabetically, then by \`week\` ascending.
+
+The sample data uses short labels such as \`"7F"\` in place of random class codes, so the output is easy to check.`,
             starter: `const sessions = [
   { classCode: "7F", week: 3, learnerId: "learner-0001" },
   { classCode: "7F", week: 3, learnerId: "learner-0002" },
@@ -4257,14 +4276,14 @@ function weeklyUsage(sessions, k) {
               type: "single",
               prompt: "Your team discovers that a file of pseudonym mappings was sent to the wrong person. In a school pilot where the school is the controller, what is your first duty?",
               options: [
-                "Wait to see whether anyone complains",
+                "Record it in the risk register and report it at the next weekly check-in",
                 "Notify the regulator yourself within 72 hours without telling the school",
                 "Email all affected families directly to apologise and explain",
                 "Contain it and tell the school without undue delay",
               ],
               answer: 3,
               feedback: [
-                "Delay breaks the requirement to notify without undue delay.",
+                "Recording it is right, but waiting for the next check-in breaks the duty to notify without undue delay.",
                 "Regulator notification is the controller's decision and duty.",
                 "Communication with families is the school's decision.",
                 "Correct: as processor you contain and notify the controller, which assesses whether to notify the regulator.",
@@ -4357,14 +4376,14 @@ const learners = suppressed ? null : count;`,
               "Send pupils reminder notifications at home",
               "Talk to the teacher in the weekly check-in and look at class-level data and support logs",
               "Add screen recording for that school",
-              "Remove the school from the pilot",
+              "Leave the school's data out of the analysis until usage recovers",
             ],
             answer: 1,
             feedback: [
               "Home notifications are a new intervention and may not be appropriate.",
               "Correct: a conversation usually explains a routine breaking down, with no extra data collection.",
               "Screen recording is invasive, outside the DPIA and unlikely to explain the cause.",
-              "Dropping sites with problems hides evidence and biases results.",
+              "Leaving out weeks with problems hides evidence and biases results.",
             ],
             explain: "Proportionate monitoring escalates to conversation, not surveillance.",
           },
@@ -4422,7 +4441,7 @@ Before you interpret outcomes, you need to know what was actually delivered. **I
 Fidelity changes how you read results. If outcomes did not improve but most classes ran only a third of the planned checks, the pilot has not tested the theory of change; it has tested a much weaker version of it. Conversely, adaptations are not always failures: a teacher who ran the check at the end of lessons instead of the start may have found a better fit. Record adaptations and the reasons for them.
 
 :::example Dosage by class
-Over eight teaching weeks, each class planned 16 checks. Delivered: 7F 15, 7G 9, 8B 4, 8C 13. Dosage is delivered divided by planned: 0.94, 0.56, 0.25 and 0.81. With bands of high (0.8 or more), medium (0.5 to under 0.8) and low (under 0.5), two classes are high, one medium and one low. Class 8B's outcomes say little about the tool, because the class barely received it. The check-in log explains why: the class's lessons moved to a room without devices in week 3.
+Short labels such as 7F stand in for the random class codes here and in the exercise. Over eight teaching weeks, each class planned 16 checks. Delivered: 7F 15, 7G 9, 8B 4, 8C 13. Dosage is delivered divided by planned: 0.94, 0.56, 0.25 and 0.81. With bands of high (0.8 or more), medium (0.5 to under 0.8) and low (under 0.5), two classes are high, one medium and one low. Class 8B's outcomes say little about the tool, because the class barely received it. The check-in log explains why: the class's lessons moved to a room without devices in week 3.
 :::
 
 :::warning Common mistake
@@ -4906,14 +4925,14 @@ def hedges_g(a, b):
               type: "single",
               prompt: "Why is an effect size computed from the same pupils' baseline and end scores not \"the tool's effect size\"?",
               options: [
-                "Because it usually comes out negative",
+                "Because it comes out smaller than the tool's real effect, so it undersells the pilot",
                 "Because an effect size needs two independent groups and cannot be computed from one group's scores",
                 "It includes ordinary learning, testing effects and other changes over time, not just the tool",
                 "Because baseline scores are confidential",
               ],
               answer: 2,
               feedback: [
-                "It is usually positive, which is part of why it misleads.",
+                "It more often flatters the tool, because ordinary learning over the same weeks is counted in.",
                 "They can be computed, but they measure something different.",
                 "Correct: without a comparison group, the change mixes many causes.",
                 "Confidentiality is not the issue.",
@@ -5138,7 +5157,7 @@ function cohensKappa(coderA, coderB) {
           },
           {
             type: "code",
-            prompt: "Complete the difference-in-differences calculation.",
+            prompt: "Complete the difference-in-differences calculation. The group means are pilotPre, pilotPost, comparisonPre and comparisonPost.",
             language: "javascript",
             code: "const did = (pilotPost - pilotPre) - (____);",
             accept: ["comparisonPost - comparisonPre", "comparisonPost-comparisonPre"],
@@ -5626,7 +5645,7 @@ function costPerLearnerPerYear(plan) {
           },
           {
             type: "code",
-            prompt: "Complete the condition so that a failed gate leads to no-go.",
+            prompt: "Complete the condition so that a failed gate leads to no-go. failedGates is an array of the ids of the gates that failed.",
             language: "javascript",
             code: "if (____ || metOrNear < total / 2) decision = \"no-go\";",
             accept: [
@@ -6008,7 +6027,7 @@ Return:
 
 **3. Responsible foundations.** The school is usually the controller. Keep a data inventory, minimise and pseudonymise, and complete a mini-DPIA. Target WCAG 2.2 AA from day one with testable acceptance criteria. Design out safeguarding risks, separate the lawful basis from research consent and assent, seek ethics advice and start procurement early.
 
-**4. Architecture and build.** Choose the simplest architecture that meets the pilot's needs; record decisions in ADRs. Use event ids, an outbox and idempotent storage. Write an event-logging plan where every event serves an indicator, enforced with an allow-list. Use class-level, deterministic feature flags with a kill switch. Keep the core feature in pure, well-tested functions.
+**4. Architecture and build.** Choose the simplest architecture that meets the pilot's needs; record decisions in ADRs. Use event ids, an outbox and idempotent storage. Write an event-logging plan where every event serves a named indicator, pilot question or tool function, enforced with an allow-list. Use class-level, deterministic feature flags with a kill switch. Keep the core feature in pure, well-tested functions.
 
 **5. Quality and testing.** Test where errors would harm learners or evidence. Pair automated accessibility checks with manual testing. Rehearse in a real classroom, rate findings by severity and launch only through the readiness gate. Validate the pipeline with seeded synthetic data and plan failure modes.
 
@@ -6162,7 +6181,7 @@ Return:
           {
             type: "fill",
             prompt: "Revealing who someone is through a combination of details, without naming them, is called ____ identification.",
-            accept: ["indirect"],
+            accept: ["indirect", "jigsaw"],
             explain: "Indirect identification happens when details such as \"the only all-girls school in the trust\" point to a specific person or school.",
           },
           {
@@ -6171,14 +6190,14 @@ Return:
             options: [
               "The raw pupil-level dataset",
               "A clear account of the results in a form they can understand",
-              "Nothing; academic audiences come first",
+              "A promise of the full report once the conference is over",
               "A copy of the slides the team will present",
             ],
             answer: 1,
             feedback: [
               "Pupil-level data should not be distributed.",
               "Correct: participants should hear results first.",
-              "Participants contributed their time and data and deserve to know first.",
+              "Participants gave their time and data, so they should hear the results before the conference, not after it.",
               "Conference slides are written for researchers; participants need an account in a form they can understand.",
             ],
             explain: "Ethical sharing puts participants first and uses formats they can understand.",
@@ -6231,7 +6250,8 @@ Use synthetic identifiers such as \`learner-0042\` everywhere. Never collect rea
       "The risk register scores at least six risks as likelihood x impact, and every risk has an owner, a mitigation and a trigger",
       "The data inventory lists every stored field with category, purpose and retention, and contains no direct identifiers; the mini-DPIA covers the four Article 35(7) elements",
       "The core feature is implemented as pure functions with at least eight automated unit tests that pass, including edge cases",
-      "Every logged event is listed in an event-logging plan that names the indicator it serves, and an allow-list validator rejects unplanned fields",
+      "Every logged event is listed in an event-logging plan that names the indicator, pilot question or tool function it serves, and an allow-list validator rejects unplanned fields",
+      "Teacher views require sign-in, a class code alone never gives access to results, and the server checks on every request which class the caller may read or write; a local-only prototype documents this design instead",
       "The prototype meets WCAG 2.2 AA for its core tasks as shown by an automated check plus a documented keyboard and screen reader test, and an accessibility statement is published with it",
       "The evaluation reports fidelity by class before outcomes, and any effect size is reported with an interval and claim language matched to the design",
       "The final report applies the pre-registered rules, states the resulting decision, lists limitations with consequences, includes total cost of ownership and describes the exit or next iteration",
@@ -6276,6 +6296,7 @@ Use synthetic identifiers such as \`learner-0042\` everywhere. Never collect rea
           "All unit tests pass from a single command",
           "Sending an event with an unplanned field is rejected",
           "Turning the kill switch off disables the flagged feature for every class",
+          "A request for another class's summary is refused by the server, or a local-only prototype documents how a server would refuse it",
         ],
       },
       {
@@ -6283,7 +6304,7 @@ Use synthetic identifiers such as \`learner-0042\` everywhere. Never collect rea
         title: "Quality, usability and readiness",
         description: "Run accessibility checks, a usability test with at least three participants and a classroom-style rehearsal, then pass the readiness gate. On the core path, the accessibility checks are required and the usability test and rehearsal are stretch goals.",
         checks: [
-          "Findings are rated 0 to 4 and all severity 3 and 4 findings are fixed or justified",
+          "Full path: usability findings are rated 0 to 4 and all severity 3 and 4 findings are fixed or justified",
           "Seeded synthetic data runs through the whole pipeline and the quality report matches the injected problems",
           "The readiness gate shows no blockers on the launch date",
         ],
@@ -6334,6 +6355,11 @@ Use synthetic identifiers such as \`learner-0042\` everywhere. Never collect rea
         name: "Forbidden field is rejected",
         steps: "Send an event to the validator that includes a field named pupilName in addition to the required fields.",
         expected: "The event is rejected with an error naming the forbidden field, and nothing is stored.",
+      },
+      {
+        name: "Another class's results are refused",
+        steps: "Sign in as the teacher of one class and request the summary of a second class. Then request a summary with only a class code and no sign-in. For a local-only prototype, walk through both requests in your documented design.",
+        expected: "The server refuses both requests and returns no results. A local-only prototype's design says which check refuses each one.",
       },
       {
         name: "Kill switch works",
@@ -6392,17 +6418,17 @@ Use synthetic identifiers such as \`learner-0042\` everywhere. Never collect rea
       {
         criterion: "Engineering quality",
         levels: {
-          excellent: "Lean architecture with ADRs; core logic in pure functions with thorough edge-case tests; event plan enforced by an allow-list; idempotent sync; class-level flags with a kill switch.",
-          proficient: "Working prototype with passing unit tests, an event plan and a flag; some edge cases or decisions are undocumented.",
-          developing: "Prototype is fragile or untested; logging is unplanned or collects unnecessary data.",
+          excellent: "Lean architecture with ADRs; core logic in pure functions with thorough edge-case tests; event plan enforced by an allow-list; idempotent sync; access to results checked on the server for each class, or that design fully documented for a local-only prototype; class-level flags with a kill switch.",
+          proficient: "Working prototype with passing unit tests, an event plan, a flag and access checks for results (or their documented design); some edge cases or decisions are undocumented.",
+          developing: "Prototype is fragile or untested; logging is unplanned or collects unnecessary data; or a class code alone opens results.",
         },
       },
       {
         criterion: "Quality assurance and pilot operations",
         levels: {
-          excellent: "Usability findings are severity-rated and fixed; readiness gate is applied; pipeline validated with seeded synthetic data; monitoring uses suppression; support and incidents are logged and handled.",
-          proficient: "Usability testing and a readiness check are done; monitoring and support exist but are partly informal.",
-          developing: "No usability testing or readiness gate; data quality is unchecked; support is ad hoc.",
+          excellent: "Usability findings are severity-rated and fixed; readiness gate is applied; pipeline validated with seeded synthetic data; monitoring uses suppression; support and incidents are logged and handled. Core path: judge only the accessibility checks, the readiness gate and pipeline validation with seeded synthetic data.",
+          proficient: "Usability testing and a readiness check are done; monitoring and support exist but are partly informal. Core path: the accessibility checks and readiness gate are done, but the synthetic data validation is partial.",
+          developing: "No usability testing or readiness gate; data quality is unchecked; support is ad hoc. Core path: no accessibility check or readiness gate, or data quality is unchecked.",
         },
       },
       {

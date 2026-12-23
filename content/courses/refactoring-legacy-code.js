@@ -266,14 +266,17 @@ This map is worth more than the hours it took. It shows where the defect can and
 
 ## Scratch refactoring
 
-Sometimes a function is too tangled to understand by reading. Feathers suggests **scratch refactoring**: on a throwaway branch, rename variables, extract pieces into functions and delete dead branches, purely to understand the code. You are allowed to break things, because you will throw the branch away.
+Sometimes a function is too tangled to understand by reading. Feathers suggests **scratch refactoring**: in a throwaway copy, rename variables, extract pieces into functions and delete dead branches, purely to understand the code. You are allowed to break things, because you will throw the copy away. A Git **worktree** is a handy throwaway copy: a second checkout of the same repository in its own folder.
 
 \`\`\`bash
-git switch -c scratch/understand-points
+git worktree add --detach ../scratch-points
+cd ../scratch-points
 # rename, extract and delete freely to understand the code
-git switch main
-git branch -D scratch/understand-points
+cd -
+git worktree remove --force ../scratch-points   # deletes the folder and every edit in it
 \`\`\`
+
+A scratch branch alone is not enough. Uncommitted edits follow you when you switch back to \`main\`, even if you then delete the branch.
 
 What you keep is the understanding and your notes, never the code. Making real changes needs the safety net from Module 2.
 
@@ -303,7 +306,7 @@ The last probe teaches you something no comment said: codes are case-sensitive. 
 
 ## Keep notes as you go
 
-Keep a running file, such as \`NOTES.md\` in your scratch branch or a personal document. Write down:
+Keep a running file, such as \`NOTES.md\`, outside the scratch copy so it survives when you delete that copy. Write down:
 
 - the question you are answering;
 - the map of hops, with file names;
@@ -320,7 +323,7 @@ These notes become the module README you write in Module 6.
 - Exploring alone for days. Ask a colleague for a twenty-minute tour; your map tells you what to ask.`,
           keyTerms: [
             { term: "Entry point", definition: "A place where control enters the program from outside, such as a route, job or event handler." },
-            { term: "Scratch refactoring", definition: "Refactoring on a throwaway branch purely to understand code, then discarding the changes." },
+            { term: "Scratch refactoring", definition: "Refactoring in a throwaway copy purely to understand code, then discarding the changes." },
             { term: "Probe", definition: "A small call to existing code with chosen inputs to observe what it really does." },
           ],
           exercise: {
@@ -333,7 +336,7 @@ These notes become the module README you write in Module 6.
               "Follow one request hop by hop and sketch the call map with file names",
               "Probe the suspect function with a few chosen inputs in a scratch script",
               "Record surprises and open questions in your notes",
-              "Discard the scratch branch and start the real change with tests in place",
+              "Discard the scratch work and start the real change with tests in place",
             ],
             explain: "A question tells you where to start and stop. The entry point gives you the door, tracing gives you the map, probes confirm behaviour, and notes keep the knowledge. Scratch work is thrown away before real changes begin.",
           },
@@ -510,7 +513,7 @@ A smell is a prompt to look, not an order to change. A long function that is a f
               prompt: "Two functions look nearly identical, but one formats invoices for tax law and the other formats packing slips for the warehouse. What is the best default?",
               options: [
                 "Merge them now: duplicated code is always a smell",
-                "Keep them separate for now",
+                "Keep them separate, even though the code looks similar",
                 "Delete the packing-slip function and use the invoice one",
                 "Add a boolean flag to one function and remove the other",
               ],
@@ -559,7 +562,7 @@ A smell is a prompt to look, not an order to change. A long function that is a f
               "The code is scheduled for removal next month",
               "You are applying an urgent fix during an outage",
               "You need to add a feature to it this week",
-              "It is messy and you happen to have a free afternoon this week",
+              "It changes every week and you have time set aside for it now",
               "There are no tests and no way to check the result yet",
             ],
             answers: [0, 1, 4],
@@ -567,7 +570,7 @@ A smell is a prompt to look, not an order to change. A long function that is a f
               "Correct. Effort on code you are about to delete is wasted.",
               "Correct. During an incident, make the smallest fix and improve the code later.",
               "Upcoming change is the strongest reason *to* refactor, often before adding the feature.",
-              "Spare time is not a reason by itself; refactor where change is coming.",
+              "Code that changes often, with time available to improve it, is a good moment to refactor, not a reason to wait.",
               "Correct. Build a safety net first. Refactoring without one is just editing.",
             ],
             explain: "Postpone refactoring when the code is going away, when you are firefighting, or when you can't yet verify behaviour. Upcoming change is the main reason to do it.",
@@ -582,10 +585,10 @@ A smell is a prompt to look, not an order to change. A long function that is a f
             type: "debug",
             prompt: "This label function shows feature envy, but it also has a bug: the postcode is missing from the output. Click the faulty line.",
             language: "javascript",
-            code: "function deliveryLabel(order) {\n  var a = order.customer.address;\n  var parts = [a.street, a.city];\n  return parts.join(\", \") + \" \" + a.country;\n}\nconsole.log(deliveryLabel({ customer: { address: { street: \"9 Elm St\", city: \"York\", postcode: \"YO1 6GA\", country: \"UK\" } } }));",
+            code: "function deliveryLabel(order) {\n  var a = order.customer.address;\n  var fields = [\"street\", \"city\", \"country\"];\n  return fields.map(function (f) { return a[f]; }).join(\", \");\n}\nconsole.log(deliveryLabel({ customer: { address: { street: \"9 Elm St\", city: \"York\", postcode: \"YO1 6GA\", country: \"UK\" } } }));",
             answerLine: 3,
-            fix: "var parts = [a.street, a.city, a.postcode];",
-            explain: "The parts array leaves out a.postcode, so the label omits it. Moving this function onto the address object would also fix the feature envy.",
+            fix: "var fields = [\"street\", \"city\", \"postcode\", \"country\"];",
+            explain: "The list of fields leaves out postcode, so the label omits it. The return line prints whatever the list names, so it is correct as it is. Moving this function onto the address object would also fix the feature envy.",
           },
           {
             type: "order",
@@ -636,7 +639,7 @@ A smell is a prompt to look, not an order to change. A long function that is a f
           ],
           body: `You need to change a shipping-cost function that nobody fully understands. There is no specification, and the people who wrote it have left. You can't write tests for what the code *should* do, because nobody knows. But you can write tests for what it *does* do today.
 
-That is a **characterisation test**, a term from Michael Feathers. It describes current behaviour, right or wrong, so that you notice if a change alters it. General test design, unit tests and test-driven development are covered in [Software Testing and Debugging](#/course/testing-debugging). This lesson is about the technique specific to legacy code.
+That is a **characterisation test**, a term from Michael Feathers. It describes current behaviour, right or wrong, so that you notice if a change alters it. This lesson is about the technique specific to legacy code. It doesn't cover general test design or test-driven development, and the examples use a tiny check helper, so you don't need a test runner to follow along.
 
 ## The recipe
 
@@ -724,6 +727,34 @@ console.log("fingerprint " + fingerprint(lines.join("\\n")));
 \`\`\`
 
 In a real project you would save \`lines\` to a file, commit it, and have the test compare the new output with the saved file line by line, so a failure shows exactly which cases changed. The fingerprint here is just a compact way to show "same or different".
+
+This Node script makes the line-by-line comparison. Two sample lines stand in for the full \`lines\` array:
+
+\`\`\`javascript
+// golden.test.js  save or replace the master: node golden.test.js --update
+var fs = require("fs");
+
+function compareWithMaster(lines, file) {
+  if (process.argv.includes("--update")) {
+    fs.writeFileSync(file, lines.join("\\n") + "\\n");
+    console.log("saved " + lines.length + " cases");
+    return;
+  }
+  var saved = fs.readFileSync(file, "utf8").trimEnd().split(/\\r?\\n/);
+  var changed = 0;
+  for (var i = 0; i < Math.max(saved.length, lines.length); i++) {
+    if (saved[i] === lines[i]) continue;
+    changed++;
+    console.log("saved: " + saved[i] + "\\n  now: " + lines[i]);
+  }
+  console.log(changed + " cases changed");
+  if (changed > 0) process.exitCode = 1; // makes the test run fail
+}
+
+compareWithMaster(["2|UK|true => 9.5", "31|UK|true => 0"], "golden.txt");
+\`\`\`
+
+Run it once with \`--update\` and commit \`golden.txt\`. After that, run it without the flag, which only compares. Use \`--update\` again only for a deliberate behaviour change, never to make a refactoring pass.
 
 Choose inputs on purpose. Use the boundaries you can see in the code (2 kg, 30 kg), each branch (every zone, express on and off), and odd values real data contains (lower case, zero, empty).
 
@@ -868,7 +899,7 @@ console.log(isHappyHour(fixedClock(2026, 3, 6, 16, 59)));
 
 Tests can now probe the boundaries (16:59, 17:00, 18:59, 19:00) on any day, at any time.
 
-One trap: \`getHours()\` and \`getDay()\` use the *local* time zone of the machine. A test that builds a date from a UTC string such as \`"2026-03-06T17:30:00Z"\` can pass on your laptop and fail on a build server in another zone. Build test dates in the same way the code reads them, or make the zone explicit.
+One trap: \`getHours()\` and \`getDay()\` use the *local* time zone of the machine. A test that builds a date from a UTC string such as \`"2026-03-06T17:30:00Z"\` can pass on your laptop and fail on a build server in another zone. Build test dates in the same way the code reads them, or make the zone explicit. A date-only string such as \`new Date("2026-06-01")\` is also read as midnight UTC. For local midnight, use \`new Date(2026, 5, 1)\` (months count from 0).
 
 Randomness gets the same treatment. Pass in the random function, and in tests give it a fixed sequence:
 
@@ -1108,7 +1139,7 @@ Treat sprout and wrap as stopgaps that buy time:
 ## Common mistakes
 
 - Sprouting a function and not testing it, which gives you all the cost and none of the safety.
-- Wrapping a function and forgetting a second entry point that calls the old name, such as another module that imported it directly.
+- Wrapping a function but missing a path that reaches the old body directly, such as a reference captured before you replaced the function. That path skips the new behaviour.
 - Passing half the legacy function's local variables into the sprout. That is a sign the sprout belongs at a different point in the code.`,
           keyTerms: [
             { term: "Sprout method", definition: "Writing new behaviour as a separate, tested function and calling it from legacy code with a minimal edit." },
@@ -1338,16 +1369,18 @@ The output is identical, which is the definition of a refactoring. But now the d
 ## The commit rhythm
 
 \`\`\`bash
+# extract subtotal(), run the tests, then:
 git add -p
 git commit -m "Refactor: extract subtotal() from receipt()"
-# run tests, make the next move
+# extract deliveryFee(), run the tests, then:
 git commit -am "Refactor: extract deliveryFee() from receipt()"
+# inline the delivery variable, run the tests, then:
 git commit -am "Refactor: inline delivery variable in receipt()"
 \`\`\`
 
 Small commits give you three things:
 
-- **A cheap undo.** If a step breaks a test and the cause isn't obvious within a minute or two, don't debug it. Run \`git restore --staged --worktree .\` to throw away the uncommitted step, staged or not, then try a smaller one. Delete any new file the step created, because restore leaves untracked files alone.
+- **A cheap undo.** If a step breaks a test and the cause isn't obvious within a minute or two, don't debug it. Run \`git restore --staged --worktree .\` to throw away the uncommitted step, staged or not, then try a smaller one. Run \`git status\` first: this permanently discards *every* uncommitted change under the current folder, not only the last step. Delete any new file the step created, because restore leaves untracked files alone.
 - **Reviewable history.** Each commit does one named thing, so a reviewer can check it quickly. Module 6 covers this.
 - **A natural stopping point.** You can stop after any commit and the code is better than before.
 
@@ -1364,7 +1397,7 @@ When \`book(start, end, timezone, guests, roomType)\` appears in several places 
 - Migrate callers one at a time, committing as you go.
 - Remove the old parameters when nothing uses them.
 
-The final step is the expand/contract idea from Module 5, applied to a single function.
+Together, these steps are the expand/contract idea from Module 5, applied to a single function.
 
 ## Common mistakes
 
@@ -1390,6 +1423,7 @@ The final step is the expand/contract idea from Module 5, applied to a single fu
               { name: "serviceCharge is 5% from 10", check: "serviceCharge(20) === 1" },
               { name: "invoiceTotal is unchanged", check: "invoiceTotal({ items: [{ price: 4, qty: 3, discount: 2 }, { price: 10, qty: 1 }] }) === 21" },
               { name: "small orders unchanged", check: "invoiceTotal({ items: [{ price: 3, qty: 2 }] }) === 6" },
+              { name: "invoiceTotal uses both new functions", check: "/\\blineTotal\\b/.test(String(invoiceTotal)) && /\\bserviceCharge\\b/.test(String(invoiceTotal))" },
             ],
             hints: [
               "Move the two lines that compute `line` into lineTotal(item) and return it.",
@@ -1513,7 +1547,7 @@ A chain of \`if\`/\`else if\` that maps a key to a value is data pretending to b
 \`\`\`javascript
 var DELIVERY_DAYS = { standard: 5, express: 2, sameDay: 0 };
 function deliveryDays(service) {
-  if (!(service in DELIVERY_DAYS)) throw new Error("Unknown service: " + service);
+  if (!Object.hasOwn(DELIVERY_DAYS, service)) throw new Error("Unknown service: " + service);
   return DELIVERY_DAYS[service];
 }
 console.log(deliveryDays("express"));
@@ -1527,7 +1561,9 @@ try {
 // Unknown service: drone
 \`\`\`
 
-Be careful what happens with an unknown key. The old chain might have fallen through to a default \`else\`. Your table must reproduce that exactly, or you change behaviour. Pin the unknown-key case before you refactor. Also prefer \`in\` or \`hasOwnProperty\` over a truthiness check here: \`sameDay\` maps to \`0\`, which is falsy, so \`if (!DELIVERY_DAYS[service])\` would wrongly reject it.
+Be careful what happens with an unknown key. The old chain might have fallen through to a default \`else\`. Your table must reproduce that exactly, or you change behaviour. Pin the unknown-key case before you refactor.
+
+Check for the key itself with \`Object.hasOwn(table, key)\`, or \`hasOwnProperty\` in older code. A truthiness check is wrong here: \`sameDay\` maps to \`0\`, which is falsy, so \`if (!DELIVERY_DAYS[service])\` would reject it. The \`in\` operator accepts \`sameDay\`, but it also matches names every object inherits, so \`"toString" in DELIVERY_DAYS\` is true.
 
 ## Replace conditional with polymorphism
 
@@ -1574,18 +1610,19 @@ Fowler's refactoring **replace conditional with polymorphism** gives each type i
             type: "code",
             language: "javascript",
             title: "Turn a rate chain into a table",
-            prompt: "Rewrite `vatRate(country)` as a lookup table called `VAT_RATES` plus a short function. Keep every existing result, including the error for unknown countries. Then add Norway: `\"NO\"` has a rate of 0.25. (The rates are simplified for the exercise.)",
+            prompt: "Rewrite `vatRate(country)` as a lookup table, a plain object called `VAT_RATES`, plus a short function. Keep every existing result, including the error for unknown countries. Then add Norway: `\"NO\"` has a rate of 0.25. (The rates are simplified for the exercise.)",
             starter: "function vatRate(country) {\n  if (country == \"UK\") return 0.2;\n  else if (country == \"DE\") return 0.19;\n  else if (country == \"FR\") return 0.2;\n  else if (country == \"CH\") return 0.081;\n  else throw new Error(\"No VAT rate for \" + country);\n}",
-            solution: "var VAT_RATES = { UK: 0.2, DE: 0.19, FR: 0.2, CH: 0.081, NO: 0.25 };\nfunction vatRate(country) {\n  if (!Object.prototype.hasOwnProperty.call(VAT_RATES, country)) throw new Error(\"No VAT rate for \" + country);\n  return VAT_RATES[country];\n}",
+            solution: "var VAT_RATES = { UK: 0.2, DE: 0.19, FR: 0.2, CH: 0.081, NO: 0.25 };\nfunction vatRate(country) {\n  if (!Object.hasOwn(VAT_RATES, country)) throw new Error(\"No VAT rate for \" + country);\n  return VAT_RATES[country];\n}",
             tests: [
               { name: "existing rates unchanged", check: "vatRate('UK') === 0.2 && vatRate('DE') === 0.19 && vatRate('FR') === 0.2 && vatRate('CH') === 0.081" },
               { name: "Norway added", check: "vatRate('NO') === 0.25" },
               { name: "rates live in a table", check: "typeof VAT_RATES === 'object' && VAT_RATES.DE === 0.19" },
               { name: "unknown country still throws", check: "(function () { try { vatRate('XX'); return false; } catch (e) { return e.message === 'No VAT rate for XX'; } })()" },
+              { name: "inherited names such as toString still throw", check: "(function () { try { vatRate('toString'); return false; } catch (e) { return e.message === 'No VAT rate for toString'; } })()" },
             ],
             hints: [
               "Declare `var VAT_RATES = { UK: 0.2, ... }` at the top.",
-              "Check membership with hasOwnProperty, then return VAT_RATES[country].",
+              "Check membership with Object.hasOwn(VAT_RATES, country), then return VAT_RATES[country].",
             ],
           },
           check: [
@@ -1612,8 +1649,8 @@ Fowler's refactoring **replace conditional with polymorphism** gives each type i
               prompt: "Which refactoring fits best?",
               scenario: "The same `switch (plan)` with cases free, pro and team appears in billing, limits, the settings page and the export job. Product wants to add an enterprise plan.",
               options: [
-                "Replace the switches with one object per plan, all sharing the same methods",
-                "Add a fifth case to each switch",
+                "Replace the switches with one object per plan",
+                "Add a fourth case to each switch",
                 "Convert each switch to an if/else chain",
                 "Add guard clauses at the top of each function",
               ],
@@ -1680,6 +1717,8 @@ console.log(basket.equals(Money.of(0.3)));
 
 Storing whole cents as integers avoids the drift, and rounding happens in one place, which you can test and change once. A real implementation would also carry a currency and refuse to add pounds to euros.
 
+Two warnings. First, \`Money\` can't repair a number that is already slightly too low: \`Money.of(1.005)\` is still 100 cents, because \`1.005 * 100\` is \`100.49999999999999\`. Where amounts enter the system, read them as integer cents or parse them from text. Second, if any total shown to a user changes, that is a behaviour change, not a refactoring. Pin the old total, then commit the change separately.
+
 Introduce it gradually. Start where money enters the system, convert at that boundary, and let \`Money\` spread inwards one function per commit. Callers that still expect numbers can use \`.cents / 100\` until they are migrated.
 
 ## Encapsulate collections
@@ -1718,7 +1757,7 @@ console.log(basket.items().join(", "));
 // tea
 \`\`\`
 
-Now every change goes through a method you can find, test and add rules to.
+Now every change goes through a method you can find, test and add rules to. Check the callers first, though. One that edits the returned array, or keeps it and expects to see later additions, will behave differently with a copy.
 
 ## Removing global mutable state
 
@@ -1816,13 +1855,13 @@ Remove them in safe steps:
             language: "javascript",
             code: "var DAYS = { standard: 5, express: 2 };\nfunction deliveryDays(service) {\n  return DAYS[service];\n}\nconsole.log(deliveryDays(\"express\"));\nconsole.log(deliveryDays(\"pallet\"));",
             answerLine: 3,
-            fix: "return service in DAYS ? DAYS[service] : 3;",
+            fix: "return Object.hasOwn(DAYS, service) ? DAYS[service] : 3;",
             explain: "The old chain fell through to a default of 3. The table must reproduce that default, or the refactoring changes behaviour. A characterisation test for an unknown key would have caught it.",
           },
           {
             type: "scenario",
             prompt: "What should you do with the rounding issue?",
-            scenario: "Halfway through extracting functions from `invoiceTotal`, you notice the service charge rounds 0.125 down to 0.12 where the finance team says it should be 0.13.",
+            scenario: "Halfway through extracting functions from `invoiceTotal`, you notice that an invoice of 20.70 gets a service charge of 1.03. The finance team says half pennies round up, so 5% of 20.70, which is 1.035, should be charged as 1.04.",
             options: [
               "Fix the rounding in the current refactoring commit",
               "Revert the whole refactoring branch and report the bug instead",
@@ -1845,7 +1884,7 @@ Remove them in safe steps:
               "Extracting a loop into a function named subtotal",
               "Replacing a nested if pyramid with equivalent guard clauses",
               "Changing an unknown-country default from 0 to an error",
-              "Returning a copy of an internal array that no caller modifies",
+              "Returning a copy of an internal array to callers that only read its length",
               "Raising the free-delivery threshold from 40 to 45",
             ],
             answers: [0, 1, 3],
@@ -1853,7 +1892,7 @@ Remove them in safe steps:
               "Correct. The code moves; results stay the same.",
               "Correct. Equivalent guard clauses produce the same outputs for every input.",
               "Callers that got 0 now get an error, so behaviour changes.",
-              "Correct. If no caller modifies the array, returning a copy changes nothing they can observe.",
+              "Correct. A copy has the same length, so these callers can't observe any difference.",
               "That changes prices for customers: a behaviour change.",
             ],
             explain: "A refactoring preserves observable behaviour. Changing defaults, errors or business thresholds is a behaviour change, even when it is small.",
@@ -1863,7 +1902,7 @@ Remove them in safe steps:
             prompt: "Complete the guard clause so unpaid orders return 0 before the main path.",
             language: "javascript",
             code: "function refund(order) {\n  if (!order) return 0;\n  if (____) return 0;\n  return order.total;\n}\nconsole.log(refund({ paid: false, total: 10 }) + refund({ paid: true, total: 10 }));",
-            accept: ["!order.paid", "order.paid === false", "order.paid == false"],
+            accept: ["!order.paid", "!(order.paid)", "order.paid === false", "order.paid == false", "order.paid !== true", "order.paid != true", "false === order.paid", "!order.paid === true", "!Boolean(order.paid)"],
             explain: "The guard returns early for unpaid orders, leaving the main path, returning the total, unnested.",
           },
           {
@@ -1988,7 +2027,7 @@ There are two candidate fixes: convert to numbers inside \`itemCount\`, or conve
 - Make the fix, and watch it pass.
 - Commit the fix on its own, separate from any refactoring, with a message that explains the cause.
 
-General testing and debugging technique is taught in [Software Testing and Debugging](#/course/testing-debugging). What is special about legacy code is that you often have to build the reproduction harness yourself, using the seams from Module 2.
+This loop works on any code. What is special about legacy code is that you often have to build the reproduction harness yourself, using the seams from Module 2.
 
 ## Common mistakes
 
@@ -2118,7 +2157,7 @@ cat > /tmp/bisect-check.sh <<'EOF'
 #!/bin/sh
 # exit 0 = good, 1 = bad, 125 = skip
 npm ci --silent || exit 125
-node scripts/check-birthday-bonus.js
+node /tmp/check-birthday-bonus.js
 EOF
 chmod +x /tmp/bisect-check.sh
 
@@ -2127,17 +2166,17 @@ git bisect run /tmp/bisect-check.sh
 git bisect reset
 \`\`\`
 
-Two details matter. Keep the check script **outside the repository**, or untracked, so checking out old commits doesn't change or delete it. And make install or build failures exit with 125, so a broken build is skipped instead of being marked as the bug.
+Two details matter. Keep the script, *and every check file it runs*, **outside the repository**. A check committed later than the bug doesn't exist in older commits. Node then exits with 1, and Git blames an innocent commit. And make install or build failures exit with 125, so a broken build is skipped instead of being marked as the bug.
 
-The check itself is usually a tiny characterisation test: call the function with a fixed clock (Module 2) and exit 1 if the birthday bonus lands in the wrong month.
+The check itself is usually a tiny characterisation test. Here, \`/tmp/check-birthday-bonus.js\` would load the code with \`require(process.cwd() + "/src/rewards.js")\`, call the function on a fixed date, and exit 1 if the birthday bonus lands in the wrong month. Old commits may not have the clock seam from Module 2 yet, so fix the date by replacing the global \`Date\` inside the check.
 
 ## Search history by content
 
 Bisect finds *when behaviour changed*. Sometimes you want *when code changed*:
 
 \`\`\`bash
-# Commits that added or removed the string getMonth
-git log -S"getMonth" --oneline -- src/rewards.js
+# Commits that added or removed the string Math.random
+git log -S"Math.random" --oneline -- src/rewards.js
 
 # Commits whose added or removed lines match a regular expression
 git log -G"birthday.*bonus" --oneline
@@ -2231,7 +2270,7 @@ Bisect needs a good commit and a reliable test. If the bug was always there, or 
           ],
           takeaways: [
             "git bisect binary-searches history; bisect run automates it with exit codes 0, 1–127 and 125.",
-            "Keep the bisect script outside the repository, and exit 125 when a commit can't be tested.",
+            "Keep the bisect script and its check outside the repository, and exit 125 when a commit can't be tested.",
             "git log -S, -G and -L search history by content.",
             "Blame shows the last change, not the reason; read the commit and its review.",
           ],
@@ -2260,20 +2299,21 @@ function trace(event, fields) {
   for (var key in fields) parts.push(key + "=" + fields[key]);
   logLines.push(parts.join(" "));
 }
-function shippingZone(country, postcode) {
+function shippingZone(country, postcode, orderId) {
   if (country == "UK" && /^(BT|IM|JE|GY)/.test(postcode)) {
-    trace("zone.branch", { branch: "uk-remote", postcode: postcode });
+    // area letters only: a full postcode can identify a household
+    trace("zone.branch", { branch: "uk-remote", area: postcode.slice(0, 2), order: orderId });
     return "UK-REMOTE";
   }
   if (country == "UK") return "UK";
   return "INTL";
 }
-shippingZone("UK", "LS2 7HY");
-shippingZone("UK", "BT1 1AA");
-shippingZone("FR", "75001");
+shippingZone("UK", "LS2 7HY", 1001);
+shippingZone("UK", "BT1 1AA", 1002);
+shippingZone("FR", "75001", 1003);
 console.log(logLines.join("\\n"));
 // Output:
-// zone.branch branch=uk-remote postcode=BT1 1AA
+// zone.branch branch=uk-remote area=BT order=1002
 \`\`\`
 
 After a week in production, counting \`zone.branch branch=uk-remote\` lines tells you whether the branch matters. If it fires a few hundred times a day, it is a live business rule that needs a characterisation test and a conversation with the product owner. If it never fires, you have evidence, though not proof, that it may be dead code. Module 5 covers deleting it safely.
@@ -2281,7 +2321,7 @@ After a week in production, counting \`zone.branch branch=uk-remote\` lines tell
 Good practice for investigative logging:
 
 - **Log facts the question needs, not everything.** Branch taken, key inputs and outputs, and an identifier to correlate events.
-- **Never log secrets or personal data.** Passwords, tokens, full card numbers, and often full addresses or emails must not reach logs. Log an order id instead of the customer's details.
+- **Never log secrets or personal data.** Passwords, tokens, full card numbers, and usually addresses, full postcodes and emails must not reach logs. Log an order id instead of the customer's details.
 - **Mark it temporary.** Put a ticket reference in the event name or a comment so it gets removed.
 
 Production logging, metrics and tracing as a system-wide discipline are covered in [Software Architecture and System Design](#/course/software-architecture-system-design). Here, logging is a microscope you point at one question.
@@ -2407,9 +2447,10 @@ Between logs, assertions and the characterisation tests from Module 2, you can a
           },
           {
             type: "fill",
-            prompt: "During git bisect run, a script exit code of ____ tells Git to skip the current commit.",
-            accept: ["125", "exit 125"],
-            explain: "125 means the commit can't be tested. 0 is good, and 1–127 except 125 is bad.",
+            prompt: "A commit changed `round(total, 2)` to `round(total, 0)`. Searching with `git log -S\"round(\"` doesn't list it, because the number of `round(` calls stayed the same. Complete the search that does list it: `git log ____\"round\\(\" --oneline`.",
+            accept: ["-G", "G"],
+            caseSensitive: true,
+            explain: "-S lists commits that change how many times a string occurs. -G lists commits where any added or removed line matches the regular expression, so it catches an edited call.",
           },
           {
             type: "single",
@@ -2704,12 +2745,15 @@ Add the new form next to the old one. Nothing that exists today changes.
 ALTER TABLE customers ADD COLUMN postal_code TEXT;
 \`\`\`
 
-Next, deploy code that **writes both** columns on every insert and update, so new and edited rows stay in sync. Only once that is running everywhere, backfill the existing rows. If you backfill first, any row that old code edits in between keeps a stale \`postal_code\`, and the \`IS NULL\` filter will never revisit it.
+Next, deploy code that **writes both** columns on every insert and update, so new and edited rows stay in sync. Only once that is running everywhere, backfill the existing rows. If you backfill first, old code can still edit a row afterwards and leave its \`postal_code\` stale.
 
 \`\`\`sql
 -- Backfill existing rows (in batches on a large table)
-UPDATE customers SET postal_code = postcode WHERE postal_code IS NULL;
+UPDATE customers SET postal_code = postcode
+WHERE postal_code IS DISTINCT FROM postcode;
 \`\`\`
+
+\`IS DISTINCT FROM\` is a comparison that treats NULL as an ordinary value. MySQL writes it as \`NOT (postal_code <=> postcode)\`. A simpler \`WHERE postal_code IS NULL\` misses some rows. During the rollout, a new server can write both columns and an old server can then update only \`postcode\`. That row is stale but not NULL. Copying from \`postcode\` is safe at this point, because every writer still keeps it up to date.
 
 ## Migrate
 
@@ -2717,7 +2761,7 @@ Move every reader to the new column, one at a time, and deploy each move. Old an
 
 ## Contract
 
-When nothing reads the old column, stop writing it. Once that change has been deployed everywhere, remove it.
+When nothing reads the old column, stop writing it. Once that change has been deployed everywhere, remove it. If the old column is \`NOT NULL\` without a default, relax that constraint before you stop writing it, or every new insert will fail.
 
 \`\`\`sql
 -- Contract: only after every reader and writer has moved
@@ -2771,7 +2815,7 @@ If the only user of a function is in the same file, and one commit can change bo
 ## Common mistakes
 
 - Combining expand and contract in one deployment, which recreates the original problem.
-- Forgetting the backfill, so old rows have an empty new column.
+- Forgetting the backfill, or filling only the empty rows, so some rows have a missing or stale new column.
 - Never contracting, so the schema keeps both columns forever and new developers can't tell which is real.
 - Writing only the new column during migration, so old code reading the old column sees stale data.`,
           keyTerms: [
@@ -2789,9 +2833,10 @@ If the only user of a function is in the same file, and one commit can change bo
               "Backfill postal_code for existing rows in batches",
               "Move each reader to postal_code, one deployment at a time",
               "Confirm from logs and code search that nothing reads postcode",
-              "Stop writing postcode, then drop the column",
+              "Stop writing postcode, and wait until that is deployed everywhere",
+              "Drop the postcode column",
             ],
-            explain: "Expand first: add the column, dual-write and backfill. Migrate readers while both columns stay in sync. Contract only after evidence that the old column is unused.",
+            explain: "Expand first: add the column, dual-write and backfill. Migrate readers while both columns stay in sync. Contract only after evidence that the old column is unused. Stop the writes in one deployment and drop the column in a later one, because servers running the previous version still write to it.",
           },
           check: [
             {
@@ -3062,10 +3107,10 @@ Deleting code is the most satisfying refactoring, and it is safe when you have e
             type: "debug",
             prompt: "This flag check should let the kill switch override everything, but QA users still get the feature after it is killed. Click the faulty line.",
             language: "javascript",
-            code: "function isEnabled(flag, userId, bucketOf) {\n  if (flag.allow.indexOf(userId) >= 0) return true;\n  if (flag.killed) return false;\n  return bucketOf(userId) < flag.percent;\n}\nvar flag = { allow: [\"qa-1\"], killed: true, percent: 50 };\nconsole.log(isEnabled(flag, \"qa-1\", function () { return 10; }));",
+            code: "function isEnabled(flag, userId, bucketOf) {\n  if (flag.allow.indexOf(userId) >= 0) return true;\n  return !flag.killed && bucketOf(userId) < flag.percent;\n}\nvar flag = { allow: [\"qa-1\"], killed: true, percent: 50 };\nconsole.log(isEnabled(flag, \"qa-1\", function () { return 10; }));",
             answerLine: 2,
             fix: "if (flag.allow.indexOf(userId) >= 0 && !flag.killed) return true;",
-            explain: "The allow-list check returns true before the kill switch is consulted. A kill switch must win over every other rule, including allow-lists.",
+            explain: "The allow-list check returns true without looking at the kill switch, which only the rollout line respects. A kill switch must win over every other rule, including allow-lists.",
           },
           {
             type: "single",
@@ -3284,7 +3329,7 @@ Refactoring only helps a team if the team can trust it. That trust comes from ho
 
 A commit should either change behaviour or change structure, not both.
 
-- **Refactoring commits** claim "no behaviour change". The reviewer checks that claim: are the tests unchanged, and do they still pass?
+- **Refactoring commits** claim "no behaviour change". The reviewer checks that claim: are the expected values in the tests unchanged, and do they still pass?
 - **Behaviour commits** claim "this is what changes". The reviewer checks the new tests and the reasoning.
 
 Mixed commits make both checks impossible. Many teams mark the difference in the subject line:
@@ -3292,7 +3337,7 @@ Mixed commits make both checks impossible. Many teams mark the difference in the
 \`\`\`bash
 git commit -m "Refactor: extract tierMultiplier() from calcPoints()"
 git commit -m "Refactor: replace tier if-chain with TIER_RATES table"
-git commit -m "Fix: award birthday bonus in the birthday month (getMonth is 0-based)"
+git commit -m "Fix: charge remote delivery for lower-case postcodes (match was case-sensitive)"
 git commit -m "Feature: double points on produce during promotions"
 \`\`\`
 
@@ -3302,7 +3347,7 @@ The same rule applies to pull requests. A common sequence is: first a pull reque
 
 Small pull requests get better reviews. There is no magic number, but a reviewer should be able to understand the whole change in one sitting. Ways to keep refactors small:
 
-- **Split by refactoring.** One pull request extracts functions; the next introduces the value object.
+- **Split by refactoring.** One pull request extracts functions; the next introduces the value object. When each builds on the previous one, they are called **stacked pull requests**.
 - **Split by area.** Migrate callers module by module, as in branch by abstraction.
 - **Separate mechanical changes.** A pure rename or reformat across 80 files is huge but easy to review if it is *only* that. Say so in the description and keep it apart from anything else. Add bulk formatting commits to \`.git-blame-ignore-revs\` (Module 4).
 
@@ -3319,9 +3364,9 @@ previewPoints.
 
 What changed (no behaviour change intended):
 - extract tierMultiplier(tier)
-- calcPoints and previewPoints both call it
-- previewPoints silver rate kept at 1.2 (pinned,
-  see open question below)
+- calcPoints calls it for every tier
+- previewPoints calls it too, but keeps an explicit
+  silver rate of 1.2 (pinned, see open question)
 
 How verified:
 - characterisation tests unchanged, all passing
@@ -3337,7 +3382,7 @@ Notice the honest open question. A refactor that preserves a suspicious behaviou
 
 As a reviewer, check:
 
-- Did any test change? In a pure refactoring, tests should be untouched, apart from new ones.
+- Did any test change? In a pure refactoring, expected values should be untouched. A rename or a new parameter can change how a test calls the code, but not what it asserts.
 - Is anything *missing*? A deleted branch is a behaviour change unless it was dead, so ask for the evidence.
 - Are defaults, error messages, rounding and ordering preserved? These are easy to change by accident.
 - Do the names make the code clearer? That is usually the point of the refactor.
@@ -3358,7 +3403,7 @@ Splitting has a cost too. A three-line rename and the one-line fix that needed i
 - Updating characterisation tests to match new output without explaining why.
 - A description that says only "cleanup".`,
           keyTerms: [
-            { term: "Pure refactoring commit", definition: "A commit that changes structure only, with unchanged tests that still pass." },
+            { term: "Pure refactoring commit", definition: "A commit that changes structure only: the tests still pass and none of their expected values change." },
             { term: "Mechanical change", definition: "A large but uniform change, such as a rename or reformat, that is easy to review when kept separate." },
             { term: "Stacked pull requests", definition: "A sequence of small pull requests where each builds on the previous one." },
           ],
@@ -3384,17 +3429,17 @@ Splitting has a cost too. A three-line rename and the one-line fix that needed i
               options: [
                 "Whether the new names follow the style guide",
                 "Whether the diff is under 200 lines",
-                "Whether existing tests were changed",
+                "Whether any test's expected value changed",
                 "Whether the author is senior enough",
               ],
               answer: 2,
               feedback: [
                 "Names matter, but they don't tell you whether behaviour changed.",
                 "Size affects how hard the review is, not whether behaviour changed.",
-                "Correct. Edited tests in a pure refactor suggest behaviour changed.",
+                "Correct. An edited expected value in a pure refactor suggests behaviour changed.",
                 "Seniority doesn't make a change safe; evidence does.",
               ],
-              explain: "The claim of a pure refactoring is \"no behaviour change\". Unchanged, passing tests are the evidence, so changed tests are the first thing to question.",
+              explain: "The claim of a pure refactoring is \"no behaviour change\". Passing tests with unchanged expected values are the evidence, so question any edited test first. A new name or parameter in a call is fine; a new expected value is not.",
             },
             {
               type: "scenario",
@@ -3645,7 +3690,7 @@ Documents rot unless updating them is part of normal work. Add "README and decis
             prompt: "Write the \"How verified\" section of a pull-request description for a pure refactoring that extracted tier rules from `calcPoints`.",
             modelAnswer: "How verified: the existing characterisation tests for calcPoints and previewPoints are unchanged and all pass. The golden master of 240 generated orders produces identical output before and after. No tests were edited; two new unit tests cover the extracted tierMultiplier function directly. The silver preview rate of 1.2 was preserved on purpose and is noted as an open question.",
             keyPoints: [
-              "Existing tests unchanged and passing",
+              "Existing tests passing with no expected value changed",
               "Golden master or broad comparison shows identical output",
               "New tests only for the extracted function",
               "Any deliberately preserved oddity is named",
@@ -3661,6 +3706,13 @@ Documents rot unless updating them is part of normal work. Add "README and decis
 
 1. **A bug report.** "My birthday bonus arrived a month late." Customers with December birthdays say they never get it at all.
 2. **A feature request.** During a "Produce Week" promotion window, produce items should earn double points. The promotion has a start and end date set by marketing.
+
+Marketing has agreed these rules for Produce Week:
+
+- Both dates are included, as whole days in local time.
+- During the window, each produce line's amount counts twice towards the points subtotal.
+- Everything after the subtotal works as it does today: coupon, rounding down, tier multiplier, Double Points Tuesday and bonuses. So a bronze customer who buys one produce item at 10 on a Tuesday inside the window earns 40 points instead of 10, if no coupon or bonus applies.
+- The basket preview does not change in this release. Record that as a decision.
 
 Your job is to rescue the module the way this course teaches. Pin its behaviour, introduce seams, refactor in small committed steps, fix the bug in its own commit, add the feature with sprout or wrap, and leave documentation behind. The result is a portfolio piece: a repository whose history tells the story.
 
@@ -3771,13 +3823,14 @@ function summaryText(customer) {
 
 - A Git repository whose history shows: the original file; characterisation tests; seams; a series of small refactoring commits; one bug-fix commit; one feature commit.
 - A test suite that runs with one command and is deterministic: the same result on any day, at any time, in any time zone.
-- \`rewards/README.md\` and \`DECISIONS.md\` (at least three entries).
+- \`src/README.md\` and \`src/DECISIONS.md\`, next to the module (at least three decision entries).
 - A short before/after table: longest function length in lines, the number of places each business rule is defined, and the cyclomatic complexity of \`calcPoints\` as reported by a linter or counted by hand.
 
 ## Rules of engagement
 
 - Refactoring commits must not change any pinned expected value. Passing a fixed clock or random source into an existing test is fine; changing what it asserts is not.
 - Behaviour you think is wrong but are not asked to fix gets pinned, named and recorded in \`DECISIONS.md\`, not silently changed. Look closely at \`previewPoints\`, coupons larger than the basket, and \`redeem\` for a customer with no \`points\` field.
+- The audit log records UTC timestamps. If your test clock is built from local time, compare the timestamp with \`clock.now().toISOString()\` instead of pinning the literal text.
 - Use any test runner you like. Plain assertion scripts are fine.`,
     requirements: [
       "The original rewards.js is the first commit, unchanged",
@@ -3786,8 +3839,8 @@ function summaryText(customer) {
       "Refactoring happens in at least six small commits, each with passing tests and no change to any pinned expected value",
       "Tier multipliers and the item-exclusion rules are each defined in exactly one place, or any deliberate difference is pinned and recorded in DECISIONS.md",
       "The birthday-bonus defect is fixed in a single commit that adds a failing regression test first and explains the cause in its message",
-      "Produce Week double points is added with sprout or wrap, has its own tests, and uses the injected clock for the promotion window",
-      "The repository includes rewards/README.md, DECISIONS.md with at least three entries, and a before/after metrics table",
+      "Produce Week double points follows the agreed rules in the brief, is added with sprout or wrap, has its own tests, and uses the injected clock for the promotion window",
+      "The repository includes src/README.md, src/DECISIONS.md with at least three entries, and a before/after metrics table",
     ],
     milestones: [
       {
@@ -3873,6 +3926,11 @@ function summaryText(customer) {
         steps: "Promotion window 1 to 7 June 2026. Bronze customer with produce 10 x 1 and bakery 5 x 1, random source 0.9, clock on 3 June 2026 and then on 8 June 2026.",
         expected: "Produce counts double inside the window: 25 points on 3 June. Outside it: 15 points on 8 June. Neither date is a Tuesday.",
       },
+      {
+        name: "Produce Week stacks with the existing rules",
+        steps: "Same promotion window, items and random source. First run: the bronze customer on Tuesday 2 June 2026. Second run: a gold customer with a fixed coupon of 5 on Wednesday 3 June 2026.",
+        expected: "50 points on the Tuesday: (20 + 5) x 2. 30 points for the gold customer: (20 + 5 - 5) x 1.5.",
+      },
     ],
     rubric: [
       {
@@ -3886,7 +3944,7 @@ function summaryText(customer) {
       {
         criterion: "Refactoring discipline",
         levels: {
-          excellent: "Many small, well-named commits; characterisation tests never change during refactoring; each commit passes.",
+          excellent: "Many small, well-named commits; no pinned expected value changes during refactoring; each commit passes.",
           proficient: "Mostly small commits with passing tests; one or two mix concerns.",
           developing: "Large commits mixing refactoring and behaviour change, or tests edited to make refactors pass.",
         },
@@ -4040,23 +4098,36 @@ function summaryText(customer) {
       },
       {
         type: "code",
-        prompt: "Complete the lookup so a delivery service mapped to 0 days is still found.",
+        prompt: "A customer has switched the newsletter off, so its saved setting is `false`. Complete the condition so that saved value is returned, and only a setting that isn't in the table throws an error.",
         language: "javascript",
-        code: "var DAYS = { standard: 5, sameDay: 0 };\nfunction days(service) {\n  if (!(____)) throw new Error(\"unknown \" + service);\n  return DAYS[service];\n}\nconsole.log(days(\"sameDay\"));",
-        accept: ["service in DAYS", "DAYS.hasOwnProperty(service)", "Object.prototype.hasOwnProperty.call(DAYS, service)"],
-        explain: "Checking for the key, with in or hasOwnProperty, accepts falsy values such as 0. A truthiness check on DAYS[service] would reject sameDay.",
+        code: "var SAVED = { newsletter: false, theme: \"dark\" };\nfunction setting(name) {\n  if (!(____)) throw new Error(\"unknown \" + name);\n  return SAVED[name];\n}\nconsole.log(setting(\"newsletter\"));",
+        accept: [
+          "Object.hasOwn(SAVED, name)",
+          "SAVED.hasOwnProperty(name)",
+          "Object.prototype.hasOwnProperty.call(SAVED, name)",
+          "name in SAVED",
+          "Object.keys(SAVED).includes(name)",
+          "Object.keys(SAVED).indexOf(name) >= 0",
+          "Object.keys(SAVED).indexOf(name) !== -1",
+          "SAVED[name] !== undefined",
+          "SAVED[name] != undefined",
+          "SAVED[name] != null",
+          "typeof SAVED[name] !== \"undefined\"",
+          "typeof SAVED[name] !== 'undefined'",
+        ],
+        explain: "Object.hasOwn(SAVED, name) asks whether the key exists, so a saved false is kept. A truthiness check on SAVED[name] would treat the customer's choice as missing. The in operator also works here, but it accepts inherited names such as toString.",
       },
       {
         type: "order",
-        prompt: "Order the commands for a manual git bisect session.",
+        prompt: "A regression appeared somewhere in the last 300 commits, and some of those commits no longer build. Order the steps for an automated search.",
         items: [
-          "git bisect start HEAD v2.3.0",
-          "Test the commit that Git has checked out",
-          "Run git bisect good or git bisect bad for it",
-          "Repeat until Git names the first bad commit",
-          "git bisect reset",
+          "Write a check outside the repository that exits 125 when the build fails",
+          "Before bisecting, confirm the check passes on the good commit and fails on the bad one",
+          "Run git bisect start with the bad commit, then the good commit",
+          "Run git bisect run with the check",
+          "Note the commit Git names, then run git bisect reset",
         ],
-        explain: "Start the session with the bad and good commits, test and mark each commit Git checks out until it names the first bad one, then reset.",
+        explain: "The check must survive old checkouts and skip commits that can't be built. Trying it on both ends first proves it can tell good from bad. Then start the session, let Git run the search, and reset when you have the answer.",
       },
       {
         type: "single",
@@ -4154,9 +4225,9 @@ function summaryText(customer) {
       },
       {
         type: "fill",
-        prompt: "A place where you can change what code does without editing the code at that place is called a ____.",
-        accept: ["seam", "a seam"],
-        explain: "Michael Feathers coined the term. A parameter or an injected object, chosen at the call site, is the most common kind of seam in JavaScript.",
+        prompt: "`new ReportJob(mailer)` calls `mailer.send()` in three of its methods. A test passes in a fake mailer that records messages, and `ReportJob` itself is not edited. Feathers calls this kind of seam an ____ seam.",
+        accept: ["object", "object seam", "an object seam"],
+        explain: "The code calls a method on an object, and you choose which object to pass in. The place where the job is constructed is the enabling point.",
       },
       {
         type: "short",

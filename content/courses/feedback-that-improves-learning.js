@@ -94,6 +94,11 @@ The capstone asks you to audit real feedback comments, redesign your approach ar
       url: "https://doi.org/10.1111/j.2044-8279.1988.tb00874.x",
       note: "The well-known single experiment comparing comments, grades, and grades with comments; read it to see what it did and did not test",
     },
+    {
+      title: "Double, McGrane & Hopfenbeck (2020), The impact of peer assessment on academic performance",
+      url: "https://doi.org/10.1007/s10648-019-09510-3",
+      note: "A meta-analysis of control group studies; the direct evidence on whether peer assessment improves performance",
+    },
   ],
   glossary: [
     {
@@ -279,7 +284,7 @@ Sam's rewrite cites two readings and says the hypothesis was supported. The comm
                 category: "Feedback in Ramaprasad's sense",
               },
               {
-                text: "A detailed comment sheet is returned on the last day of term and goes straight into a bag",
+                text: "A pupil reads a detailed comment, says it is helpful, and hands in the next essay with nothing changed",
                 category: "Information only (not yet used)",
               },
               {
@@ -432,17 +437,17 @@ The redesign keeps the information but points attention at the task.
               type: "single",
               prompt: "A colleague says: \"Research shows feedback is one of the most powerful things we can do, so we should give pupils as much as possible.\" Which response best reflects the evidence?",
               options: [
-                "Agreed: the reviews show that every increase in the amount of feedback leads to more learning, whatever its type",
+                "Agreed: the average effect is positive, so increasing the amount is the surest way to get more of that benefit",
                 "Feedback helps on average, but effects vary widely and many interventions reduce performance, so type matters more than amount",
-                "The research only applies to adults in workplaces, so it tells us nothing about feedback in schools",
-                "The reviews show feedback has no reliable effect on average, so marking time would be better spent planning lessons",
+                "Partly agreed: more is better as long as the comments are positive, because criticism is what causes the harm",
+                "The results vary so much between studies that the research cannot guide how a teacher should give feedback",
               ],
               answer: 1,
               feedback: [
                 "This ignores the large variation and the substantial share of interventions that reduced performance.",
                 "Correct: the average is positive, but the spread is large and over a third of interventions in one major review reduced performance.",
-                "Wisniewski et al. (2020) focused on educational feedback, so the research does apply to schools.",
-                "This overcorrects. The average effect is positive; the issue is variability.",
+                "Being positive is not enough. Praise about the person carries no task information.",
+                "This overcorrects. The variation has patterns, such as what the feedback draws attention to.",
               ],
               explain: "Both major reviews report a positive average with large variation. The practical lesson is to design feedback carefully and check its effect.",
             },
@@ -451,17 +456,17 @@ The redesign keeps the information but points attention at the task.
               scenario: "An online maths platform adds a new feature. After each quiz it tells learners their percentile rank compared with all other users, with a trophy for the top 10%. It gives no information about which questions were wrong.",
               prompt: "Based on Kluger and DeNisi (1996), what is the most likely risk?",
               options: [
-                "The main risk is visual: the trophy graphic will distract learners from the questions on the next quiz",
-                "There is little risk, because competing for the trophy will push all learners to work harder and learn faster",
+                "Learners near the bottom may lose motivation, while those near the top gain as much as they would from comments",
+                "Competing for the trophy will raise effort, and the extra effort will make up for the missing detail",
                 "Attention shifts to the self and to rank, so the feedback may work less well or may even lower performance",
-                "There is no real risk, because any feedback on quiz performance is better than receiving none at all",
+                "The percentile is precise, so learners can use it to work out which topics they need to revise",
               ],
               answer: 2,
               feedback: [
-                "Visual distraction is minor compared with the shift of attention to self and the lack of task information.",
-                "Competition motivates some people some of the time, but this design gives no information about how to improve.",
+                "Top-ranked learners get no task information either, so there is no reason to expect them to gain as much.",
+                "Competition motivates some people some of the time, but effort without information about errors is poorly directed.",
                 "Correct: rank information directs attention to the self and gives no task information to act on.",
-                "Over a third of interventions in the review reduced performance, so feedback is not automatically better than none.",
+                "A rank says how you compare with others, not which questions or topics went wrong.",
               ],
               explain: "Rankings and trophies point attention at the self and at comparison with others, and they carry no information about the task. That is the profile of feedback that tends to work least well.",
             },
@@ -694,16 +699,16 @@ Dev fixes the earth wire straight away. Next week he follows the diagram and add
             scenario: "A school introduces stickers and \"Star of the Week\" certificates as its main form of feedback on homework. Teachers stop writing comments because \"the stickers motivate them more\".",
             prompt: "What does Wisniewski, Zierer and Hattie (2020) suggest about this change?",
             options: [
-              "Stickers and written comments have much the same effect on learning, so the change makes little difference",
-              "Feedback has no reliable average effect in schools, so swapping comments for stickers changes nothing",
-              "Rewards are the most effective form of feedback, because motivation matters more than information about the task",
+              "Stickers and comments are both feedback, so either should give a similar average benefit if used often",
+              "The change should help if the stickers raise motivation, because motivated pupils will find their own errors",
+              "Rewards work well for homework, while information-rich comments matter mainly in tests and examinations",
               "Praise and rewards tend to work less well than information-rich feedback, so dropping comments loses useful information",
             ],
             answer: 3,
             feedback: [
               "The meta-analysis distinguishes between types of feedback and finds differences.",
-              "It found a positive average effect, with large variation.",
-              "The meta-analysis points the other way.",
+              "Motivation alone does not tell a pupil what was wrong or what to do about it.",
+              "The meta-analysis does not support this split. Information-rich feedback worked better than simple rewards.",
               "Correct: their meta-analysis found information-rich feedback worked better than simple rewards, punishment or praise.",
             ],
             explain: "Information-rich feedback tells learners what to change. Stickers and certificates carry little task information.",
@@ -724,17 +729,17 @@ Dev fixes the earth wire straight away. Next week he follows the diagram and add
             scenario: "A sales manager gives weekly feedback to new staff in a team meeting by reading out who closed the most and fewest deals. Performance among the lowest performers drops further over the next month.",
             prompt: "Which explanation fits the research in this module best?",
             options: [
-              "Low performers cannot benefit from any kind of feedback, so their decline was going to happen anyway",
+              "The weakest staff need feedback more often than weekly, so the gap between meetings lets errors settle",
               "It directs attention to the self and social standing, not to how to improve at the task",
               "The feedback was too specific about each salesperson's technique, which overloaded the weakest staff",
-              "Feedback always takes several months to have an effect, so a one-month dip is expected at first",
+              "A short dip is usual while staff adjust to a new target, and results should recover by themselves",
             ],
             answer: 1,
             feedback: [
-              "Nothing in the research suggests that low performers cannot benefit from task-focused feedback.",
+              "More frequent ranking would still carry no information about how to improve.",
               "Correct: public rankings point attention at the self and contain no information about how to improve.",
               "The feedback contained no information about technique at all.",
-              "There is no general rule like this, and the drop is better explained by where the feedback directs attention.",
+              "Nothing supports waiting it out, and the drop fits where the feedback directs attention.",
             ],
             explain: "Kluger and DeNisi (1996) found that feedback directing attention to the self tends to be less effective and can reduce performance.",
           },
@@ -986,7 +991,7 @@ He drops five minor comments about spelling. The student's revision fixes all th
             categories: ["Vague or unactionable", "Verification only", "Elaborated and actionable"],
             items: [
               {
-                text: "\"Needs more depth.\"",
+                text: "\"A well-organised and interesting answer, but the analysis could be much stronger.\"",
                 category: "Vague or unactionable",
               },
               {
@@ -1036,16 +1041,16 @@ He drops five minor comments about spelling. The student's revision fixes all th
               type: "single",
               prompt: "A tutor has found fourteen issues in a student's draft. Following Shute's guideline about manageable units, what should the tutor do?",
               options: [
-                "Comment only on spelling, because it is the easiest issue for the student to fix straight away",
-                "List all fourteen issues in full so the student has complete information about the draft",
-                "Mention none of the issues and give a grade instead, so the student is not discouraged",
+                "Start with the issues that are quickest to fix, so the student gains confidence and keeps going",
+                "List the fourteen issues in order of page number, so the student can work through the draft",
+                "Summarise the draft's quality in one overall comment, so the student can find the issues",
                 "Prioritise the two or three highest-impact issues, so the student is not overwhelmed",
               ],
               answer: 3,
               feedback: [
-                "Spelling may be easiest, but it is unlikely to be the highest-value change.",
+                "The quickest fixes are often surface points and may not be the highest-value changes.",
                 "Fourteen issues at once can overwhelm the student, who may fix the easy ones and miss the important ones.",
-                "A grade gives almost no information about how to improve.",
+                "One overall comment gives no location or action, so the student has little to work with.",
                 "Correct: a small number of high-value, actionable points is more likely to be used.",
               ],
               explain: "Manageable units means giving feedback in amounts the learner can process and act on, prioritised by impact.",
@@ -1075,7 +1080,7 @@ Butler (1988) ran an experiment with school pupils in which work was returned wi
 - **grades only**;
 - **grades together with comments**.
 
-Pupils who received comments alone kept up their interest and performance better than those in the other two conditions. Strikingly, adding a grade to the comments did not give the best of both: the grades-plus-comments group did not do as well as the comments-only group.
+Pupils who received comments alone kept up their interest and performance better than those in the other two conditions. Strikingly, adding a grade to the comments did not give the best of both: the grades-plus-comments group did not do as well as the comments-only group. The study involved 132 fifth and sixth grade pupils of high or low school achievement. It reported one exception: high achievers given grades kept up high interest and convergent thinking while they expected further grades.
 
 The study's title frames this as **task-involving** versus **ego-involving** evaluation. One reading is that comments focused pupils on the task, while grades, with or without comments, focused them on how they compared, which is a form of attention to the self.
 
@@ -1180,17 +1185,17 @@ Imagine Ms Okafor, head of an English department, reviewing her marking policy. 
               scenario: "A school leader reads about Butler (1988) and announces that from Monday no teacher may give any grade on any work in any subject, citing \"the research\".",
               prompt: "What is the most balanced response?",
               options: [
-                "Grades should be given more often, not less, so pupils always know exactly where they stand",
-                "The study should be ignored, because research from the 1980s no longer applies to schools",
+                "Keep grades as they are, and add longer comments so that pupils get both kinds of information",
+                "Set the study aside, because a finding from the 1980s is unlikely to hold in a modern classroom",
                 "The study supports trialling comment-first marking, but one experiment cannot justify a universal ban",
-                "The leader is right, because the research has settled the question for every subject and age",
+                "Adopt the ban, because a controlled experiment shows cause and so the result will carry over",
               ],
               answer: 2,
               feedback: [
-                "Nothing in the evidence suggests more grades would help.",
+                "In the study, grades with comments did not do as well as comments alone.",
                 "Age alone does not make a study wrong; its design and context matter more.",
                 "Correct: the finding is useful, but a single study should inform a trial, not a sweeping rule.",
-                "One experiment is not conclusive evidence for every subject and age.",
+                "An experiment can show cause in its own setting without showing that the result holds for other ages and subjects.",
               ],
               explain: "Butler (1988) is a plausible, influential finding that fits wider evidence about attention to the self, but it is one study. A careful trial is a better response than a blanket ban.",
             },
@@ -1226,14 +1231,14 @@ Imagine Ms Okafor, head of an English department, reviewing her marking policy. 
               "Explain what Test 3 checks and give a hint about the likely cause of failure",
               "Replace the message with \"Keep trying, you can do it!\" to keep learners motivated",
               "Add a ranking of how many attempts each learner needed, so they can see where they stand",
-              "Remove the message entirely so that learners have to work out the problem themselves",
+              "Delay the pass or fail result by an hour, so that learners think before they resubmit",
             ],
             answer: 0,
             feedback: [
               "Correct: elaborated, task-focused feedback gives learners something to act on.",
               "Encouragement contains no information about the error.",
               "Rankings draw attention to the self, not the task.",
-              "Removing information makes random guessing more likely, not less.",
+              "A delay adds no information about the error, so the changes are likely to stay random.",
             ],
             explain: "Shute recommends elaborated, specific, task-focused feedback. Explaining what the test checks turns verification into usable information.",
           },
@@ -1314,6 +1319,8 @@ Imagine Ms Okafor, head of an English department, reviewing her marking policy. 
 
 Shute (2008) reviewed the research on formative feedback and concluded that the best timing depends on the task and the learner. There is no single rule that immediate is always better, or that delay is always better. That conclusion is itself the main finding: anyone who tells you there is one correct timing for all feedback is going beyond the evidence.
 
+Shute also gave guidelines. Use immediate feedback for tasks that are difficult for the learner, at least at first, and to help them retain procedures and concepts. Consider delayed feedback for tasks that are relatively simple for them, and where the aim is transfer to new situations. Her review also reports that high-achieving learners may benefit from delay. "Difficult" means difficult for this learner, not just long or open-ended.
+
 What you can do is reason from what each kind of timing offers.
 
 ## The case for immediate feedback
@@ -1331,7 +1338,7 @@ Metcalfe (2017) reviewed research on learning from errors and found that errors 
 Delayed feedback arrives later: at the end of a task, the next day, or after a draft is complete.
 
 - **It gives learners a chance to check their own work first.** If feedback always arrives instantly, learners may stop monitoring their own performance and rely on the system. Some delay leaves room for self-checking, which builds what Carless and Boud (2018) call making judgements.
-- **It suits complex tasks.** In an essay or design project, commenting on every sentence as it is written can interrupt thinking. Feedback on a complete draft lets the learner see the whole.
+- **It can suit large, whole-product tasks, if the learner can already manage them.** In an essay or design project, commenting on every sentence as it is written can interrupt thinking. Feedback on a complete draft lets the learner see the whole.
 - **It can act as another retrieval opportunity.** When feedback comes later, the learner has to recall what they did and why, which may itself help memory. This idea is plausible but less directly tested.
 
 ## Reasoning about a particular case
@@ -1339,8 +1346,8 @@ Delayed feedback arrives later: at the end of a task, the next day, or after a d
 Ask three questions:
 
 1. **Could practising an error now cause harm or entrenchment?** If yes, lean towards immediate.
-2. **Is the learner a novice who may get stuck?** If yes, lean towards immediate, or at least early.
-3. **Is self-checking a goal, and is the task complex enough to judge as a whole?** If yes, consider some delay, but make sure the feedback still comes while it can be used.
+2. **Is the task difficult for this learner, so that they may get stuck?** If yes, lean towards immediate, or at least early.
+3. **Is self-checking a goal, can the learner already manage the task, and does the work need to be judged as a whole?** If yes, consider some delay, but make sure the feedback still comes while it can be used.
 
 Whatever the timing, feedback that arrives after the learner can no longer act on it is unlikely to help much.
 
@@ -1349,15 +1356,15 @@ Whatever the timing, feedback that arrives after the learner can no longer act o
 Imagine Farah, who designs an online course for new pharmacy assistants. It has two kinds of activity.
 
 1. **Dosage calculation drills.** Learners do twenty short calculations. An unnoticed error in method could be repeated in every item and, at work, could be serious. Farah gives immediate feedback after each item, with a short explanation of the correct method.
-2. **A case-study write-up.** Learners write a 400-word response to a customer scenario. Farah asks them to check it against a three-point checklist first, then submit. Feedback comes the next day, with time set aside to revise.
+2. **A case-study write-up.** Learners write a 400-word response to a customer scenario. By this point they have practised shorter responses and can manage the task. Farah asks them to check it against a three-point checklist first, then submit. Feedback comes the next day, with time set aside to revise.
 
-Her timing differs because the tasks differ. In both, the learner gets feedback while they can still use it.
+Her timing differs because the tasks differ, and so does how ready the learners are for each one. In both, the learner gets feedback while they can still use it.
 
 ## Real-world applications
 
 - **Language learning apps:** Immediate correction on vocabulary items, but end-of-lesson feedback on a short spoken response.
 - **Workplace safety training:** Immediate correction during a practical drill on equipment.
-- **University writing:** Delayed feedback on a full draft, with a revision deadline that follows soon after.
+- **University writing:** Delayed feedback on a full draft, once students can manage the task, with a revision deadline that follows soon after.
 
 ## Common misconceptions
 
@@ -1403,7 +1410,7 @@ Her timing differs because the tasks differ. In both, the learner gets feedback 
                 category: "Lean towards some delay",
               },
               {
-                text: "A complex design project where comments on each step would interrupt the learner's thinking",
+                text: "A design project well within the learner's skills, where comments on each step would interrupt their thinking",
                 category: "Lean towards some delay",
               },
               {
@@ -1411,11 +1418,11 @@ Her timing differs because the tasks differ. In both, the learner gets feedback 
                 category: "Lean towards immediate",
               },
               {
-                text: "Students who are learning to check their own solutions before asking for help",
+                text: "Students who can already solve these problems and are learning to check their own solutions",
                 category: "Lean towards some delay",
               },
             ],
-            explain: "Immediate feedback helps where errors could be practised or cause harm, and where novices may get stuck. Some delay can help where self-checking is a goal or the work needs to be judged as a whole. In every case, feedback should still arrive while the learner can use it.",
+            explain: "Immediate feedback helps where errors could be practised or cause harm, and where novices may get stuck. Some delay can help where the learner can already manage the task, and self-checking is a goal or the work needs to be judged as a whole. In every case, feedback should still arrive while the learner can use it.",
           },
           check: [
             {
@@ -1441,17 +1448,17 @@ Her timing differs because the tasks differ. In both, the learner gets feedback 
               type: "single",
               prompt: "A colleague insists that all feedback should be given immediately because \"the research says so\". What is the best response?",
               options: [
-                "Immediate feedback is only for adults, so it should not be used with younger learners",
+                "Agree for classroom work, since quick feedback keeps the attempt and correction close",
                 "Shute's review found the best timing depends on the task and the learner, so no single rule fits",
-                "Timing has no effect on learning at all, so feedback can be given whenever is convenient",
-                "The research says all feedback should be delayed by at least a day to strengthen long-term memory",
+                "Suggest that timing matters little, so feedback can be given when it suits the teacher",
+                "Suggest a delay of about a day instead, since that gives learners time to check their own work",
               ],
               answer: 1,
               feedback: [
-                "Nothing in the evidence supports an age-based rule like this.",
+                "That benefit is real for some tasks, but it does not make immediate feedback right for all classroom work.",
                 "Correct: Shute (2008) concluded that timing depends on the task and learner.",
                 "Timing can matter; it just doesn't follow a single rule.",
-                "This replaces one universal rule with another, which the evidence does not support.",
+                "Self-checking can be a reason to delay, but no fixed delay suits every task and learner.",
               ],
               explain: "The evidence does not support a universal timing rule. Reason from the task and the learner.",
             },
@@ -1459,7 +1466,7 @@ Her timing differs because the tasks differ. In both, the learner gets feedback 
           takeaways: [
             "The best timing of feedback depends on the task and the learner; there is no single rule.",
             "Immediate feedback helps where errors would be practised or novices get stuck.",
-            "Some delay can leave room for self-checking, but feedback must arrive while it can still be used.",
+            "Some delay can leave room for self-checking when learners can already manage the task, but feedback must arrive while it can still be used.",
           ],
         },
         {
@@ -1582,16 +1589,16 @@ The choice of form follows the task and the learner, not a fixed preference.
               prompt: "What is the main problem with this plan?",
               options: [
                 "Learning styles matching is unsupported; the form should suit the task and situation",
-                "Written feedback is always less effective than audio, so every pupil should get recordings",
-                "Pupils should receive no feedback until they have each identified their own learning style",
-                "Audio feedback is always less effective than written, so every pupil should get written comments",
+                "The teacher is guessing each pupil's style and should first test it with a short questionnaire",
+                "Recorded audio takes longer to make than writing, so the plan costs more time than it saves",
+                "The split should be by attainment instead, with audio for weaker pupils and writing for stronger",
               ],
               answer: 0,
               feedback: [
                 "Correct: learning styles matching is unsupported, so the plan rests on a myth.",
-                "This is the opposite general rule, and it is equally unsupported.",
-                "This would remove feedback entirely and still rests on the learning styles idea.",
-                "No general rule like this is supported by evidence.",
+                "A better measure of style does not help, because matching feedback to style is the unsupported step.",
+                "Audio is not necessarily slower, and time is not the main fault in this plan.",
+                "Attainment alone does not decide the form. The task and what the learner needs to do with the feedback matter.",
               ],
               explain: "Choose feedback form by the task and situation. Learning styles matching is unsupported.",
             },
@@ -1746,16 +1753,16 @@ The same task, the same instructor, but the feedback changes as Jo's knowledge g
               prompt: "A tutor notices that a group of beginners is getting most practice items wrong, even with detailed feedback. Based on Rosenshine (2012), what should the tutor consider first?",
               options: [
                 "The practice may be too hard; aim for about 80% success, with more guided practice",
-                "Stop giving feedback for a while, so the learners become independent and stop relying on it",
-                "Switch to self-regulation prompts only, so the learners learn to diagnose their own errors",
-                "Give even longer feedback on each wrong answer, so every misunderstanding is fully explained",
+                "Feedback may be arriving too soon; delay it so the learners have to work out their errors first",
+                "Task comments may be too narrow; add self-regulation prompts so learners diagnose their errors",
+                "The group may need more repetition; set a longer set of the same items with the same feedback",
               ],
               answer: 0,
               feedback: [
                 "Correct: Rosenshine suggests a high success rate during practice; feedback cannot fully compensate for tasks that are far too hard.",
-                "Removing support from struggling beginners is unlikely to help.",
+                "When a task is difficult for the learner, earlier help is usually the safer choice.",
                 "Beginners usually need task-level guidance before self-regulation prompts.",
-                "More feedback on an overly difficult task may not help much.",
+                "Repeating items that are far too hard mostly gives more practice of the errors.",
               ],
               explain: "Rosenshine recommends an optimal success rate of about 80% during practice. When most answers are wrong, adjust the task and the guidance, not just the feedback.",
             },
@@ -1777,15 +1784,15 @@ The same task, the same instructor, but the feedback changes as Jo's knowledge g
             options: [
               "Delayed feedback at the end of the term, to encourage self-reflection on technique",
               "Immediate feedback, so the faulty movement is not practised over and over",
-              "No feedback, so learners discover the right movement for themselves",
-              "Feedback only for those who ask for it, so others can work it out alone",
+              "Feedback at the end of the session, so that each swimmer can judge the stroke as a whole",
+              "Feedback after several lessons, so that swimmers have a chance to correct themselves first",
             ],
             answer: 1,
             feedback: [
               "This is far too late to stop the error becoming a habit.",
               "Correct: immediate feedback helps stop novices practising an error repeatedly.",
-              "Novices are unlikely to discover the correct movement unaided.",
-              "Learners who don't ask would keep practising the error.",
+              "A new stroke is difficult for beginners, and a session of faulty lengths rehearses the error.",
+              "Self-correction needs a picture of the right movement, which beginners may not have yet.",
             ],
             explain: "When novices are repeating an error, early correction prevents it from being practised many times.",
           },
@@ -1794,16 +1801,16 @@ The same task, the same instructor, but the feedback changes as Jo's knowledge g
             prompt: "What did Shute (2008) conclude about the timing of feedback?",
             options: [
               "The best timing depends on the task and the learner",
-              "Timing never matters as long as the feedback is detailed",
-              "Immediate feedback is always best, for every task",
-              "Delayed feedback is always best, because it aids retention",
+              "Timing matters much less than detail, so choose whichever is easier",
+              "Immediate feedback is better, and delay is a compromise on time",
+              "Delayed feedback is better, because it gives stronger retention",
             ],
             answer: 0,
             feedback: [
               "Correct: there is no single rule.",
               "Timing can matter; it just depends on context.",
-              "This is a common belief but not Shute's conclusion.",
-              "This is the opposite universal rule and equally unsupported.",
+              "Delay can be the better choice, for example for relatively simple tasks or to aid transfer.",
+              "Her guidelines also favour immediate feedback for difficult tasks and for retaining procedures and concepts.",
             ],
             explain: "Shute's review concluded that the best timing depends on the task and the learner.",
           },
@@ -1838,16 +1845,16 @@ The same task, the same instructor, but the feedback changes as Jo's knowledge g
             scenario: "A software company's onboarding course gives every developer, from interns to senior engineers, the same detailed step-by-step feedback on code exercises.",
             prompt: "Which change best reflects the expertise reversal effect?",
             options: [
-              "Remove feedback for everyone to save time, since all developers can read the documentation",
+              "Give both groups brief prompts, so that interns learn early to work out problems for themselves",
               "Give interns detailed explanations and seniors brief prompts, since guidance should match expertise",
-              "Give the interns only self-assessment prompts, so they learn to evaluate their own code from the start",
-              "Give the senior engineers even more detail, since their work matters more to the company",
+              "Keep the detailed steps for both groups, since seniors can skip the parts they already know",
+              "Give seniors more detail than interns, since their tasks are complex and need fuller guidance",
             ],
             answer: 1,
             feedback: [
-              "Both groups still benefit from feedback suited to them.",
+              "Brief prompts assume knowledge that interns may not have yet.",
               "Correct: guidance should match prior knowledge, with fading for more expert learners.",
-              "Beginners usually need task-level guidance before self-assessment prompts.",
+              "Redundant guidance still costs attention and can get in the way for knowledgeable learners.",
               "More detail on what experts already know can be redundant or harmful.",
             ],
             explain: "Kalyuga et al. (2003) found that guidance helping novices can be redundant or harmful for more knowledgeable learners.",
@@ -2121,17 +2128,17 @@ At the end of the unit, he counts how many pupils made the change. That count is
               scenario: "A college department wants students to use feedback more. It decides to make the written comments longer and more detailed but changes nothing else about the course.",
               prompt: "What is the most likely limitation of this plan?",
               options: [
-                "Students will use feedback only if it is spoken, so longer written comments will still be ignored",
+                "Written comments are weaker than spoken ones, so the extra detail is going into the weaker form",
                 "It does not create time, opportunity or accountability for students to act on the feedback",
-                "There is no limitation, because better and fuller comments always lead to more uptake",
-                "Longer comments are always worse than shorter ones, because students skip long paragraphs",
+                "Markers will return work later, so the comments will arrive too long after the task to matter",
+                "Students will depend on the detail and stop judging the quality of their work for themselves",
               ],
               answer: 1,
               feedback: [
                 "Nothing in this module suggests uptake depends on spoken form.",
                 "Correct: uptake depends on structure, not just the comments themselves.",
-                "Better comments help, but the barriers to uptake are mostly structural.",
-                "Length is not the main issue; even good comments go unused without an opportunity to act.",
+                "Delay is possible, but even prompt comments go unused without an occasion to act on them.",
+                "This could happen, but the more immediate problem is that nothing asks students to use the comments.",
               ],
               explain: "Uptake needs a next opportunity, time, a clear action and some accountability. Changing only the comments leaves those barriers in place.",
             },
@@ -2197,7 +2204,7 @@ A popular technique is the **feedback sandwich**: praise, then criticism, then p
 
 ## Mindset praise
 
-You may hear that praising effort rather than ability will build a "growth mindset" and raise achievement. The mindset research is mixed. Sisk and colleagues (2018) found a weak overall relationship between mindset and achievement and small average effects of mindset interventions, possibly larger for some groups. Yeager and colleagues (2019) found a small average improvement in grades among lower-achieving students in a national US experiment, with effects depending on school context. Praising effort can still be useful when it is specific and linked to strategy, but it is not a reliable route to large gains.
+You may hear that praising effort rather than ability will build a "growth mindset" and raise achievement. The mindset research is mixed. Sisk and colleagues (2018) found a weak overall relationship between mindset and achievement and small average effects of mindset interventions, possibly larger for some groups. Yeager and colleagues (2019) found a small average improvement in grades among lower-achieving students in a national US experiment, with effects depending on school context. These studies tested mindset measures and mindset programmes, not effort praise on its own, so applying them to praise is an inference. Praising effort can still be useful when it is specific and linked to strategy, but it is not a reliable route to large gains.
 
 ## Worked example
 
@@ -2283,16 +2290,16 @@ Each rewrite stays warm but points at the work.
               scenario: "A school plans to raise achievement by training all staff to say \"You worked so hard!\" instead of \"You're so clever!\", expecting large gains in exam results.",
               prompt: "Which response best reflects the evidence in this lesson?",
               options: [
-                "The plan is harmful, because all praise reduces motivation, whatever it is about and however sincerely it is given",
-                "The plan will produce large gains, because mindset research shows that praising effort reliably raises exam results",
-                "Praise has no connection to motivation at all, so changing the wording of praise will have no effect either way",
+                "The plan is risky, because spoken praise tends to lower motivation, so staff should praise less often",
+                "The plan should produce large gains, because pupils who hear that effort counts will work much harder",
+                "The plan is sound for lower-achieving pupils, so staff should use the phrase with them and not others",
                 "\"You worked so hard!\" still says nothing about the work, and average mindset effects are small and context-dependent",
               ],
               answer: 3,
               feedback: [
                 "Positive verbal feedback tended to enhance intrinsic motivation (Deci et al., 1999).",
                 "Sisk et al. (2018) and Yeager et al. (2019) found small average effects.",
-                "Research links feedback and motivation, though the details matter.",
+                "The gains Yeager et al. (2019) found came from a short mindset programme, not from using a praise phrase.",
                 "Correct: the new phrase is still uninformative, and the expected size of the gain is not supported.",
               ],
               explain: "Swapping one generic phrase for another still gives praise with no information about the work, which is what made the original weak. Expectations of large achievement gains also go beyond the mindset evidence. Specific, task-linked comments would be a better change.",
@@ -2333,17 +2340,17 @@ Each rewrite stays warm but points at the work.
             scenario: "A trainer gives each apprentice written feedback after every practical task. Months later, apprentices repeat many of the same mistakes.",
             prompt: "Which redesign is most likely to increase uptake?",
             options: [
-              "Stop giving feedback, since it is not being used and takes the trainer a lot of time",
-              "Write longer comments after each task so that every mistake is explained in full detail",
+              "Give the written feedback sooner, while the apprentices still remember the task well",
+              "Write longer comments after each task so that each mistake is explained in more detail",
               "Have apprentices write one action from the feedback and check it during the next task",
-              "Give a score instead of written comments, so apprentices can see clearly how they are doing",
+              "Add a score beside each comment, so apprentices can see whether they are improving",
             ],
             answer: 2,
             feedback: [
-              "The aim is to make feedback used, not to remove it.",
+              "Speed may help, but without an action and a later check the comments can still go unused.",
               "Longer comments do not solve the lack of opportunity and accountability.",
               "Correct: an action step plus a check during the next task builds use into the sequence.",
-              "A score carries less information about what to change.",
+              "A score can draw attention away from the comments and adds nothing about what to change.",
             ],
             explain: "Uptake improves when learners translate feedback into an action and have a checked opportunity to use it.",
           },
@@ -2351,14 +2358,14 @@ Each rewrite stays warm but points at the work.
             type: "single",
             prompt: "Which statement about praise is best supported by this module?",
             options: [
-              "Praise and feedback are unrelated, so praise should be judged only by its effect on mood",
-              "All praise undermines motivation, because learners come to depend on approval from others",
+              "Praise works on mood rather than learning, so it is best kept apart from task comments",
+              "Praise tends to undermine motivation, because learners come to depend on others' approval",
               "Specific, task-linked praise can support motivation; self-level praise carries no task information",
-              "Praise about talent is the most effective kind of feedback, because it builds a learner's confidence",
+              "Praise about talent builds confidence, and confident learners make better use of comments",
             ],
             answer: 2,
             feedback: [
-              "Praise is a form of feedback, and its level matters.",
+              "Praise can name what worked in the task, which helps learning as well as mood.",
               "Positive verbal feedback tended to enhance intrinsic motivation in Deci et al. (1999).",
               "Correct: this reconciles Deci et al. (1999) with Hattie and Timperley (2007).",
               "Self-level praise is described as the least effective level.",
@@ -2376,15 +2383,15 @@ Each rewrite stays warm but points at the work.
             scenario: "A manager always gives feedback as praise, then criticism, then praise. Staff say they \"wait for the 'but'\" and often can't remember the main point afterwards.",
             prompt: "What does this module suggest?",
             options: [
-              "The manager should give only criticism from now on, so the main point is never surrounded by praise",
-              "The manager should give only general praise to keep morale high and avoid defensive reactions",
+              "Keep the sandwich, but make the middle criticism longer so that staff notice it and remember it",
+              "Reverse the order to criticism, praise, criticism, so the main point is heard before the praise",
               "The sandwich is unsupported and can hide the main point; state the next step clearly and make praise specific",
               "The sandwich is well supported by evidence, so staff should be trained to listen more carefully for the main point",
             ],
             answer: 2,
             feedback: [
-              "Removing positive feedback is not the answer; informational praise is useful.",
-              "General praise carries no information about what to improve.",
+              "A longer criticism inside the same pattern still leaves staff waiting for the 'but'.",
+              "A new fixed order is another formula. State the next step clearly and make the praise specific.",
               "Correct: clarity about the next step plus specific, genuine praise is better grounded.",
               "The claim that the sandwich reliably improves learning is unsupported.",
             ],
@@ -2474,7 +2481,8 @@ The criteria and prompts turn "Nice essay!" into comments a writer can use.
 
 - Making judgements is part of Carless and Boud's (2018) feedback literacy framework (not an empirical finding), and reviewing peers' work gives learners practice in comparing work with a standard, one of Sadler's (1989) conditions.
 - **Established**: Tutoring programmes have benefited tutors as well as tutees (Cohen, Kulik & Kulik, 1982). Applying this to peer feedback is an analogy, not a direct test.
-- The peer feedback design principles here are reasoned design advice, not tested findings, so treat claims of large effects with caution.`,
+- **Established**: A meta-analysis of experimental and quasi-experimental studies found that peer assessment had a small to medium positive effect on academic performance (Double, McGrane & Hopfenbeck, 2020).
+- That result is about peer assessment as a whole. The specific design principles in this lesson are reasoned advice and were not each tested, so treat claims of large effects with caution.`,
           keyTerms: [
             {
               term: "Peer feedback",
@@ -2571,7 +2579,7 @@ The criteria and prompts turn "Nice essay!" into comments a writer can use.
           takeaways: [
             "Peer feedback can build the reviewer's judgement of quality as well as help the receiver.",
             "Use a few clear criteria, an exemplar to calibrate, sentence starters and a response step.",
-            "Evidence on the size of peer feedback effects is limited here, so design carefully and check the results.",
+            "Peer assessment as a whole has a small to medium positive effect on performance; the design steps here are advice, so check your own results.",
           ],
         },
         {
@@ -2680,17 +2688,17 @@ console.log(total / predicted.length);`,
               scenario: "Omar rereads his biology notes three times before a test. He predicts 85% and scores 58%. He says, \"I don't understand, I knew it all when I read it.\"",
               prompt: "What best explains the gap?",
               options: [
-                "Omar has a poor memory, so no study method will help him remember biology for a test",
+                "He studied too little, so a fourth reread of the notes would probably have closed the gap",
                 "Rereading made the material feel fluent, and he mistook that fluency for learning",
-                "The test must have been unfair, because Omar knew all the material when he read it",
-                "His prediction was accurate, so the 58% must be the result of a marking error",
+                "He learned the material but test nerves blocked it, so he mainly needs to feel calmer",
+                "The questions asked him to apply ideas, so he should memorise the notes word for word",
               ],
               answer: 1,
               feedback: [
-                "Nothing here suggests a fixed memory problem; his study method and judgement are the issue.",
+                "More of the same rereading adds familiarity without checking what he can recall.",
                 "Correct: fluency from rereading is easily mistaken for learning (Bjork et al., 2013).",
-                "Possible, but the pattern described is typical of fluency illusions.",
-                "There is no reason to assume a marking error.",
+                "Nerves can matter, but nothing here shows he could recall the material without the notes.",
+                "Word-for-word memorising does not test understanding, and nothing says what the questions asked.",
               ],
               explain: "Rereading makes material feel familiar, which learners misread as knowing it. Self-testing gives a more accurate signal.",
             },
@@ -2896,17 +2904,17 @@ Pupils' questions shift from "What do I need to get a 7?" to "Does this count as
             scenario: "An online course asks learners to peer-review assignments with the instruction \"Give helpful feedback\". Reviews are short and generic, and learners say peer review is a waste of time.",
             prompt: "Which redesign is most likely to help?",
             options: [
-              "Require every review to be at least 300 words long, so reviewers have to say more",
-              "Remove peer review and rely only on automated scores, which are faster and more consistent",
+              "Require each review to be at least 300 words long, so that reviewers have to say more",
+              "Grade each review on its length and tone, so that reviewers take the task more seriously",
               "Add a calibration task, two clear criteria and prompts that ask for a location and a suggestion",
-              "Let learners choose whether to give feedback at all, so only those who value peer review take part",
+              "Pair stronger with weaker learners, so that the advice flows from those who know more",
             ],
             answer: 2,
             feedback: [
               "Length without structure may just mean longer generic text.",
-              "This removes the judgement-building benefit for reviewers.",
+              "Marks for length and tone reward the wrong features and give no help with what to say.",
               "Correct: calibration, criteria and structured prompts address the causes of generic reviews.",
-              "This would likely reduce participation without improving quality.",
+              "Pairing does not tell either learner what to look for, and reviewers gain from judging too.",
             ],
             explain: "Peer feedback needs design: clear criteria, calibration on an exemplar and specific prompts.",
           },
@@ -2947,16 +2955,16 @@ Pupils' questions shift from "What do I need to get a 7?" to "Does this count as
             type: "single",
             prompt: "Which statement about the Dunning–Kruger effect is most accurate?",
             options: [
-              "It shows that experts always underestimate themselves, and by exactly the same amount in every field",
-              "It has been shown to be entirely false, because later studies found no such pattern",
-              "It proves that everyone who is unskilled in an area believes they are an expert in it",
+              "It shows that low performers rate their own work above the work of high performers",
+              "Later critiques showed that the original data contained no such pattern, so it can now be set aside",
+              "It shows that people who are unskilled in an area tend to believe they are experts in it",
               "In the original study low performers overestimated their relative performance; popular claims go further",
             ],
             answer: 3,
             feedback: [
-              "The original study does not support a precise rule like this.",
+              "Low performers overestimated themselves, but did not rate themselves above the high performers.",
               "The original pattern was found; the debate is about its interpretation and how far it generalises.",
-              "This overstates the finding.",
+              "This overstates the finding. Overestimating is not the same as believing you are an expert.",
               "Correct: the finding is real in the original data, but the popular version is contested.",
             ],
             explain: "Kruger and Dunning (1999) found the lowest performers overestimated their relative performance. The popular version goes further and may partly reflect statistical artefacts.",
@@ -3183,7 +3191,7 @@ Avoid self-level comments in automated messages, too. "Wrong again!" or "You're 
 
 Imagine Priyanka, a developer building practice items for a maths app. She has three months of answers to fraction-addition items. She writes a function that takes the two fractions in the question and the learner's answer as text.
 
-1. **Parse the answer.** If the text isn't a fraction with whole-number parts and a non-zero denominator, it can't match any rule, so it gets the generic message.
+1. **Parse the answer.** Read a whole number such as 1 as 1/1. If the text still isn't a fraction with whole-number parts and a non-zero denominator, it can't match any rule, so it gets the generic message.
 2. **Check correctness.** Compare the answer with the true sum by cross-multiplying, so equivalent fractions count as correct.
 3. **Check each error rule in order:** added across, then kept numerators, then multiplied.
 4. **Fall back.** If nothing matches, return the generic message.
@@ -3231,18 +3239,18 @@ She returns an object with a short code, such as ADDED_ACROSS, and a message. Th
 - \`"ADDED_ACROSS"\` if the numerator is the sum of the two numerators **and** the denominator is the sum of the two denominators (1/2 + 1/3 = 2/5).
 - \`"KEPT_NUMERATORS"\` if the numerator is the sum of the two numerators **and** the denominator is the product of the two denominators (1/2 + 1/3 = 2/6).
 - \`"MULTIPLIED"\` if the answer is equivalent to the product of the two fractions (2/3 + 1/4 answered as 2/12 or 1/6).
-- \`"GENERIC"\` for anything else, including text that is not a fraction.
+- \`"GENERIC"\` for anything else, including text that \`parseFraction\` cannot read.
 
 Check the rules in the order listed: some answers fit more than one pattern (for 1/2 + 1/2, the answer 2/4 is both), and the first match wins. Each rule must check **both** the numerator and the denominator.
 
 **Limits of this spec:** ADDED_ACROSS and KEPT_NUMERATORS need an exact match (2/6 counts, 1/3 does not), while CORRECT and MULTIPLIED accept equivalent fractions. KEPT_NUMERATORS uses the product of the denominators, so it misses the same error made with a smaller common denominator: for 1/4 + 1/6, the answer 2/12 is GENERIC. That is acceptable, because an unrecognised answer gets the safe generic message.
 
-\`parseFraction\` is provided and returns \`[n, d]\` or \`null\`.`,
+\`parseFraction\` is provided and returns \`[n, d]\` or \`null\`. It reads a whole number such as \`"1"\` as \`[1, 1]\`. It returns \`null\` for mixed numbers and decimals, so those get the generic message even when their value is right.`,
             starter: `function parseFraction(text) {
   var parts = String(text).split("/");
-  if (parts.length !== 2) return null;
+  if (parts.length > 2) return null;
   var top = parts[0].trim();
-  var bottom = parts[1].trim();
+  var bottom = parts.length === 2 ? parts[1].trim() : "1"; // "1" means 1/1
   if (top === "" || bottom === "") return null;
   var n = Number(top);
   var d = Number(bottom);
@@ -3251,7 +3259,7 @@ Check the rules in the order listed: some answers fit more than one pattern (for
 }
 
 function feedbackFor(a, b, answer) {
-  var generic = { code: "GENERIC", message: "Not quite. Rewrite both fractions with a common denominator, then add the numerators." };
+  var generic = { code: "GENERIC", message: "I could not match that answer. Write it as a top number, a slash and a bottom number, and check that you used a common denominator." };
   var given = parseFraction(answer);
   if (given === null) return generic;
   var n = given[0];
@@ -3259,7 +3267,7 @@ function feedbackFor(a, b, answer) {
   var correctN = a[0] * b[1] + b[0] * a[1];
   var correctD = a[1] * b[1];
   if (n * correctD === correctN * d) {
-    return { code: "CORRECT", message: "Correct. You found a common denominator and added the numerators." };
+    return { code: "CORRECT", message: "Correct. Your answer equals the sum of the two fractions." };
   }
   // Add the three error rules here, in order: ADDED_ACROSS, KEPT_NUMERATORS, MULTIPLIED.
 
@@ -3268,9 +3276,9 @@ function feedbackFor(a, b, answer) {
 `,
             solution: `function parseFraction(text) {
   var parts = String(text).split("/");
-  if (parts.length !== 2) return null;
+  if (parts.length > 2) return null;
   var top = parts[0].trim();
-  var bottom = parts[1].trim();
+  var bottom = parts.length === 2 ? parts[1].trim() : "1"; // "1" means 1/1
   if (top === "" || bottom === "") return null;
   var n = Number(top);
   var d = Number(bottom);
@@ -3279,7 +3287,7 @@ function feedbackFor(a, b, answer) {
 }
 
 function feedbackFor(a, b, answer) {
-  var generic = { code: "GENERIC", message: "Not quite. Rewrite both fractions with a common denominator, then add the numerators." };
+  var generic = { code: "GENERIC", message: "I could not match that answer. Write it as a top number, a slash and a bottom number, and check that you used a common denominator." };
   var given = parseFraction(answer);
   if (given === null) return generic;
   var n = given[0];
@@ -3287,7 +3295,7 @@ function feedbackFor(a, b, answer) {
   var correctN = a[0] * b[1] + b[0] * a[1];
   var correctD = a[1] * b[1];
   if (n * correctD === correctN * d) {
-    return { code: "CORRECT", message: "Correct. You found a common denominator and added the numerators." };
+    return { code: "CORRECT", message: "Correct. Your answer equals the sum of the two fractions." };
   }
   if (n === a[0] + b[0] && d === a[1] + b[1]) {
     return { code: "ADDED_ACROSS", message: "You added the tops and the bottoms. The denominator gives the size of the pieces, so first rewrite both fractions with the same denominator, then add only the numerators." };
@@ -3304,7 +3312,7 @@ function feedbackFor(a, b, answer) {
             tests: [
               {
                 name: "recognises correct and equivalent answers",
-                check: "feedbackFor([1, 2], [1, 3], \"5/6\").code === \"CORRECT\" && feedbackFor([1, 2], [1, 3], \"10/12\").code === \"CORRECT\" && feedbackFor([1, 2], [1, 3], \"5/6\").message.length > 0",
+                check: "feedbackFor([1, 2], [1, 3], \"5/6\").code === \"CORRECT\" && feedbackFor([1, 2], [1, 3], \"10/12\").code === \"CORRECT\" && feedbackFor([1, 2], [1, 2], \"1\").code === \"CORRECT\" && feedbackFor([1, 2], [1, 3], \"5/6\").message.length > 0",
               },
               {
                 name: "spots adding across, and checks it before kept numerators",
@@ -3459,17 +3467,17 @@ For related tracks, browse the [Instructional Design track](#/courses?track=Inst
               scenario: "A new trainer says: \"I give loads of feedback. I write detailed comments on every final assessment and always tell people they're doing brilliantly.\"",
               prompt: "Which response draws best on the whole course?",
               options: [
-                "Keep going, because more feedback always means more learning, whatever form it takes or when it arrives",
-                "Stop writing comments and give grades only, since grades are quicker to produce and easier to read",
+                "Keep the detailed final comments, and add a grade so that learners have a reason to open them",
+                "Keep the praise, and make the final comments longer and more detailed so that each weakness is explained",
                 "Ensure comments can be used before the course ends, and replace self-level praise with task-linked comments",
-                "Switch everything to audio feedback so that it suits the learning styles of different learners",
+                "Record the same final comments as audio, so that learners hear the warmth behind the praise",
               ],
               answer: 2,
               feedback: [
-                "Over a third of interventions in one major review reduced performance, so quantity alone is not the aim.",
-                "Grades carry less information than comments.",
+                "A grade can draw attention away from comments, and there is still no later task to use them on.",
+                "Longer comments after the course ends still cannot be acted on.",
                 "Correct: feedback must be used, and self-level praise carries no task information.",
-                "Learning styles matching is unsupported.",
+                "A change of form leaves both problems: no chance to act and praise about the person.",
               ],
               explain: "The course's central idea is use. Comments on final assessments may never be used, and self-level praise is the least effective level.",
             },
@@ -3508,7 +3516,7 @@ For related tracks, browse the [Instructional Design track](#/courses?track=Inst
             prompt: "Which approach makes best use of whole-class feedback?",
             options: [
               "Discuss the three unusual problems with the whole class, since rare errors are the most instructive ones",
-              "Show an anonymised example of the error, explain when to use each graph type, have everyone redraw, and see the three privately",
+              "Show an anonymised example, explain the right graph, have everyone redraw, and see the three privately",
               "Write the same comment on all twenty reports, so each pupil has their own written record of the error",
               "Give everyone a grade and move on, since the class will meet bar charts again later in the school year",
             ],
@@ -3538,7 +3546,7 @@ For related tracks, browse the [Instructional Design track](#/courses?track=Inst
             type: "order",
             prompt: "Put these checks in the order a rule-based feedback function should run them.",
             items: [
-              "Parse the answer; if it is not a valid fraction, use the generic message",
+              "Parse the answer; if it is not a number or fraction the parser can read, use the generic message",
               "Check whether the answer is correct, including equivalent forms",
               "Check each known error pattern in turn",
               "If nothing matched, return the generic message",
@@ -3608,17 +3616,18 @@ You do not need a large sample or statistics. You do need an honest account of w
       "A short audit summary (about 200–300 words) describing patterns in the comments, such as the share at each level and how many contain a specific next step",
       "A redesigned feedback approach that answers where am I going, how am I going and where to next, and includes an explicit learner action step",
       "A pilot of the redesign with at least one group or learner, with a plan stating what evidence of uptake you will collect before you start",
-      "A write-up of the pilot results that compares uptake evidence with what happened before, labels your conclusions as well supported or tentative, and names at least two limitations",
+      "A write-up of the pilot results that compares uptake evidence with your baseline (measured or a labelled estimate), labels your conclusions as well supported or tentative, and names at least two limitations",
     ],
     milestones: [
       {
         id: "collect-comments",
         title: "Collect and anonymise feedback comments",
-        description: "Gather at least 10 real feedback comments from one setting: written comments on work, notes from conversations, automated messages or peer comments. Remove names and identifying details, and record the context of each (task type, stage of work, who gave it). This takes about 60 minutes.",
+        description: "Gather at least 10 real feedback comments from one setting: written comments on work, notes from conversations, automated messages or peer comments. Remove names and identifying details, and record the context of each (task type, stage of work, who gave it). Then choose a simple uptake measure and write it down, such as the share of learners whose next piece of work shows the change a comment asked for, or your own record of acting on feedback you received. You will use the same measure in the pilot. Take a baseline with it now, using the last task that received these comments. If you cannot find this out, write down your estimate and label it as an estimate. This takes about 75 minutes.",
         checks: [
           "At least 10 comments are recorded",
           "No comment contains a name or identifying detail",
           "Each comment has a short note on its context",
+          "An uptake measure is written down, with a baseline figure or an estimate labelled as one",
         ],
       },
       {
@@ -3644,9 +3653,9 @@ You do not need a large sample or statistics. You do need an honest account of w
       {
         id: "run-pilot",
         title: "Pilot the redesign and gather uptake evidence",
-        description: "Before starting, write down what evidence of uptake you will collect, such as the proportion of learners who revise using the feedback, whether planned changes appear in later work, or your own record of acting on feedback you received. Run the redesign with at least one group or learner and collect that evidence. Count only your active time here: preparing materials, running the session and recording results. This takes about 100 minutes.",
+        description: "Before starting, confirm the uptake measure you chose in the first milestone and write down what evidence you will collect for it. If the redesign needs a different measure, change it now and take or estimate the baseline again, so that the two figures can be compared. Run the redesign with at least one group or learner and collect that evidence. Count only your active time here: preparing materials, running the session and recording results. This takes about 100 minutes.",
         checks: [
-          "An uptake measure was written down before the pilot began",
+          "The uptake measure was confirmed in writing before the pilot began, and it matches the baseline",
           "The redesign was used with at least one group or learner",
           "Uptake evidence was recorded for each learner or piece of work in the pilot",
         ],
@@ -3654,7 +3663,7 @@ You do not need a large sample or statistics. You do need an honest account of w
       {
         id: "evaluate-and-report",
         title: "Evaluate and report",
-        description: "Compare the uptake evidence from the pilot with what you saw in the audit or before the change. Label each conclusion as well supported or tentative. Name at least two limitations, such as a small sample, no comparison group, novelty or your own expectations. Finish with a decision: keep, adapt or drop the redesign, and what you would test next. This takes about 70 minutes.",
+        description: "Compare the uptake evidence from the pilot with your baseline, and say if that baseline was an estimate. Label each conclusion as well supported or tentative. Name at least two limitations, such as a small sample, no comparison group, novelty or your own expectations. Finish with a decision: keep, adapt or drop the redesign, and what you would test next. This takes about 70 minutes.",
         checks: [
           "The report compares before and after uptake evidence",
           "Each conclusion is labelled as well supported or tentative",
@@ -3712,8 +3721,8 @@ You do not need a large sample or statistics. You do need an honest account of w
       {
         criterion: "Uptake evidence",
         levels: {
-          excellent: "An uptake measure defined before the pilot, collected for every learner or piece of work, and compared with a before measure.",
-          proficient: "Uptake evidence collected and reported, with some comparison to before.",
+          excellent: "An uptake measure defined before the pilot, collected for every learner or piece of work, and compared with a baseline, with any estimate labelled.",
+          proficient: "Uptake evidence collected and reported, with some comparison to the baseline.",
           developing: "Evidence is anecdotal, or the measure was chosen after seeing the results.",
         },
       },
@@ -3726,7 +3735,7 @@ You do not need a large sample or statistics. You do need an honest account of w
         },
       },
     ],
-    estimatedMinutes: 380,
+    estimatedMinutes: 395,
     stretch: [
       "Run the pilot with two comparable groups, one using the redesign and one using your previous approach, and compare uptake",
       "Add a small rule-based automated feedback component for one common error you found in the audit",
@@ -3738,38 +3747,38 @@ You do not need a large sample or statistics. You do need an honest account of w
     questions: [
       {
         type: "scenario",
-        scenario: "A department head proudly reports that teachers now write an average of eight comments on every final exam script. The scripts are returned on the last day of the year.",
-        prompt: "Using Ramaprasad's definition, what is the key issue?",
+        scenario: "A trainer is comparing two plans for report feedback. Both give the same three task-linked comments. Plan A returns them the next day and asks learners to read them before next week. Plan B returns them three days later and sets 15 minutes to revise the report using them.",
+        prompt: "Which plan is more likely to work, and why?",
         options: [
-          "Eight comments per script is too few to describe all the strengths and weaknesses",
-          "Exam scripts should only receive grades, because comments on exams are rarely read",
-          "With no later task to use them on, the comments may never function as feedback",
-          "Comments should be spoken rather than written, so learners can ask about them",
+          "Plan A, because a faster return matters more than what learners then do with the comments",
+          "Plan A, because learners who are asked to read comments closely will apply them later",
+          "Plan B, because a set time to revise gives learners a clear chance to use the comments",
+          "Plan B, because a delay of three days is what makes comments on a report stick",
         ],
         answer: 2,
         feedback: [
-          "The number is not the issue; the lack of opportunity to act is.",
-          "Grades alone carry even less information.",
-          "Correct: feedback is defined by being used to close a gap.",
-          "The form is not the main issue here; timing and opportunity are.",
+          "An early comment that nobody acts on still leaves the gap open.",
+          "Reading does not guarantee use. Plan A gives no occasion to act and no check that anyone did.",
+          "Correct: information becomes feedback when it is used, and Plan B builds that use in.",
+          "No fixed delay suits every task. The difference that matters here is the time to revise.",
         ],
-        explain: "Ramaprasad (1983) defines feedback as information used to alter a gap. Comments returned when no further work follows cannot be used.",
+        explain: "Ramaprasad (1983) defines feedback by its use. Plan B is slower but gives learners time and a task in which to close the gap.",
       },
       {
         type: "single",
         prompt: "What did Kluger and DeNisi (1996) find about feedback interventions?",
         options: [
-          "Feedback had no average effect, because gains and losses across studies cancelled out",
+          "An average effect close to zero, because gains and losses across studies cancelled out",
           "A positive average effect, but over one third of interventions reduced performance",
-          "Every intervention improved performance, though by very different amounts",
-          "Only written feedback improved performance; spoken feedback had no effect",
+          "A positive average effect, with gains of broadly similar size from study to study",
+          "A positive average effect that came mainly from praise directed at the learner",
         ],
         answer: 1,
         feedback: [
           "The average effect was positive.",
           "Correct: the average was positive but effects varied widely.",
-          "Over a third reduced performance.",
-          "The review did not find that only written feedback worked.",
+          "Effects varied widely, and over a third of interventions reduced performance.",
+          "Feedback that draws attention to the self tended to be less effective, not more.",
         ],
         explain: "Kluger and DeNisi found feedback improved performance on average, with wide variation and over a third of interventions reducing performance.",
       },
@@ -3789,7 +3798,7 @@ You do not need a large sample or statistics. You do need an honest account of w
         scenario: "A trainer's comment on a report reads: \"Good work overall, but could be better in places.\"",
         prompt: "Which rewrite best answers all three feedback questions?",
         options: [
-          "\"A manager needs a clear recommendation. Yours is buried on page 4; move it to the first paragraph in one sentence.\"",
+          "\"A manager needs a clear recommendation. Yours is buried on page 4; move it to the first paragraph.\"",
           "\"7/10. See me after the session so we can go through your report and talk about the mark.\"",
           "\"Great job, you're a natural analyst! Keep doing exactly what you did here in your next report.\"",
           "\"Could be better in places, especially the structure and some of the wording. Try harder next time.\"",
@@ -3827,15 +3836,15 @@ You do not need a large sample or statistics. You do need an honest account of w
         prompt: "Which change is best supported by the course?",
         options: [
           "Give a short explanation after each item, so that beginners don't keep repeating the same error",
-          "Remove feedback altogether so that learners become independent and learn to check themselves",
-          "Give the same detailed feedback to experts and beginners, so that every learner is treated alike",
-          "Delay feedback further, to the end of the course, so learners have time to reflect first",
+          "Keep feedback at the end of the set, and add a total score so learners can track progress",
+          "Keep feedback at the end of the set, and ask learners to find their own errors unaided",
+          "Delay feedback to the end of the unit, so that learners have longer to reflect on errors",
         ],
         answer: 0,
         feedback: [
           "Correct: novices benefit from early, elaborated feedback that stops errors being practised.",
-          "Beginners usually need more guidance, not less.",
-          "Guidance that helps novices can be redundant for experts, so one size does not fit all.",
+          "A score says how many were wrong, not why, and errors are still repeated within the set.",
+          "Beginners usually lack the knowledge to find their errors without guidance.",
           "Longer delay makes it harder to use the feedback.",
         ],
         explain: "Timing depends on the task and learner (Shute, 2008). For novices with errors that could be repeated, early elaborated feedback is a sound choice.",
@@ -3860,38 +3869,38 @@ You do not need a large sample or statistics. You do need an honest account of w
       },
       {
         type: "scenario",
-        scenario: "A lecturer finds that students rarely change their next essay in response to feedback. She is considering several changes.",
-        prompt: "Which change most directly targets uptake?",
+        scenario: "A learner records four quizzes. She predicted 80, 50, 70 and 60 and scored 60, 70, 50 and 80. Her study app reports an average calibration gap of 0.",
+        prompt: "What is the best advice to give her?",
         options: [
-          "Return essays faster than before, but change nothing else about how feedback is given",
-          "Require a short note with each essay on how feedback from the last one was used, and check it",
-          "Add a class ranking to each mark, so students can see how they compare with the rest of the group",
-          "Write longer comments that explain every issue in the essay in more detail",
+          "Trust the app's figure and keep planning revision from predictions, since they balance out",
+          "Look at each quiz, since each prediction missed by 20, and test herself topic by topic",
+          "Predict lower from now on, since two of her predictions were well above her scores",
+          "Predict higher from now on, since her latest score was well above what she predicted",
         ],
         answer: 1,
         feedback: [
-          "Speed may help a little, but without an action step uptake may still not happen.",
-          "Correct: it creates an action step and accountability for using feedback.",
-          "Rankings direct attention to the self.",
-          "Longer comments don't create opportunity or accountability.",
+          "The misses in opposite directions cancel. No single prediction was close.",
+          "Correct: the average shows no overall bias, while each judgement was far from the score.",
+          "Two predictions were also well below her scores, so lowering all of them does not help.",
+          "Two predictions were also well above her scores, and one quiz is a weak guide.",
         ],
-        explain: "Uptake is a design problem. Requiring and checking a response to feedback builds use into the course.",
+        explain: "The gaps are +20, -20, +20 and -20. They average to 0 although each prediction was 20 marks out, so look at the individual differences.",
       },
       {
         type: "single",
         prompt: "Which of these is a feature of feedback literacy as described by Carless and Boud (2018)?",
         options: [
-          "Learning styles matching",
-          "Waiting for grades",
+          "Memorising comments",
+          "Accepting judgements",
           "Managing affect",
-          "Avoiding peer feedback",
+          "Collecting grades",
         ],
         answer: 2,
         feedback: [
-          "Learning styles matching is unsupported.",
-          "Waiting for grades is not a feature of feedback literacy.",
+          "Remembering a comment is not the same as using it. The feature is taking action.",
+          "The feature is making judgements: learners build their own view of quality instead of only accepting the marker's.",
           "Correct: handling emotional responses is one of the four features.",
-          "Peer feedback can help build judgement, which is part of feedback literacy.",
+          "Grades are not one of the four features, and a grade alone does not show how to improve.",
         ],
         explain: "The four features are appreciating feedback, making judgements, managing affect and taking action.",
       },
@@ -3901,7 +3910,7 @@ You do not need a large sample or statistics. You do need an honest account of w
         prompt: "Which rewrite keeps the warmth but follows the evidence on feedback levels?",
         options: [
           "\"The ending is weak and lets the rest of the story down. It needs more work before it is finished.\"",
-          "\"Your dialogue sounds like real people talking. To fix the abrupt ending, show how the main character feels after the argument.\"",
+          "\"Your dialogue sounds like real people. To fix the abrupt ending, show how the main character feels.\"",
           "\"You're a born author! I always look forward to reading your stories, and this one was no exception.\"",
           "\"Good, but the ending is abrupt, but overall a great story and a real pleasure to read. Well done!\"",
         ],
@@ -3922,41 +3931,41 @@ You do not need a large sample or statistics. You do need an honest account of w
       },
       {
         type: "scenario",
-        scenario: "A course gives learners a 14-criterion rubric with descriptors such as \"good\", \"very good\" and \"excellent\". Learners tick off criteria but their work stays weak.",
-        prompt: "Which redesign is best supported by the course?",
+        scenario: "A rubric descriptor reads: \"Each paragraph opens with a claim.\" Many essays now meet it in every paragraph, yet their arguments are still weak.",
+        prompt: "What should the teacher try next?",
         options: [
-          "Remove all the criteria and let learners decide for themselves what good work looks like",
-          "Replace the rubric with a single A-grade model answer that learners study and imitate",
-          "Cut to a few observable criteria and add exemplars at several levels for learners to rank and annotate",
-          "Add more criteria until each likely weakness in the work has its own descriptor",
+          "Drop the descriptor and judge argument from an overall impression of each essay",
+          "Have learners compare strong and weak essays that both open paragraphs with claims",
+          "Keep the descriptor and ask learners to tick it more carefully before they submit",
+          "Give learners one model essay and ask them to follow its paragraphs one by one",
         ],
-        answer: 2,
+        answer: 1,
         feedback: [
-          "Without criteria, learners lack a concept of the standard to compare their work with.",
-          "A single model invites copying of surface features rather than understanding of quality.",
-          "Correct: fewer, observable criteria plus active work with varied exemplars help learners grasp the standard.",
-          "More criteria would make box-ticking worse. Fewer, observable criteria with exemplars work better.",
+          "An unstated impression gives learners less to compare their work with.",
+          "Correct: the comparison shows what the descriptor misses about the quality of an argument.",
+          "The essays already meet the descriptor, so ticking it more carefully changes nothing.",
+          "A single model invites copying of surface features, which is the present problem.",
         ],
-        explain: "Rubrics need observable descriptors, and exemplars make the standard concrete when learners analyse them.",
+        explain: "An observable descriptor can be met without the quality it stands for. Analysing contrasting exemplars helps learners see the difference.",
       },
       {
         type: "scenario",
-        scenario: "A rule in a maths app checks whether a learner's answer to 1/2 + 1/3 has a numerator of 2 and returns \"You added across\". A learner answers 2/6.",
-        prompt: "What is the problem, and what is the fix?",
+        scenario: "A maths app reads answers written with a slash. A learner types 1 as the answer to 1/2 + 1/2 and is told: \"Wrong. Rewrite both fractions with a common denominator.\"",
+        prompt: "What should the developer fix first?",
         options: [
-          "The rule ignores the denominator and mislabels a kept-numerators error; it should match the full pattern",
-          "The app should mark 2/6 as correct, because it is an equivalent form of the right answer",
-          "The app should only say right or wrong, because targeted messages are too risky to use",
-          "There is no problem, because 2/6 is an added-across error, so the message is right",
+          "Read whole numbers and check the value is correct before any error message is chosen",
+          "Reword the error message so that it sounds more encouraging to learners who see it",
+          "Add a targeted rule for the answer 1 that asks learners to rewrite it as a fraction",
+          "Show the generic message first and then run the correctness check on later attempts",
         ],
         answer: 0,
         feedback: [
-          "Correct: 2/6 keeps the numerators over the product of the denominators, which is a different error.",
-          "2/6 equals 1/3, not 5/6, so it is not correct.",
-          "Targeted messages are useful when rules are accurate.",
-          "Adding across would give 2/5, not 2/6.",
+          "Correct: the answer is right, so the app must recognise it before any error rule or fallback runs.",
+          "A kinder tone still tells a learner with a right answer that it is wrong.",
+          "This treats a correct value as an error, and the question did not ask for a particular form.",
+          "Correctness has to be checked first, or right answers get error messages.",
         ],
-        explain: "Rules must describe the whole error pattern. Over-broad rules give confident but wrong messages.",
+        explain: "Check correctness first, including equivalent ways of writing the answer. A message about an error the learner did not make damages trust.",
       },
       {
         type: "short",

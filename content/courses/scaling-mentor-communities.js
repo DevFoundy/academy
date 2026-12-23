@@ -750,14 +750,14 @@ Offer different levels of support for different needs, place people by guided ch
               prompt: "Which change best addresses this?",
               options: [
                 "Abolish the intensive tier so that everyone gets the same thing",
-                "Open applications at midnight so that only the most motivated students apply",
+                "Announce the opening date further ahead so that everyone has time to apply early",
                 "Explain the tiers proactively to groups less likely to ask, and place intensive matches by need",
                 "Rename the intensive tier \"premium\" so that only committed students apply",
               ],
               answer: 2,
               feedback: [
                 "This removes support that some students genuinely need, rather than fixing how places are allocated.",
-                "This still rewards students who already know how to work the system.",
+                "Notice helps, but first come, first served still rewards those who already know to apply.",
                 "Correct: proactive outreach and placement by need stop support flowing mainly to those who already have it.",
                 "A status label makes tiers feel like a hierarchy and does not change who gets places.",
               ],
@@ -830,7 +830,7 @@ What it costs:
 - **Sensitive topics are harder.** Some things people will only say one-to-one.
 - **Scheduling is harder** for more people at once.
 
-**Co-mentoring**, with two mentors per group, helps with all of these. It halves the facilitation load, models collaboration and means a session can go ahead if one mentor is ill.
+**Co-mentoring**, with two mentors per group, helps with some of these. It shares the facilitation load, so one mentor can watch for quieter members, models collaboration and means a session can go ahead if one mentor is ill. It does not solve everything: it uses twice the mentor hours per session, adds one more diary to schedule and does not make the group a private space.
 
 ## Circles
 
@@ -1129,14 +1129,14 @@ Audit before you design, write down your purpose, check mentor supply against de
               "It reaches fewer mentees per mentor hour",
               "Mentees lose the chance to learn from each other's questions",
               "Each mentee gets less time for their individual goals",
-              "Sensitive topics cannot be supported at all once a programme offers groups",
+              "Some things are harder to raise in a group than one-to-one",
             ],
-            answers: [2],
+            answers: [2, 3],
             feedback: [
               "No: group mentoring usually reaches more mentees per mentor hour, which is one of its main advantages.",
               "No: peer learning is one of group mentoring's benefits; mentees learn from each other's questions and progress.",
               "Yes: personal goals get less time in a shared session, so check whether that suits each mentee's needs.",
-              "No: some topics are harder to raise in a group, which is why the lesson recommends a private route alongside it, not abandoning sensitive topics.",
+              "Yes: sharing with several people is harder, so offer a private route alongside the group.",
             ],
             explain: "Group mentoring increases reach and adds peer learning, but each mentee gets less individual time. Quieter mentees and sensitive topics need facilitation skill and a private route, not avoidance.",
           },
@@ -1183,17 +1183,17 @@ Audit before you design, write down your purpose, check mentor supply against de
               "A coordinator plans to switch a school's sixth-form mentoring scheme from one-to-one to small groups next term to reach more students. She has not yet looked at the school's safeguarding policy.",
             prompt: "What should she do before finalising the change?",
             options: [
-              "Nothing extra, because group sessions are always safer than one-to-one",
+              "Carry over the current one-to-one arrangements, since the mentors are already approved",
               "Check the policy's expectations about formats, settings and online sessions, and involve the designated contact",
               "Ask the mentors to decide individually how they will run their groups",
-              "Run the groups online only, so that no safeguarding questions arise and the school's policy does not need to be consulted",
+              "Move the groups to a platform the mentors already know, and review the arrangement after one term",
             ],
             answer: 1,
             feedback: [
-              "Groups change visibility, but they raise their own questions, such as online settings and how disclosures in a group are handled.",
+              "Approval for one-to-one work does not cover how groups change visibility or how disclosures in a group are handled.",
               "Correct: formats change risk and visibility, so check the policy and involve the designated contact before choosing.",
               "Safety expectations must be the same for everyone, not left to individual mentors.",
-              "Online sessions raise their own safeguarding questions; they do not remove them.",
+              "A familiar platform is not the same as an approved one, and reviewing after a term leaves mentees exposed meanwhile.",
             ],
             explain: "Any change of format changes visibility and risk. Check your organisation's safeguarding policy and involve the designated contact first.",
           },
@@ -1293,7 +1293,7 @@ Say what the role involves, how long it really takes, what it is not, and what s
             type: "reflect",
             title: "Rewrite a flawed role description",
             prompt: "A growing programme posts this description for a one-to-one mentor role:\n\n> **Mentors wanted!** Only top performers need apply. Ideally you will be in a senior role. Be there for your mentee whenever they need you; it's just an hour here and there. Help mentees grow and thrive on their journey!\n\n1. List every problem you can find, naming which part of a good role description it fails (honest time, specific tasks, qualities rather than seniority, boundaries, support, how to step back).\n2. Rewrite it as a complete role description using this lesson's template. Invent realistic details where needed, and keep it under 200 words.\n\nIf you have a real role description, rewrite that instead and note what you changed.",
-            guidance: "A strong answer:\n\n- **Spots the inflation and exclusion**: \"only top performers\" and \"senior role\" list status, not the qualities that matter, such as patience, reliability and respect for boundaries.\n- **Fixes the time**: \"an hour here and there\" and \"whenever they need you\" are both dishonest; the rewrite gives a realistic monthly figure that includes training, sessions, preparation and the mentor circle.\n- **Names concrete tasks** instead of \"grow and thrive\", for example meeting fortnightly for an hour and helping the mentee set and review one goal.\n- **States what the role is not**, such as counselling or round-the-clock availability, and what to do when a mentee needs more help.\n- **Describes the support** (training, a circle, a named contact) and **how to step back** without guilt.\n\n**Model answer (one possible version).** *Peer mentor (one-to-one).* You will meet one mentee for an hour every two weeks for a term, online or in the library, and help them set and review one learning goal. Expect about 4 hours a month in total, including a monthly 1-hour mentor circle and short preparation, plus 3 hours of training before your first match. We are looking for people who listen well, are reliable, respect boundaries and are honest about what they don't know; you don't need to be an expert or senior. This role is not counselling and you are not on call: if a mentee needs more help, or says something that worries you, you pass it to the designated contact, who will support you. You will have a circle lead and a named contact. You can pause or step back at the end of any cycle, or earlier, by telling the mentoring lead.",
+            guidance: "A strong answer:\n\n- **Spots the inflation and exclusion**: \"only top performers\" and \"senior role\" list status, not the qualities that matter, such as patience, reliability and respect for boundaries.\n- **Fixes the time**: \"an hour here and there\" and \"whenever they need you\" are both dishonest; the rewrite gives a realistic monthly figure that includes training, sessions, preparation and the mentor circle.\n- **Names concrete tasks** instead of \"grow and thrive\", for example meeting fortnightly for an hour and helping the mentee set and review one goal.\n- **States what the role is not**, such as counselling or round-the-clock availability, and what to do when a mentee needs more help.\n- **Describes the support** (training, a circle, a named contact) and **how to step back** without guilt.\n\n**Model answer (one possible version).** *Peer mentor (one-to-one).* You will meet one mentee for an hour every two weeks for a term, online or in the library, and help them set and review one learning goal. Expect about 4 hours a month in total, including a monthly 1-hour mentor circle and short preparation, plus 3 hours of training before your first match. We are looking for people who listen well, are reliable, respect boundaries and are honest about what they don't know; you don't need to be an expert or senior. This role is not counselling and you are not on call: if a mentee needs more help, or says something that worries you, you pass it to the designated contact, who will support you. You will never promise to keep a safety concern secret. Some checks may be needed as our policy and local law require; we will explain them. You will have a circle lead and a named contact. You can pause or step back at the end of any cycle, or earlier, by telling the mentoring lead.",
           },
           check: [
             {
@@ -1614,7 +1614,7 @@ Welcome new mentors as newcomers, teach a core curriculum with real practice, sp
               type: "single",
               prompt: "Why should new trainers co-deliver sessions before training mentors alone?",
               options: [
-                "To let each new trainer swap the core course for a version they have written themselves",
+                "To let each new trainer reshape the core course around their own experience from the start",
                 "To keep the essentials consistent and let new trainers learn the material with support",
                 "Two trainers are required in every mentor training session",
                 "To double the number of training sessions available",
@@ -1708,11 +1708,10 @@ Welcome new mentors as newcomers, teach a core curriculum with real practice, sp
               "Receive a welcome message and an introduction to their mentor circle lead",
               "Complete self-paced pieces on the programme's purpose and the safeguarding policy",
               "Practise safeguarding scenarios and a first session in a live role-play",
-              "Shadow an experienced mentor's session, with everyone's consent",
               "Take part in an observed role-play as a supportive readiness check",
               "Meet their first mentee",
             ],
-            explain: "Welcome comes first, then information, then practice, then shadowing real work, then a readiness check, and only then a first match.",
+            explain: "Welcome comes first, then information, then practice, then a readiness check, and only then a first match.",
           },
           {
             type: "fill",
@@ -1927,7 +1926,7 @@ Spreading load also matters. If every new mentee goes to the first eligible ment
 A matching rule that people can explain in a few sentences is easier to trust, check and fix than a complex score. Here is one, in plain steps:
 
 1. Take mentees in the published order.
-2. For each mentee, find mentors who cover their topic and still have capacity.
+2. For each mentee, find mentors who meet every requirement (availability, format, language, no conflict of interest), cover their topic and still have capacity. The worked example below assumes the other requirements are already met.
 3. Choose the one with the most remaining capacity. If two are tied, choose the one listed first.
 4. If nobody is eligible, add the mentee to the waitlist, keeping their place in order.
 
@@ -2150,7 +2149,7 @@ Look at rematches in aggregate, not to blame individuals, but to learn. If many 
 :::example Illustrative scenario: "he makes me uncomfortable"
 In a fictional community college mentoring scheme, a mentee, Lucía, asks for a rematch. On the form, she writes only: "He makes me a bit uncomfortable. I'd rather not say more." The mentor, Paul, is experienced and well liked, and when he hears about the rematch he emails the coordinator asking what he did wrong.
 
-The coordinator, Sana, has to decide what this is. It might be a simple mismatch. It might be the edge of something more serious. She cannot tell Paul what Lucía wrote without her agreement, and she should not try to find out the details herself. Following the scheme's policy, Sana offers Lucía a rematch, tells her gently that she can talk to the designated contact at any time, and passes the note to the designated contact for advice. She replies to Paul with the neutral explanation, which he finds frustrating.
+The coordinator, Sana, has to decide what this is. It might be a simple mismatch. It might be the edge of something more serious. She cannot tell Paul what Lucía wrote without her agreement, and she should not try to find out the details herself. Following the scheme's policy, Sana offers Lucía a rematch, tells her gently that she can talk to the designated contact at any time, and passes the note to the designated contact for advice. On the designated contact's advice, she replies to Paul with the neutral explanation, which he finds frustrating.
 :::
 
 ## Template: rematch request
@@ -2193,7 +2192,7 @@ Give waiting people honest estimates and something to do, make rematching easy a
             items: [
               "The mentee submits a short rematch request to the coordinator",
               "The coordinator checks whether the request includes a safety or wellbeing concern, and if so passes it to the designated contact",
-              "The coordinator tells the mentor, using a neutral explanation, that the match is ending",
+              "The coordinator tells the mentor, using a neutral explanation, that the match is ending; if a concern was passed on, only when and how the designated contact advises",
               "Both people are offered a new match or another way to take part, without losing their place",
               "The coordinator records the rematch minimally, as the policy sets out",
               "Rematch patterns are reviewed in aggregate at the end of the cycle to improve matching",
@@ -2260,14 +2259,14 @@ Give waiting people honest estimates and something to do, make rematching easy a
               "Leave things as they are, since the two mentors have not complained about their load",
               "Ask the four unused mentors to step back, since mentees clearly prefer the popular two",
               "Ask the two overloaded mentors whether they want to raise their stated capacity to five, making it official",
-              "Rematch carefully to restore capacity limits, and change the rule to spread load",
+              "Talk with both mentors, pause new matches to them, agree any moves with those affected, and fix the rule",
             ],
             answer: 3,
             feedback: [
               "Silence is not consent. Willing mentors often absorb overload without complaining until they burn out.",
               "The unused mentors are capacity the programme needs; the problem is how mentees were allocated, not who is popular.",
               "This normalises the overload rather than fixing the allocation that caused it.",
-              "Correct: honour the capacity promise through careful no-fault rematches, and fix the rule that concentrated load on a few mentors.",
+              "Correct: talk first, move working matches only by agreement and with a planned ending, and fix the rule that concentrated load on a few mentors.",
             ],
             explain: "Capacity limits protect mentors, and a matching rule should spread load. Fix both the immediate overload and the rule that caused it.",
           },
@@ -2300,7 +2299,7 @@ Give waiting people honest estimates and something to do, make rematching easy a
             prompt: "Put the steps of the simple matching rule from this module in order, for one mentee.",
             items: [
               "Take the next mentee in the published order",
-              "Find the mentors who cover the mentee's topic and still have capacity",
+              "Find the mentors who meet every requirement, cover the topic and still have capacity",
               "Choose the eligible mentor with the most remaining capacity, earliest listed on a tie",
               "Record the match and reduce that mentor's remaining capacity, or add the mentee to the waitlist if nobody is eligible",
               "Have a coordinator review the proposed matches for things the rule cannot see",
@@ -2403,7 +2402,7 @@ Listen more than you advise, and agree one practical next step where one is need
 
 ## Confidentiality and its limits
 
-Mentors should be able to speak openly in supervision. But confidentiality has limits, and they should be explained at the start, not discovered later. If a mentor shares something suggesting that someone may be at risk of harm, the supervisor passes it to the designated contact under the safeguarding policy. Supervisors do not investigate. If a mentor is struggling personally, the supervisor can listen, adjust their load and point them to appropriate support, but should not act as their counsellor.
+Mentors should be able to speak openly in supervision. But confidentiality has limits, and they should be explained at the start, not discovered later. If a mentor shares something suggesting that someone may be at risk of harm, the supervisor passes it to the designated contact under the safeguarding policy. The same goes for a broken safeguarding boundary, such as private messages with a young mentee. Other concerns about a mentor's conduct go to the coordinator. Supervisors do not investigate. If a mentor is struggling personally, the supervisor can listen, adjust their load and point them to appropriate support, but should not act as their counsellor.
 
 :::example Illustrative scenario: Esther wants to keep going
 In a fictional workplace mentoring programme, Esther, a mentor of three years, tells her lead, Kofi, during a check-in that her father died last month. She says mentoring is one of the few things that feels normal, and she wants to carry on with both of her mentees.
@@ -2416,8 +2415,9 @@ Kofi respects her choice and does not want to treat her as fragile. But he notic
 \`\`\`text
 Supervision check-in                 Mentor: [name]     Lead: [name]     Date: [date]
 
-Before we start: what you share stays between us, except that if anything suggests
-someone may be at risk of harm, I will pass it to our designated contact, [role].
+Before we start: what you share stays between us, with two exceptions. If anything suggests
+someone may be at risk of harm, or a safeguarding boundary has been broken, I will pass it to
+our designated contact, [role]. Other concerns about a mentor's conduct go to [coordinator].
 
 1. What is going well?
 2. What feels hard or unclear?
@@ -2551,7 +2551,7 @@ The listening step matters. Hearing ideas without having to defend yourself make
 Circles need explicit agreements, set in the first meeting and revisited:
 
 - **Anonymise by default.** Describe situations without names or identifying details. Mentees did not agree to be discussed by a group.
-- **What is said here stays here**, with one exception: anything suggesting risk of harm is passed to the designated contact. State this plainly at the start.
+- **What is said here stays here**, with two exceptions: anything suggesting risk of harm is passed to the designated contact, and concerns about a colleague's conduct leave the circle by the route below. State both plainly at the start.
 - **No gossip about other mentors.** A concern about a colleague's conduct leaves the circle by the agreed route. Anything that touches a mentee's safety goes to the designated contact; other conduct concerns go to the coordinator. Nobody raises a safety-related concern with the colleague first.
 - **Everyone speaks and everyone listens.** Rotating who presents keeps circles from being dominated by a few.
 
@@ -2578,8 +2578,8 @@ Mentor circle: case discussion           Lead: [name]    Timekeeper: [name]
 
 Norms (read aloud at the start)
 - We describe situations without names or identifying details.
-- What is said here stays here, except anything suggesting risk of harm,
-  which the lead passes to our designated contact, [role].
+- What is said here stays here, with two exceptions. Anything suggesting risk
+  of harm is passed by the lead to our designated contact, [role].
 - Concerns about a colleague's conduct leave the circle: anything touching safety
   goes to [designated contact], other conduct concerns to [coordinator].
   We never raise a safety concern with the colleague first.
@@ -2640,7 +2640,7 @@ Mentor circles are communities of practice where your programme's skills develop
                 "More detail is rarely needed for good advice, and the mentee did not agree to be identified to the group.",
                 "A gentle reminder is usually enough for a first slip; an abrupt response damages trust.",
                 "Trust among mentors does not replace the mentee's privacy.",
-                "Correct: a gentle reminder protects the mentee and keeps the discussion going.",
+                "Correct: a gentle reminder protects the mentee and keeps the discussion going. Also ask members not to repeat or note down the name already shared.",
               ],
               explain: "Anonymising by default protects mentees. A gentle reminder of the norm usually corrects a slip without damaging the circle.",
             },
@@ -2836,14 +2836,14 @@ Write a short standard of what everyone can expect, run a loop that collects fro
               "Introduce short, regular supervision check-ins and mentor circles, so support is routine",
               "Ask mentors to submit detailed weekly reports so that problems can be spotted from the centre",
               "Remind mentors that they can contact the coordinator at any time if they need anything at all",
-              "Reduce training so new mentors can start sooner and replace those who left",
+              "Recruit more mentors, so that each one supports fewer mentees and feels less pressure",
             ],
             answer: 0,
             feedback: [
               "Correct: routine supervision and circles give mentors a regular place to raise difficulties early.",
               "Detailed reports add burden and monitoring, and mentors may still report only what looks good.",
               "An open door already existed. Mentors need routine, designed support, not just permission.",
-              "Weaker training would make mentors feel even less prepared.",
+              "A lighter load can help, but these mentors felt alone. More mentors without routine support would feel the same.",
             ],
             explain: "Mentors who only reach out in a crisis need routine support. Regular check-ins and circles surface difficulties early.",
           },
@@ -2854,15 +2854,15 @@ Write a short standard of what everyone can expect, run a loop that collects fro
               "Members share mentees' names so that advice can be specific",
               "Situations are described without identifying details",
               "Concerns about a mentee's safety are worked through in the circle before going further",
-              "The same experienced lead runs the circle every cycle, for consistency",
+              "The lead role rotates between mentors every cycle or two",
               "Members use the time to vent about difficult matches, without a set question",
             ],
-            answers: [1],
+            answers: [1, 3],
             feedback: [
               "No: mentees did not agree to be identified to the group, and good advice rarely needs names.",
               "Yes: anonymising by default protects mentees.",
               "No: the circle can support the mentor, but anything suggesting risk of harm goes to the designated contact rather than being worked through in the circle first.",
-              "No: keeping the same lead for ever builds a single point of failure; rotating every cycle or two spreads skills.",
+              "Correct: rotation spreads skills and stops one person becoming indispensable.",
               "No: without a protocol and a clear question, circles drift into venting sessions that help nobody improve their practice.",
             ],
             explain: "Circle norms anonymise by default, send safety concerns to the designated contact, rotate the lead and use a protocol with a clear question rather than open venting.",
@@ -3028,7 +3028,7 @@ At scale, safeguarding rests on a written policy, aligned with your host organis
             type: "reflect",
             title: "Critique and fix a one-page safeguarding summary",
             prompt: "A volunteer has drafted this one-page \"what to do if you're worried\" summary for a mentoring programme whose mentees include 14 to 17-year-olds:\n\n> If a mentee tells you something worrying, find out the facts first so that your report is accurate. Reassure them it will stay between the two of you unless it's serious. Raise it with the coordinator at the next team meeting. If the worry is about another mentor, talk to them first to clear things up. Keep notes on your phone in case you need them later.\n\n1. Identify every problem in the summary and explain the risk each one creates.\n2. Rewrite it as a one-page summary (bullet points, under 150 words). Write it as a draft to be checked against your organisation's policy and local law, which come first.\n\nThis is a practice task with a fictional programme. Don't use it as your organisation's actual summary without that check.",
-            guidance: "A strong answer:\n\n- **Starts with immediate safety**: the rewrite opens with \"If anyone is in immediate danger, call emergency services\".\n- **Removes investigating**: \"find out the facts first\" turns the mentor into an investigator, which can cause harm and make any later enquiry harder; mentors listen and pass it on.\n- **Removes the promise of secrecy**: mentors explain kindly that they cannot keep it secret, rather than promising and deciding later what is \"serious\".\n- **Fixes the route and timing**: concerns go promptly (the same day) to the designated contact or deputy, not to the coordinator at a meeting, with out-of-hours cover named.\n- **Fixes concerns about adults**: a worry about another mentor goes to the designated contact by a route that does not pass through that person; nobody raises it with the mentor first.\n- **Fixes records**: facts are recorded as soon as possible in the agreed secure system, never in personal notes on a phone.\n\n**Model answer (one possible version, to be checked against your organisation's policy and local law).**\n- If anyone is in immediate danger, call emergency services.\n- Listen calmly. Don't ask probing questions or try to find out what happened.\n- Don't promise secrecy. Explain that you will need to pass it on to someone whose job is to help.\n- Tell the designated contact (or the deputy) the same day, by phone: [contact]. Out of hours: [contact].\n- If your worry is about another mentor or a leader, don't raise it with them. Go straight to the designated contact, or [alternative route] if it is about the designated contact.\n- Write down what was said, in their words, as soon as you can, in [secure system]. Don't keep personal notes or copies.",
+            guidance: "A strong answer:\n\n- **Starts with immediate safety**: the rewrite opens with \"If anyone is in immediate danger, call emergency services\".\n- **Removes investigating**: \"find out the facts first\" turns the mentor into an investigator, which can cause harm and make any later enquiry harder; mentors listen and pass it on.\n- **Removes the promise of secrecy**: mentors explain kindly that they cannot keep it secret, rather than promising and deciding later what is \"serious\".\n- **Covers self-harm and suicide**: the draft says nothing about them. An adult mentor asks directly whether the person is safe, stays with them while they are at immediate risk and gives a crisis line. A mentor under 18 gets an adult, who takes over, and calls emergency services themselves if someone is in danger and no adult can be reached at once.\n- **Fixes the route and timing**: concerns go promptly (the same day) to the designated contact or deputy, not to the coordinator at a meeting, with out-of-hours cover named.\n- **Fixes concerns about adults**: a worry about another mentor goes to the designated contact by a route that does not pass through that person; nobody raises it with the mentor first.\n- **Fixes records**: facts are recorded as soon as possible in the agreed secure system, never in personal notes on a phone.\n\n**Model answer (one possible version, to be checked against your organisation's policy and local law).**\n- If anyone is in immediate danger, call emergency services.\n- **Under 18?** Get a supervising adult straight away; they take over. If someone is in danger and you can't reach an adult at once, call emergency services yourself.\n- Listen calmly. Don't investigate or promise secrecy. Explain that you must pass it on.\n- Adults: if they mention self-harm or suicide, ask if they are safe right now, stay with them while they are at immediate risk, and give a crisis line: [number].\n- Phone the designated contact or deputy the same day: [contact]. Out of hours: [contact].\n- Worried about another mentor or a leader? Don't raise it with them. Tell the designated contact, or use [alternative route] if it is about the designated contact.\n- Record what was said, in their words, as soon as you can in [secure system]. Keep no personal copies.",
           },
           check: [
             {
@@ -3039,14 +3039,14 @@ At scale, safeguarding rests on a written policy, aligned with your host organis
               options: [
                 "Finish the draft quickly, since any policy is better than none, and review it properly next year",
                 "Ask each mentor to decide what safety means for their own mentees",
-                "Wait until something goes wrong, then write a policy that fits the situation",
+                "Ask similar societies at other universities for their policies and combine the best parts",
                 "Contact the university's safeguarding lead, find out which university policy applies, and write guidance that fits within it",
               ],
               answer: 3,
               feedback: [
                 "A policy from another context may contradict the university's policy or local law, which could confuse people when it matters.",
                 "Safety expectations must be the same for everyone.",
-                "Waiting for an incident leaves participants unprotected.",
+                "Other societies' policies can give ideas later, but each one fits its own host. This society has to fit its own university's policy.",
                 "Correct: the host organisation's policy and safeguarding lead are the starting point.",
               ],
               explain: "Most programmes sit inside a host organisation. Start with its policy and safeguarding lead, then write programme guidance that fits within it.",
@@ -3120,6 +3120,13 @@ A mentee, or a mentor, may say something that suggests they are thinking about h
 3. **Stay with them**, in person or on the call, while they are at immediate risk. Don't leave them alone to go and find help; ask someone else to call for help instead.
 4. **Give them a crisis line**, for example Samaritans on 116 123 in the UK, or call or text 988 in the US. Elsewhere, [Find A Helpline](https://findahelpline.com/) lists free helplines by country.
 5. **Pass the concern to the designated contact the same day**, and record the facts, as for any concern. Don't promise to keep it secret.
+
+**A mentor under 18 doesn't handle this themselves.** They don't ask the questions in step 2, and they are never the only person staying with someone in crisis. They do two things:
+
+- **If someone is in danger**, emergency services are called straight away. If an adult is right there, the adult calls. If no adult can be reached at once, the young mentor calls emergency services themselves. They don't wait or keep looking for an adult first. After the call, they get an adult.
+- **Otherwise**, get a supervising adult or the designated contact straight away. The adult takes over steps 2 to 5.
+
+Train young mentors in exactly that, put it on the one-page summary, and make sure an adult can be reached whenever they are mentoring.
 
 Mentors are not counsellors, and nobody should be left holding this alone. Make sure the designated contact also checks how the mentor who heard it is doing.
 
@@ -3355,7 +3362,7 @@ Refresh knowledge with short scenarios, make raising worries normal and welcome,
 
 - **Uses a realistic, respectful scenario** without graphic detail, and keeps the mentor's role to listening, not promising secrecy, recording and passing on.
 - **Finds real gaps**, such as no out-of-hours cover, an unclear alternative route for concerns about leaders, or a summary that is hard to find on a phone.
-- **Avoids legal claims**, and refers to the organisation's policy, local law and the designated contact rather than stating duties as fact.
+- **Avoids unsourced legal claims**, and refers to the organisation's policy, local law and the designated contact.
 - **Includes a culture change**, such as an explicit "if in doubt, ask" message or a scenario in the next circle refresher, not only document edits.
 - **Describes a check**, such as a spot check or a repeat walk-through, rather than assuming the change works.`,
           },
@@ -3368,14 +3375,14 @@ Refresh knowledge with short scenarios, make raising worries normal and welcome,
               options: [
                 "Ask the four mentors who could not answer to redo the full training course before their next match",
                 "Email all mentors the designated contact's name once and consider the gap closed",
-                "Make no changes to training or to the policy document",
+                "Add a question about the contact to next year's training quiz",
                 "Add short scenario-based refreshers for everyone and make the summary easy to find",
               ],
               answer: 3,
               feedback: [
                 "Repeating full training is costly and targets individuals for a system gap affecting half the circle.",
                 "A one-off email fades just as training did; rarely used knowledge needs regular, short refreshing and an easy-to-find summary.",
-                "Doing nothing leaves half the circle unable to name the contact. Under pressure, people need the answer immediately, not a search through a long policy.",
+                "Waiting for next year's quiz leaves half the circle unable to name the contact now. Under pressure, people need the answer immediately, not a search through a long policy.",
                 "Correct: knowledge fades, so short refreshers for everyone and a one-page summary that is easy to find on every platform address the system gap.",
               ],
               explain: "Rarely used knowledge fades. Refreshers and an easy-to-find summary keep the essentials ready for everyone.",
@@ -3468,15 +3475,24 @@ Refresh knowledge with short scenarios, make raising worries normal and welcome,
             explain: "Apply required checks consistently, and combine them with boundaries, training, supervision and a culture of raising worries.",
           },
           {
-            type: "order",
-            prompt: "Put these steps for responding to a worrying disclosure in order.",
-            items: [
-              "If anyone is in immediate danger, call emergency services",
-              "Listen calmly without promising secrecy or asking probing questions",
-              "Pass the concern promptly to the designated contact, or the deputy",
-              "Leave next steps to the designated contact and do not investigate",
+            type: "scenario",
+            scenario:
+              "An adult mentor is on a call with a mentee, who is describing a worry about someone she knows. Partway through, she says that the person is outside her door now and is threatening to hurt her.",
+            prompt: "What should the mentor do first?",
+            options: [
+              "Phone the designated contact, who decides the next steps under the policy",
+              "Call emergency services, and stay in contact with her if possible",
+              "Let her finish what she is saying, then pass the concern on the same day",
+              "Write down her exact words, so that the emergency services get the facts",
             ],
-            explain: "Immediate danger comes first. Then listen, pass the concern on promptly and leave next steps to the designated contact. Recording the facts as soon as possible runs alongside passing it on, so it is not a separate step here.",
+            answer: 1,
+            feedback: [
+              "The designated contact needs to know, but only after the emergency call. Phoning them first costs time she may not have.",
+              "Correct: she is in immediate danger, so the emergency call comes before every other step.",
+              "Listening and passing it on the same day fits a concern without immediate danger. That changed partway through the call.",
+              "Record the facts as soon as possible afterwards. Writing them down first delays help.",
+            ],
+            explain: "Immediate danger can appear at any point, and it comes first when it does. After the emergency call, the mentor tells the designated contact, records the facts and leaves the next steps to them.",
           },
           {
             type: "fill",
@@ -3493,7 +3509,7 @@ Refresh knowledge with short scenarios, make raising worries normal and welcome,
               "Nothing, since the policy was carefully written with advice three years ago and nothing serious has gone wrong since",
               "Update only the designated contact's name in the document and the summary",
               "Review it with the designated contacts, mentors, leads and host safeguarding lead, then share the changes",
-              "Ask the partner organisation to write a new policy for everyone",
+              "Adopt the new partner's policy for the whole programme, since it was written more recently",
             ],
             answer: 2,
             feedback: [
@@ -3532,7 +3548,7 @@ The World Health Organization's classification of diseases describes burnout as 
 - **Mental distance**: growing cynicism or detachment from the work.
 - **Reduced effectiveness**: feeling less able to do the work well.
 
-This three-part description owes much to research by Christina Maslach and colleagues. The formal description refers to paid work, but the same pattern is a useful lens for demanding volunteer roles too. It is different from ordinary tiredness after a busy week, which rest quickly fixes.
+This three-part description owes much to research by Christina Maslach and colleagues. WHO says the term refers specifically to the occupational context and should not be applied to other areas of life. This course borrows the pattern, with that caution, as a lens for demanding volunteer roles. It is different from ordinary tiredness after a busy week, which rest quickly fixes.
 
 ## Why mentors are at risk
 
@@ -4188,7 +4204,7 @@ Map your decisions by type, agree for each who decides, who is consulted and who
             type: "reflect",
             title: "Fill in a decision rights table",
             prompt: "A mentor community of about 300 people has a steering group, a coordinator with a small operations team, and mentor circles. Three decisions are coming up:\n\n- **A.** A local employer offers paid internships to mentees, on condition that its staff can join as mentors without the usual selection process.\n- **B.** The operations team wants to remove a question from the matching form that nobody uses.\n- **C.** One mentor circle wants to meet online instead of in person this term.\n\nFor each decision, fill in a row of this table:\n\n| Decision | Who decides | Who is consulted | Who is informed | How it is recorded |\n|---|---|---|---|---|\n\nThen, in two or three sentences, explain the decision you found hardest to place and what would have to be true for it to move to a different level.",
-            guidance: "A strong answer:\n\n- **Places A with the steering group**, because it changes who can mentor and touches selection and safeguarding; it consults the designated contact, the coordinator, current mentors and the host organisation, and spots that skipping selection is itself a reason to say no or to renegotiate.\n- **Places B with the coordinator or operations team**, as a routine operational change, informing mentors and noting it in a change log.\n- **Places C with the circle**, within shared standards, checking with the coordinator that the online platform is approved under the safeguarding policy, and informing the coordinator.\n- **Records significant decisions** (at least A) in the decision log with reasons and alternatives.\n- **Explains a boundary case**, for example that C would move up if the change affected mentees directly or needed a platform the programme had not approved.\n\n**Model answer (one possible version).**\n\n| Decision | Who decides | Who is consulted | Who is informed | How it is recorded |\n|---|---|---|---|---|\n| A. Employer internships with unvetted mentors | Steering group | Designated contact, coordinator, host organisation, a sample of mentors and mentees | Whole community | Decision log, with reasons and the alternatives considered |\n| B. Remove an unused matching question | Coordinator or operations team | Matching volunteers | Mentors, via the next update | Operations change log |\n| C. Circle meets online | The circle | Coordinator, to confirm the platform is approved | Coordinator | Circle notes |\n\nC was the hardest. It sits with the circle only because the circle is for mentors; if mentees joined those meetings, or the platform was not on the approved list, the decision would move to the coordinator under the safeguarding policy.",
+            guidance: "A strong answer:\n\n- **Places A with the steering group**, because it changes who can mentor and touches selection and safeguarding; it consults the designated contact, the coordinator, current mentors and the host organisation, and spots that skipping selection is itself a reason to say no or to renegotiate.\n- **Places B with the coordinator or operations team**, as a routine operational change, informing mentors and noting it in a change log.\n- **Places C with the circle**, within shared standards, checking with the coordinator that the online platform is approved under the safeguarding policy, and informing the coordinator.\n- **Records significant decisions** (at least A) in the decision log with reasons and alternatives.\n- **Explains a boundary case**, for example that C would move up if the change affected mentees directly or needed a platform the programme had not approved.\n\n**Model answer (one possible version).**\n\n| Decision | Who decides | Who is consulted | Who is informed | How it is recorded |\n|---|---|---|---|---|\n| A. Employer internships with unvetted mentors | Steering group | Designated contact, coordinator, host organisation, a sample of mentors and mentees | Whole community | Decision log, with reasons and the alternatives considered |\n| B. Remove an unused matching question | Coordinator or operations team | Matching volunteers | Mentors, via the next update | Operations change log |\n| C. Circle meets online | The circle | Coordinator, to confirm the platform is approved | Coordinator | Circle notes |\n\nWhatever the group decides about internships, I would not accept the condition: employer staff apply through the usual selection process and checks, or the offer is renegotiated.\n\nC was the hardest. It sits with the circle only because the circle is for mentors; if mentees joined those meetings, or the platform was not on the approved list, the decision would move to the coordinator under the safeguarding policy.",
           },
           check: [
             {
@@ -4543,17 +4559,17 @@ Distribute leadership by delegating outcomes with explicit authority, resources 
               "A mentoring community's founder makes every decision, from partnerships to circle meeting formats. Volunteers say proposals \"disappear\", and the founder is exhausted.",
             prompt: "What is the best first step?",
             options: [
-              "The founder resigns so that someone else can take over and make all the decisions",
+              "The founder appoints a deputy who approves whatever the founder has no time to review",
               "Hold a members' vote on each pending decision so that the backlog clears quickly",
               "Map decisions by type and agree who decides, is consulted and is informed",
-              "Ask volunteers to stop making proposals until the founder has more time to consider them properly",
+              "Set a weekly slot in which the founder works through every pending proposal in order",
             ],
             answer: 2,
             feedback: [
               "Replacing one central decider with another does not fix the structure.",
               "Voting on everything is slow and does not establish who decides in future.",
               "Correct: explicit decision rights remove the bottleneck and make authority visible.",
-              "Silencing proposals deepens disengagement and keeps the bottleneck.",
+              "This may clear some backlog, but every decision still waits for one person.",
             ],
             explain: "Implicit governance creates bottlenecks. Mapping decisions and agreeing decision rights spreads authority and makes it visible.",
           },
@@ -4619,14 +4635,14 @@ Distribute leadership by delegating outcomes with explicit authority, resources 
               "Share the details of the safeguarding matter openly, so every mentor understands the decision",
               "Give what reasons you can and say a confidential matter was handled under policy",
               "Say nothing, since the decision is final",
-              "Give a simpler, invented reason that will satisfy everyone and avoid further questions",
+              "Announce the decision without reasons now, and offer to explain privately to anyone who asks",
             ],
             answer: 1,
             feedback: [
               "Disclosing safeguarding details could cause harm and breach confidentiality.",
               "Correct: this is transparent about the process without disclosing harmful details.",
               "Silence invites speculation and damages trust.",
-              "Invented reasons are dishonest and damage trust badly if discovered.",
+              "Private explanations reach only some people and risk disclosing the confidential matter informally.",
             ],
             explain: "Be open about process even when details must stay private; never invent reasons.",
           },
@@ -5176,17 +5192,23 @@ Scaling plan for [community]          Version [n]   Reviewed by: [current mentor
             explain: "The bus factor, also called the lottery or truck factor, measures how dependent a community is on a few people.",
           },
           {
-            type: "order",
-            prompt: "Put the sections of a handover document in the order the handover template in lesson 9.2 lists them.",
-            items: [
-              "Purpose of the role and what success looks like",
-              "Recurring tasks and calendar",
-              "Current state: active projects, open issues and pending decisions",
-              "Key relationships, with introductions arranged",
-              "Where things live and access transferred through proper account management",
-              "History, reasons and honest advice",
+            type: "scenario",
+            scenario: "A new coordinator has a handover document that covers the role's purpose, the yearly calendar, where files live and why past decisions were made. In week two, a partner library says it is still waiting for an answer that was promised last month.",
+            prompt: "Which missing section would most likely have prevented this?",
+            options: [
+              "Key relationships, with introductions to partners",
+              "Current state: open issues and pending decisions",
+              "Recurring tasks and the programme calendar",
+              "History, reasons behind decisions and honest advice",
             ],
-            explain: "The template moves from the stable shape of the role (purpose, then recurring tasks) to what is live now, then to people, places and access, and ends with the background and advice that deepen understanding.",
+            answer: 1,
+            feedback: [
+              "Introductions help, but would not by themselves tell the coordinator that an answer is owed.",
+              "Correct: a promised answer is a live item, and the current state section records it.",
+              "The calendar holds repeating work, not a one-off promise still open.",
+              "The history is already covered, and it looks back rather than listing what is still open.",
+            ],
+            explain: "A handover needs what is live now: active projects, open issues and pending decisions.",
           },
           {
             type: "short",
@@ -5224,7 +5246,7 @@ Scaling plan for [community]          Version [n]   Reviewed by: [current mentor
 
 Use the templates from the lessons as starting points, but adapt every part to your community. Keep the whole plan in a format the community could actually use, such as a shared document with a one-page summary at the front.
 
-**Safeguarding and honesty.** Your safeguarding outline is a draft for discussion, not legal advice. Refer to your organisation's policy and local law rather than stating legal requirements, ages or vetting schemes as fact, and note that the outline must be reviewed by the designated contact and the host organisation before use. Do not include anyone's personal details, and do not invent statistics: where you lack data, say so and describe how you would find out.
+**Safeguarding and honesty.** Your safeguarding outline is a draft for discussion, not legal advice. Make no unsourced legal claims: if you name a legal requirement, an age or a vetting scheme, cite the host policy or official source it comes from, or mark it as still to confirm. Also note that the outline must be reviewed by the designated contact and the host organisation before use. Do not include anyone's personal details, and do not invent statistics: where you lack data, say so and describe how you would find out.
 
 **Get it reviewed.** Ask at least one current mentor, coordinator or community leader to review your plan, even if you used the fictional community. Record their role (not their name, unless they are happy to be named), their main comments, and at least three specific revisions you made in response.
 
@@ -5288,7 +5310,7 @@ Use the templates from the lessons as starting points, but adapt every part to y
         description: "Find out which host organisation policy applies, then write the safeguarding policy outline and its one-page summary, using the module 6 templates. Walk one realistic scenario through the route.",
         checks: [
           "The outline names the designated contact role, a deputy and out-of-hours arrangements",
-          "Vetting is described only as 'as our policy and local law require', with no legal claims stated as fact",
+          "Vetting states which checks the host policy requires for each role, with a source, or marks this as still to confirm; no legal claim is stated without one",
           "A scenario walk-through has been recorded, with any gaps it revealed and how you addressed them",
           "The outline states that it is not legal advice and must be reviewed by the designated contact and host",
         ],
@@ -5372,9 +5394,17 @@ Use the templates from the lessons as starting points, but adapt every part to y
       {
         criterion: "Safeguarding and boundaries",
         levels: {
-          excellent: "The outline aligns with the host policy, has designated contacts with deputies and out-of-hours cover, a clear route and alternative route, consistent checks 'as policy and law require', factual secure records, refreshers and review triggers, and makes no legal claims as fact.",
+          excellent: "The outline aligns with the host policy, has designated contacts with deputies and out-of-hours cover, a clear route and alternative route, consistent checks 'as policy and law require', factual secure records, refreshers and review triggers, and makes no unsourced legal claims.",
           proficient: "The main elements are present, but one, such as out-of-hours cover or record keeping, is unclear.",
-          developing: "Safety depends on individuals' judgement, there is no deputy or alternative route, or the outline states legal requirements as fact.",
+          developing: "Safety depends on individuals' judgement, there is no deputy or alternative route, or the outline states legal requirements without a source.",
+        },
+      },
+      {
+        criterion: "Mentor preparation",
+        levels: {
+          excellent: "A spaced curriculum with practised safeguarding scenarios, an observed readiness check and consistent trainers.",
+          proficient: "Core topics are covered, with limited practice or no readiness check.",
+          developing: "Preparation is information only, with no practice.",
         },
       },
       {
@@ -5418,14 +5448,14 @@ Use the templates from the lessons as starting points, but adapt every part to y
           "A mentoring programme run by one founder has 50 pairs and a waitlist of 200. A funder offers money to grow to 300 pairs within a year. The founder still matches everyone personally.",
         prompt: "What should the founder do before deciding?",
         options: [
-          "Accept immediately, since the waitlist proves the demand and the money will solve the capacity problem",
+          "Accept, and spend the money first on recruiting enough mentors to clear the waitlist",
           "Audit what rests on one person, ask what waiting people need, then choose",
           "Decline, since rapid growth tends to damage mentoring quality",
           "Accept, and plan to keep matching everyone personally with a larger spreadsheet",
         ],
         answer: 1,
         feedback: [
-          "Money does not create mentors, coordinators or processes, and growing six-fold on an informal model is risky.",
+          "More mentors would still pass through one founder who matches everyone personally, and nobody has asked what the waiting people need.",
           "Correct: growth is a choice. Understanding what depends on informal knowledge and what people need comes first.",
           "Growth can be done well; the point is to choose deliberately rather than assume harm.",
           "The limit is attention and time, not spreadsheet size.",
@@ -5439,14 +5469,14 @@ Use the templates from the lessons as starting points, but adapt every part to y
           "Splitting the community into units of exactly 150, the proven limit for human groups",
           "Assuming the community is safe from coordination problems as long as it stays under 150 members",
           "Treating it as a reminder that one person's relationships are limited",
-          "Capping each mentor circle at 150 mentors, the most the estimate allows for",
+          "Dividing 150 by the number of mentors to set how many mentees each one takes",
         ],
         answer: 2,
         feedback: [
           "The number is a debated estimate linked to relationship-based group size; re-analyses find no defensible single value, so it is not a proven limit.",
           "Coordination problems can appear well below 150, for example in a 40-person meeting.",
           "Correct: the defensible core is that personal relationships are limited, which argues for structure and shared roles.",
-          "Circles need to be far smaller than 150 for candid discussion, and the estimate is about personal relationships, not circle size.",
+          "The estimate is about one person's relationships, so it does not divide into a mentee limit. Limits come from real time.",
         ],
         explain: "Dunbar's number is a contested heuristic. Use it as a reminder that relationships are limited, not as a design rule.",
       },
@@ -5458,7 +5488,7 @@ Use the templates from the lessons as starting points, but adapt every part to y
         options: [
           "Keep the group format and add a private route, such as optional one-to-one check-ins",
           "Return everyone to one-to-one mentoring, whatever the cost in mentor hours and waitlist length",
-          "Tell mentees that group mentoring requires openness",
+          "Ask mentors to open each session by inviting everyone to share sensitive topics",
           "Reduce group size to three without changing anything else",
         ],
         answer: 0,
@@ -5502,15 +5532,15 @@ Use the templates from the lessons as starting points, but adapt every part to y
           "A coordinator matches mentees in the order they applied, but has never told anyone. Students who applied later suspect that places go to friends of the organisers.",
         prompt: "What is the most important change?",
         options: [
-          "Switch to random matching, so nobody can complain about the order places are given out",
-          "Stop explaining matching altogether, since any explanation invites argument",
+          "Switch to a random draw from the waitlist, so nobody can be seen to choose",
+          "Explain each decision privately and case by case to anyone who asks",
           "Prioritise the students who complain most, to rebuild their trust quickly",
           "Publish the rule and its reasons, and apply it consistently",
         ],
         answer: 3,
         feedback: [
           "Random order may be fair in some ways, but unpublished rules would still cause suspicion.",
-          "Silence is what created the suspicion.",
+          "Private, case-by-case explanations leave no shared rule, so people can still suspect favouritism.",
           "This rewards confidence, not need or fairness.",
           "Correct: published, consistently applied rules, including who is matched first and why, make the process visible and fair.",
         ],
@@ -5554,14 +5584,14 @@ Use the templates from the lessons as starting points, but adapt every part to y
           "A programme that has run in person at a college decides to add online group sessions. Its safeguarding policy only covers in-person meetings.",
         prompt: "What should happen before the online sessions start?",
         options: [
-          "Nothing, since online sessions are safer than in-person ones",
+          "Carry the in-person rules over unchanged, since the same people are involved",
           "Review the policy with the designated contact and host to cover online settings, then refresh mentors",
           "Ask each mentor to choose the platform and safety settings they feel most comfortable with for their groups",
           "Start the sessions and update the policy at the next scheduled annual review",
         ],
         answer: 1,
         feedback: [
-          "Online settings raise their own risks; they are not automatically safer.",
+          "Online settings raise their own questions, such as platforms, private messaging and recording.",
           "Correct: a new format is a review trigger, and mentors need to know what has changed.",
           "Safety settings must be the same for everyone, not left to individuals.",
           "Waiting leaves the new format uncovered for months.",
@@ -5628,14 +5658,14 @@ Use the templates from the lessons as starting points, but adapt every part to y
         type: "single",
         prompt: "A community's continuity map shows that only the founder has admin access to the community platform and the mailing list. What is the best fix?",
         options: [
-          "Ask the founder to post the passwords in a pinned message, so that other leaders can log in if they need to",
+          "Keep the founder as sole admin and seal a copy of the passwords for the steering group",
           "Accept the risk, since the founder is very reliable",
           "Move the accounts to ones the community or host controls, with at least two administrators",
           "Create a new platform and mailing list and abandon the old ones",
         ],
         answer: 2,
         feedback: [
-          "Posting passwords is insecure and still leaves no proper ownership.",
+          "A sealed copy still leaves one owner and shares passwords informally.",
           "Reliability does not protect against illness, holidays or life changes.",
           "Correct: community-controlled accounts with several administrators raise the bus factor safely.",
           "Abandoning existing channels loses members and history unnecessarily.",

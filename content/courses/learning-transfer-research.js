@@ -613,7 +613,7 @@ The notice, retrieve and apply model is a useful simplification for diagnosis. R
                 category: "Structural feature",
               },
               {
-                text: "There are two quantities measured at different times",
+                text: "One amount is measured relative to another, reference amount",
                 category: "Structural feature",
               },
             ],
@@ -1477,7 +1477,7 @@ Imagine Marcus, who runs an online course on data visualisation for analysts. He
 1. **Groups.** Half the learners (randomly assigned) compare six chart pairs and note what each version makes easy or hard to see. The other half read a summary of chart types for the same time.
 2. **Shared resource.** Both groups then read the same two-page guide.
 3. **PFL test.** Learners choose and justify a chart for four new datasets, including one type the guide covers but neither activity showed.
-4. **Interpretation.** If the comparison group does better, the activity helped them learn from the guide. Marcus also gives a short unaided test before the guide, to see whether the groups already differed before the shared resource.
+4. **Interpretation.** If the group that compared charts does better, the activity helped them learn from the guide. Marcus also gives a short unaided test before the guide, to see whether the groups already differed before the shared resource.
 
 ## Real-world applications
 
@@ -1586,12 +1586,15 @@ The repeated-testing group did better on these new inferential questions than th
 
 ## Pan and Rickard (2018): how much, and when?
 
-One study can't tell you how general a finding is. Pan and Rickard (2018) brought together many experiments on whether test-enhanced learning transfers. Their meta-analysis concluded that retrieval-practice benefits **transfer to new questions to a moderate degree on average**, but that the amount of transfer varies a lot. Transfer was stronger under some conditions, notably:
+One study can't tell you how general a finding is. Pan and Rickard (2018) brought together many experiments on whether test-enhanced learning transfers. Their meta-analysis concluded that retrieval-practice benefits **transfer to new questions to a moderate degree on average**, but that the amount of transfer varies a lot. Three conditions mattered most:
 
-- **Elaborated feedback** after practice, such as an explanation of why an answer is right, not just the correct answer.
-- **Close overlap** between the practice and the final test, for example when the final question draws on the same information that was retrieved during practice.
+- **Elaborated retrieval practice**, such as explanatory feedback after practice or prompts to explain your answers.
+- **Response congruency**: practice and the final test call for the same answers.
+- **High success on the practice tests**, so learners retrieved most answers correctly.
 
-So the honest summary is neither "retrieval practice only helps memorise" nor "retrieval practice builds general transfer". It helps more when practice and the transfer task overlap, and when feedback helps learners understand rather than just record answers.
+When none of these was present, predicted transfer was weak, and often absent once the authors adjusted for publication bias.
+
+So the honest summary is neither "retrieval practice only helps memorise" nor "retrieval practice builds general transfer". How much it transfers depends on how you practise, what the test asks for and how well practice goes.
 
 ## Why might retrieval support transfer?
 
@@ -1601,7 +1604,7 @@ Several explanations are plausible, and they are still debated.
 - Effortful retrieval, especially with explanatory feedback, may encourage learners to organise what they know.
 - Practice questions that ask for application rather than recall may simply be practising the transfer task itself.
 
-The last point is important for interpreting studies. If practice questions resemble the transfer questions, part of the "transfer" may be near transfer from practice. Pan and Rickard's finding about overlap is consistent with this.
+The last point is important for interpreting studies. If practice questions resemble the transfer questions, part of the "transfer" may be near transfer from practice. Pan and Rickard's finding about response congruency is consistent with this.
 
 ## Worked example
 
@@ -1624,13 +1627,13 @@ She expects the practised scenarios to improve fastest. The new scenarios are he
 ## Common misconceptions
 
 - **"Retrieval practice only helps rote memory."** Butler (2010) found benefits on new inferential questions, including in a different domain.
-- **"Retrieval practice automatically produces far transfer."** On average transfer is moderate and depends on conditions, including overlap between practice and test (Pan & Rickard, 2018).
+- **"Retrieval practice automatically produces far transfer."** On average transfer is moderate and depends on conditions, including whether practice and test call for the same answers (Pan & Rickard, 2018).
 - **"Any feedback will do."** Elaborated feedback was associated with stronger transfer than simply giving the right answer.
 
 ## How strong is the evidence?
 
 - **Established**: Retrieval practice improves long-term retention compared with restudying, and the effect is robust across many studies (Rowland, 2014).
-- **Established**: Retrieval-practice benefits transfer to new questions to a moderate degree on average, more with elaborated feedback and close overlap between practice and test (Pan & Rickard, 2018).
+- **Established**: Retrieval-practice benefits transfer to new questions to a moderate degree on average, more with elaborated retrieval practice, response congruency and high success in practice (Pan & Rickard, 2018).
 - **Contested**: Why retrieval supports transfer, and how far it extends. The mechanisms are debated, and evidence for far transfer from retrieval practice alone is limited.`,
           keyTerms: [
             {
@@ -1650,21 +1653,21 @@ She expects the practised scenarios to improve fastest. The new scenarios are he
             type: "predict",
             title: "Where does retrieval practice help most?",
             language: "javascript",
-            prompt: "This fictional dataset gives the proportion correct on four final-test items for a retrieval-practice group and a restudy group. Two items overlap closely with the practice questions and two do not. What does the code print?",
+            prompt: "This fictional dataset gives the proportion correct on four final-test items for a retrieval-practice group and a restudy group. Two items call for the same answers as the practice questions (sameAnswer is true) and two do not. What does the code print?",
             code: `const items = [
-  { overlap: "high", retrieval: 0.80, restudy: 0.62 },
-  { overlap: "high", retrieval: 0.74, restudy: 0.60 },
-  { overlap: "low", retrieval: 0.55, restudy: 0.50 },
-  { overlap: "low", retrieval: 0.48, restudy: 0.47 },
+  { sameAnswer: true, retrieval: 0.80, restudy: 0.62 },
+  { sameAnswer: true, retrieval: 0.74, restudy: 0.60 },
+  { sameAnswer: false, retrieval: 0.55, restudy: 0.50 },
+  { sameAnswer: false, retrieval: 0.48, restudy: 0.47 },
 ];
-function benefit(level) {
-  const sel = items.filter((i) => i.overlap === level);
+function benefit(sameAnswer) {
+  const sel = items.filter((i) => i.sameAnswer === sameAnswer);
   const total = sel.reduce((s, i) => s + (i.retrieval - i.restudy), 0);
   return (total / sel.length).toFixed(2);
 }
-console.log("high " + benefit("high") + ", low " + benefit("low"));`,
-            accept: ["high 0.16, low 0.03"],
-            explain: "The high-overlap items show advantages of 0.18 and 0.14 (mean 0.16). The low-overlap items show 0.05 and 0.01 (mean 0.03). This invented pattern mirrors the moderator reported by Pan and Rickard (2018): the retrieval benefit is larger when the test closely overlaps with what was practised.",
+console.log("same " + benefit(true) + ", different " + benefit(false));`,
+            accept: ["same 0.16, different 0.03"],
+            explain: "The items with the same answers as practice show advantages of 0.18 and 0.14 (mean 0.16). The items with different answers show 0.05 and 0.01 (mean 0.03). This invented pattern mirrors the moderator reported by Pan and Rickard (2018): the retrieval benefit is larger when the final test calls for the same answers as practice (response congruency).",
           },
           check: [
             {
@@ -1684,7 +1687,7 @@ console.log("high " + benefit("high") + ", low " + benefit("low"));`,
                 "Restudy simply produced less benefit. Nothing suggests it caused harm.",
                 "The benefit is real; it just has a limited reach.",
               ],
-              explain: "Overlap between practice and test boosts apparent transfer (Pan & Rickard, 2018). Profile the distance before naming the kind of transfer.",
+              explain: "Items that differ from practice only in their numbers are near transfer. Profile the distance before naming the kind of transfer.",
             },
             {
               type: "single",
@@ -1707,7 +1710,7 @@ console.log("high " + benefit("high") + ", low " + benefit("low"));`,
           ],
           takeaways: [
             "Repeated testing improved performance on new inferential questions, including in a different domain, compared with restudying (Butler, 2010).",
-            "On average, retrieval-practice benefits transfer moderately, more with elaborated feedback and close practice–test overlap (Pan & Rickard, 2018).",
+            "Retrieval-practice benefits transfer moderately on average, more with elaborated retrieval practice, matching answers and high practice success (Pan & Rickard, 2018).",
             "Measure transfer with items that never appeared in practice, and report them separately.",
           ],
         },
@@ -1756,19 +1759,21 @@ console.log("high " + benefit("high") + ", low " + benefit("low"));`,
             type: "multi",
             prompt: "According to Pan and Rickard (2018), which conditions were associated with stronger transfer of retrieval-practice benefits? Select all that apply.",
             options: [
-              "Removing all feedback",
-              "Close overlap between practice and final-test content",
+              "Removing feedback so that practice is harder",
+              "Practice and final test call for the same answers",
               "Testing only after a very short delay",
-              "Elaborated feedback after practice",
+              "Elaborated retrieval practice, such as explanatory feedback",
+              "High success on the practice tests",
             ],
-            answers: [1, 3],
+            answers: [1, 3, 4],
             feedback: [
               "Feedback supports, rather than undermines, transfer.",
-              "Correct: transfer was stronger when the final test drew closely on practised content.",
-              "Short delays were not among the conditions linked to stronger transfer.",
-              "Correct: explanatory feedback was associated with stronger transfer.",
+              "Correct: this is response congruency.",
+              "Short delays were not among the three conditions.",
+              "Correct: explaining and elaborating during practice was associated with stronger transfer.",
+              "Correct: higher performance on the practice tests was associated with stronger transfer.",
             ],
-            explain: "Pan and Rickard found moderate transfer on average, stronger with elaborated feedback and close practice–test overlap.",
+            explain: "Pan and Rickard found moderate transfer on average, stronger with elaborated retrieval practice, response congruency and high success in practice.",
           },
           {
             type: "order",
@@ -2608,11 +2613,11 @@ For each group, compute the **mean** and **standard deviation** of near and far 
 
 ## Worked example
 
-Imagine a fictional pilot with eight learners per group. A comparison group studied two cases side by side; an active control studied the same cases separately. Each learner sat a near test (10 points) and a far test (10 points) one week later.
+Imagine a fictional pilot with eight learners per group. The case-comparison group studied two cases side by side; an active control group studied the same cases separately. Each learner sat a near test (10 points) and a far test (10 points) one week later.
 
 | Group | Near scores | Far scores |
 |---|---|---|
-| Comparison | 8, 9, 7, 10, 9, 8, 9, 10 | 5, 6, 4, 7, 5, 6, 3, 4 |
+| Case comparison | 8, 9, 7, 10, 9, 8, 9, 10 | 5, 6, 4, 7, 5, 6, 3, 4 |
 | Control | 6, 7, 6, 8, 7, 6, 8, 8 | 4, 5, 3, 6, 5, 4, 3, 2 |
 
 The near means are 8.75 and 7; the far means are 5 and 4. The code exercise asks you to compute d for both. You should find a much larger d for near than for far transfer. Two cautions apply. With eight per group, estimates are very imprecise. And researcher-made tests and small samples tend to produce larger effects (Cheung & Slavin, 2016), so these values would probably shrink in a bigger study with an independent measure.
@@ -2632,7 +2637,7 @@ The near means are 8.75 and 7; the far means are 5 and 4. The code exercise asks
 ## How strong is the evidence?
 
 - **Established**: Random assignment with an appropriate control is the strongest basis for causal claims about an intervention, and weak controls inflate apparent effects.
-- **Established**: Small samples, researcher-made measures, quasi-experimental designs and short durations are associated with larger reported effect sizes (Cheung & Slavin, 2016).
+- **Established**: Published articles, small-scale trials, researcher-made measures and quasi-experimental designs are associated with larger reported effect sizes (Cheung & Slavin, 2016).
 - **Contested**: How to interpret effect-size magnitudes. Cohen's (1992) conventions and Kraft's (2020) education benchmarks give very different answers, and both authors stress context.`,
           keyTerms: [
             {
@@ -2793,10 +2798,10 @@ function cohensD(a, b) {
 
 These threats are specific to transfer research.
 
-- **Practice–test overlap.** If far items share wording, numbers or structure with practice items, the "transfer" is partly retention. Pan and Rickard (2018) found retrieval-practice transfer was stronger with close overlap, a reminder that overlap drives scores.
+- **Practice–test overlap.** If far items share wording, numbers, cover story or surface layout with practice items (the target principle is shared by design), the "transfer" is partly retention. Pan and Rickard (2018) found retrieval-practice transfer was stronger when the final test called for the same answers as practice, which is a different kind of similarity but another reason to compare test items with practice items.
 - **Teaching to the far test.** Instructors who know the far items may, without intending to, give examples that resemble them.
 - **Mislabelled distance.** Items called "far" that sit near on most context dimensions. Profile each item with the taxonomy from module 1.
-- **Researcher-made measures.** Measures built by the people who built the intervention tend to align closely with it. Cheung and Slavin (2016) found that researcher-made measures, along with small samples, quasi-experimental designs and short durations, are associated with larger reported effect sizes.
+- **Researcher-made measures.** Measures built by the people who built the intervention tend to align closely with it. Cheung and Slavin (2016) found that researcher-made measures, along with small samples, quasi-experimental designs and publication in journals, are associated with larger reported effect sizes.
 
 ## External validity: does it generalise?
 
@@ -2827,7 +2832,7 @@ Imagine a fictional report from a training company: "Our negotiation workshop pr
 ## How strong is the evidence?
 
 - **Established**: Regression to the mean, attrition and selection are well-understood sources of bias in intervention studies.
-- **Established**: Researcher-made measures, small samples, quasi-experimental designs and short durations are associated with larger effect sizes (Cheung & Slavin, 2016).
+- **Established**: Researcher-made measures, small-scale trials, quasi-experimental designs and published articles are associated with larger effect sizes (Cheung & Slavin, 2016).
 - **Contested**: The size and even the existence of a general "Hawthorne effect". The popular story has been questioned, so treat expectation effects as a reason for active controls rather than as a well-measured phenomenon.`,
           keyTerms: [
             {
@@ -2840,7 +2845,7 @@ Imagine a fictional report from a training company: "Our negotiation workshop pr
             },
             {
               term: "Practice–test overlap",
-              definition: "Shared wording, numbers or structure between practice and test items, which can make retention look like transfer.",
+              definition: "Shared wording, numbers, cover story or surface layout between practice and test items, which can make retention look like transfer.",
             },
           ],
           resources: [
@@ -3070,7 +3075,7 @@ Weighting matters. A tiny study with a huge effect should count for less than a 
 
 For transfer, the average effect is often less useful than the moderators. Two examples from this course:
 
-- Pan and Rickard (2018) found that retrieval-practice transfer was **moderate on average**, but stronger with **elaborated feedback** and **close overlap** between practice and test.
+- Pan and Rickard (2018) found that retrieval-practice transfer was **moderate on average**, but stronger with **elaborated retrieval practice**, **response congruency** and **high success in practice**.
 - Brunmair and Richter (2019) found that interleaving's benefit **varies a lot with the material**: strongest for similar categories, possibly absent or negative for others.
 
 Each tells a designer what conditions to create, which the average alone cannot.
@@ -3174,7 +3179,7 @@ console.log("unweighted " + unweighted.toFixed(2) + ", weighted " + weighted.toF
               answer: 1,
               feedback: [
                 "Moderators can show smaller effects too.",
-                "Correct: for example, elaborated feedback and close overlap moderated retrieval-practice transfer (Pan & Rickard, 2018).",
+                "Correct: for example, elaborated retrieval practice and response congruency moderated retrieval-practice transfer (Pan & Rickard, 2018).",
                 "Moderator analysis doesn't correct publication bias.",
                 "Comparability problems remain (Simpson, 2017).",
               ],
@@ -3286,7 +3291,7 @@ Also note an **alternative explanation**: an enthusiastic specialist, novelty, a
 - Identifies the main threat: supervisors were not blind to condition, so their ratings could reflect expectations rather than behaviour.
 - Asks how the 22 leavers were distributed across groups and whether leavers differed, an attrition threat.
 - Questions the construct: what does a single 1–5 rating of 'problem solving' capture?
-- Interprets d = 0.35 cautiously, noting that the effect is moderate by Cohen's (1992) rough conventions but that rater bias could account for some or all of it.
+- Interprets d = 0.35 cautiously, noting that the effect is between small and medium by Cohen's (1992) rough conventions but that rater bias could account for some or all of it.
 - Ends with a calibrated conclusion and a concrete improvement, such as blind raters or objective performance indicators.`,
           },
           check: [
@@ -3360,7 +3365,7 @@ The effect on the evidence is systematic, not random. If only "successes" are vi
 
 ## Small studies and big effects
 
-Publication bias interacts with sample size. Small studies give noisy estimates. Only the ones that happen to overestimate the effect reach significance, so the small studies that get published tend to show large effects. This is one reason why Cheung and Slavin (2016) found that **small samples** are associated with **larger reported effect sizes** in education, alongside researcher-made measures, quasi-experimental designs and short durations.
+Publication bias interacts with sample size. Small studies give noisy estimates. Only the ones that happen to overestimate the effect reach significance, so the small studies that get published tend to show large effects. This is one reason why Cheung and Slavin (2016) found that **small samples** are associated with **larger reported effect sizes** in education, alongside researcher-made measures, quasi-experimental designs and publication in journals.
 
 ## Reforms
 
@@ -4233,7 +4238,7 @@ Imagine Ana, a maths teacher planning a capstone-style proposal. Her skill is "r
 
 - **Question:** Does interleaving a practice set improve near and far transfer of proportional reasoning, compared with the same set in blocked order, two weeks later?
 - **Profile:** Near items are isomorphs with new contexts. Far items move to a science practical (domain, modality), a shopping decision written as a story with no cue (functional context), and a PFL item with a short text on a new kind of rate.
-- **Variants:** Both groups get the same twelve problems, the same timing and the same "what do these share?" prompt after every pair of problems. The only difference is order: one group gets the problems blocked by type, the other interleaved. Testing one feature at a time means any difference can be attributed to it.
+- **Variants:** Both groups get the same twelve problems, the same timing and the same "which method applies, and why?" prompt after every problem. The only difference is order: one group gets the problems blocked by type, the other interleaved. Testing one feature at a time means any difference can be attributed to it.
 - **Pilot:** Six adult volunteers, randomly assigned, three to each variant, with written consent and anonymous IDs. A colleague reviews the far items.
 - **Pilot findings she expects to report:** timing, item clarity, scoring agreement and participant comments. Group means are reported as descriptive only.
 
@@ -4350,7 +4355,7 @@ Calibration has a few ingredients.
 
 - **Name the distance.** Say "near transfer to new problems of the same type" or "transfer to a science task the next day", not just "transfer".
 - **Separate near and far.** If near transfer was strong and far transfer weak or absent, say both. The contrast is often the most useful finding.
-- **Give sizes with context.** Report means and effect sizes, and interpret them for the setting. Kraft (2020) suggests that for causal studies with standardised achievement outcomes, effects over 0.20 are large; Cohen's (1992) conventions were rough defaults. Say which frame you are using and why.
+- **Give sizes with context.** Report means and effect sizes, and interpret them for the setting. Kraft (2020) suggests that for causal studies with standardised achievement outcomes, effects of 0.20 or more are large; Cohen's (1992) conventions were rough defaults. Say which frame you are using and why.
 - **State the design.** "In a randomised comparison with an active control" and "in a pilot with five volunteers" lead to very different conclusions.
 - **Name the main limitations.** Don't bury them. Two or three specific limitations are more honest than a generic sentence.
 
@@ -4386,14 +4391,14 @@ Imagine Jonas, who has run a capstone-style pilot with five colleagues on compar
 
 He revises it step by step.
 
-1. **Design.** Five volunteers, assigned by coin toss, but far too few for randomisation to balance the groups. One 40-minute session, after which participants rated the instructions for clarity. This is a pilot.
+1. **Design.** Five volunteers, assigned by coin toss either to compare two sample reports side by side or to study the same reports separately, but far too few for randomisation to balance the groups. One 40-minute session, after which participants rated the instructions for clarity. This is a pilot.
 2. **Distance.** The "far" task was a report on a different type of incident, written the same day. This is moderately far on one dimension only.
-3. **Results.** Descriptive means favoured the comparison group on near items. On the far items, scores overlapped completely: one participant in each group scored full marks.
+3. **Results.** On near items, the mean was higher in the group that compared reports than in the group that studied them separately. On the far items, scores overlapped completely: one participant in each group scored full marks.
 4. **What the pilot showed.** Two far items were ambiguous and have been rewritten. Scoring agreement between two raters was good once the guide was clarified.
 
 His revised summary:
 
-> "In a five-person pilot, the comparison activity ran smoothly in 40 minutes and was rated clear. The pilot was too small to estimate effects. Descriptive scores did not suggest problems. We rewrote two ambiguous far-transfer items and clarified the scoring guide. We propose a randomised comparison, assigning individual staff to conditions, with enough participants to estimate an effect and a delayed far-transfer task, before any wider rollout."
+> "In a five-person pilot, the comparison activity ran smoothly in 40 minutes and was rated clear. The pilot was too small to estimate effects. Descriptively, near-item scores were higher in the group that compared reports than in the group that studied them separately, and far-item scores overlapped completely. We rewrote two ambiguous far-transfer items and clarified the scoring guide. We propose a randomised comparison, assigning individual staff to conditions, with enough participants to estimate an effect and a delayed far-transfer task, before any wider rollout."
 
 ## Real-world applications
 
@@ -4454,11 +4459,11 @@ A practical caution: too many caveats can obscure useful findings. The aim is ca
                 category: "Calibrated",
               },
               {
-                text: "Because our ten-person pilot found no significant difference, comparison activities have no effect.",
+                text: "Our ten-person pilot found no significant difference, so we will leave it out of the department report.",
                 category: "Underclaims",
               },
             ],
-            explain: "Calibrated statements name the design, the distance and the uncertainty. Overclaims stretch small or near results into broad conclusions. Underclaims dismiss real findings, for example by applying Cohen's rough labels where Kraft (2020) would call 0.15 a meaningful effect in education, or by treating a small non-significant study as proof of no effect.",
+            explain: "Calibrated statements name the design, the distance and the uncertainty. Overclaims stretch small or near results into broad conclusions. Underclaims dismiss real findings, for example by applying Cohen's rough labels where Kraft (2020) would call 0.15 a meaningful effect in education, or by leaving a small non-significant study unreported.",
           },
           check: [
             {
@@ -4523,7 +4528,7 @@ A practical caution: too many caveats can obscure useful findings. The aim is ca
 
 **General training rarely transfers far.** The old promise of formal discipline returned in brain training, chess and music. Quality-adjusted reviews find trained-task gains, weaker near transfer and little far transfer (Simons et al., 2016; Sala & Gobet, 2017; Sala, Tatlidil & Gobet, 2018).
 
-**Specific principles can be taught for transfer.** Comparing cases builds schemas (Gick & Holyoak, 1983; Gentner, Loewenstein & Thompson, 2003). Contrasting cases prepare learners to learn from later instruction (Schwartz & Bransford, 1998). Retrieval practice transfers moderately, more with explanatory feedback and close overlap (Butler, 2010; Pan & Rickard, 2018). Interleaving helps most with similar, confusable categories (Brunmair & Richter, 2019), and concreteness fading links meaning to abstraction (Fyfe et al., 2014).
+**Specific principles can be taught for transfer.** Comparing cases builds schemas (Gick & Holyoak, 1983; Gentner, Loewenstein & Thompson, 2003). Contrasting cases prepare learners to learn from later instruction (Schwartz & Bransford, 1998). Retrieval practice transfers moderately, more with elaborated retrieval, matching answers and high practice success (Butler, 2010; Pan & Rickard, 2018). Interleaving helps most with similar, confusable categories (Brunmair & Richter, 2019), and concreteness fading links meaning to abstraction (Fyfe et al., 2014).
 
 **Measurement decides the conclusion.** Isomorphs, far items and PFL items measure different things. Report near and far separately, use active controls, delays and counterbalancing, and watch for overlap and researcher-made measures (Cheung & Slavin, 2016).
 
@@ -4673,7 +4678,7 @@ Answer each prompt from memory, then check the module.
               "Design and analysis plan",
               "Threats to validity and limitations",
             ],
-            explain: "A proposal moves from the question, to what you will do and why, to who takes part and how you measure, to design and analysis, and finally to what could go wrong.",
+            explain: "This is this course's template order, a convention rather than a rule: question, variants, participants, measures, design and analysis, then threats. Other templates may place measures after design.",
           },
           {
             type: "multi",
@@ -4706,9 +4711,9 @@ Answer each prompt from memory, then check the module.
             ],
             answer: 0,
             feedback: [
-              "Correct: Kraft (2020) treats roughly 0.05–0.20 as medium for causal studies with standardised achievement outcomes.",
+              "Correct: Kraft (2020) treats 0.05 to under 0.20 as medium for causal studies with standardised achievement outcomes.",
               "Cohen's conventions were rough defaults, not benchmarks for large education trials.",
-              "Kraft's large band starts above about 0.20.",
+              "Kraft's large band starts at 0.20.",
               "A positive effect of 0.12 is not 'no effect'.",
             ],
             explain: "Benchmarks depend on context. For large causal education studies with standardised outcomes, 0.12 is meaningful.",
@@ -4753,7 +4758,7 @@ You will then run a **pilot**: either with 3–6 consenting participants, such a
 The finished portfolio has five parts: the proposal (about 1,500–2,500 words), both instruction variants, the measures and scoring guide, the pilot data in an anonymised table, and a short findings report with explicit limitations and a revised plan.`,
     requirements: [
       "The proposal states a one-sentence research question, profiles every transfer outcome on the content and context dimensions, and labels each as near, far or preparation for future learning.",
-      "Two instruction variants are fully written: a transfer-promoting version justified by named mechanisms from the course, and a comparison version that differs only in the feature being tested.",
+      "Two instruction variants are fully written: a transfer-promoting version justified by at least two named mechanisms from modules 3 and 4, and a comparison version that shares all but the one mechanism being tested.",
       "The measures include at least four near-transfer isomorphs and at least three far-transfer items (one may be a PFL item), none reused from instruction or practice materials, with a scoring guide that has anchor examples for each score level.",
       "The design and analysis plan specifies assignment, test timing including a delay, counterbalancing where relevant, separate near and far summaries, and a threats-to-validity section covering internal, construct and external validity.",
       "The pilot involves 3–6 participants who gave informed consent and are identified only by anonymous codes, or a documented self-pilot plus a written expert review of the far items.",
@@ -4772,7 +4777,7 @@ The finished portfolio has five parts: the proposal (about 1,500–2,500 words),
       {
         id: "design-instruction-variants",
         title: "Design the two instruction variants",
-        description: "Write both versions of the instruction in full: materials, examples, practice items, prompts and timings. Make the transfer-promoting version use at least two mechanisms from modules 3 and 4, and justify each with research covered in the course. Make the comparison version match in content, time and effort, differing only in the feature you are testing. Ask someone to read both and confirm that they look equally engaging. This takes about 150 minutes.",
+        description: "Write both versions of the instruction in full: materials, examples, practice items, prompts and timings. Make the transfer-promoting version use at least two mechanisms from modules 3 and 4, and justify each with research covered in the course. Test one of them: build the others into both versions, so the versions differ only in the tested feature. Match them in content, time and effort. Ask someone to read both and confirm that they look equally engaging. This takes about 150 minutes.",
         checks: [
           "Both variants could be delivered by another person from your materials alone",
           "A table lists every difference between the variants, and only the tested feature differs",
@@ -4782,10 +4787,10 @@ The finished portfolio has five parts: the proposal (about 1,500–2,500 words),
       {
         id: "write-measures-and-scoring-guide",
         title: "Write the measures and scoring guide",
-        description: "Build a test blueprint, then write at least four near isomorphs and at least three far items, one of which may be a PFL item with an embedded resource. Check every item against your instruction and practice materials for reused wording, numbers or structure. Write a scoring guide with full, partial and no-credit anchor examples for open responses. If you use a pre-test, write two parallel forms. This takes about 160 minutes.",
+        description: "Build a test blueprint, then write at least four near isomorphs and at least three far items, one of which may be a PFL item with an embedded resource. Check every item against your instruction and practice materials for reused wording, numbers, cover stories or surface layout (near isomorphs keep the required method, and far items the target principle, by design). Write a scoring guide with full, partial and no-credit anchor examples for open responses. If you use a pre-test, write two parallel forms. This takes about 160 minutes.",
         checks: [
           "The blueprint lists each item's principle, distance and how it differs from instruction",
-          "No transfer item shares wording or numbers with instruction or practice items",
+          "No transfer item shares wording, numbers, cover story or surface layout with instruction or practice items",
           "The scoring guide has anchor examples for each score level",
         ],
       },
@@ -4824,7 +4829,7 @@ The finished portfolio has five parts: the proposal (about 1,500–2,500 words),
       {
         name: "Far items are genuinely far",
         steps: "Pick any far item. Compare it line by line with every instruction and practice item, then fill in its six-dimension profile.",
-        expected: "No wording, numbers or structure are copied; the item differs from instruction on at least two context dimensions; it needs the target principle and is solvable without untaught knowledge.",
+        expected: "No wording, numbers, cover story or surface layout are copied (the target principle is shared by design); the item differs from instruction on at least two context dimensions; it needs the target principle and is solvable without untaught knowledge.",
       },
       {
         name: "The comparison isolates one feature",
@@ -5017,7 +5022,7 @@ The finished portfolio has five parts: the proposal (about 1,500–2,500 words),
           "Restudy transferred less well than testing (Butler, 2010).",
           "Explanatory feedback supports transfer.",
           "More of the same strengthens recall of definitions.",
-          "Correct: transfer was stronger with elaborated feedback and with overlap between practice and the target task.",
+          "Correct: transfer was stronger with elaborated retrieval practice and when practice and the target task call for the same responses.",
         ],
         explain: "Make practice resemble the target use and explain answers; then measure transfer on items never practised.",
       },
@@ -5080,13 +5085,13 @@ const sd = Math.sqrt(ss / (____));`,
           "Random assignment, active control groups and outcome assessors blind to condition",
           "Preregistration, open data and independent replication of results by other teams",
           "Large samples, standardised achievement tests and longer programme durations",
-          "Small samples, researcher-made measures, quasi-experimental designs and short durations",
+          "Published articles, small-scale trials, researcher-made measures and quasi-experimental designs",
         ],
         answer: 3,
         feedback: [
           "Random assignment is not among the features linked to inflation.",
           "These are reforms aimed at reducing bias.",
-          "These are associated with smaller, more conservative effects.",
+          "Large samples and standardised tests go with smaller effects, and longer duration was not one of the features they linked to larger effects.",
           "Correct: these features tend to inflate effects.",
         ],
         explain: "When reading transfer research, expect smaller effects from stronger designs.",

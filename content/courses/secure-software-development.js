@@ -40,7 +40,7 @@ The course is defensive throughout. It explains how attacks work only so that yo
   prerequisites: {
     courses: ["cybersecurity-fundamentals", "javascript-fundamentals"],
     knowledge: [
-      "Reading short Python programs",
+      "Reading and writing short Python programs: functions, dictionaries and exceptions",
       "Basic HTTP: requests, responses, methods, status codes, headers and cookies",
       "Basic SQL: SELECT, INSERT, UPDATE and WHERE clauses",
     ],
@@ -236,7 +236,26 @@ Draw the feature as a **data flow diagram (DFD)** with four element types plus t
 - **Data flow:** an arrow showing data moving between elements.
 - **Trust boundary:** a dashed line wherever data crosses between different levels of trust.
 
-For Quillnote's new "share a note by link" feature, the sketch might be: *Browser → (HTTPS, boundary) → API server → Notes database*, plus *API server → Email service (boundary)* to notify the recipient.
+For Quillnote's new "share a note by link" feature, the diagram might be:
+
+\`\`\`text
+ OUTSIDE YOUR CONTROL     :   QUILLNOTE
+                          :
+ [Sender's browser] ------:--1--> (API server) <--2--> |Notes database|
+                          :        ^      |
+ [Recipient's browser] ---:--3-----+      |
+                          :               |
+ [Email service] <--------:--4------------+
+
+ [ ] external entity   ( ) process   | | data store   : trust boundary
+
+ 1  note ID and session cookie, over HTTPS
+ 2  note text and share record, which holds only a hash of the token
+ 3  share link containing the token, over HTTPS
+ 4  recipient's address and share link, over TLS
+\`\`\`
+
+In words: both browsers and the email service are external entities, so flows 1, 3 and 4 cross the trust boundary. The API server is the only process, and it alone reads and writes the notes database.
 
 ## What can go wrong? STRIDE per element
 
@@ -253,7 +272,8 @@ For the share-link flow, this produces threats such as:
 
 - **Data flow, information disclosure:** the share link's token appears in a URL, so it can leak through browser history, referrer headers and server logs.
 - **Process, elevation of privilege:** the API accepts a share token for note A but lets the holder edit, not just read.
-- **Data store, tampering:** a share token is stored in plain form; anyone with database read access could use it.
+- **Data store, information disclosure:** a share token is stored in plain form, so anyone with read access to the database could use it.
+- **Data store, tampering:** someone with write access to the table changes which note a token points to.
 - **External entity, repudiation:** a user claims they never shared a note, and there is no record of who created the link.
 
 ## Abuse cases
@@ -383,13 +403,13 @@ function canEditNote(user, note, policy) {
   try {
     return policy.allows(user, "note:edit", note) === true;
   } catch (err) {
-    logger.warn("authz_check_failed", { userId: user.id, noteId: note.id });
+    logger.warn("authz_check_failed", { userId: user?.id, noteId: note?.id });
     return false;
   }
 }
 \`\`\`
 
-Note the \`=== true\`. If \`allows\` ever returns \`undefined\` or a truthy string because of a bug, the function still denies.
+Note the \`=== true\`. If \`allows\` ever returns \`undefined\` or a truthy string because of a bug, the function still denies. The \`?.\` matters too: if \`user\` or \`note\` is missing, the error path must not crash on its own log line.
 
 ## Least privilege
 
@@ -456,7 +476,7 @@ Strong answers also add logging of admin actions so misuse is detectable.`,
   try {
     allowed = policy.allows(user, "note:delete", note) === true;
   } catch (err) {
-    logger.warn("authz_check_failed", { userId: user.id });
+    logger.warn("authz_check_failed", { userId: user?.id });
   }
   return allowed;
 }`,
@@ -1051,7 +1071,7 @@ Input validation cannot know every context data will later appear in. A note tit
 
 A **Content Security Policy (CSP)** is a response header that tells the browser which scripts may run. A strict policy blocks inline scripts and scripts from unexpected origins, so an XSS bug that slips through is much harder to exploit:
 
-\`\`\`bash
+\`\`\`text
 Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'
 \`\`\`
 
@@ -1073,7 +1093,7 @@ Quillnote's note list used a template with auto-escaping, but a "recent notes" w
             prompt: `Quillnote renders links that users attach to notes. Implement three functions:
 
 - \`escapeHtml(s)\`: encode \`&\` as \`&amp;\`, \`<\` as \`&lt;\`, \`>\` as \`&gt;\`, \`"\` as \`&quot;\` and \`'\` as \`&#x27;\`. Encode \`&\` first.
-- \`safeHref(url)\`: first remove every character with code 0 to 32 (control characters and spaces) to get a cleaned copy, and lower-case it. If the cleaned copy starts with \`https:\`, \`http:\` or \`mailto:\`, or starts with \`/\` but not \`//\`, return the original \`url\` trimmed. Otherwise return \`"#"\`.
+- \`safeHref(url)\`: first remove every character with code 0 to 32 (control characters and spaces) to get a cleaned copy, and lower-case it. If the cleaned copy starts with \`https:\`, \`http:\` or \`mailto:\`, or starts with \`/\` that is not followed by a second slash or a backslash, return the original \`url\` trimmed. Otherwise return \`"#"\`. (Browsers treat a backslash there as a slash, so both forms lead to another site.)
 - \`renderLink(title, url)\`: return \`<a href="HREF">TEXT</a>\` where HREF is \`escapeHtml(safeHref(url))\` and TEXT is \`escapeHtml(title)\`.`,
             starter: `function escapeHtml(s) {
   return String(s).replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -1099,7 +1119,7 @@ function renderLink(title, url) {
 function safeHref(url) {
   const cleaned = String(url).replace(/[\\u0000-\\u0020]/g, "").toLowerCase();
   const allowedScheme = /^(https|http|mailto):/.test(cleaned);
-  const relativePath = cleaned.startsWith("/") && !cleaned.startsWith("//");
+  const relativePath = /^\\/(?![\\/\\\\])/.test(cleaned);
   return allowedScheme || relativePath ? String(url).trim() : "#";
 }
 
@@ -1113,6 +1133,7 @@ function renderLink(title, url) {
               { name: "rejects a javascript: URL regardless of case", check: "safeHref('JavaScript:void(0)') === '#'" },
               { name: "rejects a scheme hidden with a tab and leading space (edge case)", check: "safeHref(' java\\tscript:void(0)') === '#'" },
               { name: "allows relative paths but not protocol-relative URLs", check: "safeHref('/notes/5') === '/notes/5' && safeHref('//example.org/x') === '#'" },
+              { name: "rejects a slash followed by a backslash (edge case)", check: "safeHref('/' + String.fromCharCode(92) + 'example.org/x') === '#'" },
               { name: "renders an encoded attribute and encoded text", check: "renderLink('<b>Hi</b>', 'https://example.com/?a=1&b=2') === '<a href=\"https://example.com/?a=1&amp;b=2\">&lt;b&gt;Hi&lt;/b&gt;</a>'" },
             ],
             hints: [
@@ -1238,17 +1259,17 @@ function renderLink(title, url) {
             type: "single",
             prompt: "A backup tool runs \`subprocess.run(\"tar czf backup.tgz \" + folder, shell=True)\` where \`folder\` comes from an admin form. What is the safest change?",
             options: [
-              "Pass a list of arguments with shell=False and validate the folder against known paths",
+              "Pass an argument list with shell=False and check the folder against known paths",
               "Wrap the folder name in double quotes inside the command string before running it",
               "Keep shell=True but remove semicolons from the folder name",
-              "Run the command as the root user so it always succeeds",
+              "Keep the command as it is, because only administrators can submit the form",
             ],
             answer: 0,
             feedback: [
               "Correct: no shell means no shell syntax, and validation restricts the value to expected folders.",
               "Quoting can be broken by a folder name that itself contains quotes or $( ) sequences.",
               "Removing one character is a blocklist; other shell metacharacters remain.",
-              "Running as root increases the damage of any injection; this is the opposite of least privilege.",
+              "An admin account can be compromised or tricked, and running shell commands on the server is far more than the form was meant to allow.",
             ],
             explain: "Avoid the shell: pass arguments as a list so they are never parsed as syntax, and validate values against an allowlist.",
           },
@@ -1299,7 +1320,7 @@ function renderLink(title, url) {
 
 Never store passwords in plain text, never encrypt them (encryption is reversible by anyone with the key), and never store them with a fast general-purpose hash such as plain SHA-256. Fast hashes let an attacker who steals the database test billions of guesses per second on commodity hardware.
 
-Use a **password-hashing function** that is deliberately slow and salted. The OWASP Password Storage Cheat Sheet recommends **Argon2id** first, then scrypt, then bcrypt (which only uses the first 72 bytes of input), with PBKDF2-HMAC-SHA256 at a high iteration count where FIPS-validated algorithms are required. Use a maintained library; do not assemble the pieces yourself.
+Use a **password-hashing function** that is deliberately slow and salted. The OWASP Password Storage Cheat Sheet recommends **Argon2id** first, then scrypt, then bcrypt (which can use at most 72 bytes of input), with PBKDF2-HMAC-SHA256 at a high iteration count where FIPS-validated algorithms are required. Use a maintained library; do not assemble the pieces yourself.
 
 \`\`\`python
 # Uses the argon2-cffi library (pip install argon2-cffi). Its defaults use Argon2id.
@@ -1330,6 +1351,7 @@ Follow NIST SP 800-63B-4 rather than old habits. Require length rather than comp
 Login, registration and password reset can all leak whether an email is registered. This **account enumeration** helps attackers target real accounts.
 
 - Login: return the same message, "Incorrect email or password", for both cases.
+- Registration: show the same "Check your email to continue" message for new and existing addresses, and explain the difference only in the email.
 - Reset: always say "If an account exists for that address, we have sent a link."
 - Timing: if the user does not exist, still run a password verification against a dummy hash, so the response takes about as long.
 
@@ -1402,15 +1424,15 @@ Quillnote generates a 256-bit reset token with Python's \`secrets.token_urlsafe(
               options: [
                 "SHA-256 has been broken and its outputs can be reversed",
                 "Salts cannot be combined with SHA-256 safely",
-                "It is fast, so stolen hashes can be guessed at enormous speed; password hashes must be deliberately slow",
-                "SHA-256 outputs are too long to store in most databases",
+                "It is fast, so stolen hashes can be guessed at enormous speed",
+                "The salt must stay secret, so storing it beside the hash defeats it",
               ],
               answer: 2,
               feedback: [
                 "SHA-256 is not broken as a hash; the issue is speed, not reversibility.",
                 "Salting SHA-256 works mechanically; it just does not slow guessing enough.",
                 "Correct: password-hashing functions such as Argon2id are designed to be slow and memory-hard.",
-                "A SHA-256 digest is 32 bytes, which any database stores easily.",
+                "A salt is not secret. It is stored with the hash and still makes each user's hash different.",
               ],
               explain: "Salts stop precomputed tables and reveal nothing about identical passwords, but only a slow, tunable function limits how fast an attacker can test guesses offline.",
             },
@@ -1440,7 +1462,7 @@ Quillnote generates a 256-bit reset token with Python's \`secrets.token_urlsafe(
 
 The classic design stores session state on the server and gives the browser an opaque, random **session ID** in a cookie. The ID must come from a cryptographically secure random generator and be long enough to be unguessable (OWASP recommends at least 64 bits of entropy; frameworks typically use more). Set the cookie like this:
 
-\`\`\`bash
+\`\`\`text
 Set-Cookie: __Host-sid=Q2hhbmdlTWU...; Path=/; Secure; HttpOnly; SameSite=Lax
 \`\`\`
 
@@ -1452,7 +1474,7 @@ Set-Cookie: __Host-sid=Q2hhbmdlTWU...; Path=/; Secure; HttpOnly; SameSite=Lax
 ## Session lifecycle
 
 - **Rotate on login.** Issue a brand-new session ID when the user authenticates, and when privileges change. Otherwise an ID that was set before login (perhaps by an attacker) stays valid afterwards. This is **session fixation**.
-- **Expire.** Use an idle timeout (for example, 30 minutes of inactivity for a sensitive app) and an absolute timeout (for example, 12 hours), enforced on the server.
+- **Expire.** Use an idle timeout (OWASP gives 2 to 5 minutes as common for high-value apps and 15 to 30 minutes for low-risk ones) and an absolute timeout (for example, 12 hours), enforced on the server.
 - **Log out properly.** Delete the session on the server, not just the cookie in the browser.
 - **Re-authenticate** for sensitive actions such as changing the email address or password.
 
@@ -1475,6 +1497,8 @@ claims = jwt.decode(
     options={"require": ["exp", "iss", "aud"]},
 )
 \`\`\`
+
+RFC 9864 deprecates the general name \`EdDSA\` in favour of \`Ed25519\` and \`Ed448\`. Use the specific name when both your issuer and your library support it. Pin exactly one name either way.
 
 :::warning Misconception: "JWTs are more secure than sessions"
 JWTs are a format, not a security upgrade. For a single web application, a server-side session in an HttpOnly cookie is usually simpler and easier to revoke. Storing JWTs in browser localStorage exposes them to any XSS bug. Choose tokens when you need them (for example, between services) and then follow RFC 8725 carefully.
@@ -1547,7 +1571,7 @@ Add these codes, in this order:
               type: "single",
               prompt: "Why must an application issue a new session ID when a user logs in?",
               options: [
-                "So an ID known before login (possibly set by an attacker) cannot be used after login",
+                "So an ID known before login cannot be used after it",
                 "Because session IDs expire after each request by design",
                 "To make the cookie smaller",
                 "Because HttpOnly cookies cannot be updated",
@@ -1566,17 +1590,17 @@ Add these codes, in this order:
               scenario: "An API validates JWTs with a library call that uses whatever algorithm the token header specifies, and checks the signature and expiry. It does not check \`aud\`.",
               prompt: "Which two weaknesses should the reviewer raise?",
               options: [
-                "The tokens are too short, and the library is written in a different language from the app",
+                "The signature should be checked before the expiry, and exp should be stored in milliseconds",
                 "The algorithm is not pinned, and a token issued for another service would be accepted",
                 "JWTs should be encrypted rather than signed, and expiry checks are unnecessary",
-                "The header should be removed from tokens, and HTTPS is not required for APIs",
+                "The payload should be base64-encoded twice, and the token should be kept in localStorage",
               ],
               answer: 1,
               feedback: [
-                "Neither token length nor implementation language is the issue here.",
+                "Neither is a weakness: both checks are already made, and RFC 7519 defines exp in seconds.",
                 "Correct: let the server choose the algorithm, and check the audience so tokens are only accepted by the API they were issued for.",
                 "Signing is appropriate for integrity, and expiry checks are essential.",
-                "The header is part of the standard, and HTTPS is required to protect tokens in transit.",
+                "Extra encoding hides nothing, and localStorage exposes the token to any XSS bug.",
               ],
               explain: "RFC 8725 advises pinning the accepted algorithms and validating issuer and audience. Without an audience check, a token for one service works on another.",
             },
@@ -1600,7 +1624,7 @@ Add these codes, in this order:
             "Explain how server-side request forgery reaches internal systems",
             "Restrict outbound requests with allowlists and network controls",
           ],
-          body: `Two different weaknesses share the name "request forgery". In **CSRF** the victim's *browser* is tricked into sending a request. In **SSRF** your *server* is tricked into sending one. Both abuse trust that the target places in the sender.
+          body: `Two different weaknesses share the name "request forgery". In **CSRF** the victim's *browser* is tricked into sending a request. In **SSRF** your *server* is tricked into sending one. Both abuse trust that the target places in the sender. OWASP Top 10:2025 places both under **A01 Broken Access Control** (SSRF was a separate category in the 2021 edition).
 
 ## Cross-site request forgery (CSRF)
 
@@ -1621,10 +1645,10 @@ def csrf_ok(session, request):
     if request.method in ("GET", "HEAD", "OPTIONS"):
         return True
     sent = request.headers.get("X-CSRF-Token") or request.form.get("csrf_token", "")
-    return hmac.compare_digest(sent, session["csrf_token"])
+    return hmac.compare_digest(sent.encode(), session["csrf_token"].encode())
 \`\`\`
 
-\`hmac.compare_digest\` compares in constant time, so response timing does not reveal how much of the token matched.
+\`hmac.compare_digest\` compares in constant time, so response timing does not reveal how much of the token matched. Encoding both values to bytes first means a token with non-ASCII characters is rejected instead of raising an error.
 
 :::warning Misconception: "SameSite cookies make CSRF tokens unnecessary"
 SameSite is an important layer, but it is not a complete defence on its own. \`Lax\` still allows cookies on top-level GET navigations (so any state change via GET stays exposed), "same-site" includes sibling subdomains that may be less trustworthy, and older clients may ignore the attribute. Keep framework CSRF protection on for cookie-authenticated, state-changing requests.
@@ -1696,14 +1720,14 @@ A fictional team allowed link previews when \`url.includes("example.com")\`. The
               options: [
                 "Show the HTML only to users who have verified their email address",
                 "Block URLs that contain the word \"admin\" in the path",
-                "Restrict destinations to https and public addresses, disable blind redirects, and return no raw responses",
+                "Allow only https to public addresses, and disable blind redirects",
                 "Log every webhook request",
               ],
               answer: 2,
               feedback: [
                 "Verified users can still be attackers, and the server would still reach internal systems.",
                 "A keyword blocklist is trivially avoided and does nothing about other internal services.",
-                "Correct: limit where the server can go and what it reveals.",
+                "Correct: limit where the server can go. Avoid returning the raw response as well.",
                 "Logging helps detection but does not stop the request or the leak.",
               ],
               explain: "SSRF defences restrict outbound destinations (scheme, resolved address, redirects, network egress) and avoid reflecting responses back to the requester.",
@@ -1728,28 +1752,28 @@ A fictional team allowed link previews when \`url.includes("example.com")\`. The
             scenario: "A team stores users' passwords with bcrypt but wants to allow passphrases of up to 200 characters.",
             prompt: "What should they know?",
             options: [
-              "bcrypt only uses the first 72 bytes of input, so consider Argon2id or a documented pre-hashing approach",
+              "bcrypt can use at most 72 bytes, so consider Argon2id or documented pre-hashing",
               "bcrypt cannot store passphrases that contain spaces, so spaces must be stripped first",
               "Passphrases longer than 64 characters must be rejected under NIST guidance",
               "bcrypt automatically encrypts long inputs, so there is nothing to change",
             ],
             answer: 0,
             feedback: [
-              "Correct: bytes after the 72nd are ignored, which silently weakens very long passphrases.",
+              "Correct: many libraries silently ignore the bytes after the 72nd, while others, such as current versions of Python's bcrypt package, raise an error.",
               "bcrypt handles spaces; the limitation is input length in bytes.",
               "NIST says to permit at least 64 characters, not to cap passwords at 64.",
-              "bcrypt is a hash, not encryption, and it truncates rather than handling long input.",
+              "bcrypt is a hash, not encryption, and it cannot use input beyond 72 bytes.",
             ],
-            explain: "bcrypt's 72-byte input limit means long passphrases are truncated. Argon2id has no such limit, which is one reason OWASP prefers it.",
+            explain: "bcrypt's 72-byte input limit means long passphrases are either cut short or refused, depending on the library. Argon2id has no such limit in practice, which is one reason OWASP prefers it.",
           },
           {
             type: "single",
             prompt: "Which cookie attribute stops client-side JavaScript, including injected script, from reading the session ID?",
             options: [
-              "Secure, which restricts the cookie to HTTPS",
-              "SameSite=Strict, which blocks cross-site sending",
+              "Secure",
+              "SameSite=Strict",
               "HttpOnly",
-              "Path=/, which scopes the cookie to the whole site",
+              "Path=/",
             ],
             answer: 2,
             feedback: [
@@ -1870,6 +1894,7 @@ Keep the *rules* in one place, the **policy decision point**, and call it from e
 
 \`\`\`javascript
 // Policy decision point: the only place the rules live.
+const ACTIONS = ["read", "edit", "delete", "share"];
 const ROLE_ACTIONS = {
   viewer: ["read"],
   editor: ["read", "edit"],
@@ -1877,13 +1902,14 @@ const ROLE_ACTIONS = {
 };
 
 function can(user, action, note) {
-  if (!user || !note) return false;                        // deny by default
+  if (!user || !note || !ACTIONS.includes(action)) return false; // deny by default
   if (user.tenantId !== note.tenantId) return false;       // tenant isolation first
   if (note.ownerId === user.id) return true;               // owners manage their notes
   const actions = Object.prototype.hasOwnProperty.call(ROLE_ACTIONS, user.role)
     ? ROLE_ACTIONS[user.role]
     : [];
-  return actions.includes(action);
+  if (!actions.includes(action)) return false;
+  return user.role === "admin" || note.visibility === "team"; // private notes: owner and admins only
 }
 
 // Policy enforcement point: a route handler.
@@ -1895,7 +1921,9 @@ function deleteNote(req, res) {
 }
 \`\`\`
 
-The \`hasOwnProperty\` check matters: without it, a role value such as \`"constructor"\` would look up an inherited property of the object and could produce unexpected results. Looking up untrusted strings as object keys is a subtle bug class; a \`Map\` avoids it too.
+Viewers and editors get their role's actions only on notes shared with the team. Admins get theirs on any note in the workspace, including private ones.
+
+The \`ACTIONS\` check keeps the owner rule from becoming a loophole. Without it, an owner would be allowed any action string, including a new one that nobody has written a rule for. The \`hasOwnProperty\` check matters too: without it, a role value such as \`"constructor"\` would look up an inherited property of the object and could produce unexpected results. Looking up untrusted strings as object keys is a subtle bug class; a \`Map\` avoids it too.
 
 For larger systems, teams move policies into a dedicated policy engine or "policy as code" files that are versioned, reviewed and tested like any other code. The principle is the same.
 
@@ -2004,8 +2032,9 @@ The most reliable fix is to include ownership or tenancy in the **query itself**
 # note = db.execute("SELECT * FROM notes WHERE id = ?", (note_id,)).fetchone()
 
 # Scoped: the note must also belong to the requester's workspace.
+# Fetch the fields the policy needs, not only the ones you display.
 note = db.execute(
-    "SELECT id, title, body FROM notes WHERE id = ? AND tenant_id = ?",
+    "SELECT id, tenant_id, owner_id, visibility, title, body FROM notes WHERE id = ? AND tenant_id = ?",
     (note_id, user.tenant_id),
 ).fetchone()
 if note is None or not can(user, "read", note):
@@ -2025,7 +2054,9 @@ In multi-tenant software (many customer organisations in one system), a cross-te
 
 ## Responses: 404 or 403?
 
-When a user asks for an object they may not access, returning **404 Not Found** (the same as for an object that does not exist) avoids confirming that the object exists. Returning **403 Forbidden** is clearer for objects the user can know about (for example, a note in their workspace that is read-only for them). Be consistent, and log the denial as a security event either way.
+When a user asks for an object they may not access, returning **404 Not Found** (the same as for an object that does not exist) avoids confirming that the object exists. Returning **403 Forbidden** is clearer for objects the user can know about (for example, a note in their workspace that is read-only for them). Be consistent, and log refusals as security events either way.
+
+When \`can()\` returns false, you know it is a denial. When the scoped query returns nothing, the ID may not exist or may belong to someone else. Either log every such miss as one event (for example \`note_not_found_or_denied\`, with the user ID and the requested ID), or run a second, log-only check for whether the ID exists. Never let that second check change the response.
 
 :::warning Misconception: "Random IDs fix IDOR"
 Using unguessable IDs (such as random UUIDs) instead of sequential numbers makes objects harder to find, but IDs leak: in URLs, shared links, logs, browser history and API responses. An unguessable ID is a useful extra layer; it is not authorisation. Every access still needs an ownership or permission check.
@@ -2152,10 +2183,11 @@ Each cell is a test case. Because the policy is a single function (previous less
 import pytest
 
 CASES = [
-    ("viewer", "read", True), ("viewer", "edit", False), ("viewer", "delete", False),
-    ("editor", "read", True), ("editor", "edit", True), ("editor", "delete", False),
-    ("admin", "read", True), ("admin", "edit", True), ("admin", "delete", True),
+    ("viewer", "read", True), ("viewer", "edit", False), ("viewer", "delete", False), ("viewer", "share", False),
+    ("editor", "read", True), ("editor", "edit", True), ("editor", "delete", False), ("editor", "share", False),
+    ("admin", "read", True), ("admin", "edit", True), ("admin", "delete", True), ("admin", "share", False),
 ]
+ACTIONS = ["read", "edit", "delete", "share"]
 
 @pytest.mark.parametrize("role,action,expected", CASES)
 def test_team_note_matrix(role, action, expected):
@@ -2163,10 +2195,14 @@ def test_team_note_matrix(role, action, expected):
     note = make_note(tenant="t1", owner="someone-else", visibility="team")
     assert can(user, action, note) is expected
 
-def test_other_tenant_admin_is_denied_everything():
+@pytest.mark.parametrize("action", ACTIONS)
+def test_owner_anonymous_and_other_tenant(action):
+    owner = make_user(role="viewer", tenant="t1")
     outsider = make_user(role="admin", tenant="t2")
-    note = make_note(tenant="t1", owner="someone-else", visibility="team")
-    assert not any(can(outsider, a, note) for a in ["read", "edit", "delete", "share"])
+    note = make_note(tenant="t1", owner=owner.id, visibility="team")
+    assert can(owner, action, note) is True
+    assert can(None, action, note) is False
+    assert can(outsider, action, note) is False
 \`\`\`
 
 Note the \`is expected\`: the test fails if the policy returns a truthy value that is not exactly \`True\`, which catches sloppy return values.
@@ -2174,6 +2210,40 @@ Note the \`is expected\`: the test fails if the policy returns a truthy value th
 ## Test the enforcement points too
 
 Unit tests prove the policy is right. **Integration tests** prove every endpoint actually calls it. For each endpoint, create two users in two tenants, create an object as one, and request it as the other. Expect 404 (or 403, by your convention) and no change in the database. Do the same for anonymous requests. Many teams generate these tests from the route list so that a new endpoint without a test fails the build.
+
+This example uses only the standard library. Start your app on 127.0.0.1 with a test database that already holds both users, then run it with pytest:
+
+\`\`\`python
+import http.client
+import json
+
+def call(method, path, cookie=None, body=None):
+    conn = http.client.HTTPConnection("127.0.0.1", 8000, timeout=5)
+    # The Origin your app expects, so its CSRF check accepts the request.
+    headers = {"Content-Type": "application/json", "Origin": "http://127.0.0.1:8000"}
+    if cookie:
+        headers["Cookie"] = cookie
+    conn.request(method, path, None if body is None else json.dumps(body), headers)
+    res = conn.getresponse()
+    text = res.read().decode()
+    new_cookie = (res.getheader("Set-Cookie") or "").split(";")[0]
+    conn.close()
+    return res.status, text, new_cookie
+
+def test_other_user_cannot_read_note():
+    ana = call("POST", "/login", body={"email": "ana@example.com", "password": "ana test passphrase"})[2]
+    ben = call("POST", "/login", body={"email": "ben@example.com", "password": "ben test passphrase"})[2]
+    status, text, _ = call("POST", "/notes", ana, {"title": "Ana plan", "body": "private"})
+    assert status == 201
+    path = "/notes/" + str(json.loads(text)["id"])
+
+    assert call("GET", path, ana)[0] == 200  # the owner can read it
+    status, text, _ = call("GET", path, ben)
+    assert status == 404 and "Ana plan" not in text
+    assert call("GET", path)[0] == 401       # anonymous
+\`\`\`
+
+The owner's 200 matters: without it, an endpoint that always returns 404 would pass.
 
 :::warning Misconception: "We tested it as an admin and it worked"
 Testing with the most powerful account is the least informative test for access control: admins are allowed almost everything, so missing checks never show. The most valuable tests use the **least** privileged roles and users from **other** tenants, and they assert that access is denied.
@@ -2278,14 +2348,14 @@ function can(user, action, note) {
                 "Request a note created by a user in another tenant while logged in as an ordinary user, and expect 404 or 403",
                 "Log in as an admin and confirm that every note in the workspace loads correctly with the right titles and bodies",
                 "Request your own note and confirm that the title is correct",
-                "Load the page in two browsers",
+                "Request a note ID that does not exist while logged in, and expect 404",
               ],
               answer: 0,
               feedback: [
                 "Correct: negative, cross-tenant tests are what expose IDOR.",
                 "Admins are allowed most things, so this test cannot reveal a missing check.",
                 "This proves the feature works, not that others are excluded.",
-                "Using two browsers changes nothing unless you also use two users with different rights.",
+                "This passes whether or not ownership is checked, because there is no note to return.",
               ],
               explain: "Access-control testing focuses on denial: least-privileged users, other tenants and anonymous requests trying to reach objects they should not.",
             },
@@ -2296,7 +2366,7 @@ function can(user, action, note) {
               options: [
                 "Nothing: any truthy value means the user is allowed, so the test is correct",
                 "It should use a different test framework that has stronger assertion helpers",
-                "The test only checks truthiness, so a bug returning \"no\" (also truthy) would pass; assert the exact value",
+                "It checks only truthiness, so a policy that returned \"no\" would also pass",
                 "Strings cannot be returned from policy functions",
               ],
               answer: 2,
@@ -2327,7 +2397,7 @@ function can(user, action, note) {
     user = session.user
     tenant_id = session.request.args.get("tenant_id")
     rows = db.execute(
-        "SELECT id, title FROM notes WHERE tenant_id = ? AND folder_id = ?",
+        "SELECT id, tenant_id, owner_id, visibility, title FROM notes WHERE tenant_id = ? AND folder_id = ?",
         (tenant_id, folder_id),
     ).fetchall()
     return [r for r in rows if can(user, "read", r)]`,
@@ -2340,7 +2410,7 @@ function can(user, action, note) {
             language: "javascript",
             prompt: "The signed-in user is in the variable `user`. Complete the lookup so that a user can only find their own notes.",
             code: `const note = notes.find((n) => n.id === id && n.ownerId === ____);`,
-            accept: ["user.id", "req.user.id", "currentUser.id"],
+            accept: ["user.id", "user?.id", "user[\"id\"]", "user['id']"],
             explain: "Scoping the lookup by the authenticated user's ID ensures other users' notes are never returned.",
           },
           {
@@ -2351,14 +2421,14 @@ function can(user, action, note) {
               "That the folder ID is a positive integer and has fewer than ten digits",
               "That the request was sent from the official mobile or web client application",
               "That the user is allowed to add notes to the destination folder",
-              "That the note was created within the last year",
+              "That no note in the destination folder already has the same title",
             ],
             answer: 2,
             feedback: [
               "Format validation is useful but does not decide whether the user may use that folder.",
               "Client identity can be spoofed and is not authorisation.",
               "Correct: every object referenced in a request needs its own permission check.",
-              "Note age is not an access-control rule here.",
+              "Duplicate titles are a product decision; they do not affect who may use the folder.",
             ],
             explain: "Requests that reference several objects need authorisation for each. Otherwise a user could move notes into folders in another workspace.",
           },
@@ -2456,7 +2526,12 @@ A **lockfile** records the exact version, and usually a cryptographic hash, of e
 # Install exactly what the lockfile says; fail if package.json and the lockfile disagree.
 npm ci
 
-# Python: refuse to install anything whose hash is not listed in the requirements file.
+# Python: list your direct dependencies in requirements.in, then generate a requirements file
+# with exact versions and hashes for the whole tree (pip-compile comes from the pip-tools package).
+# --allow-unsafe also pins pip and setuptools when one of your tools depends on them.
+pip-compile --generate-hashes --allow-unsafe --output-file=requirements.txt requirements.in
+
+# Refuse to install anything whose hash is not listed in the requirements file.
 pip install --require-hashes -r requirements.txt
 \`\`\`
 
@@ -2735,7 +2810,9 @@ A few response headers instruct browsers to apply extra protections:
 | \`Referrer-Policy: no-referrer\` or \`strict-origin-when-cross-origin\` | Limit what URLs leak to other sites |
 | \`Content-Security-Policy: frame-ancestors 'none'\` (or \`X-Frame-Options: DENY\`) | Prevent your pages being framed by other sites (clickjacking) |
 
-Set them in one place (middleware or the reverse proxy), and add a test that checks they are present.
+Introduce HSTS with a short \`max-age\` first, and add \`includeSubDomains\` only when every subdomain works over HTTPS. Browsers remember the policy until it expires, so a mistake is slow to undo.
+
+Set the headers in one place (middleware or the reverse proxy), and add a test that checks they are present.
 
 ## Other common misconfigurations
 
@@ -2813,14 +2890,14 @@ print(log)`,
                 "None, because CORS settings only affect how fast the browser loads resources",
                 "Any site can send credentialed requests and read the responses",
                 "The API will reject requests from its own front end",
-                "Search engines will stop indexing the API",
+                "None, because browsers refuse credentials when any origin is allowed",
               ],
               answer: 1,
               feedback: [
                 "CORS controls which origins may read responses; it is a security boundary, not a performance setting.",
                 "Correct: reflecting origins with credentials effectively disables the browser's same-origin protection for the API.",
                 "The configuration is too permissive, not too strict.",
-                "Indexing is unrelated to CORS.",
+                "Browsers refuse credentials for the wildcard *, but a reflected origin is a specific value, so that protection does not apply.",
               ],
               explain: "With credentials allowed, the allowed origins must be an explicit allowlist. Reflecting any origin lets every site read authenticated responses.",
             },
@@ -2872,19 +2949,19 @@ app.config["SECRET_KEY"] = os.environ["APP_SECRET_KEY"]`,
           },
           {
             type: "scenario",
-            scenario: "A developer runs \`npm install\` in CI, which updates the lockfile on every build. Last week's release and this week's release, from the same commit, contain different versions of a transitive dependency.",
+            scenario: "A team's repository has no committed lockfile, and CI runs \`npm install\`, which resolves versions afresh on every build. Last week's release and this week's release, from the same commit, contain different versions of a transitive dependency.",
             prompt: "What should change?",
             options: [
-              "Commit the lockfile and install with npm ci, so every build uses exactly the tested versions",
+              "Commit the lockfile and install with npm ci, so every build uses the tested versions",
               "Run npm install twice in a row so that the versions in the tree settle down and stay stable",
-              "Remove the lockfile entirely so it cannot get out of date with package.json",
+              "Add package-lock.json to .gitignore so that it cannot get out of date with package.json",
               "Delete the node_modules folder from developer laptops each week to stay in sync",
             ],
             answer: 0,
             feedback: [
               "Correct: reproducible installs come from a committed lockfile and a strict install command.",
               "Repeating the command does not make resolution deterministic.",
-              "Without a lockfile every build may resolve different versions.",
+              "This makes the problem permanent: without a committed lockfile, every build may resolve different versions.",
               "Laptop clean-ups do not affect what CI installs.",
             ],
             explain: "npm ci installs exactly what the lockfile specifies and fails if it disagrees with package.json, so builds are reproducible and changes are reviewable.",
@@ -2920,14 +2997,14 @@ app.config["SECRET_KEY"] = os.environ["APP_SECRET_KEY"]`,
               "Pickle is too slow for session data and should be replaced for performance",
               "Unpickling untrusted data can run code; use JSON and verify integrity",
               "Pickle output is usually too large to fit within a single browser cookie",
-              "Pickle cannot store strings",
+              "Pickle data is not encrypted, so encoding it in base64 would remove the risk",
             ],
             answer: 1,
             feedback: [
               "Speed is not the concern.",
               "Correct: pickle is not safe for untrusted input. Use JSON, and sign data that must not be altered.",
               "Size may be an issue, but the security problem is code execution.",
-              "Pickle stores strings without difficulty.",
+              "Base64 is not encryption, and anyone can still craft and encode a malicious pickle.",
             ],
             explain: "Insecure deserialisation of untrusted data can lead to code execution. Use data-only formats such as JSON for untrusted input, and protect integrity with signatures where needed.",
           },
@@ -2938,15 +3015,15 @@ app.config["SECRET_KEY"] = os.environ["APP_SECRET_KEY"]`,
             options: [
               "Add more detail to the stack trace so developers on the team can debug faster when users report the problem",
               "Validate the ID format, and return a generic error with a reference while logging the details",
-              "Hide the page with CSS",
-              "Move the API to a different port",
+              "Return the same page with a 404 status, and remove the endpoint from the public documentation",
+              "Remove the framework version from the page, and keep the rest of the trace for support staff",
             ],
             answer: 1,
             feedback: [
               "More detail increases the information leak.",
               "Correct: validation turns the bad input into a clean 400, and the generic handler stops leaks for anything unexpected.",
-              "The response body is still sent to the client and readable.",
-              "Changing the port changes nothing about the response.",
+              "The status code changes, but the trace is still sent to the client.",
+              "File paths and code structure still leak; support staff should read the details in the log.",
             ],
             explain: "Validate input to handle expected bad cases cleanly, and use a top-level handler that returns generic errors with a reference for unexpected ones (A10, A02).",
           },
@@ -2955,9 +3032,9 @@ app.config["SECRET_KEY"] = os.environ["APP_SECRET_KEY"]`,
             prompt: "Which header tells browsers to use only HTTPS for your site in future visits?",
             options: [
               "Strict-Transport-Security",
-              "X-Content-Type-Options: nosniff, sent on every response from the site",
-              "Referrer-Policy: no-referrer, sent on every page and API response",
-              "Access-Control-Allow-Origin: https://app.example.com for the front end",
+              "X-Content-Type-Options",
+              "Referrer-Policy",
+              "Access-Control-Allow-Origin",
             ],
             answer: 0,
             feedback: [
@@ -3020,7 +3097,7 @@ def fuzz_validator(validate, runs=5000, seed=7):
     for _ in range(runs):
         s = "".join(rng.choice(alphabet) for _ in range(rng.randint(0, 300)))
         result = validate(s)
-        assert result in (True, False), f"unexpected result for {s!r}"
+        assert result is True or result is False, f"unexpected result for {s!r}"
 \`\`\`
 
 The invariant here is simple: the validator always returns a clean yes or no. Fuzzing often finds the exceptions and edge cases (empty strings, huge inputs, odd Unicode) that hand-written tests miss.
@@ -3068,7 +3145,7 @@ On every pull request: unit tests including the authorisation matrix, SAST with 
               scenario: "A developer wants to practise DAST and proposes running a scanner against a popular public website \"just to see what it finds\".",
               prompt: "What is the right guidance?",
               options: [
-                "Only test systems you own or have written permission to test; practise on a local training app such as Juice Shop",
+                "Only test systems you own or have written permission to test",
                 "It is fine as long as the scan is quick and no data is changed",
                 "It is fine if the website has a bug bounty, whatever its scope says",
                 "It is fine from a personal laptop rather than a work one",
@@ -3144,7 +3221,7 @@ Use **structured logs** (for example, one JSON object per line) with consistent 
 
 Never log passwords (even failed attempts, which are often a user's real password with a typo), session IDs, access or refresh tokens, API keys, encryption keys, full payment card numbers or other secrets. Minimise personal data: log a user ID rather than a name and email address where that is enough. Logs are copied to many systems, kept for a long time and read by many people; data protection rules such as the GDPR's data minimisation principle apply to them as much as to your database.
 
-The easiest way to keep secrets out is to **redact by field name** in the logging layer (anything named like \`password\`, \`token\`, \`secret\`, \`authorization\` becomes \`[REDACTED]\`) and to avoid logging whole request bodies or headers.
+The easiest way to keep secrets out is to **redact by field name** in the logging layer (anything named like \`password\`, \`token\`, \`secret\`, \`authorization\`, \`session\` or \`cookie\` becomes \`[REDACTED]\`) and to avoid logging whole request bodies or headers.
 
 ## Log injection
 
@@ -3181,7 +3258,7 @@ Quillnote alerts when one account produces more than twenty authorisation failur
             type: "code",
             language: "python",
             title: "A log formatter that neutralises and redacts",
-            prompt: `Write \`format_event(event, fields)\` that returns **one line** of the form \`event=<event> key1=value1 key2=value2\` with the keys in sorted order. In production you would emit structured JSON, which escapes control characters for you; this exercise makes the rules explicit.
+            prompt: `Write \`format_event(event, fields)\` that returns **one line** of the form \`event=<event> key1=value1 key2=value2\` with the keys in sorted order. In production you would emit structured JSON, which escapes control characters for you; this exercise makes the rules explicit. It stops forged lines, but a value that contains spaces and \`=\` can still look like extra fields on the same line, which is another reason to use JSON in production.
 
 - Every value (and the event name) is converted with \`str()\` and passed through \`neutralise\`:
   - carriage return \`chr(13)\` becomes the two characters backslash and \`r\` (\`chr(92) + "r"\`);
@@ -3189,7 +3266,7 @@ Quillnote alerts when one account produces more than twenty authorisation failur
   - any other character with code below 32 becomes \`?\`;
   - the result is cut to at most 200 characters.
 - **Redact** sensitive fields: if a key, lower-cased, contains any of the strings in \`SENSITIVE\`, its value is written as \`[REDACTED]\`.`,
-            starter: `SENSITIVE = ["password", "token", "secret", "authorization", "api_key", "card"]
+            starter: `SENSITIVE = ["password", "token", "secret", "authorization", "api_key", "card", "session", "cookie"]
 
 def neutralise(value):
     return str(value)
@@ -3200,7 +3277,7 @@ def format_event(event, fields):
         parts.append(key + "=" + str(fields[key]))
     return " ".join(parts)
 `,
-            solution: `SENSITIVE = ["password", "token", "secret", "authorization", "api_key", "card"]
+            solution: `SENSITIVE = ["password", "token", "secret", "authorization", "api_key", "card", "session", "cookie"]
 BACKSLASH = chr(92)
 
 def neutralise(value):
@@ -3281,7 +3358,7 @@ def format_event(event, fields):
           ],
           takeaways: [
             "Log authentication, authorisation, validation, admin and session events with consistent structured fields and UTC timestamps.",
-            "Never log passwords, tokens, keys or card numbers; redact by field name and minimise personal data.",
+            "Never log passwords, session IDs, tokens, keys or card numbers; redact by field name and minimise personal data.",
             "Neutralise CR/LF to stop log injection, protect logs from tampering, and alert on patterns that need a human.",
           ],
           resources: [
@@ -3301,7 +3378,7 @@ def format_event(event, fields):
 
 ## Make it easy to report
 
-Publish a **security.txt** file (RFC 9116) at \`/.well-known/security.txt\`. Two fields are required: \`Contact\` (one or more, each a URI such as \`mailto:\` or \`https:\`) and \`Expires\` (exactly once, a date and time after which the file should be considered stale; the RFC recommends less than a year ahead).
+Publish a **security.txt** file (RFC 9116) at \`/.well-known/security.txt\`. Two fields are required: \`Contact\` (one or more, each a URI such as \`mailto:\` or \`https:\`) and \`Expires\` (exactly once, a date and time after which the file should be considered stale; the RFC recommends less than a year ahead). Serve the file over HTTPS as \`text/plain; charset=utf-8\`.
 
 \`\`\`text
 Contact: mailto:security@example.com
@@ -3320,14 +3397,14 @@ Link it to a **vulnerability disclosure policy** that states the scope (which sy
 When a report arrives, acknowledge it quickly, reproduce it **in your own environment**, and assess it:
 
 - **CVSS v4.0** (from FIRST) scores technical severity from 0.0 to 10.0: Low 0.1–3.9, Medium 4.0–6.9, High 7.0–8.9, Critical 9.0–10.0. It describes how bad the flaw is in general, not how risky it is for you.
-- **Exploitation evidence** adds urgency: the CISA **Known Exploited Vulnerabilities (KEV)** catalogue lists vulnerabilities confirmed as exploited in the wild, and **EPSS** (Exploit Prediction Scoring System) estimates the probability of exploitation activity in the near term.
+- **Exploitation evidence** adds urgency: the CISA **Known Exploited Vulnerabilities (KEV)** catalogue lists vulnerabilities confirmed as exploited in the wild, and **EPSS** (Exploit Prediction Scoring System) estimates the probability of exploitation activity in the next 30 days. Both cover vulnerabilities with a CVE ID only, so they help mainly with your dependencies. A new report about your own code will normally appear in neither: look for signs of exploitation in your own logs, and never read "not listed" as "not exploited".
 - **Your context:** is the vulnerable component exposed to the internet? What data does it reach? Is there a compensating control?
 
 A medium-severity flaw that is being actively exploited on an internet-facing system usually deserves attention before a critical one buried behind several controls. The same reasoning applies to vulnerabilities in your dependencies.
 
 ## Fix, disclose, credit
 
-Fix the **root cause**, then search for the same pattern elsewhere in the codebase (variant analysis), and add a regression test. Coordinate a disclosure date with the reporter. Publish an **advisory** describing affected versions, impact, the fix and workarounds; request a CVE identifier through a CVE Numbering Authority (platforms such as GitHub security advisories can do this for open-source projects). Credit the reporter if they wish. Keep the reporter informed throughout: silence is the most common reason researchers go public early.
+Fix the **root cause**, then search for the same pattern elsewhere in the codebase (variant analysis), and add a regression test. Coordinate a disclosure date with the reporter. Publish an **advisory** describing affected versions, impact, the fix and workarounds; request a CVE identifier through a CVE Numbering Authority (platforms such as GitHub security advisories can do this for open-source projects). Credit the reporter if they wish. Keep the reporter informed throughout: silence is a common reason researchers go public early.
 
 :::warning Misconception: "A low CVSS score means it can wait"
 CVSS measures severity, not risk. A "medium" bug in your login service that attackers are already exploiting, or that exposes customer data in your specific deployment, can be your most urgent work. Combine the score with exploitation evidence and your own context.
@@ -3353,7 +3430,7 @@ You have worked through the lifecycle: requirements and threat models; validatio
             { term: "security.txt", definition: "A file at /.well-known/security.txt (RFC 9116) listing how to report vulnerabilities; Contact and Expires are required." },
             { term: "Safe harbour", definition: "A policy commitment not to take legal action against good-faith research that follows the published rules." },
             { term: "CVSS v4.0", definition: "FIRST's scoring system for the technical severity of vulnerabilities, from 0.0 to 10.0." },
-            { term: "KEV and EPSS", definition: "CISA's list of vulnerabilities known to be exploited, and FIRST's estimate of exploitation probability." },
+            { term: "KEV and EPSS", definition: "CISA's list of CVEs known to be exploited, and FIRST's estimate of the probability that a CVE is exploited in the next 30 days." },
           ],
           exercise: {
             type: "code",
@@ -3370,7 +3447,7 @@ You have worked through the lifecycle: requirements and threat models; validatio
 
 Parse dates with \`datetime.fromisoformat(value.replace("Z", "+00:00"))\`.
 
-**\`triage_order(vulns)\`** takes a list of dicts with \`id\`, \`cvss\`, \`kev\` (bool) and \`epss\` (0 to 1), and returns the ids in priority order: first those in KEV, then those with \`epss >= 0.1\`, then the rest. Within each group, higher \`cvss\` first, then \`id\` alphabetically.`,
+**\`triage_order(vulns)\`** orders published vulnerabilities (with CVE IDs) found in Quillnote's dependencies. The \`id\` is the team's own ticket number. It takes a list of dicts with \`id\`, \`cvss\`, \`kev\` (bool) and \`epss\` (0 to 1), and returns the ids in priority order: first those in KEV, then those with \`epss >= 0.1\`, then the rest. Within each group, higher \`cvss\` first, then \`id\` alphabetically.`,
             starter: `from datetime import datetime
 
 def check_security_txt(text, now):
@@ -3440,12 +3517,12 @@ def triage_order(vulns):
           check: [
             {
               type: "scenario",
-              scenario: "Two reports arrive on the same day. Report 1: CVSS 9.1, in an internal admin tool reachable only from the office VPN, no known exploitation. Report 2: CVSS 6.5, in the public login API, listed in the CISA KEV catalogue.",
+              scenario: "Two reports arrive on the same day. Report 1: CVSS 9.1, in an internal admin tool reachable only from the office VPN, no known exploitation. Report 2: CVSS 6.5, a published CVE in a third-party component of the public login API, listed in the CISA KEV catalogue.",
               prompt: "How should the team prioritise?",
               options: [
                 "Report 1 first, because a higher CVSS score always means higher priority",
                 "Both together at the next sprint planning meeting, since neither is an emergency",
-                "Report 2 first: it is being exploited and is internet-facing, so risk outweighs the base score",
+                "Report 2 first: it is being exploited and faces the internet, so risk is higher",
                 "Report 2 first, but only because it was received earlier in the day",
               ],
               answer: 2,
@@ -3462,9 +3539,9 @@ def triage_order(vulns):
               prompt: "Which two fields does RFC 9116 require in a security.txt file?",
               options: [
                 "Contact and Expires",
-                "Policy and Canonical, which point to your rules and file location",
-                "Encryption and Acknowledgments, for keys and researcher credit",
-                "Preferred-Languages and Hiring, for languages and job openings",
+                "Policy and Canonical",
+                "Encryption and Acknowledgments",
+                "Preferred-Languages and Hiring",
               ],
               answer: 0,
               feedback: [
@@ -3478,7 +3555,7 @@ def triage_order(vulns):
           ],
           takeaways: [
             "Publish security.txt (Contact and Expires required) and a disclosure policy with scope and safe harbour.",
-            "Triage by risk: CVSS v4.0 severity plus exploitation evidence (KEV, EPSS) and your own exposure.",
+            "Triage by risk: CVSS v4.0 severity, your own exposure and exploitation evidence (KEV and EPSS for published CVEs, your logs for your own code).",
             "Fix root causes and variants, add regression tests, publish an advisory and credit the reporter.",
           ],
           resources: [
@@ -3534,7 +3611,7 @@ def triage_order(vulns):
             scenario: "A team's CI pipeline has a SAST step that reports 400 findings on every build. Nobody reads the report, and the step is set to \"warn only\".",
             prompt: "What change would make the step useful?",
             options: [
-              "Triage and baseline existing findings into an owned backlog, and block merges on new high-severity findings",
+              "Baseline existing findings, and block merges on new high-severity ones",
               "Make every one of the 400 findings block every merge immediately",
               "Remove SAST from the pipeline because it is too noisy to be useful",
               "Run the tool less often",
@@ -3575,14 +3652,14 @@ def triage_order(vulns):
               "Every page view by every user, with full request headers",
               "A user being denied access to another tenant's note",
               "The contents of each note when it is saved",
-              "Each CSS file served",
+              "A successful health check from the load balancer",
             ],
             answer: 1,
             feedback: [
               "Full headers include cookies and tokens, and page views are mostly noise.",
               "Correct: authorisation failures are key security events.",
               "Note contents are user data that should not be copied into logs.",
-              "Static file serving is not security-relevant.",
+              "Health checks are operational monitoring; they say nothing about who did what.",
             ],
             explain: "Log security events such as authentication results, authorisation failures and admin actions, with identifiers rather than content or secrets.",
           },
@@ -3591,16 +3668,16 @@ def triage_order(vulns):
             scenario: "A researcher reports a flaw and asks when it will be fixed. Three weeks later they have heard nothing, and they post that they will publish details next week.",
             prompt: "What would most likely have prevented this?",
             options: [
-              "Regular updates to the reporter with an expected timeline, even before the fix was ready",
+              "Regular updates to the reporter with an expected timeline",
               "Removing the security.txt file so reports cannot arrive",
-              "Threatening legal action against the researcher",
+              "Waiting to reply until a tested fix was ready to release",
               "Asking the researcher to delete their findings",
             ],
             answer: 0,
             feedback: [
               "Correct: communication and a credible timeline keep coordinated disclosure on track.",
               "Hiding the reporting channel means flaws are found and published without warning.",
-              "Threats damage trust and contradict good-faith safe-harbour practice.",
+              "Silence until the fix is ready is what led this researcher to go public.",
               "Requests to delete findings do not fix the vulnerability and erode trust.",
             ],
             explain: "Coordinated disclosure depends on communication. Silence is a common reason reporters publish early.",
@@ -3690,7 +3767,7 @@ if __name__ == "__main__":
 
 ## Reference snippets
 
-You may restructure the app however you like (including moving to a web framework you know). These snippets show the expected level of rigour.
+You may restructure the app however you like, including moving to a web framework you know or porting it to JavaScript. A JavaScript port uses a committed \`package-lock.json\` and saved \`npm audit\` output in place of \`requirements.txt\` and a Python audit. These snippets show the expected level of rigour.
 
 **Password hashing.** In a virtual environment, prefer the \`argon2-cffi\` library (\`PasswordHasher\`, which uses Argon2id). If you want to stay within the standard library, this scrypt version uses parameters from the OWASP Password Storage Cheat Sheet:
 
@@ -3727,6 +3804,8 @@ def new_session(db, user_id):
 
 Browsers treat \`http://localhost\` as a secure context, but some command-line clients will not send \`Secure\` cookies over plain HTTP. In your automated tests, send the \`Cookie\` header yourself.
 
+Moving identity into a cookie also creates CSRF exposure, because browsers attach cookies automatically. Reject any state-changing request that uses the session unless it carries a valid CSRF token or an \`Origin\` header you expect.
+
 **Scoped queries and a central policy.**
 
 \`\`\`python
@@ -3737,24 +3816,27 @@ def get_note_for(db, user_id, note_id):
     ).fetchone()
 \`\`\`
 
+This returns \`None\` both for a missing note and for someone else's note. Log each miss as one event with the user ID and the requested note ID, or add a log-only check that tells the two apart, as in the object-level authorisation lesson. The response stays 404 in both cases.
+
 ## Deliverables
 
 1. A threat model (Markdown is fine): a data flow diagram with trust boundaries, STRIDE per element, and a table of threats, decisions, mitigations and how each is verified.
 2. The hardened \`app.py\` (or equivalent), plus automated tests.
-3. A dependency file with pinned versions and hashes, and the output of a dependency audit.
+3. A dependency file with pinned versions and hashes, and the output of a dependency audit. If the app itself uses only the standard library, pin your development tools, such as the test runner and the audit tool.
 4. A \`security.txt\` served at \`/.well-known/security.txt\` and a one-page vulnerability disclosure policy.
 5. A short security review (one to two pages) summarising what you changed, what you tested, and the risks you accepted.`,
     requirements: [
       "The API listens only on 127.0.0.1, and all tests target localhost; no external system is tested",
       "Every SQL statement is parameterised; user choices that affect identifiers or sort order go through an allowlist",
       "Request bodies are validated with an allowlist schema (types, lengths, allowed fields), and invalid requests get a 400 response without echoing values",
-      "Passwords are stored only as Argon2id (via a library) or scrypt hashes with a per-user salt, and login responses do not reveal whether an email is registered",
-      "Sessions use a random server-side ID in a cookie with HttpOnly, Secure, SameSite and the __Host- prefix; the ID changes on login, expires and is deleted on logout",
+      "Passwords are stored only as Argon2id (via a library) or scrypt hashes with a per-user salt, login responses do not reveal whether an email is registered, and the review states how /register handles an address that already exists (a uniform response, or a recorded accepted risk, because the starter sends no email)",
+      "Sessions use a random server-side ID in a cookie with HttpOnly, Secure, SameSite and the __Host- prefix; every login issues a new ID, and sessions expire and are deleted on logout",
       "Every note access is scoped to its owner, unauthorised access returns 404, and automated tests cover anonymous users, the owner and a second user",
-      "Dependencies are pinned with hashes, and a dependency audit runs with its output recorded",
+      "Dependencies (or, for a standard-library-only app, the development tools) are pinned with hashes, and a dependency audit runs with its output recorded",
       "Security events are logged as structured lines with no passwords, session IDs or note bodies, and with CR/LF neutralised",
       "Unexpected errors return a generic 500 with a reference ID, and details go only to the log",
       "A valid security.txt (Contact and Expires) and a disclosure policy with scope and safe harbour are published by the app",
+      "State-changing requests that use the session cookie are rejected unless they carry a valid CSRF token or an expected Origin header, with a test for a missing or wrong value",
     ],
     milestones: [
       {
@@ -3780,12 +3862,13 @@ def get_note_for(db, user_id, note_id):
       {
         id: "auth-and-sessions",
         title: "Password hashing and sessions",
-        description: "Hash passwords with Argon2id or scrypt, make login responses uniform, and replace the client-held user ID with server-side sessions.",
+        description: "Hash passwords with Argon2id or scrypt, make login responses uniform, replace the client-held user ID with server-side sessions, and protect cookie-authenticated changes against CSRF.",
         checks: [
           "The users table contains no value equal to any test password, and each hash has its own salt",
           "Unknown email and wrong password produce the same status code and message",
           "The X-User-Id header no longer has any effect; identity comes only from the session",
-          "A test shows the session ID changes at login and stops working after logout and after expiry",
+          "A test sends a made-up session cookie with the login request and shows that login issues a different ID and the made-up one never works; an issued ID stops working after logout and after expiry",
+          "A test shows that creating a note with a valid session cookie but a missing or wrong CSRF token (or an unexpected Origin) is refused and saves nothing",
         ],
       },
       {
@@ -3803,8 +3886,8 @@ def get_note_for(db, user_id, note_id):
         title: "Dependencies, logging and error handling",
         description: "Pin dependencies with hashes and audit them, add structured security logging with redaction, and add a top-level error handler.",
         checks: [
-          "requirements.txt pins every package with a hash, and the dependency audit output is saved with the project",
-          "Login failures, authorisation denials and validation failures each produce one log line with a UTC timestamp and request ID",
+          "requirements.txt (or package-lock.json for a JavaScript port) pins every package you install, including development tools, with a hash, and the dependency audit output is saved with the project",
+          "Login failures, refused note requests (logged as a denial, or as one not-found-or-denied event) and validation failures each produce one log line with a UTC timestamp and request ID",
           "A test sends a username containing a line break and confirms the log entry stays on one line",
           "A test triggers an unexpected exception and confirms the response contains a reference ID but no stack trace",
         ],
@@ -3814,7 +3897,7 @@ def get_note_for(db, user_id, note_id):
         title: "Disclosure policy and security review",
         description: "Publish security.txt and a disclosure policy from the app, then write the security review.",
         checks: [
-          "GET /.well-known/security.txt returns a file with at least one Contact and exactly one Expires less than a year ahead",
+          "GET /.well-known/security.txt returns a file served as text/plain; charset=utf-8, with at least one Contact and exactly one Expires less than a year ahead",
           "The policy states scope, how to report, expected response times, rules for researchers and a safe-harbour statement",
           "The review lists each change, the test that verifies it, and any risks knowingly accepted",
         ],
@@ -3822,12 +3905,13 @@ def get_note_for(db, user_id, note_id):
     ],
     testCases: [
       { name: "SQL metacharacters are data", steps: "Register ana@example.com with a password, then create a note titled O'Brien's plan and search or fetch it.", expected: "The note is saved and returned exactly as typed; no database error appears in the response or log." },
-      { name: "Cross-user access is refused", steps: "Create notes as ana@example.com and ben@example.com. As Ben, request Ana's note by its ID.", expected: "404 Not Found with no note data; an authorisation-denied event is logged with Ben's user ID and the requested note ID." },
+      { name: "Cross-user access is refused", steps: "Create notes as ana@example.com and ben@example.com. As Ben, request Ana's note by its ID.", expected: "404 Not Found with no note data; an event such as authz_denied or note_not_found_or_denied is logged with Ben's user ID and the requested note ID." },
       { name: "Client-supplied identity is ignored", steps: "Log in as Ben and send a request to create a note with the header X-User-Id set to Ana's ID.", expected: "The note is owned by Ben; the header has no effect." },
-      { name: "No account enumeration", steps: "Attempt login with an unregistered email, then with a registered email and a wrong password.", expected: "Both attempts return the same status code and message, with similar response times." },
-      { name: "Session lifecycle", steps: "Record the session cookie before and after login, then log out and reuse the old cookie.", expected: "The session ID changes at login; after logout the old ID returns 401." },
+      { name: "No account enumeration", steps: "Attempt login with an unregistered email, then with a registered email and a wrong password. Then register an email that already exists.", expected: "Both login attempts return the same status code and message, with similar response times. The repeat registration is handled without a database error and behaves as your review describes." },
+      { name: "Session lifecycle", steps: "Log in while sending a made-up __Host-sid cookie, record the cookie the server returns, then log out and reuse it.", expected: "The server issues its own new ID and never accepts the made-up one; after logout the issued ID returns 401." },
       { name: "Logs contain no secrets", steps: "Register, log in with a wrong password, log in correctly, then search the log output for the test password and the session ID.", expected: "Neither value appears anywhere in the logs." },
-      { name: "Disclosure file is valid", steps: "Request /.well-known/security.txt from the local server.", expected: "The response contains at least one Contact URI and exactly one Expires date in the future, less than a year away." },
+      { name: "Disclosure file is valid", steps: "Request /.well-known/security.txt from the local server.", expected: "The response is served as text/plain; charset=utf-8 and contains at least one Contact URI and exactly one Expires date in the future, less than a year away." },
+      { name: "Forged requests are refused", steps: "Log in as Ana, then send a request to create a note with her session cookie but with a missing or wrong CSRF token (or an Origin header from another site).", expected: "The request is refused, no note is saved, and the refusal is logged." },
     ],
     rubric: [
       {
@@ -3858,7 +3942,7 @@ def get_note_for(db, user_id, note_id):
         criterion: "Operations: dependencies, logging and errors",
         levels: {
           excellent: "Pinned, hashed dependencies with an audit; structured security logs with redaction and CR/LF handling; generic errors with reference IDs",
-          proficient: "Most of these are in place, with small gaps such as an unpinned tool or an unredacted field",
+          proficient: "Most of these are in place, with small gaps such as inconsistent log field names or an incomplete audit record; no secrets reach the logs",
           developing: "Logging still includes secrets, errors leak details, or dependencies are unpinned",
         },
       },
@@ -3873,7 +3957,7 @@ def get_note_for(db, user_id, note_id):
     ],
     estimatedMinutes: 600,
     stretch: [
-      "Add CSRF protection for cookie-authenticated state-changing requests and a strict Content Security Policy for any HTML pages",
+      "Add a strict Content Security Policy for any HTML pages",
       "Add login throttling per account and per source address, with tests that show it slows repeated failures without permanent lockout",
       "Add TOTP-based MFA with a vetted library, including secure enrolment and recovery codes",
       "Add a CI workflow that runs your tests, a dependency audit and secret scanning on every push to your own repository",
@@ -3975,7 +4059,7 @@ def get_note_for(db, user_id, note_id):
         type: "code",
         language: "python",
         prompt: "Complete the line so that the CSRF token comparison runs in constant time.",
-        code: `ok = hmac.____(sent_token, session["csrf_token"])`,
+        code: `ok = hmac.____(sent_token.encode(), session["csrf_token"].encode())`,
         accept: ["compare_digest"],
         explain: "hmac.compare_digest compares in constant time, so response timing does not reveal how much of the token matched.",
       },
@@ -4016,9 +4100,9 @@ def get_note_for(db, user_id, note_id):
         prompt: "Which control most directly stops a CI build from silently installing a different dependency version than the one tested last week?",
         options: [
           "A committed lockfile with hashes",
-          "Reading the release notes of every new version of every package used in the project before each build",
-          "Running the dependency audit once a quarter and reviewing the findings in a meeting",
-          "Choosing only packages with very high download counts on the public registry",
+          "Reading the release notes before each build",
+          "A quarterly dependency audit",
+          "Choosing only widely downloaded packages",
         ],
         answer: 0,
         feedback: [
@@ -4060,14 +4144,14 @@ def get_note_for(db, user_id, note_id):
         options: [
           "A05 Injection; parameterise the login query",
           "A02 Security Misconfiguration; enable debug logging",
-          "A07 Authentication Failures; remove the login page",
+          "A07 Authentication Failures; make every user change their password each month",
           "A09 Security Logging and Alerting Failures; alert on unusual failure patterns",
         ],
         answer: 3,
         feedback: [
           "Nothing suggests injection; the attempts used the login form as designed.",
           "Debug logging adds noise and risk; the problem was the absence of alerting.",
-          "Throttling and MFA would help authentication, but removing login is not a fix, and the described gap is detection.",
+          "Forced monthly changes lead to weaker, predictable passwords, and the gap described is that nobody was alerted.",
           "Correct: events were logged but never turned into an alert a human acted on.",
         ],
         explain: "Logging without alerting fails A09. Alert on patterns such as many failures across accounts from one source, and make sure alerts reach someone who will act.",

@@ -494,7 +494,7 @@ The loss defines what "better" means for the network. If the loss does not refle
               feedback: [
                 "Softmax depends only on differences between logits. The gap is still 2.",
                 "Right: adding 100 to both logits leaves their difference, and so the probabilities, unchanged.",
-                "Only a naive implementation that calls exp(104) without subtracting the maximum risks that; mathematically the answer is unchanged.",
+                "exp(104) is large but does not overflow in float64, so even naive code survives here. In float32 it would overflow, which is one reason to subtract the maximum first.",
                 "The gap of 2 is unchanged, so the probabilities stay unequal.",
               ],
               explain: "softmax(z + c) = softmax(z) for any constant c, which is exactly why subtracting the maximum is safe.",
@@ -698,7 +698,7 @@ Responsible collection starts before any data exists. Collect only the fields th
           },
           {
             type: "multi",
-            prompt: "A two-layer network with no activations cannot separate `make_circles` data. Which changes could let the same layer sizes separate the classes? Select all that apply.",
+            prompt: "A two-layer network with no activations cannot separate `make_circles` data. Which changes could let a network with the same hidden and output sizes separate the classes? Select all that apply.",
             options: [
               "Insert ReLU between the two layers",
               "Insert tanh between the two layers",
@@ -774,7 +774,18 @@ Any formula can be broken into a chain of simple steps, each with an easy deriva
 2. \`a = sigmoid(z)\`
 3. \`L = (a - y)**2\`
 
-Draw each step as a node with arrows from its inputs. This is a **computational graph**. Each node knows its own **local derivative**: how its output changes when one input changes, holding the others fixed.
+Draw each step as a node with arrows from its inputs. This is a **computational graph**:
+
+\`\`\`text
+w --+
+    |
+x --+--> [ z = w*x + b ] --> [ a = sigmoid(z) ] --> [ L = (a - y)**2 ]
+    |                                                   ^
+b --+                                                   |
+                                                        y
+\`\`\`
+
+Each node knows its own **local derivative**: how its output changes when one input changes, holding the others fixed.
 
 | Node | Local derivative |
 |---|---|
@@ -832,7 +843,7 @@ Both gradients are negative: increasing \`w\` or \`b\` would push the output tow
 
 ## Why go backwards?
 
-The shared part of both paths, \`dL/da * da/dz\`, was computed once and reused. That is the key to backpropagation's efficiency. Working from the loss backwards, each node receives one number (the **upstream gradient**, \`dL/d(its output)\`), multiplies it by its local derivatives, and passes the results to its inputs. Every parameter's gradient falls out of a single backward sweep that costs about as much as the forward pass.
+The shared part of both paths, \`dL/da * da/dz\`, was computed once and reused. That is the key to backpropagation's efficiency. Working from the loss backwards, each node receives one number (the **upstream gradient**, \`dL/d(its output)\`), multiplies it by its local derivatives, and passes the results to its inputs. Every parameter's gradient falls out of a single backward sweep that costs only about twice as much as the forward pass, however many parameters there are.
 
 The alternative, **forward-mode** differentiation, tracks how one input affects everything downstream. That needs one sweep per parameter: a million sweeps for a million parameters. Because training has many parameters and one scalar loss, reverse mode wins by a huge margin. Automatic differentiation libraries such as PyTorch's autograd build this graph as your code runs and perform the backward sweep for you (Module 5).
 
@@ -885,7 +896,7 @@ Every local derivative above used a value from the forward pass: \`x\`, \`a\`, \
               type: "single",
               prompt: "Why does training a network use more memory than running it for inference?",
               options: [
-                "The backward pass needs the intermediate activations saved from the forward pass",
+                "The backward pass needs the forward pass's activations",
                 "Gradients are stored at higher precision than weights",
                 "Training loads the whole dataset into memory at once",
                 "The optimiser keeps a copy of every past version of the weights",
@@ -1082,7 +1093,7 @@ Whether a difference of 0.001 is large depends on the gradient's size. Compare w
 
 \`|a - n| / max(tiny, |a| + |n|)\`
 
-where \`a\` is the analytic value and \`n\` the numerical one. Rough guide for float64 with a smooth loss: below 1e-7 is correct; 1e-4 or so deserves a look; near 1 means the two disagree completely.
+where \`a\` is the analytic value and \`n\` the numerical one. Rough guide for float64 with a smooth loss: below 1e-7 is correct; up to about 1e-5 is usually rounding on very small gradients; 1e-4 or so deserves a look; near 1 means the two disagree completely.
 
 ## Worked example: catching a real bug
 
@@ -1138,7 +1149,7 @@ The correct version agrees to around 1e-9 or better everywhere. (The exact tiny 
 
 - **Check on a tiny network and a handful of examples.** The numerical gradient costs two forward passes per parameter, so it is far too slow for training, but fine for a few hundred parameters.
 - **Turn off randomness.** Dropout masks or data augmentation that change between the two forward passes make the numerical gradient meaningless. Fix the seed or disable them while checking.
-- **Watch for kinks.** ReLU is not differentiable at 0. If a pre-activation sits within \`h\` of zero, the two nudges land on different sides of the kink and a correct implementation can show a large error for that one entry. Re-run with different random data before concluding there is a bug.
+- **Watch for kinks.** ReLU is not differentiable at 0. If a pre-activation sits within \`h\` of zero, the two nudges land on different sides of the kink and a correct implementation can show large errors for that whole unit: its bias, and several weights in its column of \`W\`, all at once. Re-run with different random data before concluding there is a bug.
 - **Include the regulariser.** If the loss includes weight decay, the check must use the same total loss as the gradient.
 
 ## Misconception: "the loss goes down, so the gradients are right"
@@ -1171,28 +1182,28 @@ In the demonstration, the buggy gradient for \`W1\` still contains useful inform
             {
               type: "scenario",
               prompt: "What should you conclude?",
-              scenario: "Your gradient check on a new layer reports relative errors of about 1e-9 for every parameter except one entry of `W1`, which shows 0.3. That entry's pre-activation is 2e-6 for one example, and you checked with h = 1e-5. On a fresh random batch, every entry is below 1e-8.",
+              scenario: "Your gradient check on a new layer reports relative errors of about 1e-9 everywhere except for one hidden unit: its entry in `b1` and several weights in its column of `W1` show errors of up to 0.3. That unit's pre-activation is 2e-6 for one example, and you checked with h = 1e-5. On a fresh random batch, every entry is below 1e-8.",
               options: [
                 "The backward pass has a bug in the first layer",
-                "The single large error came from straddling ReLU's kink at 0",
+                "The errors came from straddling ReLU's kink at 0",
                 "h was too large, and checks should use h = 1e-12",
                 "Gradient checking does not work for ReLU networks",
               ],
               answer: 1,
               feedback: [
                 "A real bug would show up again on new data. It vanished on the fresh batch.",
-                "Right: the pre-activation was closer to 0 than h, so the two nudges landed on different sides of the kink.",
+                "Right: the pre-activation was closer to 0 than h, so nudging the unit's bias or one of its larger-input weights crossed the kink.",
                 "An h of 1e-12 would make rounding error dominate; around 1e-5 is a good choice for float64.",
                 "It works well for ReLU networks; you only need to recognise kink effects like this one.",
               ],
-              explain: "Non-differentiable points can produce isolated large errors. A bug persists across data; a kink artefact does not.",
+              explain: "Non-differentiable points can produce large errors confined to one unit. A bug persists across data; a kink artefact does not.",
             },
             {
               type: "single",
               prompt: "You add dropout to a network and your previously passing gradient check now fails everywhere. What is the most likely reason?",
               options: [
-                "A fresh random dropout mask is drawn on each forward pass of the check",
-                "Dropout cannot be differentiated",
+                "The dropout mask changes between forward passes",
+                "Dropout is random, so it cannot be differentiated",
                 "Dropout makes all gradients smaller than h",
                 "Dropout requires float32",
               ],
@@ -1280,7 +1291,7 @@ Momentum keeps a running **velocity**: \`v = beta * v + grad\`, then \`w = w - l
 
 ## Adam
 
-Adam keeps two running averages per parameter: \`m\`, of the gradient, and \`s\`, of the squared gradient. Its step is \`lr * m_hat / (sqrt(s_hat) + eps)\`, where the hats correct the bias from starting both averages at zero. Dividing by the root of \`s\` gives every parameter a step of roughly \`lr\` regardless of its gradient's scale, which is why Adam makes fast early progress on badly scaled problems without tuning. The run also shows a weakness: with a fixed learning rate, Adam keeps taking steps of about \`lr\` and hovers near the minimum (2.20e-04 at step 100) instead of settling. In practice you lower the learning rate over time with a **schedule**.
+Adam keeps two running averages per parameter: \`m\`, of the gradient, and \`s\`, of the squared gradient. Its step is \`lr * m_hat / (sqrt(s_hat) + eps)\`, where the hats correct the bias from starting both averages at zero. Dividing by the root of \`s\` gives every parameter a step of roughly \`lr\` regardless of its gradient's scale, which is why Adam makes fast early progress on badly scaled problems without tuning. At step 100, though, Adam (2.20e-04) is behind momentum (7.43e-06), so fast early progress does not guarantee the lower loss at a given step. This bowl has exact gradients, so Adam would go on to converge if you ran it for longer. Real training uses noisy mini-batch gradients. There, a fixed learning rate leaves Adam hovering near a minimum instead of settling, because the noise does not shrink as it gets close. In practice you lower the learning rate over time with a **schedule**.
 
 ## Misconception: "Adam is always best"
 
@@ -1345,7 +1356,7 @@ Adam is a strong default and much less sensitive to the initial learning rate. I
                 "Correct: m and s are those two averages, each with bias correction.",
                 "Adam still has a learning rate, and it is still the most important setting to tune.",
                 "In the lesson's bowl, momentum ended lower than Adam after 100 steps.",
-                "Correct: it ended at 2.20e-04 in the demonstration while momentum kept improving; schedules address this.",
+                "Correct: with noisy mini-batch gradients, a fixed learning rate keeps the steps from shrinking near the minimum; schedules address this.",
               ],
               explain: "Adam normalises step sizes per parameter, which helps early progress, but it still needs a tuned learning rate and usually a schedule.",
             },
@@ -1403,7 +1414,7 @@ Adam is a strong default and much less sensitive to the initial learning rate. I
             prompt: "Which change is most likely to help first?",
             scenario: "Training loss decreases very slowly and smoothly. Raising the learning rate by 20% makes the loss oscillate and then explode. Inspecting the gradients shows a few parameters with gradients about 100 times larger than the rest.",
             options: [
-              "Switch to an optimiser with per-parameter scaling, such as Adam",
+              "Use Adam, which scales each parameter's step",
               "Lower the learning rate further",
               "Remove the bias terms from every layer",
               "Use the full dataset for every gradient step",
@@ -1646,7 +1657,7 @@ before BN mean/std: [4.68, 5.24, 5.24, 5.58] [2.71, 2.69, 2.87, 3.06]
 after  BN mean/std: [0.0, 0.0, 0.0, 0.0] [1.0, 1.0, 1.0, 1.0]
 \`\`\`
 
-With raw features, the large column dominates the gradient. A learning rate of 1e-4 already diverges (loss 5.822), and at the stable rates the other features barely move, so after 300 steps the loss is still 0.602 or worse. After standardising, a learning rate 10,000 times larger is stable and the loss reaches 0.466 in the same number of steps.
+With raw features, the large column dominates the gradient. A learning rate of 1e-4 is far too large (loss 5.822), and 1e-5 already bounces between about 0.65 and 0.73 without settling. At the stable rate of 1e-6 the other features barely move, so after 300 steps the loss is still 0.602. After standardising, a learning rate of 1.0, a million times larger than that stable rate, works well and the loss reaches 0.466 in the same number of steps.
 
 Two rules make standardisation safe:
 
@@ -1723,7 +1734,7 @@ Input scaling is preprocessing, and it must be fitted carefully. Normalisation l
           takeaways: [
             "Unscaled inputs make the loss surface ill-conditioned; standardised inputs allow far larger, stable learning rates.",
             "Fit scaling statistics on the training set only, and guard against zero standard deviation.",
-            "Batch normalisation uses batch statistics in training and running averages at inference; switching modes matters.",
+            "Batch normalisation uses batch statistics in training and running averages at inference, so switching modes matters; layer normalisation uses each example's own features in both.",
           ],
         },
         {
@@ -1955,7 +1966,7 @@ Changing only the seed moves validation accuracy across a range of 0.004 on this
 
 Cheap checks catch most training bugs:
 
-1. **Check the initial loss.** With \`k\` balanced classes and small initial logits, the first loss should be close to \`log(k)\`, about 2.30 for 10 classes. Much higher suggests mis-scaled initialisation or a label bug.
+1. **Check the initial loss.** With \`k\` balanced classes and small initial logits, the first loss should be close to \`log(k)\`, about 2.30 for 10 classes. A He-initialised output layer starts a little higher, around 2.5 to 3 on the digits. Much higher suggests unscaled inputs, over-large initial weights, or a loss that is summed instead of averaged. This check cannot detect misaligned labels, because an untrained network is equally wrong either way; checks 3 and 4 help with those.
 2. **Overfit a tiny batch.** A model that cannot reach 100% training accuracy on 20 examples, as it does above, has a bug in its data pipeline, loss or gradients, or a learning rate far from workable.
 3. **Shuffle the labels.** The last line is a warning: with shuffled labels the network still reaches 0.718 training accuracy, while validation accuracy (0.128) is near the 10% chance level. A network can memorise noise, so **training accuracy alone proves nothing about learning**. If a real experiment's validation accuracy looks like this, check for misaligned labels first.
 4. **Look at the data after preprocessing.** Plot or print a few inputs exactly as the model receives them. Flipped images, wrong scaling and mismatched label orders are very common.
@@ -1979,26 +1990,26 @@ A seed covers only the randomness you routed through it. Data loaded in a differ
             lab: "neural",
             title: "Debug a tiny network live",
             prompt: "This lab trains a small network in your browser. Use it to practise the debugging habits from this lesson: changing one setting at a time, resetting weights to see run-to-run variation, and recognising unstable learning rates.",
-            task: "Choose the circle dataset with 8 hidden neurons and train until the loss levels off; note the loss and accuracy. Press Reset weights and train again three times, recording each final loss: this is run-to-run variation from initialisation alone. Then change only the learning rate to the maximum and describe how the loss curve changes. Finally, set hidden neurons to 2 and explain whether the network can still separate the circle, and what that tells you about capacity versus bugs.",
+            task: "Choose the circle dataset with 8 hidden neurons and train until the loss levels off; note the loss and accuracy. Press Reset weights and train again three times, recording each final loss: this is run-to-run variation from initialisation alone. Then change only the learning rate to the maximum, press Reset weights and train again. Describe how the loss curve changes: look for sudden jumps upwards, and say whether the final loss alone would have revealed them. Finally, put the learning rate back to 0.50, set hidden neurons to 2 and explain whether the network can still separate the circle, and what that tells you about capacity versus bugs.",
           },
           check: [
             {
               type: "single",
               prompt: "A 10-class classifier with freshly initialised small weights reports a first-batch loss of 23.0. What should you check first?",
               options: [
-                "Whether the network is too small for the task",
-                "Initial logit scale and label alignment",
-                "Whether the learning rate is too small",
-                "Whether the validation set is too small",
+                "Whether the network has too few hidden units for the task",
+                "Whether the loss is averaged and the inputs are scaled",
+                "Whether the learning rate is too small to make progress",
+                "Whether each label is lined up with the right example",
               ],
               answer: 1,
               feedback: [
                 "Capacity affects how low the loss can go after training, not the very first loss.",
-                "Right: the expected initial loss is about log(10) = 2.30; ten times that points to mis-scaled logits or a label bug.",
+                "Right: the expected first loss is about log(10) = 2.30. Ten times that points to a loss summed over examples instead of averaged, or to logits made large by unscaled inputs.",
                 "The learning rate has not acted yet at the first batch.",
-                "The first training loss does not depend on the validation set.",
+                "Misaligned labels are a real bug, but they do not show here: an untrained network is equally wrong either way.",
               ],
-              explain: "With small logits, softmax is nearly uniform and the loss is close to log(k). A very different value is an early warning.",
+              explain: "With small logits, softmax is nearly uniform and the averaged loss is close to log(k). A much higher value points to scale or to a summed loss. It says nothing about label alignment, because an untrained network gives about the same loss when the labels are shuffled.",
             },
             {
               type: "scenario",
@@ -2070,12 +2081,22 @@ A seed covers only the randomness you routed through it. Data loaded in a differ
             explain: "Initialisation, shuffling, dropout (and augmentation and splitting) all consume random numbers.",
           },
           {
-            type: "code",
-            prompt: "Complete He initialisation for a ReLU layer with `fan_in` inputs and `fan_out` units.",
-            language: "python",
-            code: "W = rng.normal(size=(fan_in, fan_out)) * np.sqrt(____ / fan_in)",
-            accept: ["2", "2.0"],
-            explain: "He initialisation uses variance 2 / fan_in, so the standard deviation is sqrt(2 / fan_in).",
+            type: "single",
+            prompt: "During training, a normalisation layer must give an example exactly the same output in a batch of 1 as in a batch of 256. Which layer does this, and why?",
+            options: [
+              "Batch normalisation, because its scale and shift are learned parameters",
+              "Layer normalisation, because it uses only that example's own features",
+              "Batch normalisation, because it uses its running averages while training",
+              "Layer normalisation, because its statistics are fixed before training",
+            ],
+            answer: 1,
+            feedback: [
+              "The scale and shift are learned, but the mean and variance still come from the current batch, so the output changes with it.",
+              "Right: the mean and variance are taken across one example's features, so the other examples in the batch have no effect.",
+              "Batch normalisation uses running averages at inference. In training it uses the current batch's statistics.",
+              "The layer is right but the reason is not: the statistics are computed afresh for each example, in training and at inference.",
+            ],
+            explain: "Batch normalisation takes statistics down the batch for each feature. Layer normalisation takes them across the features of each example, so batch size does not matter and training and inference behave the same.",
           },
           {
             type: "scenario",
@@ -2100,7 +2121,7 @@ A seed covers only the randomness you routed through it. Data loaded in a differ
             type: "fill",
             prompt: "For a balanced 4-class problem with nearly uniform initial predictions, the first cross-entropy loss should be close to ln(4), which is about ____ (two decimal places).",
             accept: ["1.39", "1.386"],
-            explain: "ln(4) is about 1.386. A first loss far from this suggests mis-scaled logits or a label problem.",
+            explain: "ln(4) is about 1.386. A first loss far above this suggests unscaled inputs, over-large logits, or a loss summed instead of averaged.",
           },
           {
             type: "single",
@@ -2135,7 +2156,19 @@ A seed covers only the randomness you routed through it. Data loaded in a differ
 
 ## The operation
 
-A convolutional layer slides a small grid of weights, the **kernel** (or filter), over the input. At each position it multiplies the kernel elementwise with the patch underneath and sums the result. The grid of sums is a **feature map**.
+A convolutional layer slides a small grid of weights, the **kernel** (or filter), over the input. At each position it multiplies the kernel elementwise with the patch underneath and sums the result. The grid of sums is a **feature map**. Here a 3x3 kernel (\`K\`) sits on an 8x8 input:
+
+\`\`\`text
+output (0, 0)        output (0, 1)        output (5, 5)
+K K K . . . . .      . K K K . . . .      . . . . . . . .
+K K K . . . . .      . K K K . . . .      . . . . . . . .
+K K K . . . . .      . K K K . . . .      . . . . . . . .
+. . . . . . . .      . . . . . . . .      . . . . . . . .
+. . . . . . . .      . . . . . . . .      . . . . . . . .
+. . . . . . . .      . . . . . . . .      . . . . . K K K
+. . . . . . . .      . . . . . . . .      . . . . . K K K
+. . . . . . . .      . . . . . . . .      . . . . . K K K
+\`\`\`
 
 Strictly, deep learning libraries compute **cross-correlation**: the kernel is not flipped, as it would be in the mathematical definition of convolution. Because the kernel is learned, the difference does not matter in practice, and everyone calls it convolution anyway.
 
@@ -2369,11 +2402,13 @@ The unaugmented CNN had the best ordinary test accuracy and still failed on shif
           exercise: {
             type: "code",
             language: "python",
-            title: "Count parameters before you build",
-            prompt: "Write `conv_params(c_in, c_out, k)` for a k x k convolution with biases, `dense_params(n_in, n_out)` with biases, and `small_cnn_params()` that returns the total parameters of the lesson's CNN: one conv layer (1 input channel, 8 kernels, 3x3) on an 8x8 image with no padding, whose flattened output feeds a dense layer with 10 outputs. Compute the flattened size from the output size, not by hard-coding 288.",
-            starter: "def conv_params(c_in, c_out, k):\n    return None\n\ndef dense_params(n_in, n_out):\n    return None\n\ndef small_cnn_params():\n    return None\n",
-            solution: "def conv_params(c_in, c_out, k):\n    return c_out * (c_in * k * k + 1)\n\ndef dense_params(n_in, n_out):\n    return n_in * n_out + n_out\n\ndef small_cnn_params():\n    side = 8 - 3 + 1\n    flat = side * side * 8\n    return conv_params(1, 8, 3) + dense_params(flat, 10)\n",
+            title: "Count parameters, then write the backward pass",
+            prompt: "1. Write `conv_params(c_in, c_out, k)` for a k x k convolution with biases, and `dense_params(n_in, n_out)` with biases.\n\n2. Write `small_cnn_params()` that returns the total parameters of the lesson's CNN: one conv layer (1 input channel, 8 kernels, 3x3) on an 8x8 image with no padding, whose flattened output feeds a dense layer with 10 outputs. Compute the flattened size from the output size, not by hard-coding 288.\n\n3. Write `conv_backward(img, k, dz)` for one valid, stride-1 convolution with a bias, using lists of lists. `dz` is the upstream gradient, the same shape as the convolution's output. Return a tuple `(dk, db)`, where `dk[a][b]` is the sum over all `i, j` of `dz[i][j] * img[i+a][j+b]`, and `db` is the sum of all entries of `dz`.",
+            starter: "def conv_params(c_in, c_out, k):\n    return None\n\ndef dense_params(n_in, n_out):\n    return None\n\ndef small_cnn_params():\n    return None\n\ndef conv_backward(img, k, dz):\n    # dk has the same shape as k; db is one number\n    return None\n",
+            solution: "def conv_params(c_in, c_out, k):\n    return c_out * (c_in * k * k + 1)\n\ndef dense_params(n_in, n_out):\n    return n_in * n_out + n_out\n\ndef small_cnn_params():\n    side = 8 - 3 + 1\n    flat = side * side * 8\n    return conv_params(1, 8, 3) + dense_params(flat, 10)\n\ndef conv_backward(img, k, dz):\n    rows, cols = len(dz), len(dz[0])\n    dk = [[sum(dz[i][j] * img[i + a][j + b] for i in range(rows) for j in range(cols)) for b in range(len(k[0]))] for a in range(len(k))]\n    db = sum(sum(row) for row in dz)\n    return (dk, db)\n",
             tests: [
+              { name: "kernel gradient sums over every position", check: "conv_backward([[1, 2, 3], [4, 5, 6], [7, 8, 9]], [[0, 0], [0, 0]], [[1, 1], [1, 1]]) == ([[12, 16], [24, 28]], 4)" },
+              { name: "kernel gradient is weighted by dz", check: "conv_backward([[1, 2, 3], [4, 5, 6]], [[1, 0]], [[1, 0], [0, 2]]) == ([[11, 14]], 3)" },
               { name: "conv parameters", check: "conv_params(3, 16, 3) == 448 and conv_params(1, 8, 3) == 80" },
               { name: "dense parameters", check: "dense_params(64, 45) == 2925 and dense_params(45, 10) == 460" },
               { name: "the lesson's CNN", check: "small_cnn_params() == 2970" },
@@ -2381,6 +2416,7 @@ The unaugmented CNN had the best ordinary test accuracy and still failed on shif
             hints: [
               "Each kernel has c_in * k * k weights plus one bias.",
               "The conv output is 6x6 with 8 channels.",
+              "For conv_backward, loop over kernel positions (a, b) on the outside and output positions (i, j) on the inside. The values in k are not used, only its shape.",
             ],
           },
           check: [
@@ -2407,17 +2443,17 @@ The unaugmented CNN had the best ordinary test accuracy and still failed on shif
               type: "single",
               prompt: "In the lesson's results, what did shift augmentation do to the MLP's accuracy on **unshifted** test digits?",
               options: [
-                "It rose from 0.974 to 0.981",
-                "It stayed at exactly 0.974",
-                "It fell from 0.974 to 0.954",
-                "It fell to the level of the shifted test, about 0.47",
+                "It rose, because the training data was more varied",
+                "It did not change, because those test digits were the same",
+                "It fell a little, as capacity went to shifted digits",
+                "It fell by about half, as shifted accuracy had done",
               ],
               answer: 2,
               feedback: [
-                "0.981 was the unaugmented CNN's score, not the MLP's.",
-                "It changed: augmentation used some of the MLP's capacity.",
-                "Right: the MLP gained shift robustness but lost some accuracy on ordinary digits.",
-                "About 0.47 was the unaugmented models' shifted accuracy; augmentation lifted shifted accuracy, it did not lower ordinary accuracy that far.",
+                "More varied data can help, but here ordinary accuracy went down, from 0.974 to 0.954.",
+                "The test digits were the same, but the trained weights were not: accuracy moved from 0.974 to 0.954.",
+                "Right: it fell from 0.974 to 0.954. The MLP gained shift robustness but lost some accuracy on ordinary digits.",
+                "The fall by half, to 0.467, was the unaugmented MLP on shifted digits. Ordinary accuracy stayed at 0.954 after augmentation.",
               ],
               explain: "The MLP must learn each shifted pattern separately, so augmentation costs it more capacity than the CNN.",
             },
@@ -2777,14 +2813,14 @@ The code is whatever minimises reconstruction error. It may mix up properties pe
             options: [
               "A causal, dilated 1D CNN over the last 48 readings",
               "A 2D CNN treating the readings as an image",
-              "A bidirectional RNN that reads the sequence in both directions",
+              "A bidirectional RNN over the whole series, later hours included",
               "An autoencoder trained to reconstruct the 48 readings",
             ],
             answer: 0,
             feedback: [
               "Right: dilations cover 48 steps cheaply, computation is parallel, and causal padding prevents leakage.",
               "The readings are one-dimensional in time; a 2D layout adds an arbitrary structure.",
-              "Reading backwards from the future is fine for complete sequences, but it breaks the no-future-values rule for forecasting.",
+              "Its backward pass carries values from after the forecast time into the prediction, which is leakage. Limited to the past 48 hours it would not leak, but it computes step by step and trains more slowly.",
               "Reconstruction is not forecasting; it does not predict the next value.",
             ],
             explain: "Causal dilated convolutions give a long receptive field, parallel computation and no leakage from the future.",
@@ -2798,7 +2834,7 @@ The code is whatever minimises reconstruction error. It may mix up properties pe
               "9 steps is the receptive field without dilation.",
               "Right: 1 + 2 * (1 + 2 + 4 + 8) = 31.",
               "16 is the sum of 1 + 2 + 4 + 8 + 1, which leaves out the factor of k - 1.",
-              "13 does not follow from these settings.",
+              "Each layer adds (k - 1) * dilation, so 2, 4, 8 and 16 steps, on top of the current one. That makes 31, not 13.",
             ],
             explain: "Receptive field = 1 + (k - 1) * sum of dilations.",
           },
@@ -2834,7 +2870,7 @@ The code is whatever minimises reconstruction error. It may mix up properties pe
 | Your numpy code | PyTorch |
 |---|---|
 | \`np.ndarray\` | \`torch.Tensor\` (can live on a GPU) |
-| Hand-written backward pass | **autograd**: \`loss.backward()\` fills \`.grad\` on every tensor with \`requires_grad=True\` |
+| Hand-written backward pass | **autograd**: \`loss.backward()\` fills \`.grad\` on every leaf tensor (such as a parameter) with \`requires_grad=True\` |
 | \`W1, b1, W2, b2\` | \`nn.Linear\` layers inside an \`nn.Module\` such as \`nn.Sequential\` |
 | Your momentum or Adam update | \`torch.optim.SGD\`, \`Adam\`, \`AdamW\` |
 | Stable softmax plus cross-entropy | \`nn.CrossEntropyLoss\`, which takes **logits** |
@@ -2863,7 +2899,7 @@ loss.backward()
 manual = X.T @ (2 * (X @ W)).detach()
 print("autograd matches the manual gradient:", torch.allclose(W.grad, manual))
 
-# 2. The numpy MLP from Module 2, rewritten with torch.nn
+# 2. A digits MLP like the numpy ones in Modules 3 and 4, written with torch.nn
 digits = load_digits()
 X_np, y_np = digits.data / 16.0, digits.target
 X_tr, X_te, y_tr, y_te = train_test_split(X_np, y_np, test_size=0.3, random_state=0, stratify=y_np)
@@ -3183,17 +3219,17 @@ Softmax confidence measures how far one logit is ahead of the others. It is not 
               type: "single",
               prompt: "In the lesson's FGSM run, what happened to mean confidence when eps rose from 0.1 to 0.2?",
               options: [
-                "It fell towards 0.1 along with accuracy",
-                "It rose, from 0.78 to 0.86",
-                "It stayed at the clean level of 0.96",
-                "It dropped to exactly 0.5",
+                "It fell in step with accuracy",
+                "It rose while accuracy collapsed",
+                "It stayed at its clean-data level",
+                "It dropped to the level of guessing",
               ],
               answer: 1,
               feedback: [
-                "Accuracy fell to 0.02, but confidence did not follow it down.",
-                "Right: the model became more confident in its wrong answers as the attack grew stronger.",
-                "Confidence did change; at eps 0.1 it was 0.78, at 0.2 it was 0.86.",
-                "Nothing in the run pushed confidence to 0.5.",
+                "Accuracy fell from 0.45 to 0.02, but confidence did not follow it down.",
+                "Right: it rose from 0.78 to 0.86, so the model became more confident in its wrong answers as the attack grew stronger.",
+                "It was 0.96 on clean data, 0.78 at eps 0.1 and 0.86 at eps 0.2, so it did change.",
+                "Guessing among ten digits would mean a confidence near 0.1; it was 0.86 at eps 0.2.",
               ],
               explain: "Confidence and correctness came apart: under attack, the model was highly confident and almost always wrong.",
             },
@@ -3316,7 +3352,7 @@ The strongest privacy control is not putting the data into training. Minimise fi
 
 ## Misconception: "the model does not store the data, so it is not personal data"
 
-The canaries show that a model's parameters can encode individual records well enough to recover them. Some data protection regulators have said that a model trained on personal data cannot automatically be treated as anonymous. Record what went into training and assess the risk before releasing a model or its outputs.`,
+The canaries show that a model can memorise a detail of an individual record, here its planted label, and reveal it to someone who queries it with that record. Stronger attacks have extracted training examples from some models. Some data protection regulators have said that a model trained on personal data cannot automatically be treated as anonymous. Record what went into training and assess the risk before releasing a model or its outputs.`,
           keyTerms: [
             { term: "Membership inference", definition: "An attack that guesses whether a specific record was used to train a model." },
             { term: "Canary", definition: "A deliberately unusual record inserted into training data to test whether a model memorises individual examples." },
@@ -3348,15 +3384,15 @@ The canaries show that a model's parameters can encode individual records well e
               scenario: "A clinic trained a network on 2,000 patient records and wants to publish the model so researchers can query it for full probability vectors. A test with canaries shows the model gives planted wrong labels high confidence.",
               options: [
                 "Publish it with strong weight decay retraining and no further checks",
-                "Delay release, reduce what is collected and exposed, and consider DP training with proper accounting",
-                "Publish it: models do not contain personal data",
+                "Delay release, cut what is collected and exposed, and consider DP-SGD",
+                "Publish it, because a trained model does not contain any personal data",
                 "Publish only the accuracy figures from the canary test",
               ],
               answer: 1,
               feedback: [
                 "Weight decay reduced canary confidence in the lesson but did not remove it; on its own it is not enough.",
-                "Right: the canary result shows memorisation, so minimisation, restricted outputs and formal DP are the appropriate steps.",
-                "The canary test is direct evidence that the model encodes individual records.",
+                "Right: the canary result shows memorisation, so minimisation, restricted outputs and DP-SGD with proper accounting are the appropriate steps.",
+                "The canary test is direct evidence that the model has memorised details of individual records.",
                 "Accuracy figures do not address whether the released model leaks records.",
               ],
               explain: "Demonstrated memorisation means the model itself is a privacy risk; release decisions need mitigation and assessment.",
@@ -3507,10 +3543,10 @@ For the MLP above, about 20,350 weights (plus biases) means roughly 41,000 opera
               feedback: [
                 "A 0.006 difference with spreads of 0.015 and 0.021 is not evidence that the MLP is better.",
                 "Right: with no reliable difference, the cheaper and more explainable model wins.",
-                "Both models perform well; the question is which to prefer.",
+                "If these are ROC AUC scores, a common choice for fraud, both models rank cases well; the question is which to prefer.",
                 "Ensembling adds the MLP's cost and opacity without evidence that it helps.",
               ],
-              explain: "When scores are within cross-validation noise, cost, explainability and maintenance should decide.",
+              explain: "When scores are within cross-validation noise, cost, explainability and maintenance should decide. For imbalanced data such as fraud, compare a metric such as ROC AUC or average precision, not accuracy.",
             },
             {
               type: "fill",
@@ -3521,7 +3557,7 @@ For the MLP above, about 20,350 weights (plus biases) means roughly 41,000 opera
           ],
           takeaways: [
             "On the bundled tabular data, logistic regression, boosting and an MLP were within noise, and the MLP had 20,609 parameters to logistic regression's 31.",
-            "Estimate cost from parameters and FLOPs; training multiplies both by examples, epochs and optimiser state.",
+            "Estimate cost from parameters and FLOPs: examples and epochs multiply the compute, while gradients, optimiser state and cached activations add to the memory.",
             "Choose deep learning when the data's structure and size suit it, not by default.",
           ],
           resources: [
@@ -3629,12 +3665,12 @@ Build a multi-layer perceptron **from scratch in numpy** (no deep learning frame
 Everything uses bundled or synthetic data. No personal data is needed or allowed.`,
     requirements: [
       "The model is implemented in numpy with a hand-written forward pass, backward pass and optimiser update",
-      "A gradient check on a small network passes with relative error below 1e-6 for every parameter array",
+      "A gradient check in float64 with h = 1e-5 on a small network passes with relative error below 1e-5 for every parameter array; if the failures are confined to one hidden unit (its bias and its column of weights), it is repeated with a different batch to rule out a ReLU kink",
       "Data is split once into training, validation and test sets with a recorded seed; the test set is used only for final reporting",
       "Input scaling statistics, if any, are computed from the training split only",
       "Every source of randomness is seeded, and rerunning the script reproduces the reported numbers exactly",
       "The ablation study varies one component at a time and reports the mean and standard deviation over at least three seeds",
-      "The model card reports test accuracy with its spread, a confusion matrix or per-class accuracy, accuracy on one-pixel-shifted test digits, and the documented limitations",
+      "The model card reports test accuracy with its spread, per-class accuracy (a confusion matrix is optional), accuracy on one-pixel-shifted test digits and under at least one FGSM eps value, and the documented limitations",
     ],
     milestones: [
       {
@@ -3652,8 +3688,8 @@ Everything uses bundled or synthetic data. No personal data is needed or allowed
         title: "A verified network",
         description: "Implement the MLP's forward pass, softmax cross-entropy and backward pass, and confirm the gradients with a finite-difference gradient check before training.",
         checks: [
-          "The gradient check prints a relative error below 1e-6 for each weight and bias array",
-          "The initial loss is close to log(10), about 2.30",
+          "The gradient check prints a relative error below 1e-5 for each weight and bias array, after ruling out any ReLU kink with a different batch",
+          "The initial loss is roughly log(10): about 2.3 with a small-weight output layer, and up to about 3.3 with a He-initialised one. A value far above that is investigated",
           "The network reaches 100% training accuracy on 20 examples (the overfit-a-tiny-batch test)",
         ],
       },
@@ -3679,7 +3715,7 @@ Everything uses bundled or synthetic data. No personal data is needed or allowed
       {
         id: "model-card",
         title: "Evaluation and model card",
-        description: "Evaluate the final model once on the test set, test it on shifted digits and with a simple FGSM perturbation, and write the model card.",
+        description: "After all choices are final, evaluate the final configuration on the test set once per seed, test it on shifted digits and with a simple FGSM perturbation, and write the model card.",
         checks: [
           "The model card reports test accuracy with its spread across seeds and per-class accuracy",
           "Shifted-digit accuracy and accuracy under at least one FGSM eps value are reported",
@@ -3695,8 +3731,8 @@ Everything uses bundled or synthetic data. No personal data is needed or allowed
       },
       {
         name: "Gradient check",
-        steps: "Run the gradient-check function on a network with at most a few hundred parameters, in float64, with dropout disabled.",
-        expected: "Every parameter array reports a relative error below 1e-6. Deliberately removing the ReLU mask makes the first layer's error large.",
+        steps: "Run the gradient-check function on a network with at most a few hundred parameters, in float64 with h = 1e-5, with dropout disabled. If the failures are confined to one hidden unit, repeat with a different batch.",
+        expected: "Every parameter array reports a relative error below 1e-5; failures confined to one unit that disappear on a different batch are a ReLU kink, not a bug. Deliberately removing the ReLU mask makes the first layer's error large.",
       },
       {
         name: "No test leakage",
@@ -3706,7 +3742,7 @@ Everything uses bundled or synthetic data. No personal data is needed or allowed
       {
         name: "Ablation reflects noise",
         steps: "Pick one ablation row and rerun it with three new seeds.",
-        expected: "The new results fall within the reported spread, and the write-up does not claim differences smaller than that spread.",
+        expected: "The variant's conclusion stays the same: a difference reported as real keeps its direction and still exceeds the seed-to-seed spread, and one reported as noise stays small. Individual new runs may fall outside a spread estimated from three seeds. If the conclusion changes, pool all six runs and update the table and the write-up.",
       },
     ],
     rubric: [
@@ -3730,7 +3766,7 @@ Everything uses bundled or synthetic data. No personal data is needed or allowed
         criterion: "Honest evaluation and limitations",
         levels: {
           excellent: "The model card reports spread, per-class and shifted-digit results, adversarial fragility, writer leakage and untested conditions, with no claims beyond the evidence.",
-          proficient: "The model card covers accuracy and main limitations but omits one of shift, adversarial or leakage caveats.",
+          proficient: "The model card reports every required result, but one of the shift, adversarial or leakage limitations is only named, with no explanation of what it means for use.",
           developing: "The write-up reports a single accuracy number and few or no limitations.",
         },
       },
@@ -3813,7 +3849,7 @@ Everything uses bundled or synthetic data. No personal data is needed or allowed
         ],
         answers: [0, 1, 2],
         feedback: [
-          "Correct: unscaled features are a common cause of ill-conditioning, and scaling allowed a 10,000 times larger learning rate in Module 3.",
+          "Correct: unscaled features are a common cause of ill-conditioning, and scaling allowed a far larger stable learning rate in Module 3.",
           "Correct: momentum accelerates along the flat directions and damps oscillation along steep ones.",
           "Correct: per-parameter scaling evens out step sizes across directions.",
           "Identical weights break learning through symmetry; they do not help conditioning.",
@@ -3868,9 +3904,9 @@ Everything uses bundled or synthetic data. No personal data is needed or allowed
       },
       {
         type: "fill",
-        prompt: "A convolutional layer with 8 input channels applies 32 kernels of size 3x3, each with a bias. It has ____ parameters.",
-        accept: ["2336", "2,336"],
-        explain: "Each kernel has 8 * 3 * 3 = 72 weights plus 1 bias, so 32 * 73 = 2,336.",
+        prompt: "A 3x3 kernel slides over a 12x12 image with stride 1 and no padding. In the backward pass, each kernel weight sums gradient contributions from ____ output positions per image.",
+        accept: ["100", "one hundred"],
+        explain: "The output is (12 - 3 + 1) by (12 - 3 + 1), or 10x10. The same weight is used at all 100 positions, so its gradient is a sum over all of them.",
       },
       {
         type: "scenario",

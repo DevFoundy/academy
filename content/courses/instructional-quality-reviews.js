@@ -1552,9 +1552,9 @@ Rate each criterion from 1 to 4. Mark a criterion N/A, with a reason, if it does
 
 | Criterion | Dimension | Weight | 1 Not met | 2 Partly met | 3 Met | 4 Exemplary |
 |---|---|---|---|---|---|---|
-| Practice and assessment match each outcome | Alignment | 3, critical | Several outcomes lack practice or assessment | All outcomes assessed, some below their verb's level | Every outcome practised and assessed at its verb's level | As Met, and support fades towards independent practice |
+| Practice and assessment match each outcome | Alignment | 3, critical | Several outcomes lack practice or assessment | One outcome lacks practice or assessment, or some are below their verb's level or under different conditions | Every outcome practised and assessed at its verb's level and conditions | As Met, and support fades towards independent practice |
 | Content is correct and current | Accuracy | 3, critical | Errors that would lead to wrong actions | Minor errors or unsourced claims | Checked against named, current sources | As Met, with a scheduled re-check |
-| No barriers for disabled learners | Accessibility | 2, critical | A task cannot be completed with assistive technology | Barriers with workarounds | Passes the agreed WCAG checks | As Met, and tested with assistive technology users |
+| No barriers for disabled learners | Accessibility | 2, critical | A task cannot be completed with a keyboard or assistive technology | Barriers with workarounds | Passes the agreed WCAG checks | As Met, and tested with assistive technology users |
 | Learners can find their way and finish tasks | Usability | 2 | Test learners cannot finish key tasks | Learners finish with hesitation or errors | Learners finish key tasks unaided | As Met, on every target device |
 | Learners make decisions and get feedback | Engagement | 1 | Mostly reading and clicking "Next" | Some activities need decisions | Each lesson includes decisions with feedback | Decisions mirror real work, with consequences |
 | Plan exists to evidence results | Effectiveness | 2 | No plan to gather evidence | Satisfaction data only | Evidence of learning planned | Evidence of learning and on-the-job change planned |
@@ -1614,14 +1614,14 @@ Teams keep a master template and a short record of each adaptation. Over time, t
                 "A sponsor asks you to remove the critical flag from accessibility in the team's rubric, because a high-profile module is due next week and has failed that criterion.",
               prompt: "What is the best response?",
               options: [
-                "Agree, because the deadline matters more than one criterion on one module.",
+                "Agree, and record the failed criterion in the report as an accepted risk.",
                 "Agree, but only for this module, and restore the flag afterwards.",
                 "Lower the accessibility weight to 1 so the module passes but accessibility stays on the rubric.",
                 "Keep the flag, explain its purpose, and agree a dated fix plan.",
               ],
               answer: 3,
               feedback: [
-                "Changing criteria to fit a result makes every future review less trustworthy.",
+                "Recording it does not help: changing criteria to fit a result makes every future review less trustworthy.",
                 "An exception for one high-profile module still excludes its learners and sets a precedent.",
                 "Changing weights to reach a preferred result is the same problem in a different form.",
                 "Correct: critical criteria exist for exactly this situation, and a clear fix plan addresses the deadline honestly.",
@@ -1729,14 +1729,14 @@ Teams keep a master template and a short record of each adaptation. Over time, t
               "The module does not pass until the procedure is corrected and that criterion is re-reviewed.",
               "The module passes, because its weighted total is well above the agreed pass mark.",
               "The module passes, and the out-of-date procedure is logged as a priority fix for next year's update.",
-              "The whole review is repeated from the beginning by different reviewers.",
+              "The module passes once the author confirms in writing that the procedure is corrected.",
             ],
             answer: 0,
             feedback: [
               "Correct: a critical criterion below Met blocks a pass, and only that criterion needs re-review once fixed.",
               "This is compensation: the total hides a safety-related failure.",
               "Learners would follow an out-of-date procedure for a year.",
-              "Nothing suggests the other ratings are wrong; re-reviewing everything wastes effort.",
+              "The author's word is not verification; a reviewer must check the fix and rate the criterion again.",
             ],
             explain: "Critical criteria block a pass whatever the total, preventing compensation from hiding serious failures.",
           },
@@ -1827,23 +1827,23 @@ Reviewers build an audit table even when the design team supplied a matrix, beca
             title: "Audit the sample lesson",
             prompt: `This is the **sample lesson** used in several exercises in this course and as the fallback product for the capstone. It is a short induction lesson from Harbrook Distribution, a fictional warehouse company.
 
-            > **Reporting a near miss**
-            >
-            > **Outcomes.** By the end, you will be able to: **O1** recognise a near miss from a description of a workplace event; **O2** complete a near-miss report in the SafeLog app within 24 hours of the event; **O3** explain why reporting near misses reduces injuries.
-            >
-            > **Section A: What is a close call?** A near miss is an event that could have caused injury or damage but did not. The rest of the section calls it a "close call".
-            >
-            > **Section B: Our Safety Award.** Three paragraphs on the depot's 2019 regional safety award.
-            >
-            > **Section C: How to report.** "Report every near miss within 48 hours." A screenshot of the SafeLog form, with no alt text. A two-minute video of the site manager, with automatic captions that nobody has checked. (The depot's safety procedure, updated in 2025, says 24 hours.)
-            >
-            > **Practice 1.** Drag eight event cards into "Near miss" or "Incident". The cards can be moved only by pressing and dragging.
-            >
-            > **Practice 2.** Download a paper near-miss form and fill it in for a sample event.
-            >
-            > **Quiz.** Q1: Is this event a near miss or an incident? Q2: Name the three sections of a SafeLog report. Q3: In which year did the depot win its regional safety award? Right and wrong answers are shown only by green and red borders.
+> **Reporting a near miss**
+>
+> **Outcomes.** By the end, you will be able to: **O1** recognise a near miss from a description of a workplace event; **O2** complete a near-miss report in the SafeLog app within 24 hours of the event; **O3** explain why reporting near misses reduces injuries.
+>
+> **Section A: What is a close call?** A near miss is an event that could have caused injury or damage but did not. The rest of the section calls it a "close call".
+>
+> **Section B: Our Safety Award.** Three paragraphs on the depot's 2019 regional safety award.
+>
+> **Section C: How to report.** "Report every near miss within 48 hours." A screenshot of the SafeLog form, with no alt text. A two-minute video of the site manager, with automatic captions that nobody has checked. (The depot's safety procedure, updated in 2025, says 24 hours.)
+>
+> **Practice 1.** Drag eight event cards into "Near miss" or "Incident". The cards can be moved only by pressing and dragging.
+>
+> **Practice 2.** Download a paper near-miss form and fill it in for a sample event.
+>
+> **Quiz.** Q1: Is this event a near miss or an incident? Q2: Name the three sections of a SafeLog report. Q3: In which year did the depot win its regional safety award? Right and wrong answers are shown only by green and red borders.
 
-            Complete the audit table from this lesson for O1 to O3, then list any orphan content or orphan items. For each problem, write the finding and a suggested fix.`,
+Complete the audit table from this lesson for O1 to O3, then list any orphan content or orphan items. For each problem, write the finding and a suggested fix.`,
             guidance: `A strong answer finds the planted alignment defects:
 
             - **O1** is practised (Practice 1) and assessed (Q1). Performance, level and conditions match; Practice 1's accessibility is a separate finding for module 5.
@@ -2141,14 +2141,14 @@ Start the term list at design and keep it with the source register. Most authori
                 "In a customer support course, one module says \"case\", another \"ticket\" and a third \"incident\" for the same thing. The author says it does not matter because \"they all mean the same\".",
               prompt: "What is the best response?",
               options: [
-                "Agree, because varied wording keeps the course more interesting for learners to read.",
+                "Agree, as long as each module uses its own term in the same way from start to finish.",
                 "Explain that learners may think these are three different things, and agree one term.",
                 "Keep all three, but add a footnote on the last page saying they are the same.",
                 "Leave it for the copy-editor to sort out, because terminology is a matter of style.",
               ],
               answer: 1,
               feedback: [
-                "Variety helps style in some writing, but in instruction it suggests different concepts.",
+                "Learners move between modules, so three terms still suggest three different concepts.",
                 "Correct: inconsistent terms change what learners believe, so one preferred term should be agreed and used throughout.",
                 "A late footnote arrives after learners have already formed the wrong idea.",
                 "Consistency of concepts affects meaning, so it needs a decision, not just an edit.",
@@ -2258,8 +2258,8 @@ Start the term list at design and keep it with the source register. Most authori
           {
             type: "fill",
             prompt: "A course cites version 2 of a policy that was correct when written, but version 3 has since replaced it. This is a problem of ____.",
-            accept: ["currency", "content currency", "being out of date", "out of date", "out-of-date content"],
-            explain: "Currency is whether content that was correct when written is still correct now.",
+            accept: ["currency", "accuracy", "content currency", "being out of date", "out of date", "out-of-date content"],
+            explain: "Currency is whether content that was correct when written is still correct now. It is part of accuracy, so either word describes this problem.",
           },
           {
             type: "scenario",
@@ -2752,7 +2752,7 @@ Prioritise UDL recommendations by how many learners face the barrier and how clo
           {
             type: "scenario",
             scenario:
-              "A reviewer has found that quiz feedback in module 2 marks answers only with green ticks and red crosses in coloured circles, with no text.",
+              "A reviewer has found that quiz feedback in module 2 marks answers only with identical circles filled green or red, with no text or symbol.",
             prompt: "Which version of the finding is most actionable?",
             options: [
               "\"The colours in the quizzes are a problem for some people with colour vision deficiency and should be looked at.\"",
@@ -2913,14 +2913,14 @@ Review leads put learner testing in the review plan from the start, because recr
               options: [
                 "Five people are too few to find any usability problems in a course.",
                 "Experts know the content and terms, so they will miss where new staff struggle.",
-                "Clicking through is fine, but the experts should do it on a large screen.",
+                "Clicking through is too loose; the experts need realistic tasks to attempt.",
                 "The experts will not have seen the test tasks in advance, so cannot prepare.",
               ],
               answer: 1,
               feedback: [
                 "A handful of representative learners per round finds many problems; the issue is who, not how many.",
                 "Correct: the testers should match the learners in the purpose statement, not the authors.",
-                "The device should match what care staff really use, and the testers are still the wrong people.",
+                "Realistic tasks would help, but the testers would still be the wrong people: they already know the answers.",
                 "Preparation makes the session even less like a new learner's first attempt, and the testers are still the authors.",
               ],
               explain: "Usability testing needs participants who resemble the real learners. Experts' knowledge hides the difficulties newcomers face.",
@@ -3903,14 +3903,14 @@ Review leads hold a short kick-off meeting to walk through the plan, the rubric 
                 "A small team is reviewing a new course on handling customer data. The designer who built it offers to do the design review, the accessibility review and the editing herself, to save time. A subject expert from the legal team will check accuracy.",
               prompt: "What is the main problem with this plan?",
               options: [
-                "The legal expert should not review accuracy, because lawyers are not learning specialists.",
+                "One subject expert is too few; accuracy always needs two independent reviewers.",
                 "The author would be the only reviewer of her own design, accessibility and writing.",
                 "Editing and design review need two separate people, whatever the team size.",
                 "Accessibility reviews need an external organisation, not an internal reviewer.",
               ],
               answer: 1,
               feedback: [
-                "Checking legal accuracy is exactly the subject expert's role.",
+                "One suitable expert can check accuracy. A second is needed where there is a conflict of interest, and none is described here.",
                 "Correct: authors see what they meant rather than what they made, so another person should review their work.",
                 "One person can hold several reviewer roles; the issue is that it is the author.",
                 "Internal accessibility reviews are common; what matters is that the reviewer is not the author.",
@@ -3960,12 +3960,12 @@ Review leads hold a short kick-off meeting to walk through the plan, the rubric 
 
 | Severity | Definition | Examples | Expected action |
 |---|---|---|---|
-| Critical | Stops learners reaching an outcome, teaches something that could cause harm or breach a legal duty, or fails a critical rubric criterion | A wrong safety procedure; a quiz that cannot be completed with a keyboard | Fix before release; blocks sign-off |
-| Major | Makes a key task much harder or weakens alignment or accuracy for an outcome, but learners can still reach it | No practice for one outcome; navigation most test learners recovered from only slowly | Fix before release, unless the sign-off owner accepts the risk in writing, with a date |
-| Minor | Causes hesitation, inconsistency or small errors with little effect on outcomes | Two names for the same form; a typo in a reference list | Fix in the next scheduled update |
+| Critical | Stops learners reaching an outcome, or teaches something that could cause harm or breach a legal duty | A wrong safety procedure; a quiz that cannot be completed with a keyboard | Fix before release; blocks sign-off |
+| Major | Makes a key task much harder or weakens alignment or accuracy for an outcome, but learners can still reach it | No practice for one outcome; navigation most test learners recovered from only slowly | Fix before release, unless the sign-off owner accepts the risk in writing, with a date. A finding behind a critical criterion below Met cannot be accepted |
+| Minor | Causes hesitation, inconsistency or small errors with little effect on outcomes | Two names for the same form; a typo in a reference list | Fix in the next scheduled update, unless the finding keeps a critical criterion below Met; then fix and verify before release |
 | Cosmetic | A visual or wording issue with no effect on learning or access | Inconsistent capitalisation in headings | Fix when convenient |
 
-The Critical level connects to the rubric: if a critical criterion is below Met, the findings that caused it are Critical. Preferences, the comments in module 1 that do not affect the purpose, sit outside the scale. Log them separately as suggestions, without a severity.
+Severity and the rubric answer different questions. Severity rates the effect of one finding on learners. The rubric decides whether the product passes: a critical criterion below Met blocks a pass, even when the findings behind it are Major or Minor. Those findings must be fixed and verified, not accepted as risks. Preferences, the comments in module 1 that do not affect the purpose, sit outside the scale. Log them separately as suggestions, without a severity.
 
 ## Rating consistently
 
@@ -4029,7 +4029,7 @@ Review leads check the severity of every finding before the log goes to authors,
             {
               type: "scenario",
               scenario:
-                "A Major finding needs a new video to fix, which will take three weeks. The product is due for release next week. The designer suggests rating it Minor so that the release is not blocked.",
+                "A Major finding needs a new video to fix, which will take three weeks. Every critical criterion is rated Met. The product is due for release next week. The designer suggests rating it Minor so that the release is not blocked.",
               prompt: "What should the review lead do?",
               options: [
                 "Agree, because the rating should reflect how hard the fix is.",
@@ -4044,7 +4044,7 @@ Review leads check the severity of every finding before the log goes to authors,
                 "Correct: severity stays honest, and the priority decision is made openly by the person accountable.",
                 "Severity is a judgement of harm against the scale, not a negotiation; a compromise hides the real risk.",
               ],
-              explain: "Severity is about harm and does not change with effort. Priority decisions, such as accepting a risk until a fix date, are made openly by the sign-off owner.",
+              explain: "Severity is about harm and does not change with effort. Priority decisions, such as accepting a risk until a fix date, are made openly by the sign-off owner. A finding that keeps a critical criterion below Met cannot be accepted this way.",
             },
             {
               type: "single",
@@ -4067,7 +4067,7 @@ Review leads check the severity of every finding before the log goes to authors,
           ],
           takeaways: [
             "Rate findings on a four-level scale: Critical, Major, Minor and Cosmetic, and keep preferences outside it.",
-            "A failed critical rubric criterion means Critical findings, which block sign-off.",
+            "A critical rubric criterion below Met blocks a pass: verify fixes for the findings behind it, whatever their severity.",
             "Severity is about harm; priority also weighs effort and deadlines. Never lower severity to meet a date.",
             "Log every finding with id, location, criterion, finding, evidence, severity, recommendation, owner and status.",
           ],
@@ -4232,7 +4232,8 @@ Agree sign-off criteria in the review plan, before any findings exist. A typical
 
 - Every Critical finding is Verified. A status of Fixed is not enough: a reviewer must confirm the fix.
 - Every Major finding is Verified or accepted in writing by the sign-off owner, with a reason and a fix date.
-- Minor and Cosmetic findings are scheduled or closed with a reason.
+- No finding behind a critical rubric criterion rated below Met is accepted as a risk: each is Verified, and the criterion is re-rated.
+- All other Minor and Cosmetic findings are scheduled or closed with a reason.
 
 Sign-off is a decision by the sign-off owner, recorded with the date and the product version.
 
@@ -4251,7 +4252,7 @@ Marlpit Leisure Trust, a fictional operator of public swimming pools, reviewed i
 
 The report summary judged the course fit for purpose once the Critical findings were fixed, and made four recommendations. One Critical finding was an out-of-date pool alarm procedure; the other was a quiz that could not be completed with a screen reader.
 
-At re-review, both Critical findings were verified. Five Major findings were verified. The other two needed a re-filmed video, and the head of aquatics accepted them in writing with a fix date six weeks later. The re-review also found that the quiz fix had changed the quiz template and broken the Next button in two other lessons, which was logged, fixed and verified. The course was then signed off, version 1.3, with the date recorded.
+At re-review, both Critical findings were verified. Five Major findings were verified. The other two needed a re-filmed video and kept no critical criterion below Met, so the head of aquatics accepted them in writing with a fix date six weeks later. The re-review also found that the quiz fix had changed the quiz template and broken the Next button in two other lessons, which was logged, fixed and verified. The course was then signed off, version 1.3, with the date recorded.
 :::
 
 ## Misconception: "The report is the issue log"
@@ -4320,7 +4321,7 @@ function triage(issues) {
             {
               type: "scenario",
               scenario:
-                "At re-review, all the Critical findings are verified. Two Major findings are still open: one is being fixed this week, and the other needs new photography in two months. The sponsor wants to release now.",
+                "At re-review, all the Critical findings are verified. Two Major findings are still open: one is being fixed this week, and the other needs new photography in two months. Neither keeps a critical criterion below Met. The sponsor wants to release now.",
               prompt: "Under typical sign-off criteria, what has to happen before sign-off?",
               options: [
                 "Nothing more: with no Critical findings open, the product can be signed off.",
@@ -4335,7 +4336,7 @@ function triage(issues) {
                 "A proportionate re-review checks fixes and changed areas, not everything.",
                 "Correct: open Major findings need either verification or a documented acceptance of the risk by the sign-off owner.",
               ],
-              explain: "Typical sign-off criteria require every Critical finding to be verified and every Major finding verified or accepted in writing by the sign-off owner.",
+              explain: "Typical sign-off criteria require every Critical finding to be verified and every Major finding verified or accepted in writing by the sign-off owner. A finding that keeps a critical criterion below Met must be verified; it cannot be accepted.",
             },
             {
               type: "single",
@@ -4359,7 +4360,7 @@ function triage(issues) {
           takeaways: [
             "A review report gives a judgement, prioritised recommendations, accepted risks and next steps; the issue log is its appendix.",
             "Group related findings into recommendations and order them by severity and reach.",
-            "Agree sign-off criteria in advance: every Critical finding verified, and every Major finding verified or accepted in writing.",
+            "Agree sign-off criteria in advance: every Critical finding verified, and every Major finding verified or accepted in writing. A finding that keeps a critical criterion below Met must be verified, whatever its severity.",
             "Re-review proportionately: verify each fix with the original evidence and check what the fixes changed.",
           ],
         },
@@ -4403,7 +4404,7 @@ function triage(issues) {
               "Correct: content that could cause harm is Critical and blocks sign-off.",
               "Accuracy findings are confirmed against sources, not by learner testing.",
             ],
-            explain: "Critical findings stop learners reaching an outcome, teach something that could cause harm or breach a legal duty, or fail a critical rubric criterion.",
+            explain: "Critical findings stop learners reaching an outcome, or teach something that could cause harm or breach a legal duty.",
           },
           {
             type: "multi",
@@ -4495,7 +4496,7 @@ The review lead writes a purpose statement with the director: new starters, many
 
 ## The findings
 
-| Dimension | Finding | Severity |
+| Area | Finding | Severity |
 |---|---|---|
 | Accuracy | Exclusion zones around moving plant do not match the current site rules | Critical |
 | Accessibility | The core hazard video has no captions | Critical |
@@ -4509,7 +4510,7 @@ The short time in the module, confirmed in testing, showed that learners were sk
 
 ## Prioritisation and what changed
 
-The two Critical findings had to be fixed before the induction ran again. The director also chose to fix the quiz and the site walk before relaunch, because they were the main route to the outcome, and accepted the map and evaluation findings as risks with dates four weeks later.
+The two Critical findings had to be fixed before the induction ran again. The quiz finding also had to be fixed, because it put Alignment, a critical criterion, below Met. The director chose to fix the site walk before relaunch too, because it was a main route to the outcome, and accepted the map and evaluation findings as risks with dates four weeks later.
 
 - The exclusion-zone rules were corrected against the current site rules, with the source and a review date recorded.
 - The video gained captions and a short plain-English summary with photos.
@@ -4548,7 +4549,7 @@ The review lead's report led with the two Critical findings and a one-paragraph 
               { text: "A reviewer would prefer a blue colour scheme to the current green one", category: "Optional suggestion" },
               { text: "A reviewer would like the narrator to have a different accent", category: "Optional suggestion" },
             ],
-            explain: "Critical findings, such as unsafe procedures, wrong technical data and assessments some learners cannot complete, must be fixed before relaunch. Minor and cosmetic findings go into the next update. Preferences are optional suggestions.",
+            explain: "Critical findings, such as unsafe procedures, wrong technical data and assessments some learners cannot complete, must be fixed before relaunch. The Minor and Cosmetic findings here do not keep a critical criterion below Met, so they go into the next update. Preferences are optional suggestions.",
           },
           check: [
             {
@@ -4557,7 +4558,7 @@ The review lead's report led with the two Critical findings and a one-paragraph 
                 "After a new fire safety course launches, the number of hazards reported by staff rises sharply. The sponsor asks whether the course has made things worse.",
               prompt: "What is the best first response?",
               options: [
-                "Yes: a rise in any safety-related figure means the course has failed.",
+                "Yes: more reported hazards suggest that staff are now working less safely.",
                 "No: early figures are unreliable, so wait a year before looking at any of the data.",
                 "Withdraw the course until the cause of the rise is fully understood.",
                 "Check if reporting is a target behaviour; more reports may mean better spotting.",
@@ -4592,7 +4593,7 @@ The review lead's report led with the two Critical findings and a one-paragraph 
           ],
           takeaways: [
             "A full review starts from a trigger and a purpose statement, and combines expert review, learner tests and data.",
-            "Fix Critical findings before relaunch; the sign-off owner decides openly about Major findings.",
+            "Before relaunch, fix Critical findings and any finding that keeps a critical criterion below Met; the sign-off owner decides openly about other Major findings.",
             "Completion of a compulsory course says little about learning.",
             "Agree which direction counts as success for each indicator before the data arrives.",
           ],
@@ -4613,9 +4614,9 @@ Dunmore University, a fictional university, runs a first-year online economics m
 
 **Methods.** A design reviewer from another faculty uses the university's course evaluation rubric. Platform data shows a drop-off point in week 3 and two quiz items with a proportion correct far below the rest. Three first-year students from another course take part in think-aloud sessions on weeks 2 and 3.
 
-**Findings.** Week 3 holds nearly half the module's new content, in long readings with no worked examples. One low-scoring quiz item tests a concept taught only in week 5. The final assessment asks students to analyse a real market using data, but the weekly practice asks only for definitions, so the practice and assessment are misaligned. Students in the sessions could not tell which readings were essential.
+**Findings.** Week 3 holds nearly half the module's new content, in long readings with no worked examples. One low-scoring quiz item tests a concept taught only in week 5. The other had two defensible answers, so students who understood the idea could still be marked wrong. The final assessment asks students to analyse a real market using data, but the weekly practice asks only for definitions, so the practice and assessment are misaligned. Students in the sessions could not tell which readings were essential.
 
-**What changed.** Week 3 was split across two weeks, with worked examples and short practice tasks that use real market data. The misplaced quiz item moved to week 5. Each week now opens with a short list marking readings as essential or optional. The team also wrote an evaluation plan: the summative evaluation after the next run would compare assessment results with previous years, while noting that the cohorts differ.
+**What changed.** Week 3 was split across two weeks, with worked examples and short practice tasks that use real market data. The misplaced quiz item moved to week 5, and the ambiguous one was rewritten with a single best answer. Each week now opens with a short list marking readings as essential or optional. The team also wrote an evaluation plan: the summative evaluation after the next run would compare assessment results with previous years, while noting that the cohorts differ.
 
 ## Worked example: tutorials for scheduling software
 
@@ -4675,14 +4676,14 @@ When you plan a review, describe your product's context first: how often it chan
                 "A thorough annual review of every guide by an external reviewer.",
                 "Asking customers to rate each guide and fixing the lowest-rated ones.",
                 "Map guides to screens and review affected guides before each release.",
-                "Freezing the product interface so that the guides stay accurate.",
+                "Dating every guide so that customers can see how old its screens are.",
               ],
               answer: 2,
               feedback: [
                 "An annual review leaves guides wrong for months after each monthly change.",
                 "Ratings arrive after customers have already been misled.",
                 "Correct: linking guides to screens and to the release cycle catches out-of-date content before customers see it.",
-                "The learning content should follow the product, not hold it back.",
+                "A date warns customers that a guide may be wrong, but the guide still misleads them.",
               ],
               explain: "Fast-changing content needs a review cycle triggered by change, with an inventory that shows what each change affects.",
             },
@@ -4891,10 +4892,10 @@ Teams start small: one checklist, one template fix and an inventory of the highe
 
 :::example Following a finding through the process
 1. **Purpose.** Apprentice electricians must isolate a circuit safely before working on it.
-2. **Review.** The subject expert finds that the lesson omits proving the tester before and after use. The rubric's accuracy criterion is critical, so the finding is Critical.
+2. **Review.** The subject expert finds that the lesson omits proving the tester before and after use. Skipping this step could cause serious harm, so the finding is Critical. Accuracy is also a critical criterion in the rubric, so the lesson cannot pass until the fix is verified.
 3. **Log.** It is logged with location, criterion, the current standard as evidence, a recommendation and an owner.
 4. **Fix and re-review.** The author adds the step. The reviewer verifies it against the standard and checks the quiz, which shared the same text.
-5. **Sign-off.** With every Critical finding verified, the sign-off owner signs off the new version.
+5. **Sign-off.** With every Critical finding verified and accuracy re-rated as Met, the sign-off owner signs off the new version.
 6. **Evaluation.** Supervisors observe isolations in apprentices' first month (level 3).
 :::
 
@@ -5031,16 +5032,16 @@ Use the course evaluation rubric, issue log and evaluation plan templates in you
             type: "single",
             prompt: "A course teaches a regulated procedure that changes from time to time. Which inventory entry is most appropriate?",
             options: [
-              "Owner: the learning team. Next review: when someone has time. Triggers: none.",
+              "Owner: the learning team. Next review: set by risk. Triggers: any regulatory change.",
               "Owner: the original author, who has since left. Next review: five years. Triggers: learner complaints.",
-              "Owner: none needed, because the course is mandatory. Next review: none.",
+              "Owner: named compliance lead. Next review: in three years. Triggers: none before then.",
               "Owner: named compliance lead. Next review: set by risk. Triggers: any regulatory change.",
             ],
             answer: 3,
             feedback: [
-              "A team is not a named owner, and no trigger means regulatory changes will be missed.",
+              "A team is not a named owner, so nobody in particular acts when the trigger fires.",
               "An owner who has left cannot keep it current, and complaints arrive too late.",
-              "Mandatory courses still need owners and reviews; they reach every learner.",
+              "With no trigger, the course could teach a superseded procedure until the three years are up.",
               "Correct: a named owner, a risk-based date and a trigger for regulatory change keep it current.",
             ],
             explain: "Every product needs a named owner, a review date set by risk and triggers for changes that could make it wrong.",
@@ -5107,7 +5108,7 @@ Choose a product you can access in full and that takes learners somewhere betwee
 
 Your audience is the product's owner, who will act on your findings, and a sign-off owner, real or role-played by a colleague, who needs a clear judgement and priorities.
 
-**If you have no product or testers.** You may instead review the **Reporting a near miss** sample lesson from the lesson 4.1 exercise as a **practice capstone**. Write down any details you assume, such as how the lesson is delivered, and role-play the owner and sign-off owner with a colleague. For the learner test, ask two or three people who are new to warehouse work, such as friends or colleagues. If nobody is available, role-play the testers yourself and label every observation as simulated. Put "Practice capstone" on the cover of your report, and say in it that simulated observations are not evidence about real learners.
+**If you have no product or testers.** You may instead review the **Reporting a near miss** sample lesson from the lesson 4.1 exercise as a **practice capstone**. The sample is only a description, so first build it as a simple web page or slide deck, defects included: for example, cards that can only be dragged, a screenshot with no alt text and feedback shown only by border colour. A short stand-in video with automatic captions, or a marked placeholder, is enough. Allow about 90 minutes for this, on top of the review time. You then have something to scan, tab through, screen-read and put in front of testers. Write down any details you assume, such as how the lesson is delivered, and role-play the owner and sign-off owner with a colleague. For the learner test, ask two or three people who are new to warehouse work, such as friends or colleagues. If nobody is available, role-play the testers yourself and label every observation as simulated. Put "Practice capstone" on the cover of your report, and say in it that simulated observations are not evidence about real learners.
 
 You will produce:
 
@@ -5140,9 +5141,9 @@ You will produce:
       {
         id: "scope-permissions-and-plan",
         title: "Scope, permissions and review plan",
-        description: "Choose the product, get the owner's written permission if it is not your own, write the purpose statement and complete the review plan, including sign-off criteria (about 90 minutes).",
+        description: "Choose the product, get the owner's written permission if it is not your own, write the purpose statement and complete the review plan, including sign-off criteria (about 90 minutes). In a practice capstone, also build the sample lesson as a page or slide deck before you review it (about 90 minutes more).",
         checks: [
-          "Permission, or a note that the product is your own or openly licensed, is recorded with a date",
+          "Permission, or a note that the product is your own, openly licensed or the practice capstone sample, is recorded with a date",
           "The purpose statement names the learners, the required performance, the conditions and the organisational need",
           "The plan lists the sample, the methods, what is out of scope and the sign-off criteria",
         ],
@@ -5193,7 +5194,7 @@ You will produce:
         description: "Merge every finding into one issue log, remove duplicates, rate each finding on the four-level severity scale and assign an owner and status (about 90 minutes).",
         checks: [
           "The log uses the nine columns from module 8, with no blank severity, owner or status",
-          "Findings from failed critical rubric criteria are rated Critical",
+          "Findings behind any critical criterion rated below Met are marked as blocking sign-off until verified",
           "Preferences are listed separately as suggestions, without a severity",
         ],
       },
@@ -5222,7 +5223,7 @@ You will produce:
       {
         name: "Permission and consent are in place",
         steps: "Open your review plan and test notes. Find the permission record and the consent record for each learner tester, and compare their dates with the review and session dates.",
-        expected: "Permission, or a note that the product is your own or openly licensed, and each tester's consent are recorded and dated before the review and sessions began. Notes and the report use participant codes only.",
+        expected: "Permission, or a note that the product is your own, openly licensed or the practice capstone sample, and each real tester's consent are recorded and dated before the review and sessions began. Any simulated testers in a practice capstone are labelled. Notes and the report use participant codes only.",
       },
       {
         name: "Findings can be reproduced by someone else",
@@ -5288,7 +5289,7 @@ You will produce:
         levels: {
           excellent: "Representative learners attempt realistic tasks with neutral facilitation; observations are logged separately from interpretation and drive specific findings.",
           proficient: "Two or three suitable learners complete scripted tasks, and observations lead to findings.",
-          developing: "Testers are colleagues or experts, tasks are instructions or opinion questions, or results are not used.",
+          developing: "Testers are experts or already know the content, tasks are instructions or opinion questions, or results are not used. (In a practice capstone, colleagues new to warehouse work and clearly labelled simulated testers are acceptable.)",
         },
       },
       {
@@ -5371,22 +5372,22 @@ You will produce:
       {
         type: "scenario",
         scenario:
-          "Two reviewers rate the same course with the team's rubric. They agree on only 6 of 12 criteria, mostly on rows with descriptors such as \"engaging\" and \"appropriate\".",
-        prompt: "What should the review lead do first?",
+          "Two reviewers rate the same booking course. The only assessment of outcome 2 is a seating-plan task that learners who use a screen reader cannot complete. One logs this as Minor, because it affects a single screen; the other logs it as Critical. Accessibility is a critical criterion in the rubric.",
+        prompt: "How should the review lead resolve this?",
         options: [
-          "Average the two sets of ratings and report the result.",
-          "Ask a third reviewer to rate the course and use the majority rating for each criterion.",
-          "Replace the rubric with a yes-or-no checklist for every criterion.",
-          "Rewrite the vague descriptors and calibrate on shared samples.",
+          "Settle on Major, halfway between the two ratings, and note that they disagreed.",
+          "Keep Minor, because the number of screens affected shows how far the harm goes.",
+          "Rate it Critical, as learners cannot reach outcome 2, and rate the criterion 1.",
+          "Leave severity open until a learner test shows if anyone uses a screen reader.",
         ],
-        answer: 3,
+        answer: 2,
         feedback: [
-          "Averaging hides the disagreement instead of fixing its cause.",
-          "A third reviewer may disagree too, because the descriptors are still vague.",
-          "Many criteria vary by degree; a checklist would hide real differences.",
-          "Correct: observable descriptors and calibration address the cause of the disagreement.",
+          "Severity is judged against the scale, not split between two opinions.",
+          "One screen is enough to stop a learner reaching an outcome.",
+          "Correct: the barrier stops learners reaching an outcome, and a task that cannot be completed is level 1 on the rubric.",
+          "Screen reader access is a requirement to check directly; it does not depend on who joins a test.",
         ],
-        explain: "Low agreement on vague rows points to the descriptors. Make them observable, then calibrate reviewers on shared samples.",
+        explain: "Severity follows the effect on learners, and the rubric rating follows the descriptors. Here both show a serious failure.",
       },
       {
         type: "scenario",
@@ -5513,37 +5514,46 @@ You will produce:
       {
         type: "scenario",
         scenario:
-          "A review of a course for new payroll staff finds that it gives last year's deadline for a statutory tax submission. Following the course would lead staff to submit late.",
-        prompt: "Using this course's scale, what severity is this finding?",
+          "Three reviews in a row find an out-of-date dose chart in a live course for care home staff. Each time, the owner corrects it within a day. The pharmacy team reissues the chart whenever a supplier changes, and nobody tells the course owner.",
+        prompt: "Which change would do most to stop this finding coming back?",
         options: [
-          "Critical: it would lead to a breach of a legal duty.",
-          "Major: learners can still reach the other outcomes in the course.",
-          "Minor: only one date in the whole course is wrong.",
-          "Cosmetic: dates are quick and easy to update.",
+          "Make each reissue of the chart a trigger for an unscheduled review.",
+          "Shorten the interval between scheduled reviews to three months.",
+          "Add a dose chart item to the checklist authors run before a review.",
+          "Ask reviewers to compare the chart with the pharmacy's every time.",
         ],
         answer: 0,
         feedback: [
-          "Correct: content that would lead to a breach of a legal duty is Critical and blocks sign-off.",
-          "The other outcomes do not reduce the harm this error causes.",
-          "One wrong date can still cause serious harm.",
-          "Ease of fixing affects priority, not severity.",
+          "Correct: the chart goes wrong when it is reissued, so that event should prompt the owner to check the course.",
+          "A shorter interval still leaves staff using an old chart until the next date comes round.",
+          "Authors run that checklist before submitting work. This chart goes out of date after the course is live.",
+          "Reviewers already find the problem each time; nothing here stops it being created again.",
         ],
-        explain: "Critical findings teach something that could cause harm or breach a legal duty, or fail a critical criterion.",
+        explain: "When a finding recurs, look for its cause. Here the source changes between reviews, so the fix is a trigger that tells the owner when it changes.",
       },
       {
-        type: "order",
-        prompt: "Put the statuses of an issue in the order a typical finding moves through them on the way to being closed.",
-        items: [
-          "Open",
-          "In progress",
-          "Fixed",
-          "Verified",
+        type: "scenario",
+        scenario:
+          "Two reviewers calibrate on one module and give the same rating on eight of ten criteria. On \"Content is correct and current\", the subject expert gives 1 and the designer gives 3. The expert points to a form that was withdrawn last year. The designer did not know that it had been.",
+        prompt: "What should the review lead do about this criterion?",
+        options: [
+          "Rewrite the descriptor, as a two-level gap shows that its wording is unclear.",
+          "Record a 2 as the agreed rating, as both reviewers looked at the same module.",
+          "Settle it on the evidence, and have a subject expert rate accuracy from now on.",
+          "Start the live reviews, as 80 per cent exact agreement is enough to go ahead.",
         ],
-        explain: "A finding is logged as Open, worked on, marked Fixed by its owner, and only Verified after a reviewer checks the fix against the original evidence.",
+        answer: 2,
+        feedback: [
+          "A gap this size can come from wording, but here one reviewer had evidence the other lacked.",
+          "A midpoint hides the disagreement, and the withdrawn form is still in the module.",
+          "Correct: the split comes from expertise, not wording, so use the evidence and give accuracy to someone who can judge it.",
+          "The overall figure hides a two-level gap on accuracy, and large gaps need discussing first.",
+        ],
+        explain: "Before fixing a disagreement, find its cause. Unclear wording needs a better descriptor; a difference in expertise needs shared evidence and the right reviewer.",
       },
       {
         type: "multi",
-        prompt: "A product is due for sign-off under typical criteria. Which of these situations would prevent sign-off? Select all that apply.",
+        prompt: "A product is due for sign-off under typical criteria. None of its Minor or Cosmetic findings affects a critical criterion. Which of these situations would prevent sign-off? Select all that apply.",
         options: [
           "Several Cosmetic findings are scheduled for the next planned update of the course",
           "One Critical finding is marked Fixed but not yet verified",
@@ -5557,27 +5567,27 @@ You will produce:
           "No: a Minor finding closed with a reason does not block sign-off.",
           "Yes: Major findings must be verified or accepted in writing by the sign-off owner.",
         ],
-        explain: "Typical criteria need every Critical finding verified (Fixed is not enough), and every Major finding verified or accepted in writing.",
+        explain: "Typical criteria need every Critical finding verified (Fixed is not enough), and every Major finding verified or accepted in writing. A finding that keeps a critical criterion below Met must be verified, whatever its severity.",
       },
       {
         type: "scenario",
         scenario:
-          "Retrospectives show that three of a team's last four course reviews found quizzes giving feedback by colour alone. Each time, the affected course was fixed.",
-        prompt: "What is the best next step for the team?",
+          "At the end of a review, Accessibility, a critical criterion that must reach 3, is rated 2. The other critical criteria are rated 3 or 4, and the weighted mean is 3.4. No Critical findings are logged. One Major finding behind the Accessibility rating is open, and the sign-off owner offers to accept it in writing with a fix date.",
+        prompt: "What should the review lead advise?",
         options: [
-          "Keep fixing each course as reviews find the problem.",
-          "Rate colour-only feedback as Cosmetic to save review time.",
-          "Remind authors at the next team meeting to avoid colour-only feedback.",
-          "Fix the quiz template and add a check to the authors' checklist.",
+          "Release, because no Critical findings are open and a Major one can be accepted.",
+          "Hold until the finding is fixed and verified and the criterion is re-rated.",
+          "Release, because a weighted mean of 3.4 puts the course well above Met overall.",
+          "Hold, and re-rate the finding as Critical so that the owner cannot accept it.",
         ],
-        answer: 3,
+        answer: 1,
         feedback: [
-          "Fixing each course separately means paying for the same mistake every time.",
-          "Lowering the severity hides an accessibility barrier instead of preventing it.",
-          "Reminders rarely stop a problem built into a shared template.",
-          "Correct: fixing the cause once prevents the finding in every future course.",
+          "Accepting a risk does not change the rating, and a critical criterion below Met blocks a pass.",
+          "Correct: the critical criterion blocks a pass until the work is done, checked and re-rated.",
+          "A high mean cannot make up for a failed critical criterion.",
+          "Severity records the effect on learners; it is not changed to force a decision.",
         ],
-        explain: "Recurring findings point to a shared cause. Fix it in the template or standard, and add a checklist item.",
+        explain: "The rubric decides whether the product passes, and severity rates each finding. A critical criterion below Met blocks a pass whatever the mean or the severity.",
       },
       {
         type: "scenario",
@@ -5585,15 +5595,15 @@ You will produce:
           "For your capstone, you want to review a colleague's online course and test it with three learners from its target group. The colleague is happy for you to look at it informally.",
         prompt: "Which plan meets the ethical requirements of a review?",
         options: [
-          "Start reviewing now, and ask the learners for their consent later, if you decide to quote them.",
-          "Review the course, but test it with friends instead so that no consent is needed.",
-          "Get written permission, agree who sees the report, get consent, use codes.",
-          "Publish the report openly, because transparency improves quality.",
+          "Review on the informal yes, and ask learners for consent if you quote them.",
+          "Get consent from the learners; the colleague's informal yes covers the review.",
+          "Get written permission and agree the audience, then get consent and use codes.",
+          "Get consent and use codes, then publish the report openly for others to learn.",
         ],
         answer: 2,
         feedback: [
           "Every participant needs informed consent before a session, whether or not you quote them.",
-          "Friends are not representative learners, and they still need to consent.",
+          "An informal yes is not written permission, and it does not settle who sees the report.",
           "Correct: written permission, informed consent and anonymised findings protect the owner and the learners.",
           "Who sees the report must be agreed with the owner first.",
         ],

@@ -61,13 +61,14 @@ The course is defensive throughout. Every exercise uses synthetic data embedded 
     { term: "Out-of-band communication", definition: "A channel for coordinating the response that does not depend on systems that may be compromised, such as phone numbers or a separate chat service." },
     { term: "Triage", definition: "Quickly deciding whether an alert is real, how serious it is and how urgently it needs action." },
     { term: "True positive", definition: "An alert that correctly identifies malicious or policy-violating activity." },
-    { term: "False positive", definition: "An alert that fires on activity that is not actually malicious or relevant." },
+    { term: "Benign true positive", definition: "An alert that correctly detected the behaviour it was written for, where the behaviour turned out to be authorised." },
+    { term: "False positive", definition: "An alert that fires on activity that does not match what the rule is meant to detect, so the rule's logic needs fixing." },
     { term: "Indicator of compromise (IOC)", definition: "An observable artefact, such as an IP address, domain or file hash, associated with malicious activity." },
     { term: "Scoping", definition: "Working out how far an incident extends: which accounts, systems, data and time period are affected." },
     { term: "Order of volatility", definition: "The principle of collecting the most short-lived evidence first, from CPU and memory state down to archival media." },
     { term: "Chain of custody", definition: "A documented, unbroken record of who has held a piece of evidence, when, and what was done with it." },
     { term: "Working copy", definition: "A verified duplicate of original evidence on which analysis is performed, so the original stays unchanged." },
-    { term: "Write blocker", definition: "A hardware or software control that lets an examiner read a storage device without being able to change it." },
+    { term: "Write blocker", definition: "A hardware or software control that lets an examiner's computer read a storage device but blocks the write commands it sends." },
     { term: "Timeline", definition: "A chronological list of events from one or more sources, normalised to a single time zone, used to reconstruct an incident." },
     { term: "Clock skew", definition: "The difference between a system's clock and an accurate reference time, which must be corrected when merging sources." },
     { term: "MACB timestamps", definition: "File system times for modification, access, metadata change and birth (creation); their exact meaning varies by file system." },
@@ -108,7 +109,7 @@ The arrows loop back. Analysis during containment often reveals more affected sy
 
 ## How NIST frames it now
 
-In April 2025 NIST published **SP 800-61 Revision 3**. Instead of a separate lifecycle, it describes incident response as part of overall cybersecurity risk management, using the six functions of the **Cybersecurity Framework (CSF) 2.0**:
+In April 2025 NIST published **SP 800-61 Revision 3** and withdrew Revision 2. Instead of a separate lifecycle, it describes incident response as part of overall cybersecurity risk management, using the six functions of the **Cybersecurity Framework (CSF) 2.0**:
 
 | CSF 2.0 function | Role in incident response |
 |---|---|
@@ -516,14 +517,14 @@ Write a short scoping note (150–250 words) covering: what you are authorised t
             type: "single",
             prompt: "Why does NIST SP 800-61 Rev. 3 describe incident response through the CSF 2.0 functions rather than as a stand-alone lifecycle?",
             options: [
-              "Because the classic lifecycle was found to be technically wrong and has been withdrawn from use",
-              "Because response depends on governance, asset knowledge, protection and improvement across the organisation",
+              "Because the classic lifecycle was found to be technically wrong and must no longer be used",
+              "Because response depends on governance, asset knowledge and improvement across the organisation",
               "Because CSF 2.0 requires every organisation to employ a dedicated incident response team",
               "Because the functions replace the need for playbooks, roles and incident response plans",
             ],
             answer: 1,
             feedback: [
-              "The classic lifecycle is still widely taught and maps onto the functions; the change is one of framing.",
+              "NIST withdrew the Rev. 2 document when Rev. 3 replaced it in April 2025, but not because the lifecycle was wrong: its phases are still widely taught and map onto the functions.",
               "Correct: Rev. 3 integrates incident response into overall cybersecurity risk management.",
               "CSF 2.0 is outcome-based and does not mandate a particular team structure.",
               "Plans, roles and playbooks remain essential; the functions describe outcomes, not procedures.",
@@ -577,7 +578,7 @@ Write a short scoping note (150–250 words) covering: what you are authorised t
 | **DNS logs** | Which domain names did internal machines look up? |
 | **Web proxy logs** | Which external sites did users or machines connect to? |
 | **Endpoint detection and response (EDR)** | Which processes ran on a laptop or server, and what did they touch? |
-| **Cloud audit (control-plane) logs** | Who changed cloud configuration, created keys or read storage? |
+| **Cloud audit logs** | Control-plane log: who changed cloud configuration or created keys? Data-access log (often off by default): who read or wrote stored files? |
 | **Email logs** | Who received a message, what was its sender, was a link clicked? |
 
 No source tells the whole story. A web log shows that \`/customers/export\` returned 200; the application log shows which user requested it; the cloud audit log shows the file being written to storage and read from an outside address. You will merge sources into one timeline in module 4.
@@ -590,7 +591,7 @@ A useful security log entry answers **who, what, when, where and with what resul
 2026-11-14T08:52:01Z idp-01 auth: result=FAIL user=a.chen src=203.0.113.45 method=password reason=bad_password
 \`\`\`
 
-The timestamp is in UTC (the trailing \`Z\`), the host is named, and each field has a key. The OWASP Logging Cheat Sheet lists the security events worth recording, such as authentication successes and failures, access-control failures, input validation failures and administrative actions. It also lists what must **never** be logged: passwords, session tokens, encryption keys and full payment card numbers.
+The timestamp is in UTC (the trailing \`Z\`), the host is named, and each field has a key. The OWASP Logging Cheat Sheet lists the security events worth recording, such as authentication successes and failures, access-control failures, input validation failures and administrative actions. It also lists what must **never** be logged: passwords, session tokens, encryption keys and full payment card numbers. To link events, log a separate non-secret session reference or a hash of the token, never the token itself. The short session values in this course's logs, such as \`s-91c4\`, are references of that kind.
 
 ## Time, retention and protection
 
@@ -862,7 +863,7 @@ Reputation data is a clue, not a verdict. Attackers use fresh addresses, cloud h
 |---|---|---|
 | T1110 | Brute Force (sub-technique T1110.004: Credential Stuffing) | Credential Access |
 | T1078 | Valid Accounts | Initial Access, Persistence, and others |
-| T1098 | Account Manipulation | Persistence |
+| T1098 | Account Manipulation | Persistence, Privilege Escalation |
 | T1530 | Data from Cloud Storage | Collection |
 
 Mapping an alert to ATT&CK gives everyone a shared vocabulary ("T1078 from a new address, followed by T1530") and helps you check which behaviours your detections cover. It is a description language, not a severity score. Technique names and IDs are occasionally revised, so check the current site when you write reports.
@@ -1276,7 +1277,7 @@ Powering off a compromised machine stops the attacker on that machine, but it de
 
 **Live acquisition** collects data from a running system: memory, process lists, network connections and sometimes a logical copy of files. It captures volatile evidence but inevitably changes the system a little, and an attacker with deep control could hide things from tools running on it.
 
-**Dead acquisition** collects from a powered-off system, typically by imaging the storage device through a write blocker. It changes nothing on the original disk and produces a complete, verifiable copy, but misses everything that lived only in memory.
+**Dead acquisition** collects from a powered-off system, typically by imaging the storage device through a write blocker. It sends no writes to the original disk and produces a verifiable copy, but misses everything that lived only in memory. Solid-state drives need extra care: their controllers may erase deleted blocks on their own whenever the drive has power, even behind a write blocker. Record the drive type and image promptly.
 
 Many investigations use both: a live capture of volatile data, then isolation, then a full disk image. In cloud environments "acquisition" often means snapshots of virtual disks, exports of audit logs and copies of storage objects, collected through the provider's own interfaces under your account's authority.
 
@@ -1348,7 +1349,7 @@ These principles apply whether evidence will go to a court or only to a manageme
           takeaways: [
             "Collect the most volatile evidence first; memory and running state disappear on shutdown.",
             "Aim for known, minimal, recorded change: note the clock offset, use trusted tools and log every action.",
-            "Live acquisition captures volatile state; dead acquisition gives a complete, unchanged disk copy. Many cases need both.",
+            "Live acquisition captures volatile state; dead acquisition copies the disk without sending writes to it. Many cases need both.",
           ],
           resources: [
             { title: "RFC 3227", url: "https://www.rfc-editor.org/rfc/rfc3227", note: "Guidelines for Evidence Collection and Archiving, including order of volatility" },
@@ -1402,7 +1403,7 @@ MD5 and SHA-1 are broken for collision resistance: practical methods exist to cr
 3. **Analyse the working copy only.** The original goes into secure storage and is touched as little as possible.
 4. **Re-verify** at each transfer, before analysis sessions and before reporting. A mismatch is not a disaster if it is caught and explained, but it must be investigated and recorded.
 
-For physical disks, examiners connect the original through a **write blocker**, hardware or software that lets the computer read the device but blocks any write. Operating systems write to attached disks surprisingly often, for example to update access times or mount metadata, so this control matters. The same idea applies elsewhere: export cloud logs to write-once storage, and mark evidence folders read-only.
+For physical disks, examiners connect the original through a **write blocker**, hardware or software that lets the computer read the device but blocks any write. Operating systems write to attached disks surprisingly often, for example to update access times or mount metadata, so this control matters. It cannot stop a solid-state drive's own controller from clearing deleted blocks, so a later image of the same drive may have a different hash. Keep the first verified image as the reference. The same idea applies elsewhere: export cloud logs to write-once storage, and mark evidence folders read-only.
 
 :::example Illustrative: a mismatch caught at a fictional bakery chain
 A responder at Crumb & Co, a fictional bakery chain, verifies the evidence register before writing the report. Two files match. The third, the cloud audit export, does not. Checking the notes, she finds an analyst opened the file in a spreadsheet program, which "helpfully" reformatted the timestamps and saved it. Because the original was preserved and hashed, the team re-copies it from evidence storage, verifies the new working copy and records the incident in the case notes. Without the register, nobody would have noticed the changed timestamps.
@@ -1412,7 +1413,7 @@ Registers are often stored with uppercase or lowercase hex and with stray whites
           keyTerms: [
             { term: "SHA-256", definition: "A cryptographic hash function from the SHA-2 family that produces a 256-bit digest; the usual integrity reference for evidence." },
             { term: "Evidence register", definition: "A list of every evidence item with its identifier, description, source, collector, time and hash." },
-            { term: "Write blocker", definition: "A control that allows reading from a storage device while preventing any writes to it." },
+            { term: "Write blocker", definition: "A control that lets a computer read a storage device but blocks the write commands it sends." },
           ],
           exercise: {
             type: "code",
@@ -1853,7 +1854,7 @@ Different systems record time differently:
 | Endpoint agent | \`2026-11-14T03:54:10-05:00\` | ISO 8601 with an offset |
 | Application debug log | \`2026-11-14 08:56:00\` | No time zone at all |
 
-If you sort these as text, the web server's 09:55 lands after the cloud's 08:55, although it happened three seconds *before* it. Every timestamp must be converted to a single reference before merging. **UTC** is the standard choice: it has no daylight saving changes and is what most security tools use.
+If you compare the clock times as written, the web server's 09:55 appears an hour after the cloud's 08:55, although it happened three seconds *before* it. Sorting the raw text is no better: the web entry starts with \`14/\`, so it sorts ahead of every ISO timestamp, even the login that preceded it. Every timestamp must be converted to a single reference before merging. **UTC** is the standard choice: it has no daylight saving changes and is what most security tools use.
 
 Converting needs the offset. A timestamp without one, such as the application log above, is ambiguous: was it UTC, the server's local time, or the developer's laptop time? Do not guess silently. Find out from configuration or documentation, record the assumption, or set the record aside. Daylight saving makes this worse, because local times near a clock change can be ambiguous or even non-existent.
 
@@ -2035,7 +2036,7 @@ def build_timeline(entries, skew=None):
             "Explain why persistence locations and parent-child process relationships matter",
             "Interpret file system timestamps with appropriate caution",
           ],
-          body: `Laptops and servers record a great deal about what happened on them, much of it as a side effect of normal operation. These records are **host artefacts**. This lesson is conceptual: it explains what kinds of artefacts exist and what questions they answer, so you can work with specialists and tools. Detailed tool use depends on the operating system and is best learned in a lab on machines you own.
+          body: `Laptops and servers record a great deal about what happened on them, much of it as a side effect of normal operation. These records are **host artefacts**. This lesson explains what kinds of artefacts exist, what questions they answer and where common ones are found, so you can work with specialists and tools. Detailed tool use depends on the operating system and is best learned in a lab on machines you own.
 
 ## Processes and execution
 
@@ -2076,8 +2077,35 @@ A creation time records when *this copy* of the file appeared on *this file syst
 
 Operating systems and applications also keep records of user activity: recently opened files, shell command history, browser history and downloads, and application-specific logs. These help answer "what did this account do on this machine?" They are also among the most personal data you will handle, so collect only what the investigation needs and restrict access, as discussed in module 1.
 
+## Where to look: common examples
+
+| Category | Windows | Linux |
+|---|---|---|
+| **Execution** | Security event 4688, if process-creation auditing is enabled; Prefetch files in \`C:\\Windows\\Prefetch\` (usually absent on Windows Server) | \`execve\` records, if \`auditd\` rules collect them |
+| **Persistence** | Registry \`Run\` keys; Task Scheduler; services | systemd units; \`/etc/cron.d\` and user crontabs; \`~/.ssh/authorized_keys\` |
+| **User activity** | Browser history database | Browser history database; \`~/.bash_history\` |
+
+A missing record proves little: auditing may have been off, and users can clear or edit their own shell history.
+
+Records like these are what you actually read (synthetic data, times in UTC):
+
+\`\`\`text
+PROCESSES
+start     pid   ppid  user      command
+06:00:03   812     1  root      nginx: master process
+06:00:03   815   812  www-data  nginx: worker process
+14:02:10  4471   815  www-data  sh
+
+SCHEDULED TASKS
+created   user      schedule      command
+01 Mar    root      30 1 * * *    /usr/local/bin/backup.sh
+14:05:02  www-data  */10 * * * *  /tmp/sync.sh
+\`\`\`
+
+Follow the parent column (\`ppid\`): the shell with process ID 4471 was started by 815, a web server worker. The backup task is old and matches the baseline. The second task is new, belongs to the web server's account and runs from a temporary directory.
+
 :::example Illustrative: a persistence finding at a fictional marketing agency
-Bluefinch Media, a fictional agency, isolates a web server after suspicious outbound traffic. The endpoint telemetry shows the web server process starting a shell at 14:02 UTC. Reviewing persistence locations against the build baseline, the responder finds a new scheduled task created at 14:05 UTC that runs a script from a temporary directory every ten minutes. The file system shows the script was born at 14:04 UTC. Three sources agree on the sequence: request, shell, script, scheduled task. The responder records the task's details, preserves the script with its hash and adds all three findings to the timeline before any cleanup.
+The records above come from Bluefinch Media, a fictional agency that isolates a web server after suspicious outbound traffic. The endpoint telemetry shows the web server process starting a shell at 14:02 UTC. Reviewing persistence locations against the build baseline, the responder finds a new scheduled task created at 14:05 UTC that runs a script from a temporary directory every ten minutes. The file system shows the script was born at 14:04 UTC. Three sources agree on the sequence: shell, script, scheduled task. The web log should now be checked for the request that started it. The responder records the task's details, preserves the script with its hash and adds all three findings to the timeline before any cleanup.
 :::
 
 Host artefacts rarely answer questions alone. Their power comes from being merged into the timeline with network, identity and cloud evidence, which is the subject of the next lesson.`,
@@ -2087,19 +2115,22 @@ Host artefacts rarely answer questions alone. Their power comes from being merge
             { term: "Parent-child process relationship", definition: "The link between a process and the process that started it, used to spot unusual execution chains." },
           ],
           exercise: {
-            type: "match",
-            title: "Match artefacts to investigative questions",
-            prompt: "Match each host artefact category to the investigative question it most directly helps answer.",
-            pairs: [
-              ["Parent-child process relationships", "Did a document or web request lead to code being executed?"],
-              ["Scheduled tasks and services created during the incident window", "Has the attacker arranged to regain access after a reboot?"],
-              ["New administrator group members and added SSH keys", "Did the attacker create or modify accounts to keep access?"],
-              ["File system MACB timestamps", "When did this copy of a file appear or change on this system?"],
-              ["Browser download history", "Where did a user obtain a suspicious file?"],
-              ["Shell command history", "Which commands were typed in an interactive session?"],
+            type: "classify",
+            title: "Lead or expected? Read host records against a baseline",
+            prompt: "Suspicious outbound traffic from a fictional application server began at 14:10 UTC. Its baseline: systemd starts the web app as user app; the deploy user releases into /srv/app between 09:00 and 10:00; root's cron runs the backup at 01:30 and log rotation at midnight; ops-admin is the only administrator. No changes were planned after 10:00. Sort each record (all from the same day, times in UTC).",
+            categories: ["Lead: follow up", "Expected against the baseline"],
+            items: [
+              { text: "13:58:41 process: parent=python3 (the web app), user=app, command=sh", category: "Lead: follow up" },
+              { text: "01:30:00 process: parent=cron, user=root, command=/usr/local/bin/backup.sh", category: "Expected against the baseline" },
+              { text: "14:01:07 account: user svc-helper added to the administrators group", category: "Lead: follow up" },
+              { text: "09:20:44 file: /srv/app/release.txt modified, owner=deploy", category: "Expected against the baseline" },
+              { text: "14:03:30 service: new start-up service created, runs /var/tmp/sync", category: "Lead: follow up" },
+              { text: "00:00:00 process: parent=cron, user=root, command=/usr/sbin/logrotate", category: "Expected against the baseline" },
+              { text: "14:06:18 file: ops-admin's authorized_keys modified, one SSH key added", category: "Lead: follow up" },
+              { text: "06:00:03 process: parent=systemd, user=app, command=python3 /srv/app/main.py", category: "Expected against the baseline" },
             ],
             explain:
-              "Process relationships show execution chains; scheduled tasks, services and account changes are persistence mechanisms; MACB timestamps describe a file's history on one file system (with caveats about copying and clocks); download history shows a file's origin; shell history shows interactive commands.",
+              "The leads are a web app starting a shell, a new administrator, a new start-up service running from a temporary directory and an added SSH key: possible code execution followed by persistence, all outside the planned change window. A lead is not proof, so corroborate each one with other sources. The remaining records match the baseline in parent, user, location and time.",
           },
           check: [
             {
@@ -2170,6 +2201,16 @@ Host artefacts rarely answer questions alone. Their power comes from being merge
 ## Email headers
 
 When investigating phishing, the message headers record the path the email took. Each mail server adds a \`Received:\` line at the **top**, so you read them from the bottom up. Only the lines added by servers you control are trustworthy; anything below them was supplied by the sender and can be forged. The \`Authentication-Results:\` header added by your own mail server summarises SPF, DKIM and DMARC checks, which tell you whether the sending domain authorised the message.
+
+A synthetic example, where your organisation runs \`example.com\`:
+
+\`\`\`text
+Received: from mx.example.com (10.0.0.5) by mailstore.example.com; Sat, 14 Nov 2026 09:12:08 +0000
+Received: from mail.bank.example (203.0.113.80) by mx.example.com; Sat, 14 Nov 2026 09:12:06 +0000
+Received: from hq.bank.example (192.0.2.55) by mail.bank.example; Sat, 14 Nov 2026 09:11:58 +0000
+\`\`\`
+
+Your servers added the top two lines. The second shows that the message reached you from 203.0.113.80; the name beside that address is only what the sending machine claimed. Trust ends there: the lowest line came with the message and may be invented.
 
 ## Identity and cloud evidence
 
@@ -2466,7 +2507,7 @@ Many containment actions destroy evidence. Wiping a laptop, deleting a malicious
 Identity-based incidents need special care, because modern access is more than a password:
 
 - **Password reset** stops new logins with the old password but may not end existing sessions.
-- **Session revocation** ends browser sessions and, depending on the platform, refresh tokens.
+- **Session revocation** ends browser sessions and, depending on the platform, refresh tokens. Access tokens already issued may keep working until they expire, which is often an hour or more (the Microsoft Entra ID default is 60 to 90 minutes, and some tokens last much longer), so keep monitoring and end sessions in the application itself where you can.
 - **API keys, access keys and personal access tokens** created by or exposed to the attacker must be revoked separately.
 - **OAuth application grants** may keep giving a third-party app access after the password changes.
 - **Download links and pre-signed URLs** issued during the compromise may keep working until they expire.
@@ -2480,6 +2521,7 @@ A password reset on its own often leaves the attacker's existing session, refres
 Containment checklist: compromised staff account (synthetic example)
 [ ] Evidence exported: IdP sign-ins, app audit trail, key list with last-used times
 [ ] Account disabled or password reset; all sessions and refresh tokens revoked
+[ ] Latest expiry time of access tokens already issued noted; activity watched until then
 [ ] Attacker-created API keys and OAuth grants revoked (record IDs first)
 [ ] Issued download links invalidated or storage policy tightened
 [ ] MFA devices reviewed; unknown devices removed
@@ -2605,7 +2647,7 @@ Rotate every credential the attacker could have seen or used, not only the ones 
 
 A typical recovery sequence:
 
-1. Fix the root cause, such as enforcing MFA or patching the vulnerable component.
+1. Fix the root cause, such as enforcing MFA or patching the vulnerable component. If you plan to rebuild, make the fix in the image or build scripts, because a patch applied to the old server is lost.
 2. Rebuild or clean affected systems.
 3. Rotate exposed credentials and keys.
 4. Restore data from a backup that predates the compromise, and verify its integrity.
@@ -2617,7 +2659,7 @@ A typical recovery sequence:
 Attackers sometimes try to come back, using access they kept or the same route against another account. For weeks after an incident, watch closely for the known indicators and, more importantly, the behaviours: logins without MFA from new addresses, bulk exports, new keys created soon after login.
 
 :::example Illustrative: recovery at a fictional estate agency
-Cobalt Lettings, a fictional estate agency, contained a compromise of its booking server, on which the attacker had gained administrative access. The team rebuilt the server from its build scripts instead of cleaning it, patched the plugin that was the root cause, rotated the database password and payment-provider API key stored in its configuration, restored bookings from a backup taken before the first malicious activity, and re-entered the two days of bookings made since from email confirmations. Monitoring rules for the attacker's behaviour stayed at high priority for a month. No return attempt succeeded.
+Cobalt Lettings, a fictional estate agency, contained a compromise of its booking server, on which the attacker had gained administrative access. The team updated the vulnerable plugin, the root cause, in the server's build scripts, then rebuilt the server from them instead of cleaning it. They rotated the database password and payment-provider API key stored in its configuration, restored bookings from a backup taken before the first malicious activity, and re-entered the two days of bookings made since from email confirmations. Monitoring rules for the attacker's behaviour stayed at high priority for a month. No return attempt succeeded.
 :::`,
           keyTerms: [
             { term: "Root cause", definition: "The underlying weakness that made an incident possible, as opposed to its visible symptoms." },
@@ -2630,15 +2672,15 @@ Cobalt Lettings, a fictional estate agency, contained a compromise of its bookin
             prompt: "Put these recovery steps for a compromised web server in a sensible order.",
             items: [
               "Confirm the root cause from the investigation findings",
-              "Fix the root cause, such as patching the vulnerable component",
-              "Rebuild the server from a known-good image",
-              "Rotate credentials and keys that were stored on the server",
-              "Restore data from a backup that predates the compromise and verify it",
+              "Fix the root cause in the server's build image, such as updating the vulnerable component",
+              "Rebuild the server from the corrected image",
+              "Replace the credentials and keys on the rebuilt server with new ones, and revoke the old ones",
+              "Using the new credentials, restore data from a backup that predates the compromise and verify it",
               "Validate the system against the baseline and known indicators",
               "Return to service in stages with heightened monitoring",
             ],
             explain:
-              "You cannot fix what you have not identified, and a rebuilt server is pointless if the root cause still works. Credentials are rotated before data and service return, so restored systems never use exposed secrets. Restored data is verified, the whole system is validated, and only then does it return to service, under closer monitoring.",
+              "You cannot fix what you have not identified. Fixing the image first means the rebuilt server never goes live with the weakness. Credentials are rotated before data and service return, so restored systems never use exposed secrets. Restored data is verified, the whole system is validated, and only then does it return to service, under closer monitoring.",
           },
           check: [
             {
@@ -2647,7 +2689,7 @@ Cobalt Lettings, a fictional estate agency, contained a compromise of its bookin
               prompt: "What is the most defensible next step for the server itself?",
               options: [
                 "Return it to service now, because every known foothold has been removed",
-                "Rebuild it from a known-good image and restore verified data",
+                "Rebuild it from a known-good image and restore data verified as clean",
                 "Run a second antivirus scan and return it to service if the scan comes back clean",
                 "Leave it running but block the attacker's IP addresses at the firewall permanently",
               ],
@@ -2722,6 +2764,8 @@ Where the GDPR applies to a **personal data breach**, which is a breach of secur
 - **Article 33(5):** the controller documents every personal data breach, its effects and the remedial action taken, including breaches it decides not to notify.
 - **Article 34:** when a breach is likely to result in a **high risk** to people's rights and freedoms, the controller also communicates it to the affected people without undue delay, in clear language. Exceptions include where the data was rendered unintelligible, for example by strong encryption whose key was not compromised.
 
+As of December 2026 the EU is considering changes to these rules, including a longer deadline. Until a change is adopted, 72 hours applies. Check the current text with counsel.
+
 The clock runs from awareness, which is one reason to involve the privacy lead as soon as personal data may be affected.
 
 :::warning Misconception: "We don't have to notify until we know everything"
@@ -2765,7 +2809,7 @@ Write a notification decision record (200–300 words) covering: the facts known
               scenario: "A company became aware of a personal data breach on Monday at 09:00. By Wednesday afternoon the investigation still has not established exactly how many customers are affected.",
               prompt: "Assuming the GDPR applies and the breach is likely to result in risk, what is the best course?",
               options: [
-                "Notify with current facts and send updates",
+                "Notify the authority within the deadline with current facts, then send updates in phases",
                 "Wait until the exact count of affected customers is known, so the notification is accurate",
                 "Skip notification, since the 72-hour deadline cannot apply when the facts are still incomplete",
                 "Notify only the customers who are already confirmed, and tell the authority about the rest later",
@@ -2814,20 +2858,20 @@ Write a notification decision record (200–300 words) covering: the facts known
         questions: [
           {
             type: "scenario",
-            scenario: "A compromised staff account's password has been reset. Two hours later, the same account's API key is used to read customer records from 198.51.100.200.",
+            scenario: "A compromised staff account's password was reset, and its sessions and API keys were revoked. The next day, a third-party app that the attacker authorised is still reading the account's mailbox.",
             prompt: "What was missing from containment?",
             options: [
-              "Blocking the specific address 203.0.113.46, which the attacker used to sign in at first",
-              "Revoking the attacker-created API key, along with the account's sessions and grants",
+              "Resetting the account's password a second time, using a longer and stronger one",
+              "Revoking the OAuth grant that gave the attacker's app access to the mailbox",
               "Forcing every user in the organisation to reset their password the same afternoon",
-              "Shutting down the entire customer API until the incident review has been completed",
+              "Shutting down the entire mail service until the incident review has been completed",
             ],
             answer: 1,
             feedback: [
-              "The key works from any address; blocking the first address does not stop it.",
-              "Correct: keys and tokens survive password resets and must be revoked separately.",
-              "An organisation-wide reset is disruptive and does not revoke this key.",
-              "Shutting down the whole API is disproportionate when revoking the key stops this use.",
+              "The app uses its own grant, not the password, so another reset may leave its access in place.",
+              "Correct: an app grant can outlive a password reset and must be revoked separately.",
+              "An organisation-wide reset is disruptive and does not revoke this app's grant.",
+              "Shutting down all mail is disproportionate when revoking one grant stops this access.",
             ],
             explain: "Account containment must include sessions, tokens, API keys and grants, not only the password.",
           },
@@ -3072,7 +3116,7 @@ def median_metric(incidents, key):
               prompt: "How should a blameless review handle this?",
               options: [
                 "Record the delay against the analyst's name so future reviews can track the pattern",
-                "Examine the alert volume and prioritisation as contributing factors",
+                "Examine the alert volume and prioritisation as contributing factors to the delay",
                 "Leave the delay out of the review, because discussing it might upset the analyst",
                 "Issue the warning, then run the review once the disciplinary matter has been settled",
               ],
@@ -3186,7 +3230,7 @@ Fernhill Outdoor Supply runs a tabletop based on its own credential-stuffing inc
               type: "single",
               prompt: "What should determine the scenario and injects of a tabletop exercise?",
               options: [
-                "Its objectives",
+                "The objectives: the specific decisions and capabilities to test",
                 "Whatever recent attack has had the most news coverage this month",
                 "The most technically complex scenario the facilitator can design for it",
                 "A random choice, so that participants cannot prepare in advance for it",
@@ -3318,7 +3362,7 @@ Then write the three highest-priority improvements, each as a specific action it
               prompt: "What is the best advice?",
               options: [
                 "Use the shop's laptops, but only look at system files rather than any personal documents",
-                "Use virtual machines you own and synthetic datasets",
+                "Use virtual machines you own, loaded with synthetic or published practice datasets",
                 "Use the laptops, since the data is old and the customers are unlikely to ever find out",
                 "Ask the shop owner verbally, then go ahead with the laptops if they say it is probably fine",
               ],
@@ -3392,16 +3436,16 @@ def time_to_contain(detected, contained):
             prompt: "What does this illustrate?",
             options: [
               "That time to contain is a useless metric and should be removed from every incident report",
-              "Metrics can be gamed",
+              "That a metric used as a target can be gamed, so it needs clear definitions and review",
               "That faster containment always reflects genuinely better incident response performance",
-              "That leadership should stop receiving reports on incident response altogether",
+              "That containment times should be compared between teams rather than tracked over time",
             ],
             answer: 1,
             feedback: [
               "The metric is useful when defined clearly and checked; the problem is how it was used.",
               "Correct: a target based on a number invites declaring containment early. Pair metrics with clear definitions and review.",
               "The evidence shows the improvement was partly illusory.",
-              "Leadership needs visibility; the fix is better definitions and narrative, not silence.",
+              "Comparing teams keeps the same pressure to declare containment early; the fix is a clear definition and review.",
             ],
             explain: "Define metrics precisely, apply them consistently and pair them with narrative so they are not gamed.",
           },
@@ -3448,7 +3492,7 @@ def time_to_contain(detected, contained):
             scenario: "You are designing a tabletop to test whether the privacy lead can make a GDPR notification decision in time. The current draft has six injects, all about malware analysis on a single laptop.",
             prompt: "What change would best serve the objective?",
             options: [
-              "Add more malware detail",
+              "Add more malware detail so that the technical team has enough to discuss",
               "Add injects that reveal personal data volume and require a notification decision",
               "Remove the privacy lead so that the technical participants can move through faster",
               "Keep the draft as it is and ask the privacy lead to observe quietly without speaking",
@@ -3510,7 +3554,7 @@ Copy each block exactly into a file with the name shown, ending with a single ne
 2026-11-14T10:41:20Z idp-01 admin: action=revoke_sessions target=j.alvarez actor=sec.oncall src=192.0.2.20 sessions=2
 \`\`\`
 
-**web-access.log** (support portal, server local time with offset; the last field is the portal session ID)
+**web-access.log** (support portal, an extract: some login requests are omitted; server local time with offset; the last field is a non-secret session reference, not the session token)
 
 \`\`\`text
 203.0.113.45 - - [14/Nov/2026:09:52:01 +0100] "POST /login HTTP/1.1" 401 312 "-" "SyntheticClient/1.0" sid=-
@@ -3537,18 +3581,20 @@ Copy each block exactly into a file with the name shown, ending with a single ne
 **cloud-audit.jsonl** (cloud provider audit log for the \`fernhill-exports\` bucket, times in UTC; data-access logging is enabled on this bucket)
 
 \`\`\`text
-{"time":"2026-11-14T08:55:31Z","event":"PutObject","bucket":"fernhill-exports","key":"exports/customers-20261114-085530.csv","principal":"role/support-portal-app","src":"10.0.4.12","bytes":48213,"result":"Success"}
-{"time":"2026-11-14T08:55:33Z","event":"GetObject","bucket":"fernhill-exports","key":"exports/customers-20261114-085530.csv","principal":"presigned:role/support-portal-app","src":"203.0.113.46","bytes":48213,"result":"Success"}
+{"time":"2026-11-14T08:55:31Z","event":"PutObject","bucket":"fernhill-exports","key":"exports/customers-20261114-085530.csv","principal":"role/support-portal-app","src":"10.0.4.12","bytes":231168,"result":"Success"}
+{"time":"2026-11-14T08:55:33Z","event":"GetObject","bucket":"fernhill-exports","key":"exports/customers-20261114-085530.csv","principal":"presigned:role/support-portal-app","src":"203.0.113.46","bytes":231168,"result":"Success"}
 {"time":"2026-11-14T10:46:30Z","event":"PutBucketPolicy","bucket":"fernhill-exports","principal":"user/sec.oncall","src":"192.0.2.20","detail":"deny GetObject unless source is 10.0.0.0/8","result":"Success"}
 {"time":"2026-11-14T11:02:15Z","event":"GetObject","bucket":"fernhill-exports","key":"exports/customers-20261114-085530.csv","principal":"presigned:role/support-portal-app","src":"203.0.113.46","bytes":0,"result":"AccessDenied"}
 \`\`\`
 
 ## What to produce
 
-Write Python on your own machine to parse and correlate the three files, then produce the deliverables listed in the requirements. Write every time in UTC. Separate facts from assessments throughout, and treat legal points as general information to be confirmed by counsel.`,
+Write Python on your own machine to parse and correlate the three files, then produce the deliverables listed in the requirements. Write every time in UTC. Separate facts from assessments throughout, and treat legal points as general information to be confirmed by counsel.
+
+Some lessons used this incident as an example. Do not reuse their wording as your answer. Cite log lines or facts in this brief for every root cause, contributing factor and containment judgement, add at least one contributing factor or missed action that the lessons did not mention, and write a tabletop whose injects differ from the one in the tabletop lesson.`,
     requirements: [
       "Triage notes for the 10:05 UTC alert: classification, severity and priority with reasons, ATT&CK techniques for the observed behaviour, and the first scoping questions",
-      "An evidence register for E-001 to E-003 with SHA-256 digests you computed, sources, collector and UTC times, plus a chain-of-custody log showing at least two transfers with hash verification",
+      "An evidence register for E-001 to E-003 with SHA-256 digests you computed, sources, collector and UTC times, plus a chain-of-custody log showing at least two transfers with hash verification. You are the collector; real transfers between your own folders count (for example, collector to read-only evidence folder, then evidence folder to analysis copy), recorded with the actual times you made them",
       "A Python script that parses all three files, converts every timestamp to UTC and prints one merged, sorted timeline; the web log's +0100 times must be converted correctly",
       "A key-events timeline from first failed login to the last denied access, with each entry referencing its source line",
       "A scope and impact assessment covering affected accounts (including any whose password is shown to be compromised), attacker addresses, persistence, data categories and record counts, with facts and assessments labelled",
@@ -3563,7 +3609,7 @@ Write Python on your own machine to parse and correlate the three files, then pr
         title: "Triage and evidence handling",
         description: "Write triage notes for the alert, save the three evidence files, compute their SHA-256 digests in Python with hashlib, and build the evidence register and custody log.",
         checks: [
-          "Each file's SHA-256 is recorded, and re-hashing a copy produces the same digest",
+          "Each file's SHA-256 is recorded and matches the reference digest in the evidence integrity test, and re-hashing a copy produces the same digest",
           "The register gives each item an ID, description, source, collector and UTC time",
           "The custody log has no gaps: each transfer starts from the previous holder",
           "Triage notes classify the alert and name at least two ATT&CK techniques with reasons",
@@ -3600,14 +3646,15 @@ Write Python on your own machine to parse and correlate the three files, then pr
           "Root cause and contributing factors are separated, and no individual is blamed",
           "Every action item has an owner, a due date and a way to verify it",
           "The tabletop plan has objectives, roles, at least four timed injects and evaluation criteria",
+          "The review and tabletop go beyond the lesson examples: at least one new evidenced factor or missed action, and injects not used in the lesson",
         ],
       },
     ],
     testCases: [
       {
         name: "Evidence integrity",
-        steps: "Copy one evidence file to a new folder, run your hashing code on the copy, and compare with the register.",
-        expected: "The digests match exactly. Changing a single character in the copy produces a completely different digest, which your verification code reports as a mismatch.",
+        steps: "Compare your three digests with the reference values below. Then copy one evidence file to a new folder, run your hashing code on the copy, and compare with the register.",
+        expected: "With LF line endings and one final newline, the SHA-256 digests are: auth.log ca2b30a714c609102d9f7c1ed0f3530b60fb00fade05ad57ec74e55b1373e082; web-access.log cfe4e594f5fd2465c1f86c992d42cb4087c9127be86538151ffe6ddd278e9f3a; cloud-audit.jsonl 0c6e1f66d0f00cae369b58c34e7ce115d3b68408600f101516e7d94ec4dd5a43. If yours differ, check for CRLF line endings or a missing or extra final newline. The copy matches the register exactly. Changing a single character in the copy produces a completely different digest, which your verification code reports as a mismatch.",
       },
       {
         name: "Time zone conversion",
@@ -3658,9 +3705,9 @@ Write Python on your own machine to parse and correlate the three files, then pr
       {
         criterion: "Learning and exercising",
         levels: {
-          excellent: "Blameless review separates root cause from contributing factors, reports correctly defined metrics and has specific, owned, dated action items; the tabletop has clear objectives and injects that force decisions.",
+          excellent: "Blameless review separates root cause from contributing factors, supports each with log lines or brief facts, adds a factor or missed action the lessons did not mention, reports correctly defined metrics and has specific, owned, dated action items; the tabletop has clear objectives and its own injects that force decisions.",
           proficient: "Review and tabletop are complete, with some action items or injects lacking specificity.",
-          developing: "Review assigns blame or lacks action items, or the tabletop has no objectives.",
+          developing: "Review assigns blame, lacks action items or mostly repeats the lesson examples, or the tabletop has no objectives.",
         },
       },
       {
@@ -3727,18 +3774,18 @@ Write Python on your own machine to parse and correlate the three files, then pr
         prompt: "How should the alert be classified, and what follows?",
         options: [
           "True positive; disable the account and reset its password immediately as a precaution",
-          "Benign true positive; add VPN context to the rule",
-          "False positive; delete the rule, since impossible-travel detection has no value at all",
+          "Benign true positive; add the approved VPN exit addresses to the rule as context",
+          "False positive; rewrite the rule's logic, because it matched the wrong behaviour",
           "Unclassifiable; escalate to the incident lead and declare a major incident to be safe",
         ],
         answer: 1,
         feedback: [
           "The activity was authorised; disabling the account would disrupt a legitimate user.",
           "Correct: the rule detected what it was designed to detect, but the activity was authorised. Context fixes the noise.",
-          "The rule is valuable; it needs context, not deletion.",
+          "The rule matched exactly the pattern it was written for; it lacks context about the VPN, not correct logic.",
           "Enrichment has already explained the alert; escalation would waste the lead's time.",
         ],
-        explain: "Benign true positives call for context such as approved VPN ranges, not removal of the rule.",
+        explain: "Benign true positives call for context such as approved VPN ranges, not a rewrite of the rule's logic.",
       },
       {
         type: "order",
@@ -3754,21 +3801,21 @@ Write Python on your own machine to parse and correlate the three files, then pr
       },
       {
         type: "single",
-        prompt: "An evidence file's SHA-256 digest at analysis matches the digest recorded at acquisition. Which conclusion is justified?",
+        prompt: "A firewall log's SHA-256 matches the evidence register, but the log has no entries for 40 minutes in which the cloud audit log shows activity. What should you conclude?",
         options: [
-          "The file has not changed since acquisition",
-          "The file contains a complete record of everything the attacker did on the system",
-          "The system that wrote the file was trustworthy and had not been tampered with",
-          "Every entry in the file was written at the exact time its timestamp shows",
+          "The copy is unchanged since it was hashed, so the gap was already there at that point",
+          "The match shows that no traffic crossed the firewall during those 40 minutes",
+          "The digest in the register must be wrong, because a log with a gap cannot match it",
+          "The cloud audit log must have been altered, because the firewall log is verified",
         ],
         answer: 0,
         feedback: [
-          "Correct: the match proves integrity since hashing, and nothing more.",
-          "Completeness depends on what the source recorded and how it was collected.",
-          "Trust in the source comes from corroboration, not from the hash.",
-          "Timestamp accuracy depends on the source's clock and time zone handling.",
+          "Correct: the hash rules out later changes only. Record the gap and look for its cause and for other sources that cover the period.",
+          "A hash says nothing about completeness. Logging may have failed, or entries may have been removed before collection.",
+          "A file that was incomplete when it was hashed still matches its own digest.",
+          "A match on one file says nothing about whether another source was altered. The two logs may simply record different things.",
         ],
-        explain: "A matching hash proves the data is unchanged since it was hashed. Completeness, authenticity and accuracy need other evidence.",
+        explain: "A matching hash proves the data is unchanged since it was hashed. It cannot explain a gap that existed at collection, so corroborate with other sources.",
       },
       {
         type: "debug",
@@ -3791,41 +3838,41 @@ def to_utc(ts):
       },
       {
         type: "scenario",
-        scenario: "A web log shows `GET /customers/export` from 203.0.113.46 at `14/Nov/2026:09:55:30 +0100`. A cloud audit log shows a download of the export file from 203.0.113.46 at `2026-11-14T08:55:33Z`. A colleague concludes the download happened an hour before the export was requested, so the logs must be corrupt.",
-        prompt: "What is the correct interpretation?",
+        scenario: "A VPN gateway log shows a connection from 198.51.100.23 at `2026-11-20T15:20:06-05:00`. Your collection notes say the gateway's clock was 10 seconds fast. The identity provider, whose clock was accurate, records a sign-in from the same address at `2026-11-20T20:19:59Z`.",
+        prompt: "Once both times are normalised and corrected, how do the two events relate?",
         options: [
-          "The colleague is right: the logs disagree by an hour, so both must be excluded from the case",
-          "The cloud provider's clock is an hour slow and every cloud event must be shifted by an hour",
-          "In UTC the request was 08:55:30, three seconds before the download",
-          "The download used a different file, so the two events are unrelated and need no correlation",
+          "The VPN connection came about 5 hours before the sign-in",
+          "The VPN connection came about 7 seconds after the sign-in",
+          "The VPN connection came about 3 seconds before the sign-in",
+          "The VPN connection came about 17 seconds after the sign-in",
         ],
         answer: 2,
         feedback: [
-          "The difference is the time zone offset, not corruption.",
-          "There is no evidence of skew; the web time simply carries a +0100 offset.",
-          "Correct: converting the web time to UTC puts the events in a consistent order.",
-          "Same address, same file and a three-second gap strongly link them.",
+          "This compares the raw clock readings and ignores the -05:00 offset.",
+          "This converts to UTC but leaves out the 10-second clock correction.",
+          "Correct: 15:20:06-05:00 is 20:20:06 UTC, and subtracting 10 seconds for the fast clock gives 20:19:56 UTC.",
+          "This adds the 10 seconds. A fast clock shows a later time than the true one, so you subtract.",
         ],
-        explain: "Always convert to UTC using each source's offset before comparing; most apparent contradictions are time zone errors.",
+        explain: "Convert to UTC with the recorded offset, then subtract the measured skew of a fast clock: 20:20:06 becomes 20:19:56 UTC, three seconds before 20:19:59 UTC.",
       },
       {
         type: "scenario",
-        scenario: "A staff account was taken over. The team reset its password, but the attacker had created an integration API key and received a 24-hour download link to an export file. Two hours later, the key is used from a new address.",
-        prompt: "What should containment have included?",
+        scenario: "An attacker took over a staff mailbox, registered their own phone for MFA and self-service password reset, and added a forwarding rule. The team deleted the rule, reset the password and revoked all sessions. The next morning the attacker completes a self-service password reset and signs in again.",
+        prompt: "Which gap in containment let the attacker back in?",
         options: [
-          "A block on the attacker's first address at the network firewall",
-          "Revoking the key and sessions, and invalidating issued links",
-          "An organisation-wide password reset for every member of staff",
-          "Taking the entire support portal offline for at least a week",
+          "The forwarding rule was deleted before its settings were exported",
+          "The phone that the attacker registered was left on the account",
+          "The password was reset before the active sessions were revoked",
+          "The attacker's address was not blocked at the network firewall",
         ],
         answer: 1,
         feedback: [
-          "Keys and links work from any address, so an address block does not stop them.",
-          "Correct: containment must remove every form of access the attacker holds.",
-          "A mass reset is disruptive and does not revoke the key or the link.",
-          "Disproportionate: targeted revocation stops this access with far less impact.",
+          "That loses evidence of what the attacker did, but it does not give them a way to sign in.",
+          "Correct: the registered phone let them approve a new password reset. Review MFA and recovery methods and remove unknown ones.",
+          "Both steps were completed, so their order does not explain a new sign-in the next morning.",
+          "An address block is easy to evade, and the reset worked because the attacker held a registered device.",
         ],
-        explain: "Contain the access, not just the address: sessions, tokens, keys, grants, links and rogue MFA devices.",
+        explain: "Contain every form of access: sessions, tokens, keys, grants, links, and MFA and recovery methods the attacker registered.",
       },
       {
         type: "code",
@@ -3842,7 +3889,7 @@ if (previousTime !== null && time < previousTime) problems.push("time:" + i);`,
         prompt: "What is the appropriate notification approach?",
         options: [
           "Notify by Monday morning, because weekends do not count towards the deadline",
-          "Notify the supervisory authority without undue delay, where feasible by 10:52 UTC on 17 November, providing information in phases",
+          "Notify the authority without undue delay, where feasible by 10:52 UTC on 17 November",
           "Wait until the exact number of downloaded records is known, then notify with complete facts",
           "Do not notify, because the 72-hour window only starts once the investigation is closed",
         ],
@@ -3859,19 +3906,19 @@ if (previousTime !== null && time < previousTime) problems.push("time:" + i);`,
         type: "single",
         prompt: "A post-incident review finds that an analyst missed an alert during a shift with 400 alerts. What is the most useful action item?",
         options: [
-          "Remind the analyst to read alerts more carefully",
+          "Remind analysts to read alerts with care; owner: SOC lead; due 15 Dec",
           "Add the analyst's name to a list of missed alerts",
-          "Prioritise the alert queue by asset; owner: SOC lead",
-          "Require analysts to clear the queue every hour",
+          "Rank alerts by asset; owner: SOC lead; due 15 Dec; verify by report",
+          "Require analysts to clear the whole queue hourly; verify by weekly report",
         ],
         answer: 2,
         feedback: [
-          "Reminders do not change the conditions that caused the miss.",
+          "An owner and a date do not help here: a reminder leaves the conditions that caused the miss unchanged.",
           "Naming individuals is blame, which discourages reporting.",
-          "Correct: it changes the system that made the miss likely, and has an owner.",
+          "Correct: it changes the system that made the miss likely, and has an owner, a due date and a check.",
           "An unrealistic target with 400 alerts per shift will be met by cutting corners.",
         ],
-        explain: "Blameless reviews fix conditions: alert volume, prioritisation and tooling, with owned actions.",
+        explain: "Blameless reviews fix conditions: alert volume, prioritisation and tooling. Each action needs an owner, a due date and a way to verify it.",
       },
       {
         type: "multi",
@@ -3897,8 +3944,8 @@ if (previousTime !== null && time < previousTime) problems.push("time:" + i);`,
       },
       {
         type: "short",
-        prompt: "In the capstone incident, j.alvarez's real home address (198.51.100.77) appears alongside the attacker's addresses when you pivot from her account. Explain how you would decide which addresses belong to the attacker, and why it matters for containment and reporting.",
-        modelAnswer: "Pivoting from a compromised account returns every address it used, including the owner's. I would treat each as a lead and attribute it using evidence: the attacker's logins came from 203.0.113.46 right after a burst of failures across many accounts from the same range, with an automated user agent; the API key was then used from 198.51.100.200. The home address logged in at 09:58 UTC with a Mac user agent matching the owner's account, consistent with her statement, and accessed only her own tickets. I would record the reasoning for each attribution. It matters because blocking or reporting the owner's address would mislead the scope, and the impact assessment and any notification must describe the attacker's access accurately. All of her sessions still had to be revoked because her password was compromised.",
+        prompt: "In the capstone incident, pivoting from j.alvarez's account returns two sign-in addresses. 203.0.113.46 signed in at 08:53 UTC during a burst of failures across many accounts, then exported every customer record and created an API key, which was later used from 198.51.100.200. 198.51.100.77 signed in at 09:58 UTC and opened only her own tickets; she says she first signed in from home at about that time. Explain how you would decide which addresses belong to the attacker, and why it matters for containment and reporting.",
+        modelAnswer: "Pivoting from a compromised account returns every address it used, including the owner's. I would treat each as a lead and attribute it using evidence: 203.0.113.46 signed in during a burst of failures across many accounts, exported every customer record and created an API key, so I would attribute it to the attacker, along with 198.51.100.200, which used that key. The home address logged in at 09:58 UTC, consistent with her statement that she first signed in from home then, and opened only her own tickets. I would confirm the user agent in the web log against her laptop. I would record the reasoning for each attribution. It matters because blocking or reporting the owner's address would mislead the scope, and the impact assessment and any notification must describe the attacker's access accurately. All of her sessions still had to be revoked because her password was compromised.",
         keyPoints: [
           "Pivot results are leads, not conclusions",
           "Attribute using corroborating evidence such as timing, behaviour, user agent and the owner's statement",

@@ -39,9 +39,9 @@ This course is defensive. It explains why weak constructions fail so that you ca
     "Review designs and code for the cryptographic failures described in OWASP Top 10:2025 A04",
   ],
   prerequisites: {
-    courses: ["cybersecurity-fundamentals", "python-for-beginners"],
+    courses: ["cybersecurity-fundamentals", "python-for-beginners", "javascript-fundamentals"],
     knowledge: [
-      "Comfortable writing short Python functions and reading JavaScript",
+      "Comfortable writing short functions in both Python and JavaScript (three exercises are in JavaScript)",
       "Comfortable with bytes and hexadecimal, or willing to learn them in the first module",
       "Basic understanding of HTTPS and logging in from Cybersecurity Fundamentals",
     ],
@@ -52,7 +52,7 @@ This course is defensive. It explains why weak constructions fail so that you ca
     { title: "NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management", url: "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final", note: "The reference for key types, cryptoperiods and the key management lifecycle" },
     { title: "OWASP Top 10:2025", url: "https://owasp.org/Top10/2025/", note: "The current awareness list; A04 covers cryptographic failures" },
     { title: "NIST Post-Quantum Cryptography project", url: "https://csrc.nist.gov/projects/post-quantum-cryptography", note: "NIST's programme for standardising quantum-resistant algorithms, including FIPS 203, 204 and 205" },
-    { title: "RFC 8446: TLS 1.3", url: "https://www.rfc-editor.org/rfc/rfc8446", note: "The specification of TLS version 1.3" },
+    { title: "RFC 9846: TLS 1.3", url: "https://www.rfc-editor.org/rfc/rfc9846", note: "The current specification of TLS version 1.3, which replaced RFC 8446" },
     { title: "Python secrets module", url: "https://docs.python.org/3/library/secrets.html", note: "Official documentation for generating secure tokens and keys in Python" },
     { title: "MDN Web Crypto API", url: "https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API", note: "The browser's built-in cryptography interface, documented by MDN" },
   ],
@@ -669,7 +669,7 @@ Tern Tools publishes an installer and a \`SHA256SUMS\` file on the same web serv
             prompt: `Write two functions.
 
 - \`sha256_hex(data)\` returns the lower-case hex SHA-256 digest of the bytes \`data\`.
-- \`verify_download(data, expected_hex)\` returns \`True\` only if \`data\` hashes to \`expected_hex\`. Published digests are often copied with stray spaces, newlines or upper-case letters, so strip whitespace and lower-case the expected value first. Return \`False\` if the cleaned value is not exactly 64 characters. Compare with \`hmac.compare_digest\`.
+- \`verify_download(data, expected_hex)\` returns \`True\` only if \`data\` hashes to \`expected_hex\`. Published digests are often copied with stray spaces, newlines or upper-case letters, so strip whitespace and lower-case the expected value first. Return \`False\` if the cleaned value is not exactly 64 characters. Encode both values to bytes and compare them with \`hmac.compare_digest\`, which raises an error if you give it text with non-ASCII characters.
 
 The tests use the published SHA-256 test vectors for \`b"abc"\` and the empty input.`,
             starter: `import hashlib
@@ -692,7 +692,7 @@ def verify_download(data, expected_hex):
     expected = expected_hex.strip().lower()
     if len(expected) != 64:
         return False
-    return hmac.compare_digest(sha256_hex(data), expected)
+    return hmac.compare_digest(sha256_hex(data).encode("ascii"), expected.encode("utf-8"))
 `,
             tests: [
               { name: "SHA-256 of b'abc' matches the published test vector", check: "sha256_hex(b'abc') == 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'" },
@@ -700,10 +700,12 @@ def verify_download(data, expected_hex):
               { name: "accepts a digest copied with spaces, a newline and upper case", check: "verify_download(b'abc', '  BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD\\n') is True" },
               { name: "rejects data that differs by one byte", check: "verify_download(b'abd', 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad') is False" },
               { name: "edge case: rejects an empty expected digest", check: "verify_download(b'', '') is False" },
+              { name: "edge case: 64 non-ASCII characters are rejected without an error", check: "verify_download(b'abc', '\\u00e9' * 64) is False" },
             ],
             hints: [
               "hashlib.sha256(data).hexdigest() gives lower-case hex.",
               "Clean the expected value with .strip().lower() and check len(...) == 64 before comparing.",
+              "Call .encode(\"utf-8\") on both hex strings before passing them to hmac.compare_digest.",
             ],
           },
           check: [
@@ -789,13 +791,15 @@ To verify, the receiver recomputes the tag and compares it with the one it was s
 # Wrong: early-exit comparison can leak timing
 if received_tag == expected_tag: ...
 
-# Right: takes the same time wherever the strings differ
-if hmac.compare_digest(received_tag, expected_tag): ...
+# Right: takes the same time wherever the values differ
+if hmac.compare_digest(received_tag.encode(), expected_tag.encode()): ...
 \`\`\`
 
 :::warning Misconception: "The attacker doesn't know the key, so == is fine"
 The attacker does not need the key if the comparison tells them, one byte at a time, whether their guess is getting closer. Network noise makes this hard, but not reliably impossible, and the fix costs nothing. Always use \`hmac.compare_digest\` in Python, \`crypto.timingSafeEqual\` in Node.js, or your library's verify function.
 :::
+
+\`hmac.compare_digest\` accepts bytes or ASCII-only text. Given text with non-ASCII characters, it raises \`TypeError\`. A tag from a request header can contain anything, so encode both values to bytes before you compare them, as above.
 
 ## Signed webhooks
 
@@ -804,7 +808,7 @@ A webhook is an HTTP request another service sends you when something happens. A
 1. The provider and you share a webhook secret, generated with a CSPRNG and unique to your integration.
 2. The provider computes \`HMAC-SHA256(secret, timestamp + "." + raw_body)\` and sends the timestamp and tag in headers.
 3. You recompute the tag over the **raw bytes** of the body, before any JSON parsing or reformatting.
-4. You compare in constant time, and reject the request if the timestamp is older than a few minutes. Including the timestamp inside the MAC stops an attacker from replaying an old, validly signed request with a fresh timestamp.
+4. You compare in constant time, and reject the request if the timestamp is more than a few minutes away from your own clock, in the past or the future. Including the timestamp inside the MAC stops an attacker from replaying an old, validly signed request with a fresh timestamp.
 5. Optionally, you record event IDs you have processed, so a replay inside the time window is ignored.
 
 :::example Worked example (fictional): Kestrel Pay webhooks
@@ -830,7 +834,7 @@ Plan for key rotation from the start. Give each key an identifier, send the iden
 
 - \`hmac_sha256_hex(key, message)\` returns the hex HMAC-SHA256 of \`message\` under \`key\` (both bytes).
 - \`sign_webhook(secret, timestamp, body)\` returns \`hmac_sha256_hex(secret, b"<timestamp>." + body)\`, where \`<timestamp>\` is the integer timestamp written as ASCII digits.
-- \`verify_webhook(secret, timestamp, body, signature, now, tolerance=300)\` returns \`False\` if \`timestamp\` is more than \`tolerance\` seconds away from \`now\` (in either direction), otherwise compares the expected signature with \`signature\` using \`hmac.compare_digest\`.
+- \`verify_webhook(secret, timestamp, body, signature, now, tolerance=300)\` returns \`False\` if \`timestamp\` is more than \`tolerance\` seconds away from \`now\` (in either direction), otherwise compares the expected signature with \`signature\` using \`hmac.compare_digest\`. The signature comes from an untrusted header, so encode both values to bytes first.
 
 All secrets and payloads in the tests are synthetic.`,
             starter: `import hashlib
@@ -860,7 +864,7 @@ def verify_webhook(secret, timestamp, body, signature, now, tolerance=300):
     if abs(now - timestamp) > tolerance:
         return False  # too old (or too far in the future): possible replay
     expected = sign_webhook(secret, timestamp, body)
-    return hmac.compare_digest(expected, signature)
+    return hmac.compare_digest(expected.encode("ascii"), signature.encode("utf-8"))
 `,
             tests: [
               { name: "HMAC-SHA256 matches the widely published known answer", check: "hmac_sha256_hex(b'key', b'The quick brown fox jumps over the lazy dog') == 'f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8'" },
@@ -868,11 +872,13 @@ def verify_webhook(secret, timestamp, body, signature, now, tolerance=300):
               { name: "a tampered body is rejected", check: "verify_webhook(b'whsec_test_only', 1765000000, b'{\"id\":\"evt_2\"}', sign_webhook(b'whsec_test_only', 1765000000, b'{\"id\":\"evt_1\"}'), 1765000100) is False" },
               { name: "a stale timestamp is rejected even with a valid signature", check: "verify_webhook(b'whsec_test_only', 1765000000, b'{}', sign_webhook(b'whsec_test_only', 1765000000, b'{}'), 1765000301) is False" },
               { name: "edge case: changing the timestamp invalidates the signature", check: "verify_webhook(b'whsec_test_only', 1765000200, b'{}', sign_webhook(b'whsec_test_only', 1765000000, b'{}'), 1765000250) is False" },
+              { name: "a timestamp too far in the future is rejected", check: "verify_webhook(b'whsec_test_only', 1765000301, b'{}', sign_webhook(b'whsec_test_only', 1765000301, b'{}'), 1765000000) is False" },
+              { name: "edge case: a non-ASCII signature is rejected without an error", check: "verify_webhook(b'whsec_test_only', 1765000000, b'{}', '\\u00e9' * 64, 1765000100) is False" },
             ],
             hints: [
               "hmac.new(key, message, hashlib.sha256).hexdigest()",
               "Build the signed message as str(timestamp).encode('ascii') + b'.' + body.",
-              "Check the time window first, then use hmac.compare_digest.",
+              "Check the time window first with abs(now - timestamp), then call hmac.compare_digest on the two encoded values.",
             ],
           },
           check: [
@@ -945,7 +951,7 @@ Follow the OWASP Password Storage Cheat Sheet, which keeps current parameter rec
 
 - **Argon2id** (RFC 9106) is the preferred choice. It is *memory-hard*: each guess needs a configurable amount of memory, which limits how far attackers can parallelise on GPUs and custom hardware.
 - **scrypt** is also memory-hard and a good choice where Argon2id is not available.
-- **bcrypt** is widely supported and still acceptable for existing systems. It only uses the first 72 bytes of input, so very long passphrases are silently truncated unless you handle that.
+- **bcrypt** is widely supported and still acceptable for existing systems. It only uses the first 72 bytes of input, so, depending on the library, longer passphrases are either silently truncated or rejected with an error. Decide how you will handle them.
 - **PBKDF2-HMAC-SHA256** with a high iteration count, in the hundreds of thousands, is the option when you must use FIPS-approved algorithms (NIST SP 800-132 describes it).
 
 In production, use a maintained library for your platform (for example an Argon2 or bcrypt package) and its own \`hash\` and \`verify\` functions, which handle salts, encoding and parameters for you.
@@ -1072,6 +1078,7 @@ def verify_password(password, stored):
               { name: "verify accepts the right password and rejects a wrong one", check: "verify_password('tidal-moss-42', hash_password('tidal-moss-42')) and not verify_password('tidal-moss-43', hash_password('tidal-moss-42'))" },
               { name: "verify uses the stored iteration count", check: "verify_password('pw', hash_password('pw', iterations=500))" },
               { name: "edge case: a malformed record is rejected", check: "verify_password('pw', 'sha256$abc') is False" },
+              { name: "edge case: a record with another algorithm name is rejected", check: "verify_password('pw', hash_password('pw').replace('pbkdf2_sha256', 'md5', 1)) is False" },
             ],
             hints: [
               "Use f\"pbkdf2_sha256${iterations}${salt.hex()}${derived.hex()}\" with literal dollar signs between the parts.",
@@ -1143,8 +1150,8 @@ def verify(secret, body, received_tag):
     expected = hmac.new(secret, body, hashlib.sha256).hexdigest()
     return expected == received_tag`,
             answerLine: 5,
-            fix: "    return hmac.compare_digest(expected, received_tag)",
-            explain: "The == comparison can exit at the first differing character, which may leak timing information. hmac.compare_digest compares in constant time.",
+            fix: "    return hmac.compare_digest(expected.encode(), received_tag.encode())",
+            explain: "The == comparison can exit at the first differing character, which may leak timing information. hmac.compare_digest compares in constant time. Encoding both values to bytes means a tag with non-ASCII characters is rejected instead of raising TypeError.",
           },
           {
             type: "code",
@@ -1263,6 +1270,8 @@ Secure modes add a per-message value so that encrypting the same plaintext twice
 ## Neither CBC nor CTR gives integrity
 
 Both modes are **malleable**: an attacker who flips bits in the ciphertext causes predictable changes in the decrypted plaintext (in CTR, flipping a ciphertext bit flips exactly the same plaintext bit). Neither mode detects this. CBC has a further history of *padding oracle* problems, where a system that reveals whether decrypted padding was valid can leak plaintext. The general lesson is that unauthenticated encryption should not be used on its own. The fix, covered in the next lesson, is **authenticated encryption**.
+
+You may still meet older designs that combine a cipher and a MAC by hand. The safe order is **encrypt-then-MAC**: encrypt first, then compute the MAC over the IV and ciphertext with a separate key, and check the MAC before decrypting anything. The reverse order, MAC-then-encrypt, forces the receiver to decrypt data it has not yet verified, which is what made many padding oracle attacks possible.
 
 :::example Worked example (fictional): Fennel Health's export files
 Fennel Health encrypts nightly CSV exports with AES-128-ECB because it was the library default. Patient records share many identical 16-byte fragments, such as repeated clinic names and padded fields, and a reviewer can see repeated ciphertext blocks in exports from different nights. That tells an observer which records share values without decrypting anything. The team moves to AES-256-GCM through a high-level library, with a fresh random nonce per file.
@@ -1456,7 +1465,7 @@ function findNonceReuse(log) {
 }
 `,
             tests: [
-              { name: "accepts a 96-bit nonce and rejects a 64-bit one", check: "isValidGcmNonce('a1b2c3d4e5f60718293a4b5c') && !isValidGcmNonce('a1b2c3d4e5f60718')" },
+              { name: "accepts a 96-bit nonce in either case and rejects a 64-bit one", check: "isValidGcmNonce('a1b2c3d4e5f60718293a4b5c') && isValidGcmNonce('A1B2C3D4E5F60718293A4B5C') && !isValidGcmNonce('a1b2c3d4e5f60718')" },
               { name: "rejects non-hex characters", check: "!isValidGcmNonce('zzzzzzzzzzzzzzzzzzzzzzzz')" },
               { name: "flags the same nonce used twice with the same key", check: "JSON.stringify(findNonceReuse([{ keyId: 'k1', nonce: '000000000000000000000001' }, { keyId: 'k1', nonce: '000000000000000000000001' }])) === JSON.stringify(['k1:000000000000000000000001'])" },
               { name: "the same nonce under different keys is not reuse", check: "findNonceReuse([{ keyId: 'k1', nonce: '000000000000000000000001' }, { keyId: 'k2', nonce: '000000000000000000000001' }]).length === 0" },
@@ -1529,24 +1538,42 @@ function findNonceReuse(log) {
 
 | Platform | Well-reviewed choice | Notes |
 |---|---|---|
-| Many languages | **libsodium** (and its bindings) | Opinionated, hard-to-misuse APIs; generates nonces safely when you use its higher-level functions |
+| Many languages | **libsodium** (and its bindings) | Opinionated, hard-to-misuse APIs; check whether your binding generates the nonce or expects you to pass a fresh random one |
 | Browser | **Web Crypto API** (\`crypto.subtle\`) | Built in; supports AES-GCM, key wrapping and non-extractable keys |
 | Python | **\`cryptography\`** package | Offers \`AESGCM\`, \`ChaCha20Poly1305\` and the high-level \`Fernet\` recipe |
 | Node.js | **\`crypto\`** module | Use \`aes-256-gcm\` and always read and check the auth tag |
 
 Prefer the highest-level interface that fits. A recipe such as Fernet chooses the algorithm, nonce and encoding for you. Low-level interfaces leave every decision, and every mistake, to you.
 
+### Try it on your own machine
+
+Install the third-party package with \`python -m pip install cryptography\`, then save and run this full round trip:
+
 \`\`\`python
-# Requires the third-party "cryptography" package; shown for reference, not run here.
 import os
+from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
+def encrypt(key, plaintext, context):
+    nonce = os.urandom(12)                  # fresh for every message
+    return nonce + AESGCM(key).encrypt(nonce, plaintext, context)
+
+def decrypt(key, stored, context):
+    try:
+        return AESGCM(key).decrypt(stored[:12], stored[12:], context)
+    except InvalidTag:
+        return None                         # modified data, wrong key or wrong context
+
 key = AESGCM.generate_key(bit_length=256)
-aesgcm = AESGCM(key)
-nonce = os.urandom(12)                      # fresh for every message
-ct = aesgcm.encrypt(nonce, b"note text", b"note:77")
-stored = nonce + ct                         # store the nonce with the ciphertext
+stored = encrypt(key, b"note text", b"note:77")
+changed = stored[:-1] + bytes([stored[-1] ^ 1])
+
+print(decrypt(key, stored, b"note:77"))     # b'note text'
+print(decrypt(key, changed, b"note:77"))    # None
+print(decrypt(key, stored, b"note:78"))     # None
 \`\`\`
+
+The second call fails because one byte changed, and the third because the associated data names a different note. Now change a byte in the middle of \`stored\` and one in the nonce, and check that both are rejected. You will use the same pattern in the capstone.
 
 ## Envelope encryption
 
@@ -1557,7 +1584,7 @@ Encrypting every object directly with one master key creates two problems: the m
 3. Ask a key management service (KMS) or hardware security module (HSM) to encrypt ("wrap") the DEK with a **key-encryption key (KEK)** that never leaves it.
 4. Store the wrapped DEK alongside the ciphertext and discard the plaintext DEK from memory.
 
-To decrypt, send the wrapped DEK to the KMS, which checks your permissions, unwraps it and logs the request. Rotating the KEK only means re-wrapping the small DEKs, not re-encrypting the data. The KMS's access policy and audit log become a central control point.
+To decrypt, send the wrapped DEK to the KMS, which checks your permissions, unwraps it and logs the request. Routine KEK rotation only means re-wrapping the small DEKs, not re-encrypting the data. (A leaked KEK is different: the DEKs it wrapped may be exposed too, as module 6 explains.) The KMS's access policy and audit log become a central control point.
 
 :::warning Misconception: "Our disks are encrypted, so the database is protected"
 Full-disk or volume encryption protects against someone who steals the physical disk or a raw snapshot. While the system runs, the operating system decrypts transparently, so anything that can query the database, including an injection flaw in your application or an over-privileged account, sees plaintext. Disk encryption is worthwhile, but it answers a narrow threat.
@@ -1623,7 +1650,7 @@ Pick the layer from the threat model, not from habit, and write down which adver
               prompt: "Why prefer a high-level recipe such as Fernet or libsodium's secretbox over assembling AES-CTR and HMAC yourself?",
               options: [
                 "High-level recipes always use longer keys than you could choose yourself",
-                "It makes nonce, mode and authentication choices for you",
+                "It fixes the cipher, mode and authentication for you",
                 "Assembling primitives yourself is fine but slower to write and to run",
                 "Recipes avoid the need to store or protect any keys at all",
               ],
@@ -1634,7 +1661,7 @@ Pick the layer from the threat model, not from habit, and write down which adver
                 "Assembling primitives is where real flaws come from, such as MAC-then-encrypt ordering and nonce reuse.",
                 "You still need to manage keys; recipes only handle the encryption details.",
               ],
-              explain: "Use the highest-level well-reviewed API that meets your needs; fewer choices means fewer ways to get it wrong.",
+              explain: "Use the highest-level well-reviewed API that meets your needs; fewer choices means fewer ways to get it wrong. Check what is still left to you: Fernet generates its own IV, but libsodium's C secretbox needs you to supply a fresh random nonce, although bindings such as PyNaCl can generate it.",
             },
           ],
           takeaways: [
@@ -1770,7 +1797,7 @@ The **Diffie–Hellman (DH)** key exchange lets two parties compute the same sha
 
 Real DH uses mathematics in which "mixing" is easy and "unmixing" is believed to be infeasible. **Elliptic-curve Diffie–Hellman (ECDH)** does the same with elliptic curves and much smaller keys. **X25519** is a widely used ECDH function. The shared secret is not used directly as a key: it is passed through a KDF such as HKDF to derive the actual encryption keys.
 
-When both sides generate fresh **ephemeral** key pairs for each session and discard them afterwards, a later theft of a long-term key does not expose past sessions. This is **forward secrecy**, and TLS 1.3 requires ephemeral key exchange for exactly this reason.
+When both sides generate fresh **ephemeral** key pairs for each session and discard them afterwards, a later theft of a long-term key does not expose past sessions. This is **forward secrecy**, and it is why every full TLS 1.3 handshake uses ephemeral key exchange. (Resuming a session from a pre-shared key alone does not give this protection.)
 
 :::warning Misconception: "Diffie–Hellman on its own stops interception"
 Plain DH protects against an eavesdropper who only *watches*. An active attacker in the middle can run one exchange with Alice and another with Bob, and relay messages while reading them. DH must be **authenticated**: one or both sides prove who they are, usually by signing the exchange with a long-term key that is vouched for by a certificate. TLS does this; a homemade protocol often forgets.
@@ -1778,9 +1805,9 @@ Plain DH protects against an eavesdropper who only *watches*. An active attacker
 
 ## RSA and elliptic curves
 
-**RSA** is based on the difficulty of factoring the product of two large primes. It can encrypt small values and make signatures. Use at least 2048-bit keys, and 3072-bit keys for data that must stay protected for longer. For encryption, RSA must use a padding scheme designed for it (OAEP); for signatures, RSA-PSS is preferred in new designs. TLS 1.3 removed RSA key transport, where the client encrypted a secret to the server's RSA key, partly because it provides no forward secrecy.
+**RSA** is based on the difficulty of factoring the product of two large primes. It can encrypt small values and make signatures. Use at least 2048-bit keys; 3072-bit keys give more margin against classical attacks. No RSA key size protects data against a large future quantum computer, so data that must stay confidential for many years needs the approach in the lesson on the post-quantum transition. For encryption, RSA must use a padding scheme designed for it (OAEP); for signatures, RSA-PSS is preferred in new designs. TLS 1.3 removed RSA key transport, where the client encrypted a secret to the server's RSA key, partly because it provides no forward secrecy.
 
-**Elliptic-curve cryptography (ECC)** offers similar security with much smaller keys and faster operations: X25519 for key agreement, and Ed25519 or ECDSA for signatures. For most new designs, elliptic-curve algorithms are the default.
+**Elliptic-curve cryptography (ECC)** offers similar security with much smaller keys, and faster key generation and signing (RSA is still quick at verifying signatures): X25519 for key agreement, and Ed25519 or ECDSA for signatures. For most new designs, elliptic-curve algorithms are the default.
 
 ## Hybrid encryption
 
@@ -1927,6 +1954,36 @@ Both detect tampering, but a MAC uses one shared secret: anyone who can verify c
 Sparrow Thermostats originally protected firmware updates with an HMAC whose key was built into every device. A researcher reported through Sparrow's disclosure programme that the key could be read from one device's memory, which would let anyone sign firmware for all devices. Sparrow moved to Ed25519 signatures: devices hold only the public key, the private key lives in an HSM used by the release pipeline, and each release is signed after an approval step.
 :::
 
+### Try it on your own machine
+
+Use the \`cryptography\` package you installed in module 3. This script signs a message, then checks the original and a changed copy:
+
+\`\`\`python
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+private_key = Ed25519PrivateKey.generate()   # stays with the signer
+public_key = private_key.public_key()        # given to every verifier
+
+def is_valid(message, signature):
+    try:
+        public_key.verify(signature, message)
+        return True
+    except InvalidSignature:
+        return False
+
+message = b"firmware 2.4.1"
+signature = private_key.sign(message)
+
+print(len(signature))                            # 64
+print(is_valid(message, signature))              # True
+print(is_valid(b"firmware 2.4.2", signature))    # False
+\`\`\`
+
+The verifier needs only \`public_key\`. Now flip one byte of the signature, then verify with a different key pair's public key, and check that both are rejected.
+
+## Choosing between them
+
 The question to ask is: *who needs to verify, and should any verifier ever be able to create valid data?* If the answer to the second part is no, you need a signature.`,
           keyTerms: [
             { term: "Digital signature", definition: "A value created with a private key that anyone with the public key can verify, proving integrity and origin." },
@@ -2013,6 +2070,8 @@ The question to ask is: *who needs to verify, and should any verifier ever be ab
 
 So the urgent work is on **public-key** cryptography.
 
+There are dates to plan against. NIST IR 8547 (October 2026) deprecates RSA, Diffie–Hellman, ECDH, ECDSA and EdDSA after 2030, and disallows them under NIST standards after 2035, whatever the key size. "Deprecated" means you may still use an algorithm but accept some risk; "disallowed" means you may not. Other countries and industries set their own dates, so check which apply to you.
+
 ## The new standards
 
 In August 2024, NIST published three post-quantum standards:
@@ -2064,7 +2123,7 @@ Write a short plan: rank the five items, say what you would do first for each, a
 
 - **Highest priority: the VPN (2).** It carries long-lived secrets over classical key exchange, which is exactly the harvest-now-decrypt-later risk. First step: ask the VPN vendor for hybrid (X25519 + ML-KEM) support and plan a pilot.
 - **High: the vendor telemetry protocol (5).** It uses ECDH and cannot be changed in-house, so the first step is contractual: ask the vendor for a roadmap and add post-quantum support to procurement requirements. Assess how sensitive and long-lived the telemetry data is.
-- **High but different: firmware signing (3).** Forgery is a future risk rather than a recording risk, but devices stay in the field for 15 years and their trust anchors are hard to change. First step: check whether controllers can accept a new signature algorithm and larger signatures (ML-DSA or SLH-DSA) by update, and design for dual signatures.
+- **High but different: firmware signing (3).** Forgery is a future risk rather than a recording risk, but devices stay in the field for 15 years, well past NIST's 2035 date for disallowing classical signatures, and their trust anchors are hard to change. First step: check whether controllers can accept a new signature algorithm and larger signatures (ML-DSA or SLH-DSA) by update, and design for dual signatures.
 - **Medium: public TLS (1).** Follow the hosting or CDN provider's hybrid key exchange rollout and keep the server software current.
 - **Low: AES-256-GCM backups (4).** Symmetric encryption with 256-bit keys keeps a large margin; ensure the key wrapping uses algorithms that can be migrated.
 
@@ -2115,8 +2174,10 @@ A good answer also mentions **crypto agility**: recording algorithm identifiers,
             "Large quantum computers would break RSA, DH and elliptic-curve cryptography; symmetric algorithms are only modestly affected.",
             "FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) were published in August 2024.",
             "Migrate key exchange first, use hybrid modes, and build a cryptographic inventory and crypto agility.",
+            "Plan against NIST's dates: classical public-key algorithms are deprecated after 2030 and disallowed after 2035.",
           ],
           resources: [
+            { title: "NIST IR 8547: Transition to Post-Quantum Cryptography Standards", url: "https://csrc.nist.gov/pubs/ir/8547/final", note: "Which algorithms NIST deprecates and disallows, and when" },
             { title: "FIPS 203: ML-KEM", url: "https://csrc.nist.gov/pubs/fips/203/final", note: "The module-lattice-based key-encapsulation mechanism standard" },
             { title: "FIPS 204: ML-DSA", url: "https://csrc.nist.gov/pubs/fips/204/final", note: "The module-lattice-based digital signature standard" },
             { title: "NIST Post-Quantum Cryptography project", url: "https://csrc.nist.gov/projects/post-quantum-cryptography", note: "Background, standards and migration resources" },
@@ -2267,9 +2328,11 @@ For each certificate in the path, a client checks that:
 3. Every issuer is marked as a CA, within any path length limits.
 4. The path ends at a root in the trust store.
 5. The leaf's SAN matches the hostname. A wildcard such as \`*.shop.example.com\` matches exactly one extra label, such as \`cart.shop.example.com\`, but not \`a.b.shop.example.com\` or \`shop.example.com\` itself.
-6. Key usage allows server authentication, and the certificate has not been revoked.
+6. Key usage allows server authentication.
 
 Your TLS library does all of this. Your job is to **leave it switched on** and configure the trust store correctly.
+
+Checking whether a certificate has been **revoked** is different. Browsers have their own mechanisms, but clients such as Python and Node.js do not check revocation unless you configure it.
 
 :::warning Misconception: "Turning off certificate verification in development is harmless"
 Settings such as \`verify=False\`, \`rejectUnauthorized: false\` or a "trust all certificates" manager have a habit of reaching production through copied code and environment variables. With verification off, TLS still encrypts, but to *whoever answered*, including an interceptor. For local development, create a local CA, add it to your development trust store, and keep verification on everywhere.
@@ -2277,7 +2340,7 @@ Settings such as \`verify=False\`, \`rejectUnauthorized: false\` or a "trust all
 
 ## Revocation and short lifetimes
 
-If a private key is compromised, its certificate should stop being trusted before it expires. CAs publish **certificate revocation lists (CRLs)** and may run **OCSP** responders that answer "is this certificate still good?". Revocation checking has practical gaps: clients handle unavailable responders differently, and checks add latency. The industry has moved towards **shorter certificate lifetimes** with automated renewal, which limits how long a compromised certificate stays usable even if revocation is missed.
+If a private key is compromised, its certificate should stop being trusted before it expires. CAs publish **certificate revocation lists (CRLs)** and may run **OCSP** responders that answer "is this certificate still good?". Revocation checking has practical gaps: clients handle unavailable responders differently, and checks add latency. The industry has moved towards **shorter certificate lifetimes** with automated renewal, which limits how long a compromised certificate stays usable even if revocation is missed. Publicly trusted TLS certificates issued since 15 March 2026 can last at most 200 days. The limit falls to 100 days in March 2027 and 47 days in March 2029, so manual renewal is no longer practical.
 
 ## Certificate Transparency
 
@@ -2347,6 +2410,8 @@ function validateChain(chain, trustedRoots, hostname, now) {
             tests: [
               { name: "a valid chain has no errors, and wildcards match one extra label", check: "(() => { const leaf = { subject: 'shop.example.com', issuer: 'Example Issuing CA 1', names: ['shop.example.com', '*.shop.example.com'], notBefore: '2026-10-01', notAfter: '2027-01-01', isCA: false, signatureValid: true }; const mid = { subject: 'Example Issuing CA 1', issuer: 'Example Root CA', names: [], notBefore: '2024-01-01', notAfter: '2030-01-01', isCA: true, signatureValid: true }; return validateChain([leaf, mid], ['Example Root CA'], 'shop.example.com', '2026-12-16').length === 0 && validateChain([leaf, mid], ['Example Root CA'], 'Cart.Shop.example.com', '2026-12-16').length === 0; })()" },
               { name: "a wildcard does not match two extra labels", check: "(() => { const leaf = { subject: 'x', issuer: 'CA', names: ['*.shop.example.com'], notBefore: '2026-01-01', notAfter: '2027-01-01', isCA: false, signatureValid: true }; return JSON.stringify(validateChain([leaf], ['CA'], 'a.b.shop.example.com', '2026-12-16')) === JSON.stringify(['name_mismatch']); })()" },
+              { name: "a wildcard matches neither the bare domain nor a longer label", check: "(() => { const leaf = { subject: 'x', issuer: 'CA', names: ['*.shop.example.com'], notBefore: '2026-01-01', notAfter: '2027-01-01', isCA: false, signatureValid: true }; return ['shop.example.com', 'evilshop.example.com'].every((h) => JSON.stringify(validateChain([leaf], ['CA'], h, '2026-12-16')) === JSON.stringify(['name_mismatch'])); })()" },
+              { name: "a certificate that is not valid yet is reported", check: "(() => { const leaf = { subject: 'x', issuer: 'CA', names: ['*.shop.example.com'], notBefore: '2026-01-01', notAfter: '2027-01-01', isCA: false, signatureValid: true }; return JSON.stringify(validateChain([leaf], ['CA'], 'cart.shop.example.com', '2025-12-31')) === JSON.stringify(['not_valid_now:0']); })()" },
               { name: "an expired leaf is reported", check: "(() => { const leaf = { subject: 'x', issuer: 'CA', names: ['api.example.com'], notBefore: '2025-01-01', notAfter: '2026-01-01', isCA: false, signatureValid: true }; return JSON.stringify(validateChain([leaf], ['CA'], 'api.example.com', '2026-12-16')) === JSON.stringify(['not_valid_now:0']); })()" },
               { name: "an intermediate that is not a CA and a broken link are both reported", check: "(() => { const leaf = { subject: 'x', issuer: 'Issuing CA', names: ['api.example.com'], notBefore: '2026-01-01', notAfter: '2027-01-01', isCA: false, signatureValid: true }; const mid = { subject: 'Other CA', issuer: 'Root', names: [], notBefore: '2024-01-01', notAfter: '2030-01-01', isCA: false, signatureValid: true }; return JSON.stringify(validateChain([leaf, mid], ['Root'], 'api.example.com', '2026-12-16')) === JSON.stringify(['broken_link:0', 'issuer_not_ca:1']); })()" },
               { name: "an untrusted root and a bad signature are reported", check: "(() => { const leaf = { subject: 'x', issuer: 'Self', names: ['api.example.com'], notBefore: '2026-01-01', notAfter: '2027-01-01', isCA: false, signatureValid: false }; return JSON.stringify(validateChain([leaf], ['Example Root CA'], 'api.example.com', '2026-12-16')) === JSON.stringify(['bad_signature:0', 'untrusted_root']); })()" },
@@ -2382,7 +2447,7 @@ function validateChain(chain, trustedRoots, hostname, now) {
               prompt: "What is the right fix?",
               options: [
                 "Add verify=False, since internal traffic stays on the company network",
-                "Configure the client to trust the company's private root CA and keep verification on",
+                "Trust the company's private root CA in the client and keep verifying",
                 "Switch the call to plain HTTP to avoid certificate issues internally",
                 "Add verify=False but log a warning every time the request runs",
               ],
@@ -2403,6 +2468,7 @@ function validateChain(chain, trustedRoots, hostname, now) {
           ],
           resources: [
             { title: "RFC 5280: X.509 certificate and CRL profile", url: "https://www.rfc-editor.org/rfc/rfc5280", note: "The internet profile of X.509 certificates and path validation" },
+            { title: "CA/Browser Forum Baseline Requirements", url: "https://github.com/cabforum/servercert/blob/main/docs/BR.md", note: "The rules for publicly trusted TLS certificates; section 6.3.2 sets the maximum lifetimes" },
           ],
         },
         {
@@ -2417,7 +2483,7 @@ function validateChain(chain, trustedRoots, hostname, now) {
 
 ## The TLS 1.3 handshake, conceptually
 
-TLS 1.3 (RFC 8446) completes a full handshake in one round trip:
+TLS 1.3 (RFC 9846, which replaced RFC 8446 in July 2026) completes a full handshake in one round trip:
 
 1. **ClientHello:** the client sends supported versions and cipher suites, and a **key share**: an ephemeral (EC)DH public key, often for X25519 or a hybrid post-quantum group.
 2. **ServerHello:** the server picks parameters and sends its own key share. Both sides now compute the shared secret and derive handshake keys with HKDF. Everything after this point is encrypted.
@@ -2515,7 +2581,7 @@ Good TLS is mostly operations: sensible defaults, automation, monitoring and ref
               prompt: "What is the concern?",
               options: [
                 "0-RTT data is sent without any encryption",
-                "Early data can be replayed, so a transfer request could be executed twice",
+                "Early data can be replayed, so a transfer could run twice",
                 "0-RTT disables certificate validation for returning clients",
                 "0-RTT forces the connection back to TLS 1.2",
               ],
@@ -2535,7 +2601,7 @@ Good TLS is mostly operations: sensible defaults, automation, monitoring and ref
             "Client settings matter: never disable certificate verification, and treat 0-RTT data as replayable.",
           ],
           resources: [
-            { title: "RFC 8446: TLS 1.3", url: "https://www.rfc-editor.org/rfc/rfc8446", note: "The TLS 1.3 specification" },
+            { title: "RFC 9846: TLS 1.3", url: "https://www.rfc-editor.org/rfc/rfc9846", note: "The current TLS 1.3 specification" },
             { title: "RFC 6797: HSTS", url: "https://www.rfc-editor.org/rfc/rfc6797", note: "HTTP Strict Transport Security" },
             { title: "OWASP Transport Layer Security Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html", note: "Practical TLS configuration guidance" },
             { title: "Let's Encrypt documentation", url: "https://letsencrypt.org/docs/", note: "Automated certificate issuance and renewal with ACME" },
@@ -2570,7 +2636,7 @@ The JWT Best Current Practices (RFC 8725) exist because many libraries once trus
 claims = jwt.decode(
     token,
     issuer_public_key,
-    algorithms=["EdDSA"],          # pinned; never taken from the token header
+    algorithms=["ES256"],          # pinned; never taken from the token header
     audience="api.example.com",
     issuer="https://id.example.com",
 )
@@ -2589,7 +2655,7 @@ https://files.example.com/download/report-77.pdf?expires=1765900000&sig=3f9a...
 sig = HMAC-SHA256(key, "GET\\n/download/report-77.pdf\\n1765900000")
 \`\`\`
 
-The server recomputes the MAC over the method, path and expiry, compares in constant time and checks the expiry. Everything that affects the decision is inside the MAC; otherwise someone could change the path or extend the expiry. Keep expiry short, because anyone holding the URL can use it until then.
+The server recomputes the MAC over the method, path and expiry, compares in constant time and checks the expiry. Everything that affects the decision is inside the MAC; otherwise someone could change the path or extend the expiry. Keep expiry short, because anyone holding the URL can use it until then. If you need to revoke one link early, add a random link ID inside the MAC and check it against a server-side record; without it, two links to the same file with the same expiry are identical.
 
 ## Replay protection
 
@@ -2618,7 +2684,7 @@ The exercise asks you to implement the claim checks as pure logic. In production
 
 - \`"alg_not_allowed"\` if \`header.alg\` is not exactly \`policy.alg\` (this also rejects \`"none"\`).
 - \`"wrong_issuer"\` if \`claims.iss !== policy.issuer\`.
-- \`"wrong_audience"\` if \`claims.aud\` (a string **or** an array of strings) does not include \`policy.audience\`.
+- \`"wrong_audience"\` if \`claims.aud\` (a string **or** an array of strings) has no entry exactly equal to \`policy.audience\`.
 - \`"expired"\` if \`claims.exp\` is missing or \`now >= claims.exp + policy.leeway\`.
 - \`"not_yet_valid"\` if \`claims.nbf\` is present and \`now < claims.nbf - policy.leeway\`.
 - \`"lifetime_too_long"\` if \`claims.iat\` is present and \`claims.exp - claims.iat > policy.maxLifetime\`.
@@ -2648,11 +2714,12 @@ All tokens in the tests are synthetic objects.`,
               { name: "alg none is rejected", check: "checkToken({ alg: 'none' }, { iss: 'https://id.example.com', aud: 'api.example.com', iat: 1000, exp: 1600 }, { alg: 'ES256', issuer: 'https://id.example.com', audience: 'api.example.com', leeway: 30, maxLifetime: 900 }, 1200).includes('alg_not_allowed')" },
               { name: "an HMAC algorithm is rejected when the policy pins ES256 (algorithm confusion)", check: "JSON.stringify(checkToken({ alg: 'HS256' }, { iss: 'https://id.example.com', aud: 'api.example.com', iat: 1000, exp: 1600 }, { alg: 'ES256', issuer: 'https://id.example.com', audience: 'api.example.com', leeway: 30, maxLifetime: 900 }, 1200)) === JSON.stringify(['alg_not_allowed'])" },
               { name: "audience may be an array; a token for another service is rejected", check: "checkToken({ alg: 'ES256' }, { iss: 'https://id.example.com', aud: ['events.example.com', 'api.example.com'], iat: 1000, exp: 1600 }, { alg: 'ES256', issuer: 'https://id.example.com', audience: 'api.example.com', leeway: 30, maxLifetime: 900 }, 1200).length === 0 && JSON.stringify(checkToken({ alg: 'ES256' }, { iss: 'https://id.example.com', aud: 'events.example.com', iat: 1000, exp: 1600 }, { alg: 'ES256', issuer: 'https://id.example.com', audience: 'api.example.com', leeway: 30, maxLifetime: 900 }, 1200)) === JSON.stringify(['wrong_audience'])" },
+              { name: "a string audience must match exactly, not as a substring", check: "JSON.stringify(checkToken({ alg: 'ES256' }, { iss: 'https://id.example.com', aud: 'api.example.com.other.test', iat: 1000, exp: 1600 }, { alg: 'ES256', issuer: 'https://id.example.com', audience: 'api.example.com', leeway: 30, maxLifetime: 900 }, 1200)) === JSON.stringify(['wrong_audience'])" },
               { name: "expiry respects leeway, and a missing exp is treated as expired", check: "checkToken({ alg: 'ES256' }, { iss: 'https://id.example.com', aud: 'api.example.com', exp: 1600 }, { alg: 'ES256', issuer: 'https://id.example.com', audience: 'api.example.com', leeway: 30, maxLifetime: 900 }, 1620).length === 0 && checkToken({ alg: 'ES256' }, { iss: 'https://id.example.com', aud: 'api.example.com', exp: 1600 }, { alg: 'ES256', issuer: 'https://id.example.com', audience: 'api.example.com', leeway: 30, maxLifetime: 900 }, 1630).includes('expired') && checkToken({ alg: 'ES256' }, { iss: 'https://id.example.com', aud: 'api.example.com' }, { alg: 'ES256', issuer: 'https://id.example.com', audience: 'api.example.com', leeway: 30, maxLifetime: 900 }, 1200).includes('expired')" },
               { name: "edge case: wrong issuer, future nbf and an over-long lifetime are all reported in order", check: "JSON.stringify(checkToken({ alg: 'ES256' }, { iss: 'https://test-id.example.com', aud: 'api.example.com', nbf: 5000, iat: 1000, exp: 90000 }, { alg: 'ES256', issuer: 'https://id.example.com', audience: 'api.example.com', leeway: 30, maxLifetime: 900 }, 1200)) === JSON.stringify(['wrong_issuer', 'not_yet_valid', 'lifetime_too_long'])" },
             ],
             hints: [
-              "Normalise aud with Array.isArray(claims.aud) ? claims.aud : [claims.aud].",
+              "Normalise aud with Array.isArray(claims.aud) ? claims.aud : [claims.aud]. Calling includes on a string would accept a partial match.",
               "Check typeof claims.exp === 'number' before comparing, so a missing exp counts as expired.",
             ],
           },
@@ -2680,7 +2747,7 @@ All tokens in the tests are synthetic objects.`,
               prompt: "A signed download URL includes `expires` and `sig`, but the server computes the HMAC over the path only. What is the flaw?",
               options: [
                 "The URL is too long for some browsers to handle",
-                "Anyone holding the URL can change expires to a later time and the signature still verifies",
+                "Anyone with the URL can extend the expiry",
                 "HMAC cannot be used for URLs because they are public",
                 "The server should encrypt the path rather than sign it",
               ],
@@ -2728,7 +2795,7 @@ const agent = new https.Agent({
             scenario: "During a review you find that an API's JWT verification passes the algorithm from each token's header to the library, and the library supports both RS256 and HS256 with the same configured key.",
             prompt: "What is the main risk?",
             options: [
-              "Algorithm confusion: an attacker may forge HS256 tokens using the RSA public key as the HMAC secret",
+              "Algorithm confusion: forged HS256 tokens keyed with the RSA public key",
               "Performance: verifying two kinds of algorithm doubles CPU use under load",
               "Tokens signed with RS256 will no longer verify after key rotation",
               "The payload of each token will be exposed in plain text to clients",
@@ -2765,7 +2832,7 @@ const agent = new https.Agent({
           {
             type: "fill",
             prompt: "The HTTP response header that tells browsers to use only HTTPS for a site is called ____.",
-            accept: ["Strict-Transport-Security", "strict transport security", "HSTS", "Strict-Transport-Security header"],
+            accept: ["Strict-Transport-Security", "strict transport security", "HSTS", "Strict-Transport-Security header", "HTTP Strict Transport Security", "HTTP Strict Transport Security (HSTS)"],
             explain: "Strict-Transport-Security (HSTS, RFC 6797) prevents later visits being downgraded to HTTP.",
           },
           {
@@ -2785,7 +2852,7 @@ const agent = new https.Agent({
             prompt: "Which combination best protects a webhook endpoint against replayed requests?",
             options: [
               "HTTPS alone, since an attacker cannot read the request in transit",
-              "A signed timestamp with a short window, plus remembering processed event IDs",
+              "A signed timestamp, a short window and a record of event IDs",
               "Rejecting requests whose body is identical to the previous request",
               "Requiring the sender's IP address to match a list of known ranges",
             ],
@@ -2847,7 +2914,7 @@ Plan the response before you need it. When a key is suspected compromised:
 - **Scope it.** Use the inventory to find what the key protects, which systems use it and since when it may have been exposed.
 - **Contain.** Disable or revoke the key for new operations; revoke any certificates for it; rotate dependent credentials.
 - **Replace.** Generate a new key and deploy it, using the key ID to switch over without breaking verifiers.
-- **Recover.** Re-encrypt or re-sign data, invalidate tokens and sessions issued under the old key, and decide which old signatures can still be trusted.
+- **Recover.** Re-encrypt or re-sign data, invalidate tokens and sessions issued under the old key, and decide which old signatures can still be trusted. If a key-encryption key leaked, treat the data keys it wrapped as exposed: generate new data keys and re-encrypt the data. Re-wrapping alone is not enough, because an attacker with the leaked key and an old copy of the wrapped data keys can still unwrap them.
 - **Assess and notify.** Work out what data or actions the exposure enabled, and involve legal and privacy teams on notification duties, which depend on jurisdiction.
 - **Learn.** Fix the root cause, such as a key in a repository or an over-broad permission.
 
@@ -2884,7 +2951,7 @@ Good key management is mostly preparation: an inventory, keys that never leave a
               prompt: "What is the biggest obstacle, and how should future ciphertexts be stored?",
               options: [
                 "Ciphertexts were never encrypted with AEAD, so rotation must wait for a new algorithm",
-                "Without a key ID, verifiers cannot tell which key to use; store a key ID with each ciphertext",
+                "Verifiers cannot tell which key to use; store a key ID with each ciphertext",
                 "Rotation always requires destroying the old key first, so the files must be deleted",
                 "The three services must be merged into one before any key can be rotated",
               ],
@@ -3138,7 +3205,7 @@ Use the eight review questions from this lesson. List the problems you find, exp
               prompt: "What is the most important gap for a reviewer to raise?",
               options: [
                 "The algorithms should be replaced with post-quantum versions now",
-                "It says nothing about keys, nonces, verification, rotation or failure handling",
+                "It omits keys, nonces, verification, rotation and failure handling",
                 "SHA-256 should be replaced with SHA-512 for consistency with AES-256",
                 "TLS 1.3 should be replaced with TLS 1.2 for wider compatibility",
               ],
@@ -3212,18 +3279,18 @@ api_key = secrets.____(32)`,
             prompt: "What should the team do first?",
             options: [
               "Wait for the next scheduled rotation, since only one hour has passed",
-              "Treat the key as compromised: disable it for new use, rotate, re-wrap data keys and assess exposure",
-              "Delete the ticket attachment, which removes the exposure",
-              "Encrypt the exported key file with a password and re-attach it",
+              "Disable the key for new use, replace it, and assess which data keys and data it exposed",
+              "Delete the ticket attachment and confirm that nobody has replied, which ends the exposure",
+              "Re-wrap the data keys under a new key, which makes the exposed key harmless",
             ],
             answer: 1,
             feedback: [
               "Exposure has already happened; waiting extends the window.",
-              "Correct: contain, rotate and recover, and involve the incident process to assess what the key protected.",
+              "Correct: contain, replace and assess. Any data key an attacker could have unwrapped is compromised too, so generate new data keys and re-encrypt that data.",
               "Others may already have downloaded it; deletion does not undo exposure.",
-              "The key must be replaced, not re-protected.",
+              "Re-wrapping suits routine rotation, but it leaves the data keys unchanged. Anyone with the exposed key and an old copy of the wrapped data keys can still unwrap them.",
             ],
-            explain: "A disclosed key is compromised. Follow the key-compromise response: scope, contain, replace, recover, assess and learn.",
+            explain: "A disclosed key is compromised, and so are the data keys it could unwrap. Follow the key-compromise response: scope, contain, replace, recover, assess and learn.",
           },
           {
             type: "multi",
@@ -3252,14 +3319,14 @@ api_key = secrets.____(32)`,
               "Session tokens generated with Math.random()",
               "A user can view another user's order by changing the order ID",
               "Passwords hashed with unsalted MD5",
-              "TLS certificate validation disabled in an API client",
+              "Customer passwords sent to the server over plain HTTP",
             ],
             answer: 1,
             feedback: [
               "This is weak randomness for a security value: a cryptographic failure.",
               "Correct: this is broken access control (A01). Encryption would not fix it.",
               "This is a fast, unsalted, broken hash for passwords: a cryptographic failure.",
-              "Disabled certificate validation is cryptographic misuse.",
+              "Sending sensitive data without encryption in transit is a core A04 failure (CWE-319).",
             ],
             explain: "Cryptographic failures concern missing, weak or misused cryptography. Authorisation flaws are a different category.",
           },
@@ -3313,7 +3380,7 @@ def fetch_virus_scan_result(url):
 ## What to produce
 
 1. **A design document** covering: a threat model for the feature (assets, adversaries, trust boundaries); a key hierarchy (per-file data keys, wrapping keys, KMS keys, any per-user or per-team keys) with a diagram; algorithm choices with justification (AEAD, MAC or signatures, password hashing if relevant, TLS); a nonce strategy with usage limits; how sharing with a teammate and sharing by link each work; key rotation, revocation of a share, and a key-compromise response plan; logging and monitoring; and a note on post-quantum considerations given the ten-year confidentiality requirement.
-2. **A small Python prototype on your own machine.** Use the standard library for what it supports: an HMAC-SHA256-authenticated manifest (file ID, owner, data-key ID, nonce, expiry) verified with \`hmac.compare_digest\`, share-link tokens from \`secrets\`, signed link verification with expiry, and a PBKDF2-based key-derivation step clearly labelled **teaching-only** with a comment that production needs far higher cost or Argon2id. For real file encryption, use a vetted library such as the \`cryptography\` package's \`AESGCM\` or libsodium bindings. **Do not build a cipher from hashlib or XOR.**
+2. **A small Python prototype on your own machine.** Use the standard library for what it supports: an HMAC-SHA256-authenticated manifest (file ID, owner, data-key ID, nonce, expiry) verified with \`hmac.compare_digest\`, random share-link IDs from \`secrets\`, signed link verification with expiry and link ID, and a PBKDF2 hash, stored with its salt, that checks an optional password on a share link, clearly labelled **teaching-only** with a comment that production needs far higher cost or Argon2id. File encryption is required: use a vetted library, either the \`cryptography\` package's \`AESGCM\` (as in the module 3 practice) or libsodium bindings, with the file ID and key ID as associated data. A locally generated key can stand in for the KMS key. **Do not build a cipher from hashlib or XOR.**
 3. **Known-answer and behaviour tests:** published vectors for SHA-256 and HMAC-SHA256 (such as those used in this course), round-trip tests, and tamper tests showing that a modified manifest, ciphertext, associated data or expired link is rejected.
 4. **A review of the flawed snippet** that names each problem, explains why it matters, rates its severity and gives the fix.
 
@@ -3325,9 +3392,9 @@ Everything runs on synthetic data on your own machine. Do not upload real person
       "The key hierarchy uses envelope encryption with a fresh data key per file, wrapping under a KMS-held key, and a key identifier stored with every ciphertext",
       "Every algorithm choice is justified: AEAD for file contents, HMAC or signatures for manifests and links, CSPRNG tokens, and TLS 1.3 (or modern TLS 1.2) with verification on",
       "The nonce strategy guarantees uniqueness per key and states a usage limit or rotation trigger",
-      "Sharing by link includes an expiry inside the MAC, constant-time verification and a way to revoke a single link",
-      "The rotation and key-compromise plan covers scope, containment, replacement, re-wrapping or re-encryption, and assessment of exposure",
-      "The prototype runs locally on synthetic data, passes known-answer and tamper tests, and labels any teaching-only parameters",
+      "Sharing by link includes a random link ID and an expiry inside the MAC, constant-time verification and a way to revoke a single link",
+      "The rotation and key-compromise plan covers scope, containment, replacement, assessment of exposure, and recovery: re-wrapping for routine rotation, and new data keys with re-encryption where a wrapping key leaked",
+      "The prototype runs locally on synthetic data, encrypts and decrypts files with a vetted AEAD library, passes known-answer and tamper tests, and labels any teaching-only parameters",
       "The review of the flawed snippet identifies at least six distinct problems with a fix for each",
     ],
     milestones: [
@@ -3358,9 +3425,9 @@ Everything runs on synthetic data on your own machine. Do not upload real person
         description: "Specify how sharing works, how shares are revoked, how keys rotate, and what happens if a key leaks.",
         checks: [
           "Teammate sharing is enforced by authorisation checks and KMS permissions, not by handing out keys",
-          "Share links carry an expiry and an HMAC over method, path and expiry, verified in constant time, and can be revoked individually",
+          "Share links carry a random link ID, an expiry and an HMAC over method, path, link ID and expiry, verified in constant time; the link ID is stored server-side so one link can be revoked",
           "Rotation keeps old key versions for decryption until data is re-wrapped",
-          "The compromise plan covers scope, contain, replace, recover, assess and learn",
+          "The compromise plan covers scope, contain, replace, recover, assess and learn, and says when data keys must be replaced rather than only re-wrapped",
           "A post-quantum note explains why key exchange in transit is the priority for ten-year confidentiality",
         ],
       },
@@ -3370,9 +3437,10 @@ Everything runs on synthetic data on your own machine. Do not upload real person
         description: "Build the local Python prototype and its tests.",
         checks: [
           "Known-answer tests for SHA-256 and HMAC-SHA256 pass",
-          "Tamper tests show modified manifests, modified ciphertexts and expired or altered links are rejected",
+          "A file encrypts and decrypts back to the original bytes",
+          "Tamper tests show modified manifests, modified ciphertexts, modified associated data and expired or altered links are rejected",
           "Tokens and nonces come only from secrets or os.urandom, and any PBKDF2 parameters are labelled teaching-only",
-          "No homemade cipher is present; real encryption, if included, uses a vetted library",
+          "No homemade cipher is present; file encryption uses a vetted library",
         ],
       },
       {
@@ -3398,6 +3466,11 @@ Everything runs on synthetic data on your own machine. Do not upload real person
         expected: "Verification fails, using hmac.compare_digest, and the prototype refuses to use the manifest.",
       },
       {
+        name: "Tampered file",
+        steps: "Encrypt a small synthetic file and decrypt it. Then change one ciphertext byte and decrypt again. Then restore the byte and decrypt with a different file ID as associated data.",
+        expected: "The first decryption returns the original bytes; the other two fail the tag check and return no plaintext.",
+      },
+      {
         name: "Expired and altered share links",
         steps: "Create a share link that expires in 60 seconds. Verify it immediately, then verify it with a simulated time 61 seconds later, then verify a copy whose expiry value you increased.",
         expected: "The first verification succeeds; the expired and the altered links are both rejected.",
@@ -3405,7 +3478,7 @@ Everything runs on synthetic data on your own machine. Do not upload real person
       {
         name: "Leaked KMS key walk-through",
         steps: "Using only your design document, explain what happens if the KMS key that wraps file data keys is reported exposed.",
-        expected: "Your plan scopes affected files through key IDs, disables the key for new wrapping, creates a new key version, re-wraps data keys, assesses exposure using KMS audit logs and involves privacy and legal teams on notification.",
+        expected: "Your plan scopes affected files through key IDs, disables the key for new wrapping, creates a new key version and assesses exposure using KMS audit logs. It re-wraps only data keys that cannot have been unwrapped, generates new data keys and re-encrypts files whose wrapped keys may have been obtained, and involves privacy and legal teams on notification.",
       },
     ],
     rubric: [
@@ -3436,9 +3509,9 @@ Everything runs on synthetic data on your own machine. Do not upload real person
       {
         criterion: "Prototype and tests",
         levels: {
-          excellent: "Prototype runs locally, known-answer and tamper tests pass, teaching-only parts are labelled, and no homemade cipher is present.",
-          proficient: "Prototype runs and has known-answer tests; tamper tests are partial.",
-          developing: "Prototype is missing, untested or contains homemade cryptography.",
+          excellent: "Prototype runs locally, files are encrypted with a vetted AEAD library, known-answer, round-trip and tamper tests pass, and teaching-only parts are labelled.",
+          proficient: "Prototype runs, encrypts files with a vetted library and has known-answer tests; tamper tests are partial.",
+          developing: "Prototype is missing, untested, leaves out file encryption or contains homemade cryptography.",
         },
       },
       {

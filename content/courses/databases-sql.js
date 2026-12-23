@@ -659,16 +659,16 @@ Standard SQL and PostgreSQL reject a \`SELECT\` alias in \`WHERE\`, because \`WH
             type: "code",
             language: "sql",
             dataset: "shop",
-            title: "Fix the gift filter",
-            prompt: `The shop wants a list of gift ideas: products in the **Pens** or **Accessories** category that cost **less than 20**.
+            title: "Fix the writing-gifts filter",
+            prompt: `The shop wants a list of low-cost writing gifts: products in the **Pens** or **Notebooks** category that cost **less than 20**.
 
 The starter query runs, but it returns an item that breaks the price limit. Fix it so it returns the \`name\` and \`price\` of exactly the right products.`,
-            starter: "SELECT name, price\nFROM products\nWHERE category = 'Pens' OR category = 'Accessories' AND price < 20;",
-            solution: "SELECT name, price FROM products WHERE (category = 'Pens' OR category = 'Accessories') AND price < 20;",
+            starter: "SELECT name, price\nFROM products\nWHERE category = 'Pens' OR category = 'Notebooks' AND price < 20;",
+            solution: "SELECT name, price FROM products WHERE (category = 'Pens' OR category = 'Notebooks') AND price < 20;",
             hints: [
               "Run the starter and find the row that should not be there. Why did it qualify?",
               "AND is applied before OR. Which conditions should be grouped together?",
-              "Wrap the two category tests in parentheses, or use category IN ('Pens', 'Accessories').",
+              "Wrap the two category tests in parentheses, or use category IN ('Pens', 'Notebooks').",
             ],
           },
           check: [
@@ -942,13 +942,13 @@ Whenever a column can be NULL, ask of every condition that uses it: "what happen
           ],
           exercise: {
             type: "predict",
-            title: "How many students are not in Leeds?",
+            title: "How many grades are not 90?",
             language: "sql",
-            code: "SELECT name\nFROM students\nWHERE city <> 'Leeds';",
-            prompt: "The students table has 10 rows. Exactly one student lives in Leeds, and exactly one student's city is NULL. How many rows does this query return? Answer with a number.",
-            accept: ["8", "8 rows", "eight"],
+            code: "SELECT id\nFROM enrollments\nWHERE grade <> 90;",
+            prompt: "The enrollments table has 18 rows. Exactly five have a NULL grade, and exactly one has a grade of 90. How many rows does this query return? Answer with a number.",
+            accept: ["12", "12 rows", "twelve"],
             explain:
-              "Nine students are not recorded as living in Leeds, but one of them has a NULL city. NULL <> 'Leeds' is unknown, not true, so WHERE drops that row too, leaving 8. Add OR city IS NULL to keep it.",
+              "Seventeen rows are not recorded as 90, but five of them have a NULL grade. NULL <> 90 is unknown, not true, so WHERE drops those rows too, leaving 12. Add OR grade IS NULL to keep them.",
           },
           check: [
             {
@@ -1166,7 +1166,7 @@ An aggregate query without \`GROUP BY\` returns one row, so what should this mea
 SELECT name, MAX(price) FROM products;
 \`\`\`
 
-There are seven names but only one result row. Standard SQL, and PostgreSQL, reject the query because \`name\` is neither aggregated nor grouped. SQLite accepts it as a "bare column" extension and, with \`MAX\`, takes the name from the row holding the maximum. That is convenient, but it does not port to other databases, and with other aggregates the chosen row is arbitrary. To find the most expensive product portably, sort instead: \`ORDER BY price DESC LIMIT 1\`. The next lesson shows how to get one summary row per *group*.`,
+There are seven names but only one result row. Standard SQL, and PostgreSQL, reject the query because \`name\` is neither aggregated nor grouped. SQLite accepts it as a "bare column" extension and, with \`MAX\`, takes the name from the row holding the maximum. SQLite does the same with \`MIN\`, taking the row that holds the minimum. That is convenient, but it does not port to other databases, and with aggregates other than \`MIN\` and \`MAX\` the chosen row is arbitrary. To find the most expensive product portably, sort instead: \`ORDER BY price DESC LIMIT 1\`. The next lesson shows how to get one summary row per *group*.`,
           keyTerms: [
             { term: "Aggregate function", definition: "A function such as COUNT, SUM, AVG, MIN or MAX that combines many rows into one value." },
             { term: "COUNT(*)", definition: "Counts rows, including rows that contain NULLs." },
@@ -1327,16 +1327,16 @@ Computer Science (11 credits) comes first, then Mathematics (6) and Design (2).
             type: "code",
             language: "sql",
             dataset: "shop",
-            title: "Repeat customers",
-            prompt: `List customers who have **at least two orders that were not cancelled**.
+            title: "Well-stocked budget categories",
+            prompt: `Find the categories that hold **more than 30 units** of stock, counting **only products priced under 20**.
 
-Return two columns: \`customer_id\` and the number of their non-cancelled orders. One customer has two orders in total but one is cancelled; they must not appear.`,
-            starter: "SELECT customer_id, COUNT(*)\nFROM orders\nGROUP BY customer_id;",
-            solution: "SELECT customer_id, COUNT(*) FROM orders WHERE status <> 'cancelled' GROUP BY customer_id HAVING COUNT(*) >= 2;",
+Return two columns: \`category\` and the total \`stock\` of its products under 20. One category passes 30 only if its expensive product is included; it must not appear.`,
+            starter: "SELECT category, SUM(stock)\nFROM products\nGROUP BY category;",
+            solution: "SELECT category, SUM(stock) FROM products WHERE price < 20 GROUP BY category HAVING SUM(stock) > 30;",
             hints: [
-              "Cancelled orders should be removed before counting. Which clause runs before GROUP BY?",
-              "Filtering on COUNT(*) has to happen after grouping.",
-              "Add WHERE status <> 'cancelled' and HAVING COUNT(*) >= 2.",
+              "Expensive products should be removed before adding up. Which clause runs before GROUP BY?",
+              "Filtering on SUM(stock) has to happen after grouping.",
+              "Add WHERE price < 20 and HAVING SUM(stock) > 30.",
             ],
           },
           check: [
@@ -1474,16 +1474,16 @@ Before trusting a join, predict how many rows it should return. Joining enrollme
             type: "code",
             language: "sql",
             dataset: "school",
-            title: "Who is taking Databases?",
-            prompt: `List everyone enrolled in the course with code **CS310**, in any term.
+            title: "Who is taking Calculus?",
+            prompt: `List everyone enrolled in the course with code **MA101**, in any term.
 
 Return two columns: the student's \`name\` and the enrollment's \`term\`. Filter by the course **code**, not by its id.`,
             starter: "SELECT s.name, e.term\nFROM enrollments AS e\nJOIN students AS s ON s.id = e.student_id;",
-            solution: "SELECT s.name, e.term FROM enrollments AS e JOIN students AS s ON s.id = e.student_id JOIN courses AS c ON c.id = e.course_id WHERE c.code = 'CS310';",
+            solution: "SELECT s.name, e.term FROM enrollments AS e JOIN students AS s ON s.id = e.student_id JOIN courses AS c ON c.id = e.course_id WHERE c.code = 'MA101';",
             hints: [
               "The course code lives in the courses table, so you need a third table.",
               "Join courses on c.id = e.course_id.",
-              "Then filter with WHERE c.code = 'CS310'.",
+              "Then filter with WHERE c.code = 'MA101'.",
             ],
           },
           check: [
@@ -1634,16 +1634,16 @@ Before you aggregate a joined result, say what **one row** represents: "one row 
             type: "code",
             language: "sql",
             dataset: "school",
-            title: "Enrollments per student, including none",
-            prompt: `Produce a list of **every** student and how many enrollments they have. Students with no enrollments must appear with **0**.
+            title: "Spring enrollments per student, including none",
+            prompt: `Produce a list of **every** student and how many enrollments they have in the \`2026-spring\` term. Students with none that term must appear with **0**.
 
-Return two columns: the student's \`name\` and their enrollment count.`,
-            starter: "SELECT s.name, COUNT(*)\nFROM students AS s\nJOIN enrollments AS e ON e.student_id = s.id\nGROUP BY s.id, s.name;",
-            solution: "SELECT s.name, COUNT(e.id) FROM students AS s LEFT JOIN enrollments AS e ON e.student_id = s.id GROUP BY s.id, s.name;",
+Return two columns: the student's \`name\` and their spring enrollment count.`,
+            starter: "SELECT s.name, COUNT(*)\nFROM students AS s\nJOIN enrollments AS e ON e.student_id = s.id\nWHERE e.term = '2026-spring'\nGROUP BY s.id, s.name;",
+            solution: "SELECT s.name, COUNT(e.id) FROM students AS s LEFT JOIN enrollments AS e ON e.student_id = s.id AND e.term = '2026-spring' GROUP BY s.id, s.name;",
             hints: [
-              "One student has no enrollments, and an inner join drops her.",
-              "Switch to LEFT JOIN so every student is kept.",
-              "COUNT(*) would count her row of NULLs as 1. Count a column from the enrollments table instead.",
+              "Most students have no spring enrollment, and the starter drops them all.",
+              "Switch to LEFT JOIN, and move the term test from WHERE into ON.",
+              "COUNT(*) would count a row of NULLs as 1. Count a column from the enrollments table instead.",
             ],
           },
           check: [
@@ -1922,10 +1922,18 @@ Return two columns, the course \`code\` and \`title\`. Use \`NOT EXISTS\` with a
             explain: "Either count at the right grain with DISTINCT or avoid joining tables that multiply rows.",
           },
           {
-            type: "fill",
-            prompt: "Conditions that filter groups using aggregate functions belong in the ____ clause.",
-            accept: ["HAVING", "having"],
-            explain: "HAVING runs after GROUP BY and can use aggregates; WHERE runs before grouping.",
+            type: "scenario",
+            scenario: "A query labels grades with CASE WHEN grade >= 60 THEN 'pass' WHEN grade >= 85 THEN 'high' ELSE 'below pass' END. One enrollment has a grade of 93.",
+            prompt: "Which label does that enrollment get?",
+            options: ["pass", "high", "below pass", "NULL"],
+            answer: 0,
+            feedback: [
+              "Correct: CASE stops at the first true branch, and 93 >= 60 is true.",
+              "The 85 branch is true as well, but it is never reached because an earlier branch already matched. Put the stricter test first.",
+              "ELSE applies when no WHEN branch is true, and here the first one is.",
+              "CASE returns NULL when nothing matches and there is no ELSE. Here a branch matches.",
+            ],
+            explain: "CASE returns the result of the first true WHEN, so order branches from the strictest test to the loosest.",
           },
           {
             type: "code",
@@ -2051,16 +2059,16 @@ Many applications avoid deleting important records at all. Instead they mark the
             type: "code",
             language: "sql",
             dataset: "shop",
-            title: "Raise pen prices, and only pen prices",
-            prompt: `Prices for the **Pens** category are going up by **10%**. No other product should change.
+            title: "Raise accessory prices, and only those",
+            prompt: `Prices for the **Accessories** category are going up by **20%**. No other product should change.
 
 The starter statement has a serious problem. Fix it. Your result is checked by reading every product's price afterwards.`,
-            starter: "UPDATE products\nSET price = price * 1.1;",
-            solution: "UPDATE products SET price = price * 1.1 WHERE category = 'Pens';",
+            starter: "UPDATE products\nSET price = price * 1.2;",
+            solution: "UPDATE products SET price = price * 1.2 WHERE category = 'Accessories';",
             verify: "SELECT id, price FROM products ORDER BY id;",
             hints: [
               "How many rows would the starter change? Try the equivalent SELECT first.",
-              "Add a WHERE clause that matches only the Pens category.",
+              "Add a WHERE clause that matches only the Accessories category.",
             ],
           },
           check: [
@@ -2156,7 +2164,7 @@ CREATE TABLE orders (
 );
 \`\`\`
 
-A typo such as \`'shiped'\` is now impossible to store. Because SQLite's column types are flexible, \`CHECK\` is also how you guarantee, for example, that a price is a non-negative number: \`CHECK (price >= 0)\`.
+A typo such as \`'shiped'\` is now impossible to store. Because SQLite's column types are flexible, a range check alone does not keep text out. SQLite treats any text as greater than any number, so \`CHECK (price >= 0)\` accepts \`'twelve'\`. To require a non-negative number, write \`CHECK (typeof(price) IN ('integer','real') AND price >= 0)\`, or declare the table \`STRICT\`. PostgreSQL rejects the text because of the column type.
 
 A \`CHECK\` condition that evaluates to NULL counts as **passing**. \`CHECK (grade BETWEEN 0 AND 100)\` still allows a NULL grade. Add \`NOT NULL\` when a value is required.
 
@@ -2185,7 +2193,7 @@ Remember the SQLite dialect note: foreign keys are only enforced after \`PRAGMA 
 
 ## Adding constraints later
 
-Constraints are easiest to add when you create a table. Adding them to a table full of existing, messy data means cleaning the data first, because a new constraint cannot hold if current rows already break it. SQLite's \`ALTER TABLE\` is limited: it can add, rename and drop columns, but it cannot add a constraint to columns that already exist, so changing constraints usually means creating a new table and copying the data across. PostgreSQL can add constraints in place with \`ALTER TABLE ... ADD CONSTRAINT\`. Designing constraints up front is far cheaper.`,
+Constraints are easiest to add when you create a table. Adding them to a table full of existing, messy data means cleaning the data first, because a new constraint cannot hold if current rows already break it. SQLite's \`ALTER TABLE\` is limited. Since version 3.53.0 (2026) it can add and remove \`NOT NULL\` and \`CHECK\` constraints, but adding or removing a \`UNIQUE\`, primary key or foreign key still means creating a new table and copying the data across. Older versions, including the one in this course's lab, cannot change constraints on existing columns at all. PostgreSQL can add constraints in place with \`ALTER TABLE ... ADD CONSTRAINT\`. Designing constraints up front is far cheaper.`,
           keyTerms: [
             { term: "Constraint", definition: "A rule declared in the schema that the database enforces on every change." },
             { term: "CHECK", definition: "A constraint requiring a condition on the row's values to hold." },
@@ -2206,10 +2214,10 @@ Constraints are easiest to add when you create a table. Adding them to a table f
 
 Then insert two reviews: product 4 rated 5 with the comment \`Writes beautifully\`, and product 7 rated 4 with no comment.
 
-The checker reads the reviews back and inspects your table definition for NOT NULL, CHECK and REFERENCES.`,
+The checker reads the reviews back, then tries some invalid rows.`,
             starter: "CREATE TABLE reviews (\n  id INTEGER PRIMARY KEY,\n  product_id INTEGER,\n  rating INTEGER,\n  comment TEXT\n);\n\nINSERT INTO reviews (product_id, rating, comment)\nVALUES (4, 5, 'Writes beautifully'), (7, 4, NULL);",
             solution: "CREATE TABLE reviews (id INTEGER PRIMARY KEY, product_id INTEGER NOT NULL REFERENCES products(id), rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5), comment TEXT);\nINSERT INTO reviews (product_id, rating, comment) VALUES (4, 5, 'Writes beautifully'), (7, 4, NULL);",
-            verify: "SELECT r.product_id, r.rating, r.comment, (SELECT sql LIKE '%NOT NULL%' AND sql LIKE '%CHECK%' AND sql LIKE '%REFERENCES%' FROM sqlite_master WHERE type = 'table' AND name = 'reviews') AS has_rules FROM reviews AS r ORDER BY r.product_id",
+            verify: "SELECT 1; INSERT OR IGNORE INTO reviews (product_id, rating) VALUES (1, 0), (1, 1), (1, 5), (1, 6), (2, NULL), (NULL, 3); SELECT r.product_id, r.rating, r.comment, (SELECT COUNT(*) FROM pragma_foreign_key_list('reviews') WHERE \"table\" = 'products') AS has_fk FROM (SELECT 1) LEFT JOIN reviews AS r ON 1 ORDER BY r.product_id, r.rating",
             hints: [
               "Constraints go after the column type, for example product_id INTEGER NOT NULL REFERENCES products(id).",
               "A range check looks like CHECK (rating BETWEEN 1 AND 5).",
@@ -2243,14 +2251,14 @@ The checker reads the reviews back and inspects your table definition for NOT NU
                 "(11, NULL, 'kofi@example.edu', 1, 'Kumasi')",
                 "(12, 'Lena Fischer', 'lena@example.edu', 5, 'Graz')",
                 "(13, 'Maya Ito', 'maya@example.edu', 2, NULL)",
-                "(3, 'Noor Ali', 'noor@example.edu', 1, 'Doha')",
+                "(1, 'Noor Ali', 'noor@example.edu', 1, 'Doha')",
               ],
               answers: [0, 1, 3],
               feedback: [
                 "Correct: name is NOT NULL.",
                 "Correct: year must be between 1 and 4.",
                 "This is valid: city may be NULL.",
-                "Correct: id 3 already belongs to Chen Wei, and the primary key must be unique.",
+                "Correct: id 1 already belongs to Amara Okafor, and the primary key must be unique.",
               ],
               explain: "Each rejected row breaks one declared rule: NOT NULL, CHECK or the primary key's uniqueness.",
             },
@@ -2335,16 +2343,21 @@ Each table describes one kind of thing. Each row has a stable primary key. Each 
             type: "code",
             language: "sql",
             dataset: "shop",
-            title: "Units sold through a junction table",
-            prompt: `Use the \`order_items\` junction table to report how many units of each product have been sold.
+            title: "Design songs and playlists",
+            prompt: `A music app needs to record which songs are on which playlists. A playlist holds several songs, and a song can be on several playlists. Design three tables:
 
-Return two columns: the product \`name\` and the **total quantity** sold. Do **not** count items from **cancelled** orders. Every product has at least one non-cancelled sale.`,
-            starter: "SELECT p.name, SUM(oi.quantity)\nFROM products AS p\nJOIN order_items AS oi ON oi.product_id = p.id\nGROUP BY p.id, p.name;",
-            solution: "SELECT p.name, SUM(oi.quantity) FROM products AS p JOIN order_items AS oi ON oi.product_id = p.id JOIN orders AS o ON o.id = oi.order_id WHERE o.status <> 'cancelled' GROUP BY p.id, p.name;",
+- \`songs\`: \`id\` integer primary key, \`title\` text, required
+- \`playlists\`: \`id\` integer primary key, \`name\` text, required
+- \`playlist_songs\`: \`playlist_id\` and \`song_id\`, both required, each a **foreign key** to its table, with the **pair** as the primary key
+
+Then insert song 1 \`Harbour Lights\`, song 2 \`Paper Boats\` and playlist 1 \`Evening Run\`, and put both songs on the playlist. The checker reads the links back, with the number of required columns and primary key columns in \`playlist_songs\`.`,
+            starter: "CREATE TABLE songs (\n  id INTEGER PRIMARY KEY,\n  title TEXT NOT NULL\n);\n\nCREATE TABLE playlists (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL\n);\n\n-- create playlist_songs, then insert the rows\n",
+            solution: "CREATE TABLE songs (id INTEGER PRIMARY KEY, title TEXT NOT NULL);\nCREATE TABLE playlists (id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE playlist_songs (playlist_id INTEGER NOT NULL REFERENCES playlists(id), song_id INTEGER NOT NULL REFERENCES songs(id), PRIMARY KEY (playlist_id, song_id));\nINSERT INTO songs (id, title) VALUES (1, 'Harbour Lights'), (2, 'Paper Boats');\nINSERT INTO playlists (id, name) VALUES (1, 'Evening Run');\nINSERT INTO playlist_songs (playlist_id, song_id) VALUES (1, 1), (1, 2);",
+            verify: "SELECT p.name, s.title, (SELECT COUNT(DISTINCT \"table\") FROM pragma_foreign_key_list('playlist_songs') WHERE \"table\" IN ('playlists', 'songs')) AS linked_tables, (SELECT COUNT(*) FROM pragma_table_info('playlist_songs') WHERE \"notnull\" = 1) AS required_columns, (SELECT COUNT(*) FROM pragma_table_info('playlist_songs') WHERE pk > 0) AS key_columns, (SELECT COUNT(*) FROM playlist_songs) AS links FROM (SELECT 1) LEFT JOIN playlist_songs AS ps ON 1 LEFT JOIN playlists AS p ON p.id = ps.playlist_id LEFT JOIN songs AS s ON s.id = ps.song_id ORDER BY p.name, s.title",
             hints: [
-              "Order status lives in the orders table, which the starter does not join.",
-              "Join orders on o.id = oi.order_id.",
-              "Filter with WHERE o.status <> 'cancelled' before grouping.",
+              "playlist_songs holds one row for each pairing of a playlist with a song.",
+              "A key over two columns goes after the column list: PRIMARY KEY (playlist_id, song_id). In SQLite the key doesn't make its columns required, so each one still needs NOT NULL.",
+              "Each link column needs REFERENCES, for example playlist_id INTEGER NOT NULL REFERENCES playlists(id).",
             ],
           },
           check: [
@@ -2416,10 +2429,10 @@ Return two columns: the product \`name\` and the **total quantity** sold. Do **n
             type: "debug",
             language: "sql",
             prompt: "This table should require every product to have a non-negative price. Click the line that fails to enforce that rule.",
-            code: "CREATE TABLE products (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  price REAL CHECK (price >= 0),\n  stock INTEGER NOT NULL DEFAULT 0\n);",
+            code: "CREATE TABLE products (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  price REAL CHECK (price >= 0),\n  stock INTEGER NOT NULL DEFAULT 0\n) STRICT;",
             answerLine: 4,
             fix: "  price REAL NOT NULL CHECK (price >= 0),",
-            explain: "A CHECK that evaluates to NULL passes, so without NOT NULL a product could have no price at all.",
+            explain: "STRICT stops text being stored in price. NOT NULL is still needed because a CHECK that evaluates to NULL passes, so a product could have no price at all.",
           },
           {
             type: "single",
@@ -2551,7 +2564,7 @@ Add an index when you have a frequent, slow query that filters, joins or sorts o
 
 - **Tiny tables.** Scanning a few hundred rows is already fast; the planner may ignore the index.
 - **Unselective conditions.** If a condition matches most of the table, such as \`status <> 'cancelled'\`, reading the index and then most rows is no cheaper than a scan.
-- **Leading wildcards.** \`LIKE '%notebook'\` cannot use an ordinary index, because the index is sorted by the *start* of the text.
+- **Leading wildcards.** \`LIKE '%notebook'\` cannot use an ordinary index, because the index is sorted by the *start* of the text. In SQLite even \`LIKE 'notebook%'\` needs an index declared \`COLLATE NOCASE\` by default, because \`LIKE\` ignores case.
 - **Wrapped columns.** \`WHERE lower(email) = 'ben@example.edu'\` cannot use a plain index on \`email\`, because the index stores \`email\`, not \`lower(email)\`. SQLite and PostgreSQL support *expression indexes* for this case.
 
 ## Multi-column indexes
@@ -2580,17 +2593,17 @@ Find the slow query, read its plan, add one index, then read the plan again. An 
           exercise: {
             type: "code",
             language: "sql",
-            dataset: "school",
-            title: "Index the enrollments foreign key",
-            prompt: `The school's app constantly looks up enrollments by student, and joins \`enrollments\` to \`students\`. Create an index named \`idx_enrollments_student\` on the \`student_id\` column of \`enrollments\`.
+            dataset: "shop",
+            title: "Index the order items by product",
+            prompt: `The shop often asks which orders contain a given product. The primary key of \`order_items\` starts with \`order_id\`, so it does not help a search by product. Create an index named \`idx_order_items_product\` on the \`product_id\` column of \`order_items\`.
 
-The checker confirms that the index exists on the right table and column. Afterwards, try \`EXPLAIN QUERY PLAN SELECT * FROM enrollments WHERE student_id = 3;\` in the SQL lab to compare the plan with and without the index. Put the \`CREATE INDEX\` and the \`EXPLAIN QUERY PLAN\` in the same run, because each run starts from a fresh copy of the database.`,
+The checker confirms that the index is on the right table and starts with the right column. Afterwards, try \`EXPLAIN QUERY PLAN SELECT * FROM order_items WHERE product_id = 3;\` in the SQL lab to compare the plan with and without the index. Put the \`CREATE INDEX\` and the \`EXPLAIN QUERY PLAN\` in the same run, because each run starts from a fresh copy of the database.`,
             starter: "-- Create the index here\n",
-            solution: "CREATE INDEX idx_enrollments_student ON enrollments (student_id);",
-            verify: "SELECT name, tbl_name FROM sqlite_master WHERE type = 'index' AND name = 'idx_enrollments_student' AND sql LIKE '%student_id%'",
+            solution: "CREATE INDEX idx_order_items_product ON order_items (product_id);",
+            verify: "SELECT name FROM pragma_index_info('idx_order_items_product') WHERE seqno = 0 AND name = 'product_id' AND (SELECT tbl_name FROM sqlite_master WHERE type = 'index' AND name = 'idx_order_items_product') = 'order_items'",
             hints: [
               "The syntax is CREATE INDEX index_name ON table_name (column_name);",
-              "Use exactly the name idx_enrollments_student so the checker can find it.",
+              "Use exactly the name idx_order_items_product so the checker can find it.",
             ],
           },
           check: [
@@ -2690,7 +2703,7 @@ COMMIT;
 - \`COMMIT\` makes every change since \`BEGIN\` permanent and visible to others.
 - \`ROLLBACK\` instead discards every change since \`BEGIN\`, as if none had happened.
 
-If a statement fails in between, for example on a constraint violation, or your own check finds a problem, the application issues \`ROLLBACK\`. A failed statement does not end the transaction by itself: if a script carries on to \`COMMIT\`, the statements that did succeed are committed. When you run scripts in the sqlite3 shell, start them with \`.bail on\` so an error stops the script before \`COMMIT\` (the capstone setup shows this). If the program or machine crashes before \`COMMIT\`, the database rolls the unfinished transaction back automatically the next time it opens. This is **atomicity**, the A in ACID, in action.
+If a statement fails in between, for example on a constraint violation, or your own check finds a problem, the application issues \`ROLLBACK\`. A failed statement does not end the transaction by itself: if a script carries on to \`COMMIT\`, the statements that did succeed are committed. SQLite and MySQL behave this way; PostgreSQL instead marks the whole transaction as failed, and \`COMMIT\` then rolls it back. When you run scripts in the sqlite3 shell, start them with \`.bail on\` so an error stops the script before \`COMMIT\` (the capstone setup shows this). If the program or machine crashes before \`COMMIT\`, the database rolls the unfinished transaction back automatically the next time it opens. This is **atomicity**, the A in ACID, in action.
 
 ## Autocommit
 
@@ -2748,20 +2761,20 @@ If several changes only make sense together, put them in one transaction. If a c
             type: "code",
             language: "sql",
             dataset: "shop",
-            title: "Place an order atomically",
-            prompt: `Sven Lund (customer 6) orders **one Desk lamp** (product 5). Record the whole order in **one transaction**:
+            title: "Place a two-line order atomically",
+            prompt: `Rosa Delgado (customer 5) orders **two rolls of Washi tape** (product 7) and **one Pencil case** (product 6). Record the whole order in **one transaction**:
 
-1. insert order \`9\` for customer \`6\`, dated \`'2025-10-20'\`, with status \`'pending'\`;
-2. insert the order line: order 9, product 5, quantity 1;
-3. reduce the desk lamp's stock by 1;
+1. insert order \`9\` for customer \`5\`, dated \`'2025-10-21'\`, with status \`'pending'\`;
+2. insert both order lines for order 9;
+3. reduce the stock of each product by the quantity ordered;
 
-then commit. The checker reads the order back with its item and the product's remaining stock.`,
-            starter: "BEGIN;\n\nINSERT INTO orders (id, customer_id, ordered_on, status)\nVALUES (9, 6, '2025-10-20', 'pending');\n\n-- add the order line and the stock change\n\nCOMMIT;",
-            solution: "BEGIN;\nINSERT INTO orders (id, customer_id, ordered_on, status) VALUES (9, 6, '2025-10-20', 'pending');\nINSERT INTO order_items (order_id, product_id, quantity) VALUES (9, 5, 1);\nUPDATE products SET stock = stock - 1 WHERE id = 5;\nCOMMIT;",
-            verify: "SELECT o.id, o.customer_id, o.status, oi.product_id, oi.quantity, p.stock FROM orders AS o JOIN order_items AS oi ON oi.order_id = o.id JOIN products AS p ON p.id = oi.product_id WHERE o.id = 9",
+then commit. The checker reads the order back with its items and the remaining stock. It reports a transaction left open, but it cannot see whether you wrote \`BEGIN\`, so check that yourself.`,
+            starter: "BEGIN;\n\nINSERT INTO orders (id, customer_id, ordered_on, status)\nVALUES (9, 5, '2025-10-21', 'pending');\n\n-- add the order lines and the stock changes\n\nCOMMIT;",
+            solution: "BEGIN;\nINSERT INTO orders (id, customer_id, ordered_on, status) VALUES (9, 5, '2025-10-21', 'pending');\nINSERT INTO order_items (order_id, product_id, quantity) VALUES (9, 7, 2), (9, 6, 1);\nUPDATE products SET stock = stock - 2 WHERE id = 7;\nUPDATE products SET stock = stock - 1 WHERE id = 6;\nCOMMIT;",
+            verify: "SELECT 1; BEGIN; COMMIT; SELECT o.id, o.customer_id, o.status, oi.product_id, oi.quantity, p.stock FROM (SELECT 1) LEFT JOIN orders AS o ON o.id = 9 LEFT JOIN order_items AS oi ON oi.order_id = o.id LEFT JOIN products AS p ON p.id = oi.product_id ORDER BY oi.product_id",
             hints: [
-              "The order line goes into order_items with columns order_id, product_id and quantity.",
-              "Reduce stock relative to its current value: SET stock = stock - 1, with WHERE id = 5.",
+              "Order lines go into order_items with columns order_id, product_id and quantity.",
+              "Reduce stock relative to its current value, for example SET stock = stock - 2 with WHERE id = 7.",
               "All three changes must sit between BEGIN and COMMIT.",
             ],
           },
@@ -3009,6 +3022,18 @@ Never build SQL by concatenating or formatting untrusted input. Pass values as p
             explain: "Transactions are atomic and isolated, committed work is durable, and open transactions hold locks.",
           },
           {
+            type: "order",
+            prompt: "A shop application saves order 10, with foreign keys enforced. Order the steps so that a failure can never leave an order without its items, or a confirmation for an order that was not saved.",
+            items: [
+              "BEGIN;",
+              "INSERT INTO orders (id, customer_id, ordered_on, status) VALUES (10, 2, '2025-10-22', 'pending');",
+              "INSERT INTO order_items (order_id, product_id, quantity) VALUES (10, 3, 1);",
+              "COMMIT;",
+              "Show the customer the order confirmation",
+            ],
+            explain: "BEGIN comes first so that both inserts belong to one transaction. The order row must exist before an item can refer to it. The order is only saved once COMMIT succeeds, so the confirmation waits until then.",
+          },
+          {
             type: "debug",
             language: "javascript",
             prompt: "This Node.js function finds a product by name. Click the line that makes it vulnerable to SQL injection.",
@@ -3056,16 +3081,16 @@ Never build SQL by concatenating or formatting untrusted input. Pass values as p
 
 The library has **members**, **books** (titles, with an ISBN), **authors** (a book can have several authors, and an author several books) and physical **copies** of each book. A **loan** records that a member borrowed a copy on a date, when it is due, and when it was returned, which stays empty until it comes back.
 
-Work in any SQLite tool, such as the sqlite3 command-line shell or DB Browser for SQLite. Keep everything in three script files: \`schema.sql\` (tables, constraints and indexes), \`data.sql\` (sample data) and \`queries.sql\` (numbered queries, each with a one-line comment saying what question it answers). Run \`PRAGMA foreign_keys = ON;\` at the top of each session. Treat **2026-03-01** as "today" so your results are reproducible.
+Work in any SQLite tool, such as the sqlite3 command-line shell or DB Browser for SQLite. Keep everything in three script files: \`schema.sql\` (tables, constraints and indexes), \`data.sql\` (sample data) and \`queries.sql\` (numbered queries, each with a one-line comment saying what question it answers). Run \`PRAGMA foreign_keys = ON;\` at the top of each script and each session. Treat **2026-03-01** as "today" so your results are reproducible.
 
 ## Setup
 
 The in-browser SQL lab starts every run from a fresh copy of its own datasets, so build the capstone in a local tool instead:
 
 - **Get the sqlite3 shell.** macOS includes \`sqlite3\`. On Debian or Ubuntu Linux, run \`sudo apt install sqlite3\`. On Windows, download the "Command-line tools for Windows" bundle from the SQLite download page (sqlite.org/download.html) and unzip it. DB Browser for SQLite is a graphical alternative.
-- **Build the database from your scripts:** \`sqlite3 library.db < schema.sql\`, then \`sqlite3 library.db < data.sql\`. Inside an open shell, \`.read queries.sql\` runs a script file.
+- **Build the database from your scripts:** \`sqlite3 library.db ".read schema.sql"\`, then \`sqlite3 library.db ".read data.sql"\`. These work in PowerShell, Command Prompt, macOS and Linux. Inside an open shell, \`.read queries.sql\` runs a script file.
 - **Make results readable** with \`.headers on\` and \`.mode table\`.
-- **Stop on the first error.** By default the shell reports an error and carries on with the next statement, so a script of \`BEGIN;\`, a good \`INSERT\`, a failing \`INSERT\` and \`COMMIT;\` still commits the good row. Start every script with \`.bail on\`: the shell then stops at the error, before \`COMMIT\`, and the open transaction is rolled back. In application code, catch the error and run \`ROLLBACK\`.`,
+- **Stop on the first error.** By default the shell reports an error and carries on with the next statement, so a script of \`BEGIN;\`, a good \`INSERT\`, a failing \`INSERT\` and \`COMMIT;\` still commits the good row. Start every script with \`.bail on\`: the shell then stops at the error, before \`COMMIT\`, and the open transaction is rolled back. Put \`PRAGMA foreign_keys = ON;\` on the next line, because each build command above opens a new connection with foreign keys off, and orphaned rows would load without an error. In application code, catch the error and run \`ROLLBACK\`.`,
     requirements: [
       "schema.sql creates at least six tables: members, authors, books, book_authors (junction table), copies and loans, each with a primary key",
       "Every relationship is a declared foreign key, and foreign keys are enforced with PRAGMA foreign_keys = ON",
@@ -3073,7 +3098,7 @@ The in-browser SQL lab starts every run from a fresh copy of its own datasets, s
       "A copy cannot be on loan twice at once, enforced by the database (for example a partial unique index on loans(copy_id) WHERE returned_on IS NULL)",
       "data.sql contains at least 8 members, 10 books, 12 authors, 15 copies and 20 loans, including returned loans, open loans, overdue loans, a member with no loans and a book that has never been borrowed",
       "queries.sql answers at least 8 questions: copies currently on loan with borrower and due date; overdue loans as of 2026-03-01; loans per member including members with zero; the five most borrowed books; books with their authors' names; members with more than two open loans; books never borrowed; available copies per book",
-      "queries.sql also contains a borrow operation and a return operation, each wrapped in a transaction",
+      "queries.sql also contains a borrow operation, a return operation, and a hand-over that returns a copy and lends it to the next member in one transaction",
       "At least one index on a foreign key column used in joins, with a comment showing EXPLAIN QUERY PLAN output before and after",
       "A short README explains the design, including why the schema is in third normal form, and shows the borrow operation written as a parameterised query in Python or JavaScript",
     ],
@@ -3113,9 +3138,10 @@ The in-browser SQL lab starts every run from a fresh copy of its own datasets, s
       {
         id: "changes-and-safety",
         title: "Add transactions, indexes and safe access",
-        description: "Write the borrow and return operations as transactions, add and justify indexes, and document the parameterised borrow operation.",
+        description: "Write the borrow and return operations and the hand-over transaction, add and justify indexes, and document the parameterised borrow operation.",
         checks: [
-          "Borrowing an already-loaned copy fails, and the transaction leaves no partial changes",
+          "Borrowing an already-loaned copy fails with a constraint error (UNIQUE if you use the partial index, or your own message if you use a trigger)",
+          "A hand-over whose new loan fails can be rolled back, leaving the old loan still open",
           "EXPLAIN QUERY PLAN shows SEARCH using your index for the loans-by-member lookup",
           "The README's code example uses placeholders, not string concatenation, for every value",
         ],
@@ -3130,7 +3156,7 @@ The in-browser SQL lab starts every run from a fresh copy of its own datasets, s
       {
         name: "A copy cannot be borrowed twice",
         steps: "Choose a copy with an open loan (returned_on IS NULL) and insert a second loan for it with returned_on NULL.",
-        expected: "The insert fails with a UNIQUE constraint error from the partial index or equivalent rule.",
+        expected: "The insert fails with a constraint error (UNIQUE from the partial index, or your trigger's own message), and the loans table is unchanged.",
       },
       {
         name: "Orphan loans are rejected",
@@ -3146,6 +3172,11 @@ The in-browser SQL lab starts every run from a fresh copy of its own datasets, s
         name: "A rolled-back borrow leaves no trace",
         steps: "Count the loans, run BEGIN, insert a loan, run ROLLBACK, then count again.",
         expected: "Both counts are identical.",
+      },
+      {
+        name: "A failed hand-over leaves no partial change",
+        steps: "With foreign keys enforced, run BEGIN, mark an open loan as returned, then insert the next loan for member_id 9999. After the error, run ROLLBACK.",
+        expected: "The insert fails with a FOREIGN KEY constraint error, and after the rollback the original loan is still open.",
       },
     ],
     rubric: [
@@ -3176,7 +3207,7 @@ The in-browser SQL lab starts every run from a fresh copy of its own datasets, s
       {
         criterion: "Safe changes and performance",
         levels: {
-          excellent: "Borrow and return run in transactions that leave no partial state on failure; indexes are justified with before-and-after query plans; the code example is fully parameterised.",
+          excellent: "Borrow, return and hand-over are safe, with the multi-write hand-over in a transaction that leaves no partial state on failure; indexes are justified with before-and-after query plans; the code example is fully parameterised.",
           proficient: "Transactions and indexes are present, but justification or failure handling is incomplete.",
           developing: "Changes run without transactions, indexes are missing or unjustified, or the code example builds SQL from strings.",
         },
@@ -3237,23 +3268,12 @@ The in-browser SQL lab starts every run from a fresh copy of its own datasets, s
         explain: "IN tests whether a value matches any item in a list, replacing a chain of OR conditions.",
       },
       {
-        type: "scenario",
-        scenario: "A report uses SELECT name FROM students WHERE city <> 'Dublin'; to list students who do not live in Dublin. One student has no city recorded, and the registrar notices they are missing from the list.",
-        prompt: "Why is that student missing?",
-        options: [
-          "NULL <> 'Dublin' is unknown rather than true, so WHERE drops the row",
-          "<> is not a valid operator in SQLite",
-          "Rows with a NULL in any selected column are left out of query results",
-          "The comparison is case-sensitive",
-        ],
-        answer: 0,
-        feedback: [
-          "Correct: comparisons with NULL are unknown, and WHERE keeps only true rows. Add OR city IS NULL.",
-          "<> is the standard not-equal operator and works in SQLite.",
-          "SELECT returns rows containing NULLs. They only disappear when a WHERE condition involving them is not true.",
-          "Case does not matter here: the student's city is missing, not spelled differently.",
-        ],
-        explain: "Three-valued logic: any ordinary comparison with NULL is unknown, so the row is filtered out.",
+        type: "code",
+        language: "sql",
+        prompt: "Complete the query so every customer appears with their number of orders, showing 0 for a customer with none.",
+        code: "SELECT c.name, COUNT(____) AS orders\nFROM customers AS c\nLEFT JOIN orders AS o ON o.customer_id = c.id\nGROUP BY c.id, c.name;",
+        accept: ["o.id", "o.customer_id", "o.status", "o.ordered_on", "DISTINCT o.id", "distinct o.id", "customer_id", "status", "ordered_on"],
+        explain: "COUNT of a column from orders skips the NULLs that LEFT JOIN creates for a customer with no orders. COUNT(*) would report 1.",
       },
       {
         type: "debug",
@@ -3284,23 +3304,35 @@ The in-browser SQL lab starts every run from a fresh copy of its own datasets, s
         explain: "This is the written order. Logically, FROM and JOIN come first and SELECT is evaluated after HAVING, but the syntax fixes this sequence.",
       },
       {
-        type: "scenario",
-        scenario: "An analyst joins orders to order_items to find each customer's number of orders and gets 4 for a customer who placed 2 orders containing 4 items in total.",
-        prompt: "What is the best fix?",
+        type: "order",
+        prompt: "Order the lines of a query that lists courses with at least three autumn 2025 enrollments, largest first.",
+        items: [
+          "SELECT course_id, COUNT(*) AS students",
+          "FROM enrollments",
+          "WHERE term = '2025-autumn'",
+          "GROUP BY course_id",
+          "HAVING COUNT(*) >= 3",
+          "ORDER BY students DESC;",
+        ],
+        explain: "WHERE filters rows before GROUP BY forms the groups, HAVING filters those groups, and ORDER BY sorts what is left.",
+      },
+      {
+        type: "single",
+        prompt: "What does WITH busy AS (SELECT course_id FROM enrollments GROUP BY course_id HAVING COUNT(*) >= 4) SELECT COUNT(*) FROM busy; count?",
         options: [
-          "Use COUNT(DISTINCT o.id), or drop the join to order_items",
-          "Use LEFT JOIN instead of JOIN so each customer is counted once",
-          "Add ORDER BY customer_id so that repeated rows are grouped",
-          "Group by order instead of by customer, then count the rows",
+          "Courses that have at least four enrollments",
+          "Enrollments in courses that have at least four of them",
+          "All courses that appear in the enrollments table",
+          "Students who are enrolled in at least four courses",
         ],
         answer: 0,
         feedback: [
-          "Correct: the join changed the grain to one row per item, so count distinct orders or avoid the extra table.",
-          "LEFT JOIN keeps unmatched rows; it does not remove duplication from items.",
-          "Sorting changes the order of rows, not how many there are.",
-          "Grouping by order gives one row per order, not each customer's number of orders.",
+          "Correct: busy holds one row per qualifying course, and the outer query counts those rows.",
+          "The GROUP BY inside busy leaves one row per course, so individual enrollments are no longer counted.",
+          "HAVING removes courses with fewer than four enrollments before the outer query runs.",
+          "The grouping is by course_id, not student_id.",
         ],
-        explain: "One-to-many joins multiply rows. Count at the right grain or leave out tables you do not need.",
+        explain: "A common table expression names a result, here one row per qualifying course, for the statement that follows.",
       },
       {
         type: "multi",

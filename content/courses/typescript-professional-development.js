@@ -490,7 +490,7 @@ TypeScript 6.0 (March 2026) was the last compiler written in JavaScript and a br
 :::
 
 :::note Version note
-TypeScript 7.0 (July 2026) is a native port of the compiler to Go. The announcement reports full builds around 10 times faster. You still install the \`typescript\` package and run \`tsc\`. It is designed to type-check like 6.0, but everything deprecated in 6.0 is a hard error, and 7.0 ships without the compiler API that tools such as linters use. Those tools can run against the \`@typescript/typescript6\` package in the meantime. Source: [Announcing TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/).
+TypeScript 7.0 (July 2026) is a native port of the compiler to Go. The announcement reports full builds around 10 times faster. You still install the \`typescript\` package and run \`tsc\`. It is designed to type-check like 6.0, but everything deprecated in 6.0 is a hard error, and 7.0 ships without the compiler API that tools such as linters use. Those tools can run against the \`@typescript/typescript6\` package in the meantime. TypeScript 7.1 (December 2026) added a new, different API for tools to move to. Sources: [Announcing TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) and [Announcing TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/).
 :::
 
 If you maintain an older project, the practical upgrade route is: get it compiling cleanly on 6.0 without \`ignoreDeprecations\`, then move to 7.0.
@@ -505,6 +505,7 @@ Here is a sensible starting point for an application whose code is bundled or ru
     "target": "es2022",
     "module": "esnext",
     "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
@@ -549,7 +550,11 @@ Some tools run TypeScript by **type stripping**: they delete the type syntax and
 Node.js type stripping is enabled by default from v23.6.0 and v22.18.0 and is marked stable from v25.2.0 and v24.12.0. It does not read \`tsconfig.json\`, does not type-check, requires explicit \`.ts\` extensions in imports, and rejects syntax that needs code generation: \`enum\`, namespaces with runtime code, parameter properties and \`import x = require()\` aliases. Source: [Node.js TypeScript docs](https://nodejs.org/api/typescript.html).
 :::
 
-TypeScript 5.8 added \`erasableSyntaxOnly\`, which reports an error for exactly that syntax, so your checker and your runtime agree. The most common casualty is \`enum\`. An enum is not erased; it compiles to a real object:
+TypeScript 5.8 added \`erasableSyntaxOnly\`, which reports an error for exactly that syntax, so your checker and your runtime agree on what can be stripped.
+
+Imports need the same care. Node.js needs the real file name, as in \`import { x } from "./x.ts"\`. The checker allows that ending only with \`allowImportingTsExtensions\` (when \`tsc\` emits no JavaScript, as in the config above) or \`rewriteRelativeImportExtensions\` (when it does; see Lesson 21). Most examples in this course leave the extension out. That works with a bundler, but Node.js cannot find the file.
+
+Back to syntax: the most common casualty is \`enum\`. An enum is not erased; it compiles to a real object:
 
 \`\`\`typescript
 // file: loan-state-enum.ts
@@ -613,15 +618,72 @@ Run \`tsc --noEmit\` as your checker, start strict, add \`noUncheckedIndexedAcce
             },
           ],
           exercise: {
-            type: "predict",
-            title: "What type is inferred?",
-            language: "typescript",
-            code: `// strict + noUncheckedIndexedAccess
-const shelves = ["power", "garden", "hand"];
-let first = shelves[0];`,
-            prompt: "What type does TypeScript infer for `first`? Write it as TypeScript would display it.",
-            accept: ["string | undefined", "undefined | string"],
-            explain: "`shelves` is inferred as `string[]` (array elements widen). With noUncheckedIndexedAccess, reading an index adds `undefined`, because the checker cannot know the index exists.",
+            type: "reflect",
+            title: "Annotate the boundary",
+            prompt: `Write the annotations for a small reminders module, and predict what inference does with the rest.
+
+This app runs only JavaScript, so the TypeScript compiler checks this exercise. Paste the code into the [TypeScript Playground](https://www.typescriptlang.org/play/), or into a \`.ts\` file in a strict project where you run \`npx tsc --noEmit\`. You are done when no errors are left and nothing below the \`Checks\` line has changed. \`Equal\` and \`Expect\` are ready-made helpers that fail to compile when a type is not exactly right; Lesson 22 explains them.
+
+\`\`\`typescript
+export interface Reminder {
+  memberId: string;
+  message: string;
+  urgent: boolean;
+}
+
+// 1. Annotate the parameters (a string[] and a number) and the return type.
+//    Your return type will then reveal a mistake in the body. Fix it.
+export function buildReminders(memberIds, daysLeft) {
+  return memberIds.map((memberId) => ({
+    memberId,
+    message: "Due in " + daysLeft + " days",
+    urgant: daysLeft <= 1,
+  }));
+}
+
+// 2. Annotate this empty list so that it holds reminders.
+export const queue = [];
+
+// 3. Replace each unknown with the type you think the checker infers.
+let category = "power";
+const tool = "drill";
+type CategoryType = unknown;
+type ToolType = unknown;
+
+// Checks: do not change anything below this line.
+type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;
+type Expect<T extends true> = T;
+export type Checks = [
+  Expect<Equal<typeof buildReminders, (memberIds: string[], daysLeft: number) => Reminder[]>>,
+  Expect<Equal<typeof queue, Reminder[]>>,
+  Expect<Equal<typeof category, CategoryType>>,
+  Expect<Equal<typeof tool, ToolType>>,
+];
+\`\`\`
+
+Then paste your finished code below and compare it with the model.`,
+            guidance: `No errors in the compiler means the types are right. Then check what the compiler cannot tell you:
+
+- You wrote the return type as \`Reminder[]\` and saw the \`urgant\` typo reported inside the function. If you fixed the typo without the annotation, delete the annotation, put the typo back and see how the error moves away from its cause.
+- You did not annotate \`memberId\` in the callback. Contextual typing already gives it \`string\`.
+- You used no \`as\` and no \`any\`.
+- You can say why \`category\` is \`string\` but \`tool\` is \`"drill"\`: a \`let\` can be reassigned, so its type widens.`,
+            modelAnswer: `\`\`\`typescript
+export function buildReminders(memberIds: string[], daysLeft: number): Reminder[] {
+  return memberIds.map((memberId) => ({
+    memberId,
+    message: "Due in " + daysLeft + " days",
+    urgent: daysLeft <= 1,
+  }));
+}
+
+export const queue: Reminder[] = [];
+
+let category = "power";
+const tool = "drill";
+type CategoryType = string;
+type ToolType = "drill";
+\`\`\``,
           },
           check: [
             {
@@ -1075,7 +1137,7 @@ Accept \`unknown\` at the edges, narrow it with real runtime checks, and wrap re
           },
           {
             type: "debug",
-            prompt: "This guard compiles, but it lies to its callers. Click the faulty line.",
+            prompt: "This guard should return false for anything that is not a member, but one input makes it throw. Click the faulty line.",
             language: "javascript",
             code: `function isMember(value) {
   if (typeof value !== "object") return false;
@@ -1342,7 +1404,7 @@ export function describeIncomplete(event: LoanEvent): string {
 \`assertNever\` does two jobs. At compile time, its \`never\` parameter turns a forgotten case into an error at the exact \`switch\` that needs updating. At run time, it throws a clear error if a value the types did not predict arrives anyway, for example an event type added on the server before the client was updated. That second job matters because, as Lesson 1 showed, types do not stop bad data from arriving.
 
 :::tip Alternative: rely on the return type
-If a function has a declared return type and no \`default\`, a missing case also produces an error ("not all code paths return a value"). The \`assertNever\` pattern is more explicit, works in functions that return nothing, and adds the runtime guard.
+If a function has a declared return type and no \`default\`, a missing case also produces an error (TS2366, "Function lacks ending return statement and return type does not include 'undefined'"). The \`assertNever\` pattern is more explicit, works in functions that return nothing, and adds the runtime guard.
 :::
 
 ## Designing the discriminant
@@ -1389,41 +1451,79 @@ Model each real state as its own member of a union, tag it with a literal discri
             },
           ],
           exercise: {
-            type: "classify",
-            title: "Interface, type alias, or both?",
-            prompt: "Sort each capability by which declaration form supports it.",
-            categories: ["Interface only", "Type alias only", "Both"],
-            items: [
-              {
-                text: "Describe an object shape with named properties",
-                category: "Both",
-              },
-              {
-                text: "Name a union of string literals",
-                category: "Type alias only",
-              },
-              {
-                text: "Be reopened by a second declaration that adds members",
-                category: "Interface only",
-              },
-              {
-                text: "Build on another object shape",
-                category: "Both",
-              },
-              {
-                text: "Name a tuple type such as [number, number]",
-                category: "Type alias only",
-              },
-              {
-                text: "Define a mapped type over the keys of another type",
-                category: "Type alias only",
-              },
-              {
-                text: "Be implemented by a class with `implements`",
-                category: "Both",
-              },
-            ],
-            explain: "Interfaces describe object shapes and support declaration merging. Type aliases can name any type, which makes them the only choice for unions, tuples, mapped and conditional types. Both can be extended (extends or &) and implemented by classes.",
+            type: "reflect",
+            title: "Write a reservation model",
+            prompt: `Write the types for a tool reservation. It has three states, told apart by \`status\`:
+
+- \`"waiting"\` has a number \`queuePosition\`.
+- \`"ready"\` has \`pickupBy\`, a string that may be \`undefined\` but must always be written.
+- \`"collected"\` has a number \`collectedAt\`.
+
+Every reservation also has a string \`id\` that nobody may reassign, and a string \`note\` that may be left out. Decide which parts are interfaces and which must be a type alias.
+
+The TypeScript compiler checks this exercise. Paste the code into the [TypeScript Playground](https://www.typescriptlang.org/play/), or into a \`.ts\` file in a strict project where you run \`npx tsc --noEmit\`. You are done when no errors are left and nothing below the \`Checks\` line has changed.
+
+\`\`\`typescript
+// Replace unknown. Add any other types you need.
+export type Reservation = unknown;
+
+// Checks: do not change anything below this line.
+export const waiting: Reservation = { status: "waiting", id: "r-1", queuePosition: 2 };
+export const ready: Reservation = { status: "ready", id: "r-2", pickupBy: undefined, note: "call first" };
+export const collected: Reservation = { status: "collected", id: "r-3", collectedAt: 1700 };
+
+// @ts-expect-error pickupBy must be written, even when it is undefined
+export const undecided: Reservation = { status: "ready", id: "r-4" };
+// @ts-expect-error a waiting reservation has no collectedAt
+export const mixed: Reservation = { status: "waiting", id: "r-5", queuePosition: 1, collectedAt: 5 };
+
+export function rename(reservation: Reservation): void {
+  // @ts-expect-error id is readonly
+  reservation.id = "changed";
+}
+
+export function describe(reservation: Reservation): string {
+  switch (reservation.status) {
+    case "waiting":
+      return "Number " + reservation.queuePosition.toFixed(0) + " in the queue";
+    case "ready":
+      return "Collect by " + (reservation.pickupBy ?? "any day");
+    case "collected":
+      return "Collected at " + reservation.collectedAt.toFixed(0);
+  }
+}
+\`\`\`
+
+Then paste your finished types below and compare them with the model.`,
+            guidance: `No errors in the compiler means the model behaves as described. Then check the design:
+
+- \`Reservation\` is a type alias, because an interface cannot name a union. The shared fields can be an interface or an alias; follow one convention.
+- Each state lists only its own fields, instead of one object with many optional ones.
+- \`pickupBy: string | undefined\` is required, while \`note?: string\` may be absent. If you wrote \`pickupBy?: string\`, the first \`@ts-expect-error\` was reported as unused.
+- \`readonly\` stops reassignment in code that uses this type. It does not freeze the object at run time.`,
+            modelAnswer: `\`\`\`typescript
+interface ReservationBase {
+  readonly id: string;
+  note?: string;
+}
+
+interface Waiting extends ReservationBase {
+  status: "waiting";
+  queuePosition: number;
+}
+
+interface Ready extends ReservationBase {
+  status: "ready";
+  pickupBy: string | undefined;
+}
+
+interface Collected extends ReservationBase {
+  status: "collected";
+  collectedAt: number;
+}
+
+export type Reservation = Waiting | Ready | Collected;
+\`\`\``,
           },
           check: [
             {
@@ -1509,7 +1609,8 @@ For plain object shapes they are interchangeable. The differences show up at the
 |---|---|---|
 | Describe an object shape | Yes | Yes |
 | Extend another shape | \`extends\` | intersection \`&\` |
-| Name a union, tuple, primitive or function type | No | Yes |
+| Describe a function | Yes, with a call signature: \`{ (id: string): Tool }\` | Yes: \`(id: string) => Tool\` |
+| Name a union, tuple or primitive | No | Yes |
 | Use mapped or conditional types | No | Yes |
 | Declaration merging (reopening to add members) | Yes | No |
 
@@ -1616,14 +1717,56 @@ Choose one convention for interfaces and type aliases. Use \`readonly\` to expre
             },
           ],
           exercise: {
-            type: "predict",
-            title: "Derive a union from data",
-            language: "typescript",
-            code: `const SIZES = ["S", "M", "L"] as const;
-type Size = (typeof SIZES)[number];`,
-            prompt: "What is the type `Size`? Write it as a union of literal types in the order TypeScript would show it.",
-            accept: ["\"S\" | \"M\" | \"L\"", "'S' | 'M' | 'L'", "\"S\"|\"M\"|\"L\""],
-            explain: "`as const` makes SIZES the readonly tuple type `readonly [\"S\", \"M\", \"L\"]`. Indexing a tuple type with `number` gives the union of its element types. Without `as const`, SIZES would be `string[]` and Size would be `string`.",
+            type: "reflect",
+            title: "Derive a union and check a table",
+            prompt: `The library sends reminders by email, text message or post. Make the channel list the single source of truth, then check a settings table against it.
+
+The TypeScript compiler checks this exercise. Paste the code into the [TypeScript Playground](https://www.typescriptlang.org/play/), or into a \`.ts\` file in a strict project where you run \`npx tsc --noEmit\`. You are done when no errors are left and nothing below the \`Checks\` line has changed.
+
+\`\`\`typescript
+export type ChannelSettings = { label: string; delayHours: number };
+
+// 1. Make this array keep its literal types.
+export const CHANNELS = ["email", "sms", "post"];
+
+// 2. Derive the union from CHANNELS. Do not type the three names again.
+export type Channel = unknown;
+
+// 3. Check this object against a record of ChannelSettings for every Channel,
+//    and keep its literal types. Your check will reveal a mistake. Fix it.
+export const SETTINGS = {
+  email: { label: "Email", delayHours: 0 },
+  sms: { label: "Text message", delayHours: 24 },
+  post: { label: "Letter", delayHour: 48 },
+};
+
+// Checks: do not change anything below this line.
+type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;
+type Expect<T extends true> = T;
+export type Checks = [
+  Expect<Equal<Channel, "email" | "sms" | "post">>,
+  Expect<Equal<typeof SETTINGS.sms.delayHours, 24>>,
+  Expect<Equal<typeof SETTINGS.post.delayHours, 48>>,
+];
+\`\`\`
+
+Then paste your finished code below and compare it with the model.`,
+            guidance: `No errors in the compiler means the literals survived. Then check the parts it cannot judge:
+
+- \`Channel\` comes from \`(typeof CHANNELS)[number]\`. If you typed the three names again, the list and the type can drift apart.
+- \`SETTINGS\` ends with \`as const satisfies Record<Channel, ChannelSettings>\`. With \`as const\` alone, a missing or misspelt entry would not be reported at the table itself.
+- Test your check: add \`"push"\` to \`CHANNELS\`. \`SETTINGS\` should now report a missing entry. The first line of \`Checks\` fails too, because it lists the three names.`,
+            modelAnswer: `\`\`\`typescript
+export const CHANNELS = ["email", "sms", "post"] as const;
+
+export type Channel = (typeof CHANNELS)[number];
+
+export const SETTINGS = {
+  email: { label: "Email", delayHours: 0 },
+  sms: { label: "Text message", delayHours: 24 },
+  post: { label: "Letter", delayHours: 48 },
+} as const satisfies Record<Channel, ChannelSettings>;
+\`\`\``,
           },
           check: [
             {
@@ -1642,7 +1785,7 @@ type Size = (typeof SIZES)[number];`,
                 "Correct. The value is checked against the contract and keeps its narrow, readonly literal type.",
                 "Rule describes every category; hard-coding one literal would break the others.",
               ],
-              explain: "satisfies checks without widening; as const keeps literals. Together they give a checked, precise configuration object.",
+              explain: "satisfies checks without replacing the inferred type; as const keeps literals. Together they give a checked, precise configuration object.",
             },
           ],
           takeaways: [
@@ -1732,7 +1875,7 @@ const annotated: Record<Category, Rule> = {
   hand: { maxDays: 10, deposit: 5 },
 };
 
-// satisfies: checked against the same type, and the literal values are kept.
+// as const keeps the literal values; satisfies checks them against the same type.
 export const RULES = {
   power: { maxDays: 7, deposit: 20 },
   garden: { maxDays: 14, deposit: 0 },
@@ -1752,14 +1895,14 @@ export const MISSING = {
 } satisfies Record<Category, Rule>;
 \`\`\`
 
-With \`satisfies\`, a missing or misspelt category is still an error, and the result keeps every literal. Combined with \`as const\`, you get a readonly, fully literal object that has been checked against the contract.
+With \`satisfies\`, a missing or misspelt category is still an error, and the result keeps the type that inference gave it instead of becoming \`Record<Category, Rule>\`. On its own, \`satisfies\` does not stop widening: \`maxDays\` would still be \`number\`. The literals survive in \`RULES\` because of \`as const\`. Together they give you a readonly, fully literal object that has been checked against the contract.
 
 ## Choosing between them
 
 | You want | Use |
 |---|---|
 | The variable's type to be exactly the declared type | An annotation: \`const x: T = ...\` |
-| The value checked against a type, but its own precise type kept | \`satisfies T\` |
+| The value checked against a type, but its own inferred type kept | \`satisfies T\` |
 | The narrowest literal, readonly type | \`as const\` |
 | Both of the last two | \`as const satisfies T\` |
 | To override what the checker thinks | \`as T\`, sparingly and with a reason |
@@ -1866,7 +2009,7 @@ function parseMemberIds(list) {
               },
               {
                 name: "list stops at the first failure",
-                check: "(() => { const r = parseMemberIds([\"m-100\", \"x\", \"y\"]); return r.ok === false && r.error.includes(\"x\"); })()",
+                check: "(() => { const r = parseMemberIds([\"m-100\", \"x\", \"y\"]); return r.ok === false && r.error === parseMemberId(\"x\").error; })()",
               },
             ],
             hints: [
@@ -2165,20 +2308,62 @@ Brand primitives that are easy to mix up. Create branded values only through par
             },
           ],
           exercise: {
-            type: "predict",
-            title: "Predict the inferred type",
-            language: "typescript",
-            code: `function firstOf<const T>(items: readonly T[]): T | undefined {
-  return items[0];
+            type: "reflect",
+            title: "Write two generic signatures",
+            prompt: `Both functions below work, but they have no types. Write their generic signatures without changing the bodies.
+
+- \`pluck(items, key)\` returns the value of one property from every item. It must accept a readonly array and only keys that the items have.
+- \`nextStep(steps, current)\` returns the step after \`current\`, or \`undefined\` after the last one. Only \`steps\` may decide which names are allowed.
+
+The TypeScript compiler checks this exercise. Paste the code into the [TypeScript Playground](https://www.typescriptlang.org/play/), or into a \`.ts\` file in a strict project where you run \`npx tsc --noEmit\`. You are done when no errors are left and nothing below the \`Checks\` line has changed.
+
+\`\`\`typescript
+export function pluck(items, key) {
+  return items.map((item) => item[key]);
 }
-const pick = firstOf(["drill", "ladder"]);`,
-            prompt: "What type does TypeScript infer for `pick`? Write it as TypeScript displays it.",
-            accept: [
-              "\"drill\" | \"ladder\" | undefined",
-              "'drill' | 'ladder' | undefined",
-              "\"drill\"|\"ladder\"|undefined",
-            ],
-            explain: "The const type parameter keeps the literals, so T is \"drill\" | \"ladder\". The declared return type adds undefined. Without const, T would widen to string and pick would be string | undefined.",
+
+export function nextStep(steps, current) {
+  return steps[steps.indexOf(current) + 1];
+}
+
+// Checks: do not change anything below this line.
+type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;
+type Expect<T extends true> = T;
+type Tool = { id: string; name: string; watts: number };
+declare const tools: readonly Tool[];
+
+const names = pluck(tools, "name");
+const watts = pluck(tools, "watts");
+const next = nextStep(["reserve", "collect", "return"], "reserve");
+export type Checks = [
+  Expect<Equal<typeof names, string[]>>,
+  Expect<Equal<typeof watts, number[]>>,
+  Expect<Equal<typeof next, "reserve" | "collect" | "return" | undefined>>,
+];
+// @ts-expect-error "colect" is not one of the steps
+nextStep(["reserve", "collect", "return"], "colect");
+\`\`\`
+
+When it compiles, add one test of your own at the end: call \`pluck\` with a misspelt key, directly below a \`// @ts-expect-error\` comment. Then paste your code below and compare it with the model.`,
+            guidance: `No errors in the compiler means the signatures link the right types. Then check:
+
+- \`pluck\` has two type parameters: \`T\` for the item and \`K extends keyof T\` for the key. The result is \`T[K][]\`, so \`"name"\` gives \`string[]\` and \`"watts"\` gives \`number[]\`. With \`key: keyof T\` alone, both would be \`(string | number)[]\`.
+- \`nextStep\` wraps \`current\` in \`NoInfer\`. Without it, \`"colect"\` joins the union and the typo compiles.
+- Your own test has a real error below the comment. Correct the spelling for a moment: the compiler should report an unused \`@ts-expect-error\`. That shows the test can fail.
+- You used no \`any\` and no \`as\`.`,
+            modelAnswer: `\`\`\`typescript
+export function pluck<T, K extends keyof T>(items: readonly T[], key: K): T[K][] {
+  return items.map((item) => item[key]);
+}
+
+export function nextStep<S extends string>(steps: readonly S[], current: NoInfer<S>): S | undefined {
+  return steps[steps.indexOf(current) + 1];
+}
+
+// At the end of the file:
+// @ts-expect-error "wats" is not a key of Tool
+pluck(tools, "wats");
+\`\`\``,
           },
           check: [
             {
@@ -2327,7 +2512,7 @@ const loose = looseSteps(["reserve", "collect"]);
 export const exact: readonly ["reserve", "collect"] = loose;
 \`\`\`
 
-Use a \`readonly\` array constraint with \`const\` type parameters. A mutable \`string[]\` constraint can defeat the const inference, because a readonly tuple is not assignable to a mutable array.
+Prefer a \`readonly\` array constraint with \`const\` type parameters. In TypeScript 5.0, a mutable \`string[]\` constraint defeated the const inference. Current versions keep the literals but infer a mutable tuple, and a mutable constraint also rejects any readonly array a caller already has.
 
 ## NoInfer: choosing where inference comes from
 
@@ -2713,7 +2898,7 @@ Generic types describe reusable shapes: pages, loading states, results, emitters
               note: "Reference for every built-in utility type",
             },
           ],
-          body: `TypeScript ships a set of generic **utility types** that transform one type into another. They save you from redeclaring near-identical shapes, and more importantly, they keep derived types in sync with the type they come from. If \`Tool\` gains a field, every \`Pick<Tool, ...>\` and \`Partial<Tool>\` updates itself.
+          body: `TypeScript ships a set of generic **utility types** that transform one type into another. They save you from redeclaring near-identical shapes, and more importantly, they keep derived types in sync with the type they come from. If \`Tool\` gains a field, \`Partial<Tool>\` and \`Omit<Tool, "id">\` gain it too. If a field's type changes, every \`Pick\` that includes the field follows.
 
 ## A domain type to transform
 
@@ -2858,73 +3043,58 @@ Use \`Partial\`, \`Required\`, \`Pick\`, \`Omit\`, \`Readonly\` and \`Record\` t
             },
           ],
           exercise: {
-            type: "code",
-            language: "javascript",
-            title: "Runtime versions of two mapped types",
-            prompt: `Write the runtime halves of two mapped types.
+            type: "reflect",
+            title: "Write four mapped types",
+            prompt: `Replace each \`unknown\` with a mapped type. They go from easy to harder.
 
-1. \`toGetters(obj)\` matches \`Getters<T>\`: for every own key, add a method named \`get\` plus the key with its first letter capitalised, which returns the current value of that key on \`obj\`.
-2. \`numericOnly(obj)\` matches \`NumericKeys<T>\`: return a new object with only the properties whose values are numbers (excluding NaN).`,
-            starter: `function toGetters(obj) {
-  const out = {};
-  for (const key of Object.keys(obj)) {
-    out["get" + key] = obj[key];
-  }
-  return out;
-}
+1. \`Nullable<T>\`: every property also accepts \`null\`.
+2. \`Draft<T>\`: every property is optional and can be written, even if it was \`readonly\`.
+3. \`Setters<T>\`: each property becomes a method, so \`email: string\` gives \`setEmail: (value: string) => void\`.
+4. \`StringKeys<T>\`: keep only the properties whose type is \`string\`.
 
-function numericOnly(obj) {
-  return { ...obj };
-}
-`,
-            solution: `function toGetters(obj) {
-  const out = {};
-  for (const key of Object.keys(obj)) {
-    const name = "get" + key.charAt(0).toUpperCase() + key.slice(1);
-    out[name] = () => obj[key];
-  }
-  return out;
-}
+The TypeScript compiler checks this exercise. Paste the code into the [TypeScript Playground](https://www.typescriptlang.org/play/), or into a \`.ts\` file in a strict project where you run \`npx tsc --noEmit\`. You are done when no errors are left and nothing below the \`Checks\` line has changed.
 
-function numericOnly(obj) {
-  const out = {};
-  for (const [key, value] of Object.entries(obj)) {
-    if (typeof value === "number" && !Number.isNaN(value)) out[key] = value;
-  }
-  return out;
-}
-`,
-            tests: [
-              {
-                name: "creates capitalised getter names",
-                check: "Object.keys(toGetters({ id: 1, maxLoans: 2 })).join() === \"getId,getMaxLoans\"",
-              },
-              {
-                name: "getters are functions returning the value",
-                check: "toGetters({ name: \"Ada\" }).getName() === \"Ada\"",
-              },
-              {
-                name: "getters read the current value",
-                check: "(() => { const m = { maxLoans: 2 }; const g = toGetters(m); m.maxLoans = 5; return g.getMaxLoans() === 5; })()",
-              },
-              {
-                name: "numericOnly keeps number properties",
-                check: "JSON.stringify(numericOnly({ id: \"m-1\", maxLoans: 4, fines: 0 })) === '{\"maxLoans\":4,\"fines\":0}'",
-              },
-              {
-                name: "numericOnly drops NaN and numeric strings",
-                check: "JSON.stringify(numericOnly({ a: NaN, b: \"3\", c: 1 })) === '{\"c\":1}'",
-              },
-              {
-                name: "numericOnly does not mutate its input",
-                check: "(() => { const o = { a: \"x\", b: 1 }; numericOnly(o); return Object.keys(o).length === 2; })()",
-              },
-            ],
-            hints: [
-              "Capitalise with key.charAt(0).toUpperCase() + key.slice(1).",
-              "Each getter should be a function that reads obj[key] when it is called, not a copied value.",
-              "Object.entries gives [key, value] pairs to filter.",
-            ],
+\`\`\`typescript
+export type Nullable<T> = unknown;
+export type Draft<T> = unknown;
+export type Setters<T> = unknown;
+export type StringKeys<T> = unknown;
+
+// Checks: do not change anything below this line.
+type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;
+type Expect<T extends true> = T;
+type Member = { readonly id: string; name: string; maxLoans: number };
+type Contact = { email: string; phone: string; visits: number };
+export type Checks = [
+  Expect<Equal<Nullable<Contact>, { email: string | null; phone: string | null; visits: number | null }>>,
+  Expect<Equal<Draft<Member>, { id?: string; name?: string; maxLoans?: number }>>,
+  Expect<
+    Equal<
+      Setters<Contact>,
+      { setEmail: (value: string) => void; setPhone: (value: string) => void; setVisits: (value: number) => void }
+    >
+  >,
+  Expect<Equal<StringKeys<Contact>, { email: string; phone: string }>>,
+];
+\`\`\`
+
+Then paste your four types below and compare them with the model.`,
+            guidance: `No errors in the compiler means all four types are exactly right. If one is still failing, use these prompts:
+
+- \`Nullable\` keeps the keys and changes only the property type: \`T[K] | null\`.
+- \`Draft\` needs two modifiers: \`-readonly\` before the key and \`?\` after it. \`Partial<T>\` alone keeps \`readonly\` on \`id\`.
+- \`Setters\` renames keys with an \`as\` clause, like \`Getters\` in the lesson, and takes the value as a parameter instead of returning it.
+- \`StringKeys\` maps unwanted keys to \`never\` in the \`as\` clause. Mapping the property type to \`never\` would leave the key in place.`,
+            modelAnswer: `\`\`\`typescript
+export type Nullable<T> = { [K in keyof T]: T[K] | null };
+export type Draft<T> = { -readonly [K in keyof T]?: T[K] };
+export type Setters<T> = {
+  [K in keyof T as \`set\${Capitalize<string & K>}\`]: (value: T[K]) => void;
+};
+export type StringKeys<T> = {
+  [K in keyof T as T[K] extends string ? K : never]: T[K];
+};
+\`\`\``,
           },
           check: [
             {
@@ -3443,7 +3613,7 @@ function buildPath(pattern, params) {
               },
               {
                 name: "does not touch a parameter whose name is a prefix of another",
-                check: "buildPath(\"/:id/:idx\", { id: \"a\", idx: \"b\" }) === \"/a/b\"",
+                check: "buildPath(\"/:idx/:id\", { id: \"a\", idx: \"b\" }) === \"/b/a\"",
               },
               {
                 name: "throws for a missing parameter",
@@ -3551,7 +3721,8 @@ export type LoanRoute = RouteParams<"/members/:memberId/loans/:loanId">;
 export function buildPath<Path extends string>(pattern: Path, params: RouteParams<Path>): string {
   let result: string = pattern;
   for (const [key, value] of Object.entries(params) as [string, string][]) {
-    result = result.replace(\`:\${key}\`, encodeURIComponent(value));
+    // match the whole segment, so :id does not match the start of :idx
+    result = result.replace(new RegExp(\`:\${key}(?=/|$)\`), encodeURIComponent(value));
   }
   return result;
 }
@@ -3600,37 +3771,76 @@ Template literal types build string unions from patterns and, combined with \`in
             },
           ],
           exercise: {
-            type: "classify",
-            title: "Pick the signature style",
-            prompt: "For each function, choose the signature style that fits best.",
-            categories: ["Union parameter", "Generic", "Overloads"],
-            items: [
-              {
-                text: "`formatDate(value)` accepts a Date, a timestamp or an ISO string and always returns a string",
-                category: "Union parameter",
-              },
-              {
-                text: "`last(items)` returns the final element of any array, with the element's type",
-                category: "Generic",
-              },
-              {
-                text: "Typing an existing JavaScript library where `get(id)` returns one record and `get([ids])` returns an array",
-                category: "Overloads",
-              },
-              {
-                text: "`clamp(n)` accepts a number or a numeric string and returns a number",
-                category: "Union parameter",
-              },
-              {
-                text: "`withRetry(fn)` returns a function with the same parameters and return type as fn",
-                category: "Generic",
-              },
-              {
-                text: "`createEl(tag)` returns a different, specific element type for each of a few known tag names",
-                category: "Overloads",
-              },
-            ],
-            explain: "Use a union when the output does not depend on the input type, a generic when the output follows the input, and overloads for a few distinct mappings, especially when typing an existing API. When designing new code, two separate functions are often clearer than overloads.",
+            type: "reflect",
+            title: "Choose and write three signatures",
+            prompt: `For each function, decide whether a union parameter, a generic or overloads fits best. Then write that signature without changing the body.
+
+- \`toPence(amount)\` accepts a number or a numeric string and always returns a number.
+- \`firstMatch(items, test)\` returns the first item that passes the test, with that item's own type, or \`undefined\`. It must accept a readonly array.
+- \`label(input)\` is an existing API you cannot split: a \`Tool\` gives one string, and a \`Tool[]\` gives an array of strings.
+
+The TypeScript compiler checks this exercise. Paste the code into the [TypeScript Playground](https://www.typescriptlang.org/play/), or into a \`.ts\` file in a strict project where you run \`npx tsc --noEmit\`. You are done when no errors are left and nothing below the \`Checks\` line has changed.
+
+\`\`\`typescript
+export type Tool = { id: string; name: string };
+
+export function toPence(amount) {
+  return Math.round(Number(amount) * 100);
+}
+
+export function firstMatch(items, test) {
+  return items.find(test);
+}
+
+export function label(input) {
+  return Array.isArray(input) ? input.map((tool) => tool.name) : input.name;
+}
+
+// Checks: do not change anything below this line.
+type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;
+type Expect<T extends true> = T;
+declare const tools: readonly Tool[];
+declare const drill: Tool;
+
+const pence = [toPence(12.5), toPence("12.50")];
+const found = firstMatch(tools, (tool) => tool.name === "Drill");
+const one = label(drill);
+const many = label([drill, drill]);
+export type Checks = [
+  Expect<Equal<typeof pence, number[]>>,
+  Expect<Equal<typeof found, Tool | undefined>>,
+  Expect<Equal<typeof one, string>>,
+  Expect<Equal<typeof many, string[]>>,
+];
+// @ts-expect-error an amount is a number or a string, not a boolean
+toPence(true);
+// @ts-expect-error a tool ID is not a Tool
+label("t-1");
+\`\`\`
+
+Then paste your three signatures below, add one sentence on why each style fits, and compare them with the model.`,
+            guidance: `No errors in the compiler means callers get the right types. Then check your reasons:
+
+- \`toPence\` takes a **union**: the result is a number whichever input arrives, so nothing needs linking.
+- \`firstMatch\` is **generic**: the output follows the element type of the input, and \`T\` appears in both parameters and the result.
+- \`label\` needs **overloads**: two input shapes map to two different outputs. With a union parameter alone, every caller would receive \`string | string[]\`.
+- The compiler did not check that \`label\` returns the right branch for each overload. That needs a unit test for each one.
+- In new code, \`toolLabel\` and \`toolLabels\` would be clearer than one overloaded function.`,
+            modelAnswer: `\`\`\`typescript
+export function toPence(amount: number | string): number {
+  return Math.round(Number(amount) * 100);
+}
+
+export function firstMatch<T>(items: readonly T[], test: (item: T) => boolean): T | undefined {
+  return items.find(test);
+}
+
+export function label(input: Tool): string;
+export function label(input: Tool[]): string[];
+export function label(input: Tool | Tool[]): string | string[] {
+  return Array.isArray(input) ? input.map((tool) => tool.name) : input.name;
+}
+\`\`\``,
           },
           check: [
             {
@@ -4609,7 +4819,8 @@ The last function shows the most common async bug: a missing \`await\`. Here the
 // file: throws.ts
 export function parseDeposit(text: string): number {
   const value = Number(text);
-  if (!Number.isFinite(value) || value < 0) throw new RangeError(\`Bad deposit: \${text}\`);
+  // Number("") is 0, so rule out blank text first
+  if (text.trim() === "" || !Number.isFinite(value) || value < 0) throw new RangeError(\`Bad deposit: \${text}\`);
   return Math.round(value * 100);
 }
 
@@ -4664,7 +4875,8 @@ type DepositError = { kind: "not-a-number"; input: string } | { kind: "negative"
 
 function toPence(text: string): Result<number, DepositError> {
   const value = Number(text);
-  return Number.isFinite(value) ? ok(Math.round(value * 100)) : err({ kind: "not-a-number", input: text });
+  const isAmount = text.trim() !== "" && Number.isFinite(value); // Number("") is 0
+  return isAmount ? ok(Math.round(value * 100)) : err({ kind: "not-a-number", input: text });
 }
 
 function nonNegative(pence: number): Result<number, DepositError> {
@@ -4950,7 +5162,7 @@ export async function getLoan(id: string, signal?: AbortSignal): Promise<FetchRe
 
 \`response.json()\` is typed as \`Promise<any>\` in the DOM library. That \`any\` is the single most common way unchecked data enters a typed frontend. Assign it to \`unknown\` immediately, as above, and parse it. (\`schema-lite.ts\` here is the same small schema module from Lesson 17, copied into this lesson's folder.)
 
-Every failure mode is now a value with a type: the network failed, the server returned an error status, or the body was not what you expected. Callers \`switch\` on \`error.kind\`, and the checker makes sure they consider all three. The optional \`signal\` parameter lets a component cancel the request with an \`AbortController\` when the user navigates away; an aborted request lands in the \`network\` branch, so the caller can choose to ignore it rather than show an error. Keeping the decoding separate from the request, as this lesson's exercise does, also means the riskiest part of the client can be unit-tested without any network at all.
+Every failure mode is now a value with a type: the network failed, the server returned an error status, or the body was not what you expected. Callers \`switch\` on \`error.kind\`, and the checker makes sure they consider all three. The optional \`signal\` parameter lets a component cancel the request with an \`AbortController\` when the user navigates away. The caller should check \`signal.aborted\` before showing an error, because an abort can surface as \`network\` or, if the body was still being read, as \`invalid-body\`. Keeping the decoding separate from the request, as this lesson's exercise does, also means the riskiest part of the client can be unit-tested without any network at all.
 
 :::warning Misconception: "the backend team gave us types, so we can skip validation"
 Shared types (generated from an OpenAPI description, for example) tell you what the server *intends* to send. They do not prove what arrives: a deploy may be half-rolled-out, a proxy may return an HTML error page, a field may be \`null\` on old records. Generated types are an excellent starting point for your schema. They do not replace runtime checks at the boundary.
@@ -5018,7 +5230,7 @@ Treat the DOM and the network as boundaries. Handle \`null\` from queries, narro
             title: "Plan the migration",
             prompt: "Put these steps for migrating a working JavaScript app to strict TypeScript in a sensible order.",
             items: [
-              "Add a tsconfig with allowJs and run tsc --noEmit in CI",
+              "Add a tsconfig with allowJs and strict: false, and run tsc --noEmit in CI",
               "Add // @ts-check and JSDoc types to the most important JavaScript files",
               "Convert leaf modules such as utilities and domain models to .ts",
               "Convert the modules that import them, working inward",
@@ -5074,7 +5286,7 @@ Treat the DOM and the network as boundaries. Handle \`null\` from queries, narro
 
 ## Step 1: let TypeScript see the JavaScript
 
-Add a \`tsconfig.json\` with \`allowJs: true\`, so \`.js\` files are part of the project and \`.ts\` files can import them. Start with \`checkJs: false\`: nothing changes for the JavaScript yet, but new files can be written in TypeScript straight away, and \`tsc --noEmit\` runs in CI from day one.
+Add a \`tsconfig.json\` with \`allowJs: true\`, so \`.js\` files are part of the project and \`.ts\` files can import them. Start with \`checkJs: false\`: nothing changes for the JavaScript yet, but new files can be written in TypeScript straight away, and \`tsc --noEmit\` runs in CI from day one. On TypeScript 6.0 and later, also set \`strict: false\` explicitly, because \`strict\` is now on by default. Step 4 turns it back on in stages.
 
 ## Step 2: check JavaScript with JSDoc
 
@@ -5136,7 +5348,7 @@ For each file: rename it, fix the errors, replace JSDoc with TypeScript syntax, 
 
 A legacy codebase may produce thousands of errors under \`strict\`. Do not turn strictness off for good, and do not try to fix everything at once. Common ratchets:
 
-- **Turn on strict flags one at a time.** \`noImplicitAny\` first (it finds the untyped holes), then \`strictNullChecks\` (usually the largest and most valuable), then the rest.
+- **Turn on strict flags one at a time.** Keep \`strict: false\` and add \`noImplicitAny\` first (it finds the untyped holes), then \`strictNullChecks\` (usually the largest and most valuable), then the rest. When all of them are on, replace them with \`strict: true\`.
 - **Strict for new code, tolerated for old.** Some teams keep a list of files that are allowed to fail a flag and make CI reject any *new* entries. The list only ever shrinks.
 - **Use project references** (next lesson) to give converted packages a stricter \`tsconfig\` than unconverted ones.
 
@@ -5303,6 +5515,31 @@ TypeScript 5.5 added \`isolatedDeclarations\`. It requires exported functions an
 
 In practice, \`isolatedDeclarations\` asks for the same habit Lesson 3 recommended: annotate the return types of exported functions.
 
+## A build config for a library
+
+The tsconfig in Lesson 2 only checks code. When \`tsc\` writes the files that Node.js will load, use a separate \`tsconfig.build.json\` and run \`tsc -p tsconfig.build.json\`:
+
+\`\`\`json
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "nodenext",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "rewriteRelativeImportExtensions": true,
+    "declaration": true,
+    "declarationMap": true,
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"]
+}
+\`\`\`
+
+With \`nodenext\`, TypeScript follows Node.js's own rules, so the package needs \`"type": "module"\` in its \`package.json\` to produce ES modules. Write relative imports with their extension, \`import { x } from "./x.ts"\`, and \`rewriteRelativeImportExtensions\` turns them into \`./x.js\` in the emitted JavaScript. Do not emit a Node.js package with \`bundler\` resolution and extensionless imports: \`tsc\` accepts \`"./x"\` and leaves it unchanged, and then Node.js fails with \`ERR_MODULE_NOT_FOUND\`.
+
 ## Package metadata: exports and types
 
 Modern packages describe their entry points with the \`exports\` field in \`package.json\`. TypeScript reads it when \`moduleResolution\` is \`node16\`, \`nodenext\` or \`bundler\`. It always matches the \`types\` condition, and conditions are checked in order, so put \`types\` first in each block:
@@ -5355,7 +5592,7 @@ References are also a migration tool: a converted package can have a strict \`ts
 
 ## Summary
 
-Generate declarations with \`declaration\` and \`declarationMap\`, annotate exported functions so \`isolatedDeclarations\` can work, describe entry points with \`exports\` and a \`types\` condition listed first, test the packed package as a consumer, and split large codebases with project references and \`tsc --build\`.`,
+Build Node.js libraries with \`nodenext\` and explicit import extensions. Generate declarations with \`declaration\` and \`declarationMap\`, annotate exported functions so \`isolatedDeclarations\` can work, describe entry points with \`exports\` and a \`types\` condition listed first, test the packed package as a consumer, and split large codebases with project references and \`tsc --build\`.`,
         },
         {
           id: "testing-types-and-ci",
@@ -5381,15 +5618,67 @@ Generate declarations with \`declaration\` and \`declarationMap\`, annotate expo
           ],
           exercise: {
             type: "reflect",
-            title: "Design a CI gate for a TypeScript codebase",
-            prompt: "Think of a TypeScript project you work on, or the tool-lending library from this course. Write down the checks you would make required on every pull request, which shared types you would cover with type tests, and which migration metrics you would track.",
+            title: "Write type tests and plan a CI gate",
+            prompt: `First write a pair of brands and the tests that protect them. Then plan where those tests run.
+
+The TypeScript compiler checks the first part. Paste the code into the [TypeScript Playground](https://www.typescriptlang.org/play/), or into a \`.ts\` file in a strict project where you run \`npx tsc --noEmit\`.
+
+\`\`\`typescript
+// 1. Turn these into branded types, as in Lesson 8.
+export type MemberId = string;
+export type ToolId = string;
+
+export declare function lend(memberId: MemberId, toolId: ToolId): { memberId: MemberId; dueAt: number };
+
+export function negativeTests(member: MemberId, tool: ToolId): void {
+  lend(member, tool); // must compile
+  // 2. Add two calls that must be rejected: a plain string as the member ID,
+  //    and the two IDs swapped. Put a // @ts-expect-error reason above each.
+}
+
+type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;
+type Expect<T extends true> = T;
+export type Cases = [
+  Expect<Equal<Equal<MemberId, string>, false>>, // a brand is not a plain string
+  // 3. Add a case: the receipt that lend returns has exactly { memberId: MemberId; dueAt: number }.
+];
+\`\`\`
+
+4. When it compiles, change \`MemberId\` back to \`string\`. The compiler must now report an unused \`@ts-expect-error\` and a failed \`Expect\`. If it stays quiet, your tests protect nothing. Then restore the brand.
+5. For this project or one you work on, write two or three sentences: which checks would you require on every pull request, and which counts should only go down?
+
+Paste your code and your answer to step 5 below, then compare them with the model.`,
             guidance: `A strong answer:
 
-- Lists \`tsc --noEmit\` (or \`tsc -b\`), typed linting and unit tests as required checks, and says why each catches something the others miss.
-- Names specific types that deserve type tests: schema-inferred types, public generics and overloads, brands.
-- Includes at least one negative test (a misuse that must stay rejected).
-- Picks lint rules with reasons, for example no-floating-promises for unhandled rejections.
-- Tracks counts that should only fall: explicit any, @ts-expect-error comments, files on loose settings.`,
+- Compiles with the brands in place and fails when either brand is weakened. You tried this in step 4 instead of assuming it.
+- Has one specific error under each \`@ts-expect-error\`, with a reason in the comment.
+- Lists \`tsc --noEmit\` (or \`tsc -b\`), typed linting and unit tests as required checks, and says why each catches something the others miss. For example, only typed linting reports a floating promise.
+- Tracks counts that should only fall: explicit \`any\`, \`@ts-expect-error\` comments left from a migration, files on loose settings.`,
+            modelAnswer: `\`\`\`typescript
+declare const brand: unique symbol;
+type Brand<T, Name extends string> = T & { readonly [brand]: Name };
+export type MemberId = Brand<string, "MemberId">;
+export type ToolId = Brand<string, "ToolId">;
+
+export declare function lend(memberId: MemberId, toolId: ToolId): { memberId: MemberId; dueAt: number };
+
+export function negativeTests(member: MemberId, tool: ToolId): void {
+  lend(member, tool); // must compile
+  // @ts-expect-error a plain string is not a MemberId
+  lend("m-104", tool);
+  // @ts-expect-error the IDs are the wrong way round
+  lend(tool, member);
+}
+
+type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;
+type Expect<T extends true> = T;
+export type Cases = [
+  Expect<Equal<Equal<MemberId, string>, false>>,
+  Expect<Equal<ReturnType<typeof lend>, { memberId: MemberId; dueAt: number }>>,
+];
+\`\`\`
+
+Step 5, for the tool library: every pull request must pass \`tsc --noEmit\`, typed linting and the unit tests. The type check protects the brands, the linter finds unhandled promises, and the unit tests check that the parsers reject bad IDs at run time. We track the number of explicit \`any\` types and suppressions, and neither may rise.`,
           },
           check: [
             {
@@ -5503,14 +5792,14 @@ You do not need type tests for ordinary application code; normal type checking c
 
 ## Linting with type information
 
-A linter catches patterns the compiler allows but your team does not. For TypeScript, the standard tool is **typescript-eslint**. Some of its most valuable rules need type information, such as:
+A linter catches patterns the compiler allows but your team does not. For TypeScript, the standard tool is **typescript-eslint**. Three of its most valuable rules are below. The first needs type information; the other two work on syntax alone:
 
 - \`no-floating-promises\`: a promise that is neither awaited nor handled. This is the bug Lesson 18 said the compiler cannot see.
 - \`no-explicit-any\`: makes every \`any\` a visible, reviewable decision.
 - \`ban-ts-comment\`: can require descriptions on \`@ts-expect-error\` and forbid \`@ts-ignore\`.
 
 :::note Version note
-TypeScript 7.0 does not yet ship a compiler API (a new API is expected in 7.1). Tools built on the old API, such as typed linting, can keep working by using the \`@typescript/typescript6\` package, which provides the 6.0 API alongside the native compiler. Check your linter's documentation for the setup it currently recommends. Source: [Announcing TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/).
+TypeScript 7.0 shipped without a compiler API. TypeScript 7.1 added a new one, but it is different from the old API, so existing tools must be ported to it. Until your linter supports it, typed linting can keep working through the \`@typescript/typescript6\` package, which provides the 6.0 API alongside the native compiler. Check your linter's documentation for the TypeScript versions it supports and the setup it recommends. Sources: [Announcing TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) and [Announcing TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/).
 :::
 
 ## A CI pipeline
@@ -5692,18 +5981,18 @@ Several real problems are hidden in it, of the kinds this course covers: results
 Deliver a small repository (or a folder in your portfolio) containing:
 
 - \`src/\` with the migrated TypeScript modules and a strict \`tsconfig.json\` (\`strict\`, \`noUncheckedIndexedAccess\`, \`erasableSyntaxOnly\`, \`verbatimModuleSyntax\`).
-- A domain model built from discriminated unions (\`Loan\`, \`LoanEvent\`, \`CheckoutError\`) and branded \`MemberId\` and \`ToolId\` types with parsing constructors.
+- A domain model built from discriminated unions (\`Loan\`, \`CheckoutError\`) and branded \`MemberId\` and \`ToolId\` types with parsing constructors.
 - A typed API client whose responses are parsed at runtime, returning a \`Result\` with a discriminated error union.
 - Generated declaration files, so the module could be published or shared in a monorepo.
 - Unit tests for the runtime behaviour, and type tests for the guarantees.
 - \`MIGRATION.md\`: a migration log listing each step you took, each bug the types revealed, and the escape hatches still in place.
 
-You can use any test runner and any editor. Use TypeScript 6.0 or 7.0, and say which in your log.`,
+You can use any test runner and any editor. Use TypeScript 6.0 or later, and say which version in your log.`,
     requirements: [
       "tsc --noEmit passes with strict, noUncheckedIndexedAccess, erasableSyntaxOnly and verbatimModuleSyntax enabled, and no @ts-ignore comments",
       "Loan states (active, overdue, returned) and checkout failures are discriminated unions, and every switch over them ends with an exhaustiveness check",
       "MemberId and ToolId are branded types that can only be created by parsing functions returning a Result",
-      "Loan rules are an as-const object checked with satisfies against Record<Category, Rule>, and Category is derived from it",
+      "Category is derived from an as-const CATEGORIES array, and the loan rules are an as-const object checked with satisfies against Record<Category, Rule>",
       "fetchMemberLoans assigns the response body to unknown, checks the HTTP status, validates every loan at runtime and returns a Result whose error is a union of network, http and invalid-body cases",
       "tsc emits .d.ts files and a package.json exports field with a types condition points at them",
       "The project includes at least three negative type tests (@ts-expect-error) and two exact-type assertions",
@@ -5723,7 +6012,7 @@ You can use any test runner and any editor. Use TypeScript 6.0 or 7.0, and say w
       {
         id: "domain-model",
         title: "Domain model in strict TypeScript",
-        description: "Rename to .ts, model loans and checkout results as discriminated unions, add branded IDs with parsers, and derive Category from an as-const rules object checked with satisfies.",
+        description: "Rename to .ts, model loans and checkout results as discriminated unions, add branded IDs with parsers, derive Category from an as-const array, and check the as-const rules object against Record<Category, Rule> with satisfies.",
         checks: [
           "createLoan returns a Result whose error side is a CheckoutError union",
           "An unknown category is a compile error where it is a literal, and a handled error where it comes from data",
@@ -5743,7 +6032,7 @@ You can use any test runner and any editor. Use TypeScript 6.0 or 7.0, and say w
       {
         id: "packaging",
         title: "Declarations and package metadata",
-        description: "Emit declaration files and declaration maps, add an exports field with a types condition, and test the packed output from a scratch consumer project.",
+        description: "Emit JavaScript, declaration files and declaration maps with a nodenext build config like the one in Lesson 21, add an exports field with a types condition, and test the packed output from a scratch consumer project.",
         checks: [
           "dist contains .js and .d.ts files for every public module",
           "A scratch project imports the package and type-checks under strict settings",
@@ -5839,7 +6128,7 @@ You can use any test runner and any editor. Use TypeScript 6.0 or 7.0, and say w
     stretch: [
       "Replace your hand-written guards with a maintained schema library and compare the inferred types with your own.",
       "Split the code into domain and client projects with project references and build them with tsc --build.",
-      "Run the domain module directly with Node.js type stripping and confirm erasableSyntaxOnly kept it runnable.",
+      "Run the domain module directly with Node.js type stripping, and confirm that erasableSyntaxOnly and explicit .ts import extensions kept it runnable.",
       "Add a typed event log (LoanEvent) and rebuild loan state from it with an exhaustive reducer.",
     ],
   },

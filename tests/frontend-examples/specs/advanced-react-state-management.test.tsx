@@ -173,7 +173,7 @@ describe("custom-hooks", () => {
 
 describe("classify-state", () => {
   it("parses forgivingly and round-trips to a canonical query string", () => {
-    expect(parseFilters("?category=boats&day=tomorrow&q=%20lamp%20")).toEqual({ day: null, category: "all", q: "lamp" });
+    expect(parseFilters("?category=boats&day=tomorrow&q=%20lamp%20")).toEqual({ day: null, category: "all", q: " lamp " });
     expect(parseFilters("?day=2026-12-19&category=bikes")).toEqual({ day: "2026-12-19", category: "bikes", q: "" });
     expect(toSearch(parseFilters("?q=toaster&category=all&day=2026-12-19"))).toBe("?day=2026-12-19&q=toaster");
     expect(toSearch(parseFilters(""))).toBe("");

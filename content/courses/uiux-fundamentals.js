@@ -149,14 +149,14 @@ The most common trap for new designers is assuming that because something is obv
               options: [
                 "A UX problem: the step order causes mistakes, whatever the styling",
                 "A purely visual problem: the size picker needs a brighter, bolder colour",
-                "Not a design problem: customers should read each screen more carefully",
+                "A content problem: the menu needs a note reminding customers to pick a size",
                 "A UI-only problem that research could not have revealed",
               ],
               answer: 0,
               feedback: [
                 "Correct: the flow asks for a key decision at the wrong moment. That is an experience problem that styling alone won't fix.",
                 "A brighter picker might help a little, but the root cause is that size is chosen after people think they have finished.",
-                "Blaming users hides a fixable design problem. If many people make the same mistake, the design is causing it.",
+                "A note asks customers to make up for a badly timed step, and many won't read it. Asking for the size earlier removes the problem.",
                 "Watching a handful of customers order would reveal this quickly. Observation is exactly how such problems are found.",
               ],
               explain: "When many people make the same mistake, look at the design of the task. Here the flow order, not the colour, causes the errors.",
@@ -240,7 +240,7 @@ A **leading question** suggests its own answer. It produces data that confirms y
 | Leading | Neutral |
 |---|---|
 | "Don't you find the booking page confusing?" | "Walk me through how you booked a room last time." |
-| "How much would a booking reminder help you?" | "What happens if you forget about a booking?" |
+| "How much would a booking reminder help you?" | "Tell me about a time a booking slipped your mind, if that has happened." |
 | "Was it easy and quick to find a room?" | "How did finding a room go?" |
 
 The third leading example is also **double-barrelled**: it asks about two things at once, so a "yes" tells you nothing about either.
@@ -410,14 +410,14 @@ Whatever artefact you make, link it back to its source: "Five of eight participa
                 "\"Usually books on a phone between lectures, often with weak signal\"",
                 "\"Says she would definitely use a feature that books rooms automatically\"",
                 "\"Is a 20-year-old history student who lives in a shared flat in Leeds\"",
-                "\"Enjoys hiking and drinks oat-milk lattes\"",
+                "\"Describes herself as good with technology\"",
               ],
               answer: 0,
               feedback: [
                 "Correct: device, timing and connection quality directly affect layout, page weight and flow design.",
                 "This is a prediction about a hypothetical feature, and people are poor predictors of their own future use. It isn't observed behaviour.",
                 "Demographics can matter in some contexts, but on their own they say little about how someone books a room.",
-                "Hobbies make a persona feel vivid but rarely change any design decision.",
+                "This is a vague self-rating. It doesn't tell you what she does when she books, or what gets in her way.",
               ],
               explain: "Useful persona content describes goals, context and behaviour, the things that change what you design.",
             },
@@ -461,14 +461,14 @@ Whatever artefact you make, link it back to its source: "Five of eight participa
             type: "single",
             prompt: "You need to know how many of the university's 20,000 students have ever used the booking system. Which method fits best?",
             options: [
-              "A survey, ideally alongside the system's own usage records",
+              "The system's own usage records, with a survey only to fill any gaps",
               "Five in-depth interviews, because five users reveal most of what you need",
-              "A day of observation in the library",
-              "A journey mapping workshop",
+              "A day of observation at the library desk, counting who makes bookings",
+              "A journey mapping workshop with library staff and student representatives",
             ],
             answer: 0,
             feedback: [
-              "Correct: a \"how many\" question across a large population needs countable data. Usage records, where available, are even more direct.",
+              "Correct: the system already records who has booked, so it counts everyone without relying on memory or on who chooses to reply.",
               "The \"five users\" idea is about finding usability problems in small test rounds, not about counting how common something is across 20,000 people.",
               "Observation shows behaviour in detail but only for the few people you watch.",
               "A journey map organises research you already have; it doesn't measure how common something is.",
@@ -883,6 +883,27 @@ Low fidelity is a feature, not a shortcut:
 - **It focuses feedback.** When people see grey boxes, they comment on structure and content ("Where's the room capacity?"). When they see a polished mock-up, they comment on colours and fonts.
 - **People feel free to criticise it.** A rough sketch invites honest feedback; a polished screen looks finished, so people hold back.
 
+### An annotated example
+
+A text wireframe of the "choose a room" screen, in priority order from top to bottom:
+
+\`\`\`text
++--------------------------------------+
+| < Change time                        |
+| Tue 14 May, 14:00-15:00, 4 people    |  (1) confirms the choices
++--------------------------------------+
+| 3 rooms free                         |  (2) the answer to "can I book?"
+| [ Room 3.14  Silent, max 6   Book ]  |
+| [ Room 2.02  Screen, max 8   Book ]  |  (3) one row per room
+| [ Room 1.07  Max 4           Book ]  |
++--------------------------------------+
+| See other times                      |  (4) a way out
++--------------------------------------+
+Loading: "Checking free rooms..." replaces the list.
+Empty:   "No rooms free at 14:00." Show the next three free times.
+Error:   "We couldn't load rooms. Try again." Keep the choices.
+\`\`\`
+
 ### What goes into a low-fidelity wireframe
 
 - **Real or realistic content.** Use a real room name, a real time and a realistic error message rather than fake filler text. Real content exposes problems: a room called "Group Study Room 3.14 (Silent, max 6)" might not fit the space you drew.
@@ -898,19 +919,10 @@ You can test wireframes with users. A set of paper sketches, with you swapping p
             { term: "Annotation", definition: "A note on a wireframe that explains behaviour, rules or states that the drawing can't show." },
           ],
           exercise: {
-            type: "order",
-            title: "From content to tested wireframe",
-            prompt: "Put these steps for wireframing the \"choose a room\" screen into a sensible order.",
-            items: [
-              "List the content and actions the screen must offer",
-              "Rank them by importance to the user's task",
-              "Sketch several rough layouts quickly",
-              "Choose one and draw it as a low-fidelity wireframe with realistic content",
-              "Annotate behaviour and the empty, loading and error states",
-              "Test it with a few users as a paper or clickable prototype",
-            ],
-            explain:
-              "Content and priority come first, because layout exists to serve them. Several quick sketches stop you settling on the first idea. Annotations capture what a static drawing can't show. Testing provides evidence before anything is built.",
+            type: "reflect",
+            title: "Map a cancellation flow, then wireframe a screen",
+            prompt: "First, write the user flow for cancelling a booking, as an indented list like the one in this lesson. Include the entry point, at least one decision, at least one unhappy path and the exit. Then, using the booking flow in this lesson, wireframe the \"Review and confirm\" screen on paper or as a text sketch. List its content in priority order. Then draw it with realistic content and annotate the loading and error states. Include at least one unhappy path, such as someone else taking the room.",
+            guidance: "A strong flow starts where the student really starts, such as the link in the confirmation email or a list of their bookings. It asks at least one question with two routes, for example \"Has the booking already started?\": if not, ask the student to confirm, then show that the room is released; if so, explain that it can't be cancelled and say what to do instead. It also covers a cancellation that fails to save, and ends on a screen that says the booking is cancelled. A strong wireframe puts the room, date, time and group size first, because the student is checking them. It has one clearly main action such as \"Confirm booking\" and an easy way to change the choices. It uses realistic text, not filler, and leaves out final colours and fonts. Annotations say what happens while the booking is saving, what appears if the room has just been taken (with other free rooms offered and the choices kept), and what appears if the connection drops. Every path leads somewhere: no dead ends.",
           },
           check: [
             {
@@ -986,14 +998,14 @@ You can test wireframes with users. A set of paper sketches, with you swapping p
               "The share of students who book a suitable room on their first attempt",
               "The number of page views on the booking site",
               "The average time students spend on the booking site, since engaged users stay longer",
-              "The number of new features released this term",
+              "The total number of rooms booked during the first month after launch",
             ],
             answer: 0,
             feedback: [
               "Correct: it measures what users achieve, which is the point of the change.",
               "Page views can rise when the flow gets worse, because people retry and backtrack.",
               "For a booking task, more time usually signals more difficulty, not more value or engagement.",
-              "Output from the team says nothing about whether users are better off.",
+              "Totals follow demand, such as exam season, so they can rise while the flow still causes failed attempts.",
             ],
             explain: "Prefer metrics that reflect user outcomes, such as task success, over activity counts.",
           },
@@ -1036,14 +1048,14 @@ You can test wireframes with users. A set of paper sketches, with you swapping p
             prompt: "Why are low-fidelity wireframes usually tested before high-fidelity mock-ups?",
             options: [
               "They're cheap to change and keep feedback on structure, not colours",
-              "Users can't understand high-fidelity mock-ups",
+              "Polished mock-ups attract harsher criticism than rough sketches",
               "High-fidelity mock-ups can't be tested with users until the code is written",
               "Low-fidelity wireframes are what gets built, so they need testing most",
             ],
             answer: 0,
             feedback: [
               "Correct: testing early, when change is cheap, catches structural problems before effort goes into polish.",
-              "Users understand polished mock-ups well; that is partly why they comment on surface details.",
+              "The opposite: a polished screen looks finished, so people tend to hold back their criticism.",
               "Mock-ups can be tested without any code, and often are later on. The question is about order.",
               "What gets built is the final design, not the wireframe.",
             ],
@@ -1104,10 +1116,10 @@ body {
 h1 { font-size: 2.4375rem; } /* about 39px: 16 x 1.25^4 */
 h2 { font-size: 1.9375rem; } /* about 31px */
 h3 { font-size: 1.5625rem; } /* 25px */
-.article { max-width: 65ch; } /* keeps lines near 65 characters */
+.article { max-width: 55ch; } /* roughly 65 to 75 characters in most fonts */
 \`\`\`
 
-The \`ch\` unit is based on the width of the "0" character in the current font, so \`65ch\` is an approximation of 65 characters, which is close enough.
+The \`ch\` unit is the width of the "0" character in the current font. That is wider than the average letter, so \`55ch\` usually holds about 65 to 75 characters. Count a line in your own font to check.
 
 ## Spacing and grouping
 
@@ -1279,17 +1291,17 @@ Start with your text and background colours and confirm they pass comfortably. P
   return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
 }
 
-const grey = "767676";
+const grey = "6b6b6b";
 const L = 0.2126 * linear(grey.slice(0, 2))
         + 0.7152 * linear(grey.slice(2, 4))
         + 0.0722 * linear(grey.slice(4, 6));
 
 const ratio = (1 + 0.05) / (L + 0.05);   // white has L = 1
 console.log(ratio.toFixed(2));`,
-            prompt: "This code works out the relative luminance of the grey #767676 from its hex value, then applies the WCAG contrast formula against white. What does it print? Then decide: does this grey pass AA for normal-size text on white?",
-            accept: ["4.54", "4.54:1"],
+            prompt: "This code works out the relative luminance of the grey #6b6b6b from its hex value, then applies the WCAG contrast formula against white. What does it print? Then decide: does this grey pass AA for normal-size text on white?",
+            accept: ["5.33", "5.33:1"],
             explain:
-              "Each channel is 0x76 = 118, which scales to 0.463 and linearises to about 0.181, so L is about 0.181. 1.05 / 0.231 is about 4.54, so it prints 4.54. That is just above the 4.5:1 AA threshold for normal text, so #767676 passes on white. A slightly lighter grey such as #777777 gives about 4.48:1 and fails, because thresholds are not rounded up.",
+              "Each channel is 0x6b = 107, which scales to 0.420 and linearises to about 0.147, so L is about 0.147. 1.05 / 0.197 is about 5.33, so it prints 5.33. That is above the 4.5:1 AA threshold for normal text, so #6b6b6b passes on white. It is below the 7:1 that the stricter AAA level asks of normal text.",
           },
           check: [
             {
@@ -1409,7 +1421,7 @@ Both pairs here pass contrast checks: white on #1d70b8 is about 5.2:1, and #d435
 
 Name tokens by purpose, not appearance. A token called \`--blue-button\` becomes a lie the day the brand moves to green. \`--color-action-primary\` stays true.
 
-Tokens are also shared across tools: design software, CSS, and iOS or Android code can all be generated from one source file. A W3C community group has been working on a standard format for exchanging tokens between tools, which shows how widely the idea is now used.`,
+Tokens are also shared across tools: design software, CSS, and iOS or Android code can all be generated from one source file. A W3C community group published the first stable version of a token exchange format (2025.10) in October 2025. It is a community specification, not a W3C standard, but it shows how widely the idea is now used.`,
           keyTerms: [
             { term: "Internal consistency", definition: "The same thing looks and behaves the same way throughout a product." },
             { term: "External consistency", definition: "Following conventions people know from other products and their platform." },
@@ -1524,7 +1536,7 @@ Tokens are also shared across tools: design software, CSS, and iOS or Android co
             prompt: "A developer is styling error messages with the design tokens from this lesson. Click the line that uses the wrong token.",
             code: `.error-message {
   color: var(--color-action-primary);
-  margin-top: var(--space-2);
+  margin-top: var(--space-stack-m);
   font-weight: 700;
 }`,
             answerLine: 2,
@@ -1614,7 +1626,7 @@ A **no-results** state is a special empty state: "No rooms are free at 2pm. The 
 ## A worked example: the Book button
 
 1. **Before:** the button says what it will do: "Book room 3.14", not "Submit".
-2. **On press:** the button changes to "Booking…" and can't be pressed again, which prevents accidental double bookings. The status region announces the change.
+2. **On press:** the button changes to "Booking…" and ignores further presses, which prevents accidental double bookings. The status region announces the change. Use \`aria-disabled="true"\` and ignore the presses in your script; the \`disabled\` attribute can move keyboard focus off the button.
 3. **On success:** a confirmation appears with the details, and the status region announces it.
 4. **On failure:** an error message explains the problem ("Someone booked this room a moment ago. Here are other free rooms at 2pm."). The button returns to its normal state and the user's choices are kept.
 
@@ -1663,15 +1675,15 @@ Every step answers the two questions: what can I do, and what just happened?`,
               scenario: "A screen-reader user presses \"Book room\". A spinner appears for three seconds, then a green tick. The user hears nothing and presses the button again.",
               prompt: "What would fix this best?",
               options: [
-                "Announce progress and result in a role=\"status\" region; disable the button meanwhile",
-                "Make the spinner larger",
+                "Announce progress and result in a role=\"status\" region; ignore repeat presses meanwhile",
+                "Keep the green tick on screen for longer, so that there is more time to notice it",
                 "Add a sound effect when the tick appears, so every user hears that it has worked",
                 "Tell users on the help pages to wait three seconds before they press the button again",
               ],
               answer: 0,
               feedback: [
-                "Correct: a live region announces \"Booking…\" and then the confirmation, and disabling the button prevents a double booking.",
-                "Size doesn't help someone who can't see the spinner.",
+                "Correct: a live region announces \"Booking…\" and then the confirmation, and ignoring repeat presses prevents a double booking.",
+                "More time doesn't help someone whose screen reader never announces the tick.",
                 "An unlabelled sound doesn't say what happened, and may be missed or confusing.",
                 "Documentation can't replace feedback in the moment.",
               ],
@@ -1741,6 +1753,19 @@ Here is a field in its error state, with every part linked:
 
 \`aria-invalid="true"\` tells assistive technology the field currently has an error, and \`aria-describedby\` makes screen readers read the hint and the error along with the label. The visually hidden "Error:" prefix gives screen-reader users the same signal that sighted users get from the red styling and icon.
 
+\`visually-hidden\` is not built into HTML. You add the class to your own CSS. It hides text from view but keeps it available to screen readers:
+
+\`\`\`css
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+\`\`\`
+
 :::warning Misconception: people don't read, so wording doesn't matter
 People skim, but they read the words they need at the moment they need them: the label on the field they're filling in, the text on the button they're about to press, the error that just stopped them. Those words carry most of the interface's meaning, so they deserve the most care.
 :::
@@ -1769,7 +1794,7 @@ Rewrite it so that:
 
 - The email field has a visible \`<label for="email">\`, \`id="email"\`, \`type="email"\` and \`autocomplete="email"\`.
 - The group size field has a \`<label for="group-size">\`, \`id="group-size"\`, and a hint with \`id="group-size-hint"\` that the input references with \`aria-describedby\`.
-- The two room-type radio buttons are inside a \`<fieldset>\` with a \`<legend>\` containing "Room type", and each radio has its own label.
+- The two room-type radio buttons are inside a \`<fieldset>\` with a \`<legend>\` containing "Room type", and each radio has an \`id\` and its own \`<label for="...">\` pointing to it.
 - The form ends with a \`<button type="submit">\` that says **Find free rooms**.
 - No input uses a \`placeholder\` attribute.`,
             starter: `<form>
@@ -1995,14 +2020,14 @@ Each finding should be specific enough to act on. "Bad error handling" is not us
             prompt: "What is a signifier?",
             options: [
               "A perceivable cue that shows people what action is possible and where",
-              "Any decorative graphic on a page",
+              "A possible action between an object and a person",
               "The time the system takes to respond",
               "A message that appears after an error to explain it",
             ],
             answer: 0,
             feedback: [
               "Correct: button shapes, underlines and field borders are signifiers.",
-              "Decoration that doesn't indicate an action isn't a signifier.",
+              "That is an affordance. A signifier is the cue that tells people the action is there.",
               "Response time relates to feedback, not signifiers.",
               "That is feedback about an error, not a cue for action.",
             ],
@@ -2149,6 +2174,7 @@ You met two colour rules in module 3: text contrast (4.5:1, or 3:1 for large tex
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
@@ -2163,7 +2189,7 @@ WCAG 2.2 kept the other 2.1 criteria, removed one obsolete criterion (4.1.1 Pars
 |---|---|---|
 | 2.4.11 Focus Not Obscured (Minimum) | AA | A focused control isn't completely hidden, for example by a sticky header or cookie banner |
 | 2.5.7 Dragging Movements | AA | Anything done by dragging can also be done with simple taps or clicks |
-| 2.5.8 Target Size (Minimum) | AA | Click and tap targets are at least 24 by 24 CSS pixels, unless spaced so a 24-pixel circle around each doesn't overlap another, or inside a sentence |
+| 2.5.8 Target Size (Minimum) | AA | Click and tap targets are at least 24 by 24 CSS pixels. Exceptions: enough spacing (a 24-pixel circle centred on each small target doesn't overlap another target or its circle), a link inside a sentence, an unchanged browser default control, another control of sufficient size on the page that does the same job, or a size that is essential |
 | 3.2.6 Consistent Help | A | Help, such as a contact link, sits in the same place on every page that has it |
 | 3.3.7 Redundant Entry | A | People aren't asked to type the same information twice in one process |
 | 3.3.8 Accessible Authentication (Minimum) | AA | Signing in doesn't depend on solving, remembering or transcribing something (such as a puzzle or a code to copy) without an alternative |
@@ -2239,7 +2265,7 @@ Accessibility is cheapest when it shapes early decisions: structure, colour toke
                 "Nothing here says the focus indicator is missing; the problem is how small the targets are.",
                 "Removing a guest is a tap, not a drag, so dragging movements don't apply.",
               ],
-              explain: "2.5.8 Target Size (Minimum), new in WCAG 2.2 at level AA, asks for targets of at least 24 by 24 CSS pixels. Smaller targets pass only if they are spaced so that a 24-pixel circle centred on each doesn't overlap another, which adjacent 16-pixel icons can't meet.",
+              explain: "2.5.8 Target Size (Minimum), new in WCAG 2.2 at level AA, asks for targets of at least 24 by 24 CSS pixels. These icons can pass only by being spaced so that a 24-pixel circle centred on each doesn't overlap another, which adjacent 16-pixel icons can't meet. The other exceptions (inline text, browser default size, an equivalent larger control, essential) don't apply here.",
             },
           ],
           takeaways: [
@@ -2509,7 +2535,7 @@ A one-page summary with the top findings, a few short video clips or quotes, and
 <html lang="____">
   <head><title>Book a study room</title></head>
 </html>`,
-            accept: ["en", "en-GB", "en-US"],
+            accept: ["en", "en-GB", "en-US", "en-AU", "en-CA", "en-IE", "en-IN", "en-NZ", "en-ZA"],
             explain: "The lang attribute tells assistive technology which language to use for pronunciation. \"en\" (or a regional variant such as \"en-GB\") means English.",
           },
           {
@@ -2603,17 +2629,22 @@ Your job is to take this small, real-world task through the whole design process
 
 If you have no access to a library, you may choose a different small booking task of similar size, such as booking a sports court, a laundry slot or a community-centre room. Keep the scope to **one task** done well: finding and booking a slot, plus seeing and cancelling the booking.
 
-Deliver a single document or folder containing your research summary, problem statement, flow, wireframes, a high-fidelity mock-up or HTML prototype, an accessibility review, and a usability test report with at least one round of changes. You can build the prototype with any tool, but if you write HTML, apply the markup patterns from the navigation and form exercises.`,
+Deliver a single document or folder containing your research summary, problem statement, flow, wireframes, a high-fidelity prototype, an accessibility review, and a usability test report with at least one round of changes.
+
+Make the prototype in one of two forms. Both are marked against the same rubric.
+
+- **A design-tool prototype.** Make a clickable mock-up in any design tool, with a frame 320 pixels wide for every screen and state. Add notes for what a mock-up can't do: each field's label and hint, its error message, the order in which the keyboard reaches the controls, and what the focus indicator looks like.
+- **An HTML prototype.** Choose this only if you can already build and style a simple web page, because this course doesn't teach page building. Use the markup patterns from the navigation and form exercises. No scripting is needed: link the pages together, and build each empty, error and success state as its own page.`,
     requirements: [
       "A research summary based on interviews or observation with at least 3 people, recording consent, key observations, quotes and patterns",
       "An evidence-based, solution-neutral problem statement and at least 2 success metrics with how you will measure them",
       "A user flow with an entry point, decision points and at least 2 designed unhappy paths (for example, no rooms free and booking failed)",
       "Annotated low-fidelity wireframes for every screen in the flow, including empty, loading and error states",
-      "A high-fidelity mock-up or HTML prototype using a defined type scale, spacing scale and named colour tokens",
+      "A high-fidelity prototype, as a clickable mock-up or HTML pages, using a defined type scale, spacing scale and named colour tokens (static screens are enough, with each screen and state as its own frame or page)",
       "All text meets WCAG AA contrast (4.5:1, or 3:1 for large text), and component boundaries and focus indicators meet 3:1",
-      "Every form field has a visible, programmatically linked label; errors are shown in text with a suggested fix; colour is never the only signal",
-      "The prototype can be completed by keyboard alone with a visible focus indicator throughout",
-      "Every click or tap target is at least 24 by 24 CSS pixels or meets the spacing exception (WCAG 2.5.8), and the layout works at 320 CSS pixels wide (WCAG 1.4.10)",
+      "Every form field has a visible label, linked to its field in HTML or named in a note on a mock-up; errors are shown in text with a suggested fix; colour is never the only signal",
+      "Keyboard use is designed: an HTML prototype can be completed by keyboard alone with a visible focus indicator throughout; a mock-up has the focus order numbered on every screen and the focus indicator drawn for each type of control",
+      "Every click or tap target is at least 24 by 24 CSS pixels or meets a WCAG 2.5.8 exception (spacing, inline text, browser default size, an equivalent larger control, or essential), and the layout works at 320 CSS pixels wide (WCAG 1.4.10)",
       "A usability test with at least 3 representative participants using realistic, non-leading tasks and think-aloud",
       "A findings report with observations, clustered problems, severity ratings and recommendations, plus evidence of at least one design change made in response",
     ],
@@ -2650,8 +2681,8 @@ Deliver a single document or folder containing your research summary, problem st
       },
       {
         id: "visual-prototype",
-        title: "High-fidelity design or HTML prototype",
-        description: "Apply visual hierarchy, a type scale, a spacing scale and colour tokens, and build a mock-up or prototype that people can click through.",
+        title: "High-fidelity prototype",
+        description: "Apply visual hierarchy, a type scale, a spacing scale and colour tokens, and make a prototype that people can click through, in a design tool or in HTML.",
         checks: [
           "A token sheet lists your colours, type sizes and spacing values with purpose-based names",
           "Every text and background pair has a recorded contrast ratio that meets AA",
@@ -2663,7 +2694,7 @@ Deliver a single document or folder containing your research summary, problem st
         title: "Accessibility and heuristic review",
         description: "Review your own design against Nielsen's heuristics and the WCAG points from module 5, and fix what you find before testing with users.",
         checks: [
-          "You completed the booking task by keyboard alone and could see focus at every step",
+          "You completed the booking task by keyboard alone and could see focus at every step or, for a mock-up, followed your numbered focus order through every screen and found nothing skipped or out of order",
           "Your heuristic review lists each problem with its heuristic and a severity from 0 to 4",
           "Problems rated 3 or 4 are fixed, or the reason they remain is written down",
         ],
@@ -2682,13 +2713,13 @@ Deliver a single document or folder containing your research summary, problem st
     testCases: [
       {
         name: "Works at 320 px width without horizontal scrolling",
-        steps: "Set the browser window (or the browser's responsive design mode) to 320 CSS pixels wide and go through the whole booking flow. Measure the smallest buttons and links with the developer tools.",
-        expected: "Every screen fits without scrolling sideways, nothing is cut off or overlaps, and every click or tap target is at least 24 by 24 CSS pixels or spaced to meet the WCAG 2.5.8 exception.",
+        steps: "Set the browser window (or the browser's responsive design mode) to 320 CSS pixels wide and go through the whole booking flow. Measure the smallest buttons and links with the developer tools. For a mock-up, check the frames that are 320 pixels wide and read the sizes in your design tool.",
+        expected: "Every screen fits without scrolling sideways, nothing is cut off or overlaps, and every click or tap target is at least 24 by 24 CSS pixels or meets a WCAG 2.5.8 exception (spacing, inline text, browser default size, an equivalent larger control, or essential).",
       },
       {
         name: "Keyboard-only booking",
-        steps: "Put the mouse aside. Starting from the first screen, use Tab, Shift+Tab, Enter, Space and arrow keys to choose a time, pick a free room and confirm the booking.",
-        expected: "Every control can be reached and operated in a logical order, the focus indicator is always visible, and the booking completes without a mouse.",
+        steps: "Put the mouse aside. Starting from the first screen, use Tab, Shift+Tab, Enter, Space and arrow keys to choose a time, pick a free room and confirm the booking. For a mock-up, follow the numbered focus order on each frame instead.",
+        expected: "Every control can be reached and operated in a logical order, the focus indicator is always visible, and the booking completes without a mouse. For a mock-up, every control has a number, the numbers follow the reading order, and the focus indicator is drawn for each type of control.",
       },
       {
         name: "Contrast check",
@@ -2697,8 +2728,8 @@ Deliver a single document or folder containing your research summary, problem st
       },
       {
         name: "Error recovery",
-        steps: "Enter a group size larger than any room allows, then try to submit. Correct the value and submit again.",
-        expected: "A text error appears next to the field, explains how to fix the problem, is linked to the field for screen readers, and the user's other entries are kept.",
+        steps: "Enter a group size larger than any room allows, then try to submit. Correct the value and submit again. In a static prototype, follow the form to your error-state page or frame, which shows the invalid value already filled in, then continue from there.",
+        expected: "A text error appears next to the field, explains how to fix the problem, is linked to the field for screen readers (or a note on the mock-up says so), and the user's other entries are kept.",
       },
       {
         name: "No rooms free",
@@ -2712,8 +2743,8 @@ Deliver a single document or folder containing your research summary, problem st
       },
       {
         name: "Labels are linked",
-        steps: "Click each form label, and inspect the fields with your browser's accessibility tools or a screen reader.",
-        expected: "Clicking a label focuses its field, and each field's accessible name matches its visible label, with hints and errors announced.",
+        steps: "Click each form label, and inspect the fields with your browser's accessibility tools or a screen reader. For a mock-up, read the note on each field instead.",
+        expected: "Clicking a label focuses its field, and each field's accessible name matches its visible label, with hints and errors announced. On a mock-up, the note for each field gives its label, hint and error text, and the label matches the visible one.",
       },
     ],
     rubric: [
@@ -2744,7 +2775,7 @@ Deliver a single document or folder containing your research summary, problem st
       {
         criterion: "Accessibility",
         levels: {
-          excellent: "All contrast requirements are met and recorded; the task works fully by keyboard with visible focus; labels, errors and alt text are correct; colour is never the only signal; motion respects user preferences.",
+          excellent: "All contrast requirements are met and recorded; the task works fully by keyboard with visible focus, or the mock-up specifies focus order and focus indicators for every screen; labels, errors and alt text are correct; colour is never the only signal; motion respects user preferences.",
           proficient: "Most requirements are met, with one or two minor gaps that are identified and planned for.",
           developing: "Several requirements fail, such as low contrast, missing labels, a removed focus indicator or colour-only status.",
         },
@@ -2762,7 +2793,7 @@ Deliver a single document or folder containing your research summary, problem st
     stretch: [
       "Run a second round of testing on your revised design and compare your success metrics across rounds",
       "Include at least one participant who uses assistive technology, such as a screen reader or magnification, and report what you learned",
-      "Build the prototype in HTML and CSS using your tokens as custom properties, with a prefers-reduced-motion rule for any animation",
+      "Add a dark theme by giving your purpose-named colour tokens a second set of values, then measure every contrast ratio again",
       "Run an open card sort for the library website's top-level navigation and propose a structure based on it",
     ],
   },
@@ -2776,15 +2807,15 @@ Deliver a single document or folder containing your research summary, problem st
         options: [
           "A UX problem: the experience fails beyond the screen, even though the UI looks good",
           "It is not a design problem, because the app itself looks polished and won awards",
-          "It is a UI problem that a new colour scheme would solve",
-          "It is the drivers' own fault for not waiting for the email before leaving the car",
+          "It is a UI problem: the app needs a more noticeable button for paying",
+          "It is an email delivery fault for the engineers to fix, so it is outside the scope of UX",
         ],
         answer: 0,
         feedback: [
           "Correct: UX covers the whole experience, including confirmations and what happens afterwards.",
           "Appearance doesn't make up for an experience that fails people at a key moment.",
-          "Colours on screen can't fix a delayed confirmation.",
-          "Blaming users ignores a problem the service causes for many of them; an hour is far longer than anyone should wait.",
+          "Drivers are managing to pay. What fails them is the missing proof afterwards.",
+          "Engineers may need to fix the delay, but its effect on drivers is still part of their experience, so it is a UX problem too.",
         ],
         explain: "UX includes everything a person experiences while trying to reach their goal, including moments off the screen.",
       },
@@ -2916,12 +2947,12 @@ Deliver a single document or folder containing your research summary, problem st
         code: `<form>
   <label for="date">Date</label>
   <input id="date" type="date">
-  <input id="email" type="email" placeholder="Email">
+  <input id="email" type="email">
   <button type="submit">Book room</button>
 </form>`,
         answerLine: 4,
         fix: `  <label for="email">Email</label><input id="email" type="email" autocomplete="email">`,
-        explain: "The email field has no label, only placeholder text. Add a visible label linked with for=\"email\".",
+        explain: "The email field has no label, so it has no accessible name. Add a visible label linked with for=\"email\". A placeholder would not be a substitute: browsers may use it as a fallback name, but it disappears when the person types.",
       },
       {
         type: "single",
@@ -2936,7 +2967,7 @@ Deliver a single document or folder containing your research summary, problem st
         feedback: [
           "Correct: role=\"status\" creates a polite live region (WCAG 4.1.3 Status Messages), so the update is announced without moving the user's focus.",
           "The opposite: a status region is announced without moving focus, so the user stays where they were.",
-          "Preventing double submission needs the button to be disabled while booking.",
+          "Preventing double submission needs the script to ignore further presses while booking.",
           "The message appears visually either way; the role is about assistive technology.",
         ],
         explain: "Live regions make status updates perceivable to screen-reader users.",

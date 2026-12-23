@@ -1047,7 +1047,10 @@ For each field in an event schema, write down the question or process it serves.
 |---|---|---|
 | actor.id (pseudonymous) | link a learner's attempts | yes |
 | result.score, result.maxScore | progress and item analysis | yes |
+| result.success | the completion metric | yes |
+| result.durationSeconds | check that the quiz length is realistic | yes |
 | context.courseId | aggregate by course | yes |
+| context.source (app and version) | debugging | yes |
 | learner email | none: identity lives in the account system | no |
 | IP address | none for learning analytics | no |
 | full user-agent string | none; app version covers debugging | no |
@@ -1079,16 +1082,30 @@ const ALLOW = {
   eventType: true,
   actor: { id: true, role: true },
   object: { type: true, id: true },
-  result: { score: true, maxScore: true },
+  result: { score: true, maxScore: true, success: true, durationSeconds: true },
+  schemaVersion: true,
+  context: {
+    courseId: true,
+    attemptId: true,
+    sessionId: true,
+    source: { app: true, version: true },
+  },
   occurredAt: true,
 };
 
 const raw = {
   eventId: "e-17",
   eventType: "quiz_submitted",
+  schemaVersion: "1.0",
+  context: {
+    courseId: "ds101",
+    attemptId: "att-8812",
+    sessionId: "sess-51c0",
+    source: { app: "quiz-service", version: "2.3.1" },
+  },
   actor: { id: "learner-0042", role: "learner", email: "amara@example.org" },
   object: { type: "quiz", id: "ds101/quiz-3" },
-  result: { score: 7, maxScore: 10 },
+  result: { score: 7, maxScore: 10, success: true, durationSeconds: 412 },
   ip: "203.0.113.24",
   occurredAt: "2026-03-05T18:05:12.000Z",
 };
@@ -1146,7 +1163,7 @@ The starter only works at the top level, so nested fields such as \`actor.email\
             solution: `function minimise(event, allow) {
   const out = {};
   for (const key of Object.keys(allow)) {
-    if (!(key in event)) continue;
+    if (!Object.hasOwn(event, key)) continue;
     const rule = allow[key];
     const value = event[key];
     if (rule === true) out[key] = value;
@@ -1180,7 +1197,7 @@ The starter only works at the top level, so nested fields such as \`actor.email\
             hints: [
               "Loop over the keys of allow rather than the keys of the event.",
               "When the rule is an object, call minimise again on the nested value with the nested rule.",
-              "Skip keys that are not in the event with if (!(key in event)) continue;",
+              "Skip keys that are not in the event with if (!Object.hasOwn(event, key)) continue;",
             ],
           },
           check: [
@@ -1346,7 +1363,7 @@ for (const key of Object.keys(event)) {
   "$id": "https://example.org/schemas/quiz_submitted/1.0",
   "title": "quiz_submitted",
   "type": "object",
-  "required": ["eventId", "eventType", "schemaVersion", "actor", "object", "result", "occurredAt"],
+  "required": ["eventId", "eventType", "schemaVersion", "actor", "object", "result", "context", "occurredAt"],
   "additionalProperties": false,
   "properties": {
     "eventId": { "type": "string", "format": "uuid" },
@@ -1374,7 +1391,17 @@ for (const key of Object.keys(event)) {
       "properties": {
         "score": { "type": "number", "minimum": 0 },
         "maxScore": { "type": "number", "exclusiveMinimum": 0 },
-        "success": { "type": "boolean" }
+        "success": { "type": "boolean" },
+        "durationSeconds": { "type": "number", "minimum": 0 }
+      }
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string" },
+        "attemptId": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "source": { "type": "object" }
       }
     },
     "occurredAt": { "type": "string", "format": "date-time" }
@@ -1382,7 +1409,7 @@ for (const key of Object.keys(event)) {
 }
 \`\`\`
 
-Reading it from the top: \`$schema\` names the JSON Schema dialect (here draft 2020-12), and \`$id\` gives this schema a unique identifier that includes the event type and version. The event must be an object; seven properties are required; no undeclared top-level properties are allowed; and each property has its own sub-schema.
+Reading it from the top: \`$schema\` names the JSON Schema dialect (here draft 2020-12), and \`$id\` gives this schema a unique identifier that includes the event type and version. The event must be an object; eight properties are required; no undeclared top-level properties are allowed; and each property has its own sub-schema.
 
 ## The keywords you will use most
 
@@ -1419,7 +1446,7 @@ Against the schema above, an event with \`"result": { "score": 7, "maxScore": 10
 
 ## Sharing an envelope with \`$defs\` and \`$ref\`
 
-Every event type repeats the same envelope: \`eventId\`, \`eventType\`, \`schemaVersion\`, \`actor\`, \`object\` and \`occurredAt\`. Copying those sub-schemas into every file invites drift. \`$defs\` is the standard place in a schema for sub-schemas you want to reuse, and \`$ref\` points at one with a JSON Pointer such as \`#/$defs/actor\`, where \`#\` means "this document":
+Every event type repeats the same envelope: \`eventId\`, \`eventType\`, \`schemaVersion\`, \`actor\`, \`object\`, \`context\` and \`occurredAt\`. Copying those sub-schemas into every file invites drift. \`$defs\` is the standard place in a schema for sub-schemas you want to reuse, and \`$ref\` points at one with a JSON Pointer such as \`#/$defs/actor\`, where \`#\` means "this document":
 
 \`\`\`json
 {
@@ -1601,10 +1628,10 @@ function validate(schema, value, path = "$") {
   }
   if (typeOf(value) === "object") {
     for (const key of schema.required || []) {
-      if (!(key in value)) errors.push(path + ": missing required property \\"" + key + "\\"");
+      if (!Object.hasOwn(value, key)) errors.push(path + ": missing required property \\"" + key + "\\"");
     }
     for (const [key, sub] of Object.entries(schema.properties || {})) {
-      if (key in value) errors.push(...validate(sub, value[key], path + "." + key));
+      if (Object.hasOwn(value, key)) errors.push(...validate(sub, value[key], path + "." + key));
     }
   }
   return errors;
@@ -1683,10 +1710,10 @@ function validate(schema, value, path = "$") {
   }
   if (typeOf(value) === "object") {
     for (const key of schema.required || []) {
-      if (!(key in value)) errors.push(path + ": missing required property \\"" + key + "\\"");
+      if (!Object.hasOwn(value, key)) errors.push(path + ": missing required property \\"" + key + "\\"");
     }
     for (const [key, sub] of Object.entries(schema.properties || {})) {
-      if (key in value) errors.push(...validate(sub, value[key], path + "." + key));
+      if (Object.hasOwn(value, key)) errors.push(...validate(sub, value[key], path + "." + key));
     }
   }
   return errors;
@@ -1718,15 +1745,15 @@ function validate(schema, value, path = "$") {
   }
   if (typeOf(value) === "object") {
     for (const key of schema.required || []) {
-      if (!(key in value)) errors.push(path + ": missing required property \\"" + key + "\\"");
+      if (!Object.hasOwn(value, key)) errors.push(path + ": missing required property \\"" + key + "\\"");
     }
     const props = schema.properties || {};
     for (const [key, sub] of Object.entries(props)) {
-      if (key in value) errors.push(...validate(sub, value[key], path + "." + key));
+      if (Object.hasOwn(value, key)) errors.push(...validate(sub, value[key], path + "." + key));
     }
     if (schema.additionalProperties === false) {
       for (const key of Object.keys(value)) {
-        if (!(key in props)) errors.push(path + ": unexpected property \\"" + key + "\\"");
+        if (!Object.hasOwn(props, key)) errors.push(path + ": unexpected property \\"" + key + "\\"");
       }
     }
   }
@@ -1758,7 +1785,7 @@ function validate(schema, value, path = "$") {
             hints: [
               "Add the enum and numeric checks after the type check, so they only run on values of the right type.",
               "Use typeof value === \"number\" before comparing with minimum or maximum.",
-              "For additionalProperties, loop over Object.keys(value) and test each key with key in props.",
+              "For additionalProperties, loop over Object.keys(value) and test each key with Object.hasOwn(props, key), because `in` also finds inherited names such as constructor.",
             ],
           },
           check: [
@@ -1803,7 +1830,7 @@ function validate(schema, value, path = "$") {
 - **Backwards compatible**: every event valid under the old schema is still valid under the new one. A consumer upgraded to the new schema can still read last year's events.
 - **Forwards compatible**: consumers built for the old schema can still handle events written under the new one. That usually depends on consumers ignoring fields they do not recognise.
 
-A change that is neither is **breaking**.
+In this course, a change is **breaking** when it is not backwards compatible, so stored events would fail, or when existing consumers would fail on new events.
 
 | Change | Backwards compatible? | Notes |
 |---|---|---|
@@ -1812,13 +1839,17 @@ A change that is neither is **breaking**.
 | Remove a property when \`additionalProperties\` is false | no | old events that contain it now fail |
 | Add a value to an enum | yes | old consumers may not know how to handle the new value |
 | Remove a value from an enum | no | old events using it fail |
-| Change a property's type | no | |
+| Change a property's type | usually no | widening, such as \`integer\` to \`number\`, is compatible; the exercise checker treats every change as breaking |
 | Rename a property | no | a rename is a removal plus an addition |
 | Raise a \`minimum\` | no | some old values may now fail |
 
 ## Version numbers
 
-Put the schema version in every event (\`"schemaVersion": "1.1"\`) and in the schema's \`$id\`. A common convention, borrowed from semantic versioning, is to bump the **minor** number for backwards-compatible changes and the **major** number for breaking ones. That is a team convention rather than a JSON Schema rule, so write it down. Two rules prevent most pain:
+Put the schema version in every event (\`"schemaVersion": "1.1"\`) and in the schema's \`$id\`. A common convention, borrowed from semantic versioning, is to bump the **minor** number for backwards-compatible changes and the **major** number for breaking ones. That is a team convention rather than a JSON Schema rule, so write it down.
+
+A minor version's schema must still accept the earlier minor versions of the same major. In 1.1, write \`"schemaVersion": { "enum": ["1.0", "1.1"] }\`, not only \`"1.1"\`, or every stored 1.0 event fails. At ingestion, point both the \`@1.0\` and \`@1.1\` keys at that validator, or keep a validator for each version.
+
+Two rules prevent most pain:
 
 1. **Never reuse a field name with a new meaning.** If \`score\` used to be a percentage and is now raw marks, call the new field something else.
 2. **Prefer adding to changing.** Add \`hintsUsed\` as optional rather than restructuring \`result\`.
@@ -1827,12 +1858,12 @@ Put the schema version in every event (\`"schemaVersion": "1.1"\`) and in the sc
 
 When a breaking change is unavoidable, a common approach is **upcasting**: when old events are read, a small function converts them to the newest shape, so projection code only ever deals with one version. The stored events are not rewritten.
 
-:::example Upcasting quiz_submitted 1.x to 2.0
-Version 1 stored a percentage at the top level. Version 2 stores raw marks inside \`result\`.
+:::example Upcasting legacy_quiz_score 1.x to 2.0
+An old \`legacy_quiz_score\` event, version 1, stored only a percentage at the top level. Version 2 stores marks inside \`result\`. This is a different, older type from the course's \`quiz_submitted\`, which already stores raw marks.
 
 \`\`\`javascript
 function upcast(event) {
-  if (event.schemaVersion.startsWith("1.")) {
+  if (event.eventType === "legacy_quiz_score" && event.schemaVersion.startsWith("1.")) {
     const { score, ...rest } = event;
     return {
       ...rest,
@@ -1840,10 +1871,10 @@ function upcast(event) {
       result: { score, maxScore: 100, scoreIsPercentage: true },
     };
   }
-  return event; // already 2.x
+  return event; // nothing to upcast
 }
 
-console.log(upcast({ eventId: "e1", schemaVersion: "1.2", score: 85 }).result);
+console.log(upcast({ eventId: "e1", eventType: "legacy_quiz_score", schemaVersion: "1.2", score: 85 }).result);
 // { score: 85, maxScore: 100, scoreIsPercentage: true }
 \`\`\`
 
@@ -3592,9 +3623,20 @@ BEFORE UPDATE ON learning_events
 BEGIN
   SELECT RAISE(ABORT, 'learning_events is append-only');
 END;
+
+CREATE TRIGGER learning_events_no_delete
+BEFORE DELETE ON learning_events
+BEGIN
+  SELECT RAISE(ABORT, 'learning_events is append-only');
+END;
+
+-- Set on every connection, so INSERT OR REPLACE also fires the delete trigger
+PRAGMA recursive_triggers = ON;
 \`\`\`
 
-Deletion is a special case. Retention rules and data-subject erasure requests, covered in module 7, do require deleting events. That is done by a separate, audited process with its own privileges, not by the ingestion code.
+You need all three. The first trigger alone stops UPDATE only. In SQLite, \`INSERT OR REPLACE\` removes the old row without firing delete triggers unless \`recursive_triggers\` is on. The pragma applies to one connection, so a connection that skips it can still overwrite rows.
+
+Deletion is a special case. Retention rules and data-subject erasure requests, covered in module 7, do require deleting events. That is done by a separate, audited process with its own privileges, not by the ingestion code. With the triggers above, that process has to drop the delete trigger and recreate it in the same transaction.
 
 ## Choosing indexes
 
@@ -3763,9 +3805,9 @@ A duplicate quiz submission inflates attempt counts. A duplicate completion is h
 The producer generates the event's id once, when the event is created, and reuses it on every retry. The database enforces uniqueness with a primary key. All that remains is to tell the insert what to do when the id already exists:
 
 \`\`\`sql
-INSERT INTO learning_events (event_id, event_type, actor_id, object_id, occurred_at, payload)
-VALUES ('6f1c2a9e-4b7d-4c1e-9a53-2d8e0b7f4a10', 'quiz_submitted', 'learner-0042',
-        'ds101/quiz-3', '2026-03-05T18:05:12.000Z', '{"result":{"score":7,"maxScore":10}}')
+INSERT INTO learning_events (event_id, event_type, schema_version, actor_id, object_id, occurred_at, received_at, payload)
+VALUES ('6f1c2a9e-4b7d-4c1e-9a53-2d8e0b7f4a10', 'quiz_submitted', '1.0', 'learner-0042',
+        'ds101/quiz-3', '2026-03-05T18:05:12.000Z', '2026-03-05T18:05:13.000Z', '{"result":{"score":7,"maxScore":10}}')
 ON CONFLICT (event_id) DO NOTHING;
 \`\`\`
 
@@ -4347,6 +4389,8 @@ Ranking or rewarding individual learners on activity metrics such as active days
 - \`completed\`: \`true\` when every required lesson has a \`lesson_completed\` event and at least one final-quiz attempt has \`result.success === true\`
 - \`activeDays\`: the number of distinct local dates (using \`offsetMinutes\`) with a \`lesson_completed\`, \`quiz_submitted\` or \`item_answered\` event
 
+Assume voided attempts have already been removed from \`events\`.
+
 The starter counts every event as an attempt and uses UTC dates for all event types.`,
             starter: `function learnerSummary(events, course, offsetMinutes) {
   const days = new Set(events.map((e) => e.occurredAt.slice(0, 10)));
@@ -4445,19 +4489,25 @@ function learnerSummary(events, course, offsetMinutes) {
           ],
           body: `Institutional reports usually come from SQL, run over the events table or over projections built from it. The definitions from the previous lesson carry over exactly. Only the language changes.
 
-The examples use a \`quiz_events\` table in which score fields have been promoted to columns, which keeps the SQL readable. With a JSON payload you would write \`json_extract(payload, '$.result.score')\` instead.
+The examples read three tables:
+
+- \`learning_events\` is the append-only table from module 6.
+- \`quiz_events\` is a projection of the quiz events, with the score fields promoted to columns to keep the SQL readable.
+- \`lesson_events\` is a projection of the lesson events, with the lesson's id in a \`lesson_id\` column.
+
+To query \`learning_events\` directly for scores, you would write \`json_extract(payload, '$.result.score')\` instead.
 
 ## Attempts and best score
 
-Attempts are a count and best score is a maximum, both grouped per learner and quiz:
+Attempts are a count and best score is a maximum, both grouped per learner and course. These queries assume the table holds only each course's final quiz. If it also held practice quizzes, you would add a quiz id column and filter on the final quiz.
 
 \`\`\`sql
-SELECT actor_id,
+SELECT actor_id, course_code,
        COUNT(*) AS attempts,
        ROUND(MAX(score * 100.0 / max_score)) AS best_pct
 FROM quiz_events
 WHERE event_type = 'quiz_submitted'
-GROUP BY actor_id;
+GROUP BY actor_id, course_code;
 \`\`\`
 
 Multiplying by \`100.0\` rather than \`100\` forces decimal arithmetic. Voided attempts must be excluded first; if voids are separate events, a \`NOT EXISTS\` subquery or an anti-join against the voiding events does that.
@@ -4475,6 +4525,8 @@ GROUP BY actor_id
 HAVING COUNT(DISTINCT lesson_id) = 3;
 \`\`\`
 
+This is only the lessons half of completion. The full definition also requires, for example with \`EXISTS\`, a final-quiz attempt whose \`success\` is true.
+
 \`DISTINCT\` matters: a learner who completes lesson 1 three times must not count as having completed three lessons. In a real schema, required lessons come from a table, and the number 3 from a subquery, rather than being typed in.
 
 ## Active days in local time
@@ -4484,7 +4536,8 @@ SQLite's \`date()\` function accepts ISO 8601 strings with a trailing \`Z\` and 
 \`\`\`sql
 SELECT actor_id,
        COUNT(DISTINCT date(occurred_at, '+660 minutes')) AS active_days
-FROM quiz_events
+FROM learning_events
+WHERE event_type IN ('lesson_completed', 'quiz_submitted', 'item_answered')
 GROUP BY actor_id;
 \`\`\`
 
@@ -5119,17 +5172,17 @@ function applyRetention(events, policies, nowIso) {
             scenario: "Events for one session are at 14:00, 14:05 and 16:30. An analyst reports 150 minutes of study using the session span.",
             prompt: "Which statement is most accurate?",
             options: [
-              "The learner studied for 5 minutes",
-              "Time on task cannot be estimated from events at all",
-              "150 minutes is an upper bound: it includes a 145-minute gap of unknown activity",
-              "150 minutes is the exact study time",
+              "The learner studied for only 5 minutes, because the long gap cannot be study",
+              "Time on task cannot be estimated from events at all, even with stated assumptions",
+              "150 minutes is a weak estimate: it counts a 145-minute gap of unknown activity",
+              "150 minutes is a fair estimate: both ends of the session were recorded by the platform",
             ],
             answer: 2,
             feedback: [
               "That ignores whatever happened in the long gap, which might include reading.",
               "It can be estimated, but only with stated assumptions and uncertainty.",
               "Correct: the span counts the long gap as study, and nothing is known about time after 16:30.",
-              "Events record moments, so the span is an estimate.",
+              "Recording both ends shows when the events happened, not that the 145 minutes between two of them were spent studying.",
             ],
             explain: "Report time estimates with their method and uncertainty, and avoid treating them as measurements.",
           },
@@ -5219,6 +5272,8 @@ Use only synthetic learners (for example \`learner-0042\`) and invented course c
         description: "Write the JSON Schemas for at least five event types and a data dictionary entry for every field.",
         checks: [
           "Every schema has a versioned $id, a required list and top-level additionalProperties false",
+          "Any assignment_graded schema allows an instructor actor with an opaque id such as instructor-0007 (not the learner-only rule) and requires the graded learner's pseudonymous id, for example in context.learnerId",
+          "If you map assignment_graded to xAPI, the ADL verb http://adlnet.gov/expapi/verbs/scored fits, with the graded learner as the statement's actor and the instructor in context.instructor",
           "A sample valid event for each type passes your validator",
           "Every field in every schema has a dictionary entry with a purpose",
         ],
@@ -5338,7 +5393,7 @@ Use only synthetic learners (for example \`learner-0042\`) and invented course c
         },
       },
     ],
-    estimatedMinutes: 360,
+    estimatedMinutes: 600,
     stretch: [
       "Add an upcaster and a compatibility check for a version 2.0 of one event type, and run your stored fixtures through both",
       "Write a Caliper mapping for the quiz events using the Assessment and Grading profiles and compare it with your xAPI mapping",

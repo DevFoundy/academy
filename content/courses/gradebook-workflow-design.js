@@ -77,7 +77,7 @@ You then treat grading as a workflow: a state machine from draft to graded to re
     {
       title: "Moodle Docs: Rubrics",
       url: "https://docs.moodle.org/en/Rubrics",
-      note: "Rubric scoring in an open-source LMS, including how a rubric total is normalised",
+      note: "Rubric scoring in an open-source LMS, including the option that changes how a total becomes a grade",
     },
     {
       title: "Protecting Student Privacy: FERPA",
@@ -660,7 +660,7 @@ CREATE TABLE categories (
   id TEXT PRIMARY KEY,
   name TEXT NOT NULL,
   weight_bp INTEGER NOT NULL CHECK (weight_bp BETWEEN 0 AND 10000)
-);
+) STRICT;
 CREATE TABLE grade_items (
   id TEXT PRIMARY KEY,
   title TEXT NOT NULL,
@@ -668,7 +668,7 @@ CREATE TABLE grade_items (
   max_points INTEGER NOT NULL CHECK (max_points > 0),
   due_at TEXT NOT NULL,
   extra_credit INTEGER NOT NULL DEFAULT 0 CHECK (extra_credit IN (0, 1))
-);
+) STRICT;
 CREATE TABLE grade_entries (
   item_id TEXT NOT NULL REFERENCES grade_items(id),
   learner_id TEXT NOT NULL,
@@ -679,8 +679,10 @@ CREATE TABLE grade_entries (
   version INTEGER NOT NULL DEFAULT 1,
   PRIMARY KEY (item_id, learner_id),
   CHECK ((status = 'graded') = (points IS NOT NULL))
-);
+) STRICT;
 \`\`\`
+
+\`STRICT\` matters. In an ordinary SQLite table, a column declared \`INTEGER\` still accepts 7.5 and stores it as a decimal number. A strict table rejects it. SQLite also checks \`REFERENCES\` only when you run \`PRAGMA foreign_keys = ON\` on the connection.
 
 The composite primary key \`(item_id, learner_id)\` guarantees one entry per learner per item, so a duplicate row cannot double-count. The last \`CHECK\` ties points to status: a graded entry must have points, and any other status must not. That one line makes "missing with 0 points" and "graded with no points" impossible to store.
 
@@ -1625,7 +1627,7 @@ Drop-lowest interacts with fairness in subtle ways. A learner with an approved a
               options: [
                 "Always keep at least one regular item",
                 "Never drop extra-credit items",
-                "Drop excused items first",
+                "Count excused items as zero so they are dropped first",
                 "Use a documented tie-breaker",
                 "Drop the item with the fewest points earned",
               ],
@@ -1633,7 +1635,7 @@ Drop-lowest interacts with fairness in subtle ways. A learner with an approved a
               feedback: [
                 "Correct: dropping everything leaves no evidence.",
                 "Correct: dropping a bonus item can only lower the grade.",
-                "Excused items have already left the calculation, so there is nothing to drop.",
+                "Excused items have already left the calculation, so they are never counted as zero.",
                 "Correct: ties must resolve the same way every time.",
                 "Items have different maximums, so compare percentages, not points earned.",
               ],
@@ -1850,7 +1852,7 @@ The second line is a real weighting: categories worth 10%, 20% and 70%, with sco
 
 ## Two rules that prevent it
 
-**1. Work in integers for as long as possible.** Store points as whole numbers and weights as basis points. With weights of 1000, 2000 and 7000 basis points, the same grade is \`75 × 1000 + 79 × 2000 + 96 × 7000 = 905000\`, which is exactly 90.5% once you divide by 10000. Integer addition and multiplication are exact in JavaScript up to \`Number.MAX_SAFE_INTEGER\`, which is far beyond any gradebook.
+**1. Work in integers for as long as possible.** Store points as whole numbers and weights as basis points. With weights of 1000, 2000 and 7000 basis points, the same grade is \`75 × 1000 + 79 × 2000 + 96 × 7000 = 905000\`, which is exactly 90.5% once you divide by 10000. Integer addition and multiplication are exact in JavaScript up to \`Number.MAX_SAFE_INTEGER\`, which a sum like this one comes nowhere near.
 
 **2. Round once, at the end, with a named rule.** Rounding each category and then rounding again compounds errors and can disagree with a learner's own calculation. Keep full precision through the pipeline and round only the final value, using a rule the policy names, such as "half up to one decimal place".
 
@@ -1872,7 +1874,7 @@ The trick is that rounding \`x\` half up equals \`floor(x + 0.5)\`, and \`(2a + 
 
 ## Exact weighted percentages
 
-For weighted categories, the same idea extends to exact fractions. A weighted final is the sum of weight × earned ÷ possible over the categories, divided by the total weight. Give every category the same denominator, the least common multiple (lcm) of the possible totals, and the whole sum becomes one integer numerator over one integer denominator. Reduce them with a greatest common divisor (gcd), then round once with \`toTenths\`. Weights are whole numbers, such as 20, 40 and 40, and a category with nothing to count is left out, which renormalises the others.
+For weighted categories, the same idea extends to exact fractions. A weighted final is the sum of weight × earned ÷ possible over the categories, divided by the total weight. Give every category the same denominator, the least common multiple (lcm) of the possible totals, and the whole sum becomes one integer numerator over one integer denominator. Reduce them with a greatest common divisor (gcd), then round once with \`toTenths\`. Weights are whole numbers, such as 20, 40 and 40, and a category with nothing to count is left out, which renormalises the others. This is exact only while every number, including the numerator times 2000 inside \`toTenths\`, stays within \`Number.MAX_SAFE_INTEGER\`. The lcm of many unrelated totals can exceed it, so use \`BigInt\` in that case.
 
 \`\`\`javascript
 function gcd(a, b) {
@@ -2146,7 +2148,7 @@ function letterFor(tenths, scale) {
             language: "javascript",
             prompt: "Complete the comparator so drop-lowest sorts items by percentage, lowest first.",
             code: "items.sort((a, b) => a.earned / a.possible - ____);",
-            accept: ["b.earned / b.possible", "b.earned/b.possible"],
+            accept: ["b.earned / b.possible", "b.earned/b.possible", "(b.earned / b.possible)", "(b.earned/b.possible)"],
             explain: "Comparing percentages, not raw points, means items with different maximums are judged fairly.",
           },
           {
@@ -2228,7 +2230,7 @@ A state machine replaces the flags with **one state field** that can only hold a
 |---|---|---|
 | \`draft\` | Marking in progress; the marker can change it freely | No |
 | \`graded\` | Marking complete; waiting for review or release | No |
-| \`released\` | Published to the learner | Yes |
+| \`released\` | Published to the learner | Yes, from the scheduled release time if one is set |
 | \`amended\` | Changed after release, with a recorded reason | Yes, with a notice |
 
 And the transitions:
@@ -2237,10 +2239,12 @@ And the transitions:
 |---|---|---|---|---|
 | \`submit\` | draft | graded | marker or instructor | Points (or a non-graded status) are present |
 | \`reopen\` | graded | draft | instructor | Not yet released |
-| \`release\` | graded | released | instructor | Moderation, if required, is complete; release time reached |
+| \`release\` | graded | released | instructor | Moderation, if required, is complete |
 | \`amend\` | released, amended | amended | instructor | A reason is given; the learner is notified |
 
 Notice what is *absent*. There is no transition from released back to draft. Once a learner has seen a mark, it can only change through an amendment, which leaves a visible trail. That single rule prevents the most damaging kind of grade change: a silent one.
+
+A scheduled release time is not a transition guard. An instructor can release marks early, with a \`releaseAt\` time that controls when learners see them.
 
 :::example Worked example: one essay's journey
 1. A marker (\`staff-021\`) enters 58 for \`learner-0042\` and saves: **draft**.
@@ -2406,11 +2410,12 @@ Only if every guard passes does it produce the new record.
 
 ## Why return a new record?
 
-The function returns \`{ ...record, state: rule.to, version: record.version + 1 }\` instead of changing \`record\` in place. That matters for three reasons:
+The function returns \`{ ...record, state: rule.to, version: record.version + 1 }\` instead of changing \`record\` in place. That matters for two reasons:
 
 - **The caller still has the old version**, so it can write both into the audit log: "state changed from graded to released".
 - **A failed transition changes nothing.** Because the function throws before building the new object, there is no half-applied state.
-- **The version number increases** on every successful change, which the concurrency lesson uses to detect conflicting edits.
+
+The function also increases the version number on every successful change. That is a separate choice, which the concurrency lesson uses to detect conflicting edits.
 
 :::example Worked example: tracing three calls
 \`\`\`javascript
@@ -2437,7 +2442,7 @@ Catching the error and carrying on: \`try { record = applyTransition(...) } catc
 
 ## Guards that depend on time and other records
 
-Real guards often need more context than the record and the actor. "Release only after moderation is complete" needs to know the moderation status of the whole item. "Release no earlier than the scheduled time" needs the current time. Pass that context in as arguments, such as \`now\` and \`moderationComplete\`, rather than reading a global clock or database inside the function. The function stays pure (same inputs, same output), so tests can check a release scheduled for 09:00 by passing \`now\` as 08:59 and then 09:00.
+Real guards often need more context than the record and the actor. "Release only after moderation is complete" needs to know the moderation status of the whole item. "No amendments after the registry deadline" needs the current time. Pass that context in as arguments, such as \`now\` and \`moderationComplete\`, rather than reading a global clock or database inside the function. The function stays pure (same inputs, same output), so tests can check a 17:00 deadline by passing \`now\` as 16:59 and then 17:01.
 
 ## Real-world application
 
@@ -2553,18 +2558,18 @@ function applyTransition(record, action, actor, reason) {
                 "It makes transitions faster",
                 "A failed transition leaves no partial changes",
                 "The caller can log both the old and the new state",
-                "The version number can be compared to detect concurrent edits",
+                "It stops two markers from saving conflicting edits",
                 "Code still holding the old record sees the new state at once",
               ],
-              answers: [1, 2, 3],
+              answers: [1, 2],
               feedback: [
                 "Creating a new object is not faster; correctness is the point.",
                 "Correct: the function throws before anything is built.",
                 "Correct: both versions are available for the audit log.",
-                "Correct: an incrementing version supports optimistic concurrency.",
+                "A new object does not stop a second save. A version check inside the database UPDATE does that.",
                 "The old object is untouched, so code holding it still sees the old state; that is what lets you log both.",
               ],
-              explain: "Immutability preserves history, prevents half-applied changes and supports version checks.",
+              explain: "Returning a new record keeps the old one available and leaves no half-applied change. Conflicts between users need a version check where the data is stored.",
             },
           ],
           takeaways: [
@@ -2598,7 +2603,7 @@ function applyTransition(record, action, actor, reason) {
 
 ## Preventing silent overwrites
 
-A silent overwrite is a change that leaves no trace: a mark goes from 58 to 63 and nobody can tell it was ever 58. The log prevents this in two ways. First, every write goes through one function that appends an entry *before* (or in the same transaction as) updating the current value. Second, changing an existing mark is rejected unless a reason is supplied, so "fixed it" cannot happen accidentally.
+A silent overwrite is a change that leaves no trace: a mark goes from 58 to 63 and nobody can tell it was ever 58. The log prevents this in two ways. First, every write goes through one function that updates the current value and appends the entry in the same transaction, so both happen or neither does. Second, changing an existing mark is rejected unless a reason is supplied, so "fixed it" cannot happen accidentally.
 
 :::example Worked example: an append-only log in code
 \`\`\`javascript
@@ -2626,7 +2631,7 @@ The first mark for \`learner-0042\` on Essay 1 (58) needs no reason, because the
 
 ## Enforcing it in the database
 
-Application code can have bugs, so the database should refuse edits too. In PostgreSQL you would grant the application role \`INSERT\` and \`SELECT\` on the log table but not \`UPDATE\` or \`DELETE\`. SQLite has no user permissions, but triggers can block changes:
+Application code can have bugs, so the database should refuse edits too. In PostgreSQL you would grant the application role \`INSERT\` and \`SELECT\` on the log table but not \`UPDATE\` or \`DELETE\`. SQLite has no user permissions, but triggers can block changes. You need three: one for updates, one for deletes and one for inserts that reuse an existing \`seq\`.
 
 \`\`\`sql
 CREATE TABLE grade_changes (
@@ -2639,7 +2644,7 @@ CREATE TABLE grade_changes (
   new_points INTEGER,
   reason TEXT NOT NULL DEFAULT '',
   CHECK (old_points IS NULL OR length(trim(reason)) > 0)
-);
+) STRICT;
 CREATE TRIGGER grade_changes_no_update BEFORE UPDATE ON grade_changes
 BEGIN
   SELECT RAISE(ABORT, 'grade_changes is append-only');
@@ -2648,7 +2653,14 @@ CREATE TRIGGER grade_changes_no_delete BEFORE DELETE ON grade_changes
 BEGIN
   SELECT RAISE(ABORT, 'grade_changes is append-only');
 END;
+CREATE TRIGGER grade_changes_no_replace BEFORE INSERT ON grade_changes
+WHEN EXISTS (SELECT 1 FROM grade_changes WHERE seq = NEW.seq)
+BEGIN
+  SELECT RAISE(ABORT, 'grade_changes is append-only');
+END;
 \`\`\`
+
+The third trigger matters because \`INSERT OR REPLACE\` with an existing \`seq\` removes the old row and writes a new one. By default, SQLite does not fire delete triggers for that removal, so the first two triggers would miss it.
 
 The table's CHECK mirrors \`appendChange\`: a first mark, where \`old_points\` is \`NULL\`, may have an empty reason, but a change to an existing mark is refused without one.
 
@@ -2861,12 +2873,12 @@ Decide in advance how conflicts are resolved, and write it into your marking pro
             title: "Stop a stale save",
             prompt: `The script creates a \`grade_entries\` table with one entry (60 points, version 1), and tutor A's guarded save (72, read at version 1) is already written.
 
-Add **two** statements for tutor B:
+The starter already contains tutor B's first save of **65**, written without a version condition.
 
-1. B's first save of **65**, based on the **version 1** B originally read. It must change nothing, because A saved first.
-2. After reloading, B's save of **70**, based on **version 2**. It must succeed.
+1. Fix that save so it uses the **version 1** B originally read. It must change nothing, because A saved first.
+2. Add B's save of **70** after reloading, based on **version 2**. It must succeed.
 
-Both must use the same guarded pattern as A's save. The script ends by selecting the entry; the result should be 70 points at version 3.`,
+Both of B's saves must use the same guarded pattern as A's save. The script ends by selecting the entry; the result should be 70 points at version 3.`,
             starter: `CREATE TABLE grade_entries (
   item_id TEXT NOT NULL,
   learner_id TEXT NOT NULL,
@@ -3107,7 +3119,7 @@ The better version tells the learner what to do and gives two markers the same t
 
 ## Turning selections into a grade
 
-The simplest calculation adds the points of the chosen levels and divides by the maximum possible total. That works when every criterion's lowest level is worth 0. When the lowest level is worth more than 0, a choice appears. Moodle, for example, normalises against the minimum: the grade is the sum of (chosen − minimum) divided by the sum of (maximum − minimum), then scaled to the item's maximum grade.
+The simplest calculation adds the points of the chosen levels and divides by the maximum possible total. That works when every criterion's lowest level is worth 0. When the lowest level is worth more than 0, a choice appears. Moodle, for example, has a rubric option for this. By default it divides the points chosen by the maximum points, so the lowest levels still earn marks if they are worth more than 0. With the option turned off, it normalises against the minimum: the sum of (chosen − minimum) divided by the sum of (maximum − minimum). This lesson's code and exercise use the normalised method.
 
 :::example Worked example: why normalisation matters
 Two criteria, each with levels worth 1, 2, 3 and 4 points. A marker selects 2 and 3.
@@ -3264,7 +3276,7 @@ Publish the rubric with the assignment brief, not with the marks. Learners use i
             {
               title: "Moodle Docs: Rubrics",
               url: "https://docs.moodle.org/en/Rubrics",
-              note: "Rubric scoring and its normalisation formula",
+              note: "Rubric options and how rubric scores are calculated",
             },
             {
               title: "Rubric (academic) (Wikipedia)",
@@ -3623,7 +3635,7 @@ Anonymous marking reduces one source of bias. It does not fix ambiguous rubrics,
         questions: [
           {
             type: "single",
-            prompt: "A rubric has two criteria with levels worth 1 to 4. A marker selects 3 and 4. Using Moodle-style normalisation against the minimum, what percentage is that?",
+            prompt: "A rubric has two criteria with levels worth 1 to 4. A marker selects 3 and 4. Using normalisation against the minimum level, what percentage is that?",
             options: ["87.5%", "75.0%", "100%", "83.3%"],
             answer: 3,
             feedback: [
@@ -3998,9 +4010,9 @@ When you evaluate a tool for your platform, ask three questions. Does it use AGS
             title: "Receive a score on the platform side",
             prompt: `Write \`receiveScore(current, score)\`, where \`current\` is the stored entry (or \`null\`) and \`score\` is an incoming AGS-style score.
 
-- Throw an \`Error\` if \`userId\` or \`timestamp\` is missing, if \`activityProgress\` or \`gradingProgress\` is not an allowed value, or if \`scoreGiven\` is present without a \`scoreMaximum\` greater than 0.
+- Throw an \`Error\` if \`userId\` or \`timestamp\` is missing, if \`activityProgress\` or \`gradingProgress\` is not an allowed value, or if \`scoreGiven\` is present and not \`null\` without a \`scoreMaximum\` greater than 0.
 - If \`current\` exists and its timestamp is the same as or later than the incoming one, return \`{ applied: false, entry: current }\`.
-- Otherwise return \`{ applied: true, entry }\`, where \`entry\` has \`userId\`, \`timestamp\`, and either \`status: "graded"\` with the score values (when \`gradingProgress\` is \`FullyGraded\` and \`scoreGiven\` is present) or \`status: "ungraded"\` with \`scoreGiven\` and \`scoreMaximum\` set to \`null\`.`,
+- Otherwise return \`{ applied: true, entry }\`, where \`entry\` has \`userId\`, \`timestamp\`, and either \`status: "graded"\` with the score values (when \`gradingProgress\` is \`FullyGraded\` and \`scoreGiven\` is present and not \`null\`) or \`status: "ungraded"\` with \`scoreGiven\` and \`scoreMaximum\` set to \`null\`.`,
             starter: `const ACTIVITY = ["Initialized", "Started", "InProgress", "Submitted", "Completed"];
 const GRADING = ["FullyGraded", "Pending", "PendingManual", "Failed", "NotReady"];
 
@@ -4023,11 +4035,11 @@ function receiveScore(current, score) {
   if (!score.timestamp) throw new Error("timestamp is required");
   if (!ACTIVITY.includes(score.activityProgress)) throw new Error("Invalid activityProgress");
   if (!GRADING.includes(score.gradingProgress)) throw new Error("Invalid gradingProgress");
-  if (score.scoreGiven !== undefined && !(score.scoreMaximum > 0)) throw new Error("scoreMaximum is required with scoreGiven");
+  if (score.scoreGiven != null && !(score.scoreMaximum > 0)) throw new Error("scoreMaximum is required with scoreGiven");
   if (current && Date.parse(current.timestamp) >= Date.parse(score.timestamp)) {
     return { applied: false, entry: current };
   }
-  const graded = score.gradingProgress === "FullyGraded" && score.scoreGiven !== undefined;
+  const graded = score.gradingProgress === "FullyGraded" && score.scoreGiven != null;
   const entry = {
     userId: score.userId,
     scoreGiven: graded ? score.scoreGiven : null,
@@ -4047,6 +4059,10 @@ function receiveScore(current, score) {
                 check: "(() => { const r = receiveScore(null, { userId: \"lti-user-9f3a\", activityProgress: \"Submitted\", gradingProgress: \"PendingManual\", timestamp: \"2026-11-03T10:15:00.250Z\" }); return r.applied && r.entry.status === \"ungraded\" && r.entry.scoreGiven === null; })()",
               },
               {
+                name: "a null scoreGiven means there is no score",
+                check: "(() => { const r = receiveScore(null, { userId: \"u\", scoreGiven: null, activityProgress: \"Completed\", gradingProgress: \"FullyGraded\", timestamp: \"2026-11-03T10:15:00.000Z\" }); return r.applied && r.entry.status === \"ungraded\" && r.entry.scoreGiven === null; })()",
+              },
+              {
                 name: "an older timestamp does not overwrite a newer result",
                 check: "(() => { const current = { userId: \"u\", scoreGiven: 9, scoreMaximum: 10, status: \"graded\", timestamp: \"2026-11-03T10:20:00.000Z\" }; const r = receiveScore(current, { userId: \"u\", scoreGiven: 6, scoreMaximum: 10, activityProgress: \"Completed\", gradingProgress: \"FullyGraded\", timestamp: \"2026-11-03T10:15:00.000Z\" }); return r.applied === false && r.entry.scoreGiven === 9; })()",
               },
@@ -4062,7 +4078,7 @@ function receiveScore(current, score) {
             hints: [
               "Validate first: each failed check throws before anything is stored.",
               "Compare Date.parse(current.timestamp) >= Date.parse(score.timestamp) to detect stale or duplicate scores.",
-              "Only FullyGraded with a scoreGiven becomes status graded; everything else is ungraded with null scores.",
+              "Only FullyGraded with a scoreGiven that is not null becomes status graded; score.scoreGiven != null covers both null and undefined.",
             ],
           },
           check: [
@@ -4146,13 +4162,14 @@ The second note contains a comma, so it is quoted. The third contains double quo
 
 ## Formula injection
 
-When someone opens a CSV in a spreadsheet program, a cell that starts with \`=\`, \`+\`, \`-\` or \`@\` may be interpreted as a formula. OWASP lists these characters, plus tab and carriage return, as dangerous leading characters. A note field containing text typed by anyone, even a learner via a request form, could then run a formula on a registry officer's machine. OWASP's guidance is to neutralise such cells, for example by prefixing a single quote, and to quote and escape fields properly. It also warns that these defences are not fully reliable in every spreadsheet program, so the safest export contains as little free text as possible.
+When someone opens a CSV in a spreadsheet program, a cell that starts with \`=\`, \`+\`, \`-\` or \`@\` may be interpreted as a formula. OWASP lists these characters, plus tab, carriage return, line feed and the full-width forms ＝ ＋ － ＠, as dangerous leading characters. A note field containing text typed by anyone, even a learner via a request form, could then run a formula on a registry officer's machine. OWASP's guidance is to neutralise such cells, for example by prefixing a single quote, and to quote and escape fields properly. It also warns that these defences are not fully reliable in every spreadsheet program, so the safest export contains as little free text as possible.
 
 :::example Worked example: a field-escaping function
 \`\`\`javascript
 function csvField(value) {
   let s = value === null || value === undefined ? "" : String(value);
-  if (["=", "+", "-", "@", "\\t", "\\r"].includes(s.charAt(0))) s = "'" + s;
+  const risky = ["=", "+", "-", "@", "\\t", "\\r", "\\n", "＝", "＋", "－", "＠"];
+  if (risky.includes(s.charAt(0))) s = "'" + s;
   if (s.includes(",") || s.includes('"') || s.includes("\\n") || s.includes("\\r")) {
     s = '"' + s.split('"').join('""') + '"';
   }
@@ -4193,7 +4210,7 @@ Treat the export as part of the workflow, not an afterthought. Log each export a
             title: "Validated, escaped SIS export",
             prompt: `Complete \`csvField(value)\` and \`exportCsv(records)\`.
 
-\`csvField\`: convert \`null\`/\`undefined\` to an empty string; if the value starts with \`=\`, \`+\`, \`-\`, \`@\`, tab or carriage return, prefix a single quote; then, if it contains a comma, double quote, line feed or carriage return, wrap it in double quotes and double any inner quotes.
+\`csvField\`: convert \`null\`/\`undefined\` to an empty string; if the value starts with \`=\`, \`+\`, \`-\`, \`@\`, a full-width form (\`＝\`, \`＋\`, \`－\`, \`＠\`), tab, carriage return or line feed, prefix a single quote; then, if it contains a comma, double quote, line feed or carriage return, wrap it in double quotes and double any inner quotes.
 
 \`exportCsv\`: throw an \`Error\` if a record's \`sisId\` is not \`S\` followed by exactly 7 digits, or its \`grade\` is not in \`GRADES\`. Return the header plus one line per record, every line ending in \`\\r\\n\`.`,
             starter: `const COLUMNS = ["sisId", "courseCode", "grade", "note"];
@@ -4217,7 +4234,8 @@ const GRADES = ["A", "B", "C", "D", "F", "I"];
 
 function csvField(value) {
   let s = value === null || value === undefined ? "" : String(value);
-  if (["=", "+", "-", "@", "\\t", "\\r"].includes(s.charAt(0))) s = "'" + s;
+  const risky = ["=", "+", "-", "@", "\\t", "\\r", "\\n", "＝", "＋", "－", "＠"];
+  if (risky.includes(s.charAt(0))) s = "'" + s;
   if (s.includes(",") || s.includes("\\"") || s.includes("\\n") || s.includes("\\r")) {
     s = "\\"" + s.split("\\"").join("\\"\\"") + "\\"";
   }
@@ -4245,6 +4263,10 @@ function exportCsv(records) {
               {
                 name: "cells starting with formula characters are neutralised",
                 check: "csvField(\"=1+1\") === \"'=1+1\" && csvField(\"@SUM(A1)\") === \"'@SUM(A1)\" && csvField(\"-2\") === \"'-2\"",
+              },
+              {
+                name: "line feed and full-width formula characters are neutralised",
+                check: "csvField(\"\\n=1+1\") === \"\\\"'\\n=1+1\\\"\" && csvField(\"＝1+1\") === \"'＝1+1\" && csvField(\"＠x\") === \"'＠x\"",
               },
               {
                 name: "invalid SIS ids are rejected",
@@ -4583,6 +4605,8 @@ function gradesFor(viewer, records) {
 \`\`\`
 
 The filter runs on the server, before any data leaves it. Filtering in the browser, after sending every grade, only hides data that has already been disclosed.
+
+This short example checks state only. Where an item has a scheduled \`releaseAt\`, the learner branch, and any average shown to learners, must also apply \`visibleToLearner\` from the lesson on release scheduling, with \`now\` passed in.
 :::
 
 ## Avoid public ranking
@@ -4597,13 +4621,14 @@ Better alternatives:
 
 \`\`\`javascript
 function sectionAverage(records, sectionId, minGroup) {
-  const marks = records
-    .filter((r) => r.sectionId === sectionId && VISIBLE_TO_LEARNERS.includes(r.state))
-    .map((r) => r.points);
-  if (marks.length < minGroup) return null;   // too few to show safely
-  return marks.reduce((a, b) => a + b, 0) / marks.length;
+  const rows = records.filter((r) => r.sectionId === sectionId && VISIBLE_TO_LEARNERS.includes(r.state));
+  const learners = new Set(rows.map((r) => r.learnerId));
+  if (learners.size < minGroup) return null;   // too few people to show safely
+  return rows.reduce((a, r) => a + r.points, 0) / rows.length;
 }
 \`\`\`
+
+Count people, not records. Five released items from one learner are still one person, and their average is that learner's own mean.
 
 :::warning Common mistake
 Granting every staff member "teacher" access to the whole course site so they can help out. Need-to-know means section-level or task-level permissions, reviewed each term. Access that was right for a substitute tutor in October is not right in March.
@@ -4637,7 +4662,9 @@ Log access to grade records, not just changes, and review the logs for unusual p
             prompt: `Using the synthetic \`RECORDS\` in the starter, write:
 
 - \`gradesFor(viewer, records)\`: learners see their own records in \`released\` or \`amended\` states; instructors see every record in their \`sectionIds\`; registrars see all \`released\` or \`amended\` records; any other role sees nothing.
-- \`sectionAverage(records, sectionId, minGroup)\`: the mean \`points\` of released or amended records in that section, or \`null\` if there are fewer than \`minGroup\` of them.`,
+- \`sectionAverage(records, sectionId, minGroup)\`: the mean \`points\` of released or amended records in that section, or \`null\` if they come from fewer than \`minGroup\` different learners.
+
+These records have no scheduled release time, so their state alone decides what a learner can see.`,
             starter: `const RECORDS = [
   { learnerId: "learner-0042", itemId: "essay-1", sectionId: "cs101-a", state: "released", points: 58 },
   { learnerId: "learner-0042", itemId: "essay-2", sectionId: "cs101-a", state: "draft", points: 61 },
@@ -4679,9 +4706,9 @@ function gradesFor(viewer, records) {
 }
 
 function sectionAverage(records, sectionId, minGroup) {
-  const marks = records.filter((r) => r.sectionId === sectionId && VISIBLE_TO_LEARNERS.includes(r.state)).map((r) => r.points);
-  if (marks.length < minGroup) return null;
-  return marks.reduce((a, b) => a + b, 0) / marks.length;
+  const rows = records.filter((r) => r.sectionId === sectionId && VISIBLE_TO_LEARNERS.includes(r.state));
+  if (new Set(rows.map((r) => r.learnerId)).size < minGroup) return null;
+  return rows.reduce((a, r) => a + r.points, 0) / rows.length;
 }`,
             tests: [
               {
@@ -4704,11 +4731,15 @@ function sectionAverage(records, sectionId, minGroup) {
                 name: "averages are suppressed for small groups",
                 check: "sectionAverage(RECORDS, \"cs101-b\", 5) === null && Math.abs(sectionAverage(RECORDS, \"cs101-a\", 2) - 65) < 1e-9",
               },
+              {
+                name: "many records from one learner do not count as a group",
+                check: "sectionAverage([1, 2, 3, 4, 5].map((n) => ({ learnerId: \"learner-0042\", itemId: \"lab-\" + n, sectionId: \"cs101-c\", state: \"released\", points: 50 + n })), \"cs101-c\", 5) === null",
+              },
             ],
             hints: [
               "A switch on viewer.role with a default that returns [] gives you default deny.",
               "Instructors are filtered by section, not by state: (viewer.sectionIds || []).includes(r.sectionId).",
-              "In sectionAverage, filter by section and state first, then return null if marks.length < minGroup.",
+              "In sectionAverage, filter by section and state first, then count different learners with new Set(rows.map((r) => r.learnerId)).size.",
             ],
           },
           check: [
@@ -4819,7 +4850,7 @@ Answer these without looking back, then check your answers against the lessons:
 :::
 
 :::example Worked answers to check against
-1. 80% excused (120/150); 66.7% missing (120/180). 2. It drops the fewest points, not the worst performance. 3. 90, because the float sum is 90.49999999999999; half-up rounding of the true 90.5 gives 91. 4. Released back to draft, so post-release changes must go through a recorded amendment. 5. Escalate: the marks straddle the pass mark. 6. Not update the result. 7. =, +, -, @, tab and carriage return.
+1. 80% excused (120/150); 66.7% missing (120/180). 2. It drops the fewest points, not the worst performance. 3. 90, because the float sum is 90.49999999999999; half-up rounding of the true 90.5 gives 91. 4. Released back to draft, so post-release changes must go through a recorded amendment. 5. Escalate: the marks straddle the pass mark. 6. Not update the result. 7. =, +, -, @ and their full-width forms, tab, carriage return and line feed.
 :::
 
 :::warning Common mistake
@@ -4981,17 +5012,17 @@ Rereading your notes and mistaking familiarity for understanding. Recognising an
     title: "Gradebook prototype with a tested engine, workflow and audit log",
     brief: `A small (synthetic) college is replacing a spreadsheet gradebook for its course **CS101 Introduction to Programming**. Last term the spreadsheet treated an excused lab as zero for one learner, two tutors overwrote each other's marks, and a note containing a comma corrupted the registry upload. You have been asked to build a working prototype that shows how a gradebook should behave, and a grading policy that learners can check their grades against.
 
-The course has three weighted categories: **Quizzes 20%** (six 10-point quizzes, lowest one dropped), **Labs 40%** (five 20-point labs, late penalty 5% of the maximum per day or part day, capped at 30%) and **Final project 40%** (one 100-point item). Final grades are rounded half up to one decimal place, then mapped to A (90.0 and above), B (80.0), C (70.0), D (60.0) and F.
+The course has three weighted categories: **Quizzes 20%** (six 10-point quizzes, lowest one dropped), **Labs 40%** (five 20-point labs, late penalty 5% of the maximum per day or part day, capped at 30%) and **Final project 40%** (one 100-point item). Labs also has one optional 5-point extra-credit lab. It adds to earned points only, never to possible points, and a category is capped at 100%. In code, a \`categoryResult\` function returns \`{ earned, possible }\` for each category, with \`earned = Math.min(earned, possible)\`, ready to pass to \`weightedTenths\`. Final grades are rounded half up to one decimal place, then mapped to A (90.0 and above), B (80.0), C (70.0), D (60.0) and F.
 
 Build the prototype in JavaScript (Node.js, using \`node:test\` or plain assertions) with a SQLite schema. You do not need a user interface. Keep everything in one folder: \`schema.sql\`, \`data/\` (synthetic fixtures), \`src/\` (engine, workflow, log, export), \`test/\`, \`POLICY.md\` (written for learners) and \`README.md\`. Use **synthetic data only**: invented learner ids such as \`learner-0042\` and staff ids such as \`staff-017\`, never real people.`,
     requirements: [
-      "schema.sql defines categories, grade_items, grade_entries and grade_changes; grade_entries has a composite primary key, a status CHECK (ungraded, graded, missing, excused, exempt) and a CHECK that points are present exactly when the status is graded; grade_changes is append-only, enforced by triggers",
-      "Fixtures contain at least 12 synthetic learners and every item in the brief, and include at least one excused, one exempt, one missing, one ungraded, one late and one extra-credit case",
+      "schema.sql defines categories, grade_items, grade_entries and grade_changes; grade_entries has a composite primary key, a status CHECK (ungraded, graded, missing, excused, exempt) and a CHECK that points are present exactly when the status is graded; grade_changes is append-only, enforced by triggers that also block INSERT OR REPLACE on an existing row",
+      "Fixtures contain at least 12 synthetic learners and every item in the brief, including the optional extra-credit lab, and include at least one excused, one exempt, one missing, one ungraded, one late and one extra-credit case",
       "The calculation engine supports weighted categories with renormalisation of categories that have nothing to count, drop-lowest by percentage (keeping at least one item and never dropping extra credit), capped late penalties that never go below zero and respect extensions, and excused, exempt, missing and ungraded semantics",
       "Final percentages are computed with integer arithmetic (the exact-fraction method in the lesson \"Rounding, floating point and grade boundaries\") and rounded once, half up, to one decimal place; letters are assigned with >= comparisons against the boundary table",
       "Grade entries follow a state machine (draft, graded, released, amended) implemented as a declarative transition table with role guards; amend requires a non-blank reason; transitions return new records with an incremented version",
       "Every change to a mark is appended to a log with sequence number, time, actor, item, learner, old value, new value and reason; saves use an expected version and are rejected when stale",
-      "exportCsv produces an RFC 4180 file with a header and CRLF line endings, exports only released or amended final grades, rejects invalid ids, off-scale grades and missing learners, quotes fields containing commas, quotes or line breaks, and neutralises cells starting with =, +, -, @, tab or carriage return",
+      "exportCsv produces an RFC 4180 file with a header and CRLF line endings, exports only released or amended final grades, rejects invalid ids, off-scale grades and missing learners, quotes fields containing commas, quotes or line breaks, and neutralises cells starting with =, +, -, @, their full-width forms, tab, carriage return or line feed",
       "POLICY.md explains every rule above to learners in plain language, with at least one worked example per rule, and each worked example also exists as an automated test",
       "The test suite has at least 25 tests, including every test case listed for this project, and runs with a single command documented in README.md",
     ],
@@ -5003,7 +5034,7 @@ Build the prototype in JavaScript (Node.js, using \`node:test\` or plain asserti
         checks: [
           "schema.sql runs on an empty SQLite database without errors",
           "Inserting a missing entry with points = 0 fails with a CHECK constraint error",
-          "UPDATE and DELETE on grade_changes are rejected by triggers",
+          "UPDATE, DELETE and INSERT OR REPLACE on an existing grade_changes row are rejected by triggers",
           "Fixtures load and include every status listed in the requirements",
         ],
       },
@@ -5053,32 +5084,32 @@ Build the prototype in JavaScript (Node.js, using \`node:test\` or plain asserti
     testCases: [
       {
         name: "Excused is not zero",
-        steps: "Give learner-0042 150 of 180 points on four labs and mark the fifth 20-point lab excused; then change it to missing.",
-        expected: "The Labs category is 83.3% when the lab is excused and 75.0% when it is missing.",
+        steps: "Give learner-0042 66 of 80 points on four labs, with no extra credit, and mark the fifth 20-point lab excused; then change it to missing.",
+        expected: "The Labs category is 82.5% when the lab is excused and 66.0% when it is missing.",
       },
       {
         name: "Empty category is renormalised",
-        steps: "Calculate a current grade for a learner with Quizzes 80% and Labs 87.5% and no Final project marks.",
+        steps: "Calculate a current grade for a learner with Quizzes 80% (40 of 50 after the drop) and Labs 87.5% (70 of 80 on four labs, the fifth ungraded, no extra credit) and no Final project marks.",
         expected: "The current grade is 85.0%, not 51.0%, and is labelled as based on 60% of the course weight.",
       },
       {
         name: "Drop-lowest uses percentages",
-        steps: "Put quizzes scored 15/20, 8/10 and 30/50 in one category with drop-lowest 1.",
-        expected: "The 30/50 quiz is dropped and the category is 76.7% after rounding for display.",
+        steps: "As a separate unit test of the drop-lowest function, not using the CS101 items, pass it items scored 15/20, 8/10 and 30/50 with drop-lowest 1.",
+        expected: "The 30/50 item is dropped and the category is 76.7% after rounding for display.",
       },
       {
         name: "Late penalty is capped and clamped",
-        steps: "Submit a lab that earned 20 of 100 possible points 10 days late under a 5% per day policy capped at 30%.",
-        expected: "The penalised mark is 0, not -10, and the log shows the raw mark, days late and deduction.",
+        steps: "Submit a lab that earned 5 of 20 points 10 days late under a 5% per day policy capped at 30%.",
+        expected: "The penalised mark is 0, not -1 (the deduction is 6), and the log entry's reason records the raw mark, days late and deduction.",
       },
       {
         name: "Boundary rounding",
-        steps: "Calculate letters for unrounded finals of 89.95% and 89.94%.",
+        steps: "As a unit test of the rounding and letter functions, calculate letters for the fractions 1799/2000 (89.95%) and 8994/10000 (89.94%).",
         expected: "89.95% rounds to 90.0% and earns an A; 89.94% rounds to 89.9% and earns a B.",
       },
       {
         name: "Stale save is rejected",
-        steps: "Two tutors read Essay 2 at version 1; the first saves 72; the second then saves 65 based on version 1.",
+        steps: "Two tutors read a learner's Final project entry at version 1; the first saves 72; the second then saves 65 based on version 1.",
         expected: "The second save is rejected, the stored mark stays 72 at version 2, and only one change is logged.",
       },
       {
@@ -5204,14 +5235,14 @@ GROUP BY course_id;`,
         type: "multi",
         prompt: "Which are correct for a drop-lowest rule? Select all that apply.",
         options: [
-          "Drop excused items first",
+          "Count excused items as zero so they are dropped first",
           "Compare items by raw points, since points carry the weight",
           "Keep at least one item even if the drop count is larger",
           "Never drop extra-credit items",
         ],
         answers: [2, 3],
         feedback: [
-          "Excused items have already left the calculation.",
+          "Excused items have already left the calculation, so they are never counted as zero.",
           "Maximums differ between items, so raw points would unfairly drop a small quiz; compare percentages.",
           "Correct: dropping everything leaves no evidence.",
           "Correct: dropping a bonus can only lower the grade.",
@@ -5314,21 +5345,21 @@ GROUP BY course_id;`,
       },
       {
         type: "single",
-        prompt: "In an anonymous marking workflow, when should learner identities be revealed?",
+        prompt: "During anonymous marking, a marker suspects plagiarism and needs to know whose script it is. What should happen?",
         options: [
-          "When a learner asks, so they can query their mark",
-          "Before second marking",
-          "When the first marker finishes",
-          "After marking and moderation, as a logged step",
+          "The marker looks up the candidate number in the class list",
+          "The system reveals every identity on that item at once",
+          "The learner's name is added to the script for the rest of marking",
+          "The concern goes to the administrator who holds the mapping",
         ],
         answer: 3,
         feedback: [
-          "Identities must be restored for release and records regardless of requests.",
-          "Second marking benefits most from anonymity.",
-          "Second marking and moderation would then be exposed to bias.",
-          "Correct: anonymity must cover every stage that judges the work.",
+          "Markers must not be able to derive identity from the class list.",
+          "One concern does not justify ending anonymity for every learner.",
+          "That breaks anonymity for the marker and for moderators.",
+          "Correct: the administrator can act on the concern without returning a name to the marker.",
         ],
-        explain: "The reveal is a guarded transition after moderation and before release.",
+        explain: "Anonymous workflows route identity questions to the role that holds the mapping, so marking stays anonymous.",
       },
       {
         type: "fill",

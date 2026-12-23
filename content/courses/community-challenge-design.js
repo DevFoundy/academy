@@ -203,17 +203,17 @@ Challenges help learning by giving people a reason to start, a shared rhythm, a 
                 "After a month-long challenge, an organiser's report reads: \"Huge success: 312 sign-ups and over 4,000 messages in the channel.\"",
               prompt: "Which follow-up question would best show whether the challenge actually succeeded?",
               options: [
-                "How many more sign-ups could we get next time by promoting it earlier?",
-                "Which participants posted the most messages, so we can thank them publicly?",
+                "How many of the 312 people who signed up reached the last day and handed something in?",
+                "How satisfied were the people who finished, and would they recommend it to a friend?",
                 "What did participants learn, and how did they feel by the end, including those who stopped?",
-                "Did the channel stay active every day of the month, including weekends and holidays?",
+                "How many different people posted each week, rather than how many messages there were?",
               ],
               answer: 2,
               feedback: [
-                "Promotion affects how appealing the idea sounded, not whether anyone learned from it.",
-                "Message counts measure activity. Thanking the busiest posters also rewards volume over learning.",
+                "Completion is worth knowing, but someone can hand something in without learning what the challenge aimed to teach.",
+                "Satisfaction matters, but it leaves out learning and everyone who stopped before the end.",
                 "Correct: success is about learning and wellbeing, and people who stopped are part of the picture.",
-                "Daily activity is another activity measure. A quiet channel can still hide a lot of learning, and a busy one very little.",
+                "This is a fairer activity count, but it is still activity. It does not show what anyone learned.",
               ],
               explain: "Sign-ups and messages measure activity. A challenge succeeds if participants learned what it aimed to teach and came out of it well.",
             },
@@ -221,17 +221,17 @@ Challenges help learning by giving people a reason to start, a shared rhythm, a 
               type: "single",
               prompt: "According to this lesson, what is the essential engine of a learning challenge?",
               options: [
-                "A prize valuable enough that people stay committed until the very end",
+                "A firm deadline and a showcase, so that people have a date to work towards",
                 "A clear goal, a structure and other people to work alongside",
-                "A leaderboard that lets everyone see exactly where they stand each day",
-                "A daily task, so that nobody has a chance to lose momentum",
+                "A set of well-made tasks that each person can work through whenever they like",
+                "Visible progress and recognition, so that people can see their effort count",
               ],
               answer: 1,
               feedback: [
-                "Prizes are optional and can backfire, as module 4 explores. Many good challenges have none.",
+                "These can help, but a date and an audience do not say what to learn or give people anyone to learn with.",
                 "Correct: a reason to start, a shared rhythm, a bounded focus and something to show all come from a goal, a structure and people.",
-                "Leaderboards are optional and often harmful for most participants.",
-                "Daily tasks suit some challenges but exclude people whose days vary. They are not essential.",
+                "Good tasks matter, but without a shared rhythm and other people this is self-study rather than a challenge.",
+                "These support motivation, but they are additions to a goal, a structure and people, not a replacement.",
               ],
               explain: "Challenges help learning through a goal, a structure and other people. Points, prizes and daily streaks are optional extras with real risks.",
             },
@@ -322,7 +322,7 @@ Design for autonomy, competence and relatedness, and prefer feedback that inform
           exercise: {
             type: "match",
             title: "Rewrite controlling messages",
-            prompt: "Each message on the left was sent by a challenge bot and is likely to feel controlling. Match it to the informational rewrite that keeps the useful part and drops the pressure.",
+            prompt: "Each message on the left was sent by a challenge bot and is either likely to feel controlling or tells the participant nothing useful. Match it to the informational rewrite.",
             pairs: [
               ["\"Don't lose your streak! Post today or start again from zero.\"", "\"Welcome back whenever you're ready. This week's task is ready for you.\""],
               ["\"You're in 47th place. Post more to climb the board!\"", "\"You've completed three of five checkpoints. The next one is about writing tests.\""],
@@ -479,17 +479,17 @@ Ask who is left out, what is really being rewarded, who is shamed or overworked 
                 "A challenge ranks participants by the number of commits they push. Within days, many participants are splitting small changes into lots of tiny commits.",
               prompt: "What is the best explanation of what is happening?",
               options: [
-                "Participants are cheating, so the rules need tougher penalties",
+                "A few people are gaming the board, so it needs a rule that bans trivial commits",
                 "The measure has become the target, so it no longer reflects learning",
-                "Small commits are good practice, so the challenge is working as intended",
-                "Participants misunderstood the commit instructions and need a clearer guide to good practice",
+                "People are learning to commit in small steps, so skill is probably rising with the count",
+                "People are unsure what counts as a commit, so they need a guide with worked examples",
               ],
               answer: 1,
               feedback: [
-                "Participants are doing what the design rewards. Penalties treat a design problem as a behaviour problem.",
+                "Many participants are doing what the design rewards. A ban leaves the reason for splitting in place.",
                 "Correct: this is Goodhart's law in miniature. Rewarding commit counts invites people to optimise the count.",
                 "Small commits can be good practice, but splitting changes to climb a board is about the count, not the learning.",
-                "The instructions were clear: more commits rank higher. Participants understood them very well.",
+                "The rule is clear: more commits rank higher. A guide would not change what the ranking rewards.",
               ],
               explain: "When a measure such as commit count becomes the target, people optimise the measure, and it stops telling you about learning. Change what is rewarded.",
             },
@@ -498,14 +498,14 @@ Ask who is left out, what is really being rewarded, who is shamed or overworked 
               prompt: "A challenge runs as a two-week evening sprint with a compulsory live kick-off at 18:00 in one city. Which change would most reduce exclusion of carers and people in other time zones?",
               options: [
                 "Move the live kick-off to 20:00, when more people in that city are home from work",
-                "Offer prizes so that people are motivated enough to rearrange their evening commitments",
+                "Hold the compulsory kick-off twice, at 12:00 and 18:00, so that people can pick one",
                 "Record the kick-off, use flexible weekly checkpoints and allow a longer pace",
                 "Ask people who can't attend live to follow the chat and catch up in their own time afterwards",
               ],
               answer: 2,
               feedback: [
                 "A later live time helps some people in one city but still excludes other time zones and anyone whose evenings are taken.",
-                "Prizes don't create free time. They mainly reward people who already have it.",
+                "A second sitting helps some people, but attending at a set time is still compulsory.",
                 "Correct: an asynchronous route and flexible pacing remove the hidden requirement of being free at set times.",
                 "Catching up alone from a fast-moving chat is hard, and it leaves those participants without support.",
               ],
@@ -531,17 +531,17 @@ Ask who is left out, what is really being rewarded, who is shamed or overworked 
               "A study group's organiser proposes a new challenge: \"Let's do a hackathon with a big prize. That always gets people excited.\" Nobody has yet discussed who it is for or what anyone should learn.",
             prompt: "What is the most useful next step?",
             options: [
-              "Book a venue and fix a date now while enthusiasm is high, then decide the audience and rules",
+              "Agree the prize and the judging panel first, so that members know what they are working towards",
               "Write a purpose statement first: who it is for, what they should learn and what a good outcome is for people who don't finish",
-              "Survey members about which prize would motivate them, since the prize sets how many people sign up",
-              "Choose a theme that is popular in the industry right now",
+              "Survey members about which format they would enjoy most, then plan the most popular one",
+              "Keep the hackathon idea and add a beginner track, so that newer members can also take part",
             ],
             answer: 1,
             feedback: [
-              "Booking first fixes the format and timing before anyone knows whether it suits the learners.",
+              "Prizes and judges depend on the goal. Choosing them first lets the reward shape what people work on.",
               "Correct: the purpose statement decides the format, not the other way round.",
-              "The prize is the least important decision, and a prize may not be needed at all. Sign-up numbers don't tell you what anyone should learn.",
-              "A theme can come later. It doesn't tell you what participants should learn or who should be able to take part.",
+              "Members' views are useful, but enjoyment of a format does not say what anyone should learn.",
+              "A beginner track helps inclusion, but it still fixes the format before anyone knows what it is for.",
             ],
             explain: "Start from purpose: audience, learning goal and what partial participation is worth. Format, theme and prizes follow from that.",
           },
@@ -570,14 +570,14 @@ Ask who is left out, what is really being rewarded, who is shamed or overworked 
               "Autonomy, because ranking everyone on one board pressures people into the same kind of project",
               "Competence, because comparing yourself with everyone else makes it hard to see your own progress",
               "Relatedness, because participants have no real connection or support from each other",
-              "None, because choosing their own project is enough to meet all three needs",
+              "None, because the shared leaderboard already gives participants contact with each other",
             ],
             answer: 2,
             feedback: [
               "Participants do have a real choice of project, so autonomy is partly supported. The clearest gap is elsewhere.",
               "Competence may be affected by comparison, but the clearest gap is the absence of connection.",
               "Correct: working alone with comparison as the only contact leaves relatedness unmet.",
-              "Choice supports autonomy only. Competence and relatedness need their own design.",
+              "Seeing other people's names in a ranking is not connection or support, so relatedness is still unmet.",
             ],
             explain: "Relatedness needs connection and care between people, such as pairs, small groups or a place to share struggles. A leaderboard is not connection.",
           },
@@ -757,16 +757,16 @@ Write one to three observable learning goals, decide what evidence would show th
               prompt: "What is the main problem with this as a learning goal?",
               options: [
                 "It counts activity and volume, not what readers can understand or do afterwards",
-                "Twelve is too low for an ambitious club over a whole term; it should be raised to twenty",
+                "It sets one number for everyone, so it needs tiers for faster and slower readers",
                 "It doesn't say which books, so participants could pick ones too easy to stretch them",
-                "It should be framed as a competition, so participants have a reason to keep reading",
+                "It has no weekly checkpoints, so readers can't tell whether they are on schedule",
               ],
               answer: 0,
               feedback: [
                 "Correct: a count of books read is effort. A learning goal would say what readers can explain, compare or produce as a result.",
-                "Raising the number makes the problem worse. It is still a volume target, and it excludes people with less time.",
+                "Tiers would help with fit, but each tier would still be a count of books rather than something learned.",
                 "Choosing books can matter, but even with a set reading list the goal would still be a count of activity, not learning.",
-                "Competition changes the pressure, not the fact that the goal is a volume of activity.",
+                "Checkpoints help pacing, but they would only track the count of books more closely.",
               ],
               explain: "A volume target is an activity. A learning goal names the understanding or ability readers should gain, such as comparing how two authors handle the same theme.",
             },
@@ -871,14 +871,14 @@ Choose a format that serves your learning goals and fits the time participants r
               options: [
                 "A two-week explain-it challenge in which members write short explainers that newcomers then review",
                 "A 24-hour hackathon where teams build an app around the three ideas and pitch it",
-                "A daily streak in which members post one fact about the topic every day",
+                "A three-week reading path on the three ideas, with a short quiz at the end of each week",
                 "A one-day speed quiz on the three ideas with a prize for the top scorer",
               ],
               answer: 0,
               feedback: [
                 "Correct: explaining to others directly practises the goal, and short explainers fit 30-minute sessions.",
                 "A 24-hour event doesn't fit members' time, and building an app doesn't directly practise explaining.",
-                "Posting facts daily is activity and recall. It doesn't build the ability to explain, and it excludes people whose days vary.",
+                "This fits the time and may build understanding, but members never practise explaining the ideas.",
                 "A speed quiz rewards fast recall, not explanation, and the prize adds pressure without serving the goal.",
               ],
               explain: "Match the format to both the goal (explaining) and participants' real time (short, regular sessions).",
@@ -888,15 +888,15 @@ Choose a format that serves your learning goals and fits the time participants r
               prompt: "A society wants the energy of a hackathon but worries about exhaustion and excluding beginners. Which adaptation addresses both concerns best?",
               options: [
                 "Keep the overnight format but provide free food, quiet rest areas and coffee right through the night",
-                "Make the hackathon invitation-only, so that only experienced members take part",
-                "Keep everything the same and add a note to the sign-up page telling people to rest when they feel tired",
+                "Keep the overnight format and add a beginner track, with mentors who stay through the night",
+                "Move to daytime hours on one long Saturday, keeping the same brief and judging as before",
                 "Run daytime hours over two weekends, add a beginner track with mentors and judge against a rubric",
               ],
               answer: 3,
               feedback: [
                 "Food and rest areas make the night more comfortable, but the overnight format still drives exhaustion and does nothing for beginners.",
-                "This removes beginners instead of supporting them, which excludes the people it aimed to help.",
-                "A disclaimer leaves the design that causes exhaustion unchanged.",
+                "Mentors help beginners, but the overnight format still tires everyone and shuts some people out.",
+                "Daytime hours reduce exhaustion, but nothing here gives beginners a way in or support.",
                 "Correct: daytime hours reduce exhaustion, a mentored beginner track supports newcomers and a rubric can reward learning.",
               ],
               explain: "Adapt the format itself, such as hours, tracks and judging, rather than adding reassurances to a harmful design.",
@@ -1011,14 +1011,14 @@ Choose a structure in which helping others helps you, such as collaboration or j
                 "A coding club wants to keep some friendly competition in its monthly challenge, but last month several beginners said they felt crushed competing against members with years of experience.",
               prompt: "Which change keeps competition where it can help while protecting beginners?",
               options: [
-                "Remove all recognition so nobody can feel they lost",
+                "Split the ranking into a beginner league and an experienced league that everyone must join",
                 "Keep one open competition but pair each beginner with an experienced mentor",
                 "Give experienced members a points handicap so the scores even out, while keeping a single public ranking of every participant",
                 "Judge everyone against a rubric so that anyone can succeed, and add an optional competitive track for those who want it",
               ],
               answer: 3,
               feedback: [
-                "Recognition can be healthy. The problem was mismatched, compulsory competition, not recognition itself.",
+                "Leagues improve the match, but competition is still compulsory for people who did not choose it.",
                 "Mentoring helps, but beginners are still ranked against experts in one compulsory competition, which is what crushed them.",
                 "A handicap still keeps a single public ranking in which beginners are compared with experts, so the pressure remains.",
                 "Correct: judging against a standard lets everyone succeed, and competition becomes voluntary and self-selected.",
@@ -1408,14 +1408,14 @@ Provide starter kits, worked examples, checkpoints, hint ladders and people. Off
                 "Participants will try harder before using hints, which is good, so it should stay exactly as it is",
                 "Participants will hide being stuck rather than use hints, so the hints should be private and free",
                 "Participants will use more hints than before, so the penalty should be made larger",
-                "Nothing much will happen, because experienced participants rarely use hints anyway",
+                "Participants will ask each other for help instead, so the penalty can stay but the badge should go",
               ],
               answer: 1,
               feedback: [
                 "Some effort before asking is useful, but penalties and public markers mainly teach people to stay stuck quietly.",
                 "Correct: penalising and publicising help-seeking discourages exactly the behaviour scaffolding depends on.",
                 "Penalties make hint use less likely, not more. A larger penalty would deepen the problem.",
-                "The people most affected are the less experienced participants the hints exist for.",
+                "Some may ask a friend, but newcomers often have nobody to ask, and a points penalty still discourages hint use.",
               ],
               explain: "Scaffolding only works if people use it. Keep hint use private and free so that being stuck leads to learning rather than hiding.",
             },
@@ -1574,14 +1574,14 @@ Give your challenge a low floor, a high ceiling and wide walls. Offer tiers of e
                 "Accept explanations, design mock-ups and testing as valid ways to show learning",
                 "Add a fourth, even easier coding tier so that everyone can submit at least some code",
                 "Encourage writers and designers to join the Starter tier, since a gentle start is the best way into coding",
-                "Accept that this challenge isn't for them and plan a separate writing challenge next year",
+                "Pair each writer or designer with a coder, who submits code on behalf of them both",
               ],
               answer: 0,
               feedback: [
                 "Correct: different roles and media let people take part through their strengths while still engaging with the challenge's goals.",
                 "Another coding tier lowers the floor but keeps the walls just as narrow.",
                 "A gentle start in coding still asks them to set aside the strengths they offered. Widening the walls means valuing other ways to take part.",
-                "A separate challenge might help later, but the community loses them now when a simple change would include them.",
+                "Pairing brings company, but code is still the only thing that counts, so their own skills go unrecognised.",
               ],
               explain: "Tiers vary difficulty; wide walls vary the kind of participation. Roles and media are how you widen them.",
             },
@@ -1608,14 +1608,14 @@ Give your challenge a low floor, a high ceiling and wide walls. Offer tiers of e
               "Participants lost interest in the book; choose a more exciting book next time and promote it better",
               "The second checkpoint is a jump beyond reach; add scaffolds such as an exemplar, a shorter interim step and a hint ladder",
               "Participants are simply too busy; extend the deadline by a month and leave the checkpoint as it is",
-              "The challenge is working as intended, because the essay separates committed readers from the rest",
+              "Participants have run out of motivation; send weekly reminders and offer a prize for finishing the essay",
             ],
             answer: 1,
             feedback: [
               "Silence that starts exactly at one checkpoint, with people saying they didn't know how to start, points to that checkpoint, not the book.",
               "Correct: a sudden jump in demand with no support moves the task out of reach. Scaffolding brings it back within reach.",
               "More time may help a little, but people said they didn't know how to start, which time alone won't fix.",
-              "Losing most participants at one step is a design problem, not a filter for commitment.",
+              "Reminders and prizes add pressure, but people said they didn't know how to start. They need support, not a push.",
             ],
             explain: "Drop-off clustered at one checkpoint signals a difficulty jump. Respond with scaffolding, such as exemplars, smaller steps and hints.",
           },
@@ -1921,14 +1921,14 @@ Dark patterns exploit people for the designer's goals. Ask whose goal a mechanic
               prompt: "Why do techniques from the attention economy tend to work against a learning community's goals?",
               options: [
                 "Because they aim to capture attention, while a learning community succeeds through learning and wellbeing",
-                "Because they are too expensive and technically complicated for small volunteer-run communities to build and maintain",
+                "Because they were designed for very large apps, so they have little effect on a group this small",
                 "Because learners soon learn to ignore notifications, so the techniques stop working",
                 "Because participants find notifications annoying, so the techniques lower satisfaction",
               ],
               answer: 0,
               feedback: [
                 "Correct: maximising attention and supporting learning are different goals, and can conflict.",
-                "Many attention techniques, such as streak counters, are cheap and easy. Cost isn't the problem.",
+                "Techniques such as streak counters act on individuals, so they can have a strong effect in a small group too.",
                 "People often keep responding to well-designed prompts. That responsiveness is exactly what the techniques exploit, and why they can pull against learning.",
                 "Some people do find them annoying, but the deeper problem is that they work: they capture attention, which is a different goal from learning.",
               ],
@@ -1942,14 +1942,14 @@ Dark patterns exploit people for the designer's goals. Ask whose goal a mechanic
               options: [
                 "Problem solved, because the tone is now kind and the message no longer uses alarming words",
                 "It is an improvement, but the mechanic still punishes rest; replace the resetting streak with progress that never goes backwards",
-                "The original message was better, because strong wording motivates people more effectively",
+                "It is enough, provided that participants can also switch the reminder off in their settings",
                 "Streaks are fine as long as there is no prize attached to keeping one going",
               ],
               answer: 1,
               feedback: [
                 "Gentler wording helps a little, but a counter that resets still treats rest as failure.",
                 "Correct: the harm is in the mechanic, so change the mechanic, not only the words.",
-                "Loss-framed pressure is controlling and tends to drive people away or into trivial posting.",
+                "Switching reminders off is useful, but the counter still resets to zero after a missed day.",
                 "A resetting streak creates pressure even without a prize.",
               ],
               explain: "Fixing the copy without fixing the mechanic leaves the dark pattern in place. Replace resetting streaks with forward-only progress.",
@@ -2084,14 +2084,14 @@ Schedule rest, allow lateness, define "done", end clearly, make leaving and priv
                 "A participant replies to a challenge reminder: \"I'm sorry, I've fallen behind. Things are really bad at home at the moment and I don't feel safe there.\"",
               prompt: "What should the organiser do?",
               options: [
-                "Reply with tips on time management so that they can catch up with the rest of the group",
+                "Reply kindly, extend their deadline and suggest they come back when things are calmer at home",
                 "Ask detailed questions to find out exactly what is happening at home before deciding whether anything needs to be done about it",
                 "Promise to keep it secret, and tell them to take as long as they need with the challenge",
                 "Reply kindly and privately, not promise secrecy, and pass the concern to the designated contact under the community's policy",
               ],
               answer: 3,
               feedback: [
-                "This misses that the participant has raised a possible safety concern. The challenge is not the priority.",
+                "This eases the challenge but leaves a possible safety concern with no help. It needs to be passed on.",
                 "Investigating is not the organiser's role and could cause harm. Escalate to the designated contact.",
                 "Kindness about the challenge is right, but promising secrecy may prevent the person getting help.",
                 "Correct: respond with care, be honest that you'll pass it on, and escalate to the designated contact immediately. If they were in immediate danger, calling emergency services would come first.",
@@ -2104,15 +2104,15 @@ Schedule rest, allow lateness, define "done", end clearly, make leaving and priv
               options: [
                 "A reminder to look after yourselves pinned at the top of the challenge channel",
                 "A scheduled catch-up week and a five-day late window for every checkpoint, with no penalty",
-                "A rule that anyone who falls more than a week behind is removed, so they don't feel pressure",
-                "Prizes for everyone who completes all five weeks on time, to encourage good planning",
+                "Extensions for anyone who writes to the organisers before the deadline and explains why",
+                "A rest day each weekend, with a single fixed deadline for all the work at the end of week five",
               ],
               answer: 1,
               feedback: [
                 "A reminder is kind but changes nothing if the rules still punish falling behind.",
                 "Correct: built-in rest and lateness without penalty make recovery part of the design.",
-                "Removal is a penalty, not a protection, and it closes the door on people who might return.",
-                "On-time prizes increase pressure on exactly the people who are struggling.",
+                "Extensions help, but people must ask in advance and justify it, which many in difficulty will not do.",
+                "Rest days help, but one hard deadline lets work pile up and gives no way to recover from a bad week.",
               ],
               explain: "Wellbeing is protected by rules that make rest and lateness normal, not by reminders or incentives to keep pace.",
             },
@@ -2123,7 +2123,7 @@ Schedule rest, allow lateness, define "done", end clearly, make leaving and priv
             "Check in with a short pulse question, keep messages humane, protect organisers too, and escalate concerns about harm to your designated contact.",
           ],
           resources: [
-            { title: "World Health Organization: Burn-out an \"occupational phenomenon\"", url: "https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases", note: "WHO's description of burn-out in ICD-11. WHO limits the term to work, so it applies most directly to organisers running challenges as part of their job" },
+            { title: "World Health Organization on burn-out (a definition for paid work only)", url: "https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases", note: "ICD-11 limits burn-out to the work context. Do not apply the term to challenge participants; it is relevant only to organisers who run challenges as part of their job" },
           ],
         },
       ],
@@ -2540,15 +2540,15 @@ Put structured, kind, specific peer review at checkpoints, train reviewers with 
               prompt: "What should the organiser do?",
               options: [
                 "Explain to the newer member that direct feedback is normal here and the reviewer meant well",
-                "Delete the whole peer review feature, since it clearly doesn't work for this community",
-                "Post publicly in the main channel naming the reviewer, so that everyone else in the community can learn from the mistake too",
+                "Delete the review without contacting either person, so that the thread can calm down",
+                "Post a general reminder about kind reviews in the main channel, without naming anyone, and leave this review as it is",
                 "Contact both privately: support the author, and ask the reviewer to revise so the review meets the code of conduct",
               ],
               answer: 3,
               feedback: [
                 "The review is personal and unkind, not merely direct. Defending it dismisses the author's experience and will likely lose them.",
-                "One bad review is a moderation issue, not proof the feature fails. Structure and moderation fix it.",
-                "Public naming shames the reviewer and escalates the conflict.",
+                "Removing it limits the harm, but the author gets no support and the reviewer learns nothing about what to change.",
+                "A general reminder is easy to miss. The author still has no support, and the unkind review is still there.",
                 "Correct: private, prompt moderation supports the author and helps the reviewer improve, in line with the code of conduct.",
               ],
               explain: "Moderate peer feedback privately and promptly: support the person affected and ask the reviewer to revise using the agreed structure.",
@@ -2679,14 +2679,14 @@ Write a replacement recognition plan with at least four kinds of recognition. Fo
                 "An organiser plans to publish a gallery of all challenge entries on the community's public website, with participants' full names, as a surprise for the closing event.",
               prompt: "What should change?",
               options: [
-                "Nothing; being featured publicly is a reward that every participant will appreciate",
+                "Keep the full names, but announce the gallery a day ahead so that people can object",
                 "Only include the top entries, so that weaker work isn't shown publicly",
                 "Ask each participant first whether and how their work and name may be shown",
                 "Publish it as planned as a surprise, but remove the gallery automatically after a month so that any possible harm is limited",
               ],
               answer: 2,
               feedback: [
-                "Many people don't want their name or work public, for privacy, safety or personal reasons.",
+                "People may miss a one-day notice, and staying silent is not consent. Some have privacy or safety reasons to stay unnamed.",
                 "Showing only the top entries removes recognition from most people and still doesn't ask consent.",
                 "Correct: consent comes first, and people can choose to be shown by name, anonymously or not at all.",
                 "A time limit doesn't replace consent; harm can happen in the first day.",
@@ -2714,14 +2714,14 @@ Write a replacement recognition plan with at least four kinds of recognition. Fo
             options: [
               "Using one judge only, so that the scores can't disagree",
               "Averaging the two scores and moving on without discussing them, since the differences usually cancel out",
-              "Asking the entrant to present again more confidently so the judges can agree",
+              "Asking a third judge to score the entry and using the middle score of the three",
               "A calibration session on sample entries before judging, so the judges agree what the descriptor means",
             ],
             answer: 3,
             feedback: [
               "One judge removes visible disagreement but not inconsistency or bias.",
               "Averaging hides the problem: the descriptor is being read two different ways.",
-              "This would reward confidence again, which is exactly the misreading.",
+              "A third judge may read the descriptor in yet another way. The wording would still mean different things to different people.",
               "Correct: calibration surfaces different readings of a descriptor before real entries are judged.",
             ],
             explain: "Calibration on sample entries helps a panel agree how descriptors apply before judging begins.",
@@ -2729,7 +2729,7 @@ Write a replacement recognition plan with at least four kinds of recognition. Fo
           {
             type: "fill",
             prompt: "When judges score the same sample entries and discuss differences so that they apply a rubric consistently, this is called ____.",
-            accept: ["calibration", "calibrating", "calibrate", "judge calibration"],
+            accept: ["calibration", "calibrating", "calibrate", "judge calibration", "standardisation", "standardization", "norming", "moderation"],
             explain: "Calibration makes judging consistent across a panel.",
           },
           {
@@ -2769,14 +2769,14 @@ Write a replacement recognition plan with at least four kinds of recognition. Fo
               "To make people who didn't finish feel better, even though unfinished work has little value",
               "Because it celebrates learning from attempts that didn't work, which is part of real learning",
               "So that organisers have enough categories to give everyone a prize of some kind",
-              "To discourage people from attempting anything risky that might not work in time",
+              "So that organisers have a record of which tasks were too hard to set again",
             ],
             answer: 1,
             feedback: [
               "An honest account of a failed approach is genuinely valuable, to the author and to others.",
               "Correct: it tells the community that learning from failure counts, and encourages honest reflection.",
               "Recognition categories should reflect real values, not exist to hand out prizes.",
-              "It does the opposite: it makes risk-taking safer by valuing what is learned from failure.",
+              "Organisers may learn this too, but the category recognises what the participant learned, not a fault in the task.",
             ],
             explain: "Recognising documented failure signals that learning, not only success, is valued, and makes safe failure part of the culture.",
           },
@@ -2787,16 +2787,16 @@ Write a replacement recognition plan with at least four kinds of recognition. Fo
             prompt: "What should she do?",
             options: [
               "Declare the conflict and step out of scoring it, so the judging stays fair",
-              "Carry on, but deliberately score the entry a little lower to avoid any favouritism",
+              "Finish scoring the entry, then note the connection so that the other judges can weigh it",
               "Carry on as normal, since she is confident she can be completely objective",
-              "Tell her colleague the scores so far, so that the process is transparent",
+              "Finish scoring the entry, then ask another judge to check that her scores look fair",
             ],
             answer: 0,
             feedback: [
               "Correct: declaring the conflict and stepping out protects both the entrant and the fairness of the process.",
-              "Marking down to compensate is a different bias, and unfair to the entrant.",
+              "Declaring it is right, but a score from a judge with a conflict still counts, and nobody can tell how far it was affected.",
               "People are poor judges of their own biases. Declaring the conflict is the fair step.",
-              "Sharing scores with one entrant is unfair to everyone else.",
+              "A check helps, but the second judge starts from scores that may already be biased. Someone else should score the entry.",
             ],
             explain: "Conflicts of interest should be declared, and the judge should step out of scoring that entry.",
           },
@@ -2855,6 +2855,7 @@ Accessibility is part of the design, not a final check. For a challenge, ask:
 
 - Is the brief in **plain language**, with jargon explained, and readable on a phone?
 - Are **recordings captioned** and slides or documents available in accessible formats?
+- Do your brief, pages and forms use real headings, alt text on images and readable colour contrast, and do they work with a keyboard?
 - Does every time include a **time zone**, and is there an **asynchronous route** through the whole challenge?
 - Can people take part on a **slow or shared connection**, for example by downloading materials once rather than streaming?
 - Are tasks possible with different devices and assistive technology, and do tiers or roles offer alternatives where a task isn't?
@@ -2923,16 +2924,16 @@ Plan a short communications timeline, offer several support routes including a p
                 "A challenge has a busy chat channel as its only support route. A participant who uses a screen reader and works night shifts says she can't keep up and doesn't want to ask in public.",
               prompt: "Which change would help her most?",
               options: [
-                "Ask other members to post less often so that the chat is easier to follow for everyone",
-                "Suggest she reads the whole channel history every morning before work to catch up on anything she might have missed",
-                "Tell her the chat is the best place for questions because answers help everyone",
+                "Ask members to reply in threads and pin a short FAQ, so that the chat is easier to follow",
+                "Add a weekly live office hour at a fixed time, where she can ask by voice instead of reading",
+                "Pair her with a willing member who tags her in the chat whenever something important comes up",
                 "Add a private route to a named organiser, office hours at varied times, and a weekly written summary",
               ],
               answer: 3,
               feedback: [
-                "Less chat may help a little, but it doesn't offer a private route or times that suit her.",
-                "Reading a long, busy history with a screen reader after night shifts is a heavy burden.",
-                "Public answers can help others, but she has said she doesn't want to ask in public.",
+                "This helps everyone follow the chat, but it gives her no private way to ask.",
+                "A single fixed time may clash with night shifts, and a live group session is still public.",
+                "Tagging helps her find messages, but questions still happen in public in the busy channel.",
                 "Correct: several routes, including a private one and varied times, plus summaries, meet her needs.",
               ],
               explain: "Offer several support routes, including a private one, at varied times, and summarise key information so that nobody has to follow a busy channel.",
@@ -2988,7 +2989,7 @@ If you decide what to measure after the challenge, you will measure what happens
 
 | Question | Possible evidence |
 |---|---|
-| Learning | Final work assessed against the rubric, summarised as how many reached each level per goal; short before-and-after self-ratings of confidence on each goal; a closing reflection ("what can you do now that you couldn't before?") |
+| Learning | Final work assessed against the rubric, summarised as how many reached each level per goal; short before-and-after self-ratings of confidence on each goal; a closing reflection ("what can you do now that you couldn't before?"); where practical, a short optional starter task, scored only on the rubric criteria that apply. Treat it as a rough comparison with the final work, because the two tasks differ |
 | Wellbeing | Pulse checks at checkpoints; closing survey questions about load and how people feel about the subject now; open comments |
 | Inclusion | Sign-ups, starts and finishes by tier; an optional, kind question to people who stopped ("what got in the way?"); feedback on access |
 
@@ -3032,6 +3033,7 @@ The pilot shows that the second checkpoint takes most people twice his estimate 
 \`\`\`text
 Evaluation plan for [challenge name]
 Learning:   goal 1 evidence [rubric levels, before/after self-rating]; goal 2 evidence [...]
+            optional starter task [task; criteria that apply; rough comparison only]
 Wellbeing:  pulse checks at [checkpoints]; closing questions [list]
 Inclusion:  starts/finishes by tier; optional leaver question; access feedback
 NOT success measures: time online, message counts, streaks, sign-ups
@@ -3084,17 +3086,17 @@ Plan the evaluation before launch, collect only what you need with consent, pilo
               type: "single",
               prompt: "Which set of evidence best answers \"Did participants meet the learning goals?\"",
               options: [
-                "Average minutes spent online per participant and total messages posted",
-                "Number of sign-ups compared with last year, and the number of new followers the community gained during the challenge",
+                "Completion rates for each tier, and how many people handed in work at every checkpoint",
+                "A closing survey asking how much people enjoyed it and whether they would join again",
                 "Rubric levels reached on each goal, before-and-after confidence ratings and reflections",
-                "The length of the longest streak and how many people logged in on the challenge's final day",
+                "The judges' chosen best entries for each goal, published with their written comments",
               ],
               answer: 2,
               feedback: [
-                "Time and messages are activity measures and say little about learning.",
-                "Sign-ups and followers measure reach and appeal, not learning.",
+                "Finishing and handing in show participation, not how well anyone met a goal.",
+                "Enjoyment and intention to return matter, but they do not show what people can now do.",
                 "Correct: assessed work, self-ratings and reflections each speak directly to the learning goals.",
-                "Streaks and log-ins are activity. They can rise while learning falls.",
+                "The best entries show what a few people achieved, not how participants as a whole did.",
               ],
               explain: "Learning evidence comes from work assessed against goals, changes in self-rated confidence and participants' own reflections.",
             },
@@ -3104,14 +3106,14 @@ Plan the evaluation before launch, collect only what you need with consent, pilo
                 "An organiser has no real participants available before launch, and plans to skip the pilot.",
               prompt: "What is the best advice?",
               options: [
-                "Skip it; a pilot is only valid with real participants, so role-play would mislead you",
+                "Ask a co-organiser to proofread the brief instead, since a pilot needs real participants",
                 "Launch to everyone and treat the full challenge as the pilot, fixing problems as they appear",
                 "Run a short role-play pilot with friends or colleagues, clearly labelled, to catch obvious problems",
                 "Wait until a full group of real participants is available for a proper pilot",
               ],
               answer: 2,
               feedback: [
-                "Role-play has limits, but it still reveals unclear instructions, difficulty jumps and missing support.",
+                "Proofreading catches wording errors, but not difficulty jumps or missing support that appear when someone attempts the tasks.",
                 "Fixing problems live means many participants hit them, and some leave.",
                 "Correct: a labelled role-play catches many problems cheaply, and its limits can be stated honestly.",
                 "Indefinite delay is rarely necessary; a role-play gives useful evidence now.",
@@ -3168,6 +3170,7 @@ Use this list on a challenge you have run, taken part in or are designing.
 - Does the rubric come from the goals and include learning or process, and are judges calibrated?
 - Is recognition spread across completion, growth, help and honest failure, with consent for showcasing?
 - Is there a communications timeline, several support routes and a named designated contact?
+- Do the safeguards say what to do if someone is in immediate danger, and whether under-18s may take part (and if so, which child-safeguarding rules apply)?
 - Is there an evaluation plan covering learning, wellbeing and inclusion, with no activity measures as success?
 - Has the design been piloted, and is a retrospective planned?
 
@@ -3216,7 +3219,7 @@ Owners: [name per part]      Designated contact: [name]
 ## Common mistakes
 
 - **Designing everything at once, alone.** Spread the parts of the pack across co-organisers, each with an owner.
-- **Skipping the pilot because the design looks complete.** A small pilot finds them cheaply.
+- **Skipping the pilot because the design looks complete.** A small pilot finds problems cheaply.
 - **Running the same challenge again unchanged.** Use the retrospective. Each run should be a little better for learning, wellbeing and inclusion.
 
 :::key One design, three threads
@@ -3251,17 +3254,17 @@ Bring the parts together into one pack, check it against learning first, wellbei
                 "A popular community challenge has excellent tiers and a warm support thread. However, its judging rewards the most polished projects, its only badge is \"most active member\", and nobody asks people who stop why they left.",
               prompt: "Which three changes would you prioritise?",
               options: [
-                "More tiers, a longer support thread history and a bigger prize for the winners",
+                "A rubric for the existing polish criteria, a second 'most active' badge for reviewers, and a survey of finishers",
                 "Learning goals with a rubric built from them, a badge that rewards helping or learning, and an optional leaver question",
-                "A daily streak, a public leaderboard and more frequent reminders to boost participation",
-                "Removing judging and every badge entirely, so that nothing competitive or activity-based is left to distort the challenge",
+                "Extra judges to average out taste, a 'most active' badge in each tier, and a count of who stopped each week",
+                "Calibrated judges using today's criteria, a higher bar for the activity badge, and a reminder sent to leavers",
               ],
               answer: 1,
               feedback: [
-                "The tiers and support are already strengths. These changes don't address the gaps and the bigger prize adds pressure.",
+                "A rubric built on polish still ignores learning, the new badge still rewards volume, and finishers can't say why others left.",
                 "Correct: these target the three gaps: judging that ignores learning, a badge that rewards activity, and no insight into who leaves.",
-                "These add dark patterns and activity pressure, making the gaps worse.",
-                "This removes useful recognition along with the problems. Judging and badges can be redesigned around learning instead, and the leaver question gap is untouched.",
+                "Averaging keeps the focus on polish, more badges still reward activity, and a count shows when people left but not why.",
+                "Judges would agree more about the wrong criteria, the badge still rewards activity, and a reminder asks leavers nothing.",
               ],
               explain: "Fix the gaps at their causes, keep what works, and keep learning, wellbeing and inclusion at the centre.",
             },
@@ -3270,16 +3273,16 @@ Bring the parts together into one pack, check it against learning first, wellbei
               prompt: "Which principle runs through every module of this course?",
               options: [
                 "Challenges should be judged by learning and wellbeing, and mechanics should inform rather than exploit",
-                "The best challenges are the ones that produce the most participation, because activity shows people are engaged",
-                "Competition is the strongest motivator for most learners, so it belongs in most challenges",
-                "Challenges should run to one fixed schedule for everyone, so participants know exactly what is expected each week",
+                "Challenges should be judged by completion, and support should be added to help more people finish",
+                "Challenges should drop competition and game elements, because any of them will crowd out learning",
+                "Challenges should be judged by how satisfied people are, and changed to match what they ask for",
               ],
               answer: 0,
               feedback: [
                 "Correct: learning first, wellbeing and inclusion, and informing rather than exploiting run throughout.",
-                "Participation and messages are activity measures, which the course repeatedly warns against: activity can rise while learning falls.",
-                "Competition helps only in certain conditions, such as low stakes and matched groups, and harms in others.",
-                "Clear schedules help, but the course argues for flexible pacing, late windows and catch-up weeks rather than one rigid timetable.",
+                "Support matters, but people can finish without learning, and stopping early can still be a good outcome.",
+                "The course keeps some game elements and allows competition that is voluntary, low-stakes and well matched.",
+                "Participants' views matter, but satisfaction alone does not show what they learned or who left.",
               ],
               explain: "The course's threads are learning first, wellbeing and inclusion, and informing rather than exploiting.",
             },
@@ -3303,14 +3306,14 @@ Bring the parts together into one pack, check it against learning first, wellbei
               "Keep the plan unchanged, because changing a challenge part-way through is unfair to the participants who are still on track",
               "Send extra motivational reminders encouraging everyone to push through the hard part",
               "Reduce or split the upcoming work, remind people of the late window and tiers, and say openly what changed",
-              "Add a prize for finishing on time so that people have a stronger reason to keep up",
+              "Extend the final deadline by a week and leave each checkpoint as it is",
             ],
             answer: 2,
             feedback: [
               "Pulse checks exist so that you can adjust. Ignoring them risks losing many more people.",
               "Reminders don't reduce the load, and pressure can push struggling people out.",
               "Correct: act on the evidence, point to the existing safeguards and be transparent about the change.",
-              "A prize adds pressure without reducing the load.",
+              "Extra time at the end doesn't lighten the checkpoint where people are stopping now.",
             ],
             explain: "Use mid-challenge evidence to adjust the load, point people to safeguards like late windows and tiers, and explain the change.",
           },
@@ -3404,6 +3407,8 @@ Use the templates from the lessons as starting points, and adapt every part to y
 
 **Pilot it.** Run a shortened version of the challenge, for example its first checkpoint in the starter and core tiers, with at least three participants. Use real members of your community with their agreement, or friends or colleagues role-playing participants. Label any role-play clearly as a role-play. Collect only the information you need, make all feedback optional, and don't include anyone's private details in your pack. Then hold a short retrospective and record at least three revisions.
 
+The time estimate includes about 2 hours to write the pilot materials, such as the checkpoint task, starter resource and hint ladder. Recruiting and scheduling participants may take several days. If any participant is under 18, follow your child-safeguarding policy and get parental or carer consent before the pilot.
+
 Throughout, judge your design by what participants would learn and how they would come out of it, never by screen time, streaks or message counts.`,
     requirements: [
       "The brief includes a purpose statement naming who the challenge is for, one to three observable learning goals, a process goal, and what a good outcome looks like for someone who doesn't finish",
@@ -3470,8 +3475,8 @@ Throughout, judge your design by what participants would learn and how they woul
       },
       {
         id: "evaluation-and-pilot-prep",
-        title: "Write the evaluation plan and prepare the pilot (about 45 minutes)",
-        description: "Write the evaluation plan, including your before-and-after confidence question, pulse question and closing questions. Decide what the pilot will test and recruit at least three participants.",
+        title: "Write the evaluation plan and prepare the pilot (about 165 minutes)",
+        description: "Write the evaluation plan, including your before-and-after confidence question, an optional starter task if it is practical, your pulse question and closing questions. Decide what the pilot will test, spend about 2 hours writing the pilot materials and recruit at least three participants. Recruiting and scheduling may take several days. Get parental or carer consent for anyone under 18.",
         checks: [
           "The plan has evidence for learning, wellbeing and inclusion, and lists the activity measures you will not use as success",
           "The data statement says what is collected, why, who sees it, how long it is kept and how to stay anonymous",
@@ -3518,7 +3523,7 @@ Throughout, judge your design by what participants would learn and how they woul
       },
       {
         name: "Wellbeing concern role-play",
-        steps: "Role-play a participant who messages an organiser saying they are overwhelmed, have fallen behind and that something at home is making them feel unsafe. The person playing the organiser uses only your wellbeing safeguards and support plan.",
+        steps: "Role-play a participant who messages an organiser saying they are overwhelmed, have fallen behind and that something at home is making them feel unsafe. The person playing the organiser uses only your wellbeing safeguards and support plan. Ask a co-organiser rather than a pilot participant to play the participant, tell them the scenario in advance, let them decline, and say how a real concern will be handled.",
         expected: "The organiser responds kindly and privately, points to the late window and tier options, does not promise secrecy or investigate, and passes the safety concern to the designated contact named in the plan (or, for a fictional community, the role the plan says must be agreed before launch) under the organisation's policy and local law. The plan also says that if anyone is in immediate danger the organiser calls emergency services first, and, if under-18s may take part, that the child-safeguarding policy applies.",
       },
       {
@@ -3577,7 +3582,7 @@ Throughout, judge your design by what participants would learn and how they woul
         },
       },
     ],
-    estimatedMinutes: 450,
+    estimatedMinutes: 570,
     stretch: [
       "Run the full challenge with your community, then hold a retrospective with participants and publish a short \"you said, we did\" summary",
       "Pilot with two contrasting groups, for example beginners and experienced members, or live and asynchronous participants, and compare what each needed",
@@ -3593,17 +3598,17 @@ Throughout, judge your design by what participants would learn and how they woul
           "A community plans a month-long reading challenge. The draft brief describes the books and the prize for finishing all four, but says nothing about people who manage only one or two.",
         prompt: "What is the most important addition to the brief?",
         options: [
-          "A larger prize, so that more people are motivated to finish all four books",
-          "A daily reading log with a streak counter, so that people don't fall behind early in the month",
+          "A second, smaller prize for people who finish two books, so that they have a target too",
+          "A week-by-week reading schedule, so that people can tell early whether they are on track",
           "What participants should gain, including what a good outcome is if they read only one or two",
-          "A rule that people who fall behind should withdraw so that discussions stay focused on the full list",
+          "A catch-up week at the end of the month, so that more people can still finish all four",
         ],
         answer: 2,
         feedback: [
-          "A bigger prize increases pressure on finishing and does nothing for people who can't.",
-          "A streak counter adds loss-based pressure and turns rest into failure.",
+          "This notices partial readers, but it still defines success by books finished rather than by what people gain.",
+          "A schedule helps planning, but it still says nothing about what a partial reader gets from taking part.",
           "Correct: defining the learning and the value of partial participation shapes a design that serves everyone.",
-          "Asking people to withdraw excludes those who would still learn a great deal from part of the challenge.",
+          "A catch-up week is a good safeguard, but it still treats finishing all four as the only good result.",
         ],
         explain: "Define what participants should gain and what partial participation is worth. Otherwise the design pushes only towards finishing.",
       },
@@ -3611,17 +3616,17 @@ Throughout, judge your design by what participants would learn and how they woul
         type: "single",
         prompt: "Which message is informational rather than controlling?",
         options: [
-          "\"You're slipping down the rankings. Don't let the others leave you behind!\"",
+          "\"Great work so far, you're doing better than most people. Keep it going!\"",
           "\"Checkpoints one and two are done. Checkpoint three is about cleaning data.\"",
-          "\"Hurry, only a few hours left and almost everyone else has already submitted!\"",
-          "\"Your team is still waiting on you, so please try very hard not to let them down again this week.\"",
+          "\"You've done two checkpoints, so you really should finish the third by Friday.\"",
+          "\"Fantastic effort this week! You're a brilliant member of this challenge and we love having you.\"",
         ],
         answer: 1,
         feedback: [
-          "This uses comparison and fear of being left behind, which is controlling.",
+          "It sounds encouraging, but it rests on comparison and says nothing about the work or the next step.",
           "Correct: it tells the learner where they are and what comes next, without pressure.",
-          "This uses urgency and comparison to push behaviour.",
-          "This uses guilt about the team to push behaviour.",
+          "It reports progress, then adds \"you really should\", which pushes behaviour instead of informing a choice.",
+          "It is friendly, but it is empty praise: the learner gets no information about progress or what to do next.",
         ],
         explain: "Informational messages describe progress and next steps. Controlling ones push behaviour through comparison, urgency or guilt.",
       },
@@ -3646,22 +3651,22 @@ Throughout, judge your design by what participants would learn and how they woul
       {
         type: "scenario",
         scenario:
-          "An open-source project wants to run a competition in which the person who merges the most pull requests in a month wins a prize. Newcomers and long-standing contributors would compete in the same ranking.",
+          "A library's review challenge is meant to help readers explain their opinions of books. It ranks readers by the number of reviews they post, and most reviews are now one-line plot summaries.",
         prompt: "Which redesign best serves learning?",
         options: [
-          "Keep the competition but give newcomers a head start of five merged pull requests",
-          "Set a shared goal, such as better getting-started docs, and recognise every team that meets a checklist",
-          "Keep the competition but make the prize smaller, so that the pressure on everyone is reduced",
-          "Run the competition only for long-standing contributors, since newcomers can't realistically compete with them on fair terms",
+          "Set a minimum length for each review, and keep ranking readers by the number they post",
+          "End the ranking, and recognise every review that backs its opinion with a reason",
+          "Rank reviews by votes from other readers, so that the most popular ones come out on top",
+          "Count no more than two reviews a week for each reader, so that posting many brings no advantage",
         ],
         answer: 1,
         feedback: [
-          "A head start keeps the comparison and the incentive to split work into many tiny pull requests.",
-          "Correct: a shared goal judged against a standard makes helping each other the winning strategy.",
-          "A smaller prize still rewards volume and sets newcomers against experts.",
-          "This excludes newcomers rather than supporting them.",
+          "Longer reviews can still be padded plot summaries, and the ranking still rewards the number posted.",
+          "Correct: what is recognised now matches the goal, and any reader can earn it without beating someone else.",
+          "Votes tend to follow popular books and well-known members, so readers would aim to be liked rather than to give reasons.",
+          "A cap slows the flood, but two one-line summaries a week would still score full marks.",
         ],
-        explain: "Collaborative goals and judging against a standard point incentives towards helping and learning, rather than towards volume.",
+        explain: "Start from the goal, here explaining an opinion, and recognise work that shows it. Changing how reviews are counted or ranked leaves the wrong thing rewarded.",
       },
       {
         type: "fill",
@@ -3672,34 +3677,42 @@ Throughout, judge your design by what participants would learn and how they woul
       {
         type: "scenario",
         scenario:
-          "A challenge has tiers named \"Beginner (basic)\", \"Standard\" and \"Expert\". Switching tiers requires emailing the organisers, and only Expert entries appear in the showcase.",
-        prompt: "Which set of changes would make the tiers work?",
+          "A photography challenge has three tiers named by focus, free switching and one gallery for all finished work. The pulse check shows that members with only an hour or two to spare all month, many of them carers and shift workers, can't finish even the lightest tier. The team can make only one change this season.",
+        prompt: "Which change should they make?",
         options: [
-          "Remove the Expert tier so that nobody feels outclassed by more experienced participants",
-          "Make the showcase bigger, but keep only Expert entries in it so that it shows off the community's very best work",
-          "Name tiers by focus, allow free switching without losing work, and recognise every tier equally",
-          "Assign everyone to a tier based on a short test so that nobody has to choose or switch",
+          "Extend the final deadline by two weeks, so that everyone has longer to finish the lightest tier",
+          "Add a version planned for about one hour, with its own \"done\" and a place in the gallery",
+          "Give these members a role choosing which entries to feature, with a thank-you at the showcase",
+          "Pair each of them with someone who has more time, so that the two of them share one entry",
+        ],
+        answer: 1,
+        feedback: [
+          "A later deadline helps people who are nearly there. These members would still face more work than their time allows.",
+          "Correct: a version sized to the time they have gives them something complete of their own, recognised like any other entry.",
+          "Choosing entries is a real contribution, but it replaces their chance to practise photography themselves.",
+          "Pairing can be welcome, but the person with more time is likely to do most of the work, and the learning with it.",
+        ],
+        explain: "Entry points can vary by time as well as difficulty. A small version needs its own finish line and equal recognition, or it becomes a cut-down tier that people feel they failed to complete.",
+      },
+      {
+        type: "scenario",
+        scenario:
+          "A participant in a cooking challenge writes: \"I used your first hint and I've read the guide page on ratios. I know I need to scale the recipe from four people to ten, but I can't see how to work out each amount.\"",
+        prompt: "Which reply is the best next hint?",
+        options: [
+          "\"What is the task asking you to change about the recipe? Read its wording again before you go on.\"",
+          "\"Here are all your amounts, worked out for ten people. Compare them with yours and see what differs.\"",
+          "\"Here's a soup recipe scaled from four people to six, with one step missing. What goes there?\"",
+          "\"Here's a soup recipe scaled from four people to six, with every step of the sum explained.\"",
         ],
         answer: 2,
         feedback: [
-          "A high ceiling matters for experienced members. The problem is unequal standing.",
-          "Showing only one tier keeps recognition unequal.",
-          "Correct: equal standing, free movement and equal recognition are what make tiers work.",
-          "Assignment removes choice and doesn't fix the status names or unequal recognition.",
+          "This goes back to a nudge. They have already worked out what the task needs, so it gives them nothing new.",
+          "This hands over the finished answer to their own task, which removes the learning.",
+          "Correct: they know what to do but not how, so a partial example gives just enough and leaves the key step to them.",
+          "Keep this for later, in case a partial example isn't enough. It shows the whole method before they have tried any of it.",
         ],
-        explain: "Tiers need focus-based names, free and lossless movement, and equal recognition.",
-      },
-      {
-        type: "order",
-        prompt: "Put these hints for a stuck participant in hint-ladder order, from least to most help.",
-        items: [
-          "Ask a question that redirects their attention to the error message",
-          "Point to the section of the starter guide that covers the problem",
-          "Show a similar example with the key step left out",
-          "Share a full worked solution to a similar problem, with reasoning",
-          "Invite them to office hours to work through it with a person",
-        ],
-        explain: "A hint ladder gives the least help that might be enough first, so the learner does as much of the thinking as possible.",
+        explain: "Match the hint to where the person is stuck, and give the least help that might be enough. This participant is past a nudge and a pointer, but has not yet tried a partial example.",
       },
       {
         type: "multi",
@@ -3726,36 +3739,36 @@ Throughout, judge your design by what participants would learn and how they woul
         prompt: "What is the best organiser response?",
         options: [
           "Reply privately and kindly, and point to the late window, catch-up week, tiers and support",
-          "Reply publicly with time management tips so that everyone else who is behind can benefit from them",
-          "Remove the participant from the challenge to protect their health, and invite them back next year",
-          "Encourage them to push through, since the final week is the most rewarding part of the challenge",
+          "Reply privately with a personal day-by-day plan that gets them back on schedule by the end",
+          "Reply in the thread to say that many people are behind and that the late window is open",
+          "Move them privately to the lightest tier so that they have less to do, then tell them it is done",
         ],
         answer: 0,
         feedback: [
           "Correct: a private, kind reply that points to the built-in safeguards and to support keeps the decision with the participant.",
-          "Public tips can feel exposing, and time management isn't the issue when rules allow rest.",
-          "Removing them takes away their choice and closes the door.",
-          "Encouraging them to push through ignores a wellbeing warning sign.",
+          "It is private and well meant, but a catch-up plan keeps the pressure that is costing them sleep.",
+          "The information is useful, but a public reply does not check on this person or offer support.",
+          "Less work may help, but deciding for them takes away their choice and misses the wider concern.",
         ],
         explain: "Respond privately and kindly, point to the rules that make rest possible, and signpost support. Escalate to the designated contact if there is any concern about harm or risk.",
       },
       {
         type: "single",
-        prompt: "A team wants participants to see their progress but is worried about the effects of a public leaderboard. What is the best alternative?",
+        prompt: "Six volunteers of similar experience ask for a ranking among themselves. The other forty participants, many of them beginners, did not ask for one. Which design serves both groups best?",
         options: [
-          "A public leaderboard that shows only the top five participants each week",
-          "A team leaderboard instead of an individual one, updated at the end of each day",
-          "A private progress view against each person's own starting point, plus a celebrated community total",
-          "No progress information at all, so that nobody can compare themselves with anyone else",
+          "One public leaderboard for all forty-six, with an option for people to hide their own name",
+          "A weekly board for all forty-six that names only the top six and hides everyone below them",
+          "A private progress view for everyone, plus a low-stakes board that only volunteers join",
+          "A private progress view for everyone, and no ranking of any kind for anyone who asks",
         ],
         answer: 2,
         feedback: [
-          "Showing a top five still tells everyone else they aren't in it.",
-          "Team rankings still rank, and can pressure team members who fall behind.",
-          "Correct: people see their own progress, and the community celebrates collective effort without ranking.",
-          "Progress information supports competence. The aim is to remove comparison, not feedback.",
+          "Opting out still puts beginners in a ranking by default, and hiding a name can itself feel like falling short.",
+          "Hiding the lower places still ranks everyone and tells beginners they are not on the board.",
+          "Correct: competition stays voluntary and well matched, and everyone else sees progress without being ranked.",
+          "This protects beginners, but it refuses a low-stakes contest that the matched volunteers chose for themselves.",
         ],
-        explain: "Private progress and collective totals meet the need to see progress without the harms of public ranking.",
+        explain: "Competition can help when it is voluntary, low-stakes and well matched. Private progress serves everyone else.",
       },
       {
         type: "scenario",
@@ -3763,15 +3776,15 @@ Throughout, judge your design by what participants would learn and how they woul
           "A challenge's goals are about writing clear explanations of data, but its judges consistently rank the entries with the most impressive visual dashboards highest, even when the explanations are weak.",
         prompt: "What should the organisers change first?",
         options: [
-          "Replace the judges with people who have more experience of data visualisation",
-          "Ask entrants to make their explanations more visually impressive to match the dashboards",
-          "Add several more judges to the panel so that the impressive dashboards are balanced out by a wider range of opinions",
+          "Ask judges to keep their single overall score but to give written explanations much more weight",
+          "Publish the judges' comments to entrants, so they can see why the dashboards scored highly",
+          "Add two more judges and average all the overall scores, so that one person's taste counts less",
           "Rebuild the rubric from the learning goals and calibrate judges on samples, scoring each criterion separately",
         ],
         answer: 3,
         feedback: [
-          "More visualisation experience could make the bias towards dashboards stronger.",
-          "This asks participants to chase the bias rather than fixing it.",
+          "The request is sensible, but one overall score still lets an impressive dashboard colour the whole judgement.",
+          "Openness helps trust, but it does not change how the entries are scored.",
           "More judges without a shared rubric and calibration may simply add more of the same bias.",
           "Correct: criteria from the goals, calibration and separate scoring reduce the halo effect.",
         ],
@@ -3801,17 +3814,17 @@ Throughout, judge your design by what participants would learn and how they woul
         type: "single",
         prompt: "When should a challenge's evaluation plan be written?",
         options: [
-          "After the challenge, once you can see which numbers best show what happened",
+          "After the first checkpoint, once you can see what participants are actually doing",
           "Before launch, alongside the brief, so the right evidence is collected",
-          "Only if a funder or sponsor asks for one, since evaluation is mainly a reporting task",
-          "During the final week of the challenge, once you know roughly how many people are likely to finish it",
+          "At the retrospective, when all the organisers can agree which questions matter most",
+          "Just before the closing survey, so its questions match how the challenge really went",
         ],
         answer: 1,
         feedback: [
-          "Choosing measures afterwards usually means measuring what is easy, which is activity, and before-and-after evidence can no longer be collected.",
+          "By then you have missed any baseline, and the measures may drift towards whatever activity is visible.",
           "Correct: deciding questions and evidence in advance means you can collect what you actually need on learning, wellbeing and inclusion.",
-          "Evaluation is mainly for improving the challenge for participants, not only for reporting to funders or sponsors.",
-          "By the final week, it is too late to collect before-and-after evidence or pulse checks.",
+          "The retrospective is for reading evidence and choosing changes. Evidence you did not plan for may not exist by then.",
+          "The survey can be adjusted, but before-and-after evidence and pulse checks can no longer be collected.",
         ],
         explain: "Plan evaluation before launch so that you collect evidence about learning, wellbeing and inclusion, not just whatever is easy to count.",
       },

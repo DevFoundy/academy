@@ -923,7 +923,7 @@ Writing the correct answer first and then inventing "something wrong" for the re
               type: "single",
               prompt: "Why are distractors based on misconceptions more useful than random wrong answers?",
               options: [
-                "Choosing one reveals the misconception a learner holds, so feedback can address it",
+                "They show which misconception a learner holds, so feedback can address it",
                 "They make the item harder, which raises the quiz's reliability",
                 "They let the item be scored with partial credit for near-misses",
                 "They make the question longer, which makes it harder",
@@ -1201,7 +1201,7 @@ Feedback that only repeats the correct answer. "The correct answer is B" does no
             type: "code",
             language: "javascript",
             title: "Choose feedback by attempt",
-            prompt: `Write \`respond(item, selectedId, attempt)\`. The item has \`options\` (each with \`id\`, \`text\` and \`feedback\`), \`correct\` (option ids), \`maxAttempts\`, \`hint\` and \`solution\`. \`attempt\` is 1 for the first try.
+            prompt: `Write \`respond(item, selectedId, attempt)\`. The item is single choice. It has \`options\` (each with \`id\`, \`text\` and \`feedback\`), \`correct\` (an array holding the key's option id), \`maxAttempts\`, \`hint\` and \`solution\`. \`attempt\` is 1 for the first try.
 
 Return an object \`{ correct, message }\`:
 
@@ -1253,16 +1253,16 @@ Return an object \`{ correct, message }\`:
               type: "single",
               prompt: "A learner answers 15 to \"What is the mean of 2, 4 and 9?\". Which feedback is most likely to help?",
               options: [
-                "Incorrect.",
-                "Don't worry, maths is hard for everyone.",
-                "15 is the sum. Divide it by how many values there are.",
+                "Not quite. Read the section on averages again, then have another go.",
+                "Don't worry, maths is hard for everyone. Keep going and it will come.",
+                "You added the values, but the total still has to be shared out equally.",
                 "Incorrect. The mean of 2, 4 and 9 is 5, so check your working.",
               ],
               answer: 2,
               feedback: [
-                "Verification alone does not say what went wrong.",
+                "This says the answer is wrong and sends the learner away to reread, but not what went wrong.",
                 "Comments about the person rather than the task rarely help the learner fix the error.",
-                "Correct: it names the probable error and points to the fix.",
+                "Correct: it names the probable error, stopping at the sum, and points to the missing step without giving the answer.",
                 "This gives the answer and a vague nudge, but not the reason, so the misconception may return.",
               ],
               explain: "Elaborated, task-focused feedback that names the misconception helps the learner correct it.",
@@ -1320,10 +1320,10 @@ Return an object \`{ correct, message }\`:
             type: "single",
             prompt: "Which is the best replacement for an item whose options end with \"All of the above\"?",
             options: [
-              "A multiple-response item asking learners to select every correct option",
-              "The same item with \"Both A and B\" instead of \"All of the above\"",
-              "The same item with \"All of the above\" moved to the first position",
-              "The same item with \"None of the above\" instead",
+              "An item that asks learners to select every correct option",
+              "An item that offers \"Both A and B\" in place of \"All of the above\"",
+              "An item that lists \"All of the above\" first rather than last",
+              "An item that ends with \"None of the above\" instead",
             ],
             answer: 0,
             feedback: [
@@ -1874,7 +1874,7 @@ function scoreOrdering(item, response) {
 }
 \`\`\`
 
-With the key a, b, c, d, the response a, b, d, c scores 2/4. Position scoring has a weakness: moving one item from the end to the start shifts everything else. The response d, a, b, c keeps three of the four relationships right but scores 0. Alternatives such as scoring correct adjacent pairs are more forgiving. Whatever you choose, test it on realistic wrong answers before you publish.
+With the key a, b, c, d, the response a, b, d, c scores 2/4. Position scoring has a weakness: moving one item from the end to the start shifts everything else. The response d, a, b, c keeps two of the three adjacent pairs (a then b, b then c) but scores 0. Alternatives such as scoring correct adjacent pairs are more forgiving. Whatever you choose, test it on realistic wrong answers before you publish.
 
 :::warning Common mistake
 Writing an exact string comparison for fill-in answers and assuming learners will type carefully. They will not, and every trailing space marked wrong teaches them that the quiz is unfair. Normalise, accept variants, and review wrongly marked responses after each run.
@@ -2274,12 +2274,12 @@ function shuffleOptions(item, seed) {
                 check: "(() => { const item = { correct: ['a'], options: ['a','b','c','d'].map(id => ({ id, text: id.toUpperCase() })) }; return JSON.stringify(shuffleOptions(item, 7).options) === JSON.stringify(shuffleOptions(item, 7).options); })()",
               },
               {
-                name: "every option is still present and the input is not mutated",
-                check: "(() => { const item = { correct: ['a'], options: ['a','b','c','d'].map(id => ({ id, text: id.toUpperCase() })) }; const out = shuffleOptions(item, 3); const arr = [1,2,3,4,5]; const s = shuffle(arr, mulberry32(9)); return out.options.map(o => o.id).sort().join('') === 'abcd' && item.options.map(o => o.id).join('') === 'abcd' && arr.join('') === '12345' && s.slice().sort().join('') === '12345'; })()",
+                name: "the order changes, every option is present and the input is not mutated",
+                check: "(() => { const item = { correct: ['a'], options: ['a','b','c','d'].map(id => ({ id, text: id.toUpperCase() })) }; const out = shuffleOptions(item, 3); const arr = [1,2,3,4,5]; const s = shuffle(arr, mulberry32(9)); return out.options.map(o => o.id).sort().join('') === 'abcd' && item.options.map(o => o.id).join('') === 'abcd' && arr.join('') === '12345' && s.slice().sort().join('') === '12345' && s.join('') !== '12345'; })()",
               },
               {
-                name: "the key still points to the same option text",
-                check: "(() => { const item = { correct: ['a'], options: ['a','b','c','d'].map(id => ({ id, text: id.toUpperCase() })) }; const out = shuffleOptions(item, 11); return out.correct[0] === 'a' && out.options.find(o => o.id === out.correct[0]).text === 'A'; })()",
+                name: "after reordering, the key still points to the same option text",
+                check: "(() => { const item = { correct: ['a'], options: ['a','b','c','d'].map(id => ({ id, text: id.toUpperCase() })) }; const out = shuffleOptions(item, 11); return out.options.map(o => o.id).join('') !== 'abcd' && out.correct[0] === 'a' && out.options.find(o => o.id === out.correct[0]).text === 'A'; })()",
               },
               {
                 name: "shuffle: false keeps the original order",
@@ -2543,7 +2543,7 @@ function drawQuiz(pools, blueprint, seed) {
             "An item bank stores everything; a pool groups interchangeable items for one objective.",
             "Draw per blueprint with one seeded generator so every quiz is reproducible and covers the same objectives.",
             "Pooled quizzes are fair only if pool items match in objective, task, difficulty and accessibility.",
-            "Fail loudly when a pool is too small, and keep enemy items in the same pool.",
+            "Fail loudly when a pool is too small, and never let enemy items be drawn together.",
           ],
         },
         {
@@ -2608,6 +2608,8 @@ form.addEventListener("submit", (event) => {
   feedback.textContent = "You scored " + total + " out of " + max + ".";
 });
 \`\`\`
+
+For a checkbox group, use \`data.getAll(item.id)\`, which returns an array of every ticked value. \`data.get\` returns only the first.
 
 (\`scoreItem\` stands for a function that chooses the right scorer by item type.) Because the engine never reads the DOM, every rule you wrote in Module 3 can be tested without a browser, and you could reuse the same engine behind a different interface, such as a mobile app.
 
@@ -2993,7 +2995,7 @@ With pooled and shuffled items (Module 4), learners see different items on each 
 
 Ask first whether speed is part of what you are measuring. For most quizzes it is not: you want to know whether learners can calculate a percentage change, not whether they can do it in 45 seconds. A time limit that is not essential mainly measures reading speed, typing speed, connection quality and anxiety.
 
-WCAG 2.2 success criterion 2.2.1 Timing Adjustable (Level A) applies to time limits set by content. For each time limit, at least one of these must be true: the user can turn it off before meeting it; the user can adjust it over a range of at least ten times the default; or the user is warned before time runs out, given at least 20 seconds to extend it with a simple action, and can extend it at least ten times. There are exceptions for real-time events, for limits longer than 20 hours, and for limits that are essential, where extending them would invalidate the activity. The W3C's explanatory document for this criterion also notes that a third party can control time limits for a user, giving "double time on a test" as an example.
+WCAG 2.2 success criterion 2.2.1 Timing Adjustable (Level A) applies to time limits set by content. For each time limit, at least one of these must be true: the user can turn it off before meeting it; the user can adjust it over a range of at least ten times the default; or the user is warned before time runs out, given at least 20 seconds to extend it with a simple action, and can extend it at least ten times. There are exceptions for real-time events, for limits longer than 20 hours, and for limits that are essential, where extending them would invalidate the activity. The W3C's explanatory document for this criterion adds one further case: where speed is not part of what is measured, but giving learners control would invalidate the outcome, a third party can control the limit for them (its example is double time on a test). Otherwise a staff-set multiplier is a helpful accommodation but does not by itself meet 2.2.1: you still need one of the conditions above, such as turning the limit off.
 
 In a quiz engine, that means storing an **accommodation** per learner, set by authorised staff, and applying it whenever a timer starts:
 
@@ -3411,7 +3413,7 @@ Answer these from memory before checking earlier lessons:
 
 1. A teacher wants one quiz to be both diagnostic and summative. What would you advise, and why?
 2. Why is \`sort(() => Math.random() - 0.5)\` a poor shuffle, and what would you use instead?
-3. A multiple-response item has two correct options and three wrong ones. A learner selects one correct and one wrong option. What is their partial-credit score under this course's rule?
+3. A multiple-response item has four correct options and two wrong ones. A learner selects three correct options and one wrong one. What is their partial-credit score under this course's rule?
 4. Why might a pooled quiz be unfair even though items are assigned randomly?
 5. What three options does WCAG 2.2.1 give for a non-essential time limit?
 
@@ -3486,7 +3488,7 @@ Answer these from memory before checking earlier lessons:
             answer: 1,
             feedback: [
               "The engine needs the setting, not sensitive health information.",
-              "Correct: the accommodation is applied automatically and only the setting is stored.",
+              "Correct: the accommodation is applied automatically and only the setting is stored. A multiplier does not by itself show that the limit meets SC 2.2.1.",
               "Time running out mid-quiz is exactly what the accommodation should prevent.",
               "Identical timing is not equal access when speed is not what is measured.",
             ],
@@ -3565,7 +3567,7 @@ Your submission has three parts:
 The lesson "An accessible quiz form with a separate engine" shows the rendering, attempt-counting, summary and \`node --test\` patterns you need. Store everything in a folder or Git repository. The Academy cannot inspect your files, so you check your own milestones against the criteria below. Ask a colleague or friend to try the quiz if you can.`,
     requirements: [
       "The quiz has at least 3 written learning objectives and at least 8 items, every item tagged with an objective, and a coverage check confirms every objective has at least one item",
-      "Items are stored as JSON-compatible objects with stable option ids, an id-based answer key, per-option feedback, a hint and a worked solution, and they pass your validateItem function",
+      "Items are stored as JSON-compatible objects with stable option ids, an id-based answer key, feedback (per option for choice items, a correct and an incorrect message for other types), a hint and a worked solution, and they pass your validateItem function",
       "The quiz uses at least four question types, including at least one multiple-response item scored with partial credit (penalties, clamped at 0), one fill-in item with normalisation and accepted variants, and one numeric item with a tolerance",
       "Options are shuffled with Fisher-Yates and a seeded PRNG; the same seed reproduces the same order, and items whose order matters can opt out",
       "Every question is marked up with native controls: radio and checkbox groups in a fieldset with a legend, and every input has a connected label",
@@ -3577,7 +3579,7 @@ The lesson "An accessible quiz form with a separate engine" shows the rendering,
       {
         id: "objectives-and-items",
         title: "Write objectives and items",
-        description: "Write measurable objectives and a blueprint, then write at least eight items with misconception-based distractors, per-option feedback, hints and worked solutions.",
+        description: "Write measurable objectives and a blueprint, then write at least eight items with misconception-based distractors, hints and worked solutions. Give choice items per-option feedback, and give other types a correct and an incorrect message.",
         checks: [
           "Each objective uses an observable verb and has a planned number of items",
           "Every distractor has feedback that names the misconception it represents",
@@ -3587,7 +3589,7 @@ The lesson "An accessible quiz form with a separate engine" shows the rendering,
       {
         id: "data-and-validation",
         title: "Model and validate the data",
-        description: "Store the items as JSON-compatible objects and write validateItem and a coverage report, with tests.",
+        description: "Store the items as JSON-compatible objects and write validateItem and a coverage report, with tests. Extend validateItem for the other types: fill needs a non-empty accept array, numeric a finite value and a tolerance of zero or more, and ordering a correctOrder that lists each item id exactly once.",
         checks: [
           "validateItem returns an empty array for every item in the quiz",
           "A deliberately broken item (for example a key that refers to a missing option) produces the expected error",
@@ -3597,10 +3599,10 @@ The lesson "An accessible quiz form with a separate engine" shows the rendering,
       {
         id: "engine",
         title: "Build and test the engine",
-        description: "Implement seeded shuffling, scoring for every question type you use, feedback by attempt and a results summary, as pure functions with tests.",
+        description: "Implement seeded shuffling, scoring for every question type you use, feedback by attempt and a results summary, as pure functions with tests. The lesson's respond function handles single choice only: it takes one option id, so on a multiple-response item it would report one correct tick as a correct answer. Extend it for multiple response: take an array of ids, report correct only when your all-or-nothing scorer returns 1, and join the feedback of the selected options. Then extend it to show the correct or incorrect message for the other types.",
         checks: [
           "Tests confirm that the same seed gives the same option order and that different seeds give different orders",
-          "Tests cover partial credit (including selecting every option), fill-in normalisation, a numeric answer exactly on the tolerance boundary and an empty numeric answer",
+          "Tests cover partial credit (including selecting every option), a multiple-response answer with only some of the correct options (not reported as correct), fill-in normalisation, a numeric answer exactly on the tolerance boundary and an empty numeric answer",
           "The results summary reports total, maximum and a score per objective",
         ],
       },
@@ -3633,8 +3635,8 @@ The lesson "An accessible quiz form with a separate engine" shows the rendering,
       },
       {
         name: "Partial-credit edge cases",
-        steps: "On a multiple-response item, submit (a) exactly the correct options, (b) every option, (c) only wrong options, and (d) a duplicate correct id from the console.",
-        expected: "(a) scores 1, (b) and (c) score 0, and (d) is not counted twice. No score is ever negative.",
+        steps: "On a multiple-response item, submit (a) exactly the correct options, (b) every option, (c) only wrong options, (d) a duplicate correct id from the console, and (e) only some of the correct options.",
+        expected: "(a) scores 1, (b) and (c) score 0, and (d) is not counted twice. (e) earns part of the mark and is not reported as correct. No score is ever negative.",
       },
       {
         name: "Typed answers",
@@ -3664,7 +3666,7 @@ The lesson "An accessible quiz form with a separate engine" shows the rendering,
       {
         criterion: "Feedback that teaches",
         levels: {
-          excellent: "Every option has specific, elaborated feedback; hints guide without revealing; worked solutions show every step.",
+          excellent: "Every choice option, and every message on other item types, has specific, elaborated feedback; hints guide without revealing; worked solutions show every step.",
           proficient: "Feedback is specific for most options, with occasional generic messages or hints that give too much away.",
           developing: "Feedback is mostly right/wrong verification, or hints and worked solutions are missing.",
         },
@@ -3741,22 +3743,23 @@ The lesson "An accessible quiz form with a separate engine" shows the rendering,
         explain: "The verb in the objective suggests the type: sequencing points to an ordering item.",
       },
       {
-        type: "single",
-        prompt: "Why is \"All of the above\" a weak option?",
+        type: "scenario",
+        scenario: "A quiz draws two items from a pool of four on one objective. One item's stem says that Canberra is Australia's capital, and another item asks learners to name Australia's capital.",
+        prompt: "What should the author do about these two items?",
         options: [
-          "It makes the option list longer and adds reading load",
-          "Spotting two correct options is enough to choose it without checking the rest",
-          "It is usually the wrong answer, so learners learn to ignore it",
-          "It is harder to score automatically than other options",
+          "Keep both in the pool, because a shared pool already stops them appearing together",
+          "Mark the two as mutually exclusive, so that one learner never receives both",
+          "Shuffle the pool with a seed, so that the item with the answer usually comes second",
+          "Move both items to the end of the quiz, so that they are answered last",
         ],
         answer: 1,
         feedback: [
-          "Its length is not the problem.",
-          "Correct: partial knowledge finds the key, which makes it a cue.",
-          "It is often the key, which is part of the problem.",
-          "It is easy to score automatically.",
+          "The pool draws two items, so both can still be drawn for the same learner.",
+          "Correct: they are enemy items, and exclusion keeps one from giving away the other.",
+          "Order does not stop a learner seeing both, and many quizzes let learners go back.",
+          "Position does not remove the clue while both items are in front of the learner.",
         ],
-        explain: "\"All of the above\" rewards partial knowledge. A multiple-response item measures the same thing without that shortcut.",
+        explain: "Enemy items must never be drawn together. Mark them mutually exclusive, or put them in a pool that draws only one.",
       },
       {
         type: "scenario",
@@ -3779,21 +3782,21 @@ The lesson "An accessible quiz form with a separate engine" shows the rendering,
       },
       {
         type: "multi",
-        prompt: "In a formative quiz, which responses to a learner's final wrong attempt are helpful? Select all that apply.",
+        prompt: "A graded quiz stays open for five days, and learners take it at different times. Which feedback settings suit it? Select all that apply.",
         options: [
-          "Feedback specific to the option they chose",
-          "A comment on the learner's ability rather than the task",
-          "Only the word \"Incorrect\"",
-          "A worked solution showing every step",
+          "Hold the worked solutions back until the quiz has closed for everyone",
+          "Show the correct answers to each learner as soon as they submit",
+          "Give a hint after each wrong answer, followed by another try for full marks",
+          "Release feedback that explains each wrong choice once the five days are over",
         ],
         answers: [0, 3],
         feedback: [
-          "Yes: it addresses the misconception behind their choice.",
-          "No: feedback about the task helps more than comments about the person.",
-          "No: verification alone gives nothing to act on.",
-          "Yes: after the last attempt, the full reasoning is the most useful help.",
+          "Yes: learners who take the quiz on day five cannot be handed the solutions by those who took it on day one.",
+          "No: the first learners to finish could pass the answers to everyone who has not started.",
+          "No: hints with another try suit formative practice. Here they would blur what the grade says about each learner.",
+          "Yes: a graded quiz can still teach. The explanation waits until it can no longer affect anyone's score.",
         ],
-        explain: "Elaborated, task-focused feedback and a worked solution turn a final wrong answer into learning.",
+        explain: "Summative quizzes still deserve explanatory feedback, but it is released after closing so that it cannot change later scores.",
       },
       {
         type: "debug",
@@ -3809,17 +3812,23 @@ The lesson "An accessible quiz form with a separate engine" shows the rendering,
         explain: "Number(\"\") is 0, so an empty response passes the finite check. Treat empty input as invalid before converting.",
       },
       {
-        type: "single",
-        prompt: "A multiple-response item has 2 correct and 2 wrong options. A learner selects both correct options and one wrong option. Using the course's partial-credit rule, what do they score?",
-        options: ["0", "1", "0.75", "0.5"],
-        answer: 3,
-        feedback: [
-          "The credit is larger than the penalty, so the score is positive.",
-          "That ignores the penalty for the wrong selection.",
-          "That would be three of four options right, which is a different rule.",
-          "Correct: 2 × 1/2 − 1 × 1/2 = 0.5.",
+        type: "scenario",
+        scenario: "A checkbox question has two correct options. The submit handler builds the response as [data.get(\"q3\")]. Learners who tick exactly the two correct boxes get only half marks.",
+        prompt: "What is the fix?",
+        options: [
+          "Change the checkboxes to radio buttons, so that the form returns a single clear value",
+          "Give each checkbox a different name, and keep reading only the name q3",
+          "Read the group with data.getAll(\"q3\"), which returns every ticked value",
+          "Remove the penalty for wrong selections from the partial-credit scorer",
         ],
-        explain: "Credit is 1/c per correct selection and the penalty is 1/w per wrong selection: 1 − 0.5 = 0.5.",
+        answer: 2,
+        feedback: [
+          "Radio buttons allow only one choice, so the learner could not select both correct options.",
+          "Then the name q3 would still find at most one of the ticked boxes.",
+          "Correct: data.get returns only the first value for a name, while getAll returns them all.",
+          "No wrong option was ticked, so the penalty is not the cause.",
+        ],
+        explain: "FormData.get returns the first value only. Use getAll for any group that can have several ticked values.",
       },
       {
         type: "fill",
@@ -3829,11 +3838,11 @@ The lesson "An accessible quiz form with a separate engine" shows the rendering,
       },
       {
         type: "code",
-        prompt: "Complete the Fisher-Yates line so that j is chosen fairly from 0 to i.",
+        prompt: "A click-the-target question scores the share of targets a learner finds, minus the share of wrong areas they click. Complete the line so that the score never goes below zero.",
         language: "javascript",
-        code: "const j = Math.floor(rng() * (____));",
-        accept: ["i + 1", "1 + i"],
-        explain: "rng() * (i + 1) gives a number from 0 up to (but not including) i + 1, so Math.floor yields 0 to i inclusive.",
+        code: "const score = Math.____(0, targetsFound / allTargets - wrongClicks / wrongAreas);",
+        accept: ["max"],
+        explain: "Math.max returns the larger of its arguments, so any negative result becomes 0. This is called clamping.",
       },
       {
         type: "multi",
@@ -3855,22 +3864,22 @@ The lesson "An accessible quiz form with a separate engine" shows the rendering,
       },
       {
         type: "scenario",
-        scenario: "A learner complains that question 4 on their attempt had \"two right answers\". The quiz draws items from pools and shuffles options.",
-        prompt: "What lets the teacher see exactly what the learner saw?",
+        scenario: "On Wednesday an author rewrote a confusing distractor in an item that 120 learners had already answered. Another 90 learners answered it by Friday. The item analysis now shows a single p value for all 210.",
+        prompt: "What should the analyst do before judging the item?",
         options: [
-          "The attempt's stored seed and item versions",
-          "Nothing: randomised quizzes cannot be reconstructed",
-          "Running the quiz again with Math.random() and the same settings",
-          "Asking the learner to describe the question from memory",
+          "Split the responses by the item version each learner saw, then compare them",
+          "Keep the single p value, because more responses make it more reliable",
+          "Drop the item from the bank, because an edited item can't be analysed",
+          "Use each attempt's stored seed to work out which wording the learner saw",
         ],
         answer: 0,
         feedback: [
-          "Correct: a seeded draw and shuffle are fully reproducible.",
-          "Seeded randomisation exists precisely so attempts can be reconstructed.",
-          "Math.random() cannot reproduce a previous sequence.",
-          "Memory is unreliable; the data can answer this exactly.",
+          "Correct: the two wordings are different items as far as the data goes, so mixing them hides whether the rewrite helped.",
+          "A larger sample helps only when everyone answered the same item. Here two wordings are mixed together.",
+          "Editing is a normal part of improving items. The analysis only needs to know which version each learner answered.",
+          "The seed recreates the draw and the order of options. It says nothing about how the item was worded at the time.",
         ],
-        explain: "Storing the seed and item versions with each attempt makes every randomised quiz reproducible.",
+        explain: "Give each item a version number and store it with the attempt, so that responses to different wordings are analysed separately.",
       },
       {
         type: "order",

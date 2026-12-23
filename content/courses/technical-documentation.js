@@ -62,7 +62,7 @@ The last module covers diagrams, docs-as-code workflows, changelogs, semantic ve
     { title: "PEP 257: Docstring Conventions", url: "https://peps.python.org/pep-0257/", note: "Python's conventions for writing docstrings" },
     { title: "JSDoc", url: "https://jsdoc.app/", note: "Reference for JSDoc comment tags such as @param and @returns" },
     { title: "Basic writing and formatting syntax (GitHub Docs)", url: "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax", note: "Markdown as GitHub renders it" },
-    { title: "plainlanguage.gov", url: "https://www.plainlanguage.gov/", note: "US federal plain language guidelines and examples" },
+    { title: "Plain language guides (Digital.gov)", url: "https://digital.gov/guides/plain-language", note: "US federal plain language guidelines and examples" },
   ],
   glossary: [
     { term: "Diátaxis", definition: "A framework by Daniele Procida that divides documentation into four types: tutorials, how-to guides, reference and explanation." },
@@ -685,8 +685,9 @@ Write your rewrite, then list the changes you made and why.`,
 One possible rewrite:
 
 1. Request access to the repository through the IT portal. Approval can take up to two business days.
-2. When you have access, read the README and set the environment variables it lists. If they are missing, the setup script fails.
-3. Run the setup script in the \`tools\` folder.
+2. When you have access, read the README.
+3. Set the environment variables it lists. If they are missing, the setup script fails.
+4. Run the setup script in the \`tools\` folder.
 
 Your list of changes should mention at least: active voice or imperative, splitting into steps, correcting the order, and replacing wordy phrases.
 
@@ -1093,12 +1094,12 @@ def check_terms(text, word_list):
             prompt: "This procedure follows the front-loading guidance except for one line. Click the line that puts important information too late.",
             code: `1. Stop the application server.
 2. Open a terminal in the project folder.
-3. Run db reset --all. This deletes every table, so back up first.
-4. Run db migrate to recreate the tables.
+3. Run purge-logs --older-than 0. This deletes every log file, so archive them first.
+4. Run verify-config to check the settings.
 5. Start the application server.`,
             answerLine: 3,
-            fix: "3. Back up the database: the next command deletes every table. Then run db reset --all.",
-            explain: "The warning comes after the destructive command. A reader who acts as they read will lose data before seeing it. Put the warning and the backup step first.",
+            fix: "3. Archive the log files: the next command deletes all of them. Then run purge-logs --older-than 0.",
+            explain: "The warning comes after the destructive command. A reader who acts as they read will lose the logs before seeing it. Put the warning and the archive step first.",
           },
           {
             type: "single",
@@ -1200,21 +1201,27 @@ the most common words. It is a small, dependency-free Python script.
 
 ## Quick start
 
-You need Python 3.9 or later.
+You need Python 3.11 or later.
 
 1. Download tally.py into a folder.
-2. In that folder, run:
+2. In the same folder, create a file called notes.txt containing this one line:
+
+   \`\`\`text
+   the report and the data and the report
+   \`\`\`
+
+3. In that folder, run:
 
    \`\`\`bash
    python3 tally.py notes.txt --top 3
    \`\`\`
 
-   You should see the three most common words, for example:
+   You should see the three most common words:
 
    \`\`\`text
-       12  the
-        7  and
-        5  report
+        3  the
+        2  report
+        2  and
    \`\`\`
 
 ## Usage
@@ -1232,8 +1239,8 @@ tally has no configuration file. All options are command-line flags.
 ## Limitations
 
 - Reads UTF-8 text only.
-- Counts only letters and apostrophes as parts of words, so "e-mail"
-  is counted as "e" and "mail".
+- Counts only the letters A to Z and apostrophes as parts of words, so
+  "e-mail" is counted as "e" and "mail", and "café" as "caf".
 - Loads the whole file into memory, so very large files may be slow.
 
 ## Contributing
@@ -1247,6 +1254,8 @@ MIT. See the [LICENSE](LICENSE) file.
 
 Notice what it does *not* contain: a history of the project, every option in detail, or a long installation guide for every operating system. Those belong in other pages, linked from here.
 
+To run this quick start yourself, copy the code for \`tally.py\` from the capstone brief.
+
 ## Misconception: "The README should contain everything"
 
 Long READMEs feel thorough, but they bury the quick start under material most readers don't need yet. A README is a landing page, not a manual. Keep it short enough that the quick start is near the top, and link to tutorials, how-to guides and reference for the rest. The test is simple: can a newcomer go from the top of the README to a working first result without scrolling past material that isn't for them?
@@ -1255,7 +1264,7 @@ Long READMEs feel thorough, but they bury the quick start under material most re
 
 The quick start is the most important part of the README, and the most likely to break:
 
-- **State prerequisites with versions.** "Python 3.9 or later" is checkable; "Python" is not.
+- **State prerequisites with versions.** "Python 3.11 or later" is checkable; "Python" is not.
 - **Show expected output.** Readers need to know whether it worked.
 - **Test it in a clean environment**, such as a new virtual environment, container or user account. Your own machine has tools, settings and cached credentials that a newcomer doesn't.
 - **Re-test it at each release.** A quick start that worked last year is a common source of first-day failure.
@@ -1374,7 +1383,7 @@ Teams often add a small check to their build that fails if the README loses a re
 **2. Prerequisites.** List exactly what the learner needs before step 1:
 
 - knowledge ("You can open a terminal and run a command")
-- software, with versions ("Python 3.9 or later")
+- software, with versions ("Python 3.11 or later")
 - accounts, access or files ("Download the sample file \`speech.txt\`")
 
 Prerequisites protect the learner from discovering halfway through that they can't continue.
@@ -1436,7 +1445,7 @@ A tutorial isn't finished until someone new has followed it to the end without h
             prompt: "These parts of a tutorial for a note-taking web app have been shuffled. Put them in the order a learner should meet them.",
             items: [
               "State what the learner will build and how long it takes",
-              "List prerequisites: Node.js 20 or later and a terminal",
+              "List prerequisites: Node.js 24 or later and a terminal",
               "Create the project folder and install dependencies; expect an \"added packages\" message",
               "Start the development server; expect a local address in the terminal",
               "Open the address in a browser and add a note; expect it to appear in the list",
@@ -1655,7 +1664,7 @@ Six ticks: strong. Four or five: revise using the points you missed. Three or fe
         questions: [
           {
             type: "order",
-            prompt: "Following the section order in this lesson's README list, put these four sections from top to bottom.",
+            prompt: "Following the section order in the README lesson's list, put these four sections from top to bottom.",
             items: [
               "Project name and one-sentence purpose",
               "Quick start with prerequisites and expected output",
@@ -1859,11 +1868,13 @@ paths:
       responses:
         "200":
           description: The most common words, most common first
+        "400":
+          description: n is outside 1 to 100
         "404":
           description: No file has that ID
 \`\`\`
 
-Two rules from the specification catch many first attempts: every \`{name}\` in a path needs a matching parameter with \`in: path\` and \`required: true\`, and every response needs a \`description\`. Status codes are quoted, as in \`"200"\`, so YAML and JSON treat them the same way. Like any generated reference, the rendered pages are only as good as the descriptions you write.
+Two rules from the specification catch many first attempts: every \`{name}\` in a path needs a matching parameter with \`in: path\` and \`required: true\`, and in OpenAPI 3.1, used here, every response needs a \`description\`. Status codes are quoted, as in \`"200"\`, so YAML and JSON treat them the same way. Like any generated reference, the rendered pages are only as good as the descriptions you write.
 
 ## Misconception: "Generated reference is complete documentation"
 
@@ -2346,19 +2357,18 @@ The knowledge check at the end of this lesson shows the format. Some teams also 
             type: "debug",
             language: "javascript",
             prompt: "Click the line that contains a comment that has drifted from the code.",
-            code: `const MAX_RETRIES = 5;
-
-function fetchWithRetry(request) {
-  // Try the request up to 3 times before giving up.
-  for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
-    const result = request();
-    if (result.ok) return result;
+            code: `function waitForReply(request) {
+  // Timeout in seconds
+  const TIMEOUT_MS = 5000;
+  const reply = request({ timeout: TIMEOUT_MS });
+  if (!reply.ok) {
+    throw new Error("No reply before the timeout");
   }
-  throw new Error("Request failed after all retries");
+  return reply;
 }`,
-            answerLine: 4,
-            fix: "  // Try the request up to MAX_RETRIES times before giving up.",
-            explain: "The loop runs up to MAX_RETRIES (5) times, but the comment says 3. Referring to the constant by name keeps the comment true when the value changes.",
+            answerLine: 2,
+            fix: "  // Timeout in milliseconds",
+            explain: "The constant is named TIMEOUT_MS and holds 5000 milliseconds, but the comment says seconds. A reader who trusts it could enter a value a thousand times too small.",
           },
           {
             type: "code",
@@ -2411,21 +2421,21 @@ function fetchWithRetry(request) {
           },
           {
             type: "single",
-            prompt: "Which TODO comment is most likely to get done?",
+            prompt: "You add a temporary workaround for a date-parsing bug in a library. Which comment best tells a future maintainer when it can be removed?",
             options: [
-              "# TODO(priya): Remove the retry shim after the SDK upgrade (issue 318).",
-              "# TODO: fix later",
-              "# TODO: this is bad",
-              "# FIXME!!!",
+              "# TODO(priya): Delete once the library fix ships and we upgrade (issue 318).",
+              "# TODO(priya): Temporary workaround, please clean up when you can (issue 318).",
+              "# TODO: Calls the old parser first and then converts whatever it returns.",
+              "# TODO: Do not touch this block, as it has caused trouble for us before.",
             ],
             answer: 0,
             feedback: [
-              "Correct: it has an owner, a clear action and a tracked issue.",
-              "No owner, no description and nothing to track it.",
-              "It records a feeling, not an action.",
-              "Urgent punctuation doesn't say what is wrong or who will fix it.",
+              "Correct: it names an owner, the condition for removal and where progress is tracked.",
+              "It names an owner and an issue, but not what has to happen before the code can go.",
+              "It describes what the code does, not why it is there or when it can be removed.",
+              "A warning with no reason or end condition leaves the workaround in place for good.",
             ],
-            explain: "A useful TODO names an owner, describes the work and links to where it is tracked.",
+            explain: "A useful TODO for a workaround says what must happen before it can be removed, who owns it and where that is tracked.",
           },
           {
             type: "short",
@@ -2692,7 +2702,7 @@ lychee --offline README.md docs/*.md
 python3 -m doctest tally.py
 \`\`\`
 
-This assumes an \`mkdocs.yml\` and a \`.vale.ini\` in the repository root. The last line runs the \`>>>\` examples in \`tally.py\`'s docstrings.
+This assumes an \`mkdocs.yml\` and a \`.vale.ini\` in the repository root. The last line runs the \`>>>\` examples in \`tally.py\`'s docstrings. The capstone's \`tally.py\` has none yet, so until you add one, this step passes without checking anything. It also assumes Vale, lychee, Node.js and Python are already installed on the runner.
 
 ## Link checking in practice
 
@@ -3114,7 +3124,7 @@ function nextVersion(version, commits) {
 
 You can document **a small project of your own** (a script, library or tool with at least two public functions or commands), or use the **provided project** below: \`tally\`, a word counter written in Python. Its current version is 1.1.0. Version 1.0.0 (released 2026-10-05) was the first stable release. Version 1.1.0 (released 2026-11-20) added the \`--case-sensitive\` option and fixed the counting of words with apostrophes, such as "don't".
 
-Save this code as \`tally.py\` in a new folder. It needs Python 3.9 or later and nothing else.
+Save this code as \`tally.py\` in a new folder. It needs Python 3.11 or later and nothing else.
 
 \`\`\`python
 """Count how often words appear in a text file."""
@@ -3245,7 +3255,7 @@ Your documentation set has five parts, stored as Markdown files in a Git reposit
       },
       {
         name: "Links and structure check",
-        steps: "Run a link checker (such as the one from Module 5) and a section checker (such as the one from Module 3) over the Markdown files.",
+        steps: "Run a link checker (such as the one from Module 5) and a section checker (such as the one from Module 3) over the Markdown files. The Module 5 checker assumes the file is at the repository root; for pages in subfolders, resolve each link from the page's own folder, or use a tool such as lychee --offline.",
         expected: "No relative link points to a missing file, and the README contains every required section.",
       },
     ],
@@ -3293,7 +3303,7 @@ Your documentation set has five parts, stored as Markdown files in a Git reposit
     ],
     estimatedMinutes: 420,
     stretch: [
-      "Add an explanation page, such as why tally counts only letters and apostrophes, and the trade-offs of that choice",
+      "Add an explanation page, such as why tally counts only the letters A to Z and apostrophes, and the trade-offs of that choice",
       "Rewrite the docstrings in tally.py to follow PEP 257 in full, with Args, Returns and Raises sections, and add a doctest example",
       "Add a Mermaid diagram of how text flows through count_words and top_words, with alt text and a text description",
       "Write release notes for a hypothetical 2.0.0 that removes a feature, with the breaking change and upgrade steps first",
@@ -3368,9 +3378,9 @@ Your documentation set has five parts, stored as Markdown files in a Git reposit
       },
       {
         type: "fill",
-        prompt: "To avoid confusing international readers, write the date 4 March 2026 in ISO 8601 form as ____.",
-        accept: ["2026-03-04", "20260304"],
-        explain: "ISO 8601 puts year, month and day in that order: 2026-03-04. Spelling out the month also avoids ambiguity.",
+        prompt: "To avoid confusing international readers, write the date 9 November 2026 in ISO 8601 form as ____.",
+        accept: ["2026-11-09", "20261109"],
+        explain: "ISO 8601 puts year, month and day in that order: 2026-11-09. Spelling out the month also avoids ambiguity.",
       },
       {
         type: "order",
@@ -3449,25 +3459,25 @@ function waitForServer(timeout = 30) {}`,
         type: "single",
         prompt: "Which comment is most worth keeping?",
         options: [
-          "# Sleep 1 s between calls: the geocoding API allows one request per second per key.",
-          "# Sleep for one second.",
-          "# Call time.sleep with the argument 1.",
-          "# Wait",
+          "# Keep batches at 50: larger uploads time out on the slowest branch office line.",
+          "# Set the batch size to 50, which is the value that the loop below reads and uses.",
+          "# Split the records into batches and then upload each of those batches in turn.",
+          "# This is the setting for batch uploads; see the function below for more details.",
         ],
         answer: 0,
         feedback: [
-          "Correct: it records the external constraint, which the code can't show.",
-          "It restates the code.",
-          "It describes the code mechanically.",
-          "It adds nothing.",
+          "Correct: it records the constraint behind the number, which the code can't show.",
+          "It restates the value that the code already shows.",
+          "It describes the control flow mechanically.",
+          "It announces the code without adding any reason or constraint.",
         ],
         explain: "Comments earn their place by explaining why: constraints, reasons and consequences.",
       },
       {
         type: "fill",
-        prompt: "Under Semantic Versioning, a release containing only backward-compatible bug fixes to version 2.8.3 is numbered ____.",
-        accept: ["2.8.4", "v2.8.4"],
-        explain: "Backward-compatible bug fixes increase PATCH: 2.8.3 becomes 2.8.4.",
+        prompt: "Your library is at version 2.8.3. The next release fixes a crash and also adds a backward-compatible --json option. Under Semantic Versioning, it is numbered ____.",
+        accept: ["2.9.0", "v2.9.0"],
+        explain: "The new feature decides the number: a backward-compatible feature increases MINOR and resets PATCH, so 2.8.3 becomes 2.9.0, even though the release also fixes a bug.",
       },
       {
         type: "multi",

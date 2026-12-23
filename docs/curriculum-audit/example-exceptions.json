@@ -1,12 +1,10 @@
 {
- "ai-assisted-development/context-and-constraints#0@ba6bf94019": "an environment file with <redacted> values, not a script",
- "cybersecurity-fundamentals/secrets-and-updates#0@3a0d03f362": "shows a bad and a good version of the same line side by side",
- "databases-sql/filtering-rows#6@5b95f6d443": "a condition on its own, not a whole statement",
- "programming-fundamentals/while-loops#3@f77ad81f0a": "an infinite loop on purpose; the lesson says it never ends",
- "python-for-beginners/while-loops#1@508c849e33": "an infinite loop on purpose; the comment says it prints 0 forever",
- "technical-documentation/api-reference#0@757edafdb8": "an interactive >>> session for a made-up tool",
- "technical-documentation/code-comments#3@2428b1af3e": "the opening lines of a loop, shown to discuss its comment",
- "javascript-fundamentals/async-modules-and-errors:assessment:3@d876834ba5": "fetches a relative URL, which only works in a page",
- "interactive-tutorial-authoring/worked-build-accessible-question#1@072a949d5c": "page script that needs localStorage and a document",
- "learning-event-data-models/schemas-and-validation:assessment:3@0e0fccd9d8": "a JSON Schema object, highlighted as JavaScript"
+  "databases-sql/filtering-rows#6@5b95f6d443": "a condition on its own, not a whole statement",
+  "programming-fundamentals/while-loops#3@f77ad81f0a": "an infinite loop on purpose; the lesson says it never ends",
+  "python-for-beginners/while-loops#1@508c849e33": "an infinite loop on purpose; the comment says it prints 0 forever",
+  "technical-documentation/api-reference#0@757edafdb8": "an interactive >>> session for a made-up tool",
+  "technical-documentation/code-comments#3@2428b1af3e": "the opening lines of a loop, shown to discuss its comment",
+  "javascript-fundamentals/async-modules-and-errors:assessment:3@d876834ba5": "fetches a relative URL, which only works in a page",
+  "interactive-tutorial-authoring/worked-build-accessible-question#1@c26f7ccd22": "page script that needs localStorage and a document",
+  "learning-event-data-models/schemas-and-validation:assessment:3@0e0fccd9d8": "a JSON Schema object, highlighted as JavaScript"
 }

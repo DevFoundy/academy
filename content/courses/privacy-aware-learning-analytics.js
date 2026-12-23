@@ -951,7 +951,7 @@ function ingest(event) {
   if (!allowed) return null; // unregistered event type: reject
   const stored = { type: event.type };
   for (const field of allowed) {
-    if (field in event) stored[field] = event[field];
+    if (Object.hasOwn(event, field)) stored[field] = event[field];
   }
   return stored;
 }
@@ -972,7 +972,7 @@ console.log(ingest(raw));
 The incoming event carried an IP address and an email address. Neither is needed to analyse quiz difficulty, so neither is stored. \`learnerRef\` is a pseudonym rather than a name, which you will learn to generate in Module 6.
 
 :::example Worked example: from goal to test
-Goal: "Do not show tiny groups on the dashboard." Requirement: "Any dashboard cell computed from fewer than 5 distinct learners is displayed as 'fewer than 5' and its value is not sent to the browser." Test: build a synthetic course with a group of 3 learners, render the dashboard data, assert that the response contains no numeric value for that group. The phrase "not sent to the browser" matters: hiding a number with CSS still lets anyone read it from the network response.
+Goal: "Do not show tiny groups on the dashboard." Requirement: "Any dashboard cell computed from fewer than 5 distinct learners is displayed as 'suppressed' and its value is not sent to the browser." Test: build a synthetic course with a group of 3 learners, render the dashboard data, assert that the response contains no numeric value for that group. The phrase "not sent to the browser" matters: hiding a number with CSS still lets anyone read it from the network response.
 :::
 
 :::warning Requirements that stop at the screen
@@ -981,7 +981,7 @@ Writing requirements only about the user interface. Privacy requirements must ho
 
 ## Checking defaults automatically
 
-Defaults drift. A developer changes a constant for a demo and forgets to change it back. A test that inspects the default configuration catches that drift before it ships. Your exercise asks you to write both pieces: the ingestion allowlist and a defaults checker that returns the list of rules a configuration breaks. Returning a list of named violations, rather than a single true or false, gives reviewers an actionable report.
+Defaults drift. A developer changes a constant for a demo and forgets to change it back. A test that inspects the default configuration catches that drift before it ships. The checker must also fail closed: a missing setting counts as a broken rule, because \`undefined > 365\` is false and a naive comparison would let it pass. Some teams write \`null\` to mean "no limit", and \`null <= 365\` is true in JavaScript, so check that the value is a number before you compare it. Your exercise asks you to write both pieces: the ingestion allowlist and a defaults checker that returns the list of rules a configuration breaks. Returning a list of named violations, rather than a single true or false, gives reviewers an actionable report.
 
 ## Real-world application
 
@@ -1009,11 +1009,11 @@ Keep privacy requirements in the same backlog and test suite as functional requi
 1. \`minimiseEvent(event, schema)\`: \`schema\` maps event types to arrays of allowed field names. If \`event.type\` is not in the schema, return \`null\`. Otherwise return a **new** object containing \`type\` plus only the allowed fields that are present on the event. Do not modify the input.
 2. \`checkDefaults(config)\`: return an array of violation names, in this order, for each rule the configuration breaks:
    - \`"individual-views"\` if \`individualViewsEnabled\` is not \`false\`
-   - \`"retention"\` if \`retentionDays\` is greater than 365
-   - \`"min-group-size"\` if \`minGroupSize\` is less than 5
+   - \`"retention"\` unless \`retentionDays\` is a number that is 365 or less
+   - \`"min-group-size"\` unless \`minGroupSize\` is a number that is 5 or more
    - \`"third-party-sharing"\` if \`shareWithThirdParties\` is not \`false\`
 
-A fully compliant configuration returns an empty array.`,
+A missing or \`null\` setting breaks its rule. A fully compliant configuration returns an empty array.`,
             starter: `function minimiseEvent(event, schema) {
   // Return null for unknown types; otherwise keep type + allowed fields only
   return event;
@@ -1025,7 +1025,7 @@ function checkDefaults(config) {
   return violations;
 }`,
             solution: `function minimiseEvent(event, schema) {
-  const allowed = schema[event.type];
+  const allowed = Object.hasOwn(schema, event.type) ? schema[event.type] : null;
   if (!allowed) return null;
   const out = { type: event.type };
   for (const field of allowed) {
@@ -1037,8 +1037,9 @@ function checkDefaults(config) {
 function checkDefaults(config) {
   const violations = [];
   if (config.individualViewsEnabled !== false) violations.push("individual-views");
-  if (config.retentionDays > 365) violations.push("retention");
-  if (config.minGroupSize < 5) violations.push("min-group-size");
+  const { retentionDays, minGroupSize } = config;
+  if (!(typeof retentionDays === "number" && retentionDays <= 365)) violations.push("retention");
+  if (!(typeof minGroupSize === "number" && minGroupSize >= 5)) violations.push("min-group-size");
   if (config.shareWithThirdParties !== false) violations.push("third-party-sharing");
   return violations;
 }`,
@@ -1050,6 +1051,18 @@ function checkDefaults(config) {
               {
                 name: "rejects unregistered event types",
                 check: "minimiseEvent({ type: \"mouse.moved\", x: 10, y: 20 }, { \"quiz.completed\": [\"score\"] }) === null",
+              },
+              {
+                name: "rejects inherited names such as constructor",
+                check: "(() => { try { return minimiseEvent({ type: \"constructor\" }, {}) === null; } catch (e) { return false; } })()",
+              },
+              {
+                name: "treats missing settings as violations",
+                check: "JSON.stringify(checkDefaults({ individualViewsEnabled: false, shareWithThirdParties: false })) === JSON.stringify([\"retention\", \"min-group-size\"])",
+              },
+              {
+                name: "treats null settings as violations",
+                check: "JSON.stringify(checkDefaults({ individualViewsEnabled: false, retentionDays: null, minGroupSize: null, shareWithThirdParties: false })) === JSON.stringify([\"retention\", \"min-group-size\"])",
               },
               {
                 name: "does not modify the original event",
@@ -1065,7 +1078,7 @@ function checkDefaults(config) {
               },
             ],
             hints: [
-              "Look up the allowed list with schema[event.type]; if it is undefined, return null.",
+              "Check Object.hasOwn(schema, event.type) before reading the allowed list; if it is false, return null.",
               "Build a fresh object starting with { type: event.type } and copy only fields that exist on the event.",
               "In checkDefaults, use four separate if statements so that every broken rule is reported, not just the first.",
             ],
@@ -1122,14 +1135,14 @@ function checkDefaults(config) {
               "Groups smaller than the policy threshold suppressed",
               "Individual-learner views switched on, so tutors can find who needs help",
               "Every event field collected now, so later questions can be answered",
-              "Data shared with the vendor for product research unless the tutor opts out",
+              "Sharing data with the analytics vendor switched off until approved",
             ],
-            answers: [0],
+            answers: [0, 3],
             feedback: [
               "Correct: small-cell suppression is on from the start.",
               "More intrusive views should be off until someone deliberately enables them for a stated purpose, not on by default.",
               "Collecting everything in case it is useful later is the opposite of a protective default: by default only necessary data is collected.",
-              "This is an opt-out, so the default is permissive. Sharing should be off by default.",
+              "Correct: data does not leave for a new recipient unless someone makes a deliberate, reviewed choice.",
             ],
             explain: "By default, only necessary data is collected, processed, stored and made accessible. Permissive settings, such as individual views or vendor sharing, should require an active choice.",
           },
@@ -1166,12 +1179,12 @@ function checkDefaults(config) {
             code: `function checkDefaults(c) {
   const v = [];
   if (c.individualViewsEnabled !== false) v.push("individual-views");
-  else if (c.retentionDays > 365) v.push("retention");
-  if (c.minGroupSize < 5) v.push("min-group-size");
+  else if (!(typeof c.retentionDays === "number" && c.retentionDays <= 365)) v.push("retention");
+  if (!(typeof c.minGroupSize === "number" && c.minGroupSize >= 5)) v.push("min-group-size");
   return v;
 }`,
             answerLine: 4,
-            fix: "  if (c.retentionDays > 365) v.push(\"retention\");",
+            fix: "  if (!(typeof c.retentionDays === \"number\" && c.retentionDays <= 365)) v.push(\"retention\");",
             explain: "The else makes the retention check run only when individual views are already off, so a config that breaks both rules reports only one. Each rule needs its own independent if.",
           },
           {
@@ -1527,7 +1540,7 @@ FERPA's "school official" is a different concept in a different law; do not map 
 
 The EU GDPR's Article 6(1) lists six lawful bases: consent, contract, legal obligation, vital interests, public task and legitimate interests. The UK GDPR now has a seventh: the Data (Use and Access) Act 2025 (section 70) added **recognised legitimate interests**, in force from 5 February 2026. It is limited to the conditions in the UK GDPR's Annex 1, so check the ICO before assuming it fits. Every processing activity needs a basis. Two points matter most.
 
-First, **consent is often inappropriate in education**. Recital 43 says consent is not a valid basis where there is a clear imbalance between the person and the controller, giving public authorities as an example. Public institutions usually rely on **public task** (Article 6(1)(e)). Article 6 also says legitimate interests cannot be used by public authorities in performing their tasks.
+First, **consent is often inappropriate in education**. Recital 43 says consent should not be relied on where a clear imbalance between the person and the controller makes it unlikely that consent is freely given, naming public authorities as a particular case. Public institutions usually rely on **public task** (Article 6(1)(e)). Article 6 also says legitimate interests cannot be used by public authorities in performing their tasks.
 
 Second, **an opt-out is not consent**. Where processing relies on public task or legitimate interests, Article 21 gives people a **right to object**, and the controller must then stop unless it shows compelling legitimate grounds that override the person's interests. A clear way to object, or a voluntary opt-out from non-essential analytics, is good practice, but it does not make the processing consent-based.
 
@@ -1538,7 +1551,7 @@ Whatever the basis, **transparency** is required: Article 12 asks for concise, i
 - **Children.** Article 8 sets an age for a child's own consent to online services offered directly to them: 16 by default, which member states may lower to no less than 13; the UK uses 13. Article 8 applies only when consent is the lawful basis, so it is often not engaged in school analytics. In the UK, the ICO's Children's code also sets standards for online services likely to be accessed by children.
 - **Special category data.** Article 9(1) lists special categories such as racial or ethnic origin, religious beliefs, health data, biometric data used to identify someone and sexual orientation. Processing these is prohibited unless an Article 9(2) condition applies. Disability and support-plan data in education is often health data.
 - **Automated decisions.** EU GDPR Article 22 gives people a right not to be subject to a decision based solely on automated processing, including profiling, that has legal or similarly significant effects, with safeguards such as human intervention and the right to contest. In the UK, the Data (Use and Access) Act 2025 (section 80) replaced Article 22 with new provisions (Articles 22A to 22D), in force from 5 February 2026, so check the ICO's current guidance.
-- **AI systems (EU).** The AI Act (Regulation (EU) 2024/1689) makes AI systems that decide admission, evaluate learning outcomes, assess the level of education or monitor students during tests **high-risk** (Annex III, point 3), and Article 5(1)(f) **prohibits** inferring emotions in education institutions, except for medical or safety reasons. Check the current application dates (Article 113), and ask your legal adviser whether a system is in scope.
+- **AI systems (EU).** The AI Act (Regulation (EU) 2024/1689) makes AI systems that decide admission, evaluate learning outcomes, assess the level of education or monitor students during tests **high-risk** (Annex III, point 3), and Article 5(1)(f) **prohibits** inferring emotions in education institutions, except for medical or safety reasons. The Article 5 prohibitions have applied since 2 February 2025. The requirements for Annex III high-risk systems apply from 2 December 2027, moved from August 2026 by Regulation (EU) 2026/1744. Check Article 113 in the current text, and ask your legal adviser whether a system is in scope.
 
 :::example Worked example: describing an early-warning system accurately
 A careful summary for Larkspur's EU campus might read: "The college is the controller and the vendor a processor under an Article 28 contract. The proposed basis is public task, to be confirmed by the data protection officer. No special category data is used. A tutor reviews every flag before any action, so no decision is solely automated. Learners get a plain-language notice and can object." No sentence claims more than the facts support.
@@ -1610,7 +1623,7 @@ Laws such as Brazil's LGPD, India's DPDP Act 2023 and Canada's PIPEDA share thes
                 "Transparency is required whatever the lawful basis",
                 "Consent is the safest basis, because learners can withdraw it whenever they like",
                 "An opt-out from analytics is the same as asking for consent",
-                "Recital 43 says consent is not a valid basis where there is a clear imbalance between the person and the controller",
+                "Recital 43 says consent should not be relied on where an imbalance of power makes it unlikely to be freely given",
               ],
               answers: [0, 3],
               feedback: [
@@ -1619,7 +1632,7 @@ Laws such as Brazil's LGPD, India's DPDP Act 2023 and Canada's PIPEDA share thes
                 "An opt-out relates to the right to object. Consent requires a freely given, specific, informed and unambiguous indication.",
                 "Correct: this is why consent is often inappropriate in education.",
               ],
-              explain: "Consent is often invalid under a power imbalance. Public task is common for public institutions, opt-outs relate to objection rather than consent, and transparency always applies.",
+              explain: "Consent is often not freely given under a power imbalance. Public task is common for public institutions, opt-outs relate to objection rather than consent, and transparency always applies.",
             },
             {
               type: "single",
@@ -1661,7 +1674,7 @@ Laws such as Brazil's LGPD, India's DPDP Act 2023 and Canada's PIPEDA share thes
           ],
           takeaways: [
             "Controllers decide purposes and means; processors act on documented instructions under an Article 28 contract.",
-            "Consent is often invalid in education because of the power imbalance; public task is common for public bodies.",
+            "Consent is often unreliable in education because of the power imbalance; public task is common for public bodies.",
             "An opt-out is not consent; it relates to the right to object. Transparency is always required.",
             "Children, special category data and automated decisions carry extra rules, and UK rules now differ in places, so check the ICO.",
           ],
@@ -1690,6 +1703,11 @@ Laws such as Brazil's LGPD, India's DPDP Act 2023 and Canada's PIPEDA share thes
               title: "EU AI Act, Regulation (EU) 2024/1689",
               url: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
               note: "Official text on EUR-Lex; see Article 5(1)(f), Article 113 and Annex III, point 3",
+            },
+            {
+              title: "Regulation (EU) 2026/1744 amending the AI Act",
+              url: "https://eur-lex.europa.eu/eli/reg/2026/1744/oj",
+              note: "Official text on EUR-Lex; moves the high-risk application dates and adds Article 4a on processing special category data for bias detection",
             },
           ],
         },
@@ -1781,7 +1799,7 @@ Laws such as Brazil's LGPD, India's DPDP Act 2023 and Canada's PIPEDA share thes
           {
             type: "short",
             prompt: "Explain to a product manager, in three or four sentences, why the college should not rely on learner consent as the lawful basis for its compulsory early-warning analytics under the GDPR, and what it should do instead.",
-            modelAnswer: "Consent must be freely given, and Recital 43 says it is not valid where there is a clear imbalance between the learner and the institution, which is the case when learners depend on the college for their studies. A public college would more likely rely on public task, confirmed with the data protection officer. It must still be fully transparent, with a plain-language notice, and should respect the right to object, for example by offering a clear route to object or opt out of non-essential analytics. That opt-out is not the same as consent.",
+            modelAnswer: "Consent must be freely given, and Recital 43 says it should not be relied on where a clear imbalance makes that unlikely, which is the risk when learners depend on the college for their studies. A public college would more likely rely on public task, confirmed with the data protection officer. It must still be fully transparent, with a plain-language notice, and should respect the right to object, for example by offering a clear route to object or opt out of non-essential analytics. That opt-out is not the same as consent.",
             keyPoints: [
               "Consent must be freely given and the power imbalance undermines it (Recital 43)",
               "Names an alternative basis such as public task, confirmed by the DPO",
@@ -2056,10 +2074,10 @@ Drawings go stale. A DFD stored as structured data can be checked by code and re
 }
 \`\`\`
 
-A flow **crosses a trust boundary** when its source and destination are in different zones. A crossing flow that carries personal data to a destination without a data processing agreement or equivalent contract is a governance gap. In the example, \`f3\` sends email addresses to a service with no agreement, so it must be fixed before launch. \`f2\` crosses a boundary but carries only aggregates; it still deserves a check that the aggregates are properly suppressed.
+A flow **crosses a trust boundary** when its source and destination are in different zones. A crossing flow that carries personal data out to another organisation without a data processing agreement or equivalent contract is a governance gap. Flows coming into your own zone, such as events from a learner's browser to your collector, still need a purpose and minimised fields, but you do not sign an agreement with yourself. Showing learners their own data, such as a progress page on their device, needs no such agreement either, because the learner is not another organisation processing data for you. In the example, \`f3\` sends email addresses to a service with no agreement, so it must be fixed before launch. \`f2\` crosses a boundary but carries only aggregates; it still deserves a check that the aggregates are properly suppressed.
 
 :::example Worked example: finding the gap
-For each flow, ask three questions in order. Does it cross a boundary? Does it carry any field the data dictionary classes as personal? Does the destination have an agreement? Only \`f3\` answers yes, yes, no. Your exercise automates exactly this review, so it can run every time someone adds a flow.
+For each flow, ask three questions in order. Does it cross a boundary? Does it carry any field the data dictionary classes as personal? Does the destination, if outside your organisation, have an agreement? Only \`f3\` answers yes, yes, no. Your exercise automates exactly this review, so it can run every time someone adds a flow.
 :::
 
 :::warning Missing the side channels
@@ -2093,10 +2111,12 @@ Draw the DFD before building and keep it in the repository. Use it in your impac
 - \`flows\` is an array of \`{ id, from, to, fields }\`.
 - \`personalFields\` is an array of field names classed as personal data.
 
-Return an array of the \`id\`s of flows that (1) cross a trust boundary, meaning the \`from\` and \`to\` systems have different zones, (2) carry at least one personal field, and (3) go to a system whose \`agreement\` is not \`true\`. Keep the order of \`flows\`.`,
+Return an array of the \`id\`s of flows that (1) cross a trust boundary, meaning the \`from\` and \`to\` systems have different zones, (2) carry at least one personal field, and (3) go to a system that is outside your own organisation (its zone is not \`"larkspur"\`) and whose \`agreement\` is not \`true\`. Keep the order of \`flows\`.
+
+You can assume that no flow in the data sends learners their own data, so you do not need to handle that case.`,
             starter: `function flowsNeedingReview(systems, flows, personalFields) {
   // Return ids of flows that cross a boundary, carry personal data
-  // and go to a destination without an agreement
+  // and go to an outside destination without an agreement
   return [];
 }`,
             solution: `function flowsNeedingReview(systems, flows, personalFields) {
@@ -2108,7 +2128,8 @@ Return an array of the \`id\`s of flows that (1) cross a trust boundary, meaning
       const crosses = from.zone !== to.zone;
       const carriesPersonal = f.fields.some((field) => personal.has(field));
       const covered = to.agreement === true;
-      return crosses && carriesPersonal && !covered;
+      const outside = to.zone !== "larkspur";
+      return crosses && carriesPersonal && outside && !covered;
     })
     .map((f) => f.id);
 }`,
@@ -2131,13 +2152,17 @@ Return an array of the \`id\`s of flows that (1) cross a trust boundary, meaning
               },
               {
                 name: "treats a missing agreement as no agreement and keeps flow order",
-                check: "JSON.stringify(flowsNeedingReview({ a: { zone: \"larkspur\" }, x: { zone: \"x-co\" }, y: { zone: \"y-co\", agreement: true } }, [{ id: \"g1\", from: \"a\", to: \"x\", fields: [\"learnerRef\"] }, { id: \"g2\", from: \"a\", to: \"y\", fields: [\"learnerRef\"] }, { id: \"g3\", from: \"x\", to: \"a\", fields: [\"learnerRef\"] }], [\"learnerRef\"])) === JSON.stringify([\"g1\", \"g3\"])",
+                check: "JSON.stringify(flowsNeedingReview({ a: { zone: \"larkspur\" }, x: { zone: \"x-co\" }, y: { zone: \"y-co\", agreement: true } }, [{ id: \"g1\", from: \"a\", to: \"x\", fields: [\"learnerRef\"] }, { id: \"g2\", from: \"a\", to: \"y\", fields: [\"learnerRef\"] }, { id: \"g3\", from: \"x\", to: \"a\", fields: [\"learnerRef\"] }], [\"learnerRef\"])) === JSON.stringify([\"g1\"])",
+              },
+              {
+                name: "does not ask for an agreement with your own organisation",
+                check: "flowsNeedingReview({ b: { zone: \"learner-device\" }, c: { zone: \"larkspur\" } }, [{ id: \"h1\", from: \"b\", to: \"c\", fields: [\"learnerRef\"] }], [\"learnerRef\"]).length === 0",
               },
             ],
             hints: [
               "Look up both ends of the flow: systems[f.from] and systems[f.to].",
               "Use fields.some(...) with a Set of personal fields to test whether any personal field is carried.",
-              "Compare to.agreement with true, so that a missing agreement counts as no agreement.",
+              "Compare to.agreement with true, so that a missing agreement counts as no agreement, and skip destinations in the larkspur zone.",
             ],
           },
           check: [
@@ -2162,7 +2187,7 @@ Return an array of the \`id\`s of flows that (1) cross a trust boundary, meaning
           ],
           takeaways: [
             "A DFD shows external entities, processes, stores, flows and trust boundaries.",
-            "Every flow that crosses a trust boundary needs a reason, a minimal field list and an agreement where personal data moves.",
+            "Every flow that crosses a trust boundary needs a reason and a minimal field list, plus an agreement where personal data goes to another organisation.",
             "Remember hidden flows: logs, error trackers, backups and test environments.",
             "Store DFDs as data so code can flag gaps whenever flows change.",
           ],
@@ -2765,7 +2790,7 @@ function assessRegister(risks) {
 
 **Purpose.** Help tutors offer support early enough to make a difference. Legitimate and explainable to learners.
 
-**Is prediction necessary?** The team tested a simpler rule against two previous years of synthetic historical data: "two or more missed submissions, or no LMS activity for 14 days". It identified most of the learners the model flagged, and it is transparent and easy to contest. The DPIA therefore recommends launching with the **rule first**, and using the model only if an evaluation shows it adds meaningful benefit.
+**Is prediction necessary?** The team tested a simpler rule against two previous years of pseudonymised course records (invented for this example): "two or more missed submissions, or no LMS activity for 14 days". It identified almost as many of the learners who went on not to complete as the model did, with a similar number of false alarms, and it is transparent and easy to contest. The DPIA therefore recommends launching with the **rule first**, and using the model only if an evaluation shows it adds meaningful benefit.
 
 **Minimisation.** Minutes active per day is dropped: it penalises learners who study offline and adds surveillance for little gain. Forum post counts are dropped because of chilling effects. Disability status and postcode are excluded from the model. A later bias audit may need protected characteristics, and that use must be justified in its own right, handled separately under strict access and documented in this DPIA.
 
@@ -2775,16 +2800,18 @@ function assessRegister(risks) {
 
 ## 3. Risks and measures
 
-| ID | Risk to learners | Inherent | Measures | Residual |
-|---|---|---|---|---|
-| R1 | Unequal error: some groups flagged wrongly more often, lowering expectations | 3 × 2 = 6 high | Rule-based signals, bias audit each term, flags framed as "may benefit from a check-in" | 2 × 2 = 4 medium |
-| R2 | Flag seen by staff who do not teach the learner, causing stigma | 3 × 2 = 6 high | Role-based access: own tutees only; audit log of views | 1 × 2 = 2 low |
-| R3 | Flag treated as a judgement and used for decisions such as extensions or discipline | 2 × 3 = 6 high | Written use policy: support only; technical separation from other systems; review of any new use | 1 × 3 = 3 medium |
-| R4 | Chilling effects: learners game activity counts | 2 × 1 = 2 low | Use submission-based signals rather than click counts | 1 × 1 = 1 low |
-| R5 | Breach of flagged-learner list | 2 × 2 = 4 medium | Encryption, least privilege, short retention | 1 × 2 = 2 low |
-| R6 | Learners unaware, unable to contest | 3 × 2 = 6 high | Notice, learner-facing view of their own signals, contest route with human review | 1 × 2 = 2 low |
+| ID | Risk to learners | Inherent | Measures | Residual | Owner | Review |
+|---|---|---|---|---|---|---|
+| R1 | Unequal error: some groups flagged wrongly more often, lowering expectations | 3 × 2 = 6 high | Rule-based signals, bias audit each term, flags framed as "may benefit from a check-in" | 2 × 2 = 4 medium | Analytics lead | Each term |
+| R2 | Flag seen by staff who do not teach the learner, causing stigma | 3 × 2 = 6 high | Role-based access: own tutees only; audit log of views | 1 × 2 = 2 low | Platform lead | Each term |
+| R3 | Flag treated as a judgement and used for decisions such as extensions or discipline | 2 × 3 = 6 high | Written use policy: support only; technical separation from other systems; review of any new use | 1 × 3 = 3 medium | Head of student support | Each term |
+| R4 | Chilling effects: learners game activity counts | 2 × 1 = 2 low | Use submission-based signals rather than click counts | 1 × 1 = 1 low | Analytics lead | Yearly |
+| R5 | Breach of flagged-learner list | 2 × 2 = 4 medium | Encryption, least privilege, short retention | 1 × 2 = 2 low | Security lead | Yearly |
+| R6 | Learners unaware, unable to contest | 3 × 2 = 6 high | Notice, learner-facing view of their own signals, contest route with human review | 1 × 2 = 2 low | Head of student support | Each term |
 
-No residual risk is high, so no prior consultation is needed. R1 and R3 remain medium and are reviewed each term.
+No residual risk is high, so no prior consultation with the supervisory authority is needed. R1 and R3 remain medium.
+
+**Consultation.** A learner panel asked for plain wording and a way to see their own signals. Tutors asked for the reason behind each flag. The DPO reviewed the draft. The first two led to R6's measures and to showing the triggering rule to tutors.
 
 ## 4. Sign-off and integration
 
@@ -3630,7 +3657,7 @@ function releaseWithK(records, k) {
 
 ## Primary suppression
 
-Pick a **threshold** k. Any cell computed from fewer than k people is not shown; the dashboard displays a marker such as "fewer than 5" instead, and the server never sends the value. That is **primary suppression**. The threshold is a policy decision: no law covered in this course sets a universal number, and organisations commonly choose values somewhere around 5 to 10 depending on sensitivity. Write yours down and test it.
+Pick a **threshold** k. Any cell computed from fewer than k people is not shown; the dashboard displays a neutral marker, "suppressed", instead, and the server never sends the value. That is **primary suppression**. The threshold is a policy decision: no law covered in this course sets a universal number, and organisations commonly choose values somewhere around 5 to 10 depending on sensitivity. Write yours down and test it.
 
 ## Why primary suppression is not enough
 
@@ -3680,7 +3707,9 @@ Suppressing small cells in the chart but sending the full unsuppressed data to t
 
 ## Real-world application
 
-Implement suppression in one shared server-side function that every dashboard, export and API uses, with tests based on synthetic tables that contain small cells, zeros and totals. Your exercise builds that function.`,
+Implement suppression in one shared server-side function that every dashboard, export and API uses, with tests based on synthetic tables that contain small cells, zeros and totals. Your exercise builds that function.
+
+Do not tell readers which cells were primary and which were complementary. With k = 5, suppose B = 1, C = 5 and D = 30. B is primary and C is secondary. A reader who knows those labels, the total of 36 and your rule can work out that B + C = 6, so B = 1 and C = 5. A label such as "fewer than 5" on B alone gives the same clue. Show every hidden cell as "suppressed".`,
           keyTerms: [
             {
               term: "Primary suppression",
@@ -3707,7 +3736,9 @@ Return a new array in the **same order**, each item \`{ label, count, status }\`
 2. **Complementary**: if at least one cell is primary-suppressed, keep adding the **smallest** remaining shown cell with \`count > 0\` (the first one if tied) as \`status: "secondary"\`, until at least two cells are suppressed **and** the suppressed counts add up to at least \`k\`.
 3. **Fallback**: if no non-zero shown cell is left before rule 2 is met, mark every remaining shown cell (these are zeros) as \`"secondary"\` too, so no hidden value can be worked out from the total.
 4. Every other cell has \`status: "shown"\`.
-5. Suppressed cells must have \`count: null\` in the output, so the value is never sent.`,
+5. Suppressed cells must have \`count: null\` in the output, so the value is never sent.
+
+The \`status\` field is for your tests and server logs only. Before data goes to a browser or export, replace \`"primary"\` and \`"secondary"\` with one label, \`"suppressed"\`, because the difference can reveal hidden values.`,
             starter: `function suppressCells(cells, k) {
   return cells.map((c) => ({ label: c.label, count: c.count, status: "shown" }));
 }`,
@@ -3854,7 +3885,7 @@ JOIN courses c ON c.id = e.course_id
 GROUP BY c.code;
 \`\`\`
 
-A \`CASE\` with no \`ELSE\` returns \`NULL\`, so suppressed groups carry no value. The front end shows "fewer than 3 graded learners" for those rows. Remember the previous lesson: if this table also publishes a total, complementary suppression is still needed.
+A \`CASE\` with no \`ELSE\` returns \`NULL\`, so suppressed groups carry no value. The front end shows "suppressed" for those rows. Remember the previous lesson: if this table also publishes a total, complementary suppression is still needed.
 
 :::warning Filtering too late
 Applying the threshold in application code after fetching every group's value. The values have then left the database, can appear in logs and caches, and depend on every caller remembering the rule. Put the rule in the query or in a database view that analysts are required to use.
@@ -4379,14 +4410,14 @@ HAVING ____ >= 3;`,
             prompt: "Which statements about differential privacy are correct? Select all that apply.",
             options: [
               "It is a property of the mechanism that produces releases, not of a dataset",
-              "Rounding and clamping a DP output weakens its guarantee",
+              "Rounding or clamping its output afterwards does not weaken the guarantee",
               "Adding noise once makes every later query on the data private",
               "A smaller ε gives more accurate releases",
             ],
-            answers: [0],
+            answers: [0, 1],
             feedback: [
               "Correct: DP describes how outputs are produced.",
-              "Post-processing does not weaken the guarantee.",
+              "Correct: this is the post-processing property. Further work on a released value cannot reveal more about the data.",
               "Each new noisy release spends more budget, and ε values for the same people add up under sequential composition.",
               "Smaller ε means more noise: stronger privacy and less accurate releases.",
             ],
@@ -4612,7 +4643,7 @@ A **retention schedule** states, for each type of record, how long it is kept, w
 | Raw clickstream events | 90 days | Debugging and building weekly aggregates | Delete |
 | Weekly per-learner activity summaries | End of academic year | Tutor support during the year | Delete |
 | Early-warning flags | End of academic year | Support conversations | Delete |
-| Suppressed course-level aggregates | 3 years | Course evaluation and improvement | Keep, as they are not personal data if properly aggregated |
+| Suppressed course-level aggregates | 3 years | Course evaluation and improvement | Review: delete, or keep longer only if confirmed anonymous |
 | Access audit logs | 2 years | Accountability and investigations | Delete |
 
 These periods are Larkspur's policy choices for illustration. Your organisation's legal, records-management and data protection staff set the real ones.
@@ -4684,7 +4715,7 @@ Return \`{ keep, remove, review }\`, three arrays of record ids in input order:
   for (const r of records) {
     if (r.legalHold === true) {
       result.keep.push(r.id);
-    } else if (!(r.type in schedule)) {
+    } else if (!Object.hasOwn(schedule, r.type)) {
       result.review.push(r.id);
     } else {
       const age = Math.floor((Date.parse(today) - Date.parse(r.createdAt)) / DAY_MS);
@@ -4711,9 +4742,13 @@ Return \`{ keep, remove, review }\`, three arrays of record ids in input order:
                 name: "sends unscheduled record types to review",
                 check: "JSON.stringify(applyRetention([{ id: \"x1\", type: \"mystery-export\", createdAt: \"2026-11-30\" }, { id: \"x2\", type: \"raw-event\", createdAt: \"2026-11-30\" }], { \"raw-event\": 90 }, \"2026-12-01\")) === JSON.stringify({ keep: [\"x2\"], remove: [], review: [\"x1\"] })",
               },
+              {
+                name: "treats inherited names such as constructor as unscheduled",
+                check: "applyRetention([{ id: \"x3\", type: \"constructor\", createdAt: \"2020-01-01\" }], { \"raw-event\": 90 }, \"2026-12-01\").review[0] === \"x3\"",
+              },
             ],
             hints: [
-              "Check the legal hold first, then whether the type exists in the schedule, then the age.",
+              "Check the legal hold first, then whether the type exists in the schedule with Object.hasOwn (not `in`), then the age.",
               "Date.parse on a date-only ISO string gives milliseconds since 1970 in UTC; divide the difference by 86,400,000.",
               "Use > rather than >= so a record exactly at the limit is kept.",
             ],
@@ -4894,10 +4929,10 @@ Two details make the rules robust. First, look up the roster with an **own-prope
 
 ## What goes in the log entry
 
-Record the **actor**, their **role**, the **action**, the **resource**, the **learner reference**, the **declared purpose** and the **decision**. Record the learner as a reference or pseudonym, never as the record itself. The request may arrive with the flag, the grade or the notes attached; none of that belongs in the log. Denied attempts are the most important entries of all: they are how a review spots a tutor browsing other groups or a misconfigured role.
+Record the **actor**, their **role**, the **action**, the **resource**, the **learner reference**, the **declared purpose**, the **decision** and the **time**. Pass the time into the function as \`now\`, so that tests give the same result on every run. Record the learner as a reference or pseudonym, never as the record itself. The request may arrive with the flag, the grade or the notes attached; none of that belongs in the log. Denied attempts are the most important entries of all: they are how a review spots a tutor browsing other groups or a misconfigured role.
 
 :::example Worked example: a denied request
-Tutor t-07 teaches group B. A request arrives for learner-0042, who is in group A, to view the at-risk flag "for support". The function finds that learner-0042 is not in t-07's group and refuses. It returns \`allowed: false\` and a log entry naming t-07, the tutor role, the view action, the flag resource, learner-0042, the purpose "for support" and the denial. The flag's value never appears in the entry. The weekly access review later asks t-07's manager whether the request made sense.
+Tutor t-07 teaches group B. A request arrives for learner-0042, who is in group A, to view the at-risk flag "for support". The function finds that learner-0042 is not in t-07's group and refuses. It returns \`allowed: false\` and a log entry naming t-07, the tutor role, the view action, the flag resource, learner-0042, the purpose "for support", the denial and the time. The flag's value never appears in the entry. The weekly access review later asks t-07's manager whether the request made sense.
 :::
 
 :::warning Common mistake
@@ -4921,19 +4956,19 @@ Write tests for the refusals as well as the grants: a tutor viewing their own tu
             type: "code",
             language: "javascript",
             title: "Deny, log, never copy",
-            prompt: `Implement \`canAccess(user, request, roster)\` for Larkspur's tutor dashboard.
+            prompt: `Implement \`canAccess(user, request, roster, now)\` for Larkspur's tutor dashboard. \`now\` is an ISO timestamp string.
 
 - \`user\` is \`{ id, role }\`. \`request\` is \`{ learnerRef, resource, purpose }\` and may also carry a \`record\` with the learner's data. \`roster\` maps each tutor's id to an array of the learner references in their group.
 - Allow a \`"tutor"\` only if \`roster\` has an **own** entry for the tutor's id that includes \`request.learnerRef\`. Allow a \`"learner"\` only if \`user.id === request.learnerRef\`. Refuse every other role.
 - Refuse any request whose \`purpose\` is missing or blank.
-- Return \`{ allowed, logEntry }\`, where \`logEntry\` is \`{ actor, role, action: "view", resource, learnerRef, purpose, allowed }\`. The log entry must never contain the record or any of its contents.`,
-            starter: `function canAccess(user, request, roster) {
+- Return \`{ allowed, logEntry }\`, where \`logEntry\` is \`{ actor, role, action: "view", resource, learnerRef, purpose, allowed, at }\`, with \`at\` set to \`now\`. The log entry must never contain the record or any of its contents.`,
+            starter: `function canAccess(user, request, roster, now) {
   // 1. Work out the purpose; refuse if it is missing or blank
   // 2. Decide: tutors see their own group, learners see themselves, everyone else is refused
   // 3. Build the log entry from the request's reference fields, never from request.record
   return { allowed: false, logEntry: {} };
 }`,
-            solution: `function canAccess(user, request, roster) {
+            solution: `function canAccess(user, request, roster, now) {
   const purpose = typeof request.purpose === "string" ? request.purpose.trim() : "";
   let allowed = false;
   if (purpose) {
@@ -4951,6 +4986,7 @@ Write tests for the refusals as well as the grants: a tutor viewing their own tu
     learnerRef: request.learnerRef,
     purpose,
     allowed,
+    at: now,
   };
   return { allowed, logEntry };
 }`,
@@ -4966,6 +5002,10 @@ Write tests for the refusals as well as the grants: a tutor viewing their own tu
               {
                 name: "a refusal is still logged with actor, learner and decision",
                 check: "(() => { const r = canAccess({ id: \"t-07\", role: \"tutor\" }, { learnerRef: \"learner-0099\", resource: \"flag\", purpose: \"support\" }, { \"t-07\": [\"learner-0042\"] }); const e = r.logEntry; return e.actor === \"t-07\" && e.role === \"tutor\" && e.action === \"view\" && e.resource === \"flag\" && e.learnerRef === \"learner-0099\" && e.purpose === \"support\" && e.allowed === false; })()",
+              },
+              {
+                name: "the log entry records when the access was requested",
+                check: "canAccess({ id: \"t-07\", role: \"tutor\" }, { learnerRef: \"learner-0099\", resource: \"flag\", purpose: \"support\" }, { \"t-07\": [\"learner-0042\"] }, \"2026-12-01T09:00:00Z\").logEntry.at === \"2026-12-01T09:00:00Z\"",
               },
               {
                 name: "the log entry never contains the record's contents",
@@ -4996,7 +5036,7 @@ Write tests for the refusals as well as the grants: a tutor viewing their own tu
               scenario: "A tutor asks the dashboard for the at-risk flag of a learner who is not in their tutor group. The access function refuses the request.",
               prompt: "What should the access function write to the audit log?",
               options: [
-                "An entry naming the tutor, learner reference, resource, purpose and the refusal",
+                "An entry with the tutor, learner reference, resource, purpose, time and refusal",
                 "Nothing, because the refusal means no data was disclosed",
                 "A copy of the requested record, so reviewers can see exactly what was at risk",
                 "An entry once the same tutor has been refused three times in one day",
@@ -5008,7 +5048,7 @@ Write tests for the refusals as well as the grants: a tutor viewing their own tu
                 "Copying the record into the log creates a second, often less protected, copy of learner data.",
                 "Waiting for repeats hides single attempts that a review should see; log every decision.",
               ],
-              explain: "Log every access decision, granted or refused, with actor, role, action, resource, learner reference, purpose and outcome, and never the record's contents.",
+              explain: "Log every access decision, granted or refused, with actor, role, action, resource, learner reference, purpose, time and outcome, and never the record's contents.",
             },
           ],
           takeaways: [
@@ -5360,7 +5400,7 @@ If a proposed panel has no decision or no audience, drop it. If it needs individ
 :::example Worked example: one panel, before and after
 **Before:** "Engagement leaderboard": all 180 learners ranked by minutes active, colour-coded red to green, visible to all staff, updated hourly.
 
-**After:** "Weekly submissions" for the course team: the percentage of learners who submitted each assignment on time, per tutorial group, with groups of fewer than 5 shown as "fewer than 5 learners", a text summary such as "Week 6: 82% on time (about 148 of 180), down from 90% in week 5", and a link to "how this is calculated". Tutors separately see only their own tutees who have missed two or more deadlines, with a suggested supportive message.
+**After:** "Weekly submissions" for the course team: the percentage of learners who submitted each assignment on time, per tutorial group, with groups of fewer than 5, and any further groups hidden to protect them, all shown as "suppressed for privacy", a text summary such as "Week 6: 82% on time (about 148 of 180), down from 90% in week 5", and a link to "how this is calculated". Tutors separately see only their own tutees who have missed two or more deadlines, with a suggested supportive message.
 
 The redesign answers the actual teaching question, which is whether learners are keeping up, without ranking anyone.
 :::
@@ -5401,7 +5441,7 @@ Write the dashboard specification as a table of panels with question, decision, 
                 category: "Privacy-aware",
               },
               {
-                text: "Label suppressed cells \"fewer than 5 learners\" in text that screen readers announce",
+                text: "Label every hidden cell \"suppressed for privacy\" in text that screen readers announce",
                 category: "Privacy-aware",
               },
               {
@@ -5475,7 +5515,7 @@ Write the dashboard specification as a table of panels with question, decision, 
 - **Performance by group.** Does the model make more errors, or different kinds of errors, for some groups?
 - **Use and safeguards.** Who sees the output, what they may and may not do with it, and how learners can contest it.
 - **Legal context.** Under EU GDPR Article 22, decisions based solely on automated processing with legal or similarly significant effects carry specific restrictions and safeguards; in the UK, the Data (Use and Access) Act 2025 replaced Article 22 with Articles 22A to 22D from 5 February 2026. A human-in-the-loop design keeps the model's output as one input into a human decision.
-- **EU AI Act.** An AI system that evaluates learning outcomes, or steers learning with them, is listed as high-risk in Annex III, point 3, of the AI Act (Regulation (EU) 2024/1689), which brings duties such as risk management, data governance, human oversight and documentation. Inferring learners' emotions in an education institution is prohibited by Article 5(1)(f), except for medical or safety reasons. Ask your legal adviser whether your model is in scope and which application dates apply now.
+- **EU AI Act.** An AI system that evaluates learning outcomes, or steers learning with them, is listed as high-risk in Annex III, point 3, of the AI Act (Regulation (EU) 2024/1689), which brings duties such as risk management, data governance, human oversight and documentation. Inferring learners' emotions in an education institution is prohibited by Article 5(1)(f), except for medical or safety reasons. The prohibition has applied since 2 February 2025; the Annex III high-risk requirements apply from 2 December 2027. Ask your legal adviser whether your model is in scope.
 - **Monitoring.** How performance and fairness will be checked each term, and what triggers a pause.
 
 ## Auditing for unequal error
@@ -5517,7 +5557,7 @@ function rates(rows) {
 
 When groups have different underlying rates of needing support, it is generally not possible to equalise every fairness metric at once. Teams must decide which errors matter most in their context, for example avoiding stigmatising false positives, and document that choice. Small groups make rates unstable, so report group sizes and treat differences in tiny groups with caution.
 
-Auditing for bias may itself require processing data about protected characteristics, some of it special category data. Recording a reason in the DPIA is not enough on its own: the Article 9(1) prohibition still applies, so the processing needs one of the Article 9(2) conditions. In the UK, the Data Protection Act 2018 sets out conditions such as "equality of opportunity or treatment" (Schedule 1, paragraph 8), which covers data on racial or ethnic origin, religious or philosophical beliefs, health and sexual orientation. In the EU, Article 10(5) of the AI Act lets providers of high-risk AI systems exceptionally process special category data for bias detection and correction, under strict conditions. Which condition fits is a question for your data protection officer. Record it in the DPIA, keep the audit data under strict access control and separate from the operational model, and use the minimum data the audit needs.
+Auditing for bias may itself require processing data about protected characteristics, some of it special category data. Recording a reason in the DPIA is not enough on its own: the Article 9(1) prohibition still applies, so the processing needs one of the Article 9(2) conditions. In the UK, the Data Protection Act 2018 sets out conditions such as "equality of opportunity or treatment" (Schedule 1, paragraph 8), which covers data on racial or ethnic origin, religious or philosophical beliefs, health and sexual orientation. In the EU, Article 4a of the AI Act, added by Regulation (EU) 2026/1744 in place of the old Article 10(5), lets providers and deployers of AI systems exceptionally process special category data for bias detection and correction, only where strictly necessary and under strict conditions. Which condition fits is a question for your data protection officer. Record it in the DPIA, keep the audit data under strict access control and separate from the operational model, and use the minimum data the audit needs.
 
 :::warning Common mistake
 Removing protected characteristics from the model's inputs and declaring it fair. Other features can act as proxies, and without group data you cannot even measure whether the model treats groups differently. "Fairness through unawareness" is not an audit.
@@ -5741,17 +5781,17 @@ function maxGap(audit, metric) {
               options: [
                 "Differential privacy protects a dataset once noise has been added to it",
                 "Consent is usually the strongest lawful basis for compulsory analytics",
-                "A k-anonymous table is guaranteed to be anonymous",
+                "An opt-out serves the right to object, but it is not the same as consent",
                 "Purpose comes first and drives minimisation, access, retention and transparency",
               ],
-              answers: [3],
+              answers: [2, 3],
               feedback: [
                 "Differential privacy is a property of the mechanism that produces releases, and its guarantee depends on the unit of privacy, ε and budget accounting. It is not a state a dataset reaches.",
                 "The course argues the opposite: where learners depend on the institution, consent is often not freely given, so another basis is usually more appropriate.",
-                "k-anonymity is one measurable property with known limits, not a guarantee of anonymity.",
+                "Correct: offering an opt-out is good practice, but it does not make processing consent-based.",
                 "Correct: every control in the course depends on a declared purpose.",
               ],
-              explain: "Purpose drives everything; consent is often a weak basis where learners depend on the institution; k-anonymity reduces risk without guaranteeing anonymity; DP is a property of a release mechanism and depends on its parameters.",
+              explain: "Purpose drives everything; consent is often a weak basis where learners depend on the institution; an opt-out is not consent; DP is a property of a release mechanism and depends on its parameters.",
             },
           ],
           takeaways: [
@@ -5841,13 +5881,12 @@ const fpr = neg.filter((r) => ____).length / neg.length;`,
             type: "order",
             prompt: "Order the steps for designing a privacy-aware dashboard panel.",
             items: [
-              "Write the question and the decision it informs",
-              "Name the audience and their role",
+              "Write the question, the decision it informs and who makes it",
               "Choose the minimum data and the aggregation level",
               "Apply suppression, uncertainty labels and accessibility rules",
               "Review the panel against the DPIA and test it with synthetic data",
             ],
-            explain: "Start from the question and audience, minimise data, apply protective presentation rules, then review and test.",
+            explain: "Start from the question and who it serves, minimise data, apply protective presentation rules, then review and test.",
           },
           {
             type: "short",
@@ -5901,7 +5940,7 @@ This is a design and engineering exercise, not legal advice. Where a legal quest
         checks: [
           "Each purpose names a decision, an audience and its fields",
           "The unjustified-field check fails when you add a field with no purpose",
-          "The data-flow diagram marks every trust boundary and every boundary-crossing flow has an agreement or is removed",
+          "The data-flow diagram marks every trust boundary and every personal-data flow to another organisation has an agreement or is removed",
         ],
       },
       {
@@ -6022,7 +6061,7 @@ This is a design and engineering exercise, not legal advice. Where a legal quest
         },
       },
     ],
-    estimatedMinutes: 780,
+    estimatedMinutes: 1200,
     stretch: [
       "Add a differential privacy layer to the course-team panels with a documented ε per release, a term budget and cached releases, and compare utility with plain suppression",
       "Simulate a differencing attack on your own dashboard filters and redesign the filter options to prevent it",
@@ -6131,14 +6170,15 @@ This is a design and engineering exercise, not legal advice. Where a legal quest
       {
         type: "debug",
         language: "javascript",
-        prompt: "This check should return fields with no declared purpose, but it returns every field. Click the faulty line.",
-        code: `function unjustified(fields, purposes) {
-  const used = new Set(purposes.flatMap((p) => p.fields));
-  return fields.filter((f) => used.has(f) || true);
+        prompt: "A group may be shown when it has at least k learners, but a group of exactly k is being hidden. Click the faulty line.",
+        code: `function visibleGroups(groups, k) {
+  return groups
+    .filter((g) => g.learners > k)
+    .map((g) => g.name);
 }`,
         answerLine: 3,
-        fix: "  return fields.filter((f) => !used.has(f));",
-        explain: "The condition `used.has(f) || true` is always true, so every field is returned. Keep only fields that are not in the used set.",
+        fix: "    .filter((g) => g.learners >= k)",
+        explain: "The policy suppresses groups smaller than k, so a group of exactly k may be shown. `>` is one too strict; `>=` matches the rule.",
       },
       {
         type: "order",
@@ -6190,15 +6230,10 @@ This is a design and engineering exercise, not legal advice. Where a legal quest
         explain: "k-anonymity prevents singling out a row, not learning a value shared by a whole class. l-diversity, which requires variety in sensitive values within each class, addresses homogeneity.",
       },
       {
-        type: "code",
-        language: "sql",
-        prompt: "Complete the clause so that only courses with at least 5 graded learners are published.",
-        code: `SELECT course_id, ROUND(AVG(grade), 1)
-FROM enrollments
-GROUP BY course_id
-____ COUNT(grade) >= 5;`,
-        accept: ["HAVING", "having"],
-        explain: "HAVING filters groups after aggregation, so it enforces minimum group sizes on aggregated results.",
+        type: "fill",
+        prompt: "Recovering one learner's value by subtracting two overlapping published totals is called a ____ attack.",
+        accept: ["differencing", "difference"],
+        explain: "In a differencing attack, two totals that each look safe are subtracted to isolate a small group or one person.",
       },
       {
         type: "single",

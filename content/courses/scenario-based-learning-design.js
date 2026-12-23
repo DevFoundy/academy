@@ -735,12 +735,11 @@ Many teams use the parts table as a review template. A subject expert can check 
             prompt: "Put the steps for rewriting a recall question as a decision in context in order.",
             items: [
               "Find the moment on the job when the knowledge is used",
-              "Add the context that makes the decision hard",
-              "Ask for an action rather than a fact",
+              "Turn that moment into a situation that asks for an action, with the context that makes it hard",
               "Write options based on what real people do",
               "Plan the consequence of each option",
             ],
-            explain: "Start from the real moment, add what makes it difficult, ask for action, then build realistic options and their consequences.",
+            explain: "Start from the real moment, turn it into a situation that asks for action under real pressures, then build realistic options and their consequences.",
           },
           {
             type: "fill",
@@ -1181,14 +1180,14 @@ Many teams keep the inventory as a shared spreadsheet and ask subject experts to
                 "Delete the row, because rudeness is never acceptable and so it needs no scenario practice.",
                 "Leave it as it is; the mistake is clear enough for writers to work from.",
                 "Make the decision specific and record a real, tempting mistake with its motive.",
-                "Add a second mistake: \"being very rude\".",
+                "Add a second mistake, such as \"not saying sorry to the customer\".",
               ],
               answer: 2,
               feedback: [
                 "The decision may well matter; the row just needs real content.",
                 "A mistake with no motive makes a straw-man option.",
                 "Correct: a specific moment and a mistake with a believable motive make a plausible option.",
-                "This adds another implausible option rather than a real one.",
+                "Another general mistake with no motive leaves the row just as hard to write from.",
               ],
               explain: "Every row needs a specific decision and a mistake people are genuinely tempted to make, with a stated motive.",
             },
@@ -1400,16 +1399,16 @@ Mini-scenarios are widely used to replace recall items in end-of-module quizzes,
             - **The rationale names the cue** the learner had to notice.`,
             modelAnswer: `**Mini-scenario.** It is 8.15 a.m. at Brookside Dental. A caller says: "Hi, I need to move Leo Grant's check-up to next week. I'm his stepdad, Mark." Leo's record lists only his mother as a contact. What do you say?
 
-            - "No problem, Mark. How does Tuesday at 4 look?"
-            - "Sorry, I can only change it with someone on Leo's record. Could his mum call us, or add you?" (best)
-            - "Can you confirm Leo's date of birth? Then I'll move it."
-            - "I'll move it, and I'll text his mum so she knows."
+            - "No problem, Mark. I've found Leo's check-up, so shall we move it to Tuesday at 4 next week?"
+            - "Sorry, Mark, you're not on Leo's record. Could his mum ring us, either to move it or to add you?" (best)
+            - "Sorry, Mark, just to check: what's Leo's date of birth? If it matches, I'll move it now."
+            - "I can move it to next week for you now, and then I'll text his mum so that she knows about it."
 
             **Why it is best:** the cue is the record. Mark is not on it, so the booking stays as it is, and the receptionist gives him a way forward.
 
             **Variation 1:** Mark is listed on Leo's record. Moving the appointment straight away is now best; the relationship never mattered, the record did.
 
-            **Variation 2:** the caller is Leo's mother, but she also asks you to send his treatment notes to a new email address. Moving the appointment is fine, but the notes request now needs the practice's identity check first, because it involves personal data.`
+            **Variation 2:** Mark asks only what time the check-up is, not to move it. The same kind of reply is still best (decline and offer a route through his mum), now because appointment details are personal information.`
           },
           check: [
             {
@@ -2015,7 +2014,7 @@ Designers often keep a **cast list** for a whole course, so that names, roles an
 
 | Problem | Example | Fix |
 |---|---|---|
-| Policy language | "I understand your frustration regarding the outage." | Use words people say: "Sorry, that's a rubbish start to your morning." |
+| Policy language | "I understand your frustration regarding the outage." | Use words people say: "Sorry, that's a bad start to your morning." |
 | Long speeches | A character explains their whole situation in one paragraph | Break it up; let the learner ask, and reveal details in reply |
 | Exposition dumps | "As you know, Dave, we've had three outages this month." | Show the history through what people do or refer to naturally |
 | Everyone sounds the same | Customer, manager and colleague share one formal voice | Give each character a manner from their sketch |
@@ -2049,9 +2048,13 @@ When the decision is what to say, write each option as the words the learner wou
 > Caller (Sofia, finance team): Hi, sorry, quick one. I had an email saying my password expires today and I needed to click a link to keep it. It looked a bit off? I... actually already clicked it. And typed my password. Is that bad?
 >
 > Options:
+>
 > (a) "No problem, as long as you didn't download anything you're fine. Just delete the email."
-> (b) "Thanks for calling straight away, that really helps. Let's change your password together now, and then I'll check your account for anything unusual."
+>
+> (b) "Thanks for calling. Let's change your password now. I'll check your account and tell security."
+>
 > (c) "You really shouldn't click links like that. Did you not do the security training?"
+>
 > (d) "OK, I'll log a ticket for the security team and they'll be in touch."
 
 The rewrite hides the crucial detail, "I already clicked it", inside natural speech, so learners must notice it. Each option is something a real service desk analyst might say: reassuring but wrong, effective, blaming, or slow.
@@ -2083,9 +2086,11 @@ Many designers ask a subject expert, or better, a frontline practitioner, to rea
             title: "Rewrite a stilted script as natural dialogue",
             prompt: `This draft exchange is for a scenario that trains hotel front-desk staff to handle a room complaint. Rewrite it as natural dialogue, moving it to a context you know, such as a library, a GP surgery or a gym reception, if you prefer.
 
-            > Guest: "I wish to express my dissatisfaction regarding the allocation of my room, which is adjacent to the lift shaft."
-            > Receptionist: "I understand your frustration and I acknowledge the inconvenience caused to you."
-            > Guest: "As you are aware, I specifically requested a quiet room when I made my booking three weeks ago."
+> Guest: "I wish to express my dissatisfaction regarding the allocation of my room, which is adjacent to the lift shaft."
+>
+> Receptionist: "I understand your frustration and I acknowledge the inconvenience caused to you."
+>
+> Guest: "As you are aware, I specifically requested a quiet room when I made my booking three weeks ago."
 
             1. Rewrite the three lines so that each sounds like something a real person would say when tired or annoyed.
             2. Hide one detail the learner must notice inside the guest's words, instead of stating it in the setting.
@@ -2099,7 +2104,10 @@ Many designers ask a subject expert, or better, a frontline practitioner, to rea
             - **The receptionist's line is a real choice point**, not scripted empathy that answers the question for the learner.
             - **The rewrite keeps the same situation and decision**, so the scenario still practises what it set out to.`,
             modelAnswer: `> Guest: "Hi, sorry, room 214? It's right by the lift. It's been clanking since we got in."
-            > Guest (before you can reply): "I put a note on the booking. Quiet room. My son's got exams tomorrow."
+>
+> Receptionist: "Oh, right by the lift? Sorry about that. Let me have a look."
+>
+> Guest: "I put a note on the booking. Quiet room. My son's got exams tomorrow."
 
             **Decision prompt:** What do you say?
 
@@ -2130,14 +2138,14 @@ Many designers ask a subject expert, or better, a frontline practitioner, to rea
               prompt: "Why might a designer hide a key detail inside natural dialogue rather than stating it in the scenario's setting?",
               options: [
                 "To make the scenario longer and so more realistic.",
-                "To trick learners into failing so they remember the lesson.",
+                "To make the item harder, so fewer learners get it right first time.",
                 "Because noticing it in conversation is part of the skill.",
                 "Because a scenario's setting should never contain details.",
               ],
               answer: 2,
               feedback: [
                 "Length is not the purpose.",
-                "The aim is realistic practice, not trickery; the detail is there to be found.",
+                "Difficulty should come from the judgement, not from hiding things; the detail is there to be found.",
                 "Correct: at work, important details often arrive in passing, and learners must catch them.",
                 "Settings can hold details; the choice depends on what needs practising.",
               ],
@@ -2203,10 +2211,10 @@ A parent emails a Year 8 form tutor, angry that her son was given a detention fo
 
 Options 1, 2 and 4 are implausible; any learner can eliminate them. The revised set uses real mistakes teachers described in interviews:
 
-1. Reply straight away, attaching the full lateness record, to show the detention is justified. *(Motive: proving fairness.)*
-2. Thank her, acknowledge the frustration, explain briefly why lateness is recorded, and offer a short call to check the bus times together. *(Best.)*
-3. Cancel the detention to keep the peace while you look into it. *(Motive: avoiding conflict.)*
-4. Forward the email to the head of year and ask them to reply. *(Motive: not wanting to say the wrong thing.)*
+1. Thank her and attach the full lateness record, so she can see for herself why it was fair. *(Motive: proving fairness.)*
+2. Thank her, say why lateness is recorded, and offer a short call to go through the bus times. *(Best.)*
+3. Thank her and cancel the detention for now, while you find out what happened with the bus. *(Motive: avoiding conflict.)*
+4. Thank her and forward the email to the head of year, saying they will reply to her soon. *(Motive: not wanting to say the wrong thing.)*
 
 All four are things a reasonable tutor might do, and each leads to a different, realistic consequence.
 :::
@@ -2269,12 +2277,12 @@ Designers often ask a subject expert to rank every option from best to worst wit
             - **Options are parallel**: similar length, similar politeness and the same level of detail, so the best one cannot be spotted by its form.
             - **No option repeats a keyword** from the policy or the course.
             - **The rationale explains the trade-off**: why the expert move protects the customer and the driver even though it costs time.`,
-            modelAnswer: `- "Could you ask your mum to come down? I can wait a minute." If nobody comes, leave a card and take the parcel back. (best)
-            - "Can you sign here for me? It's for your house anyway." (motive: the parcel is for that address and the round is behind)
-            - Leave the parcel on the step, photograph it and mark it delivered. (motive: avoids a return trip, and many parcels are left like this)
-            - Knock next door and leave it with the neighbour. (motive: feels helpful and keeps the parcel safe)
+            modelAnswer: `- "Could you ask your mum to come down? If she can't, I'll take it back and leave a card." (best)
+            - "Can you write your name here for me? It's for your house, so your mum won't mind at all." (motive: the parcel is for that address and the round is behind)
+            - "I'll pop it just inside the door and mark it delivered, so your mum gets it today, all right?" (motive: avoids a return trip, and many parcels are left like this)
+            - "I'll leave it with your neighbour next door. Can you tell your mum that it's waiting there?" (motive: feels helpful and keeps the parcel safe)
 
-            **Debrief rationale:** a signature parcel needs an adult to take responsibility for it. Waiting briefly gives the customer the best chance of getting it today; leaving a card protects you if it goes missing. The other options all get the parcel off the van, but each leaves you, not the customer, answerable for it.`
+            **Debrief rationale:** a signature parcel needs an adult to take responsibility for it. Asking for the mum gives the customer the best chance of getting it today. If she can't come, keeping the parcel means it can't go missing, and the card tells her how to get it. The other options all get the parcel off the van, but each leaves you, not the customer, answerable for it.`
           },
           check: [
             {
@@ -2300,19 +2308,19 @@ Designers often ask a subject expert to rank every option from best to worst wit
               type: "single",
               prompt: "Which wrong option is most likely to tempt a well-meaning new support worker?",
               options: [
-                "Refusing to speak to the client until their manager arrives",
+                "Reading out the official guidance word for word when they ask",
                 "Filling in the client's benefit form for them to save time",
-                "Laughing at the client's question about the form",
-                "Leaving the building without telling anyone where they've gone",
+                "Passing the client to another team as soon as a form comes up",
+                "Asking the client to come back once they have done the form",
               ],
               answer: 1,
               feedback: [
-                "Hardly anyone would do this, so it is not tempting.",
+                "This is the rule-follower's mistake. It is accurate, but it is cold, so it appeals more to someone worried about being wrong than to someone keen to help.",
                 "Correct: it is a \"good intention, wrong action\" mistake: kind and efficient, but it reduces the client's independence and understanding.",
-                "This is implausible for a well-meaning worker.",
-                "This is implausible and not a decision about the client.",
+                "This is the avoider's mistake. It tempts someone unsure of the form, but it hands the client on rather than helping them.",
+                "This respects the client's independence but leaves them without support, so it feels less like helping than doing the form for them.",
               ],
-              explain: "The most tempting mistakes come from good intentions or real pressures, not from bad character.",
+              explain: "All four are real mistakes, but a well-meaning worker is most tempted by the one that feels most like helping.",
             },
           ],
           takeaways: [
@@ -2338,14 +2346,14 @@ Designers often ask a subject expert to rank every option from best to worst wit
             options: [
               "Give Gary a goal and a pressure, such as a raised shift target.",
               "Change his name to something more neutral so nobody is offended.",
-              "Make him lazier so the decision about him is clearer for learners.",
+              "Keep the trait, but add a friendly detail such as his love of music.",
               "Remove Gary and describe the corner-cutting without a character.",
             ],
             answer: 0,
             feedback: [
               "Correct: a motive turns a caricature into a person whose behaviour the learner must understand and address.",
               "The name is not the problem; the lack of motive is.",
-              "Exaggeration makes the caricature worse.",
+              "A friendly detail makes him more likeable, but still does not explain why he cuts corners.",
               "Removing the person removes the cues the learner needs.",
             ],
             explain: "Characters need goals and pressures that explain their behaviour.",
@@ -2374,15 +2382,15 @@ Designers often ask a subject expert to rank every option from best to worst wit
             prompt: "Which revision best follows the dialogue guidelines?",
             options: [
               "\"Good afternoon. Please note my child's peanut allergy, as previously stated on the registration form.\"",
-              "\"Quick thing, did the new staff hear about Zara's peanut allergy? I saw flapjacks on the snack table.\"",
-              "\"I AM VERY ANGRY ABOUT THE PEANUTS AND I WANT TO SPEAK TO THE MANAGER RIGHT NOW.\"",
+              "\"Quick thing, did the new staff hear about Zara's peanut allergy? I saw peanut biscuits on the snack table.\"",
+              "\"Hi, just checking you're all careful about Zara and peanuts? I do worry about it, you know.\"",
               "Remove the dialogue and state the allergy in the setting so nobody can miss it.",
             ],
             answer: 1,
             feedback: [
               "Still policy language, just shorter.",
-              "Correct: it sounds like a parent, uses short natural speech and reveals the cue (the flapjack) the learner must act on.",
-              "Shouting makes the parent a caricature and loses the useful detail.",
+              "Correct: it sounds like a parent, uses short natural speech and reveals the cue (the biscuits) the learner must act on.",
+              "It sounds like speech, but it gives no detail the learner must notice or act on.",
               "This removes the chance to notice the cue in conversation.",
             ],
             explain: "Natural dialogue is short, conversational and reveals important details the way they arrive in real life.",
@@ -2844,14 +2852,14 @@ Structure work usually runs in this order:
                 "Hide the fact that paths converge by using different background images.",
                 "Let earlier choices change what learners see there and in the ending.",
                 "Avoid convergence entirely and write a separate branch for every option.",
-                "Tell learners that all choices are equally good.",
+                "Show a running score there, so that learners can see their progress.",
               ],
               answer: 1,
               feedback: [
                 "Decoration does not make choices matter.",
                 "Correct: characters' reactions and endings can still reflect earlier choices.",
                 "Avoiding convergence brings back branch explosion.",
-                "That would be untrue and would undermine the practice.",
+                "A score reports progress, but the story still ignores what the learner did.",
               ],
               explain: "Convergence controls where the story goes; carried-over effects show that choices mattered.",
             },
@@ -2916,11 +2924,54 @@ The debrief lists the learner's three choices with the customer's reaction to ea
 
 ## Building state in a tool
 
-Twine is a free tool for branching stories, and its default story format, Harlowe, holds state in variables. A six-passage prototype of the renewal call needs three commands (Harlowe 3 syntax):
+Twine is a free tool for branching stories, and its default story format, Harlowe, holds state in variables. Here is a short, complete version of the renewal call in six passages (Harlowe 3 syntax). Each \`::\` line is a passage's name, not text to type in.
 
-- In the first passage, \`(set: $trust to 2)\` sets the starting value, and links such as \`[[Ask about their goals->Goals]]\` lead to the next passages.
-- In each choice passage, \`(set: $trust to it + 1)\` or \`(set: $trust to it - 1)\` changes the value.
-- In the passage where paths converge, \`(if: $trust >= 3)[We'd like to stay.](else:)[The price needs to work.]\` shows the line that matches the state, followed by links to the endings.
+\`\`\`text
+:: Start
+(set: $trust to 2)
+Ines: "The renewal price is higher than I expected."
+[["What does your team use it for most?"->Goals]]
+[["I can take 15% off if you renew today."->Discount]]
+
+:: Goals
+(set: $trust to it + 1)
+Ines: "Scheduling, mostly. It saves us hours every week."
+[["Shall we look at what those hours are worth?"->Price]]
+[["Good to hear. Would 15% off help you decide?"->Discount]]
+
+:: Discount
+(set: $trust to it - 1)
+Ines: "Oh. So was the first price not the real one?"
+[["Fair question. Let's talk about the price."->Price]]
+
+:: Price
+(if: $trust >= 3)[Ines: "We'd like to stay. Can you help us get more out of it?"]
+(else-if: $trust is 2)[Ines: "We're open to renewing, but the price needs to work."]
+(else:)[Ines: "To be honest, we're looking at alternatives."]
+[[See what happens->Ending]]
+
+:: Ending
+(if: $trust >= 3)[Ines renews at full price, with a usage plan.]
+(else-if: $trust is 2)[Ines renews, but only with the discount.]
+(else:)[Ines asks for a month to compare suppliers.]
+[[Look back at the call->Debrief]]
+
+:: Debrief
+(if: $trust >= 3)[You asked about her goals and kept to the value.]
+(else-if: $trust is 2)[You asked about her goals, then offered a discount.]
+(else:)[You offered a discount before asking about her goals.]
+Expert view: explore value first. An early discount makes the price look padded.
+When did you last discount before you knew what a customer valued?
+Next step: open the team's renewal checklist.
+[[Try the call again->Start]]
+\`\`\`
+
+To build and share it:
+
+1. Create a story, double-click its first passage, name it Start and add its text.
+2. Twine creates a passage for each new link. Open each one and add its text.
+3. Choose **Test** on the **Build** tab to play it.
+4. Choose **Publish to File** on the same tab. You get an HTML file that opens in any browser.
 
 Play every path and check that each ending appears for the values you planned. Then test with the keyboard only: Tab must reach every choice link and show where focus is. With a screen reader, check where reading starts after each choice; if it is not the new passage's text, fix it or record it as a known issue.
 
@@ -3228,12 +3279,12 @@ An assessment scenario for IT support staff deals with a laptop that may be infe
 |---|---|---|---|---|
 | First action | Disconnect the laptop from the network | Ask the user to stop working while you check | Run a quick scan and let them carry on | Yes |
 | Evidence | Leave the device as it is and note the time | Take photos of the screen | Wipe and reinstall straight away | Yes |
-| Escalation | Report to the security team with details | Report later in the day | Do not report if the scan is clean | No |
+| Escalation | Report to the security team straight away, with details | Report straight away, but leave out details such as the time | Report at the end of the day, or only if the scan finds something | Yes |
 | User | Explain what is happening and what they can use meanwhile | Tell them it is "being looked at" | Tell them nothing | No |
 
 **Learner A** chooses best, poor, best, best: 6 out of 8. **Learner B** chooses acceptable, best, acceptable, best: 6 out of 8.
 
-The totals are equal, but learner A wiped the device, destroying evidence the security team needed. Because evidence handling is a critical decision, learner A does not pass; learner B does. Outcome scoring alone might not have shown the difference if both paths ended with the laptop working again.
+The totals are equal, but learner A wiped the device, destroying evidence the security team needed. Because evidence handling is a critical decision, learner A does not pass; learner B does. Escalation is gated too, so reporting late or not at all would also fail, whatever the total: malware can spread in the meantime, and a scan can miss it. Outcome scoring alone might not have shown the difference if both paths ended with the laptop working again.
 :::
 
 ## Misconception: "If they reached the good ending, they are competent"
@@ -3869,14 +3920,14 @@ Designers usually playtest at least twice: a rough prototype to test the decisio
               options: [
                 "Practitioners finish faster, so you can run more sessions.",
                 "They can judge whether the situations match real work.",
-                "Learners are not able to think aloud while they choose.",
+                "Their choices show which option new learners should find easiest.",
                 "Practitioners do not need to be observed while they play.",
               ],
               answer: 1,
               feedback: [
                 "Speed is not the reason.",
                 "Correct: practitioners check realism; learners check clarity and difficulty.",
-                "Learners can think aloud perfectly well.",
+                "How hard new learners find it is learnt by testing with new learners, not practitioners.",
                 "Observation is just as important with practitioners.",
               ],
               explain: "Each group catches different problems: practitioners find realism issues, learners find clarity and learning issues.",
@@ -4178,14 +4229,14 @@ Teams often keep a review log alongside the playtest findings: each comment, the
               options: [
                 "Whether they are the organisation's real standard or the writer's habit",
                 "Whether the illustrations show the eye contact clearly enough to copy",
-                "Whether the customer's first name is long enough",
+                "Whether learners from every office picked that option in testing",
                 "Whether learners enjoyed practising the conversation",
               ],
               answer: 0,
               feedback: [
                 "Correct: politeness norms differ, so the best option must rest on the real standard, not habit.",
                 "Illustrations are secondary to whether the behaviour is right.",
-                "Name length is irrelevant.",
+                "Test scores show what people picked, not whether the rewarded behaviour is the right standard.",
                 "Enjoyment does not reveal cultural assumptions.",
               ],
               explain: "Check whether \"best\" behaviours reflect the organisation's real standard and its customers' expectations.",
@@ -4349,14 +4400,14 @@ Scenarios age. Policies change, new mistakes appear, answers spread between coll
                 "Microlearning Production",
                 "Blended Learning Journeys",
                 "Writing Measurable Learning Outcomes",
-                "Scenario Based Learning Design again",
+                "Instructional Quality Reviews",
               ],
               answer: 1,
               feedback: [
                 "Microlearning focuses on short single-objective units, not a whole blended journey.",
                 "Correct: it covers allocating learning across live and online modes and designing the journey.",
                 "You already write outcomes; the new task is the blend.",
-                "You have the scenario skills; the next step is placing them in a journey.",
+                "It covers judging and testing learning products, not planning the mix of a programme.",
               ],
               explain: "Blended Learning Journeys covers combining modes, including where scenarios and debriefs fit.",
             },
@@ -4514,7 +4565,7 @@ If you cannot reach anyone with housing or contact-centre experience for intervi
         description: "About 75 minutes. Sketch the nodes and edges, apply convergence points and a node budget, define your state variables and how they change, and record everything in a node table. Plan the endings and which state values lead to each.",
         checks: [
           "The node table lists every node's ID, type, content summary and choices with their next node",
-          "The scenario stays within 25 nodes and every path has three to five decisions",
+          "The scenario stays within 25 nodes and every path has three to five decisions, unless it ends in an early exit",
           "Each state variable has a starting value and the choices that change it, and endings are linked to state values",
         ],
       },
@@ -4531,7 +4582,7 @@ If you cannot reach anyone with housing or contact-centre experience for intervi
       {
         id: "build-prototype",
         title: "Build the playable prototype",
-        description: "About 120 minutes. Build the scenario in Twine or another tool you can share, then check every path, run your structure check for dead ends and broken links, and test the whole prototype using only the keyboard.",
+        description: "About 120 minutes. Build the scenario in Twine or another tool you can share, then check every path, run your structure check for dead ends and broken links, and test the whole prototype using only the keyboard. If you are new to Twine, start from the six-passage example in module 5.",
         checks: [
           "Every ending can be reached from the start, and no node leaves the player stuck",
           "All choices are reachable and usable from the keyboard and are labelled with their full words",
@@ -4541,7 +4592,7 @@ If you cannot reach anyone with housing or contact-centre experience for intervi
       {
         id: "score-and-rubric",
         title: "Design the scoring and rubric",
-        description: "About 45 minutes. Score every option, choose your critical-decision gate, decide how to compare paths of different lengths, and write a decision-quality rubric for a short justification at one key decision.",
+        description: "About 90 minutes. Score every option, choose your critical-decision gate, decide how to compare paths of different lengths, and write a decision-quality rubric for a short justification at one key decision. Then run the Blind ranking and Rubric consistency test cases, which each need another person.",
         checks: [
           "Every option has a score of best, acceptable or poor, agreed with or checked by a practitioner",
           "The critical gate protects a decision required by Northgate's policy, such as logging the repair",
@@ -4551,7 +4602,7 @@ If you cannot reach anyone with housing or contact-centre experience for intervi
       {
         id: "playtest-and-revise",
         title: "Playtest, review and revise",
-        description: "About 180 minutes, including two playtests of 45 to 55 minutes each and the sensitivity review. Run think-aloud playtests with at least two practitioners, and ideally one person new to the role. Carry out a sensitivity review of characters, norms and language. Log every finding by type and severity, fix the most serious and record each change in a revision log.",
+        description: "About 225 minutes, including two playtests of 45 to 55 minutes each and the sensitivity review. Run think-aloud playtests with at least two practitioners, and ideally one person new to the role. Carry out a sensitivity review of characters, norms and language. Log every finding by type and severity, fix the most serious and record each change in a revision log.",
         checks: [
           "Playtest notes record what each participant noticed, missed and chose, not only their opinions",
           "The sensitivity review covers characters, names, norms, language, settings, consequences and distressing content",
@@ -4578,7 +4629,7 @@ If you cannot reach anyone with housing or contact-centre experience for intervi
       {
         name: "Keyboard and screen reader run",
         steps: "Play from the start to each ending using only the keyboard, then once with a screen reader.",
-        expected: "Every choice can be reached and activated, focus moves to each new node, and no information depends on colour, images or sound alone.",
+        expected: "Every choice can be reached and activated, focus or reading starts at each new node, or the limitation and its workaround are recorded as a known issue; no information depends on colour, images or sound alone.",
       },
       {
         name: "Critical gate check",
@@ -4611,7 +4662,7 @@ If you cannot reach anyone with housing or contact-centre experience for intervi
       {
         criterion: "Characters, dialogue and options",
         levels: {
-          excellent: "Characters have goals and pressures without stereotypes; dialogue reads naturally aloud; every option is a plausible, courteous mistake with no giveaway cues.",
+          excellent: "Characters have goals and pressures without stereotypes; dialogue reads naturally aloud; every wrong option is a plausible, courteous mistake, and no option has a giveaway cue.",
           proficient: "Writing is mostly natural and respectful; one or two options are weak or slightly cued.",
           developing: "Characters are flat or caricatured, dialogue is stilted, or options can be eliminated without reading the situation.",
         },
@@ -4641,7 +4692,7 @@ If you cannot reach anyone with housing or contact-centre experience for intervi
         },
       },
     ],
-    estimatedMinutes: 765,
+    estimatedMinutes: 855,
     stretch: [
       "Write a variation set of three mini-scenarios on the vulnerability decision, for spaced practice in the weeks after induction",
       "Extend your findDeadEnds function to also report choices whose next node does not exist, and run it on your scenario",
@@ -4807,14 +4858,14 @@ If you cannot reach anyone with housing or contact-centre experience for intervi
         prompt: "What is the best fix that keeps the convergence point?",
         options: [
           "Remove the convergence point and give every path its own daughter scene.",
-          "Add a note saying that earlier choices do not matter at this point.",
-          "Cut the earlier decisions.",
+          "Add more options to the earlier decisions so that paths feel more varied.",
+          "Cut the earlier decisions so that there is nothing for her to react to.",
           "Track a state variable such as trust and vary her reaction and the ending.",
         ],
         answer: 3,
         feedback: [
           "That brings back the branch explosion the designer was avoiding.",
-          "That is untrue and undermines the practice.",
+          "More options add nodes, but she would still react the same way to all of them.",
           "That removes practice rather than fixing the problem.",
           "Correct: state lets one node reflect different histories.",
         ],
@@ -4827,14 +4878,14 @@ If you cannot reach anyone with housing or contact-centre experience for intervi
         options: [
           "Make the licence check a critical gate, so that learner fails.",
           "Both pass, because their totals are equal and the scoring treats them the same.",
-          "Average the two learners' scores and apply that to both of them.",
+          "Take marks off that learner's total and keep the same pass mark.",
           "Score only the ending in future, since that is what matters most.",
         ],
         answer: 0,
         feedback: [
           "Correct: a safety-critical decision should be protected by a gate.",
           "Equal totals can hide a safety-critical failure.",
-          "Averaging different learners' scores makes no sense here.",
+          "Strong scores elsewhere can still outweigh a deduction, so an unsafe decision could still pass.",
           "Ending-only scoring would hide even more.",
         ],
         explain: "Critical-decision gates stop totals from hiding failures on essential decisions.",
@@ -4894,6 +4945,44 @@ If you cannot reach anyone with housing or contact-centre experience for intervi
           "Some options, such as not raising the concern at all, are still poor.",
         ],
         explain: "Base the best option on the essential behaviour and the real standard, and accept culturally appropriate routes to it.",
+      },
+      {
+        type: "scenario",
+        scenario: "A trainee pharmacy assistant hands over a medicine without asking about the customer's other medicines. By chance there is no interaction. Their written justification says only that the customer was in a hurry.",
+        prompt: "How should a decision-quality rubric judge this?",
+        options: [
+          "Rate the choice well, since no harm followed the handover.",
+          "Rate noticing and justifying as poor, whatever the result.",
+          "Leave it unrated, since luck makes the decision impossible to judge.",
+          "Rate it by how satisfied the customer was when they left.",
+        ],
+        answer: 1,
+        feedback: [
+          "A lucky result does not make the decision sound.",
+          "Correct: the check was missed and the reason ignores the risk, so the good result changes nothing.",
+          "The action and the justification can both be judged, even when the result was luck.",
+          "Satisfaction does not show what the assistant noticed or why they acted.",
+        ],
+        explain: "Judge the decision on what was noticed, chosen and justified at the time, not on how it turned out.",
+      },
+      {
+        type: "scenario",
+        scenario: "In a think-aloud playtest, a practitioner reads past the cue that should change their choice and then picks a weaker option.",
+        prompt: "What should you do?",
+        options: [
+          "Stop them, point out the cue, and let them choose again.",
+          "Discard the session, since practitioners should not miss cues.",
+          "Note it, stay neutral, and ask afterwards what they noticed.",
+          "Reward the weaker option too, since an expert chose it.",
+        ],
+        answer: 2,
+        feedback: [
+          "Pointing it out changes what you observe and hides the problem.",
+          "A missed cue is evidence about the scenario, not a spoiled session.",
+          "Correct: the miss is a finding, and asking afterwards helps you see why it happened.",
+          "One expert choosing it does not make it a good option; first find out why the cue was missed.",
+        ],
+        explain: "Record the miss without helping, then find out why: the cue may be buried, or the scenario may not match how the work looks.",
       },
     ],
   },

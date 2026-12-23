@@ -29,7 +29,8 @@ Every code sample runs. You practise with runnable exercises, "predict the outpu
     "Assign responsibilities to objects so that each protects its own invariants",
     "Explain each SOLID principle with an example and state what it costs",
     "Prefer composition to inheritance and explain the fragile base class problem",
-    "Implement Factory, Builder, Adapter, Facade, Decorator, Proxy, Composite, Strategy, Observer, Command, State, Template Method, Iterator and Chain of Responsibility in JavaScript",
+    "Implement Factory, Adapter, Decorator, Composite, Observer, Command, State and Chain of Responsibility in JavaScript",
+    "Explain how Builder, Facade, Proxy, Strategy, Template Method and Iterator work, and read them in JavaScript code",
     "Decide when a pattern is justified and when a simpler design is better",
     "Refactor toward or away from a pattern in small steps protected by tests",
     "Document a design and a rejected alternative with text UML and a short decision record",
@@ -121,19 +122,23 @@ JavaScript class fields that start with \`#\` are private: code outside the clas
 \`\`\`javascript
 class Workshop {
   #attendees = [];
+  #capacity;
   constructor(title, capacity) {
     if (!(capacity > 0)) throw new RangeError("capacity must be positive");
     this.title = title;
-    this.capacity = capacity;
+    this.#capacity = capacity;
   }
   book(name) {
     if (this.#attendees.includes(name)) return false;
-    if (this.#attendees.length >= this.capacity) throw new Error(this.title + " is full");
+    if (this.#attendees.length >= this.#capacity) throw new Error(this.title + " is full");
     this.#attendees.push(name);
     return true;
   }
+  get capacity() {
+    return this.#capacity; // readable from outside, but not writable
+  }
   get seatsLeft() {
-    return this.capacity - this.#attendees.length;
+    return this.#capacity - this.#attendees.length;
   }
   get attendees() {
     return [...this.#attendees]; // a copy, so callers cannot push into ours
@@ -158,7 +163,7 @@ console.log(pottery.seatsLeft, pottery.attendees.length);
 Walk through what changed:
 
 1. The constructor rejects an impossible capacity, so a \`Workshop\` is valid from the moment it exists.
-2. \`book\` is the only way in, and it checks the invariant every time. The website and the admin panel now both call \`pottery.book(name)\` and cannot disagree.
+2. \`book\` is the only way in, and it checks the invariant every time. The website and the admin panel now both call \`pottery.book(name)\` and cannot disagree. The capacity is private too, because changing it from outside would break the same rule.
 3. The \`attendees\` getter returns a copy. Returning the private array itself would leak a reference, and any caller could push into it, bypassing \`book\` entirely. This is the most common way encapsulation quietly fails.
 4. \`seatsLeft\` is derived from the state rather than stored, so it can never drift out of date.
 
@@ -186,7 +191,7 @@ Tell-don't-ask is a guideline, not a ban on getters. Code that *displays* state,
             prompt: `A small bakery tracks flour in a \`Pantry\`. Finish the class so that stock can **never go negative**:
 
 - \`add(item, kg)\` increases stock and throws a \`RangeError\` if \`kg\` is not greater than 0.
-- \`take(item, kg)\` decreases stock and throws an \`Error\` if there is not enough of that item; the stock must be unchanged after a failed call.
+- \`take(item, kg)\` decreases stock. It throws a \`RangeError\` if \`kg\` is not greater than 0, and an \`Error\` if there is not enough of that item. The stock must be unchanged after a failed call.
 - \`stockOf(item)\` returns the current amount (0 for an unknown item).
 - Keep the stock in a private field so outside code cannot edit it.`,
             starter: `class Pantry {
@@ -223,6 +228,7 @@ Tell-don't-ask is a guideline, not a ban on getters. Code that *displays* state,
               { name: "adds and takes stock", check: "(() => { const p = new Pantry(); p.add('flour', 5); p.take('flour', 2); return p.stockOf('flour') === 3; })()" },
               { name: "refuses to go negative and leaves stock unchanged", check: "(() => { const p = new Pantry(); p.add('flour', 1); try { p.take('flour', 2); return false; } catch (e) { return p.stockOf('flour') === 1; } })()" },
               { name: "rejects a non-positive amount when adding", check: "(() => { const p = new Pantry(); try { p.add('rye', 0); return false; } catch (e) { return e instanceof RangeError; } })()" },
+              { name: "rejects a negative amount when taking", check: "(() => { const p = new Pantry(); p.add('flour', 1); try { p.take('flour', -5); return false; } catch (e) { return e instanceof RangeError && p.stockOf('flour') === 1; } })()" },
               { name: "stock is not a public property", check: "(() => { const p = new Pantry(); p.add('oats', 1); return !('stock' in p) && Object.keys(p).length === 0; })()" },
             ],
             hints: ["Use a private field such as #stock and a Map.", "Check the amount before you change anything, so a failed call leaves the state untouched."],
@@ -697,7 +703,7 @@ The principles pull against simplicity. Each one adds a seam: a place where beha
             type: "multi",
             prompt: "A `Notifier` base class has `send(user, message)` that returns `true` once the message is accepted for delivery. Which subclasses would violate the Liskov substitution principle? Select all that apply.",
             options: [
-              "QuietHoursNotifier, which queues the message overnight and still returns true",
+              "QuietHoursNotifier, which queues messages overnight and returns true",
               "SmsNotifier, which throws unless the message is under 160 characters",
               "EmailNotifier, which sends HTML email and returns true",
               "PushNotifier, which returns the string \"ok\" instead of a boolean",
@@ -718,10 +724,10 @@ The principles pull against simplicity. Each one adds a seam: a place where beha
             prompt: "This class is meant to keep its attendee list private, but one line lets callers break the capacity invariant. Click the faulty line.",
             language: "javascript",
             code: `class Room {
-  #people = [];
-  constructor(capacity) { this.capacity = capacity; }
+  #people = []; #capacity;
+  constructor(capacity) { this.#capacity = capacity; }
   enter(name) {
-    if (this.#people.length >= this.capacity) throw new Error("full");
+    if (this.#people.length >= this.#capacity) throw new Error("full");
     this.#people.push(name);
   }
   get people() {
@@ -982,8 +988,8 @@ function createRegistry() {
           title: "Builder and immutable value objects",
           objectives: [
             "Choose between positional arguments, an options object and a builder",
-            "Implement a builder that validates before it creates an object",
-            "Write an immutable value object with equality by value",
+            "Explain how a builder validates before it creates an object",
+            "Explain what makes a value object immutable and equal by value",
           ],
           body: `## The problem: constructors nobody can read
 
@@ -1020,13 +1026,14 @@ class SessionBuilder {
   at(room, start) { Object.assign(this.#data, { room, start }); return this; }
   lasting(minutes) { this.#data.minutes = minutes; return this; }
   withSpeaker(name) { this.#data.speakers.push(name); return this; }
-  asWorkshop(capacity) { this.#data.capacity = capacity; return this; }
+  asWorkshop(capacity) { Object.assign(this.#data, { workshop: true, capacity }); return this; }
   build() {
     const d = this.#data;
     const problems = [];
     if (!d.title) problems.push("title is required");
     if (!d.room) problems.push("room is required");
     if (d.speakers.length === 0) problems.push("at least one speaker");
+    if (d.workshop && !(d.capacity > 0)) problems.push("a workshop needs a capacity");
     if (problems.length) throw new Error(problems.join("; "));
     return Object.freeze({ ...d, speakers: Object.freeze([...d.speakers]) });
   }
@@ -1036,16 +1043,16 @@ const talk = new SessionBuilder()
   .titled("Testing legacy code").at("B2", "10:30").withSpeaker("R. Osei").build();
 console.log(talk.minutes, Object.isFrozen(talk));
 try {
-  new SessionBuilder().titled("Untitled draft").build();
+  new SessionBuilder().titled("Untitled draft").asWorkshop().build();
 } catch (e) {
   console.log(e.message);
 }
 // Output:
 // 30 true
-// room is required; at least one speaker
+// room is required; at least one speaker; a workshop needs a capacity
 \`\`\`
 
-Each method returns \`this\`, which is what allows the chained, readable style. \`build()\` reports *every* problem at once, which is friendlier than failing on the first. And the result is frozen, including the nested array, because \`Object.freeze\` is shallow: it does not freeze objects that a frozen object refers to.
+Each method returns \`this\`, which is what allows the chained, readable style. \`build()\` reports *every* problem at once, which is friendlier than failing on the first. The last check spans two fields: a capacity is required only when the session is a workshop. And the result is frozen, including the nested array, because \`Object.freeze\` is shallow: it does not freeze objects that a frozen object refers to.
 
 ## Immutable value objects
 
@@ -1139,7 +1146,7 @@ Look for primitives that carry hidden rules. A price stored as a bare number doe
                 "Validation rules depend on combinations of several fields",
                 "The class has two required fields",
                 "The object is assembled gradually while a file is parsed line by line",
-                "You want method chaining in the calling code, which reads well in modern style guides",
+                "You want method chaining in the calling code because it reads well",
                 "The finished object must be immutable while assembly needs many steps",
               ],
               answers: [0, 2, 4],
@@ -1228,6 +1235,8 @@ console.log(fees.feeFor({ due: new Date(2026, 2, 20) }));
 
 The test controls time with a one-line fake. The constructor documents the dependency. And the fee rate became injectable too, which was free once the pattern was in place.
 
+One limit of this example: it treats every day as 24 hours. Local dates that cross a daylight-saving change can be an hour short, which loses a day, so real code should count calendar days or work in UTC.
+
 ## One composition root
 
 Someone still has to create the real objects. Do it in one place near the program's entry point, called the **composition root**:
@@ -1312,6 +1321,7 @@ Inject the things that make tests slow or unpredictable: time, randomness, netwo
 }`,
             tests: [
               { name: "not expired on day 5 of 14", check: "!new TrialAccount({ startedAt: new Date(2030, 0, 1), trialDays: 14, clock: { now: () => new Date(2030, 0, 6) } }).isExpired()" },
+              { name: "not expired after exactly 14 days", check: "!new TrialAccount({ startedAt: new Date(2030, 0, 1), trialDays: 14, clock: { now: () => new Date(2030, 0, 15) } }).isExpired()" },
               { name: "expired after 15 days", check: "new TrialAccount({ startedAt: new Date(2030, 0, 1), trialDays: 14, clock: { now: () => new Date(2030, 0, 16) } }).isExpired()" },
               { name: "days left counts down", check: "new TrialAccount({ startedAt: new Date(2030, 0, 1), trialDays: 14, clock: { now: () => new Date(2030, 0, 11) } }).daysLeft() === 4" },
               { name: "days left never negative", check: "new TrialAccount({ startedAt: new Date(2010, 0, 1), trialDays: 14, clock: { now: () => new Date(2010, 5, 1) } }).daysLeft() === 0" },
@@ -1405,7 +1415,7 @@ console.log(t.celsius);`,
           },
           {
             type: "multi",
-            prompt: "A `ReportScheduler` calls `EmailService.getInstance()` and `new Date()` inside its methods. Which changes make it easier to test? Select all that apply.",
+            prompt: "A `ReportScheduler` calls `EmailService.getInstance()` and `new Date()` inside its methods. Which changes belong in a refactoring that lets each test supply its own sender and clock? Select all that apply.",
             options: [
               "Accept an email sender and a clock as constructor parameters",
               "Make getInstance() return a fresh EmailService on each call",
@@ -1449,7 +1459,7 @@ console.log(t.celsius);`,
               "Add a clock parameter to the class's constructor",
               "Replace calls to the singleton inside the class with this.clock.now()",
               "Pass a fixed fake clock in the test and make it pass",
-              "Create the real clock in the composition root and pass it in",
+              "With the test green, create the real clock in the composition root and pass it in",
             ],
             explain: "Start from the need (an uncontrollable test), change the constructor, switch the internal calls, prove it with a fake, then wire the real clock at start-up.",
           },
@@ -1596,7 +1606,7 @@ A facade is tested the same way: give it fakes for each subsystem object, call t
 
 ## Common mistakes
 
-- **Converting data in the wrong direction only.** If the app also *sends* data to the provider, the adapter must translate both ways, or the foreign format leaks back in through arguments.
+- **Converting data in one direction only.** If the app also *sends* data to the provider, the adapter must translate both ways, or the foreign format leaks back in through arguments.
 - **Swallowing errors.** Turning a failure flag into \`null\` instead of an exception hides problems; translate errors into the style the rest of your code already handles.
 - **One adapter per call site.** Several slightly different adapters for the same provider defeat the purpose. Create one and share it.`,
           keyTerms: [
@@ -1801,6 +1811,8 @@ The structure is nearly identical to a decorator; the *intent* differs. That is 
 
 JavaScript also has a built-in \`Proxy\` object that intercepts property access on any object. It is powerful for libraries, but hand-written wrappers like the ones above are easier to read and debug in application code.
 
+The \`@decorator\` syntax you may meet in TypeScript is also a separate thing. It changes a class or its members when the class is defined, while the Decorator pattern wraps an object at run time.
+
 ## Trade-offs and when not to use them
 
 - **Identity changes.** A wrapped object is a different object, so \`instanceof\` checks and \`===\` comparisons against the original fail.
@@ -1820,29 +1832,66 @@ JavaScript also has a built-in \`Proxy\` object that intercepts property access 
             { term: "Cross-cutting concern", definition: "A feature such as logging, caching or access control that applies to many objects but is not the main job of any of them." },
           ],
           exercise: {
-            type: "predict",
-            title: "Decorator order",
+            type: "code",
             language: "javascript",
-            prompt: "The same two decorators are stacked in the opposite order from the lesson. Predict exactly what the program prints.",
-            code: `const service = {
-  calls: 0,
-  price(sku) { this.calls += 1; return sku.length * 100; },
-};
-function withCache(s) {
+            title: "Cache and log a shop service",
+            prompt: `A shop service has two methods: \`price(sku)\` returns a price in cents and \`stock(sku)\` returns how many are left. Write three functions. Each returns an object with the same two methods.
+
+- \`withCache(service)\` remembers each price after the first lookup. Stock changes all the time, so it always asks the service for stock.
+- \`withLog(service, log)\` forwards each call, pushes \`"price mug"\` or \`"stock mug"\` (the method name and the SKU) onto the \`log\` array, and returns the result.
+- \`logEveryRequest(service, log)\` stacks both decorators in the order that logs **every** price request, including those answered from the cache.`,
+            starter: `function withCache(service) {
+  return {
+    price(sku) { return service.price(sku); },
+  };
+}
+
+function withLog(service, log) {
+  return {
+    price(sku) { service.price(sku); },
+  };
+}
+
+function logEveryRequest(service, log) {
+  return service;
+}`,
+            solution: `function withCache(service) {
   const cache = new Map();
-  return { price(sku) { if (!cache.has(sku)) cache.set(sku, s.price(sku)); return cache.get(sku); } };
+  return {
+    price(sku) {
+      if (!cache.has(sku)) cache.set(sku, service.price(sku));
+      return cache.get(sku);
+    },
+    stock(sku) { return service.stock(sku); },
+  };
 }
-function withLog(s, log) {
-  return { price(sku) { const r = s.price(sku); log.push(sku); return r; } };
+
+function withLog(service, log) {
+  return {
+    price(sku) {
+      const result = service.price(sku);
+      log.push("price " + sku);
+      return result;
+    },
+    stock(sku) {
+      const result = service.stock(sku);
+      log.push("stock " + sku);
+      return result;
+    },
+  };
 }
-const log = [];
-const p = withCache(withLog(service, log));
-p.price("mug");
-p.price("mug");
-p.price("lamp");
-console.log(service.calls + " " + log.join(","));`,
-            accept: ["2 mug,lamp"],
-            explain: "The cache is now on the outside, so the second \"mug\" call is answered from the cache and never reaches the logger or the service. The service runs twice (mug, lamp) and the log records only those two real lookups.",
+
+function logEveryRequest(service, log) {
+  return withLog(withCache(service), log);
+}`,
+            tests: [
+              { name: "withCache looks up each price once", check: "(() => { let calls = 0; const s = withCache({ price: (sku) => { calls += 1; return sku.length * 100; }, stock: () => 1 }); return s.price('mug') === 300 && s.price('mug') === 300 && s.price('lamp') === 400 && calls === 2; })()" },
+              { name: "withCache remembers a price of 0", check: "(() => { let calls = 0; const s = withCache({ price: () => { calls += 1; return 0; }, stock: () => 1 }); return s.price('leaflet') === 0 && s.price('leaflet') === 0 && calls === 1; })()" },
+              { name: "withCache never caches stock", check: "(() => { let left = 5; const s = withCache({ price: () => 1, stock: () => left-- }); return s.stock('mug') === 5 && s.stock('mug') === 4; })()" },
+              { name: "withLog records each call and returns its result", check: "(() => { const log = []; const s = withLog({ price: () => 300, stock: () => 7 }, log); return s.price('mug') === 300 && s.stock('mug') === 7 && log.join() === 'price mug,stock mug'; })()" },
+              { name: "logEveryRequest logs requests answered from the cache", check: "(() => { let calls = 0; const log = []; const s = logEveryRequest({ price: () => { calls += 1; return 300; }, stock: () => 7 }, log); s.price('mug'); s.price('mug'); return calls === 1 && log.join() === 'price mug,price mug'; })()" },
+            ],
+            hints: ["Create the Map inside withCache but outside the returned object, and use has() so that a price of 0 still counts as cached.", "The outermost decorator sees every call. A call answered by the cache never reaches anything inside it."],
           },
           check: [
             {
@@ -1869,7 +1918,7 @@ console.log(service.calls + " " + log.join(","));`,
               options: [
                 "If the decorator forwards only reserve(), callers of release() break",
                 "Code that checks client instanceof InventoryClient now fails",
-                "A retry decorator cannot be combined with a caching decorator on the same client object",
+                "A retry decorator cannot be combined with a caching decorator",
                 "Retrying reserve() could reserve twice if the first call actually succeeded",
                 "The inner client can no longer be tested on its own",
               ],
@@ -1982,9 +2031,42 @@ Adding \`Shortcut\` required **no changes** to \`Folder\` or to any client. Each
 ## Design decisions you must make
 
 - **Where do child-adding methods live?** Only containers can hold children. Putting \`add\` on the shared interface lets clients treat everything uniformly but forces \`File.add\` to throw. Keeping it on \`Folder\` only, as above, is safer and usually clearer.
-- **Cycles.** If a folder can be added inside its own descendant, \`size()\` recurses forever. Either reject such additions in \`add\` or guarantee the data cannot contain cycles.
+- **Cycles.** If a folder can be added inside its own descendant, \`size()\` recurses until the stack overflows. Either reject such additions in \`add\`, as shown below, or guarantee the data cannot contain cycles.
 - **Depth.** Recursion depth equals tree depth. File systems and menus are shallow enough; machine-generated trees thousands of levels deep may need an explicit stack.
 - **Caching.** Recomputing \`size()\` on every render walks the whole tree. That is fine for hundreds of nodes; for very large trees, cache totals and invalidate them on change.
+
+## Rejecting cycles
+
+The worked example leaves out the cycle check to stay short. Here is the check on its own. Before adding a node, the folder asks whether that node is the folder itself or already contains it:
+
+\`\`\`javascript
+class Folder {
+  #children = [];
+  constructor(name) { this.name = name; }
+  contains(node) {
+    return this.#children.some((child) => child === node || child.contains?.(node));
+  }
+  add(node) {
+    if (node === this || node.contains?.(this)) {
+      throw new Error("cannot put " + node.name + " inside itself");
+    }
+    this.#children.push(node);
+    return this;
+  }
+}
+
+const year = new Folder("2026");
+const projects = new Folder("projects").add(new Folder("clients").add(year));
+try {
+  year.add(projects);
+} catch (e) {
+  console.log(e.message);
+}
+// Output:
+// cannot put projects inside itself
+\`\`\`
+
+\`contains\` searches at every depth, so the check catches a folder dropped several levels down. The \`?.\` lets leaves such as \`File\` leave the method out. The check runs before the push, so a rejected call changes nothing.
 
 ## When not to use it
 
@@ -2024,13 +2106,13 @@ In each case the question to ask is the same: can a group be used anywhere a sin
 }
 
 class Box {
+  #children = [];
   constructor(name, wrappingCents) {
     this.name = name;
     this.wrappingCents = wrappingCents;
-    this.children = [];
   }
   add(...nodes) {
-    this.children.push(...nodes);
+    this.#children.push(...nodes);
   }
   total() {
     return this.wrappingCents;
@@ -2050,20 +2132,20 @@ class Box {
 }
 
 class Box {
+  #children = [];
   constructor(name, wrappingCents) {
     this.name = name;
     this.wrappingCents = wrappingCents;
-    this.children = [];
   }
   add(...nodes) {
-    this.children.push(...nodes);
+    this.#children.push(...nodes);
     return this;
   }
   total() {
-    return this.children.reduce((sum, c) => sum + c.total(), this.wrappingCents);
+    return this.#children.reduce((sum, c) => sum + c.total(), this.wrappingCents);
   }
   count() {
-    return this.children.reduce((sum, c) => sum + c.count(), 0);
+    return this.#children.reduce((sum, c) => sum + c.count(), 0);
   }
 }`,
             tests: [
@@ -2167,7 +2249,7 @@ console.log(loggedAdd(2, 3), log);`,
               "A wrapper that loads a large PDF only when its first page is requested",
               "A wrapper that adds timing measurements to every database query",
               "A wrapper that refuses deleteUser() unless the caller is an admin",
-              "A wrapper that writes every search query and its result count to an analytics log for the product team",
+              "A wrapper that logs every search query for the product team to study",
               "A local object whose methods send requests to a server and return the replies",
             ],
             answers: [0, 2, 4],
@@ -2228,7 +2310,7 @@ console.log(loggedAdd(2, 3), log);`,
           title: "Strategy, and functions as strategies",
           objectives: [
             "Replace a growing conditional with interchangeable strategies",
-            "Implement strategies as plain functions or as objects, and choose between them",
+            "Choose between strategies written as plain functions and strategies written as objects",
             "Recognise when a simple conditional is the better design",
           ],
           body: `## The problem: one function, many rules
@@ -2473,7 +2555,8 @@ class Editor {
   #text = "";
   type(chars) {
     this.#text += chars;
-    this.events.emit("change", { text: this.#text });
+    const errors = this.events.emit("change", { text: this.#text });
+    for (const e of errors) console.error(e); // report failures, do not hide them
   }
 }
 
@@ -2495,9 +2578,28 @@ The editor no longer imports autosave or word counting. Features attach themselv
 
 **1. Unsubscribing, and memory leaks.** \`on\` returns a function that removes the listener. This matters more than it looks. A listener closes over whatever it uses, often a whole panel or component. If the panel is closed but never unsubscribes, the emitter keeps a reference to the listener, which keeps the panel alive in memory and keeps it reacting to events it should ignore. Every \`on\` needs a matching cleanup, typically in a \`destroy\` or \`dispose\` method.
 
-**2. Iterating over a copy.** \`emit\` loops over \`[...set]\`, a snapshot. If a listener unsubscribes itself, or subscribes a new listener, while the emitter is notifying, the snapshot keeps the current round predictable. The next \`emit\` sees the change.
+**2. Iterating over a copy.** \`emit\` loops over \`[...set]\`, a snapshot. If a listener unsubscribes itself, or subscribes a new listener, while the emitter is notifying, the snapshot keeps the current round predictable. The next \`emit\` sees the change. Without the copy, a listener that removes itself can make the emitter skip the one after it:
 
-**3. One failing listener.** Without the \`try\`/\`catch\`, an exception in the word counter would stop autosave from running. Here errors are collected and returned so the caller can report them. Whether to isolate or stop is a design decision; make it on purpose.
+\`\`\`javascript
+const listeners = [];
+function on(fn) {
+  listeners.push(fn);
+  return () => listeners.splice(listeners.indexOf(fn), 1);
+}
+const out = [];
+const stopA = on((m) => { out.push("A" + m); stopA(); });
+on((m) => out.push("B" + m));
+on((m) => out.push("C" + m));
+listeners.forEach((fn) => fn(1)); // no copy: B is skipped
+listeners.forEach((fn) => fn(2));
+console.log(out.join(" "));
+// Output:
+// A1 C1 B2 C2
+\`\`\`
+
+When A removes itself, B moves into index 0. The loop goes on to index 1, which is now C.
+
+**3. One failing listener.** Without the \`try\`/\`catch\`, an exception in the word counter would stop autosave from running. Here errors are collected and returned, and \`Editor.type\` reports them. If the caller ignored the returned array, the failures would vanish silently. Whether to isolate or stop is a design decision; make it on purpose.
 
 ## Ordering
 
@@ -2516,28 +2618,52 @@ Listeners above run in the order they subscribed, because a \`Set\` preserves in
             { term: "Lapsed listener", definition: "A listener that is never unsubscribed, keeping objects alive and reacting after it should have stopped." },
           ],
           exercise: {
-            type: "predict",
-            title: "Unsubscribing mid-emit",
+            type: "code",
             language: "javascript",
-            prompt: "One listener unsubscribes itself the first time it runs. This emitter does **not** iterate over a copy. Predict exactly what the program prints.",
-            code: `const listeners = [];
-function on(fn) {
-  listeners.push(fn);
-  return () => listeners.splice(listeners.indexOf(fn), 1);
-}
-function emit(msg) {
-  listeners.forEach((fn) => fn(msg));
-}
+            title: "Write a safe event emitter",
+            prompt: `The starter \`Emitter\` delivers events, but listeners cannot unsubscribe and one failing listener stops the rest. Finish the class:
 
-const out = [];
-const stopA = on((m) => { out.push("A" + m); stopA(); });
-on((m) => out.push("B" + m));
-on((m) => out.push("C" + m));
-emit(1);
-emit(2);
-console.log(out.join(" "));`,
-            accept: ["A1 C1 B2 C2"],
-            explain: "During emit(1), A removes itself with splice, which shifts B into index 0. forEach then moves on to index 1, which is now C, so B is skipped for that round. emit(2) runs B and C normally. Iterating over a copy ([...listeners]) would have run B in the first round.",
+- \`on(event, fn)\` adds a listener and returns a function that removes it. Calling that function twice must do no harm.
+- \`emit(event, data)\` calls every listener that was subscribed when \`emit\` started, even if a listener unsubscribes during the round.
+- If a listener throws, \`emit\` still calls the others. It returns an array of the errors that were thrown, which is empty when nothing failed.`,
+            starter: `class Emitter {
+  #listeners = new Map();
+  on(event, fn) {
+    if (!this.#listeners.has(event)) this.#listeners.set(event, []);
+    this.#listeners.get(event).push(fn);
+  }
+  emit(event, data) {
+    (this.#listeners.get(event) ?? []).forEach((fn) => fn(data));
+  }
+}`,
+            solution: `class Emitter {
+  #listeners = new Map();
+  on(event, fn) {
+    if (!this.#listeners.has(event)) this.#listeners.set(event, new Set());
+    this.#listeners.get(event).add(fn);
+    return () => { this.#listeners.get(event).delete(fn); };
+  }
+  emit(event, data) {
+    const errors = [];
+    for (const fn of [...(this.#listeners.get(event) ?? [])]) {
+      try {
+        fn(data);
+      } catch (e) {
+        errors.push(e);
+      }
+    }
+    return errors;
+  }
+}`,
+            tests: [
+              { name: "only listeners for that event receive the data", check: "(() => { const e = new Emitter(); const got = []; e.on('save', (d) => got.push('a' + d)); e.on('save', (d) => got.push('b' + d)); e.on('close', () => got.push('x')); const errors = e.emit('save', 1); return got.join() === 'a1,b1' && Array.isArray(errors) && errors.length === 0; })()" },
+              { name: "unsubscribing twice removes only that listener", check: "(() => { const e = new Emitter(); const got = []; const stop = e.on('save', () => got.push('a')); e.on('save', () => got.push('b')); stop(); stop(); e.emit('save'); return got.join() === 'b'; })()" },
+              { name: "a listener that removes itself does not make emit skip another", check: "(() => { const e = new Emitter(); const got = []; const stop = e.on('save', () => { got.push('a'); stop(); }); e.on('save', () => got.push('b')); e.on('save', () => got.push('c')); e.emit('save'); e.emit('save'); return got.join() === 'a,b,c,b,c'; })()" },
+              { name: "a listener removed during the round still runs in that round", check: "(() => { const e = new Emitter(); const got = []; let stopB; e.on('save', () => { got.push('a'); stopB(); }); stopB = e.on('save', () => got.push('b')); e.emit('save'); e.emit('save'); return got.join() === 'a,b,a'; })()" },
+              { name: "a failing listener is reported and does not stop the others", check: "(() => { const e = new Emitter(); const got = []; const boom = new Error('boom'); e.on('save', () => { throw boom; }); e.on('save', () => got.push('b')); const errors = e.emit('save'); return got.join() === 'b' && errors.length === 1 && errors[0] === boom; })()" },
+              { name: "an event with no listeners returns an empty array", check: "(() => { const r = new Emitter().emit('nothing'); return Array.isArray(r) && r.length === 0; })()" },
+            ],
+            hints: ["With an array, indexOf returns -1 the second time you unsubscribe, and splice(-1, 1) removes the last listener. A Set avoids that.", "Loop over a copy such as [...listeners], and put try/catch inside the loop, not around it."],
           },
           check: [
             {
@@ -2564,7 +2690,7 @@ console.log(out.join(" "));`,
               options: [
                 "Several optional features react to the change and the subject should not know them",
                 "Plugins written by other teams need to react without editing the core",
-                "Recording the ledger entry is an essential part of what it means to save an invoice in this system",
+                "Recording the ledger entry is an essential part of saving an invoice",
                 "You want tests to create the subject with no collaborators attached",
                 "Calling a function directly is considered old-fashioned",
               ],
@@ -2627,8 +2753,12 @@ The **Command** pattern turns a request into an object. A command knows how to *
 \`\`\`javascript
 class MoveNote {
   constructor(note, dx, dy) { Object.assign(this, { note, dx, dy, label: "Move " + note.id }); }
-  execute() { this.note.x += this.dx; this.note.y += this.dy; }
-  undo() { this.note.x -= this.dx; this.note.y -= this.dy; }
+  execute() {
+    this.from = { x: this.note.x, y: this.note.y };
+    this.note.x += this.dx;
+    this.note.y += this.dy;
+  }
+  undo() { Object.assign(this.note, this.from); }
 }
 
 class RecolorNote {
@@ -2677,9 +2807,42 @@ console.log(history.redo(), note.x, note.color);
 Notice the details:
 
 - \`RecolorNote\` captures the previous colour **when it executes**, not when it is created. If it captured it in the constructor, a command created early and run later would restore the wrong colour.
+- \`MoveNote\` restores the saved position instead of subtracting the distance, because floating-point subtraction may not give back the exact old value: \`(0.1 + 0.2) - 0.2\` is not \`0.1\`.
 - Running a new command **clears the redo stack**. After undoing two steps and then typing something new, "redo" would otherwise replay actions on top of a state they were never designed for.
 - Each command stores only what it needs to reverse itself: a few numbers, not a copy of the board.
 - The \`label\` gives you "Undo Move n1" menu text for free.
+
+## Grouping commands into one undo step
+
+Dragging a selection of five notes should undo in one step. A **composite command** holds several commands and offers the same \`execute\` and \`undo\`, so the history treats the group like any other command:
+
+\`\`\`javascript
+class CommandGroup {
+  constructor(label, commands) { Object.assign(this, { label, commands }); }
+  execute() { for (const c of this.commands) c.execute(); }
+  undo() { for (const c of [...this.commands].reverse()) c.undo(); }
+}
+
+function recolor(note, color) {
+  let previous;
+  return {
+    execute() { previous = note.color; note.color = color; },
+    undo() { note.color = previous; },
+  };
+}
+
+const note = { color: "yellow" };
+const group = new CommandGroup("Recolour twice", [recolor(note, "pink"), recolor(note, "green")]);
+group.execute();
+console.log(note.color);
+group.undo();
+console.log(note.color);
+// Output:
+// green
+// yellow
+\`\`\`
+
+Undo runs in **reverse order**. Undoing the pink step first would leave the note pink, because the green step remembers pink as its previous colour. If a command in the group can fail, undo the ones that already ran before passing the error on.
 
 ## Commands as data: queues and jobs
 
@@ -2697,6 +2860,7 @@ const queue = [
 const out = [];
 while (queue.length) {
   const job = queue.shift();
+  if (!Object.hasOwn(handlers, job.type)) throw new Error("unknown job type " + job.type);
   handlers[job.type](job.payload, out);
 }
 console.log(out.join("; "));
@@ -2704,7 +2868,7 @@ console.log(out.join("; "));
 // reminder for booking 42; waitlist closed for pottery
 \`\`\`
 
-Because the job is data, a worker could pick it up later or on another machine, and a failed job can simply be put back on the queue.
+Because the job is data, a worker could pick it up later or on another machine, and a failed job can simply be put back on the queue. The \`Object.hasOwn\` check rejects unknown job types. It looks only at the table's own keys, so an inherited name such as \`toString\` is refused too.
 
 ## Trade-offs and when not to use it
 
@@ -2712,7 +2876,6 @@ Because the job is data, a worker could pick it up later or on another machine, 
 - **Snapshots can be simpler.** If the state is small, storing a copy before each action (the Memento idea) is less code than writing an \`undo\` for every command. Commands win when state is large or actions are many and varied.
 - **Ceremony for one-off calls.** If an action is never undone, queued, logged or replayed, wrapping it in a command class is pure indirection.
 - **Commands that capture too much.** A command holding a reference to the whole board, rather than to the one note it changes, keeps large objects alive for as long as the history exists. Cap the history length as well; few users need ten thousand undo steps.
-- **Grouped actions.** Dragging a selection of five notes should undo in one step. Wrap several commands in a composite command whose \`execute\` runs them in order and whose \`undo\` reverses them in the opposite order.
 - **Retries need idempotent handlers.** If a job may run twice after a failure, running it twice must be safe. Designing that across services is covered in [Software Architecture and System Design](#/course/software-architecture-system-design).`,
           keyTerms: [
             { term: "Command", definition: "An object that represents a request, with an execute method and often an undo method." },
@@ -2738,15 +2901,13 @@ An \`AddItem\` command is provided for you to test with.`,
 }
 
 class History {
-  constructor() {
-    this.done = [];
-  }
+  #done = [];
   run(command) {
     command.execute();
-    this.done.push(command);
+    this.#done.push(command);
   }
   undo() {
-    const command = this.done.pop();
+    const command = this.#done.pop();
     command.undo();
     return true;
   }
@@ -2754,7 +2915,7 @@ class History {
     return false;
   }
   canUndo() {
-    return this.done.length > 0;
+    return this.#done.length > 0;
   }
   canRedo() {
     return false;
@@ -2767,34 +2928,32 @@ class History {
 }
 
 class History {
-  constructor() {
-    this.done = [];
-    this.undone = [];
-  }
+  #done = [];
+  #undone = [];
   run(command) {
     command.execute();
-    this.done.push(command);
-    this.undone = [];
+    this.#done.push(command);
+    this.#undone = [];
   }
   undo() {
-    const command = this.done.pop();
+    const command = this.#done.pop();
     if (!command) return false;
     command.undo();
-    this.undone.push(command);
+    this.#undone.push(command);
     return true;
   }
   redo() {
-    const command = this.undone.pop();
+    const command = this.#undone.pop();
     if (!command) return false;
     command.execute();
-    this.done.push(command);
+    this.#done.push(command);
     return true;
   }
   canUndo() {
-    return this.done.length > 0;
+    return this.#done.length > 0;
   }
   canRedo() {
-    return this.undone.length > 0;
+    return this.#undone.length > 0;
   }
 }`,
             tests: [
@@ -2925,7 +3084,7 @@ console.log(log.join(", "));`,
               "Return an unsubscribe function from on()",
               "Rely on listeners always running in subscription order",
               "Iterate over a copy of the listeners while emitting",
-              "Let one listener's exception stop every later listener without any record",
+              "Let one listener's exception silently stop the later ones",
               "Remove subscriptions in each observer's dispose or cleanup method",
             ],
             answers: [0, 2, 4],
@@ -3020,9 +3179,9 @@ const bookingMachine = {
 };
 
 function next(state, event) {
-  const target = bookingMachine[state] && bookingMachine[state][event];
-  if (!target) throw new Error("cannot " + event + " when " + state);
-  return target;
+  const moves = bookingMachine[state] ?? {};
+  if (!Object.hasOwn(moves, event)) throw new Error("cannot " + event + " when " + state);
+  return moves[event];
 }
 
 let state = "requested";
@@ -3041,7 +3200,7 @@ console.log(Object.keys(bookingMachine.confirmed).join(", "));
 // attend, cancel
 \`\`\`
 
-One string replaces three booleans, so impossible combinations cannot be represented. Every legal move is visible in one object, which a reviewer (or a product manager) can check against the diagram line by line. Because the table is data, you can also generate things from it: the buttons to show (\`Object.keys(machine[state])\`), documentation, or a test that every state is reachable.
+One string replaces three booleans, so impossible combinations cannot be represented. Every legal move is visible in one object, which a reviewer (or a product manager) can check against the diagram line by line. Because the table is data, you can also generate things from it: the buttons to show (\`Object.keys(machine[state])\`), documentation, or a test that every state is reachable. \`Object.hasOwn\` checks only the row's own keys, because a plain object also inherits names such as \`toString\`.
 
 ## Option 2: the State pattern
 
@@ -3050,13 +3209,13 @@ The **State** pattern, from *Design Patterns*, goes further: each state is an ob
 \`\`\`javascript
 const states = {
   requested: {
-    confirm: (b) => b.moveTo("confirmed"),
-    cancel: (b) => { b.refundCents = b.paidCents; b.moveTo("cancelled"); },
+    confirm: () => "confirmed",
+    cancel: (b) => { b.refundCents = b.paidCents; return "cancelled"; },
     label: () => "Waiting for confirmation",
   },
   confirmed: {
-    cancel: (b) => { b.refundCents = Math.round(b.paidCents * 0.5); b.moveTo("cancelled"); },
-    attend: (b) => b.moveTo("attended"),
+    cancel: (b) => { b.refundCents = Math.round(b.paidCents * 0.5); return "cancelled"; },
+    attend: () => "attended",
     label: () => "See you there",
   },
   attended: { label: () => "Thanks for coming" },
@@ -3067,11 +3226,10 @@ class Booking {
   #state = "requested";
   refundCents = 0;
   constructor(paidCents) { this.paidCents = paidCents; }
-  moveTo(name) { this.#state = name; }
   #send(event) {
     const handler = states[this.#state][event];
     if (!handler) throw new Error("cannot " + event + " when " + this.#state);
-    handler(this);
+    this.#state = handler(this); // each handler returns the next state
   }
   confirm() { this.#send("confirm"); }
   cancel() { this.#send("cancel"); }
@@ -3089,7 +3247,7 @@ console.log(early.label + " | " + late.label);
 // Cancelled, refund 40 | Cancelled, refund 20
 \`\`\`
 
-Cancelling means something different in each state: a full refund before confirmation, half afterwards. Each state's behaviour sits together, and \`Booking\` contains no \`if (state === ...)\` at all. Classic implementations use one class per state; in JavaScript an object of functions per state is usually enough.
+Cancelling means something different in each state: a full refund before confirmation, half afterwards. Each state's behaviour sits together, and \`Booking\` contains no \`if (state === ...)\` at all. Handlers return the name of the next state, and only the private \`#send\` method assigns it, so no caller can jump to a state directly. Classic implementations use one class per state; in JavaScript an object of functions per state is usually enough.
 
 ## Choosing between them
 
@@ -3157,9 +3315,9 @@ function allowedEvents(state) {
 };
 
 function next(state, event) {
-  const target = printJob[state] && printJob[state][event];
-  if (!target) throw new Error("cannot " + event + " when " + state);
-  return target;
+  const moves = printJob[state] ?? {};
+  if (!Object.hasOwn(moves, event)) throw new Error("cannot " + event + " when " + state);
+  return moves[event];
 }
 
 function allowedEvents(state) {
@@ -3224,7 +3382,7 @@ function allowedEvents(state) {
           objectives: [
             "Fix the order of an algorithm's steps while letting callers vary individual steps",
             "Replace Template Method subclasses with a hooks object where that is simpler",
-            "Write a generator that iterates a structure lazily without exposing its internals",
+            "Explain how a generator iterates a structure lazily without exposing its internals",
           ],
           body: `## The problem: the same steps, slightly different
 
@@ -3278,7 +3436,7 @@ console.log(JSON.stringify(runImport('{"students":[{"email":"di@school.test"},{"
 // {"saved":1,"rejected":1}
 \`\`\`
 
-Same guarantee (the order of steps cannot change), no subclass, and each step can be tested as a plain function. Prefer hooks when steps are independent functions; keep Template Method when a framework expects you to extend its base class, or when the steps share a lot of state that would otherwise be passed around.
+The order of steps is fixed, there is no subclass, and each step can be tested as a plain function. The guarantee is in fact stronger. JavaScript has no \`final\` methods, so a subclass of \`Importer\` could override \`run\` itself, while a caller of \`runImport\` can only supply the steps. Prefer hooks when steps are independent functions; keep Template Method when a framework expects you to extend its base class, or when the steps share a lot of state that would otherwise be passed around.
 
 ## Iterator: walking a structure without knowing it
 
@@ -3312,7 +3470,7 @@ Callers loop with \`for...of\` and never see \`children\`. Change the storage to
 
 ## Laziness
 
-Generators produce values **on demand**. The loop above stops at "Builder", so "Structural" and "Adapter" are never visited. That makes generators good for large or endless sequences, such as walking pages of results one page at a time, or generating IDs, because nothing is computed until someone asks. It also means work happens at surprising moments: code inside the generator runs interleaved with the loop body, not all up front. Keep side effects out of generators, or make the interleaving obvious.
+Generators produce values **on demand**. The loop above stops at "Builder", so "Structural" and "Adapter" are never visited. That makes generators good for large or endless sequences, such as walking pages of results one page at a time, or generating IDs, because nothing is computed until someone asks. If each page must be fetched over the network, use an async generator (\`async function*\`) and loop with \`for await...of\`. Laziness also means work happens at surprising moments: code inside the generator runs interleaved with the loop body, not all up front. Keep side effects out of generators, or make the interleaving obvious.
 
 ## When not to use them
 
@@ -3371,7 +3529,7 @@ console.log(log.join(" "));`,
                 "Callers can use for...of, spread and destructuring",
                 "The tree's internal storage can change without breaking callers",
                 "Items are produced only as they are requested",
-                "Items are computed eagerly, so any errors appear before the loop starts",
+                "Items are computed up front, so errors appear early",
                 "Iteration automatically copies the tree to prevent mutation",
               ],
               answers: [0, 1, 2],
@@ -3387,7 +3545,7 @@ console.log(log.join(" "));`,
           ],
           takeaways: [
             "Template Method fixes the order of steps and lets subclasses fill in particular steps.",
-            "In JavaScript a hooks object often gives the same guarantee without inheritance.",
+            "In JavaScript a function with a hooks object fixes the order without inheritance.",
             "Generators implement the Iterator pattern lazily and hide how a structure is stored.",
           ],
         },
@@ -3615,28 +3773,28 @@ The logger wraps everything after it, so it sees both the request and the final 
   locked: { unlock: "closed" },
 };
 function next(state, event) {
-  const target = machine[event] && machine[event][state];
-  if (!target) throw new Error("cannot " + event + " when " + state);
-  return target;
+  const moves = machine[event] ?? {};
+  if (!Object.hasOwn(moves, event)) throw new Error("cannot " + event + " when " + state);
+  return moves[event];
 }
 console.log(next("closed", "lock"));`,
             answerLine: 7,
-            fix: "const target = machine[state] && machine[state][event];",
-            explain: "The table is indexed by state first and event second. Looking up machine[event] finds nothing, so every transition throws.",
+            fix: "const moves = machine[state] ?? {};",
+            explain: "The table is indexed by state first and event second. Looking up machine[event] finds no row, or the wrong one, so every valid transition throws.",
           },
           {
             type: "multi",
             prompt: "A Template Method base class `Exporter` has `run()` calling `header()`, `rows()` and `footer()`. Which statements are accurate? Select all that apply.",
             options: [
-              "Subclasses cannot change the order in which the three steps run",
-              "A function that takes { header, rows, footer } as hooks could give the same guarantee",
+              "run() fixes the step order for every subclass that leaves run() alone",
+              "A function that takes { header, rows, footer } as hooks could fix the order too",
               "Subclasses depend on the base class, so changes to run() can break them",
               "Template Method removes the need to test each exporter",
               "Each step must be implemented in a separate file",
             ],
             answers: [0, 1, 2],
             feedback: [
-              "Correct. The base class owns the sequence; that is the point of the pattern.",
+              "Correct. The base class owns the sequence. JavaScript has no final methods, so this relies on subclasses not overriding run().",
               "Correct. A hooks object fixes the order in a plain function without inheritance.",
               "Correct. Template Method uses inheritance, with its usual coupling to the base class.",
               "Each concrete exporter still needs tests for its own steps.",
@@ -3907,9 +4065,8 @@ const formatters = {
 };
 
 function formatValue(kind, value) {
-  const format = formatters[kind];
-  if (!format) throw new Error("unknown kind " + kind);
-  return format(value);
+  if (!Object.hasOwn(formatters, kind)) throw new Error("unknown kind " + kind);
+  return formatters[kind](value);
 }
 
 check("money", formatValue("money", 1999), "€19.99");
@@ -3927,7 +4084,7 @@ check("unknown kind", message, "unknown kind speed");
 // pass unknown kind
 \`\`\`
 
-Every step left the program working. If a test had failed, the change since the last green run would be a few lines, so the cause would be obvious. Adding a fifth format is now one line in one place, and both reports get it.
+Every step left the program working. If a test had failed, the change since the last green run would be a few lines, so the cause would be obvious. Note the \`Object.hasOwn\` check: a plain object also inherits names such as \`constructor\`, so a bare \`formatters[kind]\` would accept a kind that the switch rejected. A \`Map\`, as in the Module 2 registry, avoids the problem too. Adding a fifth format is now one line in one place, and both reports get it.
 
 ## Away from a pattern: inlining a lonely strategy
 
@@ -3974,7 +4131,7 @@ The steps mirror the first example in reverse. Pin the behaviour with tests thro
             items: [
               "Write tests that pin the current behaviour of every case, including unknown types",
               "Extract each case's body into its own function and call those functions from the switch",
-              "Run the tests and confirm they still pass",
+              "Run the tests to confirm the extracted functions behave the same while the switch still calls them",
               "Replace the switch with a lookup table of those functions",
               "Point the second copy of the switch at the same table and delete it",
               "Run the tests again, then add the new notification type in a separate change",
@@ -4005,7 +4162,7 @@ The steps mirror the first example in reverse. Pin the behaviour with tests thro
               prompt: "Which are good signals to refactor *away* from a pattern? Select all that apply.",
               options: [
                 "An interface has had exactly one implementation for years",
-                "The family of strategies has grown every quarter and two more are scheduled for next month",
+                "The family of strategies grows by one or two every quarter",
                 "Readers must open three files to find a one-line formula",
                 "The pattern appears in a well-known book",
                 "The plugin system's only plugin is the built-in one",
@@ -4048,7 +4205,8 @@ UML (the Unified Modeling Language) defines a large notation for diagrams. You n
  | Editor           |        | History           |
  +------------------+  uses  +-------------------+
  | - doc: Group     |------->| - done: Command[] |
- | + run(cmd)       |        | + undo()          |
+ | + run(cmd)       |        | + run(cmd)        |
+ | + undo()         |        | + undo()          |
  | + on(evt, fn)    |        | + redo()          |
  +------------------+        +-------------------+
           |                           |
@@ -4081,19 +4239,24 @@ Keep diagrams small: one diagram per question you want to answer ("how does undo
 A class diagram shows structure; a **sequence diagram** shows one scenario over time. Time flows downwards, and each arrow is a call or a reply:
 
 \`\`\`text
- User      Toolbar      History      MoveShape     Emitter
+ User       Editor      History      MoveShape     Emitter
   |  drag     |            |             |            |
   |---------->|  run(cmd)  |             |            |
   |           |----------->|  execute()  |            |
   |           |            |------------>|            |
-  |           |            |  emit("changed")         |
-  |           |            |------------------------->|
   |           |<-----------|             |            |
+  |           |  emit("changed")         |            |
+  |           |-------------------------------------->|
   |  Ctrl+Z   |            |             |            |
   |---------->|  undo()    |             |            |
   |           |----------->|  undo()     |            |
   |           |            |------------>|            |
+  |           |<-----------|             |            |
+  |           |  emit("changed")         |            |
+  |           |-------------------------------------->|
 \`\`\`
+
+This is the same design as the class diagram: the editor passes the command to the history, then announces the change once the history returns. Undo changes the board too, so it is announced as well. Check your own diagrams against each other in this way, because each call between objects in a sequence diagram should match a method or a labelled arrow in the class diagram.
 
 Sequence diagrams are the fastest way to answer "what happens when…?" questions in review, and drawing one often reveals a design problem, such as an object that calls back into its caller in a confusing loop.
 
@@ -4242,7 +4405,7 @@ Write a decision note of 120 to 200 words with the four headings Context, Decisi
               "Copy the strategy's logic into the class that uses it",
               "Stop passing the strategy where the class is constructed",
               "Delete the strategy class and its interface",
-              "Run the tests to confirm behaviour is unchanged",
+              "Run the tests one last time, now that the strategy class is gone",
             ],
             explain: "Pin behaviour first, move the logic, remove the wiring, delete the dead code, and confirm with the same tests.",
           },
@@ -4295,14 +4458,14 @@ Your design must use **at least four patterns, each of which earns its place**. 
 
 **Deliverables**
 
-1. A repository with the core as plain JavaScript (classes or functions, no framework) and a test suite you can run with one command. Any test runner is fine, including the small \`check\` harness from Module 6 or Node's built-in test runner.
+1. A repository with the core as plain JavaScript (classes or functions, no framework) and a test suite you can run with one command. Any test runner is fine; Node's built-in test runner with \`assert.deepStrictEqual\` is a good default. The small \`check\` harness from Module 6 works for simple values, but it compares JSON text, so it misses differences such as \`NaN\` against \`null\`, and it does not set a failing exit code.
 2. A \`DESIGN.md\` of 600–1,200 words containing: a text class diagram and at least one text sequence diagram (each at most 64 characters wide), a short section per pattern explaining what change it makes easier, and one **decision note** for a pattern you considered and **rejected**, with the reason and a revisit trigger.
 3. A \`README.md\` that explains how to run the tests and shows a ten-line usage example.
 
 Time is simulated: inject a clock wherever you need timestamps, so tests are deterministic.`,
     requirements: [
       "Shapes are created through a registry or factory keyed by type; registering a new shape type requires no edits to existing core files",
-      "Groups can contain shapes and other groups to any depth, and bounds or counts are computed through one shared interface without type checks in client code",
+      "Groups can contain shapes and other groups to any depth, and bounds or counts are computed through one shared interface without type checks in client code; decide what an empty group returns, document it and test it",
       "Add, move, recolour, group and delete are commands; undo and redo restore the exact previous state, and any new command clears the redo history",
       "A sequence of moves made while dragging a selection can be undone in one step",
       "Observers can subscribe to change notifications and unsubscribe; a failing observer does not stop the others, and notifications are not sent for actions that fail",
@@ -4515,8 +4678,8 @@ Time is simulated: inject a clock wherever you need timestamps, so tests are det
 const shapes = new ShapeRegistry();
 shapes.register("note", () => ({ kind: "note" }));
 try { shapes.register("note", () => ({})); } catch (e) { console.log(e.message); }`,
-        accept: ["has"],
-        explain: "Map.prototype.has checks whether a key is already present, so a duplicate registration fails loudly instead of silently replacing a working factory.",
+        accept: ["has", "get"],
+        explain: "Map.prototype.has checks whether a key is already present, so a duplicate registration fails loudly instead of silently replacing a working factory. get works here too, because a factory function is always truthy, but has states the intent.",
       },
       {
         type: "single",
@@ -4538,7 +4701,7 @@ try { shapes.register("note", () => ({})); } catch (e) { console.log(e.message);
       },
       {
         type: "debug",
-        prompt: "This caching decorator returns stale prices for different products. Click the faulty line.",
+        prompt: "This caching decorator returns the first product's price for every product. Click the faulty line.",
         language: "javascript",
         code: `function withCache(service) {
   const cache = new Map();
@@ -4582,7 +4745,7 @@ console.log(shop.price("mug"), shop.price("lamp"));`,
           "Listeners that are never unsubscribed keep objects alive",
           "The subject must import and know about every observer",
           "Code may come to depend on the order in which listeners were added",
-          "Observers can never receive any data describing what changed, only a bare notification call",
+          "Observers cannot receive any data that describes what changed",
           "One listener's exception can stop later listeners if errors are not handled",
         ],
         answers: [0, 2, 4],

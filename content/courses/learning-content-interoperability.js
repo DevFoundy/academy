@@ -1208,8 +1208,8 @@ api.LMSFinish("");
 | Element | Access | Notes |
 |---|---|---|
 | \`cmi.core.student_id\`, \`cmi.core.student_name\` | read-only | Identity supplied by the LMS |
-| \`cmi.core.lesson_status\` | read/write | \`passed\`, \`completed\`, \`failed\`, \`incomplete\`, \`browsed\`, \`not attempted\` |
-| \`cmi.core.score.raw\`, \`.min\`, \`.max\` | read/write | Decimals (CMIDecimal); there is no scaled score in 1.2 |
+| \`cmi.core.lesson_status\` | read/write | Content may set \`passed\`, \`completed\`, \`failed\`, \`incomplete\` or \`browsed\`; it can also read \`not attempted\`, the value the LMS starts with |
+| \`cmi.core.score.raw\`, \`.min\`, \`.max\` | read/write | Decimals from 0 to 100 (CMIDecimal); there is no scaled score in 1.2 |
 | \`cmi.core.lesson_location\` | read/write | Bookmark, up to 255 characters |
 | \`cmi.suspend_data\` | read/write | Free-form state for resuming, up to 4096 characters |
 | \`cmi.core.lesson_mode\` | read-only | \`browse\`, \`normal\` or \`review\` |
@@ -1267,14 +1267,14 @@ Rules for this mock:
 - A second \`LMSInitialize\` while running fails with \`"101"\`.
 - Known elements are the keys of \`ACCESS\` in the starter. Unknown elements fail with \`"201"\`.
 - Setting a read-only element fails with \`"403"\`; getting a write-only element fails with \`"404"\`.
-- \`cmi.core.lesson_status\` only accepts the six vocabulary values; anything else fails with \`"405"\`.
+- \`LMSSetValue\` on \`cmi.core.lesson_status\` accepts only \`passed\`, \`completed\`, \`failed\`, \`incomplete\` and \`browsed\`. Anything else, including the LMS's own \`not attempted\`, fails with \`"405"\`.
 - Successful calls set the last error to \`"0"\`. Unset readable elements return \`""\`.`,
             starter: `const ACCESS = {
   "cmi.core.student_id": "r", "cmi.core.student_name": "r", "cmi.core.lesson_mode": "r",
   "cmi.core.lesson_status": "rw", "cmi.core.score.raw": "rw", "cmi.core.lesson_location": "rw",
   "cmi.suspend_data": "rw", "cmi.core.exit": "w", "cmi.core.session_time": "w"
 };
-const STATUSES = ["passed", "completed", "failed", "incomplete", "browsed", "not attempted"];
+const STATUSES = ["passed", "completed", "failed", "incomplete", "browsed"];
 
 function createScorm12Api(data) {
   const values = Object.assign({}, data);
@@ -1293,7 +1293,7 @@ function createScorm12Api(data) {
   "cmi.core.lesson_status": "rw", "cmi.core.score.raw": "rw", "cmi.core.lesson_location": "rw",
   "cmi.suspend_data": "rw", "cmi.core.exit": "w", "cmi.core.session_time": "w"
 };
-const STATUSES = ["passed", "completed", "failed", "incomplete", "browsed", "not attempted"];
+const STATUSES = ["passed", "completed", "failed", "incomplete", "browsed"];
 
 function createScorm12Api(data) {
   const values = Object.assign({}, data);
@@ -1360,6 +1360,10 @@ function createScorm12Api(data) {
               {
                 name: "lesson_status vocabulary is enforced with 405",
                 check: "(function(){ const a=createScorm12Api({}); a.LMSInitialize(''); const bad=a.LMSSetValue('cmi.core.lesson_status','done'); const e=a.LMSGetLastError(); const good=a.LMSSetValue('cmi.core.lesson_status','incomplete'); return bad==='false' && e==='405' && good==='true' && a.LMSGetValue('cmi.core.lesson_status')==='incomplete'; })()",
+              },
+              {
+                name: "content cannot set not attempted",
+                check: "(function(){ const a=createScorm12Api({'cmi.core.lesson_status':'not attempted'}); a.LMSInitialize(''); const start=a.LMSGetValue('cmi.core.lesson_status'); const s=a.LMSSetValue('cmi.core.lesson_status','not attempted'); return start==='not attempted' && s==='false' && a.LMSGetLastError()==='405'; })()",
               },
             ],
             hints: [
@@ -1847,7 +1851,7 @@ This matters for mapping: SCORM 1.2's \`adlcp:masteryscore\` is a raw score in t
 
 ## Scores: raw versus scaled
 
-SCORM 1.2 has \`cmi.core.score.raw\`, \`.min\` and \`.max\` but no scaled score. SCORM 2004 adds \`cmi.score.scaled\`, from -1 to 1. To convert, you need the range:
+SCORM 1.2 has \`cmi.core.score.raw\`, \`.min\` and \`.max\` but no scaled score. SCORM 2004 adds \`cmi.score.scaled\`, from -1 to 1. To convert, you need the range. SCORM 1.2 expects these three values to lie between 0 and 100, with the content normalising its own scores, but some packages do not follow that rule. Check the source package, and treat a range you cannot confirm as unknown:
 
 \`\`\`javascript
 function scaledFromRaw(raw, min, max) {
@@ -2242,7 +2246,7 @@ function checkSuspendData(data, version) {
             answer: 0,
             feedback: [
               "Correct: 36 out of 40 is 0.9, so the guess is badly wrong; unknown is safer than a wrong number.",
-              "SCORM 1.2 types raw as a decimal relative to min and max; there is no guaranteed range.",
+              "SCORM 1.2 says 0 to 100, but this course was scored out of 40, so its content does not follow the rule.",
               "That would discard the real score information that 2004 can hold.",
               "The best score in a sample is not the maximum possible score, so this still invents a range.",
             ],
@@ -2762,7 +2766,7 @@ A cmi5 launch failing in production usually comes down to one of three things: t
 | Terminated | \`http://adlnet.gov/expapi/verbs/terminated\` | AU | The AU ended its session |
 | Abandoned | \`https://w3id.org/xapi/adl/verbs/abandoned\` | LMS | The session ended without Terminated |
 | Waived | \`https://w3id.org/xapi/adl/verbs/waived\` | LMS | The requirement was waived, for example for prior learning |
-| Satisfied | \`https://w3id.org/xapi/adl/verbs/satisfied\` | LMS | The moveOn criteria for an AU, block or course are met |
+| Satisfied | \`https://w3id.org/xapi/adl/verbs/satisfied\` | LMS | Every AU in a block, or in the course, has met moveOn (the object is the block or course) |
 
 The split is deliberate: the AU reports what happened *inside* the content, and the LMS reports administrative facts such as launching, abandonment and satisfaction.
 
@@ -2772,6 +2776,7 @@ Within one **session** (one launch):
 
 - **Initialized** must be the first statement and **Terminated** the last.
 - No cmi5 defined verb may be repeated, and at most one of Passed or Failed may be sent.
+- The \`launchMode\` in \`LMS.LaunchData\` limits what may be sent. In \`Browse\` or \`Review\` mode, the AU must send Initialized and Terminated and no other cmi5 defined statement.
 
 These uniqueness rules apply to **cmi5 defined statements**: statements that use the cmi5 verbs and carry the cmi5 category in their context. An AU may also send **cmi5 allowed statements**, such as one per answered question, with any verb and the context template but without that category; those are not subject to the uniqueness rules. Initialized must still come before them and Terminated after them.
 
@@ -2786,12 +2791,16 @@ With a **masteryScore** in force, a Passed statement that includes a scaled scor
 
 cmi5 defined statements use the \`contextTemplate\` from \`LMS.LaunchData\`, which carries the registration and session information. They also include the category activity \`https://w3id.org/xapi/cmi5/context/categories/cmi5\`. Statements whose result includes \`success\` or \`completion\` also carry the \`https://w3id.org/xapi/cmi5/context/categories/moveon\` category, which marks them as relevant to the moveOn decision.
 
+Completed, Passed, Failed and Terminated statements must also carry \`result.duration\`, the time spent in ISO 8601 form.
+
 :::example Worked example: a valid retry
 Kofi (synthetic, \`learner-0215\`) takes an AU with \`moveOn = "CompletedAndPassed"\` and \`masteryScore = 0.8\`.
 
 - Session 1: Initialized, Completed, Failed (scaled 0.65), Terminated. Valid. Completion is recorded; mastery is not.
 - Session 2: Initialized, Passed (scaled 0.9), Terminated. Valid: Failed was allowed earlier, Passed is new, and Completed is not repeated.
-- The LMS sees both Completed and Passed in the registration, so it sends **Satisfied** for the AU.
+- The LMS sees both Completed and Passed in the registration, so this AU has met its moveOn. Once every AU in its block, or in the course, has done the same, the LMS sends **Satisfied** for that block or course, never for the AU itself.
+
+In both sessions, every statement except Initialized also carries a duration.
 
 If session 2 had included Completed again, it would break the once-per-registration rule. If it had sent Passed with a scaled score of 0.75, it would break the mastery rule.
 :::
@@ -2818,14 +2827,14 @@ When an LMS shows an AU as stuck at "in progress", look at the statement stream 
             },
             {
               term: "Satisfied",
-              definition: "The cmi5 verb the LMS sends when an AU's, block's or course's moveOn criteria are met.",
+              definition: "The cmi5 verb the LMS sends when every AU in a block, or in the course, has met moveOn.",
             },
           ],
           exercise: {
             type: "code",
             language: "javascript",
             title: "Check an AU session against cmi5 rules",
-            prompt: `Write \`checkSession(statements, ctx)\`. \`statements\` is an array of \`{ verb, scaled }\` in session order, where \`verb\` is a lower-case name such as \`"initialized"\` and \`scaled\` may be undefined. \`ctx\` is \`{ masteryScore, alreadyCompleted, alreadyPassed }\` describing earlier sessions in the registration (\`masteryScore\` may be undefined).
+            prompt: `Write \`checkSession(statements, ctx)\`. \`statements\` is an array of \`{ verb, scaled }\` in session order, where \`verb\` is a lower-case name such as \`"initialized"\` and \`scaled\` may be undefined. \`ctx\` is \`{ masteryScore, alreadyCompleted, alreadyPassed, launchMode }\`: the mastery score, what earlier sessions in the registration sent, and this session's launch mode. Any of them may be undefined; treat a missing \`launchMode\` as \`"Normal"\`.
 
 Every statement in the input is a cmi5 defined statement, so the uniqueness rules apply to all of them.
 
@@ -2835,7 +2844,8 @@ Return an array of violation codes (an empty array if the session is valid). Che
 4. \`"DUPLICATE_VERB"\` if any verb appears twice
 5. \`"PASSED_AND_FAILED"\` if both appear
 6. \`"REPEAT_COMPLETED"\` / \`"REPEAT_PASSED"\` if the registration already has them, and \`"FAILED_AFTER_PASSED"\` if it already passed and this session fails
-7. \`"PASSED_BELOW_MASTERY"\` / \`"FAILED_AT_OR_ABOVE_MASTERY"\` when a masteryScore and a scaled score are both present`,
+7. \`"PASSED_BELOW_MASTERY"\` / \`"FAILED_AT_OR_ABOVE_MASTERY"\` when a masteryScore and a scaled score are both present
+8. \`"NOT_ALLOWED_IN_LAUNCH_MODE"\` if \`launchMode\` is \`"Browse"\` or \`"Review"\` and any verb other than initialized or terminated appears`,
             starter: `function checkSession(statements, ctx) {
   const problems = [];
   if (statements[0].verb !== "initialized") problems.push("FIRST_NOT_INITIALIZED");
@@ -2861,6 +2871,9 @@ Return an array of violation codes (an empty array if the session is valid). Che
       if (s.verb === "failed" && s.scaled >= ctx.masteryScore) add("FAILED_AT_OR_ABOVE_MASTERY");
     });
   }
+  if (ctx.launchMode === "Browse" || ctx.launchMode === "Review") {
+    if (verbs.some(function (v) { return v !== "initialized" && v !== "terminated"; })) add("NOT_ALLOWED_IN_LAUNCH_MODE");
+  }
   return problems;
 }`,
             tests: [
@@ -2880,6 +2893,10 @@ Return an array of violation codes (an empty array if the session is valid). Che
                 name: "checks scores against the mastery score",
                 check: "JSON.stringify(checkSession([{verb:'initialized'},{verb:'passed',scaled:0.75},{verb:'terminated'}],{masteryScore:0.8}))===JSON.stringify(['PASSED_BELOW_MASTERY']) && JSON.stringify(checkSession([{verb:'initialized'},{verb:'failed',scaled:0.8},{verb:'terminated'}],{masteryScore:0.8}))===JSON.stringify(['FAILED_AT_OR_ABOVE_MASTERY']) && checkSession([{verb:'initialized'},{verb:'passed',scaled:0.8},{verb:'terminated'}],{masteryScore:0.8}).length===0",
               },
+              {
+                name: "allows only initialized and terminated in Browse and Review mode",
+                check: "(function(){ const full=[{verb:'initialized'},{verb:'completed'},{verb:'terminated'}]; const bare=[{verb:'initialized'},{verb:'terminated'}]; const bad=JSON.stringify(['NOT_ALLOWED_IN_LAUNCH_MODE']); return JSON.stringify(checkSession(full,{launchMode:'Browse'}))===bad && JSON.stringify(checkSession(full,{launchMode:'Review'}))===bad && checkSession(bare,{launchMode:'Browse'}).length===0 && checkSession(full,{launchMode:'Normal'}).length===0; })()",
+              },
             ],
             hints: [
               "Map the statements to an array of verbs first; most rules are about that array.",
@@ -2895,7 +2912,7 @@ Return an array of violation codes (an empty array if the session is valid). Che
               answer: 0,
               feedback: [
                 "Correct: the LMS records Abandoned for a session the AU never terminated.",
-                "Satisfied means moveOn criteria were met.",
+                "Satisfied means every AU in a block or course has met moveOn.",
                 "Waived means the requirement was set aside, for example for prior learning.",
                 "Failed is sent by the AU about mastery.",
               ],
@@ -2923,7 +2940,7 @@ Return an array of violation codes (an empty array if the session is valid). Che
           ],
           takeaways: [
             "cmi5 defines nine verbs; the AU sends Initialized, Completed, Passed, Failed and Terminated, and the LMS sends Launched, Abandoned, Waived and Satisfied.",
-            "Initialized comes first and Terminated last in a session; Completed and Passed are once per registration; Failed must not follow Passed.",
+            "Initialized comes first and Terminated last in a session, and in Browse or Review mode they are the only cmi5 defined statements; Completed and Passed are once per registration; Failed must not follow Passed.",
             "Passed and Failed scores are checked against the masteryScore.",
           ],
         },
@@ -2980,7 +2997,7 @@ Return an array of violation codes (an empty array if the session is valid). Che
             answers: [0, 2, 4],
             feedback: [
               "Yes: the AU sends Initialized as its first statement in a session.",
-              "No: the LMS sends Satisfied when moveOn criteria are met.",
+              "No: the LMS sends Satisfied when a block or course has met moveOn.",
               "Yes: the AU decides when the learner has completed its content.",
               "No: the LMS sends Launched.",
               "Yes: the AU sends Terminated as its last statement in a session.",
@@ -3227,15 +3244,15 @@ The first six are standard OIDC claims:
 | \`azp\` | Optional; if present it should equal the client ID, and the tool should expect it when \`aud\` has several values |
 | \`sub\` | The platform's stable ID for the user; may be omitted for an anonymous launch |
 | \`exp\`, \`iat\` | Expiry and issue time in seconds since 1970; the current time must be before \`exp\` |
-| \`nonce\` | Must be present and should not have been seen before |
+| \`nonce\` | Must equal a nonce your tool issued for this login and has not yet used |
 
-The LTI claims all start with \`https://purl.imsglobal.org/spec/lti/claim/\`. For an \`LtiResourceLinkRequest\`, the required ones are \`message_type\`, \`version\` (\`1.3.0\`), \`deployment_id\`, \`target_link_uri\`, \`resource_link\` (with a required \`id\`), and \`roles\`, which must be present but may be an empty array. \`context\`, \`tool_platform\`, \`launch_presentation\`, \`custom\` and \`lis\` are optional.
+The LTI claims all start with \`https://purl.imsglobal.org/spec/lti/claim/\`. For an \`LtiResourceLinkRequest\`, the required ones are \`message_type\`, \`version\` (\`1.3.0\`), \`deployment_id\`, \`target_link_uri\`, \`resource_link\` (with a required \`id\`), and \`roles\`, which must be present but may be an empty array. The exercise below leaves \`target_link_uri\` out to keep it short; a real tool must check it too. \`context\`, \`tool_platform\`, \`launch_presentation\`, \`custom\` and \`lis\` are optional.
 
 Two details catch people. Role URIs use \`http://\`, not \`https://\`, for example \`http://purl.imsglobal.org/vocab/lis/v2/membership#Instructor\`. And \`deployment_id\` and \`resource_link.id\` are case-sensitive strings of at most 255 ASCII characters, so compare them exactly.
 
 ## Worked example: a validator's shape
 
-A validator is easiest to test when it is a pure function: pass in the claims, the tool's configuration, the current time and the store of used nonces, and get back a list of problems.
+A validator is easiest to test when it is a pure function: pass in the claims, the tool's configuration, the current time and the store of nonces it has issued and not yet used, and get back a list of problems.
 
 \`\`\`javascript
 const LTI = "https://purl.imsglobal.org/spec/lti/claim/";
@@ -3244,9 +3261,11 @@ const problems = validateLaunchClaims(claims, {
   clientId: "tool-client-7731",
   deploymentIds: ["dep-biology-01"],
   skewSeconds: 60
-}, 1793700100, usedNonces);
+}, 1793700100, issuedNonces);
 // [] means the claims are acceptable; e.g. ["exp", "nonce"] lists what failed
 \`\`\`
+
+For brevity, \`issuedNonces\` holds every nonce still outstanding, so the function can't tell which login a nonce belongs to. A real tool compares the claim with the one nonce it stored for this login's \`state\`.
 
 Passing \`now\` in, rather than calling \`Date.now()\` inside, makes the function deterministic: you can test expiry without waiting. The small clock skew allowance handles servers whose clocks differ by a few seconds.
 
@@ -3279,7 +3298,7 @@ The deployment check is where business rules meet security. A tool licensed to t
             type: "code",
             language: "javascript",
             title: "Validate LTI 1.3 launch claims",
-            prompt: `Write \`validateLaunchClaims(claims, cfg, now, usedNonces)\`. Assume the signature has already been verified. \`cfg\` is \`{ issuer, clientId, deploymentIds, skewSeconds }\`, \`now\` is in seconds, and \`usedNonces\` is a \`Set\`.
+            prompt: `Write \`validateLaunchClaims(claims, cfg, now, issuedNonces)\`. Assume the signature has already been verified. \`cfg\` is \`{ issuer, clientId, deploymentIds, skewSeconds }\`, \`now\` is in seconds, and \`issuedNonces\` is a \`Set\` of the nonces your tool sent in login requests and has not yet used.
 
 Return an array of the names of failing checks, in this order (use \`LTI\` from the starter for claim URIs):
 1. \`"iss"\`: must equal \`cfg.issuer\`
@@ -3287,12 +3306,12 @@ Return an array of the names of failing checks, in this order (use \`LTI\` from 
 3. \`"azp"\`: if \`aud\` has more than one value, \`azp\` must be present and equal \`cfg.clientId\`; if \`azp\` is present it must equal \`cfg.clientId\`
 4. \`"exp"\`: must be a number with \`now < exp + skewSeconds\`
 5. \`"iat"\`: must be a number with \`iat <= now + skewSeconds\`
-6. \`"nonce"\`: must be a non-empty string not in \`usedNonces\`. If it passes, add it to the set.
+6. \`"nonce"\`: must be a non-empty string that is in \`issuedNonces\`. If the whole launch passes every check, delete it from the set.
 7. \`"message_type"\` must be \`"LtiResourceLinkRequest"\`, 8. \`"version"\` must be \`"1.3.0"\`, 9. \`"deployment_id"\` must be in \`cfg.deploymentIds\`
 10. \`"resource_link"\`: must have a non-empty \`id\`, 11. \`"roles"\`: must be an array (it may be empty)`,
             starter: `const LTI = "https://purl.imsglobal.org/spec/lti/claim/";
 
-function validateLaunchClaims(claims, cfg, now, usedNonces) {
+function validateLaunchClaims(claims, cfg, now, issuedNonces) {
   const problems = [];
   if (claims.iss !== cfg.issuer) problems.push("iss");
   if (claims.aud !== cfg.clientId) problems.push("aud");
@@ -3300,7 +3319,7 @@ function validateLaunchClaims(claims, cfg, now, usedNonces) {
 }`,
             solution: `const LTI = "https://purl.imsglobal.org/spec/lti/claim/";
 
-function validateLaunchClaims(claims, cfg, now, usedNonces) {
+function validateLaunchClaims(claims, cfg, now, issuedNonces) {
   const problems = [];
   const skew = cfg.skewSeconds || 0;
   if (claims.iss !== cfg.issuer) problems.push("iss");
@@ -3309,38 +3328,46 @@ function validateLaunchClaims(claims, cfg, now, usedNonces) {
   if ((aud.length > 1 && claims.azp === undefined) || (claims.azp !== undefined && claims.azp !== cfg.clientId)) problems.push("azp");
   if (typeof claims.exp !== "number" || !(now < claims.exp + skew)) problems.push("exp");
   if (typeof claims.iat !== "number" || claims.iat > now + skew) problems.push("iat");
-  if (typeof claims.nonce !== "string" || claims.nonce === "" || usedNonces.has(claims.nonce)) problems.push("nonce");
-  else usedNonces.add(claims.nonce);
+  if (typeof claims.nonce !== "string" || claims.nonce === "" || !issuedNonces.has(claims.nonce)) problems.push("nonce");
   if (claims[LTI + "message_type"] !== "LtiResourceLinkRequest") problems.push("message_type");
   if (claims[LTI + "version"] !== "1.3.0") problems.push("version");
   if (cfg.deploymentIds.indexOf(claims[LTI + "deployment_id"]) === -1) problems.push("deployment_id");
   const link = claims[LTI + "resource_link"];
   if (!link || typeof link.id !== "string" || link.id === "") problems.push("resource_link");
   if (!Array.isArray(claims[LTI + "roles"])) problems.push("roles");
+  if (problems.length === 0) issuedNonces.delete(claims.nonce);
   return problems;
 }`,
             tests: [
               {
                 name: "accepts a valid launch",
-                check: "(function(){ const c={iss:'https://lms.example.edu',aud:'tool-client-7731',sub:'u1',exp:1000,iat:900,nonce:'n-1'}; c[LTI+'message_type']='LtiResourceLinkRequest'; c[LTI+'version']='1.3.0'; c[LTI+'deployment_id']='dep-1'; c[LTI+'resource_link']={id:'rl-1'}; c[LTI+'roles']=[]; const cfg={issuer:'https://lms.example.edu',clientId:'tool-client-7731',deploymentIds:['dep-1'],skewSeconds:30}; return validateLaunchClaims(c,cfg,950,new Set()).length===0; })()",
+                check: "(function(){ const c={iss:'https://lms.example.edu',aud:'tool-client-7731',sub:'u1',exp:1000,iat:900,nonce:'n-1'}; c[LTI+'message_type']='LtiResourceLinkRequest'; c[LTI+'version']='1.3.0'; c[LTI+'deployment_id']='dep-1'; c[LTI+'resource_link']={id:'rl-1'}; c[LTI+'roles']=[]; const cfg={issuer:'https://lms.example.edu',clientId:'tool-client-7731',deploymentIds:['dep-1'],skewSeconds:30}; return validateLaunchClaims(c,cfg,950,new Set(['n-1'])).length===0; })()",
               },
               {
                 name: "rejects a replayed nonce",
-                check: "(function(){ const mk=function(){ const c={iss:'i',aud:['tool-client-7731'],exp:1000,iat:900,nonce:'same'}; c[LTI+'message_type']='LtiResourceLinkRequest'; c[LTI+'version']='1.3.0'; c[LTI+'deployment_id']='d'; c[LTI+'resource_link']={id:'r'}; c[LTI+'roles']=['http://purl.imsglobal.org/vocab/lis/v2/membership#Learner']; return c; }; const cfg={issuer:'i',clientId:'tool-client-7731',deploymentIds:['d'],skewSeconds:0}; const used=new Set(); const first=validateLaunchClaims(mk(),cfg,950,used); const second=validateLaunchClaims(mk(),cfg,950,used); return first.length===0 && JSON.stringify(second)===JSON.stringify(['nonce']); })()",
+                check: "(function(){ const mk=function(){ const c={iss:'i',aud:['tool-client-7731'],exp:1000,iat:900,nonce:'same'}; c[LTI+'message_type']='LtiResourceLinkRequest'; c[LTI+'version']='1.3.0'; c[LTI+'deployment_id']='d'; c[LTI+'resource_link']={id:'r'}; c[LTI+'roles']=['http://purl.imsglobal.org/vocab/lis/v2/membership#Learner']; return c; }; const cfg={issuer:'i',clientId:'tool-client-7731',deploymentIds:['d'],skewSeconds:0}; const issued=new Set(['same']); const first=validateLaunchClaims(mk(),cfg,950,issued); const second=validateLaunchClaims(mk(),cfg,950,issued); return first.length===0 && JSON.stringify(second)===JSON.stringify(['nonce']); })()",
               },
               {
                 name: "checks audience arrays and azp",
-                check: "(function(){ const base=function(aud,azp){ const c={iss:'i',aud:aud,exp:1000,iat:900,nonce:'n'+Math.random()}; if (azp!==undefined) c.azp=azp; c[LTI+'message_type']='LtiResourceLinkRequest'; c[LTI+'version']='1.3.0'; c[LTI+'deployment_id']='d'; c[LTI+'resource_link']={id:'r'}; c[LTI+'roles']=[]; return c; }; const cfg={issuer:'i',clientId:'me',deploymentIds:['d'],skewSeconds:0}; const a=validateLaunchClaims(base(['other','me']),cfg,950,new Set()); const b=validateLaunchClaims(base(['other','me'],'me'),cfg,950,new Set()); const c=validateLaunchClaims(base('someone-else'),cfg,950,new Set()); return JSON.stringify(a)===JSON.stringify(['azp']) && b.length===0 && JSON.stringify(c)===JSON.stringify(['aud']); })()",
+                check: "(function(){ const base=function(aud,azp){ const c={iss:'i',aud:aud,exp:1000,iat:900,nonce:'n'+Math.random()}; if (azp!==undefined) c.azp=azp; c[LTI+'message_type']='LtiResourceLinkRequest'; c[LTI+'version']='1.3.0'; c[LTI+'deployment_id']='d'; c[LTI+'resource_link']={id:'r'}; c[LTI+'roles']=[]; return c; }; const cfg={issuer:'i',clientId:'me',deploymentIds:['d'],skewSeconds:0}; const run=function(x){ return validateLaunchClaims(x,cfg,950,new Set([x.nonce])); }; const a=run(base(['other','me'])); const b=run(base(['other','me'],'me')); const c=run(base('someone-else')); return JSON.stringify(a)===JSON.stringify(['azp']) && b.length===0 && JSON.stringify(c)===JSON.stringify(['aud']); })()",
               },
               {
                 name: "reports every failing check in order",
                 check: "(function(){ const c={iss:'https://evil.example',aud:'me',exp:100,iat:5000,nonce:''}; c[LTI+'message_type']='LtiDeepLinkingRequest'; c[LTI+'version']='1.1'; c[LTI+'deployment_id']='unknown'; c[LTI+'resource_link']={}; const cfg={issuer:'https://lms.example.edu',clientId:'me',deploymentIds:['d'],skewSeconds:60}; return JSON.stringify(validateLaunchClaims(c,cfg,1000,new Set()))===JSON.stringify(['iss','exp','iat','nonce','message_type','version','deployment_id','resource_link','roles']); })()",
               },
+              {
+                name: "rejects a nonce that was never issued",
+                check: "(function(){ const c={iss:'i',aud:'me',exp:1000,iat:900,nonce:'made-up'}; c[LTI+'message_type']='LtiResourceLinkRequest'; c[LTI+'version']='1.3.0'; c[LTI+'deployment_id']='d'; c[LTI+'resource_link']={id:'r'}; c[LTI+'roles']=[]; const cfg={issuer:'i',clientId:'me',deploymentIds:['d'],skewSeconds:0}; return JSON.stringify(validateLaunchClaims(c,cfg,950,new Set(['n-1'])))===JSON.stringify(['nonce']); })()",
+              },
+              {
+                name: "a failed launch does not use up the nonce",
+                check: "(function(){ const c={iss:'i',aud:'me',exp:1000,iat:900,nonce:'n-1'}; c[LTI+'message_type']='LtiResourceLinkRequest'; c[LTI+'version']='1.3.0'; c[LTI+'deployment_id']='wrong'; c[LTI+'resource_link']={id:'r'}; c[LTI+'roles']=[]; const cfg={issuer:'i',clientId:'me',deploymentIds:['d'],skewSeconds:0}; const issued=new Set(['n-1']); validateLaunchClaims(c,cfg,950,issued); c[LTI+'deployment_id']='d'; return validateLaunchClaims(c,cfg,950,issued).length===0; })()",
+              },
             ],
             hints: [
               "Normalise aud to an array first: Array.isArray(x) ? x : [x].",
               "Claim URIs are LTI + \"message_type\", LTI + \"version\" and so on; read them with bracket notation.",
-              "Only add the nonce to the set when it passes, so a failed launch does not burn a nonce that was never accepted.",
+              "Delete the nonce only after every check has passed, so a rejected launch does not use it up.",
             ],
           },
           check: [
@@ -3433,7 +3460,7 @@ Letting the token's header choose the algorithm is a classic JWT vulnerability. 
 | id_token signature | Anyone can construct a JWT | Verify with the platform's JWKS, using a fixed algorithm |
 | \`iss\`, \`aud\`, \`azp\` | Tokens for other tools or platforms exist | Exact issuer match; your client ID in the audience |
 | \`exp\`, \`iat\` | Old tokens may be captured | Reject expired tokens; optionally reject tokens issued too far from now |
-| \`nonce\` | A captured token could be replayed | Store used nonces until they expire; reject repeats |
+| \`nonce\` | A captured token could be replayed | Check it is one you issued for this state and have not used, then mark it used |
 | \`state\` | A forged launch could be pushed into a user's browser | Compare with the value stored for this browser when the login began |
 | \`login_hint\`, \`lti_message_hint\` | Not signed | Pass back to the platform; never use as identity |
 | Query parameters and other form fields | Not signed | Ignore for authorisation; use only signed claims |
@@ -3448,12 +3475,12 @@ Use \`sub\` as the user identifier, always together with \`iss\`: the pair is un
 For Advantage services, the tool calls the platform's APIs with an OAuth 2.0 access token. It obtains the token with the **client credentials** grant, proving its identity with a JWT signed by its *own* private key (\`client_assertion_type\` \`urn:ietf:params:oauth:client-assertion-type:jwt-bearer\`). Request only the scopes you need, and keep the tool's private key in a secrets store, not in source control.
 
 :::example Worked example: an attack that the checks stop
-An attacker captures a valid id_token for \`learner-0042\` from a shared computer's browser history and posts it to the tool from their own browser. The signature is valid and the claims look right. The **state** check fails, because the attacker's browser never started a login and holds no matching state. If the attacker also replays the login flow, the **nonce** check fails, because the nonce in the captured token was already used. Each check closes a different door.
+An attacker captures a valid id_token for \`learner-0042\` from a proxy log or a saved developer-tools network capture and posts it to the tool from their own browser. The signature is valid and the claims look right. The **state** check fails, because the attacker's browser never started a login and holds no matching state. If the attacker also replays the login flow, the **nonce** check fails, because the nonce in the captured token was already used. Each check closes a different door.
 :::
 
 ## Real-world application
 
-Security reviews of LTI tools focus on these exact points. Write automated tests that send your launch endpoint a token with \`alg: none\`, an unknown \`kid\`, an expired \`exp\`, a reused nonce and a missing state, and confirm each is rejected. Test tools such as 1EdTech's reference implementation and saLTIre can also send deliberately invalid launches.`,
+Security reviews of LTI tools focus on these exact points. Write automated tests that send your launch endpoint a token with \`alg: none\`, an unknown \`kid\`, an expired \`exp\`, a reused or never-issued nonce and a missing state, and confirm each is rejected. Test tools such as 1EdTech's reference implementation and saLTIre can also send deliberately invalid launches.`,
           keyTerms: [
             {
               term: "JWKS",
@@ -3802,11 +3829,11 @@ function buildScore(input) {
             code: `const header = decodeHeader(idToken);
 const key = selectVerificationKey(header, jwks, ["RS256"]);
 const claims = verifyAndDecode(idToken, key);
-const problems = validateLaunchClaims(claims, cfg, now, usedNonces);
+const problems = validateLaunchClaims(claims, cfg, now, issuedNonces);
 const role = request.query.role || claims[LTI + "roles"][0];
 if (problems.length === 0) startSession(claims.iss, claims.sub, role);`,
             answerLine: 5,
-            fix: "const roles = claims[LTI + \"roles\"]; // use only the signed claim",
+            fix: "const role = claims[LTI + \"roles\"][0]; // use only the signed claim",
             explain: "request.query.role is unsigned input. Roles must come only from the verified id_token.",
           },
           {
@@ -4244,7 +4271,7 @@ A CSV exchange is a zip of files, and it **must** include a \`manifest.csv\` des
 sourcedId,status,dateLastModified,classSourcedId,schoolSourcedId,userSourcedId,role,primary,beginDate,endDate
 \`\`\`
 
-Exchanges can be **bulk** (a complete replacement) or **delta** (only changes). The \`status\` column, with values \`active\` and \`tobedeleted\`, is used in delta mode and must not be used in bulk mode. Getting this wrong is a common cause of pupils disappearing from, or lingering in, classes.
+Exchanges can be **bulk** (a complete replacement) or **delta** (only changes). Both kinds of file carry the \`status\` and \`dateLastModified\` columns, in the order the header defines. In delta files you fill them in: \`status\` is \`active\` or \`tobedeleted\`. In bulk files you must leave their values blank. Getting this wrong is a common cause of pupils disappearing from, or lingering in, classes.
 
 :::example Worked example: from three files to a class list
 Synthetic data for one class:
@@ -4257,12 +4284,14 @@ Joining enrollments to users by \`userSourcedId\`, and to classes by \`classSour
 :::
 
 :::warning Match people by sourcedId
-Matching users across systems by name or email instead of by sourcedId. Names change and collide, and emails are reused. Use the sourcedId from the source system as the key, and treat names as display data only.
+A common mistake is matching users across systems by name or email instead of by sourcedId. Names change and collide, and emails are reused. Use the sourcedId from the source system as the key, and treat names as display data only.
 :::
 
 ## Data minimisation
 
-Rostering feeds carry personal data about children and adults. Send each tool only the files and columns it needs. A maths practice tool may need pupil sourcedIds, names and class membership; it does not need demographics. OneRoster's modular files make that selective sharing practical, and your data protection obligations make it necessary.
+Rostering feeds carry personal data about children and adults. Send each tool only the files and columns it needs. A maths practice tool may need pupil sourcedIds, names and class membership; it does not need demographics. OneRoster keeps demographics in a separate file, which makes that selective sharing practical, and your data protection obligations make it necessary.
+
+Sharing less never means leaving out a file that other files depend on. A bulk set must define every object it refers to: \`classes.csv\` points to courses, schools and terms, and in 1.2 each user's role and organisation are held in \`roles.csv\`. A 1.2 rostering set is \`manifest.csv\` with \`academicSessions.csv\`, \`classes.csv\`, \`courses.csv\`, \`enrollments.csv\`, \`orgs.csv\`, \`roles.csv\` and \`users.csv\`.
 
 ## Caliper Analytics in brief
 
@@ -4359,8 +4388,8 @@ Return an object keyed by class sourcedId. Each value is \`{ title, teachers, st
               ],
               answer: 1,
               feedback: [
-                "In bulk mode the status column must not be used.",
-                "Correct: bulk mode replaces everything, so absent rows are removed; status must not be used.",
+                "In bulk mode the status column stays in the header, but its values are left blank.",
+                "Correct: bulk mode replaces everything, so absent rows are removed; status values are left blank.",
                 "tobedeleted is valid, but only in delta mode.",
                 "Bulk exchanges include enrollments.csv; there is no separate feed for them.",
               ],
@@ -4370,7 +4399,7 @@ Return an object keyed by class sourcedId. Each value is \`{ title, teachers, st
           takeaways: [
             "OneRoster 1.2 defines Rostering, Gradebook and Resource services, each as CSV or REST; REST uses OAuth 2.0 client credentials.",
             "Entities are linked by sourcedIds; enrollments connect users to classes with a role.",
-            "CSV exchanges need manifest.csv; the status column is for delta mode only.",
+            "CSV exchanges need manifest.csv; status values are filled in delta mode and left blank in bulk.",
             "Caliper describes activity as JSON-LD events in profiles, sent through the Sensor API.",
           ],
           resources: [
@@ -4440,7 +4469,7 @@ Return an object keyed by class sourcedId. Each value is \`{ title, teachers, st
               "Send every file, because OneRoster data is already standardised and safe to share",
               "Send nothing and have teachers type class lists, to avoid sharing any data",
               "Send demographics only",
-              "Send only users, classes and enrollments, without demographics",
+              "Send only the rostering files class membership needs, without demographics",
             ],
             answer: 3,
             feedback: [
@@ -4449,7 +4478,7 @@ Return an object keyed by class sourcedId. Each value is \`{ title, teachers, st
               "Demographics are exactly what the tool does not need.",
               "Correct: data minimisation means sharing only the files and columns the purpose requires.",
             ],
-            explain: "Use OneRoster's modular files to share the minimum data needed.",
+            explain: "Send the required rostering files, and leave out optional demographics and any other data the tool doesn't need.",
           },
           {
             type: "single",
@@ -5016,25 +5045,32 @@ Answer these aloud or in writing without looking back, then check against the le
   ],
   project: {
     title: "Interoperability plan and prototype for Northfield Community College",
-    brief: `**Northfield Community College** (fictional) is replacing its ageing LMS. It has around 400 SCORM 1.2 and SCORM 2004 compliance and skills packages, a question bank in a vendor's assessment system, a dozen external tools launched with LTI 1.1 links, and a student information system that exports class lists as spreadsheets. The college wants new procurement to avoid lock-in, and its digital learning team has asked you for two things: a **working prototype** of the key integration mechanisms, so its developers can test candidate platforms, and a **written integration plan** that the procurement panel can use.
+    brief: `**Northfield Community College** (fictional) is replacing its ageing LMS. It has around 400 SCORM 1.2 and SCORM 2004 compliance and skills packages, a question bank in a vendor's assessment system, a dozen external tools launched with LTI 1.1 links (three representative ones are listed below), and a student information system that exports class lists as spreadsheets. The college wants new procurement to avoid lock-in, and its digital learning team has asked you for two things: a **working prototype** of the key integration mechanisms, so its developers can test candidate platforms, and a **written integration plan** that the procurement panel can use.
 
 Build the prototype in JavaScript as plain functions with automated tests (any test runner, or simple assertion functions). Use synthetic data only: learners such as \`learner-0042\`, fictional staff and fictional courses. Do not use real learner data, real credentials or real keys.
+
+| LTI 1.1 tool (fictional) | What the college uses it for |
+|---|---|
+| Quillcheck | Essay feedback that returns a grade to the gradebook |
+| MolView Lab | Science simulations launched from course pages |
+| Shelfmark | Reading lists, with no grades |
 
 **Deliverables**
 
 1. A **SCORM 2004 runtime API mock** (\`API_1484_11\` shape) that enforces the session state machine and data model rules, with tests.
 2. A **SCORM 1.2 to 2004 status mapper** with a documented mapping table, raw-to-scaled conversion and tests.
-3. An **LTI 1.3 launch-claims validator** that checks iss, aud and azp, exp and iat, nonce replay, message type, version, deployment ID, resource link and roles, with tests and a written note on the signature and state checks that must come first.
-4. An **xAPI completion statement** emitted when a SCO terminates with completion_status completed, built from the runtime's values.
+3. An **LTI 1.3 launch-claims validator** that checks iss, aud and azp, exp and iat, nonce replay, message type, version, deployment ID, resource link and roles (nonces must be ones the tool issued; a real tool would also check target_link_uri and match the nonce to this login's state), with tests and a written note on the signature and state checks that must come first.
+4. An **xAPI completion statement** emitted when a SCO terminates with completion_status completed, built from the runtime's values. The SCORM API cannot read \`session_time\` back, so your mock may expose a snapshot function, outside that API, for the statement builder.
 5. An **integration plan** (about 1,500 to 2,500 words) with a system diagram, the standard and version for every arrow, a migration approach for existing content, an interoperability test plan, data minimisation notes, an exit plan, and a **standards decision matrix** comparing at least three fictional platform options.`,
     requirements: [
       "The SCORM 2004 mock returns string results and implements Initialize, GetValue, SetValue, Commit, Terminate and GetLastError, with error codes 103, 104, 112, 113, 122, 123, 132, 133, 142 and 143 for state misuse",
       "The mock enforces data model rules with codes 401, 403, 404, 405, 406 and 407, including completion_status and success_status vocabularies and the ranges of score.scaled and progress_measure",
       "The status mapper converts every SCORM 1.2 lesson_status value to a completion_status and success_status pair according to a written table, returns a null scaled score when min or max is unknown, and rejects unknown statuses",
-      "The LTI validator returns a list of failed checks for iss, aud, azp, exp, iat, nonce, message_type, version, deployment_id, resource_link and roles, takes the current time and nonce store as parameters, and rejects a replayed nonce",
+      "The LTI validator returns a list of failed checks for iss, aud, azp, exp, iat, nonce, message_type, version, deployment_id, resource_link and roles, takes the current time and the store of issued nonces as parameters, and rejects an unissued or replayed nonce",
       "When the mock's Terminate succeeds with completion_status completed, the prototype produces a valid xAPI statement with an account-based actor, the ADL completed verb, an Activity object, result.completion true, result.score.scaled when known and an ISO 8601 duration",
       "Every function has automated tests that include at least one invalid or edge-case input, and all tests pass",
       "The integration plan names a standard, version and role for every integration arrow and includes a weighted decision matrix with must-have minimums agreed before scoring",
+      "The integration plan gives a 1.3 migration path for each of the three listed LTI 1.1 tools",
       "All data in code, tests and the plan is synthetic, and no real credentials, keys or tokens appear anywhere",
     ],
     milestones: [
@@ -5064,7 +5100,7 @@ Build the prototype in JavaScript as plain functions with automated tests (any t
         description: "Implement the validator and document the signature, key selection and state checks around it.",
         checks: [
           "A valid synthetic claims set returns an empty list",
-          "Replaying the same nonce returns [\"nonce\"]",
+          "Replaying the same nonce returns [\"nonce\"], and so does a nonce the tool never issued",
           "An aud array with two values and no azp is rejected",
           "The plan explains why signature verification with the platform's JWKS must happen before claim validation",
         ],
@@ -5087,7 +5123,7 @@ Build the prototype in JavaScript as plain functions with automated tests (any t
           "Every arrow in the system diagram has a standard, version and role",
           "The decision matrix shows weights, minimums, scores, totals and evidence for at least three options",
           "The plan includes an exit plan and data minimisation for roster and grade flows",
-          "The plan lists each LTI 1.1 tool with its 1.3 migration path: re-registration, whether the platform sends the lti1p1 migration claim, and how existing users and grades are linked",
+          "The plan gives each of the three listed LTI 1.1 tools a 1.3 migration path: re-registration, whether the platform sends the lti1p1 migration claim, and how existing users and grades are linked",
         ],
       },
     ],
@@ -5109,7 +5145,7 @@ Build the prototype in JavaScript as plain functions with automated tests (any t
       },
       {
         name: "LTI nonce replay",
-        steps: "Validate a correct synthetic claims set twice with the same nonce store.",
+        steps: "Put a nonce in the issued store, then validate a correct synthetic claims set carrying it twice with that store.",
         expected: "The first call returns []; the second returns [\"nonce\"].",
       },
       {
@@ -5159,7 +5195,7 @@ Build the prototype in JavaScript as plain functions with automated tests (any t
       {
         criterion: "Integration plan and decision matrix",
         levels: {
-          excellent: "Every arrow has a standard, version and role; the matrix has agreed weights, minimums and evidence; the plan includes a test pack, migration approach, exit plan and data minimisation.",
+          excellent: "Every arrow has a standard, version and role; the matrix has agreed weights, minimums and evidence; the plan includes a test pack, a migration approach with a 1.3 path for each listed LTI 1.1 tool, exit plan and data minimisation.",
           proficient: "Most arrows are specified and the matrix is complete, but evidence or the exit plan is thin.",
           developing: "Standards are named without versions, or the matrix lacks weights, minimums or evidence.",
         },
@@ -5280,7 +5316,7 @@ api.Terminate("");`,
       },
       {
         type: "single",
-        prompt: "A SCORM 1.2 record has lesson_status \"passed\" and raw \"18\" with no min or max. What should a careful converter produce for SCORM 2004?",
+        prompt: "A SCORM 1.2 record has lesson_status \"passed\" and raw \"18\" with no min or max, from content known not to normalise its scores. What should a careful converter produce for SCORM 2004?",
         options: [
           "completion_status incomplete and success_status unknown, because raw has no range",
           "completion_status completed, success_status passed, and an unknown scaled score",
@@ -5291,10 +5327,10 @@ api.Terminate("");`,
         feedback: [
           "That contradicts the recorded pass; a missing range affects the score, not the status.",
           "Correct: map the status, and do not guess a range.",
-          "passed is not a completion_status value, and 0.18 assumes a 0–100 range.",
+          "passed is not a completion_status value, and 0.18 assumes a 0–100 range that this content does not follow.",
           "Setting 1 invents a perfect score.",
         ],
-        explain: "Without min and max, the scaled score is unknown.",
+        explain: "This content does not keep to 0 to 100 and gives no min or max, so the scaled score is unknown.",
       },
       {
         type: "multi",
@@ -5370,14 +5406,14 @@ api.Terminate("");`,
         type: "multi",
         prompt: "Which statements about OneRoster 1.2 are true? Select all that apply.",
         options: [
-          "The status column is required in bulk exchanges",
+          "Rows in a bulk exchange carry a value in the status column",
           "Its services are Rostering, Gradebook and Resource",
           "Its REST binding uses OAuth 2.0 client credentials",
           "Its REST binding signs each request with OAuth 1.0a signatures",
         ],
         answers: [1, 2],
         feedback: [
-          "False: status is for delta exchanges and must not be used in bulk mode.",
+          "False: the column is still in the header, but its values must be left blank in bulk mode.",
           "True: OneRoster 1.2 defines these three services.",
           "True: OAuth 2.0 client credentials replaced OAuth 1.0a signing.",
           "False: OAuth 1.0a signing was removed in OneRoster 1.2 in favour of OAuth 2.0.",

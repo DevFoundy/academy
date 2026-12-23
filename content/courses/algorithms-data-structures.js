@@ -10,7 +10,7 @@ export default {
 
 You will work through the structures every programmer meets: dynamic arrays, linked lists, stacks, queues, hash tables, binary search trees and graphs. Alongside them you will trace the classic algorithms (linear and binary search; selection, insertion, merge and quick sort) and implement several yourself: binary search, insertion sort, merging, memoised recursion, a binary search tree, breadth-first search and Dijkstra's algorithm. Each lesson explains *why* an approach costs what it does and corrects a common misconception. Most lessons end with Python code you write and test in the browser; the rest use a classification exercise or an interactive lab.
 
-The capstone asks you to solve one realistic problem two ways, measure both, and explain the results with complexity analysis.`,
+The capstone asks you to solve one realistic problem three ways, measure them, and explain the results with complexity analysis.`,
   school: "cs",
   level: "intermediate",
   audience: "Programmers who can write basic Python and want to understand why some code is fast, some is slow, and how to choose better.",
@@ -451,6 +451,7 @@ The starter looks as if it works, but it doesn't change the caller's list at all
               { name: "handles an empty list", check: "(lambda xs: (reverse_in_place(xs), xs)[1])([]) == []" },
               { name: "handles a single item", check: "(lambda xs: (reverse_in_place(xs), xs)[1])([7]) == [7]" },
               { name: "returns None like list.reverse()", check: "reverse_in_place([1, 2]) is None" },
+              { name: "does the swaps itself, without reverse(), reversed() or slicing", check: "(lambda C: (lambda xs: (reverse_in_place(xs), list.__eq__(xs, [3, 2, 1]))[1])(C([1, 2, 3])))(type('C', (list,), {'reverse': lambda s: None, '__reversed__': lambda s: iter([]), '__getitem__': lambda s, i: [] if isinstance(i, slice) else list.__getitem__(s, i)}))" },
             ],
             hints: [
               "Assigning to the parameter name (items = ...) only rebinds a local name. Change the list's contents instead, using items[i] = ...",
@@ -580,7 +581,7 @@ for n in [1000, 2000, 4000, 8000]:
     previous = row
 \`\`\`
 
-On one laptop, the pairs version's ratios were 4.7, 4.2 and 4.0, and the set version's were 2.2, 2.2 and 1.9. Your times will differ, but the pattern of about 4 against about 2 should not. Ratios wobble because of noise, and very short timings wobble most. Look at the trend over several doublings, and pick sizes large enough that each timing takes at least a few milliseconds.
+On one laptop, the pairs version's ratios were 4.7, 4.2 and 4.0, and the set version's were 2.2, 2.2 and 1.9. Your times will differ, but the pattern of about 4 against about 2 should not. Ratios wobble because of noise, and very short timings wobble most. Look at the trend over several doublings, and pick sizes large enough that each timing takes at least a few milliseconds. The set version is so fast that these sizes give it timings under a millisecond, so time it on larger ones too, such as 100,000 to 800,000.
 
 The ratios also let you estimate. If an O(n²) function takes 0.7 seconds on 8,000 items, 16,000 items should take about 4 × 0.7 = 2.8 seconds, and 32,000 items about 4 × 2.8 ≈ 11 seconds. Each doubling multiplies the time by the ratio again.
 
@@ -821,7 +822,7 @@ A plain array has a fixed size. A Python list is a **dynamic array**: it reserve
 
 Copying n references is O(n), so a single \`append\` can occasionally be slow. But because the capacity grows in proportion to the list's current size, those copies happen rarely, and their cost spread over all the appends is a constant per append. We say \`append\` is **amortised O(1)**: any long sequence of n appends takes O(n) time in total.
 
-Here is the arithmetic for an array that starts with room for 1 item and doubles whenever it fills. To reach 16 items it resizes at sizes 1, 2, 4 and 8, copying 1 + 2 + 4 + 8 = **15** references in total. Each sum like this is one less than the next power of two, so the copies for n appends are always fewer than n. Add the n writes of the new items themselves and the total work stays below 2n: O(n) for n appends, a constant per append.
+Here is the arithmetic for an array that starts with room for 1 item and doubles whenever it fills. To reach 16 items it resizes at sizes 1, 2, 4 and 8, copying 1 + 2 + 4 + 8 = **15** references in total. Each sum like this is one less than the next power of two, and the last resize happens when the list holds fewer than n items. So the copies for n appends are always fewer than 2n: 17 appends copy 31 references. Add the n writes of the new items themselves and the total work stays below 3n: O(n) for n appends, a constant per append.
 
 CPython grows more gently than doubling. Watching \`sys.getsizeof\` on a growing list shows each resize adding about one eighth, a factor of about 1.125. The argument is the same: the copies still form a geometric series, so their total is still a constant multiple of n. The constant is just larger.
 
@@ -932,7 +933,7 @@ The starter uses repeated \`remove\`. It is O(n²) in the worst case, and it als
               type: "fill",
               prompt: "An array starts with room for 1 item and doubles its capacity whenever it is full. While you append 32 items, it copies ____ references in total during resizes.",
               accept: ["31", "thirty-one", "thirty one"],
-              explain: "It resizes when it holds 1, 2, 4, 8 and 16 items, copying 1 + 2 + 4 + 8 + 16 = 31 references: fewer than the 32 appends, which is why append is amortised O(1).",
+              explain: "It resizes when it holds 1, 2, 4, 8 and 16 items, copying 1 + 2 + 4 + 8 + 16 = 31 references. For any number of appends, the copies stay below twice that number (here, 31 is below 64), which is why append is amortised O(1).",
             },
           ],
           takeaways: [
@@ -2286,6 +2287,7 @@ def merge_sort(items):
               { name: "handles an empty right list", check: "merge([5, 6], []) == [5, 6]" },
               { name: "copies leftovers when one list runs out early", check: "merge([1, 2], [3, 4, 5, 6]) == [1, 2, 3, 4, 5, 6]" },
               { name: "keeps duplicates", check: "merge([1, 1, 2], [1, 3]) == [1, 1, 1, 2, 3]" },
+              { name: "only compares a left item with a right item (no re-sorting)", check: "(lambda C: len(merge([C(1, 'L'), C(4, 'L'), C(6, 'L')], [C(2, 'R'), C(3, 'R'), C(5, 'R')])) == 6)(type('C', (), {'__init__': lambda s, k, side: setattr(s, 'k', k) or setattr(s, 'side', side), 'key': lambda s, o: s.k if s.side != o.side else 1 / 0, '__lt__': lambda s, o: s.key(o) < o.k, '__le__': lambda s, o: s.key(o) <= o.k, '__gt__': lambda s, o: s.key(o) > o.k, '__ge__': lambda s, o: s.key(o) >= o.k}))" },
               { name: "takes from left first when items are equal (stable)", check: "(lambda R: [r.t for r in merge([R(1, 'L1'), R(2, 'L2')], [R(1, 'R1'), R(2, 'R2')])])(type('R', (), {'__init__': lambda s, k, t: setattr(s, 'k', k) or setattr(s, 't', t), '__lt__': lambda s, o: s.k < o.k, '__le__': lambda s, o: s.k <= o.k, '__gt__': lambda s, o: s.k > o.k, '__ge__': lambda s, o: s.k >= o.k})) == ['L1', 'R1', 'L2', 'R2']" },
               { name: "merge_sort sorts using your merge", check: "merge_sort([38, 27, 43, 3, 9, 82, 10]) == [3, 9, 10, 27, 38, 43, 82]" },
               { name: "merge_sort handles reverse order", check: "merge_sort(list(range(200, 0, -1))) == list(range(1, 201))" },
@@ -2373,7 +2375,24 @@ def quicksort(items):
     return quicksort(smaller) + equal + quicksort(larger)
 \`\`\`
 
-Library implementations partition **in place**, by swapping items within the same list, which avoids allocating new lists.
+Library implementations partition **in place**, by swapping items within the same list, which avoids allocating new lists. One simple scheme, called Lomuto partitioning, uses the last item as the pivot and keeps a boundary after the smaller items found so far:
+
+\`\`\`python
+def partition(items, low, high):
+    pivot = items[high]
+    boundary = low                  # where the next smaller item goes
+    for i in range(low, high):
+        if items[i] < pivot:
+            items[boundary], items[i] = items[i], items[boundary]
+            boundary += 1
+    items[boundary], items[high] = items[high], items[boundary]
+    return boundary                 # the pivot's final position
+
+nums = [7, 2, 9, 1, 5]
+print(partition(nums, 0, len(nums) - 1), nums)   # 2 [2, 1, 5, 7, 9]
+\`\`\`
+
+With pivot 5, the 2 swaps to the front (\`[2, 7, 9, 1, 5]\`), then the 1 swaps into the next slot (\`[2, 1, 9, 7, 5]\`), and finally the pivot swaps into position 2. A full quicksort then repeats this on each side of the pivot. A last-item pivot is slow on sorted input, so real code chooses the pivot more carefully.
 
 ## Average O(n log n), worst case O(n²)
 
@@ -2530,10 +2549,10 @@ In the lab, compare bubble, insertion, merge and quick sort on the same data and
           {
             type: "code",
             language: "python",
-            prompt: "Complete the call so that the words are sorted by length, shortest first.",
+            prompt: "Complete the call so that the words are sorted by length, shortest first. Use the name of a built-in function.",
             code: `words = ["banana", "fig", "apple"]
 by_length = sorted(words, key=____)`,
-            accept: ["len", "lambda w: len(w)", "lambda word: len(word)", "lambda x: len(x)", "lambda s: len(s)"],
+            accept: ["len", "str.__len__", "lambda w: len(w)", "lambda word: len(word)", "lambda x: len(x)", "lambda s: len(s)", "lambda item: len(item)", "lambda a: len(a)", "lambda v: len(v)", "lambda i: len(i)", "lambda y: len(y)", "lambda string: len(string)", "lambda fruit: len(fruit)"],
             explain: "key=len makes sorted compare the lengths of the words rather than the words themselves.",
           },
           {
@@ -3032,10 +3051,19 @@ In-order traversal of a BST always produces the keys in sorted order, because ev
 
 \`\`\`python
 def in_order(root):
-    if root is None:
-        return []
-    return in_order(root.left) + [root.key] + in_order(root.right)
+    result = []
+
+    def walk(node):
+        if node is not None:
+            walk(node.left)
+            result.append(node.key)
+            walk(node.right)
+
+    walk(root)
+    return result
 \`\`\`
+
+The helper \`walk\` appends to one shared list. Building a new list at every node, as in \`in_order(left) + [key] + in_order(right)\`, is shorter but copies keys again at each level, which costs O(n²) on a chain-shaped tree.
 
 ## Balance
 
@@ -3139,9 +3167,16 @@ def contains(root, key):
 
 
 def in_order(root):
-    if root is None:
-        return []
-    return in_order(root.left) + [root.key] + in_order(root.right)
+    result = []
+
+    def walk(node):
+        if node is not None:
+            walk(node.left)
+            result.append(node.key)
+            walk(node.right)
+
+    walk(root)
+    return result
 
 
 def height(root):
@@ -3169,7 +3204,7 @@ def build(keys):
             hints: [
               "insert is recursive: if key < root.key, set root.left = insert(root.left, key); if larger, do the same on the right. Always return root.",
               "contains can loop: move left or right until you find the key or reach None.",
-              "in_order(None) is []; otherwise combine in_order(left) + [root.key] + in_order(right).",
+              "Make one empty result list, then write an inner function that walks left, appends the key and walks right.",
             ],
           },
           check: [
@@ -3312,7 +3347,7 @@ Tuples compare by their first item, so \`(priority, task)\` pairs come out in pr
 - Move the last item into index 0 (unless the heap is now empty).
 - Sift it down: while it is larger than its smaller child, swap it with that child. The children of index i are at 2i + 1 and 2i + 2.
 
-Don't use \`heapq\` in your solution; the tests use it to check your answers.`,
+Don't use \`heapq\` in your solution. The tests use it to check your answers, and they check that your code moves items within the list.`,
             starter: `import heapq
 
 
@@ -3375,6 +3410,7 @@ def heap_pop(heap):
               { name: "popping the only item empties the heap", check: "(lambda h: (heap_pop(h), h))([4]) == (4, [])" },
               { name: "handles duplicates", check: "(lambda h: [heap_pop(h) for _ in range(4)])([2, 2, 3, 2]) == [2, 2, 2, 3]" },
               { name: "agrees with heapq on 200 items", check: "(lambda r: (lambda mine, ref: ([heap_push(mine, x) for x in r], [heapq.heappush(ref, x) for x in r], [heap_pop(mine) for _ in r] == [heapq.heappop(ref) for _ in r])[2])([], []))([(i * 37) % 200 for i in range(200)])" },
+              { name: "sifts down by swapping items in the list itself", check: "(lambda W: (lambda h: (heap_pop(h), any(i > 0 for i in W))[1])(type('Spy', (list,), {'__setitem__': lambda s, i, v: (W.append(i) if isinstance(i, int) else None) or list.__setitem__(s, i, v)})([1, 3, 2, 7, 4, 5])))([])" },
               { name: "works with (priority, name) tuples", check: "(lambda h: ([heap_push(h, p) for p in [(3, 'c'), (1, 'a'), (2, 'b')]], heap_pop(h))[1])([]) == (1, 'a')" },
             ],
             hints: [
@@ -3766,6 +3802,32 @@ def dfs(graph, vertex, visited=None):
 \`\`\`
 
 DFS is also O(V + E). It is the natural choice for questions about whether something is reachable at all, for finding connected components, for detecting cycles, for solving mazes and puzzles by trial and backtracking, and for ordering tasks so that each one comes after its prerequisites. The recursive version can hit Python's recursion limit on very large graphs, and in that case switch to a loop with an explicit list as the stack.
+
+The \`dfs\` function above only answers what is reachable. For connected components, run it again from each vertex you have not visited yet. In a directed graph, such as tasks and what they need, cycle detection and task ordering need extra bookkeeping: mark each vertex as in progress while its neighbours are explored, and record it when they are all finished.
+
+\`\`\`python
+def task_order(needs):
+    state, order = {}, []
+
+    def visit(task):
+        if state.get(task) == "in progress":
+            raise ValueError("cycle")
+        if task not in state:
+            state[task] = "in progress"
+            for before in needs.get(task, []):
+                visit(before)
+            state[task] = "done"
+            order.append(task)
+
+    for task in needs:
+        visit(task)
+    return order
+
+needs = {"test": ["build"], "build": ["install"], "install": []}
+print(task_order(needs))   # ['install', 'build', 'test']
+\`\`\`
+
+Meeting an in-progress task again means the path has looped back on itself. Each task is added only after everything it needs. In an undirected graph, every edge is stored in both directions, so ignore the edge back to the vertex you just came from. Otherwise every edge looks like a cycle.
 
 :::warning Misconception: "Any search that reaches the goal finds the shortest path"
 DFS reaches the goal along whichever path it happens to try first, and that path can be far longer than necessary. In a graph where A connects directly to D but A's first neighbour, B, leads through C to D, DFS from A may report a 3-step path when a 1-step path exists. For fewest-edges questions in unweighted graphs, use BFS.
@@ -4186,26 +4248,30 @@ def dijkstra(graph, start):
     },
   ],
   project: {
-    title: "Duplicate detective: two algorithms, measured and explained",
+    title: "Duplicate detective: three algorithms, measured and explained",
     brief: `A support team exports a list of customer email addresses every day from several sign-up forms. Some customers sign up more than once, and the team wants a report of every address that appears more than once, with how many times it appears. Today the export has a few thousand rows; next year it may have hundreds of thousands.
 
-Your job is to solve the problem **two ways**, prove both are correct, measure them, and explain the results with complexity analysis, as you would before recommending one approach to a team.
+Your job is to solve the problem **three ways**, prove they are all correct, measure them, and explain the results with complexity analysis, as you would before recommending one approach to a team.
 
 Write a single Python file, or a small package, containing:
 
 - \`find_duplicates_naive(values)\`: a deliberately simple approach that does **not** use a dict, set or sorting. For each value, check whether it appeared earlier, and if not, count its occurrences in the whole list. This approach is O(n²).
 - \`find_duplicates_fast(values)\`: a single-pass approach that counts occurrences with a dict, which is O(n) on average.
+- \`find_duplicates_sorted(values)\`: sorts a copy of the data with each value's position, then counts runs of equal neighbours without a dict or set, which is O(n log n).
+- \`top_duplicates(values, k)\`: a short report of the k most frequent duplicates, for the team's daily summary. Get the duplicates from \`find_duplicates_fast\`, then use a **heap** from the \`heapq\` module to pick the top k without sorting them all.
 
-Both functions return a list of \`(value, count)\` tuples for values that appear **at least twice**, ordered by where each value **first appears** in the input. Matching is exact, so \`"A@x.com"\` and \`"a@x.com"\` are different values unless you add normalisation as a stretch goal.
+The three \`find_\` functions return a list of \`(value, count)\` tuples for values that appear **at least twice**, ordered by where each value **first appears** in the input. Matching is exact, so \`"A@x.com"\` and \`"a@x.com"\` are different values unless you add normalisation as a stretch goal. \`top_duplicates\` returns the same kind of tuples, highest count first, with ties in order of first appearance.
 
-Then write a benchmark that times both functions on generated data of increasing size, and a short report (Markdown or comments are fine) that presents the measurements and explains them using Big-O. You can build on [Python for Beginners](#/course/python-for-beginners) for the basics, and on the hash tables and efficiency lessons in this course for the analysis. The lesson [Measuring running time fairly](#/learn/algorithms-data-structures/measuring-fairly) in Module 1 shows the benchmark method this project asks for: \`time.perf_counter\`, a fixed random seed, the minimum of repeated runs, doubling ratios and \`assert\`-based tests.`,
+Then write a benchmark that times the three \`find_\` functions on generated data of increasing size, and a short report (Markdown or comments are fine) that presents the measurements and explains them using Big-O. You can build on [Python for Beginners](#/course/python-for-beginners) for the basics, and on the hash tables and efficiency lessons in this course for the analysis. The lesson [Measuring running time fairly](#/learn/algorithms-data-structures/measuring-fairly) in Module 1 shows the benchmark method this project asks for: \`time.perf_counter\`, a fixed random seed, the minimum of repeated runs, doubling ratios and \`assert\`-based tests.`,
     requirements: [
       "find_duplicates_naive uses only lists and loops (no dict, set, Counter or sorting) and returns the correct (value, count) list",
       "find_duplicates_fast makes a single pass with a dict and returns exactly the same result as the naive version for every input",
-      "Both functions leave the input list unchanged and handle empty input, input with no duplicates and input where every value is identical",
+      "find_duplicates_sorted uses sorting and a scan of neighbouring items (no dict, set or Counter) and returns exactly the same result as the naive version",
+      "top_duplicates(values, k) uses heapq to return the k most frequent duplicates, highest count first and ties in order of first appearance, without sorting the full list of duplicates",
+      "All functions leave the input list unchanged and handle empty input, input with no duplicates and input where every value is identical",
       "Results are ordered by each value's first appearance in the input",
-      "A test function checks at least six hand-written cases plus at least five randomly generated lists, asserting both functions agree",
-      "A benchmark times both functions with time.perf_counter on at least four sizes that double each time (for example 1,000 to 8,000), using a fixed random seed and the minimum of at least three runs per size",
+      "A test function checks at least six hand-written cases plus at least five randomly generated lists, asserting all three find_ functions agree, plus at least two cases for top_duplicates, one of them with a tie",
+      "A benchmark times all three find_ functions with time.perf_counter on at least four sizes that double each time (for example 1,000 to 8,000), using a fixed random seed and the minimum of at least three runs per size, with the two faster versions also timed on larger sizes (for example 100,000 to 800,000)",
       "A written analysis states the time and space complexity of each function, presents the measurements in a table, and explains the ratio between successive sizes",
     ],
     milestones: [
@@ -4222,42 +4288,45 @@ Then write a benchmark that times both functions on generated data of increasing
       },
       {
         id: "fast-version",
-        title: "Write the hash-table version",
-        description: "Implement find_duplicates_fast with one pass that counts occurrences in a dict, then builds the result in first-appearance order. Explain why a dict preserves that order.",
+        title: "Write the hash-table and sorting versions, and the top-k report",
+        description: "Implement find_duplicates_fast with one pass that counts occurrences in a dict, then builds the result in first-appearance order. Explain why a dict preserves that order. Then write find_duplicates_sorted: sort (value, position) pairs, count each run of equal values, and put the results back in order of first position. Finally, write top_duplicates with heapq, starting from the output of the fast version.",
         checks: [
           "Returns the same output as the naive version on every example from milestone 1",
           "Makes a single pass over the input to count (plus one pass over the dict)",
           "Your comment states its time as O(n) on average and its extra space as O(n)",
+          "find_duplicates_sorted matches the naive version without a dict or set, and your comment states its time as O(n log n) and its extra space",
+          "top_duplicates uses heapq, and your comment states that picking the top k from d duplicates takes O(d log k) time with a heap of k items, after the O(n) average count",
         ],
       },
       {
         id: "agreement-tests",
-        title: "Prove both versions agree",
-        description: "Write test_find_duplicates() that runs hand-written edge cases and randomly generated lists through both functions and asserts the results match and the input is unchanged.",
+        title: "Prove the versions agree",
+        description: "Write test_find_duplicates() that runs hand-written edge cases and randomly generated lists through all three functions and asserts the results match and the input is unchanged.",
         checks: [
           "At least six hand-written cases, including empty input, no duplicates, all identical and case-differing values",
           "At least five random lists, generated with a fixed seed, mixing repeated and unique values",
-          "Each test asserts that the input list is unchanged after both calls",
+          "Each test asserts that the input list is unchanged after every call",
+          "At least two cases for top_duplicates, one of them with a tie",
           "Running the file reports that all tests pass",
         ],
       },
       {
         id: "benchmark",
         title: "Benchmark fairly",
-        description: "Generate input of sizes 1,000, 2,000, 4,000 and 8,000 with a fixed seed and roughly 10% duplicates. Time each function at least three times per size with time.perf_counter and keep the minimum.",
+        description: "Generate input of sizes 1,000, 2,000, 4,000 and 8,000 with a fixed seed and roughly 10% duplicates. Time each function at least three times per size with time.perf_counter and keep the minimum. The dict version finishes in under a millisecond at these sizes, so also time it and the sorting version on 100,000 to 800,000 rows, without the naive version.",
         checks: [
-          "Both functions are timed on identical input for each size",
-          "The benchmark prints a table of size, naive time, fast time and the ratio to the previous size",
-          "The naive version's time grows by roughly 4 times per doubling and the fast version's by roughly 2 times (small variations are expected)",
+          "All find_ functions run at a given size are timed on identical input",
+          "The benchmark prints tables of size, time for each version and the ratio to the previous size",
+          "The naive version's time grows by roughly 4 times per doubling and the fast version's by roughly 2 times (small variations are expected), with the sorting version a little over 2 times on the larger sizes",
         ],
       },
       {
         id: "analysis",
         title: "Explain and recommend",
-        description: "Write a short report that connects your measurements to the complexity of each approach and recommends one for the team, including when the other might still be acceptable.",
+        description: "Write a short report that connects your measurements to the complexity of each approach and recommends one for the team, including when either of the other two might still be acceptable.",
         checks: [
-          "States time and extra-space complexity for both functions, with a one-sentence reason for each",
-          "Explains the measured doubling ratios using O(n²) and O(n)",
+          "States time and extra-space complexity for all four functions, with a one-sentence reason for each",
+          "Explains the measured doubling ratios using O(n²), O(n log n) and O(n)",
           "Estimates how long the naive version would take on 200,000 rows, based on your measurements",
           "Mentions at least one limitation of your benchmark, such as machine noise or the duplicate ratio",
         ],
@@ -4266,48 +4335,53 @@ Then write a benchmark that times both functions on generated data of increasing
     testCases: [
       {
         name: "Typical duplicates",
-        steps: "Call both functions with ['a@x.com', 'b@x.com', 'a@x.com', 'c@x.com', 'b@x.com', 'a@x.com'].",
-        expected: "Both return [('a@x.com', 3), ('b@x.com', 2)]: a@x.com first because it appears first, and c@x.com excluded because it appears once.",
+        steps: "Call all three functions with ['a@x.com', 'b@x.com', 'a@x.com', 'c@x.com', 'b@x.com', 'a@x.com'].",
+        expected: "All return [('a@x.com', 3), ('b@x.com', 2)]: a@x.com first because it appears first, and c@x.com excluded because it appears once.",
       },
       {
         name: "No duplicates and empty input",
-        steps: "Call both functions with ['x', 'y', 'z'], then with [].",
-        expected: "Both return [] in both cases, without errors.",
+        steps: "Call all three functions with ['x', 'y', 'z'], then with [].",
+        expected: "All return [] in both cases, without errors.",
       },
       {
         name: "All identical",
-        steps: "Call both functions with ['z'] * 5.",
-        expected: "Both return [('z', 5)].",
+        steps: "Call all three functions with ['z'] * 5.",
+        expected: "All return [('z', 5)].",
       },
       {
         name: "Exact matching",
-        steps: "Call both functions with ['A@x.com', 'a@x.com'].",
-        expected: "Both return [], because matching is exact (unless you have implemented the normalisation stretch goal and documented it).",
+        steps: "Call all three functions with ['A@x.com', 'a@x.com'].",
+        expected: "All return [], because matching is exact (unless you have implemented the normalisation stretch goal and documented it).",
+      },
+      {
+        name: "Top k with a tie",
+        steps: "Call top_duplicates(['b', 'a', 'c', 'b', 'a', 'c', 'd', 'd', 'd', 'e'], 2), then the same list with k = 9.",
+        expected: "The first call returns [('d', 3), ('b', 2)]: b, a and c tie on 2, and b appears first. The second returns all four duplicates, [('d', 3), ('b', 2), ('a', 2), ('c', 2)], without an error. If the tied values come out in alphabetical or reverse alphabetical order, your heap is comparing the values instead of their positions.",
       },
       {
         name: "Input is not modified",
-        steps: "Store data = ['b', 'a', 'b'] and a copy of it. Call both functions with data, then compare data with the copy.",
+        steps: "Store data = ['b', 'a', 'b'] and a copy of it. Call all three functions with data, then compare data with the copy.",
         expected: "data is unchanged: ['b', 'a', 'b'].",
       },
       {
         name: "Growth under doubling",
-        steps: "Run the benchmark for sizes 1,000, 2,000, 4,000 and 8,000.",
-        expected: "The naive version's time multiplies by roughly 4 per doubling, and the fast version's by roughly 2, with the fast version far quicker at 8,000.",
+        steps: "Run the benchmark for sizes 1,000, 2,000, 4,000 and 8,000, then the two faster versions for 100,000 to 800,000.",
+        expected: "The naive version's time multiplies by roughly 4 per doubling, with the fast version far quicker at 8,000. On the larger sizes the fast version grows by roughly 2 per doubling and the sorting version by a little more.",
       },
     ],
     rubric: [
       {
         criterion: "Correctness and testing",
         levels: {
-          excellent: "Both functions pass every test case, the agreement tests cover edge cases and random input, and the input is verified unchanged.",
-          proficient: "Both functions are correct on the hand-written cases; random testing or input-mutation checks are limited.",
-          developing: "One function gives wrong results on some cases, or the two versions are not compared systematically.",
+          excellent: "All four functions pass every test case, the agreement tests cover edge cases and random input, and the input is verified unchanged.",
+          proficient: "All functions are correct on the hand-written cases; random testing or input-mutation checks are limited.",
+          developing: "A function is missing or gives wrong results on some cases, or the versions are not compared systematically.",
         },
       },
       {
         criterion: "Complexity analysis",
         levels: {
-          excellent: "Time and space are stated correctly for both versions, with clear reasoning that points to the specific loops and dict operations, including average versus worst case for the dict.",
+          excellent: "Time and space are stated correctly for all three versions and the heap report, with clear reasoning that points to the specific loops, dict operations and heap size, including average versus worst case for the dict.",
           proficient: "Correct Big-O classes are stated with brief reasoning; minor gaps such as omitting space or the average-case qualifier.",
           developing: "Complexity is missing, incorrect, or asserted without reasoning.",
         },
@@ -4329,9 +4403,8 @@ Then write a benchmark that times both functions on generated data of increasing
         },
       },
     ],
-    estimatedMinutes: 240,
+    estimatedMinutes: 270,
     stretch: [
-      "Add a third approach that sorts a copy of the data, which is O(n log n), and include it in the benchmark",
       "Normalise addresses before comparing (trim whitespace, compare case-insensitively) and test the new behaviour",
       "Measure peak memory for each approach with the tracemalloc module and add it to your report",
       "Generalise the fast version into a word-frequency index that maps each word in a text to the line numbers where it appears",
