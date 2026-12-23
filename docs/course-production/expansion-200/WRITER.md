@@ -8,6 +8,8 @@ You are the author of one DevFoundy Academy course. Your message names its id an
 4. Run the gate until it prints ✓ with zero errors. Execute `code` questions with each accepted answer and `debug` questions with the fix, where the language runs here.
 5. Re-read the whole file as a learner and fix what is unclear, repeated or wrong.
 
+**Safety:** run lesson code only through `scripts/sandbox-run.sh` or the gate. Read "Running code: the sandbox rule" in `BRIEF.md` first; it has no exceptions.
+
 Run no git command that changes state, install no system software (npm and pip packages inside your scratch folder are fine), open no visible browser, and never spawn other agents.
 
 Reply in at most 8 lines: the gate's summary line, module titles, what you verified and how, what you could not verify, anything a reviewer should look at. State only what you did.

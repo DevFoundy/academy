@@ -13,7 +13,7 @@
  *  6. runs verification/<id>.py, which recomputes every numeric answer in the course.
  * Exits 1 on any failure.
  */
-import { spawnSync } from "node:child_process";
+import { sandboxedSpawn } from "../../../scripts/sandboxed-spawn.mjs";
 import { existsSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -161,7 +161,7 @@ async function checkCourse(id, failures) {
     for (const [bi, b] of pythonBlocks(l.body).entries()) {
       if (/^\s*#\s*not-run\b/.test(b.code)) continue;
       blocks++;
-      const r = spawnSync(python, ["-c", b.code], { cwd, encoding: "utf8", timeout: 120000, env: { ...process.env, MPLBACKEND: "Agg", PYTHONHASHSEED: "0" } });
+      const r = sandboxedSpawn(python, ["-c", b.code], { cwd, encoding: "utf8", timeout: 120000, env: { ...process.env, MPLBACKEND: "Agg", PYTHONHASHSEED: "0" } });
       if (r.status !== 0) { fail(`${l.id} python block ${bi + 1} failed: ${(r.stderr || r.error?.message || "").trim().split("\n").slice(-2).join(" | ")}`); continue; }
       if (b.expected !== null && normOut(r.stdout) !== normOut(b.expected))
         fail(`${l.id} python block ${bi + 1}: printed output differs from the text block\n      expected: ${JSON.stringify(normOut(b.expected).slice(0, 300))}\n      actual:   ${JSON.stringify(normOut(r.stdout).slice(0, 300))}`);
@@ -170,7 +170,7 @@ async function checkCourse(id, failures) {
   const verifier = path.join(here, "verification", `${id}.py`);
   if (!existsSync(verifier)) fail(`verification/${id}.py is missing`);
   else {
-    const r = spawnSync(python, [verifier], { cwd: root, encoding: "utf8", timeout: 600000 });
+    const r = sandboxedSpawn(python, [verifier], { encoding: "utf8", timeout: 600000 });
     if (r.status !== 0) fail(`verification/${id}.py failed:\n${(r.stdout + r.stderr).trim().split("\n").slice(-15).join("\n")}`);
     else console.log(`  ${id}: ${r.stdout.trim().split("\n").pop()}`);
   }

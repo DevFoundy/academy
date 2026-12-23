@@ -41,6 +41,16 @@ Read `docs/CONTENT_SCHEMA.md` first (the full schema). This brief adds the rules
 - A course needing external software has a setup lesson, or a setup section in lesson 1, for macOS, Windows and Linux, including how to check that it worked.
 - The starter of a code exercise must fail at least one test. Tests must check behaviour, including an edge case, so that a hard-coded answer fails.
 
+## Running code: the sandbox rule (no exceptions)
+
+Lesson code includes deliberately dangerous examples. On 2026-12-23 an agent ran shell lessons in bulk without protection, and one of them deleted applications from the owner's Mac.
+
+- Run **every** lesson, exercise or question program through `scripts/sandbox-run.sh <temporary folder> <command>`, or through the gate, which does so. It allows writes only in that folder and no internet.
+- Never extract and run code blocks in bulk by any other route. Never run a block you have not read.
+- Never execute a command that deletes, formats, changes permissions recursively or stops processes, even in the sandbox. Check those by reading.
+- In lessons, a dangerous command goes in a `text` fence with every line commented out, so that a learner cannot paste and run it.
+- If something goes wrong on the machine, stop at once and say so first.
+
 ## Questions
 
 Options are shuffled on screen. Wording and length give answers away, and the gate measures it:

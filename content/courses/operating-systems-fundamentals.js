@@ -630,7 +630,7 @@ def heap_size(segments):
 
 Unix splits "start a new program" into two separate system calls, and this split is one of its most influential design choices.
 
-- **fork()** creates a new process that is a near-exact copy of the caller: same code, same memory contents, same open files. Both processes continue from the same point. The only difference is the return value: the child sees 0, the parent sees the child's PID, and -1 means the call failed.
+- **fork()** creates a new process that is a near-exact copy of the caller: same code, same memory contents, same open files. Both processes continue from the same point. The code tells them apart by the return value: the child sees 0, the parent sees the child's PID, and -1 means the call failed. The child also has its own PID, and its parent PID is the caller's.
 - **exec()** (really a family: \`execve\`, \`execvp\` and friends) replaces the program running in the current process with a new one. The PID stays the same, but the text, data, heap and stack are discarded and rebuilt from the new program file. On success exec never returns, because the code that called it is gone.
 - **exit()** ends the process and records an exit status.
 - **wait()** (or \`waitpid\`) lets the parent block until a child finishes, then collects its exit status.
@@ -1862,7 +1862,7 @@ If you changed the code so every thread did \`shared["total"] += total\` on one 
 
 ## Misconception: the GIL makes Python threads safe
 
-Standard CPython builds have a **global interpreter lock**: only one thread executes Python bytecode at any instant. It is tempting to conclude that Python code cannot have races. It can. The interpreter may switch threads between any two bytecode instructions, and a statement like \`count += 1\` is several instructions: load, add, store. The GIL protects CPython's own internal structures, not your program's invariants. It also means CPU-bound Python threads do not run in parallel on several cores in standard builds; Python 3.13 added an optional free-threaded build without the GIL. Threads remain useful in Python for I/O-bound work, because a thread waiting on the network releases the GIL.
+Standard CPython builds have a **global interpreter lock**: only one thread executes Python bytecode at any instant. It is tempting to conclude that Python code cannot have races. It can. The interpreter may switch threads between bytecode instructions, and a statement like \`count += 1\` is several instructions: load, add, store. Exactly where a switch can happen is an implementation detail that changes between versions, so correct code never relies on it. The GIL protects CPython's own internal structures, not your program's invariants. It also means CPU-bound Python threads do not run in parallel on several cores in standard builds; Python 3.13 added an optional free-threaded build without the GIL. Threads remain useful in Python for I/O-bound work, because a thread waiting on the network releases the GIL.
 
 Other runtimes differ. Java and C threads run truly in parallel on multiple cores, and JavaScript in browsers uses one thread per page plus separate Web Workers that share no ordinary objects.
 `,
@@ -3112,7 +3112,7 @@ Paging has a bonus: a page does not have to be in RAM at all. Its PTE can be mar
 
 The state before: page P is on disk and its PTE is invalid. The operation: the kernel finds a frame, perhaps evicting another page, and reads P in. The state after: P is resident, the instruction re-runs and now succeeds. The program never sees any of this except as a delay.
 
-That delay is enormous. Assume, for illustration, a 100 ns memory access and an 8 ms page-fault service time from a hard disk. If 1 access in 1,000 faults, EAT = 0.999 x 100 + 0.001 x 8,000,000 = 8,099.9 ns: about 81 times slower than RAM. To stay within 10% of RAM speed, fewer than one access in about 800,000 may fault. Fast SSDs shrink the service time, but it remains thousands of times slower than RAM. Page replacement policies exist to keep faults that rare.
+That delay is enormous. Assume, for illustration, a 100 ns memory access and an 8 ms page-fault service time from a hard disk. If 1 access in 1,000 faults, EAT = 0.999 x 100 + 0.001 x 8,000,000 = 8,099.9 ns: about 81 times slower than RAM. To stay within 10% of RAM speed, fewer than one access in about 800,000 may fault. Fast SSDs shrink the service time, but it remains hundreds of times slower than RAM or worse. Page replacement policies exist to keep faults that rare.
 
 ## Three replacement policies
 
@@ -3256,7 +3256,7 @@ The **working set** model, due to Peter Denning, explains the cure. A process's 
             },
           ],
           takeaways: [
-            "Demand paging loads pages on first touch; a page fault costs thousands of times more than a memory access.",
+            "Demand paging loads pages on first touch; a fault served from storage costs hundreds to many thousands of times more than a memory access.",
             "OPT is the unbeatable benchmark, LRU approximates it well, and FIFO is simple but can suffer Belady's anomaly.",
             "When working sets exceed RAM, the system thrashes; reduce the load rather than adding processes.",
           ],
@@ -3795,7 +3795,7 @@ Count the block writes to append one 4 KiB block under each mode. Treat TxB and 
 2. **Ordered metadata journaling:** data to its home (1), then TxB, inode, bitmap, TxE to the journal (4), then checkpoint inode and bitmap (2). Total 7 writes.
 3. **Data journaling:** TxB, data, inode, bitmap, TxE (5), then checkpoint data, inode and bitmap (3). Total 8 writes, and the data is written twice.
 
-So ordered mode roughly doubles the metadata writes but not the data writes. Batching helps a lot: ext4 groups many updates into one transaction, so the TxB and TxE cost is shared by all of them, and repeated changes to the same bitmap block are checkpointed once.
+So ordered mode writes each metadata block twice and adds two transaction blocks (2 metadata writes become 6), but it writes the data only once. Batching helps a lot: ext4 groups many updates into one transaction, so the TxB and TxE cost is shared by all of them, and repeated changes to the same bitmap block are checkpointed once.
 
 Ordering is enforced with write barriers or cache-flush commands, because disks reorder writes internally for speed; without them, TxE could reach the platter before the blocks it commits.
 

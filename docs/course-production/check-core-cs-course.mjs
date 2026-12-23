@@ -17,11 +17,14 @@
  *  - choice questions carry per-option feedback that never names an option by letter or position
  *  - option LENGTH gives nothing away (Learning Science rule, applied to this track)
  */
-import { pathToFileURL } from "node:url";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { validateCourse, countWords, courseStats, AUTO_SCORED } from "../../src/core/schema.js";
 
+const SANDBOX = fileURLToPath(new URL("../../scripts/sandbox-run.sh", import.meta.url));
 const TRACK = "Core Computer Science";
 const FENCE = /```([a-z]*)[^\n]*\n([\s\S]*?)```/g;
 const LETTER_REF = /\b(option|answer|choice)\s+[A-D]\b|\(\s?[a-d]\s?\)|\bthe (first|second|third|fourth|last) (option|answer|choice)\b/i;
@@ -37,8 +40,10 @@ function rankHit(q, r) {
 }
 
 export function runProgram(language, code) {
-  const cmd = language === "python" ? ["python3", ["-I", "-c", code]] : ["node", ["--input-type=module", "-e", code]];
-  const res = spawnSync(cmd[0], cmd[1], { encoding: "utf8", timeout: 30_000 });
+  const dir = mkdtempSync(path.join(tmpdir(), "cs-"));
+  const cmd = language === "python" ? ["python3", "-I", "-c", code] : ["node", "--input-type=module", "-e", code];
+  const res = process.platform === "darwin" ? spawnSync(SANDBOX, [dir, ...cmd], { encoding: "utf8", timeout: 30_000 }) : spawnSync(cmd[0], cmd.slice(1), { encoding: "utf8", timeout: 30_000 });
+  rmSync(dir, { recursive: true, force: true });
   return { ok: res.status === 0 && !res.error, stdout: res.stdout || "", stderr: (res.stderr || String(res.error || "")).trim() };
 }
 

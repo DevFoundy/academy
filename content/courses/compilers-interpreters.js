@@ -355,7 +355,7 @@ import dis
 dis.dis(compile("total = price * 3 + 2", "<demo>", "exec"))
 \`\`\`
 
-The exact listing changes between Python versions, so it is not reproduced here. Run it and look for this shape: a \`LOAD_NAME\` for \`price\`, a \`LOAD_CONST\` for \`3\`, a \`BINARY_OP\` for \`*\` (Python 3.11 and later use one \`BINARY_OP\` instruction for all arithmetic), another constant and \`BINARY_OP\` for \`+\`, and a \`STORE_NAME\` for \`total\`. That is a **stack machine** program, which you will build yourself in Module 4.
+The exact listing changes between Python versions, so it is not reproduced here. Run it and look for this shape: a \`LOAD_NAME\` for \`price\`, a \`LOAD_CONST\` for \`3\` (Python 3.14 shows \`LOAD_SMALL_INT\` instead), a \`BINARY_OP\` for \`*\` (Python 3.11 and later use one \`BINARY_OP\` instruction for all arithmetic), another constant and \`BINARY_OP\` for \`+\`, and a \`STORE_NAME\` for \`total\`. That is a **stack machine** program, which you will build yourself in Module 4.
 
 The compiler also optimises. Python works out \`60 * 60\` once, at compile time, and stores the answer as a constant:
 
@@ -2957,7 +2957,7 @@ Resolve every use in the program at the top of this lesson, with a stack of scop
 4. \`print x;\` finds \`x\` in the top scope: **0 hops**, the block's own \`x\`. \`show();\` finds \`show\` 1 hop out.
 5. Leave the block: pop. \`print x;\` finds the global \`x\`, 0 hops.
 
-Five uses resolved, no errors, and no code executed.
+Four uses resolved, no errors, and no code executed.
 
 :::warning Misconception: "Shadowing changes the outer variable"
 A shadowing declaration creates a *new* variable in the inner scope. Assignments inside the block go to the new one, and when the block ends the outer variable reappears with its old value. Only plain assignment (\`x = 5;\` without \`let\`) reaches outward to update an existing variable.
@@ -3639,7 +3639,7 @@ Writing an interpreter forces decisions that a grammar never mentions. What does
         questions: [
           {
             type: "scenario",
-            scenario: "A Kite resolver keeps a stack of scopes. It meets `let total = total + 1;` inside a block, and an outer scope already declares `total`.",
+            scenario: "A Kite resolver keeps a stack of scopes. For a let, it checks the initializer first and declares the new name afterwards. It meets `let total = total + 1;` inside a block, and an outer scope already declares `total`.",
             prompt: "What should the resolver conclude?",
             options: [
               "Valid: the initializer reads the outer total",
@@ -5898,8 +5898,8 @@ A JIT pays for compilation while the program runs, warms up slowly, and uses mem
         work.extend(heap[obj])
     return marked`,
             answerLine: 5,
-            fix: "        if obj in marked:",
-            explain: "Without skipping already-marked objects, a cycle pushes the same objects back onto the work list forever.",
+            fix: "        if obj in marked or obj not in heap:",
+            explain: "Without skipping already-marked objects, a cycle pushes the same objects back onto the work list forever. The fix keeps the existing check for references to missing objects.",
           },
           {
             type: "order",

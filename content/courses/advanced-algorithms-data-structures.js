@@ -316,7 +316,7 @@ Define a **potential** Φ from the state, with Φ ≥ 0 and Φ = 0 at the start.
 
 For the counter, let Φ be the number of 1-bits. An increment that resets t ones and sets one zero has real cost t + 1 and changes Φ by 1 − t, so its amortised cost is (t + 1) + (1 − t) = 2. Exactly 2, every time.
 
-For the doubling array, a standard choice is Φ = 2·size − capacity. After the first append the array is always at least half full, so Φ ≥ 0 from then on. An append without a resize costs 1 and raises Φ by 2: amortised 3. An append that triggers a resize from capacity k copies k elements and writes one: real cost k + 1. Before it, Φ = 2k − k = k. After it, size is k + 1 and capacity 2k, so Φ = 2. The change is 2 − k, and the amortised cost is (k + 1) + (2 − k) = 3. Constant either way.
+For the doubling array, a standard choice is Φ = 2·size − capacity. After the first append the array is always at least half full, so Φ ≥ 0 from then on. (An empty array of capacity 1 starts at Φ = −1. Starting below zero does not break the bound: the total real cost is still at most the total amortised cost.) An append without a resize costs 1 and raises Φ by 2: amortised 3. An append that triggers a resize from capacity k copies k elements and writes one: real cost k + 1. Before it, Φ = 2k − k = k. After it, size is k + 1 and capacity 2k, so Φ = 2. The change is 2 − k, and the amortised cost is (k + 1) + (2 − k) = 3. Constant either way.
 
 ## Worked example
 
@@ -1883,9 +1883,9 @@ Let L be the length of the key and n the number of stored keys.
 
 - **Insert**: walk down, creating missing children, then set the marker. O(L) dictionary steps.
 - **Lookup**: walk down; fail if a child is missing; succeed only if the final node is marked. O(L).
-- **Prefix query**: walk down the prefix in O(P), then collect every marked node in that subtree. The second part costs time proportional to the size of the subtree, which is at least the total length of the matching words.
+- **Prefix query**: walk down the prefix in O(P), then collect every marked node in that subtree. The second part costs time proportional to the size of the subtree, which is at most the total length of the matching words, because every node in it lies on the path to one of them.
 
-None of these depends on n. Looking up a 4-letter word costs 4 steps whether the trie holds ten words or ten million. A hash set lookup also costs O(L) on average, because hashing must read the whole key, so the trie does not beat a hash set for exact lookups. It wins on prefix queries, sorted iteration (visit children in order) and longest-prefix matching.
+Insert and lookup do not depend on n, and a prefix query depends only on the prefix and the words that match. Looking up a 4-letter word costs 4 steps whether the trie holds ten words or ten million. A hash set lookup also costs O(L) on average, because hashing must read the whole key, so the trie does not beat a hash set for exact lookups. It wins on prefix queries, sorted iteration (visit children in order) and longest-prefix matching.
 
 :::warning Misconception: "a trie always saves memory because prefixes are shared"
 Sharing prefixes saves characters, but every node is an object with its own child map. In Python, each node's dict costs far more memory than the single character it represents. For a few thousand short words, a trie typically uses several times the memory of a set of strings. Tries save memory only with heavy prefix sharing and a compact node layout, such as arrays indexed by letter or a compressed **radix tree** that merges single-child chains into one edge.
@@ -2185,7 +2185,7 @@ whole range: (40, 1)
 
 ## Beyond sums
 
-The same tree works for any **associative** operation: replace + with min, max or gcd and change the identity value (0 for sum, infinity for min). Associativity is what lets you combine the tiling nodes in any grouping. Subtraction is not associative, so a segment tree cannot answer "alternating differences" directly without rephrasing the problem.
+The same tree works for any **associative** operation: replace + with min, max or gcd and change the identity value (0 for sum, infinity for min). Associativity is what lets you combine the tiling nodes in any grouping. The loop above also adds nodes from the two ends in mixed order, which is fine for sum, min, max and gcd. For an operation where order matters, such as matrix multiplication, keep one partial result for the left end and one for the right, and join them last. Subtraction is not associative, so a segment tree cannot answer "alternating differences" directly without rephrasing the problem.
 
 :::warning Misconception: "a segment tree needs 4n memory and recursion"
 Recursive textbook versions allocate up to 4n nodes. The iterative layout above uses exactly 2n slots and no recursion. Recursive versions remain useful for advanced features, such as lazy propagation for range updates, but they are not required for point updates with range queries.
@@ -3674,7 +3674,7 @@ for n in [2, 16, 64]:
             type: "fill",
             prompt: "Huffman coding of \"abracadabra\" (a:5, b:2, r:2, c:1, d:1) uses a total of ____ bits.",
             accept: ["23"],
-            explain: "a gets a 1-bit code and b, r, c, d get 3-bit codes: 5·1 + 6·3 = 23 bits, against 33 for a fixed 3-bit code.",
+            explain: "a gets a 1-bit code and b, r, c, d get 3-bit codes: 5·1 + 6·3 = 23 bits, against 33 for a fixed 3-bit code. Breaking ties differently can give other code lengths, but the total is always 23.",
           },
           {
             type: "debug",

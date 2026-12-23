@@ -34,7 +34,7 @@
  */
 import { pathToFileURL, fileURLToPath } from "node:url";
 import { readFileSync, existsSync } from "node:fs";
-import { spawnSync } from "node:child_process";
+import { sandboxedSpawn } from "../../scripts/sandboxed-spawn.mjs";
 import path from "node:path";
 import vm from "node:vm";
 import { validateCourse, countWords, courseStats } from "../../src/core/schema.js";
@@ -72,7 +72,7 @@ function runJs(code) {
 }
 
 function runPy(code) {
-  const res = spawnSync("python3", ["-I", "-c", code], { encoding: "utf8", timeout: 10000 });
+  const res = sandboxedSpawn("python3", ["-I", "-c", code], { encoding: "utf8", timeout: 10000 });
   if (res.error) return { ok: false, output: "", error: String(res.error) };
   return res.status === 0 ? { ok: true, output: res.stdout.replace(/\n$/, "") } : { ok: false, output: res.stdout, error: (res.stderr || "").trim().split("\n").slice(-1)[0] };
 }

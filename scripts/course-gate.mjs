@@ -21,7 +21,7 @@ import { execFile } from "node:child_process";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { validateCourse, countWords, courseStats } from "../src/core/schema.js";
 import { loadCourses, checkExercise } from "./validate-content.mjs";
 import { analyseCourse, evaluate, questionsOf } from "./assessment-lint.mjs";
@@ -32,7 +32,9 @@ const FENCE = /```([a-z0-9+#-]*)[^\n]*\n([\s\S]*?)```/g;
 const norm = (s) => String(s).replace(/[ \t]+$/gm, "").replace(/\s+$/, "");
 const LIMIT = { encoding: "utf8", timeout: 30_000, maxBuffer: 1e7 };
 const PARALLEL = 4;
-const exec = (cmd, args, cwd) => new Promise((done) => execFile(cmd, args, { ...LIMIT, cwd }, (error, stdout, stderr) => done({ error, stdout, stderr })));
+// Every program runs through the sandbox: lesson code includes deliberately dangerous examples.
+const SANDBOX = fileURLToPath(new URL("./sandbox-run.sh", import.meta.url));
+const exec = (cmd, args, cwd) => new Promise((done) => execFile(SANDBOX, [cwd, cmd, ...args], { ...LIMIT, cwd }, (error, stdout, stderr) => done({ error, stdout, stderr })));
 
 /** language → (file name, commands). Later commands run only if earlier ones succeed. */
 const RUNNERS = {
@@ -66,7 +68,7 @@ export async function runProgram(language, code) {
     let res;
     for (const [cmd, ...args] of runner[1]) {
       res = await exec(cmd, args, dir);
-      if (res.error?.code === "ENOENT") return { ok: false, missing: true, stdout: "", stderr: `${cmd} is not installed` };
+      if ([71, 126, 127].includes(res.error?.code) && /No such file|not found/i.test(res.stderr)) return { ok: false, missing: true, stdout: "", stderr: `${cmd} is not installed` };
       if (res.error) return { ok: false, stdout: res.stdout, stderr: (res.stderr || String(res.error)).trim() };
     }
     return { ok: true, stdout: res.stdout, stderr: res.stderr };

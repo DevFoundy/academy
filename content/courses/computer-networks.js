@@ -805,7 +805,7 @@ def switch(frames, ports):
               "The laptop broadcasts an ARP request asking who has the destination IP",
               "The destination host replies with its MAC address",
               "The laptop caches the mapping",
-              "The laptop sends the IP packet inside an Ethernet frame addressed to that MAC",
+              "Using the cached mapping, the laptop sends the IP packet in a frame addressed to that MAC",
             ],
             explain: "ARP resolution happens before the data frame can be addressed: check cache, broadcast request, unicast reply, cache, send.",
           },
@@ -852,7 +852,7 @@ In a subnet, two addresses are special:
 - The **network address** has every host bit 0. It names the subnet itself.
 - The **broadcast address** has every host bit 1. A packet sent to it reaches every host on the subnet.
 
-So a subnet with h host bits has 2^h addresses but **2^h - 2 usable host addresses**. A /24 has 256 addresses and 254 hosts. A /30, often used for a link between two routers, has 4 addresses and exactly 2 hosts.
+So a subnet with h host bits has 2^h addresses but **2^h - 2 usable host addresses**. A /24 has 256 addresses and 254 hosts. A /30, often used for a link between two routers, has 4 addresses and exactly 2 hosts. One exception to the formula: on a point-to-point link, RFC 3021 allows a /31, where both addresses are usable.
 
 :::warning Misconception: "the number of hosts is 2 to the power of the host bits"
 Learners often answer 64 for a /26. Two of those 64 addresses are the network and broadcast addresses, so only 62 can be given to devices. One of the 62 is usually the default gateway (router), leaving 61 for everything else.
@@ -2158,7 +2158,7 @@ Follow the numbers. The client's 100-byte request occupies bytes 4001 to 4100, s
 
 The sender keeps a **congestion window** (cwnd), measured in bytes and often discussed in units of the maximum segment size (MSS). At any time the sender may have at most min(cwnd, rwnd) unacknowledged bytes in flight. Because about one window is sent per round trip, the sending rate is roughly cwnd / RTT.
 
-TCP has no message from the network that says "congested". It infers congestion from **loss**: a retransmission timeout, or three duplicate ACKs.
+Classic TCP gets no message from the network that says "congested". It infers congestion from **loss**: a retransmission timeout, or three duplicate ACKs. (An optional extension, Explicit Congestion Notification in RFC 3168, lets routers mark packets instead of dropping them. This lesson covers the loss signal.)
 
 ## Slow start
 
@@ -2668,7 +2668,7 @@ Content-Length: 16
 {"text":"hello"}                  <- body, exactly 16 bytes
 \`\`\`
 
-\`Host\` is required in HTTP/1.1, so one server address can host many sites. \`Content-Length\` tells the receiver where the body ends. Without it, the receiver cannot tell where one message stops and the next begins on a shared connection. A response has the same shape with a **status line**, such as \`HTTP/1.1 200 OK\`.
+\`Host\` is required in HTTP/1.1, so one server address can host many sites. \`Content-Length\` tells the receiver where the body ends. Without it, or the alternative \`Transfer-Encoding: chunked\`, the receiver cannot tell where a request body stops and the next message begins on a shared connection. A response has the same shape with a **status line**, such as \`HTTP/1.1 200 OK\`.
 
 ## Persistent connections and head-of-line blocking
 
@@ -3297,7 +3297,7 @@ The trade-off of caching in general is **staleness**. Every cache trades the cos
 
 ## Agreeing on a key in public
 
-The trick is **Diffie-Hellman key exchange**. Each side picks a private random number, sends a public value derived from it, and combines its own private number with the other side's public value. Both arrive at the same secret, but an eavesdropper who sees only the public values cannot compute it in practice. TLS 1.3 uses a fresh exchange for every connection with elliptic-curve groups. So even if the server's long-term key leaks later, recorded old sessions stay secret. This property is called **forward secrecy**.
+The trick is **Diffie-Hellman key exchange**. Each side picks a private random number, sends a public value derived from it, and combines its own private number with the other side's public value. Both arrive at the same secret, but an eavesdropper who sees only the public values cannot compute it in practice. In TLS 1.3 every full handshake uses a fresh exchange, usually with an elliptic-curve group. So even if the server's long-term key leaks later, recorded old sessions stay secret. This property is called **forward secrecy**.
 
 ## The TLS 1.3 handshake
 
@@ -3483,7 +3483,7 @@ A TCP server that receives a SYN allocates state for the half-open connection an
 
 A **distributed denial-of-service** (DDoS) attack uses many machines, often a botnet of compromised devices, to exhaust a target's bandwidth, connection tables or CPU. **Amplification** makes it cheaper. The attacker sends small UDP requests to open servers, such as misconfigured DNS resolvers, with the victim's address forged as the source. The servers send much larger replies to the victim.
 
-**Defences.** Networks should drop outgoing packets with source addresses that do not belong to them (**ingress filtering**), which stops address forging at the source. Open resolvers should be closed to outsiders. Targets use rate limiting and absorb attacks with large distributed networks: CDNs and scrubbing services spread traffic across many sites, often with anycast. No single server can outlast a large DDoS alone.
+**Defences.** Providers should drop packets that arrive from a customer network with a source address that does not belong to that customer (**ingress filtering**), which stops address forging near the source. Open resolvers should be closed to outsiders. Targets use rate limiting and absorb attacks with large distributed networks: CDNs and scrubbing services spread traffic across many sites, often with anycast. No single server can outlast a large DDoS alone.
 
 :::warning Misconception: "a firewall in front of my server stops DDoS"
 A firewall can drop unwanted packets, but a volumetric attack fills the *link* before the packets ever reach the firewall. If your connection is 1 Gbit/s and 5 Gbit/s arrives, legitimate traffic is lost upstream. Large attacks must be absorbed or filtered further upstream, by your provider or a DDoS protection service.
@@ -3568,7 +3568,7 @@ Each forgery has a 1 in 2^16 = 65,536 chance if only the ID is random. The chanc
             "ARP and classic DNS accept unauthenticated answers; spoofing them redirects traffic.",
             "Switch-level ARP inspection, random source ports, DNSSEC and end-to-end TLS restore the missing checks.",
             "SYN floods exhaust half-open connection state; SYN cookies remove that state.",
-            "Volumetric and amplified DDoS must be absorbed upstream; ingress filtering stops address spoofing at the source.",
+            "Volumetric and amplified DDoS must be absorbed upstream; ingress filtering stops address spoofing near the source.",
           ],
         },
         {
@@ -3587,7 +3587,7 @@ A firewall compares each packet with an **ordered list of rules**. Each rule mat
 
 Good practice is **default deny**: allow only what is needed, and drop everything else. A default-allow firewall must list every bad thing in advance, and the list is never complete.
 
-Order is where mistakes hide. A broad allow rule placed above a narrow deny rule **shadows** it, so the deny never fires. Linux's \`nftables\` and \`iptables\`, and the rule lists of cloud security groups and home routers, all need the same care.
+Order is where mistakes hide. A broad allow rule placed above a narrow deny rule **shadows** it, so the deny never fires. Linux's \`nftables\` and \`iptables\`, and the ordered rule lists in cloud networks and routers, all need the same care. Some systems work differently: AWS security groups, for example, hold only allow rules and have no order.
 
 ## Stateless and stateful filtering
 

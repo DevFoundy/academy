@@ -498,8 +498,9 @@ echo "$HOME"                 # prints /home/ana
 
 ## The dangerous pattern
 
-\`\`\`bash
-rm -rf "$BUILD_DIR/"*        # if BUILD_DIR is empty or unset, this becomes rm -rf /*
+\`\`\`text
+# DANGEROUS: never run this. If BUILD_DIR is empty or unset, it becomes: rm -rf /*
+# rm -rf "$BUILD_DIR/"*
 \`\`\`
 
 An unset variable expands to nothing, turning a scoped delete into an attempt to delete everything you have permission to remove. Bash can protect you: \`\${BUILD_DIR:?}\` stops with an error when the variable is unset or empty.

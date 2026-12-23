@@ -9,6 +9,8 @@
  * that each starter does NOT already pass (warning), SQL solutions run against
  * the shared datasets, and internal course references resolve.
  */
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { readdir } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 import { pathToFileURL, fileURLToPath } from "node:url";
@@ -61,7 +63,12 @@ let pythonAvailable = null;
 function runPython(code, tests) {
   if (pythonAvailable === false) return null;
   const script = `${PYTHON_HARNESS}\nimport sys, json\n_payload = json.loads(sys.stdin.read())\nprint(__df_run(_payload["code"], json.dumps(_payload["tests"])))\n`;
-  const res = spawnSync("python3", ["-I", "-c", script], { input: JSON.stringify({ code, tests: tests.map((t) => t.check) }), encoding: "utf8", timeout: WALL_LIMIT_MS });
+  // macOS: run inside the sandbox, so that course code cannot touch the machine. CI runs in a disposable container.
+  const boxed = process.platform === "darwin";
+  const box = boxed ? mkdtempSync(path.join(tmpdir(), "validate-")) : null;
+  const [cmd, pre] = boxed ? [path.join(root, "scripts/sandbox-run.sh"), [box, "python3"]] : ["python3", []];
+  const res = spawnSync(cmd, [...pre, "-I", "-c", script], { input: JSON.stringify({ code, tests: tests.map((t) => t.check) }), encoding: "utf8", timeout: WALL_LIMIT_MS });
+  if (box) rmSync(box, { recursive: true, force: true });
   if (res.error?.code === "ENOENT") {
     pythonAvailable = false;
     return null;
