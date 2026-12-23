@@ -89,20 +89,20 @@ function weekHtml(r) {
   </section>`;
 }
 
-function coursesHtml(state, guest) {
+function coursesHtml(state) {
   const list = inProgress(state, CATALOG_BY_ID);
   if (!list.length) return "";
   return `<section aria-labelledby="ip-h"><h2 id="ip-h">Courses in progress</h2>
     <ul class="rows">${list
       .map(({ entry, c }) => {
         const p = courseProgress(entry, c);
-        const step = courseStep(entry, c, { guest });
+        const step = courseStep(entry, c);
         const prefix = step.kind === "resume" ? "Next: " : "";
         return `<li class="course-row">
           ${bloom({ percent: p.lessonPercent, size: 60 })}
           <div class="row-main">
             <h3><a href="#/course/${entry.id}">${esc(entry.title)}</a></h3>
-            <p>${step.kind === "locked" ? "The lessons open to guests are finished. Sign in for the rest." : `${prefix}${esc(stepTitle(step))}`}</p>
+            <p>${prefix}${esc(stepTitle(step))}</p>
             <p class="small muted">${p.lessonsDone} of ${plural(p.lessonsTotal, "lesson")}${c.lastAt ? ` · last studied ${timeAgo(c.lastAt)}` : ""}</p>
           </div>
           <a class="btn btn-outline" href="${step.href}" aria-label="${esc(`${stepCta(step)}, ${entry.title}`)}">${esc(stepCta(step))}</a>
@@ -155,10 +155,10 @@ function suggestedHtml(state, action) {
     .join("")}</ul></section>`;
 }
 
-function overview(state, { guest }) {
-  const action = nextAction(state, { catalog: CATALOG, catalogById: CATALOG_BY_ID, starters: STARTERS, guest });
+function overview(state) {
+  const action = nextAction(state, { catalog: CATALOG, catalogById: CATALOG_BY_ID, starters: STARTERS });
   return `<div class="lead-grid">${nextStepHtml(action, state)}${weekHtml(rhythm(state.labs.activity))}</div>
-    ${coursesHtml(state, guest)}
+    ${coursesHtml(state)}
     <div class="pair">${reviewHtml(state, action.kind === "review")}${savedHtml(state)}</div>
     <div class="pair">${recentHtml(state)}${suggestedHtml(state, action)}</div>`;
 }
@@ -318,7 +318,7 @@ function savedWhere(state) {
   return `${here} <a href="#/account">${account.isConfigured() ? "Sign in or export your data" : "Export your data"}</a> to keep a copy elsewhere.`;
 }
 
-export default function dashboard({ main, store, query, setTitle, guest, background }) {
+export default function dashboard({ main, store, query, setTitle, background }) {
   setTitle("My learning");
   const tab = TABS.some(([id]) => id === query.tab) ? query.tab : "overview";
   const state = store.get();
@@ -343,7 +343,7 @@ export default function dashboard({ main, store, query, setTitle, guest, backgro
   const panel = $(".dash-panel", main);
   if (tab === "notes") mountNotes(panel, state);
   else if (tab === "bookmarks") mountBookmarks(panel, store, () => ($('[data-n="bookmarks"]', main).textContent = counts().bookmarks));
-  else panel.innerHTML = tab === "history" ? historyHtml(state) : tab === "completed" ? completedHtml(state) : overview(state, { guest });
+  else panel.innerHTML = tab === "history" ? historyHtml(state) : tab === "completed" ? completedHtml(state) : overview(state);
 
   // Bring the current tab into view on phones, without moving the page.
   const nav = $(".tabs", main);

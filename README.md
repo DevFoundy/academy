@@ -15,8 +15,8 @@ Live site: <https://devfoundyacadamy.is-cool.dev/>
 | **Review** | Optional spaced repetition: questions from completed lessons come back at growing intervals. It can be switched off. |
 | **Assessments** | Eight question types: multiple choice, multi-select, scenario, fill in the blank, code completion, find-the-bug, ordering, and self-assessed short answers. Every wrong option gets feedback, and retries are unlimited. |
 | **Labs** | Code (JS, Python, web), Prompt, AI Concepts (tokens, context, temperature, neural networks, RAG), SQL, Algorithms, Debugging and Architecture |
-| **Certificates** | Issued once every requirement is met, and the page lists each one. They are clearly labelled as self-issued completion records; verification is designed in (see the docs) |
-| **Accounts** | Optional Google sign-in with Firestore sync. Without an account, module 1 of each course is open. You can merge, export, import or delete your data. If no Firebase project is configured, every course is open to everyone. |
+| **Certificates** | Claimed by signed-in learners once all completion criteria are met, and recorded in their account under Firestore rules. They are clearly labelled as not independently verified (see the docs) |
+| **Accounts** | Optional Google sign-in with Firestore sync. Every course can be finished as a guest. Guest progress moves into the account at sign-in, and you can export, import or delete your data. Accounts are inactive until a Firebase project is configured. |
 | **Offline** | Pages you have opened, and courses you choose to save, work without a connection |
 
 ## Run locally

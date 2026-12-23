@@ -32,6 +32,13 @@ test("verified certificates can never be written by clients; everything else is 
   assert.match(rules, /match \/\{document=\*\*\} \{\s*allow read, write: if false;/);
 });
 
+test("certificates are only created by their owner, for a course their saved progress shows as finished", () => {
+  const block = rules.slice(rules.indexOf("match /users/{uid}/awards/{courseId}"), rules.indexOf("match /certificates"));
+  assert.match(block, /allow create: if isOwner\(uid\) && validAward\(request\.resource\.data, courseId\) && finishedCourse\(uid, courseId\);/);
+  assert.doesNotMatch(block, /update|allow write/);
+  assert.match(rules, /d\.issuedAt == request\.time/);
+});
+
 test("no service-account or private keys are committed", async () => {
   const { execSync } = await import("node:child_process");
   const files = execSync("git ls-files", { cwd: new URL("..", import.meta.url) }).toString();

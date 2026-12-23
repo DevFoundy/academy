@@ -1,17 +1,7 @@
 /* ---------- sign-in (views/login.js) */
 .auth-page { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; padding-block: clamp(2rem, 7vw, 6rem); }
 .auth-single { grid-template-columns: minmax(0, 46rem); }
-.auth-main h1 { font-size: var(--step-4); margin-bottom: 0.6em; }
-.auth-main .lead { margin-bottom: 1.6rem; }
-.auth-course { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.9rem; }
-.auth-course svg { width: 17px; height: 17px; flex: none; }
 .auth-reason { font-weight: 650; }
-.auth-main > .small:last-child { margin: 1.4rem 0 0; max-width: 56ch; }
-.auth-open { padding: clamp(1.5rem, 3vw, 2.4rem); border-radius: var(--radius-lg); background: var(--orange-soft); }
-.auth-open h2 { font-size: var(--step-2); margin: 1.2rem 0 0.5rem; }
-.auth-open .bl-bed { fill: color-mix(in srgb, var(--orange) 24%, var(--orange-soft)); }
-.auth-found { list-style: none; margin: 0 0 1.4rem; padding: 0; border-top: 1px solid var(--line-strong); }
-.auth-found li { padding: 0.7rem 0; border-bottom: 1px solid var(--line); font-weight: 650; }
 .signin { display: grid; gap: 0.8rem; justify-items: start; }
 .signin .notice { width: 100%; }
 .signin p { margin: 0; }

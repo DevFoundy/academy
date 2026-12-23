@@ -6,7 +6,7 @@ import { createStore, THEME_KEY } from "./core/store.js";
 import { parseHash, matchRoute, legacyRedirect } from "./core/router.js";
 import { $, $$, esc, icon, toast } from "./core/dom.js";
 import { CATALOG_BY_ID, loadCourse } from "./data/loader.js";
-import { flatLessons, guestCanOpen } from "./core/progress.js";
+import { flatLessons } from "./core/progress.js";
 import { openPalette } from "./components/palette.js";
 import { reviewSummary } from "./core/review.js";
 import * as account from "./services/account.js";
@@ -145,7 +145,6 @@ document.addEventListener("keydown", (e) => {
 
 /* ------------------------------------------------------------------ routes */
 // personal: uses the learner's own data, so wait until we know whose it is.
-// opens:    what a guest is asking for; guestCanOpen() decides.
 // live:     holds unsaved work on screen (code, answers), so don't redraw it needlessly.
 const lazy = (path, name = "default") => async (ctx) => (await import(path))[name](ctx);
 const ROUTES = [
@@ -153,9 +152,9 @@ const ROUTES = [
   { pattern: "/courses", view: lazy("./views/catalog.js"), nav: "courses", title: "Courses", keepScroll: true },
   { pattern: "/course/:id", view: lazy("./views/course.js"), nav: "courses" },
   { pattern: "/learn/:course", view: lazy("./views/learn/lesson.js", "resume"), nav: "dashboard", personal: true },
-  { pattern: "/learn/:course/project", view: lazy("./views/learn/project.js", "project"), nav: "dashboard", personal: true, live: true, opens: () => ({ kind: "project" }) },
-  { pattern: "/learn/:course/assessment/:module", view: lazy("./views/learn/assessment.js", "assessment"), nav: "dashboard", personal: true, live: true, opens: (p) => ({ kind: "assessment", id: p.module }) },
-  { pattern: "/learn/:course/:lesson", view: lazy("./views/learn/lesson.js", "lesson"), nav: "dashboard", personal: true, live: true, opens: (p) => ({ kind: "lesson", id: p.lesson }) },
+  { pattern: "/learn/:course/project", view: lazy("./views/learn/project.js", "project"), nav: "dashboard", personal: true, live: true },
+  { pattern: "/learn/:course/assessment/:module", view: lazy("./views/learn/assessment.js", "assessment"), nav: "dashboard", personal: true, live: true },
+  { pattern: "/learn/:course/:lesson", view: lazy("./views/learn/lesson.js", "lesson"), nav: "dashboard", personal: true, live: true },
   { pattern: "/paths", view: lazy("./views/paths.js", "pathList"), nav: "paths", title: "Learning pathways" },
   { pattern: "/paths/:id", view: lazy("./views/paths.js", "pathDetail"), nav: "paths" },
   { pattern: "/labs", view: lazy("./views/labs.js", "labIndex"), nav: "labs", title: "Interactive labs" },
@@ -164,7 +163,7 @@ const ROUTES = [
   { pattern: "/dashboard", view: lazy("./views/dashboard.js"), nav: "dashboard", title: "My learning", personal: true },
   { pattern: "/review", view: lazy("./views/review.js"), nav: "dashboard", tab: "review", title: "Review", personal: true, live: true },
   { pattern: "/account", view: lazy("./views/account.js"), title: "Account and data", personal: true },
-  { pattern: "/certificate/:course", view: lazy("./views/certificate.js", "certificatePage"), personal: true, opens: () => ({ kind: "certificate" }) },
+  { pattern: "/certificate/:course", view: lazy("./views/certificate.js", "certificatePage"), personal: true },
   { pattern: "/verify", view: lazy("./views/certificate.js", "verifyPage"), title: "Verify a certificate" },
   { pattern: "/verify/:id", view: lazy("./views/certificate.js", "verifyPage"), title: "Verify a certificate" },
   { pattern: "/about", view: lazy("./views/about.js"), nav: "about", title: "About" },
@@ -182,33 +181,13 @@ async function getLegacyMap() {
 }
 
 /**
- * Returns a cleanup fn when it rendered the migration question or the sign-in
- * screen instead of the page; null to render the page. Guests never wait here:
- * if the sign-in service is slow or blocked, their pages still open.
+ * Pages with personal data wait until we know whose data to show. Guests never
+ * wait: if the sign-in service is slow or blocked, their pages still open.
  */
-async function gate({ route: r, params }, isCurrent) {
-  if (!r.personal) return null;
-  const migrating = () => account.syncStatus().auth === "needs-migration";
-  if (account.access() !== "guest" && !account.isReady()) {
-    main.innerHTML = `<div class="loading-state" role="status">${loaderFigure()}<p>Loading your learning progress…</p></div>`;
-    await account.ready();
-    if (!isCurrent()) return null;
-  }
-  if (migrating()) {
-    const { renderMigration } = await import("./views/login.js");
-    if (!isCurrent()) return null;
-    setTitle("Add your progress?");
-    renderMigration(main, store);
-    return () => {};
-  }
-  if (!r.opens || account.access() !== "guest") return null;
-  const course = CATALOG_BY_ID.get(params.course);
-  const page = r.opens(params);
-  if (guestCanOpen(course, page)) return null;
-  const { renderLocked } = await import("./views/login.js");
-  if (!isCurrent()) return null;
-  setTitle(`Sign in · ${course.title}`);
-  return renderLocked(main, { course, page });
+async function waitForLearner(r) {
+  if (!r.personal || account.access() === "guest" || account.isReady()) return;
+  main.innerHTML = `<div class="loading-state" role="status">${loaderFigure()}<p>Loading your learning progress…</p></div>`;
+  await account.ready();
 }
 
 let cleanup = null;
@@ -217,7 +196,7 @@ let lastPath = null;
 let firstRender = true;
 /** Whose data, and which access, the page on screen was drawn for. */
 let shown = {};
-const viewKey = () => `${store.key()}|${account.access() === "guest" ? "guest" : "member"}|${account.syncStatus().auth === "needs-migration"}`;
+const viewKey = () => `${store.key()}|${account.access() === "guest" ? "guest" : "member"}`;
 
 function runCleanup() {
   const fn = cleanup;
@@ -264,7 +243,7 @@ async function route({ background = false } = {}) {
   renderTabs(match?.route);
 
   runCleanup();
-  shown = { key: viewKey(), live: !!match?.route.live, state: null, gated: false };
+  shown = { key: viewKey(), live: !!match?.route.live, state: null };
 
   const scrollTop = window.scrollY;
   const samePage = lastPath === cleanPath;
@@ -281,18 +260,14 @@ async function route({ background = false } = {}) {
       setTitle("Page not found");
     } else {
       if (match.route.title !== undefined) setTitle(match.route.title);
-      const gated = await gate(match, isCurrent);
-      if (!isCurrent()) return gated?.();
-      let result = gated;
-      if (!gated) {
-        shown.state = store.get();
-        shown.key = viewKey();
-        // The view writes through a handle tied to this learner's bucket.
-        result = await match.route.view({ main, params: match.params, query, store: store.forView(), navigate, setTitle, isCurrent, guest: account.access() === "guest", background });
-      }
+      await waitForLearner(match.route);
+      if (!isCurrent()) return;
+      shown.state = store.get();
+      shown.key = viewKey();
+      // The view writes through a handle tied to this learner's bucket.
+      const result = await match.route.view({ main, params: match.params, query, store: store.forView(), navigate, setTitle, isCurrent, guest: account.access() === "guest", background });
       const done = typeof result === "function" ? result : null;
       if (!isCurrent()) return done?.();
-      shown.gated = !!gated;
       cleanup = done;
     }
   } catch (err) {
@@ -315,7 +290,7 @@ async function route({ background = false } = {}) {
   }
   if (token !== renderToken) return;
 
-  if (background && samePage && !shown.gated) {
+  if (background && samePage) {
     window.scrollTo({ top: scrollTop });
     // The control in use was redrawn away: put the keyboard back at the top of the page.
     if (hadFocus && !main.contains(document.activeElement)) main.focus({ preventScroll: true });
@@ -342,7 +317,7 @@ async function boot() {
   account.restoreSession(store);
   renderHeader();
   // Redraw only when the learner's data or access changed (sign-in, sign-out,
-  // migration answered, account switch). A guest being confirmed as a guest
+  // account switch). A guest being confirmed as a guest
   // changes nothing, so it must not wipe code they've started typing.
   let wasReady = account.isReady();
   account.onChange(() => {
@@ -351,11 +326,12 @@ async function boot() {
     wasReady = account.isReady();
     if (viewKey() !== shown.key) {
       const [bucket] = viewKey().split("|");
-      const sameLearner = shown.key?.split("|")[0] === bucket && !viewKey().endsWith("|true");
-      if (shown.live && shown.state && !shown.gated && sameLearner) shown.key = viewKey();
-      else route({ background: !!shown.state && !shown.gated });
+      const sameLearner = shown.key?.split("|")[0] === bucket;
+      if (shown.live && shown.state && sameLearner) shown.key = viewKey();
+      else route({ background: !!shown.state });
     } else if (loaded && account.access() === "member" && !shown.live && shown.state && shown.state !== store.get()) route({ background: true });
   });
+  account.onTransfer(() => toast("The progress saved in this browser is now in your account.", { timeout: 6000 }));
   // Apply synced theme preference when it arrives from another device.
   let lastProfile = JSON.stringify(store.get().profile);
   store.subscribe((st) => {

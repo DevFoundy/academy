@@ -62,7 +62,7 @@ const newVisitorHero = () => `
       <h1>Learn by doing. Start with line 4.</h1>
       <p class="lead">${PUBLISHED.length} free courses in AI, software, security, design and teaching. In each one you read an idea, try it in the page, and finish by building something of your own.</p>
       <div class="actions"><a class="btn" href="#/courses">Browse the courses</a><a class="text-link" href="#/#start">Help me choose</a></div>
-      <p class="hero-note">The first module of every course is open without an account.</p>
+      <p class="hero-note">Every course is open from start to finish, without an account.</p>
     </div>
     ${tryExerciseHtml()}
   </section>`;
@@ -71,26 +71,25 @@ const newVisitorHero = () => `
  * What a learner should open next, as { title, detail, href, action, percent, entry }.
  * With every lesson done, that is the course page, where assessments and the project are.
  */
-export function nextStep(entry, cstate, { guest = false } = {}) {
+export function nextStep(entry, cstate) {
   const p = courseProgress(entry, cstate);
   const base = { entry, percent: p.lessonPercent, progress: p };
   if (p.lessonsDone === p.lessonsTotal)
     return { ...base, title: `Finish ${entry.title}`, detail: "Every lesson is done. What is left is on the course page: assessments, then your project.", href: `#/course/${entry.id}`, action: "See what is left" };
-  const id = resumeLesson(entry, cstate, { guest });
+  const id = resumeLesson(entry, cstate);
   const { position } = lessonNeighbours(entry, id);
-  const revisiting = !!cstate.lessons?.[id]; // a guest who has done the whole open module
   return {
     ...base,
     title: findLesson(entry, id).lesson.title,
-    detail: `Lesson ${position} of ${p.lessonsTotal} in ${entry.title}.${revisiting ? " Sign in to go on to the next module." : ""}`,
+    detail: `Lesson ${position} of ${p.lessonsTotal} in ${entry.title}.`,
     href: `#/learn/${entry.id}/${id}`,
-    action: `${revisiting ? "Reread" : p.lessonsDone ? "Resume" : "Start"} lesson ${position}`,
+    action: `${p.lessonsDone ? "Resume" : "Start"} lesson ${position}`,
   };
 }
 
-function learnerHero(active, state, guest) {
+function learnerHero(active, state) {
   if (active.length) {
-    const [first, ...others] = active.map(({ entry, c }) => nextStep(entry, c, { guest }));
+    const [first, ...others] = active.map(({ entry, c }) => nextStep(entry, c));
     return `
   <section class="resume-up">
     <div class="resume-main">
@@ -161,7 +160,7 @@ const pathways = (state) => `
     }).join("")}</ul>
   </section>`;
 
-export default function home({ main, store, setTitle, guest }) {
+export default function home({ main, store, setTitle }) {
   setTitle(null);
   const state = store.get();
   const known = Object.entries(state.courses)
@@ -174,7 +173,7 @@ export default function home({ main, store, setTitle, guest }) {
   const returning = known.length > 0;
 
   main.innerHTML = `
-  <div class="wrap">${returning ? learnerHero(active, state, guest) : newVisitorHero()}</div>
+  <div class="wrap">${returning ? learnerHero(active, state) : newVisitorHero()}</div>
   ${returning ? "" : howItWorks()}
   <section class="home-sec wrap start" id="start" aria-labelledby="start-h">
     <div class="start-head"><h2 id="start-h">${returning ? "Looking for something else?" : "Where should I start?"}</h2><p>Answer as many of these as you like. You get one course, one backup, and the reasons for both.</p></div>
@@ -191,7 +190,7 @@ export default function home({ main, store, setTitle, guest }) {
     <div>
       <h2 id="about-h">Made by DevFoundy</h2>
       <p>DevFoundy is an independent developer studio that builds software, websites and tools. The Academy is its free education project. Courses are written with AI and checked by automated tests and AI review, not by a human expert in each subject, so lessons link to primary sources you can check.</p>
-      <p>Every lab and the first module of every course are open to everyone. Later modules, projects, final assessments and certificates need a free Google sign-in, which also keeps your progress in step across devices.</p>
+      <p>Every course and every lab is open without an account, from the first lesson to the final assessment. You only need a free account to claim a certificate; it also keeps your progress in step across devices.</p>
       <p><a class="text-link" href="#/about">How courses are made and checked</a></p>
     </div>
   </section>`;

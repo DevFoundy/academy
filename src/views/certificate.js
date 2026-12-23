@@ -1,16 +1,17 @@
 /*
- * Certificates. A certificate is issued in the browser only when the course's
- * completion criteria are met. It is clearly labelled as a self-issued
- * completion record; "verified" status can only come from a trusted server.
+ * Certificates. Claimed by signed-in learners only: account.claimCertificate()
+ * records one in their account, where the Firestore rules check that the course
+ * is finished. Guests who finish a course are invited to sign in.
+ * "Verified" status can only come from a trusted server.
  */
 import { $, esc, formatDate, toast, icon, copyText, plural, brandMark } from "../core/dom.js";
 import { CATALOG_BY_ID, loadCourse } from "../data/loader.js";
-import { certificateStatus, noteCompletion } from "../core/progress.js";
-import { createCertificate, checkFingerprint, certificateChecklist, tidyCertificateId, CERT_ID_PATTERN } from "../core/certificate.js";
-import { completionEvidence } from "../core/assessment-policy.js";
+import { certificateStatus, courseFinished, noteCompletion } from "../core/progress.js";
+import { checkFingerprint, certificateChecklist, tidyCertificateId, CERT_ID_PATTERN } from "../core/certificate.js";
 import { courseStats } from "../core/schema.js";
 import { breadcrumbs, arrow } from "../components/ui.js";
 import { bloom } from "../components/bloom.js";
+import { courseCompleteHTML, wireCourseComplete } from "../components/course-complete.js";
 import * as account from "../services/account.js";
 
 /** What the platform observed, line by line (records issued from 2026-12 only). */
@@ -44,12 +45,14 @@ function certificateArticle(cert, { verified = false } = {}) {
       <dl>
         <div><dt>Issued</dt><dd>${formatDate(cert.issuedAt)}</dd></div>
         <div><dt>Certificate ID</dt><dd class="cert-id">${esc(cert.id)}</dd></div>
-        <div><dt>Record type</dt><dd>${verified ? "Server-verified" : "Self-issued"}</dd></div>
+        <div><dt>Record type</dt><dd>${verified ? "Server-verified" : cert.kind === "account" ? "Account completion record" : "Self-issued"}</dd></div>
       </dl>
       <p>${
         verified
           ? "Issued by DevFoundy Academy's verification service. "
-          : "Issued in the learner's own browser and not independently verified. It records that the course was completed, not how well the skills were learned. "
+          : cert.kind === "account"
+            ? "Issued to a signed-in Academy account whose saved progress shows the course finished. Not independently verified. It records that the course was completed, not how well the skills were learned. "
+            : "Issued in the learner's own browser and not independently verified. It records that the course was completed, not how well the skills were learned. "
       }DevFoundy Academy is not an accredited institution, and this is not an academic or professional qualification.</p>
     </footer>
   </article>`;
@@ -85,13 +88,15 @@ export async function certificatePage({ main, params, store, setTitle, isCurrent
   if (!isCurrent()) return;
   noteCompletion(course, store);
   setTitle(`Certificate · ${course.title}`);
+  // Certificates belong to accounts. Accounts off entirely: keep showing ones issued before, but issue none.
+  const canView = () => account.access() === "member";
   const crumbs = breadcrumbs([{ label: "Home", href: "#/" }, { label: course.title, href: `#/course/${course.id}` }, { label: "Certificate" }]);
   const draw = () => {
     const state = store.get();
     const cstate = state.courses[course.id];
     const existing = state.certificates[course.id];
 
-    if (existing) {
+    if (existing && canView()) {
       // The page rule lives here so that only a certificate prints edge to edge in landscape.
       main.innerHTML = `<style media="print">@page { size: A4 landscape; margin: 0; }</style>
       <div class="wrap page-head no-print">${crumbs}</div>
@@ -115,7 +120,7 @@ export async function certificatePage({ main, params, store, setTitle, isCurrent
     }
 
     const status = certificateStatus(course, cstate);
-    if (!status.eligible) {
+    if (!existing && !courseFinished(course, cstate)) {
       const items = certificateChecklist(course, cstate);
       const next = items.find((i) => i.left.length)?.left[0];
       const { percent } = status.progress;
@@ -124,13 +129,18 @@ export async function certificatePage({ main, params, store, setTitle, isCurrent
         <div class="cert-intro">
           ${bloom({ percent, size: 148, label: `${percent}% of the course complete` })}
           <h1>${percent ? "Your certificate is growing" : "Earn a certificate"}</h1>
-          <p class="lead">${esc(course.title)} certificates need ${items.length === 1 ? "one thing" : `all ${["", "", "two", "three", "four"][items.length] || items.length} of these`}. There's no time limit and you can retake every assessment.</p>
+          <p class="lead">${esc(course.title)} certificates need ${items.length === 1 ? "one thing" : `all ${["", "", "two", "three", "four"][items.length] || items.length} of these`}. There's no time limit and you can retake every assessment.${canView() ? "" : " Everything is open without an account; you only sign in to claim the certificate."}</p>
           ${next ? `<div class="actions"><a class="btn btn-primary" href="${esc(next.href)}">${percent ? "Continue" : "Start"}: ${esc(next.title)} ${arrow}</a></div>` : ""}
           <p class="small muted">It's a completion record, not a qualification. <a href="#/verify">What that means</a></p>
         </div>
         ${checklistHTML(items)}
       </div>`;
       return;
+    }
+
+    if (!account.canClaim()) {
+      main.innerHTML = `<div class="wrap page-head">${crumbs}</div><div class="wrap auth-page auth-single">${courseCompleteHTML(course)}</div>`;
+      return wireCourseComplete(main, course);
     }
 
     main.innerHTML = `<div class="wrap page-head">${crumbs}</div>
@@ -141,9 +151,10 @@ export async function certificatePage({ main, params, store, setTitle, isCurrent
         <p class="lead">Choose the name to put on your certificate.</p>
         <form data-issue>
           <label class="field"><span>Name on the certificate</span><input name="name" required maxlength="80" value="${esc(state.profile.displayName || account.currentUser()?.displayName || "")}" autocomplete="name" /><span class="hint">Any name you like. Check the spelling: it can't be changed once the certificate is issued.</span></label>
-          <div class="actions"><button class="btn btn-primary" type="submit">Issue my certificate</button></div>
+          <div role="alert" data-claim-error></div>
+          <div class="actions"><button class="btn btn-primary" type="submit">Claim my certificate</button></div>
         </form>
-        <p class="small muted">This makes a <strong>self-issued completion record</strong> in your browser. It lists what you completed and how the assessments went. It isn't independently verified, and it isn't a qualification.</p>
+        <p class="small muted">This is recorded in your account as a <strong>completion record</strong>. It lists what you completed and how the assessments went. It isn't independently verified, and it isn't a qualification.</p>
       </div>
       ${checklistHTML(certificateChecklist(course, cstate))}
     </div>`;
@@ -153,21 +164,31 @@ export async function certificatePage({ main, params, store, setTitle, isCurrent
       const name = e.target.name.value.trim();
       if (!name) return e.target.name.focus();
       if (button.disabled) return; // one press, one certificate
+      const problem = $("[data-claim-error]", e.target);
+      problem.innerHTML = "";
       button.disabled = true;
+      button.setAttribute("aria-busy", "true");
+      button.textContent = "Issuing your certificate…";
+      if (!store.get().profile.displayName) store.setDisplayName(name);
       try {
-        const cert = await createCertificate({ course, name, hours: courseStats(course).hours, evidence: completionEvidence(course, store.get().courses[course.id]) });
-        if (!store.get().profile.displayName) store.setDisplayName(name);
-        store.saveCertificate(cert);
+        await account.claimCertificate({ course, name, hours: courseStats(course).hours });
+        if (!isCurrent()) return;
         toast("Certificate issued");
-        if (isCurrent()) draw();
+        draw();
+        const h1 = $("h1", main);
+        h1.tabIndex = -1;
+        h1.focus({ preventScroll: true });
+        window.scrollTo({ top: 0 });
       } catch (err) {
-        console.warn(err);
+        if (!isCurrent()) return;
+        problem.innerHTML = `<div class="notice err"><p>${esc(String(err.code).startsWith("academy/") ? err.message : "Your certificate couldn't be issued just now. Please try again.")}</p></div>`;
         button.disabled = false;
-        toast("The certificate couldn't be made in this browser. Your progress is safe. Try again, or use another browser.", { timeout: 7000 });
+        button.removeAttribute("aria-busy");
+        button.textContent = "Claim my certificate";
       }
     });
   };
-  draw();
+  return draw();
 }
 
 /* ------------------------------------------------------------------ verify */
@@ -192,9 +213,9 @@ export async function verifyPage({ main, params, store, setTitle, isCurrent = ()
   </div>
   <div class="wrap about-body verify-about" id="how">
     <section aria-labelledby="v1"><h2 id="v1">What a certificate records</h2><div class="prose">
-      <p>A learner can issue one when every lesson is marked complete, every module assessment and the final assessment is passed, and every capstone milestone is checked off. Assessments are marked automatically and can be retaken. Lessons and milestones are marked by the learner.</p></div></section>
+      <p>Courses are open to everyone, but a certificate is issued only to a signed-in learner. They can claim one when every lesson is marked complete, every module assessment and the final assessment is passed, and every capstone milestone is checked off. Assessments are marked automatically and can be retaken. Lessons and milestones are marked by the learner.</p></div></section>
     <section aria-labelledby="v2"><h2 id="v2">What a check can prove</h2><div class="prose">
-      <p>Certificates are made in the learner's own browser. If they have an account, a private copy is kept in it that only they can open. So an ID can be checked fully only in the browser or account that holds the certificate. There, a fingerprint (SHA-256) shows whether the record was edited after it was issued. It isn't a signature, and it can't show who did the work.</p>
+      <p>Certificates are recorded in the learner's own account, which accepts one only if the progress saved there shows the course finished. That progress is reported by the learner's browser, and only they can open the account, so an ID can be checked fully only by the person who holds the certificate. Certificates from before accounts recorded them say “Self-issued” and stay valid. There, a fingerprint (SHA-256) shows whether the record was edited after it was issued. It isn't a signature, and it can't show who did the work.</p>
       <p>If you need to rely on someone's skills, ask to see their capstone project and talk it through with them.</p></div></section>
     <section aria-labelledby="v3"><h2 id="v3">What it isn't</h2><div class="prose">
       <p>A certificate is a completion record, not an academic or professional qualification. DevFoundy Academy isn't an accredited institution.</p></div></section>
@@ -227,10 +248,11 @@ async function checkCertificate(id, local) {
   }
   if (remote) return verdict("ok", "Verified record found", `Issued to ${esc(remote.name)} for “${esc(remote.courseTitle)}” on ${formatDate(remote.issuedAt)}.`, "Capstone milestones are self-assessed, and this isn't a qualification.");
   if (local) {
-    const about = `A self-issued completion record for “${esc(local.courseTitle)}”, issued to ${esc(local.name)} on ${formatDate(local.issuedAt)}.`;
+    const own = local.kind === "account";
+    const about = `${own ? "A" : "A self-issued"} completion record for “${esc(local.courseTitle)}”, issued to ${esc(local.name)} on ${formatDate(local.issuedAt)}.`;
     const open = CATALOG_BY_ID.has(local.courseId) ? `<p><a href="#/certificate/${esc(local.courseId)}">Open the certificate</a></p>` : "";
     return (await checkFingerprint(local))
-      ? verdict("ok", "This certificate is in this browser, unchanged", `${about} Its contents match the fingerprint made when it was issued.`, "It was issued in a browser, so it isn't independently verified: it can't show who took the course.", open)
+      ? verdict("ok", "This certificate is in this browser, unchanged", `${about} Its contents match the fingerprint made when it was issued.`, `${own ? "It was issued to an account from progress reported by a browser" : "It was issued in a browser"}, so it isn't independently verified: it can't show who took the course.`, open)
       : verdict("warn", "This certificate has been changed", `${about} Its contents don't match the fingerprint made when it was issued.`, "We can't tell what was changed, or by whom.", open);
   }
   const why = "Certificates are kept in the learner's own browser and private account, where we can't look them up, so not finding one is normal.";

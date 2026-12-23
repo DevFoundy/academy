@@ -94,7 +94,5 @@ test("the homepage offers the right next step", () => {
   const done = nextStep(python, started(python.id, lessons.length));
   assert.equal(done.href, `#/course/${python.id}`, "not the last lesson again");
   const open = python.modules[0].lessons.length;
-  const guest = nextStep(python, started(python.id, open), { guest: true });
-  assert.match(guest.detail, /Sign in/);
-  assert.match(guest.action, /^Reread/);
+  assert.equal(nextStep(python, started(python.id, open)).href, `#/learn/${python.id}/${python.modules[1].lessons[0].id}`, "module 2 follows module 1 for everyone");
 });

@@ -78,8 +78,7 @@ details[open] > summary .road-caret svg { transform: rotate(180deg); }
 .road-step.is-current .node { border: 7px solid var(--orange); }
 .road-step.is-current .road-step-title { font-weight: 700; }
 .road-step.is-current .road-word { color: var(--orange-text); font-weight: 700; }
-.road-step.is-signin .node, .is-signin > a > .node, .is-locked > a > .node { border-color: var(--line); color: var(--muted); }
-.road-step.is-signin .road-step-title { color: var(--muted); }
+.is-locked > a > .node { border-color: var(--line); color: var(--muted); }
 .road-end.is-here > a { background: var(--orange-soft); }
 
 /* ---------- certificate requirements */

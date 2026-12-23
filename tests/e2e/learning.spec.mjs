@@ -90,13 +90,15 @@ test("a JavaScript exercise says what went wrong, then passes, and an endless lo
 
 test.describe("signed out, accounts on", () => {
   test.use({ accounts: true });
-  test("the first module is open and the second asks for sign-in", async ({ page }) => {
-    await page.goto(`/#/learn/${PY}/${first.lessons[0].id}`);
-    await expect(page.locator("main h1")).toContainText(first.lessons[0].title);
-    await page.goto(`/#/learn/${PY}/${second.lessons[0].id}`);
-    // Google is unreachable in these tests, so check the page around its button.
-    await expect(page.locator("[data-signin-host]")).toBeVisible();
-    await expect(page.locator("main")).toContainText("Module 1 is open to everyone");
+  test("every lesson, assessment and capstone is open without an account", async ({ page }) => {
+    for (const at of [first.lessons[0].id, second.lessons[0].id, `assessment/${second.id}`, "project"]) {
+      await page.goto(`/#/learn/${PY}/${at}`);
+      await expect(page.locator(".learn-main h1")).toBeVisible();
+      await expect(page.locator("[data-signin-host]")).toHaveCount(0);
+    }
+    await page.goto(`/#/course/${PY}`);
+    await expect(page.locator("main")).toContainText("The whole course is open");
+    await expect(page.locator("main")).not.toContainText("Needs sign-in");
   });
 });
 

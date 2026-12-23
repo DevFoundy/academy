@@ -2,8 +2,12 @@
  * Certificate records. Pure (uses Web Crypto, available in browsers and Node).
  *
  * Trust model (see docs/ACCOUNTS_AND_CERTIFICATES.md):
- *  - "self-issued": created in the learner's browser when completion criteria
- *    are met. Shown with a clear notice that it is not independently verified.
+ *  - "account": issued to a signed-in learner. The record is stored under their
+ *    account, and the Firestore rules accept it only when the account's saved
+ *    progress shows the course finished. Progress is still reported by the
+ *    learner's browser, so it is not independently verified.
+ *  - "self-issued": the older kind, created entirely in the browser. No longer
+ *    issued; existing ones stay valid and unchanged.
  *  - "verified": only ever written by a trusted server (Cloud Function with
  *    the Admin SDK) into Firestore `certificates/{id}`; clients cannot write it.
  */
@@ -40,20 +44,25 @@ export async function fingerprint(cert) {
   return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-export async function createCertificate({ course, name, hours, evidence = null, issuedAt = Date.now(), randomBytes }) {
-  const cert = {
-    ...(evidence ? { v: 2 } : {}),
+/** What a learner's account is asked to record. The server adds the date. */
+export function awardDraft({ course, name, hours, randomBytes }) {
+  return {
     id: makeCertificateId(randomBytes),
     courseId: course.id,
     courseTitle: course.title,
     name: String(name || "").trim().slice(0, 80),
-    issuedAt,
     skills: (course.skills || []).slice(0, 8),
     hours: hours ?? null,
-    issuer: "DevFoundy Academy",
-    kind: "self-issued",
-    ...(evidence ? { evidence } : {}),
   };
+}
+
+/**
+ * The certificate for a recorded award: same ID, name and date on every device.
+ * `evidence` is the summary of what was completed (see completionEvidence()),
+ * taken from the learner's own progress. The server doesn't check it.
+ */
+export async function certificateFromAward({ id, courseId, courseTitle, name, skills, hours, issuedAt }, { evidence = null } = {}) {
+  const cert = { ...(evidence ? { v: 2 } : {}), id, courseId, courseTitle, name, issuedAt, skills, hours: hours ?? null, issuer: "DevFoundy Academy", kind: "account", ...(evidence ? { evidence } : {}) };
   cert.fingerprint = await fingerprint(cert);
   return cert;
 }

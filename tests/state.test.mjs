@@ -1,9 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { emptyState, normalizeState, migrateLegacy, mergeStates } from "../src/core/state.js";
-import { createStore, STORAGE_KEY, LEGACY_KEY } from "../src/core/store.js";
-import { createCertificate, checkFingerprint } from "../src/core/certificate.js";
+import { createStore, STORAGE_KEY, LEGACY_KEY, accountKey } from "../src/core/store.js";
+import { awardDraft, certificateFromAward, checkFingerprint } from "../src/core/certificate.js";
 import { courseProgress, resumeLesson, certificateStatus, lessonNeighbours, recommendCourses, pathwayProgress } from "../src/core/progress.js";
+
+/** A certificate as claimCertificate() makes it, with a chosen date. */
+const createCertificate = ({ issuedAt = Date.now(), evidence, ...draft }) => certificateFromAward({ ...awardDraft(draft), issuedAt }, { evidence });
 
 const memoryStorage = (init = {}) => {
   const data = { ...init };
@@ -220,6 +223,7 @@ test("a healthy save passes through unchanged, and its certificate still verifie
   const cert = await createCertificate({ course: { id: "c", title: "C", skills: ["x"] }, name: "A B", hours: 9.5 });
   const data = {};
   const store = createStore({ getItem: (k) => data[k] ?? null, setItem: (k, v) => (data[k] = v), removeItem: (k) => delete data[k] });
+  store.useBucket(accountKey("ana")); // certificates are only kept in an account
   store.visitLesson("c", "a");
   store.recordCheck("c", "a", 2, 3);
   store.recordAssessment("c", "final", { score: 88, percent: 88, passed: true });

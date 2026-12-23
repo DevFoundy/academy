@@ -68,13 +68,13 @@ test("the next step is exact, all the way to the certificate", () => {
   assert.notEqual(at({ completedAt: 5 })[0], "certificate", "work reopened before a certificate was issued is still to do");
 });
 
-test("guests are kept inside module 1, then invited to sign in", () => {
+test("guests go through the whole course, and claim the certificate at the end", () => {
   const g = { guest: true };
-  assert.equal(nextStep(course, { lessons: { a: 1 }, enrolledAt: 1 }, g).key, "b");
-  assert.equal(nextStep(course, { lessons: { a: 1, b: 1 } }, g).key, "assess:m1");
-  const end = nextStep(course, { lessons: { a: 1, b: 1 }, assessments: { m1: passed } }, g);
-  assert.equal(end.needsSignIn, true);
-  assert.equal(end.href, "#/learn/c/d");
+  const states = [null, { lessons: { a: 1 }, enrolledAt: 1 }, { lessons: { a: 1, b: 1 }, assessments: { m1: passed } }, { lessons: { a: 1, b: 1, d: 1 }, assessments: { m1: passed, m2: passed } }];
+  for (const st of states) assert.deepEqual(nextStep(course, st, g), nextStep(course, st));
+  const done = { lessons: { a: 1, b: 1, d: 1 }, assessments: { m1: passed, m2: passed, final: passed }, project: { milestones: { p1: { done: true }, p2: { done: true } } } };
+  const end = nextStep(course, done, g);
+  assert.deepEqual([end.key, end.label], ["certificate", "Claim your certificate"]);
 });
 
 test("certificate criteria agree with certificateStatus", () => {

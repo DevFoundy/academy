@@ -6,7 +6,7 @@
 import { esc } from "../core/dom.js";
 import { markdown, inline } from "../core/markdown.js";
 import { questionHtml, wireQuestions, readResponse, showFeedback } from "./questions.js";
-import { certificateStatus, resumeLesson } from "../core/progress.js";
+import { certificateStatus, courseFinished, resumeLesson } from "../core/progress.js";
 import { CATALOG_BY_ID } from "../data/loader.js";
 import { shouldGreet, isReturning } from "../mascot/events.js";
 import { mountCompanion } from "./companion.js";
@@ -135,7 +135,7 @@ export function projectHelperActions({ course, store }) {
       run: () => {
         const cstate = store.course(course.id);
         const cert = certificateStatus(course, cstate);
-        return cert.eligible || store.get().certificates[course.id]
+        return courseFinished(course, cstate) || store.get().certificates[course.id]
           ? `<p>You've met every requirement.</p><a class="btn btn-sm" href="#/certificate/${course.id}" data-c-go>Get your certificate ${arrow}</a>`
           : `<p class="small">Still to do:</p><ul class="helper-list small">${cert.missing.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
       },

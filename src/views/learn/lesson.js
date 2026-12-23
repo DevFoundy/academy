@@ -26,10 +26,10 @@ function firstLessonThisSession() {
   return true;
 }
 
-export async function resume({ main, params, store, navigate, guest, isCurrent }) {
+export async function resume({ main, params, store, navigate, isCurrent }) {
   const course = await getCourse(params.course, main, isCurrent);
   if (!course) return;
-  navigate(`#/learn/${course.id}/${resumeLesson(course, store.course(course.id), { guest })}`, { replace: true });
+  navigate(`#/learn/${course.id}/${resumeLesson(course, store.course(course.id))}`, { replace: true });
 }
 
 export async function lesson({ main, params, store, setTitle, navigate, guest, background, isCurrent }) {
@@ -94,7 +94,7 @@ export async function lesson({ main, params, store, setTitle, navigate, guest, b
       <ul class="resource-list small">${resources.map((r) => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)} ↗</a>${r.note ? `<span class="muted">${esc(r.note)}</span>` : ""}</li>`).join("")}</ul>
     </div>`;
 
-  const learn = shell(main, course, cstate, l.id, centre, side, guest);
+  const learn = shell(main, course, cstate, l.id, centre, side);
   const cleanups = [mountOutline(learn)];
   $("[data-bar-tools]", learn).insertAdjacentHTML("afterbegin", `<button class="btn btn-ghost btn-sm" type="button" data-bookmark></button>`);
   if (wantsSavePrompt(store)) cleanups.push(mountSavePrompt($(".lesson-head", learn), store));
@@ -218,7 +218,7 @@ export async function lesson({ main, params, store, setTitle, navigate, guest, b
 
   // Complete
   const paintProgress = () => {
-    $("#learn-nav", learn).innerHTML = curriculum(course, store.course(course.id), l.id, isGuest());
+    $("#learn-nav", learn).innerHTML = curriculum(course, store.course(course.id), l.id);
     if (!isDone()) $("[data-done-badge]", learn)?.remove();
   };
   cleanups.push(
@@ -239,6 +239,7 @@ export async function lesson({ main, params, store, setTitle, navigate, guest, b
     const from = courseProgress(course, store.course(course.id)).percent;
     store.setLessonComplete(course.id, l.id, now);
     const finishedCourse = maybeCompleteCourse(course, store);
+    if (finishedCourse && isGuest()) return navigate(`#/certificate/${course.id}`); // the congratulations screen
     ahead = next;
     if (finishedCourse) ahead = { kind: "certificate", title: "your certificate", href: `#/certificate/${course.id}` };
     if (finishedCourse) companion.react("course-complete", { title: course.title });

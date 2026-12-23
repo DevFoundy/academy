@@ -5,7 +5,7 @@ import { gradeQuestion, gradeAssessment, normalizeText, normalizeCode, shuffleSe
 import { markdown, inline, safeUrl } from "../src/core/markdown.js";
 import { highlight } from "../src/core/highlight.js";
 import { filterCatalog, sortResults, scoreCourse, filtersFromQuery, queryFromFilters, highlightTerms } from "../src/core/search.js";
-import { makeCertificateId, CERT_ID_PATTERN, createCertificate, checkFingerprint } from "../src/core/certificate.js";
+import { makeCertificateId, CERT_ID_PATTERN, awardDraft, certificateFromAward, checkFingerprint } from "../src/core/certificate.js";
 
 /* ---------------------------------------------------------------- routing */
 test("parseHash handles paths, encoding and query strings", () => {
@@ -153,9 +153,9 @@ test("certificate ids are well-formed and fingerprints detect edits", async () =
   const id = makeCertificateId(new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]));
   assert.match(id, CERT_ID_PATTERN);
   assert.equal(makeCertificateId(new Uint8Array(10)), "DFA-00000-00000-00000");
-  const cert = await createCertificate({ course: { id: "x", title: "X", skills: ["a"] }, name: "  Sam  ", issuedAt: 1000 });
+  const cert = await certificateFromAward({ ...awardDraft({ course: { id: "x", title: "X", skills: ["a"] }, name: "  Sam  " }), issuedAt: 1000 });
   assert.equal(cert.name, "Sam");
-  assert.equal(cert.kind, "self-issued");
+  assert.equal(cert.kind, "account");
   assert.equal(await checkFingerprint(cert), true);
   assert.equal(await checkFingerprint({ ...cert, name: "Someone else" }), false);
 });

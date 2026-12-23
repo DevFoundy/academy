@@ -1,7 +1,7 @@
-/* The frame shared by lessons, assessments and the capstone: course contents, access checks, the save prompt. */
+/* The frame shared by lessons, assessments and the capstone: course contents, the save prompt, finishing the course. */
 import { $, $$, esc, icon, toast } from "../../core/dom.js";
 import { CATALOG_BY_ID, loadCourse, CourseNotFound } from "../../data/loader.js";
-import { courseProgress, certificateStatus, guestCanOpen, noteCompletion } from "../../core/progress.js";
+import { courseProgress, courseFinished, noteCompletion } from "../../core/progress.js";
 import { sequenceAround, finalUnlocked } from "../../core/roadmap.js";
 import { bloom } from "../../components/bloom.js";
 import { loadReader, saveReader, perFrame, readerPanelHtml } from "./reader.js";
@@ -46,11 +46,10 @@ export function watchAccess(redraw) {
 }
 
 /** Course contents. Also drawn again by the views whenever progress changes, into #learn-nav. */
-export function curriculum(course, cstate, current, guest = false) {
+export function curriculum(course, cstate, current) {
   const prog = courseProgress(course, cstate);
-  const needsSignIn = (kind, id) => guest && !guestCanOpen(course, { kind, id });
-  const item = (href, label, done, isCurrent, locked = false, why = "locked") =>
-    `<li><a href="${href}"${isCurrent ? ' aria-current="page"' : ""} class="${locked ? "is-locked" : ""}"><span class="tick${done ? " is-done" : ""}" aria-hidden="true">${done ? icon.check : locked ? icon.lock : ""}</span><span class="cur-label">${label}${done ? '<span class="sr-only"> (completed)</span>' : ""}${locked ? `<span class="sr-only"> (${why})</span>` : ""}</span></a></li>`;
+  const item = (href, label, done, isCurrent, locked = false) =>
+    `<li><a href="${href}"${isCurrent ? ' aria-current="page"' : ""} class="${locked ? "is-locked" : ""}"><span class="tick${done ? " is-done" : ""}" aria-hidden="true">${done ? icon.check : locked ? icon.lock : ""}</span><span class="cur-label">${label}${done ? '<span class="sr-only"> (completed)</span>' : ""}${locked ? `<span class="sr-only"> (locked)</span>` : ""}</span></a></li>`;
   return `
   <div class="cur-head">
     ${bloom({ percent: prog.percent, size: 46 })}
@@ -63,18 +62,17 @@ export function curriculum(course, cstate, current, guest = false) {
       const passed = !!cstate?.assessments?.[m.id]?.passed;
       const steps = [...m.lessons.map((l) => !!cstate?.lessons?.[l.id]), passed];
       const done = steps.filter(Boolean).length;
-      const signIn = needsSignIn("assessment", m.id);
-      return `<li class="cur-module${containsCurrent ? " is-here" : ""}"><details${containsCurrent ? " open" : ""}><summary><span class="cur-title"><span class="sr-only">Module </span>${mi + 1}. ${esc(m.title)}</span><span class="cur-state"><span class="cur-pips" aria-hidden="true">${steps.map((on) => `<i${on ? ' class="on"' : ""}></i>`).join("")}</span><span class="small muted">${signIn ? "Needs sign-in" : `${done} of ${steps.length}<span class="sr-only"> done</span>`}</span></span></summary><ol>
-        ${m.lessons.map((l) => item(`#/learn/${course.id}/${l.id}`, esc(l.title), !!cstate?.lessons?.[l.id], l.id === current, signIn, "needs sign-in")).join("")}
-        ${item(`#/learn/${course.id}/assessment/${m.id}`, "Module assessment", passed, current === `assess:${m.id}`, signIn, "needs sign-in")}
+      return `<li class="cur-module${containsCurrent ? " is-here" : ""}"><details${containsCurrent ? " open" : ""}><summary><span class="cur-title"><span class="sr-only">Module </span>${mi + 1}. ${esc(m.title)}</span><span class="cur-state"><span class="cur-pips" aria-hidden="true">${steps.map((on) => `<i${on ? ' class="on"' : ""}></i>`).join("")}</span><span class="small muted">${done} of ${steps.length}<span class="sr-only"> done</span></span></span></summary><ol>
+        ${m.lessons.map((l) => item(`#/learn/${course.id}/${l.id}`, esc(l.title), !!cstate?.lessons?.[l.id], l.id === current)).join("")}
+        ${item(`#/learn/${course.id}/assessment/${m.id}`, "Module assessment", passed, current === `assess:${m.id}`)}
       </ol></details></li>`;
     })
     .join("")}
   </ol>
   <ol class="cur-end">
-    ${item(`#/learn/${course.id}/project`, `Capstone: ${esc(course.project.title)}`, prog.milestonesDone === prog.milestonesTotal, current === "project", needsSignIn("project"), "needs sign-in")}
-    ${item(`#/learn/${course.id}/assessment/final`, "Final assessment", !!cstate?.assessments?.final?.passed, current === "assess:final", guest || !finalUnlocked(course, cstate), guest ? "needs sign-in" : "locked")}
-    ${item(`#/certificate/${course.id}`, "Certificate", certificateStatus(course, cstate).eligible, false, guest || (!certificateStatus(course, cstate).eligible && !cstate?.completedAt), guest ? "needs sign-in" : "locked")}
+    ${item(`#/learn/${course.id}/project`, `Capstone: ${esc(course.project.title)}`, prog.milestonesDone === prog.milestonesTotal, current === "project")}
+    ${item(`#/learn/${course.id}/assessment/final`, "Final assessment", !!cstate?.assessments?.final?.passed, current === "assess:final", !finalUnlocked(course, cstate))}
+    ${item(`#/certificate/${course.id}`, "Certificate", courseFinished(course, cstate), false, !courseFinished(course, cstate))}
   </ol></nav>`;
 }
 
@@ -89,7 +87,7 @@ const textIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 /** Listeners of the shell on screen. Views redraw the shell without telling it, so each new one ends the last. */
 let live = null;
 
-export function shell(main, course, cstate, current, centre, side, guest = false) {
+export function shell(main, course, cstate, current, centre, side) {
   live?.abort();
   live = new AbortController();
   const { signal } = live;
@@ -118,7 +116,7 @@ export function shell(main, course, cstate, current, centre, side, guest = false
       <p class="sr-only" role="status" data-learn-status></p>
     </div>
     <div class="learn-grid">
-      <aside class="learn-nav" id="learn-contents" aria-label="Course curriculum"><div class="dock"><div class="drawer-head"><strong>Contents</strong><button class="icon-btn" type="button" data-close aria-label="Close contents">${icon.close}</button></div><div id="learn-nav">${curriculum(course, cstate, current, guest)}</div></div></aside>
+      <aside class="learn-nav" id="learn-contents" aria-label="Course curriculum"><div class="dock"><div class="drawer-head"><strong>Contents</strong><button class="icon-btn" type="button" data-close aria-label="Close contents">${icon.close}</button></div><div id="learn-nav">${curriculum(course, cstate, current)}</div></div></aside>
       <article class="learn-main">${centre}</article>
       ${side ? `<div class="learn-rail" data-rail></div><aside class="learn-side" id="learn-side" aria-label="Lesson tools"><div class="dock"><div class="drawer-head"><strong>Notes and resources</strong><button class="icon-btn" type="button" data-close aria-label="Close notes and resources">${icon.close}</button></div>${side}</div></aside>` : ""}
     </div>
@@ -357,9 +355,13 @@ export function mountSavePrompt(anchor, store) {
   return () => location.hash !== shownAt && store.answerSavePrompt();
 }
 
+/**
+ * Record the completion if the course has just been finished. Returns true when
+ * it has. Guests get no message here: they are shown the congratulations screen.
+ */
 export function maybeCompleteCourse(course, store) {
   if (!noteCompletion(course, store)) return false;
-  toast(`Course complete! Your certificate for “${course.title}” is ready.`, { timeout: 7000 });
+  if (!isGuest()) toast(account.canClaim() ? `Course complete! You can claim your certificate for “${course.title}”.` : `Course complete! You've finished “${course.title}”.`, { timeout: 7000 });
   return true;
 }
 

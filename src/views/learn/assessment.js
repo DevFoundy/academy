@@ -9,6 +9,7 @@ import { attemptSeed, neededToPass } from "../../core/assessment-policy.js";
 import { breadcrumbs, arrow } from "../../components/ui.js";
 import { mountCompanion } from "../../components/companion.js";
 import { assessmentHelperActions } from "../../components/study-helper.js";
+import { courseCompleteHTML, wireCourseComplete } from "../../components/course-complete.js";
 import { getCourse, finalUnlocked, isGuest, watchAccess, curriculum, shell, wantsSavePrompt, mountSavePrompt, maybeCompleteCourse, tipOnFirstFocus } from "./shell.js";
 
 /** Give the keyboard and the screen the same place to go. */
@@ -18,7 +19,7 @@ function goTo(el, block = "start") {
 }
 
 export async function assessment(ctx) {
-  const { main, params, store, setTitle, guest, isCurrent } = ctx;
+  const { main, params, store, setTitle, isCurrent } = ctx;
   const course = await getCourse(params.course, main, isCurrent);
   if (!course) return;
   const isFinal = params.module === "final";
@@ -83,9 +84,9 @@ export async function assessment(ctx) {
       </div>
       <div class="assess-submit"><button class="btn btn-primary" type="submit">Submit answers</button><span class="small muted">Your answers stay in this tab until you submit.</span></div>
     </form>`;
-  const learn = shell(main, course, cstate, `assess:${id}`, centre, null, guest);
+  const learn = shell(main, course, cstate, `assess:${id}`, centre, null);
   const cleanups = [wantsSavePrompt(store) && mountSavePrompt($(".lesson-head", learn), store)];
-  const drawNav = () => ($("#learn-nav", learn).innerHTML = curriculum(course, store.course(course.id), `assess:${id}`, isGuest()));
+  const drawNav = () => ($("#learn-nav", learn).innerHTML = curriculum(course, store.course(course.id), `assess:${id}`));
   cleanups.push(watchAccess(drawNav));
   const companion = mountCompanion({ store, title: "Assessment helper", actions: assessmentHelperActions({ course, module: m, isFinal, passMark, scored, total }) });
   cleanups.push(() => companion.destroy());
@@ -184,7 +185,7 @@ export async function assessment(ctx) {
   /** Draw a fresh attempt in place, without going through the router. */
   async function again() {
     cleanup();
-    const next = await assessment({ ...ctx, guest: isGuest() });
+    const next = await assessment(ctx);
     current = next;
     const h1 = $("h1", main);
     h1.tabIndex = -1;
@@ -217,29 +218,33 @@ export async function assessment(ctx) {
     paintNav();
 
     // The heading below gets the focus and says the result, so the mascot stays visual-only here.
-    if (maybeCompleteCourse(course, store)) companion.react("course-complete", { title: course.title }, { announce: false });
+    const finished = maybeCompleteCourse(course, store);
+    const congratulate = finished && isGuest();
+    if (finished) companion.react("course-complete", { title: course.title }, { announce: false });
     else companion.react("assessment-result", { passed: result.passed, percent: result.percent, final: isFinal }, { announce: false });
 
     const nextModule = !isFinal && course.modules[mi + 1];
     const nextHref = isFinal ? `#/certificate/${course.id}` : nextModule ? `#/learn/${course.id}/${nextModule.lessons[0].id}` : `#/learn/${course.id}/project`;
-    const nextLabel = isFinal ? "View certificate status" : `${isGuest() ? "Sign in to " : ""}${nextModule ? `${isGuest() ? "start" : "Start"} module ${mi + 2}` : `${isGuest() ? "open" : "Go to"} the capstone project`}`;
+    const nextLabel = isFinal ? "View certificate status" : nextModule ? `Start module ${mi + 2}` : "Go to the capstone project";
     const missed = result.results.map((r, i) => (r.scored && !r.correct ? i : -1)).filter((i) => i >= 0);
     const short = need - result.correct;
     const summary = result.passed ? (missed.length ? `You needed ${need}. The ${missed.length === 1 ? "one you missed is" : `${missed.length} you missed are`} explained below.` : "Every scored question was right.") : `You need ${need} to pass, ${short} more than this time. Read the explanations, look back at the lessons, and take it again when you like.`;
     // Without a clear match, a module's own lessons are the place to look.
     const lessons = revisit.size ? [...revisit].map(([l, qs]) => [`#/learn/${course.id}/${l.id}`, l.title, `Question${qs.length > 1 ? "s" : ""} ${qs.join(", ")}`]) : missed.length && !isFinal ? m.lessons.map((l) => [`#/learn/${course.id}/${l.id}`, l.title, ""]) : [];
-    $("[data-result]", learn).innerHTML = `
+    // For a guest who has just finished the course, congratulations come with the results, not instead of them.
+    $("[data-result]", learn).innerHTML = `${congratulate ? courseCompleteHTML(course, { heading: "h2" }) : ""}
       <section class="assess-result ${result.passed ? "is-pass" : "is-fail"}" aria-labelledby="result-h">
         <h2 id="result-h" tabindex="-1">${result.passed ? "Passed" : "Not passed yet"}: ${result.correct} of ${result.total} correct</h2>
         <div class="score-line"><strong class="score-num">${result.percent}%</strong><div class="score-track" style="--score:${result.percent}%;--mark:${(need / Math.max(1, scored)) * 100}%" aria-hidden="true"><span></span><i></i><small>Pass: ${need} of ${scored}</small></div></div>
         <p>${summary}</p>
-        <div class="actions">${result.passed ? `<a class="btn btn-primary" href="${nextHref}">${nextLabel} ${arrow}</a>` : ""}${missed.length ? `<button class="btn ${result.passed ? "btn-outline" : "btn-primary"}" type="button" data-review="${missed[0]}">Review question ${missed[0] + 1}</button>` : ""}<button class="btn btn-outline" type="button" data-retry>Retake now</button></div>
+        <div class="actions">${result.passed && !congratulate ? `<a class="btn btn-primary" href="${nextHref}">${nextLabel} ${arrow}</a>` : ""}${missed.length ? `<button class="btn ${result.passed ? "btn-outline" : "btn-primary"}" type="button" data-review="${missed[0]}">Review question ${missed[0] + 1}</button>` : ""}<button class="btn btn-outline" type="button" data-retry>Retake now</button></div>
         ${lessons.length ? `<h3>${revisit.size ? "Lessons to look at again" : "Lessons in this module"}</h3><ul class="assess-todo">${lessons.map(([href, title, note]) => `<li><a href="${href}"><span><strong>${esc(title)}</strong>${note ? `<small>${note}</small>` : ""}</span>${arrow}</a></li>`).join("")}</ul>` : ""}
       </section>`;
     $("[data-retry]", learn).addEventListener("click", again);
     $("[data-review]", learn)?.addEventListener("click", (ev) => goTo(qels[Number(ev.currentTarget.dataset.review)]));
     $("[data-result]", learn).scrollIntoView({ block: "start" });
-    $("#result-h", learn).focus({ preventScroll: true });
+    $(congratulate ? "#complete-h" : "#result-h", learn).focus({ preventScroll: true });
+    if (congratulate) cleanups.push(wireCourseComplete(learn, course));
     drawNav();
   }
 
