@@ -349,7 +349,7 @@ When institutions move between learning platforms, the hardest part of migrating
                 "Without entries, a total cannot be explained, corrected or audited",
                 "Running totals take more storage, because they are rewritten on every new mark",
               ],
-              answer: 1,
+              answer: 2,
               feedback: [
                 "Databases store totals easily; the issue is whether a total alone can be explained.",
                 "Learners normally can see totals. This is about explainability and audit.",

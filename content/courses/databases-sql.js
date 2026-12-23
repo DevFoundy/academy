@@ -1881,7 +1881,7 @@ Return two columns, the course \`code\` and \`title\`. Use \`NOT EXISTS\` with a
             prompt: "This query should list courses whose average grade is at least 85. Click the line that causes an error.",
             code: "SELECT course_id, AVG(grade) AS average\nFROM enrollments\nWHERE AVG(grade) >= 85\nGROUP BY course_id;",
             answerLine: 3,
-            fix: "GROUP BY course_id HAVING AVG(grade) >= 85;",
+            fix: "Delete this line, and end the query with GROUP BY course_id HAVING AVG(grade) >= 85;",
             explain: "Aggregates cannot be used in WHERE, which runs before grouping. Move the condition into HAVING after GROUP BY.",
           },
           {

@@ -565,7 +565,7 @@ label = f"{course_code.upper()}: {title} ({minutes} min)"
             },
             {
               type: "single",
-              prompt: "What does this code print?",
+              prompt: "What does this code print after calling `upper()`?",
               code: "name = \"ada\"\nname.upper()\nprint(name)",
               language: "python",
               options: ["ada", "ADA", "Ada", "None"],

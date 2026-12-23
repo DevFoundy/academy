@@ -4035,7 +4035,7 @@ For each row, give the measure, the source, when it is collected and who owns it
             {
               type: "scenario",
               scenario: "Halfway through a series on age checks, an area manager asks you for a list of the named staff who pressed the \"ID checked\" button least often, so that she can speak to each of them.",
-              prompt: "What is the best response?",
+              prompt: "What should you do about the area manager's request?",
               options: [
                 "Send the list: the till data already exists, and the manager has a genuine business reason to ask for it.",
                 "Offer results by team, and refer the request for named data to the data protection lead.",
