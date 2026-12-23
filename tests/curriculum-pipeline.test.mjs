@@ -115,3 +115,26 @@ test("stated output: values are compared, remarks are not", () => {
   assert.equal(compareInline("4", "5"), "different");
   assert.equal(compareInline("still the old value", "5"), "prose");
 });
+
+test("the blind export shuffles options, and grading maps an answer back to the option it names", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const { mkdtempSync, readFileSync, writeFileSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const id = "uiux-fundamentals"; // writes every correct option first
+  const dir = mkdtempSync(`${tmpdir()}/review-kit-`);
+  const kit = (...args) => execFileSync(process.execPath, ["scripts/curriculum/review-kit.mjs", ...args], { encoding: "utf8" });
+  const { questionsOf } = await import("../scripts/curriculum/static-checks.mjs");
+  const c = (await import(`../content/courses/${id}.js`)).default;
+  kit("export", dir, id);
+  const blind = Object.fromEntries(readFileSync(`${dir}/${id}.blind.md`, "utf8").split("\n### ").slice(1).map((s) => [s.split("  (")[0], s]));
+  const singles = questionsOf(c).filter(({ q }) => q.options && Number.isInteger(q.answer));
+  const answers = {};
+  for (const { q, where } of singles) {
+    const line = blind[where].split("\n").find((l) => l.replace(/^\[\d+\] /, "") === q.options[q.answer] && /^\[\d+\] /.test(l));
+    answers[where] = Number(line.match(/^\[(\d+)\]/)[1]);
+  }
+  assert.ok(new Set(Object.values(answers)).size > 1, "the correct option must not always come first");
+  writeFileSync(`${dir}/${id}.answers.json`, JSON.stringify(answers));
+  kit("grade", dir, id);
+  assert.equal(JSON.parse(readFileSync(`${dir}/${id}.blind-result.json`, "utf8")).agreed, singles.length);
+});

@@ -17,13 +17,16 @@ import { loadCourses } from "../validate-content.mjs";
 import { gradeQuestion } from "../../src/core/scoring.js";
 import { contentHash, questionsOf } from "./static-checks.mjs";
 
-/** Fixed shuffle, so an "order" question doesn't show its own answer. */
+/**
+ * Fixed shuffle. An "order" question would otherwise show its own answer, and
+ * some courses always write the correct option first (the app shuffles on screen).
+ */
 function shuffled(items, seed) {
   const idx = items.map((_, i) => i);
   let s = [...seed].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
   for (let i = idx.length - 1; i > 0; i--) {
-    s = (s * 1103515245 + 12345) >>> 0;
-    const j = s % (i + 1);
+    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+    const j = Math.floor((s / 2 ** 32) * (i + 1)); // the high bits; the low ones barely vary
     [idx[i], idx[j]] = [idx[j], idx[i]];
   }
   return idx;
@@ -36,7 +39,7 @@ function blindQuestion({ q, where }) {
   if (q.scenario) out.push(q.scenario);
   out.push(q.prompt);
   if (q.code) out.push(fence(q.language, q.type === "debug" ? q.code.split("\n").map((l, i) => `${String(i + 1).padStart(2)}| ${l}`).join("\n") : q.code));
-  if (q.options) out.push(q.options.map((o, i) => `[${i}] ${o}`).join("\n"));
+  if (q.options) out.push(shuffled(q.options, where).map((i, n) => `[${n}] ${q.options[i]}`).join("\n"));
   if (q.type === "order") out.push(shuffled(q.items, where).map((i, n) => `[${n}] ${q.items[i]}`).join("\n"));
   return out.join("\n");
 }
@@ -84,6 +87,10 @@ function toResponse(q, where, a) {
     const idx = shuffled(q.items, where);
     return a.map((n) => q.items[idx[n]]);
   }
+  if (q.options) {
+    const idx = shuffled(q.options, where);
+    return Array.isArray(a) ? a.map((n) => idx[n]) : idx[a];
+  }
   return a;
 }
 
@@ -121,7 +128,8 @@ if (cmd === "export") {
     if (ok) agreed++;
     else mismatches.push(x);
   }
+  const inWords = ({ q, where }) => (q.options ? [answers[where]].flat().map((n) => q.options[toResponse(q, where, n)]) : answers[where]);
   writeFileSync(path.join(dir, `${c.id}.blind-result.json`), JSON.stringify({ course: c.id, contentHash: contentHash(c), questions: all.length, answered: all.length - missing.length, agreed, mismatches: mismatches.map((x) => ({ where: x.where, answered: answers[x.where] })), missing }, null, 1));
   console.log(`${c.id}: ${agreed}/${all.length} agree with the key, ${mismatches.length} differ, ${missing.length} unanswered${missing.length ? `: ${missing.join(", ")}` : ""}\n`);
-  for (const x of mismatches) console.log(`YOUR ANSWER ${JSON.stringify(answers[x.where])}\n${keyedQuestion(x)}\n`);
+  for (const x of mismatches) console.log(`YOUR ANSWER ${JSON.stringify(inWords(x))}\n${keyedQuestion(x)}\n`);
 }
