@@ -5378,7 +5378,7 @@ def permutation_test(a, b, stat, reps, seed):
             options: [
               "Shuffle the group labels, keeping the outcomes fixed",
               "Count shuffles at least as extreme as the observed difference",
-              "Report (c + 1)/(B + 1) as the p-value",
+              "Report (count + 1)/(shuffles + 1) as the p-value",
               "Resample each group with replacement",
               "Pool the outcomes of groups A and B",
             ],
