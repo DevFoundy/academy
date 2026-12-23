@@ -220,6 +220,10 @@ export function checkAssessments(course) {
     if (ex.type === "match") if (new Set(ex.pairs.map((p) => exact(p[0]))).size !== ex.pairs.length) err(l.id, "ambiguous-match", "two pairs share the same left side"); // equal right sides are fine: the app grades by text
     if (ex.type === "order" && new Set(ex.items.map(exact)).size !== ex.items.length) err(l.id, "duplicate-order-item", "two items are identical");
   }
+  // "Pick three" every time is a pattern learners soon use instead of reading the options.
+  const multi = questionsOf(course).filter(({ q }) => q.type === "multi");
+  const sizes = new Set(multi.map(({ q }) => q.answers.length));
+  if (multi.length >= 8 && sizes.size === 1) err("course", "same-number-right", `all ${multi.length} select-all questions have ${[...sizes][0]} right answers`);
   return out;
 }
 

@@ -58,6 +58,17 @@ test("answer keys that can't be right are found", () => {
   assert.ok(bad({ type: "code", language: "python", code: "x = 1", accept: ["1"], prompt: "?" }).includes("no-blank"));
 });
 
+test("select-all questions that always have the same number of right answers are found", () => {
+  const multi = (n) => ({ type: "multi", prompt: `Question ${n}`, options: ["a", "b", "c", "d"], answers: n === 8 ? [0, 1, 2] : [0, 1], explain: "x", feedback: ["", "", "", ""] });
+  const withMulti = (from, to) => {
+    const c = course();
+    c.modules[0].assessment.questions = Array.from({ length: to - from + 1 }, (_, i) => multi(from + i));
+    return checkAssessments(c).filter((f) => f.code === "same-number-right").length;
+  };
+  assert.equal(withMulti(0, 7), 1);
+  assert.equal(withMulti(1, 8), 0);
+});
+
 test("copied lessons and repeated questions are found", () => {
   const text = Array.from({ length: 120 }, (_, i) => `word${i}`).join(" ");
   assert.ok(codes(checkDuplicates([withBody(text), { ...withBody(text), id: "copy", title: "Copy" }])).includes("duplicate-lesson"));
