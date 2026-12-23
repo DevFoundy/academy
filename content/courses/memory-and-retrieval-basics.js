@@ -54,6 +54,7 @@ The capstone asks you to design, run and log a two-week retrieval-based study pl
     knowledge: [
       "Comfortable reading short articles in English",
       "Something you are currently learning, or want to learn, to apply the ideas to",
+      "Optional: basic JavaScript for three short coding exercises, each of which also has a no-code route",
     ],
   },
   resources: [
@@ -293,17 +294,17 @@ A quiz a week later, without the slide, shows how much reached long-term memory.
               scenario: "A trainer's first slide for new warehouse staff lists eleven unfamiliar product codes, each eight characters long. Staff are asked to memorise them before the tour starts in five minutes.",
               prompt: "Which change is most likely to help, based on this lesson?",
               options: [
-                "Tell staff the codes will be on a test after the tour, so they try harder to remember them all",
+                "Warn staff that the codes will be tested after the tour and ask them to make an effort to remember",
                 "Teach a few codes at a time, show what each part means, and use them before adding more",
                 "Show the same slide for twice as long so staff can repeat each code more times",
-                "Cut the list to exactly seven codes, because seven is the fixed number of items working memory holds",
+                "Give staff exactly seven codes per tour and treat each eight-character code as a single item to hold",
               ],
               answer: 1,
               feedback: [
-                "Wanting to remember does little on its own if the load still overwhelms working memory.",
+                "Effort and good intentions do little on their own while the load still overwhelms working memory.",
                 "Correct: small groups fit working memory, and meaningful parts let staff chunk each code and link it to what they know.",
                 "Repeating unfamiliar strings keeps them alive briefly but builds few links to long-term memory.",
-                "Seven is a historical estimate, not a rule, and eight-character codes are not single chunks for beginners.",
+                "Seven is a historical estimate, not a fixed rule, and an unfamiliar eight-character code is several chunks for a beginner, not one.",
               ],
               explain: "The problem is overload and lack of meaning. Grouping the codes, revealing their structure and using them before moving on all help information reach long-term memory.",
             },
@@ -313,14 +314,14 @@ A quiz a week later, without the slide, shows how much reached long-term memory.
               options: [
                 "The expert has practised memorising random board positions, which trains exactly this skill",
                 "The beginner's attention drifted during the five seconds, so less of the board was encoded",
-                "Strong chess players are born with larger working memories, which is why they took up chess",
+                "Strong chess players are born with larger working memories than most beginners will ever have",
                 "The expert's knowledge lets them chunk groups of pieces into familiar patterns",
               ],
               answer: 3,
               feedback: [
                 "The expert's advantage comes from knowing real game positions, not from drilling random boards.",
                 "Attention matters, but it doesn't explain a large and consistent gap between experts and beginners.",
-                "Nothing in this lesson suggests a fixed, inborn difference. The advantage comes from knowledge.",
+                "This is the inborn-capacity myth. Nothing in this lesson suggests a fixed difference; the advantage comes from knowledge of real positions.",
                 "Correct: stored patterns let the expert chunk the board, so the same small workspace holds far more.",
               ],
               explain: "Prior knowledge in long-term memory lets people chunk information in their domain, which makes working memory effectively larger there.",
@@ -446,16 +447,16 @@ A week later, his tutorial asks about a town council choosing between a park and
               prompt: "A critic says the levels-of-processing idea is \"circular\". What do they mean?",
               options: [
                 "If deep processing is defined as whatever leads to good memory, the idea cannot be tested independently",
-                "The theory was published twice under different names, so the same idea keeps coming back round",
-                "Deep and shallow processing always produce the same memory, so the distinction goes nowhere",
-                "The theory says memory goes round in circles, so information is stored, lost and then returns to the start",
+                "The critic means the extra time that deep processing takes, not depth itself, explains the result",
+                "The critic means that deep and shallow processing turn out to produce equally good memory",
+                "The critic means the theory was tested only with lists of single words and has little to say about real study",
               ],
               answer: 0,
               feedback: [
                 "Correct: without an independent measure of depth, the explanation risks restating the result.",
-                "This is not what circular reasoning means.",
-                "The theory predicts a difference between them, and that difference is well supported.",
-                "Circular here describes the reasoning, not the behaviour of memory.",
+                "That is a different critique, about a confound. Circular means depth is defined by the very memory result it is meant to explain.",
+                "The theory predicts a difference between them, and that difference is well supported. Circular describes the reasoning, not the results.",
+                "Circular is not a complaint about the materials used. It means depth has no measure separate from the memory result it explains.",
               ],
               explain: "The criticism is about measurement: depth was hard to define independently of the memory it was meant to explain.",
             },
@@ -580,14 +581,14 @@ Rereading gave Amira a feeling of familiarity that told her little. The blank-pa
               scenario: "Jo has reread her biology notes four times and says, \"I know this. Every page looks familiar.\" The exam will ask her to write explanations from memory.",
               prompt: "What is the main risk?",
               options: [
-                "The risk is that she has encoded the notes too deeply and will overthink each answer",
+                "The risk is that her long-term memory is now full, because four rereads use up its space",
                 "Rereading the same notes four times causes interference, so she will forget most of it by the exam",
                 "She may overestimate what she can produce, because recognising cued pages is easier than recall",
                 "There is no risk: if every page looks familiar after four careful reads, the material has been learned",
               ],
               answer: 2,
               feedback: [
-                "Deep encoding helps memory; it isn't a risk.",
+                "Long-term memory has no known practical limit, so rereads cannot fill it. The real risk is mistaking familiarity for the ability to recall.",
                 "Rereading the same notes doesn't create competing memories in this way.",
                 "Correct: recognition is much easier than recall, so familiarity is a poor guide to exam performance.",
                 "Familiarity during rereading often overstates what you can recall later.",
@@ -599,15 +600,15 @@ Rereading gave Amira a feeling of familiarity that told her little. The blank-pa
               prompt: "After a change of company systems, a nurse keeps typing the old login code into the new system. Which fix best matches the cause?",
               options: [
                 "Accept it: interference between two similar codes cannot be reduced, only waited out",
-                "Reread the old code several times so that it is stored more clearly and stops intruding",
-                "Stop using the new code for a month so that the old one fades from memory first",
+                "Reread the old code several times until it is stored clearly in its own separate place",
+                "Stop using the new code for a month and wait for the old one to fade away first",
                 "Make the new code distinctive and practise recalling it where it is used",
               ],
               answer: 3,
               feedback: [
                 "Distinctive encoding and practice can reduce interference.",
-                "Strengthening the old code makes the interference worse.",
-                "Avoiding the new code would weaken it, not the old one.",
+                "Strengthening the old code makes the interference worse, not better.",
+                "Avoiding the new code would weaken it, not the old one, and the clash would return.",
                 "Correct: interference is reduced by making similar items distinctive and practising the right retrieval.",
               ],
               explain: "This is interference between two similar memories. Distinctiveness and targeted retrieval practice of the new code are the most direct fixes.",
@@ -672,15 +673,15 @@ Rereading gave Amira a feeling of familiarity that told her little. The blank-pa
             type: "single",
             prompt: "Cowan (2001) suggested working-memory capacity is about four chunks, while Miller (1956) suggested about seven plus or minus two. What is the best conclusion?",
             options: [
-              "Miller was right and Cowan was wrong, because the older estimate is better known",
-              "Capacity is exactly four for everyone, because a newer estimate always replaces an older one",
-              "Working memory has no limit once you know a subject well, so neither of the two numbers matters",
+              "Miller's seven plus or minus two is the settled figure, and Cowan's is an error",
+              "Capacity is exactly four chunks for everyone, and Miller's older figure has been disproved",
+              "Working memory has no limit at all once you know a subject well, whatever the two studies say",
               "Capacity is small, but its exact size is contested and depends on how chunks are defined",
             ],
             answer: 3,
             feedback: [
-              "How well known an estimate is says nothing about whether it is accurate.",
-              "Cowan gave a typical range of roughly three to five, not an exact universal number.",
+              "Miller's figure is better known, but that says nothing about accuracy; the exact size is still debated.",
+              "Cowan gave a typical range of roughly three to five, not an exact universal number, and the exact figure is still debated.",
               "Knowledge makes chunks bigger, but working memory remains limited.",
               "Correct: researchers agree capacity is small; the exact figure depends on method and is still debated.",
             ],
@@ -861,17 +862,17 @@ At the end of the evening, Plan A would probably feel better, because Plan B sho
               type: "single",
               prompt: "A student says: \"I don't need retrieval practice. I build detailed concept maps, which is deeper learning.\" What does Karpicke and Blunt (2011) suggest?",
               options: [
-                "Concept maps only work if they are drawn by the teacher, so the student's own maps add little",
-                "The two methods produced identical results, so the student can keep using either one",
+                "Concept mapping did better on inference questions, and retrieval did better only on recall",
+                "The two methods produced about the same scores on every kind of question in the test",
                 "Retrieval practice did better, even on inference questions and a concept-map test",
-                "Concept mapping beat retrieval practice on every kind of question, because it builds deeper links",
+                "Concept mapping beat retrieval practice on every kind of question, including the concept-map test",
               ],
               answer: 2,
               feedback: [
-                "The study did not compare teacher-drawn and student-drawn maps.",
-                "The study found a clear advantage for retrieval practice.",
+                "The study found that retrieval practice did better on inference questions too, not only on recall.",
+                "The study found a clear advantage for retrieval practice, not a tie.",
                 "Correct: retrieval practice did better, even on inference questions and even when the final test was a concept map.",
-                "The study found the opposite.",
+                "The study found the opposite: retrieval practice did better, even when the final test was a concept map.",
               ],
               explain: "Building a concept map with your notes open is not the same as retrieving. Retrieval practice produced more learning, including for reasoning questions.",
             },
@@ -972,7 +973,9 @@ Nothing is collected or graded. The routine takes about ten minutes, and Ms Okaf
             type: "code",
             language: "javascript",
             title: "Mark a brain dump automatically",
-            prompt: `Write a function \`scoreRecall(attempt, keyIdeas)\` that marks a free-recall attempt against a list of key ideas.
+            prompt: `**Optional coding exercise.** No-code route: write a list of key ideas for something you studied, do a brain dump from memory, and tick each key idea that appears in it. Your score is the number of ticks out of the number of key ideas.
+
+Write a function \`scoreRecall(attempt, keyIdeas)\` that marks a free-recall attempt against a list of key ideas.
 
 - \`attempt\` is the learner's text, for example \`"Water evaporates, then condensation makes clouds."\`
 - \`keyIdeas\` is an array of short strings. Each one is a word or word stem, such as \`"evaporat"\`, so that "evaporates" and "evaporation" both count.
@@ -1043,7 +1046,7 @@ This simple matching is a teacher's quick check, not a judgement of understandin
           check: [
             {
               type: "scenario",
-              scenario: "Leo is learning the parts of a cell for a biology test that will ask him to write explanations. He has 15 minutes and three options.",
+              scenario: "Leo is learning the parts of a cell for a biology test that will ask him to write explanations. He has 15 minutes and is choosing how to use them.",
               prompt: "Which option gives the most effortful, useful retrieval practice?",
               options: [
                 "Read through his flashcards, looking at the answer side first to refresh each one",
@@ -1097,9 +1100,9 @@ This simple matching is a teacher's quick check, not a judgement of understandin
 
 ## Retrieval works better with feedback
 
-Rowland (2014) found that the testing effect, though robust overall, was larger when tests were followed by feedback. The feedback can be simple: checking your answer against the correct one. It does two jobs. It corrects errors before they settle in, and it shows you which items need more work.
+Rowland (2014) reported that the testing effect, though robust overall, was larger when tests were followed by feedback. This moderator rests mainly on one meta-analysis, so treat the size of the boost as uncertain. The feedback can be simple: checking your answer against the correct one. It does two jobs. It corrects errors before they settle in, and it shows you which items need more work.
 
-The practical rule is: always check. A flashcard session in which you never turn the card over, or a practice quiz with no answer key, gives up part of the benefit. Retrieval helps even without feedback, but feedback makes the effect larger (Rowland, 2014).
+The practical rule is: always check. A flashcard session in which you never turn the card over, or a practice quiz with no answer key, gives up part of the benefit. Retrieval helps even without feedback, but feedback corrects errors that would otherwise be retrieved again (Metcalfe, 2017).
 
 ## Errors are not the enemy
 
@@ -1141,7 +1144,7 @@ The log turns each error into a target for future retrieval, and over time it sh
 
 ## How strong is the evidence?
 
-- **Established**: The testing effect is larger when retrieval is followed by feedback (Rowland, 2014).
+- **Contested**: How much feedback adds to the size of the testing effect. Rowland (2014) reported larger effects with feedback, but this moderator rests mainly on one meta-analysis, so treat its size as uncertain. Checking answers is still wise, because corrective feedback fixes errors (Metcalfe, 2017).
 - **Established**: Errors followed by corrective feedback are often beneficial, and corrected high-confidence errors tend to be well remembered (Metcalfe, 2017).
 - **Established**: Unsuccessful retrieval attempts and pretests can improve later learning of the correct answers (Kornell, Hays & Bjork, 2009; Richland, Kornell & Kao, 2009).
 - **Contested**: Exactly why pretesting helps, and how far it extends to complex skills. Researchers have proposed several explanations, and the benefit is likely to depend on the material.`,
@@ -1184,15 +1187,15 @@ The log turns each error into a target for future retrieval, and over time it sh
               options: [
                 "The parent is right: tests only help after material has been taught, so this quiz wastes lesson time",
                 "Pretests can help later learning even when pupils fail, if the answers follow; keep it no-stakes",
-                "Low scores prove the unit is too hard for this class and should be skipped or simplified",
-                "The pretest is useful only as a way to sort pupils into ability groups before teaching",
+                "Low scores prove the unit is too hard for this class, so teachers should skip or simplify it",
+                "The pretest is useful only for sorting pupils into groups, so its answers need not be shown",
               ],
               answer: 1,
               feedback: [
                 "Research on pretesting suggests failed attempts before study can help.",
                 "Correct: this is the pretesting effect. Framing it as no-stakes addresses the discouragement concern.",
-                "Low pretest scores are expected; they say nothing about whether the unit is appropriate.",
-                "Grouping isn't the purpose here. The main value is priming learning.",
+                "Low pretest scores are expected before teaching. They say nothing about whether the unit is too hard.",
+                "The pretesting benefit comes from attempting and then seeing the answers, not from sorting pupils.",
               ],
               explain: "Richland, Kornell and Kao (2009) found that testing before study can improve learning of that material, even when learners fail the pretest.",
             },
@@ -1216,7 +1219,7 @@ The log turns each error into a target for future retrieval, and over time it sh
             },
           ],
           takeaways: [
-            "Always check answers after retrieval: feedback makes the testing effect larger.",
+            "Always check answers after retrieval: feedback corrects errors and may make the testing effect larger.",
             "Wrong attempts followed by correction often help, and corrected high-confidence errors tend to stick.",
             "A no-stakes pretest before studying can improve later learning, even when learners fail it.",
           ],
@@ -1230,14 +1233,14 @@ The log turns each error into a target for future retrieval, and over time it sh
             scenario: "An online course team compares two versions of a module. Version A ends each video with a summary to reread. Version B ends each video with three short recall questions and answers shown afterwards. On a quiz straight after the module, Version A learners score slightly higher.",
             prompt: "What should the team conclude?",
             options: [
-              "Switch every module to Version A, because it scored higher on the quiz after the module",
-              "The difference proves that retrieval practice doesn't work in online courses the way it does in classrooms",
-              "Drop the recall questions, because learners found them harder, and struggle is a sign of poor learning",
+              "Version A scored higher on the end-of-module quiz, so every module should switch to it",
+              "The difference proves retrieval practice fails online, so classroom research does not apply to this course",
+              "Learners struggled more with the recall questions, so Version B must have led to poorer learning overall",
               "Hold off: rereading can win straight away, so also compare scores after a delay of days or weeks",
             ],
             answer: 3,
             feedback: [
-              "An immediate test is a poor guide to long-term retention.",
+              "An immediate quiz is a poor guide to long-term retention; restudy often wins straight away and loses after a delay.",
               "One immediate comparison can't show that; the research in classrooms and online settings generally favours retrieval.",
               "Feeling harder is not evidence of learning less. It is often a sign of more durable learning.",
               "Correct: in testing-effect research, restudy can win immediately while retrieval wins after a delay.",
@@ -1267,7 +1270,7 @@ The log turns each error into a target for future retrieval, and over time it sh
           {
             type: "fill",
             prompt: "Testing learners on material before they have studied it, which can improve later learning even when they fail, is called ____.",
-            accept: ["pretesting", "a pretest", "pretest", "the pretesting effect", "pre-testing"],
+            accept: ["pretesting", "pretesting effect", "the pretesting effect", "pre-testing", "pre-testing effect", "pretest", "pre-test", "a pretest", "a pre-test"],
             explain: "Richland, Kornell and Kao (2009) described the pretesting effect.",
           },
           {
@@ -1304,17 +1307,17 @@ The log turns each error into a target for future retrieval, and over time it sh
             scenario: "Sara refuses to answer practice questions unless she is sure she's right. \"If I guess wrong,\" she says, \"I'll learn the wrong answer.\"",
             prompt: "Which advice best reflects the research?",
             options: [
-              "Only answer multiple-choice questions, because a wrong pick there is less likely to be learned",
-              "Keep skipping uncertain questions, because a wrong guess fixes that error in memory for good",
+              "Stick to multiple-choice questions, which make a wrong answer less likely to be learned",
+              "Keep skipping uncertain questions, so no wrong guess gets fixed in your memory for good",
               "Answer anyway, rate your confidence and check: corrected errors often help learning",
               "Look at the answer first and then attempt the question, so a wrong answer is never produced",
             ],
             answer: 2,
             feedback: [
-              "With feedback, wrong answers are rarely harmful, and avoiding effortful recall reduces the benefit.",
-              "With feedback, the evidence suggests errors are usually not harmful.",
+              "Avoiding effortful recall reduces the benefit, and with feedback, wrong answers are rarely harmful.",
+              "With feedback, errors are usually not harmful, and a blank answer skips the retrieval attempt that helps learning.",
               "Correct: attempts followed by corrective feedback are often beneficial (Kornell, Hays & Bjork, 2009; Metcalfe, 2017).",
-              "Seeing the answer first removes the retrieval attempt.",
+              "Seeing the answer first removes the real retrieval attempt, and wrong answers that get feedback are rarely harmful.",
             ],
             explain: "The risk Sara fears mostly disappears when every attempt is checked. Skipping questions wastes the benefit of trying.",
           },
@@ -1452,9 +1455,9 @@ The gap between nine predicted and five correct is the fluency illusion made vis
               prompt: "What is the best next step for Marcus?",
               options: [
                 "Highlight the key points in a second colour to reinforce the links between them",
-                "Stop studying, because his confidence shows he already knows the material well",
+                "Stop studying now and trust his confidence that he already knows the material",
                 "Close the book, write down the causes and how they link from memory, then check against the chapter",
-                "Reread the chapter once more to make sure every cause feels completely familiar",
+                "Reread the chapter one more time, until every cause feels completely familiar",
               ],
               answer: 2,
               feedback: [
@@ -1603,15 +1606,15 @@ He adds dual coding by sketching a bar for the full price, shading 15% and label
               options: [
                 "Words paired with meaningful visuals can help everyone; learning-style matching is unsupported",
                 "The employee should use only the written guide instead, to strengthen their weaker learning style",
-                "Dual coding proves that visual learners should avoid text and rely on videos",
-                "The trainer is right: visual learners learn best from videos alone, so the written guide can be skipped",
+                "Dual coding proves visual learners should avoid text, so videos are all they need",
+                "The trainer is right that visual learners learn best from videos alone and can skip the written guide",
               ],
               answer: 0,
               feedback: [
                 "Correct: dual coding supports pairing words and visuals for all learners; the meshing hypothesis is unsupported.",
                 "Training a 'weaker style' is still a learning-styles idea; use whatever format best fits the content.",
                 "Dual coding is about combining words and images, not avoiding either.",
-                "Pashler et al. (2008) found no adequate evidence that matching instruction to style helps.",
+                "Pashler et al. (2008) found no adequate evidence that matching instruction to a learning style helps.",
               ],
               explain: "Dual coding and learning styles are often confused. The first is a well-supported principle for everyone; the second is a claim the evidence does not support.",
             },
@@ -1731,7 +1734,7 @@ while (day <= lastDay) {
   day = day + gap;
 }
 console.log(reviews.join(" "));`,
-            prompt: "This code plans review days for a topic first studied on day 1, with equal gaps of 3 days, stopping at day 14. What does it print?",
+            prompt: "This code plans review days for a topic first studied on day 1, with equal gaps of 3 days, stopping at day 14. What does it print? (No-code route: work out the review days by hand, starting 3 days after day 1, and give them in order separated by spaces.)",
             accept: ["4 7 10 13"],
             explain: "The first review is day 1 + 3 = 4. Adding 3 each time gives 7, 10 and 13. The next would be 16, which is after day 14, so the loop stops. Equal gaps like these are a perfectly reasonable choice: the evidence does not show that expanding gaps are better for long-term retention.",
           },
@@ -1741,9 +1744,9 @@ console.log(reviews.join(" "));`,
               scenario: "Aisha has six hours to prepare for an exam in three weeks. She can do one six-hour session the weekend before, or six one-hour sessions spread over the three weeks, each starting with recall of earlier material.",
               prompt: "What does the research predict?",
               options: [
-                "The single session is better, because longer sessions build deeper concentration",
+                "The single six-hour session will lead to better retention than the spread-out plan",
                 "The spread-out plan only helps if the gaps between sessions get longer each time",
-                "Both plans give the same result, because the total time is six hours either way",
+                "Both plans will give about the same retention after the same six hours of study",
                 "The spread-out sessions will usually lead to better retention, even if they feel harder",
               ],
               answer: 3,
@@ -1810,16 +1813,16 @@ console.log(reviews.join(" "));`,
             prompt: "What is the most useful interpretation?",
             options: [
               "Familiarity inflated her prediction, so she should use unaided recall to guide her study",
-              "She should reread the word list several more times, until her prediction of 18 out of 20 comes true",
-              "She is simply bad at learning vocabulary, so more study will not help and she should stop trying",
-              "The quiz must have been unfair, because her prediction was based on careful and repeated study",
+              "She should reread the word list several more times, so her prediction of 18 out of 20 comes true",
+              "Her prediction shows she really knows the words, so her low score must reflect nerves on the day",
+              "The quiz must have been unfairly hard, so her careful, repeated study was still the right approach",
             ],
             answer: 0,
             feedback: [
               "Correct: this is a calibration gap caused by a fluency illusion. Unaided recall gives better evidence.",
               "More rereading increases familiarity, not recall.",
-              "The gap shows a misjudgement and a study strategy to change, not a fixed ability.",
-              "Rereading creates familiarity, which often inflates predictions.",
+              "Familiarity after rereading inflates predictions. Unaided recall, not nerves, is the better explanation of this gap.",
+              "Repeated rereading creates familiarity, which often inflates predictions; the gap points to the study method, not the quiz.",
             ],
             explain: "Judgements of learning based on familiarity tend to overestimate. Testing herself reveals what she can actually recall.",
           },
@@ -1827,17 +1830,17 @@ console.log(reviews.join(" "));`,
             type: "single",
             prompt: "Which statement correctly distinguishes dual coding from learning styles?",
             options: [
-              "Learning styles is well supported by research, but dual coding has since been disproved",
+              "Learning styles is well supported by research, but dual coding has now been disproved",
               "Dual coding pairs words and visuals to help everyone; learning-style matching is unsupported",
-              "Dual coding is the scientific name for teaching visual learners with pictures, since they think in images",
-              "Both ideas are equally well supported, since each is about combining words with pictures",
+              "Dual coding means teaching visual learners with pictures, so dual coding is really a learning-styles method",
+              "Dual coding and learning styles are two names for the same, equally well-supported finding",
             ],
             answer: 1,
             feedback: [
-              "This reverses the evidence.",
+              "This reverses the evidence: dual coding has support, while matching teaching to learning styles does not.",
               "Correct: they are different claims with very different evidence.",
-              "Dual coding is not about learner types at all.",
-              "Dual coding has support; the meshing hypothesis of learning styles does not.",
+              "Dual coding is not about learner types at all; it pairs words and visuals for everyone.",
+              "They are different claims: dual coding has support, while the meshing hypothesis of learning styles does not.",
             ],
             explain: "Clark and Paivio (1991) describe how verbal and visual representations support each other. Pashler et al. (2008) found no adequate evidence for learning-style matching.",
           },
@@ -1858,8 +1861,8 @@ console.log(reviews.join(" "));`,
             scenario: "A maths teacher wants to add a desirable difficulty to homework on four types of fraction problem that pupils often confuse.",
             prompt: "Which change best fits the research?",
             options: [
-              "Set all the problems in a very small font so pupils have to concentrate harder",
-              "Remove all worked examples from the lesson so that pupils have to struggle more",
+              "Print all the problems in a tiny, hard-to-read font for every homework set",
+              "Remove all worked examples from the lesson and let pupils struggle on their own",
               "Set one long block of a single problem type per night, to master each in turn",
               "Mix the four problem types within each homework set instead of grouping them by type",
             ],
@@ -2042,14 +2045,14 @@ He sends the supplier a note explaining each label.
               prompt: "Which response best applies the claim check from this lesson?",
               options: [
                 "The 10% claim is a myth, but training a photographic memory is an established technique",
-                "The claims are contested, so it is worth paying to try the method and judge for yourself",
+                "Both claims count as contested, with some studies for them and some studies against them",
                 "Both claims are unsupported, the numbers have no source, and the seller benefits if you believe them",
-                "The claims are probably true, because a company would not publish such specific numbers without evidence",
+                "The precise figures in the advert show that the company has good research evidence behind both of the claims",
               ],
               answer: 2,
               feedback: [
                 "There is no good evidence that photographic memory can be trained.",
-                "Contested means the evidence is mixed. Here there is no good evidence at all.",
+                "Contested means the evidence is mixed. Here there is no good evidence at all, so both claims are unsupported.",
                 "Correct: no good evidence, unsourced numbers and a commercial motive are three warning signs.",
                 "Precise numbers without a source are a warning sign, not a reason to trust a claim.",
               ],
@@ -2156,7 +2159,9 @@ Working out review days by hand gets fiddly with several topics. This lesson's e
             type: "code",
             language: "javascript",
             title: "Build a review schedule",
-            prompt: `Write a function \`buildSchedule(topics, reviewAfter, lastDay)\` that lists every review session in a study plan.
+            prompt: `**Optional coding exercise.** No-code route: on paper or in a spreadsheet, list each topic's first study day, add each review offset (days after first study) to it, and keep only the review days that fall on or before your last day.
+
+Write a function \`buildSchedule(topics, reviewAfter, lastDay)\` that lists every review session in a study plan.
 
 - \`topics\` is an array of objects such as \`{ name: "Filtering", firstDay: 1 }\`: the day each topic is first studied.
 - \`reviewAfter\` is an array of numbers: how many days after first study each review happens. For example \`[3, 6, 9]\` means reviews 3, 6 and 9 days later.
@@ -2231,15 +2236,15 @@ Equal offsets such as \`[3, 6, 9]\` are a perfectly good choice: the evidence do
               options: [
                 "Do day 8 and day 9 back to back in one long catch-up session",
                 "Do the day-9 mixed quiz as planned, then keep going",
-                "Restart the whole two-week plan from day 1 so the gaps stay even",
-                "Abandon the routine, because the spacing is now ruined",
+                "Restart the whole two-week plan from day 1 with evenly spaced gaps",
+                "Pause the plan until a week with no other commitments comes up",
               ],
               answer: 1,
               feedback: [
                 "Doubling up makes the session long and massed, which works against the plan.",
                 "Correct: one missed session barely changes the spacing, and carrying on keeps the habit going.",
                 "Restarting throws away progress and makes the routine harder to sustain.",
-                "A single missed day doesn't undo the benefits of the sessions already done.",
+                "Pausing breaks the habit and adds a long gap. One missed day barely changes the spacing, and carrying on is better.",
               ],
               explain: "Routines need slack. Continue with the next planned session; the mixed quiz will retrieve the material from day 8 anyway.",
             },
@@ -2247,16 +2252,16 @@ Equal offsets such as \`[3, 6, 9]\` are a perfectly good choice: the evidence do
               type: "single",
               prompt: "Sam's score rose from 4 out of 12 on the baseline to 10 out of 12 on the after-test. Which conclusion is justified?",
               options: [
-                "Retrieval practice made no difference, because the after-test must have been easier than the first",
-                "The baseline test was a waste of time, because Sam scored low and gained nothing from taking it",
-                "Retrieval practice caused the whole six-point gain, as the two scores show directly",
+                "The rise from 4 to 10 out of 12 most likely means that the after-test was easier than the baseline",
+                "Taking the baseline test before he started studying was a waste of Sam's time and gave him nothing",
+                "The two scores show directly that retrieval practice caused the whole six-point gain",
                 "Sam learned a lot, but this comparison alone can't show how much retrieval practice helped",
               ],
               answer: 3,
               feedback: [
                 "Using parallel tests is meant to keep difficulty similar; nothing suggests the after-test was easier.",
                 "A low baseline is expected, gives a starting point, and can work as a pretest.",
-                "Any study would have raised the score from a pre-study baseline.",
+                "Any study would have raised the score from a pre-study baseline, and there is no comparison group.",
                 "Correct: a before-and-after comparison shows progress, but without a comparison group it can't isolate the cause.",
               ],
               explain: "Honest reflection separates what you learned from why. The research evidence for retrieval comes from controlled comparisons, not from one person's before-and-after scores.",
@@ -2331,7 +2336,7 @@ Continue the Learning Science track:
 - [Designing Practice Activities](#/course/designing-practice-activities) turns retrieval and spacing into complete practice sets for teaching.
 - [Feedback that Improves Learning](#/course/feedback-that-improves-learning) goes deeper into the feedback that makes retrieval work.
 
-If you teach or design learning, the [Instructional Design track](#/courses?track=Instructional%20Design) and [Teaching & Facilitation](#/courses?track=Teaching%20%26%20Facilitation) apply these ideas to course and session design.`,
+If you teach or design learning, the [Instructional Design track](#/courses?track=Instructional%20Design) and [Education & Learning Design](#/courses?school=education) apply these ideas to course and session design.`,
           keyTerms: [
             {
               term: "Revision guide",
@@ -2361,14 +2366,14 @@ If you teach or design learning, the [Instructional Design track](#/courses?trac
               scenario: "A friend has an exam in four weeks and currently studies by rereading and highlighting the night before each class test. They ask you for the single most useful change.",
               prompt: "Which advice best summarises this course?",
               options: [
-                "Study for longer the night before each test, because more total time is what counts",
+                "Study for longer in one sitting the night before each test, rereading your notes",
                 "Keep rereading, but highlight in more colours to make the notes more memorable",
                 "Replace some rereading with short, spaced sessions of retrieval practice with feedback, starting now",
                 "Find out your learning style first, then switch to study materials that match it",
               ],
               answer: 2,
               feedback: [
-                "Cramming feels effective but gives weaker long-term retention than spacing.",
+                "Cramming and rereading feel effective but give weaker long-term retention than spaced retrieval.",
                 "Highlighting has weak evidence, and more colours don't change that.",
                 "Correct: retrieval with feedback and spacing are the two best-supported changes.",
                 "Learning-style matching is unsupported.",
@@ -2380,16 +2385,16 @@ If you teach or design learning, the [Instructional Design track](#/courses?trac
               prompt: "Which way of revising this course best practises what it teaches?",
               options: [
                 "Highlight the key sentences in each lesson summary, then read over the highlights every day",
-                "Reread every lesson twice the evening before the final assessment, so that it is all fresh",
+                "Reread every lesson twice on the evening before the final assessment, in one long sitting",
                 "Answer prompts from memory, check, log errors and revisit them days and weeks later",
-                "Watch a video summary of the course on repeat, since hearing it again fixes it in memory",
+                "Watch a video summary of the whole course on repeat until every lesson sounds familiar",
               ],
               answer: 2,
               feedback: [
                 "Highlighting and rereading are both rated low utility.",
                 "This is massed rereading, which feels effective but is weakly supported.",
                 "Correct: this combines retrieval, feedback, an error log and spacing.",
-                "Rewatching is re-exposure, not retrieval.",
+                "Rewatching is re-exposure, not retrieval, and familiarity is a poor guide to recall.",
               ],
               explain: "Revising with retrieval, feedback and spacing is the course's own advice applied to itself.",
             },
@@ -2412,14 +2417,14 @@ If you teach or design learning, the [Instructional Design track](#/courses?trac
               "Unsupported: well-designed tests of matching teaching to styles have contradicted it",
               "Established: most pupils have a clear preferred style, so matching it must help",
               "Established: dual coding shows that visual learners need pictures",
-              "Contested: the evidence on matching is evenly split for and against",
+              "Contested: studies on matching teaching to styles are evenly split for and against",
             ],
             answer: 0,
             feedback: [
               "Correct: Pashler et al. (2008) found no adequate evidence for meshing, and the studies that tested it properly contradicted it.",
               "Having preferences is not evidence that matching improves learning.",
               "Dual coding applies to everyone and is not about learner types.",
-              "The evidence is not evenly split; there is no adequate support for meshing.",
+              "The evidence is not split; well-designed tests have not supported matching.",
             ],
             explain: "The meshing hypothesis is unsupported. Teachers can still match formats to content, such as using diagrams for spatial ideas.",
           },
@@ -2655,9 +2660,9 @@ The Academy cannot see your work, so you check each milestone yourself against i
         prompt: "What best explains the difference?",
         options: [
           "Fifteen acronyms exceed the fixed seven-item limit of working memory, so only experts can cope with them",
-          "The experienced administrator was born with a larger working memory, so they can hold more acronyms",
+          "The experienced administrator was born with a larger working memory than the new members of staff",
           "The experienced administrator links the acronyms to known departments, forming bigger chunks",
-          "The new staff's long-term memories are already full, so the acronyms have nowhere to go",
+          "The new staff's long-term memories are already too full to take in fifteen new acronyms",
         ],
         answer: 2,
         feedback: [
@@ -2675,7 +2680,7 @@ The Academy cannot see your work, so you check each milestone yourself against i
           "Counting the letters in the word and checking how many of them are vowels",
           "Explaining why a plant kept in a dark cupboard dies, using the term",
           "Saying the word aloud five times until the pronunciation feels natural",
-          "Copying the textbook definition three times so the wording becomes automatic",
+          "Copying the textbook definition out three times until the wording is automatic",
         ],
         answer: 1,
         feedback: [
@@ -2694,14 +2699,14 @@ The Academy cannot see your work, so you check each milestone yourself against i
           "She is a visual learner, so she needs the definitions presented in diagram form instead",
           "Recognition is easier than recall, so she should practise producing definitions from memory and checking them",
           "Multiple-choice success proves she knows the terms, so no change to her study is needed",
-          "She has forgotten the terms completely and needs to start learning them again from scratch",
+          "She has forgotten the terms completely, so she needs to start learning them again from scratch",
         ],
         answer: 1,
         feedback: [
           "Learning-style matching is unsupported.",
           "Correct: the options gave strong cues; free or cued recall practice targets what she needs to do.",
           "Recognition success can hide weak recall.",
-          "Her quiz success shows the knowledge is there; it just isn't accessible without cues yet.",
+          "Her multiple-choice success shows the terms are partly stored; she needs recall practice, not a restart.",
         ],
         explain: "Recognition provides cues that recall does not. Practising effortful recall with feedback closes that gap.",
       },
@@ -2719,7 +2724,7 @@ The Academy cannot see your work, so you check each milestone yourself against i
         feedback: [
           "Yes: spacing and retrieval combine to produce durable learning.",
           "Yes: more effortful initial retrieval tends to produce larger benefits.",
-          "Yes: the testing effect is larger with feedback (Rowland, 2014).",
+          "Yes: feedback corrects errors (Metcalfe, 2017), and Rowland (2014) reported larger testing effects with it.",
           "No: open notes remove the need to retrieve.",
           "No: relearning items in later sessions makes memory more durable (Rawson & Dunlosky, 2011).",
         ],
@@ -2730,17 +2735,17 @@ The Academy cannot see your work, so you check each milestone yourself against i
         scenario: "A course designer tests two versions of a lesson. Learners who reread a summary do better on a quiz five minutes later than learners who answered recall questions. The designer plans to remove the recall questions from every lesson.",
         prompt: "What should you advise?",
         options: [
-          "Keep the recall questions but make them count towards a grade, so learners take them seriously",
-          "Agree: the quiz shows rereading is better, so the recall questions waste learners' time",
+          "Keep the recall questions but make them count towards a grade, so each learner takes them seriously",
+          "Agree with the designer: the quiz shows rereading works better, so recall questions waste time",
           "Wait: retrieval often wins only after a delay, so run a delayed comparison first",
-          "Remove both, because neither made a large enough difference to justify the time they take",
+          "Remove both activities, which made too small a difference to justify the time they take",
         ],
         answer: 2,
         feedback: [
-          "Stakes are not the issue here; timing of measurement is.",
-          "An immediate quiz is a poor guide to long-term retention.",
+          "Stakes are not the issue here; the timing of the measurement is.",
+          "An immediate quiz is a poor guide to long-term retention; recall often wins only on a delayed test.",
           "Correct: this is the pattern in Roediger and Karpicke (2006), where restudy won at 5 minutes but recall won after 2 days and 1 week.",
-          "The difference that matters may only appear later.",
+          "The difference that matters may only appear on a delayed test.",
         ],
         explain: "Long-term retention is the goal, so the comparison must include a delayed test.",
       },
@@ -2773,8 +2778,8 @@ The Academy cannot see your work, so you check each milestone yourself against i
         scenario: "A workplace trainer wants to open a session on new data-protection rules with five questions on the rules, before teaching them. A colleague says this will just embarrass people.",
         prompt: "Which plan reflects the evidence best?",
         options: [
-          "Drop the questions, because testing people on new rules before teaching them cannot help",
-          "Run the questions but never reveal the answers, so nobody is embarrassed in front of others",
+          "Drop the questions and wait to test people on the new rules until after the teaching",
+          "Run the questions but keep the answers hidden from everyone for the whole of the session",
           "Run them as a clearly no-stakes pretest, then teach the rules and show the answers",
           "Run the questions and record each person's score in their training file",
         ],
@@ -2793,15 +2798,15 @@ The Academy cannot see your work, so you check each milestone yourself against i
         prompt: "What is the most useful advice?",
         options: [
           "His high rating shows he is ready, so he should stop now and rest before the test",
-          "He should highlight the parts he feels least sure about and then reread those sections",
-          "He should reread his notes a third time to be certain, since every extra reading strengthens memory",
+          "He should highlight the parts he feels least sure about, so rereading them goes quicker",
+          "He should reread all of his notes a third time, so every page is fixed even more firmly in his memory",
           "Fluency may inflate his rating, so he should test himself without notes and study what he misses",
         ],
         answer: 3,
         feedback: [
           "Confidence after rereading is often too high.",
           "Highlighting and rereading are low utility, and neither tests recall.",
-          "More rereading increases fluency, not reliable evidence.",
+          "More rereading increases fluency, not reliable evidence of recall.",
           "Correct: unaided recall gives better evidence than familiarity.",
         ],
         explain: "Judgements of learning based on familiar notes tend to be overconfident (Bjork, Dunlosky & Kornell, 2013).",
@@ -2831,14 +2836,14 @@ The Academy cannot see your work, so you check each milestone yourself against i
         prompt: "A learner needs to remember material for an exam in two months. What does spacing research suggest about the gaps between review sessions?",
         options: [
           "Use longer gaps than for next week's test; too-short gaps tend to hurt more than slightly too-long ones",
-          "The gap should always be exactly one day, whatever the exam date, because daily review keeps memories fresh",
+          "Keep every gap at exactly one day, whatever the exam date, with a quick daily review of all the material",
           "Reviews should all happen in the final week, close to the exam, when they matter most",
-          "Gaps make no difference as long as the total study time over the two months is the same",
+          "Gaps make no difference, so only the total study time over the two months matters",
         ],
         answer: 0,
         feedback: [
           "Correct: the best gap grows with the retention interval, and erring on the long side costs less (Cepeda et al., 2008).",
-          "No single gap suits every goal; it depends on how long you need to remember.",
+          "No single gap suits every goal; the best gap depends on how long you need to remember.",
           "Massing reviews at the end loses the benefit of spacing.",
           "Distribution matters, not just total time.",
         ],
@@ -2879,9 +2884,9 @@ The Academy cannot see your work, so you check each milestone yourself against i
         type: "single",
         prompt: "After a two-week routine, a learner's score rises from 6 out of 20 to 16 out of 20. Which statement is the most accurate?",
         options: [
-          "The gain is meaningless, because self-tests are never a useful measure of learning",
+          "A rise on a self-made test like this one tells you nothing useful about learning",
           "This proves retrieval practice is the most effective study method",
-          "The learner should have skipped the baseline test, because it lowered the starting score",
+          "The learner should have skipped the baseline test and started the routine on day one",
           "Real progress was made, but this comparison alone can't show what caused it",
         ],
         answer: 3,

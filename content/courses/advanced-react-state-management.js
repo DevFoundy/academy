@@ -287,8 +287,8 @@ function Panel({ showFixer }) {
 
 When state changes, React does its work in two phases.
 
-1. **Render.** React calls your component functions to find out what the UI should look like now. The result is a tree of React elements: plain objects that describe types and props. Rendering must be pure. It should not change anything outside the function, because React may render a component more than once, or start a render and throw it away.
-2. **Commit.** React compares the new tree with the previous one and applies only the differences to the DOM. Effects run after this phase.
+1. **Render.** React calls your component functions to find out what the UI should look like now. The result is a tree of React elements: plain objects that describe types and props. Rendering must be pure. It should not change anything outside the function, because React may render a component more than once, or start a render and throw it away. React then compares this tree with the previous one to work out what changed.
+2. **Commit.** React applies only those differences to the DOM. Effects run after this phase.
 
 The comparison step is called **reconciliation**. It is not a deep, clever diff of your intentions. It is a fast walk that asks one question at each place in the tree: is this the same component as last time?
 
@@ -559,7 +559,7 @@ Each flag doubles the combinations you have to test and design. A component with
 
 ## What composition does to state
 
-Composition has a quieter benefit for state management. When a parent passes elements as \`children\`, those elements are created by the parent's parent. If \`SlotCard\` re-renders because its own state changes, the \`children\` prop is the same object as before, and React can skip work for that subtree. Lifting content up into slots is therefore also one of the cheapest performance patterns there is, long before you need any memoisation.`,
+Composition has a quieter benefit for state management. When a parent passes elements as \`children\`, those elements are created by the component that renders the wrapper, not by the wrapper itself. If \`SlotCard\` re-renders because its own state changes, the \`children\` prop is the same object as before, and React can skip work for that subtree. Lifting content up into slots is therefore also one of the cheapest performance patterns there is, long before you need any memoisation.`,
         },
         {
           id: "compound-controlled",
@@ -2418,7 +2418,7 @@ Splitting helps, but a state context still re-renders *all* of its readers on *a
           ],
           body: `\`useEffect\` is the hook most often reached for and most often misused. Its real job is narrow: **synchronise a component with a system outside React**, such as a network connection, a browser API, a third-party widget or a timer. Everything else, the React team argues in its guide "You Might Not Need an Effect", is usually better done without one.
 
-The reason is how effects run. An effect runs *after* React has committed a render to the screen. If the effect then sets state, React has to render again. So an effect that computes something from props or state always shows the user a stale frame first and then corrects it, and it costs an extra render every time.
+The reason is how effects run. An effect runs *after* React has committed a render to the screen. If the effect then sets state, React has to render again. So an effect that computes something from props or state can show the user a stale frame first and then correct it, and it costs an extra render every time.
 
 ## Measuring the extra render
 

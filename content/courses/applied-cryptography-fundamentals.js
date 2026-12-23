@@ -1195,7 +1195,7 @@ def verify(secret, body, received_tag):
           },
           {
             type: "order",
-            prompt: "Put the steps of verifying a signed webhook in the correct order.",
+            prompt: "Put the steps of verifying a signed webhook in the correct order. This server rejects stale timestamps before it does any HMAC work.",
             items: [
               "Read the timestamp and signature headers and the raw body bytes",
               "Reject the request if the timestamp is outside the allowed window",
@@ -1602,18 +1602,18 @@ Pick the layer from the threat model, not from habit, and write down which adver
             {
               type: "scenario",
               scenario: "A company uses envelope encryption: each file has its own DEK, wrapped by a KEK in a cloud KMS. Policy requires the KEK to be rotated every year.",
-              prompt: "What does yearly KEK rotation require?",
+              prompt: "What must be done so that no file still depends on last year's KEK?",
               options: [
                 "Decrypting and re-encrypting every file with a newly generated DEK",
                 "Re-wrapping each DEK under the new KEK",
-                "Nothing: a KMS rotates keys without changing anything stored",
+                "Nothing: rotating a KEK in the KMS also updates every stored DEK",
                 "Deleting the old KEK immediately so that it can never be used again",
               ],
               answer: 1,
               feedback: [
                 "That would be needed if the DEKs were compromised, not for routine KEK rotation.",
-                "Correct: only the small wrapped DEKs change, which is the main benefit of envelope encryption. Many KMSs can do this, or keep old key versions for decryption.",
-                "Some KMSs keep old versions available for unwrapping, but data wrapped under the old version still depends on it until re-wrapped.",
+                "Correct: only the small wrapped DEKs change, which is the main benefit of envelope encryption. The files themselves stay as they are.",
+                "Rotation usually adds a new key version and keeps the old one for unwrapping. DEKs wrapped under the old version still depend on it until they are re-wrapped.",
                 "Deleting the old KEK before re-wrapping would make every file unreadable.",
               ],
               explain: "Envelope encryption separates bulk data from the key hierarchy, so KEK rotation touches only wrapped DEKs.",
@@ -1713,7 +1713,7 @@ def encrypt_record(key, plaintext, record_id):
           },
           {
             type: "order",
-            prompt: "Put the steps of envelope encryption for storing a new file in order.",
+            prompt: "Put the steps of envelope encryption for storing a new file in order. The data key is wrapped after the file has been encrypted, and the plaintext copy is erased as the last step.",
             items: [
               "Generate a fresh data encryption key with a CSPRNG",
               "Encrypt the file with the data key using AEAD and a fresh nonce",
@@ -1811,7 +1811,7 @@ Public-key cryptography solves key distribution, but it creates a new question: 
           exercise: {
             type: "order",
             title: "Hybrid encryption to a recipient's public key",
-            prompt: "Put the steps of hybrid encryption with ephemeral ECDH in the correct order, from the sender preparing a message to the recipient reading it.",
+            prompt: "Put the steps of hybrid encryption with ephemeral ECDH in the correct order, from the sender preparing a message to the recipient reading it. The sender checks who it is encrypting to before generating any keys.",
             items: [
               "The sender obtains and verifies the recipient's long-term public key",
               "The sender generates a fresh ephemeral key pair",
@@ -2193,10 +2193,10 @@ A good answer also mentions **crypto agility**: recording algorithm identifiers,
             type: "short",
             prompt: "In two or three sentences, explain what \"forward secrecy\" means and how TLS 1.3 achieves it.",
             modelAnswer:
-              "Forward secrecy means that if a long-term private key is stolen later, past sessions recorded by an attacker still cannot be decrypted. TLS 1.3 achieves it by using ephemeral (EC)DH key exchange for every connection and discarding the ephemeral keys afterwards; the server's long-term key is only used to sign the handshake, not to transport the session key.",
+              "Forward secrecy means that if a long-term private key is stolen later, past sessions recorded by an attacker still cannot be decrypted. TLS 1.3 achieves it by using ephemeral (EC)DH key exchange in every full handshake and discarding the ephemeral keys afterwards; the server's long-term key is only used to sign the handshake, not to transport the session key.",
             keyPoints: [
               "Compromise of a long-term key does not expose past session keys or recorded traffic",
-              "TLS 1.3 uses ephemeral Diffie–Hellman or ECDH key exchange for every session",
+              "TLS 1.3 uses ephemeral Diffie–Hellman or ECDH key exchange in every full handshake",
               "The long-term key only authenticates (signs) the handshake; RSA key transport was removed",
             ],
           },
@@ -2424,7 +2424,7 @@ TLS 1.3 (RFC 8446) completes a full handshake in one round trip:
 3. The server sends its **certificate chain**, a **CertificateVerify** message (a signature over the handshake so far, proving it holds the private key) and a **Finished** message (a MAC over the whole handshake, so tampering with any earlier message is detected).
 4. The client validates the chain and hostname, checks the signature and Finished, and sends its own Finished. Application data flows under AEAD keys derived from the shared secret.
 
-TLS 1.3 removed many legacy options: static RSA key transport, CBC-mode suites, compression and renegotiation. All of its cipher suites use AEAD (AES-GCM or ChaCha20-Poly1305), and every handshake has forward secrecy. It also offers an optional **0-RTT** mode where a returning client sends data immediately; that early data can be replayed, so only use it for requests that are safe to repeat.
+TLS 1.3 removed many legacy options: static RSA key transport, CBC-mode suites, compression and renegotiation. All of its cipher suites use AEAD (AES-GCM or ChaCha20-Poly1305), and every full handshake with a certificate has forward secrecy. (Resuming a session from a pre-shared key without a new key exchange does not.) It also offers an optional **0-RTT** mode where a returning client sends data immediately; that early data is not forward secret and can be replayed, so only use it for requests that are safe to repeat.
 
 ## Server configuration
 
@@ -3595,7 +3595,7 @@ def create_user(db, email, password):
       },
       {
         type: "order",
-        prompt: "Put the server's steps for verifying an HMAC-signed download URL in order.",
+        prompt: "Put the server's steps for verifying an HMAC-signed download URL in order. This server rejects expired links before it does any HMAC work.",
         items: [
           "Read the path, expiry and signature from the request",
           "Reject the request if the expiry time has passed",

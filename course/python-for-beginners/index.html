@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Python for Beginners: free beginner course — DevFoundy Academy</title>
     <meta name="description" content="Learn Python 3 from scratch: values, strings, decisions, loops, functions, errors, lists and dictionaries, and turning raw text into useful summaries." />
-    <meta name="theme-color" content="#faf8f1" />
+    <meta name="theme-color" content="#f7f6f4" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href="https://devfoundyacadamy.is-cool.dev/course/python-for-beginners/" />
@@ -33,13 +33,13 @@
         try { t = localStorage.getItem("devfoundy-theme"); } catch (e) {}
         if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.dataset.theme = t;
-        if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#1a191e";
+        if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#161419";
       })();
     </script>
     <link rel="stylesheet" href="../../assets/css/tokens.css" />
     <link rel="stylesheet" href="../../assets/css/base.css" />
     <link rel="stylesheet" href="../../assets/css/components.css" />
-    <link rel="stylesheet" href="../../assets/css/views.css" />
+    <link rel="stylesheet" href="../../assets/css/course.css" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -59,74 +59,71 @@
       </div>
       <div class="wrap course-hero">
         <div>
-          <div class="chips"><span class="chip"><span class="chip-swatch" style="background:var(--school-programming)" aria-hidden="true"></span>Programming &amp; Software Development</span><span class="chip">Beginner</span></div>
           <h1>Python for Beginners</h1>
           <p class="lead">Write real programs from your first line of code</p>
+          <p class="course-line">Programming &amp; Software Development · Beginner · about 9.5 h · 5 modules, 15 lessons · free</p>
           <div class="actions">
             <a class="btn btn-primary" href="../../#/course/python-for-beginners">Open this course <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-outline" href="#syllabus">View syllabus</a>
+            <a class="btn btn-outline" href="#syllabus">See the path</a>
           </div>
         </div>
-        <div class="course-cover"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art for Python for Beginners" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#c7db7b"/><g opacity="0.16" stroke="#212023" stroke-width="0.6"><line x1="0" y1="0" x2="320" y2="0"/><line x1="0" y1="30" x2="320" y2="30"/><line x1="0" y1="60" x2="320" y2="60"/><line x1="0" y1="90" x2="320" y2="90"/><line x1="0" y1="120" x2="320" y2="120"/><line x1="0" y1="150" x2="320" y2="150"/><line x1="0" y1="180" x2="320" y2="180"/></g><rect x="46" y="34" width="52.86413671914488" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="60" y="51" width="102.5826305593364" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="74" y="68" width="78.54197533801198" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="46" y="85" width="56.90970031777397" height="7" rx="3.5" fill="#fb633e" opacity="1"/><rect x="60" y="102" width="94.33163864072412" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="74" y="119" width="96.21864724671468" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="46" y="136" width="69.2185336817056" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="30" y="20" width="230" height="140" rx="8" fill="none" stroke="#212023" stroke-width="1.6"/><text x="248" y="132" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="800" font-size="74" fill="#fffdf6" stroke="#212023" stroke-width="2" letter-spacing="-6">{}</text><g><rect x="10" y="150" width="80" height="20" fill="#212023"/><text x="18" y="164" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#fffdf6" letter-spacing="1">BEGINNER</text></g></svg></div>
+        <div class="course-cover"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art for Python for Beginners" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#c7db7b"/><g fill="#212023" opacity="0.09"><circle cx="160" cy="90" r="104"/></g><g fill="#fffdf6" stroke="#212023" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M70 130h60a20 20 0 0 0 0-40h-8a20 20 0 0 1 0-40h84" fill="none" stroke-width="26"/><path d="M70 130h60a20 20 0 0 0 0-40h-8a20 20 0 0 1 0-40h84" fill="none" stroke="#fffdf6" stroke-width="20"/><path d="M196 34h28a16 16 0 0 1 0 32h-28z" fill="#fb633e"/><circle cx="222" cy="45" r="3" fill="#212023"/><rect x="168" y="96" width="76" height="7" rx="3.5" fill="#212023" stroke="none"/><rect x="184" y="114" width="52" height="7" rx="3.5" fill="#212023" stroke="none"/><rect x="184" y="132" width="70" height="7" rx="3.5" fill="#212023" stroke="none"/></g><g><rect x="10" y="150" width="80" height="20" rx="10" fill="#212023"/><text x="18" y="164" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#fffdf6">Beginner</text></g></svg></div>
       </div>
-      <div class="wrap">
-        <dl class="course-facts">
-          <div><dt>Estimated time</dt><dd>9.5 h</dd></div>
-          <div><dt>Structure</dt><dd>5 modules · 15 lessons</dd></div>
-          <div><dt>Level</dt><dd>Beginner</dd></div>
-          <div><dt>Price</dt><dd>Free</dd></div>
-        </dl>
-      </div>
-      <div class="wrap course-body">
-        <div class="course-main">
+      <div class="course-make">
+        <div class="wrap">
+          <section aria-labelledby="make-h">
+            <h2 id="make-h">You'll make</h2>
+            <p class="make-title">Study tracker summary</p>
+            <p>The capstone project: you build it yourself, one milestone at a time.</p>
+          </section>
           <section aria-labelledby="about-h">
             <h2 id="about-h">About this course</h2>
             <p>Learn Python 3 from scratch: values, strings, decisions, loops, functions, errors, lists and dictionaries, and turning raw text into useful summaries.</p>
           </section>
+        </div>
+      </div>
+      <div class="wrap course-body">
+        <div class="course-main">
           <section id="syllabus" aria-labelledby="syl-h">
-            <h2 id="syl-h">Syllabus</h2>
-            <ol class="syllabus">
-              <li class="syl-module"><details open>
-                <summary><span class="syl-num">01</span><span class="syl-title"><strong>First programs: values, variables and text</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Running Python and reading tracebacks</li><li>Values, types, variables and arithmetic</li><li>Working with strings</li></ul>
+            <div class="road-top"><h2 id="syl-h">The path</h2></div>
+            <ol class="road">
+              <li class="road-stop"><details open>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>1. First programs: values, variables and text</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Running Python and reading tracebacks</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Values, types, variables and arithmetic</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Working with strings</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">02</span><span class="syl-title"><strong>Decisions and loops</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Making decisions with if, elif and else</li><li>Repeating work with for loops and range</li><li>while loops, break and continue</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>2. Decisions and loops</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Making decisions with if, elif and else</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Repeating work with for loops and range</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">while loops, break and continue</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">03</span><span class="syl-title"><strong>Functions and errors</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Writing functions: def, parameters and return</li><li>Defaults, keyword arguments, scope and docstrings</li><li>Handling errors with try, except and raise</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>3. Functions and errors</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Writing functions: def, parameters and return</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Defaults, keyword arguments, scope and docstrings</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Handling errors with try, except and raise</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">04</span><span class="syl-title"><strong>Collections: lists, tuples, dictionaries and sets</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Lists and tuples</li><li>Dictionaries: looking things up by key</li><li>Sets, nested data and choosing a collection</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>4. Collections: lists, tuples, dictionaries and sets</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Lists and tuples</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Dictionaries: looking things up by key</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Sets, nested data and choosing a collection</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">05</span><span class="syl-title"><strong>Working with text data</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Splitting and parsing lines of text</li><li>Counting words and summarising text</li><li>Using modules from the standard library</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>5. Working with text data</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Splitting and parsing lines of text</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Counting words and summarising text</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Using modules from the standard library</span></span></li></ul>
               </details></li>
             </ol>
           </section>
-          <section aria-labelledby="proj-h">
-            <h2 id="proj-h">Capstone project</h2>
-            <p>Study tracker summary</p>
-          </section>
-          <p><a class="btn btn-primary" href="../../#/course/python-for-beginners">Open this course <span class="arrow" aria-hidden="true">→</span></a></p>
+          <p><a class="btn" href="../../#/course/python-for-beginners">Open this course <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
         <aside class="course-aside" aria-label="Course details">
-          <div class="card-flat">
-            <h2 class="aside-h">Prerequisites</h2>
-            <p class="small">No earlier courses required.</p>
-          </div>
-          <div class="card-flat">
+          <section>
+            <h2 class="aside-h">Before you start</h2>
+            <p>No earlier courses needed.</p>
+          </section>
+          <section>
             <h2 class="aside-h">Skills you'll practise</h2>
             <div class="chips"><span class="chip">Write and run Python 3 programs</span><span class="chip">Read tracebacks and fix common errors</span><span class="chip">Use conditions and loops to control a program</span><span class="chip">Write functions with parameters, defaults and return values</span><span class="chip">Store and process data with lists, tuples, dictionaries and sets</span><span class="chip">Handle bad input with try/except and raise</span><span class="chip">Parse and summarise text data with the standard library</span></div>
-          </div>
-          <div class="card-flat">
+          </section>
+          <section>
             <h2 class="aside-h">More in Programming</h2>
             <ul class="link-list"><li><a href="../refactoring-legacy-code/">Refactoring and Legacy Code</a></li><li><a href="../typescript-professional-development/">TypeScript for Professional Development</a></li><li><a href="../web-accessibility-performance/">Web Accessibility and Performance Engineering</a></li></ul>
-          </div>
+          </section>
         </aside>
       </div>
     </main>
@@ -134,7 +131,7 @@
       <div class="wrap">
         <div class="footer-grid">
           <div>
-            <a class="brand" href="../../#/"><span>DevFoundy<span class="dot">.</span></span><small>Academy</small></a>
+            <a class="brand" href="../../#/"><span>DevFoundy<span class="dot" aria-hidden="true">.</span></span> <small>Academy</small></a>
             <p class="muted small" style="margin-top:1rem;max-width:36ch">Free, practical technology education from DevFoundy. Learn concepts, practise skills, build real projects.</p>
           </div>
           <div>
@@ -144,6 +141,7 @@
               <li><a href="../../#/paths">Learning pathways</a></li>
               <li><a href="../../#/labs">Interactive labs</a></li>
               <li><a href="../../#/dashboard">My learning</a></li>
+              <li><a href="../../#/review">Review</a></li>
             </ul>
           </div>
           <div>

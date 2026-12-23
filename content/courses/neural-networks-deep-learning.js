@@ -1509,7 +1509,7 @@ relu    std 0.01       last-layer activation std 8.5e-12 | grad norm layer 1 2.2
 relu    He sqrt(2/n)   last-layer activation std 7.9e-01 | grad norm layer 1 1.6e+01, layer 10 7.1e+01, ratio 2.3e-01
 \`\`\`
 
-Three different failures and one success:
+Two different failures and one success:
 
 - **Sigmoid:** the forward signal survives (activation spread 0.12), but the first layer's gradient is about 2e-7 times the last layer's. The last layer learns; the first barely moves. This is the **vanishing gradient** problem, and it is why deep sigmoid networks were so hard to train.
 - **ReLU with a fixed small std of 0.01:** the gradient ratio between layers is fine, but everything is tiny. The activations at layer 10 have a spread around 1e-11, so the output carries almost no information about the input, and every gradient is around 1e-9. The network is effectively dead on arrival.
@@ -2947,7 +2947,7 @@ Frameworks remove arithmetic, not judgement. The bugs that remain, such as passi
           exercise: {
             type: "order",
             title: "One PyTorch training step and evaluation",
-            prompt: "Put these lines in the order they should run for one training step followed by an evaluation of the test set.",
+            prompt: "Put these lines in the order they should run for one training step followed by an evaluation of the test set. Set the mode first, and clear gradients before the forward pass, as the lesson's loop does.",
             items: [
               "model.train()",
               "opt.zero_grad()",

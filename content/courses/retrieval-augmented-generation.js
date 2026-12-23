@@ -249,7 +249,7 @@ Two strings can look identical but differ in bytes. The letter "é" can be store
 
 ## Content hashes
 
-A cryptographic hash such as SHA-256 maps any text to a fixed-length fingerprint. Equal text gives an equal hash. A different hash means the text changed. You can use this to skip boilerplate that appears in many documents, such as a legal footer, and to detect which chunks need re-embedding after an update.
+A cryptographic hash such as SHA-256 maps any text to a fixed-length fingerprint. Equal text gives an equal hash. A different hash means the text changed. You can use this to skip boilerplate that appears in many documents, such as a legal footer, and to detect which chunks need re-embedding after an update. If documents have different access lists, deduplicate only among documents with the same list. Otherwise the one copy you keep may be one that some permitted readers cannot open, and their results silently go missing.
 
 ## A worked example
 
@@ -3467,17 +3467,17 @@ No known prompt-level technique fully prevents injection, so defences are layere
 
 ## Permission leakage
 
-Covered in lesson 8: filter at retrieval with trusted identity, deny by default, partition tenants. OWASP's LLM02 (sensitive information disclosure) and LLM08 (vector and embedding weaknesses) both apply. Remember derived stores: caches, logs and evaluation sets inherit the permissions of their sources.
+Covered in lesson 8: filter at retrieval with trusted identity, deny by default, partition tenants. OWASP's 2025 entries LLM02 (sensitive information disclosure) and LLM08 (vector and embedding weaknesses, renumbered LLM09 in the 2026 edition) both apply. Remember derived stores: caches, logs and evaluation sets inherit the permissions of their sources.
 
 ## Data poisoning
 
-Anyone who can edit an indexed source can plant content designed to be retrieved: a fake "updated policy" page, a forum answer stuffed with likely query terms, a CV with hidden instructions to favour its author. OWASP's LLM04 covers data and model poisoning. Mitigations: index only trusted, authenticated sources; assign trust tiers and prefer authoritative sources in ranking and conflict rules (lesson 15); review changes to high-trust content; show provenance and dates in citations so readers can judge; and watch for documents that suddenly start appearing in many answers.
+Anyone who can edit an indexed source can plant content designed to be retrieved: a fake "updated policy" page, a forum answer stuffed with likely query terms, a CV with hidden instructions to favour its author. OWASP covers this under data and model poisoning (LLM04 in the 2025 list, LLM05 in 2026). Mitigations: index only trusted, authenticated sources; assign trust tiers and prefer authoritative sources in ranking and conflict rules (lesson 15); review changes to high-trust content; show provenance and dates in citations so readers can judge; and watch for documents that suddenly start appearing in many answers.
 
 ## Personal data and embeddings
 
 Indexes often contain personal data: names in tickets, health details in HR cases, addresses in contracts. Apply **data minimisation**: do not index what the assistant does not need, and redact fields such as identifiers at ingestion where the answer never requires them.
 
-Treat vectors as sensitive too. OWASP's LLM08 entry warns that attackers may invert embeddings and recover significant amounts of the source text. A vector store needs the same access controls, encryption and retention policies as the documents it was built from.
+Treat vectors as sensitive too. OWASP's 2025 entry on vector and embedding weaknesses (LLM08) warns that attackers may invert embeddings and recover significant amounts of the source text. A vector store needs the same access controls, encryption and retention policies as the documents it was built from.
 
 ## Erasure requests
 

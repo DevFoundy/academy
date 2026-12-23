@@ -53,6 +53,7 @@ The later modules move into storage and analysis. You will build an append-only 
     knowledge: [
       "JavaScript functions, arrays and objects, as covered in JavaScript Fundamentals",
       "Basic SQL SELECT queries with WHERE and GROUP BY, as covered in Databases and SQL",
+      "No prior knowledge of common table expressions (WITH) or window functions such as ROW_NUMBER: this course introduces them in lesson 6.2",
     ],
   },
   resources: [
@@ -348,17 +349,17 @@ Events may arrive out of order, so compare times with \`Date.parse\` rather than
               scenario: "A platform stores one row per learner and quiz with a `last_score` column. Learner learner-0042 disputes a grade, saying their first attempt last Monday was marked 4/10 instead of 8/10. They have since retaken the quiz and scored 7/10.",
               prompt: "What can the platform show about Monday's attempt?",
               options: [
-                "Nothing reliable: the update replaced Monday's score with 7, so the original record is gone",
-                "Monday's score, by subtracting the improvement from the current value",
-                "Monday's score, because databases keep old values automatically",
-                "The full attempt history, because last_score implies previous scores",
+                "Nothing reliable: the update overwrote the 4 with the 7",
+                "Monday's score, by subtracting the improvement since Monday from the current last_score value",
+                "Monday's score, because the database's transaction log keeps old row values the app can query",
+                "The full attempt history, because a last_score column implies that earlier scores were kept",
               ],
               answer: 0,
               feedback: [
                 "Correct. Updating in place destroyed the earlier value. Only an event or audit record would preserve it.",
                 "There is no recorded improvement to subtract; the earlier value simply no longer exists.",
-                "An ordinary UPDATE overwrites the value. Unless you design for history, it is not kept.",
-                "A single column holds a single value. It says nothing about how many attempts came before.",
+                "An ordinary UPDATE overwrites the value. Database logs exist for crash recovery and replication, are recycled, and are not an attempt history the platform can query.",
+                "A single column holds a single value. It says nothing about how many attempts came before or where they went.",
               ],
               explain: "State-only designs lose history. Recording each submission as an immutable event keeps the evidence needed to answer disputes and new questions.",
             },
@@ -402,7 +403,7 @@ Events may arrive out of order, so compare times with \`Date.parse\` rather than
 
 1. **An event store.** An append-only table or log. New events are added at the end. Nothing is updated or deleted in normal operation.
 2. **Projections.** Read models built by feeding events, in order, through a function. "Best score per quiz", "lessons completed per learner" and "submissions awaiting grading" are three projections over the same events.
-3. **Replay.** When a projection's logic changes, for example because "completion" now also requires passing the final quiz, you delete the projection and rebuild it by replaying all events through the new function.
+3. **Replay.** When a projection's logic changes, for example because "completion" now also requires passing the final quiz, you rebuild the projection by replaying all events through the new function. Build the new projection alongside the old one, switch readers to it when the replay has finished, and then archive the old one, so dashboards keep working during the rebuild.
 4. **Snapshots.** Replaying years of events can be slow, so you can store the projected state at a known position (say, after event 2,000,000) and replay only the events after it.
 
 A projection is a reducer: a function that takes the current state and one event and returns the next state.
@@ -550,15 +551,15 @@ Apply events in ascending \`seq\` order, not array order. A quiz whose attempts 
               options: [
                 "UPDATE the score inside each affected quiz_submitted event",
                 "Edit the best-score projection by hand and leave the events alone",
-                "Append attempt_regraded events with the corrected scores and rebuild or update the projections",
-                "Delete the affected events and ask learners to resubmit",
+                "Append attempt_regraded events with corrected scores, then rebuild or update projections",
+                "Delete the affected events and ask learners to resubmit, so the log only holds correctly marked attempts",
               ],
               answer: 2,
               feedback: [
                 "Editing events breaks the rule that events are immutable and destroys the evidence of the original marking.",
                 "A hand-edited projection would be overwritten the next time it is rebuilt from the events.",
                 "Correct: compensating events fix the effect while keeping an honest record of what happened.",
-                "Deleting events loses history and punishes learners for the platform's mistake.",
+                "Deleting events loses history, including the evidence of the faulty marking, and punishes learners for the platform's mistake.",
               ],
               explain: "Corrections are new facts. Appending them keeps the log truthful, and projections pick them up when they are applied or replayed.",
             },
@@ -570,6 +571,7 @@ Apply events in ascending \`seq\` order, not array order. A quiz whose attempts 
                 "Projection code should ignore event types it does not recognise",
                 "A projection can be deleted and rebuilt by replaying events",
                 "A projection is the source of truth when it disagrees with the events",
+                "When a metric's definition changes, the existing projection should be edited in place",
               ],
               answers: [0, 1, 2],
               feedback: [
@@ -577,6 +579,7 @@ Apply events in ascending \`seq\` order, not array order. A quiz whose attempts 
                 "True: this lets new event types be added without breaking existing read models.",
                 "True: that is what makes changing a metric's definition safe.",
                 "False: the events are authoritative; a disagreeing projection has a bug or is out of date.",
+                "False: change the projection code and rebuild it from the events, so every past value is recalculated under the new definition.",
               ],
               explain: "Projections are disposable, deterministic views of the event log. The log stays authoritative.",
             },
@@ -596,9 +599,9 @@ Apply events in ascending \`seq\` order, not array order. A quiz whose attempts 
             type: "single",
             prompt: "Which design lets a platform answer a question that nobody thought of when it was built, such as \"how many attempts did learners need before passing?\"",
             options: [
-              "Storing the latest score per learner and quiz",
-              "Storing the highest score per learner and quiz",
-              "Storing a pass or fail flag per learner",
+              "Storing the latest score per learner and quiz, updated on each attempt",
+              "Storing the highest score per learner and quiz, updated on each attempt",
+              "Storing a pass or fail flag per learner, set when they first pass",
               "Storing every quiz submission as an immutable event",
             ],
             answer: 3,
@@ -616,11 +619,11 @@ Apply events in ascending \`seq\` order, not array order. A quiz whose attempts 
             items: [
               "Write the new projection function",
               "Test it against a sample of recorded events",
-              "Delete or archive the old projection table",
-              "Replay all events through the new function in sequence order",
-              "Point dashboards at the rebuilt projection",
+              "Replay all events through the tested function into a new projection table",
+              "Point dashboards at the new table once the replay has finished",
+              "Archive the old projection table, now that nothing reads it",
             ],
-            explain: "You write and test the new logic first, then rebuild the projection from the full history and switch readers over. The events themselves never change.",
+            explain: "You write and test the new logic first, then build the new projection alongside the old one from the full history, switch readers over, and only then archive the old table, so dashboards are never left without a projection. The events themselves never change.",
           },
           {
             type: "fill",
@@ -647,17 +650,17 @@ Apply events in ascending \`seq\` order, not array order. A quiz whose attempts 
             scenario: "A team proposes storing a `quiz_submit_requested` event every time a learner clicks Submit, including clicks after the deadline that the platform refuses.",
             prompt: "What is the main problem with this design?",
             options: [
-              "It records commands, including refused ones, as if they were facts, so every projection needs extra rules to filter them out",
-              "Event names must never contain the word quiz",
-              "Refused submissions should overwrite the last accepted score",
-              "Clicks cannot have timestamps",
+              "It records requests, including refused ones, as if they were accepted facts",
+              "Commands should be stored, but only accepted ones should get timestamps",
+              "Refused submissions should overwrite the last accepted score so the record shows the latest click",
+              "Only the name is wrong: it should be past tense, quiz_submitted",
             ],
             answer: 0,
             feedback: [
-              "Correct: an event should record what was accepted and happened. Refused requests are commands, which can be logged separately if needed.",
-              "Event names can describe any domain object.",
-              "Overwriting scores is the state-row mistake from lesson 1.",
-              "Clicks can be timestamped; that is not the issue.",
+              "Correct: an event should record what was accepted and happened. Refused requests are commands, which can be logged separately if needed; otherwise every projection needs extra rules to filter them out.",
+              "Every stored record needs a timestamp. The problem is storing refused requests as if they were facts at all.",
+              "Overwriting scores is the state-row mistake from lesson 1, and a refused click is not a score.",
+              "Renaming does not help: a refused click would then be recorded as a submission that never happened.",
             ],
             explain: "Separate commands (requests that may be refused) from events (accepted facts). Mixing them pollutes every derived metric.",
           },
@@ -725,7 +728,7 @@ Many internal models fold the action and the object's kind into a single **event
 
 ## Why each id exists
 
-- **eventId** identifies this one fact. It is generated once, by the producer, usually as a random (version 4) UUID. If a network retry sends the same event twice, the store recognises the duplicate by this id. Module 6 builds on this.
+- **eventId** identifies this one fact. It is generated once, by the producer, usually as a random (version 4) UUID. Many newer systems use version 7 UUIDs (RFC 9562, 2024), whose first 48 bits are a Unix timestamp in milliseconds, so ids sort roughly by creation time and give better database-index locality than random ids. That time comes from the producer's clock, so never treat id order as the order in which things happened; use \`occurredAt\`. If a network retry sends the same event twice, the store recognises the duplicate by this id. Module 6 builds on this.
 - **attemptId** groups the events of one attempt: started, item answered several times, submitted, graded. Without it you cannot tell which answers belong to which attempt when a learner retakes a quiz.
 - **sessionId** groups activity in one sitting. It is useful for reliability (did a session end abruptly?) but tempting to over-interpret, as you will see in the lesson on time on task.
 - **courseId** and other context ids let you filter and aggregate without guessing from the object's id.
@@ -829,9 +832,9 @@ Do not copy any other input property into the event. The starter spreads the who
               type: "single",
               prompt: "Why does a quiz_submitted event include maxScore even though the quiz definition also stores it?",
               options: [
-                "Because every field in the quiz definition should be copied into events",
-                "The quiz could later be edited to a different maximum, and the event must be interpreted as it was when it happened",
-                "So that reports never need to join to any other table",
+                "Because every field in the quiz definition should be copied into each event so events are self-contained",
+                "The quiz's maximum may be edited later, and the event must keep the one that applied",
+                "So that reports never need to join the events table to any other table, which keeps queries simple",
                 "Because maxScore is personal data",
               ],
               answer: 1,
@@ -849,17 +852,17 @@ Do not copy any other input property into the event. The starter spreads the who
               options: [
                 "receivedAt should replace occurredAt so the data is consistent",
                 "occurredAt shows when each action happened on the tablet",
-                "The two timestamps will be about two days apart for those events",
+                "receivedAt minus occurredAt will be about two days for every queued event",
                 "receivedAt shows when the server accepted the events",
               ],
-              answers: [1, 2, 3],
+              answers: [1, 3],
               feedback: [
                 "False: replacing it would place two days of learning on the wrong dates.",
                 "True: occurredAt comes from the producer at the moment of the action.",
-                "True: that gap is exactly how you detect late events.",
+                "False: only the events queued at the start of the offline period are about two days old. Actions just before the tablet reconnected have a small gap. The gap varies per event, which is how you spot late events.",
                 "True: receivedAt is added at ingestion by the server.",
               ],
-              explain: "Keeping both timestamps preserves when learning happened and lets you detect late or suspicious events.",
+              explain: "Keeping both timestamps preserves when learning happened and lets you detect late events: the gap between them is different for each queued event.",
             },
           ],
           takeaways: [
@@ -936,13 +939,11 @@ console.log(answersAtSubmission([
 
 Detail that was never recorded can never be recovered. A quiz event that stores only "passed" cannot answer which items were hard, and a monthly "active" flag cannot show whether a learner studied once or every day. If a question is plausible and the data is not sensitive, recording it at the semantic level is usually the safer choice.
 
+Teams often keep two streams. Semantic learning events go into the long-lived event store with a schema, validation and a retention policy measured in years. A separate, optional interface-telemetry stream, used for fixing usability problems, is sampled, stripped of learner ids where possible, aggregated quickly and deleted within weeks. The usability testing course, [Educational App Usability Testing](#/course/educational-app-usability-testing), covers that second kind of data.
+
 :::warning Common mistake
 Recording the same activity at two levels and then counting both. If you emit \`item_answered\` events and a \`quiz_submitted\` event with a total score, a report that sums "scores" across all events will double-count. Decide which event is authoritative for each metric and document it in your data dictionary.
-:::
-
-## Real-world application
-
-Teams often keep two streams. Semantic learning events go into the long-lived event store with a schema, validation and a retention policy measured in years. A separate, optional interface-telemetry stream, used for fixing usability problems, is sampled, stripped of learner ids where possible, aggregated quickly and deleted within weeks. The usability testing course, [Educational App Usability Testing](#/course/educational-app-usability-testing), covers that second kind of data.`,
+:::`,
           keyTerms: [
             {
               term: "Granularity",
@@ -1006,14 +1007,14 @@ Teams often keep two streams. Semantic learning events go into the long-lived ev
               options: [
                 "Replace lesson_completed with heartbeats, since completion can be inferred from them",
                 "Accept, but only store the heartbeats for learners who complete the course",
-                "Decline for the event store: the agreed questions do not need it, and it adds volume and behavioural detail. Revisit if a specific question needs it",
+                "Decline for the event store: the agreed questions do not need it, and it adds volume and behavioural detail",
                 "Accept, because more data is always better for analytics",
               ],
               answer: 2,
               feedback: [
                 "Inferring completion from page-open time is less reliable than an explicit completion event.",
                 "Filtering after the fact still collects the data from everyone.",
-                "Correct: granularity should follow the questions. \"In case\" collection conflicts with minimisation and adds cost.",
+                "Correct: granularity should follow the questions. \"In case\" collection conflicts with minimisation and adds cost. Revisit if a specific question needs it.",
                 "More data brings more cost, noise and privacy risk. It is not automatically better.",
               ],
               explain: "Start from the questions. Collect at the coarsest level that answers them, and treat speculative fine-grained collection as a cost to justify.",
@@ -1065,7 +1066,7 @@ If the worry is academic integrity, monitoring is rarely the proportionate answe
 
 ## Pseudonymous is not anonymous
 
-Replacing an email with \`learner-0042\` reduces exposure, but the data is still about an identifiable person, because someone can link the id back. Under the GDPR, pseudonymised data remains personal data. Treat event stores accordingly: access control, retention and deletion still apply.
+Replacing an email with \`learner-0042\` reduces exposure, but the data is still about an identifiable person, because someone can link the id back. For your organisation, which holds the mapping from ids to people, pseudonymised data remains personal data under the GDPR. Whether a recipient without the mapping must also treat it as personal data is a legal question; the Privacy-Aware Learning Analytics course discusses it, and your data protection officer can advise. Treat your own event stores accordingly: access control, retention and deletion still apply.
 
 ## Enforce it in code: allowlists, not denylists
 
@@ -1187,14 +1188,14 @@ The starter only works at the top level, so nested fields such as \`actor.email\
               type: "single",
               prompt: "Why is an allowlist safer than a denylist for removing personal data at ingestion?",
               options: [
-                "It makes the data anonymous",
+                "It makes the remaining data anonymous, because every field that could identify a learner is removed",
                 "It removes the need for a schema",
                 "It runs faster on large events",
-                "It drops any field nobody has approved, including new ones a producer adds without warning",
+                "It drops any field nobody approved, including new ones a producer adds without warning",
               ],
               answer: 3,
               feedback: [
-                "Removing fields does not make remaining pseudonymous data anonymous.",
+                "Removing fields does not make the remaining pseudonymous data anonymous: the actor id still links a learner's events.",
                 "The allowlist is usually derived from the schema, not a replacement for it.",
                 "Performance is not the reason; both approaches are cheap.",
                 "Correct: a denylist only removes fields you already know about.",
@@ -1206,15 +1207,15 @@ The starter only works at the top level, so nested fields such as \`actor.email\
               scenario: "An instructor asks the platform to record every time a learner switches browser tabs during a practice quiz, to discourage cheating.",
               prompt: "Which response best follows this lesson?",
               options: [
-                "Suggest assessment design changes such as question banks and open-book application questions instead of covert tracking on practice quizzes",
-                "Add a tab_switched event to all quiz events by default",
-                "Record tab switches but only show them to the instructor",
-                "Record tab switches with the learner's email so they can be contacted",
+                "Suggest assessment design changes, such as question banks, instead of tracking tab switches",
+                "Add a tab_switched event to every quiz event by default, so the data is there if cheating is suspected",
+                "Record tab switches but only show them to the instructor, so learners are not judged by their classmates",
+                "Record tab switches with the learner's email",
               ],
               answer: 0,
               feedback: [
-                "Correct: it addresses the concern proportionately without building surveillance into the event model.",
-                "This adds invasive behavioural data to every learner's record for a low-stakes activity.",
+                "Correct: it addresses the concern proportionately, for example with question banks and open-book application questions, without building surveillance into the event model.",
+                "This adds invasive behavioural data to every learner's record for a low-stakes activity, just in case.",
                 "Restricting who sees it does not change that it is collected about everyone.",
                 "This adds a direct identifier as well as the invasive data.",
               ],
@@ -1259,17 +1260,17 @@ The starter only works at the top level, so nested fields such as \`actor.email\
             scenario: "An analyst asks, \"Which questions in quiz 3 do learners get wrong most often?\" The platform records only `quiz_submitted` events with a total score.",
             prompt: "What does this tell you about the event design?",
             options: [
-              "The question can be answered by dividing the total score by the number of items",
-              "The granularity is too coarse for item analysis; item-level answer events are needed from now on, and the past cannot be recovered",
+              "The question can be answered by dividing the total score by the number of items in the quiz",
+              "The events are too coarse for item analysis; item-level events are needed from now on",
               "The analyst should use keystroke data instead",
-              "The design is too fine-grained and should be summarised further",
+              "The design is too fine-grained; summarising scores per learner per week would show the hard items",
             ],
             answer: 1,
             feedback: [
               "An average per item does not say which items were missed.",
-              "Correct: totals do not say which items were wrong, and detail that was never recorded is lost.",
+              "Correct: totals do not say which items were wrong, and detail that was never recorded cannot be recovered for past attempts.",
               "Keystrokes are invasive and still would not reliably identify the submitted answers.",
-              "Summarising further would lose even more detail.",
+              "Summarising further would lose even more detail; weekly totals still hide which items were missed.",
             ],
             explain: "Choose granularity from the questions. Item analysis needs item-level events.",
           },
@@ -1292,7 +1293,7 @@ for (const key of Object.keys(event)) {
               "So that every event in a batch gets the same id",
               "To make events smaller",
               "So tests can supply fixed values and compare whole events exactly",
-              "Because JavaScript cannot generate UUIDs otherwise",
+              "Because JavaScript has no built-in way to generate UUIDs inside event-building code",
             ],
             answer: 2,
             feedback: [
@@ -1416,6 +1417,30 @@ Trying to express "score must not exceed maxScore" in JSON Schema. Standard JSON
 Against the schema above, an event with \`"result": { "score": 7, "maxScore": 10 }\` passes. Changing the score to \`"7"\` fails the \`type\` check, because a string is not a number even when it contains digits. Adding \`"email": "amara@example.org"\` at the top level fails \`additionalProperties\`. Setting \`"role": "teacher"\` fails the \`enum\`. Setting \`"score": 12\` with \`"maxScore": 10\` *passes* the schema, which is exactly why a cross-field check in code is still needed.
 :::
 
+## Sharing an envelope with \`$defs\` and \`$ref\`
+
+Every event type repeats the same envelope: \`eventId\`, \`eventType\`, \`schemaVersion\`, \`actor\`, \`object\` and \`occurredAt\`. Copying those sub-schemas into every file invites drift. \`$defs\` is the standard place in a schema for sub-schemas you want to reuse, and \`$ref\` points at one with a JSON Pointer such as \`#/$defs/actor\`, where \`#\` means "this document":
+
+\`\`\`json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "actor": {
+      "type": "object",
+      "required": ["id", "role"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^learner-[0-9]{4}$" },
+        "role": { "enum": ["learner"] }
+      }
+    }
+  },
+  "type": "object",
+  "properties": { "actor": { "$ref": "#/$defs/actor" } }
+}
+\`\`\`
+
+A \`$ref\` value is a URI reference, so it can also point at a separate envelope schema by that schema's \`$id\`; a full validator then needs that schema loaded too. The small validator you build in the next lesson does not resolve \`$ref\`. With that validator, copy the envelope sub-schemas into each event schema instead, and add a test that checks the copies are identical.
+
 ## Real-world application
 
 Teams usually keep one schema file per event type and version in a repository, review schema changes like code, and run every producer's test events through the schemas in continuous integration. The same files generate documentation, and in some stacks they also generate types for producer code.`,
@@ -1493,16 +1518,16 @@ Teams usually keep one schema file per event type and version in a repository, r
           check: [
             {
               type: "single",
-              prompt: "A schema lists score in properties with type number, but not in required. Which event passes?",
+              prompt: "A schema lists score in properties with type number, but not in required. Two events arrive: one with \"score\": 7 and one with no score property. Which passes?",
               options: [
-                "Only the event with \"score\": 7",
-                "Neither, because score is not required",
-                "Only the event with no score property",
-                "Both an event with \"score\": 7 and an event with no score property",
+                "Only the one with \"score\": 7, because a property listed in properties must be present",
+                "Neither, because score is not listed in required",
+                "Only the one with no score property",
+                "Both events pass",
               ],
               answer: 3,
               feedback: [
-                "Without required, a missing score is acceptable.",
+                "properties only constrains a value when it is present. Without required, a missing score is acceptable.",
                 "Not being required makes the property optional, not forbidden.",
                 "A present score of 7 also satisfies type number.",
                 "Correct: properties only applies when the property is present, and nothing requires it.",
@@ -1513,17 +1538,17 @@ Teams usually keep one schema file per event type and version in a repository, r
               type: "single",
               prompt: "A validator accepts \"occurredAt\": \"yesterday\" even though the schema says format date-time. What is the most likely reason?",
               options: [
-                "format is treated as an annotation unless format assertion is enabled in the validator",
-                "format only applies to numbers",
+                "format is only an annotation unless the validator enables format assertion",
+                "format is only checked for numeric values, so it is skipped for string properties",
                 "date-time is not a real JSON Schema format",
-                "The string is technically a valid ISO 8601 timestamp",
+                "The string counts as a valid ISO 8601 timestamp because relative dates are allowed",
               ],
               answer: 0,
               feedback: [
                 "Correct: many validators only assert format when configured to.",
-                "format applies mainly to strings.",
+                "format applies mainly to strings, such as date-time, email and uri.",
                 "date-time is a built-in format name.",
-                "\"yesterday\" is not an ISO 8601 timestamp.",
+                "ISO 8601 has no relative dates: \"yesterday\" is not a timestamp.",
               ],
               explain: "Check whether your validator asserts format, or add a pattern for values that must be checked.",
             },
@@ -1741,17 +1766,17 @@ function validate(schema, value, path = "$") {
               type: "single",
               prompt: "Why does the validator define its own typeOf function instead of using typeof directly?",
               options: [
-                "JSON Schema has no number type",
-                "typeof returns \"object\" for both null and arrays, which JSON Schema treats as distinct types",
-                "typeof is not available in Web Workers",
-                "typeof cannot tell strings from numbers",
+                "typeof is slower than a lookup table when validating thousands of events",
+                "typeof returns \"object\" for null and arrays, which JSON Schema treats as separate types",
+                "typeof returns \"string\" for dates, which JSON Schema treats as a separate date type",
+                "typeof gives \"undefined\" for missing properties, which JSON Schema treats as null",
               ],
               answer: 1,
               feedback: [
-                "JSON Schema has both number and integer types.",
+                "Speed is not the reason; typeof is fast. The problem is that its categories do not match JSON Schema's.",
                 "Correct: without special cases, null and arrays would wrongly pass a type object check.",
-                "typeof works everywhere in JavaScript.",
-                "typeof distinguishes strings and numbers correctly.",
+                "JSON Schema has no date type: a date is a string, optionally with format date-time. typeof \"string\" is right for it.",
+                "A missing property is absent, not null. JSON Schema checks absence with required, and the validator never sees an undefined value from parsed JSON.",
               ],
               explain: "JavaScript's typeof does not line up with JSON Schema's types, so the validator maps them explicitly.",
             },
@@ -1937,15 +1962,15 @@ Return an empty array when the change is backwards compatible. The starter only 
               options: [
                 "Yes: the property already existed, so nothing changes",
                 "Yes: required only affects new events",
-                "No: making an optional property required is breaking, because stored 1.0 events without it would fail, so it needs a major version or a different design",
-                "No: optional properties can never become required under any version",
+                "No: making an optional property required is breaking, because stored 1.0 events without it fail",
+                "No: a property that was released as optional has to stay optional, so the developer should add a new property",
               ],
               answer: 2,
               feedback: [
                 "Existing as optional is not the same as always being present.",
                 "A schema is applied to whatever events are validated with it, including old ones being replayed.",
-                "Correct: backwards compatibility asks whether every old event still validates. Some 1.0 events lack the property.",
-                "It is possible, but it is a breaking change and must be versioned as one.",
+                "Correct: backwards compatibility asks whether every old event still validates. Some 1.0 events lack the property, so the change needs a major version or a different design.",
+                "Making it required is possible, but it is a breaking change and must be versioned as one. A new property is one design option, not a rule.",
               ],
               explain: "Check compatibility against all stored events. Tightening a rule, such as making a field required, is breaking.",
             },
@@ -1953,17 +1978,17 @@ Return an empty array when the change is backwards compatible. The starter only 
               type: "single",
               prompt: "What does an upcaster do?",
               options: [
-                "Raises the major version number automatically",
-                "Rejects events that use an old schema version",
-                "Rewrites every stored event to the newest version",
-                "Converts old events to the newest shape when they are read, without rewriting stored events",
+                "Raises the major version number automatically when a schema changes",
+                "Rejects events that use an old schema version so producers upgrade",
+                "Rewrites every stored event to the newest version in a one-off migration",
+                "Converts old events to the newest shape on read",
               ],
               answer: 3,
               feedback: [
                 "Version numbers are a human decision supported by checks, not something an upcaster does.",
                 "Old events are valid history; rejecting them would lose data.",
                 "Rewriting stored events breaks immutability; upcasting happens on read.",
-                "Correct: projections then only handle one shape, and the log stays immutable.",
+                "Correct: projections then only handle one shape, and the stored events are never rewritten.",
               ],
               explain: "Upcasting keeps stored events untouched while letting current code work with one schema version.",
             },
@@ -1992,6 +2017,8 @@ Return an empty array when the change is backwards compatible. The starter only 
 5. **Minimise** with the allowlist from module 2.
 6. **Stamp** \`receivedAt\` from the server clock.
 7. **Store** idempotently by \`eventId\`, which module 6 covers.
+
+The future-time check in step 4 compares \`occurredAt\` with the server's clock. Module 6 stamps \`receivedAt\` first and then flags events whose \`occurredAt\` is later than \`receivedAt\`, which is the same comparison written against the stamped value.
 
 ## What to do with an invalid event
 
@@ -2117,7 +2144,7 @@ The starter accepts everything.`,
               type: "single",
               prompt: "A batch of 500 events contains one event that fails validation. What is the usual best practice?",
               options: [
-                "Store the 499 valid events, quarantine the invalid one with its reasons, and report the outcome per event",
+                "Store the 499 valid events, quarantine the invalid one with its reasons, and report per event",
                 "Drop the invalid event without telling anyone",
                 "Store all 500 and fix the bad one later in the store",
                 "Reject all 500 so the producer fixes the batch",
@@ -2171,6 +2198,7 @@ The starter accepts everything.`,
   if (expected === "array") return Array.isArray(value);
   if (expected === "object") return typeof value === "object";
   if (expected === "integer") return Number.isInteger(value);
+  if (expected === "null") return value === null;
   return typeof value === expected;
 }`,
             answerLine: 3,
@@ -2208,15 +2236,15 @@ The starter accepts everything.`,
             prompt: "Where should you look first, assuming the pipeline follows this module's design?",
             options: [
               "The projection code, because ingestion cannot fail",
-              "The dead-letter store, filtered by that tool's producer id, to see whether its events failed validation and why",
-              "The learners' browsers, to look for keystroke logs",
+              "The dead-letter store, filtered by that tool's producer id, to see why its events failed",
+              "The learners' browsers, to check that the tool is sending events at all",
               "Nowhere: a 200 response proves the events were stored",
             ],
             answer: 1,
             feedback: [
               "Ingestion can reject events; that is the point of validation.",
               "Correct: per-event outcomes and quarantined events with reasons are designed for exactly this.",
-              "Keystroke data is irrelevant and invasive.",
+              "The 200 OK responses already show that requests are arriving; the question is what happened to the events after that.",
               "A batch can be accepted with some events quarantined. The response lists each event's outcome.",
             ],
             explain: "With a dead-letter design, missing data usually means quarantined events, and the stored reasons explain why.",
@@ -2225,17 +2253,17 @@ The starter accepts everything.`,
             type: "single",
             prompt: "Why might a home-made validator that silently ignores oneOf be more dangerous than one that throws an error for it?",
             options: [
-              "Throwing errors is always faster",
-              "oneOf is not part of JSON Schema",
-              "Events that break the oneOf rule will appear valid, so the gap goes unnoticed",
-              "Ignoring keywords makes the validator use more memory",
+              "Ignored keywords make the schema invalid JSON, so producers can no longer read it",
+              "Silently ignoring oneOf rejects every event that uses a union type",
+              "Broken events look valid, so the gap goes unnoticed",
+              "Ignoring oneOf makes later keywords such as required stop being checked too",
             ],
             answer: 2,
             feedback: [
-              "Speed is not the issue here.",
-              "oneOf is a standard JSON Schema keyword.",
-              "Correct: false success hides the problem, while an error forces someone to deal with it.",
-              "Memory use is not the concern.",
+              "The schema stays valid JSON; the validator simply does not enforce part of it.",
+              "Ignoring a keyword never rejects anything. It lets events through unchecked, which is the danger.",
+              "Correct: events that break the oneOf rule pass, and false success hides the problem, while an error forces someone to deal with it.",
+              "The other keywords are still checked; only the oneOf rule is skipped. The danger is that its failures look like passes.",
             ],
             explain: "A subset validator should document its subset and preferably reject schemas that use unsupported keywords.",
           },
@@ -2267,7 +2295,7 @@ The starter accepts everything.`,
           ],
           body: `The **Experience API (xAPI)** is a specification from the Advanced Distributed Learning (ADL) Initiative for recording learning experiences as JSON **statements** and storing them in a **Learning Record Store (LRS)**. A statement reads like a sentence: *learner-0042 completed "Lesson 2: Joins"*. Its three required parts are the **actor**, the **verb** and the **object**.
 
-The property names and rules in this module come from the ADL specification documents on GitHub (\`adlnet/xAPI-Spec\`, version 1.0.3). xAPI 2.0 was published in 2023 as the IEEE standard IEEE 9274.1.1-2023 and builds on the same statement structure. When you integrate with a real LRS, check which version it supports.
+The property names and rules in this module come from the ADL specification documents on GitHub (\`adlnet/xAPI-Spec\`, version 1.0.3). xAPI 2.0 was published in 2023 as the IEEE standard IEEE 9274.1.1-2023 and builds on the same statement structure. Two concrete differences: requests and responses carry the header \`X-Experience-API-Version: 2.0.0\` instead of \`1.0.3\`, and \`context\` gains \`contextAgents\` and \`contextGroups\` arrays, which can list several related agents and groups, each with relevant-type IRIs, where 1.0.3 had only one \`instructor\` and one \`team\` (both still present in 2.0, but deprecated). When you integrate with a real LRS, check which version it supports: a GET request to its \`/about\` resource returns a \`version\` array listing the versions it conforms to.
 
 ## A complete minimal statement
 
@@ -2423,14 +2451,14 @@ The starter only checks for a missing IFI and accepts several at once.`,
               prompt: "A report groups statements by verb.display[\"en\"]. Two tools both send http://adlnet.gov/expapi/verbs/completed, one displayed as \"completed\" and one as \"finished\". What is wrong?",
               options: [
                 "Language maps cannot contain the word finished",
-                "The second tool must change its verb IRI",
-                "Nothing: display is the official meaning of the verb",
-                "Meaning comes from the verb IRI; display is only for showing to people, so the report should group by verb.id",
+                "The second tool must change its verb IRI so that each display wording has its own IRI",
+                "Nothing: display is the official meaning of the verb, so the two wordings are two verbs",
+                "The report should group by verb.id, because the IRI carries the meaning",
               ],
               answer: 3,
               feedback: [
                 "Display values can be any wording that conveys the IRI's meaning.",
-                "Both tools use the same IRI, which is exactly right.",
+                "Both tools use the same IRI, which is exactly right. Different wordings of one meaning should share one IRI.",
                 "The IRI carries the meaning. Display is a human-readable label that can vary.",
                 "Correct: the specification forbids using display for aggregation or inferring meaning.",
               ],
@@ -2440,17 +2468,17 @@ The starter only checks for a missing IFI and accepts several at once.`,
               type: "single",
               prompt: "Which actor design reveals the least about the learner while still identifying them consistently?",
               options: [
-                "account with homePage set to the platform and name set to an opaque id such as learner-0042",
-                "account with name set to the learner's full name",
-                "mbox_sha1sum of the learner's email address",
-                "mbox with the learner's email address",
+                "account with homePage and an opaque name such as learner-0042",
+                "account with homePage set to the platform and name set to the learner's full name",
+                "mbox_sha1sum of the learner's email address, so the address itself is never sent",
+                "mbox with the learner's email address, sent to the LRS only over HTTPS",
               ],
               answer: 0,
               feedback: [
                 "Correct: an opaque account name links statements without disclosing identity.",
-                "A full name is a direct identifier.",
+                "A full name is a direct identifier, wherever the account lives.",
                 "Hashes of known emails can be matched by anyone with a list of addresses.",
-                "This puts the email address into every statement.",
+                "HTTPS protects the address in transit, but it is still stored in every statement.",
               ],
               explain: "The specification recommends an opaque account name when revealing personal information is a concern.",
             },
@@ -2821,9 +2849,9 @@ function visibleStatements(statements) {
               scenario: "A quiz client POSTs a statement with its own id. The network times out before the response arrives, so the client sends exactly the same statement again.",
               prompt: "What does the specification require of the LRS?",
               options: [
-                "It must store a second copy with a new id",
+                "It must store a second copy under a new id, so that both client attempts are kept on record",
                 "It must void the first copy",
-                "It must not change its state for the second copy, because it already holds a statement with that id",
+                "It must not change its state, because it already holds a statement with that id",
                 "It must reject both copies",
               ],
               answer: 2,
@@ -2839,16 +2867,16 @@ function visibleStatements(statements) {
               type: "single",
               prompt: "An analytics job fetches new statements every hour. Why does it filter with the since parameter rather than on timestamp?",
               options: [
-                "since is faster because it ignores voided statements",
-                "since filters on timestamp, which is the same thing",
-                "timestamp is not a real xAPI property",
-                "since filters on stored time, so statements that arrive late with old timestamps are still picked up",
+                "since is faster because it skips voided statements, which a timestamp filter would include",
+                "since filters on the timestamp property too, so the two filters return the same statements",
+                "timestamp is dropped once a statement is stored, because the LRS replaces it with stored",
+                "since uses stored time, so late statements with old timestamps are still found",
               ],
               answer: 3,
               feedback: [
-                "Voided statements are excluded from queries either way.",
+                "Voided statements are excluded from statement queries either way.",
                 "since and until filter on stored time, not timestamp.",
-                "timestamp is a standard statement property.",
+                "The LRS keeps timestamp as sent; stored is a separate property recording when the LRS received the statement.",
                 "Correct: an offline device's statement may be stored today with last week's timestamp.",
               ],
               explain: "Incremental synchronisation should follow when the LRS stored statements, so late arrivals are not missed.",
@@ -2887,6 +2915,7 @@ function visibleStatements(statements) {
               "The specification leaves the method of scaling to communities of practice",
               "scaled must be between -1 and 1 inclusive",
               "raw must lie between min and max when they are present",
+              "The specification defines scaled as raw divided by max",
             ],
             answers: [1, 2, 3],
             feedback: [
@@ -2894,6 +2923,7 @@ function visibleStatements(statements) {
               "True: scaling and normalisation are out of the specification's scope.",
               "True: that is the defined range.",
               "True: raw is constrained by min and max when they are given.",
+              "False: the specification does not define how scaled is calculated; that is left to communities of practice.",
             ],
             explain: "score is for graded outcomes. Progress and completion use completion or extensions.",
           },
@@ -2908,15 +2938,15 @@ function visibleStatements(statements) {
             scenario: "A statement about answering question 4 needs to show that the question belongs to quiz 3, which belongs to course DS101.",
             prompt: "How should the context express this?",
             options: [
-              "contextActivities with quiz 3 under parent and DS101 under grouping, each as an array",
-              "contextActivities with DS101 under parent and quiz 3 under grouping",
+              "contextActivities: quiz 3 under parent and DS101 under grouping, each in an array",
+              "contextActivities with DS101 under parent and quiz 3 under grouping, since the course is the top-level container",
               "Put the quiz id in verb.display",
               "A context extension holding the text \"quiz 3, DS101\"",
             ],
             answer: 0,
             feedback: [
               "Correct: parent is the direct container and grouping is the indirect relation.",
-              "This reverses the relationships: the question's direct container is the quiz.",
+              "This reverses the relationships: the question's direct container is the quiz, so the quiz is the parent and the course is a grouping.",
               "display is only for showing the verb to people.",
               "Built-in properties should be used where they exist; free text is not interoperable.",
             ],
@@ -3110,14 +3140,14 @@ Choose based on the ecosystem you must interoperate with. If your institution's 
               options: [
                 "Nothing: Caliper accepts any action string",
                 "Actions must be IRIs in Caliper",
-                "AssessmentEvent only allows Started, Paused, Resumed, Restarted, Reset and Submitted; grading belongs in a GradeEvent",
+                "AssessmentEvent does not allow Graded; grading belongs in a GradeEvent",
                 "Graded is only valid in xAPI",
               ],
               answer: 2,
               feedback: [
                 "Caliper's actions are a controlled vocabulary scoped to each event type.",
                 "Actions are terms such as Submitted, not IRIs.",
-                "Correct: each event type restricts its actions, and grading is modelled by GradeEvent with the Graded action.",
+                "Correct: AssessmentEvent allows Started, Paused, Resumed, Restarted, Reset and Submitted. Grading is modelled by GradeEvent with the Graded action.",
                 "Graded is a Caliper action; it just belongs to GradeEvent.",
               ],
               explain: "Controlled vocabularies are Caliper's main difference from xAPI: each event type allows only certain actions.",
@@ -3360,15 +3390,15 @@ function toXapi(event, cfg) {
               type: "single",
               prompt: "Why should the converter reuse the internal eventId as the xAPI statement id instead of generating a new UUID?",
               options: [
-                "It makes statements shorter",
-                "The LRS cannot store statements whose id it did not generate",
-                "xAPI forbids providers from generating UUIDs",
-                "Resending the same event then produces the same statement id, so the LRS ignores the duplicate",
+                "It makes statements shorter and easier to read in LRS logs",
+                "The LRS uses the statement id to sort statements into the order the events happened",
+                "xAPI forbids providers from generating new UUIDs for statements, so ids must be copied",
+                "Resending the event gives the same statement id, so the LRS ignores the duplicate",
               ],
               answer: 3,
               feedback: [
-                "Length is not the reason.",
-                "LRSs accept provider-generated ids and recommend them.",
+                "Length and readability are not the reason; both ids are UUIDs.",
+                "Statement ids are identifiers, not order keys; queries order by stored time.",
                 "The specification says providers SHOULD generate statement ids.",
                 "Correct: a stable id makes the whole path from event to LRS idempotent.",
               ],
@@ -3379,7 +3409,7 @@ function toXapi(event, cfg) {
               scenario: "The converter receives a `hint_opened` event, a new internal type that has no entry in the mapping table.",
               prompt: "What should it do?",
               options: [
-                "Return an error so the pipeline dead-letters the event and someone extends the mapping deliberately",
+                "Return an error so the event is dead-lettered and someone extends the mapping deliberately",
                 "Drop it silently",
                 "Send it with the experienced verb, since that is general enough",
                 "Send it with verb.display set to \"opened hint\" and no verb id",
@@ -3410,14 +3440,14 @@ function toXapi(event, cfg) {
             scenario: "Your platform must send data to a university LMS analytics service that consumes Caliper, and to a training partner's LRS that consumes xAPI.",
             prompt: "Which architecture is most maintainable?",
             options: [
-              "Store everything as Caliper and convert Caliper to xAPI on the fly",
-              "Keep one documented internal event model and write a tested adapter to each standard",
+              "Store everything as Caliper, since it is stricter, and convert it to xAPI on the fly",
+              "One documented internal event model, with a tested adapter per standard",
               "Have each product team choose a standard independently",
-              "Store xAPI statements and Caliper events separately and keep them in sync by hand",
+              "Store xAPI statements and Caliper events side by side and keep them in sync by hand",
             ],
             answer: 1,
             feedback: [
-              "Converting between two external standards compounds both standards' lossy mappings.",
+              "Converting between two external standards compounds both standards' lossy mappings, however strict the source is.",
               "Correct: one source of truth, with translation at the boundaries.",
               "This produces inconsistent data across the platform.",
               "Manual synchronisation guarantees drift.",
@@ -3431,14 +3461,14 @@ function toXapi(event, cfg) {
               "The course section",
               "The Score entity",
               "The autograder, as a SoftwareApplication",
-              "The learner whose attempt was graded",
+              "The learner whose attempt was graded, since the grade is about them",
             ],
             answer: 2,
             feedback: [
               "The course section is the group context.",
               "The Score is the generated entity.",
               "Correct: the actor is whoever performed the action, and the grader graded.",
-              "The learner appears as the Attempt's assignee, not as the actor.",
+              "The grade is about the learner, but the learner did not perform the grading. They appear as the Attempt's assignee, not as the actor.",
             ],
             explain: "Caliper's actor is the agent that performed the action. The learner is linked through the Attempt.",
           },
@@ -3576,15 +3606,15 @@ Indexes make reads faster and every insert a little slower, and an event table i
 | All submissions for a course | \`(course_id, event_type)\` |
 | Look up a single event | the primary key on \`event_id\` |
 
-An index on \`(actor_id, occurred_at)\` helps "learner-0042's events this week", because the database can jump to that learner and read their rows already in time order. It does not help a query that filters only on \`occurred_at\`, because the index is sorted by actor first.
+An index on \`(actor_id, occurred_at)\` helps "learner-0042's events this week", because the database can jump to that learner and read their rows already in time order. A query that filters only on \`occurred_at\` usually cannot use it efficiently, because the index is sorted by actor first. (SQLite can sometimes "skip-scan" such an index when the leading column has few distinct values and \`ANALYZE\` has been run, but do not design for it.)
 
 :::warning Common mistake
 Putting a JSON payload into a table and then updating fields inside it ("just fix the score"). That is still an in-place edit. Corrections are new events, exactly as in module 1, and the payload stays as it was accepted.
 :::
 
-:::example Real-world application
-A platform receives a few hundred thousand events per day. The ingestion service inserts into \`learning_events\`, a nightly job rebuilds projection tables such as \`best_scores\` and \`course_progress\` from it, and analysts query the projections for dashboards and the raw table for research. When a projection's definition changes, the job is rerun over the full history.
-:::`,
+## Real-world application
+
+A platform receives a few hundred thousand events per day. The ingestion service inserts into \`learning_events\`, a nightly job rebuilds projection tables such as \`best_scores\` and \`course_progress\` from it, and analysts query the projections for dashboards and the raw table for research. When a projection's definition changes, the job is rerun over the full history.`,
           keyTerms: [
             {
               term: "Promoted column",
@@ -3678,15 +3708,15 @@ GROUP BY actor_id;
               options: [
                 "JSON columns cannot be queried at all",
                 "SQL databases require every event field to have its own column",
-                "Promoted columns make the payload unnecessary",
-                "Queries filter fast on the columns, while the payload keeps every field of every event type without changing the table for each schema version",
+                "Promoted columns make the payload unnecessary, but it is kept as a backup in case a column was mapped wrong",
+                "Columns make common filters fast; the payload keeps every field without schema changes",
               ],
               answer: 3,
               feedback: [
                 "Functions such as json_extract query JSON columns directly.",
                 "JSON columns exist precisely to avoid that.",
-                "Without the payload, fields that were not promoted would be lost.",
-                "Correct: the hybrid gets fast common queries and flexible storage.",
+                "Without the payload, fields that were not promoted would be lost. It is the complete event as accepted, not a backup.",
+                "Correct: the hybrid gets fast common queries, while the payload keeps every field of every event type without changing the table for each schema version.",
               ],
               explain: "Promote what you filter and group on; keep the complete event as accepted in the payload.",
             },
@@ -3704,7 +3734,7 @@ GROUP BY actor_id;
                 "Correct: the index is sorted by actor, then time, so the database jumps straight to those rows.",
                 "The score is inside the payload and not part of this index.",
                 "event_type is not in this index.",
-                "Filtering only on occurred_at cannot use an index that is sorted by actor first.",
+                "Filtering only on occurred_at usually cannot use an index sorted by actor first. SQLite can sometimes skip-scan it when there are few distinct actors, but do not rely on that.",
               ],
               explain: "Composite indexes help queries that filter on their leading column or columns.",
             },
@@ -3761,6 +3791,14 @@ Occasionally a producer bug reuses an id for a *different* event. \`DO NOTHING\`
 ## Deduplicating data without ids
 
 Older tools and some imports do not send event ids. You then need a **natural key**: the combination of fields that identifies one real-world action, such as actor, object, event type and occurrence time. Two rows with the same natural key are treated as duplicates. This is a judgement call. Two genuine, identical events in the same millisecond are unlikely but possible, and a natural key that is too coarse (say, actor and object only) would merge real repeat attempts.
+
+The query below uses two SQL features that the prerequisite courses do not cover. Lesson 7.2 uses them again for metrics.
+
+- \`WITH numbered AS (...)\` is a **common table expression (CTE)**: a named, temporary result that the rest of the query can read as if it were a table.
+- \`ROW_NUMBER() OVER (...)\` is a **window function**. It adds a value to every row without collapsing rows the way \`GROUP BY\` does.
+- Inside \`OVER\`, \`PARTITION BY\` splits the rows into groups, here one group per natural key, and \`ORDER BY\` sets the order inside each group, here by when each copy arrived.
+
+\`ROW_NUMBER\` then numbers the rows of each group 1, 2, 3 and so on, so the first-received copy of every natural key gets 1.
 
 :::example Keeping the first-received copy of each duplicate
 A legacy import has no event ids, and retries produced repeated rows. A window function numbers the copies of each natural key in the order they were received, and the query keeps copy number 1.
@@ -3870,17 +3908,17 @@ GROUP BY actor_id;
               scenario: "A quiz app creates a new UUID for an event each time it retries an upload, instead of when the learner submits.",
               prompt: "What happens when an upload is retried after a lost response?",
               options: [
-                "The database recognises the duplicate because the content is the same",
-                "The retry arrives with a new id, so the primary key does not catch it and the attempt is stored twice",
-                "Nothing, because retries never happen with HTTP",
-                "ON CONFLICT DO NOTHING skips it",
+                "The database recognises the duplicate because the payload content is identical to the first",
+                "The retry has a new id, so the primary key misses it and the attempt is stored twice",
+                "Nothing: HTTP clients do not retry after a lost response",
+                "ON CONFLICT DO NOTHING skips it, because that event's content has already been stored",
               ],
               answer: 1,
               feedback: [
                 "A primary key compares ids, not content.",
                 "Correct: the id must be created once, with the event, and reused on every retry.",
-                "Retries after lost responses are routine.",
-                "There is no conflict, because the ids differ.",
+                "Retries after lost responses are routine; offline queues are built to retry.",
+                "There is no conflict, because the ids differ. ON CONFLICT compares the key, not the content.",
               ],
               explain: "Idempotency depends on the id being stable across retries. Generate it when the event is created.",
             },
@@ -3890,7 +3928,7 @@ GROUP BY actor_id;
               options: [
                 "INSERT OR IGNORE does not skip duplicates",
                 "ON CONFLICT also deletes the old row",
-                "It only skips uniqueness conflicts, so rows that break NOT NULL or CHECK constraints still raise errors",
+                "It skips only the uniqueness conflict, so NOT NULL or CHECK failures still raise errors",
                 "It is faster",
               ],
               answer: 2,
@@ -4071,15 +4109,15 @@ function localDate(isoUtc, offsetMinutes) {
               options: [
                 "Nothing: the job counts events by received date, which is correct for daily activity",
                 "The events are counted on 6 March, which is fine because they arrived then",
-                "The events should be rejected as invalid",
-                "The 4 March figure stays too low; recompute the last several days every night from the events",
+                "The late events should be rejected as invalid, because their occurredAt is two days old",
+                "4 March stays too low; recompute recent days each night",
               ],
               answer: 3,
               feedback: [
                 "Counting by received date would assign learning to the wrong day.",
                 "The learners were active on 4 March, not 6 March.",
-                "Late events are valid; they just arrived late.",
-                "Correct: a recompute window lets late events land on the day they occurred.",
+                "Late events are valid; they just arrived late. Rejecting them loses real learning activity.",
+                "Correct: a recompute window over the last several days lets late events land on the day they occurred.",
               ],
               explain: "Day-based metrics should use occurrence time and be recomputed over a window long enough to catch most late events.",
             },
@@ -4156,16 +4194,16 @@ ORDER BY received_at;`,
             scenario: "A legacy import without event ids is deduplicated on the natural key (actor_id, object_id). A teacher reports that learners' second and third quiz attempts have disappeared.",
             prompt: "What went wrong?",
             options: [
-              "Repeat attempts should always be deleted",
-              "The natural key is too coarse: genuine repeat attempts share actor and object, so they were merged as duplicates; the key needs event type and occurrence time",
-              "Window functions cannot deduplicate data",
+              "Repeat attempts are dropped by design, because only the latest attempt counts as evidence",
+              "The key (actor_id, object_id) is too coarse, so real repeat attempts were merged",
+              "Window functions cannot deduplicate rows reliably, so ROW_NUMBER dropped the attempts",
               "The import should have used INSERT OR IGNORE",
             ],
             answer: 1,
             feedback: [
-              "Repeat attempts are real, valuable data.",
-              "Correct: a natural key must identify one real-world action, not one learner-object pair.",
-              "ROW_NUMBER is a standard way to deduplicate.",
+              "Repeat attempts are real, valuable data; nothing in the design discards them.",
+              "Correct: genuine repeat attempts share actor and object. A natural key must identify one real-world action, so it needs event type and occurrence time as well.",
+              "ROW_NUMBER is a standard way to deduplicate; it did what the key told it to.",
               "OR IGNORE would not fix the key and would hide other errors.",
             ],
             explain: "Choose natural keys carefully and inspect samples: too coarse merges real events, too fine misses duplicates.",
@@ -4174,16 +4212,16 @@ ORDER BY received_at;`,
             type: "single",
             prompt: "A learner in UTC-5 submits at 22:00 local time on the due date. In UTC that is 03:00 the next day. How should the platform decide whether the submission was on time?",
             options: [
-              "Use the server's local time zone for everyone",
-              "Ask the learner to resubmit before UTC midnight",
-              "Convert the UTC timestamp to the learner's time zone and compare with the local due date",
-              "Compare the UTC date with the due date",
+              "Use the server's local time zone for every learner, so all deadlines are judged the same way",
+              "Ask the learner to resubmit before UTC midnight, since stored times are UTC",
+              "Check it against the due date in the learner's own time zone",
+              "Compare the UTC date of the submission with the due date, since UTC is what is stored",
             ],
             answer: 2,
             feedback: [
               "The server's zone is arbitrary for learners elsewhere.",
               "The platform should handle time zones, not the learner.",
-              "Correct: deadlines defined in local time must be checked in local time.",
+              "Correct: convert the UTC timestamp to the learner's zone. Deadlines defined in local time must be checked in local time.",
               "The UTC date is the next day, so this marks an on-time submission as late.",
             ],
             explain: "Store UTC, but evaluate calendar-based rules in the learner's own time zone.",
@@ -4194,11 +4232,11 @@ ORDER BY received_at;`,
             items: [
               "Validate each event and quarantine failures",
               "Normalise occurred_at to UTC ISO 8601 and stamp received_at",
-              "Flag events whose occurred_at is in the future beyond the allowed skew",
+              "Flag events whose occurred_at is later than their received_at by more than the allowed skew",
               "Insert with ON CONFLICT (event_id) DO NOTHING",
               "Recompute aggregates for the recent window that the events fall into",
             ],
-            explain: "Validation comes first, timestamps are normalised and checked before storage, inserts are idempotent, and derived aggregates are refreshed afterwards.",
+            explain: "Validation comes first. The future check compares occurred_at with received_at, so received_at must be stamped before it. Inserts are idempotent, and derived aggregates are refreshed afterwards.",
           },
           {
             type: "short",
@@ -4279,13 +4317,11 @@ The same four events give two different answers depending on the learner's time 
 - **Completion** is only as meaningful as its rule. "Opened every page" and "completed every lesson and passed the final quiz" are both called completion on different platforms.
 - **Active days** measure presence on the platform, not learning. Learners who study from a printed handout or a borrowed device look inactive.
 
+Teams that compute metrics in both a JavaScript service (for the learner's own dashboard) and SQL (for institutional reports) keep a shared set of fixture events with expected results. Both implementations are tested against the same fixtures, so a change in one that is not made in the other fails a test instead of showing two different numbers to two different people.
+
 :::warning Common mistake
 Ranking or rewarding individual learners on activity metrics such as active days. Learners quickly learn to log in briefly every day, the metric stops measuring anything, and those with less reliable access to devices are penalised. Use activity metrics to spot learners who might need support and to improve course design, alongside a conversation, not as a grade.
-:::
-
-## Real-world application
-
-Teams that compute metrics in both a JavaScript service (for the learner's own dashboard) and SQL (for institutional reports) keep a shared set of fixture events with expected results. Both implementations are tested against the same fixtures, so a change in one that is not made in the other fails a test instead of showing two different numbers to two different people.`,
+:::`,
           keyTerms: [
             {
               term: "Metric definition",
@@ -4378,16 +4414,16 @@ function learnerSummary(events, course, offsetMinutes) {
               prompt: "What is the most likely cause, and the fix?",
               options: [
                 "The learner app should be switched off",
-                "One database is corrupted and must be restored",
-                "Completion rates naturally vary between dashboards",
-                "The two implementations use different completion rules; write one metric definition and test both implementations against shared fixtures",
+                "One database is corrupted and must be restored from the last backup before both dashboards agree",
+                "Completion rates naturally vary between dashboards because each one refreshes at a different time",
+                "The implementations apply different completion rules; agree one definition and test both",
               ],
               answer: 3,
               feedback: [
                 "Removing the dashboard does not fix the definition problem.",
                 "Corruption is possible but much less likely than differing definitions.",
-                "The same metric over the same events should give the same number.",
-                "Correct: an unwritten definition invites each implementation to decide edge cases differently.",
+                "Refresh lag can cause small, temporary gaps, but not 82 against 64 over the same events.",
+                "Correct: an unwritten definition invites each implementation to decide edge cases differently. Test both against shared fixtures.",
               ],
               explain: "A shared written definition and shared test fixtures keep implementations in agreement.",
             },
@@ -4582,17 +4618,17 @@ GROUP BY c.title;
               type: "single",
               prompt: "Why does the completion query use COUNT(DISTINCT lesson_id) rather than COUNT(*)?",
               options: [
-                "A learner who completes the same lesson several times would otherwise appear to have completed several lessons",
-                "COUNT(*) ignores NULL values",
-                "COUNT(*) does not work with GROUP BY",
-                "DISTINCT makes the query faster",
+                "Repeated completions of one lesson would be counted as several lessons",
+                "COUNT(*) ignores rows where lesson_id is NULL, so incomplete lessons would be missed",
+                "COUNT(*) cannot be combined with GROUP BY learner, so the query would fail to run",
+                "DISTINCT makes the query faster because the database can then use the lesson index",
               ],
               answer: 0,
               feedback: [
                 "Correct: repeated completions are normal, and only distinct lessons count towards the rule.",
                 "COUNT(*) counts rows, including those with NULLs.",
                 "COUNT(*) works with GROUP BY; it just counts the wrong thing here.",
-                "DISTINCT is about correctness, not speed.",
+                "DISTINCT is about correctness, not speed; it usually adds work.",
               ],
               explain: "The rule is about distinct lessons, so the count must be distinct too.",
             },
@@ -4728,14 +4764,14 @@ console.log(naive, capped);`,
               prompt: "What is the best advice?",
               options: [
                 "Agree, and add webcam monitoring to confirm attention",
-                "Advise against it: the measure is an estimate that cannot tell effort from idle time, and grading it invites learners to leave tabs open. Use time data for course design instead",
+                "Advise against it: the estimate cannot tell effort from idle time, and grading it rewards leaving tabs open",
                 "Agree, because more time always means more learning",
                 "Agree, but use a 30-minute cap so it is accurate",
               ],
               answer: 1,
               feedback: [
                 "Surveillance is invasive and still does not measure learning.",
-                "Correct: the measure is unreliable and turning it into a target makes it worse.",
+                "Correct: the measure is unreliable and turning it into a target makes it worse. Use time data for course design instead.",
                 "Time and learning are not reliably related.",
                 "A cap changes the number but does not make it a measure of effort.",
               ],
@@ -4900,14 +4936,14 @@ function applyRetention(events, policies, nowIso) {
               options: [
                 "Yes, as long as the voiding statements are also voided",
                 "No: the learner must void the statements themselves",
-                "No: voiding marks statements to be disregarded but does not destroy them; erasure needs deletion in the LRS, projections and exports according to policy",
+                "No: voiding hides statements but does not destroy them; erasure needs deletion across stores",
                 "Yes: voided statements are deleted by the LRS",
               ],
               answer: 2,
               feedback: [
                 "Voiding statements cannot be voided, and it would not delete anything anyway.",
                 "Who sends the voiding statement does not change what voiding does.",
-                "Correct: the specification says voiding does not destroy a statement.",
+                "Correct: the specification says voiding does not destroy a statement. Erasure needs deletion in the LRS, projections and exports according to policy.",
                 "Voided statements are hidden from queries but still stored.",
               ],
               explain: "Voiding is a correction mechanism, not an erasure mechanism. Plan deletion separately.",
@@ -4916,17 +4952,17 @@ function applyRetention(events, policies, nowIso) {
               type: "single",
               prompt: "Why should a retention job report event types without a policy instead of keeping them by default?",
               options: [
-                "Retention policies only apply to xAPI statements",
-                "Unclassified events are always invalid and must be dead-lettered",
-                "It makes the job run faster",
-                "An unclassified type means a governance step was missed, and keeping it indefinitely breaks storage limitation",
+                "Retention policies only apply to xAPI statements, so the job cannot act on other event types",
+                "Unclassified events fail schema validation, so they must be dead-lettered rather than kept",
+                "Reporting is quicker than deleting, so the nightly job finishes within its window",
+                "It shows a skipped governance step instead of keeping data indefinitely",
               ],
               answer: 3,
               feedback: [
                 "Retention applies to all personal data, whatever its format.",
-                "The events may be valid; the missing policy is the problem.",
+                "The events may be perfectly valid; the missing policy is the problem, not the schema.",
                 "Speed is not the reason.",
-                "Correct: silent defaults hide gaps in the process.",
+                "Correct: silent defaults hide gaps in the process, and keeping unclassified data indefinitely breaks storage limitation.",
               ],
               explain: "Make gaps visible. Every event type should have an owner, a purpose and a retention period.",
             },
@@ -5019,17 +5055,17 @@ function applyRetention(events, policies, nowIso) {
               scenario: "Your daily active learners figure for last Monday was 412 when you looked on Tuesday and 431 when you looked on Wednesday. No code changed.",
               prompt: "What is the most likely explanation?",
               options: [
-                "Late events that occurred on Monday arrived after Tuesday's run and were included when the recompute window was processed again",
-                "The database is corrupted",
-                "Active learner counts are random",
-                "Learners went back in time and studied on Monday",
+                "Late Monday events arrived after Tuesday's run and were counted when the window was recomputed",
+                "Tuesday's run counted events by received date and Wednesday's by occurrence date",
+                "Daily active learner figures are estimates, so each run samples the events differently",
+                "Wednesday's run double-counted Monday, because recomputing a day adds its events to the earlier total again",
               ],
               answer: 0,
               feedback: [
                 "Correct: with a recompute window, recent figures rise as late events arrive. That is the design working.",
-                "Corruption is far less likely than late arrivals.",
-                "The count is deterministic for a given set of events.",
-                "The events occurred on Monday; they were just received later.",
+                "No code changed, so both runs used the same date rule. Switching fields would need a code change.",
+                "The count is deterministic: the same events always give the same number. Only newly arrived events change it.",
+                "A recompute replaces a day's figure from the events rather than adding to the old total, and a count of distinct learners cannot count one learner twice.",
               ],
               explain: "Late events change recent aggregates. Dashboards should say that recent days are provisional.",
             },
@@ -5064,17 +5100,17 @@ function applyRetention(events, policies, nowIso) {
             type: "single",
             prompt: "A report averages AVG(score) over every quiz attempt in a course. Learners with many attempts dominate the figure. What is the fix?",
             options: [
-              "Delete repeated attempts",
-              "Compute one value per learner first, such as best score, in a CTE, then average those values",
-              "Use COUNT(*) instead of AVG",
-              "Round the average to fewer decimal places",
+              "Delete repeated attempts so each learner has exactly one row before the average is taken",
+              "Average per learner first, for example best score in a CTE, then average those",
+              "Use COUNT(*) instead of AVG, so each learner's attempts are counted rather than averaged",
+              "Weight each attempt by its score so the stronger attempts count more in the average",
             ],
             answer: 1,
             feedback: [
               "Repeat attempts are real data and should not be deleted.",
               "Correct: aggregating per learner first gives each learner equal weight.",
               "COUNT answers a different question.",
-              "Rounding does not change the weighting.",
+              "Weighting by score changes the figure but still lets learners with many attempts dominate it.",
             ],
             explain: "When the question is about learners, aggregate to one row per learner before aggregating across learners.",
           },
@@ -5085,14 +5121,14 @@ function applyRetention(events, policies, nowIso) {
             options: [
               "The learner studied for 5 minutes",
               "Time on task cannot be estimated from events at all",
-              "150 minutes is an upper bound that includes a 145-minute gap of unknown activity, and nothing is known about time after 16:30",
+              "150 minutes is an upper bound: it includes a 145-minute gap of unknown activity",
               "150 minutes is the exact study time",
             ],
             answer: 2,
             feedback: [
               "That ignores whatever happened in the long gap, which might include reading.",
               "It can be estimated, but only with stated assumptions and uncertainty.",
-              "Correct: the span counts the long gap as study and cannot see past the last event.",
+              "Correct: the span counts the long gap as study, and nothing is known about time after 16:30.",
               "Events record moments, so the span is an estimate.",
             ],
             explain: "Report time estimates with their method and uncertainty, and avoid treating them as measurements.",
@@ -5158,7 +5194,7 @@ Your job is to design and prototype Kestrel Learn's learning event model. You wi
 Use only synthetic learners (for example \`learner-0042\`) and invented course content. The Academy cannot inspect your files, so each milestone lists checks you can verify yourself.`,
     requirements: [
       "JSON Schemas (draft 2020-12) for at least five event types, such as lesson_completed, quiz_started, item_answered, quiz_submitted, assignment_submitted and assignment_graded, each with a versioned $id, a required list, enums where values are fixed, and additionalProperties set to false at the top level",
-      "Every event type shares an envelope of eventId (UUID), eventType, schemaVersion, a pseudonymous actor, object, context and occurredAt in UTC ISO 8601, and the schemas contain no direct identifiers such as names or email addresses",
+      "Every event type shares an envelope of eventId (UUID), eventType, schemaVersion, a pseudonymous actor, object, context and occurredAt in UTC ISO 8601 (share it with $defs and $ref as in lesson 3.1, or, because the subset validator does not resolve $ref, copy it into each schema and test that the copies match), and the schemas contain no direct identifiers such as names or email addresses",
       "A JavaScript ingestion validator that supports a documented subset of JSON Schema, applies at least two cross-field rules (for example score not exceeding maxScore and occurredAt not beyond an allowed clock skew), returns every error with a path, and routes failures to a dead-letter list with reasons",
       "At least 10 automated JavaScript tests for the validator and converter, including invalid events, an unknown schema version and an edge case such as a score of 0",
       "An xAPI mapping table and a JavaScript converter with tests for at least three event types, using an account actor, verb IRIs from a published vocabulary, Activity ids built from stable internal ids, a scaled score where applicable, and the event id reused as the statement id",
@@ -5317,17 +5353,17 @@ Use only synthetic learners (for example \`learner-0042\`) and invented course c
         type: "single",
         prompt: "What is the main advantage of recording learning activity as immutable events rather than only updating a progress row?",
         options: [
-          "Events never need validation",
-          "Events use less storage than a progress row",
-          "Events remove the need for any derived tables",
-          "History is preserved, so new questions can be answered and derived values recalculated after bugs are fixed",
+          "Events need no validation, because each one only records a simple fact about the past",
+          "Events use less storage than a progress row, because each event holds only a few fields",
+          "Events remove the need for derived tables, since every query can read the log directly",
+          "History is kept, so new questions and recalculations remain possible",
         ],
         answer: 3,
         feedback: [
-          "Events need careful validation at ingestion.",
+          "Events need careful validation at ingestion; a bad fact stays in the history.",
           "Events usually use more storage, not less.",
           "Derived tables are still used for fast reads.",
-          "Correct: the facts remain, so state can always be rebuilt or recalculated.",
+          "Correct: the facts remain, so new questions can be answered and state rebuilt or recalculated after bugs are fixed.",
         ],
         explain: "Events keep the evidence; state is a derived, rebuildable view of it.",
       },
@@ -5336,16 +5372,16 @@ Use only synthetic learners (for example \`learner-0042\`) and invented course c
         scenario: "A grading bug gave learner-0042's attempt a2 a score of 3 instead of 8. The team wants to fix the record.",
         prompt: "What should they do in an event-sourced system?",
         options: [
-          "Append an attempt_regraded event for a2 with score 8 and let projections apply it",
-          "Delete a2 and ask the learner to retake the quiz",
-          "Edit the score in a2's quiz_submitted event",
+          "Append an attempt_regraded event for a2 with score 8",
+          "Delete a2 and ask the learner to retake the quiz, so the log holds only valid attempts",
+          "Edit the score in a2's quiz_submitted event, since the original score was never true",
           "Change the best-score projection by hand",
         ],
         answer: 0,
         feedback: [
-          "Correct: a compensating event corrects the effect and keeps the history honest.",
+          "Correct: a compensating event corrects the effect, projections apply it, and the history stays honest.",
           "This loses data and penalises the learner.",
-          "Editing breaks immutability and hides what happened.",
+          "The wrong score was really recorded, and that is part of the history. Editing breaks immutability and hides what happened.",
           "The next rebuild would overwrite a manual change.",
         ],
         explain: "Corrections are new events. Projections pick them up when applied or replayed.",
@@ -5391,6 +5427,7 @@ Use only synthetic learners (for example \`learner-0042\`) and invented course c
           "Making an optional property required",
           "Changing a property's type from number to string",
           "Removing a value from an enum",
+          "Adding a value to an enum",
         ],
         answers: [1, 2, 3],
         feedback: [
@@ -5398,6 +5435,7 @@ Use only synthetic learners (for example \`learner-0042\`) and invented course c
           "Breaking: old events without it now fail.",
           "Breaking: every stored value now fails.",
           "Breaking: old events using that value now fail.",
+          "Compatible for validation: every stored value is still allowed. Consumers may still need updating for the new value.",
         ],
         explain: "Backwards compatibility asks whether every stored event still validates under the new schema.",
       },
@@ -5430,15 +5468,15 @@ Use only synthetic learners (for example \`learner-0042\`) and invented course c
         type: "single",
         prompt: "A learner finished a quiz with 4 out of 10 and the pass mark is 6. Which xAPI result is correct?",
         options: [
-          "score.raw 40, success false, completion true",
-          "score.scaled 0.4, success true, completion false",
+          "score.raw 40, score.max 100, success false, completion true",
+          "score.scaled 0.4, success true, completion true",
           "score.scaled 0.4, success false, completion true",
           "score.scaled 4, success false, completion true",
         ],
         answer: 2,
         feedback: [
-          "raw must be the unmodified score, 4, within min and max.",
-          "The learner finished and did not pass, so both flags are reversed.",
+          "raw should be the unmodified score, 4 out of a max of 10, not a rescaled percentage.",
+          "The learner scored below the pass mark of 6, so success is false.",
           "Correct: finished but not passed, with scaled = 4 / 10.",
           "scaled must be between -1 and 1.",
         ],
@@ -5456,8 +5494,8 @@ Use only synthetic learners (for example \`learner-0042\`) and invented course c
         options: [
           "Caliper events have no timestamp",
           "Caliper has no concept of an actor",
-          "xAPI requires a profile on every statement, Caliper never uses profiles",
-          "Caliper restricts actions to a list per event type, while xAPI verbs can be any IRI",
+          "xAPI requires a profile on every statement",
+          "Caliper restricts actions per event type; xAPI verbs can be any IRI",
         ],
         answer: 3,
         feedback: [
@@ -5473,7 +5511,7 @@ Use only synthetic learners (for example \`learner-0042\`) and invented course c
         scenario: "A mobile app uploads its offline queue, the connection drops halfway, and the app uploads the whole queue again.",
         prompt: "Which design keeps the event store correct?",
         options: [
-          "Event ids generated once on the device, and inserts with ON CONFLICT (event_id) DO NOTHING",
+          "Event ids generated once on the device, with ON CONFLICT (event_id) DO NOTHING",
           "Delete the first upload before accepting the second",
           "Server-generated ids on arrival",
           "INSERT OR IGNORE with an auto-increment id",
@@ -5491,27 +5529,27 @@ Use only synthetic learners (for example \`learner-0042\`) and invented course c
         type: "order",
         prompt: "Put these steps for computing active days correctly in order.",
         items: [
-          "Select only events defined as learning events",
-          "Convert each occurred_at from UTC to the learner's time zone",
-          "Take the local calendar date of each event",
-          "Count the distinct dates per learner",
+          "Write down the active-day definition, including which event types count",
+          "For each event the definition counts, convert occurred_at from UTC to the learner's time zone",
+          "Take the local calendar date of each converted timestamp",
+          "Count the distinct local dates per learner",
         ],
-        explain: "Filter by the metric definition, convert to local time, take dates, then count distinct dates.",
+        explain: "Each step needs the one before: you can only pick the events to convert once the definition says which types count, a local date needs a local timestamp, and the count is over those local dates.",
       },
       {
         type: "scenario",
         scenario: "A dashboard shows \"Average time on course: 6.4 hours\" with no explanation. A manager plans to use it to cut the course's credit value.",
         prompt: "What is the most important concern?",
         options: [
-          "The dashboard should show the time to the second",
-          "The figure is an estimate whose method and idle cap are unstated; it should be reported as a range with its method and combined with other evidence such as workload surveys",
-          "Time estimates are always exact if the events are valid",
+          "The dashboard should show the time to the second so the figure is precise enough to act on",
+          "It is an estimate with an unstated method and idle cap, unfit to decide credit alone",
+          "Time estimates are exact whenever every event passed validation, so 6.4 hours can be trusted",
           "6.4 hours should be rounded to 6",
         ],
         answer: 1,
         feedback: [
           "More precision would make a weak estimate look stronger.",
-          "Correct: time on task depends on assumptions about gaps that events cannot confirm.",
+          "Correct: time on task depends on assumptions about gaps that events cannot confirm. Report it as a range with its method and combine it with other evidence, such as workload surveys.",
           "Valid events still say nothing about what happened between them.",
           "Rounding does not address the uncertainty.",
         ],

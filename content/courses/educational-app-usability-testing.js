@@ -11,7 +11,7 @@ export default {
 
 This course takes you through a complete study. You will separate usability from learning effectiveness, handle consent, assent and safeguarding, choose methods and sample sizes honestly, write non-leading task scenarios and a moderator guide, and run sessions that stay neutral and kind when a participant gets stuck.
 
-Then you will measure. You will write JavaScript that scores the System Usability Scale, summarises task success, and computes means and confidence intervals that tell the truth about small samples. You will also code a ranking of findings by frequency and impact. The final module covers accessible test sessions, reporting, highlight clips and retesting. In the capstone you plan, run (or carefully simulate) and report a study of an educational app or prototype. All the learner data in this course is synthetic.`,
+Then you will measure. You will write JavaScript that scores the System Usability Scale, summarises task success, and computes means and confidence intervals that tell the truth about small samples. You will also code a ranking of findings by frequency and impact. These exercises ask you to write JavaScript; if you are not a programmer, you can still complete the course by attempting each one, then reading and running its solution, and [JavaScript Fundamentals](#/course/javascript-fundamentals) teaches what you need to write them yourself. The final module covers accessible test sessions, reporting, highlight clips and retesting. In the capstone you plan, run (or carefully simulate) and report a study of an educational app or prototype. All the learner data in this course is synthetic.`,
   school: "education",
   level: "intermediate",
   audience: "Designers, developers, teachers and researchers who build or choose educational apps and want to test them with real users safely and rigorously.",
@@ -51,7 +51,7 @@ Then you will measure. You will write JavaScript that scores the System Usabilit
     courses: ["digital-classroom-accessibility"],
     knowledge: [
       "Familiarity with using apps or websites, ideally including at least one educational app",
-      "Able to read short JavaScript functions; the UI/UX Fundamentals course is a helpful companion",
+      "Able to write short JavaScript functions using arrays, objects, loops and array methods (JavaScript Fundamentals covers this); the UI/UX Fundamentals course is a helpful companion",
     ],
   },
   resources: [
@@ -288,16 +288,16 @@ The map also shows where groups depend on each other. If the teacher cannot assi
               scenario: "A team tests a reading app with six teachers. Every teacher completes every learner activity quickly and says children will love it. The team reports that the app is easy for its users.",
               prompt: "What is the main problem with this conclusion?",
               options: [
-                "Teachers' success predicts little about how children of the target age will manage the same activities",
-                "Teachers should never take part in usability studies of educational apps",
-                "Six participants is far too few for any usability study",
-                "The team should have used a questionnaire instead of observing tasks",
+                "Teachers' success predicts little about how young children will manage",
+                "Teachers are too experienced with apps to give useful usability feedback",
+                "Six teachers is enough for problem-finding, but they should each have tested on a different device model",
+                "The team should have used a questionnaire instead of watching the tasks",
               ],
               answer: 0,
               feedback: [
                 "Correct: teachers are adults with different reading, motor and app skills. Their success tells you little about learners.",
-                "Teachers are an essential user group. They just cannot stand in for learners.",
-                "Six participants can find many problems in a qualitative study. The issue is who they were, not how many.",
+                "Teachers are an essential user group with their own tasks. They just cannot stand in for learners.",
+                "Device variety matters, but the main issue is who was tested, not on which device.",
                 "Observation is a strength here. The problem is that the wrong group was observed for learner tasks.",
               ],
               explain: "Results only generalise to the user group you tested. Teachers' performance on learner tasks is a prediction about children, not evidence.",
@@ -418,15 +418,15 @@ When a school or funder asks whether an app "works", ask which question they mea
               prompt: "A quiz app automatically highlights the correct answer when a learner pauses for five seconds. Task success and satisfaction are very high. What should a researcher conclude?",
               options: [
                 "High satisfaction proves the learners are being challenged at the right level",
-                "The interface is easy to use, but the results say nothing about whether learners are learning, and the feature may remove useful effort",
-                "The app has a severe usability problem because the highlight appears too slowly",
+                "It shows ease of use, not learning, since the answer was revealed, and it may remove useful effort",
+                "The app has a severe usability problem, because a five-second delay before the highlight frustrates learners",
                 "The app is effective because learners succeed and enjoy it",
               ],
               answer: 1,
               feedback: [
                 "Satisfaction often goes up when tasks feel easy, so it cannot show the challenge is right.",
                 "Correct: success with the answer revealed shows ease of use, not learning, and may remove the retrieval effort that helps learners remember.",
-                "Nothing here suggests the timing is a usability problem. The concern is the effect on learning.",
+                "Nothing here suggests the timing frustrates anyone. The concern is the effect on learning.",
                 "Success and enjoyment are usability outcomes. They do not show learning.",
               ],
               explain: "Usability measures describe ease of use. Learning needs separate measures, and removing effort can make an app easier but less effective.",
@@ -576,6 +576,7 @@ Example: 40-minute lesson, 90 s login, 40 MB, 20 Mbps, 30 devices gives \`{ load
                 "Throttle the network to roughly the per-device share of the school's connection",
                 "Pre-load all content so slow downloads do not distract from the interface",
                 "Start each learner session logged out, so the login is part of the first task",
+                "Run sessions in a quiet staff room so classroom noise does not interfere",
               ],
               answers: [0, 1, 3],
               feedback: [
@@ -583,6 +584,7 @@ Example: 40-minute lesson, 90 s login, 40 MB, 20 Mbps, 30 devices gives \`{ load
                 "Yes: shared bandwidth is a real classroom constraint that changes how the app behaves.",
                 "No: pre-loading hides the slow start-up that classrooms really experience.",
                 "Yes: logins on shared devices are a frequent source of lost lesson time.",
+                "No: a quiet room hides the noise and interruptions pupils really work with.",
               ],
               explain: "Reproduce classroom constraints, including logins, shared bandwidth and device restrictions, rather than removing them.",
             },
@@ -604,8 +606,8 @@ Example: 40-minute lesson, 90 s login, 40 MB, 20 Mbps, 30 devices gives \`{ load
             prompt: "What is the most accurate statement about what the district knows?",
             options: [
               "Learners will be fine because the interface was designed by the same company",
-              "The app is usable because the hardest task, bulk import, worked",
-              "Only the administrator task has evidence; teacher, learner and parent tasks are untested",
+              "The app is usable because the hardest task, bulk import, worked first time",
+              "Only the admin task has evidence, since no other group has tested it",
               "Parents' experience can be inferred from the administrators' results",
             ],
             answer: 2,
@@ -624,7 +626,7 @@ Example: 40-minute lesson, 90 s login, 40 MB, 20 Mbps, 30 devices gives \`{ load
               "Because harder questions would make the sessions too long",
               "Because ethics rules forbid giving children difficult questions",
               "So that learners feel successful and give higher satisfaction scores",
-              "So that failures can be attributed to the interface rather than to the maths",
+              "So that a failure points to the interface, not to the maths",
             ],
             answer: 3,
             feedback: [
@@ -927,7 +929,9 @@ Return a new object with exactly these keys:
 - \`taskId\`, \`outcome\` and \`seconds\`, copied unchanged
 - \`notes\`: the notes with every occurrence of the full name, and then of the first name, replaced by the participant code
 
-Do not include \`learnerName\`, \`email\` or \`dateOfBirth\`.`,
+Do not include \`learnerName\`, \`email\` or \`dateOfBirth\`.
+
+**Limits of this step.** String replacement on free text is not reliable de-identification. It misses a surname used on its own, nicknames and different capitalisation, and it can corrupt words that contain the name, such as "Maya" inside "Mayan". Treat it as a first pass: always review notes by hand before sharing them.`,
             starter: `function minimiseRecord(record, codes) {
   // Build a new object. Do not copy the whole record.
   return { ...record };
@@ -991,7 +995,7 @@ function minimiseRecord(record, codes) {
               prompt: "During a session, a child says something suggesting they are being harmed at home and asks you not to tell anyone. What should you do?",
               options: [
                 "Ask detailed questions to find out exactly what happened before deciding what to do",
-                "Stay calm, explain you must tell someone whose job is to keep children safe, and report it to the safeguarding lead following the school's procedure",
+                "Stay calm, explain you must tell the safeguarding lead, and follow the school's procedure",
                 "Ignore it, because safeguarding is the school's job, not the researcher's",
                 "Promise to keep it secret so the child continues to trust you, and note it in the research data",
               ],
@@ -1002,7 +1006,7 @@ function minimiseRecord(record, codes) {
                 "Every adult working with children has a duty to pass on concerns.",
                 "You must not promise secrecy, and the disclosure does not belong in research data.",
               ],
-              explain: "Confidentiality has limits when a child may be at risk. Listen, do not investigate, do not promise secrecy, and report through the school's procedure.",
+              explain: "If anyone is in immediate danger, call emergency services. Otherwise, confidentiality has limits when a child may be at risk: listen, do not investigate, do not promise secrecy, and report through the school's safeguarding procedure and local law.",
             },
             {
               type: "multi",
@@ -1011,14 +1015,16 @@ function minimiseRecord(record, codes) {
                 "Record the screen and audio but not the webcam",
                 "Use participant codes in file names",
                 "Store age bands instead of dates of birth",
-                "Keep recordings indefinitely in case they are useful later",
+                "Keep audio for a year in case the retest needs it",
+                "Ask each child to say their full name at the start of the recording",
               ],
               answers: [0, 1, 2],
               feedback: [
                 "Yes: faces are rarely needed to answer usability questions.",
                 "Yes: names in file names expose identities unnecessarily.",
                 "Yes: an age band answers the research question with less personal data.",
-                "No: data should have a stated deletion date tied to its purpose.",
+                "No: \"in case\" is not a stated purpose; set a deletion date tied to what the study actually needs.",
+                "No: saying names on the recording links the audio to the child; use the participant code.",
               ],
               explain: "Collect only what the research questions need, replace identifiers with codes and bands, and delete on schedule.",
             },
@@ -1140,16 +1146,16 @@ Keep a one-page "school agreement" that both sides sign: dates, participants, lo
               type: "single",
               prompt: "A teacher wants to test a new quiz app with her own class. What is the main ethical risk, and the best mitigation?",
               options: [
-                "Pupils may find the app too easy; use harder quiz questions",
+                "Pupils may find the app too easy; she should use harder questions to see real problems",
                 "The sessions will take too long; run them during lunch without telling parents",
-                "Pupils may feel pressured or say what they think she wants to hear; ask a colleague to run the sessions and collect assent",
-                "There is no risk because the teacher already knows the pupils well",
+                "Pupils may say what she wants to hear; a colleague should run the sessions",
+                "There is little risk, because pupils are more relaxed with a teacher they know well",
               ],
               answer: 2,
               feedback: [
                 "Task difficulty is a design question, not the main ethical risk.",
                 "Running sessions without parental knowledge creates a serious ethical problem.",
-                "Correct: the teacher's authority can undermine voluntary participation and honest feedback.",
+                "Correct: the teacher's authority can undermine voluntary participation and honest feedback, so someone else should run the sessions and collect assent.",
                 "Familiarity is exactly what creates the power dynamic.",
               ],
               explain: "Teacher-researchers hold authority over participants. Distancing the sessions from that authority protects voluntary and honest participation.",
@@ -1244,8 +1250,8 @@ Keep a one-page "school agreement" that both sides sign: dates, participants, lo
             options: [
               "It would bias the SUS scores downwards",
               "It pressures pupils to take part and singles out those who decline",
-              "It makes the sessions harder to schedule",
-              "Break time is not a valuable enough incentive",
+              "It makes the sessions harder to schedule around the school timetable",
+              "Break time is too small an incentive to matter, so it changes nothing",
             ],
             answer: 1,
             feedback: [
@@ -1526,9 +1532,9 @@ In your study plan, justify each method in one sentence that names the research 
               prompt: "What is the strongest concern with this plan?",
               options: [
                 "The test should be unmoderated so pupils behave naturally",
-                "Randomising individuals is always better than randomising classes",
-                "A/B tests should always be run with exactly 5 users per version",
-                "Pupils in the same class influence each other, the sample is small, and a single study like this cannot prove a learning effect",
+                "Randomising individuals is the right choice, since it gives the most comparable groups",
+                "The study should use five pupils per version, as the five-user guideline suggests",
+                "Classmates influence each other and 40 pupils cannot prove a learning effect",
               ],
               answer: 3,
               feedback: [
@@ -1702,17 +1708,19 @@ function usersNeeded(L, target) {
               type: "multi",
               prompt: "Which statements about the five-user guideline are accurate? Select all that apply.",
               options: [
-                "With three distinct user groups, Nielsen suggested about three participants from each group",
-                "Nielsen recommended iterative rounds, such as three rounds of five, rather than one large study",
-                "It is based on a model in which each participant finds, on average, about 31% of problems",
-                "It means five participants are enough to measure a reliable SUS score",
+                "With three distinct user groups, Nielsen suggested about three per group",
+                "Nielsen recommended iterative rounds, such as three rounds of five",
+                "It assumes each participant finds, on average, about 31% of problems",
+                "Five participants are enough for a reliable SUS score or task time",
+                "Nielsen said five users find nearly all problems, so later rounds are rarely needed",
               ],
               answers: [0, 1, 2],
               feedback: [
                 "Yes: his article recommends three per group when there are three or more groups.",
                 "Yes: the point of the article was iteration, testing fixes in later rounds.",
                 "Yes: L = 0.31 was the average discovery rate Nielsen reported.",
-                "No: the model is about finding problems, not measuring metrics.",
+                "No: the five-user model predicts how many problems you find; it says nothing about how many people you need to measure a SUS score or task time.",
+                "No: the model predicts about 85% from five users, and Nielsen argued for further rounds to test the fixes.",
               ],
               explain: "The five-user guideline is a model for discovering problems in one group per round, not a rule for measurement.",
             },
@@ -1881,16 +1889,16 @@ Return \`{ selected, shortfall }\`, where \`selected\` is an array of ids in sel
               type: "single",
               prompt: "Which incentive plan for a study with 9-year-olds is most appropriate?",
               options: [
-                "A small book voucher given to each family for taking part, whether or not the child finishes",
-                "A games console prize draw for children who complete every task",
-                "No incentive is ever appropriate for children",
+                "A small book voucher to each family, whether or not the child finishes",
+                "A games console prize draw, entered by every child who completes all the tasks",
+                "No incentive at all, since any reward could pressure children to take part",
                 "Extra merit points on the school's reward chart for participants",
               ],
               answer: 0,
               feedback: [
                 "Correct: it is proportionate, goes through the family, and does not depend on completion.",
                 "Large, conditional prizes pressure children to continue and undermine withdrawal.",
-                "Small, proportionate thank-yous are acceptable and widely used.",
+                "Small, proportionate thank-yous are acceptable and widely used; what matters is that they do not depend on completion.",
                 "School rewards mix the study with school authority and disadvantage non-participants.",
               ],
               explain: "Incentives should be proportionate, unconditional on completion, and kept separate from school rewards.",
@@ -1919,7 +1927,7 @@ Return \`{ selected, shortfall }\`, where \`selected\` is an array of ids in sel
             prompt: "What is the best response?",
             options: [
               "Test only with teachers, because they can speak for pupils and parents",
-              "Recruit participants from each group, roughly three or four per group, and plan a second round after fixes",
+              "Recruit three or four per group, since the model applies per group, then retest",
               "Recruit 40 participants from each group because usability studies need large samples",
               "Five in total is correct because the rule applies to the whole product",
             ],
@@ -1936,15 +1944,15 @@ Return \`{ selected, shortfall }\`, where \`selected\` is an array of ids in sel
             type: "single",
             prompt: "Why is unmoderated remote testing a poor fit for 6-year-old learners?",
             options: [
-              "Remote tests are illegal with children",
-              "Six-year-olds always perform better when nobody is watching",
-              "They may not read written tasks reliably, can get stuck or upset with no adult present, and their wellbeing cannot be checked",
+              "Unmoderated tools cannot capture think-aloud audio from tablets",
+              "Six-year-olds cannot use touchscreens without an adult holding the device",
+              "They may not read the tasks, and no adult is there if they get stuck or upset",
               "Unmoderated tools cannot record touchscreens",
             ],
             answer: 2,
             feedback: [
-              "Remote sessions with children can be done with an adult present; there is no blanket legal ban.",
-              "Being unobserved does not make young children's data more reliable.",
+              "Many tools capture audio on tablets; the issue is the participants' needs.",
+              "Many six-year-olds use touchscreens independently; the issues are reading, getting stuck and wellbeing.",
               "Correct: data quality and wellbeing both depend on an adult being present.",
               "Many tools can record touchscreens; the issue is the participants' needs.",
             ],
@@ -1968,8 +1976,9 @@ return n;`,
             options: [
               "It can be done on an early prototype",
               "It focuses on learnability for new or occasional users",
-              "It reliably predicts what 7-year-olds will do, so testing becomes unnecessary",
+              "Experts can predict reliably how 7-year-olds will behave",
               "It finds some problems without using children's time",
+              "It measures how satisfied pupils feel with the app",
             ],
             answers: [0, 1, 3],
             feedback: [
@@ -1977,6 +1986,7 @@ return n;`,
               "Yes: walkthroughs ask whether a new user would know what to do at each step.",
               "No: experts are poor predictors of children's behaviour, so testing is still needed.",
               "Yes: inspections protect participants' time for problems only they can reveal.",
+              "No: a walkthrough involves no pupils, so it cannot measure their satisfaction.",
             ],
             explain: "Inspections are an efficient first pass, but they complement rather than replace testing with real users.",
           },
@@ -2144,10 +2154,10 @@ function leadingTerms(scenario, uiLabels) {
               type: "single",
               prompt: "Which task scenario for a teacher is the least leading?",
               options: [
-                "Use the dashboard to see the incomplete list.",
-                "Open the Class Progress page and filter by Incomplete.",
+                "Use the dashboard's incomplete list to find out which pupils have not finished today.",
+                "Open the Class Progress page and filter by Incomplete to see who still needs to finish.",
                 "Quickly and easily check who hasn't finished.",
-                "The lesson has just ended. Find out which pupils still need to finish today's activity.",
+                "The lesson has ended. Find out which pupils still need to finish today's activity.",
               ],
               answer: 3,
               feedback: [
@@ -2274,6 +2284,7 @@ Write the script and guide as one document with clearly marked "read aloud" boxe
                 "Each task scenario",
                 "The think-aloud instructions",
                 "The consent and assent explanation",
+                "Follow-up questions after a participant gets stuck",
               ],
               answers: [1, 2, 3],
               feedback: [
@@ -2281,6 +2292,7 @@ Write the script and guide as one document with clearly marked "read aloud" boxe
                 "Yes: wording changes what participants understand about the goal.",
                 "Yes: different instructions produce different amounts and kinds of talk.",
                 "Yes: participants must all receive the same information about the study.",
+                "No: the lesson treats follow-up questions as flexible, drawing on the neutral prompts listed in the moderator guide.",
               ],
               explain: "Read aloud anything that affects what participants understand or do; keep the rest flexible but neutral.",
             },
@@ -2449,16 +2461,16 @@ Task 4: You want to know how many words you got right today.`,
             type: "single",
             prompt: "Why should the expected path for each task appear in the moderator guide but not on the participant's task card?",
             options: [
-              "Because the expected path is confidential company information",
-              "So observers know what to watch for without revealing the solution to the participant",
-              "Because task cards must fit on one line",
+              "Because the expected path is confidential design information until release",
+              "So observers know what to watch for, without revealing the solution",
+              "So participants are not tempted to rush",
               "So the participant can be marked wrong when they take a different path",
             ],
             answer: 1,
             feedback: [
               "Confidentiality is not the issue; avoiding leading is.",
               "Correct: the path helps observers, but showing it to the participant would lead them.",
-              "Card length is not the reason.",
+              "Rushing is not the issue; showing the path would turn the task into instruction-following.",
               "Other paths can be perfectly valid; the expected path is a reference, not a test.",
             ],
             explain: "Expected paths are observer aids. Showing them to participants would turn the task into instruction-following.",
@@ -2471,6 +2483,7 @@ Task 4: You want to know how many words you got right today.`,
               "Whether the session fits the agreed time slot",
               "Whether the app has any usability problems at all",
               "Whether the recording captures screen and audio",
+              "Whether participants like the app's colour scheme",
             ],
             answers: [0, 1, 3],
             feedback: [
@@ -2478,13 +2491,14 @@ Task 4: You want to know how many words you got right today.`,
               "Yes: timing in schools is fixed and must be tested.",
               "No: finding app problems is the job of the study itself; pilots test the study.",
               "Yes: technology failures are a classic pilot discovery.",
+              "No: opinions about the app are study findings; a pilot tests the study's materials and logistics.",
             ],
             explain: "A pilot tests the study's materials, timing, technology and data capture.",
           },
           {
             type: "fill",
-            prompt: "Once real sessions begin, the team should ____ the study materials so every participant receives the same study.",
-            accept: ["freeze", "lock", "fix"],
+            prompt: "Once real sessions begin, the team should ____ the study materials so they stay unchanged and every participant receives the same study.",
+            accept: ["freeze", "lock", "frozen", "lock down"],
             explain: "Freezing materials keeps sessions comparable. Changes after this point should be rare, recorded and reported.",
           },
           {
@@ -2493,14 +2507,14 @@ Task 4: You want to know how many words you got right today.`,
             prompt: "What is the best revision?",
             options: [
               "Skip the assent explanation to save time",
-              "Keep all tasks but speak faster during the welcome",
-              "Cut to three or four priority tasks, use a short child-friendly rating instead of the full SUS, and add a buffer",
-              "Run the remaining tasks in a second session without telling the school",
+              "Keep all seven tasks but give each a strict two-minute limit to fit the slot",
+              "Cut to three or four priority tasks, use a short child rating and add a buffer",
+              "Run the remaining tasks in a second session next week without asking the school",
             ],
             answer: 2,
             feedback: [
               "Assent is not optional and cannot be cut for time.",
-              "Rushing the welcome harms understanding and consent.",
+              "Rushing every task harms the data and the children's experience, and leaves no buffer for the SUS.",
               "Correct: fewer, well-chosen tasks, an age-appropriate rating and a buffer protect both data and wellbeing.",
               "Extra sessions need the school's agreement and consent.",
             ],
@@ -2651,10 +2665,10 @@ Record a practice session with a colleague and listen back, counting every time 
               type: "single",
               prompt: "A 6-year-old goes silent during tasks despite practice, and only describes colours and pictures when prompted. What is the most suitable adaptation for the next sessions?",
               options: [
-                "Ask the child's teacher to think aloud on the child's behalf",
+                "Ask the child's teacher to sit in and think aloud on the child's behalf",
                 "Prompt every five seconds until the child explains their reasoning",
                 "Switch to an unmoderated remote test so the child feels less observed",
-                "Run paired sessions with two friends, or rely more on observing actions, accepting less individual measurement",
+                "Run paired sessions with friends, or rely more on observing actions",
               ],
               answer: 3,
               feedback: [
@@ -2966,15 +2980,15 @@ Print the assist ladder and the distress steps in the moderator guide and practi
               scenario: "A teacher has been stuck on a task for four minutes, past its three-minute limit. She laughs nervously and says, \"Sorry, I'm hopeless with technology.\"",
               prompt: "What should the facilitator do?",
               options: [
-                "Agree that some teachers find technology hard and suggest training",
-                "Reassure her that the product is being tested, not her, end the task kindly and log it as not completed",
-                "Encourage her to keep trying because she is close",
-                "Show her the answer and record the task as a success",
+                "Agree that some teachers find technology hard, and suggest training afterwards",
+                "Reassure her it is the product being tested, end the task and log it",
+                "Encourage her to keep going, since stopping now would waste the four minutes",
+                "Show her the answer so she can relax, then record the task as a success",
               ],
               answer: 1,
               feedback: [
                 "This blames the participant rather than the product.",
-                "Correct: the time limit has passed, and reassurance protects her dignity and the rest of the session.",
+                "Correct: the time limit has passed, and reassurance protects her dignity and the rest of the session. Log the task as not completed.",
                 "Pushing past the limit increases embarrassment and loses time for other tasks.",
                 "Demonstrating the answer is an A4 assist; the task is not an unassisted success.",
               ],
@@ -2996,10 +3010,10 @@ Print the assist ladder and the distress steps in the moderator guide and practi
             type: "single",
             prompt: "A participant asks, \"Should I press the green one?\" What is the most neutral reply?",
             options: [
-              "\"Yes, that's the one.\"",
-              "\"No, try the blue one.\"",
+              "\"Yes, that's the one. Well spotted.\"",
+              "\"No, try the blue one instead.\"",
               "\"What do you think will happen if you do?\"",
-              "\"Most people press the green one.\"",
+              "\"Most people press the green one, so it's probably right.\"",
             ],
             answer: 2,
             feedback: [
@@ -3017,14 +3031,16 @@ Print the assist ladder and the distress steps in the moderator guide and practi
               "Many young children find concurrent think-aloud difficult",
               "Paired sessions can produce more natural talk",
               "Practising with an unrelated activity first can help",
-              "Retrospective think-aloud adds no risk of reconstructed memories",
+              "Retrospective think-aloud is the best default for 6-year-olds",
+              "Children should practise think-aloud on the app being tested",
             ],
             answers: [0, 1, 2],
             feedback: [
               "Yes: young children often go quiet or describe the screen rather than their reasoning.",
               "Yes: friends talking to each other is often more natural than talking to an adult.",
               "Yes: modelling and practice make the method easier to follow.",
-              "No: explanations given afterwards can be reconstructed rather than accurate.",
+              "No: explanations given afterwards can be reconstructed rather than accurate, and young children find them hard too.",
+              "No: practising on the app itself would expose the tasks; practise on an unrelated activity.",
             ],
             explain: "Adapt think-aloud for children with practice and pairs, and be aware of the limits of retrospective accounts.",
           },
@@ -3430,17 +3446,17 @@ Remember that array index 0 holds item 1, which is an odd item.`,
               type: "single",
               prompt: "A report says: \"The app scored 72 on the SUS, so it is 72% usable.\" What is wrong?",
               options: [
-                "Nothing; SUS scores are percentages",
-                "SUS scores are not percentages; 72 should be interpreted against benchmarks such as the average of about 68",
-                "The score should have been divided by 10",
-                "SUS scores can never be above 70",
+                "Nothing; SUS scores are percentages, so 72% is a fair description",
+                "SUS is not a percentage; compare 72 with benchmarks (about 68)",
+                "The raw score should have been divided by 10 before reporting it as a percentage",
+                "The 72 should be compared with 50, the midpoint of the 0 to 100 scale",
               ],
               answer: 1,
               feedback: [
                 "Brooke's scale produces scores that look like percentages but are not.",
-                "Correct: the 0 to 100 range is a rescaling, not a percentage of usability.",
+                "Correct: the 0 to 100 range is a rescaling, not a percentage of usability, so interpret it against benchmarks such as the average of about 68.",
                 "The ×2.5 rescaling already gives the 0 to 100 range.",
-                "Scores range from 0 to 100, and many products score above 70.",
+                "50 is the midpoint of the range, but the useful comparison is the benchmark average of about 68.",
               ],
               explain: "SUS scores range from 0 to 100 but are not percentages. Interpret them against benchmarks.",
             },
@@ -3647,10 +3663,10 @@ function adjustedWald(successes, n) {
               scenario: "Design A: 4 of 5 pupils completed the task. Design B: 5 of 5 completed it. The adjusted Wald intervals are roughly 36% to 98% for A and 51% to 100% for B.",
               prompt: "What is the most honest conclusion?",
               options: [
-                "B is clearly better because it achieved 100%",
-                "A is better because its interval is wider",
-                "The intervals overlap heavily, so this data cannot show that B has a higher completion rate than A",
-                "The intervals prove both designs will reach 100% with more pupils",
+                "B is better, because 5 of 5 beats 4 of 5 whatever the sample size",
+                "A is better, because its wider interval leaves more room to improve",
+                "The intervals overlap heavily, so B is not shown to be better",
+                "The intervals suggest both designs would reach 100% with more pupils tested",
               ],
               answer: 2,
               feedback: [
@@ -3691,7 +3707,7 @@ function adjustedWald(successes, n) {
             prompt: "Complete the SUS contribution for an item at zero-based index i with response r.",
             language: "javascript",
             code: "sum += i % 2 === 0 ? r - 1 : ____;",
-            accept: ["5 - r", "5-r", "(5 - r)", "(5-r)"],
+            accept: ["5 - r", "5-r", "(5 - r)", "(5-r)", "-r + 5", "-r+5", "4 - (r - 1)"],
             explain: "Index 0 is item 1, an odd (positive) item, so even indexes use r − 1. Odd indexes are even-numbered (negative) items and use 5 − r.",
           },
           {
@@ -3711,10 +3727,10 @@ function adjustedWald(successes, n) {
             type: "single",
             prompt: "Why should you not average success levels coded as 1, 0.66, 0.33 and 0?",
             options: [
-              "Averaging is fine as long as there are at least five participants",
-              "Averages can only be computed for SUS scores",
-              "The numbers would need to be multiplied by 2.5 first",
-              "The levels are labels with unequal, unknown gaps, so their average has no clear meaning and hides how many failed",
+              "Averaging is fine as long as at least five participants were tested per level",
+              "Averages are valid only for questionnaire scores such as the SUS, not task data",
+              "The numbers would need to be multiplied by 2.5 first, as with SUS scores",
+              "They are labels with unequal gaps, and an average hides how many failed",
             ],
             answer: 3,
             feedback: [
@@ -3730,10 +3746,10 @@ function adjustedWald(successes, n) {
             scenario: "Eight teachers give a mean SUS of 75.3 with a 95% confidence interval of 67.1 to 83.5. A manager wants the report headline to say \"Teachers rate the app above average.\"",
             prompt: "What is the most accurate headline?",
             options: [
-              "\"Teachers' mean SUS was 75 (n = 8; 95% CI 67 to 84), which is consistent with average to good perceived usability\"",
-              "\"Teachers rate the app above average (SUS 75.3)\"",
+              "\"Mean SUS 75 (n = 8; 95% CI 67 to 84): average to good perceived usability\"",
+              "\"Teachers rate the app above average (SUS 75.3, well above the 68 benchmark)\"",
               "\"Teachers rate the app 75% usable\"",
-              "\"SUS results are meaningless with eight teachers\"",
+              "\"SUS results are meaningless with eight teachers, so no headline is possible\"",
             ],
             answer: 0,
             feedback: [
@@ -4049,14 +4065,14 @@ Return an array of \`{ id, frequency, impact, priority, blocker }\`, sorted by p
               type: "single",
               prompt: "Why does this course separate impact from frequency rather than multiplying Nielsen severity by frequency?",
               options: [
-                "Multiplying numbers is not allowed in usability analysis",
-                "Frequency is never relevant to prioritisation",
-                "Nielsen severity already includes frequency, so multiplying by frequency again would count it twice",
-                "Nielsen severity cannot be used for educational apps",
+                "Impact already depends on frequency, so multiplying is redundant",
+                "Frequency matters less than impact, so it should be left out of priority",
+                "Severity already includes frequency, so it would count twice",
+                "Nielsen severity was designed for websites and does not suit educational apps",
               ],
               answer: 2,
               feedback: [
-                "Simple scoring rules are fine if they are stated and do not double count.",
+                "In this course impact and frequency are separate factors; the double count comes from Nielsen severity, which already includes frequency.",
                 "Frequency matters, which is why it is one of the two factors.",
                 "Correct: separating impact and frequency avoids weighting frequency twice.",
                 "The severity scale is widely used for educational apps; this is about combining scores.",
@@ -4195,8 +4211,8 @@ Add an "access and inclusion" section to your study plan: which access needs and
               options: [
                 "Not at all, because one participant is an outlier",
                 "As evidence that the app is accessible because most pupils succeeded",
-                "As a low-priority issue because only 1 of 9 participants was affected",
-                "As a blocker for screen-reader users, reported separately, with a recommendation to fix labels and test with more screen-reader users",
+                "As a low-priority issue, because only 1 of 9 participants was affected in testing",
+                "A blocker for screen-reader users: report it separately and retest with more",
               ],
               answer: 3,
               feedback: [
@@ -4329,10 +4345,10 @@ Present the summary page and the top clips in a short meeting with the people wh
               type: "single",
               prompt: "A parent consented to a recording for \"internal team use only\". A product manager wants the clip of the child for a public conference talk. What should happen?",
               options: [
-                "Do not use the clip publicly; use a transcript excerpt or anonymised description instead, or seek fresh consent",
-                "Blur the child's face and use the clip anyway",
+                "Do not use it publicly; use a transcript or seek fresh consent",
+                "Blur the child's face and voice, then use the clip at the conference",
                 "Use the clip because it is very persuasive",
-                "Use the clip if the child's name is not mentioned",
+                "Use the clip, provided the child's name and school are not shown or spoken",
               ],
               answer: 0,
               feedback: [
@@ -4481,31 +4497,31 @@ Revising only the code exercises and skipping ethics. In a real study, an ethics
             ],
             answer: 2,
             feedback: [
-              "That is 0.",
-              "That is 4.",
+              "That describes a rating of 0.",
+              "That describes a rating of 4, a catastrophe.",
               "Correct: 3 is a major problem with high priority.",
-              "That is 1.",
+              "That describes a rating of 1, a cosmetic problem.",
             ],
             explain: "The scale runs 0 (not a problem), 1 (cosmetic), 2 (minor), 3 (major) and 4 (catastrophe).",
           },
           {
             type: "fill",
             prompt: "A finding affects 3 unique participants out of 5 and has a worst impact of 4. Using priority = impact × frequency, its priority is ____.",
-            accept: ["2.4"],
+            accept: ["2.4", "2.40"],
             explain: "Frequency is 3 ÷ 5 = 0.6, and 4 × 0.6 = 2.4. With impact 4, it is also flagged as a blocker.",
           },
           {
             type: "multi",
             prompt: "Which practices include assistive-technology users well? Select all that apply.",
             options: [
-              "Using a blindfolded team member instead of recruiting blind participants",
+              "Having a blindfolded team member stand in for blind participants",
               "Reporting assistive-technology findings separately as well as combined",
               "Agreeing a pause-to-comment approach with screen-reader users",
               "Letting participants use their own devices and settings",
             ],
             answers: [1, 2, 3],
             feedback: [
-              "No: simulation is not a substitute for experienced users.",
+              "No: a sighted person in a blindfold experiences novelty, not the way experienced screen-reader users work; recruit blind participants.",
               "Yes: separate reporting stops severe barriers being diluted.",
               "Yes: talking over speech output is hard, so adapt think-aloud.",
               "Yes: unfamiliar set-ups test the equipment, not the app.",
@@ -4514,11 +4530,11 @@ Revising only the code exercises and skipping ethics. In a real study, an ethics
           },
           {
             type: "order",
-            prompt: "Put these analysis and reporting steps in order.",
+            prompt: "Put these steps of an inductive (bottom-up) analysis and its reporting in order.",
             items: [
               "Write one observation per note with participant, task and timestamp",
               "Group notes into themes with affinity mapping",
-              "Apply a codebook and count unique participants per theme",
+              "Turn the themes into a codebook and count unique participants per theme",
               "Rate impact and severity, then rank findings by a stated rule",
               "Write the report with evidence and recommendations",
               "Track fixes and retest",
@@ -4531,9 +4547,9 @@ Revising only the code exercises and skipping ethics. In a real study, an ethics
             prompt: "Which recommendation is best supported by the evidence?",
             options: [
               "Replace the icon with a 48-pixel orange button in the top right corner",
-              "Improve the audio quality of the spoken words",
-              "Remove audio entirely because learners did not use it",
-              "Add a visible, labelled replay control next to each word, and retest the task with new learners",
+              "Improve the audio quality of the spoken words, as the report says",
+              "Remove audio entirely, because four of five learners did not use it",
+              "Add a labelled replay control by each word, then retest",
             ],
             answer: 3,
             feedback: [
@@ -4572,7 +4588,34 @@ Revising only the code exercises and skipping ethics. In a real study, an ethics
 
 Whichever route you take, record screen and audio only, never webcam video, use participant codes instead of names, and set a deletion date for recordings.
 
-**Deliverables.** A research plan; consent materials (an information sheet and consent form, plus an assent script if minors take part); a task script with moderator guide; a data sheet (CSV or JSON) with one row per participant per task; JavaScript that computes SUS scores, task success levels, median times, confidence intervals and a ranked list of findings; and a findings report with severity-rated findings and prioritised recommendations.`,
+**Deliverables.** A research plan; consent materials (an information sheet and consent form, plus an assent script if minors take part); a task script with moderator guide; a data sheet (CSV or JSON) with one row per participant per task; JavaScript that computes SUS scores, task success levels, median times, confidence intervals and a ranked list of findings; and a findings report with severity-rated findings and prioritised recommendations.
+
+**Loading your data sheet.** Keep one row per participant per task, with the columns your summary code needs, for example:
+
+\`\`\`text
+participant,taskId,level,seconds,seq
+P01,find-homework,success,48,6
+P01,submit-quiz,assisted,131,3
+P02,find-homework,minor-issue,75,5
+\`\`\`
+
+If you save it as JSON (an array of objects), \`JSON.parse(text)\` gives you the rows directly. For a simple CSV like this one, with no commas or quotes inside cells, split it yourself and convert the number columns:
+
+\`\`\`javascript
+function parseSimpleCsv(text) {
+  const [header, ...rows] = text.trim().split(/\\r?\\n/);
+  const columns = header.split(",");
+  return rows.map((row) => {
+    const cells = row.split(",");
+    const record = Object.fromEntries(columns.map((name, i) => [name, cells[i]]));
+    record.seconds = Number(record.seconds);
+    record.seq = Number(record.seq);
+    return record;
+  });
+}
+\`\`\`
+
+Notes and quotes often contain commas, so keep them in a separate file, or use JSON, rather than in this sheet.`,
     requirements: [
       "The research plan states at least two specific research questions, the user group, participant criteria, method with justification, classroom or usage conditions, and the sample size with its limits",
       "Consent materials cover purpose, activities, recording, data use, retention and deletion date, the right to withdraw at any time, and separate options for recording and clip use",
@@ -4727,9 +4770,9 @@ Whichever route you take, record screen and audio only, never webcam video, use 
         scenario: "A vocabulary app has very high task success and SUS scores in a usability study with ten learners. The sales team wants to advertise that \"the app is proven to improve vocabulary\".",
         prompt: "What is the most accurate response?",
         options: [
-          "The study shows the app is usable, not that it improves vocabulary; that needs a separate learning evaluation",
-          "The claim is fine because high usability always leads to learning",
-          "The claim needs only five more participants to be proven",
+          "It shows usability, not learning; that needs a separate learning evaluation",
+          "The claim is fine, because learners who succeed at tasks are also learning words",
+          "The claim needs a larger usability study, with at least 40 learners, to be proven",
           "The claim is fine if the SUS score is above 68",
         ],
         answer: 0,
@@ -4762,6 +4805,7 @@ Whichever route you take, record screen and audio only, never webcam video, use 
           "What will be recorded and how it will be used and kept",
           "What the participant will be asked to do and for how long",
           "A promise that the participant's results will be shared with their teacher",
+          "The hypotheses the team hopes the study will confirm",
         ],
         answers: [0, 1, 2],
         feedback: [
@@ -4769,6 +4813,7 @@ Whichever route you take, record screen and audio only, never webcam video, use 
           "Yes: data use, storage and retention are part of informed consent.",
           "Yes: participants must know what they are agreeing to do.",
           "No: sharing results with a teacher could create pressure and is not a consent requirement.",
+          "No: participants need the purpose of the study, but sharing the team's hypotheses can bias how they behave.",
         ],
         explain: "Informed consent covers purpose, activities, recording and data use, risks and the freedom to withdraw.",
       },
@@ -4776,7 +4821,7 @@ Whichever route you take, record screen and audio only, never webcam video, use 
         type: "single",
         prompt: "During a session, a child discloses something suggesting they are at risk of harm. Which action is correct?",
         options: [
-          "Keep it confidential because research data must always be confidential",
+          "Keep it confidential, because research participants are promised confidentiality",
           "Note it in the session log for the report",
           "Do not promise secrecy; report it to the school's safeguarding lead following its procedure",
           "Ask detailed questions to establish the facts",
@@ -4788,7 +4833,7 @@ Whichever route you take, record screen and audio only, never webcam video, use 
           "Correct: confidentiality has limits when a child may be at risk.",
           "Investigating is not the researcher's role.",
         ],
-        explain: "Listen, do not investigate, do not promise secrecy, and report through the school's safeguarding procedure.",
+        explain: "If anyone is in immediate danger, call emergency services. Otherwise, listen, do not investigate, do not promise secrecy, and report through the school's safeguarding procedure, following local law.",
       },
       {
         type: "fill",
@@ -4801,10 +4846,10 @@ Whichever route you take, record screen and audio only, never webcam video, use 
         scenario: "A study needs teachers spread across many regions to test a simple settings task, and pupils aged 6 to 7 to test starting an activity.",
         prompt: "Which method plan fits best?",
         options: [
-          "An A/B test with both groups",
+          "An A/B test with both groups, comparing two versions of the app",
           "Moderated in-person sessions for teachers only, and ask teachers about the pupils",
-          "Unmoderated remote sessions for both groups to save money",
-          "Unmoderated remote sessions for the teachers, and moderated in-person sessions for the pupils",
+          "Unmoderated remote sessions for both groups, to save travel money",
+          "Unmoderated remote for teachers, moderated in person for pupils",
         ],
         answer: 3,
         feedback: [
@@ -4862,7 +4907,7 @@ You want to know which pupils still need to finish.`,
         prompt: "Complete the SUS calculation after the contributions have been summed.",
         language: "javascript",
         code: "const score = sum * ____;",
-        accept: ["2.5"],
+        accept: ["2.5", "5/2", "2.50"],
         explain: "The ten contributions (each 0 to 4) sum to between 0 and 40; multiplying by 2.5 rescales to 0 to 100.",
       },
       {
@@ -4888,17 +4933,17 @@ You want to know which pupils still need to finish.`,
         type: "single",
         prompt: "Why should theme frequency be counted in unique participants rather than notes?",
         options: [
-          "Because it makes every finding look more frequent",
-          "Because the SUS requires it",
-          "So that one participant who generated many notes cannot dominate the analysis",
-          "Because notes are always unreliable",
+          "Because counting participants makes every finding look more frequent",
+          "Because SUS scoring requires one value per participant per task",
+          "So that one person's many notes cannot dominate the analysis",
+          "Because notes vary in length, so counting them is inconsistent",
         ],
         answer: 2,
         feedback: [
           "Counting participants usually gives lower, more honest frequencies.",
           "SUS scoring is unrelated to theme counts.",
           "Correct: frequency describes how many people were affected.",
-          "Notes are the evidence; the issue is how they are counted.",
+          "Notes are the evidence; the issue is that one person can produce many of them.",
         ],
         explain: "Frequency answers how many people a problem affected, so each participant counts once.",
       },
@@ -4908,14 +4953,14 @@ You want to know which pupils still need to finish.`,
         options: [
           "Offering consent materials in easy-read and screen-reader-friendly formats",
           "Letting participants use their own devices and settings",
-          "Comparing assistive-technology users' task times directly with other participants' times",
+          "Comparing assistive-technology users' raw task times with everyone else's",
           "Recruiting several users of each assistive technology the research question covers",
         ],
         answers: [0, 1, 3],
         feedback: [
           "Yes: the consent process must itself be accessible.",
           "Yes: familiar set-ups test the app rather than the equipment.",
-          "No: raw time comparisons are unfair and misleading.",
+          "No: raw task times are not comparable between assistive-technology users and others; allow more time and do not compare them directly.",
           "Yes: one participant cannot represent every user of an assistive technology.",
         ],
         explain: "Inclusive studies recruit enough disabled participants, provide accessible materials and adapt sessions and measures.",

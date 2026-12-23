@@ -8,7 +8,7 @@ export default {
     "Learn to measure how code scales, choose between lists, linked lists, stacks, queues, hash tables, trees and graphs, and implement classic searching, sorting and graph algorithms in Python.",
   description: `Two programs can give the same answer and still differ by hours of running time once the data grows. This course teaches you to see that difference before it happens: to count the work an algorithm does, describe its growth with Big-O notation, and pick the data structure that makes the common operations cheap.
 
-You will work through the structures every programmer meets: dynamic arrays, linked lists, stacks, queues, hash tables, binary search trees and graphs. Alongside them you will implement the classic algorithms: linear and binary search, selection, insertion, merge and quick sort, recursion with memoisation, and breadth-first search. Each lesson explains *why* an approach costs what it does, corrects a common misconception, and ends with Python code you write and test in the browser.
+You will work through the structures every programmer meets: dynamic arrays, linked lists, stacks, queues, hash tables, binary search trees and graphs. Alongside them you will trace the classic algorithms (linear and binary search; selection, insertion, merge and quick sort) and implement several yourself: binary search, insertion sort, merging, memoised recursion, a binary search tree, breadth-first search and Dijkstra's algorithm. Each lesson explains *why* an approach costs what it does and corrects a common misconception. Most lessons end with Python code you write and test in the browser; the rest use a classification exercise or an interactive lab.
 
 The capstone asks you to solve one realistic problem two ways, measure both, and explain the results with complexity analysis.`,
   school: "cs",
@@ -33,7 +33,7 @@ The capstone asks you to solve one realistic problem two ways, measure both, and
   ],
   prerequisites: {
     courses: ["python-for-beginners"],
-    knowledge: ["Write Python functions with loops, conditionals, lists and dictionaries", "Comfortable with basic algebra such as n squared and halving"],
+    knowledge: ["Write Python functions with loops, conditionals, lists and dictionaries", "Read a simple class with __init__ and self (the course explains classes, lambda and decorators briefly where they first appear)", "Comfortable with basic algebra such as n squared and halving"],
   },
   resources: [
     { title: "TimeComplexity (Python wiki)", url: "https://wiki.python.org/moin/TimeComplexity", note: "Costs of operations on Python's built-in list, deque, set and dict" },
@@ -224,7 +224,7 @@ To find the Big-O class of a step count, apply two rules:
 
 So n(n - 1) / 2 is **O(n²)**, read as "order n squared". The count 3n + 20 is **O(n)**. A fixed 7 steps, whatever the input, is **O(1)**, or "constant time".
 
-Formally, saying an algorithm is O(f(n)) means its cost is *at most* a constant multiple of f(n) once n is large enough. It is an upper bound. In everyday conversation, programmers use it to mean the tightest bound they know, and that is how this course uses it.
+Formally, saying an algorithm is O(f(n)) means its cost is *at most* a constant multiple of f(n) once n is large enough. It is an upper bound. In everyday conversation, programmers use it to mean the tightest bound they know, and that is how this course uses it. Textbooks have two companion symbols. **Ω(f(n))** (big-Omega) is a lower bound: the cost is *at least* a constant multiple of f(n) for large n. **Θ(f(n))** (big-Theta) means both at once, so the cost grows exactly like f(n) up to constant factors; when programmers say "O" for the tightest bound, Θ is what they strictly mean.
 
 ## The common classes
 
@@ -320,14 +320,14 @@ The right habit is to choose the right growth class first, then measure if const
                 "It describes how cost grows as the input grows",
                 "An O(1) operation always finishes in under a millisecond",
                 "For small inputs, an O(n²) method can be faster than an O(n log n) one",
-                "Changing the base of a logarithm does not change the Big-O class",
+                "O(n log n) and O(n) are the same class because log n grows slowly",
               ],
-              answers: [0, 2, 3],
+              answers: [0, 2],
               feedback: [
                 "True: Big-O is about growth with n.",
                 "False: O(1) means the cost doesn't grow with n. The constant itself can be large.",
                 "True: constant factors can dominate when n is small.",
-                "True: logs in different bases differ only by a constant multiplier.",
+                "False: log n keeps growing, so n log n outgrows n. Only constant factors are dropped.",
               ],
               explain: "Big-O describes growth, not absolute speed, so constant factors and small inputs can still change which method is faster in practice.",
             },
@@ -499,6 +499,198 @@ The starter looks as if it works, but it doesn't change the caller's list at all
             "You can often trade memory for time, for example by remembering seen values in a set.",
           ],
         },
+        {
+          id: "measuring-fairly",
+          title: "Measuring running time fairly",
+          objectives: [
+            "Time a function with time.perf_counter, timing only the work you care about",
+            "Reduce noise with a fixed random seed and the minimum of several runs",
+            "Read the ratios between doubling input sizes to recognise O(n) and O(n²) growth",
+            "Check two versions of a function agree with assert before comparing their speed",
+          ],
+          body: `Complexity analysis predicts how cost grows. A **benchmark** checks that prediction on a real machine. Done carelessly, a benchmark measures noise: other programs, the time it took to build the input, or the cost of printing. This lesson shows how to measure fairly and how to read what you measure.
+
+## Time the work, and only the work
+
+\`time.perf_counter()\` returns a reading, in seconds, from the highest-resolution clock Python can use. The reading itself means nothing; the Python documentation says only the difference between two calls is valid. So read it just before and just after the call you care about, and subtract:
+
+\`\`\`python
+start = time.perf_counter()
+f(data)
+elapsed = time.perf_counter() - start
+\`\`\`
+
+Build the input *before* you start the clock, and don't print inside the timed part. Generating data and writing to the screen take time that has nothing to do with the algorithm.
+
+## Repeat, and keep the minimum
+
+Time the same call three times and you will get three different numbers. Other programs, the operating system and Python's own memory management all add delays, and those delays only ever make a run slower. The first run is often slower still, because nothing is warmed up yet. So run each measurement several times and keep the **minimum**: it is the run least disturbed by noise. Python's \`timeit\` documentation gives the same advice: the lowest value is a lower bound for how fast your machine can run the code, and higher values are usually caused by other processes interfering.
+
+## Fix the input
+
+Call \`random.seed(1)\` (any fixed number works) before generating data. Every run then uses exactly the same input, and so does every function you compare. Choose input that matches the case you want to measure. For a duplicate check, a list of distinct values is the worst case, because the search never stops early.
+
+## Double the size and read the ratios
+
+One timing tells you little: is 0.04 seconds fast or slow? The *growth* tells you the class. Time sizes that double, such as 1,000, 2,000, 4,000 and 8,000, and divide each time by the one before:
+
+- a ratio near 2 means the time doubles when n doubles: O(n);
+- a ratio near 4 means doubling n quadruples the time: O(n²);
+- a ratio near 1 means the cost does not grow with n: O(1).
+
+This benchmark compares the all-pairs duplicate check from the first lesson with a version that remembers seen values in a set:
+
+\`\`\`python
+import random
+import time
+
+def has_duplicate_pairs(items):          # O(n²): compares every pair
+    for i in range(len(items)):
+        for j in range(i + 1, len(items)):
+            if items[i] == items[j]:
+                return True
+    return False
+
+def has_duplicate_set(items):            # O(n) on average: one pass with a set
+    seen = set()
+    for x in items:
+        if x in seen:
+            return True
+        seen.add(x)
+    return False
+
+def best_time(f, data, repeats=3):
+    times = []
+    for _ in range(repeats):
+        start = time.perf_counter()
+        f(data)
+        times.append(time.perf_counter() - start)
+    return min(times)
+
+assert has_duplicate_pairs([3, 1, 3]) == has_duplicate_set([3, 1, 3]) == True
+assert has_duplicate_pairs([]) == has_duplicate_set([]) == False
+
+random.seed(1)
+previous = None
+for n in [1000, 2000, 4000, 8000]:
+    data = random.sample(range(10 * n), n)   # n distinct values: the worst case
+    row = (best_time(has_duplicate_pairs, data), best_time(has_duplicate_set, data))
+    if previous:
+        print(n, f"pairs ratio {row[0] / previous[0]:.1f}", f"set ratio {row[1] / previous[1]:.1f}")
+    previous = row
+\`\`\`
+
+On one laptop, the pairs version's ratios were 4.7, 4.2 and 4.0, and the set version's were 2.2, 2.2 and 1.9. Your times will differ, but the pattern of about 4 against about 2 should not. Ratios wobble because of noise, and very short timings wobble most. Look at the trend over several doublings, and pick sizes large enough that each timing takes at least a few milliseconds.
+
+The ratios also let you estimate. If an O(n²) function takes 0.7 seconds on 8,000 items, 16,000 items should take about 4 × 0.7 = 2.8 seconds, and 32,000 items about 4 × 2.8 ≈ 11 seconds. Each doubling multiplies the time by the ratio again.
+
+## Check correctness before speed
+
+A fast function that returns the wrong answer is worthless. Before timing anything, write tests with \`assert\`: \`assert f(x) == expected\` does nothing when the two match and stops the program with an \`AssertionError\` when they don't. When you have two versions of the same function, assert that they agree on hand-written edge cases, such as an empty list, and on random inputs, as the example does before it times anything.`,
+          keyTerms: [
+            { term: "Benchmark", definition: "A measurement of how long code takes to run on real input, used to check predictions about its cost." },
+            { term: "time.perf_counter", definition: "Python's high-resolution clock for timing short durations; only the difference between two readings is meaningful." },
+            { term: "Doubling ratio", definition: "The time at one input size divided by the time at half that size: about 2 for O(n), about 4 for O(n²)." },
+          ],
+          exercise: {
+            type: "code",
+            language: "python",
+            title: "Benchmark helpers",
+            prompt: `Write two helpers for your own benchmarks.
+
+- \`best_time(f, data, repeats=3)\` calls \`f(data)\` exactly \`repeats\` times, timing each call with \`time.perf_counter()\`, and returns the **smallest** elapsed time.
+- \`doubling_ratios(times)\` takes a list of times measured at sizes that double, and returns a list of each time divided by the time before it, rounded to 1 decimal place. A list with fewer than two times gives \`[]\`.`,
+            starter: `import time
+
+
+def best_time(f, data, repeats=3):
+    start = time.perf_counter()
+    f(data)
+    return time.perf_counter() - start
+
+
+def doubling_ratios(times):
+    return []
+`,
+            solution: `import time
+
+
+def best_time(f, data, repeats=3):
+    times = []
+    for _ in range(repeats):
+        start = time.perf_counter()
+        f(data)
+        times.append(time.perf_counter() - start)
+    return min(times)
+
+
+def doubling_ratios(times):
+    return [round(times[i] / times[i - 1], 1) for i in range(1, len(times))]
+`,
+            tests: [
+              { name: "quadratic-looking times give ratios of 4", check: "doubling_ratios([1.0, 4.0, 16.0, 64.0]) == [4.0, 4.0, 4.0]" },
+              { name: "ratios are rounded to 1 decimal place", check: "doubling_ratios([0.5, 1.0, 2.1]) == [2.0, 2.1]" },
+              { name: "fewer than two times gives an empty list", check: "doubling_ratios([0.3]) == [] and doubling_ratios([]) == []" },
+              { name: "calls the function exactly repeats times", check: "(lambda calls: (best_time(lambda d: calls.append(d), 'x', 5), len(calls))[1])([]) == 5" },
+              { name: "uses 3 repeats by default", check: "(lambda calls: (best_time(lambda d: calls.append(d), 'x'), len(calls))[1])([]) == 3" },
+              { name: "returns the fastest run, not the first", check: "(lambda calls: best_time(lambda d: (calls.append(1), time.sleep(0.05 if len(calls) == 1 else 0)), None, 3))([]) < 0.04" },
+            ],
+            hints: [
+              "In best_time, collect each elapsed time in a list inside a for loop that runs repeats times, then return min() of the list.",
+              "In doubling_ratios, loop over i from 1 to len(times) - 1 and divide times[i] by times[i - 1].",
+              "round(x, 1) rounds to one decimal place.",
+            ],
+          },
+          check: [
+            {
+              type: "scenario",
+              scenario: "A benchmark prints the minimum of three runs at each size: 1,000 items 0.02 s; 2,000 items 0.08 s; 4,000 items 0.33 s; 8,000 items 1.30 s.",
+              prompt: "What growth do these timings suggest?",
+              options: [
+                "O(n²), because each doubling multiplies the time by about 4",
+                "O(n), because the time goes up whenever n goes up",
+                "O(n log n), because the ratios settle just above 2",
+                "O(2ⁿ), because the time roughly doubles twice per step",
+              ],
+              answer: 0,
+              feedback: [
+                "Correct: 0.08 / 0.02 = 4, 0.33 / 0.08 ≈ 4.1 and 1.30 / 0.33 ≈ 3.9, so doubling n quadruples the time.",
+                "Growth alone doesn't make it O(n). Linear time would only double when n doubles, giving ratios near 2.",
+                "The ratios here are about 4, not just above 2, so the growth is faster than n log n.",
+                "Exponential time would square, not quadruple, as n doubles. A steady ratio of 4 per doubling is the signature of n².",
+              ],
+              explain: "Divide each time by the previous one. Ratios near 2 suggest O(n); ratios near 4 suggest O(n²).",
+            },
+            {
+              type: "single",
+              prompt: "Why do careful benchmarks keep the minimum of several runs rather than the first run?",
+              options: [
+                "Noise only makes runs slower, so the fastest is the least disturbed",
+                "The first run is the most accurate one, so repeats only add noise",
+                "The minimum hides the slowest inputs, so the algorithm looks fairer",
+                "Python's clock needs several calls before it starts counting time",
+              ],
+              answer: 0,
+              feedback: [
+                "Correct: other processes and warm-up add delay but never remove it, so the minimum is closest to the code's own cost.",
+                "The first run is often the slowest, because nothing is warmed up yet. Repeating gives you more chances at an undisturbed run.",
+                "Every repeat uses the same input, so the minimum hides noise, not difficult inputs.",
+                "perf_counter works from the first call. Its absolute value is meaningless, but the difference between two readings is valid straight away.",
+              ],
+              explain: "Delays from other programs and from warm-up can only add time, so the smallest of several identical runs is the best estimate.",
+            },
+          ],
+          takeaways: [
+            "Time only the call you care about with time.perf_counter; build input first and don't print inside the timed part.",
+            "Fix the input with random.seed, repeat each measurement and keep the minimum.",
+            "Doubling the input and reading the time ratios reveals the growth class: about 2 for O(n), about 4 for O(n²).",
+            "Check two versions agree with assert before comparing their speed.",
+          ],
+          resources: [
+            { title: "time.perf_counter (Python docs)", url: "https://docs.python.org/3/library/time.html#time.perf_counter", note: "The high-resolution clock used for timing short durations" },
+            { title: "timeit: measure execution time of small code snippets (Python docs)", url: "https://docs.python.org/3/library/timeit.html", note: "Explains why the minimum of repeated timings is the number to use" },
+          ],
+        },
       ],
       assessment: {
         passMark: 0.7,
@@ -549,6 +741,7 @@ The starter looks as if it works, but it doesn't change the caller's list at all
               "The function is O(n), because there is only one visible loop",
               "Turning other_list into a set before the loop would make the function O(n) on average",
               "The `in` check on a list may scan every element",
+              "Sorting other_list first makes `in` use binary search automatically",
             ],
             answers: [0, 2, 3],
             feedback: [
@@ -556,6 +749,7 @@ The starter looks as if it works, but it doesn't change the caller's list at all
               "False: `in` on a list hides a second loop.",
               "True: set membership is O(1) on average, so the loop becomes O(n) on average, plus O(n) to build the set.",
               "True: list membership checks items one by one until it finds a match.",
+              "False: `in` on a list scans item by item even when the list is sorted. Binary search needs bisect.",
             ],
             explain: "Hidden loops count. `x in some_list` is O(n), while `x in some_set` is O(1) on average.",
           },
@@ -626,6 +820,10 @@ In CPython, the standard Python interpreter, a list is an array of **references*
 A plain array has a fixed size. A Python list is a **dynamic array**: it reserves some spare capacity, and when that runs out it allocates a bigger block and copies every reference across.
 
 Copying n references is O(n), so a single \`append\` can occasionally be slow. But because the capacity grows in proportion to the list's current size, those copies happen rarely, and their cost spread over all the appends is a constant per append. We say \`append\` is **amortised O(1)**: any long sequence of n appends takes O(n) time in total.
+
+Here is the arithmetic for an array that starts with room for 1 item and doubles whenever it fills. To reach 16 items it resizes at sizes 1, 2, 4 and 8, copying 1 + 2 + 4 + 8 = **15** references in total. Each sum like this is one less than the next power of two, so the copies for n appends are always fewer than n. Add the n writes of the new items themselves and the total work stays below 2n: O(n) for n appends, a constant per append.
+
+CPython grows more gently than doubling. Watching \`sys.getsizeof\` on a growing list shows each resize adding about one eighth, a factor of about 1.125. The argument is the same: the copies still form a geometric series, so their total is still a constant multiple of n. The constant is just larger.
 
 ## Shifting: the hidden cost of the front and middle
 
@@ -730,6 +928,12 @@ The starter uses repeated \`remove\`. It is O(n²) in the worst case, and it als
               accept: ["amortised", "amortized"],
               explain: "Resizes copy every element, but they happen rarely enough that the average cost per append stays constant.",
             },
+            {
+              type: "fill",
+              prompt: "An array starts with room for 1 item and doubles its capacity whenever it is full. While you append 32 items, it copies ____ references in total during resizes.",
+              accept: ["31", "thirty-one", "thirty one"],
+              explain: "It resizes when it holds 1, 2, 4, 8 and 16 items, copying 1 + 2 + 4 + 8 + 16 = 31 references: fewer than the 32 appends, which is why append is amortised O(1).",
+            },
           ],
           takeaways: [
             "Arrays store items contiguously, so indexing is O(1) arithmetic.",
@@ -764,6 +968,10 @@ head = Node(3, Node(7, Node(9)))
 \`\`\`
 
 The variable \`head\` refers to the first node. The last node's \`next\` is \`None\`, which marks the end. Nothing else records the list's length or the positions of the nodes. To get anywhere, you follow the links from the head.
+
+:::tip Python you need here: classes
+\`class Node:\` defines a new kind of object. \`__init__\` runs when you create one, as in \`Node(3)\`. Its first parameter, \`self\`, is the new object, so \`self.value = value\` stores the value on that node. Any other function defined inside a class (a **method**) also receives the object as \`self\`, and you read its data with a dot, as in \`head.value\` or \`head.next\`.
+:::
 
 ## Traversal and indexing are O(n)
 
@@ -904,10 +1112,10 @@ def reverse(head):
               scenario: "You have a linked list of 1,000,000 song titles and a reference to its head. A user asks to insert a new song after the 600,000th song.",
               prompt: "What is the cost of this insertion?",
               options: [
-                "O(n): walking to the 600,000th node dominates, then relinking is O(1)",
-                "O(1): linked lists always insert in constant time",
-                "O(n): every later node must shift one place",
-                "O(log n): you can jump halfway each time",
+                "O(n): reaching the node dominates; relinking is O(1)",
+                "O(1), because a linked list inserts by relinking two references",
+                "O(n), because all later nodes shift one place to make room",
+                "O(log n), because you can jump halfway along the list each time",
               ],
               answer: 0,
               feedback: [
@@ -1097,10 +1305,10 @@ The starter only counts brackets, so it wrongly accepts strings such as \`"(]"\`
             scenario: "A web service keeps incoming requests in a Python list. Workers take the oldest request with `requests.pop(0)`. Under heavy load, with 200,000 waiting requests, the service slows dramatically.",
             prompt: "What is the best fix?",
             options: [
-              "Store the requests in a collections.deque and take them with popleft()",
-              "Take requests with requests.pop() instead",
-              "Sort the list before each pop(0)",
-              "Use a linked list you write yourself in pure Python",
+              "Store them in a collections.deque and use popleft()",
+              "Take requests with requests.pop(), which is O(1)",
+              "Sort the list before each pop(0) to find the oldest faster",
+              "Replace the list with a linked list you write in pure Python",
             ],
             answer: 0,
             feedback: [
@@ -1115,10 +1323,10 @@ The starter only counts brackets, so it wrongly accepts strings such as \`"(]"\`
             type: "single",
             prompt: "Why is `items[i]` O(1) for a Python list?",
             options: [
-              "The position of slot i is computed directly from the start address and i",
-              "Python caches the most recently used items",
-              "Lists are always short",
-              "Python searches from both ends at once",
+              "Slot i's address is computed from the start address and i",
+              "Python caches recently used items, so repeat reads are fast",
+              "Lists stay short enough that scanning to i takes constant time",
+              "Python searches from both ends at once, meeting in the middle",
             ],
             answer: 0,
             feedback: [
@@ -1134,14 +1342,14 @@ The starter only counts brackets, so it wrongly accepts strings such as \`"(]"\`
             prompt: "Which operations are O(1) for a singly linked list when you already hold the relevant node? Select all that apply.",
             options: [
               "Insert a new node after the node you hold",
-              "Delete the node after the node you hold",
+              "Remove the last node, given only the head",
               "Add a new node at the front, given the head",
               "Read the value 1,000 nodes further along",
             ],
-            answers: [0, 1, 2],
+            answers: [0, 2],
             feedback: [
               "Yes: two references change, and nothing moves.",
-              "Yes: node.next = node.next.next unlinks it.",
+              "No: you must walk to the second-to-last node to unlink the last one, which is O(n).",
               "Yes: head = Node(value, head).",
               "No: you must follow 1,000 links, so it is O(k).",
             ],
@@ -1246,7 +1454,7 @@ Only **hashable** objects can be dict keys or set members. A key's hash must nev
 
 \`\`\`python
 locations = {(51.5, -0.1): "London"}   # fine: a tuple of floats
-locations[[51.5, -0.1]] = "London"     # TypeError: unhashable type: 'list'
+locations[[51.5, -0.1]] = "London"     # TypeError: ... unhashable type: 'list'
 \`\`\`
 
 Objects that compare equal must also have equal hashes. That is why \`1\`, \`1.0\` and \`True\` count as the same dict key.
@@ -1334,12 +1542,12 @@ The starter always appends, so updating a key leaves the old value behind and \`
           check: [
             {
               type: "single",
-              prompt: "Why does `d[[1, 2]] = 'x'` raise `TypeError: unhashable type: 'list'`?",
+              prompt: "Why does `d[[1, 2]] = 'x'` raise a TypeError mentioning `unhashable type: 'list'`?",
               options: [
-                "A list can change after it is stored, which would change its hash and break lookups",
-                "Lists are too large to hash",
-                "Dict keys must be strings",
-                "Lists cannot be compared with ==",
+                "Lists are mutable, so their hash could change while stored",
+                "Lists can hold millions of items, which makes them too large to hash",
+                "Dict keys have to be strings or numbers, and a list is neither",
+                "Lists cannot be compared with ==, so the dict can't match keys",
               ],
               answer: 0,
               feedback: [
@@ -1458,7 +1666,7 @@ In the lab, compare the two strategies on the same sorted list. Watch how the co
             title: "Race linear search against binary search",
             prompt: "Use the search visualiser to compare linear search and binary search on the same sorted list and see how their comparison counts grow.",
             lab: "search",
-            task: "Search the sorted list for the first item, a middle item, the last item and a value that isn't present, and note the comparison count for each strategy. If the lab lets you change the list size, double it a few times and repeat. Check that linear search's worst case grows in step with the size, while binary search's grows by only about one comparison each time the size doubles.",
+            task: "Search the sorted list for the first item, a middle item, the last item and a value that isn't present, and note the comparison count for each strategy. Then change List size from 64 to 128, 256, 512 and 1,024, repeating the searches each time. Check that linear search's worst case grows in step with the size, while binary search's grows by only about one comparison each time the size doubles.",
           },
           check: [
             {
@@ -1479,8 +1687,8 @@ In the lab, compare the two strategies on the same sorted list. Watch how the co
               scenario: "A script receives an unsorted list of 50,000 order IDs and must check once whether one particular ID is present. A colleague suggests sorting the list and using binary search, \"because binary search is O(log n)\".",
               prompt: "What is the best response?",
               options: [
-                "For one search, linear search is cheaper: sorting alone costs O(n log n)",
-                "Agree: binary search is always the faster choice",
+                "Just scan it: sorting alone costs O(n log n)",
+                "Agree: O(log n) beats O(n), so binary search is faster here",
                 "Use binary search without sorting, since the IDs are numbers",
                 "Convert the list to a set and search it, because that is O(1)",
               ],
@@ -1734,11 +1942,11 @@ def binary_search(items, target):
           {
             type: "multi",
             prompt: "Which of these can be used as a key in a Python dict? Select all that apply.",
-            options: ["(3, 4)", "\"user-42\"", "[3, 4]", "frozenset({1, 2})"],
-            answers: [0, 1, 3],
+            options: ["(3, 4)", "{\"id\": 42}", "[3, 4]", "frozenset({1, 2})"],
+            answers: [0, 3],
             feedback: [
               "Yes: a tuple of hashable values is hashable.",
-              "Yes: strings are immutable and hashable.",
+              "No: a dict is mutable, so it is unhashable.",
               "No: lists are mutable, so they are unhashable.",
               "Yes: a frozenset is the immutable, hashable version of a set.",
             ],
@@ -1749,10 +1957,10 @@ def binary_search(items, target):
             scenario: "A school system stores 2,000 student records in a list and looks students up by ID about 50,000 times a day using a loop that checks each record.",
             prompt: "What change would most improve lookup speed?",
             options: [
-              "Build a dict from student ID to record once, then look up by key",
-              "Buy a faster server",
-              "Use binary search on the unsorted list",
-              "Move the records into a linked list",
+              "Index the records in a dict keyed by student ID",
+              "Move the system to a server with a much faster processor",
+              "Use binary search on the list as it is, without sorting it",
+              "Store the records in a linked list for faster traversal",
             ],
             answer: 0,
             feedback: [
@@ -2078,6 +2286,7 @@ def merge_sort(items):
               { name: "handles an empty right list", check: "merge([5, 6], []) == [5, 6]" },
               { name: "copies leftovers when one list runs out early", check: "merge([1, 2], [3, 4, 5, 6]) == [1, 2, 3, 4, 5, 6]" },
               { name: "keeps duplicates", check: "merge([1, 1, 2], [1, 3]) == [1, 1, 1, 2, 3]" },
+              { name: "takes from left first when items are equal (stable)", check: "(lambda R: [r.t for r in merge([R(1, 'L1'), R(2, 'L2')], [R(1, 'R1'), R(2, 'R2')])])(type('R', (), {'__init__': lambda s, k, t: setattr(s, 'k', k) or setattr(s, 't', t), '__lt__': lambda s, o: s.k < o.k, '__le__': lambda s, o: s.k <= o.k, '__gt__': lambda s, o: s.k > o.k, '__ge__': lambda s, o: s.k >= o.k})) == ['L1', 'R1', 'L2', 'R2']" },
               { name: "merge_sort sorts using your merge", check: "merge_sort([38, 27, 43, 3, 9, 82, 10]) == [3, 9, 10, 27, 38, 43, 82]" },
               { name: "merge_sort handles reverse order", check: "merge_sort(list(range(200, 0, -1))) == list(range(1, 201))" },
             ],
@@ -2092,10 +2301,10 @@ def merge_sort(items):
               type: "single",
               prompt: "Why is merge sort O(n log n) even on its worst input?",
               options: [
-                "It always splits evenly, giving about log n levels that each do O(n) merging work",
+                "Even splits give about log n levels, each doing O(n) merging",
                 "It skips comparisons when the data is already sorted",
                 "It uses a hash table to place items",
-                "Its recursion depth is n, but each level is O(log n)",
+                "Its recursion depth is n, and each level costs O(log n) merging",
               ],
               answer: 0,
               feedback: [
@@ -2111,10 +2320,10 @@ def merge_sort(items):
               scenario: "A merge function uses `if left[i] < right[j]:` (strict less-than) to decide which item to take. Records are sorted by price, and two records have the same price.",
               prompt: "What is the effect of using < instead of <=?",
               options: [
-                "Equal items are taken from the right first, so the sort is no longer stable",
-                "The function crashes on equal items",
-                "Equal items are dropped from the result",
-                "Nothing changes, because the prices are equal",
+                "Ties take the right item first, so the sort is no longer stable",
+                "The function crashes when it compares two equal prices",
+                "One of the two equal records gets dropped from the merged result",
+                "Nothing changes, because records with equal prices count as equal",
               ],
               answer: 0,
               feedback: [
@@ -2170,7 +2379,7 @@ Library implementations partition **in place**, by swapping items within the sam
 
 Partitioning is O(n) at each level of recursion. If the pivot lands near the middle each time, the groups halve, there are about log n levels, and the total is **O(n log n)**.
 
-If the pivot is the smallest or largest item every time, one group is empty and the other has n - 1 items. Then there are n levels, and the total is n + (n - 1) + ... + 1: **O(n²)**. The classic trap is a quicksort that always picks the *first* item as its pivot. On an already sorted list, the first item is always the smallest, so sorted input, which is very common, triggers the worst case. Choosing the pivot at random, or as the median of three sampled items, makes this extremely unlikely, but it does not change the worst-case bound.
+If the pivot is the smallest or largest item every time, one group is empty and the other has n - 1 items. Then there are n levels, and the total is n + (n - 1) + ... + 1: **O(n²)**. The classic trap is a quicksort that always picks the *first* item as its pivot. On an already sorted list, the first item is always the smallest, so sorted input, which is very common, triggers the worst case. In Python there is a second symptom: n levels of recursion exceed the default recursion limit of about 1,000, so a recursive first-pivot quicksort raises \`RecursionError\` on a sorted list of a few thousand items instead of just running slowly. Choosing the pivot at random, or as the median of three sampled items, makes this extremely unlikely, but it does not change the worst-case bound.
 
 Quicksort is popular because its average case is fast in practice: partitioning in place touches memory sequentially and needs no extra arrays. Typical in-place quicksorts are **not stable**.
 
@@ -2183,6 +2392,8 @@ students = [("Ana", "B"), ("Ben", "A"), ("Cai", "B"), ("Dee", "A")]   # alphabet
 by_grade = sorted(students, key=lambda s: s[1])
 # [('Ben', 'A'), ('Dee', 'A'), ('Ana', 'B'), ('Cai', 'B')]
 \`\`\`
+
+Here \`lambda s: s[1]\` is a small unnamed function: it takes one argument, \`s\`, and returns \`s[1]\`. It does the same job as defining \`def grade(s): return s[1]\` and passing \`key=grade\`.
 
 Within each grade the names are still alphabetical, because a stable sort never reorders items whose keys are equal. With an unstable sort, Dee could come out before Ben.
 
@@ -2228,7 +2439,7 @@ In the lab, compare bubble, insertion, merge and quick sort on the same data and
             title: "Compare four sorting algorithms",
             prompt: "Use the sorting visualiser to step through bubble sort, insertion sort, merge sort and quicksort on the same data, and compare how many comparisons each one makes.",
             lab: "sorting",
-            task: "Run each of the four algorithms on the same shuffled list and record the comparison counts. If the lab lets you choose the starting order, repeat with an already sorted list and a reversed one: which algorithm's count changes most? Compare the merge sort count with n log₂ n, and the bubble and insertion sort counts with n(n - 1) / 2. If you can change the list size, double it and see which counts roughly double and which roughly quadruple.",
+            task: "Run each of the four algorithms on the same shuffled list and record the comparison counts. Then set Starting order to Already sorted, and after that to Reversed, and repeat: which algorithm's count changes most? Compare the merge sort count with n log₂ n, and the bubble and insertion sort counts with n(n - 1) / 2. Finally, change Size from 16 to 32 and then 64, and see which counts roughly double and which roughly quadruple.",
           },
           check: [
             {
@@ -2322,7 +2533,7 @@ In the lab, compare bubble, insertion, merge and quick sort on the same data and
             prompt: "Complete the call so that the words are sorted by length, shortest first.",
             code: `words = ["banana", "fig", "apple"]
 by_length = sorted(words, key=____)`,
-            accept: ["len"],
+            accept: ["len", "lambda w: len(w)", "lambda word: len(word)", "lambda x: len(x)", "lambda s: len(s)"],
             explain: "key=len makes sorted compare the lengths of the words rather than the words themselves.",
           },
           {
@@ -2346,14 +2557,14 @@ by_length = sorted(words, key=____)`,
           },
           {
             type: "order",
-            prompt: "Put the steps of merge sort on a list of more than one item in order.",
+            prompt: "Put the steps of merge sort in order.",
             items: [
+              "If the list has 0 or 1 items, return it as it is (the base case)",
               "Split the list into two halves",
-              "Recursively sort the left half",
-              "Recursively sort the right half",
+              "Recursively sort both halves",
               "Merge the two sorted halves into one sorted list",
             ],
-            explain: "Merge sort divides first, conquers each half recursively, then combines with a linear-time merge.",
+            explain: "Merge sort checks the base case first, then divides, conquers both halves recursively (in either order), and combines them with a linear-time merge.",
           },
           {
             type: "fill",
@@ -2529,9 +2740,9 @@ The starter only flattens one level. Use recursion: when an item is itself a lis
               type: "single",
               prompt: "A recursive function processes a linked list of 5,000 nodes by calling itself once per node. What is the most likely outcome in standard Python?",
               options: [
-                "RecursionError, because the depth exceeds the default limit of about 1000",
+                "A RecursionError, since the default limit is about 1000",
                 "It works, because Python optimises the recursion into a loop",
-                "It works, but uses O(1) memory",
+                "It works, and uses O(1) memory because frames are reused",
                 "A syntax error",
               ],
               answer: 0,
@@ -2610,6 +2821,8 @@ from functools import cache
 def fib(n):
     return n if n < 2 else fib(n - 1) + fib(n - 2)
 \`\`\`
+
+The \`@cache\` line is a **decorator**. It passes the function defined below it to \`cache\` and keeps the cached version that \`cache\` returns, exactly as if you had written \`fib = cache(fib)\` after the definition.
 
 ## Bottom-up: the same idea without recursion
 
@@ -2711,6 +2924,7 @@ def count_calls(n):
                 "The result depends only on the arguments",
                 "The arguments are hashable",
                 "The function must not be recursive",
+                "The function writes to a log file on each call",
               ],
               answers: [0, 1, 2],
               feedback: [
@@ -2718,6 +2932,7 @@ def count_calls(n):
                 "Yes: if the result depends on anything else, cached answers can be wrong.",
                 "Yes: the cache is a dictionary keyed by the arguments.",
                 "No: memoisation is most often applied to recursive functions.",
+                "No: cached calls skip the body, so the logging would silently stop. Memoise only pure functions.",
               ],
               explain: "Memoisation pays off for pure functions with hashable arguments that are called repeatedly with the same inputs.",
             },
@@ -2766,7 +2981,7 @@ def count_calls(n):
 - A node with no children is a **leaf**.
 - In a **binary tree**, each node has at most two children, called **left** and **right**.
 - Each child is the root of its own **subtree**.
-- The **height** of a tree is the number of nodes on the longest path from the root down to a leaf. An empty tree has height 0.
+- The **height** of a tree is the number of nodes on the longest path from the root down to a leaf. An empty tree has height 0. Some books count edges instead, so a single node has height 0 rather than 1; the growth (log n versus n) is the same either way.
 
 ## Binary search trees
 
@@ -2797,6 +3012,8 @@ Inserting follows the same path and attaches a new leaf where the search fell of
     /  \\   /  \\
    20  40 60  80
 \`\`\`
+
+(50 is the root. Its children are 30 and 70; 30's children are 20 and 40; 70's children are 60 and 80.)
 
 Searching for 60 checks 50, then 70, then 60: three steps. Each step goes one level down, so search and insert cost **O(h)**, where h is the tree's height.
 
@@ -2835,6 +3052,8 @@ How tall is a tree of n nodes? It depends on the shape. A **balanced** tree, whe
        \\
         5
 \`\`\`
+
+(Each key is the right child of the one before it: 1 is the root, 2 is its right child, and so on down to 5, with no left children anywhere.)
 
 That is a linked list in disguise, with height n. Search becomes O(n).
 
@@ -2959,10 +3178,10 @@ def build(keys):
               scenario: "An app stores usernames in a plain (non-balancing) BST. The usernames are loaded every morning from a file that is sorted alphabetically. Lookups have become very slow as the user base grew.",
               prompt: "What is the most likely cause?",
               options: [
-                "Inserting sorted keys built a tree shaped like a linked list, so lookups are O(n)",
-                "BSTs cannot store strings",
-                "In-order traversal runs before every lookup",
-                "The tree has too many leaves",
+                "Sorted inserts built a chain-shaped tree, so lookups are O(n)",
+                "BSTs need numeric keys, so string usernames are compared incorrectly",
+                "Each lookup first runs an in-order traversal of the whole tree",
+                "The tree has too many leaves, so each lookup checks more of them",
               ],
               answer: 0,
               feedback: [
@@ -2995,6 +3214,222 @@ def build(keys):
           ],
           resources: [
             { title: "Binary search tree (Wikipedia)", url: "https://en.wikipedia.org/wiki/Binary_search_tree", note: "Operations, traversal and balancing" },
+          ],
+        },
+        {
+          id: "heaps-and-priority-queues",
+          title: "Heaps and priority queues",
+          objectives: [
+            "Explain how a binary heap stores a complete tree in a list",
+            "State the heap property and why the smallest item sits at index 0",
+            "Explain why push and pop on a heap cost O(log n)",
+            "Use heapq for priority queues and top-k problems",
+          ],
+          body: `A **priority queue** hands back the item with the smallest priority next, whatever order the items arrived in. Hospitals triage patients this way, and Dijkstra's algorithm, later in this course, uses one to find the closest unsettled vertex. Python's \`heapq\` module provides a priority queue built on a **binary heap**. This lesson shows what that is and why it is fast.
+
+## A tree stored in a list
+
+A binary heap is a **complete** binary tree: every level is full except perhaps the last, which fills from the left. Because a complete tree has no gaps, it fits in an ordinary list with no node objects or pointers. The root is at index 0, and for the item at index i:
+
+- its children are at indexes **2i + 1** and **2i + 2**;
+- its parent is at index **(i - 1) // 2**.
+
+\`\`\`text
+index:  0  1  2  3  4  5
+value:  1  3  2  7  4  5
+
+           1
+         /   \\
+        3     2
+       / \\   /
+      7   4 5
+\`\`\`
+
+(1 is the root at index 0. Its children are 3 and 2. 3's children are 7 and 4, and 2 has one child, 5.)
+
+## The heap property
+
+In a **min-heap**, every parent is less than or equal to its children. The Python documentation states the rule as \`heap[k] <= heap[2*k+1]\` and \`heap[k] <= heap[2*k+2]\`. Follow any path down from the root and the values never decrease, so the smallest item is always the root, \`heap[0]\`. Reading it is O(1).
+
+:::warning Misconception: "A heap is a sorted list"
+The heap property only orders each parent against its own children. Siblings and cousins can be in any order: above, 3 comes before 2, and 7 before 4 and 5. Popping every item does give them back in sorted order, which is how **heapsort** works, but the list itself is not sorted.
+:::
+
+## Push: add at the end, then sift up
+
+To add an item, append it to the end of the list. The tree stays complete, but the new item may be smaller than its parent. So **sift it up**: while it is smaller than its parent, swap the two.
+
+\`\`\`python
+def heap_push(heap, item):
+    heap.append(item)
+    i = len(heap) - 1
+    while i > 0:
+        parent = (i - 1) // 2
+        if heap[i] < heap[parent]:
+            heap[i], heap[parent] = heap[parent], heap[i]
+            i = parent
+        else:
+            break
+\`\`\`
+
+Each swap moves up one level. A complete tree with n items has about log₂ n levels, so a push makes at most about log₂ n swaps: **O(log n)**.
+
+## Pop: move the last item to the root, then sift down
+
+To remove the smallest item, take the root. Fill the hole with the *last* item, which keeps the tree complete, and then **sift it down**: while it is larger than its smaller child, swap it with that child. Choosing the smaller child matters, because that child becomes the parent of the other one. Again each swap moves one level, so pop is **O(log n)** too. You will write it in the exercise.
+
+## Using heapq
+
+\`heapq\` works on a plain list with these same operations:
+
+\`\`\`python
+import heapq
+
+tasks = []
+heapq.heappush(tasks, (2, "write report"))
+heapq.heappush(tasks, (1, "fix outage"))
+heapq.heappush(tasks, (3, "tidy desk"))
+print(heapq.heappop(tasks))           # (1, 'fix outage')
+
+scores = [70, 95, 40, 88, 63]
+heapq.heapify(scores)                 # rearranges the list into a heap in place
+print(heapq.nsmallest(2, scores))     # [40, 63]
+\`\`\`
+
+Tuples compare by their first item, so \`(priority, task)\` pairs come out in priority order. \`heapify\` turns an existing list into a heap in linear time, faster than pushing the items one by one. \`nsmallest(k, items)\` and \`nlargest(k, items)\` answer top-k questions; the documentation notes they work best when k is small, and \`sorted()\` is better for larger k. \`heappop\` on an empty heap raises \`IndexError\`.`,
+          keyTerms: [
+            { term: "Binary heap", definition: "A complete binary tree stored in a list, where every parent is no larger than its children (in a min-heap)." },
+            { term: "Heap property", definition: "In a min-heap, each item is less than or equal to its children, so the smallest item is at the root." },
+            { term: "Sift up / sift down", definition: "Swapping an item with its parent (up) or its smaller child (down) until the heap property holds again." },
+          ],
+          exercise: {
+            type: "code",
+            language: "python",
+            title: "Pop from a min-heap",
+            prompt: `\`heap_push\` is written for you. Write \`heap_pop(heap)\` that removes and returns the smallest item from a min-heap stored in a list, and leaves the remaining items as a valid min-heap.
+
+- Take the item at index 0.
+- Move the last item into index 0 (unless the heap is now empty).
+- Sift it down: while it is larger than its smaller child, swap it with that child. The children of index i are at 2i + 1 and 2i + 2.
+
+Don't use \`heapq\` in your solution; the tests use it to check your answers.`,
+            starter: `import heapq
+
+
+def heap_push(heap, item):
+    heap.append(item)
+    i = len(heap) - 1
+    while i > 0:
+        parent = (i - 1) // 2
+        if heap[i] < heap[parent]:
+            heap[i], heap[parent] = heap[parent], heap[i]
+            i = parent
+        else:
+            break
+
+
+def heap_pop(heap):
+    smallest = heap[0]
+    last = heap.pop()
+    if heap:
+        heap[0] = last
+        # Sift the new root down here.
+    return smallest
+`,
+            solution: `import heapq
+
+
+def heap_push(heap, item):
+    heap.append(item)
+    i = len(heap) - 1
+    while i > 0:
+        parent = (i - 1) // 2
+        if heap[i] < heap[parent]:
+            heap[i], heap[parent] = heap[parent], heap[i]
+            i = parent
+        else:
+            break
+
+
+def heap_pop(heap):
+    smallest = heap[0]
+    last = heap.pop()
+    if heap:
+        heap[0] = last
+        i = 0
+        while True:
+            left, right = 2 * i + 1, 2 * i + 2
+            child = left
+            if right < len(heap) and heap[right] < heap[left]:
+                child = right
+            if child < len(heap) and heap[child] < heap[i]:
+                heap[i], heap[child] = heap[child], heap[i]
+                i = child
+            else:
+                break
+    return smallest
+`,
+            tests: [
+              { name: "pops come out smallest first", check: "(lambda h: ([heap_push(h, x) for x in [5, 3, 8, 1, 9, 2]], [heap_pop(h) for _ in range(6)])[1])([]) == [1, 2, 3, 5, 8, 9]" },
+              { name: "keeps the heap property after a pop", check: "(lambda h: (heap_pop(h), all(h[(i - 1) // 2] <= h[i] for i in range(1, len(h))))[1])([1, 3, 2, 7, 4, 5])" },
+              { name: "popping the only item empties the heap", check: "(lambda h: (heap_pop(h), h))([4]) == (4, [])" },
+              { name: "handles duplicates", check: "(lambda h: [heap_pop(h) for _ in range(4)])([2, 2, 3, 2]) == [2, 2, 2, 3]" },
+              { name: "agrees with heapq on 200 items", check: "(lambda r: (lambda mine, ref: ([heap_push(mine, x) for x in r], [heapq.heappush(ref, x) for x in r], [heap_pop(mine) for _ in r] == [heapq.heappop(ref) for _ in r])[2])([], []))([(i * 37) % 200 for i in range(200)])" },
+              { name: "works with (priority, name) tuples", check: "(lambda h: ([heap_push(h, p) for p in [(3, 'c'), (1, 'a'), (2, 'b')]], heap_pop(h))[1])([]) == (1, 'a')" },
+            ],
+            hints: [
+              "Inside a while True loop, compute left = 2 * i + 1 and right = 2 * i + 2.",
+              "Pick the smaller child: start with left, and switch to right if right exists and is smaller.",
+              "If that child exists and is smaller than heap[i], swap them and continue from the child's index; otherwise stop.",
+            ],
+          },
+          check: [
+            {
+              type: "single",
+              prompt: "In a binary heap stored in a Python list, where are the children of the item at index 3?",
+              options: [
+                "At indexes 7 and 8",
+                "At indexes 4 and 5, right after it",
+                "At indexes 6 and 7, double its index",
+                "At index 1, since 3 // 2 rounds down to 1",
+              ],
+              answer: 0,
+              feedback: [
+                "Correct: 2 × 3 + 1 = 7 and 2 × 3 + 2 = 8.",
+                "Indexes 4 and 5 hold the next items on the same level of the tree, not the children of index 3.",
+                "Doubling gives 6, but the children are at 2i + 1 and 2i + 2, so 7 and 8.",
+                "Index 1 is the parent of index 3, found with (i - 1) // 2, not one of its children.",
+              ],
+              explain: "With the root at index 0, the children of index i are at 2i + 1 and 2i + 2, and its parent is at (i - 1) // 2.",
+            },
+            {
+              type: "scenario",
+              scenario: "A min-heap holds 1,000,000 tasks keyed by priority. You push one new task and then pop the most urgent one.",
+              prompt: "Roughly how many swaps can those two operations need in the worst case?",
+              options: [
+                "About 40",
+                "About 1,000,000, because the list is shifted",
+                "None, because a heap keeps its items sorted",
+                "About 1,000, the square root of the heap size",
+              ],
+              answer: 0,
+              feedback: [
+                "Correct: each operation moves an item at most one level per swap, and there are about log₂ 1,000,000 ≈ 20 levels, so about 20 + 20.",
+                "Push appends at the end and pop moves the last item to the root, so no shifting of the whole list happens.",
+                "A heap only orders parents against children, so sifting can still need swaps; it just needs few of them.",
+                "Heap height grows with log n, not the square root of n.",
+              ],
+              explain: "Push and pop each walk one root-to-leaf path at most, and a complete tree of n items has about log₂ n levels.",
+            },
+          ],
+          takeaways: [
+            "A binary heap stores a complete tree in a list: the children of index i are at 2i + 1 and 2i + 2.",
+            "In a min-heap every parent is no larger than its children, so the smallest item is at index 0.",
+            "Push sifts up and pop sifts down, one level per swap, so both are O(log n).",
+            "heapq gives you heappush, heappop, heapify (linear time) and nsmallest/nlargest for top-k.",
+          ],
+          resources: [
+            { title: "heapq: heap queue algorithm (Python docs)", url: "https://docs.python.org/3/library/heapq.html", note: "The heap invariant, heapify, nsmallest and priority-queue notes" },
           ],
         },
       ],
@@ -3036,14 +3471,14 @@ def build(keys):
             scenario: "A recursive function counts paths through a grid. With a 12 x 12 grid it takes minutes. Profiling shows it is called with the same (row, column) pair thousands of times.",
             prompt: "What is the best first improvement?",
             options: [
-              "Memoise it by caching results keyed by (row, column), for example with functools.cache",
-              "Raise the recursion limit",
+              "Memoise it, caching results by (row, column)",
+              "Raise the recursion limit with sys.setrecursionlimit",
               "Rewrite it to use a linked list",
-              "Run it on a faster computer",
+              "Run it on a faster computer, because each call is cheap",
             ],
             answer: 0,
             feedback: [
-              "Correct: repeated arguments mean overlapping subproblems, which memoisation eliminates.",
+              "Correct: repeated arguments mean overlapping subproblems, which memoisation (for example functools.cache) eliminates.",
               "Depth isn't the problem; repeated work is.",
               "The data structure for the grid isn't the bottleneck.",
               "Exponential repeated work overwhelms any constant-factor speed-up.",
@@ -3236,8 +3671,8 @@ def mutual(graph, a, b):
               prompt: "A road map has 50,000 junctions, and each junction connects to about 3 roads. Which representation fits best?",
               options: [
                 "An adjacency list, because the graph is very sparse",
-                "An adjacency matrix, because edge checks are O(1)",
-                "An adjacency matrix, because roads go both ways",
+                "An adjacency matrix, because edge lookups are then O(1)",
+                "An adjacency matrix, because roads go both ways between junctions",
                 "A sorted Python list of junction names",
               ],
               answer: 0,
@@ -3501,7 +3936,7 @@ Why is it safe to treat the smallest tentative distance as final? Any other rout
 
 ## Making it fast with a priority queue
 
-Step 2 needs the unsettled vertex with the smallest distance, over and over. Scanning every vertex each time costs O(V) per step, which is O(V²) overall. A **priority queue** does better. Python's \`heapq\` module provides a **binary heap**: a list arranged so that the smallest item is always at index 0, with \`heappush\` and \`heappop\` each costing O(log n).
+Step 2 needs the unsettled vertex with the smallest distance, over and over. Scanning every vertex each time costs O(V) per step, which is O(V²) overall. For sparse graphs, where E is much smaller than V², a **priority queue** does better. On very dense graphs, where E is close to V², the simple O(V²) scan can win. Python's \`heapq\` module provides a **binary heap**: a list arranged so that the smallest item is always at index 0, with \`heappush\` and \`heappop\` each costing O(log n). The lesson [Heaps and priority queues](#/learn/algorithms-data-structures/heaps-and-priority-queues) in Module 5 explains how it works.
 
 \`\`\`python
 import heapq
@@ -3521,10 +3956,15 @@ def dijkstra(graph, start):
     return dist
 \`\`\`
 
-Rather than updating an entry inside the heap, this version pushes a new entry and skips stale ones when they come out. With a binary heap, Dijkstra's algorithm runs in **O((V + E) log V)**. You can rebuild the routes themselves by also recording, for each vertex, which vertex its best distance came from.
+Rather than updating an entry inside the heap, this version pushes a new entry and skips stale ones when they come out. With non-negative weights and a binary heap, Dijkstra's algorithm runs in **O((V + E) log V)**. You can rebuild the routes themselves by also recording, for each vertex, which vertex its best distance came from.
 
 :::warning Misconception: "Dijkstra's algorithm handles any weights"
-It requires **non-negative** edge weights. A negative edge breaks the guarantee that a settled distance is final, because a later route could become cheaper by passing through it. Graphs with negative weights need a different algorithm, such as Bellman-Ford. Similarly, don't use BFS for weighted routes: it is only correct when every edge has the same weight.
+It requires **non-negative** edge weights. What goes wrong with a negative edge depends on the version you run:
+
+- **Textbook Dijkstra** settles each vertex once and never revisits it. A negative edge found later can offer a cheaper route to a vertex that is already settled, so the answer is wrong. On the graph \`{'A': [('B', 2), ('C', 3)], 'C': [('B', -2)], 'B': [('D', 1)]}\`, a version that keeps a \`settled\` set returns B = 2 and D = 3. The true distances are B = 1 and D = 2.
+- **The lazy version above** has no settled set. Whenever a cheaper distance turns up, it pushes the vertex again and processes it again. On the same graph it returns B = 1 and D = 2, the right answers. The price is running time: vertices can be processed many times over, so the O((V + E) log V) bound no longer holds. On one test graph with 161 vertices and 239 edges, it processed vertices 6,481 times. And if the graph has a **negative cycle**, distances keep falling around the cycle and the loop never ends.
+
+Either way, Dijkstra's algorithm is the wrong tool. Graphs with negative weights need a different algorithm, such as Bellman-Ford. Similarly, don't use BFS for weighted routes: it is only correct when every edge has the same weight.
 :::
 
 ## Where you meet it
@@ -3599,37 +4039,56 @@ def dijkstra(graph, start):
               scenario: "A delivery app models streets as a graph whose edge weights are travel times in minutes. A developer uses BFS to choose routes, \"because BFS finds shortest paths\".",
               prompt: "What is wrong with this choice?",
               options: [
-                "BFS minimises the number of streets, not total travel time; use Dijkstra's algorithm",
-                "Nothing: BFS finds shortest paths in any graph",
-                "BFS cannot handle graphs with cycles",
-                "BFS only works on trees",
+                "BFS counts streets, not minutes; use Dijkstra's algorithm",
+                "Nothing: BFS finds shortest paths in any graph, weighted or not",
+                "BFS cannot handle street graphs because they contain cycles",
+                "BFS is designed for trees, and a street network is not a tree",
               ],
               answer: 0,
               feedback: [
                 "Correct: with unequal weights, the route with the fewest edges can be much slower.",
                 "BFS's guarantee only holds when every edge has the same weight.",
                 "BFS handles cycles with a visited set.",
-                "BFS works on any graph; it just ignores weights.",
+                "BFS works on any graph with a visited set; it just ignores weights.",
               ],
               explain: "BFS finds fewest-edge paths. Weighted shortest paths with non-negative weights need Dijkstra's algorithm.",
             },
             {
               type: "single",
-              prompt: "Why does Dijkstra's algorithm require non-negative edge weights?",
+              prompt: "Textbook Dijkstra settles each vertex once and never revisits it. Why does that version need non-negative edge weights?",
               options: [
-                "With a negative edge, a vertex's settled distance might later be beaten, so settling would be wrong",
-                "heapq cannot store negative numbers",
-                "Negative weights make the graph directed",
-                "Negative weights would make the algorithm run in exponential time",
+                "A negative edge found later could beat a settled distance",
+                "heapq raises an error when a distance becomes negative",
+                "Negative weights turn the graph into a directed graph",
+                "Negative weights would make it run in exponential time",
               ],
               answer: 0,
               feedback: [
-                "Correct: the algorithm assumes extending a path can never make it cheaper.",
+                "Correct: settling assumes that extending a path can never make it cheaper, and a negative edge breaks that.",
                 "heapq handles negative numbers fine; the problem is the algorithm's logic.",
                 "Direction and weight sign are independent properties.",
-                "The issue is wrong answers, not running time.",
+                "For the textbook version the problem is wrong answers, because it never revisits a settled vertex. Extra work is the lazy version's cost instead.",
               ],
-              explain: "Settling the closest vertex is only safe if no later route can come back cheaper, which non-negative weights guarantee.",
+              explain: "Settling is only safe if no later route can come back cheaper. The lazy version in this lesson avoids wrong answers by processing vertices again, but loses its running-time guarantee.",
+            },
+            {
+              type: "scenario",
+              scenario: "You run this lesson's lazy `dijkstra`, which has no settled set, on a graph with one negative edge and no negative cycle.",
+              prompt: "What should you expect?",
+              options: [
+                "Correct distances, but possibly much more work",
+                "Wrong distances, because settled vertices are not revisited",
+                "A crash, because heapq refuses negative priorities",
+                "Correct distances in the usual O((V + E) log V) time",
+              ],
+              answer: 0,
+              feedback: [
+                "Correct: it pushes and processes a vertex again whenever a cheaper distance appears, so answers stay right but vertices can be processed many times.",
+                "That describes textbook Dijkstra with a settled set. The lazy version has no settled set and revisits vertices when a cheaper distance appears.",
+                "heapq compares tuples of any numbers, negative ones included, so nothing crashes.",
+                "The O((V + E) log V) bound assumes each vertex is processed once, which negative edges no longer guarantee.",
+              ],
+              explain: "Without a settled set, a cheaper distance always gets processed, so negative edges cost time rather than correctness. A negative cycle would make the loop run forever.",
             },
           ],
           takeaways: [
@@ -3683,14 +4142,14 @@ def dijkstra(graph, start):
             prompt: "Which statements about graph representations are true? Select all that apply.",
             options: [
               "An adjacency matrix needs O(V²) space",
-              "An adjacency list needs O(V + E) space",
+              "An adjacency list needs O(V²) space, like a matrix",
               "Listing a vertex's neighbours is O(V) with a matrix",
               "An adjacency matrix is always the better choice for large social networks",
             ],
-            answers: [0, 1, 2],
+            answers: [0, 2],
             feedback: [
               "True: one cell for every ordered pair of vertices.",
-              "True: one entry per vertex and per edge end.",
+              "False: an adjacency list stores one entry per vertex and per edge end, so it needs O(V + E).",
               "True: you must scan the vertex's whole row.",
               "False: social networks are sparse, so the matrix would be mostly empty cells.",
             ],
@@ -3718,9 +4177,9 @@ def dijkstra(graph, start):
           },
           {
             type: "fill",
-            prompt: "Dijkstra's algorithm gives correct results only when every edge weight is ____.",
-            accept: ["non-negative", "nonnegative", "non negative", "zero or positive", "positive or zero", ">= 0"],
-            explain: "Negative weights break the guarantee that settled distances are final.",
+            prompt: "Textbook Dijkstra's algorithm, which settles each vertex once, is guaranteed to give correct results only when every edge weight is ____.",
+            accept: ["non-negative", "nonnegative", "non negative", "zero or positive", "positive or zero", ">= 0", ">=0", "≥ 0", "≥0", "zero or greater", "not negative"],
+            explain: "With negative weights, textbook Dijkstra can finalise a distance too early, and the lazy version loses its running-time guarantee.",
           },
         ],
       },
@@ -3739,7 +4198,7 @@ Write a single Python file, or a small package, containing:
 
 Both functions return a list of \`(value, count)\` tuples for values that appear **at least twice**, ordered by where each value **first appears** in the input. Matching is exact, so \`"A@x.com"\` and \`"a@x.com"\` are different values unless you add normalisation as a stretch goal.
 
-Then write a benchmark that times both functions on generated data of increasing size, and a short report (Markdown or comments are fine) that presents the measurements and explains them using Big-O. You can build on [Python for Beginners](#/course/python-for-beginners) for the basics, and on the hash tables and efficiency lessons in this course for the analysis.`,
+Then write a benchmark that times both functions on generated data of increasing size, and a short report (Markdown or comments are fine) that presents the measurements and explains them using Big-O. You can build on [Python for Beginners](#/course/python-for-beginners) for the basics, and on the hash tables and efficiency lessons in this course for the analysis. The lesson [Measuring running time fairly](#/learn/algorithms-data-structures/measuring-fairly) in Module 1 shows the benchmark method this project asks for: \`time.perf_counter\`, a fixed random seed, the minimum of repeated runs, doubling ratios and \`assert\`-based tests.`,
     requirements: [
       "find_duplicates_naive uses only lists and loops (no dict, set, Counter or sorting) and returns the correct (value, count) list",
       "find_duplicates_fast makes a single pass with a dict and returns exactly the same result as the naive version for every input",
@@ -3899,14 +4358,14 @@ Then write a benchmark that times both functions on generated data of increasing
         scenario: "You must check a list of 500,000 transaction IDs for repeats. Approach A compares every pair and uses no extra memory. Approach B records seen IDs in a set.",
         prompt: "Which statement best compares them?",
         options: [
-          "A is O(n²) time with O(1) extra space; B is O(n) average time with O(n) extra space, so B is usually the right trade",
+          "B is usually better: O(n) average time for O(n) extra memory",
           "Both are O(n), so choose A to save memory",
           "B is O(n²) because sets have to be searched",
-          "A is faster because it uses no extra memory",
+          "A is faster, because it avoids the cost of allocating a large set",
         ],
         answer: 0,
         feedback: [
-          "Correct: B spends memory to avoid about 125 billion comparisons.",
+          "Correct: A is O(n²) time with O(1) extra space; B spends O(n) memory to avoid about 125 billion comparisons.",
           "A compares all pairs, which is O(n²), not O(n).",
           "Set membership is average O(1); no search through the set is needed.",
           "Saving memory doesn't make A faster; its comparisons grow quadratically.",
@@ -3974,16 +4433,16 @@ Then write a benchmark that times both functions on generated data of increasing
         scenario: "A spreadsheet export is already sorted by surname. You need it sorted by city, with people in the same city still in surname order.",
         prompt: "What is the simplest correct approach in Python?",
         options: [
-          "Call sorted(rows, key=lambda r: r['city']); the stable sort keeps surname order within each city",
-          "Sort by city with a quicksort you write yourself",
-          "Sort by surname again after sorting by city",
+          "Call sorted(rows, key=lambda r: r['city']) once",
+          "Sort by city using a quicksort you write yourself, keyed on city",
+          "Sort by city, then sort by surname again to restore the ties",
           "Use a set to group rows by city",
         ],
         answer: 0,
         feedback: [
-          "Correct: Python's sort is stable, so equal cities keep their existing surname order.",
+          "Correct: Python's sort is stable, so rows with equal cities keep their existing surname order.",
           "Typical quicksorts are unstable and could scramble surnames within a city.",
-          "That would undo the city order and leave the rows sorted by surname.",
+          "The second sort would undo the city order and leave the rows sorted by surname.",
           "Sets are unordered and can't hold dict rows, which are unhashable.",
         ],
         explain: "Stable sorting lets you rely on existing order as the tie-breaker.",
@@ -4036,14 +4495,14 @@ def fib(n):
         prompt: "Which statements about BFS and DFS are true? Select all that apply.",
         options: [
           "BFS uses a queue and finds fewest-edge paths in unweighted graphs",
-          "Both need a record of visited vertices to cope with cycles",
+          "Only DFS needs a visited set; BFS handles cycles by itself",
           "Both run in O(V + E) on an adjacency list",
           "DFS always finds the shortest path because it explores deeply",
         ],
-        answers: [0, 1, 2],
+        answers: [0, 2],
         feedback: [
           "True: BFS explores in order of distance.",
-          "True: without it, a cycle would be followed forever.",
+          "False: without a visited set, BFS keeps re-enqueueing vertices around a cycle.",
           "True: each vertex and edge is handled a constant number of times.",
           "False: DFS returns whichever path it tries first, which may be long.",
         ],

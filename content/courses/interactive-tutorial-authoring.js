@@ -58,10 +58,16 @@ The second half is practical. You will describe tutorial logic in terms of state
     knowledge: [
       "Able to write measurable learning outcomes and a simple storyboard",
       "Familiar with at least one e-learning authoring tool, learning platform or web page editor, as a user",
-      "Reading basic JavaScript helps with the four code exercises in modules 4 and 5; each includes step-by-step hints, and the JavaScript Fundamentals course is good optional preparation",
+      "Reading basic JavaScript helps with the four code exercises in modules 4 and 5; each is an optional coding route with step-by-step hints and a read-and-annotate alternative, and the JavaScript Fundamentals course is good optional preparation",
     ],
   },
   resources: [
+    { title: "Chi & Wylie (2014): The ICAP framework (Educational Psychologist)", url: "https://doi.org/10.1080/00461520.2014.965823", note: "The original statement of ICAP and the review behind I > C > A > P" },
+    { title: "Chi et al. (1989): Self-explanations (Cognitive Science)", url: "https://doi.org/10.1207/s15516709cog1302_1", note: "The original self-explanation study with worked physics examples" },
+    { title: "Sweller & Cooper (1985): Worked examples as a substitute for problem solving (Cognition and Instruction)", url: "https://doi.org/10.1207/s1532690xci0201_3", note: "An early demonstration of the worked-example effect, in algebra" },
+    { title: "Renkl & Atkinson (2003): From example study to problem solving (Educational Psychologist)", url: "https://doi.org/10.1207/S15326985EP3801_3", note: "Review of fading worked-out steps, including backward fading" },
+    { title: "Kalyuga et al. (2003): The expertise reversal effect (Educational Psychologist)", url: "https://doi.org/10.1207/S15326985EP3801_4", note: "Review of evidence that guidance for novices can hinder more expert learners" },
+    { title: "Shute (2008): Focus on formative feedback (Review of Educational Research)", url: "https://doi.org/10.3102/0034654307313795", note: "Review of research on feedback types, timing and complexity" },
     { title: "Michelene Chi (Wikipedia)", url: "https://en.wikipedia.org/wiki/Michelene_Chi", note: "Background on Chi's research, including self-explanation and the ICAP framework" },
     { title: "Worked-example effect (Wikipedia)", url: "https://en.wikipedia.org/wiki/Worked-example_effect", note: "Summary of the worked-example effect and related cognitive load research" },
     { title: "Web Content Accessibility Guidelines (WCAG) 2.2", url: "https://www.w3.org/TR/WCAG22/", note: "The W3C standard, with every success criterion cited in module 6" },
@@ -178,16 +184,16 @@ Designers apply the thinking test during storyboard review, often as a column in
                 "A sponsor reviews your tutorial on safe chemical storage and says: \"It feels a bit static. Can we add some click-to-reveal panels to make it more interactive?\"",
               prompt: "What is the best response?",
               options: [
-                "Add the panels, because any interaction improves engagement and sponsors expect plenty of clicking.",
-                "Ask what the sponsor hopes to achieve, then propose decisions, such as which two chemicals must not be stored together.",
-                "Refuse, because click-to-reveal is never appropriate and the sponsor should accept the design as it is.",
-                "Add animations to every screen instead, because movement holds attention far better than clicks and looks more modern to sponsors.",
+                "Add the panels as requested, one on each screen, revealing the storage rules a section at a time.",
+                "Ask what they hope to achieve, then offer decisions, such as which two chemicals to store apart.",
+                "Refuse the request and leave the tutorial's current static design entirely unchanged.",
+                "Add animations to every screen instead of panels, such as chemicals sliding onto the correct shelves.",
               ],
               answer: 1,
               feedback: [
                 "Click-to-reveal adds clicks, not thinking, so it is unlikely to fix the real concern.",
                 "Correct: decisions about the content address the wish for engagement and give evidence of learning.",
-                "Click-to-reveal has honest uses, such as hiding a hint until the learner asks for it.",
+                "Refusing ignores the sponsor's real concern, and click-to-reveal has honest uses, such as hiding a hint until the learner asks for it.",
                 "Movement without a learning purpose is another form of decoration and can distract.",
               ],
               explain: "Respond to requests for interactivity with interactions that require thinking about the outcome, not with extra clicks.",
@@ -225,7 +231,7 @@ Designers apply the thinking test during storyboard review, often as a column in
             "Explain the ICAP hypothesis and why it is stated as a hypothesis rather than a guarantee",
             "Redesign a tutorial activity to move it from Active to Constructive engagement",
           ],
-          body: `The thinking test from the last lesson asks whether an interaction makes learners think. Michelene Chi and Ruth Wylie's **ICAP framework** gives that question more structure. It sorts learning activities into four modes by what learners visibly do, and predicts how deeply each mode engages them.
+          body: `The thinking test from the last lesson asks whether an interaction makes learners think. Michelene Chi and Ruth Wylie's **ICAP framework** (Chi & Wylie, 2014) gives that question more structure. It sorts learning activities into four modes by what learners visibly do, and predicts how deeply each mode engages them.
 
 ## The four modes
 
@@ -244,7 +250,7 @@ Chi and Wylie proposed that learning tends to increase from Passive to Active to
 
 Two details are easy to miss. First, the modes are about what learners actually do, not what the designer intends. A "reflect on this" box that learners skip is Passive. Second, the Interactive mode needs both partners to contribute constructive ideas. Taking turns to read answers aloud is not Interactive.
 
-## Worked example: a first-year statistics tutorial
+## Case study: a first-year statistics tutorial
 
 :::example Moving one screen up the ICAP modes
 A university's first-year statistics module has a tutorial screen on the median. The outcome is: "Choose between the mean and the median to summarise a data set, and justify the choice."
@@ -257,11 +263,11 @@ A university's first-year statistics module has a tutorial screen on the median.
 The tutorial itself reaches Constructive. The seminar adds Interactive. Both are linked to the same outcome.
 :::
 
-## Misconception: "Every click in an e-learning module is interactive"
+## Watch out for: "Every click in an e-learning module is interactive"
 
 In everyday e-learning language, anything the learner clicks is called an "interaction". In ICAP, "Interactive" has a narrow meaning: dialogue in which two people build understanding together. A learner clicking through a self-paced tutorial alone is usually Active, and reaches Constructive only when they generate something new, such as a prediction or an explanation. A software response to a click is not a partner contributing ideas. So a realistic aim for most self-paced tutorial screens is Constructive; Interactive engagement usually comes from pairing the tutorial with discussion, peer review or a live session.
 
-## In practice
+## On real projects
 
 Designers use ICAP as a quick audit. List each activity in a tutorial, write the mode it actually produces, and look for long runs of Passive and Active. Then choose a few places, usually where the outcome is hardest, to add a constructive prompt: predict, explain, compare or generate an example. ICAP is also a useful shared language with subject experts, because "Can we make this constructive?" is a clearer request than "Can we make this more engaging?"`,
           keyTerms: [
@@ -313,15 +319,15 @@ Designers use ICAP as a quick audit. List each activity in a tutorial, write the
               type: "single",
               prompt: "Which statement describes the ICAP hypothesis most accurately?",
               options: [
-                "Learning tends to increase from Passive to Interactive; it is a hypothesis to guide design, not a guarantee.",
-                "Interactive activities always produce more learning than any other mode, whatever the content or learners.",
+                "Learning tends to rise from Passive to Interactive; it is a hypothesis to guide design, not a guarantee.",
+                "Interactive activities produce more learning than other modes, whatever the content or the learners.",
                 "Learners should be sorted into Passive, Active, Constructive and Interactive types and taught accordingly.",
                 "The more clicks and responses an activity needs, the higher its ICAP mode and the more learning it will produce.",
               ],
               answer: 0,
               feedback: [
                 "Correct: Chi and Wylie proposed I > C > A > P as a hypothesis supported by a review of studies.",
-                "\"Always\" overstates it; content quality and prior knowledge also matter.",
+                "This drops the \"tends to\": ICAP is a hypothesis, and content quality and prior knowledge also matter.",
                 "ICAP classifies activities, not learners.",
                 "Clicks are physical activity; ICAP is about the kind of engagement, not the number of actions.",
               ],
@@ -334,6 +340,7 @@ Designers use ICAP as a quick audit. List each activity in a tutorial, write the
             "Most self-paced tutorial screens can realistically aim for Constructive; Interactive engagement usually needs another person.",
           ],
           resources: [
+            { title: "Chi & Wylie (2014): The ICAP framework (Educational Psychologist)", url: "https://doi.org/10.1080/00461520.2014.965823", note: "The original statement of ICAP and the review behind I > C > A > P" },
             { title: "Michelene Chi (Wikipedia)", url: "https://en.wikipedia.org/wiki/Michelene_Chi", note: "Background on Chi's work, including ICAP" },
             { title: "Active learning (Wikipedia)", url: "https://en.wikipedia.org/wiki/Active_learning", note: "Wider context on active learning approaches" },
           ],
@@ -470,7 +477,7 @@ Then answer: what alternative interaction did you reject, and which field of the
               "Click each section of a payslip in turn to reveal a short description of what it shows",
               "Watch an animated payslip assemble itself, section by section, with narration",
               "Drag a coin into a piggy bank to start the module and unlock the first section",
-              "Find the error on a payslip where the tax code does not match the employee's letter",
+              "Find why the tax code on a payslip does not match the employee's letter",
             ],
             answer: 3,
             feedback: [
@@ -568,7 +575,7 @@ Then answer: what alternative interaction did you reject, and which field of the
 
 ## What the effect says
 
-The **worked-example effect** is one of the best-established findings of John Sweller's cognitive load theory: novices often learn more, and with less effort, from studying worked examples than from solving the equivalent problems themselves. A **worked example** shows a problem together with its full, step-by-step solution. Studying it lets the learner put their limited working memory into understanding the solution path instead of searching for one. Cognitive load is covered in [Lesson Storyboarding](#/course/lesson-storyboarding); here the point is practical. For beginners, showing a good solution first is not spoon-feeding. It is the quickest way to build the pattern they will later use on their own.
+The **worked-example effect** is one of the best-established findings of John Sweller's cognitive load theory: novices often learn more, and with less effort, from studying worked examples than from solving the equivalent problems themselves. An early demonstration used algebra problems (Sweller & Cooper, 1985). A **worked example** shows a problem together with its full, step-by-step solution. Studying it lets the learner put their limited working memory into understanding the solution path instead of searching for one. Cognitive load is covered in [Lesson Storyboarding](#/course/lesson-storyboarding); here the point is practical. For beginners, showing a good solution first is not spoon-feeding. It is the quickest way to build the pattern they will later use on their own.
 
 The effect is strongest for novices and for problems with a clear solution procedure, such as calculations, configuration tasks and well-defined troubleshooting. As learners gain expertise, the benefit shrinks and can reverse, which is the subject of the third lesson in this module.
 
@@ -584,7 +591,7 @@ A good worked example is more than a correct answer. It makes the expert's reaso
 | Integrated layout | Explanations sit next to the step they explain | Learners do not have to hunt between separate places |
 | Checked result | A final sanity check, such as "Is the price higher than the cost?" | Learners adopt the expert's habit of checking |
 
-## Worked example: a spreadsheet pricing tutorial
+## Case study: a spreadsheet pricing tutorial
 
 :::example A worked example for apprentices
 An accounting apprenticeship tutorial teaches apprentices to calculate a selling price from a cost and a markup percentage in a spreadsheet. The worked example appears before any practice.
@@ -602,11 +609,11 @@ An accounting apprenticeship tutorial teaches apprentices to calculate a selling
 Then the tutorial asks the apprentice to explain step 4 in their own words before any problems appear.
 :::
 
-## Misconception: "Showing the answer stops learners thinking"
+## Watch out for: "Showing the answer stops learners thinking"
 
 Designers sometimes avoid worked examples because they fear learners will just copy. A worked example does reduce the effort of searching, but that is the point: search effort is not the effort that builds understanding. A bare answer ("£50") does stop learners thinking. A worked example with labelled steps and reasons gives them something specific to think about, and it works best when followed by a prompt that asks them to explain a step, and then by problems that remove the support. The next two lessons cover both.
 
-## In practice
+## How teams use this
 
 Designers in software training, maths, finance, science and engineering place a worked example at the start of each new procedure, then follow it with practice. Subject experts are often the best source of worked examples, but they tend to skip steps that feel obvious to them. A useful review question is: "Could a new learner see why every step happens?" If a step needs a reason and does not have one, add the reason.`,
           keyTerms: [
@@ -674,6 +681,9 @@ Designers in software training, maths, finance, science and engineering place a 
             "A worked example is not a bare answer; follow it with a prompt to explain and with problems that remove support.",
           ],
           resources: [
+            { title: "Sweller & Cooper (1985): Worked examples as a substitute for problem solving (Cognition and Instruction)", url: "https://doi.org/10.1207/s1532690xci0201_3", note: "An early demonstration of the worked-example effect, in algebra" },
+            { title: "Atkinson et al. (2000): Learning from examples (Review of Educational Research)", url: "https://doi.org/10.3102/00346543070002181", note: "A review of the worked-example research and the design principles drawn from it" },
+            { title: "Barbieri et al. (2023): A meta-analysis of the worked examples effect on mathematics performance (Educational Psychology Review)", url: "https://doi.org/10.1007/s10648-023-09745-1", note: "A recent quantitative synthesis of worked-example studies in mathematics" },
             { title: "Worked-example effect (Wikipedia)", url: "https://en.wikipedia.org/wiki/Worked-example_effect", note: "Summary of the effect and its place in cognitive load theory" },
             { title: "Cognitive load (Wikipedia)", url: "https://en.wikipedia.org/wiki/Cognitive_load", note: "Background on working memory limits" },
           ],
@@ -686,7 +696,7 @@ Designers in software training, maths, finance, science and engineering place a 
             "Decide which steps to remove first in a completion problem",
             "Set a performance rule for moving a learner on to less support",
           ],
-          body: `A worked example helps a novice start. It does not, by itself, make them independent. If a tutorial gives worked examples forever, learners never practise the hardest part: deciding what to do next without help. If it switches abruptly from examples to blank problems, many learners fall off the edge. **Fading** is the bridge between the two.
+          body: `A worked example helps a novice start. It does not, by itself, make them independent. If a tutorial gives worked examples forever, learners never practise the hardest part: deciding what to do next without help. If it switches abruptly from examples to blank problems, many learners fall off the edge. **Fading** is the bridge between the two (Renkl & Atkinson, 2003, review the approach).
 
 ## What fading looks like
 
@@ -733,19 +743,32 @@ Fading appears in maths and science software, in procedural training for clinica
             { term: "Backward fading", definition: "Removing the last steps of a worked solution first, so learners complete the end of a familiar method before the beginning." },
           ],
           exercise: {
-            type: "order",
-            title: "Build a fading sequence",
-            prompt: "A tutorial teaches warehouse staff to calculate how many pallets a delivery needs. Put the screens in the order a faded sequence would present them.",
-            items: [
-              "A full worked example with every step labelled and explained",
-              "A self-explanation prompt asking why the last step rounds up rather than down",
-              "A completion problem with every step worked except the final rounding",
-              "A completion problem with only the first step worked",
-              "An independent problem with a hint available on request",
-              "A varied problem in which the box sizes are given in a supplier's table",
-            ],
-            explain:
-              "Support is removed gradually: study a full example, explain it, complete the end, complete most of it, solve independently with a hint, then transfer to a case that looks different.",
+            type: "reflect",
+            title: "Write a fading table for the pro-rata calculation",
+            prompt: `The Copperfield Leisure Trust capstone teaches front-desk staff to calculate a pro-rata concession fee: £18.00 × (days remaining in the month, counting the joining day) ÷ (days in the month), rounded to the nearest penny.
+
+Write a fading table of four to six screens for this calculation. For each screen give:
+
+- what the learner sees and what they must do;
+- which steps are worked for them and which they complete;
+- the performance rule for moving on to less support (and back, if they struggle).
+
+Include at least one self-explanation prompt.`,
+            guidance: `A strong fading table:
+
+- starts with a full worked example whose steps are labelled with reasons, especially "count the joining day";
+- removes steps gradually, usually the last steps first (backward fading), on problems that look like the example;
+- changes only one thing at a time: support is faded on similar problems before a new difficulty, such as a 31-day month or February, is added;
+- moves learners on by performance (for example, two correct answers in a row) and restores support after repeated errors, rather than following a fixed schedule;
+- includes a self-explanation prompt that asks why a step is done, not "Did you understand?".`,
+            modelAnswer: `| Screen | Learner sees and does | Worked vs completed | Move-on rule |
+|---|---|---|---|
+| 1 | Full worked example: joining on the 21st of a 30-day month. Days 21 to 30 = 10 days; £18.00 × 10 ÷ 30 = £6.00 | All steps worked, each with its reason | Always shown first |
+| 2 | Prompt: "Why do we count the 21st as well as the 30th?" | Learner types a reason, then sees a model reason | Then continue |
+| 3 | Joining on the 11th of a 30-day month | Days counted for them (20); learner multiplies, divides and rounds | Correct: next screen. Two wrong: show screen 1 again |
+| 4 | Joining on the 25th of a 30-day month | Formula given; learner counts the days and calculates | Two correct in a row: next screen; otherwise another completion problem |
+| 5 | Joining on the 10th of a 31-day month | Nothing worked; hint on request | Correct: next screen |
+| 6 | Joining on 20 February in a 28-day year | Independent, new month length | End of the sequence |`,
           },
           check: [
             {
@@ -772,9 +795,9 @@ Fading appears in maths and science software, in procedural training for clinica
               type: "single",
               prompt: "Which rule fades support by performance rather than by a fixed schedule?",
               options: [
-                "Every learner sees three worked examples, then three blank problems, always in the same order.",
+                "Every learner sees three worked examples, then three blank problems, in the same order for all.",
                 "After one correct answer, remove a step of support; after two wrong answers, restore it.",
-                "Show the worked example only to learners who ask for it on the first screen.",
+                "Show the worked example only to learners who ask for it, so experienced learners can skip it.",
                 "Fade support automatically after ten minutes on each screen of the tutorial.",
               ],
               answer: 1,
@@ -793,6 +816,7 @@ Fading appears in maths and science software, in procedural training for clinica
             "Fading removes support, not difficulty; change one thing at a time.",
           ],
           resources: [
+            { title: "Renkl & Atkinson (2003): From example study to problem solving (Educational Psychologist)", url: "https://doi.org/10.1207/S15326985EP3801_3", note: "Review of fading worked-out steps, including backward fading" },
             { title: "Instructional scaffolding (Wikipedia)", url: "https://en.wikipedia.org/wiki/Instructional_scaffolding", note: "Background on providing and fading support" },
           ],
         },
@@ -808,7 +832,7 @@ Fading appears in maths and science software, in procedural training for clinica
 
 ## Self-explanation
 
-Michelene Chi and her colleagues observed that students who explained worked examples to themselves, step by step, tended to learn more from them than students who simply read them. Later research found that prompting learners to self-explain can help many learners, not just those who do it naturally. In ICAP terms, a **self-explanation prompt** turns a Passive or Active screen into a Constructive one: the learner has to generate a reason.
+Michelene Chi and her colleagues (Chi et al., 1989) observed that students who explained worked examples to themselves, step by step, tended to learn more from them than students who simply read them. Later research found that prompting learners to self-explain can help many learners, not just those who do it naturally. In ICAP terms, a **self-explanation prompt** turns a Passive or Active screen into a Constructive one: the learner has to generate a reason.
 
 Good prompts are specific. "Any thoughts?" invites nothing. "Why is the dose divided by the concentration?" points at the principle that matters.
 
@@ -823,9 +847,9 @@ In a tutorial, a prompt can be a short free-text box, or a choice between three 
 
 ## The expertise reversal effect
 
-Guidance is not good in itself. The **expertise reversal effect**, a finding from cognitive load research, is that support which helps novices can become redundant for learners with more expertise, and can even reduce their learning. An experienced learner already holds the solution pattern in memory. Making them study every step of a worked example forces them to process information they do not need and to reconcile it with what they already know. For them, solving problems, with examples available on request, often works better.
+Guidance is not good in itself. The **expertise reversal effect** (Kalyuga et al., 2003), a finding from cognitive load research, is that support which helps novices can become redundant for learners with more expertise, and can even reduce their learning. An experienced learner already holds the solution pattern in memory. Making them study every step of a worked example forces them to process information they do not need and to reconcile it with what they already know. For them, solving problems, with examples available on request, often works better.
 
-## Worked example: a case-management system rollout
+## Case study: a case-management system rollout
 
 :::example One tutorial, two routes
 A council is replacing its case-management software. The tutorial will be used by new starters and by caseworkers with years of experience on the old system.
@@ -838,11 +862,11 @@ A council is replacing its case-management software. The tutorial will be used b
 Both routes reach the same outcome and the same final tasks. Only the amount of guidance differs.
 :::
 
-## Misconception: "Everyone should see the full explanation, just to be safe"
+## Watch out for: "Everyone should see the full explanation, just to be safe"
 
 Forcing every learner through every worked example looks cautious, but it has costs. Experienced learners lose time, and they may also learn less, because redundant guidance adds load. Many of them start skipping content, and then skip the parts that are genuinely new. "Safe" design gives each learner the support their current performance shows they need, and lets them reach more support easily.
 
-## In practice
+## At work
 
 Designers handle expertise reversal with short pre-tests that route learners, "try it first" screens with worked examples on demand, and performance-based fading that removes guidance as learners succeed. Self-explanation prompts are cheap to add during storyboarding: after each worked example, write one specific "why" question about its most important step.`,
           keyTerms: [
@@ -863,7 +887,7 @@ Designers handle expertise reversal with short pre-tests that route learners, "t
               { text: "Realistic tasks first, with a \"Show me how\" button for the worked example", category: "Experienced learners" },
               { text: "A short note on what differs from the system they already know", category: "Experienced learners" },
               { text: "A diagnostic task that lets them skip the guided route", category: "Experienced learners" },
-              { text: "Varied problems that look different from the examples", category: "Experienced learners" },
+              { text: "Starting straight away on mixed realistic stock problems, with no steps shown and only a reference sheet", category: "Experienced learners" },
             ],
             explain:
               "Novices benefit from full guidance and prompts that make them study it. Experienced learners benefit from solving problems with guidance available on demand; forcing full guidance on them risks the expertise reversal effect.",
@@ -873,7 +897,7 @@ Designers handle expertise reversal with short pre-tests that route learners, "t
               type: "single",
               prompt: "Which self-explanation prompt is most likely to make learners think about the principle behind a worked example on calculating a shift allowance?",
               options: [
-                "\"Did you understand this example? Choose yes or no to continue.\"",
+                "\"Did you understand how the allowance was worked out? Choose yes or no to continue.\"",
                 "\"Any questions so far? Note them down to ask your line manager after the module.\"",
                 "\"Click next when you are ready to try the practice questions.\"",
                 "\"Why is the allowance paid only on hours after 8pm, not the whole shift?\"",
@@ -893,15 +917,15 @@ Designers handle expertise reversal with short pre-tests that route learners, "t
                 "Experienced engineers complain that a new safety-system tutorial \"treats us like beginners\". Their final test scores are no better than new starters', and logs show they click quickly through the worked examples.",
               prompt: "What is the best redesign?",
               options: [
-                "Make the worked examples longer and more detailed so that engineers cannot skip through them.",
-                "Remove all guidance for everyone, since most engineers already know the safety system well.",
+                "Make the worked examples longer and more detailed, and block engineers from skipping through any of them.",
+                "Remove all worked examples and guidance for every learner, new starters included.",
                 "Add a diagnostic and route engineers who pass it to realistic tasks, with worked examples on demand.",
-                "Add a timer to each worked example so that engineers must stay on the screen for longer.",
+                "Add a minimum viewing time to each worked example before the Next button appears.",
               ],
               answer: 2,
               feedback: [
                 "Forcing more redundant guidance is likely to make the problem worse.",
-                "New starters still need the guidance.",
+                "New starters still need the guidance that experienced engineers can skip.",
                 "Correct: diagnostic routing gives each group the support their performance shows they need.",
                 "Time on a screen does not create learning, and it adds frustration.",
               ],
@@ -914,6 +938,8 @@ Designers handle expertise reversal with short pre-tests that route learners, "t
             "Adapt guidance with diagnostics, worked examples on demand and performance-based fading.",
           ],
           resources: [
+            { title: "Chi et al. (1989): Self-explanations (Cognitive Science)", url: "https://doi.org/10.1207/s15516709cog1302_1", note: "The original self-explanation study with worked physics examples" },
+            { title: "Kalyuga et al. (2003): The expertise reversal effect (Educational Psychologist)", url: "https://doi.org/10.1207/S15326985EP3801_4", note: "Review of evidence that guidance for novices can hinder more expert learners" },
             { title: "Michelene Chi (Wikipedia)", url: "https://en.wikipedia.org/wiki/Michelene_Chi", note: "Including her research on self-explanation" },
           ],
         },
@@ -928,9 +954,9 @@ Designers handle expertise reversal with short pre-tests that route learners, "t
             prompt: "Which change best applies what you know about worked examples and fading?",
             options: [
               "Insert completion problems that remove one step at a time, and add a self-explanation prompt after the example.",
-              "Replace the worked example with a sixth blank problem so that learners discover the method themselves.",
-              "Put the quiz first so that learners know what is coming and can focus on what will be tested.",
-              "Keep the plan but make the blank problems harder so that learners are properly stretched.",
+              "Replace the worked example with a sixth blank problem and let learners work out the tablet-counting method alone.",
+              "Put the quiz before the worked example and keep the five blank problems unchanged.",
+              "Keep the plan but make each of the five blank problems harder than the worked example.",
             ],
             answer: 0,
             feedback: [
@@ -965,7 +991,7 @@ Designers handle expertise reversal with short pre-tests that route learners, "t
             options: [
               "It helps every learner equally, whatever their prior knowledge of the procedure.",
               "It helps experts more than novices, because experts can follow the steps faster.",
-              "It helps novices but can become redundant, or even reduce learning, for experienced learners.",
+              "It helps novices, but can stop helping or even hinder experienced learners.",
               "It harms novices because it gives them the answer before they have had a chance to try the problem.",
             ],
             answer: 2,
@@ -1153,7 +1179,7 @@ Many teams keep a short internal guide listing which interaction types they supp
 | Decide, prioritise | Choose under conditions with consequences | Branching, scenario multiple choice | True/false about the rule |
 | Explain, justify | Produce reasoning | Free response, choose-a-reason with feedback | Multiple choice of definitions |
 
-## Worked example: a secondary science circuits tutorial
+## Case study: a secondary science circuits tutorial
 
 :::example Choosing types for three outcomes
 A science department is building a self-paced tutorial for a Year 9 unit on electric circuits. The teacher's outcomes and the designer's choices:
@@ -1169,11 +1195,11 @@ One outcome, the first, needed two types together: a prediction (choose an optio
 
 **Fidelity** is how closely practice resembles the real performance. It is tempting to read this as visual realism: photos, 3D models, the real interface. What matters more for learning is **cognitive fidelity**: whether learners make the same decisions, with the same information, that they will make for real. A plain-text case that requires the right judgement can have higher cognitive fidelity than a photo-realistic screen where learners only click the highlighted button.
 
-## Misconception: "Match the interaction to the topic"
+## Watch out for: "Match the interaction to the topic"
 
 Designers sometimes choose by topic: "It's about anatomy, so use a labelled diagram"; "It's about a process, so use a sequence". Topic is the wrong guide. An anatomy outcome might be "explain why a fracture of this bone threatens blood supply", which needs reasoning, not labelling. A process outcome might be "decide when to stop the process", which needs a decision, not ordering. Always choose by the performance in the outcome.
 
-## In practice
+## In the workplace
 
 Designers record the chosen type in the interaction design brief from module 1, with a one-line justification and, where cost forced a compromise, a note of what the weaker type cannot show. That note is useful later: it tells assessment designers and reviewers where the tutorial's evidence is thinner than they might assume.`,
           keyTerms: [
@@ -1181,22 +1207,24 @@ Designers record the chosen type in the interaction design brief from module 1, 
             { term: "Cognitive fidelity", definition: "Whether learners make the same decisions with the same information as in the real task, regardless of visual realism." },
           ],
           exercise: {
-            type: "classify",
-            title: "Which type fits the outcome?",
-            prompt: "Sort each outcome by the interaction type that comes closest to the performance it describes.",
-            categories: ["Hotspot", "Sequencing", "Fill-in", "Free response"],
-            items: [
-              { text: "Locate the emergency stop on a photo of the bottling line control panel", category: "Hotspot" },
-              { text: "Select the field in the booking screen where a guest's dietary needs are recorded", category: "Hotspot" },
-              { text: "Arrange the steps for safely isolating a machine before cleaning", category: "Sequencing" },
-              { text: "Put the stages of the complaints procedure in the order they happen", category: "Sequencing" },
-              { text: "Calculate the VAT due on an invoice total", category: "Fill-in" },
-              { text: "Enter the correct stock code for a product described by a customer", category: "Fill-in" },
-              { text: "Justify which of two marketing plans better fits the charity's audience", category: "Free response" },
-              { text: "Explain to a new volunteer why consent must be recorded before a photo is used", category: "Free response" },
-            ],
-            explain:
-              "Locating things on equipment or screens suits hotspots; procedures in order suit sequencing; produced values and codes suit fill-in; justifying and explaining need free response.",
+            type: "reflect",
+            title: "Choose and justify interaction types for the capstone",
+            prompt: `The Copperfield Leisure Trust capstone needs front-desk staff to (1) decide whether a customer's evidence qualifies for a concession, (2) calculate the pro-rata fee for a part-month, and (3) record the membership in the membership screen.
+
+For each of the three outcomes, write:
+
+- the interaction type you would use and what the learner does in it;
+- why it is close to the real performance (cognitive fidelity);
+- one trade-off you accept, such as build cost, marking or accessibility.`,
+            guidance: `A strong answer:
+
+- chooses a type whose response matches each performance: a judgement on realistic evidence for the decision, a typed value for the calculation, and a simulated screen or step-by-step task for recording;
+- justifies each choice by the decision and information involved, not by how realistic it looks;
+- names a real trade-off for each, such as accepting several formats in a fill-in, the cost of building a simulation, or keyboard access for hotspots;
+- avoids choosing a type only because it is quick to build when it practises a different performance.`,
+            modelAnswer: `1. **Evidence decision: scenario question.** Each case shows a customer and a photo of their evidence with dates, and asks whether to accept it, and if not, what to ask for. Staff make the same judgement on the same information as at the desk. Trade-off: realistic card images take time to make, and each needs a text description for screen-reader users.
+2. **Pro-rata fee: fill-in.** The learner types the fee for a given joining date. Typing the value is the real performance; a list of four amounts would let staff recognise rather than calculate. Trade-off: the answer check must accept "6", "6.00" and "£6.00".
+3. **Recording: simulated membership screen, in Try mode.** The learner fills in the real fields in order, with feedback on each field. Trade-off: it is the most expensive interaction to build and test, so it covers only the concession path, not every membership type.`,
           },
           check: [
             {
@@ -1341,10 +1369,10 @@ Teams usually reserve full simulations for high-stakes or frequently used proced
               type: "single",
               prompt: "Which design makes the Test mode of a software simulation most like the real task?",
               options: [
-                "Every correct click is highlighted so that learners never get lost.",
+                "Each correct click is highlighted so that learners do not get lost.",
                 "No prompts are shown, and any valid route to completing the task is accepted.",
                 "The learner watches the demonstration again before attempting each step of the task.",
-                "Only one route through the screens is accepted, to keep marking simple.",
+                "Only the recorded route through the screens is accepted, so that marking stays simple.",
               ],
               answer: 1,
               feedback: [
@@ -1372,7 +1400,7 @@ Teams usually reserve full simulations for high-stakes or frequently used proced
               "An outcome reads: \"Locate the isolation valve on a domestic boiler from a photo of the installation.\" The draft interaction asks learners to match five valve names to their functions.",
             prompt: "Which interaction comes closest to the outcome?",
             options: [
-              "A hotspot on the photo, with a list-based alternative for keyboard users",
+              "A hotspot on the photo, with a list-based keyboard alternative",
               "A longer matching exercise with ten valve names and their functions",
               "A free-response box asking learners to describe what an isolation valve does",
               "A true/false question about where isolation valves are usually fitted",
@@ -1388,19 +1416,21 @@ Teams usually reserve full simulations for high-stakes or frequently used proced
           },
           {
             type: "multi",
-            prompt: "Which are genuine trade-offs of fill-in (short answer) interactions? Select all that apply.",
+            prompt: "Which statements about fill-in (short answer) interactions are accurate? Select all that apply.",
             options: [
               "They cannot be made accessible to screen-reader users",
               "You must anticipate acceptable variants, such as units and spelling",
               "Learners cannot answer by recognising an option",
               "They take more care to mark fairly than single-answer multiple choice",
+              "They need less feedback, because the learner's own words already show their thinking",
             ],
             answers: [1, 2, 3],
             feedback: [
               "No: a labelled text field is one of the most accessible input types.",
               "Yes: \"£3.45\" and \"3.45\" may both be correct, and the logic must allow for that.",
-              "Yes: this is their main strength, because learners must produce the answer.",
+              "Yes: this is their main strength, because learners must produce the answer rather than recognise it.",
               "Yes: deciding what counts as correct needs more thought than marking a chosen option.",
+              "No: wrong typed answers still need feedback, and because they vary more, planning that feedback takes more work, not less.",
             ],
             explain: "Fill-in requires production, which is closer to many real tasks, but needs careful rules about acceptable answers.",
           },
@@ -1485,9 +1515,9 @@ Feedback can be sorted by how much information it carries.
 
 **Verification feedback** is enough when the learner can work out what went wrong without help, for example in fluency practice of facts they have already learned. For anything that involves reasoning, it leaves learners knowing that they failed but not why. Many will guess again, and a correct second guess teaches nothing.
 
-**Elaborated feedback** gives learners something to think with. It is generally the better default in a tutorial, where the purpose is learning rather than measuring. The most useful elaborated feedback is **misconception-specific**: it answers the question the learner is silently asking, "What was wrong with *my* thinking?"
+**Elaborated feedback** gives learners something to think with. It is generally the better default in a tutorial, where the purpose is learning rather than measuring; Shute (2008) reviews the evidence and its exceptions. The most useful elaborated feedback is **misconception-specific**: it answers the question the learner is silently asking, "What was wrong with *my* thinking?"
 
-## Worked example: a data literacy tutorial for council staff
+## Case study: a data literacy tutorial for council staff
 
 :::example Upgrading feedback on one question
 A council is training staff to read charts in performance reports. A question shows a bar chart of resident satisfaction: last year 92%, this year 94%. The vertical axis starts at 90%, so this year's bar looks twice as tall as last year's.
@@ -1514,11 +1544,11 @@ The final version names the reasoning behind A, corrects it and gives a habit to
 
 Keep it short enough to read: two to four sentences is usually right. Longer explanations belong in a worked example the feedback can link to.
 
-## Misconception: "Correct answers do not need feedback"
+## Watch out for: "Correct answers do not need feedback"
 
 Designers often write rich feedback for wrong answers and a single "Correct!" for the right one. But learners sometimes choose the right answer for the wrong reason, or by guessing. Confirming *why* the answer is right strengthens the correct reasoning and quietly corrects a lucky guess: "Correct. You read the values from the axis rather than comparing the bar heights." One sentence of reasoning on correct answers costs almost nothing.
 
-## In practice
+## On real projects
 
 Teams write feedback in the storyboard alongside each option, not as an afterthought during build. A quick review is to cover the question and read only the feedback: if a reviewer cannot tell what each wrong option was, the feedback is probably too generic.`,
           keyTerms: [
@@ -1650,36 +1680,49 @@ Teams often review feedback scripts in a short session with a subject expert, re
             { term: "Misconception", definition: "A consistent mistaken belief or rule that produces predictable wrong answers." },
           ],
           exercise: {
-            type: "match",
-            title: "Match each answer to its feedback",
-            prompt: "A retail maths question asks: \"A coat costs £80 and is reduced by 25%. What is the sale price?\" Match each answer to the feedback written for it.",
-            pairs: [
-              ["£60", "Correct. 25% of £80 is £20, and £80 minus £20 is £60."],
-              ["£55", "It looks as if you took £25 off. The reduction is 25 per cent of the price, not £25. Find 25% of £80 first."],
-              ["£20", "You found the discount, £20, which is a good first step. The question asks for the price after the discount, so take it away from £80."],
-              ["£100", "It looks as if you added 25%. A reduction means the price goes down, so the answer must be less than £80."],
-              ["£79.75", "It looks as if you took 25p off. 25% means 25 out of every 100, which is a quarter of £80."],
-            ],
-            explain:
-              "Each wrong answer comes from a different misconception: treating a percentage as pounds, stopping at the discount, adding instead of subtracting, or treating a percentage as pence. Feedback written for each option names that reasoning and corrects it.",
+            type: "reflect",
+            title: "Write a feedback script for a capstone question",
+            prompt: `Here is a draft evidence question for your Copperfield Leisure Trust capstone:
+
+"A customer asks for a concession membership and shows a student card that expired at the end of last academic year. What do you do?"
+
+- Accept the card, because the customer was a student recently
+- Explain that the card has expired and ask for current evidence
+- Accept it if the customer also shows photo ID
+- Accept it, because staff can use their judgement for students
+
+Write the feedback script: for each option, name the misconception that would lead a new member of staff to choose it, then write the feedback they see. Start each piece of feedback with a word verdict, and do not refer to options by letter or position.`,
+            guidance: `A strong script:
+
+- names a different, specific misconception for each wrong option (for example, "recent is close enough", "identity is the same as eligibility", "judgement overrides the rule");
+- says in each wrong option's feedback why the reasoning fails and what to check instead, without simply repeating the right answer;
+- explains why the correct option is right, not only that it is;
+- uses a neutral tone ("Not quite."), with no blame or "Wrong!";
+- keeps each message short enough to be announced and heard in one go.`,
+            modelAnswer: `| Option | Misconception | Feedback |
+|---|---|---|
+| Accept the card: recently a student | Treats a recently expired card as close enough | "Not quite. The card must be valid for the current academic year. Check the dates on the card before anything else." |
+| Explain it has expired; ask for current evidence | (correct) | "Correct. An expired card is not evidence. A current student card, a council concession card or proof of age 65+ would all qualify." |
+| Accept with photo ID | Confuses proving identity with proving eligibility | "Not quite. Photo ID shows who the customer is, not that they are a student now. Ask for evidence that is in date." |
+| Accept: staff judgement | Believes the rule is a guideline staff can override | "Not quite. The three kinds of evidence are the rule, and duty managers see expired cards accepted as a recurring mistake. Ask for current evidence." |`,
           },
           check: [
             {
               type: "scenario",
               scenario:
-                "A tutorial asks: \"A recipe for 4 needs 300 g of rice. How much rice for 6?\" One option is 500 g. Data shows many learners choose it.",
-              prompt: "Which feedback for 500 g best targets the likely misconception?",
+                "A tutorial asks: \"A recipe for 4 needs 300 g of rice. How much rice for 6?\" One option is 302 g. Data shows many learners choose it.",
+              prompt: "Which feedback for 302 g best targets the likely misconception?",
               options: [
-                "\"It looks as if you added 200 g for 2 extra people. Each needs 75 g, so 6 need 450 g.\"",
+                "\"It looks as if you added 2 because 6 is 2 more than 4. Each person needs 75 g, so 6 need 450 g.\"",
                 "\"Incorrect. Remember to use proportion: scale every quantity by exactly the same factor.\"",
                 "\"Incorrect. The answer is 450 g, because 6 people need more rice than 4.\"",
-                "\"Wrong! Read the question carefully and check your working before trying again.\"",
+                "\"Wrong! Read the question carefully and check your working before you try the question again.\"",
               ],
               answer: 0,
               feedback: [
-                "Correct: it names the additive reasoning that produces 500 g and shows the proportional step.",
+                "Correct: it names the additive reasoning (4 to 6 is \"add 2\") that produces 302 g and shows the proportional step.",
                 "Generic advice; a learner who believes they used proportion will not know what to change.",
-                "Gives the answer but not why 500 g is wrong.",
+                "Gives the answer but not why 302 g is wrong.",
                 "Blaming and unspecific; it gives no help with the reasoning.",
               ],
               explain: "Targeted feedback names the reasoning behind the specific wrong option and shows the step that corrects it.",
@@ -1741,9 +1784,9 @@ An **attempt ladder** decides what happens after each try. Each rung adds a litt
 | 2 | Misconception-specific explanation, or a link to the worked example | Feedback with the reason; continue |
 | 3 or limit reached | Show the correct answer with a worked solution, then give a similar question | — |
 
-Two attempts before showing the answer is common, but the right number depends on the options. With four options, three attempts let a learner reach the answer by elimination, which teaches little.
+Two attempts before showing the answer is common, but the right number depends on the options. With four options, three attempts give a learner who is purely guessing a 3 in 4 chance of reaching the answer, and a fourth attempt guarantees it by elimination; neither teaches much.
 
-## Worked example: a warehouse picking tutorial
+## Case study: a warehouse picking tutorial
 
 :::example Attempts and scoring for new pickers
 A distribution centre's tutorial teaches new pickers to read pick labels: aisle, bay, level and quantity. Each practice question shows a label and asks for the location.
@@ -1757,11 +1800,11 @@ A distribution centre's tutorial teaches new pickers to read pick labels: aisle,
 
 Scoring practice has a cost: learners who fear losing points may stop experimenting or may guess cautiously. Many tutorials therefore leave practice unscored and score only the end-of-section test. When practice is scored, as in the warehouse example, keep penalties small and explain them, so that retries still feel worthwhile. Never score in a way that punishes using a hint learners were invited to use.
 
-## Misconception: "Unlimited attempts are always kinder"
+## Watch out for: "Unlimited attempts are always kinder"
 
 Unlimited retries feel generous, but on a selected-response question they guarantee success by elimination. Learners who click through every option see "Correct!" at the end and learn nothing except the pattern of the options. A limited number of attempts, with support increasing at each step and then a worked solution followed by a fresh question, is both kinder and more effective.
 
-## In practice
+## How teams use this
 
 Teams write the attempt ladder and scoring rule into the storyboard as plain sentences, then translate them into logic. The exercise below asks you to implement the warehouse scoring rule. If you are new to code, read the hints first: the function is a loop over an array and one calculation per question.`,
           keyTerms: [
@@ -1773,7 +1816,9 @@ Teams write the attempt ladder and scoring rule into the storyboard as plain sen
             type: "code",
             language: "javascript",
             title: "Score attempts with a retry penalty",
-            prompt: `If you are new to code, open the hints first: they build the function one step at a time.
+            prompt: `**Optional coding route.** The design skill assessed here is the rule written in plain words below. If you do not write code, try the rule on paper, then open the solution and annotate each line with the part of the rule it implements.
+
+If you are new to code, open the hints first: they build the function one step at a time.
 
 Write a function \`scoreAttempts(attempts)\` that returns the learner's total practice score using the warehouse tutorial's rule.
 
@@ -1829,9 +1874,9 @@ Write a function \`scoreAttempts(attempts)\` that returns the learner's total pr
               prompt: "What is the best change?",
               options: [
                 "Allow two attempts with a hint after the first, then show a worked solution and a fresh question.",
-                "Keep unlimited attempts but add a sound effect so that wrong answers feel more noticeable.",
-                "Remove the feedback entirely so that learners have to think harder before clicking.",
-                "Add more options to each question so that clicking through all of them takes longer.",
+                "Keep unlimited attempts but add a buzzer sound effect to every wrong answer.",
+                "Remove the feedback entirely and show learners only their final score at the end of the whole practice set.",
+                "Add more options to each question, raising the number from four to six or seven.",
               ],
               answer: 0,
               feedback: [
@@ -1868,6 +1913,7 @@ Write a function \`scoreAttempts(attempts)\` that returns the learner's total pr
           ],
           resources: [
             { title: "JavaScript Guide (MDN)", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide", note: "Loops and functions, for the code exercise" },
+            { title: "Shute (2008): Focus on formative feedback (Review of Educational Research)", url: "https://doi.org/10.3102/0034654307313795", note: "Review of research on feedback types, timing and complexity" },
             { title: "Formative assessment (Wikipedia)", url: "https://en.wikipedia.org/wiki/Formative_assessment", note: "Background on feedback during learning" },
           ],
         },
@@ -1884,7 +1930,7 @@ Write a function \`scoreAttempts(attempts)\` that returns the learner's total pr
               "\"A passport proves identity, but not where someone lives. For address, use a recent utility bill.\"",
               "\"Incorrect. Please review the module on checking customer documents, then try this question again.\"",
               "\"Incorrect! Passports are not accepted as proof of anything in this process.\"",
-              "\"Wrong. The answer is a recent utility bill, as listed in the procedures manual.\"",
+              "\"Wrong. The answer is a recent utility bill, as listed in section 4 of the customer procedures manual.\"",
             ],
             answer: 0,
             feedback: [
@@ -2006,6 +2052,7 @@ A café chain is building an onboarding tutorial for **ShiftPal**, a fictional r
 | currentStep | Number | 1 | The learner presses Continue or is routed by a branch |
 | attempts | Number | 0 | A practice answer is wrong (add 1); a new question starts (reset to 0) |
 | showWorkedExample | True/false | false | attempts reaches 2 on a question |
+| reviewSteps | List | empty | A third wrong answer on a step adds that step, for a supervisor to follow up |
 | swapSimStatus | Text | "not-started" | The learner opens the swap simulation ("in-progress") or finishes it ("complete") |
 | completedScreens | List | empty | Each screen's last interaction is finished |
 
@@ -2026,6 +2073,18 @@ const state = {
 
 Learning platforms usually record whether a learner has completed a tutorial, and sometimes a score. "Complete" must be defined. Common rules are "visited every screen", "finished every required interaction" and "passed the final check". The first is easy to meet without learning anything. The second and third say more. Whatever you choose, write it as a precise check over state: "every interaction marked required has the status complete".
 
+## How the platform hears about it
+
+A tutorial reports its results to a learning platform through a packaging standard, which your authoring tool usually chooses when you publish. Most tools offer one or more of these:
+
+| Standard | What it reports |
+|---|---|
+| SCORM 1.2 | One status field mixing the two ideas: "passed", "completed", "failed", "incomplete", "browsed" or "not attempted" |
+| SCORM 2004 | Two separate fields: completion status ("completed", "incomplete" and others) and success status ("passed", "failed" or "unknown") |
+| xAPI and cmi5 | Statements such as "completed" and "passed"; cmi5 is an xAPI profile that also tells the platform which of these a unit needs before the learner can move on |
+
+The useful distinction is **completion** (did the learner finish?) versus **success** (did they meet the standard?). Your completion rule decides when the package reports "completed"; a pass mark, if you have one, decides "passed". Check which of the two your organisation's platform actually tracks before you design around it. The [Learning Content Interoperability](#/course/learning-content-interoperability) course covers these standards in depth.
+
 ## Misconception: "Logic is the developer's problem, not the designer's"
 
 Designers sometimes hand over a storyboard that says "show a hint if they're struggling" and leave the rest to the developer. "Struggling" is not a condition a computer can test. The developer then invents a rule, which may not match the design intent, and nobody notices until testing. Specifying state, with variable names, starting values and the events that change them, is design work. It forces decisions such as whether optional content counts towards completion, which are learning decisions, not technical ones.
@@ -2042,7 +2101,9 @@ Designers add a variable table to the storyboard or design document, and refer t
             type: "code",
             language: "javascript",
             title: "Write the completion rule",
-            prompt: `Write a function \`isComplete(progress)\` that decides whether a learner has completed the ShiftPal tutorial.
+            prompt: `**Optional coding route.** The design skill assessed here is the rule written in plain words below. If you do not write code, try the rule on paper, then open the solution and annotate each line with the part of the rule it implements.
+
+Write a function \`isComplete(progress)\` that decides whether a learner has completed the ShiftPal tutorial.
 
 **What it receives:** \`progress\` is an array of interaction records. Each record is an object with three properties:
 
@@ -2050,7 +2111,9 @@ Designers add a variable table to the storyboard or design document, and refer t
 - \`required\`: \`true\` if the interaction counts towards completion, \`false\` if it is optional
 - \`status\`: one of \`"not-started"\`, \`"in-progress"\` or \`"complete"\`
 
-**What it returns:** \`true\` if every record with \`required: true\` has the status \`"complete"\`; otherwise \`false\`. Optional records never affect the result. If there are no required records (including an empty array), return \`true\`.`,
+**What it returns:** \`true\` if every record with \`required: true\` has the status \`"complete"\`; otherwise \`false\`. Optional records never affect the result. If there are no required records (including an empty array), return \`true\`.
+
+That last rule is a convention, not a recommendation: an empty list is "complete" only because nothing required is unfinished. In a real build, treat an empty or missing record list as a setup error and report the tutorial as not complete, so that a broken package cannot mark every learner as done.`,
             starter: `function isComplete(progress) {
   // Look at each record in progress.
   // If a record is required and its status is not "complete",
@@ -2086,7 +2149,7 @@ Designers add a variable table to the storyboard or design document, and refer t
                 "A storyboard says: \"If the learner seems confused, offer extra help.\" The developer asks what this means in terms of the tutorial's variables.",
               prompt: "Which specification is best?",
               options: [
-                "\"When attempts on this question reaches 2, set showWorkedExample to true.\"",
+                "\"When attempts reaches 2, set showWorkedExample to true.\"",
                 "\"Offer help whenever it seems appropriate for the learner.\"",
                 "\"The developer should decide what confused means in practice.\"",
                 "\"Show help to every learner on every question and screen, just to be safe.\"",
@@ -2154,7 +2217,7 @@ Conditions combine with **and** (both must be true), **or** (either can be true)
 
 A quick check is to list every combination of the variables involved and make sure each has an action. With two true/false conditions there are four combinations; it takes a minute to write them down and often reveals a missing case.
 
-## Worked example: feedback logic for one question
+## Case study: feedback logic for one question
 
 :::example From feedback script to rules
 The ShiftPal tutorial asks: "Your manager has approved a shift swap. Where do you check that it has been saved?" There are four options. The feedback script (module 4) gives text for each one.
@@ -2188,11 +2251,11 @@ const question = {
 
 Keeping feedback as data, separate from the logic, means writers can edit the words without touching code, and every question follows the same rules.
 
-## Misconception: "If it works for the right answer, it works"
+## Watch out for: "If it works for the right answer, it works"
 
 Designers and developers often test a question by choosing the right answer, seeing "Correct", and moving on. Most of a tutorial's logic lives in the other branches: each wrong option, no selection, repeated presses, running out of attempts. Learners will hit all of them. Test every option and every "otherwise", ideally with a table of inputs and expected results, which is what the tests in the exercise below do.
 
-## In practice
+## At work
 
 Designers write trigger-condition-action tables in the storyboard for any non-trivial screen. Developers implement them in the authoring tool's trigger panel or in code, and testers use the same table as a checklist. Storing questions, options and feedback as data is common in plain-web builds and in content libraries such as H5P, where authors fill in forms rather than write logic.`,
           keyTerms: [
@@ -2204,7 +2267,9 @@ Designers write trigger-condition-action tables in the storyboard for any non-tr
             type: "code",
             language: "javascript",
             title: "Select the feedback for an answer",
-            prompt: `Write a function \`feedbackFor(question, chosenIndex)\` that returns the feedback text to show after the learner presses Check.
+            prompt: `**Optional coding route.** The design skill assessed here is the rule written in plain words below. If you do not write code, try the rule on paper, then open the solution and annotate each line with the part of the rule it implements.
+
+Write a function \`feedbackFor(question, chosenIndex)\` that returns the feedback text to show after the learner presses Check.
 
 **What it receives:**
 
@@ -2278,7 +2343,7 @@ Designers write trigger-condition-action tables in the storyboard for any non-tr
               options: [
                 "Writers can edit text without touching code, and one function handles every question.",
                 "Data runs faster than logic, so the tutorial loads more quickly on older and slower devices.",
-                "It hides the feedback from screen readers until the learner presses Check.",
+                "It hides the feedback from screen readers until the learner presses Check, which avoids spoiling answers.",
                 "Authoring tools cannot display text that is written inside code.",
               ],
               answer: 0,
@@ -2303,7 +2368,7 @@ Designers write trigger-condition-action tables in the storyboard for any non-tr
           objectives: [
             "Describe an attempt ladder as a table of states and transitions",
             "Identify dead ends and loops in branching logic",
-            "Implement a next-step rule that advances on success and shows a worked example after repeated errors",
+            "Implement a next-step rule that advances on success, shows a worked example after repeated errors and limits the number of attempts",
           ],
           body: `Module 4 designed attempt ladders and module 3 introduced remedial branching. Both are the same kind of logic: the tutorial moves between states depending on what the learner does. This lesson shows how to specify that movement precisely and check it for traps.
 
@@ -2311,7 +2376,7 @@ Designers write trigger-condition-action tables in the storyboard for any non-tr
 
 A **transition** is a move from one state to another, caused by an event. A **transition table** lists each starting state, the event, and the new state. It is the most reliable way to specify branching, because you can check it line by line.
 
-For the ShiftPal practice questions, the rule is: after a correct answer, advance to the next step; after two wrong answers on the same step, show a worked example; keep the learner on the step until they answer correctly.
+For the ShiftPal practice questions, the rule follows the module 4 attempt ladder: after a correct answer, advance to the next step; after two wrong answers on the same step, show a worked example; after a third wrong answer, show the correct answer with its worked solution, add the step to a review list so a supervisor can follow it up, and advance.
 
 | Current state | Event | New state |
 |---|---|---|
@@ -2319,9 +2384,9 @@ For the ShiftPal practice questions, the rule is: after a correct answer, advanc
 | Step 3, 0 wrong attempts, no worked example | Wrong answer | Step 3, 1 wrong attempt, no worked example |
 | Step 3, 1 wrong attempt, no worked example | Wrong answer | Step 3, 2 wrong attempts, worked example shown |
 | Step 3, 2 wrong attempts, worked example shown | Correct answer | Step 4, 0 wrong attempts, no worked example |
-| Step 3, 2 wrong attempts, worked example shown | Wrong answer | Step 3, 3 wrong attempts, worked example shown |
+| Step 3, 2 wrong attempts, worked example shown | Wrong answer | Answer and worked solution shown; then Step 4, 0 wrong attempts, no worked example, step 3 added to the review list |
 
-Notice two details that are easy to forget. Advancing **resets** the attempt count and hides the worked example, so the next question starts fresh. And the table says what happens after a third wrong answer, rather than leaving it undefined.
+Notice two details that are easy to forget. Advancing **resets** the attempt count and hides the worked example, so the next question starts fresh. And the third wrong answer has a defined exit: the learner sees the answer, the step is flagged for follow-up, and the tutorial moves on. Without that row, a learner who cannot yet answer would be stuck on the step forever.
 
 ## Worked example: finding traps in a branch map
 
@@ -2336,7 +2401,7 @@ A sports club's online first-aid refresher for volunteer coaches has a branching
 In code, a next-step rule can be a function that receives the current state and what just happened, and returns the new state:
 
 \`\`\`javascript
-// state looks like: { step: 3, attempts: 1, showWorkedExample: false }
+// state looks like: { step: 3, attempts: 1, showWorkedExample: false, reviewSteps: [] }
 const newState = nextStep(state, false); // false means the answer was wrong
 \`\`\`
 
@@ -2348,7 +2413,7 @@ Designers tend to picture the learner who answers correctly first time. Real lea
 
 ## In practice
 
-Teams draw branch maps as flowcharts for discussion, then convert them to transition tables for building and testing. Tools that support branching, from authoring tools to Twine, show the map visually; the table is still worth writing, because it makes missing events obvious. You will implement the ShiftPal rule in the exercise.`,
+Teams draw branch maps as flowcharts for discussion, then convert them to transition tables for building and testing. Tools that support branching, from authoring tools to Twine, show the map visually; the table is still worth writing, because it makes missing events obvious. You will implement the ShiftPal rule in the exercise, and Lesson 5.4 wires it to a working screen.`,
           keyTerms: [
             { term: "Transition", definition: "A move from one state to another caused by an event, such as a wrong answer." },
             { term: "Transition table", definition: "A table listing each current state, event and resulting new state." },
@@ -2358,43 +2423,52 @@ Teams draw branch maps as flowcharts for discussion, then convert them to transi
             type: "code",
             language: "javascript",
             title: "Write the next-step rule",
-            prompt: `Write a function \`nextStep(state, answerCorrect)\` that implements the ShiftPal transition table from this lesson.
+            prompt: `**Optional coding route.** The design skill this lesson assesses is the transition table above. If you do not write code, try the steps in plain words, then open the solution and annotate each line with the table row it implements.
+
+Write a function \`nextStep(state, answerCorrect)\` that implements the ShiftPal transition table from this lesson.
 
 **What it receives:**
 
-- \`state\`: an object with three properties: \`step\` (a whole number, the current question), \`attempts\` (a whole number, how many wrong answers the learner has given on this step so far) and \`showWorkedExample\` (\`true\` or \`false\`).
+- \`state\`: an object with four properties: \`step\` (a whole number, the current question), \`attempts\` (a whole number, how many wrong answers the learner has given on this step so far), \`showWorkedExample\` (\`true\` or \`false\`) and \`reviewSteps\` (an array of the step numbers flagged for follow-up).
 - \`answerCorrect\`: \`true\` if the learner just answered correctly, \`false\` if not.
 
-**What it returns:** a **new** object with the same three properties. Do not change the object you were given.
+**What it returns:** a **new** object with the same four properties. Do not change the object you were given, or its \`reviewSteps\` array.
 
-- If the answer is correct: \`step\` goes up by 1, \`attempts\` becomes 0 and \`showWorkedExample\` becomes \`false\`.
-- If the answer is wrong: \`step\` stays the same and \`attempts\` goes up by 1. \`showWorkedExample\` is \`true\` if the new \`attempts\` value is 2 or more, otherwise \`false\`.`,
+- If the answer is correct: \`step\` goes up by 1, \`attempts\` becomes 0, \`showWorkedExample\` becomes \`false\` and \`reviewSteps\` is unchanged.
+- If the answer is wrong and this is the first or second wrong answer on the step: \`step\` stays the same and \`attempts\` goes up by 1. \`showWorkedExample\` is \`true\` if the new \`attempts\` value is 2, otherwise \`false\`. \`reviewSteps\` is unchanged.
+- If the answer is wrong and this is the third wrong answer on the step: the tutorial will show the answer and worked solution, so the state moves on. \`step\` goes up by 1, \`attempts\` becomes 0, \`showWorkedExample\` becomes \`false\`, and \`reviewSteps\` is a new array with the current step added at the end.`,
             starter: `function nextStep(state, answerCorrect) {
   // If answerCorrect is true, return a new object for the next step.
-  // Otherwise, return a new object with one more attempt,
-  // and showWorkedExample set by the new number of attempts.
+  // Otherwise, work out the new number of attempts.
+  // On the third wrong answer, move on and add this step to a new reviewSteps array.
+  // Otherwise, stay on the step and set showWorkedExample from the new attempts.
   return state;
 }`,
             solution: `function nextStep(state, answerCorrect) {
   if (answerCorrect) {
-    return { step: state.step + 1, attempts: 0, showWorkedExample: false };
+    return { step: state.step + 1, attempts: 0, showWorkedExample: false, reviewSteps: state.reviewSteps };
   }
   const attempts = state.attempts + 1;
-  return { step: state.step, attempts: attempts, showWorkedExample: attempts >= 2 };
+  if (attempts >= 3) {
+    return { step: state.step + 1, attempts: 0, showWorkedExample: false, reviewSteps: [...state.reviewSteps, state.step] };
+  }
+  return { step: state.step, attempts: attempts, showWorkedExample: attempts >= 2, reviewSteps: state.reviewSteps };
 }`,
             tests: [
-              { name: "a correct answer advances and resets", check: "(r => r.step === 4 && r.attempts === 0 && r.showWorkedExample === false)(nextStep({ step: 3, attempts: 0, showWorkedExample: false }, true))" },
-              { name: "a first wrong answer adds an attempt without the worked example", check: "(r => r.step === 3 && r.attempts === 1 && r.showWorkedExample === false)(nextStep({ step: 3, attempts: 0, showWorkedExample: false }, false))" },
-              { name: "a second wrong answer shows the worked example", check: "(r => r.step === 3 && r.attempts === 2 && r.showWorkedExample === true)(nextStep({ step: 3, attempts: 1, showWorkedExample: false }, false))" },
-              { name: "a correct answer after the worked example advances and resets", check: "(r => r.step === 4 && r.attempts === 0 && r.showWorkedExample === false)(nextStep({ step: 3, attempts: 2, showWorkedExample: true }, true))" },
-              { name: "a third wrong answer keeps the worked example", check: "(r => r.step === 3 && r.attempts === 3 && r.showWorkedExample === true)(nextStep({ step: 3, attempts: 2, showWorkedExample: true }, false))" },
-              { name: "the original state object is not changed", check: "(s => { nextStep(s, false); nextStep(s, true); return s.step === 1 && s.attempts === 0 && s.showWorkedExample === false; })({ step: 1, attempts: 0, showWorkedExample: false })" },
+              { name: "a correct answer advances and resets", check: "(r => r.step === 4 && r.attempts === 0 && r.showWorkedExample === false && r.reviewSteps.length === 0)(nextStep({ step: 3, attempts: 0, showWorkedExample: false, reviewSteps: [] }, true))" },
+              { name: "a first wrong answer adds an attempt without the worked example", check: "(r => r.step === 3 && r.attempts === 1 && r.showWorkedExample === false && r.reviewSteps.length === 0)(nextStep({ step: 3, attempts: 0, showWorkedExample: false, reviewSteps: [] }, false))" },
+              { name: "a second wrong answer shows the worked example", check: "(r => r.step === 3 && r.attempts === 2 && r.showWorkedExample === true)(nextStep({ step: 3, attempts: 1, showWorkedExample: false, reviewSteps: [] }, false))" },
+              { name: "a correct answer after the worked example advances and resets", check: "(r => r.step === 4 && r.attempts === 0 && r.showWorkedExample === false)(nextStep({ step: 3, attempts: 2, showWorkedExample: true, reviewSteps: [] }, true))" },
+              { name: "a third wrong answer moves on and flags the step for review", check: "(r => r.step === 4 && r.attempts === 0 && r.showWorkedExample === false && r.reviewSteps.length === 1 && r.reviewSteps[0] === 3)(nextStep({ step: 3, attempts: 2, showWorkedExample: true, reviewSteps: [] }, false))" },
+              { name: "earlier flagged steps are kept", check: "(r => r.step === 6 && r.reviewSteps.join(',') === '2,5')(nextStep({ step: 5, attempts: 2, showWorkedExample: true, reviewSteps: [2] }, false))" },
+              { name: "the original state object and its array are not changed", check: "(s => { nextStep(s, false); nextStep(s, true); return s.step === 1 && s.attempts === 2 && s.showWorkedExample === true && s.reviewSteps.length === 0; })({ step: 1, attempts: 2, showWorkedExample: true, reviewSteps: [] })" },
             ],
             hints: [
-              "Start with if (answerCorrect) { ... } and return a brand-new object inside it: { step: state.step + 1, attempts: 0, showWorkedExample: false }.",
+              "Start with if (answerCorrect) { ... } and return a brand-new object inside it: { step: state.step + 1, attempts: 0, showWorkedExample: false, reviewSteps: state.reviewSteps }.",
               "For a wrong answer, first work out the new count: const attempts = state.attempts + 1;",
-              "attempts >= 2 is itself true or false, so you can use it directly as the value of showWorkedExample.",
-              "Always build and return a new object with { ... }; never write state.attempts = ..., because that changes the object you were given.",
+              "Check the limit next: if (attempts >= 3) { ... }. Build the new list with [...state.reviewSteps, state.step], which copies the old array and adds the step without changing the original.",
+              "For the first and second wrong answers, attempts >= 2 is itself true or false, so you can use it directly as the value of showWorkedExample.",
+              "Always build and return a new object with { ... }; never write state.attempts = ... or state.reviewSteps.push(...), because that changes what you were given.",
             ],
           },
           check: [
@@ -2446,6 +2520,216 @@ Teams draw branch maps as flowcharts for discussion, then convert them to transi
             { title: "Twine", url: "https://twinery.org/", note: "An open-source tool for mapping and building branching structures" },
           ],
         },
+        {
+          id: "worked-build-accessible-question",
+          title: "Worked build: one accessible question with an attempt ladder",
+          objectives: [
+            "Connect a question's logic to an accessible screen built from native HTML controls",
+            "Save and resume a learner's place in a tutorial with the browser's local storage",
+            "Map variables, triggers, conditions and actions to the panels of an authoring tool",
+          ],
+          body: `So far this module has specified tutorial logic and written it as small functions. A capstone also needs a screen that a learner can use. This lesson puts the pieces together in one complete build: ShiftPal practice questions on native HTML controls, wired to \`feedbackFor\` from Lesson 5.2 and \`nextStep\` from Lesson 5.3, with save and resume.
+
+This is an **optional coding route**. If you will build your capstone in an authoring tool, read the build for its logic, then use the panel table near the end. The build is also a starter you may copy and extend for the capstone.
+
+## The screen
+
+Every control is a native HTML element, so the browser provides keyboard support. The feedback region and the worked-example panel exist from the start; the script only changes their content and visibility.
+
+\`\`\`html
+<section aria-labelledby="q-heading">
+  <h2 id="q-heading" tabindex="-1">Question 1</h2>
+  <form id="q-form">
+    <fieldset>
+      <legend id="q-prompt"></legend>
+      <div id="q-options"></div>
+    </fieldset>
+    <button type="submit">Check answer</button>
+  </form>
+  <div role="status" id="q-feedback"></div>
+  <div id="q-worked" hidden></div>
+  <button type="button" id="q-next" hidden>Next question</button>
+</section>
+\`\`\`
+
+## The script
+
+Paste your \`feedbackFor\` and \`nextStep\` functions (or the exercise solutions) above this script. Each question object is the one from Lesson 5.2, plus a \`workedExample\` string. Here \`step\` counts from 0, so it can index the \`questions\` array directly.
+
+\`\`\`javascript
+const questions = [/* question objects, each with a workedExample */];
+const KEY = "shiftpal-practice";
+let state = JSON.parse(localStorage.getItem(KEY) || "null")
+  || { step: 0, attempts: 0, showWorkedExample: false, reviewSteps: [] };
+let shown = state.step; // the question on screen
+
+const $ = (id) => document.getElementById(id);
+const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+
+function render(moveFocus) {
+  const q = questions[shown];
+  $("q-feedback").textContent = "";
+  $("q-next").hidden = true;
+  if (!q) {
+    $("q-heading").textContent = "Practice complete";
+    $("q-form").hidden = true;
+    $("q-worked").hidden = true;
+  } else {
+    $("q-heading").textContent = "Question " + (shown + 1) + " of " + questions.length;
+    $("q-prompt").textContent = q.prompt;
+    $("q-options").replaceChildren(...q.options.map((text, i) => {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = "answer";
+      input.value = String(i);
+      label.append(input, " " + text);
+      return label;
+    }));
+    $("q-worked").textContent = q.workedExample;
+    $("q-worked").hidden = !state.showWorkedExample;
+  }
+  if (moveFocus) $("q-heading").focus();
+}
+
+$("q-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (state.step !== shown) return; // already moved on: waiting for Next
+  const q = questions[shown];
+  const picked = $("q-form").querySelector("input[name=answer]:checked");
+  const chosenIndex = picked ? Number(picked.value) : null;
+  let message = feedbackFor(q, chosenIndex);
+  if (chosenIndex !== null) {
+    state = nextStep(state, chosenIndex === q.correct);
+    save();
+    const exhausted = state.step !== shown && chosenIndex !== q.correct;
+    if (exhausted) message += " The answer is: " + q.options[q.correct] + ". A worked solution is shown below.";
+    else if (state.showWorkedExample) message += " A worked example is shown below the question.";
+    $("q-worked").hidden = !(exhausted || state.showWorkedExample);
+    $("q-next").hidden = state.step === shown;
+  }
+  $("q-feedback").textContent = message;
+});
+
+$("q-next").addEventListener("click", () => {
+  shown = state.step;
+  render(true);
+});
+
+render(false);
+\`\`\`
+
+## Why it is accessible
+
+- **Names and grouping.** The question is the fieldset's legend, so a screen reader reads it with each option.
+- **Keyboard.** Radio buttons and buttons work with Tab, the arrow keys, Space and Enter without extra code.
+- **Feedback.** The verdict is written into a \`role="status"\` region, so it is announced without moving focus, and it starts with a word ("Correct." or "Not quite."), not a colour. Module 6 explains both rules.
+- **Focus.** After Check, focus stays where it was. Only Next moves focus, to the new question's heading, which has \`tabindex="-1"\` so the script can focus it.
+- **No trap.** On the third wrong answer the learner sees the answer and a Next button, as the transition table requires. Pressing Check with nothing selected only asks for an answer and is not counted.
+
+## Saving and resuming
+
+\`localStorage\` keeps a small text value in this browser on this device, so the script saves the whole state after every counted answer and reads it back on load. A learner who closes the tab after one wrong answer returns to the same question with one attempt recorded. Two limits matter: the saved state does not follow the learner to another device, and clearing browser data erases it. When a tutorial runs inside a learning platform, the package normally stores resume data and results through the platform instead (see Lesson 5.1).
+
+## The same logic in an authoring tool
+
+Authoring tools use different names for the same four ideas. Look for these panels:
+
+| Idea | In this build | Typical authoring-tool equivalent |
+|---|---|---|
+| Variable | \`state.attempts\`, \`state.showWorkedExample\` | A variables panel: create a number "attempts" starting at 0 and a true/false "showWorkedExample" |
+| Trigger | The form's submit event (Check) | A trigger or interaction attached to the Check button |
+| Condition | \`chosenIndex === q.correct\`, \`attempts >= 3\` | An "if" clause or condition on the trigger |
+| Action | Write feedback, show the worked example, show Next | Show a layer or feedback panel, set a variable, jump to the next slide |
+| Saved state | \`localStorage\` | A resume or bookmarking setting, with data stored by the platform |
+
+Whichever route you take, test the build against the transition table: every row should be something you can make happen on screen.`,
+          keyTerms: [
+            { term: "localStorage", definition: "A browser feature that keeps small text values for a site on one device, so a page can save and restore state." },
+            { term: "Starter build", definition: "A small working example that a capstone can copy and extend, rather than starting from a blank page." },
+          ],
+          exercise: {
+            type: "reflect",
+            title: "Map one capstone question to your build",
+            prompt: `Choose one practice question from your Copperfield Leisure Trust capstone, such as the pro-rata fee calculation. Whichever tool you will build in, write the logic you will set up for it:
+
+1. A variable table: each variable's name, type, starting value and when it changes.
+2. A trigger, condition and action table covering a correct answer, the first, second and third wrong answers, and Check with no answer.
+3. One sentence on how the learner resumes if they leave part-way through.`,
+            guidance: `A strong answer:
+
+- lists at least attempts, showWorkedExample and a review flag or list, each with a type and a starting value;
+- has a row for every event in the transition table, including the third wrong answer, which shows the answer and moves on rather than looping;
+- treats Check with no answer, or an entry that cannot be checked, as a prompt that is not counted as an attempt;
+- names the panel or code where each rule will live in the chosen tool;
+- says where resume data is stored (browser storage or the platform) and what the learner sees on return.`,
+            modelAnswer: `**Question:** pro-rata fee, joining on the 21st of a 30-day month (answer £6.00). Tool: an authoring tool with variables and triggers.
+
+| Variable | Type | Starts as | Changes when |
+|---|---|---|---|
+| attempts | Number | 0 | A wrong fee is checked (add 1); a new question starts (reset to 0) |
+| showWorkedExample | True/false | false | attempts reaches 2 |
+| needsReview | True/false | false | A third wrong answer on this question |
+
+| When | If | Then |
+|---|---|---|
+| Check pressed | Field empty or not a number | "Enter the fee as a number of pounds, such as 6.00." Not counted |
+| Check pressed | Fee is 6.00 (with or without £) | "Correct. ..." then show Next; reset attempts |
+| Check pressed | Wrong, attempts becomes 1 | Hint: "Count the days left, including the 21st." |
+| Check pressed | Wrong, attempts becomes 2 | Misconception feedback; set showWorkedExample to true |
+| Check pressed | Wrong, attempts becomes 3 | Show £6.00 with the worked solution; set needsReview to true; show Next |
+
+**Resume:** the tool's resume setting is on, so a learner who leaves returns to this question with attempts as they were, stored by the trust's learning platform.`,
+          },
+          check: [
+            {
+              type: "scenario",
+              scenario:
+                "In the worked build, a learner answers question 2 wrongly once, then closes the tab. The next day they open the tutorial in the same browser.",
+              prompt: "What should they see?",
+              options: [
+                "Question 2, with one wrong attempt still recorded",
+                "Question 1, because a reload starts the practice again from the beginning",
+                "Question 2 with attempts reset to 0, because returning counts as a new visit",
+                "Question 3, because a question left part-way through is skipped",
+              ],
+              answer: 0,
+              feedback: [
+                "Correct: the state is saved after every counted answer and read back on load.",
+                "The script reads the saved state, so the learner resumes rather than restarting.",
+                "The saved state includes attempts, so the count is kept, which also keeps the ladder honest.",
+                "Nothing advances the step except a correct answer or a third wrong one.",
+              ],
+              explain: "Saving the whole state after each counted answer lets the learner resume exactly where they left off.",
+            },
+            {
+              type: "single",
+              prompt: "Why does the build show a Next question button instead of loading the next question as soon as the answer is checked?",
+              options: [
+                "So the attempt count can be saved before the next question loads",
+                "So the verdict is announced and read before the screen changes",
+                "Because nextStep cannot advance the step until Next is pressed",
+                "So learners cannot change their answer after pressing Check",
+              ],
+              answer: 1,
+              feedback: [
+                "The state is already saved when Check is pressed, before Next appears.",
+                "Correct: changing the screen at once could cut off the announcement and move focus unexpectedly.",
+                "nextStep advances the state when Check is pressed; Next only changes what is on screen.",
+                "Changing an answer is harmless here; the button exists so feedback can be heard and read.",
+              ],
+              explain: "Keeping the learner on the screen until they choose to move on lets the status message be heard and the feedback read.",
+            },
+          ],
+          takeaways: [
+            "Build questions from native controls, with the question as the legend, a status region for feedback and a heading to focus on each new screen.",
+            "Wire the screen to tested logic functions and save the whole state after each counted answer so learners can resume.",
+            "In an authoring tool, the same variables, triggers, conditions and actions live in its panels; test either build against the transition table.",
+          ],
+          resources: [
+            { title: "Window: localStorage property (MDN)", url: "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage", note: "How localStorage saves and reads text values" },
+          ],
+        },
       ],
       assessment: {
         passMark: 0.7,
@@ -2484,7 +2768,7 @@ Teams draw branch maps as flowcharts for discussion, then convert them to transi
           {
             type: "scenario",
             scenario:
-              "Using the ShiftPal rule, the state is { step: 6, attempts: 1, showWorkedExample: false } and the learner answers wrongly.",
+              "Using the ShiftPal rule, the state is { step: 6, attempts: 1, showWorkedExample: false } and the learner answers wrongly. The review list is empty and is not shown.",
             prompt: "What is the new state?",
             options: [
               "{ step: 6, attempts: 2, showWorkedExample: true }",
@@ -2495,7 +2779,7 @@ Teams draw branch maps as flowcharts for discussion, then convert them to transi
             answer: 0,
             feedback: [
               "Correct: the step stays, attempts rises to 2, and 2 or more shows the worked example.",
-              "The learner advances only after a correct answer.",
+              "The learner advances after a correct answer or a third wrong one; this is only the second wrong answer.",
               "Two wrong attempts should show the worked example.",
               "The attempt count must go up after a wrong answer.",
             ],
@@ -2564,23 +2848,23 @@ The easiest way to pass is to build interactions from **native HTML controls**: 
 
 When a custom widget is unavoidable, follow the matching pattern in the W3C's **ARIA Authoring Practices Guide**, which documents expected keyboard behaviour for widgets such as radio groups, tabs and listboxes.
 
-## Worked example: a hotspot on a device panel
+## Case study: a hotspot on a device panel
 
 :::example Making a hotspot keyboard operable
-A medical devices training team is building a tutorial on an infusion pump. One interaction asks: "Select the button you would press to pause the infusion." The first build used an image with invisible clickable regions. It failed the keyboard test: Tab skipped the regions entirely.
+A medical devices training team is building a tutorial on an infusion pump. The real pump's buttons carry symbols, not words, and new staff must learn which symbol does what. One interaction asks: "Select the button you would press to pause the infusion." The first build used an image with invisible clickable regions. It failed the keyboard test: Tab skipped the regions entirely.
 
 The rebuild places a real button over each control on the image, in the order the panel is read, left to right and top to bottom:
 
 \`\`\`html
 <figure>
   <img src="pump-panel.png" alt="Front panel of the infusion pump">
-  <button class="hotspot" style="left: 12%; top: 40%">Power</button>
-  <button class="hotspot" style="left: 38%; top: 40%">Pause</button>
-  <button class="hotspot" style="left: 64%; top: 40%">Bolus</button>
+  <button class="hotspot" style="left: 12%; top: 40%" aria-label="Left button: circle with a vertical line"></button>
+  <button class="hotspot" style="left: 38%; top: 40%" aria-label="Middle button: two vertical bars"></button>
+  <button class="hotspot" style="left: 64%; top: 40%" aria-label="Right button: drop with a plus sign"></button>
 </figure>
 \`\`\`
 
-Each button has a visible text label as well as a position, so keyboard and screen-reader users know what they are choosing. A visible focus outline shows which control is selected. After the learner chooses, the feedback appears directly below the panel, and focus stays on the chosen button so the learner can read on without losing their place.
+The team first named the buttons "Power", "Pause" and "Bolus", then noticed the problem: those names hand screen-reader users the answer that sighted learners must work out from the symbols, so the question no longer tests anything. Each button is now named by its position and the symbol printed on it, which is exactly what a sighted learner sees. A visible focus outline shows which control is selected. After the learner chooses, the feedback appears directly below the panel, and focus stays on the chosen button so the learner can read on without losing their place.
 :::
 
 ## Where should focus go?
@@ -2591,11 +2875,11 @@ Focus management is a design decision, not just a technical one. Three common ru
 2. **When a new screen loads,** move focus to the start of the new content, usually its heading, so keyboard users do not have to Tab through the navigation again.
 3. **When a dialog opens,** move focus into it, keep it there while it is open, and return focus to the button that opened it when it closes.
 
-## Misconception: "Keyboard accessibility means adding shortcut keys"
+## Watch out for: "Keyboard accessibility means adding shortcut keys"
 
 Some tutorials add single-key shortcuts ("Press 1 to 4 to answer") and consider the job done. Shortcuts can help, but they do not make the interface operable: learners still need to reach and activate every control with standard keys, and single-character shortcuts can clash with screen readers and voice control. WCAG has a separate criterion, 2.1.4 Character Key Shortcuts, which requires that such shortcuts can be turned off or remapped, or only work when the relevant control has focus. Start with native controls and a sensible focus order; treat shortcuts as an extra.
 
-## In practice
+## In the workplace
 
 Designers specify focus behaviour in the storyboard ("After Check: focus stays on the selected option; feedback announced") and include a keyboard-only walk-through in every test round. Many authoring tools and content libraries handle keyboard support for their standard interaction types, but custom layouts and hotspots still need checking.`,
           keyTerms: [
@@ -2723,6 +3007,17 @@ The team's fixes:
 In the retest, the same learner heard "Not quite. Structuring deposits to stay below a threshold is a warning sign..." straight after pressing Check, and continued without help.
 :::
 
+## Media, contrast and error messages
+
+Four more WCAG 2.2 criteria catch tutorials often:
+
+- **Captions for demos.** A narrated Watch-mode demo needs captions (SC 1.2.2 Captions (Prerecorded), Level A). If the video shows actions the narration never mentions, such as which menu item is clicked, blind learners miss them; at Level AA, SC 1.2.5 Audio Description (Prerecorded) requires that visual information to be described. The simplest fix is to narrate every action: "Select My shifts, then Swap."
+- **Contrast.** Feedback and verdict text needs a contrast ratio of at least 4.5:1 against its background, or 3:1 for large text (SC 1.4.3 Contrast (Minimum), Level AA). Pale green "Correct" text often fails.
+- **Focus not hidden.** A sticky footer holding Check and Next, or a feedback pop-up, must not completely cover the control that has focus (SC 2.4.11 Focus Not Obscured (Minimum), Level AA).
+- **Input errors.** If a fill-in answer cannot be checked, for example letters in a number box, say what is wrong in text next to the field (SC 3.3.1 Error Identification, Level A), and state the expected format in the field's label (SC 3.3.2 Labels or Instructions, Level A).
+
+These, with the criteria in this module, are a working minimum for tutorials, not a full Level AA audit.
+
 ## Misconception: "Hidden text for screen readers is the accessibility fix"
 
 Some teams add screen-reader-only descriptions everywhere, sometimes describing every visual flourish. Over-description makes tutorials slow and tiring to listen to, and hidden text easily drifts out of step with what sighted learners see. The better fix is usually visible text that works for everyone: verdicts in words, buttons with clear labels, questions in legends. Use hidden text only where a visual element genuinely needs a different description.
@@ -2736,18 +3031,27 @@ Designers write accessible names in the storyboard next to every control, and ma
             { term: "Live region", definition: "An element, such as one with role=\"status\", whose changes screen readers announce automatically." },
           ],
           exercise: {
-            type: "match",
-            title: "Match each problem to its fix",
-            prompt: "Each problem was found when a screen-reader user tested a tutorial. Match it to the fix that addresses it.",
-            pairs: [
-              ["The learner hears only \"button\" for an icon-only arrow", "Give the control an accessible name such as \"Next question\""],
-              ["Feedback appears on screen but nothing is announced", "Write the feedback into a role=\"status\" live region that is present from the start"],
-              ["Right and wrong are shown only by a green tick and a red cross", "Start the feedback with a text verdict such as \"Correct.\" or \"Not quite.\""],
-              ["The options are announced without the question", "Group the options in a fieldset with the question as its legend"],
-              ["A text field's only label is placeholder text that disappears when typing starts", "Add a visible label linked to the field"],
-            ],
-            explain:
-              "Names identify controls, live regions announce feedback, text verdicts avoid reliance on icons, legends group options with their question, and real labels keep fields identifiable.",
+            type: "reflect",
+            title: "Write the accessibility spec for a capstone question",
+            prompt: `Pick one practice question from your capstone plan for Copperfield Leisure Trust, such as the pro-rata fee fill-in or an evidence decision. Write the accessibility specification a developer would build from, as a short list under these headings:
+
+1. **Accessible names:** the group label or field label, and the name of every button.
+2. **Focus:** where focus is after Check, and where it goes when the next question loads.
+3. **Announcements:** the exact text written into the status region for one correct answer and one wrong answer.
+4. **Errors and contrast:** the message for an answer that cannot be checked, and how verdicts avoid relying on colour.`,
+            guidance: `A strong specification:
+
+- names every control by its purpose ("Check answer", "Next question"), and puts the question in a legend or a visible linked label;
+- keeps focus on the answer or the Check button after Check, and moves it to the new question's heading when the next question loads;
+- gives status text that starts with a word verdict and stays short enough to hear in one go, with any longer explanation in the page;
+- gives an input-error message in text that says what is wrong and what format is expected, separate from a "Not quite" verdict;
+- shows correctness in words as well as colour, with verdict text at 4.5:1 contrast or better.`,
+            modelAnswer: `**Question:** pro-rata fee for a customer joining on the 21st of a 30-day month.
+
+1. **Accessible names:** text field labelled "Pro-rata fee in pounds, for example 6.00"; buttons "Check answer" and "Next question".
+2. **Focus:** after Check, focus stays in the field so the learner can edit. When the next question loads, focus moves to its heading.
+3. **Announcements:** correct: "Correct. 10 days remain, counting the 21st, so £18.00 × 10 ÷ 30 = £6.00." Wrong (£5.40): "Not quite. You counted 9 days; include the joining day."
+4. **Errors and contrast:** if the entry is not a number: "Enter the fee as a number of pounds, such as 6.00." This is not counted as an attempt. Verdicts are words; the green and red text both pass 4.5:1 on white.`,
           },
           check: [
             {
@@ -2774,10 +3078,10 @@ Designers write accessible names in the storyboard next to every control, and ma
                 "A designer proposes adding hidden screen-reader text to every screen describing the background images, decorative borders and animations in detail.",
               prompt: "What is the best advice?",
               options: [
-                "Go ahead: more description is always better, and screen-reader users can skip what they don't need.",
+                "Go ahead: more description is better, and screen-reader users can skip whatever parts they don't need.",
                 "Mark decorative images to be ignored, and focus on labels, text verdicts and announced feedback.",
                 "Remove all images from the tutorial so there is nothing to describe.",
-                "Describe only the animations, since they change while learners listen.",
+                "Describe only the animations in detail, because they change on screen while learners are listening.",
               ],
               answer: 1,
               feedback: [
@@ -2793,9 +3097,10 @@ Designers write accessible names in the storyboard next to every control, and ma
             "Every control needs an accessible name that describes its purpose; group question options under the question.",
             "Announce feedback with a status message in a live region that exists from the start, keeping messages short.",
             "Prefer visible text, such as word verdicts, over hidden descriptions and icon-only cues.",
+            "Caption demo videos and narrate visible actions, keep verdict text at 4.5:1 contrast, keep focused controls uncovered, and describe input errors in text.",
           ],
           resources: [
-            { title: "WCAG 2.2 (W3C)", url: "https://www.w3.org/TR/WCAG22/", note: "See success criteria 4.1.2 Name, Role, Value and 4.1.3 Status Messages" },
+            { title: "WCAG 2.2 (W3C)", url: "https://www.w3.org/TR/WCAG22/", note: "See success criteria 4.1.2, 4.1.3, 1.2.2, 1.2.5, 1.4.3, 2.4.11, 3.3.1 and 3.3.2" },
             { title: "Images tutorial (W3C WAI)", url: "https://www.w3.org/WAI/tutorials/images/", note: "When images need text alternatives and when they are decorative" },
           ],
         },
@@ -2831,7 +3136,7 @@ In tutorials, most time limits are not essential. A timed quiz "to add excitemen
 
 Colour must not be the only visual means of conveying information, indicating an action or distinguishing an element. Green for correct and red for wrong fails if nothing else tells them apart. Add a word ("Correct", "Not quite") and a shape or icon. The same applies to highlighted hotspots, required fields and progress indicators.
 
-## Worked example: a council waste-sorting tutorial
+## Case study: a council waste-sorting tutorial
 
 :::example Three fixes on one screen
 A council's tutorial for new waste-collection crews asks them to drag twelve item cards into three bins against a 60-second countdown. Correct cards turn green; wrong ones turn red.
@@ -2846,11 +3151,11 @@ A council's tutorial for new waste-collection crews asks them to drag twelve ite
 Crews testing the tutorial on tablets in the depot preferred the menu, which they found quicker than dragging.
 :::
 
-## Misconception: "Accessible alternatives are only for disabled learners"
+## Watch out for: "Accessible alternatives are only for disabled learners"
 
 Alternatives are often treated as special provisions for a few. In practice they help many people: the menu helped tablet users, removing the timer helped people interrupted at work, and text verdicts helped anyone with a glare-washed screen. This is the UDL idea in action: designing options in from the start removes barriers for the people you expect and for many you did not.
 
-## In practice
+## On real projects
 
 Designers write the alternative into the storyboard at the same time as the drag interaction, rather than bolting it on later. A short accessibility conformance note per interaction, naming the criteria checked and how each is met, makes reviews and the capstone's accessibility section much easier.`,
           keyTerms: [
@@ -2883,8 +3188,8 @@ Designers write the alternative into the storyboard at the same time as the drag
               prompt: "Is the developer right?",
               options: [
                 "Yes: any alternative to dragging meets the criterion, including keyboard-only methods like this one.",
-                "Yes, as long as the items are large enough to pick up easily with a finger.",
-                "No: drag-and-drop can never be made accessible, so it must be removed.",
+                "Yes, as long as each item is a large enough target to pick up easily with a finger on a touch screen.",
+                "No: drag-and-drop cannot be made accessible, so it has to be removed.",
                 "No: it also needs a tap-to-select, tap-to-place method; keyboard access is assessed separately.",
               ],
               answer: 3,
@@ -2901,16 +3206,16 @@ Designers write the alternative into the storyboard at the same time as the drag
               prompt: "A practice quiz has a 45-second limit per question \"to keep it lively\". Which change best meets SC 2.2.1 Timing Adjustable and suits the learning purpose?",
               options: [
                 "Remove the limit, or let learners turn it off before they start",
-                "Shorten the limit to 30 seconds so that learners stay focused",
-                "Show the countdown in red so that learners notice it sooner",
-                "Add a sound when time runs out so that learners know exactly what happened",
+                "Shorten the limit from 45 to 30 seconds per question",
+                "Show the countdown timer in red for the last ten seconds",
+                "Add a warning sound and an on-screen message when the 45 seconds run out",
               ],
               answer: 0,
               feedback: [
                 "Correct: turning the limit off meets the criterion, and the limit serves no learning purpose here.",
                 "A shorter limit makes the barrier worse.",
                 "Colour does not change the limit, and colour alone should not convey information.",
-                "A sound does not give learners more time.",
+                "A sound and a message do not give learners more time.",
               ],
               explain: "If a time limit is not essential, remove it or let learners turn it off or adjust it.",
             },
@@ -2937,7 +3242,7 @@ Designers write the alternative into the storyboard at the same time as the drag
               "In a sequencing interaction, learners reorder six steps by dragging. A review finds no keyboard support and no other way to move the steps.",
             prompt: "Which fix addresses both relevant success criteria?",
             options: [
-              "Add up and down buttons to each step, built as native buttons.",
+              "Add native up and down buttons to each step.",
               "Add on-screen instructions explaining how to drag the steps into order.",
               "Make the steps larger so they are easier to drag.",
               "Show correct positions in green as learners drag.",
@@ -2992,12 +3297,11 @@ Designers write the alternative into the storyboard at the same time as the drag
             prompt: "Put the steps of a quick keyboard check of a tutorial screen in order.",
             items: [
               "Put the mouse aside",
-              "Press Tab to move through every control and note the focus order",
-              "Check that focus is always visible",
-              "Activate each control with Enter, Space or arrow keys and complete the interaction",
-              "Record each barrier with the success criterion it fails",
+              "Press Tab through every control, noting the focus order and whether focus is always visible",
+              "After that first pass, go back to the start and complete the whole interaction using only Enter, Space and the arrow keys",
+              "Once both passes are done, record each barrier with the success criterion it fails",
             ],
-            explain: "Remove the mouse, move through and observe focus, operate every control, then record barriers against criteria.",
+            explain: "Remove the mouse, make one Tab pass to observe focus order and visibility, then a second pass to operate every control, and only then record barriers against criteria.",
           },
           {
             type: "fill",
@@ -3012,7 +3316,7 @@ Designers write the alternative into the storyboard at the same time as the drag
             prompt: "What is the most important change?",
             options: [
               "Add a tooltip naming each region when the mouse hovers over it, in large text.",
-              "Make the photo larger so the regions are easier to find.",
+              "Make the photo larger and sharper so the regions are easier to find by hovering.",
               "Add a timer so that learners do not hover for too long.",
               "Replace each region with a real, labelled button in a logical focus order.",
             ],
@@ -3190,7 +3494,7 @@ The facilitator's job is to keep participants talking and to stay out of the way
 - **Answer questions with questions.** "What would you expect to happen?"
 - **Ask follow-up questions at the end,** not in the middle: "You paused on the third question. What was going through your mind?"
 
-## Worked example: a housing association's repairs tutorial
+## Case study: a housing association's repairs tutorial
 
 :::example Two sessions with tenants
 A housing association has built a short tutorial showing tenants how to report a repair online and choose the right urgency. The test goals: do tenants choose the right urgency, and do they read the feedback?
@@ -3201,11 +3505,11 @@ A housing association has built a short tutorial showing tenants how to report a
 The facilitator never explains the urgency rules or the missing announcement during the sessions. Both observations go into the issue log.
 :::
 
-## Misconception: "Ask learners whether they liked it"
+## Watch out for: "Ask learners whether they liked it"
 
 Satisfaction questions are easy to ask and pleasant to hear, but participants tend to be polite, and liking a tutorial is not the same as learning from it. What participants *do* and *say while doing it* is better evidence than their opinions afterwards, and the outcome check is better evidence of learning than either. Ask for opinions at the end, by all means, but give them less weight than observations.
 
-## In practice
+## How teams use this
 
 Teams often run short sessions of 30 to 45 minutes, in person or by video call with screen sharing, recording them with consent. Some sessions are retrospective: the participant works silently, then watches a recording and comments, which can suit participants using assistive technology or tasks where talking would interfere. Notes are written up the same day, while memory is fresh.`,
           keyTerms: [
@@ -3238,7 +3542,7 @@ Teams often run short sessions of 30 to 45 minutes, in person or by video call w
                 "During a session, a participant has been stuck on a practice question for several minutes and asks the facilitator, \"Is the answer in the second paragraph?\"",
               prompt: "What is the best response?",
               options: [
-                "\"Yes, look at the second paragraph, near the bottom.\"",
+                "\"Yes, look at the second paragraph, near the bottom, where the example is.\"",
                 "Reply \"What makes you think so?\"; if they stay stuck, note it and move on.",
                 "\"That's a silly question; just keep going.\"",
                 "Explain the concept briefly so that the session can continue on time and finish the tasks.",
@@ -3458,7 +3762,7 @@ Write an issue log using the template from this lesson, with at least four rows.
 | Run a think-aloud session | Running think-aloud sessions |
 | Write and prioritise an issue log | From observations to fixes |
 
-## Worked example: one interaction through the whole course
+## Case study: one interaction through the whole course
 
 :::example A single practice screen, start to finish
 A garden centre wants staff to advise customers on how much compost to buy for a raised bed.
@@ -3472,7 +3776,7 @@ A garden centre wants staff to advise customers on how much compost to buy for a
 7. **Testing.** A paper test with two staff, then a think-aloud on the build, with an outcome check using a bed of new dimensions.
 :::
 
-## Misconception: "Interactivity is a feature you add at the end"
+## Watch out for: "Interactivity is a feature you add at the end"
 
 The course has argued the opposite throughout. Interactions, feedback, logic and accessibility are design decisions made from the outcome at the start, prototyped early and tested with learners. Added at the end, interactivity tends to become decoration.
 
@@ -3482,7 +3786,7 @@ The course has argued the opposite throughout. Interactions, feedback, logic and
 2. **Guide novices with worked examples and teaching feedback, then fade the support.**
 3. **Specify the logic, build it accessibly, and let learners show you what to fix.**
 
-## In practice and where to go next
+## At work and where to go next
 
 - [Scenario Based Learning Design](#/course/scenario-based-learning-design) extends branching into full decision-based scenarios.
 - [Blended Learning Journeys](#/course/blended-learning-journeys) shows how to combine self-paced tutorials with live and social learning, where ICAP's Interactive mode is easier to reach.
@@ -3565,7 +3869,7 @@ The course has argued the opposite throughout. Interactions, feedback, logic and
             prompt: "Which prototype is most suitable?",
             options: [
               "A fully coded build with tracking",
-              "A paper prototype with no screen layout",
+              "A paper prototype with no screen layout, which is quicker to make and change",
               "A clickable mock-up with the feedback placed where it will appear",
               "No prototype; ask learners in a survey whether they usually read the feedback",
             ],
@@ -3663,9 +3967,9 @@ Build the tutorial in any tool you have access to: an authoring tool, H5P, or pl
       "A working tutorial that a first-time learner completes in 15 to 25 minutes, timed with at least two test participants",
       "At least one full worked example and a faded sequence of at least two completion problems for the pro-rata calculation, with at least one self-explanation prompt",
       "At least four different interaction types, each justified in the design rationale by the performance its outcome describes",
-      "A feedback script for every question, with misconception-specific feedback for every wrong option or anticipated wrong answer, and an attempt ladder that shows a worked example after two wrong attempts",
+      "A feedback script for every question, with misconception-specific feedback for every wrong option or anticipated wrong answer, and an attempt ladder that shows a worked example after two wrong attempts and, after a third, shows the answer with a worked solution, flags the question for review and moves the learner on",
       "Documented tutorial logic: a variable table, a completion rule and a transition table, all matching the built behaviour",
-      "Accessibility conformance notes for every interaction against WCAG 2.2 SC 2.1.1, 2.4.3, 2.4.7, 4.1.2, 4.1.3, 2.5.7, 2.2.1 and 1.4.1, stating how each is met, not applicable, or not yet met",
+      "Accessibility conformance notes for every interaction against at least WCAG 2.2 SC 2.1.1, 2.4.3, 2.4.7, 2.4.11, 4.1.2, 4.1.3, 2.5.7, 2.2.1, 1.4.1, 1.4.3, 3.3.1 and, for any demo video, 1.2.2, stating how each is met, not applicable, or not yet met. This list is the minimum the course teaches, not a full Level AA audit, so do not claim AA conformance from it",
       "Results from at least two think-aloud sessions with people who match the audience, an issue log with severity ratings, and a record of the changes made",
     ],
     milestones: [
@@ -3692,9 +3996,9 @@ Build the tutorial in any tool you have access to: an authoring tool, H5P, or pl
       {
         id: "build-the-tutorial",
         title: "Build the tutorial and its logic",
-        description: "About 150 minutes. Build the working tutorial. Write the variable table, completion rule and transition table first, then implement them, and test every branch yourself.",
+        description: "About 300 minutes. Build the working tutorial. Write the variable table, completion rule and transition table first, then implement them, and test every branch yourself. In an authoring tool, set up the same variables and triggers using the panel mapping in [Lesson 5.4](#/learn/interactive-tutorial-authoring/worked-build-accessible-question). In plain HTML and JavaScript, you can start from that lesson's worked build and extend it. If time is short, make the simulated membership screen a single static screen and record the full simulation as a stretch goal.",
         checks: [
-          "The worked example appears after exactly two wrong attempts and the learner advances after a correct answer",
+          "The worked example appears after exactly two wrong attempts, a third wrong attempt shows the answer and moves the learner on with the question flagged for review, and a correct answer advances with attempts reset",
           "The completion rule marks the tutorial complete only when every required interaction is complete",
           "Every option of every question shows its own feedback when chosen",
         ],
@@ -3735,6 +4039,11 @@ Build the tutorial in any tool you have access to: an authoring tool, H5P, or pl
         name: "Attempt ladder",
         steps: "On the first practice calculation, enter two different wrong answers, then the correct one.",
         expected: "The first wrong answer shows a targeted hint, the second shows the worked example, and the correct answer moves the learner on with attempts reset.",
+      },
+      {
+        name: "Attempt limit",
+        steps: "On a different practice calculation, enter three wrong answers in a row.",
+        expected: "After the third wrong answer the tutorial shows the correct answer with a worked solution, records the question for review, and moves to the next question; the learner is never stuck on the question.",
       },
       {
         name: "Per-option feedback",
@@ -3812,8 +4121,9 @@ Build the tutorial in any tool you have access to: an authoring tool, H5P, or pl
         },
       },
     ],
-    estimatedMinutes: 480,
+    estimatedMinutes: 630,
     stretch: [
+      "Build the full simulated membership screen, if you made it a single static screen to save time",
       "Run a retest with two new participants after your fixes and add the results to the issue log",
       "Add diagnostic routing so that experienced staff can skip the guided route after a short pre-test",
       "Write a scoring rule with a small penalty per retry, implement it and explain in the rationale why you scored practice or chose not to",
@@ -3829,10 +4139,10 @@ Build the tutorial in any tool you have access to: an authoring tool, H5P, or pl
           "A tutorial on a new expenses policy has 30 screens. Each screen has a \"click to reveal\" panel, and the final screen has a five-question quiz. Learners complete it quickly but managers see the same claim errors as before.",
         prompt: "What is the most useful first redesign?",
         options: [
-          "Add animations to every panel so that learners pay much more attention to the policy text.",
-          "Replace many reveals with decisions about realistic claims, with feedback on the rule.",
-          "Double the length of the quiz so that it covers every policy rule.",
-          "Move the quiz to the start so that learners know what to look for.",
+          "Add animations to every panel and highlight the key policy text in bold.",
+          "Replace reveals with decisions on realistic claims, with feedback",
+          "Double the length of the quiz to ten questions, one per policy rule.",
+          "Move the five-question quiz to the start of the tutorial.",
         ],
         answer: 1,
         feedback: [
@@ -3997,7 +4307,7 @@ Build the tutorial in any tool you have access to: an authoring tool, H5P, or pl
         prompt: "Which statement about WCAG 2.2 is accurate?",
         options: [
           "It meets SC 2.5.7 Dragging Movements because a keyboard method exists for every item.",
-          "It fails SC 2.5.7: there is no single-pointer way to match without dragging.",
+          "It fails SC 2.5.7, which needs a single-pointer alternative.",
           "It fails SC 1.4.1 Use of Color because matching relies on colour.",
           "Drag-and-drop is not covered by WCAG, so no criterion applies.",
         ],
@@ -4036,7 +4346,7 @@ Build the tutorial in any tool you have access to: an authoring tool, H5P, or pl
         options: [
           "Build the full tutorial and survey learners afterwards.",
           "Ask the subject expert to read the storyboard and comment.",
-          "Run a short paper prototype test with two people from the audience.",
+          "Test a paper prototype with two audience members.",
           "Wait for analytics after launch to show where learners actually struggle.",
         ],
         answer: 2,
@@ -4054,7 +4364,7 @@ Build the tutorial in any tool you have access to: an authoring tool, H5P, or pl
           "In think-aloud testing, all five participants said they liked a tutorial. Two clicked past the worked example and failed the outcome check, and one screen-reader user could not hear any feedback.",
         prompt: "How should the issue log prioritise these findings?",
         options: [
-          "No issues: participants liked it, so the tutorial is ready to launch.",
+          "No issues: all five participants said they liked it, so the tutorial is ready to launch as it is.",
           "Fix the worked example only, because it affected two participants and the barrier affected only one.",
           "Rate the missing announcement critical and the skipped example major; fix both, then retest.",
           "Record only the positive comments for the sponsor's launch report.",

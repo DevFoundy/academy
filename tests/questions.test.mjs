@@ -115,7 +115,7 @@ test("multi-select feedback uses original indexes and lists options in display o
 
 test("across every course, no assessment can be passed by always picking one letter", async () => {
   const courses = (await loadCourses()).map((c) => c.course);
-  // Keys mirror src/views/learn.js: kc-<lessonId>-<i> for checks, a-<moduleId|final>-<i> for assessments.
+  // Keys mirror src/views/learn/: kc-<lessonId>-<i> for checks, a-<moduleId|final>-<i> for assessments.
   for (const c of courses) {
     const keyPos = [0, 0, 0, 0, 0, 0, 0, 0];
     let n = 0;

@@ -16,13 +16,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
 ::selection { background: var(--blue-soft); color: var(--ink); }
-h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; margin: 0 0 0.5em; letter-spacing: -0.035em; font-weight: 700; }
-h1 { font-size: var(--step-4); letter-spacing: -0.055em; }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.1; margin: 0 0 0.5em; letter-spacing: -0.018em; font-weight: 720; font-stretch: var(--wide); text-wrap: balance; }
+/* The router moves focus to the page heading for screen readers; it isn't a control, so no ring. */
+h1[tabindex="-1"]:focus-visible { outline: none; }
+h1 { font-size: var(--step-4); letter-spacing: -0.03em; font-weight: 780; }
 h2 { font-size: var(--step-3); }
-h3 { font-size: var(--step-2); letter-spacing: -0.02em; }
+h3 { font-size: var(--step-2); letter-spacing: -0.012em; }
 h4 { font-size: var(--step-1); letter-spacing: -0.01em; }
 p { margin: 0 0 1em; }
-em.serif, h1 em, h2 em { font: italic 500 1.06em/1 var(--font-serif); color: var(--blue); letter-spacing: -0.04em; padding-right: 0.06em; }
+h1 em, h2 em { font-style: normal; }
 code, kbd, pre { font-family: var(--font-mono); font-size: 0.92em; }
 :not(pre) > code { background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 0.05em 0.35em; font-size: 0.88em; overflow-wrap: anywhere; }
 hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
@@ -35,7 +37,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 .small { font-size: var(--step--1); }
 .label {
   display: inline-flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;
-  font: 650 0.74rem/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted);
+  font: 600 0.86rem/1.4 var(--font-body); color: var(--muted);
 }
 .star {
   width: 0.78rem; height: 0.78rem; flex: none; background: var(--orange);
@@ -53,14 +55,15 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
   border-bottom: 1px solid var(--line);
 }
 .nav { height: var(--header-h); display: flex; align-items: center; gap: 1.25rem; }
-.brand { display: inline-flex; align-items: baseline; gap: 0.5rem; text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; letter-spacing: -0.06em; white-space: nowrap; }
+.brand { display: inline-flex; align-items: baseline; gap: 0.5rem; text-decoration: none; font-family: var(--font-display); font-weight: 820; font-stretch: var(--wide); font-size: 1.3rem; letter-spacing: -0.035em; white-space: nowrap; }
 .brand .dot { color: var(--orange); }
-.brand small { font: 650 0.7rem/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 0.32rem 0.45rem; border: 1px solid var(--line); border-radius: 3px; transform: translateY(-2px); }
+.brand small { font: 560 1em/1 var(--font-display); font-stretch: 100%; letter-spacing: -0.02em; color: var(--muted); }
 .brand-mark { width: 26px; height: 26px; align-self: center; }
 .nav-links { display: flex; gap: 0.25rem; margin-left: 0.75rem; }
-.nav-links a { text-decoration: none; font-size: 0.92rem; font-weight: 600; padding: 0.45rem 0.7rem; border-radius: var(--radius); color: var(--ink-soft); }
+.nav-links a { text-decoration: none; font-size: 0.92rem; font-weight: 600; padding: 0.45rem 0.85rem; border-radius: var(--pill); color: var(--ink-soft); }
 .nav-links a:hover { background: var(--panel); color: var(--ink); }
-.nav-links a[aria-current="page"] { color: var(--ink); background: var(--panel); box-shadow: inset 0 -2px 0 var(--orange); }
+.nav-links a[aria-current="page"] { color: var(--on-orange); background: var(--orange); }
+[data-theme="dark"] .nav-links a[aria-current="page"] { color: #1d1a1f; }
 .nav-actions { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; }
 .icon-btn {
   display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none;
@@ -106,7 +109,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 
 @media (max-width: 1060px) {
   .search-trigger { min-width: 0; }
-  .search-trigger span, .search-trigger kbd { display: none; }
+  .search-trigger kbd { display: none; }
+  .search-trigger span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* still names the button */
   .search-trigger { width: 40px; padding: 0; justify-content: center; border-radius: 50%; }
   .account-chip span:not(.avatar) { display: none; }
   .account-chip { padding: 0 4px; }
@@ -117,8 +121,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
   .mobile-nav[data-open="true"] { display: grid; gap: 0.25rem; padding: 0.75rem var(--gutter) 1rem; border-bottom: 1px solid var(--line); background: var(--paper); }
   .mobile-nav a { padding: 0.75rem 0.5rem; text-decoration: none; font-weight: 600; border-bottom: 1px solid var(--line); }
   /* stack the label under the wordmark so it costs no width beside the header controls */
-  .site-header .brand { flex-direction: column; align-items: flex-start; gap: 0.28rem; line-height: 1; }
-  .site-header .brand small { font-size: 0.66rem; padding: 0; border: 0; transform: none; }
+  .site-header .brand { flex-direction: column; align-items: flex-start; gap: 0.16rem; line-height: 1; }
+  .site-header .brand small { font-size: 0.82rem; }
 }
 @media (max-width: 420px) {
   /* keep the header inside a 375px phone screen */
@@ -131,7 +135,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 /* ---------- footer */
 .site-footer { border-top: 1px solid var(--line); margin-top: 5rem; padding: 3rem 0 2.5rem; font-size: 0.9rem; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 2rem; }
-.footer-grid h2 { font-size: 0.74rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.9rem; }
+.footer-grid h2 { font-size: 0.9rem; font-stretch: 100%; letter-spacing: 0; margin-bottom: 0.9rem; }
 .footer-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
 .footer-grid a { text-decoration: none; }
 .footer-grid a:hover { text-decoration: underline; }
@@ -142,17 +146,12 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 .footer-legal p { max-width: 95ch; margin: 0.35rem 0 0; font-size: 0.78rem; line-height: 1.6; }
 @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-grid > :first-child { grid-column: 1 / -1; } }
 
-/* ---------- static course pages (course/<id>/, built by scripts/build-course-pages.mjs) */
-.syl-lessons.syl-outline { list-style: disc; padding-left: 5.1rem; display: grid; gap: 0.45rem; }
-.syl-outline li::marker { color: var(--line-strong); }
-@media (max-width: 560px) { .syl-lessons.syl-outline { padding-left: 1.6rem; } }
-
 /* ---------- main + transitions */
 main { display: block; min-height: 60vh; outline: none; }
 .view-enter { animation: view-in 0.42s var(--ease) both; }
 @keyframes view-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .loading-state { display: grid; place-items: center; min-height: 40vh; gap: 1rem; color: var(--muted); }
-.spinner { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--blue); animation: spin 0.8s linear infinite; }
+.spinner { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--orange); animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .skeleton { background: linear-gradient(90deg, var(--panel) 0%, var(--panel-2) 50%, var(--panel) 100%); background-size: 200% 100%; animation: shimmer 1.3s linear infinite; border-radius: var(--radius); }
 @keyframes shimmer { to { background-position: -200% 0; } }
@@ -166,4 +165,18 @@ main { display: block; min-height: 60vh; outline: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* ---------- bottom tabs: the five places a learner on a phone goes most */
+.tabbar { display: none; }
+@media (max-width: 860px) {
+  .tabbar { position: fixed; z-index: 55; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, 1fr); padding: 0.3rem 0.4rem calc(0.3rem + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+  .tabbar a { position: relative; display: grid; justify-items: center; gap: 0.15rem; padding: 0.35rem 0.1rem; min-height: 50px; border-radius: 14px; text-decoration: none; font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+  .tabbar svg { width: 22px; height: 22px; }
+  .tabbar a[aria-current="page"] { color: var(--orange-text); }
+  .tabbar .tab-count { position: absolute; top: 0.1rem; left: calc(50% + 6px); min-width: 1.15rem; padding: 0.1rem 0.28rem; border-radius: var(--pill); background: var(--orange); color: #1d1a1f; font: 700 0.66rem/1.3 var(--font-body); text-align: center; }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  /* Lessons and assessments have their own bar and need the height. */
+  body[data-view="learn"] .tabbar { display: none; }
+  body[data-view="learn"] { padding-bottom: 0; }
 }

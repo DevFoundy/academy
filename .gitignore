@@ -2,3 +2,6 @@ node_modules/
 tests/rules/node_modules/
 tests/rules/package-lock.json
 *-debug.log
+node_modules
+tests/e2e/package-lock.json
+tests/e2e/results/

@@ -140,6 +140,10 @@ Most maps start as a grid, with courses down the side and outcomes across the to
 
 The purposes overlap, but they pull in different directions. A map for an accreditation panel needs traceable evidence and careful wording. A map for students needs plain language and a picture of the journey. A map for a redesign needs to be quick to change. Decide which purpose comes first before you design the map, because it decides the level of detail, who you involve and how you present the result.
 
+## Where these ideas come from
+
+Curriculum mapping is a well-established practice rather than a single tested method. Ronald Harden's guide for medical educators (AMEE Guide No. 21, 2001) set out the case for maps as a way to make a curriculum transparent to teachers, students, managers and others, showing how outcomes, content, assessment and resources relate. Much of the rest of this course, including the I, R and M codes, the six-to-ten outcome range and the data collection methods, is common practitioner convention. It is useful and widely shared, but it is not the result of controlled studies, so adapt it to your institution.
+
 ## Worked example: a college media diploma
 
 :::example Quayhaven College's creative media diploma
@@ -164,7 +168,7 @@ A map is worth building only when the people who teach the programme build it to
 
 ## In practice
 
-Curriculum maps are common in higher education, where programme approval and periodic review usually ask how each outcome is met. Schools map topics and skills across year groups, and training organisations use the same idea for academies and apprenticeships that run over many months. Experienced practitioners start small: one programme, its outcomes, its core courses and one question the team genuinely wants answered, such as "Why do students struggle in the final project?". A map that answers one real question earns the time to build a fuller one.`,
+Curriculum maps are common in higher education, where programme approval and periodic review usually ask how each outcome is met. Experienced practitioners start small: one programme, its outcomes, its core courses and one question the team genuinely wants answered, such as "Why do students struggle in the final project?". A map that answers one real question earns the time to build a fuller one.`,
           keyTerms: [
             { term: "Curriculum map", definition: "A structured record of which courses teach, practise and assess each outcome, and in what order." },
             { term: "Programme outcome", definition: "What learners will be able to do on completing the whole programme." },
@@ -238,6 +242,7 @@ Curriculum maps are common in higher education, where programme approval and per
           ],
           resources: [
             { title: "Curriculum mapping (Wikipedia)", url: "https://en.wikipedia.org/wiki/Curriculum_mapping", note: "Overview of curriculum mapping and its uses" },
+            { title: "Harden (2001), AMEE Guide No. 21: Curriculum mapping", url: "https://doi.org/10.1080/01421590120036547", note: "Medical Teacher 23(2), 123–137; a foundational guide to the purposes and design of curriculum maps" },
           ],
         },
         {
@@ -329,7 +334,7 @@ Programme maps usually appear in programme approval documents, review submission
                 "Go ahead, because mapping every lesson outcome is the only way to be sure nothing is missed.",
                 "Map lesson outcomes against course outcomes only, and leave programme outcomes until later.",
                 "Ask only the newest course leads to do it, since they have the most time and fresh eyes.",
-                "Map the 30 courses against the ten outcomes first, then zoom in only where questions arise.",
+                "Map the 30 courses against the ten outcomes, then zoom in where needed.",
               ],
               answer: 3,
               feedback: [
@@ -344,7 +349,7 @@ Programme maps usually appear in programme approval documents, review submission
               type: "single",
               prompt: "A journalism degree's programme map codes \"Write for a professional audience\" as I in year 1 and M in year 3, with every year-2 cell blank. What should the team do next?",
               options: [
-                "Build course maps for the year-2 courses to see whether writing is practised there but not coded",
+                "Build year-2 course maps to check whether writing is practised but uncoded",
                 "Map every lesson in every year of the degree against the writing outcome to find where it is taught",
                 "Recode the year-2 courses as R, since students must practise writing somewhere",
                 "Remove the year-3 M, since nothing in year 2 prepares students for it",
@@ -379,7 +384,7 @@ Programme maps usually appear in programme approval documents, review submission
 
 **Vertical alignment** is coherence across stages over time. Each stage of the programme builds on what earlier stages actually taught, and prepares learners for later stages and, finally, the programme outcomes. Vertical questions read down a column of the map: does this outcome move from introduction to mastery in a workable order?
 
-**Horizontal alignment** is coherence within one stage. Courses that learners take at the same time hold consistent expectations, use compatible vocabulary and methods, and connect where they should. Within each course, outcomes, activities and assessment match. Horizontal questions read across a band of the map: do the courses in this term or year work together?
+**Horizontal alignment** is coherence within one stage. Courses that learners take at the same time hold consistent expectations, use compatible vocabulary and methods, and connect where they should. Some institutions also count alignment within a single course (outcomes, activities and assessment matching) as horizontal, and this course does too, because a mismatch inside one course shows up when you read across its stage. Horizontal questions read across a band of the map: do the courses in this term or year work together?
 
 | Direction | Reads the map | Example question | Typical symptom when it fails |
 |---|---|---|---|
@@ -490,7 +495,7 @@ Programme teams usually check vertical alignment by reading each outcome column 
             prompt: "A school of nursing wants a map mainly so that first-year students can see how each course leads to registration. Which design choice follows from that purpose?",
             options: [
               "Record every lesson outcome with a reference to its evidence",
-              "Use plain language and a visual journey from first course to final placement",
+              "Plain language and a visual journey from first course to placement",
               "Include only the outcomes that the professional body checks at its accreditation visit",
               "Keep the map private to the programme team to avoid confusing students",
             ],
@@ -532,7 +537,7 @@ Programme teams usually check vertical alignment by reading each outcome column 
               "Map every lesson outcome against the apprenticeship's outcomes so nothing is missed.",
               "Rewrite the end-point observation, since a high failure rate suggests it is too hard.",
               "Interview apprentices about their learning styles to see which teaching methods suit them.",
-              "Map the nine courses against the outcomes, read the fault-diagnosis column, then zoom in.",
+              "Map the nine courses, read the fault-diagnosis column, then zoom in.",
             ],
             answer: 3,
             feedback: [
@@ -558,7 +563,7 @@ Programme teams usually check vertical alignment by reading each outcome column 
           {
             type: "fill",
             prompt: "Reading one outcome down the map from the first stage to the last, to check that it progresses in a workable order, is a check of ____ alignment.",
-            accept: ["vertical"],
+            accept: ["vertical", "vertical alignment"],
             explain: "Vertical alignment is coherence across stages over time. Horizontal alignment is coherence within a single stage.",
           },
           {
@@ -664,7 +669,7 @@ Programme outcomes appear in programme specifications, approval documents and th
                 "A programme leader proposes the programme outcome \"Students will appreciate the importance of sustainability\" because \"programme outcomes are meant to be high level\".",
               prompt: "What is the main problem with this outcome for mapping?",
               options: [
-                "Sustainability should be a course outcome, not a programme outcome.",
+                "Sustainability belongs in course outcomes, not in a programme outcome at this level.",
                 "It is too long and detailed to fit in the programme specification alongside the other outcomes.",
                 "Nobody can agree what achieving it looks like, so every course will claim it.",
                 "Programme outcomes must always name the tools graduates will use.",
@@ -784,10 +789,10 @@ Traceability tables are often required in programme approval and accreditation, 
                 "In a traceability table for a journalism degree, the course outcome \"Use the university's library catalogue to find three academic sources\" is linked to no programme outcome.",
               prompt: "What should the team do first?",
               options: [
-                "Link it to every programme outcome, since finding sources supports all of them.",
-                "Delete the course outcome, since anything without a link has no place in the course.",
-                "Add a new programme outcome about using library catalogues so that the orphan has a parent to link to.",
-                "Decide whether it serves an existing outcome or is a minor skill that belongs at module level.",
+                "Link it to every programme outcome in the traceability table.",
+                "Delete the course outcome and remove library catalogue practice from the course.",
+                "Add a new programme outcome about using library catalogues and link the course outcome to it.",
+                "Decide whether it serves an existing outcome or belongs at module level.",
               ],
               answer: 3,
               feedback: [
@@ -917,7 +922,7 @@ Finish with two sentences: is your revised set between six and ten outcomes, and
                 "A sports coaching degree has 26 programme outcomes, including \"Use video analysis software\", \"Coach effectively\" and \"Plan coaching sessions\". Course leads say the map takes too long to complete and \"everything maps to everything\".",
               prompt: "Which revision is most likely to help?",
               options: [
-                "Merge overlaps, move tool-specific outcomes to course level and aim for six to ten.",
+                "Merge overlaps, move tool-specific outcomes down, aim for six to ten.",
                 "Keep all 26 but ask course leads to code only the outcomes they consider most important.",
                 "Reduce the set to two outcomes: \"Coach effectively\" and \"Practise professionally\".",
                 "Replace the outcomes with the sports body's full list of coaching standards.",
@@ -936,7 +941,7 @@ Finish with two sentences: is your revised set between six and ten outcomes, and
               prompt: "What does a crosswalk let a programme show an accreditation panel?",
               options: [
                 "That every course in the programme assesses every competence statement in the standard",
-                "That the programme's outcomes are identical to the external standard",
+                "That the programme's outcomes are identical, word for word, to the external standard",
                 "That learners and employers rate the programme highly in surveys",
                 "That each clause of the standard is addressed by at least one programme outcome",
               ],
@@ -970,7 +975,7 @@ Finish with two sentences: is your revised set between six and ten outcomes, and
             prompt: "What is the best way to improve this?",
             options: [
               "Remove the column, since graduate attributes are the institution's concern.",
-              "Express it as an observable architecture outcome and map that outcome instead.",
+              "Express it as an observable architecture outcome and map that.",
               "Keep the column but ask courses to tick it only if they have international students.",
               "Rename the column \"Internationalisation\" so that course leads find it clearer.",
             ],
@@ -990,7 +995,7 @@ Finish with two sentences: is your revised set between six and ten outcomes, and
               "Understand software engineering principles and their importance in industry",
               "Use Java, Git and agile methods confidently across a wide range of individual and team projects",
               "Specify, build, test and deploy software that meets a client's documented requirements",
-              "Complete the second-year group project and the final-year individual project",
+              "Complete the second-year group project and the final-year individual research project",
             ],
             answer: 2,
             feedback: [
@@ -1006,7 +1011,7 @@ Finish with two sentences: is your revised set between six and ten outcomes, and
             prompt: "A traceability table for an accounting diploma shows the following. Which entries signal a problem the team should discuss? Select all that apply.",
             options: [
               "PO4 \"Prepare statutory accounts for a small company\" has no course outcome beneath it",
-              "The course outcome \"Reconcile a bank statement with the cash book\" links to PO2 on financial record-keeping",
+              "Course outcome \"Reconcile a bank statement with the cash book\" links to PO2 on record-keeping",
               "The course outcome \"Use the college's virtual learning environment\" links to no programme outcome",
               "The course outcome \"Draft a covering email\" is linked to all seven programme outcomes",
             ],
@@ -1023,13 +1028,13 @@ Finish with two sentences: is your revised set between six and ten outcomes, and
             type: "order",
             prompt: "Put these steps for aligning a new programme with a professional body's framework in a sensible order.",
             items: [
-              "Draft six to ten programme outcomes that describe the graduate at exit",
               "List the clauses of the professional framework",
+              "Draft six to ten programme outcomes, informed by those clauses, that describe the graduate at exit",
               "Build a crosswalk linking each clause to the programme outcomes that address it",
               "Revise the outcome set where a clause has no matching outcome",
               "Map the courses against the final programme outcomes",
             ],
-            explain: "The programme writes its own compact outcomes first, then checks them against the external standard through a crosswalk and fixes gaps before the course map is built on them.",
+            explain: "You need the clauses in front of you to draft outcomes that cover them, as the Brackwater team did. The crosswalk then checks the draft outcomes against every clause, gaps are fixed, and only the final outcomes are used for the course map.",
           },
           {
             type: "fill",
@@ -1146,7 +1151,7 @@ Most teams build the first matrix in a shared spreadsheet, because everyone alre
               prompt: "What does this mean for coverage?",
               options: [
                 "Coverage is complete, because the outcome is ticked in two courses.",
-                "Coverage is complete as long as most students choose one of the two.",
+                "Coverage is complete as long as most students choose one of those two courses.",
                 "Coverage is not guaranteed: learners on the other two options never meet it.",
                 "Optional courses should be removed from the map, since they distort coverage.",
               ],
@@ -1193,7 +1198,7 @@ Most teams build the first matrix in a shared spreadsheet, because everyone alre
             "Distinguish a code based on learner performance and evidence from one based on teaching time",
             "Resolve a contested code by referring to the decision rules and the evidence",
           ],
-          body: `The most widely used coding scheme for curriculum maps records how far each course takes each outcome in three stages: **Introduced**, **Reinforced** and **Mastered**, usually abbreviated to I, R and M. A blank cell means the course does not address the outcome. Some programmes use other labels, such as Introduced, Developed and Mastered, or a numeric scale from 1 to 3. The labels matter much less than the written rules behind them.
+          body: `A widely used coding scheme for curriculum maps records how far each course takes each outcome in three stages: **Introduced**, **Reinforced** and **Mastered**, usually abbreviated to I, R and M. A blank cell means the course does not address the outcome. Some programmes use other labels, such as Introduced, Developed and Mastered, or a numeric scale from 1 to 3. The labels matter much less than the written rules behind them.
 
 ## The codes and their decision rules
 
@@ -1240,22 +1245,43 @@ Teams usually print the decision rules on the same page as the blank map, so tha
             { term: "Highest-stage rule", definition: "Recording only the highest stage a course reaches for an outcome, so each cell holds one code." },
           ],
           exercise: {
-            type: "classify",
-            title: "Code the courses",
-            prompt: "The programme outcome is: **\"Conduct and report an original small-scale research project, justifying the methods used.\"** Use the lesson's decision rules to code each course description.",
-            categories: ["Introduced", "Reinforced", "Mastered", "Blank (not addressed)"],
-            items: [
-              { text: "Year 1: lectures and a guided exercise on choosing between interviews and surveys, with a practice proposal marked for feedback only", category: "Introduced" },
-              { text: "Year 1: the course explains what a research question is, and learners draft one with tutor support in a workshop", category: "Introduced" },
-              { text: "Year 2: learners design and pilot a short survey on a new topic, with written feedback on their methods", category: "Reinforced" },
-              { text: "Year 2: learners critique the methods of two published studies and write a research proposal, assessed but marked against year-2 criteria", category: "Reinforced" },
-              { text: "Year 3: learners carry out and write up an independent project, assessed against the programme's research rubric", category: "Mastered" },
-              { text: "Year 3: a summative group project requires each learner to justify their chosen methods in an individual viva at programme standard", category: "Mastered" },
-              { text: "Year 2: a lecturer mentions research ethics in passing during a talk on careers", category: "Blank (not addressed)" },
-              { text: "Year 1: a research methods textbook is on the optional reading list", category: "Blank (not addressed)" },
-            ],
-            explain:
-              "Introduced means first explicit teaching with supported practice. Reinforced means further practice in a harder or new context with feedback, possibly assessed below programme standard. Mastered requires a summative assessment of the whole outcome at programme standard. Mentions and optional readings are blank.",
+            type: "reflect",
+            title: "Code a small map and log a dispute",
+            prompt: `A psychology degree has three programme outcomes:
+
+            - **PO1** Conduct and report an original small-scale research project, justifying the methods used.
+            - **PO2** Communicate research findings to non-specialist audiences in writing and speech.
+            - **PO3** Work ethically with research participants and data.
+
+            The course descriptions are:
+
+            - **Research Skills (year 1):** lectures and a guided exercise on choosing between interviews and surveys, with a practice proposal marked for feedback only. An online ethics unit ends with a practice task: anonymising a small dataset, with automatic feedback.
+            - **Academic Communication (year 1):** learners write a blog post summarising a published study for the public, with tutor feedback; it is worth 20% of the course grade. One reading covers the ethics of reporting research.
+            - **Methods in Practice (year 2):** learners design and pilot a survey on a new topic and get written feedback on their methods. A tutor must approve their ethics form before the pilot. They present their results in a five-minute talk with peer feedback only.
+            - **Group Project (year 2):** groups design and run a study and submit one group report, which is marked summatively. Each learner also submits a marked individual reflection on the ethical issues the group met.
+            - **Dissertation (year 3):** an individual project, designed, run and written up with a justification of the methods, marked summatively. The marking scheme includes the ethics application. Learners also present an individual poster, which is assessed, at a public open day.
+
+            1. Code the 5 × 3 grid with I, R, M or blank, using the lesson's decision rules.
+            2. For each cell, write the rule that decided it in a few words, and name the assessment for every M.
+            3. Log one disputed cell: the two codes someone could argue for, the rule that settles it, and your decision or "refer to the workshop".`,
+            guidance: `A strong answer:
+
+            - **Every code follows a written rule.** Readings and passing mentions are left blank; I needs teaching plus practice with low-stakes assessment; R needs further practice in a new context with feedback; M needs a named summative task requiring the whole outcome, done independently.
+            - **One code per cell**, the highest stage the course reaches.
+            - **Group work does not earn M** for an individual outcome.
+            - **Doubt is resolved downwards with a note**, not argued away.
+            - **The dispute log is specific**: the cell, both positions, the rule and the outcome.`,
+            modelAnswer: `| Course | PO1 | PO2 | PO3 |
+            |---|---|---|---|
+            | Research Skills (Y1) | I: taught, practice proposal, feedback only | blank: not addressed | I: taught, practice task, automatic feedback |
+            | Academic Communication (Y1) | blank | I (note): first explicit practice; 20% may not be "low-stakes" | blank: a reading does not count |
+            | Methods in Practice (Y2) | R: new topic, written feedback | R: spoken, new context, peer feedback | R: real ethics form with tutor approval |
+            | Group Project (Y2) | R: summative, but a group report | blank | R: marked reflection, but not ethical practice |
+            | Dissertation (Y3) | **M: dissertation** | **M: assessed open-day poster** | **M: ethics application in the dissertation marking scheme** |
+
+            **Disputed cell: Group Project, PO1.** The course lead argues M because the report is marked summatively. The decision rule says M requires the whole outcome performed independently, and one group report cannot show that for each learner. Decision: R, with a note that an individual methods justification would make M possible.
+
+            **Also flagged:** Academic Communication, PO2. A 20% assessment is arguably not low-stakes, but this is the first time learners meet the outcome, so the code stays I. I would ask the workshop to agree a threshold for "low-stakes".`
           },
           check: [
             {
@@ -1344,7 +1370,7 @@ Even with written rules, coders drift apart. **Calibration** checks agreement be
 :::example Fenwick Polytechnic's first attempt and second attempt
 Fenwick Polytechnic (fictional) runs a three-year diploma in architectural technology with 14 course leads, several of them part-time practitioners. The first attempt used a survey. Within a week the results were in, and the map showed every outcome mastered in at least four courses. One lead had coded M in every cell of his row. Another had left her whole row blank because she was unsure what the codes meant.
 
-The second attempt changed method. A designer pre-filled the map from course handbooks and assessment briefs, recording an evidence reference for every code. The team then held a two-hour workshop. The first half hour was calibration on three courses, which exposed a disagreement about whether a group project could count as M for an individual outcome. The team added a rule: M requires individual evidence of the outcome. The remaining time went on the 30 or so cells where course leads disagreed with the pre-fill. The finished map had far fewer Ms, and every one of them named its assessment.
+The second attempt changed method. The team first spent an hour calibrating on three courses, which exposed a disagreement about whether a group project could count as M for an individual outcome. The team added a rule: M requires individual evidence of the outcome. A designer then pre-filled the map from course handbooks and assessment briefs using the refined rules, recording an evidence reference for every code. Course leads checked their rows, and a two-hour workshop went on the 30 or so cells where they disagreed with the pre-fill. The finished map had far fewer Ms, and every one of them named its assessment.
 :::
 
 ## Misconception: "A survey is the fastest way to get an accurate map"
@@ -1353,7 +1379,7 @@ Surveys are the fastest way to get a complete map. They are rarely the fastest w
 
 ## In practice
 
-Designers often run mapping data collection as a small project with a timeline: pre-fill, checks by course leads, calibration and workshop, then sign-off. Keeping a log of disputed cells and how they were resolved is good practice; it explains the map to reviewers and to the next programme leader.`,
+Designers often run mapping data collection as a small project with a timeline: decision rules, calibration, pre-fill, checks by course leads, a workshop on disputed cells, then sign-off. Keeping a log of disputed cells and how they were resolved is good practice; it explains the map to reviewers and to the next programme leader.`,
           keyTerms: [
             { term: "Evidence standard", definition: "An agreement about which documents or artefacts must support each code." },
             { term: "Calibration", definition: "Several people code the same sample independently, compare results and refine the rules until they agree." },
@@ -1382,8 +1408,8 @@ Designers often run mapping data collection as a small project with a timeline: 
               options: [
                 "Send the form without the decision rules, to keep it short and simple for busy staff.",
                 "Code the whole map herself from memory, since she knows the programme and its courses better than anyone.",
-                "Wait until after the review, then map the whole programme properly next year.",
-                "Pre-fill from assessment briefs, have leads check their rows, then resolve disputes in a workshop.",
+                "Wait until after the review, then map the whole programme properly with everyone next year.",
+                "Pre-fill from assessment briefs, have leads check rows, resolve disputes in a workshop.",
               ],
               answer: 3,
               feedback: [
@@ -1450,7 +1476,7 @@ Designers often run mapping data collection as a small project with a timeline: 
               "I, because there is only one teaching session before the role-play",
               "R, because learners practise negotiating in a role-play that is marked with a rubric",
               "Blank, because a single session is too little teaching to count",
-              "M, because the summative role-play requires the outcome at programme standard",
+              "M: the summative role-play requires it at programme standard",
             ],
             answer: 3,
             feedback: [
@@ -1484,12 +1510,12 @@ Designers often run mapping data collection as a small project with a timeline: 
             prompt: "Put these steps of a combined data collection process in order.",
             items: [
               "Write the decision rules and evidence standard",
-              "Pre-fill a draft map from handbooks, briefs and rubrics",
-              "Run calibration on a few sample courses and refine the rules",
+              "Calibrate the rules on three sample courses and refine their wording",
+              "Pre-fill a draft map of every course from handbooks, briefs and rubrics, using the refined rules",
               "Send each course lead their rows to check against the rules",
               "Hold a workshop on disputed cells and record how each was resolved",
             ],
-            explain: "Rules come first so that everything else uses them. Pre-filling creates an evidence-based draft, calibration tests the rules, course leads check their rows, and the workshop resolves what remains.",
+            explain: "Rules come first so that everything else uses them. Calibration tests and tightens them before the full map is coded, the pre-fill applies the refined rules to every course, course leads check their rows, and the workshop resolves what remains.",
           },
           {
             type: "fill",
@@ -1502,7 +1528,7 @@ Designers often run mapping data collection as a small project with a timeline: 
             prompt: "A digital marketing diploma's map shows the outcome \"Plan a paid advertising campaign within a budget\" coded R or M only in two optional courses. What should the team do?",
             options: [
               "Nothing, because two courses already take the outcome to R or M",
-              "Make sure every route includes a course that takes the outcome to M",
+              "Make sure every route includes a course taking it to M",
               "Recode the optional courses as core in the map without changing the programme",
               "Delete the outcome, since it is only taught in optional courses",
             ],
@@ -1587,22 +1613,41 @@ Teams usually present analysis as a short list of findings, each with the patter
             { term: "Outcome overload", definition: "A course claiming more outcomes, or more mastery, than it can plausibly develop and assess." },
           ],
           exercise: {
-            type: "classify",
-            title: "Diagnose the pattern",
-            prompt: "Each item describes something found in a programme map. Sort each by the best diagnosis.",
-            categories: ["Gap", "Redundancy", "Overload", "No problem"],
-            items: [
-              { text: "The outcome on safeguarding is coded I in year 1 and R in year 2, but no course codes M", category: "Gap" },
-              { text: "The outcome on intercultural communication has no codes in any course", category: "Gap" },
-              { text: "Three first-year courses all code I for academic writing, at the same level, with similar tasks", category: "Redundancy" },
-              { text: "Four courses code M for the same outcome, each using an almost identical essay task", category: "Redundancy" },
-              { text: "A single 10-credit course codes M for eight of the programme's nine outcomes", category: "Overload" },
-              { text: "A first-year induction course codes I, R or M for every programme outcome", category: "Overload" },
-              { text: "A year-2 course codes R for two outcomes and is blank for the other six", category: "No problem" },
-              { text: "An outcome is coded I in year 1, R in year 2 and M in a year-3 capstone", category: "No problem" },
-            ],
-            explain:
-              "Gaps are outcomes that lack a stage, especially mastery, across the programme. Redundancy is repetition at the same stage without added depth. Overload is a row claiming more than a course can deliver. Blanks in a focused course, and a clean I-R-M progression, are healthy.",
+            type: "reflect",
+            title: "Read a map and report three findings",
+            prompt: `This is a coded map for a three-stage marketing programme.
+
+            | Course | Stage | PO1 | PO2 | PO3 | PO4 | PO5 | PO6 |
+            |---|---|---|---|---|---|---|---|
+            | Study Skills | 1 | I | | I | | | I |
+            | Intro to Marketing | 1 | I | I | | | | |
+            | Business Communication | 1 | I | | I | | | |
+            | Consumer Behaviour | 2 | R | R | R | | | |
+            | Digital Channels | 2 | | R | | I | | |
+            | Brand Management | 2 | | | | | | |
+            | Marketing Analytics | 3 | R | | R | R | | |
+            | Capstone Campaign | 3 | M | M | R | M | | M |
+
+            Write three findings for the programme team. For each one:
+
+            1. Name the pattern, such as a gap, redundancy or overload.
+            2. Give the cell evidence: the courses, outcomes and codes.
+            3. Write the first question you would ask the team, rather than a conclusion.
+
+            Then say which finding you would raise first, and why.`,
+            guidance: `A strong answer:
+
+            - **Each finding cites cells**, for example "PO5: no codes in any course", not "some outcomes are weak".
+            - **Patterns are named correctly**: an empty column, a column with no M, repeated I, a long blank stretch, an overloaded row or an empty row.
+            - **Questions are open**, because a pattern is a prompt, not a verdict. An empty row may be a missing outcome rather than a pointless course.
+            - **The priority is justified** by the risk to learners or to a promise the programme makes, such as an outcome that is never assessed.`,
+            modelAnswer: `1. **Empty column (gap): PO5** has no codes in any course. *Question:* is PO5 still a promise we intend to keep, and if so, which course should introduce it?
+            2. **No M (gap): PO3** reaches R in Consumer Behaviour, Marketing Analytics and the Capstone, but no course assesses it at programme standard. *Question:* where should the summative evidence for PO3 come from?
+            3. **Repeated I (redundancy): PO1** is coded I in all three stage 1 courses. *Question:* can Intro to Marketing and Business Communication build on Study Skills' introduction instead of starting again?
+
+            Other patterns I would note: Brand Management is an empty row, PO6 has a long blank stretch from stage 1 to the Capstone, and the Capstone carries four Ms.
+
+            **Raise first:** PO5 and PO3, because the programme promises outcomes that no assessment currently demonstrates; that affects every graduate and any accreditation review.`
           },
           check: [
             {
@@ -1611,10 +1656,10 @@ Teams usually present analysis as a short list of findings, each with the patter
                 "A programme map shows a capstone course coding M for all eight programme outcomes. The capstone's only summative task is a 20-minute presentation marked against a single holistic grade.",
               prompt: "What should the analyst do first?",
               options: [
-                "Check which outcomes the presentation really evidences, recode the rest, then reread the columns.",
-                "Accept the codes, because capstones are meant to integrate every programme outcome.",
-                "Remove the capstone from the map, because one course with eight Ms distorts the coverage analysis.",
-                "Add more M codes in other courses so that the capstone is not the only one.",
+                "Check which outcomes the presentation evidences, recode the rest, then reread.",
+                "Accept all eight M codes and start analysing the columns for gaps.",
+                "Remove the capstone from the map and analyse the remaining courses on their own.",
+                "Add M codes to other final-year courses for the same eight outcomes.",
               ],
               answer: 0,
               feedback: [
@@ -1630,7 +1675,7 @@ Teams usually present analysis as a short list of findings, each with the patter
               prompt: "In the corrected MBA map, why is PO5 (data-informed decisions) both a redundancy finding and a gap?",
               options: [
                 "It is coded M in too many courses across the programme",
-                "It is introduced three times, and no course takes it to M",
+                "Introduced three times, and no course takes it to M",
                 "It appears only in optional courses that some learners skip",
                 "It is still coded in the overloaded Leading People row",
               ],
@@ -1820,10 +1865,10 @@ console.log(findGaps(MAP, OUTCOMES));`,
               type: "single",
               prompt: "An automated check reports full coverage: every outcome has I, R and M somewhere. What is the best next step?",
               options: [
-                "Spot-check the evidence behind the M codes and look for overloaded rows",
+                "Spot-check the evidence behind M codes and find overloaded rows",
                 "Report to the programme team that the programme has no gaps or other problems",
                 "Delete the I codes, since mastery is all that matters in the end",
-                "Run the same check again on the same data to be sure",
+                "Run the same automated check again on the same data to confirm it",
               ],
               answer: 0,
               feedback: [
@@ -1918,13 +1963,13 @@ The map uses the same shape as before: course name, then outcome id, then a code
 
 The keys of the map are **not** in learner order. Instead, \`courseOrder\` is an array of every course name in the order learners take them.
 
-Write \`sequenceProblems(map, courseOrder)\`. It returns an array of the outcomes for which the **earliest course coded \`"M"\` comes before the earliest course coded \`"I"\`** in \`courseOrder\`.
+Write \`sequenceProblems(map, courseOrder)\`. It returns an array of the outcomes for which the earliest course coded \`"M"\` comes **before** the earliest course coded \`"I"\` in \`courseOrder\`.
 
 - Only flag an outcome if it has at least one \`"I"\` and at least one \`"M"\`. (Outcomes mastered but never introduced are a different check.)
 - Ignore \`"R"\` codes.
 - Return the outcomes in alphabetical order, using \`.sort()\`.
 
-The starter includes the Fernhollow University map from the lesson. Keep the sample data as given: some tests use it.`,
+The starter includes a map based on Fernhollow University's map from the lesson. Keep the sample data as given: some tests use it.`,
             starter: `const FERNHOLLOW = {
   "Professional Practice 3": { PO1: "M", PO2: "M", PO3: "R" },
   "Foundations of Teaching": { PO1: "I", PO3: "I" },
@@ -2023,7 +2068,7 @@ console.log(sequenceProblems(FERNHOLLOW, ORDER));`,
               type: "single",
               prompt: "A map shows an outcome on basic algebra coded M in a first-term course and never coded I. The programme requires a school mathematics qualification for entry. What is the best way to record this?",
               options: [
-                "Add an entry requirement row showing the outcome is assumed from prior learning",
+                "Add an entry requirement row: it is assumed from prior learning",
                 "Delete the M, because nothing can be mastered in the first term of a programme",
                 "Code I in the first-term course instead, even though it assesses at programme standard",
                 "Leave it as it is, because sequence checks ignore outcomes with no I",
@@ -2089,7 +2134,7 @@ The checks find three problems.
 
 - **A cycle.** Business Law requires Corporate Tax, and Corporate Tax requires Business Law. A catalogue edit had added the reverse rule by mistake. Nobody could enrol in either course without special permission, which advisers had been granting quietly every term.
 - **A long chain.** Intro Accounting → Financial Accounting 2 → Advanced Financial Reporting → Audit and Assurance is four courses long, so it needs at least four terms. That fits the part-time route, but a learner who fails Intro Accounting in their first term loses a term on every later course in the chain.
-- **An unjustified link.** The map shows that Management Accounting needs only the costing and budgeting outcomes from Intro Accounting, not anything from Business Maths beyond what the entry requirement already covers. Removing the Business Maths prerequisite lets part-time learners take Management Accounting a term earlier.
+- **An unjustified link.** The map shows that Management Accounting needs only the costing and budgeting outcomes from Intro Accounting, not anything from Business Maths beyond what the entry requirement already covers. Removing the Business Maths prerequisite frees a term-1 slot and means learners who postpone Business Maths are no longer delayed on Management Accounting.
 :::
 
 ## Misconception: "More prerequisites protect standards"
@@ -2148,7 +2193,7 @@ Prerequisite rules usually live in a student records system or course catalogue,
                 "Part-time learners are exempt from most prerequisite rules",
                 "A long chain can stretch their slower route beyond the time available",
                 "The longest chain decides the tuition fees that part-time learners pay",
-                "Part-time routes rarely include the final course in a chain",
+                "Part-time routes rarely include the final course in a prerequisite chain",
               ],
               answer: 1,
               feedback: [
@@ -2181,9 +2226,9 @@ Prerequisite rules usually live in a student records system or course catalogue,
             prompt: "Which finding best describes this column?",
             options: [
               "Redundancy and no reinforcement: two introductions, then nothing until M.",
-              "A sequence error, because the M appears above one of the Is in the column.",
-              "Overload, because too many courses address this one outcome.",
-              "No problem, because the column contains both I and M in order.",
+              "A sequence error between the Year 2 Pharmacology I and the Year 3 Placement M.",
+              "Overload of this outcome across the five courses in the column.",
+              "A sound progression from introduction in Year 1 to mastery at the Year 3 placement.",
             ],
             answer: 0,
             feedback: [
@@ -2198,7 +2243,7 @@ Prerequisite rules usually live in a student records system or course catalogue,
             type: "multi",
             prompt: "A first-year course codes M for nine of a programme's ten outcomes. Which actions should come before analysing the columns? Select all that apply.",
             options: [
-              "Check each M against the course's summative assessments",
+              "Check each M against the course's summative assessments and their rubrics",
               "Recode cells that do not meet the decision rules",
               "Count the remaining gaps and report them to the review panel",
               "Ask the course lead which outcomes it genuinely assesses",
@@ -2238,11 +2283,11 @@ Prerequisite rules usually live in a student records system or course catalogue,
             items: [
               "List every prerequisite as an arrow from the earlier course to the later one",
               "Follow the arrows to check for cycles",
-              "Compare the timetable with every arrow to confirm it is a valid order",
-              "Find the longest chain and compare it with the length of each route",
+              "Find the longest chain of prerequisites",
+              "Compare that chain with the number of stages in each route, especially part-time ones",
               "Use the map to confirm each prerequisite is justified by an outcome the later course needs",
             ],
-            explain: "You cannot check a timetable or chain length until you know the rules contain no cycles. Justification comes last because it uses the map to question rules that are otherwise workable.",
+            explain: "You need the arrows before you can follow them, and a cycle makes chain length meaningless, so cycles are checked first. You must find the longest chain before you can compare it with each route. Justification comes last because it uses the map to question rules that are otherwise workable.",
           },
           {
             type: "fill",
@@ -2385,8 +2430,8 @@ Assessment maps are often requested in programme approval and accreditation, and
               prompt: "When building an assessment map, why should each cell name a rubric criterion rather than simply say \"yes\"?",
               options: [
                 "Because external examiners require every criterion to be numbered and cross-referenced",
-                "Because it shows the outcome is actually judged, and anyone can check it",
-                "Because criteria are shorter to type than full course names",
+                "Because it shows the outcome is judged, and anyone can check",
+                "Because criteria are shorter to type than the full course names",
                 "Because a \"yes\" would count as a tick, which software cannot store",
               ],
               answer: 1,
@@ -2448,7 +2493,7 @@ Wexcombe University (fictional) runs a business management degree. In the first 
 | Marketing Fundamentals | | | | Group report 60% | Presentation 40% |
 | Academic and Professional Skills | | | Portfolio 70% | Reflection 30% | |
 
-Six of the eight summative tasks fall in weeks 10 to 12, and three are due in week 11 alone. Learners get almost no marked feedback before the end of term.
+Seven of the eight summative tasks fall in weeks 10 to 12, and three are due in week 11 alone. Learners get almost no marked feedback before the end of term.
 
 The course leads meet with the calendar on screen and agree four changes:
 
@@ -2515,7 +2560,7 @@ Many programmes now publish an assessment calendar for each stage and review it 
               prompt: "Why does bunching weaken the evidence an assessment provides, not just learners' wellbeing?",
               options: [
                 "Because markers cannot read so much work submitted in the same week of term",
-                "Because bunched tasks are always shorter and less demanding",
+                "Because bunched tasks are usually set shorter and made less demanding to compensate",
                 "Because learners are given the wrong rubric for some tasks",
                 "Because rationed effort shows what learners managed, not what they can do",
               ],
@@ -2633,7 +2678,7 @@ Then answer in two or three sentences: could strength elsewhere in this task hid
                 "Ask each tutor to report the average grade for their own group each year",
                 "Replace the course with one online module that all groups take",
                 "Add a capstone in year 3 that assesses the research outcome",
-                "Introduce a common task with a shared, calibrated rubric for all groups",
+                "A common task with a shared, calibrated rubric for all groups",
               ],
               answer: 3,
               feedback: [
@@ -2681,7 +2726,7 @@ Then answer in two or three sentences: could strength elsewhere in this task hid
             prompt: "What is the most accurate finding?",
             options: [
               "The outcome is assessed in the wrong form, because placements cannot assess writing.",
-              "It is taught but not assessed: no summative criterion judges case records.",
+              "Taught but not assessed: no summative criterion judges records.",
               "The outcome is assessed in the placement but never taught beforehand.",
               "There is no problem, because the final placement is summative.",
             ],
@@ -2735,7 +2780,7 @@ Then answer in two or three sentences: could strength elsewhere in this task hid
             prompt: "Which entry belongs in a cell of an assessment map?",
             options: [
               "\"Yes: covered in weeks 3 to 5 of the lectures and the seminar\"",
-              "\"Criterion 3: interprets the child's development from the observation\"",
+              "\"Criterion 3: interprets the child's development\"",
               "\"Important for graduate employability, according to our employer panel\"",
               "\"Assessed somewhere in the course, probably in the final task\"",
             ],
@@ -2863,7 +2908,7 @@ Programme teams usually run this audit during periodic review or when an institu
               options: [
                 "Agree, because analytical outcomes are best assessed by timed exams.",
                 "Replace every exam with a coursework portfolio so that no learner faces a time limit.",
-                "Ask, outcome by outcome, whether timed unaided writing is part of the promise.",
+                "Ask whether timed unaided writing is part of each outcome's promise.",
                 "Give every learner extra time in every exam as a standard adjustment.",
               ],
               answer: 2,
@@ -2882,7 +2927,7 @@ Programme teams usually run this audit during periodic review or when an institu
                 "The lecture slides in one year-1 course have no text descriptions for their diagrams or charts",
                 "Every course in years 1 and 2 assesses by essay, though two outcomes are about speaking",
                 "One weekly quiz in one course uses a timer that learners cannot extend",
-                "A video in week 3 of one course has automatic captions that nobody checked",
+                "A video in week 3 of one course has automatic captions that nobody has checked for accuracy",
               ],
               answer: 1,
               feedback: [
@@ -3153,7 +3198,7 @@ Programme teams do this work with the inclusion service and student representati
               "The outcome is a gap, because no earlier course introduces it before learners reach the final year.",
               "There is no problem, because the essay is summative and in the final year.",
               "The outcome is overloaded, because it combines teamwork with prototyping.",
-              "The format does not match the outcome: an essay about teamwork is not evidence of doing it.",
+              "The format does not match: an essay about teamwork is not doing it.",
             ],
             answer: 3,
             feedback: [
@@ -3199,7 +3244,7 @@ Programme teams do this work with the inclusion service and student representati
           {
             type: "fill",
             prompt: "An individual change to how a learner is taught or assessed, which removes a barrier without changing the outcome or the standard, is known as ____.",
-            accept: ["accommodation", "adjustment", "reasonable adjustment"],
+            accept: ["accommodation", "an accommodation", "accommodations", "adjustment", "an adjustment", "reasonable adjustment", "a reasonable adjustment", "reasonable adjustments"],
             explain: "Accommodations, also called reasonable adjustments, change conditions for an individual. Flexible assessment builds similar options into the design for everyone.",
           },
           {
@@ -3460,10 +3505,10 @@ Where there are tensions between the programme leader and course leads, a neutra
                 "In a workshop, two course leads disagree about whether a year-2 course should be coded R or M for a teamwork outcome. Time is running short and someone suggests a quick show of hands.",
               prompt: "What should the facilitator do?",
               options: [
-                "Take the vote, since a majority view is the fairest way to decide quickly.",
-                "Let the programme leader decide, since they own the map and its codes.",
+                "Take a quick show of hands and record the majority's code in the cell.",
+                "Ask the programme leader to choose between R and M before the workshop ends.",
                 "Check the rule and the rubric; log it as unresolved if evidence is missing.",
-                "Leave the cell blank, so that neither code is recorded for the moment.",
+                "Leave the cell blank and move on to the next disputed outcome.",
               ],
               answer: 2,
               feedback: [
@@ -3602,7 +3647,7 @@ Programmes publish student-facing maps in handbooks, on the learning platform an
                 "A plain-language statement of each programme outcome",
                 "The course in which each outcome is assessed",
                 "A text alternative for the journey diagram",
-                "A list of cells still disputed by course leads",
+                "A list of cells still disputed by leads",
               ],
               answer: 3,
               feedback: [
@@ -3807,7 +3852,7 @@ Most programmes name one data steward, often the programme administrator, who ho
               prompt: "What should she do first?",
               options: [
                 "Submit the copy with more M codes, since it shows stronger coverage.",
-                "Name one copy the source of truth and reconcile each difference with the evidence.",
+                "Make one copy the source of truth; check each difference against evidence",
                 "Average the two copies so that each disputed cell gets a compromise code between the two.",
                 "Ask the review panel to decide which copy they would prefer to see.",
               ],
@@ -3826,7 +3871,7 @@ Most programmes name one data steward, often the programme administrator, who ho
               options: [
                 "Renumber PO5 onwards so the list runs from PO1 without gaps",
                 "Reuse PO4 for the next new outcome the programme adds",
-                "Retire PO4, keep every other ID unchanged and log the removal",
+                "Retire PO4, keep other IDs unchanged and log it",
                 "Rename every outcome with a new prefix to mark the new version",
               ],
               answer: 2,
@@ -4004,7 +4049,7 @@ console.log(outcomeTotals(MAP, OUTCOMES));`,
               options: [
                 "An outcome coverage chart with one bar per outcome, split into I, R and M",
                 "The full heat map of all 36 courses, printed on a single page",
-                "A prerequisite diagram showing every link between the 36 courses",
+                "A prerequisite diagram showing every link between the 36 courses by term",
                 "The raw spreadsheet of codes, so members can filter and sort it themselves",
               ],
               answer: 0,
@@ -4023,7 +4068,7 @@ console.log(outcomeTotals(MAP, OUTCOMES));`,
                 "Red for I, amber for R and green for M, with a legend beside the chart",
                 "Shading only, with no letters, to keep the chart uncluttered",
                 "A rainbow scale, so that each code has a very distinct colour",
-                "A single-colour light-to-dark scale with the letter in every cell",
+                "One-colour light-to-dark shading with a letter in each cell",
               ],
               answer: 3,
               feedback: [
@@ -4260,9 +4305,9 @@ Prerequisite diagrams can be drawn by hand for a workshop, in diagramming softwa
             prompt: "What is the best interpretation?",
             options: [
               "It is a bottleneck: failing it blocks six courses, so support and resit timing deserve attention.",
-              "It is a cycle, so the prerequisites are impossible to satisfy and some must be removed from the chain.",
-              "It is redundant, because six courses all cover the same outcome as this one.",
-              "It is overloaded, because the course claims to master too many outcomes.",
+              "It is a cycle in the prerequisite chain, and some of the six arrows leaving the course must be removed.",
+              "It is redundant coverage of one outcome repeated across six later courses.",
+              "It is an overloaded course and should be split into two smaller courses before next year.",
             ],
             answer: 0,
             feedback: [
@@ -4398,7 +4443,7 @@ Many quality offices provide templates for annual monitoring and periodic review
               options: [
                 "\"Teamwork should be assessed more effectively and more consistently across the whole programme.\"",
                 "\"The team should consider looking again at teamwork assessment in due course.\"",
-                "\"Capstone lead adds an individual-contribution criterion next year; results reviewed annually.\"",
+                "\"Capstone lead adds a contribution criterion next year; results reviewed yearly.\"",
                 "\"Teamwork assessment is weak, as several colleagues have noticed during this year.\"",
               ],
               answer: 2,
@@ -4520,9 +4565,9 @@ Then write a one-paragraph strengths statement for the same programme, and rewri
                 "A draft report row reads: Finding: \"Assessment is poor in year 2.\" Evidence: \"General feeling among staff.\" Recommendation: \"Improve assessment.\" Owner: \"The team.\" Priority: \"High.\"",
               prompt: "What is the most important problem with this row?",
               options: [
-                "The priority should be medium, because the problem is not yet urgent.",
-                "Year 2 should not appear in a report, because naming it singles out one stage and its staff.",
-                "The row is too short, so it should be expanded with more background.",
+                "The priority is set too high and should be changed to medium.",
+                "Year 2 should be removed from the row and the finding reported for the programme as a whole.",
+                "The row is too short and needs a paragraph of background on year 2.",
                 "Nothing in it can be checked or acted on: no cited evidence, specific action or owner.",
               ],
               answer: 3,
@@ -4904,10 +4949,10 @@ The best next step is a real one. Pick one programme and one question its team g
               "A review lead's draft report contains 47 findings in one list, in the order they were found. The summary page is a paragraph about the method. There is no section on strengths.",
             prompt: "What would improve the report most?",
             options: [
-              "Adding more findings and appendices so the panel can see how thorough the review was",
-              "Moving the method to an appendix and leaving the rest as it is",
-              "Rewriting every finding as a question so it sounds less critical",
-              "Grouping findings, leading with top priorities, and adding evidenced strengths",
+              "Adding more findings and appendices on how thorough the review process was",
+              "Moving the method to an appendix and leaving the rest unchanged",
+              "Rewriting every finding as a question for the programme team",
+              "Group findings, lead with priorities, add evidenced strengths",
             ],
             answer: 3,
             feedback: [
@@ -5175,7 +5220,7 @@ Your readers are the programme leader and her course team. They need a map they 
       {
         type: "fill",
         prompt: "A short exercise in which several people code the same sample of a map independently, compare their codes and refine the decision rules until they agree is called ____.",
-        accept: ["calibration", "a calibration", "calibration exercise"],
+        accept: ["calibration", "a calibration", "calibration exercise", "a calibration exercise"],
         explain: "Calibration makes a code mean the same thing whoever entered it.",
       },
       {
@@ -5244,7 +5289,7 @@ Your readers are the programme leader and her course team. They need a map they 
           "The curriculum map codes \"Work safely in a laboratory\" in five courses. The assessment map shows that no summative task in any course has a criterion on laboratory safety.",
         prompt: "What should the team conclude and do?",
         options: [
-          "It is taught but not assessed: add a safety criterion to a suitable summative task.",
+          "Taught but not assessed: add a safety criterion to a summative task.",
           "It is assessed but not taught: add safety teaching to the year-1 courses.",
           "It is over-assessed: remove the safety outcome from three of the five courses that cover it.",
           "There is no problem: being taught in five courses is evidence enough.",
@@ -5266,7 +5311,7 @@ Your readers are the programme leader and her course team. They need a map they 
         options: [
           "Keep the exams, because computing outcomes are mostly about technical knowledge and recall.",
           "Give all learners extra time in every exam to reduce the barrier they create.",
-          "Assess the team outcome with a team project, and vary formats where exams are habit.",
+          "Use a team project for the team outcome; vary formats elsewhere.",
           "Let every learner choose any format for every task across the programme.",
         ],
         answer: 2,

@@ -147,9 +147,9 @@ The most common trap for new designers is assuming that because something is obv
               scenario: "A café's ordering app has a striking new visual design. Since launch, customers frequently order the wrong size because the size picker appears only after they tap \"Pay\", and many don't notice it.",
               prompt: "How would you best describe this problem?",
               options: [
-                "A UX problem: the order of steps causes mistakes, whatever the visual style",
-                "A purely visual problem: the size picker needs a brighter colour",
-                "Not a design problem: customers should read more carefully",
+                "A UX problem: the step order causes mistakes, whatever the styling",
+                "A purely visual problem: the size picker needs a brighter, bolder colour",
+                "Not a design problem: customers should read each screen more carefully",
                 "A UI-only problem that research could not have revealed",
               ],
               answer: 0,
@@ -165,14 +165,14 @@ The most common trap for new designers is assuming that because something is obv
               type: "single",
               prompt: "Which statement best captures the relationship between UX and UI?",
               options: [
-                "UI is one part of UX; UX also covers usefulness, flow, content and what happens beyond the screen",
-                "They are two names for the same thing",
-                "UX is about colours and fonts; UI is about research",
-                "UX only matters for large companies with research teams",
+                "UI is one part of UX, which also covers usefulness, flow and content",
+                "They are two names for the same thing, used by different kinds of companies",
+                "UX is about colours and fonts, while UI is about research and user interviews",
+                "UX only matters at large companies that can afford a dedicated UX research team",
               ],
               answer: 0,
               feedback: [
-                "Correct: the interface is part of the experience, but the experience is wider.",
+                "Correct: the interface is part of the experience, but the experience is wider, including what happens beyond the screen.",
                 "They overlap but are not the same. A product can have a polished UI and a poor overall experience.",
                 "This reverses the terms. Colours and fonts are UI decisions; research is a UX activity.",
                 "Every product has a user experience, whether or not anyone designs it deliberately.",
@@ -301,16 +301,16 @@ Explain why you are doing research, ask for informed consent before recording, s
               type: "single",
               prompt: "A survey finds that 80% of respondents say they \"always\" read booking confirmation emails. Why should you be cautious about this result?",
               options: [
-                "It is self-reported, and the people who answer surveys may differ from those who don't",
-                "Surveys are never useful in UX work",
-                "80% is too high a number to be real",
+                "It is self-reported, and people who answer may differ from those who don't",
+                "A sample of survey answers can't say anything about all users, however many reply",
+                "Respondents tend to under-report how often they read emails",
                 "Confirmation emails are a UI problem, not a UX problem",
               ],
               answer: 0,
               feedback: [
                 "Correct: people describe their ideal behaviour, and respondents may be the most engaged users.",
-                "Surveys are useful for measuring how common something is; they just need careful interpretation.",
-                "A high number is not suspicious on its own. The concern is how it was measured.",
+                "Surveys are good at estimating how common something is from a sample; the concern here is self-report and who chose to answer.",
+                "People tend to over-report ideal behaviour, not under-report it. The concern is self-report and who chose to answer.",
                 "Emails sent after a booking are part of the experience, so they are a UX concern.",
               ],
               explain: "Surveys measure what people say about themselves, from the people who chose to answer. Check important claims against behaviour, such as email open data or observation.",
@@ -408,16 +408,16 @@ Whatever artefact you make, link it back to its source: "Five of eight participa
               prompt: "Which line in a persona is most likely to influence a design decision for a booking app?",
               options: [
                 "\"Usually books on a phone between lectures, often with weak signal\"",
+                "\"Says she would definitely use a feature that books rooms automatically\"",
+                "\"Is a 20-year-old history student who lives in a shared flat in Leeds\"",
                 "\"Enjoys hiking and drinks oat-milk lattes\"",
-                "\"Age 20, from Leeds\"",
-                "\"Has a cat called Biscuit\"",
               ],
               answer: 0,
               feedback: [
                 "Correct: device, timing and connection quality directly affect layout, page weight and flow design.",
-                "Hobbies make a persona feel vivid but rarely change any design decision.",
+                "This is a prediction about a hypothetical feature, and people are poor predictors of their own future use. It isn't observed behaviour.",
                 "Demographics can matter in some contexts, but on their own they say little about how someone books a room.",
-                "A decorative detail like this distracts from the information that actually guides design.",
+                "Hobbies make a persona feel vivid but rarely change any design decision.",
               ],
               explain: "Useful persona content describes goals, context and behaviour, the things that change what you design.",
             },
@@ -446,25 +446,30 @@ Whatever artefact you make, link it back to its source: "Five of eight participa
               "\"Tell me about the last few times you booked a room. What was similar each time?\"",
               "\"Would you use automatic weekly booking? Yes or no?\"",
               "\"On a scale of 1 to 10, how much would automatic booking help?\"",
-              "Keep it: enthusiasm is a useful signal for prioritising features",
+              "Keep it: strong enthusiasm from many students is a useful signal for prioritising features",
             ],
             answer: 0,
             feedback: [
               "Correct: it asks about real past behaviour, which may reveal whether repeat bookings are common, without suggesting a solution.",
               "Still hypothetical and still about your proposed feature. People are poor predictors of their own future use.",
               "A rating scale doesn't remove the bias: it still asks people to imagine a feature you suggested.",
-              "The original question signals the answer you want (\"love\"), so the enthusiasm it produces is unreliable.",
+              "The original question signals the answer you want (\"love\"), so the enthusiasm it produces is unreliable, however many students give it.",
             ],
             explain: "Ask about specific past behaviour and let the need emerge. If many students book the same slot weekly, that is evidence for the feature.",
           },
           {
             type: "single",
             prompt: "You need to know how many of the university's 20,000 students have ever used the booking system. Which method fits best?",
-            options: ["A survey, ideally alongside the system's own usage records", "Five in-depth interviews", "A day of observation in the library", "A journey mapping workshop"],
+            options: [
+              "A survey, ideally alongside the system's own usage records",
+              "Five in-depth interviews, because five users reveal most of what you need",
+              "A day of observation in the library",
+              "A journey mapping workshop",
+            ],
             answer: 0,
             feedback: [
               "Correct: a \"how many\" question across a large population needs countable data. Usage records, where available, are even more direct.",
-              "Five interviews give depth, not a reliable count across 20,000 people.",
+              "The \"five users\" idea is about finding usability problems in small test rounds, not about counting how common something is across 20,000 people.",
               "Observation shows behaviour in detail but only for the few people you watch.",
               "A journey map organises research you already have; it doesn't measure how common something is.",
             ],
@@ -475,31 +480,31 @@ Whatever artefact you make, link it back to its source: "Five of eight participa
             prompt: "Which of these are genuine limits of user interviews? Select all that apply.",
             options: [
               "People may describe what they think you want to hear",
-              "People may misremember or tidy up past events",
+              "Interviews can't reveal people's goals or motivations",
               "What people say they do can differ from what they actually do",
-              "Interviews cannot produce any useful insight",
+              "Open questions make the answers impossible to compare, so they are unusable",
             ],
-            answers: [0, 1, 2],
+            answers: [0,2],
             feedback: [
               "Yes: politeness and social desirability shape answers.",
-              "Yes: memory is reconstructive, so details get lost or smoothed over.",
+              "No: goals, motivations and the words people use are exactly what interviews are good at uncovering.",
               "Yes: this say–do gap is why observation is a valuable complement.",
-              "No: interviews are excellent for goals, motivations and language; they just need to be interpreted with their limits in mind.",
+              "No: open answers take more work to analyse, but grouping them into themes is a normal, useful part of research.",
             ],
-            explain: "Interviews are valuable but self-reported. Combine them with observation or behavioural data when decisions depend on what people actually do.",
+            explain: "Interviews are valuable for goals, motivations and language, but they are self-reported. Combine them with observation or behavioural data when decisions depend on what people actually do.",
           },
           {
             type: "single",
             prompt: "What is the key difference between a journey map and a user flow?",
             options: [
-              "A journey map covers the whole experience, including offline stages and feelings; a user flow shows steps and decisions through the interface for one task",
-              "A journey map is for developers; a user flow is for designers",
-              "They are the same artefact with different names",
-              "A user flow is always drawn before any research happens",
+              "A journey map spans the whole experience; a user flow covers one task's screens",
+              "A journey map is written for developers to build from; a user flow is for the designers",
+              "They are the same artefact, called different names by different teams and companies",
+              "A user flow is always drawn before any research happens; a journey map comes after it",
             ],
             answer: 0,
             feedback: [
-              "Correct: they differ in scope. Journey maps find where problems are; flows help design the screens.",
+              "Correct: they differ in scope. Journey maps include offline stages and feelings and find where problems are; flows show the steps and decisions through the interface for one task.",
               "Both are shared team artefacts. Their difference is scope, not audience.",
               "They are related but distinct: one is broad and emotional, the other is narrow and step-by-step.",
               "Flows should be informed by research, just like journey maps.",
@@ -632,16 +637,16 @@ For the booking service, a prioritised list might look like this:
               type: "single",
               prompt: "After a redesign of a checkout flow, average time on the checkout page rises from 40 to 90 seconds. What is the most reasonable interpretation?",
               options: [
-                "It is probably a warning sign: people are likely taking longer to complete the task",
-                "It is a success: people are more engaged with the checkout",
-                "It means nothing, because time can never be a useful metric",
+                "Probably a warning sign: people are likely taking longer to finish",
+                "It is a success: people are more engaged and reading the order summary more carefully",
+                "It mainly reflects slower page loading after the redesign",
                 "It proves the new design has more content",
               ],
               answer: 0,
               feedback: [
                 "Correct: for a task like checkout, longer usually means harder. Check task success and watch some sessions to confirm.",
-                "Engagement is not the goal of a checkout. People want to finish quickly and correctly.",
-                "Time on task is useful when you know whether more or less time is good for that task.",
+                "Engagement is not the goal of a checkout. People want to finish quickly and correctly, so more time is more likely a sign of difficulty.",
+                "Slower loading might add a second or two, not fifty. A rise this large points to people taking longer to finish; check task success and watch sessions.",
                 "Extra time could have many causes. You'd need observation to know which.",
               ],
               explain: "Whether a metric going up is good depends on the user's goal. For efficient tasks, time on task should fall.",
@@ -800,16 +805,16 @@ Rewrite it so that:
               type: "single",
               prompt: "Why is a real <a href> link better than a <span> with a click handler for navigation?",
               options: [
-                "Links are keyboard-focusable, announced as links by screen readers and can be opened in a new tab",
-                "Spans are not allowed inside navigation in HTML",
-                "Links load faster than spans",
-                "There is no difference if the span is styled to look like a link",
+                "Links are focusable, announced as links and can open in a new tab",
+                "Screen readers skip span elements entirely",
+                "Spans are not allowed inside nav elements, so the page fails validation",
+                "There is no difference once the span is styled with cursor: pointer and an underline",
               ],
               answer: 0,
               feedback: [
                 "Correct: native links bring keyboard access, correct semantics and browser features for free.",
-                "Spans are allowed in HTML; the problem is that they have no built-in link behaviour.",
-                "Speed is not the issue. Behaviour and meaning are.",
+                "Screen readers do read the text of a span; they just don't announce it as a link or let users activate it like one.",
+                "Spans are allowed inside nav; the problem is that they have no built-in link behaviour.",
                 "Styling changes appearance only. Keyboard and screen-reader users still can't use it as a link.",
               ],
               explain: "Use native elements for their built-in behaviour. A span that looks like a link is only a link for mouse users.",
@@ -912,15 +917,15 @@ You can test wireframes with users. A set of paper sketches, with you swapping p
               type: "single",
               prompt: "A stakeholder reviews your first wireframes and asks why they aren't in the university's brand colours yet. What is the best explanation?",
               options: [
-                "Keeping them grey focuses feedback on structure and content while changes are still cheap",
-                "Colour doesn't matter in UI design",
-                "Wireframing tools can't show colour",
-                "Brand colours are only added by developers",
+                "Grey keeps feedback on structure and content while changes are cheap",
+                "Brand colours would make the wireframes harder for developers to build from",
+                "Wireframing tools work in greyscale, so colour has to wait for a separate design tool",
+                "Brand colours are applied by developers during build, not by designers at any stage",
               ],
               answer: 0,
               feedback: [
                 "Correct: low fidelity is deliberate, so the conversation stays on what the screen contains and how the task flows.",
-                "Colour matters a great deal; it is simply decided later, once the structure works.",
+                "Developers can build from coloured designs; the reason for grey is to keep early feedback on structure.",
                 "Most tools can show colour. Leaving it out is a choice.",
                 "Visual design is a design responsibility, applied once the structure is settled.",
               ],
@@ -933,14 +938,14 @@ You can test wireframes with users. A set of paper sketches, with you swapping p
                 "What happens when no rooms are free at the chosen time",
                 "What happens if the student isn't signed in",
                 "Where the person starts the task",
-                "The exact hex code of the confirm button",
+                "The exact wording of every button on each screen",
               ],
               answers: [0, 1, 2],
               feedback: [
                 "Yes: an unhappy path that needs a designed next step.",
                 "Yes: a decision point that changes the route.",
                 "Yes: a flow needs a clear entry point.",
-                "No: colour values are visual design details, not flow steps.",
+                "No: exact wording is content detail decided in wireframes and copy work; a flow records the steps and decisions, not every label.",
               ],
               explain: "A flow covers entry points, steps, decisions and outcomes, including unhappy paths. Visual details belong in later design work.",
             },
@@ -960,14 +965,14 @@ You can test wireframes with users. A set of paper sketches, with you swapping p
             scenario: "Research shows that many students arrive at their booked room and can't find it, because the room numbers in the booking system don't match the signs on each floor.",
             prompt: "Which is the best problem statement?",
             options: [
-              "Students who have booked a room need a reliable way to find it once they're in the building, because booking-system room numbers don't match the floor signs",
-              "The library needs an indoor navigation app",
-              "Students should pay more attention to room numbers",
-              "The booking page needs a better visual design",
+              "Students who've booked can't find their room, because system numbers don't match signs",
+              "The library needs an indoor navigation app so students can be guided to their booked room",
+              "Students should pay more attention to the room numbers shown in their booking confirmation",
+              "The booking page needs a better visual design so room numbers are easier to read",
             ],
             answer: 0,
             feedback: [
-              "Correct: it names who, what they need and the evidence-based reason, and leaves room for several solutions (new signs, a map, renamed rooms).",
+              "Correct: it names who, what they struggle with and the evidence-based reason, and leaves room for several solutions (new signs, a map, renamed rooms).",
               "That's a solution in disguise. It might help, but a simpler fix such as consistent room numbers could solve the problem.",
               "This blames users for a mismatch the organisation created.",
               "The problem happens after booking, in the building. A visual redesign of the booking page wouldn't touch it.",
@@ -978,16 +983,16 @@ You can test wireframes with users. A set of paper sketches, with you swapping p
             type: "single",
             prompt: "Which metric best shows whether a redesign of the booking flow has helped students?",
             options: [
-              "The share of students who successfully book a suitable room on their first attempt",
+              "The share of students who book a suitable room on their first attempt",
               "The number of page views on the booking site",
-              "The average time students spend on the booking site",
+              "The average time students spend on the booking site, since engaged users stay longer",
               "The number of new features released this term",
             ],
             answer: 0,
             feedback: [
               "Correct: it measures what users achieve, which is the point of the change.",
               "Page views can rise when the flow gets worse, because people retry and backtrack.",
-              "For a booking task, more time usually signals more difficulty, not more value.",
+              "For a booking task, more time usually signals more difficulty, not more value or engagement.",
               "Output from the team says nothing about whether users are better off.",
             ],
             explain: "Prefer metrics that reflect user outcomes, such as task success, over activity counts.",
@@ -1030,16 +1035,16 @@ You can test wireframes with users. A set of paper sketches, with you swapping p
             type: "single",
             prompt: "Why are low-fidelity wireframes usually tested before high-fidelity mock-ups?",
             options: [
-              "They are cheap to change, and they draw feedback towards structure and content rather than colours",
+              "They're cheap to change and keep feedback on structure, not colours",
               "Users can't understand high-fidelity mock-ups",
-              "High-fidelity mock-ups can't be tested with users",
+              "High-fidelity mock-ups can't be tested with users until the code is written",
               "Low-fidelity wireframes are what gets built, so they need testing most",
             ],
             answer: 0,
             feedback: [
               "Correct: testing early, when change is cheap, catches structural problems before effort goes into polish.",
               "Users understand polished mock-ups well; that is partly why they comment on surface details.",
-              "Mock-ups can be tested, and often are later on. The question is about order.",
+              "Mock-ups can be tested without any code, and often are later on. The question is about order.",
               "What gets built is the final design, not the wireframe.",
             ],
             explain: "Match fidelity to the question you are asking. Early questions are about structure and flow, which low fidelity answers cheaply.",
@@ -1116,6 +1121,10 @@ Empty space is not wasted space. It separates groups and gives the important ele
 
 A **layout grid** divides the page into columns separated by gaps called *gutters*, with *margins* at the edges. Aligning elements to shared columns makes a page look orderly and helps people scan, because edges line up. Twelve-column grids are common on the web because twelve divides evenly into halves, thirds and quarters. On small screens, the same content collapses into fewer columns, often just one.
 
+## Design for the smallest screen first
+
+Many people book on a phone, so sketch the narrowest layout first and let it grow. WCAG 1.4.10 Reflow (level AA) expects content to work at a width of 320 CSS pixels without scrolling sideways, apart from things like maps and data tables that need two dimensions. At that width a multi-column grid collapses to one column, and every tap target still needs to meet the 24-pixel minimum or its spacing exception.
+
 ## Putting it together
 
 On the booking confirmation screen, the hierarchy should follow the task. The most important information is that the booking worked and *where to go*: "Room 3.14 is booked for 2pm to 3pm today" in the largest text, the location and floor next to it, and secondary actions such as "Add to calendar" and "Cancel booking" smaller and visually quieter. Cancelling is important, but it should not compete with the confirmation itself.`,
@@ -1151,14 +1160,14 @@ Write a short critique. For each problem, explain **why** it hurts the user's ta
               type: "single",
               prompt: "On a form, the label \"Group size\" sits 24px below the previous field and 24px above its own field. Why is this a problem?",
               options: [
-                "Equal spacing makes it unclear which field the label belongs to; it should be closer to its own field",
-                "Labels should always be 4px from everything",
-                "24px is too much space anywhere on a form",
-                "Labels should sit below their fields",
+                "The label is equally close to both fields, so its field is unclear",
+                "A label needs a fixed 4px gap to its field, whatever the rest of the layout",
+                "24px gaps waste space on a form; tighter spacing all round would be much clearer",
+                "Labels should sit below their fields, where people look after typing",
               ],
               answer: 0,
               feedback: [
-                "Correct: proximity signals relationship. The label should be clearly closer to the field it describes.",
+                "Correct: proximity signals relationship. The label should be clearly closer to the field it describes than to the one above.",
                 "There is no fixed number. What matters is the difference between related and unrelated spacing.",
                 "24px may be a good gap between field groups; the issue is that the label is equally far from both.",
                 "Labels conventionally sit above or beside their fields, and must be clearly associated with them.",
@@ -1219,6 +1228,14 @@ contrast ratio = (L1 + 0.05) / (L2 + 0.05)
 
 where L1 is the luminance of the lighter colour and L2 the darker. The result ranges from **1:1** (identical colours) to **21:1** (black on white).
 
+Relative luminance comes from the colour's red, green and blue values in three steps. Here they are for the grey \`#767676\`:
+
+1. **Scale** each channel to 0–1. Hex \`76\` is 118, and 118 ÷ 255 ≈ 0.463.
+2. **Linearise** each channel: a value of 0.04045 or less is divided by 12.92; anything larger becomes ((value + 0.055) ÷ 1.055)^2.4. For 0.463 that gives about 0.181.
+3. **Weight** the channels by how sensitive eyes are to each: L = 0.2126 × R + 0.7152 × G + 0.0722 × B. All three channels are equal here, so L ≈ 0.181.
+
+Against white (L = 1), the ratio is (1 + 0.05) ÷ (0.181 + 0.05) ≈ 4.54:1.
+
 The WCAG requirements most designers need to know:
 
 | Criterion | Level | Requirement |
@@ -1236,7 +1253,7 @@ All of these are against a white background:
 - **#767676** (mid grey) gives about **4.54:1**. It passes AA for normal text, just.
 - **#777777**, one step lighter, gives about **4.48:1**. It fails for normal text. Contrast thresholds are strict: "nearly 4.5" fails.
 - **#999999** gives about **2.85:1**. It fails for text of any size, and it fails the 3:1 requirement for an input border too.
-- **Pure red, #ff0000,** gives exactly **4:1**. It fails for normal text but passes for large text and for non-text elements such as an icon.
+- **Pure red, #ff0000,** gives about **4:1** (3.998:1, just under 4). It fails for normal text but passes for large text and for non-text elements such as an icon.
 
 :::warning Misconception: "It looks fine on my screen"
 Your screen, your eyesight and your lighting are not your users'. Contrast also isn't about how *different* two colours look: red and green can have very similar luminance, giving poor contrast even though they look like opposite colours to many people. Measure instead of guessing. Browser developer tools, such as the colour picker in Chrome DevTools, show the contrast ratio of text against its background.
@@ -1257,16 +1274,22 @@ Start with your text and background colours and confirm they pass comfortably. P
             type: "predict",
             title: "Calculate a contrast ratio",
             language: "javascript",
-            code: `// Relative luminance values (0 = black, 1 = white)
-const white = 1.0;     // #ffffff
-const grey = 0.1812;   // #767676
+            code: `function linear(hexPair) {
+  const c = parseInt(hexPair, 16) / 255;
+  return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+}
 
-const ratio = (white + 0.05) / (grey + 0.05);
+const grey = "767676";
+const L = 0.2126 * linear(grey.slice(0, 2))
+        + 0.7152 * linear(grey.slice(2, 4))
+        + 0.0722 * linear(grey.slice(4, 6));
+
+const ratio = (1 + 0.05) / (L + 0.05);   // white has L = 1
 console.log(ratio.toFixed(2));`,
-            prompt: "This code applies the WCAG contrast formula to white and the grey #767676. What does it print? Then decide: does this grey pass AA for normal-size text on white?",
+            prompt: "This code works out the relative luminance of the grey #767676 from its hex value, then applies the WCAG contrast formula against white. What does it print? Then decide: does this grey pass AA for normal-size text on white?",
             accept: ["4.54", "4.54:1"],
             explain:
-              "1.05 / 0.2312 is about 4.54, so it prints 4.54. That is just above the 4.5:1 AA threshold for normal text, so #767676 passes on white. A slightly lighter grey such as #777777 gives about 4.48:1 and fails, because thresholds are not rounded up.",
+              "Each channel is 0x76 = 118, which scales to 0.463 and linearises to about 0.181, so L is about 0.181. 1.05 / 0.231 is about 4.54, so it prints 4.54. That is just above the 4.5:1 AA threshold for normal text, so #767676 passes on white. A slightly lighter grey such as #777777 gives about 4.48:1 and fails, because thresholds are not rounded up.",
           },
           check: [
             {
@@ -1290,21 +1313,21 @@ console.log(ratio.toFixed(2));`,
             },
             {
               type: "single",
-              prompt: "A designer wants to use #ff0000 (pure red, 4:1 on white) for error text in 14px regular weight. Does it meet WCAG AA?",
+              prompt: "A designer wants to use #ff0000 (pure red, about 4:1 on white) for error text in 14px regular weight. Does it meet WCAG AA?",
               options: [
                 "No: normal-size text needs 4.5:1, and 4:1 is below that",
-                "Yes: red is always acceptable for errors",
-                "Yes: 4:1 rounds up to 4.5:1",
-                "No: red text is banned by WCAG",
+                "Yes: error text is exempt from contrast rules because red signals meaning",
+                "Yes: 4:1 is close enough, because WCAG rounds ratios to the nearest 0.5",
+                "No: AA requires 7:1 contrast for error messages",
               ],
               answer: 0,
               feedback: [
                 "Correct: 14px regular is normal text, so it needs 4.5:1. A darker red would pass.",
-                "Conventions about meaning don't override contrast requirements.",
-                "Thresholds are not rounded. 4:1 is simply below 4.5:1.",
-                "WCAG doesn't ban any colour. It sets contrast and \"not colour alone\" requirements.",
+                "Conventions about meaning don't override contrast requirements; error text must be readable too.",
+                "Thresholds are not rounded. About 4:1 is simply below 4.5:1.",
+                "7:1 is the AAA level for normal text. AA needs 4.5:1, and WCAG sets no separate ratio for error messages.",
               ],
-              explain: "Normal text needs 4.5:1 for AA. Pure red at 4:1 would pass only for large text or non-text elements.",
+              explain: "Normal text needs 4.5:1 for AA. Pure red at about 4:1 would pass only for large text or non-text elements.",
             },
           ],
           takeaways: [
@@ -1412,17 +1435,17 @@ Tokens are also shared across tools: design software, CSS, and iOS or Android co
               type: "single",
               prompt: "Why is --color-action-primary a better token name than --blue-button?",
               options: [
-                "It describes the purpose, so it stays accurate if the colour changes and tells people when to use it",
-                "Shorter names load faster in the browser",
-                "Colour names are not allowed in CSS custom properties",
-                "There is no real difference between the two names",
+                "It names the purpose, so it survives a colour change and guides use",
+                "Colour words aren't allowed in custom property names, so --blue-button is invalid",
+                "There is no real difference; both names point at the same hex value today",
+                "It lets the same token be reused for warning text and other colours as well",
               ],
               answer: 0,
               feedback: [
-                "Correct: purpose-based names survive rebrands and communicate intent.",
-                "Name length has no meaningful effect on performance.",
+                "Correct: purpose-based names stay accurate if the colour changes and tell people when to use the token.",
                 "Custom property names can contain colour words; it's just a poor naming choice.",
                 "The difference shows when the brand colour changes or a new teammate needs to choose a token.",
+                "The opposite: a purpose-based name says the token is for primary actions only, which stops it being reused for unrelated things.",
               ],
               explain: "Semantic names encode intent. Appearance-based names break when the appearance changes.",
             },
@@ -1462,15 +1485,15 @@ Tokens are also shared across tools: design software, CSS, and iOS or Android co
             prompt: "What is the most important change?",
             options: [
               "Add the words \"Free\" or \"Full\" to each room",
-              "Make the green dot brighter",
-              "Use red instead of grey for full rooms",
-              "Make the dots slightly bigger",
+              "Make the green dot brighter so it stands out from the grey",
+              "Use red instead of grey for full rooms, so the colours clearly differ",
+              "Make the dots bigger so the colour difference is easier to see",
             ],
             answer: 0,
             feedback: [
               "Correct: text conveys the status without relying on colour, and works with screen readers.",
               "Brightness doesn't help people who can't distinguish the colours, or screen-reader users.",
-              "Red and green are a combination many people with colour vision deficiencies find hard to tell apart.",
+              "Red and green are a combination many people with colour vision deficiencies find hard to tell apart, and it still relies on colour alone.",
               "Size helps visibility, but the meaning still depends on colour.",
             ],
             explain: "Colour must not be the only way information is conveyed (WCAG 1.4.1). A text label solves it for everyone.",
@@ -1478,15 +1501,22 @@ Tokens are also shared across tools: design software, CSS, and iOS or Android co
           {
             type: "multi",
             prompt: "Which of these create visual hierarchy? Select all that apply.",
-            options: ["Size", "Weight", "Position on the page", "Making every element bold"],
-            answers: [0, 1, 2],
+            options: [
+              "Size",
+              "Weight",
+              "Position on the page",
+              "Using a different typeface for each section",
+              "Giving every element the same generous spacing",
+            ],
+            answers: [0,1,2],
             feedback: [
               "Yes: larger elements are noticed first.",
               "Yes: heavier text stands out from lighter text.",
               "Yes: position affects reading order and perceived importance.",
-              "No: emphasis only works by contrast. If everything is bold, nothing stands out.",
+              "No: switching typefaces section by section adds visual noise without saying which section matters more.",
+              "No: equal spacing everywhere removes a cue. Hierarchy needs differences, such as more space around more important groups.",
             ],
-            explain: "Hierarchy comes from differences in size, weight, contrast, position and space.",
+            explain: "Hierarchy comes from differences in size, weight, contrast, position and space. Making everything the same, or everything different, removes it.",
           },
           {
             type: "debug",
@@ -1614,15 +1644,15 @@ Every step answers the two questions: what can I do, and what just happened?`,
               type: "single",
               prompt: "A redesign removes the border and background from all buttons so they appear as plain coloured text. What is the main risk?",
               options: [
-                "People may not recognise them as buttons, because a key signifier has been removed",
-                "Buttons will load more slowly",
+                "People may not recognise them as buttons, because a signifier is gone",
+                "Screen readers stop announcing them as buttons once the border is removed",
                 "It breaks WCAG's rule that buttons must have borders",
                 "There is no risk if the colour matches the brand",
               ],
               answer: 0,
               feedback: [
                 "Correct: the visual shape is a signifier. Without it, people may miss or hesitate over the action.",
-                "Styling choices like this have no meaningful performance effect.",
+                "Styling doesn't change an element's role; a button is still announced as a button. The risk is for people looking at the screen.",
                 "WCAG doesn't require borders on buttons, though it does require sufficient contrast for any visual boundary that identifies a component.",
                 "Brand colour alone often doesn't distinguish actions from other coloured text.",
               ],
@@ -1633,14 +1663,14 @@ Every step answers the two questions: what can I do, and what just happened?`,
               scenario: "A screen-reader user presses \"Book room\". A spinner appears for three seconds, then a green tick. The user hears nothing and presses the button again.",
               prompt: "What would fix this best?",
               options: [
-                "Announce \"Booking…\" and then the confirmation in a role=\"status\" live region, and disable the button while booking",
+                "Announce progress and result in a role=\"status\" region; disable the button meanwhile",
                 "Make the spinner larger",
-                "Add a sound effect when the tick appears",
-                "Tell users in the help pages to wait three seconds",
+                "Add a sound effect when the tick appears, so every user hears that it has worked",
+                "Tell users on the help pages to wait three seconds before they press the button again",
               ],
               answer: 0,
               feedback: [
-                "Correct: the live region announces progress and result, and disabling the button prevents a double booking.",
+                "Correct: a live region announces \"Booking…\" and then the confirmation, and disabling the button prevents a double booking.",
                 "Size doesn't help someone who can't see the spinner.",
                 "An unlabelled sound doesn't say what happened, and may be missed or confusing.",
                 "Documentation can't replace feedback in the moment.",
@@ -1813,15 +1843,15 @@ Rewrite it so that:
               options: [
                 "It disappears when the person starts typing",
                 "It is often styled with low contrast",
-                "Some assistive technologies don't treat it as a label",
-                "Browsers can't display it on mobile devices",
+                "It makes the form fail HTML validation",
+                "It can't be styled, so it never matches the brand's fonts",
               ],
-              answers: [0, 1, 2],
+              answers: [0,1],
               feedback: [
                 "Yes: people lose the reminder of what the field is for, which especially affects people with memory impairments.",
                 "Yes: it is usually light grey, which often fails contrast requirements.",
-                "Yes: support varies, so the field may have no accessible name at all.",
-                "No: mobile browsers display it fine; that isn't the problem.",
+                "No: placeholder is valid HTML. The problems are about usability, not validity.",
+                "No: placeholder text can be styled with the ::placeholder selector. The problems are that it disappears and is often faint.",
               ],
               explain: "Use a visible, programmatically linked label. Placeholder text can supplement it, but never replace it.",
             },
@@ -1912,16 +1942,16 @@ Each finding should be specific enough to act on. "Bad error handling" is not us
               type: "single",
               prompt: "A booking form accepts \"31 February\" and only says the date is invalid after you submit. Which heuristic does a better design most directly apply?",
               options: [
-                "Error prevention: offer only valid dates in the first place",
+                "Error prevention: only offer valid dates",
                 "Help and documentation: explain valid dates in a help page",
-                "Aesthetic and minimalist design: remove the date field",
+                "Consistency and standards: use the same date format as other sites",
                 "Flexibility and efficiency of use: add a keyboard shortcut",
               ],
               answer: 0,
               feedback: [
                 "Correct: a design that doesn't allow impossible dates stops the error happening at all.",
                 "Documentation helps less than prevention; most people won't read it before making the mistake.",
-                "The date is required for booking; removing it isn't an option.",
+                "A familiar format is good practice, but \"31 February\" can be written in any format. It doesn't stop the impossible date being entered.",
                 "Shortcuts speed up experts but don't stop invalid input.",
               ],
               explain: "Preventing an error is better than reporting it well. Constrain input to valid values where you can.",
@@ -1967,7 +1997,7 @@ Each finding should be specific enough to act on. "Bad error handling" is not us
               "A perceivable cue that shows people what action is possible and where",
               "Any decorative graphic on a page",
               "The time the system takes to respond",
-              "A message that appears after an error",
+              "A message that appears after an error to explain it",
             ],
             answer: 0,
             feedback: [
@@ -1990,7 +2020,7 @@ Each finding should be specific enough to act on. "Bad error handling" is not us
           {
             type: "debug",
             language: "html",
-            prompt: "Clicking the label doesn't focus the field, and screen readers don't announce the label. Click the line with the bug.",
+            prompt: "Clicking the label doesn't focus the field, and screen readers don't announce the label. The booking script reads this field with getElementById(\"group-size\"), so its id must stay as it is. Click the line with the bug.",
             code: `<form>
   <label for="group">Group size</label>
   <p id="size-hint" class="hint">Between 2 and 8 people</p>
@@ -1999,7 +2029,7 @@ Each finding should be specific enough to act on. "Bad error handling" is not us
 </form>`,
             answerLine: 2,
             fix: `  <label for="group-size">Group size</label>`,
-            explain: "The label's for value must exactly match the input's id. \"group\" doesn't match \"group-size\", so the two aren't linked.",
+            explain: "The label's for value must exactly match the input's id. \"group\" doesn't match \"group-size\", so the two aren't linked. The script depends on the id \"group-size\", so the label on line 2 is the line to fix.",
           },
           {
             type: "multi",
@@ -2009,15 +2039,17 @@ Each finding should be specific enough to act on. "Bad error handling" is not us
               "It explains how to fix the problem",
               "It appears next to the relevant field",
               "It includes the internal error code so users can search for it",
+              "It doesn't blame the person",
             ],
-            answers: [0, 1, 2],
+            answers: [0,1,2,4],
             feedback: [
               "Yes: people need to understand the problem.",
               "Yes: a suggested fix is what lets people recover.",
               "Yes: placement connects the message to the field that needs changing.",
               "No: codes mean nothing to most users. Log them for the team if needed, but don't make them the message.",
+              "Yes: neutral wording keeps people focused on fixing the problem instead of feeling at fault.",
             ],
-            explain: "Helpful error messages are specific, plain, placed in context and tell people how to recover.",
+            explain: "Helpful error messages are specific, plain, placed in context, free of blame and tell people how to recover.",
           },
           {
             type: "order",
@@ -2057,7 +2089,7 @@ Each finding should be specific enough to act on. "Bad error handling" is not us
 
 ## WCAG and its four principles
 
-The **Web Content Accessibility Guidelines** (WCAG) are the W3C's standard for web accessibility. The current version, WCAG 2.2, was published as a W3C Recommendation in October 2023. Its testable requirements are called **success criteria**, and each has a level: **A** (the minimum), **AA** (the level most organisations and many laws aim for) and **AAA** (the highest).
+The **Web Content Accessibility Guidelines** (WCAG) are the W3C's standard for web accessibility. The current version, WCAG 2.2, was published as a W3C Recommendation in October 2023. Its testable requirements are called **success criteria**, and each has a level: **A** (the minimum), **AA** (the level projects usually target) and **AAA** (the highest).
 
 All the criteria sit under four principles, often remembered as **POUR**:
 
@@ -2123,6 +2155,19 @@ You met two colour rules in module 3: text contrast (4.5:1, or 3:1 for large tex
 }
 \`\`\`
 
+## What WCAG 2.2 added
+
+WCAG 2.2 kept the other 2.1 criteria, removed one obsolete criterion (4.1.1 Parsing) and added nine. The six at levels A and AA shape everyday design:
+
+| Criterion | Level | What it asks |
+|---|---|---|
+| 2.4.11 Focus Not Obscured (Minimum) | AA | A focused control isn't completely hidden, for example by a sticky header or cookie banner |
+| 2.5.7 Dragging Movements | AA | Anything done by dragging can also be done with simple taps or clicks |
+| 2.5.8 Target Size (Minimum) | AA | Click and tap targets are at least 24 by 24 CSS pixels, unless spaced so a 24-pixel circle around each doesn't overlap another, or inside a sentence |
+| 3.2.6 Consistent Help | A | Help, such as a contact link, sits in the same place on every page that has it |
+| 3.3.7 Redundant Entry | A | People aren't asked to type the same information twice in one process |
+| 3.3.8 Accessible Authentication (Minimum) | AA | Signing in doesn't depend on solving, remembering or transcribing something (such as a puzzle or a code to copy) without an alternative |
+
 ## Accessibility is a design job, from the start
 
 Accessibility is cheapest when it shapes early decisions: structure, colour tokens, component states and copy. Bolted on at the end, it means rework. Automated checkers are useful for catching some problems, such as missing alt attributes or low text contrast, but they can't judge whether alt text is meaningful or whether a keyboard user can actually complete a booking. That takes human judgement, and ideally testing with disabled people.`,
@@ -2169,19 +2214,32 @@ Accessibility is cheapest when it shapes early decisions: structure, colour toke
               scenario: "A designer adds `*:focus { outline: none; }` to the stylesheet because the outlines \"look messy\" in screenshots.",
               prompt: "What should you recommend?",
               options: [
-                "Replace the default outline with a clear custom focus style, for example using :focus-visible, rather than removing it",
-                "Keep it: mouse users are the majority",
+                "Replace the outline with a clear custom style, e.g. via :focus-visible",
+                "Keep it: mouse users are the majority, and they find outlines distracting",
                 "Keep it, but add a note to the help pages explaining how to use the keyboard",
-                "Remove keyboard support entirely so the outline never appears",
+                "Keep it, and give links and buttons a stronger hover style instead",
               ],
               answer: 0,
               feedback: [
-                "Correct: keyboard users need to see where they are (WCAG 2.4.7). A designed focus style can look good and work.",
+                "Correct: keyboard users need to see where they are (WCAG 2.4.7). A designed focus style can look good and work, rather than removing it.",
                 "Keyboard users can't use the interface if they can't see focus. Accessibility isn't decided by majority.",
                 "Help pages don't make an invisible focus visible.",
-                "Keyboard access is required (WCAG 2.1.1) and removing it would exclude many people.",
+                "Hover styles show where the mouse is. Keyboard users don't move a pointer, so they still can't see where focus is (WCAG 2.4.7).",
               ],
               explain: "Never remove focus indicators. Design a better one instead.",
+            },
+            {
+              type: "single",
+              prompt: "In a booking app, each \"Remove guest\" button is a 16 by 16 CSS pixel icon with a clear accessible name and strong contrast. The icons sit right next to each other. Which WCAG 2.2 success criterion do they fail?",
+              options: ["2.5.8 Target Size (Minimum)", "1.4.11 Non-text Contrast", "2.4.7 Focus Visible", "2.5.7 Dragging Movements"],
+              answer: 0,
+              feedback: [
+                "Correct: targets must be at least 24 by 24 CSS pixels, and these are smaller and too close together for the spacing exception.",
+                "The icons have strong contrast, so non-text contrast isn't the problem.",
+                "Nothing here says the focus indicator is missing; the problem is how small the targets are.",
+                "Removing a guest is a tap, not a drag, so dragging movements don't apply.",
+              ],
+              explain: "2.5.8 Target Size (Minimum), new in WCAG 2.2 at level AA, asks for targets of at least 24 by 24 CSS pixels. Smaller targets pass only if they are spaced so that a 24-pixel circle centred on each doesn't overlap another, which adjacent 16-pixel icons can't meet.",
             },
           ],
           takeaways: [
@@ -2282,14 +2340,14 @@ A small qualitative test is excellent at *finding* problems and poor at *proving
                 "\"You need a quiet place to work with two friends this afternoon. Find somewhere you could use.\"",
                 "\"Click the 'Book a room' link in the top menu.\"",
                 "\"Do you think the 'Book a room' link is easy to find?\"",
-                "\"Use the booking system to make a booking.\"",
+                "\"Use the booking system to book a room for three people this afternoon.\"",
               ],
               answer: 0,
               feedback: [
                 "Correct: a realistic goal that doesn't use the interface's words, so it tests whether people can find the feature themselves.",
                 "It gives the answer away by telling them exactly where to click.",
                 "It asks for an opinion instead of observing behaviour, and it names the link.",
-                "It names the feature and gives no realistic context or clear success point.",
+                "It names the feature, so it can't show whether people would find it on their own.",
               ],
               explain: "Tasks should be realistic goals that avoid the interface's own labels, so you observe whether people can find their way.",
             },
@@ -2299,7 +2357,7 @@ A small qualitative test is excellent at *finding* problems and poor at *proving
               prompt: "Which plan will most likely improve the design the most?",
               options: [
                 "Three rounds of five sessions, fixing problems between rounds",
-                "One round of fifteen sessions at the end of the project",
+                "One round of fifteen sessions at the end, so every problem is found at once",
                 "Fifteen sessions with members of the design team",
                 "Skip testing and spend the budget on a heuristic evaluation",
               ],
@@ -2414,15 +2472,15 @@ A one-page summary with the top findings, a few short video clips or quotes, and
               options: [
                 "\"Scrolled past the 'Book' button twice, then asked 'How do I book this?'\"",
                 "\"The button is badly designed\"",
-                "\"Users find the layout confusing\"",
-                "\"The participant didn't like the colours\"",
+                "\"Users find the layout confusing, especially the area around the Book button\"",
+                "\"The participant felt frustrated by the colours and lost interest in the page\"",
               ],
               answer: 0,
               feedback: [
                 "Correct: it records exactly what happened and what was said, which anyone can check.",
                 "That's a judgement. Record what happened that led you to it.",
                 "That's a generalisation from one or more sessions, not a specific record.",
-                "That's an interpretation of the person's feelings; record what they actually said.",
+                "That's an interpretation of the person's feelings; record what they actually did and said.",
               ],
               explain: "Observations are specific records of behaviour and speech. Interpretations come later, from patterns across observations.",
             },
@@ -2477,17 +2535,17 @@ A one-page summary with the top findings, a few short video clips or quotes, and
             scenario: "A homepage banner slides through five promotions automatically, forever. A participant using screen magnification keeps losing their place as the content moves.",
             prompt: "What does WCAG require here?",
             options: [
-              "A way to pause, stop or hide the moving content, because it moves automatically for more than five seconds",
-              "Nothing, because the banner is decorative",
-              "Only that each slide has enough colour contrast",
-              "That the banner moves faster so it finishes sooner",
+              "A way to pause, stop or hide it, since it moves for over five seconds",
+              "Nothing, because promotional banners count as decorative content under WCAG",
+              "Only that each slide has enough colour contrast against its background",
+              "That an aria-live region reads out each new promotion when the slide changes",
             ],
             answer: 0,
             feedback: [
-              "Correct: Pause, Stop, Hide (2.2.2, Level A) applies to content that moves automatically for more than five seconds.",
+              "Correct: Pause, Stop, Hide (2.2.2, Level A) applies to content that starts automatically, moves for more than five seconds and is shown alongside other content.",
               "Promotions carry information, and the motion itself causes the barrier.",
               "Contrast matters, but it doesn't solve the movement problem.",
-              "Faster movement makes it worse, and can approach flashing thresholds.",
+              "Announcing every slide adds noise for screen reader users and does nothing for people losing their place as it moves. WCAG requires a way to pause, stop or hide it.",
             ],
             explain: "Auto-moving content that lasts more than five seconds needs a pause, stop or hide control.",
           },
@@ -2495,15 +2553,15 @@ A one-page summary with the top findings, a few short video clips or quotes, and
             type: "single",
             prompt: "What did Nielsen and Landauer's model, as discussed in Nielsen's 2000 article, actually support?",
             options: [
-              "Testing with about five users per round in qualitative tests, assuming each reveals around 31% of problems, and running several rounds",
-              "That five users always find exactly 85% of problems in any product",
-              "That quantitative metrics can be measured precisely with five users",
+              "About five users per round in qualitative tests, under its assumptions, over several rounds",
+              "That five users find about 85% of problems in any product, so one round of testing is enough",
+              "That quantitative metrics such as task time can be measured precisely with only five users",
               "That you never need more than one round of testing",
             ],
             answer: 0,
             feedback: [
-              "Correct: the figure depends on the average discovery rate in the projects studied, and the argument is for small, repeated rounds.",
-              "The 85% is a model prediction under an average assumption, not a guarantee for every product.",
+              "Correct: the figure assumes each user reveals around 31% of problems, the average in the projects studied, and the argument is for small, repeated rounds.",
+              "The 85% is a model prediction under an average assumption, not a guarantee for every product, and the article argues for several rounds.",
               "Quantitative measurement needs many more participants.",
               "The point of small rounds is to leave budget for further rounds after fixing problems.",
             ],
@@ -2555,6 +2613,7 @@ Deliver a single document or folder containing your research summary, problem st
       "All text meets WCAG AA contrast (4.5:1, or 3:1 for large text), and component boundaries and focus indicators meet 3:1",
       "Every form field has a visible, programmatically linked label; errors are shown in text with a suggested fix; colour is never the only signal",
       "The prototype can be completed by keyboard alone with a visible focus indicator throughout",
+      "Every click or tap target is at least 24 by 24 CSS pixels or meets the spacing exception (WCAG 2.5.8), and the layout works at 320 CSS pixels wide (WCAG 1.4.10)",
       "A usability test with at least 3 representative participants using realistic, non-leading tasks and think-aloud",
       "A findings report with observations, clustered problems, severity ratings and recommendations, plus evidence of at least one design change made in response",
     ],
@@ -2621,6 +2680,11 @@ Deliver a single document or folder containing your research summary, problem st
       },
     ],
     testCases: [
+      {
+        name: "Works at 320 px width without horizontal scrolling",
+        steps: "Set the browser window (or the browser's responsive design mode) to 320 CSS pixels wide and go through the whole booking flow. Measure the smallest buttons and links with the developer tools.",
+        expected: "Every screen fits without scrolling sideways, nothing is cut off or overlaps, and every click or tap target is at least 24 by 24 CSS pixels or spaced to meet the WCAG 2.5.8 exception.",
+      },
       {
         name: "Keyboard-only booking",
         steps: "Put the mouse aside. Starting from the first screen, use Tab, Shift+Tab, Enter, Space and arrow keys to choose a time, pick a free room and confirm the booking.",
@@ -2710,32 +2774,32 @@ Deliver a single document or folder containing your research summary, problem st
         scenario: "A parking app has a polished, award-winning interface. Drivers complain that they're fined because the app's confirmation email arrives up to an hour after payment, and they can't prove they paid.",
         prompt: "How should the team think about this problem?",
         options: [
-          "It is a UX problem: the experience fails at a moment beyond the screen, even though the UI looks good",
-          "It is not a design problem because the app itself looks good",
+          "A UX problem: the experience fails beyond the screen, even though the UI looks good",
+          "It is not a design problem, because the app itself looks polished and won awards",
           "It is a UI problem that a new colour scheme would solve",
-          "It is the drivers' fault for not waiting for the email",
+          "It is the drivers' own fault for not waiting for the email before leaving the car",
         ],
         answer: 0,
         feedback: [
           "Correct: UX covers the whole experience, including confirmations and what happens afterwards.",
           "Appearance doesn't make up for an experience that fails people at a key moment.",
           "Colours on screen can't fix a delayed confirmation.",
-          "Blaming users ignores a problem the service causes for many of them.",
+          "Blaming users ignores a problem the service causes for many of them; an hour is far longer than anyone should wait.",
         ],
         explain: "UX includes everything a person experiences while trying to reach their goal, including moments off the screen.",
       },
       {
         type: "single",
-        prompt: "Which interview question is most likely to produce reliable information?",
+        prompt: "You are researching a city bike-share app. Which interview question is most likely to produce reliable information?",
         options: [
-          "\"Tell me about the last time you tried to find a quiet place to study.\"",
-          "\"Would you use a feature that predicts when rooms will be free?\"",
-          "\"Don't you think the current booking page is frustrating?\"",
-          "\"Is booking fast and convenient?\"",
+          "\"Walk me through the last time you hired a bike from a dock.\"",
+          "\"Would you use a feature that reserves a bike for you in advance?\"",
+          "\"Don't you think unlocking a bike with the app takes too long?\"",
+          "\"Is the app fast and reliable?\"",
         ],
         answer: 0,
         feedback: [
-          "Correct: open and about specific past behaviour.",
+          "Correct: open and about a specific past experience.",
           "Hypothetical questions about future use produce unreliable, polite answers.",
           "Leading: it suggests the answer you expect.",
           "Double-barrelled and closed: \"yes\" tells you nothing about either quality.",
@@ -2746,15 +2810,15 @@ Deliver a single document or folder containing your research summary, problem st
         type: "single",
         prompt: "Which of these is a job story?",
         options: [
-          "\"When my group meeting is moved at short notice, I want to find another free room nearby, so I can keep our plans without wasting time.\"",
-          "\"Sam is 20, studies history and enjoys climbing.\"",
-          "\"The app needs a map of the library.\"",
+          "\"When my meeting moves at short notice, I want a free room nearby, so we keep our plans.\"",
+          "\"Sam is 20, studies history, enjoys climbing and books rooms on his phone between lectures.\"",
+          "\"The app needs a map of the library so students can find free rooms more quickly.\"",
           "\"Users will book rooms more often.\"",
         ],
         answer: 0,
         feedback: [
           "Correct: it has a situation, a motivation and an expected outcome.",
-          "That is a persona-style description, and its details don't describe a need.",
+          "That is a persona-style description. It mentions behaviour, but it has no situation that triggers a need, motivation or outcome.",
           "That is a proposed solution, not a description of a need.",
           "That is a hoped-for result, not a description of someone's situation and goal.",
         ],
@@ -2762,19 +2826,19 @@ Deliver a single document or folder containing your research summary, problem st
       },
       {
         type: "single",
-        prompt: "Which statement is a solution in disguise rather than a problem statement?",
+        prompt: "A bike-share team has drafted four statements. Which is a solution in disguise rather than a problem statement?",
         options: [
-          "\"Students need a chatbot to help them book rooms.\"",
-          "\"Students booking at short notice can't see which rooms are free until they choose one.\"",
-          "\"Screen-reader users can't reach the time picker, so they phone the library to book.\"",
-          "\"Groups often can't find their booked room because room numbers don't match the signs.\"",
+          "\"Riders need a QR scanner built into the app to unlock bikes.\"",
+          "\"Riders arriving at a full dock can't see where the nearest free space is.\"",
+          "\"Riders with low vision can't read the dock number printed on each bike stand.\"",
+          "\"Commuters often find no bikes left at their local station after 8:30am on weekdays.\"",
         ],
         answer: 0,
         feedback: [
           "Correct: it names a specific technology without stating the need behind it.",
           "This describes who struggles and with what, leaving room for many solutions.",
-          "This describes a real barrier and its consequence, without prescribing the fix.",
-          "This describes a problem and its cause, not a particular solution.",
+          "This describes a real barrier for a specific group, without prescribing the fix.",
+          "This describes a problem and when it happens, not a particular solution.",
         ],
         explain: "Problem statements describe needs and evidence; solutions come later and should be tested.",
       },
@@ -2795,17 +2859,17 @@ Deliver a single document or folder containing your research summary, problem st
         scenario: "On a booking screen, the page heading, room names, prices, rules and three buttons are all the same size and bold. In testing, people take a long time to find the \"Book\" button.",
         prompt: "What change is most likely to help?",
         options: [
-          "Create clear hierarchy: one large heading, regular-weight body text, and a single visually prominent primary button",
-          "Make everything slightly larger",
+          "Create clear hierarchy: one large heading, plain body text, one prominent main button",
+          "Make every element slightly larger so all the content is easier to read",
           "Add more colours so each item is different",
-          "Add animation to every element so people notice them",
+          "Switch the page to a dark theme, keeping the same type styles",
         ],
         answer: 0,
         feedback: [
           "Correct: hierarchy works through contrast between elements, so the primary action needs to stand apart.",
           "Scaling everything equally keeps the same flat hierarchy.",
           "Many competing colours add noise instead of signalling priority.",
-          "Animating everything competes for attention and can harm people sensitive to motion.",
+          "A dark theme changes the colours but keeps every element equally bold, so the hierarchy stays flat.",
         ],
         explain: "If everything is emphasised, nothing stands out. Decide what matters most and let the rest step back.",
       },
@@ -2813,17 +2877,17 @@ Deliver a single document or folder containing your research summary, problem st
         type: "single",
         prompt: "A team renames its token --green-500 to --color-status-success. What is the main benefit?",
         options: [
-          "The name now says what the colour is for, so people use it correctly and it stays accurate if the colour changes",
-          "Longer names make the CSS run faster",
-          "It makes the colour greener",
-          "It is required by WCAG",
+          "The name says what the colour is for, so it stays right if the value changes",
+          "It lets the token be reused for warnings and errors as well, since all are statuses",
+          "It keeps the token listed beside --green-400 and the other green palette shades",
+          "WCAG 2.2 requires colour tokens to be named after their purpose rather than their hue",
         ],
         answer: 0,
         feedback: [
-          "Correct: semantic names communicate intent and survive changes to the underlying value.",
-          "Name length has no meaningful effect on performance.",
-          "Renaming a token doesn't change its value.",
-          "WCAG doesn't govern token names.",
+          "Correct: semantic names communicate intent, so people use the token correctly, and they survive changes to the underlying value.",
+          "The opposite: --color-status-success says it is for success only. Warnings and errors need their own tokens.",
+          "The opposite: the new name no longer mentions green. It groups the token by purpose, with the other status colours.",
+          "WCAG doesn't govern token names; it sets requirements for what users perceive and operate.",
         ],
         explain: "Semantic tokens name purpose, not appearance.",
       },
@@ -2833,17 +2897,17 @@ Deliver a single document or folder containing your research summary, problem st
         options: [
           "Greying out and disabling past dates in the date picker",
           "Only offering rooms large enough for the group size entered",
-          "Asking \"Cancel this booking?\" with \"Cancel booking\" and \"Keep booking\" buttons",
+          "Adding an Undo link after a booking is cancelled",
           "Showing a detailed error message after an invalid date is submitted",
         ],
-        answers: [0, 1, 2],
+        answers: [0,1],
         feedback: [
           "Yes: impossible choices can't be made.",
           "Yes: unsuitable options are removed before they can be chosen.",
-          "Yes: a clear confirmation prevents accidental destructive actions.",
+          "No: undo is valuable, but it is User control and freedom: it helps people recover after the mistake has happened.",
           "No: a good error message helps recovery (heuristic 9), but the error has already happened.",
         ],
-        explain: "Error prevention stops problems before they happen. Good error messages help after the fact, which is a different heuristic.",
+        explain: "Error prevention stops problems before they happen. Undo and good error messages help after the fact, which are different heuristics.",
       },
       {
         type: "debug",
@@ -2863,15 +2927,15 @@ Deliver a single document or folder containing your research summary, problem st
         type: "single",
         prompt: "Why put a booking status message in an element with role=\"status\"?",
         options: [
-          "Screen readers announce changes to its text without moving the user's focus",
-          "It makes the message appear in green",
-          "It stops the user pressing the button twice",
-          "It is required for the message to appear visually",
+          "Screen readers announce changes to its text without moving focus",
+          "It moves keyboard focus to the message so that it is read out",
+          "It stops the user pressing the button twice while the booking is saved",
+          "It is required for the message to appear on screen at all, not only for screen readers",
         ],
         answer: 0,
         feedback: [
-          "Correct: role=\"status\" creates a polite live region (WCAG 4.1.3 Status Messages).",
-          "Roles don't affect colour; styling does.",
+          "Correct: role=\"status\" creates a polite live region (WCAG 4.1.3 Status Messages), so the update is announced without moving the user's focus.",
+          "The opposite: a status region is announced without moving focus, so the user stays where they were.",
           "Preventing double submission needs the button to be disabled while booking.",
           "The message appears visually either way; the role is about assistive technology.",
         ],
@@ -2892,18 +2956,18 @@ Deliver a single document or folder containing your research summary, problem st
       },
       {
         type: "scenario",
-        scenario: "You're writing tasks for a usability test of the booking prototype. The main menu item is labelled \"Study spaces\".",
+        scenario: "You're writing tasks for a usability test of a bike-share app prototype. The menu item for booking bikes ahead of time is labelled \"Reserve\".",
         prompt: "Which task is best?",
         options: [
-          "\"Your group needs to rehearse a presentation tomorrow at 11am. Arrange somewhere to do it.\"",
-          "\"Go to Study spaces and book a room for tomorrow.\"",
-          "\"How easy do you think it is to book a room?\"",
-          "\"Find the Study spaces link.\"",
+          "\"You and a friend want to cycle to the station at 8am tomorrow. Make sure you'll both have bikes.\"",
+          "\"Go to Reserve and book two bikes for 8am tomorrow, then check the confirmation.\"",
+          "\"Would you find it easy to reserve a bike with this app?\"",
+          "\"Find the Reserve button.\"",
         ],
         answer: 0,
         feedback: [
           "Correct: a realistic goal that doesn't reveal the label or the path.",
-          "It gives away the label, so it can't reveal whether people would find it themselves.",
+          "It gives away the label and the steps, so it can't reveal whether people would find them themselves.",
           "It asks for an opinion instead of observing behaviour.",
           "It names the label and tests only spotting a word, not completing a task.",
         ],

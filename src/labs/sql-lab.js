@@ -1,7 +1,9 @@
 /* SQL Lab: query sample SQLite databases; challenges checked against reference results. */
-import { $, $$, esc, icon } from "../core/dom.js";
+import { $, esc, icon } from "../core/dom.js";
 import { SQL_DATASETS } from "../data/sql-datasets.js";
-import { editorHtml, mountEditor } from "../components/editor.js";
+import { editorHtml, mountEditor, runKeys } from "../components/editor.js";
+import { sqlTable } from "../components/exercises.js";
+import { explainError } from "../core/explain-error.js";
 import { compareSqlResults } from "../core/harness.js";
 
 export const SQL_CHALLENGES = [
@@ -28,10 +30,7 @@ function schemaHtml(ds) {
   return tables.map((t) => `<details open><summary><code>${esc(t.name)}</code></summary><ul class="schema-cols">${t.cols.map((c) => `<li><code>${esc(c.col)}</code> <span class="muted">${esc(c.type)}</span>${/PRIMARY KEY/i.test(c.extra) ? ' <span class="badge">PK</span>' : ""}${/REFERENCES/i.test(c.extra) ? ` <span class="badge">FK → ${esc(c.extra.match(/REFERENCES (\w+)/i)?.[1] || "")}</span>` : ""}</li>`).join("")}</ul></details>`).join("");
 }
 
-function table(res) {
-  if (!res) return `<p class="muted small">The statement ran but returned no rows. Use SELECT to see data.</p>`;
-  return `<div class="table-wrap" tabindex="0"><table class="sql-table"><thead><tr>${res.columns.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${res.values.slice(0, 200).map((r) => `<tr>${r.map((v) => `<td>${v === null ? '<span class="muted">NULL</span>' : esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="small muted">${res.values.length} row${res.values.length === 1 ? "" : "s"}</p>`;
-}
+const table = (res) => sqlTable(res, { empty: "The statement ran but returned no rows. Use SELECT to see data.", limit: 200 });
 
 export function mount(root, { store }) {
   let datasetId = "school";
@@ -40,49 +39,87 @@ export function mount(root, { store }) {
   root.innerHTML = `
   <div class="sql-lab">
     <aside class="sql-side">
+      <h2 class="aside-h">Challenges</h2>
+      <ol class="challenge-list" data-challenges></ol>
       <label class="field"><span>Database</span><select data-ds>${Object.entries(SQL_DATASETS).map(([id, d]) => `<option value="${id}">${esc(d.title)}</option>`).join("")}</select></label>
       <p class="small muted" data-desc></p>
       <div class="schema" data-schema></div>
-      <h2 class="aside-h">Challenges</h2>
-      <ol class="challenge-list" data-challenges></ol>
     </aside>
     <div class="sql-main">
       <div data-task></div>
-      ${editorHtml({ id: "sql-editor", language: "sql", value: "SELECT * FROM students LIMIT 5;", rows: 9 })}
-      <div class="ex-toolbar"><button class="btn btn-primary btn-sm" type="button" data-run>${icon.play} Run query <kbd class="kbd-hint">Ctrl ↵</kbd></button><span class="small muted">Every run uses a fresh copy of the database, so you can't break anything.</span></div>
-      <div data-out aria-live="polite"></div>
+      ${editorHtml({ id: "sql-editor", language: "sql", value: "SELECT * FROM students LIMIT 5;", rows: 9, tools: true })}
+      <div class="ex-toolbar"><button class="btn btn-primary" type="button" data-run>${icon.play} Run query ${runKeys()}</button><button class="btn btn-outline" type="button" data-stop hidden>Stop</button><span class="small muted">Every run uses a fresh copy of the database, so you can't break anything.</span></div>
+      <p class="sr-only" role="status" data-say></p>
+      <div data-out></div>
     </div>
   </div>`;
-  const editor = mountEditor($(".editor", root));
+  const editor = mountEditor($(".editor", root), { onRun: () => run() });
+  const runBtn = $("[data-run]", root);
+  const stopBtn = $("[data-stop]", root);
+  let running = null; // the AbortController of the run in progress
   const drawSide = () => {
     const ds = SQL_DATASETS[datasetId];
     $("[data-desc]", root).textContent = ds.description;
     $("[data-schema]", root).innerHTML = schemaHtml(ds);
-    $("[data-challenges]", root).innerHTML = SQL_CHALLENGES.map((c) => `<li><button type="button" class="challenge${challenge?.id === c.id ? " is-active" : ""}" data-ch="${c.id}"><span class="tick${solved()[c.id] ? " is-done" : ""}" aria-hidden="true">${solved()[c.id] ? icon.check : ""}</span><span>${esc(c.title)} <span class="muted small">· ${esc(SQL_DATASETS[c.dataset].title)}</span></span></button></li>`).join("");
+    $("[data-challenges]", root).innerHTML = SQL_CHALLENGES.map((c) => `<li><button type="button" class="challenge"${challenge?.id === c.id ? ' aria-current="true"' : ""} data-ch="${c.id}"><span class="tick${solved()[c.id] ? " is-done" : ""}" aria-hidden="true">${solved()[c.id] ? icon.check : ""}</span><span>${esc(c.title)} <span class="muted small">· ${esc(SQL_DATASETS[c.dataset].title)}</span>${solved()[c.id] ? '<span class="sr-only"> (solved)</span>' : ""}</span></button></li>`).join("");
   };
   const drawTask = () => {
     $("[data-task]", root).innerHTML = challenge
-      ? `<div class="card-flat"><p class="label">Challenge · ${esc(SQL_DATASETS[challenge.dataset].title)} database</p><h2 class="aside-h">${esc(challenge.title)}</h2><p>${esc(challenge.prompt)}</p>${challenge.orderMatters ? '<p class="small muted">Row order matters for this one.</p>' : ""}<button class="btn btn-ghost btn-sm" type="button" data-free>Back to free query mode</button></div>`
-      : `<p class="muted">Free query mode: explore the database, or pick a challenge on the left.</p>`;
+      ? `<div class="sql-task"><h2>${esc(challenge.title)}</h2><p>${esc(challenge.prompt)}</p>${challenge.orderMatters ? '<p class="small muted">Row order matters for this one.</p>' : ""}<button class="text-link" type="button" data-free>Leave the challenge</button></div>`
+      : `<p class="muted">Explore the database with any query, or pick a challenge.</p>`;
   };
   const run = async () => {
+    if (running) return;
+    const asked = challenge; // the learner may pick another while this runs
+    const ctl = (running = new AbortController());
     const out = $("[data-out]", root);
-    out.innerHTML = `<p class="muted small" role="status">Running…</p>`;
-    const { runSql } = await import("../runners/sql-runner.js");
-    const r = await runSql({ dataset: challenge ? challenge.dataset : datasetId, script: editor.get(), reference: challenge?.solution || null });
+    const show = (title, html, state) => {
+      out.innerHTML = `<div class="ex-output ${state}"><p class="fb-title">${state === "is-ok" ? icon.check : ""} ${esc(title)}</p>${html}</div>`;
+      $("[data-say]", root).textContent = title;
+    };
+    runBtn.setAttribute("aria-disabled", "true");
+    let started = false;
+    const status = () => (out.innerHTML = `<p class="muted small">${started ? "Running…" : "Getting the SQL engine ready. It is downloaded the first time (about 300 KB)…"}</p>`);
+    const slow = setTimeout(() => {
+      stopBtn.hidden = false;
+      status();
+    }, 350);
+    const onStart = () => {
+      started = true;
+      if (!stopBtn.hidden) status();
+    };
+    let r;
+    try {
+      const { runSql } = await import("../runners/sql-runner.js");
+      r = await runSql({ dataset: asked ? asked.dataset : datasetId, script: editor.get(), reference: asked?.solution || null, signal: ctl.signal, onStart });
+    } catch {
+      r = { mine: { error: "Part of the page didn't load. Check your connection and try again." }, unavailable: true };
+    }
+    clearTimeout(slow);
+    running = null;
+    if (!out.isConnected) return;
+    if (document.activeElement === stopBtn) runBtn.focus({ preventScroll: true });
+    stopBtn.hidden = true;
+    runBtn.removeAttribute("aria-disabled");
+    if (asked !== challenge) return void (out.innerHTML = "");
+    if (r.cancelled) return show("Stopped", "", "");
+    if (r.unavailable) return show("Couldn't run it", `<p>${esc(r.mine.error)}</p>`, "");
     if (r.mine.error) {
-      out.innerHTML = `<div class="ex-output is-no"><p class="fb-title">SQLite error</p><pre class="console is-error">${esc(r.mine.error)}</pre></div>`;
+      const help = explainError(r.mine.error, "sql");
+      return show(r.timedOut ? "Stopped: it ran for too long" : "SQLite couldn't run that", r.timedOut ? `<p>${esc(r.mine.error)}</p>` : `<pre class="console is-error">${esc(r.mine.error)}</pre>${help ? `<p>${esc(help)}</p>` : ""}`, "is-no");
+    }
+    if (!asked) {
+      out.innerHTML = table(r.mine.result);
+      $("[data-say]", root).textContent = `${r.mine.result?.values.length || 0} rows returned.`;
       return;
     }
-    if (challenge) {
-      const cmp = compareSqlResults(r.mine.result, r.ref.result, !!challenge.orderMatters);
-      if (cmp.ok) {
-        store.saveLab("sql", { solved: { ...solved(), [challenge.id]: true } });
-        store.recordPractice({ kind: "lab", ref: `sql-${challenge.id}`, label: `SQL Lab: ${challenge.title}`, passed: true });
-        drawSide();
-      }
-      out.innerHTML = `<div class="ex-output ${cmp.ok ? "is-ok" : "is-no"}"><p class="fb-title">${cmp.ok ? `${icon.check} Correct — your result matches` : "Not matching yet"}</p>${cmp.ok ? "" : `<p class="small">${esc(cmp.reason)}</p>`}</div>${table(r.mine.result)}`;
-    } else out.innerHTML = table(r.mine.result);
+    const cmp = compareSqlResults(r.mine.result, r.ref?.result || { columns: [], values: [] }, !!asked.orderMatters);
+    if (cmp.ok) {
+      store.saveLab("sql", { solved: { ...solved(), [asked.id]: true } });
+      store.recordPractice({ kind: "lab", ref: `sql-${asked.id}`, label: `SQL Lab: ${asked.title}`, passed: true });
+      drawSide();
+    }
+    show(cmp.ok ? "Correct: your result matches" : "Not matching yet", `${cmp.ok ? "" : `<p>${esc(cmp.reason)}</p>`}${table(r.mine.result)}`, cmp.ok ? "is-ok" : "is-no");
   };
   root.addEventListener("click", (e) => {
     const ch = e.target.closest("[data-ch]");
@@ -109,13 +146,12 @@ export function mount(root, { store }) {
     drawSide();
     drawTask();
   });
-  $("[data-run]", root).addEventListener("click", run);
-  root.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-      e.preventDefault();
-      run();
-    }
-  });
+  runBtn.addEventListener("click", run);
+  stopBtn.addEventListener("click", () => running?.abort());
   drawSide();
   drawTask();
+  return () => {
+    running?.abort();
+    editor.destroy();
+  };
 }

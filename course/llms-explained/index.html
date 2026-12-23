@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Large Language Models Explained: free intermediate course — DevFoundy Academy</title>
     <meta name="description" content="Understand how large language models work, from tokens and attention to training, sampling, context windows and retrieval, so you can use them, build on them and judge their output." />
-    <meta name="theme-color" content="#faf8f1" />
+    <meta name="theme-color" content="#f7f6f4" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href="https://devfoundyacadamy.is-cool.dev/course/llms-explained/" />
@@ -33,13 +33,13 @@
         try { t = localStorage.getItem("devfoundy-theme"); } catch (e) {}
         if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.dataset.theme = t;
-        if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#1a191e";
+        if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#161419";
       })();
     </script>
     <link rel="stylesheet" href="../../assets/css/tokens.css" />
     <link rel="stylesheet" href="../../assets/css/base.css" />
     <link rel="stylesheet" href="../../assets/css/components.css" />
-    <link rel="stylesheet" href="../../assets/css/views.css" />
+    <link rel="stylesheet" href="../../assets/css/course.css" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -59,74 +59,71 @@
       </div>
       <div class="wrap course-hero">
         <div>
-          <div class="chips"><span class="chip"><span class="chip-swatch" style="background:var(--school-ai)" aria-hidden="true"></span>Artificial Intelligence</span><span class="chip">Intermediate</span></div>
           <h1>Large Language Models Explained</h1>
           <p class="lead">How LLMs turn text into numbers, predictions and answers</p>
+          <p class="course-line">Artificial Intelligence · Intermediate · about 10.5 h · 5 modules, 17 lessons · free</p>
           <div class="actions">
             <a class="btn btn-primary" href="../../#/course/llms-explained">Open this course <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-outline" href="#syllabus">View syllabus</a>
+            <a class="btn btn-outline" href="#syllabus">See the path</a>
           </div>
         </div>
-        <div class="course-cover"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art for Large Language Models Explained" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#ae9de9"/><g opacity="0.16" stroke="#212023" stroke-width="0.6"><line x1="0" y1="0" x2="320" y2="0"/><line x1="0" y1="30" x2="320" y2="30"/><line x1="0" y1="60" x2="320" y2="60"/><line x1="0" y1="90" x2="320" y2="90"/><line x1="0" y1="120" x2="320" y2="120"/><line x1="0" y1="150" x2="320" y2="150"/><line x1="0" y1="180" x2="320" y2="180"/></g><line x1="214.32595854625106" y1="96.40275601297617" x2="191.56131180003285" y2="134.5901315845549" stroke="#212023" stroke-width="1.4"/><line x1="214.32595854625106" y1="96.40275601297617" x2="114.20787600800395" y2="90.73426812887192" stroke="#212023" stroke-width="1.4"/><line x1="214.32595854625106" y1="96.40275601297617" x2="231.9707345403731" y2="61.7835639975965" stroke="#212023" stroke-width="1.4"/><line x1="214.32595854625106" y1="96.40275601297617" x2="130.38251211866736" y2="33.82031913846731" stroke="#212023" stroke-width="1.4"/><line x1="214.32595854625106" y1="96.40275601297617" x2="267.9457492940128" y2="117.499965056777" stroke="#212023" stroke-width="1.4"/><line x1="214.32595854625106" y1="96.40275601297617" x2="255.3285769559443" y2="38.10695333406329" stroke="#212023" stroke-width="1.4"/><line x1="191.56131180003285" y1="134.5901315845549" x2="114.20787600800395" y2="90.73426812887192" stroke="#212023" stroke-width="1.4"/><line x1="191.56131180003285" y1="134.5901315845549" x2="231.9707345403731" y2="61.7835639975965" stroke="#212023" stroke-width="1.4"/><line x1="191.56131180003285" y1="134.5901315845549" x2="267.9457492940128" y2="117.499965056777" stroke="#212023" stroke-width="1.4"/><line x1="114.20787600800395" y1="90.73426812887192" x2="130.38251211866736" y2="33.82031913846731" stroke="#212023" stroke-width="1.4"/><line x1="114.20787600800395" y1="90.73426812887192" x2="50.084228087216616" y2="103.20659385994077" stroke="#212023" stroke-width="1.4"/><line x1="114.20787600800395" y1="90.73426812887192" x2="69.65307688340545" y2="122.227831967175" stroke="#212023" stroke-width="1.4"/><line x1="231.9707345403731" y1="61.7835639975965" x2="130.38251211866736" y2="33.82031913846731" stroke="#212023" stroke-width="1.4"/><line x1="231.9707345403731" y1="61.7835639975965" x2="267.9457492940128" y2="117.499965056777" stroke="#212023" stroke-width="1.4"/><line x1="231.9707345403731" y1="61.7835639975965" x2="255.3285769559443" y2="38.10695333406329" stroke="#212023" stroke-width="1.4"/><line x1="130.38251211866736" y1="33.82031913846731" x2="50.084228087216616" y2="103.20659385994077" stroke="#212023" stroke-width="1.4"/><line x1="130.38251211866736" y1="33.82031913846731" x2="69.65307688340545" y2="122.227831967175" stroke="#212023" stroke-width="1.4"/><line x1="50.084228087216616" y1="103.20659385994077" x2="69.65307688340545" y2="122.227831967175" stroke="#212023" stroke-width="1.4"/><line x1="267.9457492940128" y1="117.499965056777" x2="255.3285769559443" y2="38.10695333406329" stroke="#212023" stroke-width="1.4"/><circle cx="214.32595854625106" cy="96.40275601297617" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="191.56131180003285" cy="134.5901315845549" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="114.20787600800395" cy="90.73426812887192" r="9" fill="#fb633e" stroke="#212023" stroke-width="1.6"/><circle cx="231.9707345403731" cy="61.7835639975965" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="130.38251211866736" cy="33.82031913846731" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="50.084228087216616" cy="103.20659385994077" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="267.9457492940128" cy="117.499965056777" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="255.3285769559443" cy="38.10695333406329" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="69.65307688340545" cy="122.227831967175" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="260.0833296799101" cy="120" r="14" fill="none" stroke="#212023" stroke-width="1" stroke-dasharray="0"/><circle cx="260.0833296799101" cy="120" r="28" fill="none" stroke="#212023" stroke-width="1" stroke-dasharray="3 4"/><circle cx="260.0833296799101" cy="120" r="42" fill="none" stroke="#212023" stroke-width="1" stroke-dasharray="0"/><g><rect x="10" y="150" width="112" height="20" fill="#212023"/><text x="18" y="164" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#fffdf6" letter-spacing="1">INTERMEDIATE</text></g></svg></div>
+        <div class="course-cover"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art for Large Language Models Explained" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#ae9de9"/><g fill="#212023" opacity="0.09"><path d="M0 0H120L62 180H0z"/></g><g fill="#fffdf6" stroke="#212023" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="52" y="40" width="58" height="28" rx="14" /><rect x="116" y="40" width="40" height="28" rx="14" /><rect x="162" y="40" width="62" height="28" rx="14" /><rect x="230" y="40" width="42" height="28" rx="14" fill="none" stroke-dasharray="4 5"/><rect x="108" y="88" width="110" height="11" rx="5.5" fill="#fb633e"/><rect x="108" y="106" width="72" height="11" rx="5.5" fill="#212023"/><rect x="108" y="124" width="44" height="11" rx="5.5" fill="#212023"/><rect x="108" y="142" width="24" height="11" rx="5.5" fill="#212023"/><path d="M96 86v66" fill="none" /></g><g><rect x="10" y="150" width="112" height="20" rx="10" fill="#212023"/><text x="18" y="164" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#fffdf6">Intermediate</text></g></svg></div>
       </div>
-      <div class="wrap">
-        <dl class="course-facts">
-          <div><dt>Estimated time</dt><dd>10 h</dd></div>
-          <div><dt>Structure</dt><dd>5 modules · 16 lessons</dd></div>
-          <div><dt>Level</dt><dd>Intermediate</dd></div>
-          <div><dt>Price</dt><dd>Free</dd></div>
-        </dl>
-      </div>
-      <div class="wrap course-body">
-        <div class="course-main">
+      <div class="course-make">
+        <div class="wrap">
+          <section aria-labelledby="make-h">
+            <h2 id="make-h">You'll make</h2>
+            <p class="make-title">Specify a RAG question-answering assistant for a documentation set</p>
+            <p>The capstone project: you build it yourself, one milestone at a time.</p>
+          </section>
           <section aria-labelledby="about-h">
             <h2 id="about-h">About this course</h2>
             <p>Understand how large language models work, from tokens and attention to training, sampling, context windows and retrieval, so you can use them, build on them and judge their output.</p>
           </section>
+        </div>
+      </div>
+      <div class="wrap course-body">
+        <div class="course-main">
           <section id="syllabus" aria-labelledby="syl-h">
-            <h2 id="syl-h">Syllabus</h2>
-            <ol class="syllabus">
-              <li class="syl-module"><details open>
-                <summary><span class="syl-num">01</span><span class="syl-title"><strong>Text as numbers</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>From text to tokens</li><li>How tokenizers learn subwords: byte-pair encoding</li><li>Embeddings: meaning as geometry</li></ul>
+            <div class="road-top"><h2 id="syl-h">The path</h2></div>
+            <ol class="road">
+              <li class="road-stop"><details open>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>1. Text as numbers</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">From text to tokens</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">How tokenizers learn subwords: byte-pair encoding</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Embeddings: meaning as geometry</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">02</span><span class="syl-title"><strong>The transformer, intuitively</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Attention: which earlier tokens matter</li><li>Word order and positional information</li><li>Layers: from vectors to next-token probabilities</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>2. The transformer, intuitively</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Attention: which earlier tokens matter</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Word order and positional information</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Layers: from vectors to next-token probabilities</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">03</span><span class="syl-title"><strong>How models are trained</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Pre-training: learning by predicting the next token</li><li>Scale and data quality</li><li>From base model to assistant: fine-tuning and preference tuning</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>3. How models are trained</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Pre-training: learning by predicting the next token</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Scale and data quality</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">From base model to assistant: fine-tuning and preference tuning</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">04</span><span class="syl-title"><strong>Generation and context windows</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>From logits to tokens: softmax and decoding</li><li>Temperature, top-p and why answers vary</li><li>Context windows: what fits, what&#39;s cut, what it costs</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>4. Generation and context windows</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">From logits to tokens: softmax and decoding</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Temperature, top-p and why answers vary</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Context windows: what fits, what&#39;s cut, what it costs</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">05</span><span class="syl-title"><strong>Grounding, limits and evaluation</strong></span><span class="syl-meta small">4 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Retrieval-augmented generation</li><li>Chunking, citations and RAG failure modes</li><li>Hallucination, knowledge cutoffs and safety measures</li><li>Evaluating LLM systems</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>5. Grounding, limits and evaluation</strong><span class="road-meta">5 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Retrieval-augmented generation</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Chunking, citations and RAG failure modes</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Hallucination, knowledge cutoffs and safety measures</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Evaluating LLM systems</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Tool use and agents</span></span></li></ul>
               </details></li>
             </ol>
           </section>
-          <section aria-labelledby="proj-h">
-            <h2 id="proj-h">Capstone project</h2>
-            <p>Specify a RAG question-answering assistant for a documentation set</p>
-          </section>
-          <p><a class="btn btn-primary" href="../../#/course/llms-explained">Open this course <span class="arrow" aria-hidden="true">→</span></a></p>
+          <p><a class="btn" href="../../#/course/llms-explained">Open this course <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
         <aside class="course-aside" aria-label="Course details">
-          <div class="card-flat">
-            <h2 class="aside-h">Prerequisites</h2>
+          <section>
+            <h2 class="aside-h">Before you start</h2>
             <ul class="link-list"><li><a href="../intro-to-ai/">Introduction to Artificial Intelligence</a></li></ul>
-          </div>
-          <div class="card-flat">
+          </section>
+          <section>
             <h2 class="aside-h">Skills you'll practise</h2>
             <div class="chips"><span class="chip">Explain tokenisation and estimate how text maps to tokens</span><span class="chip">Compute and interpret embedding similarity</span><span class="chip">Describe how attention and transformer layers process a sequence</span><span class="chip">Explain pre-training, instruction tuning and preference tuning</span><span class="chip">Control generation with temperature and top-p sampling</span><span class="chip">Plan context budgets and retrieval-augmented generation pipelines</span><span class="chip">Design evaluation sets and analyse LLM failure modes</span></div>
-          </div>
-          <div class="card-flat">
+          </section>
+          <section>
             <h2 class="aside-h">More in AI</h2>
             <ul class="link-list"><li><a href="../machine-learning-engineering/">Machine Learning Engineering</a></li><li><a href="../model-context-protocol/">Model Context Protocol (MCP)</a></li><li><a href="../neural-networks-deep-learning/">Neural Networks and Deep Learning</a></li></ul>
-          </div>
+          </section>
         </aside>
       </div>
     </main>
@@ -134,7 +131,7 @@
       <div class="wrap">
         <div class="footer-grid">
           <div>
-            <a class="brand" href="../../#/"><span>DevFoundy<span class="dot">.</span></span><small>Academy</small></a>
+            <a class="brand" href="../../#/"><span>DevFoundy<span class="dot" aria-hidden="true">.</span></span> <small>Academy</small></a>
             <p class="muted small" style="margin-top:1rem;max-width:36ch">Free, practical technology education from DevFoundy. Learn concepts, practise skills, build real projects.</p>
           </div>
           <div>
@@ -144,6 +141,7 @@
               <li><a href="../../#/paths">Learning pathways</a></li>
               <li><a href="../../#/labs">Interactive labs</a></li>
               <li><a href="../../#/dashboard">My learning</a></li>
+              <li><a href="../../#/review">Review</a></li>
             </ul>
           </div>
           <div>

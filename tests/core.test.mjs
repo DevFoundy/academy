@@ -169,3 +169,52 @@ test("track filter and course code search (catalogue codes from the course map)"
   assert.deepEqual(filterCatalog(cat, { q: "DFA-0761" }).map((r) => r.c.id), ["y"]);
   assert.deepEqual(filterCatalog(cat, { q: "instructional design" }).map((r) => r.c.id), ["y"]);
 });
+
+// D1 (audit): bold, italic and links can wrap inline code.
+test("inline formatting wraps code spans", async () => {
+  const { inline, plainText } = await import("../src/core/markdown.js");
+  assert.equal(inline("**`x`**"), "<strong><code>x</code></strong>");
+  assert.equal(inline("**see `a` and `b`**"), "<strong>see <code>a</code> and <code>b</code></strong>");
+  assert.equal(inline("*use `y` here*"), "<em>use <code>y</code> here</em>");
+  assert.ok(inline("[the `fetch` docs](https://developer.mozilla.org)").startsWith('<a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer">the <code>fetch</code> docs'));
+  assert.equal(inline("`**not bold**`"), "<code>**not bold**</code>");
+  assert.equal(inline("a `<i>` b"), "a <code>&lt;i&gt;</code> b");
+  assert.ok(!inline("**`x`** and \u0000 0 \u0000").includes("undefined"));
+  // D3: legends use plain text.
+  assert.equal(plainText("What does **`len(x)`** return for [a *list*](https://a.org)?"), "What does len(x) return for a list?");
+});
+
+// D2 (audit): fenced code is rejected in prompts and rendered from `code` instead.
+test("the validator rejects fenced code in a question prompt", async () => {
+  const { validateQuestion } = await import("../src/core/schema.js");
+  const errors = [];
+  validateQuestion({ type: "single", prompt: "What prints?\n\n```python\nprint(1)\n```", options: ["1", "2"], answer: 0, explain: "It prints one." }, "q", errors);
+  assert.ok(errors.some((e) => /fenced code/.test(e)), errors.join("; "));
+  const ok = [];
+  validateQuestion({ type: "single", prompt: "What prints?", code: "print(1)", language: "python", options: ["1", "2"], answer: 0, explain: "It prints one." }, "q", ok);
+  assert.deepEqual(ok, []);
+});
+
+// technical-documentation-14: ~~~ fences can wrap a README that itself contains ``` blocks.
+test("tilde fences render as code and may contain backtick fences", async () => {
+  const { markdown } = await import("../src/core/markdown.js");
+  const { countWords, countCodeLines } = await import("../src/core/schema.js");
+  const src = "Intro.\n\n~~~markdown\n# Title\n\n```bash\nnpm test\n```\n~~~\n\nAfter.";
+  const html = markdown(src);
+  assert.match(html, /npm test/);
+  assert.ok(!/<pre[^>]*>[\s\S]*<\/pre>[\s\S]*<pre/.test(html), "one code block, not two");
+  assert.match(html, /```bash/, "inner fence shown as text inside the block");
+  assert.match(html, /<p>After\.<\/p>/);
+  assert.equal(countWords(src), 2, "code inside ~~~ is not counted as prose");
+  assert.equal(countCodeLines(src), 6, "same convention as backtick fences (content lines + 1)");
+});
+
+// Reference fix: DOIs with parentheses (scaling-mentor-communities, Dunbar 1992) must not be cut at the first ")".
+test("markdown links keep balanced parentheses in the URL", async () => {
+  const { markdown, plainText } = await import("../src/core/markdown.js");
+  const html = markdown("See [Neocortex](https://doi.org/10.1016/0047-2484(92)90081-J). Next.");
+  assert.match(html, /href="https:\/\/doi\.org\/10\.1016\/0047-2484\(92\)90081-J"/);
+  assert.match(html, /<\/a>\. Next\./);
+  assert.match(markdown("A [plain](https://example.org/a) link (with a note)."), /href="https:\/\/example\.org\/a"[^>]*>plain<span[^>]*>[^<]*<\/span><\/a> link \(with a note\)\./);
+  assert.equal(plainText("[x](https://doi.org/10.1/a(1)b) y"), "x y");
+});

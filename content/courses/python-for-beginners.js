@@ -204,10 +204,10 @@ print("Total minutes:", total_minutes)
               scenario: "Your program stops with a traceback whose last line is:\n\n`NameError: name 'totl' is not defined`",
               prompt: "What is the most likely cause?",
               options: [
-                "The name totl is misspelled, or it is used before any value was assigned to it",
+                "totl is misspelled, or used before it was given a value",
                 "Python is not installed correctly",
                 "The value stored in totl is too large for Python to handle",
-                "The file has a missing bracket somewhere near the top",
+                "The file has a missing bracket somewhere near the top of the script",
               ],
               answer: 0,
               feedback: [
@@ -550,7 +550,9 @@ label = f"{course_code.upper()}: {title} ({minutes} min)"
           check: [
             {
               type: "single",
-              prompt: "What does this code print?\n\n```python\nword = \"notebook\"\nprint(word[2:5])\n```",
+              prompt: "What does this code print?",
+              code: "word = \"notebook\"\nprint(word[2:5])",
+              language: "python",
               options: ["teb", "tebo", "ote", "oteb"],
               answer: 0,
               feedback: [
@@ -563,7 +565,9 @@ label = f"{course_code.upper()}: {title} ({minutes} min)"
             },
             {
               type: "single",
-              prompt: "What does this code print?\n\n```python\nname = \"ada\"\nname.upper()\nprint(name)\n```",
+              prompt: "What does this code print?",
+              code: "name = \"ada\"\nname.upper()\nprint(name)",
+              language: "python",
               options: ["ada", "ADA", "Ada", "None"],
               answer: 0,
               feedback: [
@@ -819,7 +823,9 @@ print(labels)
           check: [
             {
               type: "single",
-              prompt: "What does this code print?\n\n```python\nanswer = \"no\"\nif answer == \"yes\" or \"y\":\n    print(\"accepted\")\nelse:\n    print(\"declined\")\n```",
+              prompt: "What does this code print?",
+              code: "answer = \"no\"\nif answer == \"yes\" or \"y\":\n    print(\"accepted\")\nelse:\n    print(\"declined\")",
+              language: "python",
               options: ["accepted", "declined", "Nothing", "A SyntaxError"],
               answer: 0,
               feedback: [
@@ -1180,10 +1186,10 @@ for entry in log:
               scenario: "A learner runs this code and the program never finishes:\n\n```python\npages_left = 20\nwhile pages_left != 0:\n    pages_left -= 6\n```",
               prompt: "Why does it never stop?",
               options: [
-                "pages_left goes 20, 14, 8, 2, -4, ... and skips over 0, so pages_left != 0 is always true",
+                "pages_left goes 20, 14, 8, 2, -4 and skips 0, so the condition stays true",
                 "pages_left -= 6 doesn't change pages_left; you must write pages_left = pages_left - 6",
                 "while loops always need a break statement to end",
-                "The condition is only checked once, before the first iteration",
+                "The condition is only checked once, before the first pass through the loop",
               ],
               answer: 0,
               feedback: [
@@ -1211,7 +1217,9 @@ for entry in log:
         questions: [
           {
             type: "single",
-            prompt: "What does this code print?\n\n```python\nscore = 92\nif score >= 50:\n    print(\"pass\")\nelif score >= 90:\n    print(\"excellent\")\nelse:\n    print(\"retry\")\n```",
+            prompt: "What does this code print?",
+            code: "score = 92\nif score >= 50:\n    print(\"pass\")\nelif score >= 90:\n    print(\"excellent\")\nelse:\n    print(\"retry\")",
+            language: "python",
             options: ["pass", "excellent", "pass, then excellent on the next line", "retry"],
             answer: 0,
             feedback: [
@@ -1260,7 +1268,9 @@ for entry in log:
           },
           {
             type: "single",
-            prompt: "What does this code print?\n\n```python\nfor n in range(1, 10):\n    if n % 4 == 0:\n        break\n    if n % 2 == 0:\n        continue\n    print(n, end=\" \")\n```",
+            prompt: "What does this code print?",
+            code: "for n in range(1, 10):\n    if n % 4 == 0:\n        break\n    if n % 2 == 0:\n        continue\n    print(n, end=\" \")",
+            language: "python",
             options: ["1 3", "1 3 5 7 9", "1 2 3", "1 3 5"],
             answer: 0,
             feedback: [
@@ -1279,13 +1289,15 @@ for entry in log:
               "The line that adds to the total is not indented, so it runs only once after the loop",
               "The loop variable has a different name from the list",
               "range() is given a stop value one too small, so the last item is skipped",
+              "The total is updated with total += minutes instead of total = total + minutes",
             ],
-            answers: [0, 1, 3],
+            answers: [0,1,3],
             feedback: [
               "Yes: resetting inside the loop throws away the running total on every iteration.",
               "Yes: indentation decides what belongs to the loop body.",
               "No: the loop variable is normally named differently from the list, such as for minutes in minutes_log.",
               "Yes: an off-by-one stop value is a classic cause of a missing item.",
+              "No: total += minutes is shorthand for total = total + minutes, so both give the same result.",
             ],
             explain: "Accumulator placement, indentation and off-by-one range limits are the usual suspects. Trace the loop by hand to find which one it is.",
           },
@@ -1439,7 +1451,9 @@ def weekly_status(total_minutes, goal):
           check: [
             {
               type: "single",
-              prompt: "What does this program print on its last line?\n\n```python\ndef show(n):\n    print(n * 2)\n\nx = show(3)\nprint(x)\n```",
+              prompt: "What does this program print on its last line?",
+              code: "def show(n):\n    print(n * 2)\n\nx = show(3)\nprint(x)",
+              language: "python",
               options: ["None", "6", "3", "An error"],
               answer: 0,
               feedback: [
@@ -1792,14 +1806,14 @@ def total_valid(entries):
               scenario: "A function wraps its whole body in `try:` ... `except Exception: return 0`. During testing it always returns 0, even for valid input.",
               prompt: "What is the most likely explanation?",
               options: [
-                "A bug inside the try block, such as a misspelled name, raises an exception that is silently caught",
-                "except Exception only catches errors from other files",
+                "A bug in the try block raises an exception that is silently caught",
+                "except Exception only catches errors raised in other files or modules",
                 "Functions with try blocks always return 0",
                 "Valid input can't raise exceptions, so the except block can't be the cause",
               ],
               answer: 0,
               feedback: [
-                "Correct: catching every exception hides real bugs, such as a NameError, behind a plausible-looking default.",
+                "Correct: catching every exception hides real bugs, such as a NameError from a misspelled name, behind a plausible-looking default.",
                 "except Exception catches almost every exception, wherever it was raised.",
                 "try has no effect on the return value unless an exception is caught.",
                 "Valid input can still trigger a bug in your own code, and that bug raises an exception which is then caught.",
@@ -1864,7 +1878,9 @@ def total_valid(entries):
           },
           {
             type: "single",
-            prompt: "What does this program print?\n\n```python\ndef total_time(sessions, minutes_each=30):\n    return sessions * minutes_each\n\nprint(total_time(3, minutes_each=20) + total_time(2))\n```",
+            prompt: "What does this program print?",
+            code: "def total_time(sessions, minutes_each=30):\n    return sessions * minutes_each\n\nprint(total_time(3, minutes_each=20) + total_time(2))",
+            language: "python",
             options: ["120", "150", "100", "An error, because total_time(2) is missing an argument"],
             answer: 0,
             feedback: [
@@ -1883,19 +1899,23 @@ def total_valid(entries):
               "Keep the try block as small as possible",
               "Wrap the whole program in a bare except: so it never crashes",
               "Raise ValueError with a message that says what was wrong",
+              "Catch Exception around the whole function so users never see a traceback",
             ],
-            answers: [0, 1, 3],
+            answers: [0,1,3],
             feedback: [
               "Yes: specific handlers don't hide unrelated bugs.",
               "Yes: a small try block makes it clear which line you expect to fail.",
               "No: this hides every bug and makes failures silent and hard to trace.",
               "Yes: a clear message tells the reader exactly what to fix.",
+              "No: a broad catch around a whole function turns real bugs, such as a misspelled name, into silent wrong answers. Catch what you expect, close to where it happens.",
             ],
             explain: "Handle what you expect, as narrowly as you can, and make your own errors explicit and descriptive.",
           },
           {
             type: "order",
-            prompt: "Python runs this code with `text = \"x\"`. Put the events in the order they happen.\n\n```python\ntry:\n    n = int(text)\n    print(\"parsed\")\nexcept ValueError:\n    print(\"bad input\")\nprint(\"done\")\n```",
+            prompt: "Python runs this code with `text = \"x\"`. Put the events in the order they happen.",
+            code: "try:\n    n = int(text)\n    print(\"parsed\")\nexcept ValueError:\n    print(\"bad input\")\nprint(\"done\")",
+            language: "python",
             items: [
               "int(text) raises ValueError",
               "The rest of the try block is skipped",
@@ -2548,7 +2568,9 @@ def minutes_for(records, student):
           },
           {
             type: "short",
-            prompt: "Explain in two or three sentences what happens in this code and why, and how to make `copy_list` independent of `original`.\n\n```python\noriginal = [1, 2]\ncopy_list = original\ncopy_list.append(3)\n```",
+            prompt: "Explain in two or three sentences what happens in this code and why, and how to make `copy_list` independent of `original`.",
+            code: "original = [1, 2]\ncopy_list = original\ncopy_list.append(3)",
+            language: "python",
             modelAnswer: "copy_list = original doesn't copy anything: both names now refer to the same list object. So append(3) changes that single list, and original also shows [1, 2, 3]. To get an independent list, write copy_list = original.copy() or copy_list = list(original).",
             keyPoints: [
               "Assignment makes a second name for the same list (aliasing); it doesn't copy",
@@ -2811,7 +2833,7 @@ print(ranked[:3])   # [('python', 2), ('is', 2), ('fun', 2)]
 
 Note that you pass \`by_count\` itself, without parentheses. \`sorted\` calls it for you on every item. Writing \`key=by_count()\` would call it once, immediately, with no argument, and fail.
 
-Why are the three words with a count of 2 in that particular order? Python's sorting is **stable**: items that compare equal keep the order they had before sorting. Dictionaries keep insertion order, so ties appear in the order the words first appeared in the text. That makes results predictable and testable, which matters when two words share a count.
+Four words have a count of 2: python, is, fun and step. Why do the first three appear in that order, and why is step the one left out? Python's sorting is **stable**: items that compare equal keep the order they had before sorting. Dictionaries keep insertion order, so ties appear in the order the words first appeared in the text. step first appears after fun, so it comes fourth. That makes results predictable and testable, which matters when two words share a count.
 
 ## Other quick summaries
 
@@ -2970,7 +2992,7 @@ Now you can write \`Counter(...)\` without a prefix. The first style makes it ob
 
 ## math: beyond the operators
 
-Besides \`sqrt\`, \`ceil\` and \`floor\`, \`math.isclose(a, b)\` compares floats with a sensible tolerance. It is the library version of the \`abs(a - b) < 1e-9\` check from Module 1. \`math.ceil\` solves a very common "how many do I need?" question:
+Besides \`sqrt\`, \`ceil\` and \`floor\`, \`math.isclose(a, b)\` compares floats with a tolerance relative to their size: by default the two values must agree to about 9 decimal digits, so it suits large and small numbers alike. That makes it different from the fixed \`abs(a - b) < 1e-9\` check from Module 1. One catch: no nonzero number is relatively close to 0, so when comparing with zero, add an absolute tolerance, as in \`math.isclose(x, 0, abs_tol=1e-9)\`. \`math.ceil\` solves a very common "how many do I need?" question:
 
 \`\`\`python
 import math
@@ -3086,10 +3108,10 @@ def pick_review(topics, seed):
               scenario: "A learner saves their practice script as `random.py` in a folder. It starts with `import random` and calls `random.choice(names)`. Running it raises `AttributeError: module 'random' has no attribute 'choice'`.",
               prompt: "What is the most likely cause?",
               options: [
-                "Python imported the learner's own random.py instead of the standard library module",
-                "random.choice was removed from recent versions of Python",
+                "Python imported the learner's own random.py, not the standard module",
+                "random.choice was removed from recent versions of Python, so the call fails",
                 "choice only works on tuples, not lists",
-                "The import must be written as import random.choice",
+                "The import must be written as import random.choice to use that function",
               ],
               answer: 0,
               feedback: [
@@ -3168,13 +3190,15 @@ def pick_review(topics, seed):
               "Strip punctuation from the ends of each word",
               "Sort the words alphabetically before counting",
               "Skip words that become empty after stripping",
+              "Remove apostrophes from the middle of words such as don't",
             ],
-            answers: [0, 1, 3],
+            answers: [0,1,3],
             feedback: [
               "Needed: case differences would otherwise create separate keys.",
               "Needed: trailing commas and exclamation marks would otherwise create separate keys.",
               "Not needed: sorting doesn't change which strings are equal.",
               "Needed: a token made only of punctuation becomes \"\", and shouldn't be counted as a word.",
+              "Not needed: none of the three spellings has an apostrophe, and removing them would turn don't into the different word dont.",
             ],
             explain: "Normalising means lowercasing and stripping punctuation from the ends, then ignoring anything left empty.",
           },
@@ -3350,14 +3374,14 @@ Skipped lines: 4, 6
         options: [
           "Python checks the whole file's syntax before running any of it",
           "Lines 1 to 11 also contain errors",
-          "print statements only run at the end of a program",
-          "A SyntaxError deletes the output that was already printed",
+          "print output is held back and only shown when the whole program ends",
+          "A SyntaxError clears the screen, deleting output that was already printed",
         ],
         answer: 0,
         feedback: [
           "Correct: a syntax error means the file isn't valid Python, so nothing runs.",
           "There may be no problem on lines 1 to 11; one syntax error anywhere is enough to stop everything.",
-          "print runs at the moment its line is reached.",
+          "Output that a program prints is shown by the time it ends, so lines 1 to 11 would have printed something if they had run. They never ran.",
           "Output that has been printed stays printed. Here nothing ran in the first place.",
         ],
         explain: "Syntax errors are detected before execution. Runtime errors such as NameError let earlier lines run first.",
@@ -3394,7 +3418,9 @@ Skipped lines: 4, 6
       },
       {
         type: "single",
-        prompt: "What does this program print?\n\n```python\ndef add_tax(price):\n    price = price * 1.2\n\ncost = 10\nadd_tax(cost)\nprint(cost)\n```",
+        prompt: "What does this program print?",
+        code: "def add_tax(price):\n    price = price * 1.2\n\ncost = 10\nadd_tax(cost)\nprint(cost)",
+        language: "python",
         options: ["10", "12.0", "None", "An error"],
         answer: 0,
         feedback: [
@@ -3481,9 +3507,9 @@ Skipped lines: 4, 6
         type: "single",
         prompt: "Why call `random.seed(1)` before `random.choice(items)` in a function you want to test?",
         options: [
-          "So the same pseudo-random sequence is produced on every run, making the result repeatable",
-          "So the choice becomes truly random instead of pseudo-random",
-          "Because random.choice raises an error unless a seed is set",
+          "So every run gives the same sequence, making the result repeatable",
+          "So the choice becomes truly random rather than following a fixed pattern",
+          "Because random.choice raises an error unless a seed has been set first",
           "So that the first item of the list is always chosen",
         ],
         answer: 0,

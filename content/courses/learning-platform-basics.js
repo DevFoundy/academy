@@ -13,7 +13,7 @@ This course treats a learning platform as a piece of software you can reason abo
 
 The last module turns from building to choosing. You will gather requirements, compare hosted and self-hosted options using Moodle as an open-source example, think about total cost, data ownership and privacy, and score platforms with a weighted evaluation matrix. The capstone combines both halves: a requirements and evaluation report for a fictional school, and a working, tested mini course model in JavaScript.
 
-All learner data in this course is synthetic. Short JavaScript examples appear throughout. If you have never read JavaScript before, [JavaScript Fundamentals](#/course/javascript-fundamentals) is a good companion, but you can follow along if you can read a function and an array.`,
+All learner data in this course is synthetic. Short JavaScript examples appear throughout, and the exercises ask you to write short functions using filter, map, reduce and sort. If you have not written JavaScript before, take [JavaScript Fundamentals](#/course/javascript-fundamentals) first or alongside. The SQL lesson includes a one-minute primer on SELECT, JOIN and GROUP BY.`,
   school: "education",
   level: "beginner",
   audience: "Aspiring edtech developers, learning technologists and educators who build, run or choose digital learning platforms and want to understand how they work.",
@@ -44,7 +44,7 @@ All learner data in this course is synthetic. Short JavaScript examples appear t
   objectives: [
     "Compare the main types of learning platform and identify which one fits a described need",
     "Design a domain model for courses, sections, modules, activities, enrolments, roles, submissions, grades and completion",
-    "Write SQL queries that answer enrolment and progress questions over a relational schema",
+    "Write SQL queries that answer enrolment and grading-status questions over a relational schema",
     "Trace the request flow and background work behind common platform actions, including integrations",
     "Implement and test completion, progress, release-condition and permission rules in JavaScript",
     "Evaluate competing platforms with weighted criteria, total cost of ownership and data-ownership checks",
@@ -53,7 +53,8 @@ All learner data in this course is synthetic. Short JavaScript examples appear t
     courses: [],
     knowledge: [
       "Comfortable using the web, including signing in to online services",
-      "Able to read short JavaScript functions, arrays and objects (JavaScript Fundamentals is a helpful companion)",
+      "Able to write short JavaScript functions using filter, map, reduce and sort (JavaScript Fundamentals covers this)",
+      "Basic SQL SELECT, JOIN and GROUP BY (Databases and SQL covers this; a one-minute primer is in the lesson \"The same model as SQL tables\")",
     ],
   },
   resources: [
@@ -311,17 +312,17 @@ When a school says "we need a new LMS", the first useful question is "which jobs
               type: "single",
               prompt: "Why do most universities run both a student information system and an LMS instead of one system?",
               options: [
-                "The SIS holds official, audited records while the LMS holds flexible, fast-changing teaching data",
+                "The SIS holds stable, audited records; the LMS holds fast-changing teaching data",
                 "An LMS cannot store more than a few hundred learners",
                 "The SIS is used for teaching and the LMS is used for admissions",
-                "Laws require every university to buy two systems from different vendors",
+                "Data-protection law requires official records and teaching data to be held by different vendors",
               ],
               answer: 0,
               feedback: [
                 "Correct: the two systems have different jobs and different needs for stability and change.",
                 "Many LMSs serve very large institutions. Capacity is not the reason for the split.",
                 "It is the other way round: the SIS handles admissions and official records, and the LMS handles teaching.",
-                "No general law requires this. The split comes from their different purposes.",
+                "No general law requires separate systems or vendors. The split comes from their different purposes.",
               ],
               explain: "The SIS is the system of record for official facts and must be stable and audited; the LMS supports day-to-day teaching and changes constantly. Integrations connect the two.",
             },
@@ -460,17 +461,17 @@ Learners are the reason the platform exists, but they are often the least consul
               type: "single",
               prompt: "Which user story is most useful to a development team?",
               options: [
-                "Add a report button to the instructor dashboard",
+                "Add a button to the instructor dashboard that exports every learner's submission status to a spreadsheet",
                 "Instructors need reports",
-                "As an instructor, I want to see which learners have not submitted the essay, so that I can contact them before the deadline",
-                "As a user, I want the platform to be better",
+                "As an instructor, I want to see who has not submitted the essay, so that I can contact them before the deadline",
+                "As a user, I want the platform to be faster and easier to use, so that everyone has a better experience",
               ],
               answer: 2,
               feedback: [
                 "This prescribes a solution without saying who benefits or why, so alternatives cannot be judged.",
                 "This is a topic, not a requirement; it does not say which report or why.",
                 "Correct: it names a specific actor, a testable capability and the reason behind it.",
-                "\"A user\" and \"better\" are too vague to build or test.",
+                "It follows the template, but \"a user\" and \"easier to use\" are too vague to build or test.",
               ],
               explain: "A good user story names the actor, the capability and the reason, so it can be built and tested.",
             },
@@ -538,6 +539,7 @@ Learners are the reason the platform exists, but they are often the least consul
               "Processing admissions applications for the institution",
               "Tracking progress and completion",
               "Collecting submissions and recording grades and feedback",
+              "Holding the official final results printed on transcripts",
             ],
             answers: [0, 2, 3],
             feedback: [
@@ -545,8 +547,9 @@ Learners are the reason the platform exists, but they are often the least consul
               "Admissions belong to the student information system, not the LMS.",
               "Correct: tracking progress and completion is a core LMS job.",
               "Correct: assessment and grading are core LMS jobs.",
+              "The LMS records day-to-day grades, but the official results on a transcript are held by the SIS.",
             ],
-            explain: "An LMS organises courses, manages enrolment, delivers and assesses activities, tracks progress and reports. Admissions are an SIS job.",
+            explain: "An LMS organises courses, manages enrolment, delivers and assesses activities, tracks progress and reports. Admissions and official transcript results are SIS jobs.",
           },
           {
             type: "scenario",
@@ -579,16 +582,16 @@ Learners are the reason the platform exists, but they are often the least consul
             prompt: "What is the best response?",
             options: [
               "Refuse to add any parent access because it is too risky",
-              "Agree, and give parents the teacher role in every course",
-              "Limit guardians to their own child's deadlines, submission status and released grades, and write user stories that state these limits",
-              "Give parents the administrator role so they can find what they need",
+              "Agree, and give parents the teacher role in each of their child's courses so they see the same pages",
+              "Give guardians a narrow role scoped to their own child, and write the limits into the user stories",
+              "Give parents read-only administrator access so they can find what they need without changing anything",
             ],
             answer: 2,
             feedback: [
               "Guardian access can be valuable; the answer is careful scoping, not refusal.",
-              "The teacher role would expose every learner's data and allow changes to the course.",
+              "The teacher role would expose every classmate's data and allow changes to the course.",
               "Correct: guardians need a narrow view of their own child's information, and the limits belong in the requirements.",
-              "Administrator access would expose the whole platform. This is the opposite of least privilege.",
+              "Even read-only administrator access would expose every learner on the platform. This is the opposite of least privilege.",
             ],
             explain: "Guardians have a legitimate job, seeing how their own child is doing, which needs a narrow, explicitly scoped role.",
           },
@@ -825,17 +828,17 @@ function activeLearners(enrolments, sectionId) {
               scenario: "A platform stores each course with a learners array of names. The school now wants to run the same course for two classes with different teachers and start dates.",
               prompt: "What change to the model fixes this properly?",
               options: [
-                "Add sections for each run of the course, and enrolment records linking users to sections",
-                "Copy the course twice and rename one copy",
-                "Add a second learners array called learners2",
-                "Store the class name in brackets after each learner's name",
+                "Add a section for each run, with enrolments linking users to sections",
+                "Copy the course, rename the copy and enrol the second class in it",
+                "Add a second learners array, learners2, for the new class and its teacher",
+                "Add a class field to each name in the learners array so the two runs can be filtered",
               ],
               answer: 0,
               feedback: [
                 "Correct: sections separate runs of the course, and enrolments record who is in each with which role.",
                 "Duplicating the course duplicates the content, so every fix must be made twice.",
-                "This does not scale and still cannot store roles, statuses or dates.",
-                "Packing data into a name makes it impossible to query reliably.",
+                "This does not scale and still cannot store roles, statuses or dates for each person.",
+                "Packing more data into the learners list still cannot record roles or dates, and it is hard to query reliably.",
               ],
               explain: "Content belongs to the course; people belong to sections through enrolments. That separation lets content be reused across runs.",
             },
@@ -915,6 +918,16 @@ The exercises use a smaller, simplified version of this model called \`school\`.
 | \`enrollments\` (id, student_id, course_id, term, grade) | Enrolments; the \`term\` plays the part of the section, and \`grade\` is the final grade, \`NULL\` while not yet graded |
 
 Simplified models like this are common in real systems too, so it is worth noticing what they cannot express: there is no role column (everyone is a learner), and there is one grade per enrolment rather than one per activity.
+
+:::note SQL in one minute
+- \`SELECT\` lists the columns you want and \`FROM\` names the table they come from.
+- \`JOIN other ON condition\` pairs each row with the rows of another table where the condition is true, such as an enrolment whose \`course_id\` equals a course's \`id\`. Rows with no match are dropped.
+- \`WHERE\` keeps only the rows that meet a condition, before any grouping.
+- \`GROUP BY\` collects rows with the same value into one group, so the result has one row per group.
+- \`COUNT(column)\` counts the non-\`NULL\` values in each group, and \`COUNT(*)\` counts the rows.
+
+If these are new to you, the first modules of [Databases and SQL](#/course/databases-sql) teach them step by step.
+:::
 
 :::example Worked example: how many learners are in each course this term?
 \`\`\`sql
@@ -1027,14 +1040,14 @@ ORDER BY c.code;`,
               type: "single",
               prompt: "Why does the submissions table allow score to be NULL?",
               options: [
-                "Scores are never stored in submission records",
-                "NULL makes the column faster to search",
-                "NULL means the work was submitted but has not been graded yet, which differs from a score of 0",
-                "NULL is the same as 0 in SQL, so it saves space",
+                "Scores are stored on a separate grades table, so the column is usually empty",
+                "NULL lets the database store and search the score column faster",
+                "It means submitted but not graded, which is not a score of 0",
+                "NULL is treated as 0 in SQL arithmetic, so ungraded work simply counts as zero",
               ],
               answer: 2,
               feedback: [
-                "In this schema the score is stored on the submission.",
+                "In this schema the score is stored on the submission itself.",
                 "Nullability is about meaning, not speed.",
                 "Correct: a missing grade and a zero grade mean very different things to a learner.",
                 "NULL is not 0. Treating it as 0 would wrongly fail ungraded work.",
@@ -1247,15 +1260,17 @@ function finalGrade(submissions, learnerId, activityId, method) {
               options: [
                 "Watching a video completes an activity without any grade",
                 "A quiz allows three attempts but the gradebook needs one grade",
-                "Every activity always has exactly one submission and one grade",
+                "Each activity has one submission, so one row can hold the submission, grade and completion",
                 "A learner scores 4 out of 10 where completion needs 6, so has a grade but no completion",
+                "A learner changes their display name partway through the course",
               ],
               answers: [0, 1, 3],
               feedback: [
                 "Correct: completion can come from viewing alone.",
                 "Correct: many submissions map to one grade through a grading method.",
-                "This is false, and believing it causes the bugs the separate records prevent.",
+                "This is the misconception the separate records prevent: attempts, grades and completion do not line up one to one.",
                 "Correct: a grade exists, but the completion rule is not met.",
+                "A name change concerns the user record, not how submissions, grades and completions relate.",
               ],
               explain: "The three records do not line up one to one, so each must be stored and reasoned about separately.",
             },
@@ -1318,6 +1333,7 @@ GROUP BY c.id, c.code;`,
               "ORDER BY in a reporting query",
               "UNIQUE (user_id, activity_id, attempt) on submissions",
               "CHECK (role IN ('learner', 'instructor', 'ta'))",
+              "An index on submissions (activity_id) for faster lookups",
             ],
             answers: [0, 2, 3],
             feedback: [
@@ -1325,8 +1341,9 @@ GROUP BY c.id, c.code;`,
               "ORDER BY only sorts a query's results; it does not protect stored data.",
               "Correct: it prevents two records for the same attempt.",
               "Correct: it rejects role names the permission code would not recognise.",
+              "A plain index speeds up lookups but rejects nothing, so it does not protect data quality.",
             ],
-            explain: "Keys, CHECK and UNIQUE constraints are enforced on every write. ORDER BY affects only how results are displayed.",
+            explain: "Keys, CHECK and UNIQUE constraints are enforced on every write. ORDER BY affects only how results are displayed, and a plain index only affects speed.",
           },
           {
             type: "fill",
@@ -1510,15 +1527,15 @@ When you evaluate a hosted platform, the vendor runs all of these components for
               type: "single",
               prompt: "Why must a learning platform check permissions on the server even if the client hides buttons a user should not press?",
               options: [
-                "Servers are faster at drawing buttons",
-                "Clients cannot store any data",
-                "Anyone can send requests directly to the API, bypassing the interface",
-                "Hidden buttons slow down the page",
+                "The server must draw every button so that it can hide the right ones",
+                "Clients cannot store the permission list securely, so they forget it between pages",
+                "Requests can be sent straight to the API, bypassing the interface",
+                "Hidden buttons still load their code, which slows the page down",
               ],
               answer: 2,
               feedback: [
-                "Drawing buttons is the client's job; this is about enforcement.",
-                "Clients can store some data, but they still cannot be trusted to enforce rules.",
+                "Which buttons are drawn is a display choice; the server must still enforce the rule on every request.",
+                "Clients can store data; the real issue is that anything on the client can be bypassed or modified.",
                 "Correct: the client runs on the user's device and can be bypassed or modified.",
                 "Performance is not the reason; security is.",
               ],
@@ -1529,16 +1546,16 @@ When you evaluate a hosted platform, the vendor runs all of these components for
               scenario: "When an instructor clicks \"Export all grades\" for a 2,000-learner course, the page spins for three minutes and sometimes times out.",
               prompt: "Which architectural change best fixes this?",
               options: [
-                "Ask instructors to click the button again if it times out",
-                "Move the export logic into the browser",
-                "Store the grades as images instead of rows",
-                "Run the export as a background job and notify the instructor with a download link when it is ready",
+                "Raise the server timeout to ten minutes so the export can finish",
+                "Move the export into the browser, which can build the file from the course page's data",
+                "Cache the export file so the second click returns instantly",
+                "Run the export as a background job and send a download link when ready",
               ],
               answer: 3,
               feedback: [
-                "Retrying repeats the slow work and adds more load.",
+                "A longer timeout keeps the instructor waiting and ties up a server worker for minutes.",
                 "The browser would need every learner's grades, which is slow and exposes data unnecessarily.",
-                "Grades must stay queryable data; images would make things worse.",
+                "Caching helps only repeat requests; the first export still blocks the instructor and may time out.",
                 "Correct: slow work belongs in a background job so the request returns quickly.",
               ],
               explain: "Background jobs keep slow work out of the request a user is waiting on and can retry safely.",
@@ -1679,17 +1696,17 @@ When a learner reports "I can't open the lesson", walk this flow. Can they sign 
               scenario: "A learner signed in on Monday. On Thursday they click a lesson link and the platform answers with status 401.",
               prompt: "What is the most likely cause?",
               options: [
-                "Their session has expired, so the server does not know who they are",
-                "The lesson has been deleted",
-                "They are not enrolled in the course",
-                "The video file is too large",
+                "Their session has expired, so they are no longer signed in",
+                "The lesson was deleted on Wednesday, so the link no longer points anywhere",
+                "They were removed from the course since Monday, so access is refused",
+                "The video file is too large for the browser to load over their connection",
               ],
               answer: 0,
               feedback: [
                 "Correct: 401 is about authentication. Signing in again should fix it.",
                 "A deleted lesson produces 404.",
-                "Not being enrolled produces 403: the server knows who they are but refuses.",
-                "File size does not produce a 401.",
+                "Losing enrolment produces 403: the server knows who they are but refuses.",
+                "File size problems do not produce a 401, which is about authentication.",
               ],
               explain: "401 means the request carries no valid authentication, which is typical after a session expires.",
             },
@@ -1697,17 +1714,17 @@ When a learner reports "I can't open the lesson", walk this flow. Can they sign 
               type: "single",
               prompt: "Why should the viewed event be recorded only after authorisation and release checks pass?",
               options: [
-                "Events can only be stored after the video starts",
-                "Otherwise users get tracking and completion records for content they were not allowed to see",
-                "Recording events first would make the page load faster",
-                "The database cannot accept events before a 200 status",
+                "Events can only be stored once the video has started playing in the browser",
+                "Otherwise tracking would record views of content the learner was refused",
+                "Recording the view first avoids losing the event if the later checks fail",
+                "The database rejects event rows written before the response has a 200 status",
               ],
               answer: 1,
               feedback: [
                 "Events can be stored at any time; the question is when they are true.",
                 "Correct: recording first would make tracking and completion data untrustworthy.",
-                "The concern is correctness, not speed.",
-                "Databases have no idea about HTTP status codes.",
+                "If a later check fails, nothing was viewed, so there is no event to lose.",
+                "Databases know nothing about HTTP status codes.",
               ],
               explain: "Tracking records claim that a learner engaged with content, so they must be written only when access was actually granted.",
             },
@@ -1914,14 +1931,14 @@ function remindersToSend(activities, learners, completions, sent, nowIso) {
               prompt: "Where should you look first?",
               options: [
                 "The video platform's storage settings",
-                "The learner's browser settings",
-                "The course's completion criteria",
-                "The rostering sync between the SIS and the LMS: did last night's run succeed, and did it include her?",
+                "The learner's browser settings, since cached pages can hide newly added courses",
+                "The course's completion criteria, which may be blocking her from opening it",
+                "The rostering sync from the SIS: did last night's run include her?",
               ],
               answer: 3,
               feedback: [
                 "Video storage does not decide which courses she can see.",
-                "Course visibility depends on enrolment, which comes from rostering, not the browser.",
+                "Course visibility depends on enrolment, which comes from rostering; a cached page would refresh after signing in again.",
                 "Completion criteria apply after she can access the course.",
                 "Correct: her enrolment should arrive through rostering, so a failed or partial sync is the likeliest cause.",
               ],
@@ -1986,18 +2003,18 @@ function remindersToSend(activities, learners, completions, sent, nowIso) {
             prompt: "Which tasks are good candidates for background jobs? Select all that apply.",
             options: [
               "Converting an uploaded video into streaming formats",
-              "Sending tonight's deadline reminder emails",
+              "Saving a learner's quiz answer when they click Submit",
               "Syncing class lists from the SIS every night",
               "Checking whether the current user may open this page",
             ],
-            answers: [0, 1, 2],
+            answers: [0, 2],
             feedback: [
               "Correct: video processing is slow and can run after the upload.",
-              "Correct: bulk email is slow and needs retries.",
+              "The learner needs to know their answer was saved, so this belongs in the request; follow-up work such as emails can be queued.",
               "Correct: scheduled syncs run without anyone waiting.",
               "The permission check must happen inside the request, before responding.",
             ],
-            explain: "Slow, scheduled or retryable work belongs in background jobs; permission checks belong in the request path.",
+            explain: "Slow, scheduled or retryable work belongs in background jobs. Permission checks and saving the learner's own submission belong in the request path.",
           },
           {
             type: "scenario",
@@ -2255,10 +2272,10 @@ function isComplete(activity, record) {
               scenario: "Every activity in a course uses \"view\" as its completion criterion. Learners reach 100% progress in ten minutes by clicking through, without attempting the quizzes.",
               prompt: "What is the best fix?",
               options: [
-                "Require learners to keep each page open for five minutes",
-                "Hide the progress bar",
-                "Remove completion tracking entirely",
-                "Choose criteria that match each activity's purpose, such as a passing grade for quizzes and submission for practice tasks",
+                "Require learners to keep each page open for five minutes before it counts as viewed",
+                "Hide the progress bar so learners stop racing to reach 100%",
+                "Remove completion tracking, since learners will game any rule that can be met",
+                "Match each activity's criterion to its purpose, such as a passing grade for quizzes",
               ],
               answer: 3,
               feedback: [
@@ -2470,8 +2487,8 @@ function isUnlocked(activity, completedIds, nowIso) {
               scenario: "An essay has two release conditions: available from 5 October, and requires the quiz to be complete. On 6 October, a learner who has not completed the quiz cannot open the essay and contacts support.",
               prompt: "What is the correct explanation?",
               options: [
-                "The platform is broken because the date has passed",
-                "Both conditions must be met; the date has passed but the quiz is not complete",
+                "The platform is broken, because the essay should open once 5 October has passed",
+                "Both conditions apply: the date has passed but the quiz is incomplete",
                 "The essay must have been deleted",
                 "Release conditions only apply to instructors",
               ],
@@ -2686,16 +2703,16 @@ function can(assignments, rolePermissions, userId, permission, courseId) {
               prompt: "What is wrong with this check?",
               options: [
                 "Nothing; role names are enough",
-                "It should check the user's email address instead",
-                "It ignores scope, so an instructor could edit grades in courses they do not teach",
-                "Instructors should never be allowed to edit grades",
+                "It should check the user's email domain, so only staff accounts can edit grades",
+                "It ignores scope: an instructor could edit grades in courses they do not teach",
+                "It should check for the administrator role, because only admins may edit grades",
               ],
               answer: 2,
               feedback: [
                 "Role names without scope grant access everywhere, which is a serious data-protection bug.",
-                "An email address says who someone is, not what they may do.",
+                "An email address says who someone is, not what they may do in a given course.",
                 "Correct: the check must ask which role the user has in this course, and whether that role grants the permission.",
-                "Editing grades is a normal instructor permission within their own courses.",
+                "Editing grades is a normal instructor permission within their own courses; administrators are not required.",
               ],
               explain: "Role assignments are scoped. A permission check must consider the course being accessed.",
             },
@@ -2703,16 +2720,16 @@ function can(assignments, rolePermissions, userId, permission, courseId) {
               type: "single",
               prompt: "What does \"deny by default\" mean for a permission check?",
               options: [
-                "Every user is denied access to everything permanently",
-                "Only administrators can sign in",
-                "Users must request each permission by email",
-                "The answer is no unless an applicable assignment explicitly grants the permission",
+                "Every new user starts with no access until an administrator approves their account",
+                "Only administrators can sign in until other users are approved",
+                "Users request each permission by email before they can use it",
+                "Access is refused unless an applicable assignment grants it",
               ],
               answer: 3,
               feedback: [
-                "Deny by default still allows everything that is explicitly granted.",
-                "Sign-in is authentication; this is about authorisation after sign-in.",
-                "Permissions come from roles, not individual requests.",
+                "Deny by default is about each permission check, not about approving accounts; explicitly granted permissions still work.",
+                "Signing in is authentication; deny by default is about authorisation after sign-in.",
+                "Permissions come from role assignments, not individual requests.",
                 "Correct: access requires an explicit, applicable grant.",
               ],
               explain: "With deny by default, anything not explicitly granted, including new features and unknown permissions, is refused.",
@@ -3077,10 +3094,10 @@ Before a term starts, walk through your course as a learner, on a phone, using o
               scenario: "Twenty learners message the instructor privately with the same question about the essay's word limit.",
               prompt: "Which channel should the instructor use for the answer, and for similar questions in future?",
               options: [
-                "Send an announcement every time anyone asks anything",
-                "Reply to each private message separately",
+                "Send an announcement to the whole class every time anyone asks a question",
+                "Reply to each private message separately so every learner gets a personal answer",
                 "Ignore the messages and add the word limit to the course title",
-                "Answer once in the course discussion forum, and tell learners to ask course questions there",
+                "Answer once in the course forum and point learners there for course questions",
               ],
               answer: 3,
               feedback: [
@@ -3250,17 +3267,17 @@ Write down your exit plan *before* you choose. If you cannot describe how you wo
               type: "single",
               prompt: "Which statement about Moodle and hosting is accurate?",
               options: [
-                "Moodle is open source under the GNU GPL, and can be self-hosted, hosted on MoodleCloud or run by a partner",
-                "Moodle is free, so it has no running costs",
-                "Because Moodle is open source, it must be self-hosted",
-                "Open-source software cannot be used by schools",
+                "Moodle is GPL-licensed and can be self-hosted, on MoodleCloud or by a partner",
+                "Moodle has no licence fee, so a school that hosts it has no running costs to budget",
+                "Because Moodle is open source, schools have to host it on their own servers",
+                "Moodle's GPL licence lets schools use it but not change its code",
               ],
               answer: 0,
               feedback: [
                 "Correct: open-source licensing and the hosting model are separate choices.",
                 "There is no licence fee, but running, securing and upgrading it costs staff time or a hosting fee.",
                 "Open source describes the licence, not where it runs; hosted options exist.",
-                "Many schools and universities use open-source platforms.",
+                "The GPL lets anyone study and change the code; changed versions that are distributed must stay under the GPL.",
               ],
               explain: "Moodle is licensed under the GNU GPL version 3 or later and offers self-hosting, MoodleCloud and partner-hosted routes.",
             },
@@ -3270,15 +3287,15 @@ Write down your exit plan *before* you choose. If you cannot describe how you wo
               prompt: "What should the school do before signing?",
               options: [
                 "Reject every platform that has any contract",
-                "Ask for documented, machine-readable export formats and a test export during the trial, and write retrieval and deletion terms into the contract",
-                "Ask learners to download their own work every week, just in case",
-                "Sign now, because the contract mentions data",
+                "Require a documented export format, a test export and exit terms in the contract",
+                "Ask teachers and learners to download their own work every week, in case it is lost",
+                "Sign now, because the contract already promises the data on request",
               ],
               answer: 1,
               feedback: [
                 "Contracts are normal. The point is to make their data terms specific.",
                 "Correct: a tested export and clear exit terms are what make leaving possible.",
-                "This shifts the burden to learners and would not cover enrolments, grades or course structure.",
+                "This shifts the burden to staff and learners and would not cover enrolments, grades or course structure.",
                 "A vague promise with no format could mean a pile of PDFs that no other system can import.",
               ],
               explain: "Data ownership is only real if you can get your data out in a usable format, so test it and put it in the contract.",
@@ -3368,7 +3385,7 @@ A score without evidence is an opinion. Good evidence includes:
 - the **TCO calculation**, converted to a score with a rule agreed in advance.
 
 :::warning Common mistake
-A common mistake is to set the weights after looking at the scores, often without meaning to, so that the favourite option wins. Agree and record the criteria, weights and must-haves before anyone scores an option, and have more than one person score independently before comparing.
+A common mistake is to set the weights after looking at the scores, often without meaning to, so that the favourite option wins. Agree and record the criteria, weights and must-haves before the trials begin, because hands-on trials quickly create favourites and criteria written afterwards tend to describe the favourite. Have more than one person score independently before comparing.
 :::
 
 ## Real-world application
@@ -3496,15 +3513,15 @@ function rankPlatforms(criteria, mustHaves, options) {
               type: "single",
               prompt: "Why run a sensitivity check on the weights?",
               options: [
-                "To remove criteria that are hard to score",
-                "To avoid needing evidence for each score",
-                "To make the top score higher",
-                "To see whether reasonable changes to the weights would change the winner, and so whether the decision rests on a value judgement",
+                "To remove criteria whose scores barely differ between the platforms being compared",
+                "To show that the scores are objective, so no evidence is needed for each one",
+                "To raise the top platform's score so the result looks more decisive",
+                "To see whether reasonable weight changes would change the winner",
               ],
               answer: 3,
               feedback: [
-                "Criteria come from requirements; difficulty of scoring is not a reason to drop them.",
-                "Evidence is still needed for every score.",
+                "Criteria come from requirements; a small difference in scores is not a reason to drop one.",
+                "Evidence is still needed for every score; sensitivity checks test the weights, not the scores.",
                 "Sensitivity checks examine stability, not how to inflate scores.",
                 "Correct: if the winner flips under reasonable weights, decision-makers need to know that.",
               ],
@@ -3600,19 +3617,19 @@ Answers in brief: (1) submitted, not graded, not complete; (2) least privilege, 
               type: "multi",
               prompt: "Which statements summarise this course correctly? Select all that apply.",
               options: [
-                "A weighted matrix should exclude options that fail a must-have gate",
+                "A weighted matrix should average must-have results into the total score",
                 "Enrolments link users to sections and carry the role and status",
                 "Permission checks can safely be left to the client if buttons are hidden",
                 "Progress should count completed required activities over required activities",
               ],
-              answers: [0, 1, 3],
+              answers: [1, 3],
               feedback: [
-                "Correct: gates are applied before scores are compared.",
+                "Must-haves are gates: an option that fails one is excluded, not averaged in.",
                 "Correct: roles and statuses belong to the relationship between a user and a section.",
                 "The client can be bypassed; every permission must be checked on the server.",
                 "Correct: optional and untracked activities are left out.",
               ],
-              explain: "Enrolments, required-only progress, server-side permissions and must-have gates are central ideas from Modules 2, 4, 3 and 5.",
+              explain: "Enrolments and required-only progress are central ideas from Modules 2 and 4. Permissions are checked on the server (Module 3), and must-haves are gates rather than weighted scores (Module 5).",
             },
           ],
           takeaways: [
@@ -3633,6 +3650,7 @@ Answers in brief: (1) submitted, not graded, not complete; (2) least privilege, 
               "Using real h1 and h2 headings instead of bold text",
               "Marking overdue work only in red",
               "Writing link text such as \"Take the cell structure quiz\"",
+              "Putting key instructions in an image so they look the same everywhere",
             ],
             answers: [0, 1, 3],
             feedback: [
@@ -3640,8 +3658,9 @@ Answers in brief: (1) submitted, not graded, not complete; (2) least privilege, 
               "Correct: headings let screen-reader users navigate by section.",
               "Colour alone excludes learners who cannot distinguish it; add text as well.",
               "Correct: descriptive link text makes sense out of context.",
+              "Text in an image cannot be resized, reflowed or read by many screen readers; real text works for everyone.",
             ],
-            explain: "Real headings, descriptive links and captions are baseline accessibility practices; colour must never be the only signal.",
+            explain: "Real headings, descriptive links and captions are baseline accessibility practices; colour must never be the only signal, and instructions belong in real text rather than images.",
           },
           {
             type: "single",
@@ -3666,17 +3685,17 @@ Answers in brief: (1) submitted, not graded, not complete; (2) least privilege, 
             scenario: "A school compares a hosted platform costing 9 per learner per year with an open-source platform it would host itself. The IT manager says the open-source option is obviously cheaper because it has no licence fee.",
             prompt: "What is the best response?",
             options: [
-              "Choose the hosted option, because paid software is always better",
-              "Compare total cost of ownership over several years, including hosting, staff time for upgrades and security, training and migration",
-              "Pick whichever option the most teachers have heard of",
-              "Agree, because licence fees are the only cost that matters",
+              "Choose the hosted option, because a vendor's support makes it cheaper over time",
+              "Compare total cost of ownership over several years, not just the licence fee",
+              "Compare first-year costs only, since prices change later",
+              "Agree, because self-hosting reuses servers and staff the school already pays for",
             ],
             answer: 1,
             feedback: [
-              "Price and quality are not that simple; open-source platforms are widely used.",
+              "Support may be included, but that alone does not settle the cost; only a full comparison does.",
               "Correct: staff time and running costs can outweigh a licence fee, or not; only the full comparison shows which.",
-              "Familiarity is not evidence of fit or cost.",
-              "Staff time, hosting and upgrades are real costs, often the largest.",
+              "Set-up and migration costs cluster in the first year while running costs continue, so a one-year view distorts the comparison.",
+              "Existing servers and staff still cost something: upgrades, security and support take real time, often the largest cost.",
             ],
             explain: "TCO includes every cost over the period, and the answer depends on assumptions that should be written down.",
           },
@@ -3700,11 +3719,11 @@ Answers in brief: (1) submitted, not graded, not complete; (2) least privilege, 
             items: [
               "Interview users and write prioritised requirements",
               "Agree must-have gates, criteria and weights",
-              "Trial the options and gather evidence, including a test export",
+              "Trial the options against the agreed gates and criteria, including a test export",
               "Score each option and calculate weighted totals",
               "Run a sensitivity check and write the recommendation",
             ],
-            explain: "Requirements come first; gates and weights are fixed before scoring so they cannot be bent towards a favourite; evidence comes before scores; the sensitivity check tests the result.",
+            explain: "Requirements come first; gates, criteria and weights are agreed before the trial, which tests the options against them, and fixed before scoring so they cannot be bent towards a favourite; evidence comes before scores; the sensitivity check tests the result.",
           },
           {
             type: "short",
@@ -3728,6 +3747,44 @@ Answers in brief: (1) submitted, not graded, not complete; (2) least privilege, 
 **1. A platform requirements and evaluation report** (about 2 to 4 pages, or the equivalent in slides) that recommends how Riverbend should choose a learning platform. It covers the people who will use the platform, prioritised requirements, a comparison of at least one hosted SaaS option and one self-hosted or open-source option (Moodle is a good example), a three-year total cost of ownership with written assumptions, data ownership and privacy questions, and a weighted evaluation matrix with must-have gates and a sensitivity check. You may describe real products from their public documentation or use fictional "Platform A, B and C" profiles; either way, state your sources and your assumptions, and never invent claims about real products.
 
 **2. A working mini course model** in JavaScript (\`course-model.js\` plus a test file) that represents one Riverbend course and implements its core rules: completion, progress, release conditions and scoped permissions. It runs with Node.js and needs no framework. Tests can use \`node:test\` and \`node:assert\`, or plain \`console.assert\`.
+
+**Testing your model.** Node.js (version 20 or later) has a built-in test runner, so you need no framework. Put three files in one folder:
+
+\`\`\`json
+{ "type": "module" }
+\`\`\`
+
+That is \`package.json\`; it lets \`.js\` files use \`import\` and \`export\`. Then export your rules from \`course-model.js\`:
+
+\`\`\`js
+export function isComplete(activity, record) {
+  if (!record) return false;
+  if (activity.completion === "view") return record.viewed === true;
+  if (activity.completion === "grade") return typeof record.grade === "number" && record.grade >= activity.passGrade;
+  return false;
+}
+\`\`\`
+
+and test them in \`course-model.test.js\`:
+
+\`\`\`js
+import { test } from "node:test";
+import assert from "node:assert";
+import { isComplete } from "./course-model.js";
+
+test("a view activity is complete once viewed", () => {
+  assert.strictEqual(isComplete({ completion: "view" }, { viewed: true }), true);
+  assert.strictEqual(isComplete({ completion: "view" }, null), false);
+});
+
+test("a graded activity needs the pass grade", () => {
+  const quiz = { completion: "grade", passGrade: 60 };
+  assert.strictEqual(isComplete(quiz, { grade: 59 }), false);
+  assert.strictEqual(isComplete(quiz, { grade: 60 }), true);
+});
+\`\`\`
+
+Run \`node --test\` in the folder. It finds files whose names end in \`.test.js\`, runs every \`test\`, and prints a tick or a cross for each one with a pass and fail count. Add one \`test\` per rule you implement, using the functions and tests you wrote in Modules 3 and 4 as a starting point.
 
 Use synthetic data only, with ids such as \`learner-0042\` and invented names marked as synthetic. Do not collect or include real learner information, and do not design features that monitor learners more than the platform's purpose requires.`,
     requirements: [
@@ -3869,7 +3926,7 @@ Use synthetic data only, with ids such as \`learner-0042\` and invented names ma
         },
       },
     ],
-    estimatedMinutes: 160,
+    estimatedMinutes: 480,
     stretch: [
       "Add a remindersToSend background job with an idempotency key, and test that running it twice sends nothing new",
       "Add a guardian role with a relationship check so guardians can view only their linked learner's progress",
@@ -3904,9 +3961,9 @@ Use synthetic data only, with ids such as \`learner-0042\` and invented names ma
         prompt: "Which user story best expresses a guardian's need while respecting least privilege?",
         options: [
           "Guardians need a login",
-          "As a guardian, I want to see the class's grades, so that I can compare my child with others",
+          "As a guardian, I want to see the class's grades, so that I can compare my child with the others",
           "As a guardian, I want teacher access, so that I can see everything",
-          "As a guardian, I want to see my child's deadlines and submission status, so that I can support them before work is due",
+          "As a guardian, I want to see my child's deadlines and submission status, so I can support them",
         ],
         answer: 3,
         feedback: [
@@ -3995,21 +4052,21 @@ GROUP BY c.id, c.code;`,
       },
       {
         type: "multi",
-        prompt: "Which tasks belong in background jobs rather than in the request a user is waiting on? Select all that apply.",
+        prompt: "A nightly job sends final grades from the LMS to the SIS. Last night it stopped halfway through. Which design choices make it safe to run again? Select all that apply.",
         options: [
-          "Exporting a 2,000-learner grade report",
-          "A nightly roster sync from the SIS",
-          "Sending deadline reminder emails",
-          "Checking whether this user may view this page",
+          "Record each grade as sent once the SIS confirms it",
+          "On a rerun, skip grades the SIS has already confirmed",
+          "Run it inside the instructor's export request so they see any errors",
+          "Send every grade again, adding a new row in the SIS each time",
         ],
-        answers: [0, 1, 2],
+        answers: [0, 1],
         feedback: [
-          "Correct: large exports are slow and should notify the user when ready.",
-          "Correct: scheduled syncs run without anyone waiting.",
-          "Correct: bulk email is slow and needs retries.",
-          "Permission checks must run inside the request, before any response.",
+          "Correct: a record of what succeeded is what lets a rerun know where to resume.",
+          "Correct: skipping confirmed work is what makes the job idempotent.",
+          "Moving slow, retryable work into a request makes the instructor wait and does not stop duplicates.",
+          "Appending on every run creates duplicate grades in the SIS, which is exactly what an idempotent job avoids.",
         ],
-        explain: "Slow, scheduled or retryable work goes to background jobs; authorisation stays in the request path.",
+        explain: "An idempotent background job records what it has done and skips it on a rerun, so repeating the job never repeats an effect that already happened.",
       },
       {
         type: "code",
@@ -4037,10 +4094,10 @@ GROUP BY c.id, c.code;`,
         type: "single",
         prompt: "Ms Okoye is an instructor in Year 9 Science and a learner in a staff training course. Which check correctly decides whether she may edit the training course?",
         options: [
-          "Check her job title in her user profile",
-          "Check whether she is an instructor anywhere on the site",
+          "Check her job title in her user profile, since teachers manage course content",
+          "Check whether she holds an instructor role anywhere, since instructors may edit courses",
           "Allow it, because staff can edit all courses",
-          "Find her role assignments that apply in the training course and check whether any of those roles grants course:edit",
+          "Check whether a role she holds in the training course grants course:edit",
         ],
         answer: 3,
         feedback: [
@@ -4056,10 +4113,10 @@ GROUP BY c.id, c.code;`,
         scenario: "In a weighted matrix, Platform C scores highest overall but has no documented data export, which the school made a must-have. Platform A is second, 0.1 ahead of Platform B.",
         prompt: "What should the recommendation say?",
         options: [
-          "Exclude C for failing a gate, recommend A, and report whether a plausible change of weights would put B ahead",
-          "Recommend A and do not mention B, since A won",
-          "Lower the weight of data export until C passes",
-          "Recommend C because it scored highest",
+          "Exclude C, recommend A, and say whether plausible weights put B ahead",
+          "Recommend A and leave out B, since mentioning a close runner-up confuses readers",
+          "Lower the weight of data export until C passes, since it scored highest overall",
+          "Recommend C, because its high score shows it is strongest on everything else",
         ],
         answer: 0,
         feedback: [

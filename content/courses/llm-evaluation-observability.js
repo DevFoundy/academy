@@ -763,7 +763,7 @@ def wilson(k, n, z=1.96):
             language: "python",
             prompt: "Complete the Wilson interval's denominator so the script prints the interval for 42 of 50.",
             code: "import math\nk, n, z = 42, 50, 1.96\np = k / n\ndenom = ____\ncentre = (p + z * z / (2 * n)) / denom\nhalf = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom\nprint(round(centre - half, 3), round(centre + half, 3))",
-            accept: ["1 + z * z / n", "1 + z**2 / n", "1 + z*z/n", "1 + (z * z) / n", "1 + z ** 2 / n"],
+            accept: ["1 + z * z / n", "1 + (z ** 2) / n", "z * z / n + 1", "z ** 2 / n + 1", "(1 + z * z / n)", "(1 + z ** 2 / n)", "1 + z**2 / n", "1 + z*z/n", "1 + (z * z) / n", "1 + z ** 2 / n"],
             explain: "Both the centre and the half-width are divided by 1 + z²/n, giving 0.715 to 0.917.",
           },
           {
@@ -3038,7 +3038,7 @@ Production finds failures; error analysis names them; the evaluation set remembe
             language: "python",
             prompt: "Complete the nearest-rank percentile so the script prints the p90 of the list (50).",
             code: "import math\nvalues = [40, 15, 50, 20, 35]\nordered = sorted(values)\nrank = ____\nprint(ordered[rank - 1])",
-            accept: ["math.ceil(90 / 100 * len(ordered))", "math.ceil(0.9 * len(ordered))", "math.ceil(0.9*len(ordered))", "math.ceil(90/100*len(ordered))"],
+            accept: ["math.ceil(90 / 100 * len(ordered))", "math.ceil(len(ordered) * 0.9)", "math.ceil(0.90 * len(ordered))", "math.ceil(len(ordered) * 0.90)", "math.ceil(len(ordered) * 90 / 100)", "math.ceil(90 * len(ordered) / 100)", "math.ceil(0.9 * len(ordered))", "math.ceil(0.9*len(ordered))", "math.ceil(90/100*len(ordered))"],
             explain: "Nearest rank is ceil(p/100 × n): ceil(4.5) = 5, the fifth sorted value, 50.",
           },
           {

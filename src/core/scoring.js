@@ -29,6 +29,12 @@ export const normalizeCode = (s) =>
     .replace(/\s+/g, "")
     .replace(/;+$/, "");
 
+/** Equal after normalising; answers made only of punctuation are compared as typed. */
+const sameText = (accepted, given) => {
+  const want = normalizeText(accepted);
+  return want ? want === normalizeText(given) : String(accepted).trim() === String(given).trim();
+};
+
 export function isAnswered(q, r) {
   switch (q.type) {
     case "multi":
@@ -48,6 +54,8 @@ export function isAnswered(q, r) {
 /** Returns { correct: true|false|null, scored: boolean } — null when not auto-scored. */
 export function gradeQuestion(q, r) {
   if (!AUTO_SCORED.has(q.type)) return { correct: null, scored: false };
+  // A blank is never right, even when an accepted answer (such as "") normalises to nothing.
+  if (!isAnswered(q, r)) return { correct: false, scored: true };
   let correct = false;
   switch (q.type) {
     case "single":
@@ -63,11 +71,9 @@ export function gradeQuestion(q, r) {
       correct = want === got;
       break;
     }
-    case "fill": {
-      const n = normalizeText(r);
-      correct = q.accept.some((a) => (q.caseSensitive ? String(a).trim() === String(r).trim() : normalizeText(a) === n));
+    case "fill":
+      correct = q.accept.some((a) => (q.caseSensitive ? String(a).trim() === String(r).trim() : sameText(a, r)));
       break;
-    }
     case "code": {
       const n = normalizeCode(r);
       correct = q.accept.some((a) => normalizeCode(a) === n);
@@ -105,9 +111,10 @@ export function shuffleSeeded(items, seed = 1) {
 
 /**
  * Display order of a choice question's options, as original option indexes.
- * Seeded per question so the order is stable across reloads and retakes. The
- * position an option is shown in carries no meaning: inputs keep the original
- * index as their value, so grading, feedback and `answer`/`answers` are unchanged.
+ * Seeded by the question key, so the order is stable across reloads; assessment
+ * keys include the attempt number, so a retake shows a new order. The position
+ * an option is shown in carries no meaning: inputs keep the original index as
+ * their value, so grading, feedback and `answer`/`answers` are unchanged.
  */
 export function optionOrder(q, key) {
   return shuffleSeeded(q.options.map((_, i) => i), hashString(`${key}|${q.prompt}`));

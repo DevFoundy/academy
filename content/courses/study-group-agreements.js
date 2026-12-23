@@ -66,7 +66,7 @@ The capstone asks you to develop community guidelines for a real or realistic gr
     { title: "Psychological safety (Wikipedia)", url: "https://en.wikipedia.org/wiki/Psychological_safety", note: "Overview of the concept, including Amy Edmondson's work on psychological safety in teams" },
     { title: "Group dynamics (Wikipedia)", url: "https://en.wikipedia.org/wiki/Group_dynamics", note: "Background on how norms, roles and relationships develop within groups" },
     { title: "Consensus decision-making (Wikipedia)", url: "https://en.wikipedia.org/wiki/Consensus_decision-making", note: "How consensus processes work, with variations and common criticisms" },
-    { title: "Contributor Covenant 2.1", url: "https://www.contributor-covenant.org/version/2/1/code_of_conduct/", note: "A widely used code of conduct template with standards, scope, enforcement guidelines and an attribution section" },
+    { title: "Contributor Covenant 3.0", url: "https://www.contributor-covenant.org/version/3/0/code_of_conduct/", note: "A widely used code of conduct template with behaviour standards, reporting, a ladder for addressing harm, scope and attribution" },
     { title: "Mozilla Community Participation Guidelines", url: "https://www.mozilla.org/en-US/about/governance/policies/participation/", note: "A detailed example of community guidelines from a large open-source community" },
     { title: "Your Code of Conduct (Open Source Guides)", url: "https://opensource.guide/code-of-conduct/", note: "Practical advice on choosing, adopting and enforcing a code of conduct" },
     { title: "Adding a code of conduct to your project (GitHub Docs)", url: "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/adding-a-code-of-conduct-to-your-project", note: "How to add a code of conduct to a GitHub repository, including from a template" },
@@ -208,14 +208,14 @@ Groups always have norms. Surface them, choose the few that affect who can take 
                 "An organiser says: \"Our group doesn't need an agreement. We have no rules, and everyone gets on fine.\" Newer members rarely speak in sessions, and most leave within two months.",
               prompt: "Which response best reflects this lesson?",
               options: [
-                "Agree: rules would spoil the friendly atmosphere, so it is better to leave things as they are",
+                "Agree that the group runs well without any written rules, and suggest keeping its friendly, informal style unchanged",
                 "Point out that the group still has unwritten norms, and suggest asking newer members what they had to guess about",
-                "Suggest writing a complete rulebook that covers every situation the group might face",
-                "Suggest that newer members observe quietly for a few more months until they have worked out for themselves how the group works",
+                "Suggest writing a detailed rulebook that covers the situations the group might face",
+                "Suggest newer members keep observing until they work out how the group runs",
               ],
               answer: 1,
               feedback: [
-                "The group already has rules; they are just unwritten. The pattern of quiet newcomers suggests those rules are hard to read from outside.",
+                "\"No rules\" usually means unwritten rules. The pattern of quiet newcomers suggests those rules are hard to read from outside, so keeping things unchanged keeps the problem.",
                 "Correct: every group has norms. Asking newer members what they had to guess about surfaces the implicit ones that are getting in the way.",
                 "A complete rulebook is long, hard to follow and signals distrust. Choose the few norms that matter most.",
                 "This leaves newcomers to decode the norms alone, which is the problem the agreement is meant to solve.",
@@ -226,15 +226,15 @@ Groups always have norms. Surface them, choose the few that affect who can take 
               type: "single",
               prompt: "Which norm is the strongest candidate to make explicit in a study group agreement?",
               options: [
-                "Where members like to leave their coats",
-                "Which biscuits the group prefers",
-                "Whether it is acceptable to come to a session without having done the preparation",
-                "Which members usually arrive first and which seats they tend to choose when they get there",
+                "Whether members tidy away chairs and cups at the end of a session",
+                "Whether members greet each other by first name in sessions",
+                "Whether it is fine to come to a session without having prepared",
+                "Which members usually arrive first and which seats they tend to choose",
               ],
               answer: 2,
               feedback: [
-                "This rarely affects who can take part, so it can stay unwritten.",
-                "A matter of taste that doesn't affect participation or fairness.",
+                "A shared, low-stakes habit: nothing goes wrong when a newcomer guesses differently, so it can stay unwritten. Like the coffee cups in the lesson, it is rarely worth an agreement.",
+                "Members already share this habit, and a different guess costs nobody their place or their voice, so it can stay implicit.",
                 "Correct: people guess differently about this, and a wrong guess can make someone stay away or stay silent.",
                 "This is an observation about behaviour, not an expectation the group needs to agree.",
               ],
@@ -264,7 +264,7 @@ Groups always have norms. Surface them, choose the few that affect who can take 
 
 In 1965 the psychologist Bruce Tuckman proposed that small groups tend to move through four stages. In 1977, with Mary Ann Jensen, he added a fifth.
 
-| Stage | What it often looks like in a study group | What the group needs |
+| Stage | What it often looks like in a study group | What the group needs (practical suggestions) |
 |---|---|---|
 | **Forming** | Polite, cautious, unsure of purpose; people look to the organiser | Clarity about purpose, practicalities and what is expected |
 | **Storming** | Friction over pace, effort, direction or style; some people go quiet, others push | A safe, agreed way to raise and work through differences |
@@ -281,6 +281,10 @@ Tuckman's model is popular because it is easy to remember and often matches expe
 - **Stages overlap.** A group can be performing on most things while still storming about one issue.
 
 Use the stages as questions, not labels. "Are we still forming on this?" is more useful than "We are in the storming stage."
+
+## How strong is the evidence?
+
+Tuckman built the model from a review of about 50 published accounts of groups, mostly therapy groups, training groups and laboratory groups rather than study groups (Tuckman, 1965). When he and Jensen looked again in 1977, they found 22 later studies, of which only one set out to test the stages directly; they added adjourning and called for more empirical work (Tuckman & Jensen, 1977). Other researchers describe development differently. Connie Gersick (1988) followed eight project teams through their whole lives and found they did not move gradually through a fixed series of stages. Instead they alternated between long stretches of inertia and sudden bursts of change, prompted more by awareness of time and deadlines than by finishing a stage. The "what the group needs" column above is practical advice that uses the stages as a lens, not a finding of the model.
 
 ## What an agreement does at each stage
 
@@ -354,16 +358,16 @@ Groups change. Use a short draft to reduce uncertainty while forming, the agreem
                 "A reading group has been running smoothly for two months. Three new members join, and in the next session there is tension over how much discussion time each chapter gets.",
               prompt: "What is the most useful way to understand this?",
               options: [
-                "The group has failed and should be restarted with only the original members",
-                "The group is likely revisiting storming because its membership changed, so it is a good time to revisit the agreement together",
-                "Tuckman's model says groups never go backwards once they have reached norming, so this must be a clash between individual personalities",
-                "The new members should be asked to follow the existing norms without discussion",
+                "The group has failed and should restart with just the original members, who already worked well together",
+                "Membership changed, so the group is likely storming again; revisit the agreement together",
+                "Tuckman's model says a group that has reached norming stays there, so this is a clash of personalities",
+                "The new members should be asked to follow the existing norms without discussion, since those norms already worked",
               ],
               answer: 1,
               feedback: [
                 "Friction after a change is normal, not failure. Restarting would exclude the new members.",
-                "Correct: changes in membership often bring a group back to storming. Revisiting the agreement with everyone lets the new members shape it too.",
-                "The model is not a fixed sequence. Groups often loop back when something changes.",
+                "Correct: changes in membership often bring friction back; practitioners describe this as a return to storming. Revisiting the agreement with everyone lets the new members shape it too.",
+                "The model is not a fixed one-way sequence. Groups often loop back when something changes, such as membership.",
                 "Imposing existing norms without discussion treats new members as outsiders and leaves the friction unresolved.",
               ],
               explain: "Groups can return to earlier stages when membership or circumstances change. Revisiting the agreement together is a constructive response.",
@@ -373,15 +377,15 @@ Groups change. Use a short draft to reduce uncertainty while forming, the agreem
               prompt: "Why is it usually better to write a short draft agreement while a group is forming, rather than the full agreement?",
               options: [
                 "Because members don't yet know what they need, so a short draft reduces uncertainty now and can grow as real norms emerge",
-                "Because Tuckman's model forbids written agreements before the norming stage",
-                "Because short agreements are always better than long ones",
-                "Because the organiser should first observe the group for several weeks and then write the full agreement alone, once they understand everyone",
+                "Because members in the forming stage are too new to be trusted with drafting",
+                "Because short agreements are easier to remember than long ones",
+                "Because the organiser should observe for several weeks and then write the full agreement alone",
               ],
               answer: 0,
               feedback: [
                 "Correct: early on, clarity about basics helps most, and the fuller agreement can describe real behaviour once it settles.",
-                "The model doesn't forbid anything. It describes common patterns.",
-                "Length matters, but the reason here is about timing: what the group knows so far.",
+                "Newer members can and should help draft. The reason for a short draft is that nobody yet knows what the group will need.",
+                "Brevity helps, but the reason here is about timing: what the group knows so far.",
                 "Agreements work best when members write them together, not when one person writes them.",
               ],
               explain: "A forming group needs basics now; a fuller agreement is better written once the group knows what it actually needs.",
@@ -393,7 +397,10 @@ Groups change. Use a short draft to reduce uncertainty while forming, the agreem
             "Start with a short draft, use the agreement as a neutral reference during storming, and write a fuller version as norms settle.",
           ],
           resources: [
-            { title: "Tuckman's stages of group development (Wikipedia)", url: "https://en.wikipedia.org/wiki/Tuckman%27s_stages_of_group_development", note: "The model and its later additions and criticisms" },
+            { title: "Tuckman (1965), Developmental sequence in small groups", url: "https://doi.org/10.1037/h0022100", note: "The original model, built from a review of therapy, training and laboratory groups (Psychological Bulletin 63(6))" },
+            { title: "Tuckman & Jensen (1977), Stages of small-group development revisited", url: "https://doi.org/10.1177/105960117700200404", note: "The follow-up review that added adjourning and called for more empirical tests (Group & Organization Studies 2(4))" },
+            { title: "Gersick (1988), Time and transition in work teams", url: "https://doi.org/10.2307/256496", note: "An alternative, punctuated-equilibrium account of how project teams develop (Academy of Management Journal 31(1))" },
+            { title: "Tuckman's stages of group development (Wikipedia)", url: "https://en.wikipedia.org/wiki/Tuckman%27s_stages_of_group_development", note: "Further reading: the model and its later additions and criticisms" },
           ],
         },
         {
@@ -404,7 +411,7 @@ Groups change. Use a short draft to reduce uncertainty while forming, the agreem
             "Write agreement clauses that protect asking, admitting mistakes and disagreeing",
             "Distinguish agreements that build safety from rules that only control behaviour",
           ],
-          body: `[Welcoming New Learners](#/course/welcoming-new-learners) introduced psychological safety: a shared belief within a group that it is safe to take interpersonal risks, such as asking a question, admitting a mistake or disagreeing. This lesson looks at how a group's agreement can build that belief deliberately, instead of leaving it to chance and to the mood of whoever is speaking.
+          body: `[Welcoming New Learners](#/course/welcoming-new-learners) introduced psychological safety: a shared belief within a group that it is safe to take interpersonal risks, such as asking a question, admitting a mistake or disagreeing. The term comes from Amy Edmondson's research on work teams; her 1999 study of 51 teams in a manufacturing company found that team psychological safety was associated with learning behaviour (Edmondson, 1999). Most of the evidence comes from workplaces, so applying it to volunteer study groups is a reasonable extension rather than a tested finding. This lesson looks at how a group's agreement can build that belief deliberately, instead of leaving it to chance and to the mood of whoever is speaking.
 
 ## Why explicit norms lower the risk
 
@@ -437,7 +444,7 @@ Nor does safety mean low standards. A group can expect members to prepare and st
 
 ## Agreements made together work better
 
-The same words can build safety or undermine it depending on how the agreement was made. Rules handed down by an organiser can feel like a list of ways to get into trouble. An agreement members drafted together reflects what they actually worry about, and people are more likely to uphold norms they helped choose. Module 2 shows you how to run that drafting process.
+The same words can build safety or undermine it depending on how the agreement was made. Rules handed down by an organiser can feel like a list of ways to get into trouble. An agreement members drafted together reflects what they actually worry about, and in practitioners' experience people tend to uphold norms they helped choose. Research on work teams points the same way without proving it: in a study of 32 MBA student teams, the highest sustained performance came from teams that had both a high-quality team charter (a written agreement about how they would work together) and strong performance strategies (Mathieu & Rapp, 2009). That study measured the quality of the charter, not who wrote it, so treat it as supporting evidence. Module 2 shows you how to run the drafting process.
 
 Agreements also need to be lived. If the organiser interrupts people while the agreement says "one person speaks at a time", members learn that the written norm is decoration. Leaders demonstrate the agreement first: they ask basic questions, admit mistakes, and thank people for disagreeing with them.
 
@@ -501,14 +508,14 @@ An agreement builds psychological safety when it names the risks learning depend
               options: [
                 "Because positive discussions make people less motivated to learn",
                 "Because it is too short and too vague to be enforced consistently, so different members will end up interpreting it in different ways",
-                "Because agreements should never mention conflict at all",
+                "Because agreements should leave conflict out and let members handle it informally",
                 "Because it signals that disagreement is unwelcome, so raising a concern or a different view becomes riskier",
               ],
               answer: 3,
               feedback: [
                 "The issue isn't motivation. It is what the clause makes risky.",
                 "Vagueness can be a problem, but the main issue is what the clause discourages, however consistently it is applied.",
-                "Agreements can usefully say how the group handles disagreement. The problem is discouraging it.",
+                "Agreements can usefully say how the group handles disagreement. Leaving it out keeps that norm implicit, and the clause actively discourages it.",
                 "Correct: psychological safety includes being able to disagree. A clause against conflict makes disagreement feel like a breach.",
               ],
               explain: "Safe groups protect disagreement about ideas. \"Avoid conflict\" makes it risky to raise concerns.",
@@ -521,6 +528,7 @@ An agreement builds psychological safety when it names the risks learning depend
                 "\"You can always say 'pass' when asked to share.\"",
                 "\"We challenge ideas, not people, including the organiser's ideas.\"",
                 "\"Couldn't prepare? Come anyway and say so.\"",
+                "\"Anyone who hasn't spoken yet answers the next question.\"",
               ],
               answers: [1, 2, 3],
               feedback: [
@@ -528,6 +536,7 @@ An agreement builds psychological safety when it names the risks learning depend
                 "Yes: it gives permission not to perform, which lowers the cost of attending.",
                 "Yes: it protects disagreement and makes clear that status doesn't shield ideas from challenge.",
                 "Yes: it keeps people coming when they are behind, rather than staying away out of embarrassment.",
+                "No: putting people on the spot raises the cost of attending. Inviting quieter members in works better when they can still pass.",
               ],
               explain: "Safety clauses grant permission to take the risks that learning depends on, rather than adding hurdles.",
             },
@@ -538,7 +547,9 @@ An agreement builds psychological safety when it names the risks learning depend
             "Safety is not comfort or low standards, and it depends on leaders modelling the agreement.",
           ],
           resources: [
-            { title: "Psychological safety (Wikipedia)", url: "https://en.wikipedia.org/wiki/Psychological_safety", note: "Overview of the concept and Amy Edmondson's work" },
+            { title: "Edmondson (1999), Psychological safety and learning behavior in work teams", url: "https://doi.org/10.2307/2666999", note: "The study that introduced team psychological safety (Administrative Science Quarterly 44(2))" },
+            { title: "Mathieu & Rapp (2009), Laying the foundation for successful team performance trajectories", url: "https://doi.org/10.1037/a0013257", note: "Team charters and performance strategies in student teams (Journal of Applied Psychology 94(1))" },
+            { title: "Psychological safety (Wikipedia)", url: "https://en.wikipedia.org/wiki/Psychological_safety", note: "Further reading: overview of the concept and Amy Edmondson's work" },
           ],
         },
       ],
@@ -552,16 +563,16 @@ An agreement builds psychological safety when it names the risks learning depend
             prompt: "What is the most useful first step?",
             options: [
               "Tell the international students privately that they need to be more assertive and simply jump in whenever there is a pause",
-              "Ask the confident members to stop speaking in sessions altogether",
-              "Make turn-taking explicit in the agreement, for example by leaving room for people who haven't spoken yet",
-              "Wait for the group to reach the performing stage, when the problem will fix itself",
+              "Ask the confident members privately to hold back until the newer members have spoken first",
+              "Make turn-taking explicit in the agreement, such as room for those who haven't spoken",
+              "Wait: the group is still forming, and turn-taking usually settles once members know each other",
             ],
             answer: 2,
             feedback: [
               "This puts the burden on the people disadvantaged by an implicit norm, and assumes one style of taking part is correct.",
-              "Silencing some members is unfair and unnecessary. The aim is to make room for everyone.",
+              "This singles out a few people and keeps the norm unwritten. An explicit turn-taking norm applies to everyone and tells newcomers how turns work.",
               "Correct: the problem is an unwritten turn-taking norm. Making it explicit tells everyone how turns work.",
-              "Problems caused by implicit norms rarely fix themselves, and the newer members may leave first.",
+              "Problems caused by implicit norms rarely fix themselves with time, and the newer members may leave first.",
             ],
             explain: "When an unwritten norm favours insiders, making a fairer version explicit helps everyone know how to take part.",
           },
@@ -579,6 +590,7 @@ An agreement builds psychological safety when it names the risks learning depend
               "Members guess differently about it, and the friction is causing problems",
               "It affects who can take part, such as whether cameras are required",
               "It protects people taking a risk, such as asking a basic question",
+              "The organiser prefers it and would like everyone to follow it",
             ],
             answers: [1, 2, 3],
             feedback: [
@@ -586,6 +598,7 @@ An agreement builds psychological safety when it names the risks learning depend
               "Yes: different guesses cause friction, which an explicit norm removes.",
               "Yes: norms about participation affect fairness and access.",
               "Yes: explicit permission lowers the risk of taking part.",
+              "No: a preference on its own isn't a reason. Explicit norms should deal with friction, access or risk, and the group decides them together.",
             ],
             explain: "Make explicit the norms that cause friction, affect participation or protect people taking a risk.",
           },
@@ -593,16 +606,16 @@ An agreement builds psychological safety when it names the risks learning depend
             type: "single",
             prompt: "Why do agreements that members draft together tend to build more psychological safety than rules handed down by an organiser?",
             options: [
-              "Because they reflect what members actually worry about, and people uphold norms they helped choose",
+              "Because they reflect real worries, and people uphold norms they helped choose",
               "Because members write shorter agreements than organisers do",
-              "Because organisers are not allowed to write rules for study groups",
+              "Because a group-made agreement can be enforced more strictly than an organiser's rules",
               "Because once a group has made its own agreement, leaders no longer need to keep demonstrating the norms in their own behaviour",
             ],
             answer: 0,
             feedback: [
               "Correct: shared drafting surfaces real concerns and builds ownership, so members are more likely to live by the norms.",
               "Length isn't the reason. Ownership and relevance are.",
-              "Organisers can propose rules. The point is that shared drafting tends to work better.",
+              "The benefit is relevance and ownership, not stricter enforcement. An agreement is mainly a guide to how the group works, not a tool for punishment.",
               "Leaders still need to model the norms. A group-made agreement doesn't replace that.",
             ],
             explain: "Shared drafting makes the agreement relevant and owned, which makes it more likely to be lived.",
@@ -610,7 +623,7 @@ An agreement builds psychological safety when it names the risks learning depend
           {
             type: "fill",
             prompt: "A norm that members follow but never state, so newcomers have to work it out by watching, is called an ____ norm.",
-            accept: ["implicit", "unwritten", "unspoken", "implict", "tacit"],
+            accept: ["implicit", "unwritten", "unspoken", "implict", "tacit", "unstated", "informal", "hidden"],
             explain: "Implicit norms are visible only in behaviour. Explicit norms are stated so that everyone can see and question them.",
           },
           {
@@ -641,7 +654,7 @@ An agreement builds psychological safety when it names the risks learning depend
             "Write attendance and preparation clauses that are realistic and fair",
             "Turn vague intentions into specific, workable agreement clauses",
           ],
-          body: `Most study group friction comes from three questions: what are we here for, how often do we have to turn up, and how much work do we do between sessions? When members answer those questions differently in their heads, small disappointments pile up. One person feels let down, another feels judged, and a third quietly stops coming. An agreement that answers them openly, in the group's own words, prevents a lot of that.
+          body: `Much study group friction comes from three questions: what are we here for, how often do we have to turn up, and how much work do we do between sessions? When members answer those questions differently in their heads, small disappointments pile up. One person feels let down, another feels judged, and a third quietly stops coming. An agreement that answers them openly, in the group's own words, prevents a lot of that.
 
 ## Start with purpose
 
@@ -663,7 +676,7 @@ A better attendance clause is realistic and says what happens when someone can't
 - **How to catch up**, such as reading the notes or asking a named person.
 - **What happens after a long absence**, phrased as an open door: "If you've been away a while, you're welcome back. Say hello and we'll fill you in."
 
-Avoid clauses that punish absence, such as removing members after two missed sessions. They rarely improve attendance, and they turn a support group into a test.
+Avoid clauses that punish absence, such as removing members after two missed sessions. There is little reason to think they improve attendance, and they turn a support group into a test.
 
 ## Preparation: a floor, not a ceiling
 
@@ -674,6 +687,10 @@ Preparation causes the sharpest friction. Members who did the reading resent tho
 - **Extra:** "Attempt all problems and share a solution."
 
 Pair this with the permission clause from the previous module: "Couldn't prepare? Come anyway and say so." That keeps people coming in bad weeks, which is when they most need the group.
+
+## Why effort drops in groups
+
+People often put in less effort on a shared task than they would on their own, a pattern called **social loafing**. A meta-analysis of 78 studies found it is robust across tasks and populations, and that it is weaker when each person's contribution can be identified and evaluated and when the task feels meaningful to the people doing it (Karau & Williams, 1993). Two habits in this course work with those findings. "Bring one question" turns a general "do the reading" into an individual contribution that others will see. Rotating, named roles (next lesson) give each person a visible job. Use them to make contributions visible and worthwhile, not to police people: a public tally of who did the reading turns a support group into a test.
 
 ## Make clauses specific and workable
 
@@ -730,20 +747,25 @@ Agree why you meet, set attendance and preparation expectations everyone can mee
             { term: "Workable clause", definition: "An agreement clause specific enough that members would agree on whether it was followed." },
           ],
           exercise: {
-            type: "classify",
-            title: "Vague or workable?",
-            prompt: "Sort these draft agreement clauses into those that are too vague to guide behaviour and those that are specific and workable.",
-            categories: ["Too vague", "Specific and workable"],
-            items: [
-              { text: "\"Everyone should take the group seriously.\"", category: "Too vague" },
-              { text: "\"Before each session, skim the chapter and bring one question.\"", category: "Specific and workable" },
-              { text: "\"Show respect for each other's time.\"", category: "Too vague" },
-              { text: "\"If you can't come, post in the group chat before 18:00 UTC if you can.\"", category: "Specific and workable" },
-              { text: "\"Be a good group member.\"", category: "Too vague" },
-              { text: "\"The note-taker posts the notes in the shared folder within a day of each session.\"", category: "Specific and workable" },
-            ],
-            explain:
-              "A workable clause describes a behaviour clearly enough that two members would agree on whether it happened. Vague clauses express values but can't guide what people actually do.",
+            type: "reflect",
+            title: "Make vague clauses workable",
+            prompt: `Here are four clauses from a fictional evening study group's draft agreement. Members include two shift workers and a parent of young children.
+
+1. "Everyone should take the group seriously."
+2. "Show respect for each other's time."
+3. "Be a good group member."
+4. "Keep up with the work."
+
+Rewrite each clause so that two members would agree on whether it had been followed. For each one, say which behaviour you chose to describe and why it fits this group.`,
+            guidance: `A strong answer:
+
+- **Describes a behaviour, not a value**, for example "If you can't come, post in the group chat before the session starts" instead of "Show respect for each other's time".
+- **Passes the specificity test**: two members reading the clause would agree on whether it was followed.
+- **Stays realistic for the members described**, with a preparation floor a shift worker or parent could meet in a hard week, and no clause that punishes absence.
+- **Keeps an open door**, saying how to catch up or come back rather than what happens to people who fall behind.
+- **Replaces "Be a good group member" with one or two concrete behaviours** the group cares about, such as taking a turn on the role rota.
+
+Model rewrite for clause 4: "Before each session, skim the chapter headings and bring one question. If you couldn't, come anyway and say so."`,
           },
           check: [
             {
@@ -752,17 +774,17 @@ Agree why you meet, set attendance and preparation expectations everyone can mee
                 "A maths study group's draft agreement says: \"Members who miss two sessions in a row will be removed so that the group stays committed.\"",
               prompt: "What is the most useful suggestion to make?",
               options: [
-                "Keep it, but reduce it to one missed session so that the commitment is even clearer to everyone",
+                "Keep it, but reduce it to one missed session before a member loses their place",
                 "Replace it with a realistic attendance clause that explains how to let people know, how to catch up and that people are welcome back",
-                "Remove all mention of attendance from the agreement, because how often people come is a private matter that a group agreement should never try to cover",
-                "Keep it, and add a fine for each missed session",
+                "Remove attendance from the agreement altogether and leave it to each member's judgement",
+                "Keep it, but let the organiser grant exceptions to members who give a good reason",
               ],
               answer: 1,
               feedback: [
                 "A stricter rule makes the group more of a test, and pushes out members under the most pressure.",
                 "Correct: a realistic clause supports attendance without punishing people with caring duties, shift work or health conditions.",
                 "Attendance causes a lot of friction, so it is worth agreeing openly. The problem is the punitive version.",
-                "Penalties turn a support group into a test and push struggling members away.",
+                "Case-by-case exceptions still make attendance a test, and they make members justify their private lives to the organiser.",
               ],
               explain: "Attendance clauses work best when they are realistic, say how to catch up and keep the door open.",
             },
@@ -770,25 +792,48 @@ Agree why you meet, set attendance and preparation expectations everyone can mee
               type: "single",
               prompt: "What is the main purpose of a preparation \"floor\"?",
               options: [
-                "To set the highest standard members should aim for each week",
+                "To set the level of preparation members should aim for before each session, such as the full chapter",
                 "To give the group a fair and objective way to identify which members are not putting in enough work between sessions",
-                "To replace the need for any preparation at all",
-                "To set a minimum almost everyone can manage in a hard week, so that people keep coming when they are behind",
+                "To let members skip preparation whenever they are busy, as long as they say so in advance",
+                "To set a minimum almost everyone can manage in a hard week, so people keep coming",
               ],
               answer: 3,
               feedback: [
-                "A floor is the minimum, not the maximum. More effort is welcome but optional.",
+                "A floor is the minimum, not the target. More effort is welcome but optional.",
                 "The floor is not a measuring stick for judging members.",
-                "A floor still asks for some preparation; it just keeps the bar realistic.",
+                "A floor still asks for some preparation; it keeps the bar realistic rather than removing it.",
                 "Correct: a realistic minimum keeps people taking part during difficult weeks.",
               ],
               explain: "A floor keeps the group accessible in hard weeks, while usual and extra levels leave room for more.",
+            },
+            {
+              type: "scenario",
+              scenario:
+                "A study group's agreement says \"Everyone does the reading.\" Several members admit they often skip it because \"someone else will have done it\".",
+              prompt: "Which change best fits the research on social loafing described in this lesson?",
+              options: [
+                "Ask each member to bring one question from the reading to the session",
+                "Remind the group at each session that everyone agreed to do the reading",
+                "Drop the reading requirement, since habits like this rarely change",
+                "Post a weekly list showing which members did and didn't do the reading",
+              ],
+              answer: 0,
+              feedback: [
+                "Correct: a personal question makes each member's contribution identifiable and gives the reading a purpose, which is when loafing is weakest, without turning the group into a test.",
+                "A general reminder keeps the effort pooled and invisible, which is the condition in which social loafing is strongest.",
+                "Loafing responds to how the task is set up. Making contributions identifiable and meaningful usually reduces it, so giving up is premature.",
+                "This makes contributions identifiable, but as a public tally it polices members and pushes those under pressure away. The lesson asks for visible contributions, not surveillance.",
+              ],
+              explain: "Social loafing is weaker when individual contributions can be identified and the task feels meaningful. Asking everyone to bring one question does both, in a supportive way.",
             },
           ],
           takeaways: [
             "Start the agreement from a shared purpose the group can check itself against.",
             "Make attendance and preparation expectations realistic, with a floor almost everyone can meet and an open door back.",
             "Write each clause as a specific behaviour that members would agree had or hadn't happened.",
+          ],
+          resources: [
+            { title: "Karau & Williams (1993), Social loafing: a meta-analytic review and theoretical integration", url: "https://doi.org/10.1037/0022-3514.65.4.681", note: "Meta-analysis of 78 studies on why effort drops in groups and what reduces it (Journal of Personality and Social Psychology 65(4))" },
           ],
         },
         {
@@ -890,15 +935,15 @@ Rotate a few clearly described roles so no one carries the group, and agree whic
               options: [
                 "Explain that facilitating is about guiding the process, not being the expert, and offer a role card and a pair for their first time",
                 "Suggest they wait until they are the most knowledgeable person in the group",
-                "Ask them to take the timekeeper role permanently instead, since keeping time doesn't require any understanding of the material being studied",
-                "Tell them that only the organiser should facilitate",
+                "Suggest they take the timekeeper role for the rest of term instead, and leave facilitating to the members who know the material best",
+                "Tell them the organiser usually facilitates and they are welcome to just take part",
               ],
               answer: 0,
               feedback: [
                 "Correct: facilitation is about process, and support for a first attempt makes it a safe way to learn.",
                 "This misunderstands the role and would stop most members from ever facilitating.",
-                "Timekeeping is a fine role, but this sidesteps their wish and their misunderstanding.",
-                "This concentrates status and work in one person, which rotation is meant to avoid.",
+                "Timekeeping is a fine role, but this sidesteps their wish and confirms their misunderstanding: facilitators guide the process, and nobody needs to be the expert.",
+                "This keeps status and work with one person, which rotation is meant to avoid, and ignores their wish to try.",
               ],
               explain: "Facilitators guide process, not content. Role cards and pairing make rotation inviting.",
             },
@@ -909,16 +954,16 @@ Rotate a few clearly described roles so no one carries the group, and agree whic
               prompt: "What does a good channels agreement say should happen?",
               options: [
                 "The group discusses the messages openly in the chat so that everyone can give their view",
-                "The organiser quietly deletes the post to protect both people's privacy, then reminds everyone in the chat to keep all discussions positive and friendly",
+                "The organiser quietly deletes the post to protect both people's privacy and says no more about it",
                 "The member is encouraged to raise it privately with the named contact, who follows the group's reporting path and the organisation's policy",
-                "Everyone ignores it until the next review of the agreement",
+                "Someone replies in the chat asking both members to sort it out between themselves",
               ],
               answer: 2,
               feedback: [
                 "Public discussion exposes both people, invites rumour and isn't a fair or safe way to handle a concern.",
                 "Deleting the post without follow-up leaves the concern unaddressed and tells the member they shouldn't have spoken.",
                 "Correct: concerns about behaviour or safety go privately to a named person who can follow the reporting path. Module 3 covers this in detail.",
-                "A concern about someone's behaviour needs a response now, not at the next review.",
+                "This leaves the member to deal with the other person alone and keeps the concern in public. Concerns go privately to the named contact.",
               ],
               explain: "Channels norms should route concerns privately to a named contact, never into group discussion.",
             },
@@ -983,7 +1028,13 @@ A typical drafting session takes 45 to 60 minutes:
 7. **Publish and schedule a review.** Share the agreement where everyone can find it, and set a date to review it.
 
 :::example Illustrative scenario: choosing a session time by consent
-A fictional online cohort of eight learners, from Lagos, Lisbon, Manila and Montreal, needs a weekly session time. A majority vote would favour Europe, where most members live. Instead, the facilitator, Paolo, proposes 13:00 UTC and asks for objections. Thandi objects: it is during her working day in Lagos. Rui suggests alternating weeks between 13:00 and 19:00 UTC, with recorded notes. Nobody objects to the amended proposal. It is nobody's ideal time, but everyone can take part.
+A fictional online cohort of eight learners, from Lagos, Lisbon, Manila and Montreal, needs a weekly session time. A majority vote would favour Europe, where most members live. Instead, the facilitator, Paolo, proposes 13:00 UTC and asks for objections. Thandi objects: on a weekday it is during her working day in Lagos. Rui suggests moving to Saturdays at 13:00 UTC: 14:00 in Lagos, 13:00 in Lisbon, 21:00 in Manila and 08:00 in Montreal in the northern winter (an hour later in Lisbon and Montreal when their clocks go forward), with notes posted for anyone who can't make it. Nobody objects to the amended proposal. It is nobody's ideal time, but everyone can take part.
+:::
+
+:::example Illustrative scenario: a consent round that stalls
+Not every consent round ends neatly. A fictional weekend language group proposes moving its sessions online for the winter. Two members object that they don't have reliable internet at home; one regular objects that in-person sessions in a cold hall are already putting people off. Three rounds of amendments later, every version still draws a reasoned objection, and the session runs out of time.
+
+The process hasn't failed: it has surfaced a real conflict that a majority vote would have hidden. What would you propose next? Options include a time-limited trial ("online for four weeks, then review"), a hybrid that keeps one in-person session a month, or a smaller group asked to bring back a new proposal.
 :::
 
 ## Template: ratifying by consent
@@ -1040,14 +1091,14 @@ Pick a method that fits each decision, make room for quieter and absent voices, 
               prompt: "How should the facilitator treat this?",
               options: [
                 "As a reasoned objection that blocks the proposal until it is changed to Tuesday",
-                "As a reason to switch the whole decision to a majority vote instead",
+                "As a sign the group isn't fully agreed, so the facilitator should switch to a majority vote",
                 "As a reaction or preference, not an objection, so the proposal can go ahead if no one raises a harm",
-                "As a sign that consensus hasn't been reached, so discussion must continue until everyone prefers the same day",
+                "As a sign that consensus hasn't been reached, so discussion should continue until everyone prefers the same day",
               ],
               answer: 2,
               feedback: [
                 "A mild preference isn't a reasoned objection about harm or the group's purpose.",
-                "There's no need to change method. The consent process is working as intended.",
+                "There's no need to change method: a mild preference is exactly what consent allows, so the process is working as intended.",
                 "Correct: consent asks whether a proposal is safe enough to try, not whether it is everyone's favourite.",
                 "Consent doesn't require everyone to prefer the same option, only that nobody has a reasoned objection.",
               ],
@@ -1057,17 +1108,17 @@ Pick a method that fits each decision, make room for quieter and absent voices, 
               type: "single",
               prompt: "Which decision should NOT be made by a group vote?",
               options: [
-                "Which chapter to study first",
+                "Which chapter of the set textbook to study first when the course starts next term",
                 "Whether to meet in the library's study room or in the café across the road, given that both are accessible and cost nothing",
                 "Whether a member who has been reported for harassing someone should be removed",
-                "Which colour to use for the group's shared notes",
+                "How to spend the money left in the group's shared printing budget this term",
               ],
               answer: 2,
               feedback: [
                 "A low-stakes choice that a vote handles well.",
                 "A practical choice the group can vote on, as long as both venues are accessible.",
                 "Correct: individual conduct and possible harm follow the reporting path and your organisation's policy, not a popularity vote.",
-                "A trivial choice; any method works.",
+                "Money doesn't make this a conduct matter. It is a shared, low-stakes choice with several good options, which a vote handles well.",
               ],
               explain: "Decisions about an individual's conduct, especially possible harm, must follow the reporting path and policy rather than a vote.",
             },
@@ -1091,10 +1142,10 @@ Pick a method that fits each decision, make room for quieter and absent voices, 
               "A study group's members disagree strongly about how much preparation to expect. Some want full chapters read every week; others work long shifts and can rarely do more than skim.",
             prompt: "Which agreement approach best fits this lesson?",
             options: [
-              "Require full preparation, because high standards motivate everyone to make time",
+              "Require full preparation of the set chapter before a member can join the session",
               "Agree a floor almost everyone can meet in a hard week, a usual level, an optional extra level, and a permission to come anyway",
-              "Leave preparation out of the agreement so that nobody feels judged by what they managed",
-              "Split the group straight away into a fully prepared group and a lighter-touch group, and ask every member to decide which one they belong in",
+              "Leave preparation out of the agreement and let each member decide what to do",
+              "Split into a fully prepared group and a lighter-touch group, and ask members to choose",
             ],
             answer: 1,
             feedback: [
@@ -1111,14 +1162,14 @@ Pick a method that fits each decision, make room for quieter and absent voices, 
             options: [
               "The most knowledgeable member can stay in charge of every session",
               "Work is shared, so no one person carries the group",
-              "Members build skills such as facilitating and summarising",
+              "Sessions run equally smoothly whoever holds each role",
               "The group is more likely to continue when someone leaves",
             ],
-            answers: [1, 2, 3],
+            answers: [1, 3],
             feedback: [
               "No: rotation deliberately spreads roles and status rather than keeping one person in charge.",
               "Yes: shared roles prevent one person burning out.",
-              "Yes: roles are a low-risk way to practise useful skills.",
+              "No: new role-holders are still learning, so some sessions are rougher. Rotation builds skills precisely because people practise roles they are new to.",
               "Yes: several people know each role, which protects continuity.",
             ],
             explain: "Rotation shares work, builds skills, spreads status and protects continuity.",
@@ -1133,16 +1184,16 @@ Pick a method that fits each decision, make room for quieter and absent voices, 
             type: "single",
             prompt: "What does a timekeeper do?",
             options: [
-              "Makes time visible, such as giving warnings, so the group can decide whether to extend or move on",
-              "Decides alone when each discussion must stop",
-              "Records who arrived late to each session",
+              "Makes time visible, such as giving warnings, so the group can decide what to do",
+              "Decides when each discussion should stop and moves the group on, so the session ends on time",
+              "Keeps a record of arrival times so the group can discuss punctuality at its review",
               "Takes over the facilitator's role whenever a session runs over its planned time, so that the session can still finish",
             ],
             answer: 0,
             feedback: [
               "Correct: the timekeeper supports the group's decisions about time rather than making them.",
-              "The timekeeper doesn't have the power to cut people off; the group decides.",
-              "Tracking lateness isn't the role, and it would feel like surveillance.",
+              "The timekeeper doesn't have the power to cut people off; they flag the time and the group decides.",
+              "Tracking lateness isn't the role, and a punctuality record would feel like surveillance.",
               "Facilitation is a separate role. The timekeeper flags time and asks the group.",
             ],
             explain: "A timekeeper keeps time visible; the group decides what to do with it.",
@@ -1312,14 +1363,14 @@ Good guidelines describe expected behaviour, give concrete examples of unaccepta
               options: [
                 "A clearly stated scope that includes private messages between members that arise from the group",
                 "A longer and more detailed list of expected behaviour, so that the right attitude towards other members is described more fully",
-                "The study group agreement's section on preparation",
-                "A clause asking everyone to keep discussions positive",
+                "A clause in the study group agreement about how members use the group's chat channels",
+                "A clause asking everyone to keep discussions positive and be kind to each other in messages",
               ],
               answer: 0,
               feedback: [
                 "Correct: scope says where the guidelines apply. Stating it in advance avoids exactly this argument.",
                 "Expected behaviour sets the tone, but it doesn't answer whether the guidelines cover private messages.",
-                "The agreement covers how the group works together, not how members treat each other in private messages.",
+                "The channels agreement says how the group uses its spaces; it doesn't settle whether the conduct guidelines cover private messages.",
                 "This doesn't address where the guidelines apply, and it could discourage raising concerns.",
               ],
               explain: "Scope prevents arguments about whether behaviour in private messages or at events \"counts\".",
@@ -1330,7 +1381,7 @@ Good guidelines describe expected behaviour, give concrete examples of unaccepta
               options: [
                 "So that organisers can punish any behaviour they personally dislike",
                 "So that the list can be kept very short",
-                "To make the document sound more official, so that members treat it as a legally binding contract they have signed",
+                "To make the document read as a legally binding contract that members have signed",
                 "So that someone can't argue that harmful behaviour was acceptable just because it wasn't listed",
               ],
               answer: 3,
@@ -1374,9 +1425,11 @@ A reporting path answers the questions a worried member asks before they decide 
 
 ## Confidentiality and its limits
 
-Reports should be handled discreetly: shared only with the people who need to know to deal with them. But do not promise total secrecy. If a report suggests that someone may be at risk of harm, the people handling it must pass it to the organisation's designated safeguarding contact, following the organisation's policy and local law. Tell people this upfront: "We keep reports as private as we can. If we're worried someone may be at risk of harm, we will pass the concern to [designated contact]."
+Reports should be handled discreetly: shared only with the people who need to know to deal with them. But do not promise total secrecy. If a report suggests that someone may be at risk of harm, the people handling it must pass it to the organisation's designated safeguarding contact, following the organisation's policy and local law. Tell people this upfront: "We keep reports as private as we can. If we're worried someone may be at risk of harm, we will pass the concern to [designated contact]." Outside the UK this role may be called a child-protection lead or designated reporter; use your organisation's term.
 
 ## When to escalate immediately
+
+If anyone is in immediate danger, call emergency services first. Then tell your designated contact.
 
 Most reports are about rudeness, disruption or friction that the group's contacts can handle. Some are not. Escalate immediately to your organisation's designated contact, and do not investigate yourself, if a concern involves:
 
@@ -1384,7 +1437,21 @@ Most reports are about rudeness, disruption or friction that the group's contact
 - threats, stalking or serious harassment
 - anything that may be a crime
 
-If someone is in immediate danger, contact the emergency services first. Volunteer organisers are not investigators. Gathering evidence, questioning people or confronting the person involved can make things worse and can affect any later formal process. Your job is to listen, record what you were told in the person's own words, and pass it on promptly.
+Volunteer organisers are not investigators. Gathering evidence, questioning people or confronting the person involved can make things worse and can affect any later formal process. Your job is to listen, record what you were told in the person's own words, and pass it on promptly.
+
+## If someone tells you they may harm themselves
+
+Follow your organisation's policy and local law. These steps are a minimum, not a substitute for training:
+
+1. If anyone is in immediate danger, call emergency services.
+2. Ask directly and calmly whether they are safe right now and whether they are thinking about harming themselves.
+3. Stay with them, in person or on the call or chat, while you get help. Don't promise to keep it secret.
+4. Give them the details of a crisis line or support service for where they are. Keep your organisation's list, or your country's helpline details, with the group's reporting path so you aren't searching in the moment.
+5. Pass the concern promptly to your designated contact, and record what was said and what you did.
+
+## If members may be under 18
+
+If anyone in your group may be under 18, your host organisation's child-safeguarding policy applies, and the designated contact must be a responsible adult named under that policy. Follow that policy and local law on who may run sessions and whether checks are needed, whether adults may message young members privately, consent from parents or carers, and which spaces are supervised. Any concern about a young person's safety goes straight to the designated contact. If a young member is told something worrying by another member, make sure they know they can pass it to an adult contact rather than carry it alone.
 
 ## A consequences ladder
 
@@ -1423,7 +1490,7 @@ as far as is appropriate. Retaliating against anyone who raises a concern is not
 
 Privacy: we share reports only with people who need to know. If we're worried someone
 may be at risk of harm, we will pass the concern to [designated safeguarding contact],
-following [organisation]'s policy. In an emergency, contact the emergency services first.
+following [organisation]'s policy. If anyone is in immediate danger, call emergency services first.
 
 Consequences: a private word, a formal warning, temporary removal, permanent removal.
 Serious harm may skip steps. Decisions are made by [roles], not by a group vote.
@@ -1445,18 +1512,23 @@ Name more than one contact, explain what happens and the limits of confidentiali
             { term: "Designated contact", definition: "The person your organisation names to receive safeguarding and serious conduct concerns and decide what happens next." },
           ],
           exercise: {
-            type: "order",
-            title: "After a report about possible harm",
-            prompt: "A member tells a group contact something that suggests another member may be at risk of harm. Put the contact's actions in a sensible order.",
-            items: [
-              "Listen calmly and thank them for telling you",
-              "Explain that you can't keep it secret and who you will need to tell",
-              "Write down what you were told, in their words, with the date and time",
-              "Pass the concern promptly to the designated safeguarding contact",
-              "Let the person who reported know it has been passed on, as far as is appropriate",
-            ],
-            explain:
-              "The contact listens first, is honest about the limits of confidentiality, records what was said without investigating, passes it on promptly, and keeps the person who reported informed as far as is appropriate. They do not question or confront anyone themselves.",
+            type: "reflect",
+            title: "Write a reporting path",
+            prompt: `A fictional study group for adults meets at a community centre. It is run by one organiser, Sam, who is also a paid member of the centre's staff. The centre has a code of conduct and a designated safeguarding contact.
+
+1. Using this lesson's template, write the group's reporting path.
+2. A member tells Sam something suggesting another member may be at risk of harm. List what Sam does, in order.`,
+            guidance: `A strong answer:
+
+- **Names at least two contacts**, including an alternative to Sam, ideally someone outside the group, so a member can report a concern about Sam.
+- **Offers more than one way to report** and says a report is welcome without full details.
+- **Says what happens next and roughly when**, and that retaliation is not allowed.
+- **Is honest about confidentiality**: discretion, not secrecy, with safety concerns passed to the centre's designated contact.
+- **Puts immediate safety first**: "If anyone is in immediate danger, call emergency services first."
+- **Gives Sam's sequence for a harm concern**: listen calmly and thank the person; explain that it can't be kept secret and who will be told; write down what was said in the person's words, with the date and time; pass it promptly to the designated contact; and let the person who reported know it has been passed on, as far as is appropriate. Sam does not question, investigate or confront anyone.
+- **Points to the centre's code and policy** rather than replacing them.
+
+Model answer for part 2: "If anyone is in immediate danger, I call emergency services. Otherwise I listen and thank them, explain I can't keep it secret and that I'll pass it to [designated contact], write down what they told me in their words with the date and time, pass it on the same day, and tell them it has been passed on. I don't ask anyone else about it."`,
           },
           check: [
             {
@@ -1467,14 +1539,14 @@ Name more than one contact, explain what happens and the limits of confidentiali
               options: [
                 "Ask members to raise any concerns about the organiser publicly in the group chat",
                 "Add a second named contact, ideally someone outside the group, and say either contact may be used",
-                "Remove the reporting path, since the group is too small to need one",
-                "Ask the organiser to look into the report about their own behaviour themselves, as fairly and openly as they possibly can",
+                "Remove the reporting path and handle any concerns informally within the group",
+                "Ask the organiser to look into the report about their own behaviour personally and tell the member the outcome",
               ],
               answer: 1,
               feedback: [
                 "Public reporting exposes everyone involved and deters people from speaking up.",
                 "Correct: an alternative contact means nobody is left with no safe way to report.",
-                "Small groups still need a way to raise concerns, and this member clearly has one.",
+                "Informal handling leaves no safe route when the concern is about someone in the group. Small groups still need a reporting path, and this member clearly has a concern.",
                 "Nobody should handle a report about their own behaviour.",
               ],
               explain: "Always name at least two contacts, so there is an alternative if one is involved.",
@@ -1483,17 +1555,17 @@ Name more than one contact, explain what happens and the limits of confidentiali
               type: "single",
               prompt: "A member reports a threat made by another member. What should a volunteer organiser do?",
               options: [
-                "Escalate immediately to the organisation's designated contact, record what they were told and not investigate it themselves",
+                "Escalate at once to the designated contact, record what they were told and not investigate",
                 "Give the other member a friendly private word, as the first step on the consequences ladder",
                 "Interview both members separately and gather any screenshots, so as to establish exactly what happened before telling anyone else",
-                "Put the issue to a group vote at the next session",
+                "Bring it to the whole group at the next session so members can agree a fair response together",
               ],
               answer: 0,
               feedback: [
                 "Correct: threats are serious and skip the ladder. Escalate, record and leave investigation to the designated people.",
                 "Serious harm can skip steps. A threat is not a minor slip.",
                 "Volunteers shouldn't investigate serious concerns; questioning people can make things worse.",
-                "Individual conduct, especially possible harm, is never decided by a group vote.",
+                "Individual conduct, especially possible harm, isn't decided by the group. Threats go straight to the designated contact.",
               ],
               explain: "Threats and possible harm go straight to the designated contact. Volunteers listen, record and pass on, and don't investigate.",
             },
@@ -1527,17 +1599,20 @@ Name more than one contact, explain what happens and the limits of confidentiali
 
 ## The Contributor Covenant
 
-The Contributor Covenant is a code of conduct widely used in open-source projects, and its structure works for many learning communities too. Version 2.1 has these sections:
+The Contributor Covenant is a code of conduct widely used in open-source projects, and its structure works for many learning communities too. The current version, 3.0, has these sections:
 
 | Section | What it covers |
 |---|---|
-| Our Pledge | The community's commitment to making participation harassment-free for everyone |
-| Our Standards | Examples of behaviour that contributes to a positive environment, and examples of unacceptable behaviour |
-| Enforcement Responsibilities | Who is responsible for clarifying and enforcing the standards |
-| Scope | That it applies in all community spaces, and when someone officially represents the community in public |
-| Enforcement | How to report, with a placeholder for your contact method, and a commitment to review reports promptly and fairly |
-| Enforcement Guidelines | Four levels of response: Correction, Warning, Temporary Ban and Permanent Ban |
-| Attribution | Where the text comes from |
+| Our Pledge | The community's commitment to being welcoming, safe and fair for everyone |
+| Encouraged Behaviors | Behaviour the community asks for, such as respecting different views, taking responsibility and repairing harm |
+| Restricted Behaviors | Concrete examples of unacceptable behaviour, such as harassment, character attacks, stereotyping, sexualisation, violating confidentiality and endangerment |
+| Other Restrictions | Further limits, such as impersonation and failing to credit sources |
+| Reporting an Issue | How to report, with a placeholder for your reporting method, and a commitment to handle reports privately and with care for safety and confidentiality |
+| Addressing and Repairing Harm | A ladder of responses: Warning, Temporarily Limited Activities, Temporary Suspension and Permanent Ban, with steps that can be skipped for serious harm |
+| Scope | That it applies in all community spaces, and when someone officially represents the community |
+| Attribution | Where the text comes from and its licence (CC BY-SA 4.0) |
+
+Version 3.0 builds repair into its ladder: each of the first three rungs pairs a consequence with examples of making amends, such as an apology, and the last says repair is no longer possible. In version 2.1, only the first rung mentions an apology. If you find a group using version 2.1, its sections and ladder names are different (Correction, Warning, Temporary Ban, Permanent Ban), but the parts are the same.
 
 Notice how closely this matches the previous two lessons: expected and unacceptable behaviour, scope, a reporting path and a consequences ladder. That is not a coincidence. These are the parts any working code needs.
 
@@ -1545,21 +1620,22 @@ Other well-known examples include the Mozilla Community Participation Guidelines
 
 ## How to adapt a code well
 
-1. **Read the whole thing first.** Understand what each section does before changing anything.
-2. **Fill in the placeholders.** The Contributor Covenant leaves the reporting contact method for you to complete. A code with an unfilled placeholder has no working reporting path.
-3. **Fit the scope to your spaces.** Name your actual channels, sessions and events.
-4. **Adjust the language, not the protections.** You might change "ban" to "removal from the group", or add a plain-language summary at the top. Don't delete protections because they seem unlikely to be needed.
-5. **Align with your organisation.** Add your designated safeguarding contact and any policies your host organisation requires.
-6. **Keep the attribution.** Keep the attribution section the code asks for, and note that you adapted it. Check the code's own website for its current terms of use.
-7. **Ratify it with the group.** Even an adopted code should go through your decision process, so members understand it and own it.
-8. **Link it from the agreement.** Keep the code and the study group agreement as separate documents that point to each other.
+1. **Check what already applies.** Before choosing a code, find out whether your host organisation already has one you must use or align with. If it does, start there.
+2. **Read the whole thing.** Understand what each section does before changing anything.
+3. **Fill in the placeholders.** The Contributor Covenant leaves the reporting method for you to complete (search the text for "[NOTE"). A code with an unfilled placeholder has no working reporting path.
+4. **Fit the scope to your spaces.** Name your actual channels, sessions and events.
+5. **Adjust the language, not the protections.** You might change "ban" to "removal from the group", or add a plain-language summary at the top. Don't delete protections because they seem unlikely to be needed.
+6. **Add your organisation's contacts.** Add your designated safeguarding contact and any policies your host organisation requires.
+7. **Keep the attribution.** Keep the attribution section the code asks for, and note that you adapted it. The Contributor Covenant is licensed under CC BY-SA 4.0; check the code's own website for its current terms.
+8. **Ratify it with the group.** Even an adopted code should go through your decision process, so members understand it and own it.
+9. **Link it from the agreement.** Keep the code and the study group agreement as separate documents that point to each other.
 
 If your group works on GitHub, its documentation explains how to add a code of conduct to a repository, including from a template.
 
 :::example Illustrative scenario: adapting for a university peer-learning group
 Ayesha, a fictional student leader, runs a peer-learning group for first-year engineering students. Her first attempt at guidelines is a list of six "don'ts" she wrote in an evening. A friend suggests the Contributor Covenant instead.
 
-Ayesha keeps its pledge, standards, enforcement guidelines and attribution. She fills in two contacts, herself and a staff adviser from the students' union, changes "ban" to "removal from the group", adds the university's own conduct policy and support services, and lists the group's spaces: weekly sessions, the group chat and the shared drive. She adds a five-line plain-language summary at the top. The group reads it together, raises one objection about the reporting form asking for names, which Ayesha makes optional, and ratifies it by consent.
+Ayesha keeps its pledge, its lists of encouraged and restricted behaviour, its ladder for addressing harm and its attribution. She fills in two contacts, herself and a staff adviser from the students' union, changes "ban" to "removal from the group", adds the university's own conduct policy and support services, and lists the group's spaces: weekly sessions, the group chat and the shared drive. She adds a five-line plain-language summary at the top. The group reads it together, raises one objection about the reporting form asking for names, which Ayesha makes optional, and ratifies it by consent.
 :::
 
 ## Template: adaptation checklist
@@ -1567,8 +1643,8 @@ Ayesha keeps its pledge, standards, enforcement guidelines and attribution. She 
 \`\`\`text
 Adapting [code name and version] for [group name]
 
-[ ] Read the full code and noted what each section does
 [ ] Checked whether our host organisation already has a code we must use
+[ ] Read the full code and noted what each section does
 [ ] Filled in every placeholder, especially the reporting contact method
 [ ] Named at least two contacts, one ideally outside the group
 [ ] Listed our actual spaces in the scope
@@ -1590,14 +1666,14 @@ Adapting [code name and version] for [group name]
 Adapt a well-tested code: fill its placeholders, fit its scope and language to your group, keep its protections and attribution, and ratify it together.
 :::`,
           keyTerms: [
-            { term: "Contributor Covenant", definition: "A widely used code of conduct template with standards, scope, enforcement guidelines and an attribution section." },
+            { term: "Contributor Covenant", definition: "A widely used code of conduct template (version 3.0 at the time of writing) with encouraged and restricted behaviour, a reporting section, a ladder for addressing harm, scope and attribution." },
             { term: "Attribution", definition: "A statement of where adapted text comes from, which many published codes ask you to keep." },
             { term: "Placeholder", definition: "A gap in a template, such as the reporting contact method, that must be filled in before the code works." },
           ],
           exercise: {
             type: "reflect",
             title: "Plan an adaptation",
-            prompt: `Choose a learning community you belong to or help run, or the fictional group from the capstone brief. Read the Contributor Covenant 2.1 (linked in this lesson's resources) in full.
+            prompt: `Choose a learning community you belong to or help run, or the fictional group from the capstone brief. Read the Contributor Covenant 3.0 (linked in this lesson's resources) in full.
 
 1. Does the community belong to a larger organisation with a code of conduct you should use instead, or align with? How would you find out?
 2. List the changes you would make to adapt the Covenant: placeholders to fill, scope to name, wording to adjust.
@@ -1608,7 +1684,7 @@ Adapt a well-tested code: fill its placeholders, fit its scope and language to y
 - **Checks for an existing organisational code or policy first**, and explains how to align with it.
 - **Fills every placeholder**, especially the reporting contact method, and names at least two contacts, ideally one outside the group.
 - **Lists the community's actual spaces** in the scope, including private messages and events if relevant.
-- **Adjusts wording without removing protections**, for example by changing "ban" to "removal" while keeping the enforcement levels.
+- **Adjusts wording without removing protections**, for example by changing "ban" to "removal" while keeping every rung of the ladder.
 - **Defends a protection that seems unnecessary**, such as the clause against retaliation, by explaining what could happen without it.
 - **Keeps the attribution** and notes that the code was adapted.
 - **Plans ratification with the group** using a named decision method, rather than simply announcing the code.`,
@@ -1621,7 +1697,7 @@ Adapt a well-tested code: fill its placeholders, fit its scope and language to y
                 "The enforcement guidelines for serious harassment",
                 "The study group agreement about purpose, preparation and roles",
                 "The list of unacceptable behaviour",
-                "The scope statement, written from a blank page without looking at how any published example defines it",
+                "The scope statement, drafted from a blank page",
               ],
               answer: 1,
               feedback: [
@@ -1655,11 +1731,11 @@ Adapt a well-tested code: fill its placeholders, fit its scope and language to y
           ],
           takeaways: [
             "Write the agreement in your own words, but adapt the code of conduct from a well-tested template.",
-            "The Contributor Covenant 2.1 covers a pledge, standards, enforcement responsibilities, scope, enforcement, four enforcement levels and attribution.",
+            "The Contributor Covenant 3.0 covers a pledge, encouraged and restricted behaviour, other restrictions, reporting, a four-rung ladder for addressing and repairing harm, scope and attribution.",
             "When adapting, fill placeholders, fit scope and wording, keep protections and attribution, align with your organisation and ratify together.",
           ],
           resources: [
-            { title: "Contributor Covenant 2.1", url: "https://www.contributor-covenant.org/version/2/1/code_of_conduct/", note: "The full text of the code discussed in this lesson" },
+            { title: "Contributor Covenant 3.0", url: "https://www.contributor-covenant.org/version/3/0/code_of_conduct/", note: "The full text of the code discussed in this lesson (current version, checked December 2026)" },
             { title: "Mozilla Community Participation Guidelines", url: "https://www.mozilla.org/en-US/about/governance/policies/participation/", note: "A longer, detailed example of community guidelines" },
             { title: "Your Code of Conduct (Open Source Guides)", url: "https://opensource.guide/code-of-conduct/", note: "Advice on choosing, adopting and enforcing a code" },
             { title: "Adding a code of conduct to your project (GitHub Docs)", url: "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/adding-a-code-of-conduct-to-your-project", note: "How to add a code of conduct to a GitHub repository" },
@@ -1676,14 +1752,14 @@ Adapt a well-tested code: fill its placeholders, fit its scope and language to y
               "Concrete examples of unacceptable behaviour, such as sharing someone's private information",
               "The preparation floor for each session",
               "Who to contact if you want to raise a concern about someone's behaviour",
-              "The scope, including private messages between members that arise from the group",
+              "How the group makes decisions, such as using consent to choose a meeting time",
             ],
-            answers: [0, 2, 3],
+            answers: [0, 2],
             feedback: [
               "Yes: unacceptable behaviour is core guidelines content.",
               "No: preparation is about how the group works together, so it belongs in the agreement.",
               "Yes: the reporting path is part of the guidelines.",
-              "Yes: scope says where the guidelines apply.",
+              "No: decision-making is about how the group works together, so it belongs in the agreement. Decisions about individual conduct are different and follow the reporting path.",
             ],
             explain: "Guidelines cover how members treat each other: behaviour, scope, reporting and consequences. The agreement covers how the group works.",
           },
@@ -1694,7 +1770,7 @@ Adapt a well-tested code: fill its placeholders, fit its scope and language to y
             prompt: "What should the organiser do?",
             options: [
               "Promise to keep it secret, because breaking a confidence would damage trust in the group",
-              "Investigate quietly first by asking a few trusted members what they have noticed, so as to be sure of the facts before deciding whether to pass it on",
+              "Ask a few trusted members quietly what they have noticed, to be sure before passing it on",
               "Explain kindly that they can't keep it secret, write down what was said, and pass it promptly to the designated safeguarding contact",
               "Confront the person the concern is about so that they can explain themselves",
             ],
@@ -1717,15 +1793,15 @@ Adapt a well-tested code: fill its placeholders, fit its scope and language to y
             type: "single",
             prompt: "Why should a reporting path name at least two contacts?",
             options: [
-              "So that the two contacts can vote on each report",
-              "So that reports are handled twice as quickly",
-              "So that there is an alternative if one contact is involved in the concern or is someone the member doesn't feel safe telling",
-              "Because codes of conduct for community groups are generally required by law to name two contacts, one of whom must be independent of the group",
+              "So that the two contacts can discuss each report and agree on a decision together",
+              "So that the two contacts can share the work of handling reports",
+              "So there is another option if one contact is involved or hard to approach",
+              "Because codes of conduct for community groups are generally required by law to name two contacts, one independent of the group",
             ],
             answer: 2,
             feedback: [
-              "Two contacts are about access, not voting.",
-              "Speed isn't the main reason; the point is that nobody is left without a safe person to tell.",
+              "Two contacts are about access, not joint decisions; serious concerns go to the designated contact anyway.",
+              "Sharing the workload isn't the main reason; the point is that nobody is left without a safe person to tell.",
               "Correct: an alternative contact means nobody is left with no safe route to report.",
               "This course doesn't make claims about legal requirements. The reason is practical safety.",
             ],
@@ -1743,10 +1819,10 @@ Adapt a well-tested code: fill its placeholders, fit its scope and language to y
               "A new study group wants a code of conduct. One member proposes writing one from scratch over the next month \"so it really feels like ours\".",
             prompt: "What is the best advice?",
             options: [
-              "Write it from scratch as proposed, because a borrowed code will never feel like the group's own",
-              "Skip the code entirely until a problem happens, then write one that addresses it",
-              "Copy a published code word for word, leaving every placeholder and example exactly as it is, so that none of its carefully tested and widely reviewed wording is lost",
-              "Adapt a well-tested code, filling in its placeholders and scope, and put the group's own voice into the agreement and a plain-language summary",
+              "Write it from scratch as proposed, because members feel ownership mainly of words they wrote themselves",
+              "Skip the code for now and write one once the first real problem shows what it needs to cover",
+              "Copy a published code word for word, leaving its placeholders, so none of its tested wording is lost",
+              "Adapt a tested code, fill its placeholders, and write the agreement in the group's own words",
             ],
             answer: 3,
             feedback: [
@@ -1875,9 +1951,9 @@ Introduce the agreement to newcomers with reasons and an invitation, review it o
               prompt: "What is the most useful step at the next review?",
               options: [
                 "Ask each member to sign a statement confirming they have read all three pages",
-                "Add a clause requiring everyone to reread the agreement every month",
+                "Add a clause requiring everyone to reread the agreement each month",
                 "Ask what can be removed or combined, and highlight the few norms that matter most in practice",
-                "Replace the agreement with a much longer, more formal code that covers every possible situation",
+                "Replace it with a longer, more formal code so that members have clearer rules covering more situations",
               ],
               answer: 2,
               feedback: [
@@ -1892,10 +1968,10 @@ Introduce the agreement to newcomers with reasons and an invitation, review it o
               type: "single",
               prompt: "Why should changes to the agreement go through the group's usual decision method?",
               options: [
-                "So that amendments stay legitimate and no single person can quietly rewrite the rules",
-                "Because amendments are only valid once every single member has signed the updated version of the agreement",
-                "So that the agreement changes as rarely as possible",
-                "Because the organiser is not allowed to propose changes",
+                "So amendments stay legitimate and no one person can quietly rewrite the rules",
+                "Because amendments are valid once each member has signed the updated version of the agreement",
+                "So that the agreement changes as rarely as possible and members can rely on it staying the same",
+                "Because proposals for change should come from members rather than from the organiser",
               ],
               answer: 0,
               feedback: [
@@ -1913,7 +1989,7 @@ Introduce the agreement to newcomers with reasons and an invitation, review it o
             "Amend through the group's decision method, keep a change note, and remove clauses as well as adding them.",
           ],
           resources: [
-            { title: "Retrospective (Wikipedia)", url: "https://en.wikipedia.org/wiki/Retrospective", note: "Background on retrospectives, the review format adapted in this lesson" },
+            { title: "The Scrum Guide: Sprint Retrospective", url: "https://scrumguides.org/scrum-guide.html", note: "The 2020 Scrum Guide's description of a team retrospective, the review format adapted in this lesson" },
           ],
         },
         {
@@ -1964,6 +2040,14 @@ Leaders breach agreements too. When an organiser breaks a norm, they should ackn
 In a fictional online accounting study group, Farid has missed his note-taking turn twice. Two members grumble to the facilitator, Chloé. Instead of raising it in the group chat, she messages Farid privately: "Hi Farid, can I check something? The rota had you down for notes the last two weeks and they didn't happen. Is the rota working for you?"
 
 Farid replies that he started a new job with evening shifts and assumed he'd been taken off the rota. Chloé swaps him to a role he can do asynchronously, tidying the notes the day after, and suggests the group add a line to the agreement about how to swap turns. Nobody's view of Farid has been damaged, and the agreement gets better.
+:::
+
+:::example Illustrative scenario: when the private word doesn't land
+Not every private word works. In a fictional evening coding group, Bram keeps interrupting newer members. The facilitator, Siobhan, messages him privately, names the behaviour and points to the "one person at a time" clause. Bram replies that he is "just being enthusiastic" and that newcomers need to toughen up. At the next session he interrupts twice more.
+
+The private word has been tried and rebuffed, so the same conversation again is unlikely to help. Before reading on, decide what Siobhan should do next, and who should decide it.
+
+One reasonable next step is the second rung of the ladder: a short written warning from the people the guidelines name, saying what happened, what must change and what will follow if it continues. Siobhan doesn't put it to a group vote.
 :::
 
 ## Template: a private word
@@ -2020,7 +2104,7 @@ Assume good intent, use light reminders in the moment, talk privately and early 
               options: [
                 "Stop the session and tell the member in front of everyone that their behaviour is unacceptable",
                 "Give a light, general reminder of the agreement and hand the turn back to the newer member, then talk privately afterwards if it continues",
-                "Say nothing during the session to avoid any awkwardness for either member, then raise it as a general issue at the next scheduled review in three months",
+                "Say nothing during the session to avoid awkwardness, then raise it at the next scheduled review",
                 "Report the member through the guidelines' reporting path straight away",
               ],
               answer: 1,
@@ -2112,7 +2196,7 @@ Try to answer these from memory before looking back.
 5. What does a facilitator do, and what is a facilitator not?
 6. How does consent decision-making differ from consensus and from majority voting?
 7. What five things should a reporting path tell a worried member?
-8. Name the four enforcement levels in the Contributor Covenant 2.1.
+8. Name the four rungs of the Contributor Covenant 3.0 ladder for addressing harm.
 9. What are three good triggers for an early review?
 10. What makes a private word about a breach kind and effective?
 
@@ -2183,10 +2267,10 @@ Ratified by [method] on [date]. Next review: [date].
                 "A group has a well-written agreement and code of conduct, adopted a year ago. Membership has almost completely changed since then, and newer members have never been asked about either document.",
               prompt: "What would you prioritise?",
               options: [
-                "Ask every newer member to confirm in writing that they accept both documents unchanged",
-                "Leave both documents as they are, because they were well written and properly ratified",
-                "Have the organisers rewrite both documents from scratch on their own, without the newer members, so that everything is ready before the next term",
-                "Hold a review that includes the newer members, walk them through the key points and amend through the group's decision method",
+                "Ask each newer member to confirm in writing that they accept both documents unchanged",
+                "Leave both documents exactly as last year's members wrote and ratified them",
+                "Have the organisers rewrite both documents from scratch over the break, without involving the newer members",
+                "Review both documents with the newer members and amend them through the usual method",
               ],
               answer: 3,
               feedback: [
@@ -2202,16 +2286,16 @@ Ratified by [method] on [date]. Next review: [date].
               prompt: "Which thread runs through every module of this course?",
               options: [
                 "Norms that members choose and review together are more likely to be lived",
-                "The organiser should write all of the group's rules alone and be the only person who enforces them",
-                "A longer agreement is a stronger agreement",
-                "Group votes should decide every conduct concern",
+                "Organisers should write the group's rules and enforce them, so members can focus on learning",
+                "A well-drafted agreement, once ratified, should stay fixed for the life of the group",
+                "Group votes are the fairest way to settle the group's decisions, including conduct concerns",
               ],
               answer: 0,
               feedback: [
                 "Correct: shared ownership is a thread from drafting through ratification to review.",
                 "Organisers can propose, but agreements work best when members shape them together.",
-                "Long agreements tend to go unread. Choose and prune.",
-                "Conduct concerns follow the reporting path and designated people, not a vote.",
+                "Agreements are reviewed and amended as the group changes, especially when new members join. Fixing them in place loses the shared ownership the course is about.",
+                "Votes suit some decisions, but conduct concerns follow the reporting path and designated people, not a vote.",
               ],
               explain: "Shared ownership, psychological safety, and proportion and safety run through the whole course.",
             },
@@ -2235,7 +2319,7 @@ Ratified by [method] on [date]. Next review: [date].
               "Send nothing, and let the newcomer pick up the norms by watching",
               "Send the agreement after the welcome, highlight three key points with reasons, invite questions and tell them when the next review is",
               "Ask the newcomer to rewrite the agreement on their own so that it suits them",
-              "Make the newcomer observe silently for a month before they are allowed to read the agreement, so that they learn how the group really works before they see what it has written down",
+              "Ask the newcomer to observe silently for a month before reading the agreement, to see how the group really works",
             ],
             answer: 1,
             feedback: [
@@ -2252,14 +2336,14 @@ Ratified by [method] on [date]. Next review: [date].
             options: [
               "The group moves from meeting in person to meeting online",
               "Several new members join at once",
-              "A member mentions they enjoyed last week's session",
+              "One member finds a clause slightly inconvenient for them this week",
               "A clause is repeatedly ignored by most members",
             ],
             answers: [0, 1, 3],
             feedback: [
               "Yes: a change of format often makes attendance, roles and channels clauses out of date.",
               "Yes: new members need a say, and the group may return to storming.",
-              "No: positive feedback is welcome but doesn't signal that the agreement needs changing.",
+              "No: one person's passing inconvenience can be raised at the scheduled review; it doesn't signal that the agreement has stopped fitting the group.",
               "Yes: a widely ignored clause is usually unrealistic or no longer valued.",
             ],
             explain: "Changes of format or membership, repeated non-compliance, incidents and changes of purpose are all good triggers.",
@@ -2289,14 +2373,14 @@ Ratified by [method] on [date]. Next review: [date].
               "Carry on, since organisers need to keep sessions moving",
               "Apologise to the member privately after the session, so as not to draw any extra attention to it",
               "Acknowledge it briefly and openly, apologise and hand the turn back",
-              "Change the agreement so that it no longer covers interruptions",
+              "Make a note to remind everyone about interruptions at the next review",
             ],
             answer: 2,
             feedback: [
               "Ignoring it tells everyone that the agreement doesn't apply to leaders.",
               "A private apology is kind, but the interruption was public, and an open acknowledgement shows the agreement applies to everyone.",
               "Correct: a brief, open acknowledgement shows the agreement is real for leaders too.",
-              "Changing the rules to suit the organiser undermines the agreement entirely.",
+              "A general reminder later avoids owning the breach. Acknowledging it openly now shows the agreement applies to leaders too.",
             ],
             explain: "Leaders modelling the agreement, including owning their own breaches, is one of the strongest signals that it is real.",
           },
@@ -2344,6 +2428,8 @@ Ratified by [method] on [date]. Next review: [date].
 
 **Draft the agreement with members, not for them.** Run a drafting session with the real group, or a clearly labelled role-play with at least three people playing members. Use the drafting session plan and a decision method from Module 2.
 
+**Working on your own?** If you have no group and can't gather three people, use the solo route. Write a clearly labelled, scripted role-play transcript of the drafting session and the consent round, giving at least three fictional members different needs (for example a shift worker, a nervous beginner and a confident regular) and at least one reasoned objection that changes the draft. Then recruit one peer, such as a friend or a classmate on another course, to play their parts in the "Newcomer read-through" and "Report about a contact" tests. Run the other tests on paper, writing what each person does and says. The solo route meets every requirement as long as the transcript shows how members' input changed the pack.
+
 **Ratify and test it.** Ratify the pack using your chosen decision method, then run the test cases below and revise. Don't include anyone's private details in your pack, and if your group involves young people or sits inside an organisation, align with that organisation's policies and name its designated contact. This course is not legal advice.`,
     requirements: [
       "A norm-spotting note identifies at least four current implicit norms, says who each helps or hinders, and names the norms the agreement must make explicit",
@@ -2373,7 +2459,7 @@ Ratified by [method] on [date]. Next review: [date].
         title: "Draft the study group agreement together",
         description: "Run a drafting session with members or a labelled role-play: purpose, gather, cluster, draft, read and test. Cover attendance, preparation, roles, channels and the decision method.",
         checks: [
-          "The agreement was drafted with at least three people taking part, not by you alone",
+          "The agreement was drafted with at least three people taking part, or, on the solo route, through a labelled scripted role-play with at least three fictional members",
           "Every clause passes the specificity test and is realistic for a hard week",
           "At least three clauses are written as permissions",
         ],
@@ -2381,7 +2467,7 @@ Ratified by [method] on [date]. Next review: [date].
       {
         id: "write-the-guidelines",
         title: "Adapt community guidelines, the reporting path and the consequences ladder",
-        description: "Check for an existing organisational code, then adapt a published code such as the Contributor Covenant 2.1 using the adaptation checklist from Module 3. Write the reporting path and consequences ladder.",
+        description: "Check for an existing organisational code, then adapt a published code such as the Contributor Covenant 3.0 using the adaptation checklist from Module 3. Write the reporting path and consequences ladder.",
         checks: [
           "Every placeholder in the adapted code is filled in, and its attribution is kept",
           "The reporting path names two contacts and the designated safeguarding contact, and explains confidentiality limits",
@@ -2486,7 +2572,7 @@ Ratified by [method] on [date]. Next review: [date].
         },
       },
     ],
-    estimatedMinutes: 180,
+    estimatedMinutes: 480,
     stretch: [
       "Run the first scheduled review with the real group a month after adoption, and record what changed and why",
       "Write a one-page plain-language or translated summary of the guidelines with a member who speaks another language, and test it with a newcomer",
@@ -2504,7 +2590,7 @@ Ratified by [method] on [date]. Next review: [date].
         options: [
           "The newcomers weren't serious enough about preparing for the exam",
           "An implicit norm that newcomers couldn't see; the group should decide whether to keep it and, if so, make it explicit",
-          "That silent working is always better for learning than discussion, so the group should enforce the first silent hour more strictly",
+          "That silent working suits exam practice, so regulars should enforce the silent first hour more firmly with newcomers",
           "That the group is in the performing stage and doesn't need an agreement",
         ],
         answer: 1,
@@ -2520,17 +2606,17 @@ Ratified by [method] on [date]. Next review: [date].
         type: "single",
         prompt: "A group has been meeting for eight weeks. Roles rotate smoothly, members share leadership and the agreement is rarely mentioned. What does the agreement most need now?",
         options: [
-          "A complete rewrite, since nobody refers to it",
-          "Stricter enforcement, so that members start referring to it again",
+          "A complete rewrite by the current members, starting from a blank page",
+          "Stricter enforcement, with a reminder of the agreement at the start of every session",
           "Light maintenance, such as revisiting it when someone new joins and at the scheduled review",
-          "Nothing at all, ever again, because once a group reaches performing it has finished developing and cannot go back",
+          "Retiring it altogether and relying on the habits members have built over the past eight weeks",
         ],
         answer: 2,
         feedback: [
-          "An agreement that fades into the background while things work is often a sign of success, not failure.",
-          "Enforcement isn't needed when the norms are being lived.",
+          "Nothing needs rewriting: an agreement that fades into the background while things work is a sign of success, not failure.",
+          "Reminders and enforcement aren't needed when the norms are being lived; the agreement fading into the background is a good sign.",
           "Correct: a performing group needs light upkeep, especially when membership changes.",
-          "Groups loop back when things change, so the agreement still needs reviews and newcomer introductions.",
+          "A performing group still loops back when things change, so the agreement still needs reviews and introductions for newcomers.",
         ],
         explain: "In a performing group the agreement fades into the background; keep it maintained for newcomers and reviews.",
       },
@@ -2566,8 +2652,8 @@ Ratified by [method] on [date]. Next review: [date].
         options: [
           "Keep it, and add that members who don't complete the problems should sit out the session",
           "Replace it with a preparation floor almost everyone can manage in a hard week, usual and extra levels, and permission to come anyway",
-          "Delete it and never mention preparation, so that nobody feels any pressure at all",
-          "Keep it as written, but enforce it only for those members who don't have shift work, caring duties or other commitments that get in the way",
+          "Delete it and leave preparation out of the agreement, so nobody feels pressured",
+          "Keep it, but enforce it just for members without shift work or caring duties",
         ],
         answer: 1,
         feedback: [
@@ -2584,7 +2670,7 @@ Ratified by [method] on [date]. Next review: [date].
         options: [
           "The facilitator guides the process, sharing turns and keeping the session on purpose, without needing to be the expert",
           "The facilitator is whichever member knows the material best, and their job is to teach it clearly to everyone else in the group",
-          "The facilitator decides alone when every discussion ends",
+          "The facilitator decides alone when each discussion ends",
           "The facilitator records everything that is said in the session",
         ],
         answer: 0,
@@ -2602,15 +2688,15 @@ Ratified by [method] on [date]. Next review: [date].
           "A ten-person online group needs to agree which weekly time to meet. Members are spread across five time zones, and the largest cluster is in one region.",
         prompt: "Which decision method fits best, and why?",
         options: [
-          "Majority vote, because it is quick and the largest cluster deserves the most say",
-          "Let the organiser choose, because group decisions on times never work",
-          "Consent, because the proposal can be amended until nobody has a reasoned objection that it would exclude them",
+          "Majority vote, because it is quick, transparent and gives the largest cluster the most say",
+          "Let the organiser choose, since they can see everyone's availability",
+          "Consent, so the time is amended until nobody has a reasoned objection that it excludes them",
           "Consensus with no fallback, continuing to discuss for as long as it takes until everyone's favourite time turns out to be the same",
         ],
         answer: 2,
         feedback: [
           "A majority could pick a time that makes it impossible for others to attend at all.",
-          "Imposing a time ignores the people it would exclude.",
+          "Imposing a time ignores the people it would exclude, and they get no chance to object.",
           "Correct: consent protects people from being excluded while allowing a \"good enough for now\" decision.",
           "Waiting for everyone's favourite time to match may never end, and quieter members may give in.",
         ],
@@ -2620,17 +2706,19 @@ Ratified by [method] on [date]. Next review: [date].
         type: "multi",
         prompt: "Which of these should a good reporting path tell members? Select all that apply.",
         options: [
-          "The names of members who have been reported in the past",
+          "That reports are reviewed by the whole group before any action is taken",
           "At least two people they can tell, so there is an alternative if one is involved",
           "What happens after a report and roughly when they will hear back",
           "That concerns about possible harm will be passed to the designated contact, so total secrecy can't be promised",
+          "That they should collect evidence, such as screenshots, before they report",
         ],
         answers: [1, 2, 3],
         feedback: [
-          "No: past reports are confidential and must never be published.",
+          "No: reports go privately to the named contacts, not to the group. Group review would expose both people and put members off reporting.",
           "Yes: an alternative contact means nobody is left without a safe person to tell.",
           "Yes: knowing what happens next makes people more willing to report.",
           "Yes: being honest about the limits of confidentiality builds trust and keeps people safe.",
+          "No: asking for evidence first raises the bar to reporting. Members report what they experienced; gathering evidence is for the designated people.",
         ],
         explain: "A reporting path names more than one contact, explains next steps and is honest about confidentiality limits.",
       },
@@ -2640,9 +2728,9 @@ Ratified by [method] on [date]. Next review: [date].
           "A volunteer starts a coding club at a secondary school. They plan to write a brand-new code of conduct from scratch over the summer.",
         prompt: "What should they check first?",
         options: [
-          "Whether the school already has a code of conduct and safeguarding policy the club must follow and align with",
+          "Whether the school already has a code of conduct and safeguarding policy the club must follow",
           "Whether a longer code would make the club look more professional",
-          "Whether the students would like to vote on each consequence for misbehaviour",
+          "Whether the students would like to vote on each consequence for misbehaviour, to build ownership",
           "Whether they could skip having a reporting path for now, since the club is small and everyone already knows the volunteer well",
         ],
         answer: 0,
@@ -2659,17 +2747,17 @@ Ratified by [method] on [date]. Next review: [date].
         prompt: "Which response best fits a graduated consequences ladder?",
         scenario: "An illustrative scenario: in a study group that has adopted guidelines based on the Contributor Covenant, Marek, a fictional member, posts a sarcastic comment mocking another member's question. It is the first time anyone has raised a concern about him, nobody was threatened, and the member who was mocked has told an organiser it upset them.",
         options: [
-          "Remove Marek from the group straight away, so that everyone sees the guidelines are taken seriously",
+          "Remove Marek from the group straight away and announce the decision to everyone",
           "A private word naming the behaviour, its impact and the expectation, noted in case it recurs",
           "Ask the whole group to vote at the next session on what should happen to Marek and how long it should last",
-          "Do nothing, because a single sarcastic comment is too minor for the guidelines to apply",
+          "Do nothing for now and wait to see whether Marek mocks anyone again",
         ],
         answer: 1,
         feedback: [
           "Removal is for serious or repeated harm. Jumping to it for a first, low-harm breach makes the ladder feel arbitrary and discourages people from reporting.",
           "Correct: a first, low-harm breach usually starts at the lowest rung, a private correction that is specific about behaviour, impact and expectation, recorded so that a repeat can move up the ladder.",
           "Public votes turn a conduct matter into a trial, expose both people and are not how codes such as the Contributor Covenant handle enforcement.",
-          "The guidelines cover mocking other members, and the person affected has raised it. Ignoring it tells everyone watching that the guidelines are not enforced.",
+          "Waiting is not a rung on the ladder. The guidelines cover mocking other members, and the person affected has raised it; ignoring it tells everyone watching that the guidelines are not enforced.",
         ],
         explain: "A consequences ladder matches the response to the harm and the history. A first, low-harm breach starts with a private, specific correction, and repeated or serious behaviour moves up through warnings, temporary removal and permanent removal. Anything involving risk of harm goes straight to the designated contact.",
       },
@@ -2680,11 +2768,9 @@ Ratified by [method] on [date]. Next review: [date].
           "Check whether your host organisation already has a code you must use or align with",
           "Read the whole published code and note what each section does",
           "Fill in every placeholder, including at least two reporting contacts",
-          "Fit the scope and wording to your group without removing protections",
-          "Keep the attribution and note that you adapted it",
           "Ratify the adapted code with the group and set a review date",
         ],
-        explain: "Check what already applies, understand the code before changing it, make it work (contacts and scope), keep its protections and attribution, then adopt it together.",
+        explain: "Each step depends on the one before. Checking what already applies comes first, because the host organisation's code may replace or constrain the one you adapt. You read the chosen code before filling it in, so you know what each placeholder is for. The group can only ratify a code once its placeholders are filled, because an unfilled contact means no working reporting path. Fitting the scope and keeping the attribution happen alongside filling it in.",
       },
       {
         type: "scenario",
@@ -2692,10 +2778,10 @@ Ratified by [method] on [date]. Next review: [date].
           "A regular member has started arriving twenty minutes late every week and chatting loudly when they arrive. Others are getting irritated, but nobody has said anything yet.",
         prompt: "What is the best first step?",
         options: [
-          "Raise it in the main group chat, so that everyone can share how they feel about lateness and agree a fair response together",
-          "Report the member through the guidelines' reporting path",
-          "Wait to see whether it continues until the end of term",
-          "Have a private, curious conversation soon, pointing to the agreement and asking whether something has changed for them",
+          "Raise it in the main group chat and invite everyone to share how they feel about lateness",
+          "Report the member through the guidelines' reporting path as a formal conduct matter",
+          "Wait to see whether it continues until the end of term before saying anything to them",
+          "Talk privately and soon, mention the agreement and ask whether something has changed",
         ],
         answer: 3,
         feedback: [

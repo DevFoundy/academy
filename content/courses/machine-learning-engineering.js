@@ -417,14 +417,14 @@ print(round(cohens_kappa(a, b), 3))
               prompt: "Two annotators agree on 95% of items, and both label about 95% of items as \"normal\". What does this tell you about label quality?",
               options: [
                 "Quality is high: 95% agreement is excellent for any labelling task and needs no further checks",
-                "Very little until you correct for chance, which could put kappa near zero",
+                "Very little until you correct for chance: kappa is only about 0.47",
                 "The guideline is too strict and is pushing annotators towards the majority label on nearly every item",
                 "The annotators must have copied each other",
               ],
               answer: 1,
               feedback: [
                 "Raw agreement is inflated when one label dominates. Two people who say \"normal\" almost always will agree often by chance alone.",
-                "Correct. With both at 95% \"normal\", chance agreement is about 0.95 × 0.95 + 0.05 × 0.05 = 0.905, so 95% observed agreement is only modestly above chance.",
+                "Correct. With both at 95% \"normal\", chance agreement is about 0.95 × 0.95 + 0.05 × 0.05 = 0.905, so kappa is (0.95 − 0.905) / (1 − 0.905) ≈ 0.47, far less impressive than 95%.",
                 "Nothing here points to the guideline being too strict; the issue is how agreement is measured.",
                 "High agreement on an imbalanced task is expected by chance and is no evidence of copying.",
               ],
@@ -3208,17 +3208,17 @@ print(bootstrap_interval(outcomes, 1000, seed=0))
           check: [
             {
               type: "single",
-              prompt: "Model A scores 0.912 and model B 0.905 on the same 200-case test set. What is the most accurate statement?",
+              prompt: "Model A scores 0.915 accuracy and model B 0.905 on the same 200-case test set. What is the most accurate statement?",
               options: [
-                "A is better, by 0.007",
+                "A is better, by 0.010",
                 "It may be noise: bootstrap an interval for the paired difference",
                 "B is better: a lower score usually means a model is less likely to overfit",
                 "The scores cannot be compared",
               ],
               answer: 1,
               feedback: [
-                "A single 200-case test set cannot separate models that differ by 0.007 without an uncertainty estimate.",
-                "Correct. 0.007 of 200 cases is 1 or 2 cases. A paired bootstrap of the difference shows whether that is distinguishable from zero.",
+                "A single 200-case test set cannot separate models that differ by 0.010 without an uncertainty estimate.",
+                "Correct. 0.010 of 200 cases is 2 cases. A paired bootstrap of the difference shows whether that is distinguishable from zero.",
                 "Nothing in the scores says B overfits less.",
                 "They can be compared on the same test set; the comparison just needs an uncertainty estimate.",
               ],

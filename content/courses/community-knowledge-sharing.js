@@ -129,6 +129,8 @@ Most learning communities now run on chat: a group chat, a forum, a server with 
 
 Messages scroll away. Search often works only on exact words, so a newcomer who types "setup" won't find the thread titled "install help". Answers sit inside long conversations with jokes and corrections around them, so even when you find the thread you must read all of it to work out the final answer. Some of the best answers are sent in private messages and are never seen by anyone else. And an answer that was right in March may be wrong by September, with nothing to warn the reader.
 
+Some free plans also hide or delete older messages, so check your platform's retention settings before you rely on its history.
+
 None of this is anyone's fault. Chat was not designed to be a library.
 
 ## The hidden costs
@@ -159,7 +161,7 @@ Keiko, a fictional teaching assistant on a twelve-week coding bootcamp, notices 
 
 The log shows something she had not expected. The submission instructions already exist, in the course handbook, but they are on page fourteen under the heading "Assessment logistics". Nobody looks there. The recordings question has no written answer at all, and the database answer exists only in a thread from the previous cohort.
 
-She fixes the three gaps differently: a pinned "How do I submit my project?" link for the unfindable one, a new short entry for the missing one, and an updated, dated version of the old thread for the third. The Monday questions drop to the occasional genuinely new one.
+She fixes the three gaps differently: a pinned "How do I submit my project?" link for the unfindable one, a new short entry for the missing one, and an updated, dated version of the old thread for the third. The Monday questions drop to the occasional genuinely new one. One fix doesn't hold at first: the pinned link drops out of view whenever someone pins a newer message, and the submission question returns until Keiko adds the link to the channel description as well.
 :::
 
 ## Template: a repeated question log
@@ -188,17 +190,30 @@ A repeated question means the answer is missing, unfindable, untrusted or unclea
             { term: "Knowledge gap", definition: "A specific reason a member cannot get an answer from shared knowledge: it is missing, unfindable, untrusted or unclear." },
           ],
           exercise: {
-            type: "match",
-            title: "Diagnose the gap",
-            prompt: "Each situation below comes from a learning community's question log. Match each one to the knowledge gap it most clearly shows.",
-            pairs: [
-              ["Nobody can remember ever writing down how to get a library guest pass", "Missing: the answer has never been recorded"],
-              ["The answer is in the handbook under \"Assessment logistics\", but members search for \"submit\"", "Unfindable: the answer exists but not where or as people look for it"],
-              ["Members ignore the setup guide because they suspect it is out of date", "Untrusted: the answer exists but readers doubt it is current"],
-              ["People read the entry on pull requests and then still ask how to do it", "Unclear: readers find the answer but cannot follow it"],
-            ],
-            explain:
-              "Each gap needs a different fix. Missing answers need writing; unfindable ones need renaming or linking; untrusted ones need checking and dating; unclear ones need rewriting or examples.",
+            type: "reflect",
+            title: "Diagnose and fix the gap",
+            prompt: `Here are six rows from a study group's repeated-question log. For each row, name the gap (missing, unfindable, untrusted or unclear), say what evidence in the row points to it, and write the one fix you would make first.
+
+1. "Where do we get a library guest pass?" Nobody remembers it ever being written down.
+2. "How do I submit my project?" The answer is in the handbook under "Assessment logistics".
+3. "Is the setup guide still right?" Members skip the guide and ask in chat instead.
+4. "How do I open a pull request?" Members read the entry, then still ask.
+5. "What time is the Thursday session?" The time appears in four places, two of them wrong.
+6. "Can I bring a friend?" Asked twice; the answer is in a pinned message from last year.`,
+            guidance: `A strong answer:
+
+- **Uses the evidence in each row**, not just a label: "nobody remembers writing it" points to missing; "in the handbook under a different heading" points to unfindable.
+- **Matches the fix to the gap**: write what is missing; rename, retitle or link what is unfindable; check and date what is untrusted; rewrite or add an example where it is unclear.
+- **Notices mixed cases**, such as row 5, where duplicates make the answer untrusted and the fix is one home for the fact.
+
+Model answer (one way to do it):
+
+1. Missing (no record exists). Write a short FAQ entry with the steps, in the asker's words.
+2. Unfindable (exists, wrong words and place). Retitle it "How do I submit my project?", add "submit" phrasings and link it from the start-here page.
+3. Untrusted (people avoid it). Review the guide, fix what is wrong and show a last-reviewed date and owner.
+4. Unclear (found but not followed). Rewrite with numbered steps and one worked example, then watch someone use it.
+5. Untrusted because of copies. Make the schedule page the single home and replace the other copies with links.
+6. Unfindable (buried in an old pin). Harvest it into an FAQ entry with a review date, and update the pin to link to it.`,
           },
           check: [
             {
@@ -207,15 +222,15 @@ A repeated question means the answer is missing, unfindable, untrusted or unclea
                 "In a university study group's chat, a member posts: \"Third time this week someone has asked where the past papers are. Can we just pin a message telling people to search before they ask?\"",
               prompt: "What is the most useful response?",
               options: [
-                "Agree, and add that repeat questions will be deleted so that the channel stays tidy",
-                "Agree that searching first is a reasonable rule, since the answer is already somewhere in the chat history and people only need to look for it properly before they post",
+                "Agree, and add that repeat questions will be deleted from the channel from now on",
+                "Agree, and ask everyone to search the chat history before posting a question",
                 "Suggest checking whether the past-papers answer exists and where, then pinning or linking it in the words people actually use",
-                "Suggest the member answers each question privately so that the channel stays quiet",
+                "Suggest the member answers each repeat question privately by direct message",
               ],
               answer: 2,
               feedback: [
                 "Deleting questions punishes the people the community most needs to help, and it teaches newcomers that asking is risky.",
-                "If searching worked, people would already have found it. The repeats suggest the answer is missing or hard to find.",
+                "If searching worked, people would already have found it. The repeats suggest the answer is missing or hard to find, so a search rule puts the burden on askers.",
                 "Correct: the repeats point to a gap. Find out whether the answer is missing or unfindable, then fix that.",
                 "Private answers are invisible to everyone else, so the question will keep coming back.",
               ],
@@ -225,17 +240,17 @@ A repeated question means the answer is missing, unfindable, untrusted or unclea
               type: "single",
               prompt: "Why is a busy group chat, on its own, a poor place to keep a community's knowledge?",
               options: [
-                "Because chat platforms delete all messages after a short time",
-                "Because answers scroll away, search depends on exact words, and nothing warns readers when an old answer has gone out of date",
-                "Because people are less honest in chat than in documents",
-                "Because chat answers are always less accurate than carefully written guides, which several people check before anything is published",
+                "Because chat platforms delete old messages, so the answers are soon lost",
+                "Because answers scroll away, search needs exact words, and nothing flags an outdated answer",
+                "Because chat answers come from peers rather than experts, so readers have no reason to trust them",
+                "Because chat answers are less accurate than written guides, which several people check before publishing",
               ],
               answer: 1,
               feedback: [
-                "Many platforms keep messages for a long time. The problem is finding and trusting them, not deletion.",
+                "Not all platforms delete messages quickly, though some free plans hide or remove older history. The deeper problem is that even kept answers are hard to find and may silently go stale.",
                 "Correct: chat is built for the present conversation, not for finding and trusting answers later.",
-                "There is no reason to think people are less honest in chat.",
-                "Chat answers can be excellent. The problem is that they are hard to find and may silently go stale.",
+                "Peers often give excellent answers. The problem is not who answered but that the answer is hard to find later and nothing shows whether it is still true.",
+                "Chat answers can be just as accurate. The problem is that they are hard to find and may silently go stale.",
               ],
               explain: "Chat is good for now and poor at remembering: answers scroll away, are hard to search and are buried in conversation.",
             },
@@ -294,7 +309,7 @@ The aim is not to make experts less important. It is to make the community less 
 4. **Keep shared access.** Accounts, passwords and admin rights are held by at least two trusted people through the platform's own sharing features, never by posting passwords in documents.
 5. **Celebrate handovers.** Thank people publicly for teaching a task, not only for doing it.
 
-Raising the bus factor from one to two is usually the biggest single improvement. Going from two to three matters less.
+As a rule of thumb, raising the bus factor from one to two is the biggest single improvement. Going from two to three matters less.
 
 :::example Illustrative scenario: Rafael and the release checklist
 Rafael, a fictional volunteer, has published every release of a small open-source teaching library for three years. Only he knows the order of the steps, which account the package is published from and what to check afterwards. When he mentions he will be offline for a month, the other contributors realise nobody else can publish the fix that a teacher has been waiting for.
@@ -347,7 +362,20 @@ Find the tasks and topics that only one person knows, and get each to at least t
 - **Prioritises by impact**, explaining what would actually stop or go wrong for members if the knowledge were lost.
 - **Proposes concrete methods** such as pairing on the next occurrence, writing while answering, rotating the task or sharing access through the platform.
 - **Is respectful of the expert**, framing the conversation as making the community less fragile and easing their load, not as a criticism.
-- **Keeps security in mind**, never suggesting that passwords be written into shared notes.`,
+- **Keeps security in mind**, never suggesting that passwords be written into shared notes.
+
+Worked example (a library coding club, shortened):
+
+| Task or topic | Who can do or explain it | Written down? |
+|---|---|---|
+| Booking the room | Priya | No |
+| Resetting student accounts | Mr Okafor | No |
+| Running a session | Priya, Tom, Ade | Yes, session guide |
+| Why we meet on Tuesdays | Priya | No |
+| Posting session notes | Rotating note-taker | Yes, template |
+| Ordering the end-of-year prizes | Tom | Partly, an old email |
+
+Bus factor of one: booking, account resets, why Tuesdays, prizes. Highest impact: account resets (no session can start without them) and booking (losing the room stops everything). Plan: Ade does the next two resets alongside Mr Okafor, writes the steps as they go and gets her own admin access; Tom books the room with Priya next month and adds the steps to the how-to guides. Raise it with each person as a favour to the club, not a criticism: "If you were ill, could someone else do this?"`,
           },
           check: [
             {
@@ -356,17 +384,17 @@ Find the tasks and topics that only one person knows, and get each to at least t
                 "A school coding club's teacher-sponsor, Mr Okafor, is the only person who knows how to reset student accounts on the practice platform. He is going on a term-long secondment next month.",
               prompt: "Which plan best raises the bus factor for this task?",
               options: [
-                "Ask Mr Okafor to put his administrator password in the club's shared notes so anyone can use it",
-                "Ask Mr Okafor to write a full manual of everything he knows about the club, the platform and its settings before he leaves, so that nothing is lost while he is away",
-                "Have a colleague do the next few resets alongside him, write the steps down as they go, and give the colleague their own administrator access",
-                "Tell students to avoid needing resets while he is away",
+                "Ask Mr Okafor to put his administrator password in the club's shared notes so a colleague can log in as him",
+                "Ask Mr Okafor to write a full manual of everything he knows about the club and the platform before he leaves",
+                "Have a colleague do the next resets with him, writing steps as they go, and give them their own access",
+                "Ask Mr Okafor to stay reachable by email during his secondment so he can talk someone through each reset",
               ],
               answer: 2,
               feedback: [
-                "Sharing a password in notes creates a security risk. Give a second person their own access through the platform.",
+                "Sharing a password in notes creates a security risk, and the colleague still has no access of their own. Give a second person their own access through the platform.",
                 "A full manual is a huge job with little time left. Focus on the high-risk task and learn it by doing it together.",
                 "Correct: pairing, writing as you go and shared access move the task from one person to two.",
-                "This ignores the risk rather than reducing it. Students will still need resets.",
+                "Remote help keeps him as the only route in: every reset waits for him, he may be busy on secondment, and nobody else learns the task.",
               ],
               explain: "Raise the bus factor for the high-risk task by pairing, writing it down during real use and giving a second person proper access.",
             },
@@ -374,17 +402,17 @@ Find the tasks and topics that only one person knows, and get each to at least t
               type: "single",
               prompt: "Why does a bus factor of one matter even if the expert has no plans to leave?",
               options: [
-                "Because experts are usually unreliable",
+                "Because experts tend to give inconsistent answers to the same question",
                 "Because everyone waits for that person, they can become overloaded, and nobody else can question or improve what they alone understand",
-                "Because communities should not have experts",
-                "Because written documentation is always better than asking a person, so a community that relies on asking people is doing something wrong",
+                "Because an expert's answers are usually too advanced for newcomers to follow",
+                "Because documents are more dependable than people, so the community should rely on documents instead",
               ],
               answer: 1,
               feedback: [
-                "The issue is not reliability. Even the most reliable person has holidays, busy weeks and limits.",
+                "The issue is not consistency. Even the most consistent expert becomes a bottleneck: everyone waits for them, they get overloaded and nobody else can check their thinking.",
                 "Correct: concentration creates bottlenecks, overload and hidden decisions, not only risk on departure.",
-                "Experts are valuable. The aim is to spread their knowledge, not remove them.",
-                "Asking a person is often best. The risk is when only one person can be asked.",
+                "Many experts explain well. The problem is depending on one person, not how they explain: the aim is to spread their knowledge.",
+                "Asking a person is often the best way to learn. The risk is when only one person can be asked, not asking people as such.",
               ],
               explain: "Knowledge concentration causes waiting, overload and decisions nobody else can examine, long before anyone leaves.",
             },
@@ -413,13 +441,13 @@ Find the tasks and topics that only one person knows, and get each to at least t
 
 **Explicit knowledge** can be expressed in words, numbers or diagrams and passed on in that form. Schedules, setup steps, room bookings, reading lists and decisions all fall here. If you write it down clearly, someone else can use it.
 
-**Tacit knowledge** is know-how that people use without being able to fully explain. The philosopher and chemist Michael Polanyi argued that we know more than we can tell: a cyclist cannot list the adjustments that keep them upright, but they make them all the same. In a learning community, tacit knowledge includes the judgement experienced members use when they read an error message, the sense of how much help to give a struggling learner, and the feel of a good study session.
+**Tacit knowledge** is know-how that people use without being able to fully explain. The philosopher and chemist Michael Polanyi argued, in *The Tacit Dimension* (1966), that we know more than we can tell: a cyclist cannot list the adjustments that keep them upright, but they make them all the same. In a learning community, tacit knowledge includes the judgement experienced members use when they read an error message, the sense of how much help to give a struggling learner, and the feel of a good study session.
 
 The line between the two is not fixed. Some tacit knowledge can be partly drawn out with the right questions or a worked example. Some explicit knowledge is useless without tacit skill: a checklist for reviewing code helps, but it does not make someone a good reviewer.
 
 ## Communities of practice
 
-Jean Lave and Etienne Wenger used the term **community of practice** for groups who share a concern or craft and learn to do it better by interacting regularly. Wenger described three parts: a shared **domain** (what members care about), a **community** (their relationships) and a shared **practice** (the ways of doing things they build up together).
+Jean Lave and Etienne Wenger introduced the term **community of practice** in *Situated Learning* (1991). Wenger developed the idea in *Communities of Practice* (1998), and Etienne and Beverly Wenger-Trayner later summed it up as groups of people who share a concern or a passion for something they do and learn how to do it better as they interact regularly. Wenger described three parts: a shared **domain** (what members care about), a **community** (their relationships) and a shared **practice** (the ways of doing things they build up together).
 
 Much of a community's practice is tacit. It lives in how members talk through problems, the stories they retell, the shortcuts they share and the standards they hold each other to. Newcomers pick it up by being close enough to watch and take part, which is why the welcoming course stressed real, small contributions at the edge of the community.
 
@@ -427,7 +455,7 @@ So a community's knowledge is never only in its documents. It is also in its peo
 
 ## How knowledge moves
 
-The knowledge management researchers Ikujiro Nonaka and Hirotaka Takeuchi proposed a widely cited model of how knowledge moves between tacit and explicit forms. Its four conversions are a useful lens, even though real communities are messier than any model:
+The knowledge management researchers Ikujiro Nonaka and Hirotaka Takeuchi, in *The Knowledge-Creating Company* (1995), proposed a widely cited model of how knowledge moves between tacit and explicit forms. Its four conversions are a useful lens, even though real communities are messier than any model:
 
 | Conversion | From → to | In a learning community |
 |---|---|---|
@@ -508,14 +536,14 @@ Explicit knowledge belongs in the knowledge base. Tacit knowledge also needs pai
               prompt: "What is the best next step?",
               options: [
                 "Make the checklist longer and more detailed, adding a specific rule for every situation reviewers might face so nobody has to rely on judgement",
-                "Ban new reviewers from reviewing until they have been members for a year",
-                "Pair new reviewers with experienced ones on real reviews, and collect a few annotated example reviews that explain the reasoning",
-                "Remove the checklist, since written guidance cannot help with tacit skills",
+                "Ask new reviewers to reread the checklist and pass a short quiz on it before they review anyone's work",
+                "Pair new reviewers with experienced ones on real reviews, and share a few annotated example reviews",
+                "Remove the checklist, since written guidance cannot help with tacit skills such as tone",
               ],
               answer: 2,
               feedback: [
                 "A longer checklist adds explicit rules, but the gap is judgement, which rules alone don't teach.",
-                "This blocks the practice that new reviewers need in order to learn.",
+                "A quiz checks that they know the explicit rules, but the gap is judgement about tone, which grows through practice alongside experienced reviewers.",
                 "Correct: pairing passes judgement on directly, and annotated examples make some of the reasoning explicit.",
                 "The checklist still helps. Tacit skills need written support plus practice, not one or the other.",
               ],
@@ -547,7 +575,12 @@ Explicit knowledge belongs in the knowledge base. Tacit knowledge also needs pai
           ],
           resources: [
             { title: "Community of practice (Wikipedia)", url: "https://en.wikipedia.org/wiki/Community_of_practice", note: "Domain, community and practice" },
-            { title: "Situated learning (Wikipedia)", url: "https://en.wikipedia.org/wiki/Situated_learning", note: "The theory that learning happens through taking part in real activity" },
+            { title: "Situated learning (Wikipedia)", url: "https://en.wikipedia.org/wiki/Situated_learning", note: "Further reading: the theory that learning happens through taking part in real activity" },
+            { title: "Lave and Wenger (1991), Situated Learning: Legitimate Peripheral Participation", url: "https://doi.org/10.1017/CBO9780511815355", note: "Cambridge University Press. The book that introduced communities of practice" },
+            { title: "Wenger (1998), Communities of Practice: Learning, Meaning, and Identity", url: "https://doi.org/10.1017/CBO9780511803932", note: "Cambridge University Press. Domain, community and practice in depth" },
+            { title: "Wenger-Trayner and Wenger-Trayner (2015), Introduction to communities of practice", url: "https://www.wenger-trayner.com/introduction-to-communities-of-practice/", note: "The authors' own short overview, including the later definition used in this lesson" },
+            { title: "Nonaka and Takeuchi (1995), The Knowledge-Creating Company", url: "https://doi.org/10.1093/oso/9780195092691.001.0001", note: "Oxford University Press. The source of the four knowledge conversions" },
+            { title: "Polanyi (1966), The Tacit Dimension", url: "https://press.uchicago.edu/ucp/books/book/chicago/T/bo6035368.html", note: "University of Chicago Press edition. The origin of \"we can know more than we can tell\"" },
           ],
         },
       ],
@@ -562,7 +595,7 @@ Explicit knowledge belongs in the knowledge base. Tacit knowledge also needs pai
             options: [
               "Missing: write a new, detailed wi-fi guide and post it in the chat",
               "Untrusted: ask the library to confirm the leaflet is accurate",
-              "Unclear: rewrite the leaflet's wi-fi instructions with much more detail, numbered steps and screenshots of each screen members will see",
+              "Unclear: rewrite the leaflet's wi-fi instructions with numbered steps and screenshots",
               "Unfindable: put the answer where members look, titled in their words, such as a pinned \"How do I get on the wi-fi?\"",
             ],
             answer: 3,
@@ -578,17 +611,19 @@ Explicit knowledge belongs in the knowledge base. Tacit knowledge also needs pai
             type: "multi",
             prompt: "Which of these are signs that a community is losing knowledge? Select all that apply.",
             options: [
-              "Members regularly thank each other for helpful answers",
+              "Members disagree about which textbook to use next term",
               "The group reopens a debate it settled last term because nobody remembers the reasons",
               "Newcomers are told \"ask Priya\" for anything about the booking system",
               "Two members give different setup instructions and nobody knows which is current",
+              "The chat is very busy, with hundreds of messages most days",
             ],
             answers: [1, 2, 3],
             feedback: [
-              "Thanking helpers is healthy and says nothing about whether answers are kept.",
+              "No: disagreeing about a new choice is normal. Loss shows when a settled debate is reopened because the reasons were forgotten.",
               "Yes: forgotten reasons lead to decisions being remade.",
               "Yes: a single person as the only route to an answer is a bus factor of one.",
               "Yes: conflicting answers show that nobody maintains one trusted version.",
+              "No: a busy chat shows an active community. Volume alone doesn't show loss; remade decisions, single points of failure and conflicting answers do.",
             ],
             explain: "Remade decisions, single-person dependence and conflicting answers all show knowledge that is not being captured or maintained.",
           },
@@ -602,17 +637,17 @@ Explicit knowledge belongs in the knowledge base. Tacit knowledge also needs pai
             type: "single",
             prompt: "A volunteer says: \"Our expert answers everything brilliantly, so we don't need to write anything down.\" What is the strongest reply?",
             options: [
-              "Experts are unreliable, so the community should rely on documents and gradually move away from asking people, even when the expert is available and willing to help",
-              "Writing things down is always better than asking someone",
-              "That is true until the expert is busy, tired or gone, and meanwhile everyone waits and nobody else can examine their decisions",
-              "The expert should be asked to stop answering so others have to learn",
+              "Written documents are a more dependable source of answers than any one expert, however good",
+              "Written answers are more accurate than spoken ones, even from an expert",
+              "Until the expert is busy or gone, everyone waits, and nobody else can check their decisions",
+              "The expert should step back from answering questions for a term and let other members take over",
             ],
             answer: 2,
             feedback: [
-              "Reliability is not the issue, and asking people is often the best way to learn.",
-              "Asking a person is often more helpful. The risk is when only one person can answer.",
-              "Correct: concentration creates waiting, overload and decisions nobody else understands, as well as the risk of departure.",
-              "Withholding help hurts learners. Spread the knowledge instead.",
+              "Documents can go stale too, and asking a person is often the best way to learn. The risk is that only one person can answer.",
+              "Spoken answers can be just as accurate, and asking a person is often more helpful. The risk is when only one person can answer.",
+              "Correct: concentration creates waiting, overload and decisions nobody else can examine, as well as the risk of departure.",
+              "Withholding help hurts learners and doesn't move the knowledge anywhere. Spread it through pairing and writing instead.",
             ],
             explain: "Even a brilliant expert becomes a bottleneck and a single point of failure if nobody else holds what they know.",
           },
@@ -687,7 +722,7 @@ Notes work best when taking them is a role, not a favour. Rotating the note-take
 Three habits make notes reliable:
 
 - **The template is ready before the session starts**, in the shared place, so the note-taker isn't inventing a format while trying to listen.
-- **Someone tidies the notes soon afterwards**, ideally the same day, while memory is fresh: moving decisions to the top, finishing half-sentences and adding links.
+- **Someone tidies the notes soon afterwards**, ideally the same day, while memory is fresh: moving decisions to the top, removing personal details the notes don't need, finishing half-sentences and adding links.
 - **Notes are published in the same place every time**, with a link posted where members will see it. Notes saved in one person's private folder are a bus factor problem in disguise.
 
 ## Privacy and consent
@@ -705,7 +740,7 @@ Dev, a fictional analyst, organises a fortnightly lunch-and-learn where colleagu
 
 Dev moves the notes to a shared team folder with a one-page template: decisions, actions, answers worth keeping, open questions and links. The note-taker role rotates through a list. Each note-taker marks useful explanations with "KB", and Dev spends ten minutes after each session turning one or two of them into short entries in the team's knowledge base.
 
-Within two months the knowledge base has a dozen entries that came straight from real questions, and colleagues who miss a session catch up in two minutes rather than not at all.
+Within two months the knowledge base has a dozen entries that came straight from real questions, and colleagues who miss a session catch up in two minutes rather than not at all. Keeping the rota going is harder. By the third month two colleagues have quietly swapped their turns away, and Dev raises it at a team meeting. They agree to skip notes for informal sessions rather than let the whole rota lapse.
 :::
 
 ## Template: session notes
@@ -752,13 +787,12 @@ Put decisions and actions first, capture answers worth keeping, respect privacy,
             items: [
               "Copy the notes template into the shared folder before the session",
               "During the session, capture decisions, actions, answers worth keeping and open questions",
-              "Straight afterwards, tidy the notes so decisions and actions are at the top",
-              "Remove any personal details that the notes don't need",
+              "Straight afterwards, tidy the notes: decisions and actions first, personal details removed",
               "Publish the notes in the agreed place and post the link in the group chat",
               "Pass the lines marked KB to whoever maintains the knowledge base",
             ],
             explain:
-              "The template is ready before the session, capture happens during it, and tidying happens while memory is fresh. Personal details are removed before anything is published, and harvesting for the knowledge base comes last, from the finished notes.",
+              "The template is ready before the session, capture happens during it, and tidying (including removing personal details) happens while memory is fresh, before anything is published. Harvesting for the knowledge base comes last, from the finished, published notes.",
           },
           check: [
             {
@@ -767,15 +801,15 @@ Put decisions and actions first, capture answers worth keeping, respect privacy,
                 "During a study session, a member mentions they've been struggling because of a health condition and asks how to catch up on the recursion exercises. The note-taker is unsure what to write.",
               prompt: "What should the notes say?",
               options: [
-                "Record the member's name and health condition in full, so that organisers reading the notes later know to offer them extra support with the exercises",
-                "Nothing at all about the discussion, to be safe",
-                "Record the useful answer about catching up on the recursion exercises, without the member's name or health details",
+                "Record the member's name and condition, so organisers reading later know to offer extra support",
+                "Leave the whole exchange out of the notes, because anything that began with a health disclosure is private",
+                "Record the answer about catching up on recursion, without the member's name or health details",
                 "Record everything exactly as said, since accuracy matters most in notes",
               ],
               answer: 2,
               feedback: [
                 "Health details are personal data the notes don't need. If support is needed, that is a private conversation.",
-                "The answer about catching up is useful to others. Leave out the personal details, not the knowledge.",
+                "The answer about catching up is useful to others and contains nothing private once the personal details are left out. Remove the details, not the knowledge.",
                 "Correct: keep the knowledge that helps everyone and leave out personal details the notes don't need.",
                 "Notes are not transcripts, and recording personal details in a shared document is not respectful or necessary.",
               ],
@@ -785,17 +819,17 @@ Put decisions and actions first, capture answers worth keeping, respect privacy,
               type: "single",
               prompt: "Why do useful session notes usually put decisions and actions at the top?",
               options: [
-                "Because the reader who missed the session most needs to know what was agreed and whether they have anything to do",
-                "Because decisions and actions are the only parts of a session worth recording, so everything else should be left out of the notes",
-                "Because templates must always follow alphabetical order",
-                "Because it makes the notes longer and more complete",
+                "Because absent members most need to know what was agreed and what they have to do",
+                "Because decisions and actions matter more than the answers shared in a session",
+                "Because the template puts them first, and a template's order should be kept for consistency",
+                "Because it lets the note-taker write those parts first, while memory is fresh",
               ],
               answer: 0,
               feedback: [
                 "Correct: putting the most important information first serves the absent member and the future group.",
-                "Answers worth keeping and open questions matter too. They just come after the most urgent information.",
-                "There is no such rule. The order follows what readers need most.",
-                "Ordering is about usefulness, not length.",
+                "Answers worth keeping and open questions matter too. Decisions and actions come first because the absent reader needs them most.",
+                "Consistency helps, but the template's order exists for a reason: the reader who missed the session needs decisions and actions first.",
+                "The order is for the reader, not the note-taker: the member who missed the session needs to know what was agreed and what to do.",
               ],
               explain: "Readers who weren't there need decisions and actions first; the rest supports them.",
             },
@@ -909,18 +943,28 @@ A decision log keeps the context, options and reasons, so future members can ask
             { term: "Superseded decision", definition: "A decision that has been replaced by a later one; it stays in the log, marked as replaced and linked to its successor." },
           ],
           exercise: {
-            type: "match",
-            title: "What each field is for",
-            prompt: "Match each field of a decision log entry to the question it answers for a future reader.",
-            pairs: [
-              ["Context", "What situation or problem led to this decision?"],
-              ["Options considered", "What else did the group think about doing?"],
-              ["Reasons", "Why was this option chosen over the others?"],
-              ["Status", "Is this still in force, or has it been replaced?"],
-              ["Revisit by", "When should someone check whether it still makes sense?"],
-            ],
-            explain:
-              "Together the fields let a future reader understand the decision, judge whether its reasons still hold, and know whether it is current.",
+            type: "reflect",
+            title: "Write a decision log entry",
+            prompt: `A coding club spent two meetings deciding how to run its beginner track. Some members wanted weekly in-person sessions; others wanted everything online. The committee chose fortnightly hybrid sessions: in the library, with a video link. The reasons were that two regular members care for children in the evenings, the room is only free every other week, and online-only sessions last year had low attendance from beginners. A few members worried that hybrid sessions would make online members feel second-class.
+
+Write the decision log entry using the template from this lesson: title, date, status, context, options considered, decision, reasons, how it was decided and when to revisit it. Leave out anyone's name and personal circumstances that the entry doesn't need.`,
+            guidance: `A strong entry:
+
+- **Explains the context** a newcomer would need a year from now, not the history of the meetings.
+- **Lists the real options**, including the ones that lost, so later readers don't propose them again without knowing why.
+- **Gives reasons, not only the outcome**, including trade-offs and the concerns raised.
+- **Protects people**: "members with caring responsibilities", not names or details.
+- **Sets a revisit date or trigger** that someone could act on.
+
+Model entry:
+
+> **Beginner track: fortnightly hybrid sessions** (decided 2026-10-07, status: accepted)
+> **Context:** The beginner track needed a regular format. Weekly in-person sessions and online-only sessions both had supporters.
+> **Options considered:** weekly in person; online only; fortnightly hybrid.
+> **Decision:** Fortnightly sessions in the library with a video link.
+> **Reasons:** Some members can't attend evenings in person because of caring responsibilities; the room is free only every other week; last year's online-only sessions drew few beginners. Concern raised: online members may feel second-class, so the facilitator checks in with the video link at the start and before each break.
+> **Decided by:** consent at the committee meeting.
+> **Revisit:** at the end of next term, or sooner if online attendance falls below a third of the group.`,
           },
           check: [
             {
@@ -929,10 +973,10 @@ A decision log keeps the context, options and reasons, so future members can ask
                 "A coding club decided last year, after a long debate, to use one shared chat server instead of three separate group chats. A new member now proposes going back to separate chats. Nobody on the current committee was there for the original debate.",
               prompt: "What would a good decision log let the committee do?",
               options: [
-                "Refuse the proposal, because the decision is in the log and therefore final",
-                "Read the original reasons and check whether they still apply before deciding",
-                "Delete the old entry so the new decision can start fresh",
-                "Hold the full debate again from the beginning, as if nothing had been decided",
+                "Refuse the proposal and point the member to the existing log entry",
+                "Read the original reasons and check whether they still apply",
+                "Delete the old entry and judge the new proposal on its own",
+                "Hold the full debate again from the beginning, with the old entry set aside",
               ],
               answer: 1,
               feedback: [
@@ -947,17 +991,19 @@ A decision log keeps the context, options and reasons, so future members can ask
               type: "multi",
               prompt: "Which of these decisions are worth an entry in a study group's decision log? Select all that apply.",
               options: [
-                "Which snacks to bring to Thursday's session",
-                "Adopting a code of conduct and a reporting path",
+                "Moving this week's session to room 6 after a one-off booking clash",
+                "Updating the link to this week's slides in the pinned welcome message",
                 "Moving from weekly to fortnightly sessions after a long discussion",
                 "Switching the group's main platform from one chat tool to another",
+                "Choosing who takes notes at next week's session",
               ],
-              answers: [1, 2, 3],
+              answers: [2, 3],
               feedback: [
-                "No: this is small, easily reversed and unlikely to be questioned later.",
-                "Yes: it affects everyone and people will want to know why it was adopted.",
+                "No: a one-off change is small, easily reversed and unlikely to be questioned later. A message on the day is enough.",
+                "No: it's a routine, easily reversed update that nobody will question later. A change note on the page is enough.",
                 "Yes: it affects everyone, took a long discussion and is likely to be questioned.",
                 "Yes: platform moves are costly to reverse and newcomers often ask why.",
+                "No: note-taking rotates every week, is easily changed and nobody will need the reasons later.",
               ],
               explain: "Log decisions that affect many members, are hard to reverse, took real discussion or are likely to be questioned.",
             },
@@ -1155,17 +1201,17 @@ function findLikelyDuplicates(newQuestion, faq, threshold) {
                 "You want to add an FAQ entry for \"How do I reset my password on the practice site?\" A quick search finds an existing entry titled \"Account access problems\" that covers password resets, but with out-of-date steps.",
               prompt: "What should you do?",
               options: [
-                "Add a new entry with the correct steps and leave the old one as it is",
+                "Add a new entry with the correct steps and leave the old one in place",
                 "Delete the old entry and write a new one from scratch",
                 "Improve the existing entry: update the steps, add \"How do I reset my password?\" as an alternative wording and refresh its review date",
-                "Post the correct steps in the help chat instead, since the knowledge base is already out of date and members clearly prefer asking there anyway",
+                "Post the correct steps in the help chat and pin the message there",
               ],
               answer: 2,
               feedback: [
                 "Two entries on the same topic, one of them wrong, is exactly how readers lose trust.",
                 "Deleting loses any useful content and links that point to the old entry. Improving it is usually better.",
                 "Correct: improving the match keeps one trustworthy entry and makes it findable in the words people use.",
-                "Chat answers scroll away, and the out-of-date entry would keep misleading people.",
+                "A pinned chat message is a second copy that will drift, and the out-of-date entry would keep misleading people. Fix the entry itself.",
               ],
               explain: "When a close match exists, improve it rather than adding a duplicate, and add the new phrasing so people can find it.",
             },
@@ -1173,17 +1219,17 @@ function findLikelyDuplicates(newQuestion, faq, threshold) {
               type: "single",
               prompt: "Why should an FAQ entry lead with a one- or two-sentence answer before any details?",
               options: [
-                "Because details are never useful in an FAQ",
-                "Because readers are usually in a hurry, and many only need the direct answer",
-                "Because search engines only read the first sentence",
-                "Because shorter entries never need reviewing, so leading with a short answer saves the owner work every time the review cycle comes round",
+                "Because a short opening answer makes the entry look tidier in a list of results",
+                "Because many readers are in a hurry and only need the answer",
+                "Because search tools match the opening words of a page more than the rest",
+                "Because shorter entries need reviewing less often, so a short answer saves the owner work",
               ],
               answer: 1,
               feedback: [
-                "Details help readers who need them. They just come after the direct answer.",
+                "Tidiness is a side effect. The reason is the reader: many only need the direct answer, and details remain for anyone who needs more.",
                 "Correct: leading with the answer serves the hurried reader, and details remain for anyone who needs more.",
-                "This lesson makes no such claim. The reason is the reader's need.",
-                "All entries need reviewing, whatever their length.",
+                "This lesson makes no such claim, and search tools usually index the whole page. The reason is the reader's need.",
+                "Every entry needs reviewing on its rhythm, whatever its length. Leading with the answer is for the reader, not the owner.",
               ],
               explain: "Put the direct answer first for the reader in a hurry, then add details for those who need them.",
             },
@@ -1204,14 +1250,14 @@ function findLikelyDuplicates(newQuestion, faq, threshold) {
               "A workplace learning circle's notes are full transcripts kept in the organiser's personal folder. Colleagues who miss a session never catch up, and the same questions recur.",
             prompt: "Which change would help most?",
             options: [
-              "Ask the organiser to type faster and capture every comment word for word, so the transcripts are as complete as possible",
+              "Ask a faster typist to take over and record each comment word for word in a shared document during sessions",
               "Email the transcripts to everyone after each session",
               "Record every session on video instead of taking notes",
               "Use a short template with decisions and actions first, rotate the note-taker and publish in a shared place",
             ],
             answer: 3,
             feedback: [
-              "More complete transcripts are harder to read, not easier.",
+              "Transcripts are the problem, however fast they are typed: they are long and hard for absent colleagues to use. A shared place helps only if the notes are short and structured.",
               "Emailed transcripts are still long and get lost in inboxes.",
               "Recordings need consent and are slow to search; they don't replace a short summary.",
               "Correct: structure serves the absent reader, rotation spreads the load, and a shared place makes notes findable.",
@@ -1226,6 +1272,7 @@ function findLikelyDuplicates(newQuestion, faq, threshold) {
               "The context that led to the decision",
               "The reasons the chosen option won",
               "A date or trigger for revisiting the decision",
+              "A full record of the discussion, comment by comment",
             ],
             answers: [1, 2, 3],
             feedback: [
@@ -1233,6 +1280,7 @@ function findLikelyDuplicates(newQuestion, faq, threshold) {
               "Yes: context explains what problem the decision solved.",
               "Yes: reasons let future members judge whether the decision still makes sense.",
               "Yes: a revisit date or trigger stops decisions becoming blind tradition.",
+              "No: an entry summarises context, options and reasons. A comment-by-comment record makes it hard to read and may expose individuals.",
             ],
             explain: "Decision log entries record context, options, the decision, reasons, status and when to revisit it, without exposing individuals.",
           },
@@ -1240,14 +1288,14 @@ function findLikelyDuplicates(newQuestion, faq, threshold) {
             type: "single",
             prompt: "A decision changes. What should happen to its original decision log entry?",
             options: [
-              "Edit it so that it describes the new decision",
+              "Edit it to describe the new decision and add the date of the change",
               "Delete it to avoid confusion",
-              "Keep it, mark it as replaced and link it to a new entry that explains the change",
+              "Keep it, mark it as replaced and link it to the new entry",
               "Keep it and leave both entries marked as accepted, so that readers can see the full history and decide for themselves",
             ],
             answer: 2,
             feedback: [
-              "Editing history loses the original reasons, which may matter again later.",
+              "Editing history loses the original reasons, which may matter again later, even with a date added.",
               "Deleting loses the reasoning trail that makes the log valuable.",
               "Correct: the old entry stays as history, clearly marked, and the new entry explains what changed and why.",
               "Two accepted entries that disagree would confuse readers about which applies.",
@@ -1266,11 +1314,11 @@ function findLikelyDuplicates(newQuestion, faq, threshold) {
             items: [
               "Notice that the question has come up more than once",
               "Search the knowledge base using several phrasings to check for an existing entry",
-              "Ask the person who answered whether you may reuse and credit their answer",
-              "Write the entry: question in the asker's words, answer first, then details",
+              "Having found no entry that covers it, distil the final answer from the thread",
+              "Write the entry: question in the asker's words, the distilled answer first, then details",
               "Add an owner and a last-reviewed date, and link the entry where people ask",
             ],
-            explain: "Spot the need, check for duplicates, get consent, write it well and then make it trustworthy and findable.",
+            explain: "Spot the need, check for duplicates (an existing entry would be improved instead), distil the answer you will use, write the entry around it and then make it trustworthy and findable.",
           },
           {
             type: "scenario",
@@ -1278,16 +1326,16 @@ function findLikelyDuplicates(newQuestion, faq, threshold) {
               "A duplicate-detection script flags \"How do I submit my project?\" as very similar to an existing entry, \"How do I submit a project idea for the showcase?\"",
             prompt: "What should the person adding the entry do?",
             options: [
-              "Merge the two, because the script found them highly similar",
-              "Check the meaning: they share words but ask different things, so keep both and link them",
-              "Turn off the script, because it gave a wrong result",
-              "Skip writing the new entry, because a similar one already exists and the script is designed to prevent duplicates",
+              "Merge the two questions into a single entry under the existing title",
+              "Check the meaning: they ask different things, so keep both and link them",
+              "Turn off the duplicate-detection script and rely on editors' memory instead",
+              "Skip the new entry and add a link to the existing similar entry instead",
             ],
             answer: 1,
             feedback: [
-              "The script only compares words. These questions are about different things.",
+              "The script's match only compares words. These questions are about different things, so merging them would bury one answer inside the other.",
               "Correct: a person checks the meaning. Here the topics differ, and linking them helps readers who land on the wrong one.",
-              "The script is still useful for suggesting candidates. Its limits are why a person decides.",
+              "The script is still useful for suggesting candidates. Its limits are why a person decides, not a reason to drop it.",
               "The existing entry doesn't answer the new question, so skipping would leave a gap.",
             ],
             explain: "Duplicate detection suggests candidates; people decide based on meaning, not shared words.",
@@ -1314,11 +1362,11 @@ Diátaxis, a documentation framework created by Daniele Procida, offers a way ou
 
 ## The four types in brief
 
-Diátaxis starts from the reader's need. It asks two questions: is the reader *doing* something or *studying* something, and are they *learning* or *working*? That gives four types of documentation:
+Diátaxis starts from the reader's need. It asks two questions: does the content inform *action* (doing) or *cognition* (knowing and understanding)? And does it serve the *acquisition* of skill (study) or its *application* (work)? That gives four types of documentation:
 
 | Type | The reader wants to… | Community examples |
 |---|---|---|
-| Tutorial | Learn by doing, guided step by step | "Your first session: a guided walkthrough"; "Make your first edit to the shared notes" |
+| Tutorial | Learn by doing, guided step by step | "Your first session: a guided walkthrough"; "Learn to edit the shared notes: a practice edit in a sandbox page" |
 | How-to guide | Achieve a specific goal they already have | "How to book the study room"; "How to facilitate a session" |
 | Reference | Look up a fact quickly | Session schedule; list of channels; who to contact about what; the code of conduct text |
 | Explanation | Understand why things are the way they are | "Why we pair beginners together"; "How our mentoring works and why" |
@@ -1383,7 +1431,7 @@ Write tutorials, how-to guides, reference and explanation as separate pages, and
             categories: ["Tutorial", "How-to guide", "Reference", "Explanation"],
             items: [
               { text: "\"Your first session\": a guided walkthrough that ends with the newcomer having run the starter project", category: "Tutorial" },
-              { text: "\"Make your first edit to the shared notes\", step by step, for people who have never edited them", category: "Tutorial" },
+              { text: "\"Learn to edit the shared notes\": a guided practice edit in a sandbox page, for people who have never edited them", category: "Tutorial" },
               { text: "\"How to swap your facilitation slot with someone else\"", category: "How-to guide" },
               { text: "\"How to get your laptop onto the library wi-fi\"", category: "How-to guide" },
               { text: "Term dates, session times and room numbers", category: "Reference" },
@@ -1401,14 +1449,14 @@ Write tutorials, how-to guides, reference and explanation as separate pages, and
                 "A bootcamp's alumni community has an FAQ where one answer, \"Why do we use peer code review?\", has grown to eight paragraphs covering the history of the decision, research the organisers found interesting and the steps for requesting a review.",
               prompt: "What is the best way to restructure it?",
               options: [
-                "Leave it as it is, because long answers show the community cares about the topic",
-                "Shorten the FAQ answer to two sentences and delete the rest of the material, since FAQ readers are in a hurry and rarely read past the first few lines of any answer",
+                "Keep all eight paragraphs in the FAQ and add headings to break up the text",
+                "Shorten the FAQ answer to two sentences and delete the other paragraphs",
                 "Keep a short FAQ answer that links to an explanation page on why the community reviews code and to a separate how-to guide for requesting a review",
                 "Move all eight paragraphs into the reference section, where long pages are acceptable",
               ],
               answer: 2,
               feedback: [
-                "Long, mixed answers are hard to use. Readers wanting the steps must wade through the history.",
+                "Headings help scanning, but explanation and steps still sit in an FAQ answer that should be short. Readers wanting the steps must still wade through the history.",
                 "Shortening is right, but deleting loses useful explanation and the steps. Move them to pages of the right type.",
                 "Correct: the FAQ becomes a doorway, and the explanation and the steps each get a page of the right type.",
                 "This content is explanation and how-to, not reference. Moving it doesn't fix the mixing.",
@@ -1420,14 +1468,14 @@ Write tutorials, how-to guides, reference and explanation as separate pages, and
               prompt: "Where do session notes fit in Diátaxis?",
               options: [
                 "They are tutorials, because they help people learn",
-                "They are reference, because people look things up in them",
-                "They are records, outside the four types, and their useful contents are harvested into pages of the right type",
+                "They are reference, because members often go back to them to look up past answers and decisions",
+                "They are records outside the four types, which is why their useful contents are harvested into other pages",
                 "They are explanation, because they describe discussions in detail and give the reasoning behind each decision the group made",
               ],
               answer: 2,
               feedback: [
                 "Notes are not designed to guide a learner step by step.",
-                "Notes are dated accounts, not maintained reference pages. A fact in old notes may no longer be true.",
+                "Notes are dated accounts, not maintained reference pages. A fact in old notes may no longer be true, so it should be harvested into a page someone keeps current.",
                 "Correct: notes are records. Their answers and decisions feed the reader-facing pages.",
                 "Explanation pages are written to help understanding. Notes record what happened, which is different.",
               ],
@@ -1497,8 +1545,16 @@ Many communities combine tools: discussion in chat, lasting knowledge in a wiki 
 :::example Illustrative scenario: Arjun's project docs
 Arjun, a fictional maintainer of an open-source educational game, finds the project's knowledge spread across a wiki, the repository's docs folder, pinned chat messages and a shared drive that belongs to a former maintainer. Contributors regularly follow out-of-date instructions from the wiki.
 
-He agrees a plan with the other maintainers. Lasting knowledge moves into the docs folder, which every contributor can propose changes to and which lives with the code. The README becomes the start-here page, with sections for players, first-time contributors and maintainers. The wiki gets a banner pointing to the new docs, and its pages are archived one by one. The drive's contents are copied into a shared project account. Pinned chat messages now hold only links.
+He agrees a plan with the other maintainers. Lasting knowledge moves into the docs folder, which every contributor can propose changes to and which lives with the code. The README becomes the start-here page, with sections for players, first-time contributors and maintainers. The wiki gets a banner pointing to the new docs, and its pages are archived one by one. The drive's contents are copied into a shared project account. Pinned chat messages now hold only links. The move has a cost. Two long-time contributors who edited the wiki in their browser stop contributing, because the docs folder needs a pull request. Arjun adds a "suggest a change" issue template, and one of them comes back.
 :::
+
+## Tools in practice
+
+Three common set-ups each give you something the others don't:
+
+- **Answered threads in a forum**, such as GitHub Discussions in a category that accepts answers. A helper or moderator can mark one reply as the answer, so readers see the final answer without reading the whole thread. Harvest the best of these into entries: a marked answer is still buried in a thread and has no owner or review date.
+- **A docs folder reviewed through pull requests.** Every change is proposed, reviewed and recorded, and the history shows who changed what and why. The cost is the tool barrier covered in module 4, so pair it with a "suggest a change" route for members who don't use the repository.
+- **Wiki page history.** Most wikis keep every version of a page, so you can compare versions and restore an earlier one. History makes open editing safer, but it doesn't tell readers whether the current version has been checked.
 
 ## Template: a top-level structure
 
@@ -1547,7 +1603,9 @@ Organise by member needs, give the knowledge base a short start-here page, keep 
 - **Tests the structure** by placing every question, and changes the structure when questions don't fit, rather than forcing them.
 - **Names one home for each repeated fact** and says how other places will link to it.
 - **Justifies the tool choice** against the criteria in the lesson, including shared ownership and accessibility, not only personal preference.
-- **Keeps it shallow**, with every page reachable from the start-here page in two or three clicks.`,
+- **Keeps it shallow**, with every page reachable from the start-here page in two or three clicks.
+
+Worked example (Harbourside Python Circle, shortened): sections **Start here**, **Coming to sessions**, **Setting up Python**, **Learning resources**, **How the circle runs**. "Where is the room?" goes in Coming to sessions; "How do I install Python on a Chromebook?" goes in Setting up Python; "Can I bring my child?" doesn't fit, which shows that Coming to sessions needs a "Who can come" page. Single homes: session time and room live on the schedule page; the code of conduct lives in How the circle runs; the chat link lives on Start here. Tool: a shared wiki owned by the library account, because members already use the library's site, three volunteers can edit, it has search, works on phones and can export pages.`,
           },
           check: [
             {
@@ -1558,14 +1616,14 @@ Organise by member needs, give the knowledge base a short start-here page, keep 
               options: [
                 "Remind organisers by message to update all five places whenever anything about the sessions changes, and add this to the committee checklist",
                 "Make the schedule page the single home for session times, and have every other place link to it instead of repeating it",
-                "Remove the session time from every page so that members have to ask an organiser",
+                "Keep the time on all five pages and make the schedule page the one organisers update first",
                 "Add a note to each copy saying it might be out of date",
               ],
               answer: 1,
               feedback: [
                 "Reminders rely on someone remembering every copy every time. Sooner or later one gets missed.",
                 "Correct: one home for the fact means one update, and links always lead to the current time.",
-                "This creates a bottleneck and makes a basic fact hard to find.",
+                "Updating one copy first still leaves four copies to drift. Give the fact one home and link to it instead of repeating it.",
                 "A warning doesn't tell people the right time. It just spreads doubt.",
               ],
               explain: "Give each fact one home and link to it, so that a change only needs to be made once.",
@@ -1578,6 +1636,7 @@ Organise by member needs, give the knowledge base a short start-here page, keep 
                 "Members already use it and can search it",
                 "Several trusted members can edit it, and it is owned by a shared or organisational account",
                 "It works on phones and with screen readers, and content can be exported if you move",
+                "It has the most features, such as databases, automations and templates",
               ],
               answers: [1, 2, 3],
               feedback: [
@@ -1585,6 +1644,7 @@ Organise by member needs, give the knowledge base a short start-here page, keep 
                 "Yes: a knowledge base in a tool members already use and can search is far more likely to be used.",
                 "Yes: shared editing and ownership protect against losing the knowledge base when one person leaves.",
                 "Yes: accessibility and the ability to export protect members and the community's future.",
+                "No: extra features rarely decide whether a knowledge base is used. Members' access, shared ownership, accessibility and export matter more.",
               ],
               explain: "Choose tools by where members are, shared editing and ownership, searchability, accessibility and the ability to export.",
             },
@@ -1644,7 +1704,7 @@ Tags can help too, but they decay quickly. Use a small, agreed list, such as the
 
 ## Test findability
 
-You cannot judge findability by looking at your own knowledge base, because you already know where everything is. Instead, run a **findability test**. Give someone who doesn't know the knowledge base a few real questions, ask them to find the answers and watch quietly. Note where they look first, the words they type and where they give up. Each hesitation is a naming or linking problem you can fix.
+You cannot judge findability by looking at your own knowledge base, because you already know where everything is. Instead, run a **findability test**. Give someone who doesn't know the knowledge base a few real questions, ask them to find the answers and watch quietly. Note where they look first, the words they type and where they give up. Each hesitation is a naming or linking problem you can fix. After fixing, repeat the test with someone new to check that the fixes worked.
 
 :::example Illustrative scenario: Aiyana's findability test
 Aiyana, a fictional organiser of a remote community for self-taught data analysts, asks two newer members to find answers to five common questions while sharing their screens. Both look for "office hours" under "Taking part", but the page is called "Drop-in clinic" and sits under "Mentoring". Both search for "certificate" and find nothing, because the page is titled "Completion recognition".
@@ -1684,18 +1744,29 @@ Use members' words, put key words first, keep conventions simple, and test finda
             { term: "Descriptive link text", definition: "Link wording that says where the link goes, which helps everyone, including people using screen readers." },
           ],
           exercise: {
-            type: "match",
+            type: "reflect",
             title: "Rename for findability",
-            prompt: "Each vague title below comes from a real-feeling community knowledge base. Match it to the clearer, more findable title for the same page.",
-            pairs: [
-              ["Getting going", "Your first session: a step-by-step walkthrough"],
-              ["Room stuff", "How to book the study room"],
-              ["Notes 3/4", "Session notes 2026-03-04: recursion"],
-              ["Our philosophy", "Why we pair beginners with each other"],
-              ["People", "Who to contact about what"],
-            ],
-            explain:
-              "Each rewrite uses words members would search for, puts the key words first and signals the page type: a tutorial promises an outcome, a how-to starts with a task, a record carries a sortable date, an explanation starts with \"Why\" and reference uses a plain noun phrase.",
+            prompt: `These five page titles come from a community knowledge base. Rewrite each one so that it uses words members would search for, puts the key words first and signals what kind of page it is (tutorial, how-to guide, reference, explanation or record). Give one "also asked as" phrasing for each.
+
+1. Getting going
+2. Room stuff
+3. Notes 3/4
+4. Our philosophy
+5. People`,
+            guidance: `A strong answer:
+
+- **Uses members' words**, such as "book the study room", not the committee's.
+- **Puts the key words first**, so the title still makes sense when it is cut short in search results.
+- **Signals the page type**: a tutorial promises an outcome, a how-to starts with the task, a record carries a sortable date, an explanation starts with "Why", reference names the facts.
+- **Adds phrasings people actually use**, not synonyms nobody types.
+
+Model answer (other good titles exist):
+
+1. "Your first session: a step-by-step walkthrough" (also asked as "I'm new, where do I start?")
+2. "How to book the study room" (also asked as "reserve a room")
+3. "Session notes 2026-03-04: recursion" (also asked as "notes from the recursion session")
+4. "Why we pair beginners with each other" (also asked as "why am I paired with another beginner?")
+5. "Who to contact about what" (also asked as "who runs the club?")`,
           },
           check: [
             {
@@ -1704,16 +1775,16 @@ Use members' words, put key words first, keep conventions simple, and test finda
                 "Newcomers in a university coding society keep asking how to borrow a laptop. The society's knowledge base has a page about this called \"Equipment lending scheme (ELS) procedures\".",
               prompt: "Which change would most improve findability?",
               options: [
-                "Add more detail to the page so that it covers every possible case",
+                "Add more detail to the page, covering each type of laptop and loan period",
                 "Retitle it in members' words, such as \"Borrow a laptop\", add \"also asked as\" phrasings and link it from the FAQ",
-                "Tell newcomers in the welcome message to learn the society's acronyms",
+                "Add a glossary page that explains the society's acronyms, linked from the home page",
                 "Move the page deeper into the structure, under a new \"Facilities\" section with its own index of equipment and rules",
               ],
               answer: 1,
               feedback: [
                 "The page's content isn't the problem. People can't find it because of its name.",
                 "Correct: members' words, alternative phrasings and a link from where they look make the page findable.",
-                "This puts the burden on newcomers and doesn't help search.",
+                "A glossary helps a little, but newcomers search for \"borrow a laptop\" and still won't find a page titled with an acronym. Retitle it in their words.",
                 "Burying it deeper makes it even harder to find by browsing.",
               ],
               explain: "Pages are found through names. Use members' words, list alternatives and link the page from where people look.",
@@ -1722,17 +1793,17 @@ Use members' words, put key words first, keep conventions simple, and test finda
               type: "single",
               prompt: "Why should you watch someone unfamiliar with your knowledge base try to find answers, rather than checking findability yourself?",
               options: [
-                "Because you already know where everything is, so you can't see the gaps a newcomer would hit",
-                "Because organisers are not allowed to test their own work",
-                "Because it saves the organiser's time compared with any other method of checking the knowledge base, including simply reading it",
-                "Because newcomers are better at searching than experienced members",
+                "Because you know where everything is, so you can't see the gaps a newcomer hits",
+                "Because a second person can check the pages for spelling and broken links that you missed",
+                "Because it is quicker than any other way of checking the knowledge base, including reading it",
+                "Because newcomers search more carefully than experienced members, who tend to skim",
               ],
               answer: 0,
               feedback: [
                 "Correct: your own knowledge hides the problems. A fresh pair of eyes reveals them.",
-                "There is no such rule. The point is that your knowledge hides the gaps.",
+                "Proofreading is useful but a different check. Watching a newcomer reveals findability gaps that your own knowledge hides.",
                 "It may not save time. Its value is that it reveals problems you can't see yourself.",
-                "Newcomers aren't better searchers; they just lack the insider knowledge that hides the problems.",
+                "Newcomers aren't more careful searchers; they just lack the insider knowledge that hides the problems from you.",
               ],
               explain: "A findability test works because the tester doesn't share your knowledge of where things are.",
             },
@@ -1757,7 +1828,7 @@ Use members' words, put key words first, keep conventions simple, and test finda
             prompt: "Which Diátaxis type should this page be?",
             options: [
               "A how-to guide, because the reader has a specific goal and wants to achieve it",
-              "A tutorial, because changing mentor is something members are learning to do",
+              "A tutorial, because changing mentor is something members are learning to do for the first time",
               "Reference, because it contains steps that people look up",
               "Explanation, because it touches on how the mentoring scheme works and why mentors are matched as they are",
             ],
@@ -1777,30 +1848,32 @@ Use members' words, put key words first, keep conventions simple, and test finda
               "Top-level sections named after the committees that maintain them",
               "A short start-here page linking to the most-needed pages",
               "Each fact, such as the session time, maintained in one place and linked from elsewhere",
-              "Most pages reachable within two or three clicks of the start-here page",
+              "Pages tagged with as many keywords as possible, so search finds them",
+              "A single long index page listing all pages alphabetically",
             ],
-            answers: [1, 2, 3],
+            answers: [1, 2],
             feedback: [
               "No: members don't think in committees. Organise by what they want to do.",
               "Yes: a short front door orients visitors and routes them onward.",
               "Yes: one home per fact prevents copies drifting apart.",
-              "Yes: a shallow structure makes browsing work.",
+              "No: piles of tags make tagging inconsistent and lists noisy. Keep tags few and put members' words in titles and \"also asked as\" lines.",
+              "No: an alphabetical list of everything is hard to scan. A short start-here page and a shallow structure route readers better.",
             ],
-            explain: "Good community information architecture is organised by member needs, has a front door, stays shallow and keeps one home per fact.",
+            explain: "Good community information architecture is organised by member needs, has a short front door and keeps one home per fact. Heavy tagging doesn't replace clear names and a simple structure.",
           },
           {
             type: "single",
             prompt: "An FAQ answer has grown to six paragraphs explaining the history behind a rule. What does this most likely signal?",
             options: [
               "The FAQ is working well and should keep growing",
-              "The rule should be removed",
+              "The rule is too complicated and should be simplified",
               "The content is explanation and should move to its own explanation page, with a short FAQ answer that links to it",
-              "The FAQ should be closed and all questions sent to organisers, who can then explain the history of the rule personally each time it is asked",
+              "The FAQ should be closed and questions sent to organisers, who can explain the history personally",
             ],
             answer: 2,
             feedback: [
               "A long, mixed answer is harder to use, not a sign of health.",
-              "The length of the answer says nothing about whether the rule is good.",
+              "The length shows mixed content, not a bad rule. The history is explanation, which belongs on its own page.",
               "Correct: long answers are a sign that content wants its own page of the right type.",
               "This creates a bottleneck and loses the benefit of written answers.",
             ],
@@ -1816,13 +1889,13 @@ Use members' words, put key words first, keep conventions simple, and test finda
             type: "order",
             prompt: "Put these steps of a findability test in order.",
             items: [
-              "Choose a few real questions members ask, in their own words",
-              "Find someone who doesn't know the knowledge base well",
-              "Ask them to find each answer while you watch without helping",
+              "Prepare a few real questions in members' words and recruit a tester who doesn't know the knowledge base",
+              "Ask the tester to find each answer while you watch without helping",
               "Note where they look first, the words they type and where they give up",
               "Rename pages, add alternative phrasings or links to fix what you saw",
+              "Repeat the test with a new tester to check that the fixes worked",
             ],
-            explain: "Use real questions, a fresh tester and quiet observation, then fix the naming and linking problems the test reveals.",
+            explain: "Prepare real questions and a fresh tester, observe quietly, fix the naming and linking problems the test reveals, then test again with someone new to confirm the fixes.",
           },
           {
             type: "scenario",
@@ -1830,16 +1903,16 @@ Use members' words, put key words first, keep conventions simple, and test finda
               "A community's pages call the weekly gathering a \"session\" on the schedule, a \"meetup\" in the FAQ and a \"class\" in the welcome tutorial. Newcomers ask whether these are three different events.",
             prompt: "What is the best fix?",
             options: [
-              "Add a glossary entry explaining that the three words mean the same thing",
-              "Choose one word, use it consistently across all pages and record it in the naming conventions",
-              "Use all three words on every page so that search finds the page whichever word someone types",
-              "Leave it, since newcomers will soon work it out for themselves after a few weeks of attending and asking around",
+              "Add a glossary entry explaining that the three words all mean the same weekly event",
+              "Choose one word, use it on every page and record it in the naming conventions",
+              "Use all three words on every page, side by side wherever the event is mentioned",
+              "Leave the three words as they are and let newcomers pick them up over time",
             ],
             answer: 1,
             feedback: [
               "A glossary entry helps a little, but readers would still meet three words for one thing.",
               "Correct: one word for one thing removes the confusion, and the convention keeps it that way.",
-              "Alternative phrasings belong in \"also asked as\" lines, not mixed through the main text.",
+              "Three words side by side still suggest three things. Alternative phrasings belong in \"also asked as\" lines, not mixed through the main text.",
               "Confusion in the first weeks is exactly when people decide whether to stay.",
             ],
             explain: "Use one word for one thing, and write the choice into your naming conventions so new pages follow it.",
@@ -1915,7 +1988,7 @@ A contribution guide answers the questions a would-be contributor has. Keep it t
 :::example Illustrative scenario: Callum's teacher network
 Callum, a fictional coordinator, runs a network of secondary school computing teachers who share lesson resources in a shared drive. For a year, almost all new resources come from the same four teachers. When he asks others why, they say they don't have edit access, aren't sure of the folder naming rules and worry their lessons aren't polished enough.
 
-He makes three changes. A short "Share a lesson idea" form lets any teacher submit a resource with a few fields, without drive access. A help-wanted list names small tasks such as "Test the networking lesson with a Year 9 class and note what didn't work". And a monthly half-hour online "tidy-up" call lets anyone watch and help as submissions are filed and formatted. Over the next term, resources start arriving from teachers who had never contributed before, several of them from people who began by testing someone else's lesson.
+He makes three changes. A short "Share a lesson idea" form lets any teacher submit a resource with a few fields, without drive access. A help-wanted list names small tasks such as "Test the networking lesson with a Year 9 class and note what didn't work". And a monthly half-hour online "tidy-up" call lets anyone watch and help as submissions are filed and formatted. Over the next term, resources start arriving from teachers who had never contributed before, several of them from people who began by testing someone else's lesson. The open channel also attracts spam links, so Callum adds a moderation step, and for a while some submissions wait more than a week for a reviewer.
 :::
 
 ## Template: a one-page contribution guide
@@ -1976,16 +2049,16 @@ Offer a ladder of real contributions from flagging a problem to stewarding a sec
               prompt: "Which change would most lower the barrier?",
               options: [
                 "Run a three-hour workshop on version control and require it before anyone may contribute to the knowledge base",
-                "Add a \"suggest a change\" form on each page and a channel where stewards turn suggestions into edits",
+                "Add a \"suggest a change\" form to each page and let stewards turn suggestions into edits",
                 "Post a message saying that contributions are very welcome",
-                "Move the whole knowledge base to a new tool chosen by the organisers",
+                "Move the knowledge base to a wiki, since wikis are easier to edit than a code repository",
               ],
               answer: 1,
               feedback: [
                 "Teaching version control may be useful later, but making it a requirement keeps the barrier in place.",
                 "Correct: members can contribute in ways they already know, and stewards handle the tool.",
                 "A general welcome doesn't remove the tool barrier or tell people what to do.",
-                "A new tool might help, but it's a big change that doesn't by itself make contributing easier or clearer.",
+                "A wiki might suit some members, but it's a big move that still asks everyone to learn a new tool. A suggestion route works with what members already know.",
               ],
               explain: "Let people contribute through channels they already use, and let stewards handle the tool.",
             },
@@ -1995,14 +2068,14 @@ Offer a ladder of real contributions from flagging a problem to stewarding a sec
               options: [
                 "Because small, low-risk steps let many more members take part, and some of them will move on to larger contributions",
                 "Because flagging problems is more important than writing entries",
-                "Because newcomers should not be allowed to edit pages",
+                "Because newcomers need to learn the style guide before they edit pages",
                 "Because it reduces the number of contributions that stewards have to review each week, which keeps their workload manageable",
               ],
               answer: 0,
               feedback: [
                 "Correct: like legitimate peripheral participation, small real steps open a path inward without pushing anyone.",
                 "Writing entries matters too. Flagging is simply the easiest place to start.",
-                "Newcomers can edit. The ladder offers easier starting points, not restrictions.",
+                "Newcomers can edit at any time. The ladder offers easier starting points, not a test to pass first.",
                 "Flags still need responses. The aim is wider participation, not less work.",
               ],
               explain: "Small, real first steps widen participation and give people a visible path to larger contributions.",
@@ -2036,7 +2109,7 @@ Credit does several jobs at once.
 
 It **recognises effort**. Being thanked specifically for something you did is one of the clearest signals that you belong and that your contribution counted.
 
-It **supports motivation**. Self-determination theory, a well-established framework in psychology, describes three basic needs: competence (feeling capable), autonomy (acting by choice) and relatedness (feeling connected to others). Specific, sincere credit speaks to competence and relatedness without turning contribution into a transaction.
+It **supports motivation**. Self-determination theory (Ryan and Deci, 2000), a well-established framework in psychology, describes three basic needs: competence (feeling capable), autonomy (acting by choice) and relatedness (feeling connected to others). Specific, sincere credit speaks to competence and relatedness without turning contribution into a transaction.
 
 It **records where knowledge came from**. A "thanks to" line tells readers who to ask for more and lets maintainers trace an answer back to its source.
 
@@ -2131,7 +2204,9 @@ Credit contributions specifically, include the invisible work, let people choose
 - **Offers a real choice about naming**, including a username, initials and no credit, and says how the choice will be recorded and respected.
 - **Mentions any organisational policy** that applies, for example to young people's names.
 - **Spots a realistic risk**, such as credit flowing only to final editors or a leaderboard rewarding many tiny edits, and proposes a concrete safeguard.
-- **Connects credit to motivation and belonging**, not to ranking members.`,
+- **Connects credit to motivation and belonging**, not to ranking members.
+
+Worked example (shortened): writing FAQ entries (thanks line on the entry); reviewing contributions (named on the contributors page as reviewers); testing guides with newcomers (thanks line naming testers); fixing broken links (monthly "what's new" note thanks the gardener); answering in chat (harvested entries credit the original answerer, with their agreement); running the review hour (thanked at the term meeting). Naming question: "How would you like to be credited: full name, first name only, a username, or not at all?" Risk: credit flows only to people who write new pages. Safeguard: every "what's new" note also names reviewers, testers and tidiers, and there is no count of edits per person.`,
           },
           check: [
             {
@@ -2140,16 +2215,16 @@ Credit contributions specifically, include the invisible work, let people choose
                 "A community plans a public \"Top contributors\" leaderboard that counts edits to the knowledge base each month, with a badge for first place.",
               prompt: "What is the main risk, and what would you suggest instead?",
               options: [
-                "There is no real risk; leaderboards are always motivating and widely used in many successful communities, so members will simply work harder to climb the list each month",
+                "Little risk: public rankings motivate members to contribute more, and many communities use them",
                 "It rewards many small edits over careful work and ranks people; use specific thanks lines, change notes and a contributors page that includes reviewers and testers",
-                "The badge is too small a reward; offer prizes instead",
+                "It leaves out reviewers; count review comments as edits too",
                 "It should count words written rather than edits",
               ],
               answer: 1,
               feedback: [
-                "Leaderboards can motivate some people, but they also turn contribution into competition and reward what is easy to count.",
+                "Rankings can motivate some people, but they also turn contribution into competition and reward what is easy to count.",
                 "Correct: counts reward quantity and rank people. Specific, inclusive credit celebrates contribution without competition.",
-                "Bigger extrinsic rewards make the competition stronger, not healthier.",
+                "Counting reviews too still ranks people and rewards what is easy to count. Specific thanks and an inclusive contributors page recognise reviewers without a competition.",
                 "Counting words rewards length, which is no better a measure of useful contribution.",
               ],
               explain: "Credit should recognise contributions specifically and fairly, not rank people by what is easy to count.",
@@ -2158,17 +2233,17 @@ Credit contributions specifically, include the invisible work, let people choose
               type: "single",
               prompt: "A contributor who has written several excellent entries says they would prefer not to be named anywhere public. What should you do?",
               options: [
-                "Name them anyway, because credit is important for the community",
-                "Stop accepting their contributions, since every entry in the knowledge base has to be attributed to someone by name",
-                "Respect their choice, record it, and credit the entries without their name, for example as \"a community member\"",
-                "Ask them repeatedly until they agree to be named",
+                "Name them anyway, in small print at the bottom of each entry",
+                "Credit them by their initials on each entry instead, without asking them about it",
+                "Respect their choice, record it, and credit the entries as \"a community member\"",
+                "Check with the other organisers, then decide together how they should be credited",
               ],
               answer: 2,
               feedback: [
-                "Credit should never override someone's choice about their own name. They may have good reasons.",
-                "There is no need for named attribution. Unnamed contributions are just as valuable.",
+                "Credit should not override someone's choice about their own name, however small the print. They may have good reasons.",
+                "Initials still identify them, and this overrides their choice without asking. Credit them in the form they want, including no name.",
                 "Correct: respect the choice, record it so it is applied consistently, and still acknowledge the contribution.",
-                "Pressuring people undermines trust and ignores their reasons.",
+                "How a contributor is credited is their choice, not the organisers'. Ask them and respect the answer.",
               ],
               explain: "Ask contributors how they want to be credited and respect the answer, including no name at all.",
             },
@@ -2179,7 +2254,8 @@ Credit contributions specifically, include the invisible work, let people choose
             "Ask contributors how they want to be named, respect their choice, and avoid turning credit into competition.",
           ],
           resources: [
-            { title: "Self-determination theory (Wikipedia)", url: "https://en.wikipedia.org/wiki/Self-determination_theory", note: "Competence, autonomy and relatedness as basic psychological needs" },
+            { title: "Self-determination theory (Wikipedia)", url: "https://en.wikipedia.org/wiki/Self-determination_theory", note: "Further reading: competence, autonomy and relatedness as basic psychological needs" },
+            { title: "Ryan and Deci (2000), Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being", url: "https://doi.org/10.1037/0003-066X.55.1.68", note: "American Psychologist 55(1), 68-78. A widely cited overview of the theory" },
           ],
         },
         {
@@ -2232,7 +2308,16 @@ These decisions shape what the community treats as true and important. So they s
 
 Some content needs moderation, not editing: harassment or mockery of members, spam, content copied without permission, other people's personal data, or advice that could cause real harm. Hide or remove it promptly, record what you did and why, and follow your community's guidelines and moderation process. The [Conflict Resolution for Study Groups](#/course/study-group-conflict-resolution) course covers moderation ladders and documentation in depth.
 
-If a contribution suggests that someone may be at risk of harm, don't investigate it yourself. Pass it straight to your community's designated contact and follow your organisation's safeguarding policy and local law.
+If a contribution suggests that someone may be at risk of harm, don't investigate it yourself. Keep it out of the published knowledge base, and pass it straight to your community's designated contact.
+
+:::warning When a contribution raises a safety concern
+Follow your organisation's safeguarding policy and local law. This course does not replace them or your organisation's training.
+
+- **If anyone is in immediate danger, call emergency services** first, then tell your designated contact.
+- **Possible harm, including a concern about an adult's conduct** (a member, volunteer or organiser): don't investigate, don't question or warn the person concerned, and don't discuss it in organiser channels. Write down what you saw and when, and pass it the same day to the designated contact, who decides what happens next and who is told.
+- **If someone tells you they are thinking of harming themselves**, ask them directly whether they are safe right now. Asking directly does not appear to raise risk ([Dazzi and colleagues, 2014](https://doi.org/10.1017/S0033291714001299), a review of the evidence). Stay with them, in person or in the conversation, while you get help, give them a crisis line for where they are, and pass the concern to the designated contact.
+- **If members under 18 may take part**, your organisation's child-safeguarding policy applies. The designated contact should be a responsible adult, private one-to-one contact with young members should happen only where the policy allows it, and young people's personal details never belong in notes or the knowledge base.
+:::
 
 ## When people disagree about the answer
 
@@ -2299,16 +2384,16 @@ Thank first, ask only for what matters and explain why, follow published criteri
                 "A newcomer submits their first FAQ entry. It is accurate and useful, but it has several typos, odd formatting and no review date.",
               prompt: "What is the best review response?",
               options: [
-                "Send back a detailed list of every typo and formatting problem for them to fix",
-                "Thank them, name what is useful, fix the typos and formatting yourself, add the date, publish it and say what you changed",
-                "Publish it without saying anything, to avoid making them feel criticised",
-                "Decline it and ask them to read the style guide carefully before trying to contribute again, so that the next entry is right first time",
+                "Send back a detailed list of the typos and formatting problems and ask them to fix each one themselves",
+                "Thank them, name what's useful, fix typos, format and date yourself, publish and say what changed",
+                "Fix the typos and formatting, add a date and publish it quietly, without contacting the contributor",
+                "Decline it for now and ask them to work through the style guide before resubmitting a corrected version",
               ],
               answer: 1,
               feedback: [
                 "A long list of small corrections on a first entry can feel like rejection. These are fixes a steward can make.",
                 "Correct: thanks, specific praise and fixing small things yourself make it likely they will contribute again.",
-                "Publishing is good, but silence misses the chance to thank them and show what you changed.",
+                "Fixing and publishing is good, but silence misses the chance to thank them and show what you changed, which is how they learn the style.",
                 "Declining accurate, useful content over typos discourages exactly the contributors you need.",
               ],
               explain: "For first contributions, thank the contributor, fix small issues yourself and explain what you did.",
@@ -2318,16 +2403,16 @@ Thank first, ask only for what matters and explain why, follow published criteri
               prompt: "Why should curation criteria be written down and applied to everyone, including organisers?",
               options: [
                 "Because curation decisions shape what the community treats as true and important, so they need to be fair and predictable",
-                "Because organisers' contributions are usually worse than members' contributions",
-                "Because written rules mean stewards never need to use judgement",
-                "Because the criteria are required by the knowledge base software, which will not publish any page until they have been entered",
+                "Because criteria applied to everyone make each review quicker and need fewer reviewers",
+                "Because written rules let stewards skip using their own judgement",
+                "Because members trust entries more when they know an organiser has approved them",
               ],
               answer: 0,
               feedback: [
                 "Correct: curation is a form of moderation, and consistency is what makes it trustworthy.",
-                "There is no reason to think so. The point is fairness, not the quality of anyone's work.",
+                "Speed isn't the point. Curation shapes what the community treats as true, so it has to be fair and predictable whoever wrote the entry.",
                 "Criteria guide judgement; they don't replace it.",
-                "This lesson makes no such claim. The reason is fairness and trust.",
+                "Organiser approval isn't the point; the criteria apply to organisers' own entries too. Curation is trusted when it is fair and predictable for everyone.",
               ],
               explain: "Curation shapes the community's shared knowledge, so its criteria should be public and applied consistently.",
             },
@@ -2353,15 +2438,15 @@ Thank first, ask only for what matters and explain why, follow published criteri
             prompt: "What is the most useful first step?",
             options: [
               "Publish a short help-wanted list of specific small tasks and a \"suggest a change\" route on every page",
-              "Make the banner larger and brighter, and repeat the invitation in every newsletter and at the start of each session",
-              "Ask the organisers to write more, so the knowledge base looks more complete",
+              "Rewrite the welcome banner to stress that every member's knowledge is valued",
+              "Ask the organisers to write more entries themselves first, filling the remaining gaps before inviting members in",
               "Require each member to contribute one entry per term as a condition of membership",
             ],
             answer: 0,
             feedback: [
               "Correct: specific tasks and an easy route turn a general welcome into something people can actually do.",
-              "A louder welcome doesn't tell anyone what to do or make the pages feel less official.",
-              "A more complete-looking knowledge base would make members even less sure they can contribute.",
+              "A warmer welcome still doesn't tell anyone what to do or make the pages feel less official.",
+              "More organiser-written pages would make the knowledge base look even more \"official\" and leave members no clearer about where to start.",
               "Compulsion produces low-quality, resentful contributions and puts off newcomers.",
             ],
             explain: "Specific small tasks and an easy suggestion route lower the barrier far more than a general invitation.",
@@ -2374,6 +2459,7 @@ Thank first, ask only for what matters and explain why, follow published criteri
               "Starting with specific thanks for what works",
               "Separating the one must-fix change from optional suggestions",
               "Explaining the reason for a change, such as removing someone's personal data",
+              "Asking the contributor to rewrite the entry in the house style before it goes live",
             ],
             answers: [1, 2, 3],
             feedback: [
@@ -2381,6 +2467,7 @@ Thank first, ask only for what matters and explain why, follow published criteri
               "Yes: specific thanks shows the contribution was valued.",
               "Yes: contributors know exactly what has to change and what is optional.",
               "Yes: explaining why teaches the principle, not just the rule.",
+              "No: a steward can fix style in minutes. Sending an accurate entry back for restyling delays it and discourages the contributor.",
             ],
             explain: "Kind review thanks specifically, is clear about what must change, explains why and handles small fixes itself.",
           },
@@ -2389,14 +2476,14 @@ Thank first, ask only for what matters and explain why, follow published criteri
             prompt: "Which credit practice best supports both motivation and fairness?",
             options: [
               "A monthly leaderboard of the most edits",
-              "Thanking \"everyone who helped\" at the end of each term",
-              "Crediting only the person who made the final edit to each page, since they are responsible for how it looks to readers",
-              "Specific \"thanks to\" lines naming writers, testers and reviewers, in each person's chosen form",
+              "Thanking \"everyone who helped\" at the end of each term, so that nobody is left out",
+              "Crediting just the person who made the final edit to each page, since they are responsible for how it looks to readers",
+              "Specific \"thanks to\" lines naming writers, testers and reviewers, as each prefers",
             ],
             answer: 3,
             feedback: [
               "Leaderboards rank people and reward what is easy to count.",
-              "General thanks is kind but doesn't recognise what anyone actually did.",
+              "General thanks is kind and includes everyone, but it doesn't recognise what anyone actually did.",
               "This hides the invisible work of writers, testers and reviewers.",
               "Correct: specific, inclusive credit with consent recognises real contributions fairly.",
             ],
@@ -2414,7 +2501,7 @@ Thank first, ask only for what matters and explain why, follow published criteri
               "While reviewing a new entry, a steward notices a comment in it that suggests a young member may be being harmed at home.",
             prompt: "What should the steward do?",
             options: [
-              "Message the member privately to ask gentle questions and find out what is happening at home before involving anyone else",
+              "Message the member privately to ask gentle questions about home before involving anyone else",
               "Edit the comment out quietly and carry on with the review",
               "Pass the concern straight to the community's designated contact and follow the organisation's safeguarding policy",
               "Post in the organisers' channel asking whether anyone knows the member's family",
@@ -2426,7 +2513,7 @@ Thank first, ask only for what matters and explain why, follow published criteri
               "Correct: concerns about possible harm go straight to the designated contact, under the organisation's policy.",
               "Sharing the concern widely breaches confidentiality and doesn't get help to the right person.",
             ],
-            explain: "Possible harm is a safeguarding matter: don't investigate, and pass it promptly to the designated contact.",
+            explain: "Possible harm is a safeguarding matter: don't investigate, and pass it promptly to the designated contact under your organisation's policy and local law. If the young member may be in immediate danger, call emergency services first.",
           },
           {
             type: "short",
@@ -2545,18 +2632,30 @@ Assign ownership to roles, show the current holder and backup on every page, lim
             { term: "Orphaned content", definition: "Pages or sections whose owner has left or stepped back, so that nobody is maintaining them." },
           ],
           exercise: {
-            type: "match",
-            title: "Who does what?",
-            prompt: "Match each knowledge base role to its main responsibility.",
-            pairs: [
-              ["Section steward", "Keeps one section accurate, responds to suggestions and reviews it on schedule"],
-              ["Reviewer", "Checks new contributions for accuracy, fit, clarity and safety"],
-              ["Gardener", "Merges duplicates, fixes links and renames pages for findability"],
-              ["Coordinator", "Keeps the map of sections and owners, and runs the review calendar"],
-              ["Contributor", "Flags problems, suggests changes and writes entries"],
-            ],
-            explain:
-              "Dividing the work makes it lighter and spreads knowledge of the knowledge base itself. In small communities one person may hold several roles, but every section still needs an owner and a backup.",
+            type: "reflect",
+            title: "Build an ownership table",
+            prompt: `A volunteer-run coding club for teenagers and adults has a knowledge base with five sections: Start here, Sessions and schedule, Setting up your computer, Projects and showcase, and How we run the club. Eight volunteers are active; two of them, the organisers, currently fix everything.
+
+Build an ownership table for this knowledge base. For each section give an owner role, a current holder (invented names are fine), a backup and a review interval. Then add one line each on who reviews new contributions, who does the gardening work (merging duplicates, fixing links) and who keeps the map of owners and runs the review calendar.`,
+            guidance: `A strong table:
+
+- **Assigns every section to a role, not just a person**, so it survives people moving on.
+- **Has a backup for every section**, and spreads sections across volunteers so the two organisers no longer hold everything.
+- **Sets review intervals by volatility**: the schedule monthly or when it changes, setup steps every term or when software updates, explanation pages yearly.
+- **Separates the jobs**: section stewards, reviewers, gardeners and a coordinator, even if one person holds two roles.
+- **Fits the community**: with young members, any contact list in "Start here" follows the organisation's safeguarding policy.
+
+Model table (one reasonable version):
+
+| Section | Owner role | Holder | Backup | Review |
+|---|---|---|---|---|
+| Start here | Welcome lead | Ana | Femi | Each term |
+| Sessions and schedule | Session coordinator | Femi | Ana | Monthly and when a date changes |
+| Setting up your computer | Tech steward | Raj | Lee | Each term and after software updates |
+| Projects and showcase | Showcase steward | Lee | Mo | Before each showcase |
+| How we run the club | Organiser | Sam | Jo | Yearly and after big decisions |
+
+Reviewers: Raj and Mo check new contributions within a week. Gardener: Jo, one hour a month. Coordinator: Sam keeps the owner map and runs the monthly review hour.`,
           },
           check: [
             {
@@ -2568,7 +2667,7 @@ Assign ownership to roles, show the current holder and backup on every page, lim
                 "Ask everyone in the group to check all the pages whenever they have time",
                 "Assign each section to a role with a named current holder and a backup, and show this on every page",
                 "Make one experienced member responsible for the whole wiki",
-                "Remove the wiki and rely on chat, where answers are at least recent and members can always ask again if something has changed",
+                "Remove the wiki and rely on chat, where answers are at least recent and members can ask again if things change",
               ],
               answer: 1,
               feedback: [
@@ -2583,17 +2682,17 @@ Assign ownership to roles, show the current holder and backup on every page, lim
               type: "single",
               prompt: "Why are time-limited stewardship terms, such as one term at a time, helpful?",
               options: [
-                "Because a defined end makes it easier to say yes, easier to step down and natural to hand over",
-                "Because stewards always do worse work after one term",
-                "Because it guarantees that every section will have a new owner every term",
-                "Because platforms require owners to change regularly, and pages will be locked automatically if the same person owns them for too long",
+                "Because a set end makes it easier to say yes, step down and hand over",
+                "Because stewards tend to lose interest after a term, so fresh people keep pages current",
+                "Because it ensures each section gets a new owner with fresh ideas each term",
+                "Because short terms let organisers reassign sections to whoever is doing the best work",
               ],
               answer: 0,
               feedback: [
                 "Correct: a clear term limits the commitment and builds in a moment for handover or renewal.",
-                "There is no reason to think so. Many stewards renew, and that's fine.",
-                "Stewards can renew. The point is to make the choice explicit, not to force change.",
-                "This lesson makes no such claim. The reason is sustainability for volunteers.",
+                "Many stewards stay keen and renew, and that's fine. The point is a clear, limited commitment, not replacing people.",
+                "Stewards can renew. The point is to make the choice explicit, not to force a change of owner.",
+                "Terms are for the steward's sake, not a performance review. The point is a clear, limited commitment with a natural handover.",
               ],
               explain: "Time-limited terms make volunteer stewardship sustainable and build in natural handover points.",
             },
@@ -2664,10 +2763,16 @@ Review little and often. A monthly half-hour "review hour", where owners work th
 
 If each entry records its last-reviewed date and review interval, a short script can list the entries that are overdue, most overdue first, and flag any that have never been reviewed. The script finds candidates; people still do the reviewing. The exercise in this lesson asks you to write one.
 
+## Signals from search and AI tools
+
+- **Zero-result searches.** If your tool logs searches, the ones that return nothing are evidence of a gap or a missing phrasing. Review them alongside the repeated questions.
+- **Broken links.** An automated link checker can list links that no longer work. Run it on a schedule and fix or remove what it finds during the review hour.
+- **AI-generated summaries and answers.** Some communities use AI tools to summarise chat threads or to answer questions from the knowledge base. Treat their output like any other contribution: a person checks it against the source before it is published, it links to the entry or thread it came from, and it gets an owner and a review date. AI tools can state wrong answers fluently, and an unchecked AI answer looks just as official as a checked one.
+
 :::example Illustrative scenario: Ines runs a review hour
 Ines, a fictional coordinator of a bootcamp alumni network's mentoring knowledge base, adds a last-reviewed date and review interval to each of its forty entries. A simple script lists fourteen overdue entries, with two at the top that have never been reviewed at all.
 
-At the next monthly review hour, five owners share the list. They confirm nine entries, update three, including the mentor sign-up steps, which had moved to a new form, and archive two pages about a programme that no longer runs. Each change gets a short change note. The sign-up questions in the help channel stop the following week.
+At the next monthly review hour, five owners share the list. They confirm nine entries, update three, including the mentor sign-up steps, which had moved to a new form, and archive two pages about a programme that no longer runs. Each change gets a short change note. The sign-up questions in the help channel stop the following week. Six months later, attendance at the review hour has fallen to two owners. Rather than pretend it is working, Ines moves it to straight after the regular meet-up and shortens it to twenty minutes.
 :::
 
 ## Template: a review calendar
@@ -2782,18 +2887,38 @@ function findOverdue(entries, today) {
             {
               type: "scenario",
               scenario:
+                "A volunteer uses an AI assistant to turn a long chat thread about setting up the practice environment into a new FAQ entry. The draft reads well, and they want to publish it straight away.",
+              prompt: "What should happen before the entry is published?",
+              options: [
+                "Publish the draft now, unchanged, with a link to the thread the AI drew on",
+                "A person checks it against the thread and tests the steps; it gets a source link, an owner and a review date",
+                "Publish it with a clear note saying an AI tool wrote it and readers should double-check the steps",
+                "Ask the AI tool to review its own draft against the original thread, correct any mistakes it finds and publish",
+              ],
+              answer: 1,
+              feedback: [
+                "A source link is good, but threads contain false starts and corrections, and AI tools can summarise them wrongly while sounding confident. Someone has to check it against the source first.",
+                "Correct: AI output is a contribution like any other. A person verifies it, and it carries a source link, an owner and a review date.",
+                "A label moves the checking onto every reader, and most readers won't do it. Check it once before publishing.",
+                "A tool checking its own output can repeat the same mistake. A person who tests the steps is the check that counts.",
+              ],
+              explain: "AI-generated entries go through the same review as any contribution: checked against the source by a person, linked to that source, and given an owner and a review date.",
+            },
+            {
+              type: "scenario",
+              scenario:
                 "A study group's setup guide shows \"Last edited: last week\". A member followed it yesterday and found that two steps refer to a menu that no longer exists. The last edit was a typo fix.",
               prompt: "What does this show, and what should change?",
               options: [
-                "Nothing is wrong, since the page was edited recently and is therefore up to date",
-                "The member made a mistake, so the guide should stay as it is",
-                "A last-edited date doesn't show accuracy; the page needs a review, and should show a last-reviewed date and an owner",
-                "The guide should be deleted, since it is clearly unreliable and a fresh one would be quicker to write than a careful review of the old one",
+                "The member probably has a different version of the app, so add a note about which version the guide covers",
+                "The member probably skipped a step; add a bold warning at the top telling readers to follow each step in order",
+                "A last-edited date doesn't show accuracy; review the page and show a last-reviewed date and owner",
+                "The guide is unreliable and should be deleted, with a fresh one written from scratch by a steward",
               ],
               answer: 2,
               feedback: [
-                "A typo fix is an edit, but it doesn't confirm the steps still work.",
-                "The menu no longer exists, so the guide is stale whoever followed it.",
+                "A version note can help, but the menu no longer exists, so the guide is stale. A typo fix doesn't confirm the steps still work; only a review does.",
+                "The menu no longer exists, so the guide is stale however carefully it is followed. A warning doesn't fix steps that no longer work.",
                 "Correct: only a review confirms accuracy. A last-reviewed date and owner tell readers how far to trust the page.",
                 "Most of the guide may still be right. Review and update it rather than starting again.",
               ],
@@ -2804,16 +2929,16 @@ function findOverdue(entries, today) {
               prompt: "Why should a community's schedule page be reviewed more often than a page explaining why the group pairs beginners together?",
               options: [
                 "Because the schedule is more important than the explanation",
-                "Because schedules, venues and contacts change much more often than the reasons behind how a group works",
-                "Because explanation pages never become out of date, so once they have been written and checked they can be left alone for good",
-                "Because readers only read the schedule page",
+                "Because schedules change much more often than the reasons behind how a group works",
+                "Because explanation pages don't go out of date once they have been written and checked",
+                "Because readers mostly look at the schedule page",
               ],
               answer: 1,
               feedback: [
                 "Both matter. The difference is how quickly each one changes.",
                 "Correct: review rhythms should match how volatile each kind of content is.",
-                "Explanations can go stale too, just more slowly, so they are reviewed less often, not never.",
-                "Readers use both kinds of page.",
+                "Explanations can go stale too, just more slowly, so they are reviewed less often, not left alone for good.",
+                "Readers use both kinds of page. The difference is how quickly each one changes.",
               ],
               explain: "Match review intervals to volatility: fast-changing content often, stable content rarely.",
             },
@@ -2848,11 +2973,12 @@ When in doubt, archive. It is reversible; deletion often isn't.
 
 An archived page should be impossible to mistake for a current one:
 
-1. **Add an archive banner at the top** saying when the page was archived, what it describes and where to find current information.
-2. **Move it out of the main navigation** into an archive section, and out of the default search results if your tool allows.
-3. **Keep links working.** Other pages, old messages and bookmarks point to it. Leave a redirect, or keep the page in place with its banner.
-4. **Move anything still useful** to a current page before archiving.
-5. **Record a change note** saying what was archived and why.
+1. **Confirm with the section owner** that the page is no longer current.
+2. **Move anything still useful** to a current page before archiving.
+3. **Add an archive banner at the top** saying when the page was archived, what it describes and where to find current information.
+4. **Move the bannered page out of the main navigation** into an archive section, and out of the default search results if your tool allows.
+5. **Keep links working.** Other pages, old messages and bookmarks point to the old address. Once the page has moved, leave a redirect, or keep the page in place with its banner.
+6. **Record a change note** saying what was archived and why, and mention it where members will see it.
 
 ## Change notes
 
@@ -2911,8 +3037,8 @@ Update what's still needed, archive what's historical with a clear banner and wo
               "Confirm with the section owner that the page is no longer current",
               "Move any still-useful content to a current page",
               "Add an archive banner with the date and a link to current information",
-              "Move the page into the archive section, out of the main navigation",
-              "Keep old links working with a redirect or by leaving the bannered page in place",
+              "Move the bannered page into the archive section, out of the main navigation",
+              "Once it has moved, keep old links working with a redirect or by leaving the bannered page in place",
               "Record a change note and mention the change where members will see it",
             ],
             explain:
@@ -2925,15 +3051,15 @@ Update what's still needed, archive what's historical with a clear banner and wo
                 "A community stopped running its summer project sprint two years ago. The sprint's pages, including a detailed explanation of how teams were formed, are still in the main navigation. Newcomers sometimes ask how to sign up.",
               prompt: "What should the steward do?",
               options: [
-                "Delete the pages, since the sprint no longer runs and nobody has updated them",
-                "Leave them, since some members might still find them interesting",
-                "Update the pages to describe a sprint that might run again in future, so newcomers have something to look forward to and sign up for",
+                "Delete the sprint pages from the knowledge base, along with the links and menu items pointing to them",
+                "Leave the pages where they are in the main navigation",
+                "Rewrite the pages as a sprint that may return, so newcomers can register interest",
                 "Archive them with a clear banner, move them out of the main navigation and keep links working",
               ],
               answer: 3,
               feedback: [
                 "The pages still have historical value, such as how teams were formed. Deleting loses that.",
-                "Leaving them in the main navigation is exactly what is misleading newcomers.",
+                "Leaving them in the main navigation, with nothing to say the sprint has ended, is exactly what is misleading newcomers.",
                 "Describing an event that isn't planned would mislead people in a different way.",
                 "Correct: archiving keeps the history while making it clear the sprint no longer runs.",
               ],
@@ -2943,17 +3069,17 @@ Update what's still needed, archive what's historical with a clear banner and wo
               type: "single",
               prompt: "Which change note is most useful?",
               options: [
-                "\"Updated page.\"",
-                "\"2026-09-15: Updated the sign-up steps for the new mentor form. Thanks to Kemal for testing.\"",
+                "\"Mentor form steps updated. See the page for the new version.\"",
+                "\"2026-09-15: New sign-up steps for the mentor form. Thanks to Kemal for testing.\"",
                 "\"Various improvements made by the team over the past few weeks, including some changes to wording and layout.\"",
-                "\"Page changed - see version history for details.\"",
+                "\"Page changed by the stewards earlier this month - see the version history for full details.\"",
               ],
               answer: 1,
               feedback: [
-                "This tells readers nothing about what changed or why.",
+                "It names the area but has no date and doesn't say what changed or why, so readers have to reread the whole page to find out.",
                 "Correct: it is dated, says exactly what changed and why, and credits the person who helped.",
                 "Vague summaries don't help readers know whether the change affects them.",
-                "Pointing to the history pushes the work onto the reader.",
+                "Naming who changed it doesn't say what changed. Pointing to the history pushes the work onto the reader.",
               ],
               explain: "Good change notes are dated, specific about what changed and why, and credit contributors.",
             },
@@ -2977,7 +3103,7 @@ Update what's still needed, archive what's historical with a clear banner and wo
               "A study group's knowledge base launched with great energy a year ago. Now about a third of its pages are out of date, every page says \"Maintained by the community\", and members have started asking in chat instead.",
             prompt: "What would most improve the situation?",
             options: [
-              "Assign each section to an owner role with a backup, add last-reviewed dates and start a monthly review hour",
+              "Give each section an owner role with a backup, show last-reviewed dates and review monthly, so the pages stay current",
               "Ask the founder to rewrite everything over the holidays",
               "Post a reminder asking everyone to keep the pages up to date",
               "Replace the knowledge base with a new, more modern tool, since this one has clearly failed and members have lost interest in it",
@@ -2999,6 +3125,7 @@ Update what's still needed, archive what's historical with a clear banner and wo
               "A last-reviewed date set when someone checks the whole page",
               "The owner's role and current holder",
               "A note saying who or what the page applies to, such as a version or term",
+              "A banner saying the page may be out of date",
             ],
             answers: [1, 2, 3],
             feedback: [
@@ -3006,6 +3133,7 @@ Update what's still needed, archive what's historical with a clear banner and wo
               "Yes: it shows when the page was last confirmed accurate.",
               "Yes: readers know who is responsible and who to contact.",
               "Yes: readers can tell whether the page applies to their situation.",
+              "No: a blanket warning spreads doubt without telling readers what is still true. A review date and owner give them something to judge by.",
             ],
             explain: "Last-reviewed dates, visible owners and \"applies to\" notes help readers decide how far to trust a page.",
           },
@@ -3020,16 +3148,16 @@ Update what's still needed, archive what's historical with a clear banner and wo
             prompt: "Which review rhythm best fits a page listing who to contact about what?",
             options: [
               "Once a year, like the explanation pages, so that all reviewing happens at the same time and nothing is forgotten",
-              "Never, because contacts are reference information",
-              "Frequently, such as monthly or every term, and whenever someone in a listed role changes",
-              "Only when a member complains",
+              "Rarely, because contacts are reference facts rather than explanations that drift",
+              "Often, such as monthly, and whenever a listed role changes, because contacts go stale fast",
+              "When members flag a wrong contact, since readers spot errors before stewards do",
             ],
             answer: 2,
             feedback: [
               "Contacts change far more often than explanations, so a yearly review leaves them wrong for months.",
-              "Reference information still goes stale, especially contacts.",
+              "Reference information still goes stale, and contacts change more often than almost anything else.",
               "Correct: contacts are volatile, so they need frequent reviews plus a trigger when roles change.",
-              "Reader flags help, but waiting for complaints means members are misled first.",
+              "Reader flags help, but waiting for them means members are misled first. Contacts need a regular rhythm plus a trigger when roles change.",
             ],
             explain: "Volatile content such as contacts needs frequent reviews and event triggers.",
           },
@@ -3051,15 +3179,15 @@ Update what's still needed, archive what's historical with a clear banner and wo
               "During an archive clean-up, a steward finds folders of old session notes that include members' full names, email addresses and comments about who struggled with what. The notes are three years old.",
             prompt: "What is the best approach?",
             options: [
-              "Keep everything exactly as it is, since archives should be complete",
-              "Publish the notes more widely, since they are historical",
-              "Delete every old note immediately without checking anything, to be safe, since old notes are rarely read by anyone",
+              "Keep the notes exactly as written, names, emails and all, in a complete and faithful record of each session",
+              "Move the notes unchanged into the public archive section, with a banner saying they are historical",
+              "Delete the old notes straight away, without first checking them for any useful content worth keeping",
               "Keep useful content, remove personal data nobody needs, and follow the organisation's data policies",
             ],
             answer: 3,
             feedback: [
               "Archives aren't exempt from data minimisation. Keeping personal data without a reason isn't respectful or necessary.",
-              "Wider publication would expose members' personal data.",
+              "A banner doesn't make personal data safe to publish. Moving the notes into a public archive would expose members' names, emails and comments about them.",
               "Hasty deletion may lose useful knowledge, and the organisation's policy may say what to keep and how.",
               "Correct: keep what's useful, remove unneeded personal data and follow your policies.",
             ],
@@ -3106,19 +3234,18 @@ A useful guide usually has:
 
 ## Build from what you already have
 
-Start by gathering the community's existing material on the topic: session notes, FAQ entries, worked examples and the repeated question log. The repeated questions are especially valuable, because they show exactly where learners stumble.
+Most of what a study guide needs already exists somewhere in the community. Work in this order:
 
-Then:
-
-1. **Choose the goal and the reader.** "Members preparing for the end-of-module test who attended at least some sessions" is more useful than "everyone".
-2. **Sequence the topics** so each builds on the one before.
-3. **Link rather than copy.** Point to knowledge base entries for explanations and reference facts, so there is still one home for each piece of knowledge. Write new material only where there are gaps.
-4. **Add practice at every step.** A study guide without practice is just a reading list.
-5. **Test it** with a learner who hasn't seen it, and fix where they get lost.
+1. **Choose the goal and the reader.** "Members preparing for the end-of-module test who attended at least some sessions" is more useful than "everyone". The goal tells you what to look for in the next step.
+2. **Gather existing material on the topic:** session notes, FAQ entries, worked examples and the repeated question log. The repeated questions are especially valuable, because they show exactly where learners stumble.
+3. **Sequence the topics** so each builds on the one before.
+4. **Link rather than copy.** Point to knowledge base entries for explanations and reference facts, so there is still one home for each piece of knowledge. Write new material only where there are gaps.
+5. **Add practice at every step.** A study guide without practice is just a reading list.
+6. **Test it** with a learner who hasn't seen it, and fix where they get lost.
 
 ## Learning goals that guide
 
-Goals work best when they describe something a learner can show, using verbs such as *explain*, *write*, *compare*, *choose* or *debug*. "Understand loops" is hard to check. "Write a loop that adds up a list of numbers, and explain when it stops" is easy to check. Bloom's taxonomy, a well-known classification of learning objectives from remembering to creating, is a handy prompt for writing goals that go beyond recall.
+Goals work best when they describe something a learner can show, using verbs such as *explain*, *write*, *compare*, *choose* or *debug*. "Understand loops" is hard to check. "Write a loop that adds up a list of numbers, and explain when it stops" is easy to check. Bloom's taxonomy, in its revised form by Lorin Anderson, David Krathwohl and colleagues (*A Taxonomy for Learning, Teaching, and Assessing*), a classification of learning objectives from remembering to creating, is a handy prompt for writing goals that go beyond recall.
 
 ## Make it social
 
@@ -3197,8 +3324,8 @@ A study guide sequences shared knowledge for learning, with goals, links to exis
               options: [
                 "Make the session notes longer and more detailed",
                 "Build a short study guide that sequences the key topics, links to existing entries and adds practice questions and checkpoints",
-                "Move all the notes into one very long document so that they are easier to reread",
-                "Ask the strongest member to write a detailed summary of every session, so that everyone can revise from one clear, consistent account",
+                "Move all the notes into one long document, sorted by date",
+                "Ask the strongest member to write a detailed summary of each session",
               ],
               answer: 1,
               feedback: [
@@ -3214,16 +3341,16 @@ A study guide sequences shared knowledge for learning, with goals, links to exis
               prompt: "Which learning goal is most useful in a study guide?",
               options: [
                 "Understand recursion",
-                "Be familiar with recursion and its many uses in programming",
+                "Be familiar with recursion and its many uses in programming, from sorting to trees",
                 "Write a recursive function that sums a list, and explain when it stops",
-                "Know everything there is to know about recursion, including advanced techniques used in professional software",
+                "Explain recursion in depth, including the advanced techniques used in professional software",
               ],
               answer: 2,
               feedback: [
                 "\"Understand\" is hard to check. What would a learner do to show it?",
                 "\"Be familiar with\" is vague and can't be checked.",
                 "Correct: it describes something observable that the learner can try and check.",
-                "This is impossibly broad and not observable.",
+                "This is very broad and doesn't say what the learner would do to show it, so nobody can check whether it was met.",
               ],
               explain: "Good learning goals describe something observable, using verbs such as write, explain or compare.",
             },
@@ -3249,7 +3376,7 @@ A study guide sequences shared knowledge for learning, with goals, links to exis
 
 ## Retrieval practice
 
-The **testing effect** is a well-established finding in learning research: actively recalling information, for example by answering questions, tends to strengthen memory more than reading the same material again. The practice of deliberately using recall to learn is called **retrieval practice**. Its "tests" don't need to be graded or formal. A friendly question round at the start of a session counts.
+The **testing effect** is a well-established finding in learning research, supported by meta-analyses such as Rowland (2014) and Adesope, Trevisan and Sundararajan (2017): actively recalling information, for example by answering questions, tends to strengthen memory more than reading the same material again. The practice of deliberately using recall to learn is called **retrieval practice**. Its "tests" don't need to be graded or formal. A friendly question round at the start of a session counts.
 
 Part of the reason rereading misleads is that recognising something is easier than producing it. You recognise the explanation of recursion when you see it; you may not be able to write a recursive function from memory. Retrieval practice exposes that gap while there is still time to close it.
 
@@ -3276,11 +3403,11 @@ Explaining something to another person often reveals gaps in your own understand
 - **Pair explanations**: partners take turns explaining a concept to each other, then compare.
 - **Explain it to a newcomer**: a member explains an idea as if to someone who joined this week, which forces plain language.
 
-Good peer explanations often turn out clearer than the original entry. Capture them: they can become improved entries or worked examples, which closes the loop between learning and the knowledge base.
+In our experience, good peer explanations often turn out clearer than the original entry. Capture them: they can become improved entries or worked examples, which closes the loop between learning and the knowledge base.
 
 ## Keep it low-stakes
 
-Retrieval practice works best when getting things wrong is safe. Keep quiz rounds private or anonymous, never publish scores and let people pass. Don't turn recall into a competition with leaderboards or streaks, which can make quieter members anxious and push the focus onto winning rather than learning. Frame mistakes as useful information: a question most people get wrong tells you where to focus.
+As a practical rule, retrieval practice works best when getting things wrong is safe. Keep quiz rounds private or anonymous, never publish scores and let people pass. Don't turn recall into a competition with leaderboards or streaks, which can make quieter members anxious and push the focus onto winning rather than learning. Frame mistakes as useful information: a question most people get wrong tells you where to focus.
 
 ## Close the loop
 
@@ -3289,7 +3416,7 @@ Questions that many members get wrong point to one of two things: a topic that n
 :::example Illustrative scenario: Leilani's recall rounds
 Leilani, a fictional facilitator, runs a peer study group for adult learners on a part-time web development course at a community college. Members used to spend the first half of each session rereading the shared notes.
 
-She replaces that with a ten-minute recall round. Each week, two volunteers write five questions from the knowledge base: three on this week's topic and two on older ones. Members answer privately on paper, then compare with a partner and check the linked entries. One question about CSS specificity stumps almost everyone, and the group discovers the entry explaining it is confusing. A member who finally "got it" during the pair discussion rewrites the entry in plain language. Members say the sessions feel more useful, and nobody is put on the spot.
+She replaces that with a ten-minute recall round. Each week, two volunteers write five questions from the knowledge base: three on this week's topic and two on older ones. Members answer privately on paper, then compare with a partner and check the linked entries. One question about CSS specificity stumps almost everyone, and the group discovers the entry explaining it is confusing. A member who finally "got it" during the pair discussion rewrites the entry in plain language. Members say the sessions feel more useful, and nobody is put on the spot. One trade-off remains: a few members say they would rather prepare in advance, so Leilani now posts the topics, but not the questions, the day before.
 :::
 
 ## Template: a recall round
@@ -3338,7 +3465,17 @@ Use the knowledge base as a source of varied questions, space practice over time
 - **Links every question to a specific entry**, so learners can check their answers and the question bank mirrors the knowledge base.
 - **Makes the round low-stakes**: private answers, no public scores, the option to pass, and mistakes treated as useful information.
 - **Uses peer explanation**, for example comparing answers in pairs, rather than only checking against a key.
-- **Closes the loop**, explaining how a commonly missed question would lead to revisiting the topic or improving an unclear entry.`,
+- **Closes the loop**, explaining how a commonly missed question would lead to revisiting the topic or improving an unclear entry.
+
+Worked example (topic: Python loops, shortened):
+
+1. Recall: "What does \`range(3)\` produce?" (links to "Loops: the basics").
+2. Explain: "Why does a \`while\` loop need something to change inside it?" (links to "Why my loop never stops").
+3. Apply: "Write a loop that adds up a list of prices." (links to "Worked example: totals").
+4. Apply: "This loop prints one item too few. What would you change?" (links to "Off-by-one errors").
+5. Older topic: "What is the difference between a list and a string?" (links to "Lists and strings").
+
+Running it: questions on the screen, everyone writes answers privately, then pairs compare and check the linked entry; nobody has to share a score and anyone can pass. Using it: if most pairs miss question 2, the group revisits it next session and the entry's owner adds a worked example.`,
           },
           check: [
             {
@@ -3347,16 +3484,16 @@ Use the knowledge base as a source of varied questions, space practice over time
                 "A study group wants to start a weekly quiz using questions from its knowledge base. One organiser suggests posting everyone's scores on a leaderboard to motivate people.",
               prompt: "What is the best advice?",
               options: [
-                "Go ahead, since competition always makes people study harder, and publishing the scores will also show organisers who needs the most help each week",
+                "Go ahead with the quiz as planned, and publish everyone's scores, ranked from highest to lowest, after each round",
                 "Run the quiz, but keep answers private, share no scores, let people pass and use common mistakes to decide what to revisit",
-                "Cancel the quiz, since testing makes people anxious",
-                "Run the quiz only for members who volunteer to have their scores published",
+                "Cancel the quiz and go back to rereading the notes together",
+                "Run the quiz just for members who volunteer to have their scores published",
               ],
               answer: 1,
               feedback: [
-                "Public scores can make quieter members anxious and shift focus from learning to winning.",
+                "Public, ranked scores can make quieter members anxious and shift focus from learning to winning. Organisers can spot common mistakes without naming anyone.",
                 "Correct: retrieval practice works best when it is safe to get things wrong.",
-                "Low-stakes recall is one of the most useful things a group can do. The problem is the pressure, not the quiz.",
+                "Rereading builds familiarity, not recall. Low-stakes recall is one of the most useful things a group can do; the problem is the leaderboard, not the quiz.",
                 "A separate public league still sets up a competition and can make others feel left out.",
               ],
               explain: "Keep retrieval practice low-stakes: private answers, no rankings and mistakes treated as useful information.",
@@ -3365,17 +3502,17 @@ Use the knowledge base as a source of varied questions, space practice over time
               type: "single",
               prompt: "Why can rereading notes leave learners feeling more prepared than they are?",
               options: [
-                "Because recognising familiar material is easier than recalling and using it, so familiarity can be mistaken for learning",
-                "Because notes are usually wrong",
+                "Because recognising material is easier than recalling it, so familiarity can feel like learning",
+                "Because notes are written by other people, not by the learner",
                 "Because rereading takes less time than any other study method",
-                "Because the knowledge base is always more accurate than the notes, so learners who reread the notes end up learning the wrong things",
+                "Because notes are often less accurate than the knowledge base, so rereading them teaches outdated answers",
               ],
               answer: 0,
               feedback: [
                 "Correct: recognising material feels like knowing it, but recalling and applying it is harder.",
-                "Notes may be accurate. The problem is the study method, not the material.",
+                "Who wrote the notes isn't the issue. Rereading anyone's notes builds familiarity, which feels like knowing but isn't the same as recall.",
                 "Time isn't the issue; rereading can take longer than a quiz.",
-                "This lesson makes no such claim. The issue is recognition versus recall.",
+                "Accuracy can be a problem, but it doesn't explain the feeling of being prepared. The issue is recognition versus recall.",
               ],
               explain: "Recognition is easier than recall, so rereading can create an illusion of learning that retrieval practice exposes.",
             },
@@ -3386,7 +3523,10 @@ Use the knowledge base as a source of varied questions, space practice over time
             "Keep practice low-stakes, and feed hard questions and good explanations back into the knowledge base.",
           ],
           resources: [
-            { title: "Testing effect (Wikipedia)", url: "https://en.wikipedia.org/wiki/Testing_effect", note: "Background on how recall strengthens memory" },
+            { title: "Testing effect (Wikipedia)", url: "https://en.wikipedia.org/wiki/Testing_effect", note: "Further reading: background on how recall strengthens memory" },
+            { title: "Roediger and Karpicke (2006), Test-enhanced learning", url: "https://doi.org/10.1111/j.1467-9280.2006.01693.x", note: "Psychological Science 17(3), 249-255. A well-known experiment comparing testing with restudying" },
+            { title: "Rowland (2014), The effect of testing versus restudy on retention: a meta-analytic review", url: "https://doi.org/10.1037/a0037559", note: "Psychological Bulletin 140(6), 1432-1463" },
+            { title: "Adesope, Trevisan and Sundararajan (2017), Rethinking the use of tests: a meta-analysis of practice testing", url: "https://doi.org/10.3102/0034654316689306", note: "Review of Educational Research 87(3), 659-701" },
             { title: "Spaced repetition (Wikipedia)", url: "https://en.wikipedia.org/wiki/Spaced_repetition", note: "Background on revisiting material over increasing intervals" },
             { title: "Peer learning (Wikipedia)", url: "https://en.wikipedia.org/wiki/Peer_learning", note: "Learning with and from fellow learners" },
           ],
@@ -3499,7 +3639,9 @@ Knowledge base plan for [community name]      Version: [number]   Date: [date]
 - **Prioritises by impact on members**, explaining how each gap affects finding, trusting or contributing to knowledge, not just what is easiest to fix.
 - **Proposes changes that are concrete, small and owned**, such as "start a decision log with the tools decision by the end of the month; owned by the chair".
 - **Spreads the work**, avoiding plans that make one person responsible for everything.
-- **Considers privacy, credit and inclusion**, for example by keeping personal data out of notes or offering a contribution route that doesn't need a new tool.`,
+- **Considers privacy, credit and inclusion**, for example by keeping personal data out of notes or offering a contribution route that doesn't need a new tool.
+
+Worked example (shortened): "Are repeated questions answered in a lasting place?" Partly: the FAQ exists, but three of this month's chat questions are not in it. "Does every section have an owner and a backup?" No: the wiki says "maintained by the community". Two gaps that matter most: no owners, so pages go stale (module 5), and no way to contribute without wiki skills (module 4). Changes for next month: the coordinator assigns each section an owner role and a backup and adds last-reviewed dates; a volunteer adds a "suggest a change" form to every page and a help-wanted list of five small tasks.`,
           },
           check: [
             {
@@ -3509,8 +3651,8 @@ Knowledge base plan for [community name]      Version: [number]   Date: [date]
               prompt: "Which part of the life cycle should you look at first?",
               options: [
                 "Structure: reorganise the sections and rename the pages again",
-                "Capture: take longer, more detailed session notes",
-                "Maintenance: check ownership, last-reviewed dates and whether content has gone stale",
+                "Capture: take longer, more detailed session notes to refresh the content",
+                "Maintenance: check owners, review dates and stale content",
                 "Learning: start a weekly quiz so that members are encouraged to use the knowledge base more often and notice its value again",
               ],
               answer: 2,
@@ -3527,7 +3669,7 @@ Knowledge base plan for [community name]      Version: [number]   Date: [date]
               prompt: "Which statement best sums up the course's view of community knowledge?",
               options: [
                 "Knowledge lives in documents, people and practice, so it needs capture, structure, many contributors, steady maintenance and use in learning",
-                "If everything is written down once, carefully and completely, the community's knowledge problems are solved for good and nobody needs to ask again",
+                "If everything is written down once, carefully and in full, nobody needs to ask again",
                 "Knowledge sharing is mainly a matter of choosing the right tool",
                 "Experts should hold the community's knowledge so that answers stay consistent",
               ],
@@ -3559,8 +3701,8 @@ Knowledge base plan for [community name]      Version: [number]   Date: [date]
             options: [
               "A study guide that sequences the key entries, sets a goal for each section and adds practice and checkpoints",
               "Forty more entries covering advanced topics",
-              "Renaming all the entries so that they are easier to search",
-              "Printing the whole knowledge base as one booklet so that members can read it from cover to cover before the review",
+              "Renaming the entries in members' own words and adding search tags",
+              "Printing the whole knowledge base as one booklet and reading it from cover to cover before the review",
             ],
             answer: 0,
             feedback: [
@@ -3577,14 +3719,14 @@ Knowledge base plan for [community name]      Version: [number]   Date: [date]
             options: [
               "Publishing everyone's scores so members can compare",
               "Mixing in a few questions on older topics",
-              "Including explain and apply questions as well as recall",
+              "Using the exact wording of the entries so the answers are easy to recognise",
               "Letting members compare answers in pairs and check the linked entries",
             ],
-            answers: [1, 2, 3],
+            answers: [1, 3],
             feedback: [
               "No: public scores add pressure and shift the focus to winning.",
               "Yes: revisiting older topics uses spacing.",
-              "Yes: varied questions practise using knowledge, not just recognising it.",
+              "No: questions that copy the entries test recognition, not recall. Rewording and explain or apply questions make members use what they know.",
               "Yes: peer explanation and checking sources help everyone learn from mistakes.",
             ],
             explain: "Effective recall rounds use spacing, varied questions and peer explanation, and keep scores private.",
@@ -3599,14 +3741,14 @@ Knowledge base plan for [community name]      Version: [number]   Date: [date]
             type: "single",
             prompt: "When building a study guide on top of a knowledge base, why link to existing entries instead of copying them into the guide?",
             options: [
-              "Because copying content is never allowed in learning materials",
-              "Because it keeps one home for each piece of knowledge, so updates to an entry reach every guide that uses it",
+              "Because copying members' entries into a guide needs their permission each time",
+              "Because it keeps one home for each entry, so updates reach every guide",
               "Because links make the guide look shorter and more professional, which encourages more learners to actually open it",
               "Because learners prefer clicking links to reading text",
             ],
             answer: 1,
             feedback: [
-              "There's no such rule. The reason is maintenance.",
+              "Permission can matter, but it isn't the main reason: copies drift apart when the entry is updated, while links stay current.",
               "Correct: copies drift apart; links keep a single source of truth.",
               "Appearance isn't the reason. Copies would go stale.",
               "Learners' preferences vary. The reason is keeping knowledge consistent.",
@@ -3631,17 +3773,17 @@ Knowledge base plan for [community name]      Version: [number]   Date: [date]
               "During a recall round, almost everyone answers a question about time zones in session scheduling wrongly. The question was written from a knowledge base entry.",
             prompt: "What should the group do with this result?",
             options: [
-              "Drop the question, since it was clearly too hard",
+              "Drop the question, since one that almost everyone misses was probably pitched too high",
               "Note privately who got it wrong so that organisers can give those members extra work before the next session",
-              "Check whether the topic needs more practice or the entry is unclear, and improve the entry if needed",
-              "Ignore it, since one question doesn't matter",
+              "Check whether the topic needs practice or the entry is unclear, since a widely missed question signals one",
+              "Move on to the next topic, since a single missed question isn't enough evidence to act on",
             ],
             answer: 2,
             feedback: [
-              "A hard question is useful information, not something to hide.",
+              "A hard question is useful information, not something to hide. It may point to a topic or an entry that needs work.",
               "Tracking individuals makes practice high-stakes and isn't needed to improve.",
               "Correct: a widely missed question points to a topic to revisit or an entry to improve.",
-              "It is a clear signal worth acting on.",
+              "When almost everyone misses the same question, that is a clear signal worth acting on.",
             ],
             explain: "Close the loop: widely missed questions show what to revisit and which entries to improve.",
           },
@@ -3657,7 +3799,7 @@ Knowledge base plan for [community name]      Version: [number]   Date: [date]
 
 > **Harbourside Python Circle** (fictional) is a free, volunteer-run group of about thirty-five adults learning Python. It meets fortnightly on Tuesdays at 18:30 UTC in a public library meeting room, with a group chat between sessions. Members range from complete beginners to career changers. Two long-standing members answer almost every setup question. Notes are taken occasionally and kept in one organiser's personal drive. Every fortnight someone asks how to install Python, how to get on the library wi-fi or where last session's exercises are, and nobody can remember why the group moved from Thursdays to Tuesdays.
 
-**Your plan has six parts**, matching the modules of this course:
+**Your plan has seven parts**, covering the six modules of this course:
 
 1. A **knowledge audit**: a repeated question log, the gap type behind each question, and a knowledge risk map.
 2. A **structure**: top-level sections, a start-here page, page types, naming conventions and where the knowledge base will live.
@@ -3665,6 +3807,7 @@ Knowledge base plan for [community name]      Version: [number]   Date: [date]
 4. A one-page **contribution guide**, with your approach to credit and your curation criteria.
 5. An **ownership and maintenance plan**: an ownership table, a review calendar, an archive policy and a session notes template.
 6. A **newcomer test** of the knowledge base, with the revisions you made as a result.
+7. One **learning artefact** built from your seed content: a study-guide section or a recall-round plan.
 
 Use the templates from the lessons as starting points, but adapt everything to your community. Keep the knowledge base in a format members could actually use, such as a wiki, a shared document folder or a docs folder in a repository.
 
@@ -3678,6 +3821,7 @@ Use the templates from the lessons as starting points, but adapt everything to y
       "The ownership table assigns every section to a role with a current holder and a backup, and the review calendar sets review intervals by how quickly each kind of content changes, with at least two event triggers",
       "The archive policy says when content is updated, archived or deleted, what an archived page must show, and how personal data in old notes is handled under the organisation's policies",
       "The knowledge base has been tested with a newcomer or a clearly labelled role-play, and at least three specific revisions based on the test are recorded",
+      "One learning artefact is built from the seed content: either a study-guide section with a checkable goal, links to entries, three practice questions and a checkpoint, or a five-question recall-round plan whose questions link to entries and that keeps answers private and scores unpublished",
     ],
     milestones: [
       {
@@ -3738,6 +3882,16 @@ Use the templates from the lessons as starting points, but adapt everything to y
           "You have notes from at least three test cases, including where the tester looked first and the words they used",
           "At least three specific revisions are recorded, each linked to something you observed",
           "The final plan has a version number or date",
+        ],
+      },
+      {
+        id: "learning-use",
+        title: "Build something to learn from",
+        description: "Use the module 6 lessons to turn part of your seed content into a study-guide section or a recall-round plan.",
+        checks: [
+          "The goal or each question describes something a learner can show, not only \"understand\"",
+          "Every section or question links to the entry it draws on, rather than copying it",
+          "The plan keeps practice low-stakes: answers private, no published scores, and people can pass",
         ],
       },
     ],
@@ -3812,11 +3966,18 @@ Use the templates from the lessons as starting points, but adapt everything to y
           developing: "The knowledge base was not tested, or the test produced no recorded observations or revisions.",
         },
       },
+      {
+        criterion: "Learning use",
+        levels: {
+          excellent: "The study-guide section or recall round has checkable goals, links to entries instead of copying them, includes practice beyond recall and keeps getting things wrong safe.",
+          proficient: "The learning artefact links to entries and includes practice, but goals are vague or the practice is recall only.",
+          developing: "The artefact is a reading list or copied text without practice, or practice is high-stakes, such as published scores.",
+        },
+      },
     ],
-    estimatedMinutes: 420,
+    estimatedMinutes: 480,
     stretch: [
-      "Build a short study guide for one topic from your seed content, with goals, links to entries, practice questions and checkpoints, and try it with a learner",
-      "Run one recall round with your community using questions written from the knowledge base, and record which entries you improved as a result",
+      "Try your study-guide section or recall round with real learners, and record which entries you improved as a result",
       "Add a last-reviewed date and review interval to every entry and adapt the module 5 script to list the entries that are overdue",
     ],
   },
@@ -3832,7 +3993,7 @@ Use the templates from the lessons as starting points, but adapt everything to y
           "The answer is missing, so the treasurer should write a new guide and post it in the chat",
           "The answer is unfindable, so give it a title in members' words, add alternative phrasings and link it from where they look",
           "The answer is untrusted, so the treasurer should confirm the steps and sign the page",
-          "The answer is unclear, so rewrite the steps in much more detail, with screenshots and worked examples of each claim form members might use",
+          "The answer is unclear, so rewrite the steps in more detail, with screenshots of each claim form",
         ],
         answer: 1,
         feedback: [
@@ -3847,16 +4008,16 @@ Use the templates from the lessons as starting points, but adapt everything to y
         type: "single",
         prompt: "A mentoring scheme's best mentors are excellent at judging how much help to give a struggling learner. Which approach best shares this knowledge with new mentors?",
         options: [
-          "Write a detailed rulebook covering every situation a mentor might meet, and require new mentors to follow it exactly in every session",
-          "Assume the skill can't be taught, and recruit only people who already have it",
-          "Let new mentors work it out alone, since judgement only comes from experience",
-          "Have new mentors shadow experienced ones and collect annotated examples that show the reasoning behind their choices",
+          "Write a detailed rulebook covering every situation a mentor might meet, and ask new mentors to follow it",
+          "Assume the skill can't be taught, and recruit mentors who already show good judgement at interview",
+          "Let new mentors work it out alone, since judgement like this comes from their own experience",
+          "Have new mentors shadow experienced ones and collect annotated examples of their reasoning",
         ],
         answer: 3,
         feedback: [
           "This is tacit knowledge. Rules help a little but can't capture judgement.",
-          "Tacit knowledge can be partly drawn out and passed on through practice and examples.",
-          "Experience helps most with support. Shadowing and examples speed it up.",
+          "Selection helps, but tacit knowledge can be partly drawn out and passed on through practice and examples, so new mentors can learn it.",
+          "Experience does build judgement, but alone it is slow and uneven. Shadowing and annotated examples speed it up.",
           "Correct: socialisation through shadowing plus examples that externalise the reasoning.",
         ],
         explain: "Tacit knowledge spreads through shared practice, supported by examples that make some of the reasoning explicit.",
@@ -3866,16 +4027,16 @@ Use the templates from the lessons as starting points, but adapt everything to y
         prompt: "Only one volunteer knows how to run the club's online sign-up system. Which actions would raise the bus factor? Select all that apply.",
         options: [
           "Pair a second volunteer with them on the next sign-up and write the steps down as they go",
-          "Post the volunteer's login details in the shared notes",
+          "Ask the volunteer to share their login with one trusted committee member",
           "Give a second trusted volunteer their own administrator access through the system's settings",
-          "Rotate running sign-ups between two or three people each term",
+          "Ask the volunteer to commit to running sign-ups for at least another year, so nothing changes",
         ],
-        answers: [0, 2, 3],
+        answers: [0, 2],
         feedback: [
           "Yes: pairing on real use and writing as you go spreads the knowledge.",
-          "No: sharing passwords in notes weakens security. Give people their own access instead.",
+          "No: a shared login is still one account, and sharing passwords weakens security. Give the second person their own access instead.",
           "Yes: proper shared access removes a single point of failure.",
-          "Yes: rotation keeps the knowledge in several people's hands.",
+          "No: a commitment keeps the knowledge in one person. Illness, holidays or a busy term would still leave nobody who can run it.",
         ],
         explain: "Raise the bus factor by pairing, writing as you go, sharing access properly and rotating tasks, never by sharing passwords.",
       },
@@ -3885,7 +4046,7 @@ Use the templates from the lessons as starting points, but adapt everything to y
           "A new committee wants to drop the online option for meetings because few people use it. The decision log entry from two years ago says the option was added for members who commute long distances or have caring responsibilities, and that low numbers were expected.",
         prompt: "What is the best next step?",
         options: [
-          "Check with members whether the original reasons still apply before deciding, and record any change as a new log entry",
+          "Check with members whether the reasons still apply, and log any change as a new entry so the history stays intact",
           "Keep the online option forever, since it is in the decision log",
           "Drop the online option, since the log is two years old",
           "Delete the old entry so the new committee can make a fresh start without being influenced by decisions made by people who have left",
@@ -3923,16 +4084,16 @@ Use the templates from the lessons as starting points, but adapt everything to y
           "A study group's single \"Welcome\" page contains a first-session walkthrough, the room booking steps, a list of contacts and a long account of why the group was founded. Members say it is hard to use.",
         prompt: "How should it be restructured?",
         options: [
-          "Keep one page but add a table of contents at the top",
-          "Delete the founding story, since history doesn't help anyone",
-          "Move everything into the FAQ, since members already read that and it is the first place most newcomers look for help",
-          "Split it into a tutorial, a how-to guide, reference and explanation, linked from a short start-here page",
+          "Keep one page but add a table of contents at the top, so each reader can jump straight to their part",
+          "Cut the founding story and keep the rest together on the one page",
+          "Move the whole page into the FAQ, split into a set of short questions and answers under clear headings",
+          "Split it into a tutorial, how-to guide, reference and explanation, linked from a start-here page",
         ],
         answer: 3,
         feedback: [
           "A contents list helps navigation a little, but each reader still meets content written for other needs.",
-          "The founding story is useful explanation; it just belongs on its own page.",
-          "Long, mixed FAQ answers have the same problem. The FAQ should be a doorway.",
+          "The founding story is useful explanation that belongs on its own page, and the rest still mixes a walkthrough, steps and contacts on one page.",
+          "Short questions and answers don't suit a walkthrough, booking steps, a contact list or a founding story. Each needs a page of the right type, with the FAQ as a doorway.",
           "Correct: separating by reader need makes each page easier to use, and the start-here page routes people.",
         ],
         explain: "Separate documentation by reader need using the four Diátaxis types, and link them from a short start-here page.",
@@ -3941,17 +4102,17 @@ Use the templates from the lessons as starting points, but adapt everything to y
         type: "single",
         prompt: "Why should each fact, such as the session time, have a single home in the knowledge base?",
         options: [
-          "Because search tools can only index each fact once",
-          "Because copies drift apart; with one home, a change is made once and links always show the current version",
+          "Because search tools rank a fact lower when the same text appears on several different pages",
+          "Because copies drift apart; with one home, a change is made once and links stay current",
           "Because it makes the knowledge base look smaller and tidier, which makes members more willing to browse it regularly",
-          "Because members should only ever read one page",
+          "Because a newcomer should be able to read one page and find everything they need to know",
         ],
         answer: 1,
         feedback: [
-          "Search tools can find facts in many places. The problem is keeping copies consistent.",
+          "This lesson makes no such claim, and search tools find facts in many places. The problem is keeping copies consistent.",
           "Correct: one home means one update, and links lead to the current fact.",
           "Tidiness is a side effect, not the reason.",
-          "Members read many pages; those pages should link to the fact rather than copy it.",
+          "Members read many pages; those pages should link to the fact rather than copy it, so one update reaches them all.",
         ],
         explain: "A single source of truth prevents copies drifting apart and makes updates reliable.",
       },
@@ -3962,14 +4123,14 @@ Use the templates from the lessons as starting points, but adapt everything to y
           "Return a full list of the typos for them to correct before publishing",
           "Thank them specifically, fix the typos yourself and say what you changed",
           "Ask how they would like to be credited, and use that form of their name",
-          "Hold the entry until it meets a higher standard than organisers' own entries",
+          "Hold the entry until the contributor has added a review date themselves",
         ],
         answers: [1, 2],
         feedback: [
           "No: stewards can fix small issues. Long lists of nitpicks discourage first-time contributors.",
           "Yes: specific thanks and fixing small things yourself encourage them to contribute again.",
           "Yes: credit should respect each contributor's choice about naming.",
-          "No: curation criteria should apply equally to everyone.",
+          "No: a steward can add the review date in a moment. Holding an accurate first entry over a missing field discourages the contributor.",
         ],
         explain: "Kind review thanks specifically and fixes small things itself; fair curation applies the same standards to everyone and credits people as they choose.",
       },
@@ -3979,15 +4140,15 @@ Use the templates from the lessons as starting points, but adapt everything to y
           "A coding club's knowledge base lives in a code repository. Only three people know how to change it, and members say they'd help if it were easier.",
         prompt: "Which change would widen participation most?",
         options: [
-          "Require every member to learn version control before joining the club",
-          "Ask the three maintainers to write faster so that members don't need to contribute",
+          "Run an optional version control workshop each term for members who want to contribute",
+          "Add two more maintainers who already know version control to the writing team",
           "Add a \"suggest a change\" form and a chat channel where stewards turn suggestions into edits, plus a list of specific small tasks",
-          "Award points for each edit and show the top contributors on a leaderboard on the club's home page, so that members compete to help more",
+          "Award points for each edit and show the top contributors on a leaderboard on the home page",
         ],
         answer: 2,
         feedback: [
-          "This keeps the barrier in place and puts off newcomers.",
-          "This keeps the bus factor at three and ignores members who want to help.",
+          "A workshop helps a few members, but contributing still means learning the repository tool. Routes members already use remove the barrier.",
+          "Two more maintainers raise the bus factor a little but still leave out the members who want to help.",
           "Correct: members can contribute through routes they already use, with clear starting points.",
           "Leaderboards turn contribution into competition and don't remove the tool barrier.",
         ],
@@ -3997,17 +4158,17 @@ Use the templates from the lessons as starting points, but adapt everything to y
         type: "single",
         prompt: "A page shows \"Last edited: yesterday\", but the edit was a typo fix and the steps no longer work. What should the page show instead to help readers judge it?",
         options: [
-          "A last-reviewed date set when someone checks the whole page, plus its owner",
-          "A larger \"Last edited\" date so readers notice it",
+          "A last-reviewed date set when the whole page is checked, plus its owner",
+          "A larger \"Last edited\" date with the editor's name, so readers notice it and know who to ask",
           "A warning on every page that content may be out of date and should be checked against the chat before use",
-          "The full edit history at the top of the page",
+          "The full edit history at the top of the page, so readers can see every change that was made",
         ],
         answer: 0,
         feedback: [
           "Correct: only a review confirms accuracy, and the owner tells readers who to contact.",
-          "Making a misleading signal bigger doesn't help.",
+          "Making a misleading signal bigger doesn't help: a recent edit still doesn't show the steps were checked.",
           "Blanket warnings spread doubt without telling readers which pages to trust.",
-          "Edit history shows changes, not whether the page was checked.",
+          "Edit history shows changes, not whether anyone checked that the page is still right.",
         ],
         explain: "A last-reviewed date and an owner tell readers how far to trust a page; a last-edited date does not.",
       },
@@ -4023,16 +4184,16 @@ Use the templates from the lessons as starting points, but adapt everything to y
           "A study group's members prepare for exams by rereading the shared notes several times. They say they feel ready, but many struggle in the exam.",
         prompt: "What change would most likely help?",
         options: [
-          "Make the notes longer so that rereading covers more detail",
+          "Expand the notes with more detail and reread them each week before the exam",
           "Use the knowledge base to run low-stakes recall rounds, with varied questions, some on older topics, and peer explanation",
-          "Publish a leaderboard of who has reread the notes most often",
+          "Swap notes with another group and reread theirs as well as your own",
           "Ask one member to summarise all the notes into a shorter, clearer document that everyone can reread several times before the exam",
         ],
         answer: 1,
         feedback: [
           "More rereading strengthens familiarity, not recall.",
           "Correct: retrieval practice, spacing and peer explanation build recall and expose gaps before the exam.",
-          "This rewards rereading and adds competitive pressure.",
+          "More rereading, even of different notes, builds familiarity rather than recall.",
           "A shorter summary is still for rereading, which can create an illusion of learning.",
         ],
         explain: "Recognition feels like learning; retrieval practice and spacing build the recall that exams need.",

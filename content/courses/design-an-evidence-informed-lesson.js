@@ -2,7 +2,7 @@ export default {
   id: "design-an-evidence-informed-lesson",
   version: 1,
   status: "published",
-  title: "Design an Evidence Informed Lesson",
+  title: "Design an Evidence-Informed Lesson",
   subtitle: "Plan, teach and evaluate one lesson using the best evidence you have",
   summary: "The capstone of the Learning Science track: design one lesson from learner analysis to evaluation, justify every choice with labelled evidence, teach it to real learners and find out what they actually learned.",
   description: `Knowing that retrieval practice works or that feedback can backfire is not the same as designing a lesson that uses those ideas well. This course turns the findings from the whole Learning Science track into one practical process: work out what your learners already know, decide what they should learn and how you will see it, explain clearly, check understanding, build practice and retrieval, give useful feedback, and design for every learner in the room.
@@ -57,6 +57,7 @@ The capstone asks you to design, teach and evaluate one evidence-informed lesson
     courses: ["designing-practice-activities", "feedback-that-improves-learning"],
     knowledge: [
       "Access to at least one learner or a small group you can teach; volunteers such as friends, family members or colleagues count",
+      "Optional: basic JavaScript reading and writing (variables, arrays, loops, functions) for one optional code exercise",
     ],
   },
   resources: [
@@ -296,7 +297,7 @@ Her plan is not "what research says". It is research, interpreted through knowle
                 "Reject it, because evidence summaries are averages across many settings and so tell you nothing about your own school",
                 "Adopt it immediately, because the highest average impact in the summary means it is the best approach for every class",
                 "Let each teacher decide based on whether they like the approach, since all published evidence is equally uncertain",
-                "Check its mechanism, its fit with each subject and group, and its cost, then pilot it with a check on learning",
+                "Check its mechanism, fit and cost, then pilot it with a learning check, since effects vary by setting",
               ],
               answer: 3,
               feedback: [
@@ -446,7 +447,7 @@ Each source shaped a different part of the plan. Where they agree, Tom can be mo
                 "Ignore the ratings completely, because learner voice is never valid evidence about any part of a lesson",
                 "Drop the quiz, because learners are the best judges of which activities actually helped them learn",
                 "Replace the quiz with more rereading, because both activities cover the same content and rereading is less stressful",
-                "Treat the ratings as evidence about experience, ease the stress of the quiz, and check learning with a delayed test",
+                "Keep the quiz but ease its stress, since ratings show experience, not learning; check with a delayed test",
               ],
               answer: 3,
               feedback: [
@@ -462,7 +463,7 @@ Each source shaped a different part of the plan. Where they agree, Tom can be mo
               prompt: "A vendor reports a very large effect for its maths app, from a four-week study with 30 pupils, using a test the vendor wrote. Which response is best supported by research on study features?",
               options: [
                 "Accept it, because an effect that large is very unlikely to have arisen by chance in a study of 30 pupils",
-                "Treat it with caution: small samples, short durations and developer-made tests are linked to inflated effects",
+                "Be cautious, as small samples, short studies and developer-made tests are linked to inflated effects",
                 "Reject it outright, because any study funded by the company selling the product must be false",
                 "Accept it if the pupils enjoyed the app, since enjoyment drives the effort that produces gains",
               ],
@@ -723,12 +724,12 @@ She declines the programme and adds retrieval starters to her existing sessions.
             prompt: "Put these steps for evaluating a claim about learning in a sensible order.",
             items: [
               "Find the source: which study or synthesis supports the claim?",
-              "Check what outcome was measured and with whom",
-              "Identify the proposed mechanism",
+              "Check what outcome was measured, with whom, and the proposed mechanism",
               "Judge whether that mechanism applies to your learners and setting",
               "Decide, and plan a local check of whether it worked",
+              "Run the check and compare the results with what the claim predicted",
             ],
-            explain: "Trace the source, check the outcome and sample, understand why it should work, judge the fit, then act and check.",
+            explain: "Trace the source, check the outcome, sample and mechanism, judge the fit, then decide and plan a check, and only then run it and compare.",
           },
           {
             type: "short",
@@ -1179,16 +1180,16 @@ He also checks the exit-ticket problems against the practice set. One reused num
               prompt: "What is the main alignment problem, and how would you fix it?",
               options: [
                 "Nothing asks learners to debug; add practice fixing faulty functions and assess with a new faulty function",
-                "The quiz is too easy; add more definition questions so it properly tests the key terms",
-                "The video is too short; make it longer so learners see more examples of bugs being fixed",
-                "There is no problem, because learners need definitions of error types before they can debug",
+                "The quiz is too easy; add harder definition questions covering more types of error",
+                "The video is too short; make it longer, with more examples of bugs being fixed on screen",
+                "The quiz on error types is already a fair test of whether learners can debug a function",
               ],
               answer: 0,
               feedback: [
                 "Correct: the objective's verb is 'debug', so learners should practise debugging and be assessed on a fresh faulty function.",
-                "More definitions still don't show whether learners can debug.",
+                "More or harder definitions still don't show whether learners can debug a function.",
                 "A longer video still doesn't let learners practise debugging.",
-                "Definitions may help, but they can't stand in for the practice and the evidence the objective needs.",
+                "Defining error types is recall. It can't show whether learners can debug, which is what the objective asks for.",
               ],
               explain: "Align the kind of thinking across objective, activity and assessment, and use fresh items in the assessment.",
             },
@@ -1199,7 +1200,7 @@ He also checks the exit-ticket problems against the practice set. One reused num
                 "Correct answers may show memory of those five items rather than the ability to solve new ones",
                 "Learners will find the exit ticket too hard after working through the same five questions twice",
                 "The practice will no longer count as retrieval practice, because learners have seen the answers",
-                "The exit ticket will take too long to mark, because it duplicates work already marked",
+                "The exit ticket will take too long to mark",
               ],
               answer: 0,
               feedback: [
@@ -1289,15 +1290,15 @@ He also checks the exit-ticket problems against the practice set. One reused num
             scenario: "An alignment table shows: Objective 'Explain why spacing helps memory'. Activity: read a summary of spacing research. Assessment: a multiple-choice question asking which schedule is spaced.",
             prompt: "Which change would best align this lesson?",
             options: [
-              "Make the reading longer and more detailed, so learners meet more of the research on spacing",
-              "Add more multiple-choice questions about spacing schedules so the assessment covers more cases",
+              "Make the reading longer and more detailed, covering more of the published research on spacing",
+              "Add more multiple-choice questions on spacing schedules, across a much wider range of cases",
               "Add practice explaining spacing to a partner, and assess with a written explanation of a new example",
-              "Change the objective to 'Read about spacing research', so it matches the activity and the test",
+              "Change the objective to 'Read about spacing research' and keep the activity and the test",
             ],
             answer: 2,
             feedback: [
-              "Reading doesn't give practice at explaining.",
-              "More recognition questions still don't show explanation.",
+              "More reading still gives no practice at explaining.",
+              "More recognition questions still don't show whether learners can explain.",
               "Correct: the objective's verb is 'explain', so learners should practise explaining and be assessed on an explanation.",
               "Lowering the objective to fit the activity gives up on the intended learning.",
             ],
@@ -1453,7 +1454,7 @@ For a full treatment, see [Attention and Cognitive Load](#/course/attention-and-
               options: [
                 "Keep everything, because presenting the same information in three ways suits all learners",
                 "Remove the narration and keep the on-screen text, because reading is more rigorous than listening",
-                "Keep narration and animation, drop the text block, and put a few short labels on the diagram",
+                "Keep narration and animation, drop the text block, and label the diagram briefly",
                 "Add a short video about a famous flood to make the topic more engaging and memorable",
               ],
               answer: 2,
@@ -1472,7 +1473,7 @@ For a full treatment, see [Attention and Cognitive Load](#/course/attention-and-
                 "Skip the middle stages, because they are complicated and learners can look them up later",
                 "Show the whole process at once on one detailed slide, so learners can see how it all connects",
                 "Ask learners to discover the process themselves from the full text of a parliamentary record",
-                "Teach each stage's name and role first, then show the stages interacting, one segment at a time",
+                "Teach each stage's name and role first, then show the stages interacting, one at a time",
               ],
               answer: 3,
               feedback: [
@@ -1575,14 +1576,13 @@ Two learners who already write confident formal English skip step 4 and start at
             title: "Sequence a faded explanation",
             prompt: "A trainer is teaching new staff to complete an incident report. Put these steps in the order that best follows the research on worked examples and fading.",
             items: [
-              "Show a strong and a weak completed report side by side and ask what makes the difference",
-              "Complete a new report live, thinking aloud about each decision",
+              "Contrast a strong and a weak completed report, then complete a new report live, thinking aloud about each decision",
               "Ask staff to explain to a partner why each section of the model report contains what it does",
               "Give a report with every section filled in except the last, for staff to complete",
               "Give a report with only the first section filled in, for staff to complete",
               "Ask staff to write a full report on a new incident without support",
             ],
-            explain: "Contrasting examples show what matters, modelling makes decisions visible, self-explanation makes learners process the example, and backward fading moves step by step towards independent work.",
+            explain: "Contrasting examples and live modelling show what matters and make decisions visible, self-explanation makes learners process the example, and backward fading moves step by step towards independent work.",
           },
           check: [
             {
@@ -1590,7 +1590,7 @@ Two learners who already write confident formal English skip step 4 and start at
               scenario: "A maths tutor gives a learner five fully worked examples of solving simultaneous equations in a row. The learner reads them quickly, says 'yep, got it', then cannot start a new problem.",
               prompt: "What change is most likely to help?",
               options: [
-                "Ask the learner to copy out each example by hand so the steps are written down",
+                "Ask the learner to copy out each example by hand",
                 "Give ten worked examples instead of five, so the learner sees every variation",
                 "Remove the worked examples and let the learner discover the method by trial and error on new problems",
                 "Add self-explanation prompts and alternate examples with partly completed problems that fade support",
@@ -1734,7 +1734,7 @@ console.log(percentCorrect + "% correct, " + counts.B + " chose B: " + decision)
               options: [
                 "Skip the check and give more practice time instead, so trainees discover their own mistakes as they go",
                 "Ask the question more warmly, and pause longer, so that trainees feel safe enough to admit they are confused",
-                "Have everyone answer a cancellation scenario at once, with error-matched options and a planned response to each",
+                "Ask everyone a cancellation question at once, with error-matched options and planned responses",
                 "Ask the most experienced trainee to summarise the process aloud for the whole group",
               ],
               answer: 2,
@@ -1750,7 +1750,7 @@ console.log(percentCorrect + "% correct, " + counts.B + " chose B: " + decision)
               type: "single",
               prompt: "Which feature most distinguishes a hinge question from an ordinary quiz question?",
               options: [
-                "Each wrong option reveals a specific misconception, and a decision rule says what happens next",
+                "Each wrong option reveals a misconception, and a decision rule says what happens next",
                 "It is harder than ordinary questions, so only learners who truly understand get it right",
                 "It is answered by one learner chosen at random, so nobody can opt out of thinking",
                 "It is asked at the very end of the lesson, so it captures everything learners have covered",
@@ -1992,16 +1992,16 @@ console.log(reviews.join(", "));`,
               prompt: "Which change is best supported by the evidence in this lesson?",
               options: [
                 "Replace the recap with four low-stakes recall questions, including one from weeks ago, then the answers",
-                "Give learners the slides to reread at home instead, so that session time can go on new content",
-                "Keep the recap but make it longer, so learners see more of last week's content again",
-                "Replace the recap with a graded test, so learners are motivated to revise beforehand",
+                "Give learners the slides to reread at home instead, and spend the five minutes on new content",
+                "Keep the recap but make it longer, covering more of last week's slides in detail",
+                "Replace the recap with a graded test on last week's content at the start of each session",
               ],
               answer: 0,
               feedback: [
                 "Correct: retrieval with mixed ages of content and feedback strengthens memory more than a recap.",
-                "Rereading is rated low utility (Dunlosky et al., 2013).",
+                "Rereading is rated low utility (Dunlosky et al., 2013). Recall with feedback does more for retention.",
                 "A longer recap is still re-presentation, which feels fluent but does less for retention.",
-                "Low stakes keeps the focus on recall rather than on the grade, which is the point of a starter.",
+                "Retrieval starters work best when low-stakes, which keeps the focus on recall rather than on the grade.",
               ],
               explain: "Replace re-presentation with low-stakes recall plus feedback, and mix recent and older content.",
             },
@@ -2851,7 +2851,7 @@ None of these changes lowers the challenge. All of them remove barriers.
               prompt: "What is the best decision?",
               options: [
                 "Delete the subtitles for everyone, because the redundancy effect shows they reduce learning",
-                "Offer switchable captions and a transcript, so access is guaranteed and others can choose",
+                "Offer switchable captions and a transcript, so the deaf learner has access and others can choose",
                 "Keep the burned-in subtitles and remove the narration for everyone instead",
                 "Give the deaf learner a separate, simplified version of the content with no audio",
               ],
@@ -2980,12 +2980,11 @@ None of these changes lowers the challenge. All of them remove barriers.
             prompt: "Put these steps for planning feedback in one lesson in a sensible order.",
             items: [
               "Identify the points where you will see evidence of learning",
-              "Decide what feedback learners will get at each point",
-              "Link each piece of feedback to the success criteria",
+              "Decide what feedback learners will get at each point, linked to the success criteria",
               "Build in time for learners to act on the feedback",
               "Check whether their revised work improved",
             ],
-            explain: "Plan where evidence appears, what feedback follows, how it links to the standard, when learners use it and whether it worked.",
+            explain: "Plan where evidence appears, what feedback follows and how it links to the standard, when learners use it and whether it worked.",
           },
         ],
       },
@@ -3109,17 +3108,17 @@ He updates the plan and saves the old version, so his evaluation can show what h
               scenario: "A trainer rehearses her session and finds that the explanation takes 15 minutes instead of 8. The session is 45 minutes long and ends with a short exit task.",
               prompt: "What is the best revision?",
               options: [
-                "Speak faster on the day, so the full explanation still fits into its planned eight minutes",
+                "Speak faster on the day and fit the full explanation into its planned eight minutes",
                 "Trim or segment the explanation, plan for overruns, and protect time for practice and the exit task",
-                "Drop the exit task, because the explanation matters most and practice can happen next time",
-                "Keep the plan as it is, because rehearsals always run long and live lessons go faster",
+                "Drop the exit task and move the practice to next time, keeping the full explanation",
+                "Keep the timings but add more detail to the written plan for the explanation phase",
               ],
               answer: 1,
               feedback: [
                 "Speaking faster adds load for learners and rarely saves much time.",
                 "Correct: rehearsal has revealed a real problem, so revise the plan and protect practice and evidence.",
-                "Without the exit task, you lose the evidence you need to evaluate the lesson.",
-                "Rehearsals often run shorter than live lessons, which have questions and transitions.",
+                "Without the exit task, you lose the evidence you need to evaluate the lesson, and practice is pushed out too.",
+                "A longer, more detailed plan doesn't fix a timing problem. Rehearsal has shown the explanation overruns, and the plan's timings need revising.",
               ],
               explain: "Use rehearsal findings to revise the plan, keeping practice and evidence collection intact.",
             },
@@ -3127,10 +3126,10 @@ He updates the plan and saves the old version, so his evaluation can show what h
               type: "single",
               prompt: "Why does a written lesson plan matter for evaluating the lesson afterwards?",
               options: [
-                "It removes the need to collect evidence during the lesson, since the plan records everything",
+                "It removes the need to collect evidence during the lesson",
                 "It proves to observers that the lesson was good, because the plan shows careful thought throughout",
                 "It guarantees that the lesson runs to time, because every phase has its minutes set",
-                "It lets you compare what happened with what you intended, and tell adaptations from drift",
+                "It lets you compare what happened with what you intended, so you can tell adaptations from drift",
               ],
               answer: 3,
               feedback: [
@@ -3290,7 +3289,7 @@ Afterwards, Sam's notes show that two of the three focus learners used all four 
               type: "single",
               prompt: "During a lesson, a teacher spends twice as long on a worked example because learners keep asking good questions, and practice is cut to two minutes. No decision was made; it just happened. What is this?",
               options: [
-                "Drift: an unplanned departure, to be noted and considered in the evaluation",
+                "Drift, because it was unplanned; note it and weigh it in the evaluation",
                 "A deliberate adaptation, because the teacher was responding to learners' questions",
                 "Good practice, because more explanation always helps learners more than practice",
                 "Lesson study, since the teacher learned from how the lesson unfolded",
@@ -3490,7 +3489,7 @@ See [Evaluating Learning Interventions](#/course/evaluating-learning-interventio
             prompt: "How should she record this in her evaluation?",
             options: [
               "As drift, because she departed from the main sequence of the lesson she had planned to teach",
-              "As a deliberate adaptation under her planned rule, noting the time and hinge-question tally",
+              "As a deliberate adaptation, because her planned rule triggered it; note the time and the tally",
               "As evidence that the lesson failed, since only half the class could answer the hinge question correctly",
               "She doesn't need to record it, because the switch to the second example was already in the plan",
             ],
@@ -3700,7 +3699,7 @@ He gives the delayed check at the start of the next session, a week later, befor
               options: [
                 "Version B failed and should be dropped, since its group struggled more throughout the practice",
                 "Practice scores are the best measure of learning, so the end-of-session results settle it",
-                "Nothing yet: interleaving often looks worse in practice but does better on delayed tests",
+                "Nothing yet, since interleaving often looks worse in practice but wins on delayed tests",
                 "Version A is better, because its group scored higher on the same practice problems",
               ],
               answer: 2,
@@ -3830,7 +3829,9 @@ Notice what the analysis does: it reports numbers, compares immediate with delay
             type: "code",
             language: "javascript",
             title: "Gains and the success criterion",
-            prompt: `Write a function \`analyseResults(pre, post, threshold)\`. \`pre\` and \`post\` are arrays of scores for the same learners in the same order. \`threshold\` is the score that meets the success criterion.
+            prompt: `**Optional coding extension.** The same calculations can be done by hand or in a spreadsheet, and the capstone accepts either.
+
+Write a function \`analyseResults(pre, post, threshold)\`. \`pre\` and \`post\` are arrays of scores for the same learners in the same order. \`threshold\` is the score that meets the success criterion.
 
 Return an object with three properties:
 
@@ -4106,8 +4107,8 @@ His testable change: "If I add a side-by-side comparison of two percentage conte
           },
           {
             type: "fill",
-            prompt: "Three learners' pre-test scores are 2, 3 and 5, and their delayed scores are 5, 4 and 8. Their mean gain, to 2 decimal places, is ____.",
-            accept: ["2.33"],
+            prompt: "Three learners' pre-test scores are 2, 3 and 5, and their delayed scores are 5, 4 and 8. Their mean gain, to 2 decimal places, is ____. Give a number.",
+            accept: ["2.33", "2.33 marks", "7/3"],
             explain: "The gains are 3, 1 and 3. Their total is 7, and 7 ÷ 3 = 2.33 to 2 decimal places.",
           },
           {
@@ -4555,7 +4556,7 @@ You have reached the end of the Learning Science track. To revisit any part of i
 - [Learning Transfer Research](#/course/learning-transfer-research)
 - [Evaluating Learning Interventions](#/course/evaluating-learning-interventions)
 
-To keep going in neighbouring areas, explore the [Instructional Design track](#/courses?track=Instructional%20Design), [Teaching & Facilitation](#/courses?track=Teaching%20%26%20Facilitation), [Educational Technology](#/courses?track=Educational%20Technology) and [Learning Community Leadership](#/courses?track=Learning%20Community%20Leadership).
+To keep going in neighbouring areas, explore the [Instructional Design track](#/courses?track=Instructional%20Design), [Education & Learning Design](#/courses?school=education), [Educational Technology](#/courses?track=Educational%20Technology) and [Learning Community Leadership](#/courses?track=Learning%20Community%20Leadership).
 
 The best next step, though, is the next iteration of your own lesson.`,
           keyTerms: [
@@ -4915,7 +4916,7 @@ You need only ordinary resources: paper or a document editor, something to write
         scenario: "A training provider offers a 'brain-based' programme that diagnoses each learner's style and tailors activities to it. Its evidence is a set of satisfaction surveys in which learners rate the programme highly.",
         prompt: "What is the best evidence-informed response?",
         options: [
-          "Decline it: style matching is unsupported, 'brain-based' is a label, and satisfaction doesn't measure learning",
+          "Decline it, because style matching is unsupported and satisfaction doesn't measure learning",
           "Ask the provider for more testimonials and satisfaction data from other schools before deciding",
           "Adopt it for visual learners only, since they are the group most likely to benefit from having activities tailored",
           "Adopt it, because learners rate it highly and satisfied learners are more likely to engage",
@@ -4935,7 +4936,7 @@ You need only ordinary resources: paper or a document editor, something to write
         prompt: "Which plan follows best from these results?",
         options: [
           "Teach percentages of amounts from scratch, then move on to percentage change once every learner is confident with the basics",
-          "Start with brief retrieval on percentages of amounts, build a worked example on the 'new value' error, and teach why the original is the base",
+          "Briefly retrieve percentages of amounts, work an example on the 'new value' error, and teach why the original is the base",
           "Skip percentage change, because two learners can already do it and the other two can learn from them in pairs",
           "Ask the learners which parts of percentages they would like to cover, and build the lesson around their choices",
         ],
@@ -4973,9 +4974,9 @@ You need only ordinary resources: paper or a document editor, something to write
         scenario: "An online course's objective is 'Evaluate whether a website is a reliable source.' Learners watch a video about reliable sources, then answer a quiz asking them to define 'bias', 'authority' and 'currency'.",
         prompt: "What change would best align the course?",
         options: [
-          "Change the objective to 'Define three terms about reliability', so it matches the existing quiz",
-          "Add more definition questions, so the quiz is harder and covers more of the vocabulary of reliability",
-          "Make the video longer and more detailed, so learners see many more examples of unreliable websites",
+          "Change the objective to 'Define three terms about reliability' and leave the existing quiz unchanged",
+          "Add more definition questions, including some harder ones on more of the vocabulary of reliability",
+          "Make the video longer and more detailed, with many more worked examples of unreliable websites",
           "Add practice judging real sites against criteria, then assess with an unseen site to evaluate",
         ],
         answer: 3,
@@ -5030,14 +5031,14 @@ You need only ordinary resources: paper or a document editor, something to write
         prompt: "How should she interpret this?",
         options: [
           "Feeling harder is expected; judge it by delayed tests and keep it low-stakes with feedback",
-          "The starters are failing and should be dropped, because pupils find them harder and less useful",
-          "She should switch to graded starters, so that pupils take them seriously and put in more effort",
-          "She should keep the starters but give pupils the answers in advance, so they feel more successful",
+          "The starters are not working well, and she should go back to her end-of-term revision recap",
+          "She should switch to graded starters and record each pupil's weekly score in her own markbook",
+          "She should keep the starters but give pupils the answers to study the night before each one",
         ],
         answer: 0,
         feedback: [
           "Correct: retrieval feels harder yet improves delayed retention (Roediger & Karpicke, 2006; Bjork et al., 2013).",
-          "Perceived difficulty is not evidence of less learning.",
+          "Perceived difficulty is not evidence of less learning. Retrieval often feels harder while improving delayed retention.",
           "Low stakes keeps the focus on recall; grading shifts attention to the score.",
           "Giving answers in advance turns retrieval back into rereading.",
         ],
@@ -5136,14 +5137,14 @@ You need only ordinary resources: paper or a document editor, something to write
         type: "fill",
         prompt: "Eight learners take a delayed check and six score at or above the success criterion. The percentage who met the criterion is ____%.",
         accept: ["75", "75%"],
-        explain: "100 × 6 ÷ 8 = 75.",
+        explain: "Six of the eight learners met the criterion: 6 ÷ 8 = 0.75, which is 75%.",
       },
       {
         type: "scenario",
         scenario: "A teacher teaches one lesson to her three lowest-scoring pupils. Their diagnostic scores average 2 out of 10, and their delayed-check scores average 6. She writes that the method 'has a very large effect and should be adopted across the school'.",
         prompt: "What is the most accurate comment?",
         options: [
-          "Encouraging, but with no comparison group, pupils chosen for low scores and her own test, it can't support a school-wide claim",
+          "Encouraging, but no comparison group, low-score selection and her own test rule out a school-wide claim",
           "She is right, because a four-mark gain on a ten-mark test is large enough to justify adopting the method",
           "She should first compute a standardised effect size and compare it with Kraft's benchmarks before deciding",
           "The result is meaningless because the group is so small, so it should not be reported at all",

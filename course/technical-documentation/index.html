@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Technical Documentation: free beginner course — DevFoundy Academy</title>
     <meta name="description" content="Learn to plan, write and maintain READMEs, tutorials, how-to guides, reference pages, code comments and changelogs that serve real readers with real tasks." />
-    <meta name="theme-color" content="#faf8f1" />
+    <meta name="theme-color" content="#f7f6f4" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href="https://devfoundyacadamy.is-cool.dev/course/technical-documentation/" />
@@ -33,13 +33,13 @@
         try { t = localStorage.getItem("devfoundy-theme"); } catch (e) {}
         if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.dataset.theme = t;
-        if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#1a191e";
+        if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#161419";
       })();
     </script>
     <link rel="stylesheet" href="../../assets/css/tokens.css" />
     <link rel="stylesheet" href="../../assets/css/base.css" />
     <link rel="stylesheet" href="../../assets/css/components.css" />
-    <link rel="stylesheet" href="../../assets/css/views.css" />
+    <link rel="stylesheet" href="../../assets/css/course.css" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -59,70 +59,67 @@
       </div>
       <div class="wrap course-hero">
         <div>
-          <div class="chips"><span class="chip"><span class="chip-swatch" style="background:var(--school-professional)" aria-hidden="true"></span>Professional Development</span><span class="chip">Beginner</span></div>
           <h1>Technical Documentation</h1>
           <p class="lead">Write docs that people can find, follow and trust</p>
+          <p class="course-line">Professional Development · Beginner · about 12 h · 5 modules, 15 lessons · free</p>
           <div class="actions">
             <a class="btn btn-primary" href="../../#/course/technical-documentation">Open this course <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-outline" href="#syllabus">View syllabus</a>
+            <a class="btn btn-outline" href="#syllabus">See the path</a>
           </div>
         </div>
-        <div class="course-cover"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art for Technical Documentation" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#f2c36b"/><g opacity="0.16" stroke="#212023" stroke-width="0.6"><line x1="0" y1="0" x2="320" y2="0"/><line x1="0" y1="30" x2="320" y2="30"/><line x1="0" y1="60" x2="320" y2="60"/><line x1="0" y1="90" x2="320" y2="90"/><line x1="0" y1="120" x2="320" y2="120"/><line x1="0" y1="150" x2="320" y2="150"/><line x1="0" y1="180" x2="320" y2="180"/></g><rect x="60" y="18" width="150" height="150" fill="#fffdf6" stroke="#212023" stroke-width="1.8"/><rect x="78" y="40" width="83.3167858584784" height="5" fill="#212023" opacity="1"/><rect x="78" y="54" width="103.60414253198542" height="5" fill="#212023" opacity="0.6"/><rect x="78" y="68" width="105.9711118042469" height="5" fill="#212023" opacity="0.6"/><rect x="78" y="82" width="100.49902285332792" height="5" fill="#212023" opacity="0.6"/><rect x="78" y="96" width="76.63799442583695" height="5" fill="#212023" opacity="0.6"/><rect x="78" y="110" width="113.29472502809949" height="5" fill="#212023" opacity="0.6"/><rect x="78" y="124" width="72.80045608524233" height="5" fill="#212023" opacity="0.6"/><rect x="78" y="138" width="94.78834676905535" height="5" fill="#212023" opacity="0.6"/><circle cx="242.35254709143192" cy="118" r="34" fill="#fb633e" stroke="#212023" stroke-width="1.8"/><circle cx="230.52940489491448" cy="118" r="24" fill="none" stroke="#212023" stroke-width="1" stroke-dasharray="2 3"/><g><rect x="10" y="150" width="80" height="20" fill="#212023"/><text x="18" y="164" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#fffdf6" letter-spacing="1">BEGINNER</text></g></svg></div>
+        <div class="course-cover"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art for Technical Documentation" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#f2c36b"/><g fill="#212023" opacity="0.09"><path d="M200 0H320V180H258z"/></g><g fill="#fffdf6" stroke="#212023" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="88" y="26" width="92" height="126" rx="4" /><rect x="100" y="40" width="46.5" height="7" rx="3.5" fill="#212023" stroke="none"/><rect x="100" y="56" width="60.3" height="7" rx="3.5" fill="#212023" stroke="none"/><rect x="100" y="72" width="61.9" height="7" rx="3.5" fill="#212023" stroke="none"/><rect x="100" y="88" width="58.1" height="7" rx="3.5" fill="#212023" stroke="none"/><rect x="100" y="104" width="41.9" height="7" rx="3.5" fill="#212023" stroke="none"/><rect x="100" y="120" width="66.8" height="7" rx="3.5" fill="#212023" stroke="none"/><path d="M180 44h40a6 6 0 0 1 6 6v96l-13-12-13 12-13-12-7 7z" fill="#fb633e"/></g><g><rect x="10" y="150" width="80" height="20" rx="10" fill="#212023"/><text x="18" y="164" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#fffdf6">Beginner</text></g></svg></div>
       </div>
-      <div class="wrap">
-        <dl class="course-facts">
-          <div><dt>Estimated time</dt><dd>12 h</dd></div>
-          <div><dt>Structure</dt><dd>5 modules · 15 lessons</dd></div>
-          <div><dt>Level</dt><dd>Beginner</dd></div>
-          <div><dt>Price</dt><dd>Free</dd></div>
-        </dl>
-      </div>
-      <div class="wrap course-body">
-        <div class="course-main">
+      <div class="course-make">
+        <div class="wrap">
+          <section aria-labelledby="make-h">
+            <h2 id="make-h">You'll make</h2>
+            <p class="make-title">A complete documentation set for a small open-source project</p>
+            <p>The capstone project: you build it yourself, one milestone at a time.</p>
+          </section>
           <section aria-labelledby="about-h">
             <h2 id="about-h">About this course</h2>
             <p>Learn to plan, write and maintain READMEs, tutorials, how-to guides, reference pages, code comments and changelogs that serve real readers with real tasks.</p>
           </section>
+        </div>
+      </div>
+      <div class="wrap course-body">
+        <div class="course-main">
           <section id="syllabus" aria-labelledby="syl-h">
-            <h2 id="syl-h">Syllabus</h2>
-            <ol class="syllabus">
-              <li class="syl-module"><details open>
-                <summary><span class="syl-num">01</span><span class="syl-title"><strong>Why documentation matters</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Who reads documentation, and what missing docs cost</li><li>The four types of documentation: Diátaxis</li><li>Choosing the right type and planning a documentation set</li></ul>
+            <div class="road-top"><h2 id="syl-h">The path</h2></div>
+            <ol class="road">
+              <li class="road-stop"><details open>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>1. Why documentation matters</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Who reads documentation, and what missing docs cost</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">The four types of documentation: Diátaxis</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Choosing the right type and planning a documentation set</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">02</span><span class="syl-title"><strong>Writing clearly</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Plain language and active voice</li><li>Front-loading and structure for scanning</li><li>Consistent terms, inclusive language and writing for translation</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>2. Writing clearly</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Plain language and active voice</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Front-loading and structure for scanning</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Consistent terms, inclusive language and writing for translation</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">03</span><span class="syl-title"><strong>READMEs, tutorials and how-to guides</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Writing a README</li><li>Writing tutorials that work</li><li>Writing how-to guides and troubleshooting</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>3. READMEs, tutorials and how-to guides</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Writing a README</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Writing tutorials that work</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Writing how-to guides and troubleshooting</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">04</span><span class="syl-title"><strong>Reference documentation and code comments</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Structuring API reference</li><li>Docstrings and JSDoc</li><li>Code comments: explain why, not what</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>4. Reference documentation and code comments</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Structuring API reference</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Docstrings and JSDoc</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Code comments: explain why, not what</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">05</span><span class="syl-title"><strong>Diagrams, docs-as-code and maintenance</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Diagrams and visuals</li><li>Docs as code: Markdown, version control and review</li><li>Changelogs, semantic versioning and release notes</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>5. Diagrams, docs-as-code and maintenance</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Diagrams and visuals</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Docs as code: Markdown, version control and review</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Changelogs, semantic versioning and release notes</span></span></li></ul>
               </details></li>
             </ol>
           </section>
-          <section aria-labelledby="proj-h">
-            <h2 id="proj-h">Capstone project</h2>
-            <p>A complete documentation set for a small open-source project</p>
-          </section>
-          <p><a class="btn btn-primary" href="../../#/course/technical-documentation">Open this course <span class="arrow" aria-hidden="true">→</span></a></p>
+          <p><a class="btn" href="../../#/course/technical-documentation">Open this course <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
         <aside class="course-aside" aria-label="Course details">
-          <div class="card-flat">
-            <h2 class="aside-h">Prerequisites</h2>
-            <p class="small">No earlier courses required.</p>
-          </div>
-          <div class="card-flat">
+          <section>
+            <h2 class="aside-h">Before you start</h2>
+            <p>No earlier courses needed.</p>
+          </section>
+          <section>
             <h2 class="aside-h">Skills you'll practise</h2>
             <div class="chips"><span class="chip">Identify documentation readers and the tasks they need to complete</span><span class="chip">Choose between tutorials, how-to guides, reference and explanation</span><span class="chip">Write clear, consistent, inclusive technical prose</span><span class="chip">Write READMEs, tutorials and how-to guides that readers can follow</span><span class="chip">Write API reference, docstrings, JSDoc and useful code comments</span><span class="chip">Maintain documentation with docs-as-code workflows, changelogs and semantic versioning</span></div>
-          </div>
+          </section>
         </aside>
       </div>
     </main>
@@ -130,7 +127,7 @@
       <div class="wrap">
         <div class="footer-grid">
           <div>
-            <a class="brand" href="../../#/"><span>DevFoundy<span class="dot">.</span></span><small>Academy</small></a>
+            <a class="brand" href="../../#/"><span>DevFoundy<span class="dot" aria-hidden="true">.</span></span> <small>Academy</small></a>
             <p class="muted small" style="margin-top:1rem;max-width:36ch">Free, practical technology education from DevFoundy. Learn concepts, practise skills, build real projects.</p>
           </div>
           <div>
@@ -140,6 +137,7 @@
               <li><a href="../../#/paths">Learning pathways</a></li>
               <li><a href="../../#/labs">Interactive labs</a></li>
               <li><a href="../../#/dashboard">My learning</a></li>
+              <li><a href="../../#/review">Review</a></li>
             </ul>
           </div>
           <div>

@@ -101,7 +101,7 @@ When two people edit the same files, emailing copies back and forth guarantees t
 
 ## Git and GitHub are not the same thing
 
-**Git** is a version control system: a program that runs on your computer. It was created in 2005 by Linus Torvalds for developing the Linux kernel, and it is now the most widely used version control system. Git works entirely offline, and every copy of a Git project contains its full history.
+**Git** is a version control system: a program that runs on your computer. Git works entirely offline, and every copy of a Git project contains its full history.
 
 **GitHub** is a website that hosts Git repositories online and adds collaboration features around them: pull requests, code review, issues, website hosting and automation. Other services, such as GitLab and Bitbucket, offer similar features.
 
@@ -116,7 +116,15 @@ A common misconception is that you need GitHub to use Git, or that "pushing to G
 
 ## Setting up Git once
 
-You will type Git commands in a **terminal** (also called the command line): a window where you type commands and read their text output. Check that Git is installed:
+You will type Git commands in a **terminal** (also called the command line): a window where you type commands and read their text output.
+
+## Installing Git
+
+- **Windows:** download Git for Windows from git-scm.com/download/win and run the installer. It adds **Git Bash**, a terminal for every command in this course, and Git Credential Manager, which signs you in to GitHub.
+- **macOS:** open Terminal and run \`git --version\`. If Git is missing, macOS offers to install the Xcode Command Line Tools, which include it. Accept, then run the command again.
+- **Linux:** use your distribution's package manager, for example \`sudo apt install git-all\` on Debian or Ubuntu, or \`sudo dnf install git-all\` on Fedora.
+
+Then check that Git is installed:
 
 \`\`\`console
 $ git --version
@@ -131,15 +139,19 @@ Next, tell Git who you are, because every snapshot records an author:
 git config --global user.name "Sam Lee"
 git config --global user.email "sam@example.com"
 git config --global init.defaultBranch main
+git config --global core.editor "nano"
+git config --global pull.rebase false
 \`\`\`
 
 The third line sets the name of the first branch in new repositories. Depending on your Git version and configuration, that branch is called \`main\` or \`master\`. GitHub uses \`main\` for new repositories, so this course does too. If you see \`master\` in your own output, everything in the course still applies.
+
+The fourth line chooses the text editor Git opens when it needs a message from you, for example for a commit without \`-m\` or a merge. Without it, Git usually falls back to Vim, which surprises many beginners. nano is a simple terminal editor. If you prefer Visual Studio Code, or your system has no nano, set \`"code --wait"\` instead, where \`--wait\` makes Git wait until you close the file. The last line tells \`git pull\` to merge when your branch and the remote have both changed. Without it, recent Git versions stop with "fatal: Need to specify how to reconcile divergent branches."
 
 :::warning Your email address becomes public
 The name and email are stored in every commit you make, and anyone who can see the repository can read them. GitHub provides a private "noreply" address you can use as your commit email instead; its documentation on setting your commit email address explains how.
 :::
 
-## A worked example
+## Finding what broke the menu
 
 Sam is building a recipe website. On Monday the home page works. On Wednesday, after "tidying up" three files, the navigation menu has disappeared.
 
@@ -153,21 +165,31 @@ That is the rhythm of this course: make a change, record a snapshot with a clear
             { term: "Terminal", definition: "A text window where you type commands and read their output." },
           ],
           exercise: {
-            type: "classify",
-            title: "Git or GitHub?",
-            prompt: "Sort each capability: is it something Git does on your computer, or a feature of the GitHub hosting service?",
-            categories: ["Git (on your computer)", "GitHub (hosting service)"],
-            items: [
-              { text: "Record a commit while your laptop is offline", category: "Git (on your computer)" },
-              { text: "Store the full project history in a hidden .git folder", category: "Git (on your computer)" },
-              { text: "Compare two versions of a file with git diff", category: "Git (on your computer)" },
-              { text: "Discuss a proposed change in a pull request", category: "GitHub (hosting service)" },
-              { text: "Track bug reports as numbered issues", category: "GitHub (hosting service)" },
-              { text: "Publish a static website from a repository", category: "GitHub (hosting service)" },
-              { text: "Run automated checks with Actions on every push", category: "GitHub (hosting service)" },
-            ],
-            explain:
-              "Git records and compares history locally, with or without an internet connection. Pull requests, issues, Pages and Actions are collaboration and hosting features that GitHub builds on top of Git repositories.",
+            type: "reflect",
+            title: "Terminal task: set up Git",
+            prompt: `Install Git using the steps for your operating system, then run the five \`git config --global\` commands from this lesson with your own name and email. Finally, run these two commands and paste their output into the box:
+
+\`\`\`bash
+git --version
+git config --global --list
+\`\`\``,
+            guidance: `Compare your output with this checklist:
+
+- **A version line** such as \`git version 2.47.1\`. Any version from 2.28 onwards works for this course.
+- **Five settings**, one per line: \`user.name\`, \`user.email\`, \`init.defaultbranch=main\`, \`core.editor\` and \`pull.rebase=false\`. Git prints setting names in lower case, so \`init.defaultBranch\` appears as \`init.defaultbranch\`.
+- **Your own name and email** (or your GitHub noreply address), not the example values.
+
+If the terminal says \`git\` isn't found, close it, open a new terminal and try again; if that fails, the installation didn't finish. If a setting is missing, run its \`git config --global\` line again. Extra settings from an earlier installation are fine.`,
+            modelAnswer: `\`\`\`console
+$ git --version
+git version 2.47.1
+$ git config --global --list
+user.name=Sam Lee
+user.email=sam@example.com
+init.defaultbranch=main
+core.editor=nano
+pull.rebase=false
+\`\`\``,
           },
           check: [
             {
@@ -193,16 +215,16 @@ That is the rhythm of this course: make a change, record a snapshot with a clear
               type: "single",
               prompt: "Why might your first branch be called master instead of main?",
               options: [
-                "The default name depends on your Git version and configuration, such as the init.defaultBranch setting",
-                "master is used only for private repositories",
-                "Git renames the branch to main when you first push",
-                "master means the repository is broken and must be recreated",
+                "It depends on your Git version and the init.defaultBranch setting",
+                "master is the name Git uses for private repositories, and main for public ones",
+                "Git renames your first branch to main when you first push it to GitHub",
+                "master means the repository was created incorrectly and should be recreated",
               ],
               answer: 0,
               feedback: [
                 "Correct: the initial branch name comes from configuration, and older defaults used master.",
                 "Repository visibility has nothing to do with branch names.",
-                "Pushing never renames your local branches.",
+                "Pushing never renames your local branches, whichever host you push to.",
                 "Both names are just labels. Nothing is wrong with a repository that uses master.",
               ],
               explain: "Branch names are labels. The initial one is set by init.defaultBranch, or by your Git version's default if that setting is absent.",
@@ -253,7 +275,7 @@ A **commit** is Git's name for a saved snapshot. Many people believe a commit st
 
 Git keeps this efficient. If a file didn't change, the new commit simply refers to the same stored content as before, so unchanged files cost almost nothing. Git also compresses its storage internally, but that is a storage detail, not the model you work with. When you ask "what changed?", Git *computes* the difference on demand by comparing two snapshots. That is why Git can compare any two commits, not just neighbouring ones.
 
-Each commit is identified by a **hash**: a 40-character hexadecimal ID that Git computes from the commit's contents, such as \`3f2a1c9e8b7d6a5f4e3d2c1b0a9f8e7d6c5b4a39\`. You'll usually see a shortened form like \`3f2a1c9\`. Because the hash covers the contents *and* the parent link, changing any old commit gives it a different hash, and every commit after it changes too. Keep that in mind for the lesson on undoing things.
+Each commit is identified by a **hash**: a 40-character hexadecimal ID that Git computes from the commit's contents, such as \`3f2a1c9e8b7d6a5f4e3d2c1b0a9f8e7d6c5b4a39\`. Repositories created with the newer SHA-256 format use 64-character IDs instead; everything else works the same. You'll usually see a shortened form like \`3f2a1c9\`. Because the hash covers the contents *and* the parent link, changing any old commit gives it a different hash, and every commit after it changes too. Keep that in mind for the lesson on undoing things.
 
 ## Parents make a history
 
@@ -308,8 +330,8 @@ Hold this three-area picture in your head and every command in the rest of the c
               type: "single",
               prompt: "Which statement about what a Git commit records is accurate?",
               options: [
-                "It records a full snapshot of every tracked file, reusing stored content for files that didn't change",
-                "It records only the lines that changed since the previous commit",
+                "It records a snapshot of every tracked file, reusing unchanged content",
+                "It records only the lines that changed since the previous commit, as a patch",
                 "It records only the files you changed, and other files are lost",
                 "It records a copy of the entire working tree, including files you never added",
               ],
@@ -421,7 +443,11 @@ $ git commit -m "Add home page with site title"
  create mode 100644 index.html
 \`\`\`
 
-Read the commit output piece by piece: the branch (\`main\`), the fact that this is the first commit (\`root-commit\`), its short hash (\`3f2a1c9\`), your message, and a summary of what changed. The \`-m\` option supplies the message on the command line. Without it, Git opens a text editor for you to write one.
+Read the commit output piece by piece: the branch (\`main\`), the fact that this is the first commit (\`root-commit\`), its short hash (\`3f2a1c9\`), your message, and a summary of what changed. The \`-m\` option supplies the message on the command line. Without it, Git opens a text editor for you to write one: the editor you set with \`core.editor\` in the first lesson. Git continues when you save the message and close the editor.
+
+:::tip Stuck in Vim?
+If Git opened Vim because no editor was set, press Esc, type \`:wq\` and press Enter to save and quit. Type \`:q!\` instead to quit without saving your changes. Then set \`core.editor\` as shown in the first lesson so it doesn't happen again.
+:::
 
 Notice the hint lines in brackets. They change with the situation: in a repository with no commits, Git suggests \`git rm --cached\` to unstage, and once commits exist it suggests \`git restore --staged\`. Reading the hints is a reliable way to learn the right next command.
 
@@ -534,14 +560,14 @@ git commit "Add first notes"`,
               options: [
                 "No tracked file differs from the last commit, and nothing is staged",
                 "The repository has no commits yet",
-                "All your changes have been uploaded to GitHub",
+                "All your committed changes have been uploaded to GitHub, so the remote matches",
                 "Git has deleted any untracked files",
               ],
               answer: 0,
               feedback: [
                 "Correct: the working tree, staging area and latest commit all agree.",
                 "A repository with no commits says \"No commits yet\" instead.",
-                "git status describes your local repository. Pushing is a separate step.",
+                "git status describes your local repository. It doesn't contact the remote, and pushing is a separate step.",
                 "Git never deletes untracked files on its own. If any existed, status would list them.",
               ],
               explain: "A clean status means there is nothing new to stage or commit. It says nothing about any remote.",
@@ -565,8 +591,8 @@ git commit "Add first notes"`,
             scenario: "A teammate says: \"We don't need Git. Our shared cloud folder already keeps the latest version of every file.\"",
             prompt: "Which benefit of version control does a shared folder that keeps only the latest version NOT provide?",
             options: [
-              "Named snapshots with messages that you can compare and restore, and a safe way to combine two people's edits",
-              "Access to files from more than one computer",
+              "Restorable snapshots with messages, and safe combining of two people's edits",
+              "Access to the same up-to-date files from several computers, kept in sync for you",
               "Automatic saving of files as you type",
               "A place to store large video files",
             ],
@@ -608,32 +634,32 @@ git commit "Add first notes"`,
           {
             type: "code",
             language: "text",
-            prompt: "Complete the command that shows the history compactly, one commit per line.",
+            prompt: "Complete the command that shows the history compactly: one commit per line, with a short hash and the summary line.",
             code: "git log ____",
             accept: ["--oneline"],
-            explain: "git log --oneline prints each commit's short hash and summary line on a single line.",
+            explain: "git log --oneline prints each commit's short hash and summary line on a single line. --pretty=oneline also prints one line per commit, but with the full 40-character hash.",
           },
           {
             type: "order",
             prompt: "Put these steps in order to start tracking a new project and record its first snapshot.",
             items: [
-              "git init",
-              "Create index.html in the project folder",
+              "mkdir recipes, cd recipes, then git init",
+              "Create index.html inside the new recipes folder",
               "git status (index.html is listed as untracked)",
               "git add index.html",
               "git commit -m \"Add home page\"",
               "git log --oneline",
             ],
-            explain: "You create the repository, create a file, confirm Git sees it, stage it, commit it, and then check the history.",
+            explain: "You create the folder and the repository inside it, create a file, confirm Git sees it, stage it, commit it, and then check the history.",
           },
           {
             type: "single",
             prompt: "The file `.git/HEAD` contains `ref: refs/heads/main`. What does that mean?",
             options: [
-              "You are on the main branch, and your next commit will move main forward",
-              "main is the only branch that exists",
+              "You are on main, so your next commit will move main forward",
+              "main is the one branch that exists in this repository right now",
               "The repository is in an error state",
-              "main has been pushed to GitHub",
+              "main has been pushed to GitHub and is in sync with origin/main",
             ],
             answer: 0,
             feedback: [
@@ -792,17 +818,17 @@ Long output from \`git log\`, \`git diff\` and \`git show\` opens in a **pager**
               scenario: "You edit `menu.html`, run `git add menu.html`, then run `git diff`. It prints nothing.",
               prompt: "Why?",
               options: [
-                "Plain git diff compares the working tree with the staging area, and they now match",
-                "git add discarded your changes",
-                "The changes were already committed by git add",
-                "git diff only works after you push",
+                "Plain git diff compares against the staging area, which now matches",
+                "git add moved the edit out of the working tree, leaving nothing to compare",
+                "git add also committed the change, so it no longer counts as a difference",
+                "git diff compares your branch with the remote, which updates when you push",
               ],
               answer: 0,
               feedback: [
-                "Correct: your change is safely staged. Use git diff --staged to see it.",
-                "git add copies your changes into the staging area; it never discards them.",
+                "Correct: plain git diff compares the working tree with the staging area. Your change is staged, so use git diff --staged to see it.",
+                "git add copies your changes into the staging area; the working tree keeps them.",
                 "Only git commit creates commits. The change is staged, not committed.",
-                "git diff is entirely local and works at any time.",
+                "git diff is entirely local. Plain git diff compares the working tree with the staging area.",
               ],
               explain: "After staging, the working tree and staging area agree, so plain git diff is empty. git diff --staged shows the staged change.",
             },
@@ -835,7 +861,7 @@ Focused commits pay off in three ways:
 - **Finding bugs.** When a problem appears, a focused commit points straight at the cause.
 - **Undoing.** You can undo one focused commit (next lesson) without also losing unrelated work that was bundled with it.
 
-A common misconception is that you should commit once, when a feature or a day's work is finished. Commits are local and cheap. Commit whenever the project reaches a small, coherent, working state. You can always share them later.
+Many beginners wait to commit once, when a feature or a day's work is finished. Commits are local and cheap. Commit whenever the project reaches a small, coherent, working state. You can always share them later.
 
 ## Using the staging area to split work
 
@@ -874,7 +900,7 @@ Closes #14
 - **Body (optional).** Wrapped at about 72 characters. It explains **why** the change was needed and anything surprising. The diff already shows *what* changed; the message is the only place to record the reason.
 - **References.** On GitHub, a line such as \`Closes #14\` links the commit to issue 14. You'll learn about issues in module 4.
 
-For a message with a body, run \`git commit\` without \`-m\` and Git opens your text editor.
+For a message with a body, run \`git commit\` without \`-m\` and Git opens your text editor (the one set by \`core.editor\`; see "Stuck in Vim?" in the first-repository lesson if it's Vim).
 
 Some teams add their own rules, such as **Conventional Commits**, which prefix the summary with a type like \`fix:\` or \`feat:\`. Follow whatever your project already uses. Consistency matters more than any particular style.
 
@@ -889,7 +915,7 @@ Some teams add their own rules, such as **Conventional Commits**, which prefix t
 
 "Update index.html" is a typical weak message: it names the file, which the diff already shows, but not the change or the reason.
 
-## A worked example
+## Splitting an afternoon into commits
 
 Sam spent an afternoon on the site and now has: a new recipe page, a fixed typo on the home page, and an experimental colour change that isn't finished. Instead of \`git add .\` and a commit called "afternoon work", Sam commits the typo fix alone ("Fix spelling of 'aubergine' on home page"), then the recipe page ("Add shakshuka recipe page"), and leaves the colour experiment uncommitted until it works. If the new page later causes a problem, it can be found and undone without touching the typo fix.`,
           keyTerms: [
@@ -939,9 +965,9 @@ Sam spent an afternoon on the site and now has: a new recipe page, a fixed typo 
               prompt: "What belongs in the body of a commit message?",
               options: [
                 "Why the change was needed and anything surprising about it",
-                "A line-by-line list of everything the diff changed",
-                "The names of every file that was modified",
-                "Nothing: a body is never useful",
+                "A line-by-line list of everything the diff changed, file by file",
+                "The names of all the modified files, so reviewers know where to look",
+                "Nothing: the summary line is enough for any change",
               ],
               answer: 0,
               feedback: [
@@ -989,7 +1015,7 @@ $ git restore --staged index.html
 \`git restore\` arrived in Git 2.23. Older tutorials do the same jobs with \`git checkout -- <file>\` and \`git reset HEAD <file>\`. Those still work, but \`restore\` says what it does.
 
 :::warning Uncommitted work has no safety net
-\`git restore index.html\` overwrites your edits, and Git can't bring them back because they were never recorded. A common misconception is that "Git keeps everything". Git keeps what you commit.
+\`git restore index.html\` overwrites your edits, and Git can't bring them back because they were never recorded. Does Git keep everything you ever typed? No: Git keeps what you commit.
 :::
 
 ## Committed, but only on your machine
@@ -1027,7 +1053,7 @@ $ git log --oneline
 3f2a1c9 Add home page with site title
 \`\`\`
 
-By default Git opens your editor so you can add a reason to the suggested message; \`--no-edit\` accepts it as it is. Both the mistake and its undo stay in history. That's a feature: anyone who already has \`8b1e4d2\` simply pulls the revert and stays in sync.
+By default Git opens your editor (set by \`core.editor\`) so you can add a reason to the suggested message; \`--no-edit\` accepts it as it is. Both the mistake and its undo stay in history. That's a feature: anyone who already has \`8b1e4d2\` simply pulls the revert and stays in sync.
 
 ## Why not rewrite shared history?
 
@@ -1035,7 +1061,7 @@ Remember from module 1 that a commit's hash depends on its contents and its pare
 
 To publish a rewrite, you would have to **force-push**, which overwrites the branch on the remote. That can silently throw away commits other people pushed in the meantime, and it forces everyone with a copy to repair their history. The rule is simple: **rewrite only what you haven't shared; revert what you have.** If you must force-push a branch that only you use, prefer \`git push --force-with-lease\`, which refuses to overwrite the remote branch if it has commits you haven't fetched.
 
-## A worked example
+## Undoing a pushed commit
 
 Sam pushed a commit to \`main\` that broke the navigation menu, and Alex has already pulled it. Sam's first instinct is \`git reset --hard HEAD~1\`, but that would remove a commit Alex already has, and the next push would be rejected or would need a force-push. Instead Sam runs \`git revert HEAD\`, checks the site, and pushes. Alex pulls the revert like any other commit, and history records exactly what happened.
 
@@ -1052,20 +1078,58 @@ Sam pushed a commit to \`main\` that broke the navigation menu, and Alex has alr
             { term: "Reflog", definition: "A local, expiring record of where HEAD and branches have pointed, useful for recovering commits." },
           ],
           exercise: {
-            type: "classify",
-            title: "Does it rewrite history?",
-            prompt: "Sort each command: does it leave existing commits untouched, or does it replace or remove commits (rewriting history)?",
-            categories: ["Leaves existing commits untouched", "Rewrites history"],
-            items: [
-              { text: "git revert HEAD", category: "Leaves existing commits untouched" },
-              { text: "git restore --staged notes.txt", category: "Leaves existing commits untouched" },
-              { text: "git restore index.html", category: "Leaves existing commits untouched" },
-              { text: "git commit --amend", category: "Rewrites history" },
-              { text: "git reset --soft HEAD~1", category: "Rewrites history" },
-              { text: "git reset --hard HEAD~2", category: "Rewrites history" },
-            ],
-            explain:
-              "revert adds a new commit, and restore only changes the working tree or staging area. amend and every mode of reset replace or drop commits, so they are safe only for commits you haven't shared. Note that git restore index.html still discards uncommitted edits, even though it doesn't touch history.",
+            type: "reflect",
+            title: "Terminal task: stage, inspect and undo",
+            prompt: `In a terminal (Git Bash on Windows), run these commands one at a time:
+
+\`\`\`bash
+mkdir undo-practice
+cd undo-practice
+git init
+echo "<h1>Recipes</h1>" > index.html
+echo "body { color: black; }" > style.css
+git add index.html style.css
+git commit -m "Add home page and styles"
+echo "<p>Soup</p>" >> index.html
+echo "a { color: red; }" >> style.css
+git add index.html
+git status --short
+git diff --staged
+git commit -m "Add soup recipe"
+git revert --no-edit HEAD
+git log --oneline
+\`\`\`
+
+Then discard the unstaged edit with \`git restore style.css\` and run \`git status --short\` again. Paste the output of the three inspection commands and the final status, and add one sentence on why \`git revert\` would still be the right undo if you had already pushed the soup commit.`,
+            guidance: `Check your output against these points:
+
+- The first \`git status --short\` shows \`M  index.html\` (the M in the first column means staged) and \` M style.css\` (the M in the second column means changed but not staged). Only index.html goes into the next commit.
+- \`git diff --staged\` shows one added line, \`+<p>Soup</p>\`, and nothing from style.css.
+- \`git log --oneline\` lists three commits, newest first: \`Revert "Add soup recipe"\`, \`Add soup recipe\` and \`Add home page and styles\`. Your hashes will differ.
+- After \`git restore style.css\`, \`git status --short\` prints nothing: the working tree matches the last commit.
+- A strong sentence says that revert adds a new commit instead of removing one, so anyone who already pulled the original commit stays in sync. Keep the practice folder: you'll push it in module 4.`,
+            modelAnswer: `\`\`\`console
+$ git status --short
+M  index.html
+ M style.css
+$ git diff --staged
+diff --git a/index.html b/index.html
+index 5ab67a1..95087a0 100644
+--- a/index.html
++++ b/index.html
+@@ -1 +1,2 @@
+ <h1>Recipes</h1>
++<p>Soup</p>
+$ git log --oneline
+178d5fb Revert "Add soup recipe"
+a2f0e67 Add soup recipe
+92088a2 Add home page and styles
+$ git restore style.css
+$ git status --short
+$
+\`\`\`
+
+git revert adds a commit that undoes the soup change, so nobody who already has the original commit has to repair their copy.`,
           },
           check: [
             {
@@ -1177,9 +1241,9 @@ git commit -m "Fix broken link in footer"`,
             type: "single",
             prompt: "You run `git reset --hard HEAD~1` on a commit you haven't pushed. What happens?",
             options: [
-              "The branch moves back one commit, and that commit's changes plus any other uncommitted edits are discarded",
-              "The branch moves back one commit, and that commit's changes are left staged",
-              "Git creates a new commit that undoes the last one",
+              "The branch moves back one commit, discarding its changes and any uncommitted edits",
+              "The branch moves back one commit, and that commit's changes are left staged for you to recommit",
+              "Git adds a new commit that undoes the last one, so the original stays in history",
               "Nothing happens until you push",
             ],
             answer: 0,
@@ -1228,7 +1292,7 @@ git commit -m "Fix broken link in footer"`,
 
 ## A branch is just a pointer
 
-From module 1: a branch is a movable name that points at one commit. A common misconception is that creating a branch copies your project folder. It doesn't. Git stores a branch as a tiny reference containing one commit hash. That's why creating a branch is instant, even in a huge project, and why Git users create one for every piece of work.
+From module 1: a branch is a movable name that points at one commit. What would creating a branch cost in a huge project, if it copied your project folder? Nothing like that happens. Git stores a branch as a tiny reference containing one commit hash. That's why creating a branch is instant, even in a huge project, and why Git users create one for every piece of work.
 
 ## Creating and switching
 
@@ -1294,7 +1358,7 @@ Deleted branch add-search (was 7d3e9f1).
 
 Deleting a merged branch removes only the pointer. The commits stay in history, reachable through the branch they were merged into. \`-d\` refuses to delete a branch whose commits haven't been merged anywhere, which protects you from losing work. \`-D\` deletes it anyway, so use it only when you really mean to abandon those commits.
 
-## A worked example
+## Pausing a feature for an urgent fix
 
 Sam is halfway through \`add-search\` when Alex reports a broken footer link. Sam commits the search work so far ("Add search box markup"), runs \`git switch main\`, then \`git switch -c fix-footer-link\`, fixes the link and commits. The fix can now be merged and published on its own, without waiting for the unfinished search feature, and Sam returns to \`add-search\` exactly where it was left.`,
           keyTerms: [
@@ -1332,8 +1396,8 @@ $ git branch`,
               prompt: "What has happened to your search work?",
               options: [
                 "It is safe on add-search; the working tree now shows main's snapshot",
-                "It was deleted because you didn't merge before switching",
-                "It was moved into the staging area",
+                "It was deleted because you switched branches before merging into main",
+                "It was moved into the staging area, waiting for you to commit it again",
                 "It was copied into main automatically",
               ],
               answer: 0,
@@ -1400,7 +1464,7 @@ Merge made by the 'ort' strategy.
  create mode 100644 footer.html
 \`\`\`
 
-Before printing this, Git opens your editor with a ready-made message, \`Merge branch 'add-footer'\`. Save and close it to finish. (\`ort\` is the name of Git's default merge strategy since version 2.34; older versions say \`recursive\`.) The graph now shows two lines of history joining:
+Before printing this, Git opens your editor with a ready-made message, \`Merge branch 'add-footer'\`. Save and close it to finish; if Vim opens, press Esc and type \`:wq\`. (\`ort\` is the name of Git's default merge strategy since version 2.34; older versions say \`recursive\`.) The graph now shows two lines of history joining:
 
 \`\`\`console
 $ git log --oneline --graph
@@ -1412,7 +1476,7 @@ $ git log --oneline --graph
 * 7d3e9f1 Filter recipe list as you type
 \`\`\`
 
-A common misconception is that a merge commit means something went wrong. It doesn't. It simply records that two lines of work were joined. Conflicts are a separate situation, covered in the next lesson.
+Seeing a merge commit in the log doesn't mean something went wrong. It simply records that two lines of work were joined. Conflicts are a separate situation, covered in the next lesson.
 
 ## Which is better?
 
@@ -1427,7 +1491,7 @@ Neither is "correct". Fast-forwards keep history linear. Merge commits preserve 
 5. Check the result. Run \`git log --oneline --graph\`, then open the site or run the tests. A merge without conflicts can still be wrong.
 6. Delete the merged branch with \`git branch -d <branch>\`.
 
-## A worked example
+## One fast-forward, one merge commit
 
 Sam merges \`add-search\` into \`main\` and gets a fast-forward. Then Sam merges \`add-footer\`, but because \`main\` has moved on in the meantime, Git creates a merge commit instead. Both merges succeed without conflicts, but Sam still opens the site to check that the footer and the search box both appear. Then Sam deletes both branch names. Their commits remain in \`main\`'s history.`,
           keyTerms: [
@@ -1563,7 +1627,7 @@ $ git add index.html
 $ git commit
 \`\`\`
 
-\`git add\` is how you mark a conflict as resolved. \`git commit\` without \`-m\` opens your editor with a prepared message, \`Merge branch 'rename-title'\`. Many code editors highlight conflict markers and offer buttons such as "Accept Current" or "Accept Incoming". Those buttons simply edit the text for you; you still stage and commit afterwards.
+\`git add\` is how you mark a conflict as resolved. \`git commit\` without \`-m\` opens your editor (set by \`core.editor\`) with a prepared message, \`Merge branch 'rename-title'\`; save and close it to finish. Many code editors highlight conflict markers and offer buttons such as "Accept Current" or "Accept Incoming". Those buttons simply edit the text for you; you still stage and commit afterwards.
 
 If you'd rather start again, \`git merge --abort\` returns everything to how it was before you ran \`git merge\`.
 
@@ -1592,20 +1656,49 @@ Git merges text, not meaning. Imagine one branch renames the CSS class \`.card\`
             { term: "git merge --abort", definition: "Cancels an in-progress merge and restores the state before it started." },
           ],
           exercise: {
-            type: "order",
-            title: "Resolve the conflict in order",
-            prompt: "A merge has just stopped with a conflict. Put the resolution steps in order.",
-            items: [
-              "Read the merge output to see which files conflict",
-              "Run git status to list the unmerged paths",
-              "Open each file and find every <<<<<<< marker",
-              "Edit to the intended result and delete all marker lines",
-              "Test that the project still works",
-              "Stage each resolved file with git add",
-              "Run git commit to complete the merge",
-            ],
-            explain:
-              "You first find out what conflicted, then fix each file and remove the markers. Testing comes before staging so you only mark a file resolved when it works. The merge is complete only when you commit.",
+            type: "reflect",
+            title: "Terminal task: create and resolve a conflict",
+            prompt: `Make a conflict on purpose, then resolve it. In a terminal (Git Bash on Windows):
+
+\`\`\`bash
+mkdir conflict-practice
+cd conflict-practice
+git init
+echo "<h1>Recipes</h1>" > index.html
+git add index.html
+git commit -m "Add title"
+git switch -c rename-title
+echo "<h1>Sam's Recipes</h1>" > index.html
+git commit -am "Rename title"
+git switch main
+echo "<h1>Family Recipes</h1>" > index.html
+git commit -am "Change title"
+git merge rename-title
+\`\`\`
+
+Open index.html, choose the final title and delete every marker line. Check the file, stage it with \`git add index.html\`, and finish the merge with \`git commit\`. Paste the output of \`git merge rename-title\` and of \`git log --oneline --graph\`.`,
+            guidance: `Check your work against these points:
+
+- The merge stops with \`CONFLICT (content): Merge conflict in index.html\` and \`Automatic merge failed; fix conflicts and then commit the result.\`
+- Before you edit, main's version sits between \`<<<<<<< HEAD\` and \`=======\`, and the rename-title version between \`=======\` and \`>>>>>>> rename-title\`. \`git status --short\` lists the file as \`UU index.html\`.
+- After resolving, the file has one \`<h1>\` line and no \`<<<<<<<\`, \`=======\` or \`>>>>>>>\` lines. Check the result before you stage it, because staging is how you tell Git the conflict is resolved.
+- \`git commit\` opens your editor with the message \`Merge branch 'rename-title'\`; save and close it to finish.
+- \`git log --oneline --graph\` shows two lines of history joining at a merge commit.`,
+            modelAnswer: `\`\`\`console
+$ git merge rename-title
+Auto-merging index.html
+CONFLICT (content): Merge conflict in index.html
+Automatic merge failed; fix conflicts and then commit the result.
+$ git log --oneline --graph
+*   aabf295 Merge branch 'rename-title'
+|\\
+| * 9de0212 Rename title
+* | 03caccc Change title
+|/
+* af3470d Add title
+\`\`\`
+
+I kept both ideas as \`<h1>Sam's Family Recipes</h1>\`, deleted the three marker lines, checked the file, then ran git add and git commit.`,
           },
           check: [
             {
@@ -1625,10 +1718,10 @@ git commit -m "Merge branch 'rename-title'"`,
               type: "single",
               prompt: "In a conflict, what do the lines between `=======` and `>>>>>>> rename-title` contain?",
               options: [
-                "The version from the rename-title branch being merged in",
-                "The version on your current branch",
-                "The version from the merge base",
-                "Git's suggested combination of both versions",
+                "The version from the branch being merged in",
+                "The version on your current branch, the one HEAD points at",
+                "The common ancestor's version, from before either branch changed it",
+                "Git's suggested combination of both sides' versions",
               ],
               answer: 0,
               feedback: [
@@ -1658,14 +1751,14 @@ git commit -m "Merge branch 'rename-title'"`,
             scenario: "You create `add-tags` from `main`, make three commits on it, and run `git switch main` then `git merge add-tags`. No one has committed to main since you branched.",
             prompt: "What does the merge do?",
             options: [
-              "Fast-forwards main to add-tags' latest commit, creating no new commit",
-              "Creates a merge commit with two parents",
-              "Stops with a conflict in every file the branch changed",
+              "Fast-forwards main, creating no new commit",
+              "Creates a merge commit with two parents, recording where the branches joined",
+              "Stops with a conflict in each file the branch changed",
               "Copies the three commits and gives them new hashes",
             ],
             answer: 0,
             feedback: [
-              "Correct: main has nothing of its own to combine, so its pointer just moves forward.",
+              "Correct: main has nothing of its own to combine, so its pointer just moves forward to add-tags' latest commit.",
               "A merge commit is only needed when both branches have new commits, or when you ask for one with --no-ff.",
               "Conflicts need overlapping edits on both sides. main has no new edits.",
               "A fast-forward reuses the existing commits unchanged.",
@@ -1730,16 +1823,16 @@ git commit -m "Merge branch 'rename-title'"`,
             type: "single",
             prompt: "Two branches merge with no conflicts, but the page is now unstyled. How is that possible?",
             options: [
-              "Git merges lines of text, not meaning, so compatible-looking edits can still break each other",
-              "Git always reports a conflict when a merge breaks something",
-              "The merge must have failed silently",
+              "Git merges lines of text, not meaning, so separate edits can still clash",
+              "Git reports a conflict whenever a merge breaks something",
+              "The merge failed silently, leaving half of each branch's changes in place",
               "Merge commits remove CSS files by default",
             ],
             answer: 0,
             feedback: [
               "Correct: for example, one branch renames a CSS class while another adds HTML using the old name.",
               "Git can't know whether code works. It only detects overlapping edits.",
-              "The merge succeeded exactly as designed; the combined content is the problem.",
+              "The merge succeeded exactly as designed; the combined content is the problem, not a partial merge.",
               "Merges never remove files unless one branch deleted them.",
             ],
             explain: "A clean merge only means the edits didn't overlap. Testing tells you whether the result works.",
@@ -1799,9 +1892,28 @@ origin\thttps://github.com/sam-example/recipes.git (fetch)
 origin\thttps://github.com/sam-example/recipes.git (push)
 \`\`\`
 
-:::note Signing in to GitHub from Git
-GitHub doesn't accept your account password for Git operations over HTTPS. Use a credential helper such as Git Credential Manager (included with Git for Windows), the GitHub CLI's \`gh auth login\`, a personal access token, or an SSH key. GitHub Docs walk through each option.
-:::
+## Signing in to GitHub from Git
+
+Your first push needs to prove who you are. GitHub doesn't accept your account password for Git over HTTPS, so pick one of these routes.
+
+**HTTPS with a sign-in helper (simplest).** On Windows, Git Credential Manager comes with Git for Windows: on your first push a browser window opens, you sign in to GitHub, and Git remembers you. On macOS or Linux, install the GitHub CLI and run \`gh auth login\`. Choose HTTPS as the protocol and answer yes when it asks to authenticate Git with your GitHub credentials. Without a helper, Git asks for a password, and you must paste a **personal access token** instead.
+
+**SSH keys.** Create a key pair, pressing Enter to accept the default file name:
+
+\`\`\`bash
+ssh-keygen -t ed25519 -C "sam@example.com"
+\`\`\`
+
+This writes a private key, \`~/.ssh/id_ed25519\`, which never leaves your computer, and a public key, \`~/.ssh/id_ed25519.pub\`. On GitHub, open **Settings**, then **SSH and GPG keys**, choose **New SSH key** and paste the contents of the \`.pub\` file. Then test the connection:
+
+\`\`\`console
+$ ssh -T git@github.com
+Hi sam-example! You've successfully authenticated, but GitHub does not provide shell access.
+\`\`\`
+
+SSH uses a different URL form. The same repository is \`https://github.com/sam-example/recipes.git\` over HTTPS and \`git@github.com:sam-example/recipes.git\` over SSH. To switch an existing remote, run \`git remote set-url origin git@github.com:sam-example/recipes.git\`.
+
+GitHub also requires accounts that contribute code to turn on two-factor authentication. Set it up when GitHub asks you to.
 
 ## Remote-tracking branches
 
@@ -1829,7 +1941,16 @@ nothing to commit, working tree clean
 
 \`git fetch\` is always safe, so you can look before you integrate. After fetching, \`git log --oneline main..origin/main\` lists the commits on the remote that your \`main\` doesn't have yet.
 
-By default \`git pull\` integrates with a merge. When your branch and the remote have *both* gained new commits, recent Git versions may stop and ask you to choose how to reconcile them. \`git config --global pull.rebase false\` chooses merging, which is what this course uses. Rebasing is an alternative you'll meet in more advanced material.
+When your branch and the remote have *both* gained new commits, recent Git versions refuse to guess how to combine them unless you've chosen a default:
+
+\`\`\`console
+$ git pull
+hint: You have divergent branches and need to specify how to reconcile them.
+...
+fatal: Need to specify how to reconcile divergent branches.
+\`\`\`
+
+\`git config --global pull.rebase false\`, from the first lesson's setup, chooses merging, which is what this course uses. Run it if you skipped it, then pull again: Git merges and opens your editor for the merge message. Rebasing is an alternative you'll meet in more advanced material.
 
 ## When a push is rejected
 
@@ -1852,19 +1973,42 @@ Start a session with \`git switch main\` and \`git pull\`, so you build on the l
             { term: "Upstream branch", definition: "The remote branch a local branch is linked to, used by plain git push and git pull." },
           ],
           exercise: {
-            type: "match",
-            title: "Match the remote commands",
-            prompt: "Match each command or name with what it does.",
-            pairs: [
-              ["git clone <url>", "Copy a remote repository and its full history to your computer"],
-              ["git fetch", "Download new commits and update origin/main without changing your branches"],
-              ["git pull", "Fetch, then integrate the upstream branch into your current branch"],
-              ["git push", "Upload your commits and move the remote branch forward"],
-              ["git remote -v", "List remotes and their URLs"],
-              ["origin/main", "Your last-known position of main on the remote"],
-            ],
-            explain:
-              "clone creates a local copy, fetch only downloads, pull downloads and integrates, and push uploads. git remote -v shows where remotes point, and origin/main is a local record that updates only when you communicate with the remote.",
+            type: "reflect",
+            title: "Terminal task: push to GitHub",
+            prompt: `Create an empty repository on GitHub called git-practice, without a README, licence or .gitignore. Then, inside your undo-practice folder from module 2 (or any practice repository on its main branch), connect it and push. Use the URL GitHub shows you, HTTPS or SSH:
+
+\`\`\`bash
+git remote add origin https://github.com/YOUR-USERNAME/git-practice.git
+git push -u origin main
+git remote -v
+git status
+\`\`\`
+
+Sign in when asked, using one of the routes in this lesson. Paste the output of the last three commands, then refresh the repository page on GitHub.`,
+            guidance: `Check your output against these points:
+
+- \`git push -u origin main\` ends with \`* [new branch]      main -> main\` and \`branch 'main' set up to track 'origin/main'.\`
+- \`git remote -v\` lists \`origin\` twice, for fetch and for push, with your repository's URL.
+- \`git status\` says \`Your branch is up to date with 'origin/main'.\`
+- On GitHub, the repository page now shows your files and commits.
+
+If Git asks for a password, use a sign-in helper or a personal access token, not your account password. \`Permission denied (publickey)\` means your SSH key isn't on your GitHub account yet. \`error: remote origin already exists.\` means the remote is already set: check it with \`git remote -v\` and fix it with \`git remote set-url origin <url>\`.`,
+            modelAnswer: `\`\`\`console
+$ git push -u origin main
+To https://github.com/sam-example/git-practice.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+$ git remote -v
+origin	https://github.com/sam-example/git-practice.git (fetch)
+origin	https://github.com/sam-example/git-practice.git (push)
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+\`\`\`
+
+Git Credential Manager opened a browser window the first time, and the three commits from module 2 now appear on GitHub.`,
           },
           check: [
             {
@@ -1893,6 +2037,14 @@ Start a session with \`git switch main\` and \`git pull\`, so you build on the l
                 "The rejection isn't temporary. It persists until you integrate the remote's commits.",
               ],
               explain: "A rejected push means the remote moved on. Pull, integrate, test, then push.",
+            },
+            {
+              type: "code",
+              language: "text",
+              prompt: "Sam's origin remote uses the HTTPS URL https://github.com/sam-example/recipes.git. Sam has added an SSH key to GitHub. Complete the command that switches origin to the SSH form of the same repository's URL.",
+              code: "git remote set-url origin ____",
+              accept: ["git@github.com:sam-example/recipes.git", "ssh://git@github.com/sam-example/recipes.git"],
+              explain: "SSH remote URLs take the form git@github.com:owner/repository.git, with a colon after the host. The HTTPS form is https://github.com/owner/repository.git.",
             },
           ],
           takeaways: [
@@ -1948,7 +2100,7 @@ A reviewer should understand your PR without asking you anything. Cover:
 
 Reviewers read the **Files changed** tab, which is the same diff you learned to read in module 2. They can comment on specific lines, then submit a review that either leaves comments, **approves** the change, or **requests changes**.
 
-A common misconception is that responding to feedback needs a new pull request. It doesn't. Make the fix on the same branch, commit, and \`git push\`. The pull request updates automatically and reviewers see the new commits.
+You don't need a new pull request to respond to feedback. Make the fix on the same branch, commit, and \`git push\`. The pull request updates automatically and reviewers see the new commits.
 
 Repositories can add rules on top of this. For example, a protected branch can require an approving review and passing checks before anything is merged.
 
@@ -1989,8 +2141,7 @@ If the PR was squashed or rebased, \`git branch -d\` may report that the branch 
             items: [
               "git switch main",
               "git pull",
-              "git switch -c fix-footer-link",
-              "Edit footer.html and save it",
+              "git switch -c fix-footer-link, then edit footer.html and save it",
               "git add footer.html",
               "git commit -m \"Fix broken link to contact page in footer\"",
               "git push -u origin fix-footer-link",
@@ -2023,16 +2174,16 @@ If the PR was squashed or rebased, \`git branch -d\` may report that the branch 
               type: "single",
               prompt: "Which review comment best follows code review etiquette?",
               options: [
-                "\"This loads every recipe on each keystroke. Could we filter the list already in memory instead?\"",
+                "\"This reloads every recipe on each keystroke. Could we filter the in-memory list instead?\"",
                 "\"This is wrong.\"",
-                "\"Why would anyone write it this way?\"",
+                "\"Why would anyone load the recipes like this? Please redo it the way I would have.\"",
                 "\"Looks good\" on a change you haven't read",
               ],
               answer: 0,
               feedback: [
                 "Correct: it describes the specific problem, explains why it matters and suggests an alternative as a question.",
                 "It gives the author nothing to act on.",
-                "It targets the person rather than the code, and doesn't explain the concern.",
+                "It targets the person rather than the code, and doesn't explain the concern or why another approach is better.",
                 "An approval you didn't earn by reading gives false confidence.",
               ],
               explain: "Good review comments are specific, explain the reason and focus on the code, not the author.",
@@ -2087,7 +2238,7 @@ A good report gives exact steps, the expected and actual results, and the enviro
 
 You can't push branches to a repository unless its owners give you write access. That's the normal situation in open source. The answer is a **fork**: your own copy of someone else's repository, created on GitHub under your account with the **Fork** button. You push branches to your fork, then open a pull request from your fork's branch to the original repository.
 
-A common misconception is that forking and cloning are the same thing. A fork is a copy *on GitHub*. A clone is a copy *on your computer*. To contribute, you usually do both: fork, then clone your fork.
+Forking and cloning sound alike, but they make copies in different places. A fork is a copy *on GitHub*. A clone is a copy *on your computer*. To contribute, you usually do both: fork, then clone your fork.
 
 By convention, your clone has two remotes:
 
@@ -2129,7 +2280,7 @@ The word appears in two related senses, and context tells you which one is meant
 
 If you have write access to a repository, as on most teams, create branches directly in it. If you don't, fork it. Either way, the pull request workflow from the previous lesson is the same.
 
-Before contributing to someone else's project, read its README and any \`CONTRIBUTING.md\` file, which often explain how they want issues written, which branch to target and how to run the tests. The course [Open Source Collaboration](#/course/open-source-collaboration) goes much deeper.`,
+Before contributing to someone else's project, read its README and any \`CONTRIBUTING.md\` file, which often explain how they want issues written, which branch to target and how to run the tests. The course [Open Source Collaboration](#/course/open-source-collaboration) (in development) will go much deeper.`,
           keyTerms: [
             { term: "Issue", definition: "A numbered GitHub page for discussing a bug, feature request, question or task." },
             { term: "Fork", definition: "Your own copy, on GitHub, of someone else's repository." },
@@ -2164,10 +2315,10 @@ Avoid vague titles like "Printing broken", and don't mix several unrelated probl
               type: "single",
               prompt: "Your pull request description says `Fixes #31`, and the PR targets a branch called `develop`, which is not the repository's default branch. The PR is merged. What happens to issue 31?",
               options: [
-                "It stays open: closing keywords only act when the pull request merges into the default branch",
-                "It closes, because the keyword appeared in the description",
+                "It stays open, because the PR did not merge into the default branch",
+                "It closes, because the closing keyword appeared in the pull request description",
                 "It is deleted from the repository",
-                "It closes, but only after the next push to develop",
+                "It closes after the next push to develop, when GitHub rechecks the keywords",
               ],
               answer: 0,
               feedback: [
@@ -2210,14 +2361,14 @@ git push -u origin main`,
             type: "single",
             prompt: "What's the difference between `git fetch` and `git pull`?",
             options: [
-              "fetch only downloads and updates origin/* branches; pull fetches and then integrates into your current branch",
-              "fetch uploads your commits; pull downloads other people's",
+              "fetch only downloads; pull fetches and then integrates into your branch",
+              "fetch uploads your commits to the remote, while pull downloads other people's",
               "They are identical; pull is just an older name",
-              "fetch works only for forks; pull works only for your own repositories",
+              "fetch works only with forks, while pull works only with your own repositories",
             ],
             answer: 0,
             feedback: [
-              "Correct: fetch is look-only, while pull also changes your current branch.",
+              "Correct: fetch only updates origin/* branches, while pull also changes your current branch.",
               "Uploading is git push.",
               "pull runs fetch and then a merge (or rebase), so it changes your branch.",
               "Both work with any remote.",
@@ -2229,14 +2380,13 @@ git push -u origin main`,
             prompt: "Put the steps for contributing to an open-source project you can't push to in order.",
             items: [
               "Fork the repository on GitHub",
-              "Clone your fork to your computer",
-              "git remote add upstream with the original repository's URL",
+              "Clone your fork, then add the original repository as the upstream remote",
               "git switch -c fix-typo-in-readme",
               "Commit the fix",
               "git push -u origin fix-typo-in-readme",
               "Open a pull request from your fork's branch to the original repository",
             ],
-            explain: "You fork on GitHub, clone your fork, connect the original as upstream, branch, commit, push to your fork, then open the pull request against the original.",
+            explain: "You fork on GitHub, clone your fork and connect the original as upstream, branch, commit, push to your fork, then open the pull request against the original.",
           },
           {
             type: "multi",
@@ -2381,7 +2531,7 @@ Without a licence, default copyright law applies. People can look at your public
 
 Common choices include the **MIT License**, which is short and permissive; the **Apache License 2.0**, which is permissive and includes an explicit patent grant; and the **GNU GPL**, a "copyleft" licence that requires distributed modified versions to use the same licence. On GitHub, if you create a new file named \`LICENSE\` in the web interface, a "Choose a license template" button appears. (The file name conventionally uses the American spelling.) For work projects, ask your employer, and for anything with legal stakes, get proper advice: this lesson is an orientation, not legal guidance.
 
-## A worked example
+## Untracking a committed log file
 
 Sam's repository contains \`.DS_Store\`, \`debug.log\` and \`node_modules/\`. Sam writes the \`.gitignore\` above, but \`git status\` still shows \`debug.log\` as modified: it was committed weeks ago. \`git rm --cached debug.log\` and a commit fix that. Sam then adds a short README with a link to the site, and an MIT licence, so that a friend who wants to reuse the layout knows that's allowed.`,
           keyTerms: [
@@ -2391,23 +2541,51 @@ Sam's repository contains \`.DS_Store\`, \`debug.log\` and \`node_modules/\`. Sa
             { term: "Licence", definition: "A statement of the permissions others have to use, change and share your work." },
           ],
           exercise: {
-            type: "classify",
-            title: "Commit it or ignore it?",
-            prompt: "Sort these files from a small website project: should each one be committed, or listed in .gitignore?",
-            categories: ["Commit it", "Ignore it"],
-            items: [
-              { text: "index.html", category: "Commit it" },
-              { text: "style.css", category: "Commit it" },
-              { text: "README.md", category: "Commit it" },
-              { text: ".gitignore", category: "Commit it" },
-              { text: "LICENSE", category: "Commit it" },
-              { text: "node_modules/ (installed dependencies)", category: "Ignore it" },
-              { text: ".DS_Store", category: "Ignore it" },
-              { text: ".env containing an API key", category: "Ignore it" },
-              { text: "debug.log", category: "Ignore it" },
-            ],
-            explain:
-              "Source files, documentation, the licence and the .gitignore itself belong in the repository. Installed dependencies and logs can be regenerated, operating system files are clutter, and secrets must never be committed.",
+            type: "reflect",
+            title: "Terminal task: stop tracking a file",
+            prompt: `In your conflict-practice folder (or any practice repository), commit a log file by mistake, then stop tracking it without deleting it:
+
+\`\`\`bash
+echo "debug" > debug.log
+git add debug.log
+git commit -m "Add log by mistake"
+echo "*.log" > .gitignore
+echo "more" >> debug.log
+git status --short
+git rm --cached debug.log
+git add .gitignore
+git commit -m "Stop tracking debug.log"
+echo "even more" >> debug.log
+git status --short
+ls
+\`\`\`
+
+Paste the output of both \`git status --short\` commands, the last commit and \`ls\`. Then explain in one sentence why the first status still listed debug.log.`,
+            guidance: `Check your output against these points:
+
+- The first \`git status --short\` shows \` M debug.log\` and \`?? .gitignore\`: the new rule doesn't stop Git tracking a file it already tracks.
+- \`git rm --cached debug.log\` prints \`rm 'debug.log'\`. It removes the file from the staging area only.
+- The commit reports \`delete mode 100644 debug.log\` and \`create mode 100644 .gitignore\`. The file leaves the next snapshot, not your disk.
+- The second \`git status --short\` prints nothing, even though debug.log changed again, because it is now untracked and ignored.
+- \`ls\` still lists debug.log.
+- A strong explanation says that .gitignore only applies to files Git isn't already tracking.`,
+            modelAnswer: `\`\`\`console
+$ git status --short
+ M debug.log
+?? .gitignore
+$ git rm --cached debug.log
+rm 'debug.log'
+$ git commit -m "Stop tracking debug.log"
+[main 1fe0fda] Stop tracking debug.log
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+ create mode 100644 .gitignore
+ delete mode 100644 debug.log
+$ git status --short
+$ ls
+debug.log  index.html
+\`\`\`
+
+debug.log was already tracked when I added the pattern, and .gitignore only affects untracked files, so Git kept reporting its changes until git rm --cached removed it from the index.`,
           },
           check: [
             {
@@ -2415,14 +2593,14 @@ Sam's repository contains \`.DS_Store\`, \`debug.log\` and \`node_modules/\`. Sa
               scenario: "You add `debug.log` to `.gitignore` and commit it. But `git status` still lists `debug.log` as modified whenever the log changes.",
               prompt: "Why, and what fixes it?",
               options: [
-                "debug.log was already tracked, and .gitignore only affects untracked files; run git rm --cached debug.log and commit",
-                "The pattern needs a leading ! to work",
-                ".gitignore changes only take effect after you push",
-                "Git ignores .gitignore unless it is inside the .git folder",
+                "It was tracked before being ignored; run git rm --cached debug.log and commit",
+                "The pattern needs a leading ! before debug.log to work",
+                ".gitignore changes take effect after you push",
+                "Git looks for .gitignore inside the .git folder, so move the file there and commit",
               ],
               answer: 0,
               feedback: [
-                "Correct: once a file is tracked, Git keeps tracking it until you remove it from the index.",
+                "Correct: .gitignore only affects untracked files. Once a file is tracked, Git keeps tracking it until you remove it from the index.",
                 "A leading ! re-includes files, which is the opposite of what you want.",
                 ".gitignore takes effect locally straight away; pushing is irrelevant.",
                 ".gitignore belongs in the working tree, usually in the top folder, and is committed.",
@@ -2433,10 +2611,10 @@ Sam's repository contains \`.DS_Store\`, \`debug.log\` and \`node_modules/\`. Sa
               type: "single",
               prompt: "A public repository has no licence file. What may other people generally do with the code?",
               options: [
-                "View it and fork it on GitHub, but not copy, modify or distribute it elsewhere without permission",
-                "Anything at all, because public code is in the public domain",
-                "Use it in commercial products as long as they credit the author",
-                "Nothing: without a licence, GitHub hides the code",
+                "View and fork it on GitHub, but not reuse it elsewhere without permission",
+                "Anything at all, because publishing code publicly places it in the public domain",
+                "Use it in commercial products, as long as they credit the original authors",
+                "Nothing at all, because GitHub hides the code of repositories without a licence",
               ],
               answer: 0,
               feedback: [
@@ -2527,10 +2705,10 @@ Anything in the HTML, CSS or JavaScript that a browser downloads is visible to e
             prompt: "You pushed an API key to a public repository. Put the response steps in the right order.",
             items: [
               "Revoke or rotate the leaked key at the service that issued it",
-              "Put the new key in an ignored .env file or a secret store, and update the code to read it there",
-              "Check the service's logs for any use of the old key",
-              "Decide with your team whether to rewrite history, following GitHub's guide if you do",
-              "Add the file pattern to .gitignore and turn on secret scanning",
+              "With the new key issued, put it in an ignored .env file or a secret store, and update the code to read it there",
+              "Once the app runs on the new key, check the service's logs for any use of the old key",
+              "With any misuse investigated, decide with your team whether to rewrite history, following GitHub's guide if you do",
+              "After the cleanup decision, add the file pattern to .gitignore and turn on secret scanning to prevent a repeat",
             ],
             explain:
               "Rotation comes first because it is the only step that stops misuse, wherever copies of the key have spread. Then you restore a working app safely, check for damage, consider history cleanup, and prevent a repeat.",
@@ -2541,14 +2719,14 @@ Anything in the HTML, CSS or JavaScript that a browser downloads is visible to e
               scenario: "A teammate pushed a database password last week, then deleted it in a new commit. They say: \"It's fixed, the file doesn't contain it any more.\"",
               prompt: "What's the most important next step?",
               options: [
-                "Change the database password, because the old one is still in the history and may already have been copied",
-                "Nothing: deleting it in a later commit removed it",
+                "Change the password, because old commits still contain it",
+                "Nothing more: deleting it in a later commit removed it from the repository",
                 "Make the repository private; that removes the risk",
                 "Rewrite history with a force-push, which fully removes the password",
               ],
               answer: 0,
               feedback: [
-                "Correct: rotation makes the leaked value useless, wherever copies exist.",
+                "Correct: earlier snapshots still hold the password, and it may already have been copied. Rotation makes the leaked value useless, wherever copies exist.",
                 "Earlier snapshots still contain the password, and git show can display it.",
                 "Anyone who already cloned or copied it still has it.",
                 "Clones, forks and caches can still hold it. Rewriting is optional cleanup after rotation, not the fix.",
@@ -2609,7 +2787,7 @@ GitHub Pages hosts **static** websites directly from a repository. Static means 
 
 A project site's address follows the pattern \`https://<username>.github.io/<repository>/\`. A repository named exactly \`<username>.github.io\` becomes your user site, served at the root of that address.
 
-A common misconception is that you have to upload files to Pages separately. You don't. Every push to the publishing branch redeploys the site, so the workflow you already know becomes your publishing process: merge a pull request into \`main\`, and the site updates.
+You don't upload files to Pages separately. Every push to the publishing branch redeploys the site, so the workflow you already know becomes your publishing process: merge a pull request into \`main\`, and the site updates.
 
 Two practical details:
 
@@ -2634,7 +2812,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Home page exists
         run: test -f index.html
       - name: Home page has a title
@@ -2645,7 +2823,7 @@ Read it from the top:
 
 - \`on\` lists the **triggers**: pushes to \`main\`, and every pull request.
 - \`jobs\` defines one job, \`check\`, which runs on a fresh Ubuntu Linux machine that GitHub provides for the run.
-- \`actions/checkout\` copies your repository onto that machine. Without it the machine is empty. \`@v4\` selects a major version; check the action's page for the current one.
+- \`actions/checkout\` copies your repository onto that machine. Without it the machine is empty. \`@v7\` selects a major version (the latest in December 2026); check the action's page for the current one.
 - Each \`run\` step is a shell command. If a command exits with an error, the step fails and so does the job. \`test -f index.html\` fails if the file is missing, and \`grep -q\` fails if the text isn't found.
 
 Results appear in the **Actions** tab and as a status check on each pull request, with a green tick or a red cross. A protected branch can require checks to pass before merging. YAML depends on indentation, so use spaces, never tabs.
@@ -2656,7 +2834,7 @@ Public repositories can use GitHub's standard hosted runners free of charge, and
 
 ## The full loop
 
-Branch, commit, push, open a pull request, let Actions check it, get it reviewed, merge, and Pages publishes it. That's the workflow you'll use in the capstone. If you want to go further with hosting, the course [Cloud Deployment](#/course/cloud-deployment) covers servers and pipelines.`,
+Branch, commit, push, open a pull request, let Actions check it, get it reviewed, merge, and Pages publishes it. That's the workflow you'll use in the capstone. If you want to go further with hosting, the course [Cloud Deployment](#/course/cloud-deployment) (in development) will cover servers and pipelines.`,
           keyTerms: [
             { term: "GitHub Pages", definition: "GitHub's hosting for static websites, published from a repository." },
             { term: "Static site", definition: "A site whose files are sent to the browser unchanged, with no server-side code." },
@@ -2703,10 +2881,10 @@ Branch, commit, push, open a pull request, let Actions check it, get it reviewed
               type: "single",
               prompt: "Sam's site is published at `https://sam-example.github.io/recipes/`, but the page appears without any styling. index.html contains `<link rel=\"stylesheet\" href=\"/style.css\">`. Why?",
               options: [
-                "The leading slash points to the root of github.io, not to the /recipes/ folder where style.css is",
+                "The leading slash points to the github.io root, not the /recipes/ folder",
                 "GitHub Pages doesn't support CSS",
-                "style.css must be in a /docs folder",
-                "The site needs a .nojekyll file before CSS will load",
+                "style.css needs to be in a /docs folder",
+                "The site needs a .nojekyll file before GitHub Pages will serve any CSS files",
               ],
               answer: 0,
               feedback: [
@@ -2738,9 +2916,9 @@ Branch, commit, push, open a pull request, let Actions check it, get it reviewed
             prompt: "What should you do first?",
             options: [
               "Revoke or rotate the key with the payment provider",
-              "Delete the key from the file and push a new commit",
-              "Rewrite history to remove the key and force-push",
-              "Make the repository private",
+              "Delete the key from the file and push a new commit straight away",
+              "Rewrite history to remove the key everywhere, then force-push",
+              "Make the repository private so nobody else can see the key",
             ],
             answer: 0,
             feedback: [
@@ -2800,7 +2978,7 @@ Branch, commit, push, open a pull request, let Actions check it, get it reviewed
               "Those two checks passed on this commit, and nothing more",
               "The site has no bugs",
               "A reviewer has approved the change",
-              "The change has been published to GitHub Pages",
+              "The change has already been deployed to the live GitHub Pages site",
             ],
             answer: 0,
             feedback: [
@@ -2985,10 +3163,10 @@ The Academy can't inspect your repository, so you check each milestone yourself.
         type: "single",
         prompt: "Which statement best describes the relationship between Git and GitHub?",
         options: [
-          "Git records history on your computer; GitHub hosts repositories and adds collaboration features",
+          "Git records history locally; GitHub hosts repositories for collaboration",
           "GitHub is the new name for Git",
-          "Git only works when connected to GitHub",
-          "GitHub records commits, and Git displays them",
+          "Git needs a connection to GitHub, which stores each commit as you make it",
+          "GitHub records the commits, and Git is the program that displays them locally",
         ],
         answer: 0,
         feedback: [
@@ -3006,14 +3184,14 @@ The Academy can't inspect your repository, so you check each milestone yourself.
         options: [
           "index.html under \"Changes not staged for commit\"",
           "\"nothing to commit, working tree clean\"",
-          "index.html under \"Changes to be committed\"",
+          "index.html and style.css under \"Changes to be committed\"",
           "Both files under \"Untracked files\"",
         ],
         answer: 0,
         feedback: [
           "Correct: index.html was never staged, so its edit is still waiting in the working tree.",
           "The index.html edit hasn't been committed, so the tree isn't clean.",
-          "Nothing is staged after the commit; index.html was never added.",
+          "Nothing is staged after the commit: style.css was committed, and index.html was never added.",
           "Both files are tracked, so neither is untracked.",
         ],
         explain: "A commit records only the staging area. Unstaged edits remain as modified files.",
@@ -3023,8 +3201,8 @@ The Academy can't inspect your repository, so you check each milestone yourself.
         prompt: "Which is the most accurate description of what a commit stores?",
         options: [
           "A snapshot of all tracked files, an author, a message and a link to its parent",
-          "Only the lines that changed since the previous commit",
-          "A copy of every file in the folder, tracked or not",
+          "The lines that changed since the previous commit",
+          "A copy of all files in the folder, tracked or not",
           "A list of commands you ran since the last commit",
         ],
         answer: 0,
@@ -3088,9 +3266,9 @@ git push`,
         prompt: "What happens?",
         options: [
           "Git creates a merge commit with two parents",
-          "Git fast-forwards main",
-          "Git reports a conflict",
-          "Git refuses until you rebase",
+          "Git fast-forwards main to the tip of add-footer",
+          "Git stops with a conflict, because both branches changed",
+          "Git refuses to merge until you rebase add-footer onto main",
         ],
         answer: 0,
         feedback: [
@@ -3108,7 +3286,7 @@ git push`,
           "The lines between <<<<<<< HEAD and =======",
           "The lines between ======= and >>>>>>>",
           "The lines after >>>>>>>",
-          "Your version is saved in a separate .orig file only",
+          "Your version is saved in a separate .orig file instead",
         ],
         answer: 0,
         feedback: [
@@ -3156,9 +3334,9 @@ git push`,
         type: "single",
         prompt: "You run `git push` and it's rejected with \"fetch first\". What does that mean?",
         options: [
-          "The remote branch has commits you don't have locally, so you must integrate them before pushing",
-          "Your internet connection dropped",
-          "You don't have permission to push to this repository",
+          "The remote has commits you don't have yet, so integrate them first",
+          "Your internet connection dropped partway through uploading the commits",
+          "You don't have permission to push to this repository's default branch",
           "Your commits contain a conflict",
         ],
         answer: 0,
@@ -3176,9 +3354,9 @@ git push`,
         prompt: "What should you do?",
         options: [
           "Run git rm --cached debug.log and commit, so Git stops tracking it",
-          "Nothing: .gitignore takes effect after the next push",
+          "Nothing: the new .gitignore pattern starts working after your next push",
           "Change the pattern to !*.log",
-          "Delete the .git folder and start a new repository",
+          "Delete the .git folder and start a new repository without debug.log",
         ],
         answer: 0,
         feedback: [
@@ -3212,9 +3390,9 @@ git push`,
         type: "single",
         prompt: "Which project can GitHub Pages host as it is?",
         options: [
-          "A browser-based JavaScript game made of HTML, CSS and JS files",
+          "A JavaScript game made of HTML, CSS and JS files",
           "A PHP blog that reads posts from a server-side database",
-          "A Node.js server that handles form submissions",
+          "A Node.js server that handles and stores form submissions",
           "A Python web app that generates pages for each request",
         ],
         answer: 0,

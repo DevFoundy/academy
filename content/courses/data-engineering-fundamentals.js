@@ -216,7 +216,7 @@ Skip rows whose \`amount\` is empty. Return the list **sorted by \`order_id\`**,
           check: [
             {
               type: "scenario",
-              prompt: "What is the most likely cause of the doubled figure?",
+              prompt: "What is the most likely cause of the inflated figure?",
               scenario: "A nightly job appends the day's orders to a revenue table. One night it crashes after writing half the rows, and the scheduler retries it automatically. Next morning that day's revenue is about one and a half times the true figure.",
               options: [
                 "The load appends rows rather than writing by key",
@@ -1907,7 +1907,7 @@ The misconception is that "new rows" and "new partitions" are the same thing. La
 
 ## Rebuild the partitions that were touched
 
-The robust pattern is: find the new rows, work out which partitions they belong to by event date, and rebuild each of those partitions from all of its data. The demonstration simulates three daily batches where each batch carries a late record for an earlier day.
+The robust pattern is: find the new rows, work out which partitions they belong to by event date, and rebuild each of those partitions from all of its data. The demonstration simulates three daily batches, where the second and third each carry a late record for an earlier day.
 
 \`\`\`python
 # Demonstrated (Python 3.13)
@@ -2348,8 +2348,8 @@ Tools such as Apache Airflow, Dagster and Prefect let you declare tasks and depe
 \`\`\`python
 # Illustrative (not run): requires an Airflow installation with a scheduler and metadata database
 from datetime import datetime
-from airflow import DAG
-from airflow.operators.python import PythonOperator
+from airflow.sdk import DAG   # Airflow 3; in Airflow 2 this was: from airflow import DAG
+from airflow.providers.standard.operators.python import PythonOperator
 
 with DAG("orders_daily", start_date=datetime(2026, 12, 1), schedule="@daily", catchup=False) as dag:
     extract = PythonOperator(task_id="extract_orders", python_callable=lambda: None, retries=3)
@@ -2895,7 +2895,7 @@ def run_monitors(age_hours, max_age_hours, history, today, expected, observed):
         questions: [
           {
             type: "order",
-            prompt: "Put these tasks in a valid run order for the DAG: the fact table needs validated orders and the customer dimension; the report needs the fact table.",
+            prompt: "Put these tasks in a valid run order for the DAG: the customer dimension is built from validated orders; the fact table needs the customer dimension; the report needs the fact table.",
             items: [
               "Extract orders",
               "Validate orders",
@@ -2903,7 +2903,7 @@ def run_monitors(age_hours, max_age_hours, history, today, expected, observed):
               "Build the fact table",
               "Publish the quality report",
             ],
-            explain: "Each task must come after everything it depends on. Building the customer dimension could also run before validating orders; the order shown is one valid topological order.",
+            explain: "Each task must come after everything it depends on. Here the dependencies form a single chain, so only one order is valid. When two tasks do not depend on each other, an orchestrator may run them in either order or in parallel.",
           },
           {
             type: "single",
@@ -3240,7 +3240,7 @@ Keep **access logs** (who queried which table, when) and review grants regularly
             type: "code",
             language: "python",
             title: "Redact secrets from log lines",
-            prompt: `Write \`redact(line)\` that replaces the **value** of any \`key=value\` pair whose key is \`password\`, \`token\`, \`api_key\` or \`secret\` (in any letter case) with \`[REDACTED]\`, keeping the key as written. A value runs until the next whitespace or the end of the line. Everything else in the line stays the same.`,
+            prompt: `Write \`redact(line)\` that replaces the **value** of any \`key=value\` pair whose whole key is \`password\`, \`token\`, \`api_key\` or \`secret\` (in any letter case; \`max_token\` is a different key) with \`[REDACTED]\`, keeping the key as written. A value runs until the next whitespace or the end of the line. Everything else in the line stays the same.`,
             starter: `def redact(line):
     return line.replace("password", "[REDACTED]")
 `,
@@ -3256,7 +3256,7 @@ def redact(line):
               { name: "keeps the key's letter case", check: `redact("API_KEY=abc123") == "API_KEY=[REDACTED]"` },
               { name: "handles several secrets in one line", check: `redact("token=t1 secret=s2 host=x") == "token=[REDACTED] secret=[REDACTED] host=x"` },
               { name: "leaves other keys alone", check: `redact("user=etl host=db timeout=30") == "user=etl host=db timeout=30"` },
-              { name: "does not redact keys that merely end with a secret word", check: `redact("reset_token_count=5") == "reset_token_count=5"` },
+              { name: "does not redact keys that merely end with a secret word", check: `redact("max_token=4096 host=db") == "max_token=4096 host=db"` },
             ],
             hints: ["A regular expression with a group for the key lets you rebuild `key=[REDACTED]`.", "`\\S*` matches up to the next whitespace; `\\b` stops matches in the middle of a longer key."],
           },

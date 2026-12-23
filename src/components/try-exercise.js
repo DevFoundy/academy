@@ -6,6 +6,7 @@
 import { $, esc, icon } from "../core/dom.js";
 import { normalizeOutput } from "../core/harness.js";
 import { renderCode } from "../core/markdown.js";
+import { bloom } from "./bloom.js";
 import { editorHtml, mountEditor } from "./editor.js";
 
 export const TRY_TARGET = "Hello, Bangkok";
@@ -61,13 +62,17 @@ export async function runTry(code, run) {
 }
 
 // Survives re-renders (for example when sign-in status settles), not reloads.
-const memory = { code: TRY_STARTER, outcome: null, run: 0, repaint: null };
+const memory = { code: TRY_STARTER, outcome: null, solved: false, run: 0, repaint: null };
+
+/** The flower the exercise sits in. Solving it fills the top petal, and nothing empties it again. */
+const petal = (isNew) => bloom({ petals: [memory.solved ? 1 : 0, 0, 0, 0, 0, 0, 0, 0], className: isNew ? "is-new" : "" });
 
 export const tryExerciseHtml = () => `
+  <div class="try-stage">
+  <div class="try-bloom" data-try-bloom>${petal(false)}</div>
   <section class="try-ex" aria-labelledby="try-h" data-try>
-    <header><p class="label"><span class="star" aria-hidden="true"></span>Try it now · JavaScript</p>
-    <h2 id="try-h">Fix one line</h2>
-    <p>This program should print <strong>${esc(TRY_TARGET)}</strong>. Change line 4, then press Run.</p></header>
+    <header><h2 id="try-h">Fix line 4</h2>
+    <p>This program should print <strong>${esc(TRY_TARGET)}</strong>. Run it, see what it says instead, then change the line.</p></header>
     ${editorHtml({ id: "try-editor", language: "javascript", value: memory.code, label: "JavaScript code to fix", rows: 7 })}
     <div class="try-tools">
       <button class="btn btn-primary" type="button" data-try-run>${icon.play} Run</button>
@@ -75,7 +80,8 @@ export const tryExerciseHtml = () => `
       <p class="try-hint small muted">Esc, then Tab, leaves the editor.</p>
     </div>
     <div class="try-out" data-try-out role="status"></div>
-  </section>`;
+  </section>
+  </div>`;
 
 /** next = { href, title, course }: the lesson offered once the exercise is solved. */
 export function mountTryExercise(root, { next }) {
@@ -87,7 +93,8 @@ export function mountTryExercise(root, { next }) {
   const runLabel = runBtn.innerHTML;
   const nextLink = `<p class="small">Next, a real lesson from ${esc(next.course)}:</p><a class="btn" href="${esc(next.href)}">${esc(next.title)} <span class="arrow" aria-hidden="true">→</span></a>`;
 
-  const paint = () => {
+  const paint = (justSolved = false) => {
+    if (justSolved) $("[data-try-bloom]", root).innerHTML = petal(true);
     runBtn.removeAttribute("aria-disabled");
     runBtn.innerHTML = runLabel;
     const o = memory.outcome;
@@ -103,7 +110,7 @@ export function mountTryExercise(root, { next }) {
       out.className = `try-out ${o.state === "solved" ? "is-ok" : "is-retry"}`;
       out.innerHTML = `<p class="fb-title">${o.state === "solved" ? icon.check : ""} ${esc(o.title)}</p>
         ${o.output ? `<p class="small">It printed:</p><pre class="console">${esc(o.output)}</pre>` : ""}
-        <p>${esc(o.message)}</p>${o.state === "solved" ? nextLink : ""}`;
+        <p>${esc(o.message)}</p>${o.state === "solved" ? `<p>You filled a petal. That one was practice: in a course there are eight, and they fill as you finish its lessons.</p>${nextLink}` : ""}`;
     }
   };
 
@@ -116,7 +123,9 @@ export function mountTryExercise(root, { next }) {
     const result = await runTry(editor.get(), async (...args) => (await import("../runners/js-runner.js")).runJavaScript(...args));
     if (id !== memory.run) return; // Reset was pressed, or a newer run started
     memory.outcome = result ? { ...judgeTry(result), output: String(result.output || "").slice(0, 400) } : { unavailable: true };
-    memory.repaint?.(); // the page may have been rendered again since Run was pressed
+    const first = memory.outcome.state === "solved" && !memory.solved;
+    if (first) memory.solved = true;
+    memory.repaint?.(first); // the page may have been rendered again since Run was pressed
   });
   $("[data-try-reset]", el).addEventListener("click", () => {
     memory.run++;
@@ -127,5 +136,4 @@ export function mountTryExercise(root, { next }) {
   });
   memory.repaint = paint;
   paint();
-  return { focus: () => editor.focus() };
 }

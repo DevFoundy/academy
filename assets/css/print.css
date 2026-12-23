@@ -1,8 +1,25 @@
-/* Print: certificates print on one landscape page; other pages print readable content only. */
-@page { size: A4 landscape; margin: 12mm; }
-.site-header, .site-footer, .no-print, .learn-nav, .learn-side, .learn-bar, .toast-region, .skip { display: none !important; }
-body { background: #fff; color: #000; }
+/* Print. Certificates fill one landscape page (views/certificate.js sets that page size); everything else prints as readable text. */
+@page { margin: 16mm; }
+.site-header, .site-footer, .net-banner, .tabbar, .no-print, .learn-nav, .learn-side, .learn-bar, .toast-region, .skip, .companion { display: none !important; }
+body { background: #fff; color: #000; padding: 0 !important; }
 main { min-height: 0; }
-.cert-wrap { padding: 0 !important; }
-.certificate { box-shadow: none !important; break-inside: avoid; margin: 0 !important; }
+.view-enter { animation: none; }
 a { text-decoration: none; }
+
+.cert-wrap { display: block; max-width: none; padding: 0 !important; }
+.certificate { box-sizing: border-box; width: 100vw; max-width: none; height: 100vh; max-height: 210mm; min-height: 0; margin: 0; padding: 13mm 15mm 11mm; gap: 6mm; border: 0; border-radius: 0; font-size: 8.6pt; line-height: 1.35; break-inside: avoid; break-after: avoid; }
+.cert-main { max-width: 64%; }
+.certificate .cert-kind, .certificate .cert-did { margin-top: 0; font-size: 11.5pt; }
+.cert-name { font-size: 40pt; }
+.cert-name.is-medium { font-size: 29pt; }
+.cert-name.is-small { font-size: 20pt; }
+.cert-course { font-size: 20pt; }
+.cert-bloom { width: 112mm; right: -18mm; top: -18mm; }
+.cert-detail { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 12mm; }
+.cert-block h2 { font-size: 9.6pt; padding-bottom: 1.2mm; }
+.cert-evidence > div { grid-template-columns: 22mm minmax(0, 1fr); gap: 3mm; padding: 1.1mm 0; }
+.cert-skills li { padding: 0.7mm 0; }
+.cert-foot { gap: 2.6mm; }
+.cert-foot dl { gap: 0 14mm; }
+.cert-foot dd { font-size: 10pt; }
+.cert-foot > p { max-width: none; font-size: 7.6pt; }

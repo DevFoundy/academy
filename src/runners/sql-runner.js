@@ -4,17 +4,13 @@
  * learners can experiment (even DROP TABLE) without breaking anything.
  */
 import { SQL_DATASETS } from "../data/sql-datasets.js";
+import { createRuntime } from "./runtime.js";
 
 export const SQLJS_VERSION = "1.13.0";
 const BASE = `https://cdn.jsdelivr.net/npm/sql.js@${SQLJS_VERSION}/dist/`;
 
 const WORKER_SRC = `
 let SQL = null;
-async function boot() {
-  importScripts(${JSON.stringify(BASE + "sql-wasm.js")});
-  SQL = await initSqlJs({ locateFile: (f) => ${JSON.stringify(BASE)} + f });
-}
-let ready = null;
 function run(schema, script, verify) {
   const db = new SQL.Database();
   try {
@@ -23,56 +19,37 @@ function run(schema, script, verify) {
     const res = script.trim() ? db.exec(script) : [];
     let last = res.length ? res[res.length - 1] : null;
     if (verify) { const v = db.exec(verify); last = v.length ? v[v.length - 1] : { columns: [], values: [] }; }
-    return { result: last, statements: res.length, changes: db.getRowsModified() };
+    return { result: last };
+  } catch (err) {
+    return { error: String((err && err.message) || err) };
   } finally { db.close(); }
 }
-self.onmessage = async (e) => {
-  const { id, schema, script, reference, verify } = e.data;
-  try {
-    if (!ready) ready = boot();
-    await ready;
-    const mine = (() => { try { return run(schema, script, verify); } catch (err) { return { error: String(err.message || err) }; } })();
-    const ref = reference ? run(schema, reference, verify) : null;
-    postMessage({ id, mine, ref });
-  } catch (err) {
-    postMessage({ id, mine: { error: "The SQL engine couldn't be downloaded. Check your internet connection and try again." }, ref: null });
-  }
+self.onmessage = ({ data: { id, job } }) => {
+  const mine = run(job.schema, job.script, job.verify);
+  const ref = job.reference ? run(job.schema, job.reference, job.verify) : null;
+  postMessage({ id, result: { mine, ref } });
 };
+(async () => {
+  importScripts(${JSON.stringify(`${BASE}sql-wasm.js`)});
+  SQL = await initSqlJs({ locateFile: (f) => ${JSON.stringify(BASE)} + f });
+  postMessage({ ready: true });
+})().catch((err) => postMessage({ failed: String((err && err.message) || err) || "error" }));
 `;
 
-let worker = null;
-let seq = 1;
-const pending = new Map();
+const runtime = createRuntime({ source: WORKER_SRC, loadTimeout: 60000 });
+export const sqlIsReady = runtime.isReady;
 
-function getWorker() {
-  if (worker) return worker;
-  worker = new Worker(URL.createObjectURL(new Blob([WORKER_SRC], { type: "text/javascript" })));
-  worker.onmessage = (e) => {
-    const p = pending.get(e.data.id);
-    if (p) {
-      pending.delete(e.data.id);
-      p(e.data);
-    }
-  };
-  return worker;
-}
-
-/** Run `script` against dataset; optionally also run `reference` (the solution) for comparison. */
-export function runSql({ dataset, script, reference = null, verify = null, timeout = 30000 }) {
+/**
+ * Run `script` against dataset; optionally also run `reference` (the solution)
+ * for comparison. Resolves with { mine: { result } | { error }, ref } plus
+ * timedOut, cancelled or unavailable when the query never finished.
+ */
+export async function runSql({ dataset, script, reference = null, verify = null, timeout = 10000, signal, onStart }) {
   const ds = SQL_DATASETS[dataset];
-  if (!ds) return Promise.resolve({ mine: { error: `Unknown dataset "${dataset}"` }, ref: null });
-  return new Promise((resolve) => {
-    const id = seq++;
-    const timer = setTimeout(() => {
-      pending.delete(id);
-      worker?.terminate();
-      worker = null;
-      resolve({ mine: { error: "The query took too long and was stopped." }, ref: null });
-    }, timeout);
-    pending.set(id, (r) => {
-      clearTimeout(timer);
-      resolve(r);
-    });
-    getWorker().postMessage({ id, schema: ds.sql, script, reference, verify });
-  });
+  if (!ds) return { mine: { error: `Unknown dataset "${dataset}"` }, ref: null };
+  const r = await runtime.run({ schema: ds.sql, script, reference, verify }, { timeout, signal, onStart });
+  if (r.result) return r.result;
+  if (r.cancelled) return { mine: { error: "Stopped." }, ref: null, cancelled: true };
+  if (r.timedOut) return { mine: { error: `The query ran for more than ${timeout / 1000} seconds and was stopped. Check for a recursive query or a join that never narrows down.` }, ref: null, timedOut: true };
+  return { mine: { error: "The SQL engine couldn't be downloaded. Check your internet connection and try again." }, ref: null, unavailable: true };
 }

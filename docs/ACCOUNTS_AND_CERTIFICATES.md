@@ -79,14 +79,32 @@ For a new Firebase project, do these steps in order.
    2. Mark a lesson complete and write a note. The header chip / Account page shows **Synced**.
    3. Reload: you stay signed in and the progress is there.
    4. On a second device (e.g. a phone) open the site and sign in with the same Google account: the completed lesson and note appear. Complete another lesson there; it appears on the first device within a few seconds.
-   5. Turn on airplane mode, complete a lesson: **Offline — saved locally**. Reconnect: **Synced**.
+   5. Turn on airplane mode, complete a lesson: **Offline, will sync later**. Reconnect: **Synced**.
    6. In the Firestore console, confirm a single `users/{your uid}` document with `rev` increasing.
    7. Repeat step 1 on `https://devfoundy.github.io/academy/`.
 
 ### Sign-in method notes
 
-- Sign-in uses a **Google pop-up** (`signInWithPopup`) and falls back to a **full-page redirect** if the browser blocks pop-ups. The session is persisted in IndexedDB (with localStorage fallback), so learners stay signed in across reloads and browser restarts until they sign out.
+- Sign-in uses a **Google pop-up** (`signInWithPopup`) and nothing else unless the learner chooses. If the browser blocks the pop-up, the page says so and offers a **full-page redirect** as a second button. The session is persisted in IndexedDB (with localStorage fallback), so learners stay signed in across reloads and browser restarts until they sign out.
 - Browsers that partition third-party storage (Safari/iOS, Firefox, newer Chrome) can break the **redirect** flow when the page's domain differs from `authDomain` (`*.firebaseapp.com`), which is unavoidable on GitHub Pages. The pop-up flow is unaffected and is what nearly all browsers use, including iOS Safari when the button is tapped. If redirect issues appear in practice, the robust fix is to host the site on Firebase Hosting under the custom domain and set `authDomain` to it (see Firebase's "Best practices for using signInWithRedirect"); that is a hosting migration, so it hasn't been done.
+
+### When sign-in goes wrong
+
+Every failure shows a message with a next step, and guest learning carries on. The texts are `AUTH_MESSAGES` in `src/services/account.js`.
+
+| Situation | What the learner sees |
+|---|---|
+| Pop-up blocked | How to allow it, with the redirect as an explicit second choice |
+| Pop-up closed, or cancelled | Nothing has changed; press again |
+| Redirect returned without a session (partitioned storage) | Allow pop-ups, or use another browser |
+| In-app browser (Instagram, LINE, Android WebView…) | Google refuses these; open the page in Safari or Chrome |
+| Firebase SDK blocked, or not loaded after 20 s | A content blocker or slow network is likely; reload or continue as a guest. It loads by itself when the connection returns |
+| Address not in Authorized domains | Not switched on for this address, with a line for maintainers |
+| Pressed twice | One pop-up: both presses share the same sign-in |
+
+A learner who was already signed in and opens the Academy with no connection keeps full access to their own copy on the device (`offlineMember`).
+
+`account.onChange` reports sign-in and access changes, which redraw pages. `account.onSync` reports sync news, which updates a label in place. Don't redraw a page from `onSync`.
 
 ### Data model and rules
 
@@ -105,21 +123,36 @@ For a new Firebase project, do these steps in order.
 - **Merging (`mergeStates`, commutative and idempotent):** completed lessons stay completed unless explicitly un-marked later (tombstone); best assessment score and "passed" win; newest note, bookmark, milestone, position and preference win, with deterministic tie-breaks; recent and practice lists are unioned; the first-issued certificate is kept.
 - **Merging labs:** Prompt Lab versions are unioned (newest 20 kept), solved, fixed and passed exercises are unioned, and Code Lab drafts are merged per language (newest edit wins). For the prompt being written and the selected language, the newest save wins. There are no tombstones for versions or finished exercises, because no lab can delete them; a delete button would need one, or the next merge would bring the item back.
 - **Limit of note protection:** both texts are kept only while the page they were typed on is still open. If a learner writes a note offline and leaves the page before it syncs, the newest note wins.
-- **Offline:** every change is saved on the device first and flagged as unsynced (the flag survives reloads). Uploads retry with backoff, when the connection returns, and when the tab regains focus. Status shows **Saving…**, **Synced**, **Offline — saved locally**, or **Sync failed — retry available** (with **Sync now**).
-- **Size:** Firestore documents max out at 1 MiB. A single note can hold 50,000 characters. If notes push past ~900 KB, sync stops with a clear error. Nothing is trimmed or deleted.
+- **Offline:** every change is saved on the device first and flagged as unsynced (the flag survives reloads). Uploads retry with backoff, when the connection returns, and when the tab regains focus. A request that hasn't answered after 25 s counts as offline and is retried. If the live listener stops, it is started again after the next successful sync.
+- **Status:** one wording everywhere, from `describeSync()`: **Synced 5 min ago**, **Saved on this device, syncing…**, **Offline, will sync later**, **Can't reach your account** and **Sync failed**. The last two have **Retry now**. An error stays on screen until a sync succeeds.
+- **Size:** Firestore documents max out at 1 MiB, and the Academy stops at 900 KB. 3,000 review questions take about 285 KB, so long notes are the usual cause (one note can hold 50,000 characters). Past the limit, sync stops and says how much space notes and review questions take, and Account and data links to the longest notes. Nothing is trimmed or deleted.
+- **Tabs still running an older version:** versions before per-card merging replace the whole of `labs.review` and `labs.activity` with the newer copy. An old tab normally holds an older copy, so it loses and nothing is dropped. If its copy has exactly the same `updatedAt` as the account's, it can drop cards from the account. Any up-to-date device puts them back on its next sync, but a card that exists only in the account could be lost. Reloading the old tab ends this. `tests/sync.test.mjs` covers both cases.
 - **Sign-out:** pending changes are uploaded first; then this device's copy of the account is removed. If the upload fails, the copy is kept (not discarded) and syncs at the next sign-in.
 
 ### Export and deletion
 
 - **Export:** a JSON file with everything stored (same format as before; old exports still import).
-- **Import:** merges a JSON export into the current state (and syncs it when signed in).
+- **Import:** the file is checked first (`src/core/backup.js`). Files that aren't Academy exports, or come from a newer version, are refused with a reason; malformed entries are left out and counted. The learner sees what the file contains and what it would add, then chooses **Merge into my data**. Merging never replaces newer work, and the result syncs when signed in.
+- **Delete:** the learner types DELETE. Profile photos and offline copies on the device are removed too.
 - **Delete (signed in):** Google re-authentication first. If it's cancelled, nothing is deleted. Then `users/{uid}`, the Firebase Auth user, and this device's account copy are deleted. Guest data kept separate is untouched.
 - **Delete (accounts off):** clears this browser's data.
+
+### Offline copies
+
+`sw.js` (registered by `src/services/offline.js`) lets opened pages work without a connection.
+
+- **Network first, always.** Online learners never get a saved file. Code is revalidated on every load, and when one saved file has changed, all saved code is fetched again and replaced together, so old and new modules don't mix. `core/stale-modules.js` still handles a deploy that lands while a page is open; its clean reload passes through the worker untouched.
+- **What is saved:** the app's own code, the 40 most recently opened course files and pages, and courses chosen with **Keep for offline** in Account and data. Only successful same-origin responses are saved.
+- **Never touched:** other origins (Firebase, Google, jsDelivr), `/__/` and any request with a query string except the app page. Python and SQL engines come from jsDelivr, so those exercises may not run offline.
+- **Not opened before:** the app shows its own offline message. A static `course/…` page shows a small offline page, not the app.
+- **Localhost:** off by default. `?sw=1` turns it on; `?sw=0` removes the worker and its files, on any address.
+- **To switch it off for everyone:** set `ENABLED = false` in `sw.js` and deploy. Each browser then deletes its saved files and removes the worker on its next visit. Don't delete `sw.js` instead: browsers would keep running their copy.
 
 ### Tests
 
 - `npm run check` runs the content checks and all unit tests, including `tests/sync.test.mjs`, which simulates several devices against an in-memory Firestore stand-in: cross-device sync, live updates, concurrent transactions, stale devices, offline and retry, size limits, guest migration (accept and decline), account switching, sign-out with unsynced data, deletion and legacy migration. `tests/rules.test.mjs` statically checks the rules.
 - `tests/guest-access.test.mjs` covers the guest policy and runs the real `services/account.js` against a stand-in for the Firebase SDK: guest persistence, blocked or slow sign-in, migration yes and no, sign-out, account switching, and accounts that are still initialising.
+- `tests/account-backup.test.mjs` covers import checks, sync and sign-in wording, the certificate checklist and old fingerprints. `tests/account-offline.test.mjs` runs `sw.js` in a sandbox with a fake network.
 - `npm run test:rules` runs behavioural rules tests (`tests/rules/rules.emulator.mjs`) against the Firestore emulator. It needs a Java JDK (11+) and downloads `firebase-tools` and `@firebase/rules-unit-testing` into `tests/rules/` on first run.
 - The real Firebase SDK and the real Google pop-up can only be tested against a real project: use the production checklist above.
 
@@ -135,6 +168,10 @@ A certificate can be issued only when all of the following are true:
 - the final assessment is passed (it unlocks once all module assessments are passed)
 - every capstone milestone is checked
 
+`certificateStatus` (`core/progress.js`) decides. `certificateChecklist` (`core/certificate.js`) lists what is left with links, and a test keeps the two in agreement.
+
+How each part is judged is shown next to it: assessments are marked automatically; lessons are marked complete by the learner after trying an activity; capstone milestones are **self-assessed**.
+
 ### Record
 
 Each record contains:
@@ -144,15 +181,20 @@ Each record contains:
 - the learner's chosen display name
 - the completion date
 - a unique ID such as `DFA-XXXXX-XXXXX-XXXXX` (Crockford base32 from 75 random bits)
-- the skills covered
+- the topics in the course
+- since December 2026, what was completed: lessons, practice, assessments with the best final score and number of attempts, and self-reported milestones
 - the record type
 - a SHA-256 **fingerprint** of the contents
 
 ### Honest labelling
 
-Browser-issued certificates say **"Self-issued completion record"**. They state that they haven't been independently verified and that DevFoundy Academy isn't an accredited institution.
+Browser-issued certificates are titled **Course completion record**, with the record type **Self-issued**. They state that this isn't a qualification, that they haven't been independently verified and that DevFoundy Academy isn't an accredited institution.
 
 The fingerprint only shows whether a record was edited after issue. It is **not** a signature and doesn't prove identity or authorship. Project milestones are self-reported, because the Academy can't inspect external work.
+
+The verify page says what was found and what that doesn't prove. Older records, without the completion details, still verify: don't change `canonicalPayload`.
+
+A certificate prints on one landscape A4 page. The page size is set by the certificate view itself, so other pages print in portrait.
 
 ### Verification architecture (for future server-backed certificates)
 
