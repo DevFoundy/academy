@@ -4137,7 +4137,7 @@ A biology teacher exports their course from one LMS as a cartridge and imports i
 That boundary is by design. A cartridge moves *course content*, not *learner records*. Records move through other standards (for example OneRoster for grades or xAPI for activity), or through a governed data migration.
 
 :::warning Cartridge LTI links need a registered tool
-Assuming that LTI links inside a cartridge will "just work" after import. Each link needs the tool to be registered and deployed in the new platform, with its own client ID and deployment ID. Import the cartridge, then check every LTI link before learners arrive.
+A common mistake is assuming that LTI links inside a cartridge will "just work" after import. Each link needs the tool to be registered and deployed in the new platform, with its own client ID and deployment ID. Import the cartridge, then check every LTI link before learners arrive.
 :::
 
 ## Cartridges and privacy
@@ -4541,7 +4541,7 @@ Certification is strong evidence, but it is a snapshot of one version of a produ
 | QTI 3 | Open-source players such as amp-up.io's QTI 3 item player | Useful for checking how items render; not an official 1EdTech reference implementation |
 
 :::warning Test the failures, not just the happy path
-Testing only the "happy path". The most useful tests send invalid input: an LTI token with an unknown key ID, a SCORM call before initialisation, a cmi5 Passed below the mastery score, a OneRoster delta with a deleted pupil. Interoperability failures in production are almost always edge cases that nobody tried.
+A common mistake is testing only the "happy path". The most useful tests send invalid input: an LTI token with an unknown key ID, a SCORM call before initialisation, a cmi5 Passed below the mastery score, a OneRoster delta with a deleted pupil. Interoperability failures in production are almost always edge cases that nobody tried.
 :::
 
 ## Version mismatches

@@ -267,7 +267,7 @@ Imagine Leon, a trainee pharmacy technician. He must learn 60 drug names and the
                 category: "Spaced practice",
               },
               {
-                text: "Rereading one chapter five times in a row on Sunday afternoon",
+                text: "Four 15-minute reviews of one chapter on Sunday evening, with short breaks between them",
                 category: "Massed practice",
               },
               {
@@ -275,7 +275,7 @@ Imagine Leon, a trainee pharmacy technician. He must learn 60 drug names and the
                 category: "Spaced practice",
               },
               {
-                text: "A full-day induction course with no follow-up",
+                text: "Three evening sessions in one week, each on a different topic that is never revisited",
                 category: "Massed practice",
               },
               {
@@ -283,7 +283,7 @@ Imagine Leon, a trainee pharmacy technician. He must learn 60 drug names and the
                 category: "Spaced practice",
               },
             ],
-            explain: "Spacing is about when practice on the same material happens. Sessions on the same content separated by days or weeks are spaced. The same content repeated within one sitting, or a single long session with no return, is massed, however hard it feels.",
+            explain: "Spacing is about when practice on the same material happens. Sessions on the same content separated by days or weeks are spaced. The same content repeated within one evening is massed, even with short breaks. So is a topic covered in a single session with no return, even if other topics fill the rest of the week.",
           },
           check: [
             {
@@ -1930,15 +1930,15 @@ She plans three sessions a week apart for all three kinds of material. Only the 
             options: [
               "Explaining, without notes, why a second exposure produces a faster immune response",
               "Applying the idea to a new case, such as why booster doses are given",
-              "Comparing vaccination with natural infection in a short written answer",
+              "Copying out the textbook's table comparing vaccination with natural infection",
               "Rereading the same textbook paragraph at each revisit until it feels clear and familiar",
               "Answering the same five recall questions, word for word, at every revisit",
             ],
-            answers: [0, 1, 2],
+            answers: [0, 1],
             feedback: [
               "Correct: explaining from memory is retrieval of the relationships that make up the concept.",
               "Correct: applying the idea to a new case builds understanding beyond one answer's wording.",
-              "Correct: comparison requires retrieving and relating ideas.",
+              "Copying needs no retrieval. Writing the comparison from memory would be a good spaced activity.",
               "Rereading involves no retrieval and tends to create a feeling of familiarity rather than understanding.",
               "Identical questions can be learned as answers to those questions. Fresh questions each time test the concept itself.",
             ],
@@ -3003,7 +3003,7 @@ Lena loses some ground on words she has to relearn, but she keeps going, which m
               "A specific goal naming the activity, amount and days",
               "An if-then backup for the most likely disruption",
               "A rule that a missed session means restarting the plan",
-              "Moving the week's reviews to one long weekend session",
+              "Moving the week's reviews to one weekend session",
             ],
             answers: [0, 1, 2],
             feedback: [
@@ -3531,15 +3531,15 @@ If you design or deliver learning, the [Instructional Design track](#/courses?tr
               "Asks the knowledge in new forms rather than repeating practice questions",
               "Taken days or weeks after the last session, without restudy beforehand",
               "Written before practice starts and kept aside",
-              "Taken with the practice notes open, to reduce anxiety",
+              "Taken from memory, with the practice notes put away",
             ],
-            answers: [1, 2, 3],
+            answers: [1, 2, 3, 4],
             feedback: [
               "That is an immediate test, which measures current access rather than retention.",
               "Correct: new forms test the knowledge rather than memory for specific items.",
               "Correct: a cold test after a real delay measures retention.",
               "Correct: writing it in advance stops practice drifting towards it.",
-              "With notes open the test measures look-up, not what learners can retrieve from memory.",
+              "Correct: with notes open, the test would measure look-up rather than retrieval from memory.",
             ],
             explain: "Delayed, cold, closed-book, unseen and fixed in advance: these features make a test measure retention.",
           },
@@ -3790,16 +3790,16 @@ The Academy cannot see your work, so you check each milestone yourself against i
         prompt: "Which statements about why spacing works are accurate? Select all that apply.",
         options: [
           "Study-phase retrieval suggests later sessions work because recalling the earlier one takes effort",
-          "Encoding variability suggests different sessions add different retrieval cues",
+          "Encoding variability suggests keeping every session as similar as possible, so the cues match",
           "The mechanism is contested even though the effect is established",
-          "Brain research has identified one mechanism that fixes the best gap for everyone",
+          "Sleep consolidation is now the agreed explanation for the spacing effect",
         ],
-        answers: [0, 1, 2],
+        answers: [0, 2],
         feedback: [
           "Correct: effortful, successful retrieval strengthens memory.",
-          "Correct: varied contexts give more routes back to a memory.",
+          "It suggests the opposite: varied contexts give more routes back to a memory.",
           "Correct: the effect and its explanation are separate questions.",
-          "No mechanism has won, and none supports an exact gap for everyone.",
+          "Consolidation is one of several competing accounts, and none has clearly won.",
         ],
         explain: "Several overlapping accounts compete; the planning advice does not depend on which one wins.",
       },

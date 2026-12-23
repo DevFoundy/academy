@@ -3254,7 +3254,9 @@ Keep **access logs** (who queried which table, when) and review grants regularly
             type: "code",
             language: "python",
             title: "Redact secrets from log lines",
-            prompt: `Write \`redact(line)\` that replaces the **value** of any \`key=value\` pair whose whole key is \`password\`, \`token\`, \`api_key\` or \`secret\` (in any letter case; \`max_token\` is a different key) with \`[REDACTED]\`, keeping the key as written. A value runs until the next whitespace or the end of the line. Everything else in the line stays the same.`,
+            prompt: `Write \`redact(line)\` that replaces the **value** of any \`key=value\` pair whose whole key is \`password\`, \`token\`, \`api_key\` or \`secret\` (in any letter case; \`max_token\` is a different key) with \`[REDACTED]\`, keeping the key as written. Pairs are separated by whitespace, and \`x-token\` and \`page.token\` are different keys too. A value runs until the next whitespace or the end of the line. Everything else in the line stays the same.
+
+This exact-key rule is for practice. A real log filter should also cover keys such as \`db.password\` and secrets inside URLs.`,
             starter: `def redact(line):
     return line.replace("password", "[REDACTED]")
 `,
@@ -3271,7 +3273,7 @@ def redact(line):
               { name: "handles several secrets in one line", check: `redact("token=t1 secret=s2 host=x") == "token=[REDACTED] secret=[REDACTED] host=x"` },
               { name: "leaves other keys alone", check: `redact("user=etl host=db timeout=30") == "user=etl host=db timeout=30"` },
               { name: "does not redact keys that merely end with a secret word", check: `redact("max_token=4096 host=db") == "max_token=4096 host=db"` },
-              { name: "treats hyphenated and dotted keys as different keys", check: `redact("x-token=9 db.password=x token=t1") == "x-token=9 db.password=x token=[REDACTED]"` },
+              { name: "treats hyphenated and dotted keys as different keys", check: `redact("x-token=9 page.token=4 token=t1") == "x-token=9 page.token=4 token=[REDACTED]"` },
             ],
             hints: ["A regular expression with a group for the key lets you rebuild `key=[REDACTED]`.", "`\\S*` matches up to the next whitespace; `(?<!\\S)` requires the key to start the line or follow a space."],
           },

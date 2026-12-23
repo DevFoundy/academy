@@ -1762,9 +1762,37 @@ Before publishing a course page, put your mouse away and complete the page's mai
                 max: 0,
               },
               {
-                description: "No outline: 0 as the last declaration",
+                description: "No outline: 0 followed by a space, such as outline: 0 !important",
                 selector: "style",
-                text: "outline: 0 }",
+                text: "outline: 0 ",
+                min: 0,
+                max: 0,
+              },
+              {
+                description: "No outline:0 followed by a space",
+                selector: "style",
+                text: "outline:0 ",
+                min: 0,
+                max: 0,
+              },
+              {
+                description: "No outline: 0 at the end of a line",
+                selector: "style",
+                text: "outline: 0\n",
+                min: 0,
+                max: 0,
+              },
+              {
+                description: "No outline:0 at the end of a line",
+                selector: "style",
+                text: "outline:0\n",
+                min: 0,
+                max: 0,
+              },
+              {
+                description: "No outline: 0 straight before a closing brace",
+                selector: "style",
+                text: "outline: 0}",
                 min: 0,
                 max: 0,
               },
@@ -2747,6 +2775,15 @@ When you review a plugin or template, open the browser's accessibility inspector
                 selector: "nav button#menu-toggle[aria-expanded][aria-controls=\"module-list\"]",
               },
               {
+                description: "The module list is a <ul> with id=\"module-list\"",
+                selector: "ul#module-list",
+              },
+              {
+                description: "At least two <h2> section headings",
+                selector: "h2",
+                min: 2,
+              },
+              {
                 description: "Exactly one <h1>",
                 selector: "h1",
                 min: 1,
@@ -3541,7 +3578,7 @@ Close every audit with two lists: the remediation plan, which brings the course 
 
 **1. Why accessibility matters in digital learning.** The social model places disability in the mismatch between people and design, which gives you something to fix. Barriers can be permanent, temporary or situational, and the same fix often serves all three. Learners use screen readers, magnification, switch access, voice control, captions and keyboard-only input, and assistive technology reads the accessibility tree: role, name, state and value. WCAG 2.2 has four principles (POUR), thirteen guidelines and testable success criteria at Levels A, AA and AAA. Level AA is the usual target, and laws in many countries refer to WCAG.
 
-**2. Perceivable.** Alt text conveys an image's purpose in context; decorative images get \`alt=""\`; charts and diagrams need a short alt plus a data table or description. Prerecorded lectures need captions and audio description or a descriptive transcript, and describing visuals as you present is the cheapest way to provide description. Colour must never be the only cue. Text needs 4.5:1 contrast (3:1 for large text), calculated with relative luminance and (L1 + 0.05) / (L2 + 0.05), never rounded.
+**2. Perceivable.** Alt text conveys an image's purpose in context; decorative images get \`alt=""\`; charts and diagrams need a short alt plus a data table or description. Prerecorded lectures need captions and, at Level AA, audio description (1.2.5); a descriptive transcript alone meets only Level A (1.2.3). Describing visuals as you present is the cheapest way to provide description. Colour must never be the only cue. Text needs 4.5:1 contrast (3:1 for large text), calculated with relative luminance and (L1 + 0.05) / (L2 + 0.05), never rounded.
 
 **3. Operable.** Everything works with the keyboard, focus is visible, never trapped and never fully hidden, and a skip link bypasses repeated navigation. Drag-and-drop needs a single-pointer alternative and targets need to be at least 24 by 24 CSS pixels or meet an exception. Time limits must be adjustable unless essential, and time accommodations should be stored per learner and applied automatically. Moving content needs a pause control and nothing may flash more than three times a second.
 

@@ -1642,11 +1642,11 @@ Every step answers the two questions: what can I do, and what just happened?`,
             title: "Design each state",
             prompt: "Match each state of the booking service to the design that handles it well.",
             pairs: [
-              ["Empty: a new student has no bookings", "Explains why the list is empty and offers a \"Book a study room\" action"],
-              ["Loading: free rooms are being fetched", "Shows that work is in progress where the results will appear"],
-              ["Error: the booking request failed", "Says what went wrong in plain words and how to try again, keeping the user's choices"],
-              ["Success: the booking went through", "Confirms what happened with the room, time and location"],
-              ["No results: no rooms are free at that time", "Suggests the nearest free times or another day instead of a dead end"],
+              ["Empty: a new student has no bookings", "\"Rooms you reserve will be listed here\", above a \"Find a study room\" button"],
+              ["Loading: free rooms are being fetched", "A spinner and \"Checking the timetable…\" in the space below the search form"],
+              ["Error: the booking request failed", "\"We couldn't reach the server\", with a \"Try again\" button and the chosen room and time still filled in"],
+              ["Success: the booking went through", "\"Room 3.14, Tuesday, 2pm to 3pm, third floor\", next to a large tick"],
+              ["No results: no rooms are free at that time", "\"2pm is full\", with buttons for 3pm, 4pm and the next day"],
             ],
             explain:
               "Each state answers the user's question at that moment: why is nothing here, is something happening, what went wrong and what now, did it work, and where can I go instead. Designing these states deliberately prevents blank screens and dead ends.",
@@ -2633,7 +2633,7 @@ Deliver a single document or folder containing your research summary, problem st
 
 Make the prototype in one of two forms. Both are marked against the same rubric.
 
-- **A design-tool prototype.** Make a clickable mock-up in any design tool, with a frame 320 pixels wide for every screen and state. Add notes for what a mock-up can't do: each field's label and hint, its error message, the order in which the keyboard reaches the controls, and what the focus indicator looks like.
+- **A design-tool prototype.** Make a clickable mock-up in any design tool, with a frame 320 pixels wide for every screen and state. Add notes for what a mock-up can't do: each field's label and hint, its error message, the order in which the keyboard reaches the controls, what the focus indicator looks like, the alt text for images and icons, and which status messages screen readers should announce.
 - **An HTML prototype.** Choose this only if you can already build and style a simple web page, because this course doesn't teach page building. Use the markup patterns from the navigation and form exercises. No scripting is needed: link the pages together, and build each empty, error and success state as its own page.`,
     requirements: [
       "A research summary based on interviews or observation with at least 3 people, recording consent, key observations, quotes and patterns",
@@ -2806,14 +2806,14 @@ Make the prototype in one of two forms. Both are marked against the same rubric.
         prompt: "How should the team think about this problem?",
         options: [
           "A UX problem: the experience fails beyond the screen, even though the UI looks good",
-          "It is not a design problem, because the app itself looks polished and won awards",
+          "A support problem: staff should accept bank statements as proof, and the app needs no change",
           "It is a UI problem: the app needs a more noticeable button for paying",
           "It is an email delivery fault for the engineers to fix, so it is outside the scope of UX",
         ],
         answer: 0,
         feedback: [
           "Correct: UX covers the whole experience, including confirmations and what happens afterwards.",
-          "Appearance doesn't make up for an experience that fails people at a key moment.",
+          "That may settle some complaints, but drivers would still be fined first. The experience should give them proof when they need it.",
           "Drivers are managing to pay. What fails them is the missing proof afterwards.",
           "Engineers may need to fix the delay, but its effect on drivers is still part of their experience, so it is a UX problem too.",
         ],

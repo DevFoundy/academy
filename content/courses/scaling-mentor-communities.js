@@ -3000,6 +3000,7 @@ Host organisation policy: [name, link, safeguarding lead]   Version: [n]   Revie
 5. Responding to concerns   Listen. Do not promise secrecy. Do not investigate.
                             Pass it on promptly. Record the facts as soon as possible.
 6. Reporting route          Emergency: [ ]   Normal: [ ]   Out of hours: [ ]
+   Under-18s                Mentees: [extra protections]   Mentors: [their own route]
 7. Concerns about volunteers or leaders: [route not via the person concerned]
 8. Checks and vetting       As [organisation] policy and local law require: [summary]
 9. Record keeping           [what, where, who can see, retention per policy]
@@ -3028,7 +3029,7 @@ At scale, safeguarding rests on a written policy, aligned with your host organis
             type: "reflect",
             title: "Critique and fix a one-page safeguarding summary",
             prompt: "A volunteer has drafted this one-page \"what to do if you're worried\" summary for a mentoring programme whose mentees include 14 to 17-year-olds:\n\n> If a mentee tells you something worrying, find out the facts first so that your report is accurate. Reassure them it will stay between the two of you unless it's serious. Raise it with the coordinator at the next team meeting. If the worry is about another mentor, talk to them first to clear things up. Keep notes on your phone in case you need them later.\n\n1. Identify every problem in the summary and explain the risk each one creates.\n2. Rewrite it as a one-page summary (bullet points, under 150 words). Write it as a draft to be checked against your organisation's policy and local law, which come first.\n\nThis is a practice task with a fictional programme. Don't use it as your organisation's actual summary without that check.",
-            guidance: "A strong answer:\n\n- **Starts with immediate safety**: the rewrite opens with \"If anyone is in immediate danger, call emergency services\".\n- **Removes investigating**: \"find out the facts first\" turns the mentor into an investigator, which can cause harm and make any later enquiry harder; mentors listen and pass it on.\n- **Removes the promise of secrecy**: mentors explain kindly that they cannot keep it secret, rather than promising and deciding later what is \"serious\".\n- **Covers self-harm and suicide**: the draft says nothing about them. An adult mentor asks directly whether the person is safe, stays with them while they are at immediate risk and gives a crisis line. A mentor under 18 gets an adult, who takes over, and calls emergency services themselves if someone is in danger and no adult can be reached at once.\n- **Fixes the route and timing**: concerns go promptly (the same day) to the designated contact or deputy, not to the coordinator at a meeting, with out-of-hours cover named.\n- **Fixes concerns about adults**: a worry about another mentor goes to the designated contact by a route that does not pass through that person; nobody raises it with the mentor first.\n- **Fixes records**: facts are recorded as soon as possible in the agreed secure system, never in personal notes on a phone.\n\n**Model answer (one possible version, to be checked against your organisation's policy and local law).**\n- If anyone is in immediate danger, call emergency services.\n- **Under 18?** Get a supervising adult straight away; they take over. If someone is in danger and you can't reach an adult at once, call emergency services yourself.\n- Listen calmly. Don't investigate or promise secrecy. Explain that you must pass it on.\n- Adults: if they mention self-harm or suicide, ask if they are safe right now, stay with them while they are at immediate risk, and give a crisis line: [number].\n- Phone the designated contact or deputy the same day: [contact]. Out of hours: [contact].\n- Worried about another mentor or a leader? Don't raise it with them. Tell the designated contact, or use [alternative route] if it is about the designated contact.\n- Record what was said, in their words, as soon as you can in [secure system]. Keep no personal copies.",
+            guidance: "A strong answer:\n\n- **Starts with immediate safety**: the rewrite opens with \"If anyone is in immediate danger, call emergency services\".\n- **Removes investigating**: \"find out the facts first\" turns the mentor into an investigator, which can cause harm and make any later enquiry harder; mentors listen and pass it on.\n- **Removes the promise of secrecy**: mentors explain kindly that they cannot keep it secret, rather than promising and deciding later what is \"serious\".\n- **Covers self-harm and suicide**: the draft says nothing about them. An adult mentor asks directly whether the person is safe, stays with them while they are at immediate risk and gives a crisis line. A mentor under 18 gets an adult, who takes over. If someone is in danger and no adult is right there to call, the young mentor calls emergency services without waiting, then gets an adult.\n- **Fixes the route and timing**: concerns go promptly (the same day) to the designated contact or deputy, not to the coordinator at a meeting, with out-of-hours cover named.\n- **Fixes concerns about adults**: a worry about another mentor goes to the designated contact by a route that does not pass through that person; nobody raises it with the mentor first.\n- **Fixes records**: facts are recorded as soon as possible in the agreed secure system, never in personal notes on a phone.\n\n**Model answer (one possible version, to be checked against your organisation's policy and local law).**\n- If anyone is in immediate danger, call emergency services.\n- **Under 18?** If someone is in danger and no adult is right there to call, call emergency services yourself. Don't wait. Always get an adult to take over.\n- Listen calmly. Don't investigate or promise secrecy. Explain that you must pass it on.\n- Adults: if they mention self-harm or suicide, ask if they are safe right now, stay with them while they are at immediate risk, and give a crisis line: [number].\n- Phone the designated contact or deputy the same day: [contact]. Out of hours: [contact].\n- Worried about another mentor or a leader? Don't raise it with them. Tell the designated contact, or use [alternative route] if it is about the designated contact.\n- Record what was said, in their words, as soon as you can in [secure system]. Keep no personal copies.",
           },
           check: [
             {
@@ -3121,12 +3122,12 @@ A mentee, or a mentor, may say something that suggests they are thinking about h
 4. **Give them a crisis line**, for example Samaritans on 116 123 in the UK, or call or text 988 in the US. Elsewhere, [Find A Helpline](https://findahelpline.com/) lists free helplines by country.
 5. **Pass the concern to the designated contact the same day**, and record the facts, as for any concern. Don't promise to keep it secret.
 
-**A mentor under 18 doesn't handle this themselves.** They don't ask the questions in step 2, and they are never the only person staying with someone in crisis. They do two things:
+**A mentor under 18 doesn't handle this themselves.** They don't ask the questions in step 2, and an adult takes over as soon as one can be reached. They do two things:
 
-- **If someone is in danger**, emergency services are called straight away. If an adult is right there, the adult calls. If no adult can be reached at once, the young mentor calls emergency services themselves. They don't wait or keep looking for an adult first. After the call, they get an adult.
-- **Otherwise**, get a supervising adult or the designated contact straight away. The adult takes over steps 2 to 5.
+- **If someone is in danger**, emergency services are called straight away. If an adult is right there, the adult calls. If not, the young mentor calls emergency services themselves. They don't wait or look for an adult first. They do what the call handler says, and stay on the line or nearby if that is safe for them. Meanwhile they shout, message or ask someone else to fetch an adult, and tell the person that help is coming.
+- **Otherwise**, they get a supervising adult or the designated contact straight away, and tell the person they are getting help. If they can, they message or send someone, so that the person isn't left alone. The adult takes over steps 2 to 5.
 
-Train young mentors in exactly that, put it on the one-page summary, and make sure an adult can be reached whenever they are mentoring.
+Ask your organisation's safeguarding lead to confirm this wording. Then train young mentors in it, put it on the one-page summary, and make sure an adult can be reached whenever they are mentoring.
 
 Mentors are not counsellors, and nobody should be left holding this alone. Make sure the designated contact also checks how the mentor who heard it is doing.
 
@@ -4578,7 +4579,7 @@ Distribute leadership by delegating outcomes with explicit authority, resources 
             prompt: "Which practices support transparency and accountability in a growing community? Select all that apply.",
             options: [
               "Keeping a decision log with reasons and alternatives",
-              "Announcing decisions without reasons to avoid debate",
+              "Publishing every decision, but without the reasons",
               "Saying nothing about a decision whenever any part of it is confidential",
               "Letting long-serving leaders stay without fixed terms or reporting, since they have earned trust",
             ],
@@ -4595,14 +4596,14 @@ Distribute leadership by delegating outcomes with explicit authority, resources 
             type: "single",
             prompt: "What does real delegation hand over, beyond a task?",
             options: [
-              "Only the dull parts of the work, so that leaders can focus on the important parts",
-              "Full responsibility, with no further support or contact",
+              "The routine parts of the work, so that leaders have time for strategy",
+              "Full responsibility, with no check-ins, so that the person feels trusted",
               "A detailed checklist that must be followed exactly",
               "An outcome, authority within limits, and the resources and support to succeed",
             ],
             answer: 3,
             feedback: [
-              "Delegating only dull work does not develop people or share leadership.",
+              "Delegating only routine work does not develop people or share leadership.",
               "Delegation without support often fails; check-ins and backing matter.",
               "A checklist without authority is a task, not delegation.",
               "Correct: outcome, authority and support together make delegation real.",
@@ -4634,14 +4635,14 @@ Distribute leadership by delegating outcomes with explicit authority, resources 
             options: [
               "Share the details of the safeguarding matter openly, so every mentor understands the decision",
               "Give what reasons you can and say a confidential matter was handled under policy",
-              "Say nothing, since the decision is final",
+              "Confirm that the partnership has ended and decline all questions about it",
               "Announce the decision without reasons now, and offer to explain privately to anyone who asks",
             ],
             answer: 1,
             feedback: [
               "Disclosing safeguarding details could cause harm and breach confidentiality.",
               "Correct: this is transparent about the process without disclosing harmful details.",
-              "Silence invites speculation and damages trust.",
+              "Giving no reasons at all invites speculation and damages trust.",
               "Private explanations reach only some people and risk disclosing the confidential matter informally.",
             ],
             explain: "Be open about process even when details must stay private; never invent reasons.",
@@ -5246,7 +5247,7 @@ Scaling plan for [community]          Version [n]   Reviewed by: [current mentor
 
 Use the templates from the lessons as starting points, but adapt every part to your community. Keep the whole plan in a format the community could actually use, such as a shared document with a one-page summary at the front.
 
-**Safeguarding and honesty.** Your safeguarding outline is a draft for discussion, not legal advice. Make no unsourced legal claims: if you name a legal requirement, an age or a vetting scheme, cite the host policy or official source it comes from, or mark it as still to confirm. Also note that the outline must be reviewed by the designated contact and the host organisation before use. Do not include anyone's personal details, and do not invent statistics: where you lack data, say so and describe how you would find out.
+**Safeguarding and honesty.** Your safeguarding outline is a draft for discussion, not legal advice. Make no unsourced legal claims: if you name a legal requirement, an age or a vetting scheme, cite the host policy or official source it comes from, or mark it as still to confirm. Also note that the outline must be reviewed by the designated contact and the host organisation before use. Say whether any mentees or mentors may be under 18, including where you can't check ages. If so, set out the extra protections for mentees under 18 and the route for mentors under 18. That route must say that a young mentor gets an adult to take over, and that if someone is in danger and no adult is right there to call, they call emergency services themselves without waiting. Mark anything the host must decide as still to confirm. Do not include anyone's personal details, and do not invent statistics: where you lack data, say so and describe how you would find out.
 
 **Get it reviewed.** Ask at least one current mentor, coordinator or community leader to review your plan, even if you used the fictional community. Record their role (not their name, unless they are happy to be named), their main comments, and at least three specific revisions you made in response.
 
@@ -5256,7 +5257,7 @@ Use the templates from the lessons as starting points, but adapt every part to y
       "The version 2 design states the programme's purpose, defines at least two tiers or formats with their length and mentor hours, shows capacity arithmetic using realistic rather than promised hours (including overhead for training and supervision), includes a stop list, and describes a pilot with a question and decision criteria",
       "The recruitment and training outline includes role descriptions for at least two roles with honest time, boundaries and support; a consistent selection process with a structured conversation that includes a safety scenario and checks 'as our policy and local law require'; and a spaced core curriculum with practice and an observed readiness check",
       "The matching process separates requirements, preferences and information not collected; publishes who is matched first and why; never exceeds mentors' stated capacity; explains how the waitlist is communicated and supported; and includes a no-fault rematch process that checks for concerns",
-      "The safeguarding outline is aligned with the host organisation's policy (or explains how it will be), names the designated contact role with a deputy and out-of-hours arrangements, sets out the reporting route and an alternative route for concerns about leaders, covers vetting, record keeping, refreshers and review triggers, includes a one-page summary, and states that it is not legal advice and must be reviewed by the designated contact and host",
+      "The safeguarding outline is aligned with the host organisation's policy (or explains how it will be), names the designated contact role with a deputy and out-of-hours arrangements, sets out the reporting route and an alternative route for concerns about leaders, says whether mentees or mentors may be under 18 and, if so, gives the extra protections and the young mentor's route, covers vetting, record keeping, refreshers and review triggers, includes a one-page summary, and states that it is not legal advice and must be reviewed by the designated contact and host",
       "The sustainability plan sets limits on matches, roles and hours; describes a minimal, access-restricted capacity register used for supportive conversations; sets a supervision rhythm and mentor circles with clear confidentiality limits; and includes recognition without rankings, a pause-and-return option and time-limited roles with overlap",
       "The governance and succession plan includes a decision rights table, a decision log template with at least one real or realistic entry, at least one delegation brief with explicit authority levels, succession plans for at least two key roles, and a handover document for one role",
       "The plan has been reviewed by at least one current mentor, coordinator or community leader (or, if none is available, by a peer learner or colleague using the rubric and test cases, recorded as a peer review); their role, main comments and at least three specific revisions made in response are recorded",
@@ -5310,6 +5311,7 @@ Use the templates from the lessons as starting points, but adapt every part to y
         description: "Find out which host organisation policy applies, then write the safeguarding policy outline and its one-page summary, using the module 6 templates. Walk one realistic scenario through the route.",
         checks: [
           "The outline names the designated contact role, a deputy and out-of-hours arrangements",
+          "The outline says whether mentees or mentors may be under 18; if so, it gives the extra protections, and a young mentor's route that includes calling emergency services without waiting for an adult when someone is in danger",
           "Vetting states which checks the host policy requires for each role, with a source, or marks this as still to confirm; no legal claim is stated without one",
           "A scenario walk-through has been recorded, with any gaps it revealed and how you addressed them",
           "The outline states that it is not legal advice and must be reviewed by the designated contact and host",
@@ -5360,8 +5362,8 @@ Use the templates from the lessons as starting points, but adapt every part to y
       },
       {
         name: "Late-evening concern",
-        steps: "Walk a realistic, non-graphic scenario through your safeguarding outline: at 9 pm on a Friday, a mentee tells a mentor something suggesting they may be at risk of harm, but not in immediate danger. Trace every step the mentor and their lead would take.",
-        expected: "The mentor listens, does not promise secrecy or investigate, records the facts and reaches the designated contact, deputy or out-of-hours route that the outline names. No step relies on someone who might be unavailable without an alternative.",
+        steps: "Walk a realistic, non-graphic scenario through your safeguarding outline: at 9 pm on a Friday, a mentee tells a mentor something suggesting they may be at risk of harm, but not in immediate danger. Trace every step the mentor and their lead would take. If any mentor may be under 18, trace it again for a young mentor, then once more with someone in immediate danger and no adult nearby.",
+        expected: "The mentor listens, does not promise secrecy or investigate, records the facts and reaches the designated contact, deputy or out-of-hours route that the outline names. No step relies on someone who might be unavailable without an alternative. A young mentor gets an adult, who takes over. In immediate danger with no adult nearby, they call emergency services straight away, then get an adult.",
       },
       {
         name: "Founder away for a month",
@@ -5394,9 +5396,9 @@ Use the templates from the lessons as starting points, but adapt every part to y
       {
         criterion: "Safeguarding and boundaries",
         levels: {
-          excellent: "The outline aligns with the host policy, has designated contacts with deputies and out-of-hours cover, a clear route and alternative route, consistent checks 'as policy and law require', factual secure records, refreshers and review triggers, and makes no unsourced legal claims.",
+          excellent: "The outline aligns with the host policy, has designated contacts with deputies and out-of-hours cover, a clear route and alternative route, stated arrangements for any mentees or mentors under 18, consistent checks 'as policy and law require', factual secure records, refreshers and review triggers, and makes no unsourced legal claims.",
           proficient: "The main elements are present, but one, such as out-of-hours cover or record keeping, is unclear.",
-          developing: "Safety depends on individuals' judgement, there is no deputy or alternative route, or the outline states legal requirements without a source.",
+          developing: "Safety depends on individuals' judgement, there is no deputy or alternative route, the outline ignores people under 18 who may take part, or the outline states legal requirements without a source.",
         },
       },
       {

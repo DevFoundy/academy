@@ -16,7 +16,7 @@ Every lesson explains why a defence works and what goes wrong without it, and gi
 The course is defensive throughout. It explains how attacks work only so that you can prevent, detect and respond to them. Every exercise uses synthetic data, code you write, or software running on your own machine. Only test systems you own or have explicit written permission to test: unauthorised access to computer systems is a criminal offence in many jurisdictions, and nothing in this course asks you to probe, scan or test anyone else's website, network or account.`,
   school: "cs",
   level: "intermediate",
-  audience: "Developers who can already write JavaScript and read Python and want to design, build, test and maintain software that holds up against attack.",
+  audience: "Developers who can already write JavaScript and short Python programs and want to design, build, test and maintain software that holds up against attack.",
   updated: "2026-12",
   tags: ["secure coding", "appsec", "owasp", "threat modelling", "ssdf", "input validation", "sql injection", "xss", "authentication", "sessions", "access control", "supply chain", "secrets", "security logging", "vulnerability disclosure", "cybersecurity"],
   skills: [
@@ -250,7 +250,7 @@ For Quillnote's new "share a note by link" feature, the diagram might be:
  [ ] external entity   ( ) process   | | data store   : trust boundary
 
  1  note ID and session cookie, over HTTPS
- 2  note text and share record, which holds only a hash of the token
+ 2  note text and share record (note ID and share token)
  3  share link containing the token, over HTTPS
  4  recipient's address and share link, over TLS
 \`\`\`
@@ -1573,14 +1573,14 @@ Add these codes, in this order:
               options: [
                 "So an ID known before login cannot be used after it",
                 "Because session IDs expire after each request by design",
-                "To make the cookie smaller",
+                "So the old ID can be given to the next visitor",
                 "Because HttpOnly cookies cannot be updated",
               ],
               answer: 0,
               feedback: [
                 "Correct: rotation on login prevents session fixation.",
                 "Session IDs normally last for many requests; rotation is about authentication events.",
-                "Rotation does not change cookie size.",
+                "Session IDs must never be reused. The old one is simply destroyed.",
                 "HttpOnly cookies can be replaced by the server at any time; they just cannot be read by JavaScript.",
               ],
               explain: "If the pre-login ID survives authentication, anyone who knew it gains the logged-in session. Rotate on login and on privilege changes.",
@@ -3671,14 +3671,14 @@ def triage_order(vulns):
               "Regular updates to the reporter with an expected timeline",
               "Removing the security.txt file so reports cannot arrive",
               "Waiting to reply until a tested fix was ready to release",
-              "Asking the researcher to delete their findings",
+              "Asking the reporter to sign a non-disclosure agreement",
             ],
             answer: 0,
             feedback: [
               "Correct: communication and a credible timeline keep coordinated disclosure on track.",
               "Hiding the reporting channel means flaws are found and published without warning.",
               "Silence until the fix is ready is what led this researcher to go public.",
-              "Requests to delete findings do not fix the vulnerability and erode trust.",
+              "An agreement does not fix the flaw or say when a fix will come, and a legal demand erodes trust.",
             ],
             explain: "Coordinated disclosure depends on communication. Silence is a common reason reporters publish early.",
           },

@@ -2398,13 +2398,13 @@ For Cogwheel, one ticket produces a trace like this:
 | handle_ticket | none | 0 | 4200 |
 | retrieve_articles | handle_ticket | 10 | 900 |
 | execute_tool lookup_order | handle_ticket | 20 | 650 |
-| chat claude-opus-5-5 | handle_ticket | 910 | 4150 |
+| chat claude-opus-5-6 | handle_ticket | 910 | 4150 |
 
 ## The GenAI semantic conventions
 
 **Semantic conventions** are agreed names for attributes, so every tool understands \`gen_ai.request.model\` the same way. OpenTelemetry's generative AI conventions now live in their own repository, and as of December 2026 they are marked **Development**: names can still change, so check the current documents before you depend on one. At the time of writing, an inference span:
 
-- is named \`{gen_ai.operation.name} {gen_ai.request.model}\`, for example \`chat claude-opus-5-5\`, with span kind \`CLIENT\`;
+- is named \`{gen_ai.operation.name} {gen_ai.request.model}\`, for example \`chat claude-opus-5-6\`, with span kind \`CLIENT\`;
 - requires \`gen_ai.operation.name\` and \`gen_ai.provider.name\`;
 - makes \`gen_ai.request.model\` conditionally required (record it when it is available) and recommends attributes such as \`gen_ai.response.model\`, \`gen_ai.response.id\`, \`gen_ai.response.finish_reasons\`, \`gen_ai.usage.input_tokens\` and \`gen_ai.usage.output_tokens\`;
 - sets \`error.type\` when the operation fails.
@@ -2420,7 +2420,7 @@ from opentelemetry.trace import SpanKind
 tracer = trace.get_tracer("cogwheel.assistant")
 
 def draft_reply(messages, call_model):
-    model = "claude-opus-5-5"
+    model = "claude-opus-5-6"
     with tracer.start_as_current_span(f"chat {model}", kind=SpanKind.CLIENT) as span:
         span.set_attribute("gen_ai.operation.name", "chat")
         span.set_attribute("gen_ai.provider.name", "anthropic")
@@ -2447,7 +2447,7 @@ const spans = [
   { spanId: "a", parentId: null, name: "handle_ticket", start: 0, end: 4200 },
   { spanId: "b", parentId: "a", name: "retrieve_articles", start: 10, end: 900 },
   { spanId: "c", parentId: "a", name: "execute_tool lookup_order", start: 20, end: 650 },
-  { spanId: "d", parentId: "a", name: "chat claude-opus-5-5", start: 910, end: 4150 },
+  { spanId: "d", parentId: "a", name: "chat claude-opus-5-6", start: 910, end: 4150 },
 ];
 
 const root = spans.find((s) => s.parentId === null);

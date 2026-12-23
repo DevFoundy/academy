@@ -2145,7 +2145,7 @@ Many designers ask a subject expert, or better, a frontline practitioner, to rea
               answer: 2,
               feedback: [
                 "Length is not the purpose.",
-                "Difficulty should come from the judgement, not from hiding things; the detail is there to be found.",
+                "Making it harder is not the aim. The detail arrives in dialogue because noticing it is part of the job.",
                 "Correct: at work, important details often arrive in passing, and learners must catch them.",
                 "Settings can hold details; the choice depends on what needs practising.",
               ],
@@ -2959,7 +2959,7 @@ Ines: "Oh. So was the first price not the real one?"
 :: Debrief
 (if: $trust >= 3)[You asked about her goals and kept to the value.]
 (else-if: $trust is 2)[You asked about her goals, then offered a discount.]
-(else:)[You offered a discount before asking about her goals.]
+(else:)[You offered a discount and never asked about her goals.]
 Expert view: explore value first. An early discount makes the price look padded.
 When did you last discount before you knew what a customer valued?
 Next step: open the team's renewal checklist.
@@ -4572,7 +4572,7 @@ If you cannot reach anyone with housing or contact-centre experience for intervi
       {
         id: "write-script",
         title: "Write the script",
-        description: "About 105 minutes. Write character sketches, then the full script: dialogue, options as speech, consequences for every option, short coaching notes where needed, the endings and a debrief that replays the path and explains the expert reasoning.",
+        description: "About 180 minutes. Write character sketches, then the full script: dialogue, options as speech, consequences for every option, short coaching notes where needed, the endings and a debrief that replays the path and explains the expert reasoning.",
         checks: [
           "No option can be eliminated because of its length, tone or course keywords",
           "Every option shows a proportionate in-story consequence before any coaching",
@@ -4692,7 +4692,7 @@ If you cannot reach anyone with housing or contact-centre experience for intervi
         },
       },
     ],
-    estimatedMinutes: 855,
+    estimatedMinutes: 930,
     stretch: [
       "Write a variation set of three mini-scenarios on the vulnerability decision, for spaced practice in the weeks after induction",
       "Extend your findDeadEnds function to also report choices whose next node does not exist, and run it on your scenario",

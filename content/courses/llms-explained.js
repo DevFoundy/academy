@@ -2394,7 +2394,7 @@ A course on the ethics and wider risks, [AI Safety, Ethics and Responsible Devel
                 "Next-token training rewards plausible-looking text, not verified truth",
                 "Rare facts are weakly represented in the weights",
                 "The model always has to output some next token unless declining is an acceptable answer",
-                "The model deliberately lies to users to seem helpful",
+                "The model picks the lowest-probability token when it is unsure",
                 "The model reads facts from a stored database that has gone out of date",
               ],
               answers: [0, 1, 2],
@@ -2402,10 +2402,10 @@ A course on the ethics and wider risks, [AI Safety, Ethics and Responsible Devel
                 "Yes: plausibility, not truth, is what the training objective measures.",
                 "Yes: facts seen rarely in training are poorly learned but can still be stated fluently.",
                 "Yes: without permission to abstain, a guess is the default output.",
-                "No: describing it as deliberate lying attributes intent; hallucination is a side effect of how prediction works.",
+                "No: likelier tokens are still favoured. When the model is unsure, several tokens look plausible, and a wrong one can be chosen.",
                 "No: knowledge is stored implicitly in the weights; there is no fact database to go stale. (A knowledge cutoff is a different issue: the training data simply ends.)",
               ],
-              explain: "Hallucination comes from the objective, uneven knowledge and the lack of a default abstention, not from intent.",
+              explain: "Hallucination comes from the objective, uneven knowledge and the lack of a default abstention, not from choosing unlikely tokens or reading an old database.",
             },
           ],
           takeaways: [
@@ -2639,7 +2639,9 @@ Implement \`review_call(call, tools)\` so that it returns:
 
 - \`"reject"\` if the name isn't a string or the tool isn't in \`tools\`, if the arguments aren't a dictionary, or if their keys aren't exactly the required parameters;
 - \`"confirm"\` if the call is valid and the tool has side effects, so a person must approve it;
-- \`"run"\` if the call is valid and the tool only reads.`,
+- \`"run"\` if the call is valid and the tool only reads.
+
+This function checks only the call's shape and side effects. Checking what this user is allowed to see is a separate step that it does not cover.`,
             starter: `def review_call(call, tools):
     tool = tools[call["name"]]
     if tool["side_effect"]:

@@ -3599,7 +3599,7 @@ The lesson "An accessible quiz form with a separate engine" shows the rendering,
       {
         id: "engine",
         title: "Build and test the engine",
-        description: "Implement seeded shuffling, scoring for every question type you use, feedback by attempt and a results summary, as pure functions with tests. The lesson's respond function handles single choice only: it takes one option id, so on a multiple-response item it would report one correct tick as a correct answer. Extend it for multiple response: take an array of ids, report correct only when your all-or-nothing scorer returns 1, and join the feedback of the selected options. Then extend it to show the correct or incorrect message for the other types.",
+        description: "Implement seeded shuffling, scoring for every question type you use, feedback by attempt and a results summary, as pure functions with tests. The lesson's respond function handles single choice only: it takes one option id, so on a multiple-response item it would report one correct tick as a correct answer. Extend it for multiple response: take an array of ids, report correct only when your all-or-nothing scorer returns 1, and join the feedback of the selected options. If no wrong option is selected but the answer is incomplete, add a line such as 'There are more correct options to find.' Then extend it to show the correct or incorrect message for the other types.",
         checks: [
           "Tests confirm that the same seed gives the same option order and that different seeds give different orders",
           "Tests cover partial credit (including selecting every option), a multiple-response answer with only some of the correct options (not reported as correct), fill-in normalisation, a numeric answer exactly on the tolerance boundary and an empty numeric answer",
@@ -3636,7 +3636,7 @@ The lesson "An accessible quiz form with a separate engine" shows the rendering,
       {
         name: "Partial-credit edge cases",
         steps: "On a multiple-response item, submit (a) exactly the correct options, (b) every option, (c) only wrong options, (d) a duplicate correct id from the console, and (e) only some of the correct options.",
-        expected: "(a) scores 1, (b) and (c) score 0, and (d) is not counted twice. (e) earns part of the mark and is not reported as correct. No score is ever negative.",
+        expected: "(a) scores 1, (b) and (c) score 0, and (d) is not counted twice. (e) earns part of the mark, is not reported as correct, and the feedback says there are more correct options to find. No score is ever negative.",
       },
       {
         name: "Typed answers",

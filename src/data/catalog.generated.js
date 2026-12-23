@@ -40,7 +40,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 22,
-  "minutes": 1322,
+  "minutes": 1323,
   "lessons": 28,
   "modules": [
    {
@@ -249,8 +249,8 @@ export const CATALOG = [
    "typescript-professional-development"
   ],
   "updated": "2026-12",
-  "hours": 23,
-  "minutes": 1368,
+  "hours": 23.5,
+  "minutes": 1395,
   "lessons": 21,
   "modules": [
    {
@@ -413,7 +413,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 15,
-  "minutes": 905,
+  "minutes": 909,
   "lessons": 19,
   "modules": [
    {
@@ -562,7 +562,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 22.5,
-  "minutes": 1343,
+  "minutes": 1347,
   "lessons": 23,
   "modules": [
    {
@@ -731,8 +731,8 @@ export const CATALOG = [
    "python-for-beginners"
   ],
   "updated": "2026-12",
-  "hours": 11.5,
-  "minutes": 689,
+  "hours": 12,
+  "minutes": 724,
   "lessons": 20,
   "modules": [
    {
@@ -852,7 +852,7 @@ export const CATALOG = [
     ]
    }
   ],
-  "projectTitle": "Duplicate detective: two algorithms, measured and explained",
+  "projectTitle": "Duplicate detective: three algorithms, measured and explained",
   "outline": null
  },
  {
@@ -1032,11 +1032,12 @@ export const CATALOG = [
   ],
   "prerequisites": [
    "cybersecurity-fundamentals",
-   "python-for-beginners"
+   "python-for-beginners",
+   "javascript-fundamentals"
   ],
   "updated": "2026-12",
   "hours": 17,
-  "minutes": 1028,
+  "minutes": 1033,
   "lessons": 18,
   "modules": [
    {
@@ -1188,8 +1189,8 @@ export const CATALOG = [
   ],
   "prerequisites": [],
   "updated": "2026-12",
-  "hours": 6,
-  "minutes": 372,
+  "hours": 7,
+  "minutes": 421,
   "lessons": 12,
   "modules": [
    {
@@ -1309,7 +1310,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 13.5,
-  "minutes": 795,
+  "minutes": 806,
   "lessons": 22,
   "modules": [
    {
@@ -1489,7 +1490,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 34.5,
-  "minutes": 2067,
+  "minutes": 2070,
   "lessons": 28,
   "modules": [
    {
@@ -1699,8 +1700,8 @@ export const CATALOG = [
    "object-oriented-design-patterns"
   ],
   "updated": "2026-12",
-  "hours": 21,
-  "minutes": 1263,
+  "hours": 21.5,
+  "minutes": 1277,
   "lessons": 18,
   "modules": [
    {
@@ -1856,8 +1857,8 @@ export const CATALOG = [
    "welcoming-new-learners"
   ],
   "updated": "2026-12",
-  "hours": 12.5,
-  "minutes": 746,
+  "hours": 14.5,
+  "minutes": 866,
   "lessons": 18,
   "modules": [
    {
@@ -2134,8 +2135,8 @@ export const CATALOG = [
   "code": "DFA-0770",
   "track": "Instructional Design",
   "title": "Create a Complete Mini Course",
-  "subtitle": "Plan, build, test and pilot one short course from start to finish",
-  "summary": "A guided studio in which you take one 45 to 90 minute mini-course from scoping and learner analysis through design, prototyping, development, review and a pilot to an evaluation report and launch plan.",
+  "subtitle": "Design one short course in full, then build, test and pilot a module of it",
+  "summary": "A guided studio in which you scope, analyse and design one 45 to 90 minute mini-course, build one module of it in full, and take that module through testing, review and a pilot to an evaluation report and launch plan.",
   "school": "education",
   "level": "advanced",
   "tags": [
@@ -2161,7 +2162,7 @@ export const CATALOG = [
    "Write an aligned outcome set and alignment matrix for a mini-course",
    "Write a course design document and secure sign-off",
    "Prototype a lesson and test it with representative learners",
-   "Develop, review and pilot a complete mini-course",
+   "Develop, review and pilot a module of a mini-course",
    "Evaluate a course and plan its launch and maintenance"
   ],
   "prerequisites": [
@@ -2174,7 +2175,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 47.5,
-  "minutes": 2854,
+  "minutes": 2855,
   "lessons": 32,
   "modules": [
    {
@@ -2366,7 +2367,7 @@ export const CATALOG = [
     ]
    }
   ],
-  "projectTitle": "A complete, piloted mini-course",
+  "projectTitle": "A mini-course designed in full, with one module built and piloted",
   "outline": null
  },
  {
@@ -2409,7 +2410,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 22.5,
-  "minutes": 1351,
+  "minutes": 1364,
   "lessons": 29,
   "modules": [
    {
@@ -2625,7 +2626,7 @@ export const CATALOG = [
   "prerequisites": [],
   "updated": "2026-12",
   "hours": 11.5,
-  "minutes": 675,
+  "minutes": 678,
   "lessons": 18,
   "modules": [
    {
@@ -2781,7 +2782,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 17,
-  "minutes": 1022,
+  "minutes": 1023,
   "lessons": 20,
   "modules": [
    {
@@ -2937,7 +2938,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 14.5,
-  "minutes": 877,
+  "minutes": 882,
   "lessons": 20,
   "modules": [
    {
@@ -3089,7 +3090,7 @@ export const CATALOG = [
   "prerequisites": [],
   "updated": "2026-12",
   "hours": 12,
-  "minutes": 711,
+  "minutes": 715,
   "lessons": 17,
   "modules": [
    {
@@ -3236,7 +3237,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 20.5,
-  "minutes": 1242,
+  "minutes": 1243,
   "lessons": 24,
   "modules": [
    {
@@ -3426,7 +3427,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 10.5,
-  "minutes": 635,
+  "minutes": 636,
   "lessons": 18,
   "modules": [
    {
@@ -3576,8 +3577,8 @@ export const CATALOG = [
   ],
   "prerequisites": [],
   "updated": "2026-12",
-  "hours": 7.5,
-  "minutes": 456,
+  "hours": 9.5,
+  "minutes": 577,
   "lessons": 15,
   "modules": [
    {
@@ -3710,8 +3711,8 @@ export const CATALOG = [
    "cybersecurity-fundamentals"
   ],
   "updated": "2026-12",
-  "hours": 14,
-  "minutes": 851,
+  "hours": 14.5,
+  "minutes": 856,
   "lessons": 18,
   "modules": [
    {
@@ -4047,7 +4048,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 20,
-  "minutes": 1212,
+  "minutes": 1213,
   "lessons": 24,
   "modules": [
    {
@@ -4236,8 +4237,8 @@ export const CATALOG = [
    "memory-and-retrieval-basics"
   ],
   "updated": "2026-12",
-  "hours": 10.5,
-  "minutes": 644,
+  "hours": 11,
+  "minutes": 664,
   "lessons": 18,
   "modules": [
    {
@@ -4386,7 +4387,7 @@ export const CATALOG = [
   "prerequisites": [],
   "updated": "2026-12",
   "hours": 8,
-  "minutes": 489,
+  "minutes": 490,
   "lessons": 15,
   "modules": [
    {
@@ -4524,7 +4525,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 13.5,
-  "minutes": 812,
+  "minutes": 814,
   "lessons": 22,
   "modules": [
    {
@@ -5053,7 +5054,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 23,
-  "minutes": 1386,
+  "minutes": 1388,
   "lessons": 30,
   "modules": [
    {
@@ -5273,7 +5274,7 @@ export const CATALOG = [
   "prerequisites": [],
   "updated": "2026-12",
   "hours": 13,
-  "minutes": 781,
+  "minutes": 782,
   "lessons": 15,
   "modules": [
    {
@@ -5413,7 +5414,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 16.5,
-  "minutes": 995,
+  "minutes": 997,
   "lessons": 23,
   "modules": [
    {
@@ -5586,7 +5587,7 @@ export const CATALOG = [
   "prerequisites": [],
   "updated": "2026-12",
   "hours": 9.5,
-  "minutes": 573,
+  "minutes": 575,
   "lessons": 15,
   "modules": [
    {
@@ -5719,7 +5720,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 13,
-  "minutes": 774,
+  "minutes": 779,
   "lessons": 16,
   "modules": [
    {
@@ -6073,8 +6074,8 @@ export const CATALOG = [
    "welcoming-new-learners"
   ],
   "updated": "2026-12",
-  "hours": 12,
-  "minutes": 724,
+  "hours": 13,
+  "minutes": 785,
   "lessons": 18,
   "modules": [
    {
@@ -6229,7 +6230,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 13.5,
-  "minutes": 808,
+  "minutes": 811,
   "lessons": 22,
   "modules": [
    {
@@ -6403,8 +6404,8 @@ export const CATALOG = [
    "learning-platform-basics"
   ],
   "updated": "2026-12",
-  "hours": 14,
-  "minutes": 825,
+  "hours": 18,
+  "minutes": 1067,
   "lessons": 22,
   "modules": [
    {
@@ -6576,8 +6577,8 @@ export const CATALOG = [
   ],
   "prerequisites": [],
   "updated": "2026-12",
-  "hours": 13,
-  "minutes": 789,
+  "hours": 15,
+  "minutes": 911,
   "lessons": 15,
   "modules": [
    {
@@ -6713,7 +6714,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 20,
-  "minutes": 1211,
+  "minutes": 1212,
   "lessons": 24,
   "modules": [
    {
@@ -6901,8 +6902,8 @@ export const CATALOG = [
    "writing-measurable-learning-outcomes"
   ],
   "updated": "2026-12",
-  "hours": 7.5,
-  "minutes": 452,
+  "hours": 8.5,
+  "minutes": 507,
   "lessons": 16,
   "modules": [
    {
@@ -7041,7 +7042,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 15,
-  "minutes": 908,
+  "minutes": 910,
   "lessons": 20,
   "modules": [
    {
@@ -7191,14 +7192,15 @@ export const CATALOG = [
    "Explain pre-training, instruction tuning and preference tuning",
    "Control generation with temperature and top-p sampling",
    "Plan context budgets and retrieval-augmented generation pipelines",
-   "Design evaluation sets and analyse LLM failure modes"
+   "Design evaluation sets and analyse LLM failure modes",
+   "Choose controls for tool calls and agent loops"
   ],
   "prerequisites": [
    "intro-to-ai"
   ],
   "updated": "2026-12",
   "hours": 10.5,
-  "minutes": 621,
+  "minutes": 623,
   "lessons": 17,
   "modules": [
    {
@@ -7275,7 +7277,7 @@ export const CATALOG = [
    },
    {
     "id": "grounding-limits-evaluation",
-    "title": "Grounding, limits and evaluation",
+    "title": "Grounding, evaluation and tool use",
     "lessons": [
      {
       "id": "rag-pipeline",
@@ -7340,7 +7342,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 17,
-  "minutes": 1024,
+  "minutes": 1026,
   "lessons": 20,
   "modules": [
    {
@@ -7492,8 +7494,8 @@ export const CATALOG = [
   ],
   "prerequisites": [],
   "updated": "2026-12",
-  "hours": 6,
-  "minutes": 371,
+  "hours": 7,
+  "minutes": 421,
   "lessons": 12,
   "modules": [
    {
@@ -7943,7 +7945,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 14,
-  "minutes": 835,
+  "minutes": 845,
   "lessons": 19,
   "modules": [
    {
@@ -8091,8 +8093,8 @@ export const CATALOG = [
   ],
   "prerequisites": [],
   "updated": "2026-12",
-  "hours": 6,
-  "minutes": 373,
+  "hours": 6.5,
+  "minutes": 375,
   "lessons": 12,
   "modules": [
    {
@@ -8206,7 +8208,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 15.5,
-  "minutes": 915,
+  "minutes": 917,
   "lessons": 20,
   "modules": [
    {
@@ -8358,8 +8360,8 @@ export const CATALOG = [
    "javascript-fundamentals"
   ],
   "updated": "2026-12",
-  "hours": 21,
-  "minutes": 1274,
+  "hours": 21.5,
+  "minutes": 1298,
   "lessons": 18,
   "modules": [
    {
@@ -8512,8 +8514,8 @@ export const CATALOG = [
    "welcoming-new-learners"
   ],
   "updated": "2026-12",
-  "hours": 6.5,
-  "minutes": 387,
+  "hours": 9.5,
+  "minutes": 569,
   "lessons": 12,
   "modules": [
    {
@@ -8635,8 +8637,8 @@ export const CATALOG = [
    "learning-event-data-models"
   ],
   "updated": "2026-12",
-  "hours": 21.5,
-  "minutes": 1297,
+  "hours": 28.5,
+  "minutes": 1720,
   "lessons": 29,
   "modules": [
    {
@@ -9120,7 +9122,7 @@ export const CATALOG = [
   "prerequisites": [],
   "updated": "2026-12",
   "hours": 9.5,
-  "minutes": 576,
+  "minutes": 577,
   "lessons": 15,
   "modules": [
    {
@@ -9256,7 +9258,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 18,
-  "minutes": 1067,
+  "minutes": 1073,
   "lessons": 18,
   "modules": [
    {
@@ -9408,8 +9410,8 @@ export const CATALOG = [
    "llms-explained"
   ],
   "updated": "2026-12",
-  "hours": 15.5,
-  "minutes": 926,
+  "hours": 26.5,
+  "minutes": 1590,
   "lessons": 20,
   "modules": [
    {
@@ -9568,7 +9570,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 22.5,
-  "minutes": 1351,
+  "minutes": 1352,
   "lessons": 27,
   "modules": [
    {
@@ -9775,8 +9777,8 @@ export const CATALOG = [
    "aligning-practice-and-assessment"
   ],
   "updated": "2026-12",
-  "hours": 18,
-  "minutes": 1092,
+  "hours": 21,
+  "minutes": 1262,
   "lessons": 22,
   "modules": [
    {
@@ -9956,7 +9958,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 15.5,
-  "minutes": 927,
+  "minutes": 932,
   "lessons": 18,
   "modules": [
    {
@@ -10110,7 +10112,7 @@ export const CATALOG = [
    "Estimate traffic, storage and bandwidth from stated assumptions",
    "Choose between monolith, microservices and event-driven styles and justify the choice",
    "Design data storage with replication, partitioning and caching trade-offs in mind",
-   "Build reliability mechanisms: retries with jitter, idempotency, circuit breakers and rate limiters",
+   "Build reliability mechanisms: retries with jitter, idempotent consumers, rate limiters and outbox relays",
    "Define SLIs, SLOs and error budgets and lead a blameless incident review",
    "Record decisions as ADRs and communicate structure with C4 diagrams"
   ],
@@ -10120,7 +10122,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 21,
-  "minutes": 1246,
+  "minutes": 1269,
   "lessons": 18,
   "modules": [
    {
@@ -10274,7 +10276,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 11,
-  "minutes": 669,
+  "minutes": 670,
   "lessons": 18,
   "modules": [
    {
@@ -10430,7 +10432,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 11.5,
-  "minutes": 690,
+  "minutes": 691,
   "lessons": 12,
   "modules": [
    {
@@ -10548,7 +10550,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 12,
-  "minutes": 715,
+  "minutes": 718,
   "lessons": 18,
   "modules": [
    {
@@ -10698,7 +10700,7 @@ export const CATALOG = [
   "prerequisites": [],
   "updated": "2026-12",
   "hours": 12,
-  "minutes": 712,
+  "minutes": 713,
   "lessons": 15,
   "modules": [
    {
@@ -10830,8 +10832,8 @@ export const CATALOG = [
    "javascript-fundamentals"
   ],
   "updated": "2026-12",
-  "hours": 17,
-  "minutes": 1023,
+  "hours": 17.5,
+  "minutes": 1035,
   "lessons": 22,
   "modules": [
    {
@@ -10993,8 +10995,8 @@ export const CATALOG = [
    "html-css-foundations"
   ],
   "updated": "2026-12",
-  "hours": 22,
-  "minutes": 1332,
+  "hours": 36.5,
+  "minutes": 2184,
   "lessons": 22,
   "modules": [
    {
@@ -11154,7 +11156,7 @@ export const CATALOG = [
   "prerequisites": [],
   "updated": "2026-12",
   "hours": 19,
-  "minutes": 1137,
+  "minutes": 1142,
   "lessons": 15,
   "modules": [
    {
@@ -11289,7 +11291,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 22,
-  "minutes": 1320,
+  "minutes": 1325,
   "lessons": 21,
   "modules": [
    {
@@ -11446,8 +11448,8 @@ export const CATALOG = [
   ],
   "prerequisites": [],
   "updated": "2026-12",
-  "hours": 6.5,
-  "minutes": 391,
+  "hours": 10.5,
+  "minutes": 634,
   "lessons": 12,
   "modules": [
    {
@@ -11559,8 +11561,8 @@ export const CATALOG = [
   ],
   "prerequisites": [],
   "updated": "2026-12",
-  "hours": 7,
-  "minutes": 432,
+  "hours": 7.5,
+  "minutes": 464,
   "lessons": 16,
   "modules": [
    {

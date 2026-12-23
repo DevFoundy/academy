@@ -3204,7 +3204,7 @@ def pick_review(topics, seed):
           },
           {
             type: "multi",
-            prompt: "A word counter should treat \"Python\", \"python,\" and \"PYTHON!\" as the same word. Which steps are needed? Select all that apply.",
+            prompt: "A word counter should treat \"Python\", \"python,\" and \"PYTHON!\" as the same word, and should not count a dash that stands alone. Which steps are needed? Select all that apply.",
             options: [
               "Convert each word to lowercase",
               "Strip punctuation from the ends of each word",

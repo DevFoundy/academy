@@ -1887,6 +1887,7 @@ function logEveryRequest(service, log) {
             tests: [
               { name: "withCache looks up each price once", check: "(() => { let calls = 0; const s = withCache({ price: (sku) => { calls += 1; return sku.length * 100; }, stock: () => 1 }); return s.price('mug') === 300 && s.price('mug') === 300 && s.price('lamp') === 400 && calls === 2; })()" },
               { name: "withCache remembers a price of 0", check: "(() => { let calls = 0; const s = withCache({ price: () => { calls += 1; return 0; }, stock: () => 1 }); return s.price('leaflet') === 0 && s.price('leaflet') === 0 && calls === 1; })()" },
+              { name: "each wrapped service has its own cache", check: "(() => { const a = withCache({ price: () => 100, stock: () => 1 }); const b = withCache({ price: () => 200, stock: () => 1 }); return a.price('mug') === 100 && b.price('mug') === 200; })()" },
               { name: "withCache never caches stock", check: "(() => { let left = 5; const s = withCache({ price: () => 1, stock: () => left-- }); return s.stock('mug') === 5 && s.stock('mug') === 4; })()" },
               { name: "withLog records each call and returns its result", check: "(() => { const log = []; const s = withLog({ price: () => 300, stock: () => 7 }, log); return s.price('mug') === 300 && s.stock('mug') === 7 && log.join() === 'price mug,stock mug'; })()" },
               { name: "logEveryRequest logs requests answered from the cache", check: "(() => { let calls = 0; const log = []; const s = logEveryRequest({ price: () => { calls += 1; return 300; }, stock: () => 7 }, log); s.price('mug'); s.price('mug'); return calls === 1 && log.join() === 'price mug,price mug'; })()" },
@@ -2578,7 +2579,7 @@ The editor no longer imports autosave or word counting. Features attach themselv
 
 **1. Unsubscribing, and memory leaks.** \`on\` returns a function that removes the listener. This matters more than it looks. A listener closes over whatever it uses, often a whole panel or component. If the panel is closed but never unsubscribes, the emitter keeps a reference to the listener, which keeps the panel alive in memory and keeps it reacting to events it should ignore. Every \`on\` needs a matching cleanup, typically in a \`destroy\` or \`dispose\` method.
 
-**2. Iterating over a copy.** \`emit\` loops over \`[...set]\`, a snapshot. If a listener unsubscribes itself, or subscribes a new listener, while the emitter is notifying, the snapshot keeps the current round predictable. The next \`emit\` sees the change. Without the copy, a listener that removes itself can make the emitter skip the one after it:
+**2. Iterating over a copy.** \`emit\` loops over \`[...set]\`, a snapshot. If a listener unsubscribes itself, or subscribes a new listener, while the emitter is notifying, the snapshot keeps the current round predictable. The next \`emit\` sees the change. Without the copy, a \`Set\` would also run listeners added during the round and would not run ones removed before their turn. An array is worse: a listener that removes itself makes the loop skip the one after it:
 
 \`\`\`javascript
 const listeners = [];
@@ -2624,6 +2625,7 @@ Listeners above run in the order they subscribed, because a \`Set\` preserves in
             prompt: `The starter \`Emitter\` delivers events, but listeners cannot unsubscribe and one failing listener stops the rest. Finish the class:
 
 - \`on(event, fn)\` adds a listener and returns a function that removes it. Calling that function twice must do no harm.
+- \`once(event, fn)\` adds a listener that runs only the first time the event is emitted.
 - \`emit(event, data)\` calls every listener that was subscribed when \`emit\` started, even if a listener unsubscribes during the round.
 - If a listener throws, \`emit\` still calls the others. It returns an array of the errors that were thrown, which is empty when nothing failed.`,
             starter: `class Emitter {
@@ -2643,6 +2645,10 @@ Listeners above run in the order they subscribed, because a \`Set\` preserves in
     this.#listeners.get(event).add(fn);
     return () => { this.#listeners.get(event).delete(fn); };
   }
+  once(event, fn) {
+    const stop = this.on(event, (data) => { stop(); fn(data); });
+    return stop;
+  }
   emit(event, data) {
     const errors = [];
     for (const fn of [...(this.#listeners.get(event) ?? [])]) {
@@ -2661,9 +2667,10 @@ Listeners above run in the order they subscribed, because a \`Set\` preserves in
               { name: "a listener that removes itself does not make emit skip another", check: "(() => { const e = new Emitter(); const got = []; const stop = e.on('save', () => { got.push('a'); stop(); }); e.on('save', () => got.push('b')); e.on('save', () => got.push('c')); e.emit('save'); e.emit('save'); return got.join() === 'a,b,c,b,c'; })()" },
               { name: "a listener removed during the round still runs in that round", check: "(() => { const e = new Emitter(); const got = []; let stopB; e.on('save', () => { got.push('a'); stopB(); }); stopB = e.on('save', () => got.push('b')); e.emit('save'); e.emit('save'); return got.join() === 'a,b,a'; })()" },
               { name: "a failing listener is reported and does not stop the others", check: "(() => { const e = new Emitter(); const got = []; const boom = new Error('boom'); e.on('save', () => { throw boom; }); e.on('save', () => got.push('b')); const errors = e.emit('save'); return got.join() === 'b' && errors.length === 1 && errors[0] === boom; })()" },
+              { name: "a once listener runs only for the first emit", check: "(() => { const e = new Emitter(); const got = []; e.once('save', (d) => got.push('a' + d)); e.on('save', (d) => got.push('b' + d)); e.emit('save', 1); e.emit('save', 2); return got.join() === 'a1,b1,b2'; })()" },
               { name: "an event with no listeners returns an empty array", check: "(() => { const r = new Emitter().emit('nothing'); return Array.isArray(r) && r.length === 0; })()" },
             ],
-            hints: ["With an array, indexOf returns -1 the second time you unsubscribe, and splice(-1, 1) removes the last listener. A Set avoids that.", "Loop over a copy such as [...listeners], and put try/catch inside the loop, not around it."],
+            hints: ["With an array, indexOf returns -1 the second time you unsubscribe, and splice(-1, 1) removes the last listener. A Set avoids that.", "Loop over a copy such as [...listeners], and put try/catch inside the loop, not around it.", "once can call on with a wrapper that first unsubscribes itself, then calls fn."],
           },
           check: [
             {

@@ -513,6 +513,8 @@ A random row split reports 0.990 accuracy on labels that are pure noise. The gro
 
 **Train-test contamination** happens when anything is *fitted* on data that includes the test rows: scaling, imputation, feature selection, target encoding. The classic case is choosing features on the whole dataset and then cross-validating.
 
+The runs below use **cross-validation**: the data is cut into five parts (folds), the model is trained on four and tested on the fifth, and this repeats until every part has been the test set once. The printed score is the mean of the five. Module 3 returns to it in detail.
+
 \`\`\`python
 # Demonstrated (Python 3.13, numpy 2.5, scikit-learn 1.10)
 import numpy as np
@@ -1291,8 +1293,8 @@ print(one_hot("pro", cats), one_hot("enterprise", cats))
               prompt: "Complete the encoder so an unseen category becomes all zeros instead of raising an error.",
               language: "python",
               code: `enc = OneHotEncoder(handle_unknown="____")`,
-              accept: ["ignore", "infrequent_if_exist"],
-              explain: "handle_unknown=\"ignore\" encodes unseen categories as all zeros. \"infrequent_if_exist\" maps them to the infrequent category when one has been defined, and otherwise also to zeros.",
+              accept: ["ignore", "infrequent_if_exist", "warn"],
+              explain: "handle_unknown=\"ignore\" encodes unseen categories as all zeros. \"infrequent_if_exist\" maps them to the infrequent category when one has been defined, and otherwise also to zeros. \"warn\" does the same as \"infrequent_if_exist\" and also issues a warning.",
             },
           ],
           takeaways: [
@@ -2157,7 +2159,7 @@ Suppose you try 20 combinations whose true performance is identical. Their cross
 
 **Nested cross-validation** measures the whole procedure instead. An *outer* loop splits the data into folds. For each outer split, an *inner* \`GridSearchCV\` tunes on the outer training part only, and the tuned model is scored on the outer test fold, which the search never saw. The mean of the outer scores estimates "how well does *tune-then-train* perform on new data?".
 
-Here is one small, noisy synthetic dataset: 100 rows, 50 features, 5 informative, 10% of labels flipped, and a 20-combination SVM grid.
+Here is one small, noisy synthetic dataset: 100 rows, 50 features, 5 informative, 10% of labels flipped, and a 20-combination SVM grid. A support vector machine (\`SVC\`) separates classes with the widest margin it can. With its default RBF kernel the boundary can curve. \`C\` is the inverse of regularisation strength. \`gamma\` sets how far each training point's influence reaches: a larger \`gamma\` means a shorter reach and a more wiggly boundary.
 
 \`\`\`python
 # Demonstrated (Python 3.13, scikit-learn 1.10)
@@ -2196,7 +2198,7 @@ On this dataset the score used to pick the winner says 0.780, and the nested est
 
 ## Cost of the search
 
-Nested CV with 5 outer folds, 5 inner folds and 20 combinations fits 500 models. On small tabular data that takes seconds; on large data it can take hours. Random search, coarser grids, and successive-halving searches (\`HalvingGridSearchCV\`, still marked experimental in scikit-learn) reduce the cost. A laptop is enough for everything in this course.`,
+Nested CV with 5 outer folds, 5 inner folds and 20 combinations fits 505 models: 500 in the searches, plus one refit of the winner in each outer fold. On small tabular data that takes seconds; on large data it can take hours. Random search, coarser grids, and successive-halving searches (\`HalvingGridSearchCV\`, still marked experimental in scikit-learn) reduce the cost. A laptop is enough for everything in this course.`,
           keyTerms: [
             { term: "Hyperparameter", definition: "A setting chosen before training, such as C or max_depth, rather than learned from the training loss." },
             { term: "k-fold cross-validation", definition: "Rotating through k folds, training on k − 1 and validating on the remaining one, then averaging." },
@@ -4165,7 +4167,7 @@ Finally, decide how people interact with the predictions: who reviews them, what
 
 You will use every module: frame the task and its error costs (Module 1); build a leakage-safe pipeline (Module 2); compare and tune model families and choose a threshold from costs (Module 3); evaluate with ROC and PR curves, calibration, learning curves and uncertainty (Module 4); and analyse slices, a simulated shift and membership-inference risk before writing a model card (Module 5).
 
-The dataset is public and bundled with scikit-learn, so no personal data is collected. It has no demographic attributes, so for the slice analysis you define subgroups from the features themselves (for example, tumour size terciles) and say clearly that these are not demographic groups. Everything runs on an ordinary laptop in minutes.
+The dataset is public and bundled with scikit-learn, so no personal data is collected. It has no demographic attributes, so for the slice analysis you define subgroups from the features themselves and say clearly that these are not demographic groups. For example, use terciles of mean symmetry or mean fractal dimension, with the cut points taken from the training data. Avoid tumour size: the smallest tumours are nearly all benign and the largest nearly all malignant, so recall or false positive rate would rest on a handful of cases. Everything runs on an ordinary laptop in minutes.
 
 Deliver a single script or notebook that runs end to end from a fresh environment, a short results log, and a model card of one to two pages. The Academy can't run your code, so use the milestones and test cases to check your own work, and ideally ask someone else to review the model card against the rubric.`,
     requirements: [
@@ -4226,7 +4228,7 @@ Deliver a single script or notebook that runs end to end from a fresh environmen
         title: "Analyse limitations and write the model card",
         description: "Measure where the model is weaker and document it honestly.",
         checks: [
-          "Recall and false positive rate are reported for at least three feature-defined slices, with sample sizes",
+          "Recall and false positive rate are reported for at least three feature-defined slices, with the number of malignant and benign cases in each slice",
           "A simulated shift (for example, adding measurement noise or rescaling one feature on the test set) is applied and its effect reported",
           "The mean confidence on training versus test records and a threshold-attack accuracy are reported",
           "The model card's limitations section lists at least three specific, measured weaknesses",
@@ -4237,7 +4239,7 @@ Deliver a single script or notebook that runs end to end from a fresh environmen
       {
         name: "Shuffled-label leakage test",
         steps: "Rerun your full cross-validated evaluation with the training labels randomly permuted (fixed seed).",
-        expected: "ROC-AUC falls to about 0.5 and accuracy to about the majority-class rate. A clearly higher score means something outside the pipeline is leaking label information.",
+        expected: "ROC-AUC falls to about 0.5 and accuracy to the majority-class rate or several points below it. A clearly higher score means something outside the pipeline is leaking label information.",
       },
       {
         name: "Reproducibility test",

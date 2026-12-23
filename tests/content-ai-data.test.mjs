@@ -30,7 +30,7 @@ test("MCP requiredCapabilities is taught and checked as an object, not an array"
 
 test("the redact exercise tests a key that really ends with a secret word", () => {
   const ex = exercise(dataEngineering, (e) => e.solution.includes("def redact"));
-  assert.match(ex.solution, /\\b\(password\|token\|api_key\|secret\)=/);
+  assert.match(ex.solution, /\(\?<!\\S\)\(password\|token\|api_key\|secret\)=/, "a key must follow whitespace or start the line");
   const check = ex.tests.find((t) => t.name.includes("end with a secret word")).check;
   const input = check.match(/redact\("([^"]+)"\)/)[1];
   assert.match(input, /(password|token|api_key|secret)=/, "a pattern without a word boundary must match this line");

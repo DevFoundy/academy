@@ -446,14 +446,14 @@ He then writes one probe for each row, such as asking apprentices to compare the
               prompt: "What is the best interpretation?",
               options: [
                 "The child holds a synthetic model, blending 'the earth is round' with experience of flat ground",
-                "The child has no real idea about the earth's shape and is drawing whatever happens to come to mind",
+                "The child is only repeating the word 'round' and has no idea of their own about the earth's shape",
                 "The child has made a slip: they drew carelessly and would correct the picture if asked to check it",
                 "The child has fully understood the shape of the earth, since they said confidently that it is round",
               ],
               answer: 0,
               feedback: [
                 "Correct: this matches the hollow-earth kind of synthetic model that Vosniadou and Brewer (1992) described.",
-                "The child clearly knows something: that the earth is round. They have fitted it into a model that also keeps the ground flat.",
+                "The drawing shows an idea of their own: the earth is round, fitted into a model that also keeps the ground flat.",
                 "The drawing is deliberate and coherent. It reflects a model, not carelessness.",
                 "The words are correct but the model is not. That gap between words and model is why you ask more than one question.",
               ],
@@ -2154,14 +2154,14 @@ Notice how he handled the "explain away" move. Instead of dismissing it, he let 
               type: "single",
               prompt: "Why do POE tasks ask each learner to write a prediction before the observation?",
               options: [
-                "It keeps learners quiet and focused during the demonstration, so nobody misses the key moment",
+                "A prediction lets learners rehearse the correct answer, so they recognise it when they see it",
                 "It gives the teacher marks to record, showing which learners understood the topic before the lesson",
                 "It lets the class compare predictions and agree on the most popular one before they watch",
                 "A committed prediction makes learners' own idea visible, so a surprise creates real dissatisfaction",
               ],
               answer: 3,
               feedback: [
-                "That might happen, but it isn't the purpose.",
+                "Learners do not yet know the answer. The prediction records their own idea, right or wrong.",
                 "Predictions are for learning, not grading.",
                 "Settling on the popular prediction hides what each learner thinks, which is what the written one is there to show.",
                 "Correct: without a prior commitment, hindsight makes results feel obvious and the conflict disappears.",
@@ -3629,14 +3629,14 @@ The Academy can't see your work, so you check each milestone yourself against it
         expected: "Their counts match the counts in your analysis table.",
       },
       {
-        name: "The intervention has every part its method needs",
-        steps: "Give someone else your intervention and the parts for your method. Refutation text: misconception stated, refuted, accepted view explained, why it is better. POE: written prediction, observation, explanation. Contrasting cases or bridging analogy: the cases, the mapping between them, why the accepted idea works. Ask them to mark where each part is.",
-        expected: "They find every part without your help, and can say in one sentence why the accepted idea is better than the misconception.",
-      },
-      {
         name: "The report is honest about evidence",
         steps: "Read the report's conclusion and compare it with the before, immediate and delayed figures.",
         expected: "The conclusion matches the figures, including any relapse, and does not claim that the intervention alone caused the change.",
+      },
+      {
+        name: "The intervention has every part its method needs",
+        steps: "Give someone else your intervention and the parts for your method. Refutation text: misconception stated, refuted, accepted view explained, why it is better. POE: written prediction, observation, explanation. Contrasting cases or bridging analogy: the cases, the mapping between them, why the accepted idea works. Ask them to mark where each part is.",
+        expected: "They find every part without your help, and can say in one sentence why the accepted idea is better than the misconception.",
       },
     ],
     rubric: [

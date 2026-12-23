@@ -757,7 +757,7 @@ def doubling_ratios(times):
           {
             type: "debug",
             language: "python",
-            prompt: "This function should reverse a list in place. Click the line that makes it crash with an IndexError.",
+            prompt: "This function should reverse a list in place, but it raises an IndexError. Click the line that contains the mistake.",
             code: `def reverse_in_place(items):
     left = 0
     right = len(items)
@@ -1757,7 +1757,7 @@ Each bug breaks the invariant in a specific way:
 |---|---|
 | \`while lo < hi:\` | When the range shrinks to one item, the loop exits without checking it. The first or last item can be missed. |
 | \`hi = len(items)\` with \`lo <= hi\` | \`mid\` can equal \`len(items)\`, so \`items[mid]\` raises \`IndexError\` when the target is larger than every item. |
-| \`lo = mid\` or \`hi = mid\` | When \`lo\` and \`hi\` are next to each other, \`mid\` equals \`lo\`, so the range never shrinks and the loop runs forever. |
+| \`lo = mid\` or \`hi = mid\` | When the range is down to one or two items, \`mid\` can equal the end being moved, so the range stops shrinking and the loop runs forever. |
 | Forgetting to sort | The code runs, and returns wrong answers. |
 
 There is also a version that uses a *half-open* range, where \`hi\` is one **past** the last candidate. It uses \`hi = len(items)\`, \`while lo < hi\` and \`hi = mid\`. That version is correct too, because all three lines agree with its own invariant. Bugs come from mixing lines from the two styles.
@@ -3331,7 +3331,7 @@ heapq.heapify(scores)                 # rearranges the list into a heap in place
 print(heapq.nsmallest(2, scores))     # [40, 63]
 \`\`\`
 
-Tuples compare by their first item, so \`(priority, task)\` pairs come out in priority order. \`heapify\` turns an existing list into a heap in linear time, faster than pushing the items one by one. \`nsmallest(k, items)\` and \`nlargest(k, items)\` answer top-k questions; the documentation notes they work best when k is small, and \`sorted()\` is better for larger k. \`heappop\` on an empty heap raises \`IndexError\`.`,
+Tuples compare by their first item, so \`(priority, task)\` pairs come out in priority order. \`heapify\` turns an existing list into a heap in linear time, faster than pushing the items one by one. \`nsmallest(k, items)\` and \`nlargest(k, items)\` answer top-k questions; the documentation notes they work best when k is small, and \`sorted()\` is better for larger k. They keep a heap of only k items while scanning all n, so they take O(n log k) time. \`heappop\` on an empty heap raises \`IndexError\`.`,
           keyTerms: [
             { term: "Binary heap", definition: "A complete binary tree stored in a list, where every parent is no larger than its children (in a min-heap)." },
             { term: "Heap property", definition: "In a min-heap, each item is less than or equal to its children, so the smallest item is at the root." },
@@ -4295,7 +4295,7 @@ Then write a benchmark that times the three \`find_\` functions on generated dat
           "Makes a single pass over the input to count (plus one pass over the dict)",
           "Your comment states its time as O(n) on average and its extra space as O(n)",
           "find_duplicates_sorted matches the naive version without a dict or set, and your comment states its time as O(n log n) and its extra space",
-          "top_duplicates uses heapq, and your comment states that picking the top k from d duplicates takes O(d log k) time with a heap of k items, after the O(n) average count",
+          "top_duplicates uses heapq, and your comment states the time to pick the top k from d duplicates, after the O(n) average count: O(d log k) with nlargest or a heap of k items, or O(d + k log d) if you heapify all d and pop k",
         ],
       },
       {

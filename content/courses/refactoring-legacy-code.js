@@ -562,18 +562,18 @@ A smell is a prompt to look, not an order to change. A long function that is a f
               "The code is scheduled for removal next month",
               "You are applying an urgent fix during an outage",
               "You need to add a feature to it this week",
-              "It changes every week and you have time set aside for it now",
+              "It works and nobody plans to change it",
               "There are no tests and no way to check the result yet",
             ],
-            answers: [0, 1, 4],
+            answers: [0, 1, 3, 4],
             feedback: [
               "Correct. Effort on code you are about to delete is wasted.",
               "Correct. During an incident, make the smallest fix and improve the code later.",
               "Upcoming change is the strongest reason *to* refactor, often before adding the feature.",
-              "Code that changes often, with time available to improve it, is a good moment to refactor, not a reason to wait.",
+              "Correct. Stable code that works is a poor investment, however messy it is.",
               "Correct. Build a safety net first. Refactoring without one is just editing.",
             ],
-            explain: "Postpone refactoring when the code is going away, when you are firefighting, or when you can't yet verify behaviour. Upcoming change is the main reason to do it.",
+            explain: "Postpone refactoring when the code is going away or nobody will change it, when you are firefighting, or when you can't yet verify behaviour. Upcoming change is the main reason to do it.",
           },
           {
             type: "fill",
@@ -976,6 +976,7 @@ Don't inject everything "just in case". A seam you never use in a test is comple
             solution: "function lateFee(dueIso, clock) {\n  clock = clock || { now: function () { return new Date(); } };\n  var now = clock.now();\n  var days = Math.floor((now.getTime() - new Date(dueIso).getTime()) / 86400000);\n  if (days <= 7) return 0;\n  return Math.min(20, (days - 7) * 0.5);\n}",
             tests: [
               { name: "no fee inside the grace period", check: "lateFee('2026-03-01', { now: function () { return new Date('2026-03-05T00:00:00Z'); } }) === 0" },
+              { name: "fee starts on day 8", check: "lateFee('2026-03-01', { now: function () { return new Date('2026-03-08T00:00:00Z'); } }) === 0 && lateFee('2026-03-01', { now: function () { return new Date('2026-03-09T00:00:00Z'); } }) === 0.5" },
               { name: "0.5 per day after 7 days", check: "lateFee('2026-03-01', { now: function () { return new Date('2026-03-11T00:00:00Z'); } }) === 1.5" },
               { name: "capped at 20", check: "lateFee('2026-03-01', { now: function () { return new Date('2026-12-01T00:00:00Z'); } }) === 20" },
               { name: "existing callers still work", check: "typeof lateFee('2020-01-01') === 'number'" },
@@ -1059,7 +1060,7 @@ With **sprout method**, you write the new logic as a separate, tested function. 
 \`\`\`javascript
 // New, tested in isolation
 function invoiceable(orders) {
-  return orders.filter(function (o) { return o.total > 0; });
+  return orders.filter(function (o) { return o.total !== 0; });
 }
 // Legacy function: one new line
 function sendInvoices(orders, mailer) {
@@ -1239,15 +1240,15 @@ Treat sprout and wrap as stopgaps that buy time:
               "They are written from the original specification",
               "An intentionally wrong first assertion reveals the actual value",
               "They are a good long-term replacement for focused tests",
-              "They help you notice unintended changes while you refactor",
+              "Once they all pass, they show that the code is correct",
             ],
-            answers: [0, 2, 4],
+            answers: [0, 2],
             feedback: [
               "Correct. The aim is to detect change, so the current behaviour is pinned as it is.",
               "Legacy code usually has no reliable specification; you describe what it does instead.",
               "Correct. The failure message tells you what the code really returns.",
               "They are scaffolding; once the code is clean, focused tests should name the rules.",
-              "Correct. That is their whole purpose during refactoring.",
+              "Passing shows only that behaviour has not changed. The pinned behaviour may include bugs.",
             ],
             explain: "Characterisation tests pin current behaviour so you notice change. They are scaffolding for refactoring, not a specification.",
           },
@@ -1420,7 +1421,7 @@ Together, these steps are the expand/contract idea from Module 5, applied to a s
             tests: [
               { name: "lineTotal applies quantity and discount", check: "lineTotal({ price: 4, qty: 3, discount: 2 }) === 10" },
               { name: "serviceCharge is 0 under 10", check: "serviceCharge(9.99) === 0" },
-              { name: "serviceCharge is 5% from 10", check: "serviceCharge(20) === 1" },
+              { name: "serviceCharge is 5% from 10, rounded to 2 decimal places", check: "serviceCharge(10) === 0.5 && serviceCharge(20) === 1 && serviceCharge(33.33) === 1.67" },
               { name: "invoiceTotal is unchanged", check: "invoiceTotal({ items: [{ price: 4, qty: 3, discount: 2 }, { price: 10, qty: 1 }] }) === 21" },
               { name: "small orders unchanged", check: "invoiceTotal({ items: [{ price: 3, qty: 2 }] }) === 6" },
               { name: "invoiceTotal uses both new functions", check: "/\\blineTotal\\b/.test(String(invoiceTotal)) && /\\bserviceCharge\\b/.test(String(invoiceTotal))" },
@@ -1885,15 +1886,15 @@ Remove them in safe steps:
               "Replacing a nested if pyramid with equivalent guard clauses",
               "Changing an unknown-country default from 0 to an error",
               "Returning a copy of an internal array to callers that only read its length",
-              "Raising the free-delivery threshold from 40 to 45",
+              "Renaming a function everywhere it is called",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 1, 3, 4],
             feedback: [
               "Correct. The code moves; results stay the same.",
               "Correct. Equivalent guard clauses produce the same outputs for every input.",
               "Callers that got 0 now get an error, so behaviour changes.",
               "Correct. A copy has the same length, so these callers can't observe any difference.",
-              "That changes prices for customers: a behaviour change.",
+              "Correct. Only the name changes; every call still gets the same result.",
             ],
             explain: "A refactoring preserves observable behaviour. Changing defaults, errors or business thresholds is a behaviour change, even when it is small.",
           },
@@ -2472,7 +2473,7 @@ Between logs, assertions and the characterisation tests from Module 2, you can a
           },
           {
             type: "debug",
-            prompt: "This bisect simulation should return the first bad commit, but it sometimes returns a good one. Click the faulty line.",
+            prompt: "This bisect simulation should return the first bad commit, but it returns a good one instead. Click the faulty line.",
             language: "javascript",
             code: "function firstBad(commits, isBad) {\n  var good = 0;\n  var bad = commits.length - 1;\n  while (bad - good > 1) {\n    var mid = Math.floor((good + bad) / 2);\n    if (isBad(commits[mid])) bad = mid;\n    else good = mid;\n  }\n  return commits[good];\n}\nconsole.log(firstBad([\"a\", \"b\", \"c\", \"d\"], function (c) { return c >= \"c\"; }));",
             answerLine: 9,
@@ -2517,15 +2518,15 @@ Between logs, assertions and the characterisation tests from Module 2, you can a
               "Include an order id to correlate events",
               "Log the full customer record for context",
               "Remove the logging once the question is answered",
-              "Log every variable in the function just in case",
+              "Put a ticket reference in the event name",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 1, 3, 4],
             feedback: [
               "Correct. Structured lines can be searched and counted.",
               "Correct. An id links events without exposing personal data.",
               "Full records leak personal data and drown the signal.",
               "Correct. Investigative logging is temporary by design.",
-              "Logging everything creates noise and risks logging sensitive values.",
+              "Correct. The reference marks the line as temporary, so it gets removed.",
             ],
             explain: "Aim logging at one question, use structured fields and ids, avoid personal data, and remove it afterwards.",
           },
@@ -2579,7 +2580,7 @@ function newApp(path) { return "new handled " + path; }
 var MIGRATED = ["/invoices", "/receipts"];
 function facade(path) {
   for (var i = 0; i < MIGRATED.length; i++) {
-    if (path.indexOf(MIGRATED[i]) === 0) return newApp(path);
+    if (path === MIGRATED[i] || path.indexOf(MIGRATED[i] + "/") === 0) return newApp(path);
   }
   return legacyApp(path);
 }
@@ -3090,15 +3091,15 @@ Deleting code is the most satisfying refactoring, and it is safe when you have e
               "Give each release flag an owner and an expiry date",
               "Keep old flags in place in case you need them again",
               "Remove the flag and the losing path once the rollout is stable",
-              "Include flag removal in the feature's definition of done",
+              "Leave flag removal for a yearly clean-up of the whole codebase",
               "Default every new flag to on in production",
             ],
-            answers: [0, 2, 3],
+            answers: [0, 2],
             feedback: [
               "Correct. Ownership and a date make removal someone's job.",
               "Stale flags multiply untested paths; Git keeps the history if you need it.",
               "Correct. Removing both the flag and the dead branch restores a single path.",
-              "Correct. Removal then happens as part of the work, not as an optional extra.",
+              "Flags pile up until then. Make removal part of the feature's definition of done.",
               "Defaulting on defeats the purpose of a gradual, reversible release.",
             ],
             explain: "Release flags are temporary. Owners, expiry dates and removal as part of done keep them from piling up.",
@@ -3174,7 +3175,7 @@ You need a rough measure of how hard a file is to change. Options, from simplest
 
 - **Lines of code.** Crude, but it correlates with effort and is free.
 - **Indentation depth.** Deeply nested code is harder to follow.
-- **Cyclomatic complexity.** Roughly, the number of independent paths through a function. Linters can report it. ESLint's \`complexity\` rule, for example, flags functions above a threshold.
+- **Cyclomatic complexity.** Roughly, the number of independent paths through a function. To count it by hand, start at 1 and add 1 for each \`if\`, loop, \`case\`, \`?:\`, \`&&\` and \`||\`. Linters can report it, and some also count other constructs. ESLint's \`complexity\` rule, for example, flags functions above a threshold.
 
 Pick one measure and use it consistently. You are ranking files against each other, not computing a precise score.
 
@@ -3261,6 +3262,7 @@ Show the plan with the evidence. "This file was in 48 of our commits this year, 
             tests: [
               { name: "combines churn and complexity", check: "topHotspots([{ path: 'a', commits: 40, complexity: 10 }, { path: 'b', commits: 6, complexity: 50 }, { path: 'c', commits: 20, complexity: 30 }], 2).join(',') === 'c,a'" },
               { name: "ignores rarely changed files", check: "topHotspots([{ path: 'old', commits: 2, complexity: 999 }, { path: 'busy', commits: 30, complexity: 5 }], 1).join(',') === 'busy'" },
+              { name: "keeps a file with exactly 5 commits", check: "topHotspots([{ path: 'edge', commits: 5, complexity: 9 }, { path: 'few', commits: 4, complexity: 99 }], 2).join(',') === 'edge'" },
               { name: "does not reorder the input", check: "(function () { var fs = [{ path: 'x', commits: 5, complexity: 1 }, { path: 'y', commits: 9, complexity: 9 }]; topHotspots(fs, 2); return fs[0].path === 'x'; })()" },
             ],
             hints: [
@@ -3711,7 +3713,7 @@ Marketing has agreed these rules for Produce Week:
 
 - Both dates are included, as whole days in local time.
 - During the window, each produce line's amount counts twice towards the points subtotal.
-- Everything after the subtotal works as it does today: coupon, rounding down, tier multiplier, Double Points Tuesday and bonuses. So a bronze customer who buys one produce item at 10 on a Tuesday inside the window earns 40 points instead of 10, if no coupon or bonus applies.
+- Everything after the subtotal works as it does today: coupon, rounding down, tier multiplier, Double Points Tuesday and bonuses. So a bronze customer who buys one produce item at 10 on a Tuesday inside the window earns 40 points instead of the usual Tuesday 20, if no coupon or bonus applies.
 - The basket preview does not change in this release. Record that as a decision.
 
 Your job is to rescue the module the way this course teaches. Pin its behaviour, introduce seams, refactor in small committed steps, fix the bug in its own commit, add the feature with sprout or wrap, and leave documentation behind. The result is a portfolio piece: a repository whose history tells the story.
@@ -4109,6 +4111,8 @@ function summaryText(customer) {
           "Object.keys(SAVED).includes(name)",
           "Object.keys(SAVED).indexOf(name) >= 0",
           "Object.keys(SAVED).indexOf(name) !== -1",
+          "Object.keys(SAVED).indexOf(name) != -1",
+          "Object.keys(SAVED).indexOf(name) > -1",
           "SAVED[name] !== undefined",
           "SAVED[name] != undefined",
           "SAVED[name] != null",
@@ -4210,15 +4214,15 @@ function summaryText(customer) {
           "It combines how often files change with how complex they are",
           "The most complex file is always the top priority",
           "Generated files and lock files should usually be excluded",
-          "It helps the team agree priorities using evidence",
+          "A file's exact score matters more than its rank",
           "It measures every kind of risk, including security",
         ],
-        answers: [0, 2, 3],
+        answers: [0, 2],
         feedback: [
           "Correct. Churn times complexity is the core idea.",
           "Complex but stable code charges little interest and ranks low.",
           "Correct. They change often for reasons unrelated to design.",
-          "Correct. Data replaces arguments about which code feels worst.",
+          "The score is a rough measure for ranking files, not a precise value.",
           "It measures the cost of change, not every risk; critical untested code may need attention anyway.",
         ],
         explain: "Hotspots rank files by churn and complexity to target refactoring where change happens. They don't capture every kind of risk.",

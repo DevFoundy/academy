@@ -941,7 +941,7 @@ The original prompt had no purpose, so "short" and "accurate" were wishes the mo
             scenario: "A colleague's prompt begins: \"You are the world's leading expert in employment law.\" They are surprised when the answer cites a regulation that doesn't exist.",
             prompt: "What is the best advice?",
             options: [
-              "A role doesn't add knowledge or accuracy; supply the relevant law text and verify any citation",
+              "A role adds no knowledge; supply the law text and verify any citation",
               "Make the role even more impressive, for example \"Nobel-prize-winning lawyer\"",
               "Remove the background details so the model relies on its legal training",
               "Ask the model whether the regulation is real before using it",
@@ -1559,7 +1559,7 @@ Some models, often called **reasoning models**, are trained to work through a pr
             type: "single",
             prompt: "What is the main purpose of delimiters such as <email> … </email> in a prompt?",
             options: [
-              "To show clearly which text is data to work on and which is instruction",
+              "To show which text is data and which is instruction",
               "To tell the model which parts of the email matter most",
               "To hide the email's personal details from the provider",
               "To make the prompt secure against prompt injection",
@@ -2321,7 +2321,7 @@ Whoever acts on an output is responsible for the result. "The AI said so" won't 
               "Identify the details that would cause harm if wrong, such as prices and dates",
               "Check each of those details against the approved pricing document",
               "Send a test copy to yourself and read it as a customer would",
-              "After the test copy looks right, get a colleague's review, then send it and record what was checked",
+              "Get a colleague's review, then send the email and record what was checked",
             ],
             explain:
               "Understand the content first, identify what could be wrong, check it against an authoritative source, test safely, then apply a second review for a high-reach message before acting and recording the checks.",

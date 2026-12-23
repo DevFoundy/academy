@@ -3962,7 +3962,7 @@ For Dev's data, \`analyseResults([2, 4, 1, 2], [4, 6, 2, 4], 4)\` returns \`{ ga
             "Write a specific, testable change for the next iteration",
             "Report disappointing or mixed results honestly",
           ],
-          body: `Dev's results are in. Everyone could do the procedure at the end of the lesson; three of four could a week later; three of four missed the transfer item. The lesson is over, but the work is not. Reflection is where this evidence turns into a better next lesson, or, if it goes badly, into a story that protects the original plan.
+          body: `Dev's results are in. All four met the criterion at the end of the lesson; three of four met it a week later; three of four missed the transfer item. The lesson is over, but the work is not. Reflection is where this evidence turns into a better next lesson, or, if it goes badly, into a story that protects the original plan.
 
 ## Reflection as a cycle
 
@@ -3973,7 +3973,7 @@ Zimmerman (2002) described self-regulated learning as a cycle of **forethought**
 A strong reflection keeps three things apart:
 
 1. **What happened**, in low-inference terms and numbers: "Three of four missed the transfer item on the delayed check."
-2. **Your interpretation:** "The procedure is secure, but learners don't recognise when to use it."
+2. **Your interpretation:** "Percentage increase is secure, but learners don't recognise when to use it."
 3. **Alternative explanations:** "The transfer item was harder than the others", or "Cal was absent for the lesson's final practice, so had less practice than the others."
 
 Writing alternatives forces you to ask what evidence would tell them apart. If the transfer item was simply harder, you would expect strong learners to miss it too. Bea answered it correctly, which weakens that explanation without ruling it out.

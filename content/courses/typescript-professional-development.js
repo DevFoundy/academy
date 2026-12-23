@@ -9,7 +9,7 @@ export default {
 
 This course is for developers who already write modern JavaScript and want to use TypeScript to make real code safer, not just to add annotations. You will set up a strict toolchain for TypeScript 6.0 and the native TypeScript 7.0 compiler, model domains with discriminated unions and branded types, write generics that infer well, use type-level features without making code unreadable, and handle the places where types meet reality: network responses, the DOM, errors and old JavaScript.
 
-Every TypeScript example in the lessons is a real file that has been type-checked with TypeScript 7.0.2 under \`strict\` and \`noUncheckedIndexedAccess\`. When a lesson says "this is an error", the error has been verified. The runnable exercises are in JavaScript, because the app runs JavaScript: you write the runtime half of each idea, such as type guards, validators, exhaustive reducers and a \`Result\` helper.
+Every TypeScript example in the lessons is a real file that has been type-checked with TypeScript 7.0.2 under \`strict\` and \`noUncheckedIndexedAccess\`. When a lesson says "this is an error", the error has been verified. You practise both halves of each idea. The exercises you run here are in JavaScript, because the app runs JavaScript: type guards, validators, exhaustive reducers and a \`Result\` helper. In seven more exercises you write the types themselves: annotations, unions, derived types, generics, mapped types, overloads and type tests. You check those with the TypeScript compiler, in the online Playground or your own project, and then compare your code with a model.
 
 The capstone is a migration: you take a small JavaScript module for a community tool-lending library and turn it into strict TypeScript with a typed domain model, a validated API client, typed errors, declaration output and type tests.`,
   school: "programming",
@@ -1137,7 +1137,7 @@ Accept \`unknown\` at the edges, narrow it with real runtime checks, and wrap re
           },
           {
             type: "debug",
-            prompt: "This guard should return false for anything that is not a member, but one input makes it throw. Click the faulty line.",
+            prompt: "This guard should return false for anything that is not a member, but one input gets past its object check and causes a crash later. Click the line whose check is incomplete.",
             language: "javascript",
             code: `function isMember(value) {
   if (typeof value !== "object") return false;
@@ -1619,7 +1619,7 @@ For plain object shapes they are interchangeable. The differences show up at the
 A common team convention is: use \`interface\` for object shapes that other code may extend, and \`type\` for everything else, especially unions. Another is "use \`type\` everywhere unless you need merging". Either is fine; mixing them at random is not. Pick one and write it down.
 
 :::tip extends versus &
-\`interface Overdue extends Loan { daysOverdue: number }\` reports a conflict immediately if the two declare the same property with incompatible types. An intersection \`Loan & { daysOverdue: string }\` with a conflicting property silently produces a property of type \`never\`, and the error appears later, where it is harder to understand. Prefer \`extends\` when building on an object shape.
+\`MemberI\` above has a string \`id\`. \`interface NumberedMember extends MemberI { id: number }\` is an error at once, because the two \`id\` types conflict. The intersection \`MemberI & { id: number }\` compiles, but silently gives \`id\` the type \`never\`, and the error appears later, where it is harder to understand. Prefer \`extends\` when building on an object shape. An interface cannot extend a union type such as Lesson 5's \`Loan\`; use \`&\` there, or extend the individual members.
 :::
 
 ## readonly is a compile-time promise
@@ -2797,6 +2797,8 @@ export { bus };
 
 The public interface is fully typed: names are checked, payloads match their name, and listeners receive the right type without annotations. Inside \`createEmitter\`, the implementation stores listeners of different payload types in one map, which the type system cannot describe precisely, so it uses a few contained casts.
 
+Declare the event map with \`type\`, not \`interface\`. An interface can be reopened, so it has no implicit index signature and does not satisfy \`Record<string, unknown>\` (TS2344).
+
 :::tip Typed outside, pragmatic inside
 This is a common and healthy pattern. A small implementation uses casts that are easy to check by reading, and in exchange every caller gets precise types. The opposite trade (an untyped public API with a beautifully typed implementation) helps nobody.
 :::
@@ -3175,7 +3177,7 @@ sortBy(members, "email");
 
 \`keyof\` turns a typo in a property name, passed as a string, into a compile error. That is valuable anywhere code refers to properties by name: sorting, table columns, form fields.
 
-There is one subtlety. If a type has a string index signature, such as \`Record<string, number>\`, then \`keyof\` gives \`string | number\`, not a list of names, because JavaScript converts numeric keys to strings. For an object with known, fixed properties, \`keyof\` is exactly the union of those names, which is what makes it so useful for catching typos.
+There is one subtlety. If a type has a string index signature, such as \`{ [id: string]: number }\`, then \`keyof\` gives \`string | number\`, not a list of names, because JavaScript converts numeric keys to strings. (\`Record<string, number>\` is a mapped type, so its \`keyof\` is just \`string\`.) For an object with known, fixed properties, \`keyof\` is exactly the union of those names, which is what makes it so useful for catching typos.
 
 ## Indexed access types
 
@@ -3259,7 +3261,7 @@ export function misuse(): unknown {
 
 \`string & K\` is needed because \`keyof T\` can include \`number\` and \`symbol\` keys, and \`Capitalize\` only accepts strings. Remapping a key to \`never\` drops it, which is how \`NumericKeys\` filters properties by their value type.
 
-Notice the shape of \`toGetters\` again: a precise public type, and a small implementation that needs a cast, because the type system cannot follow string concatenation at runtime. The test for this function is a unit test that checks the generated getter names, which is exactly the exercise for this lesson.
+Notice the shape of \`toGetters\` again: a precise public type, and a small implementation that needs a cast, because the type system cannot follow string concatenation at runtime. That function needs a unit test that checks the generated getter names. In this lesson's exercise you write the type side: four mapped types, including one that renames keys and one that filters them.
 
 :::warning Misconception: "Object.keys returns keyof T"
 \`Object.keys(obj)\` is typed as \`string[]\`, not \`(keyof T)[]\`, and that is deliberate. Structural typing means an object can have *more* properties than its type mentions (Lesson 1), so claiming the keys are exactly \`keyof T\` would be a lie. The cast in \`toGetters\` is acceptable because the function only reads values for keys it found on the object itself.
@@ -3348,7 +3350,7 @@ Notice the shape of \`toGetters\` again: a precise public type, and a small impl
   obj: T,
   key: string,
 ): unknown {
-  return (obj as Record<string, unknown>)[key];
+  return obj[key as keyof T];
 }`,
             answerLine: 3,
             fix: "  key: keyof T,",
@@ -4444,7 +4446,7 @@ export function object<Shape extends Record<string, Schema<unknown>>>(
 ): Schema<{ [K in keyof Shape]: Infer<Shape[K]> }> {
   return {
     parse(input) {
-      if (typeof input !== "object" || input === null) return { ok: false, error: "expected an object" };
+      if (typeof input !== "object" || input === null || Array.isArray(input)) return { ok: false, error: "expected an object" };
       const out: Record<string, unknown> = {};
       for (const [key, schema] of Object.entries(shape)) {
         const result = schema.parse((input as Record<string, unknown>)[key]);
@@ -5182,7 +5184,7 @@ export const number: Schema<number> = {
 export function object<S extends Record<string, Schema<unknown>>>(shape: S): Schema<{ [K in keyof S]: Infer<S[K]> }> {
   return {
     parse(input) {
-      if (typeof input !== "object" || input === null) return { ok: false, error: "expected an object" };
+      if (typeof input !== "object" || input === null || Array.isArray(input)) return { ok: false, error: "expected an object" };
       const out: Record<string, unknown> = {};
       for (const [key, schema] of Object.entries(shape)) {
         const r = schema.parse((input as Record<string, unknown>)[key]);
@@ -5507,7 +5509,7 @@ overdue([], "today");
 
 The consumer is fully checked against the declarations, even though no implementation is visible. That is also how \`@types/*\` packages describe libraries written in plain JavaScript.
 
-You rarely write \`.d.ts\` files by hand for your own code. Set \`declaration: true\` and the compiler generates them from your \`.ts\` sources. Add \`declarationMap: true\` so "go to definition" in a consumer's editor jumps to your source rather than the \`.d.ts\`. If a bundler produces the JavaScript, use \`emitDeclarationOnly: true\` so \`tsc\` writes only the declarations.
+You rarely write \`.d.ts\` files by hand for your own code. Set \`declaration: true\` and the compiler generates them from your \`.ts\` sources. Add \`declarationMap: true\` so "go to definition" in a consumer's editor jumps to your source rather than the \`.d.ts\`. That works only if you publish the source files too. If a bundler produces the JavaScript, use \`emitDeclarationOnly: true\` so \`tsc\` writes only the declarations.
 
 :::note Version note
 TypeScript 5.5 added \`isolatedDeclarations\`. It requires exported functions and values to have explicit enough types that a declaration file can be produced from each file on its own, without running the full type checker. That lets other tools generate declarations quickly and in parallel. Source: [TypeScript 5.5 release notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html).
@@ -5534,9 +5536,12 @@ The tsconfig in Lesson 2 only checks code. When \`tsc\` writes the files that No
     "rootDir": "src",
     "outDir": "dist"
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["src/**/*.test*.ts"]
 }
 \`\`\`
+
+The \`exclude\` line keeps unit tests and type tests out of \`dist\`. The checking config from Lesson 2 still includes them.
 
 With \`nodenext\`, TypeScript follows Node.js's own rules, so the package needs \`"type": "module"\` in its \`package.json\` to produce ES modules. Write relative imports with their extension, \`import { x } from "./x.ts"\`, and \`rewriteRelativeImportExtensions\` turns them into \`./x.js\` in the emitted JavaScript. Do not emit a Node.js package with \`bundler\` resolution and extensionless imports: \`tsc\` accepts \`"./x"\` and leaves it unchanged, and then Node.js fails with \`ERR_MODULE_NOT_FOUND\`.
 
@@ -5558,9 +5563,11 @@ Modern packages describe their entry points with the \`exports\` field in \`pack
       "default": "./dist/schema.js"
     }
   },
-  "files": ["dist"]
+  "files": ["dist", "src", "!src/**/*.test*.ts"]
 }
 \`\`\`
+
+\`files\` lists what goes into the published package. It includes \`src\` because the declaration maps in \`dist\` point to those source files. The entry that starts with \`!\` leaves the tests out. Consumers still cannot import them, because \`exports\` does not list them.
 
 Two consequences catch people out. First, once \`exports\` exists, **only the listed paths can be imported**; a consumer can no longer reach into \`dist/internal/helpers.js\`. That is usually what you want, because it makes your public API explicit. Second, consumers using the old \`node10\` resolution do not read \`exports\` at all.
 
@@ -5730,7 +5737,7 @@ Step 5, for the tool library: every pull request must pass \`tsc --noEmit\`, typ
 You have used this all through the course. \`// @ts-expect-error\` above a line asserts that the line has a type error. If it does not, the comment itself is an error (TS2578). That makes it a test: "this misuse must stay rejected".
 
 \`\`\`typescript
-// file: negative-tests.ts
+// file: lend.test-types.ts
 type MemberId = string & { readonly __brand: "MemberId" };
 declare function lend(memberId: MemberId, toolId: string): void;
 
@@ -5775,7 +5782,7 @@ export type Cases = [
 ];
 \`\`\`
 
-These files contain no runtime code worth running. They are "executed" by the type checker: if \`tsc --noEmit\` passes, the tests pass. Put them next to the code they test and make sure your \`tsconfig\` includes them.
+These files contain no runtime code worth running. They are "executed" by the type checker: if \`tsc --noEmit\` passes, the tests pass. Put them next to the code they test and make sure the \`tsconfig.json\` you check with includes them. Put \`.test\` in the file name, as in \`schema.test-types.ts\`, so that Lesson 21's build config and \`files\` list leave them out of the package.
 
 :::tip Tooling for type tests
 Test runners can help. Vitest, for example, provides \`expectTypeOf\` and \`assertType\`, and type-checks files matching \`*.test-d.ts\` when run with \`--typecheck\`. See [Testing Types in Vitest](https://vitest.dev/guide/testing-types). The hand-written \`Equal\` above needs no dependencies and works with any runner.
@@ -5799,8 +5806,41 @@ A linter catches patterns the compiler allows but your team does not. For TypeSc
 - \`ban-ts-comment\`: can require descriptions on \`@ts-expect-error\` and forbid \`@ts-ignore\`.
 
 :::note Version note
-TypeScript 7.0 shipped without a compiler API. TypeScript 7.1 added a new one, but it is different from the old API, so existing tools must be ported to it. Until your linter supports it, typed linting can keep working through the \`@typescript/typescript6\` package, which provides the 6.0 API alongside the native compiler. Check your linter's documentation for the TypeScript versions it supports and the setup it recommends. Sources: [Announcing TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) and [Announcing TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/).
+TypeScript 7.0 shipped without a compiler API. TypeScript 7.1 added a new one, but it is different from the old API, so existing tools must be ported to it. In December 2026, typescript-eslint supports TypeScript versions below 6.1. Sources: [Announcing TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/), [Announcing TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/) and [typescript-eslint's supported versions](https://typescript-eslint.io/users/dependency-versions/).
 :::
+
+The simplest setup is therefore to stay on TypeScript 6.0 and install the linter:
+
+\`\`\`bash
+npm install --save-dev typescript@6.0 eslint @eslint/js typescript-eslint
+\`\`\`
+
+If you want the native 7.0 \`tsc\` as well, installing \`@typescript/typescript6\` next to it is not enough, because typescript-eslint loads the package named \`typescript\`. Use npm aliases in \`package.json\`, as the 7.0 announcement recommends. The linter then gets the 6.0 API, and \`npx tsc\` runs 7.0:
+
+\`\`\`json
+{
+  "devDependencies": {
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  }
+}
+\`\`\`
+
+Either way, this \`eslint.config.mjs\` turns on typed linting. \`projectService\` tells the linter to use the \`tsconfig.json\` that covers each file:
+
+\`\`\`javascript
+import js from "@eslint/js";
+import { defineConfig } from "eslint/config";
+import tseslint from "typescript-eslint";
+
+export default defineConfig({
+  files: ["src/**/*.ts"],
+  extends: [js.configs.recommended, tseslint.configs.recommendedTypeChecked],
+  languageOptions: { parserOptions: { projectService: true } },
+});
+\`\`\`
+
+The \`recommendedTypeChecked\` preset includes all three rules above. Test the setup once: add a call to an async function without \`await\` and check that \`npx eslint .\` reports \`no-floating-promises\`.
 
 ## A CI pipeline
 
@@ -5987,7 +6027,7 @@ Deliver a small repository (or a folder in your portfolio) containing:
 - Unit tests for the runtime behaviour, and type tests for the guarantees.
 - \`MIGRATION.md\`: a migration log listing each step you took, each bug the types revealed, and the escape hatches still in place.
 
-You can use any test runner and any editor. Use TypeScript 6.0 or later, and say which version in your log.`,
+You can use any test runner and any editor. Use TypeScript 6.0 or later, and say which version in your log. TypeScript 6.0 is the simplest choice, because typed linting works with it directly. On 7.0 or later, set up the npm aliases from Lesson 22 first.`,
     requirements: [
       "tsc --noEmit passes with strict, noUncheckedIndexedAccess, erasableSyntaxOnly and verbatimModuleSyntax enabled, and no @ts-ignore comments",
       "Loan states (active, overdue, returned) and checkout failures are discriminated unions, and every switch over them ends with an exhaustiveness check",
@@ -6032,7 +6072,7 @@ You can use any test runner and any editor. Use TypeScript 6.0 or later, and say
       {
         id: "packaging",
         title: "Declarations and package metadata",
-        description: "Emit JavaScript, declaration files and declaration maps with a nodenext build config like the one in Lesson 21, add an exports field with a types condition, and test the packed output from a scratch consumer project.",
+        description: "Emit JavaScript, declaration files and declaration maps with a nodenext build config like the one in Lesson 21, add an exports field with a types condition, list dist and src (without the tests) in files so the declaration maps can reach your source, and test the packed output from a scratch consumer project.",
         checks: [
           "dist contains .js and .d.ts files for every public module",
           "A scratch project imports the package and type-checks under strict settings",
@@ -6231,14 +6271,14 @@ type ToolId = string ____ { readonly [brand]: "ToolId" };`,
         options: [
           "Pick reports an error for a key that does not exist",
           "Omit accepts misspelt keys without an error",
-          "Both are mapped types in the standard library",
+          "Both build a new object type from an existing one",
           "Omit on a union keeps each member's own keys",
         ],
         answers: [0, 1, 2],
         feedback: [
           "Correct. Pick constrains its keys to keyof T.",
           "Correct. Omit's keys are not constrained, so typos omit nothing.",
-          "Correct. Both build object types key by key.",
+          "Correct. Pick is a mapped type, and Omit is defined through Pick.",
           "Omit on a union flattens it to the members' shared keys.",
         ],
         explain: "Pick is checked, Omit is not, and Omit does not distribute over unions.",
@@ -6280,7 +6320,7 @@ function label(name: string | undefined): string {
       {
         type: "scenario",
         scenario: "A design-system package adds an `exports` map. After the release, several apps fail with \"cannot find module\" for `pkg/dist/tokens.js`, and one app on `moduleResolution: node10` loses all of the package's types.",
-        prompt: "Which response addresses both problems?",
+        prompt: "Which response fixes both problems and still keeps the package's internal files private?",
         options: [
           "Remove the exports map and rely on main and types",
           "Add a typesVersions field and keep the exports as they are",
@@ -6289,7 +6329,7 @@ function label(name: string | undefined): string {
         ],
         answer: 2,
         feedback: [
-          "That reopens every internal path as public API and ignores that node10 is deprecated.",
+          "Both imports would work again, but every internal file becomes importable, so nothing stays private.",
           "typesVersions is not read when exports is read, and it does not make the subpath importable.",
           "Correct. Public subpaths must be listed in exports, and node10 resolution does not read exports and is deprecated from 6.0.",
           "The module format is not the cause; resolution settings and the exports map are.",

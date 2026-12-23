@@ -7,16 +7,16 @@ export default {
   school: "education",
   level: "advanced",
   title: "Create a Complete Mini Course",
-  subtitle: "Plan, build, test and pilot one short course from start to finish",
+  subtitle: "Design one short course in full, then build, test and pilot a module of it",
   summary:
-    "A guided studio in which you take one 45 to 90 minute mini-course from scoping and learner analysis through design, prototyping, development, review and a pilot to an evaluation report and launch plan.",
-  description: `This is the capstone studio of the Instructional Design track. Instead of learning one more technique, you use the techniques from the earlier courses to build one complete mini-course: about 45 to 90 minutes of learning in two or three modules, for a real audience you can reach, taken all the way from analysis to an evaluation report.
+    "A guided studio in which you scope, analyse and design one 45 to 90 minute mini-course, build one module of it in full, and take that module through testing, review and a pilot to an evaluation report and launch plan.",
+  description: `This is the capstone studio of the Instructional Design track. Instead of learning one more technique, you use the techniques from the earlier courses on one complete mini-course: about 45 to 90 minutes of learning in two or three modules, for a real audience you can reach. You design all of it, build one module in full, and take that module through a pilot to an evaluation report.
 
 Each module covers one stage of the project and ends with an artefact you keep. You scope the project and plan it with a schedule and a risk log (module 1). You analyse the performance need and your learners, and decide whether training is the answer (module 2). You write the outcome set and alignment matrix (module 3), bring every decision together in a course design document and get it signed off (module 4), and build a prototype lesson and test it with two or three learners (module 5). In the second half you develop the content (module 6) and the assessments (module 7), run quality and accessibility reviews (module 8), pilot and evaluate the course (module 9), and plan its launch, maintenance and portfolio write-up (module 10).
 
 Lessons recap ideas from earlier courses briefly and link to them, then show how to apply them to a single project. They also teach the project skills the earlier courses leave out: scoping, needs analysis, learner and task analysis, design documents, piloting and launch. One worked case runs through every module: Amara Osei, the learning and development adviser at the fictional Larkfield Libraries, building a one-hour course that helps help-point staff support customers with online tasks without taking over. You follow her decisions alongside your own.
 
-The capstone is your own complete, piloted mini-course, with its design document and evaluation report.`,
+The capstone is your own mini-course, sized for at least 40 hours of work: a design document and lesson outline for the whole course, one module built in full and piloted, and an evaluation report.`,
   audience:
     "Instructional designers, trainers, teachers and learning professionals who have completed the core Instructional Design courses and want to plan, build, test and evaluate a complete short course from start to finish.",
   updated: "2026-12",
@@ -43,7 +43,7 @@ The capstone is your own complete, piloted mini-course, with its design document
     "Write an aligned outcome set and alignment matrix for a mini-course",
     "Write a course design document and secure sign-off",
     "Prototype a lesson and test it with representative learners",
-    "Develop, review and pilot a complete mini-course",
+    "Develop, review and pilot a module of a mini-course",
     "Evaluate a course and plan its launch and maintenance",
   ],
   objectives: [
@@ -52,7 +52,7 @@ The capstone is your own complete, piloted mini-course, with its design document
     "Construct an outcome set and alignment matrix for a mini-course and trace each outcome to an analysed need",
     "Produce a course design document that records structure, modality, assessment, accessibility, media and evaluation decisions with their rationale, and obtain sign-off",
     "Test a working prototype lesson with two or three representative learners and decide which changes to make using severity and evidence",
-    "Develop the content and assessments of a mini-course and revise them after quality and accessibility reviews",
+    "Develop the content and assessment of a mini-course module and revise them after quality and accessibility reviews",
     "Run a pilot, analyse its results and write an evaluation report with recommendations",
     "Prepare a launch and maintenance plan and present the finished project as a portfolio case study",
   ],
@@ -86,6 +86,7 @@ The capstone is your own complete, piloted mini-course, with its design document
   ],
   glossary: [
     { term: "Mini-course", definition: "In this course, a complete short course of about 45 to 90 minutes of learning, organised into two or three modules, built for a real audience." },
+    { term: "Pilot module", definition: "In this course, the one module of your mini-course that you build in full, review and pilot, while the remaining lessons are delivered as an outline." },
     { term: "Sponsor", definition: "The person who asks for, funds or approves a course and decides whether it has met its purpose." },
     { term: "Scope statement", definition: "A short agreement about what a project will deliver, for whom, what is in and out of scope, and the constraints and assumptions it works within." },
     { term: "Out of scope", definition: "Work, audiences or problems that someone could reasonably expect a project to include but that it deliberately leaves out." },
@@ -141,7 +142,7 @@ The capstone is your own complete, piloted mini-course, with its design document
             "Reframe a topic-based request as a performance the course should improve",
             "Narrow an oversized project by audience, task or context",
           ],
-          body: `This course is a studio. Over ten modules you build one complete mini-course: about 45 to 90 minutes of learning, in two or three modules, taken from learner analysis through to a pilot and an evaluation report. Each module applies ideas from earlier courses in this track to your project and adds the project skills those courses leave out. The first decision is the one that most often sinks studio projects: choosing what to build.
+          body: `This course is a studio. Over ten modules you work on one mini-course: about 45 to 90 minutes of learning, in two or three modules. You analyse and design all of it, build one module in full (your **pilot module**) and take that module through a pilot to an evaluation report. The capstone is planned at 40 hours of work or more. Each module applies ideas from earlier courses in this track to your project and adds the project skills those courses leave out. The first decision is the one that most often sinks studio projects: choosing what to build.
 
 ## What a finishable project looks like
 
@@ -159,7 +160,7 @@ A good studio project is small enough to finish and real enough to test. Check y
 
 ## Worked example: choosing the Larkfield project
 
-Throughout the course you will follow one worked project alongside your own.
+Throughout the course you will follow one worked project alongside your own. It is larger than yours: Amara has two paid days a week for ten weeks, so she builds every lesson. You build one module and outline the rest.
 
 :::example The Larkfield Libraries request
 Larkfield Libraries is a fictional public library service with fourteen branches. Every branch has a digital help point: a desk where library assistants and volunteers help customers with online tasks such as applying for a bus pass, setting up an email account or using the library's e-book app.
@@ -193,9 +194,10 @@ Studio learners often choose an ambitious project so the portfolio piece looks i
 
 ## In practice
 
-Experienced designers run a similar check when a request first arrives, often in a short conversation with the sponsor. They ask who the learners are, what those people need to do differently, how the organisation will know it worked, who holds the expertise and when the first learners can try a draft. A request that cannot answer these questions yet is not rejected; it goes back to the sponsor with the questions attached. Treat your own project the same way. If you cannot find three reachable learners this week, choose another project now rather than discover the problem in module 5.`,
+Experienced designers run a similar check when a request first arrives, often in a short conversation with the sponsor. They ask who the learners are, what those people need to do differently, how the organisation will know it worked, who holds the expertise and when the first learners can try a draft. A request that cannot answer these questions yet is not rejected; it goes back to the sponsor with the questions attached. Treat your own project the same way. If you cannot find five reachable learners this week, choose another project now rather than discover the problem in module 5.`,
           keyTerms: [
             { term: "Mini-course", definition: "A complete short course of about 45 to 90 minutes of learning in two or three modules, built for a real audience." },
+            { term: "Pilot module", definition: "The one module of your mini-course that you build in full, review and pilot, while the remaining lessons are delivered as an outline." },
             { term: "Sponsor", definition: "The person who asks for, funds or approves a course and decides whether it has met its purpose." },
             { term: "Reframing", definition: "Turning a request phrased as a topic into the performance the course should improve." },
           ],
@@ -205,9 +207,9 @@ Experienced designers run a similar check when a request first arrives, often in
             prompt: "Sort each project idea by what it needs before you could start building it as your studio mini-course.",
             categories: ["Ready to scope", "Needs narrowing", "Not a course project yet"],
             items: [
-              { text: "A one-hour course helping new food bank volunteers check clients in with the referral system; the coordinator can provide four volunteers to test it", category: "Ready to scope" },
+              { text: "A one-hour course helping new food bank volunteers check clients in with the referral system; the coordinator can provide six volunteers to test it", category: "Ready to scope" },
               { text: "A short course for a garden centre's weekend staff on recommending the right compost for a customer's plant, with the manager as subject expert", category: "Ready to scope" },
-              { text: "A course helping a museum's front-of-house team give visitors a short accessibility briefing, with three team members willing to try drafts", category: "Ready to scope" },
+              { text: "A course helping a museum's front-of-house team give visitors a short accessibility briefing, with five team members willing to try drafts", category: "Ready to scope" },
               { text: "Everything a new secondary teacher needs to know in their first year", category: "Needs narrowing" },
               { text: "Digital skills for every employee of a city council", category: "Needs narrowing" },
               { text: "A complete introduction to project management for a charity's staff", category: "Needs narrowing" },
@@ -332,7 +334,7 @@ Designers often write only the in-scope list, assuming everything else is exclud
 
 ## In practice
 
-Project teams use scope statements, project charters or terms of reference to agree the boundaries of work before committing time. When someone asks for more after agreement, the request is treated as a change: what it adds, what it costs in time, and what will move or drop to make room. For your studio project, share the statement with your sponsor or a peer and ask them to name one thing they expected to see that is missing.`,
+Project teams use scope statements, project charters or terms of reference to agree the boundaries of work before committing time. When someone asks for more after agreement, the request is treated as a change: what it adds, what it costs in time, and what will move or drop to make room. For your studio project, list the deliverables as the capstone sets them: a design and outline for the whole course, and one module built and piloted. Then share the statement with your sponsor or a peer and ask them to name one thing they expected to see that is missing.`,
           keyTerms: [
             { term: "Scope statement", definition: "A short agreement about what a project will deliver, for whom, what is in and out of scope, and its constraints and assumptions." },
             { term: "Out of scope", definition: "Work, audiences or problems someone could reasonably expect a project to include but that it deliberately leaves out." },
@@ -445,7 +447,7 @@ The three pilot branches can release staff in week 9, so Amara plans backwards f
 Wen Li's hour a week is booked now against the stages that need it most: interviews in week 2, outcome review in week 3, design review in week 4 and accuracy checks in weeks 6 and 7.
 :::
 
-Your schedule may be longer or shorter, but keep the order, and leave time between the prototype test and the pilot so that you can act on what you learn.
+At two days a week, this is about twenty working days, because Amara builds the whole course. Plan at least 40 hours for your capstone, using the time given for each milestone, and up to 55 if this is your first build. Keep the order, and leave time between the prototype test and the pilot so that you can act on what you learn.
 
 ## Choosing a working model
 
@@ -489,7 +491,7 @@ Learning teams in companies, agencies and universities all use some version of t
             title: "Draft your one-page plan",
             prompt: `Draft the one-page plan for your own mini-course project.
 
-1. Write a schedule worked back from the date your pilot learners are available, with a named artefact at the end of each stage.
+1. Write a schedule worked back from the date your pilot learners are available, with a named artefact at the end of each stage. Give each stage its hours: the capstone milestones add up to about 40.
 2. State your working model (ADDIE-style, iterative or hybrid) and give at least one reason taken from your project's conditions.
 3. List when you need your subject expert and sponsor, and book that time if you can.
 4. Write a risk log with at least four risks, each with likelihood, impact, a mitigation that is an action, an owner and a review point.`,
@@ -501,7 +503,7 @@ Learning teams in companies, agencies and universities all use some version of t
 - **Reviews:** names the people who review or sign off, what they review, and when; expert time is matched to the stages that need it.
 - **Risks:** covers at least people (expert or sponsor availability), access (accounts, devices, learners for testing), dependencies (policies, approvals) and logistics (time off the job for the pilot).
 - **Mitigations:** each one is an action you can take now, with an owner. "Keep an eye on it" or "hope for the best" do not count.
-- **Honesty:** the plan fits the hours you actually have; if it does not, the scope has been narrowed rather than the pilot dropped.`,
+- **Honesty:** the plan fits the hours you actually have, with at least 40 for the capstone; if it does not, the scope has been narrowed rather than the pilot dropped.`,
           },
           check: [
             {
@@ -2137,14 +2139,14 @@ Many teams keep the design document in a shared, version-controlled space so tha
             title: "Complete your design document and plan sign-off",
             prompt: `Using the template in this lesson, write the design document for your own mini-course.
 
-1. Fill in Parts A to E, recording each decision with its rationale and evidence.
+1. Fill in Parts A to E for the whole course, recording each decision with its rationale and evidence. In Part B, mark the pilot module you will build in full, and outline every other lesson: its situation, main practice and formative check.
 2. In Part F, list each reviewer, their role and exactly what they are approving.
 3. Write three to five specific questions to send with the document before the review.
 4. Start a change log, and record any changes that come out of the review.`,
             guidance: `A strong answer:
 
 - **Summary:** states the purpose as a performance, the audience with a short learner-profile summary, and the in-scope and out-of-scope lists from your scope statement.
-- **Outcomes and structure:** every lesson has a coded outcome and an estimated time, and the total fits the time budget you checked in module 3.
+- **Outcomes and structure:** every lesson has a coded outcome and an estimated time, and the total fits the time budget you checked in module 3. The pilot module is named, with a reason, and the outline of each other lesson is clear enough for someone else to build from.
 - **Decisions:** sequencing, modality, assessment and accessibility each have a decision, a rationale and named evidence (a finding, constraint, standard or principle). "Because it is engaging" is not a rationale.
 - **Accessibility:** names a standard, at least two UDL choices that respond to your learner profile, and when and how accessibility will be checked.
 - **Media list:** every asset has a source or producer, its accessibility needs (captions, alt text, transcript) and a status, and nothing on it breaks a budget or tool constraint.
@@ -2325,6 +2327,8 @@ Choose the lesson that will tell you the most. Good candidates are:
 - **The most technically demanding lesson:** the one that pushes your tool, platform or devices furthest.
 
 Often one lesson is all three. Amara chooses lesson 2.1, Guide with words, not the mouse. It carries the course's central and least certain idea, it uses the branching scenario format that four other lessons will reuse, and it is the first lesson that must work well on a phone.
+
+In your capstone, prototype a lesson from your pilot module, so that the work carries straight into the build.
 
 ## From storyboard to working prototype
 
@@ -3089,7 +3093,7 @@ Not every edit needs recording. Fixing a typo does not. A change to a design dec
 | Week 7 | 0.5 | Bookable longer sessions added to lesson 3.2 and the card, with branch booking details | Booking details for the change agreed at sign-off, now confirmed by branch managers | Graham (week 4 sign-off) |
 :::
 
-Amara builds module 2 first, because it reuses the prototype's pattern, then module 1 and module 3. Each lesson passes the production checklist before she marks it ready for review.
+Amara builds module 2 first, because it reuses the prototype's pattern, then module 1 and module 3. Each lesson passes the production checklist before she marks it ready for review. In your capstone, stop after your pilot module and keep the outline of the other lessons up to date as the design changes.
 
 ## Misconception: "Small changes don't need logging"
 
@@ -3106,13 +3110,13 @@ Teams building in learning platforms often follow version habits borrowed from s
           exercise: {
             type: "reflect",
             title: "Set up your production system",
-            prompt: `Prepare the production system for your own mini-course, then develop the content.
+            prompt: `Prepare the production system for your own mini-course, then build your pilot module.
 
 1. Write a style guide of one or two pages with at least voice, a term list, a chunking rule, rules for examples and names, a feedback pattern and accessibility rules.
 2. Write a production checklist of six to eight checks.
 3. Add columns to your media list for consent, alt text or captions, and expert check.
 4. Decide your build order and version numbering, and start or continue your change log.
-5. Build each lesson, run the production checklist on it, and log any design changes.`,
+5. Build each lesson of the pilot module, run the production checklist on it, and log any design changes. Update the outline of the other lessons to match.`,
             guidance: `A strong answer:
 
 - **Style guide:** the rules are specific enough to check ("three sentences or fewer per chunk"), and the term list includes the terms your prototype test showed were confusing.
@@ -3547,7 +3551,7 @@ Many organisations have a default pass mark for all courses. Treat it as a start
 
 ## A quick item try-out
 
-Ask two or three people who will not be in the pilot to take the assessment while thinking aloud, as in the prototype test. Include your subject expert, who checks that the keyed answers are right. After each item, ask: "Why did you choose that?" Look for:
+Ask two or three people who will not be in the pilot to take the assessment while thinking aloud, as in the prototype test. Include your subject expert, who checks that the keyed answers are right. For your capstone, the expert and one of your prototype testers are enough. After each item, ask: "Why did you choose that?" Look for:
 
 - **Right for the wrong reason:** the learner chose the keyed answer by elimination or by spotting a cue.
 - **Two defensible answers:** a reasonable person could argue for another option.
@@ -3573,7 +3577,7 @@ Where a learner still needs an adjustment, such as a paper version or someone to
 ## Worked example: Larkfield's try-out
 
 :::example Week 7 item try-out and access check
-Amara asks Wen and two assistants from a branch outside the pilot to take both assessment tasks while thinking aloud. Four problems emerge:
+Amara asks Wen and two assistants from a branch outside the pilot to take all three assessment tasks while thinking aloud. Four problems emerge:
 
 | Problem | Evidence | Fix |
 |---|---|---|
@@ -3582,7 +3586,7 @@ Amara asks Wen and two assistants from a branch outside the pilot to take both a
 | Scam sample 3 is a screenshot | Text-to-speech reads it as "image" | Rebuild it as text laid out like the original, with its suspicious features described |
 | Feedback shows only a green or red border | Noted during the access check | Add the words "Correct" or "Not quite" and an icon |
 
-Volunteers without platform accounts can take a printed version of both tasks, which Amara marks against the same key. That was the fallback in the risk log.
+Volunteers without platform accounts can take a printed version of all three tasks, which Amara marks against the same key. That was the fallback in the risk log.
 :::
 
 ## Misconception: "Making an assessment accessible means making it easier"
@@ -4096,13 +4100,13 @@ Issue logs, sometimes called defect or review logs, are standard in quality assu
           exercise: {
             type: "reflect",
             title: "Review your course and build your issue log",
-            prompt: `Review your own mini-course before its pilot.
+            prompt: `Review the pilot module of your own mini-course before its pilot.
 
 1. Adapt a rubric of five or six criteria from your design document and carry out a self-review, recording evidence for each judgement.
 2. Run the five accessibility spot checks on the real platform.
 3. Choose samples for your subject expert and any governance reviewer, and write three to five specific questions for each.
 4. Record every finding in one issue log with severity, decision, owner and status.
-5. State your pilot gate and show that the course meets it, or what is still outstanding.`,
+5. State your pilot gate and show that the module meets it, or what is still outstanding.`,
             guidance: `A strong answer:
 
 - **Rubric:** criteria trace to the design document (alignment, accuracy, clarity, practice and feedback, accessibility, time); each judgement has evidence, and criteria you could not judge are marked for others.
@@ -4295,7 +4299,7 @@ Issue logs, sometimes called defect or review logs, are standard in quality assu
 
 ## Choosing participants
 
-Recruit from the learner profile, across its range: new and experienced, confident and anxious, each main device, and assistive technology users. Avoid people who tested the prototype or reviewed the content; they know too much. A mini-course pilot is usually a dozen or so people, but the range matters more than the number.
+Recruit from the learner profile, across its range: new and experienced, confident and anxious, each main device, and assistive technology users. Avoid people who tested the prototype or reviewed the content; they know too much. Amara's pilot has twelve people, but the range matters more than the number. Your capstone needs three learners, who take your pilot module; choose them to differ from one another, and plan for a fourth in case someone drops out.
 
 ## Consent and data
 
@@ -4433,7 +4437,7 @@ If your evaluation compares something before and after launch, the "before" must
 :::example Running the pilot and securing the baseline
 Amara briefs the three branch managers with a one-page sheet. On the second day, two Millbrook assistants are called back to the desk; they finish the next morning in a second sitting, as the risk log planned. One volunteer's platform account is not ready, so she takes the printed version, which Amara marks against the same key. Amara observes four sessions, noting where people hesitate, and collects the help logs each afternoon.
 
-The same week, she secures the complaints baseline. She and Graham agree three categories with written definitions: staff took over the task, password or personal data handled wrongly, and scam not challenged, plus "other". The customer services team extracts the complaints for the three months up to week 9 and removes customers' names. They will add the remaining weeks just before launch, using the same definitions. Amara and a customer services colleague each code the same twenty complaints separately and compare; they disagree on two, so they sharpen one definition before Amara codes the rest. She saves the counts, definitions and date in the evaluation folder, so the after-launch comparison uses exactly the same rules.
+The same week, she secures the complaints baseline. She and Graham agree three categories with written definitions: staff took over the task, password or personal data handled wrongly, and scam not challenged, plus "other". The customer services team extracts the complaints for the three months up to week 9 and removes customers' names. They will refresh the extract just before launch, so that it covers the three months immediately before it, and Amara will code the newer complaints with the same definitions. Amara and a customer services colleague each code the same twenty complaints separately and compare; they disagree on two, so they sharpen one definition before Amara codes the rest. She saves the counts, definitions and date in the evaluation folder, so the after-launch comparison uses exactly the same rules.
 :::
 
 The baseline will not prove that the course caused any change. Complaints rise and fall for many reasons, including the busy summer reading challenge. That is why the evaluation plan reads complaint figures alongside the supervisor observations, rather than on their own.
@@ -4539,6 +4543,8 @@ Evaluators often stress that baselines and instruments must be in place before a
 ## If your pilot is very small
 
 With three to five people, treat the results as qualitative. Set decision criteria as named observations, such as "every participant completes within the time" and "no participant is blocked", rather than rates. Report each person's result by code, P1 to P5, and do not treat an item that two of three people missed as evidence of a bad item without your observation notes of why they missed it.
+
+If you piloted one module, as in the capstone, say so in the report. "Go" then means that the remaining lessons can be built on the same pattern, not that the course is ready to launch. List what the pilot could not show about those lessons under "Not yet known".
 
 ## The evaluation report
 
@@ -4800,7 +4806,7 @@ Do not change the order of the \`results\` array you are given.`,
 
 ## Launch readiness
 
-Before anything is announced, check that the course is ready to be found and finished.
+Before anything is announced, check that the course is ready to be found and finished. In your capstone, plan the launch of the whole course and add a first row: every outlined lesson is built, reviewed and checked with learners.
 
 | Check | Ready when |
 |---|---|
@@ -5110,7 +5116,7 @@ Instructional design portfolios usually contain two to four case studies, each r
             prompt: `Outline a portfolio case study of your own mini-course.
 
 1. Write the title and a one- or two-sentence summary.
-2. Describe the context and problem, anonymised, and your role and constraints.
+2. Describe the context and problem, anonymised, and your role and constraints. Say which module you built and piloted, and which lessons you outlined.
 3. Choose two or three key decisions; for each, give the alternatives you considered and the evidence behind your choice.
 4. Choose three or four artefacts, including at least one before-and-after pair, and note what each must have removed or changed to be shareable.
 5. Summarise your results honestly, including what is not yet known.
@@ -5122,7 +5128,7 @@ Instructional design portfolios usually contain two to four case studies, each r
 - **Context:** gives enough detail to understand the decisions while protecting the organisation and its people.
 - **Decisions:** each shows a real choice between alternatives, with evidence from your analysis, testing, review or pilot; none is "I followed the model".
 - **Artefacts:** are few and selected; at least one before-and-after pair shows a change driven by evidence; each has names, numbers and identifying details removed.
-- **Results:** reported as counts with their limits; behaviour and results claims match the data you actually have.
+- **Results:** reported as counts with their limits; behaviour and results claims match the data you actually have, and nothing suggests that outlined lessons were built or piloted.
 - **Reflection:** is specific and honest about something you would change.
 - **Permissions:** covers the organisation, anyone who appears in media (with fresh consent for portfolio use), and any internal material you summarise.`,
           },
@@ -5180,7 +5186,7 @@ Instructional design portfolios usually contain two to four case studies, each r
             "Identify which course in the track to revisit for a specific design problem",
             "Select next steps for developing your practice after the studio",
           ],
-          body: `You have taken one mini-course from a vague request to a piloted, evaluated, launched and maintained course, and written it up as evidence of your practice. This lesson pulls the whole process together, gives you a checklist for revision, and points to where to go next.
+          body: `You have followed one mini-course from a vague request to a piloted, evaluated, launched and maintained course, and worked through the same stages with your own. This lesson pulls the whole process together, gives you a checklist for revision, and points to where to go next.
 
 ## The whole process on one page
 
@@ -5222,6 +5228,7 @@ Instructional design portfolios usually contain two to four case studies, each r
 
 - **Use the track as a reference.** When a project raises a specific problem, return to the course that owns it, using the checklist above.
 - **The Learning Science track** (DFA-0751 to DFA-0760) is a natural companion track to this one, focused on how people learn.
+- **Finish your own course.** Build the outlined lessons on the pattern you piloted, then pilot the whole course before launch.
 - **Run a second project** with a different audience, modality or constraint, such as a blended course or a course with live sessions.
 - **Keep your evaluation going.** Collect the behaviour and results data your plan promised, update your case study, and use the findings in your next design.`,
           keyTerms: [
@@ -5395,14 +5402,19 @@ Instructional design portfolios usually contain two to four case studies, each r
     },
   ],
   project: {
-    title: "A complete, piloted mini-course",
-    brief: `Build one complete mini-course for a real audience you can reach, and take it from learner analysis to an evaluation report, a launch and maintenance plan, and a portfolio case study. This is the project you have been building module by module alongside Amara's Larkfield course.
+    title: "A mini-course designed in full, with one module built and piloted",
+    brief: `Design one mini-course for a real audience you can reach, build one module of it in full, and take that module through testing, review and a pilot. You finish with an evaluation report, a launch and maintenance plan, and a portfolio case study. This is the project you have been building module by module alongside Amara's Larkfield course. Amara builds every lesson because it is her paid job for ten weeks; your project is smaller.
 
 ## What you are building
 
-A self-contained course of about 45 to 90 minutes of learning, in two or three modules, that helps a defined group of people do something better at work, in study or in their community. It can be online, printed, blended or live, as long as you can test a prototype with two or three people from its audience and pilot it with at least three others. That is five people at the very least. Six or more is safer, because someone usually drops out.
+A self-contained course of about 45 to 90 minutes of learning, in two or three modules, that helps a defined group of people do something better at work, in study or in their community. You deliver it in two parts:
 
-If you are not sure what such a project looks like, here is a fictional example of the right size. **Brookside Community Transport** runs minibuses for older and disabled passengers, driven by about forty volunteer drivers. Its coordinator, Priya, says new drivers are unsure how to help passengers board safely and what to do when a passenger feels unwell on a journey. A 60-minute course on those two situations, piloted with three or four new drivers, is a well-sized studio project. A course on "everything a volunteer driver needs to know" is not.
+- **The whole course, designed.** The outcome set, alignment matrix, trace table and design document cover every lesson. Each lesson you do not build has an outline entry: outcome, situation, main practice, formative check and minutes.
+- **One module, built in full: your pilot module.** It has two lessons, one of them the prototype lesson improved after testing, with practice, feedback and a short assessment of three to six items. It takes learners about 20 to 30 minutes, including the assessment. Choose the module with the riskiest lesson, and make sure it makes sense on its own.
+
+The course can be online, printed, blended or live, as long as you can test a prototype with two or three people from its audience and pilot the module with at least three others. That is five people at the very least. Six or more is safer, because someone usually drops out.
+
+If you are not sure what such a project looks like, here is a fictional example of the right size. **Brookside Community Transport** runs minibuses for older and disabled passengers, driven by about forty volunteer drivers. Its coordinator, Priya, says new drivers are unsure how to help passengers board safely and what to do when a passenger feels unwell on a journey. A 60-minute course on those two situations is a well-sized studio project. The boarding module is built in full, as two lessons and a short assessment, and piloted with three or four new drivers. The module on passengers who feel unwell is delivered as an outline. A course on "everything a volunteer driver needs to know" would be too big.
 
 ## Ethics
 
@@ -5416,31 +5428,33 @@ You will work with real people throughout, so treat them as you would in profess
 
 ## Time
 
-Plan for about 100 hours of focused work across the ten milestones (80 to 150 is a normal range), spread over 8 to 12 weeks of elapsed time, because interviews, reviews and the pilot depend on other people's availability. Building and testing every lesson, its media and its assessment is the biggest single block, at about 40 hours. Plan your schedule with that in mind, and use your risk log. The estimate shown for the project is 40 hours, the most it can record, so plan from the figures here and in the milestones.
+Plan for at least 40 hours of focused work, the total of the ten milestone times. If this is your first build, 40 to 55 hours is realistic. Spread the work over 6 to 10 weeks of elapsed time, because interviews, reviews and the pilot depend on other people's availability. The biggest blocks are building the module and its assessment (8.5 hours), the prototype and its test (6 hours) and the needs and learner analysis (5.5 hours).
+
+The figures assume that you use a tool you already know, keep to its built-in question types and simple media, and work with the smallest numbers allowed: four short interviews, two prototype testers and three pilot learners. Building more, or learning a new tool, takes longer. If you run short of time, make the module's media simpler; do not drop the pilot.
 
 ## Completion standard
 
 Your capstone is complete when it reaches proficient or better on every rubric criterion. Ethics and professional communication is must-pass: a capstone that falls short on it is not complete, however strong the rest is.`,
     requirements: [
-      "The mini-course contains about 45 to 90 minutes of learning in two or three modules, for a defined audience you can reach, and its time estimate is checked against a timed run-through",
-      "A one-page project plan includes a scope statement with in-scope and out-of-scope lists, constraints and assumptions, a schedule and a risk log with owners and mitigations",
+      "The mini-course is designed for about 45 to 90 minutes of learning in two or three modules, for a defined audience you can reach. One module of two lessons and a short assessment, about 20 to 30 minutes in all, is built in full, and its time estimate is checked against a timed run-through",
+      "A one-page project plan includes a scope statement with in-scope and out-of-scope lists, constraints and assumptions, a schedule that allows at least 40 hours of work, and a risk log with owners and mitigations",
       "The needs and learner analysis draws on evidence from at least three members of the audience and one subject expert, and records which parts of the problem training will and will not address",
       "Every outcome is measurable and appears in an alignment matrix and trace table that link it to a need, practice, a formative check and summative evidence, within a time budget",
-      "A design document records structure, modality, assessment, accessibility, media and evaluation decisions with rationale and evidence, is signed off by a sponsor or a named stand-in reviewer, and has a change log",
+      "A design document records structure, modality, assessment, accessibility, media and evaluation decisions for the whole course with rationale and evidence, outlines every lesson you will not build (outcome, situation, main practice, formative check and minutes), is signed off by a sponsor or a named stand-in reviewer, and has a change log",
       "A prototype lesson is tested with two or three representative learners using think-aloud, and each finding has a severity rating and a recorded decision",
-      "All content and assessment follow a style guide; every summative item has a specification, and pass rules are justified from the matrix criteria",
+      "The built module's content and assessment follow a style guide; each of its three to six summative items has a specification, and its pass rule is justified from the matrix criteria",
       "For online components, every meaningful image has alt text, every recording has captions, a transcript and narration or audio description that names the important on-screen actions, and every interaction works with a keyboard and on a phone; printed materials use real text of at least 12 point, with headings and an accessible digital copy, and live sessions have their materials available in advance",
-      "A quality review against a rubric and the five accessibility spot checks are recorded in one issue log, and all issues that would block or mislead learners are fixed before the pilot",
-      "A pilot with at least three learners from the audience, none of whom tested the prototype, is run with informed consent, and an evaluation report gives findings, limitations, what is not yet known and a go, go with changes or stop recommendation",
-      "A launch and maintenance plan names an owner, audiences and messages, review dates and currency triggers",
-      "A portfolio case study presents the project with key decisions and evidence, with all people and data anonymised and the organisation's permission recorded",
+      "A quality review of the built module against a rubric and the five accessibility spot checks are recorded in one issue log, and all issues that would block or mislead learners are fixed before the pilot",
+      "A pilot of the built module with at least three learners from the audience, none of whom tested the prototype, is run with informed consent, and an evaluation report gives findings, limitations, what is not yet known and a go, go with changes or stop recommendation on building the rest of the course",
+      "A one- or two-page launch and maintenance plan for the whole course names an owner, audiences and messages, review dates and currency triggers, and lists what must be built and checked before launch",
+      "A portfolio case study presents the project with key decisions and evidence, says which parts were built and which were outlined, has all people and data anonymised, and records the organisation's permission",
       "A peer or mentor has scored the design document and evaluation report against the rubric, and their scores and your responses are recorded in a separate review note",
     ],
     milestones: [
       {
         id: "project-plan",
         title: "Project plan and risk log",
-        description: "Choose a finishable project, write the scope statement, schedule and working model, and start the risk log. Takes about 180 minutes.",
+        description: "Choose a finishable project, write the scope statement, schedule and working model, and start the risk log. Takes about 120 minutes.",
         checks: [
           "The scope statement lists what is in and out of scope, the constraints and the assumptions",
           "The risk log has at least four risks, each with likelihood, impact, mitigation, owner and review point",
@@ -5449,7 +5463,7 @@ Your capstone is complete when it reaches proficient or better on every rubric c
       {
         id: "needs-and-learner-analysis",
         title: "Needs and learner analysis",
-        description: "Interview or observe members of the audience and a subject expert with consent, then write the needs summary, learner profile and task analysis. Takes about 540 minutes.",
+        description: "Interview or observe three members of the audience and a subject expert for about 30 minutes each, with consent, then write a one-page needs summary, a one-page learner profile and a task analysis. Takes about 330 minutes.",
         checks: [
           "The needs summary separates what training will address from non-training solutions and out-of-scope problems",
           "The learner profile and task analysis cite evidence from named sources, recorded anonymously",
@@ -5458,7 +5472,7 @@ Your capstone is complete when it reaches proficient or better on every rubric c
       {
         id: "outcomes-and-matrix",
         title: "Outcome set and alignment matrix",
-        description: "Write the outcome set, build the alignment matrix and trace table, and fit the course to its time budget. Takes about 240 minutes.",
+        description: "Write the outcome set, build the alignment matrix and trace table, and fit the whole course to its time budget. Takes about 180 minutes.",
         checks: [
           "Every outcome uses an observable verb and traces back to a task step and a need",
           "The time budget per outcome adds up to a total within the time learners actually have",
@@ -5467,16 +5481,17 @@ Your capstone is complete when it reaches proficient or better on every rubric c
       {
         id: "design-document",
         title: "Design document and sign-off",
-        description: "Complete the design document with decisions, rationale and evidence, send it with specific questions, and record sign-off and the first change-log entries. Takes about 360 minutes.",
+        description: "Complete the design document for the whole course with decisions, rationale and evidence, choose the pilot module, outline every other lesson, send the document with specific questions, and record sign-off and the first change-log entries. Takes about 240 minutes.",
         checks: [
           "Each decision has a rationale and named evidence, and the evaluation plan flags anything to collect before launch",
+          "The pilot module is named, and every other lesson has an outline entry with its outcome, situation, main practice, formative check and minutes",
           "Written confirmation of sign-off is filed, and the change log exists",
         ],
       },
       {
         id: "prototype-and-test",
         title: "Prototype and early test",
-        description: "Build the riskiest lesson in the real tool, test it with two or three representative learners using think-aloud, and decide what to change. Takes about 600 minutes.",
+        description: "Build the riskiest lesson of the pilot module in the real tool, test it with two or three representative learners using think-aloud, and decide what to change. Takes about 360 minutes.",
         checks: [
           "Test notes separate observations from interpretations, and every finding has a severity rating",
           "Every finding has a decision (fix now, fix during development, watch in the pilot or no change), and pattern-level fixes are made before further building",
@@ -5484,17 +5499,17 @@ Your capstone is complete when it reaches proficient or better on every rubric c
       },
       {
         id: "content-and-assessment",
-        title: "Full content and assessment",
-        description: "Write the style guide and production checklist, produce the media, build every lesson, write item specifications and pass rules, and try the items out. Takes about 2400 minutes.",
+        title: "Pilot module: content and assessment",
+        description: "Write a one-page style guide and a production checklist, improve the prototype lesson, build the module's second lesson with simple media, write three to six assessment items with specifications and a pass rule, and try the items out with your subject expert and one prototype tester. Takes about 510 minutes.",
         checks: [
-          "Every lesson has passed the production checklist, including a timed run-through and keyboard and phone checks",
+          "Both lessons of the pilot module have passed the production checklist, including a timed run-through and keyboard and phone checks",
           "Every summative item has a specification, and item try-out findings have been acted on",
         ],
       },
       {
         id: "quality-review",
         title: "Quality and accessibility review",
-        description: "Self-review against a rubric, run the five accessibility spot checks, send risk-based samples to reviewers, and build the issue log. Takes about 480 minutes.",
+        description: "Self-review the pilot module against a rubric, run the five accessibility spot checks, send a risk-based sample to your subject expert and any governance reviewer, build the issue log and fix what must be fixed. Takes about 180 minutes.",
         checks: [
           "The issue log records every finding with source, severity, decision, owner and status",
           "No critical or serious issue that would block or mislead learners is open at the start of the pilot",
@@ -5503,7 +5518,7 @@ Your capstone is complete when it reaches proficient or better on every rubric c
       {
         id: "pilot-and-evaluation",
         title: "Pilot and evaluation report",
-        description: "Plan and run the pilot with consent, secure any baseline, analyse the results and write the evaluation report with a recommendation. Takes about 720 minutes.",
+        description: "Plan and run a pilot of the built module with three learners and their consent, secure any baseline, analyse the results and write a short evaluation report with a recommendation. Takes about 270 minutes.",
         checks: [
           "Decision criteria were agreed before the pilot, and the recommendation is judged against them",
           "The report gives counts rather than percentages, includes item-level findings, and has a \"not yet known\" section",
@@ -5512,7 +5527,7 @@ Your capstone is complete when it reaches proficient or better on every rubric c
       {
         id: "launch-and-maintenance",
         title: "Launch and maintenance plan",
-        description: "Write the launch-readiness checklist, the communication plan, help routes and the maintenance plan. Takes about 240 minutes.",
+        description: "Write a one- or two-page plan for the whole course: the launch-readiness checklist, including what is still to be built, the communication plan, help routes and the maintenance plan. Takes about 90 minutes.",
         checks: [
           "Each audience has a message, channel, timing and owner, and managers are briefed before learners",
           "The maintenance plan names an owner, review dates and at least three currency triggers",
@@ -5521,7 +5536,7 @@ Your capstone is complete when it reaches proficient or better on every rubric c
       {
         id: "portfolio-case-study",
         title: "Portfolio case study",
-        description: "Outline and draft the case study with key decisions, selected artefacts, honest results and a reflection, and record the permissions you have. Ask a peer or mentor to score your design document and evaluation report against the rubric. Takes about 240 minutes.",
+        description: "Outline and draft a case study of one or two pages with key decisions, selected artefacts, honest results and a reflection, and record the permissions you have. Ask a peer or mentor to score your design document and evaluation report against the rubric. Takes about 120 minutes.",
         checks: [
           "At least two decisions are shown with alternatives and evidence, including one before-and-after pair",
           "No person, result or internal document can be identified, and permissions are recorded",
@@ -5532,8 +5547,8 @@ Your capstone is complete when it reaches proficient or better on every rubric c
     testCases: [
       {
         name: "Trace an outcome end to end",
-        steps: "Choose any lesson outcome at random. Follow it back through the trace table to a task step and a need, then forward through the matrix to its practice, formative check and summative item.",
-        expected: "Every link exists and matches what the built course actually contains.",
+        steps: "Choose one lesson outcome from the pilot module and one from an outlined lesson. Follow each back through the trace table to a task step and a need, then forward through the matrix to its practice, formative check and summative evidence.",
+        expected: "Every link exists. For the pilot module it matches what you built; for the other lesson it matches the outline.",
       },
       {
         name: "For online components: complete the assessment with a keyboard only",
@@ -5551,8 +5566,8 @@ Your capstone is complete when it reaches proficient or better on every rubric c
         expected: "The attempt does not pass, and the feedback explains why.",
       },
       {
-        name: "Compare the built course with the design document",
-        steps: "Go through the design document section by section and compare each decision with the built course.",
+        name: "Compare the pilot module and outline with the design document",
+        steps: "Go through the design document section by section and compare each decision with the pilot module and the outline of the other lessons.",
         expected: "Every difference has a change-log entry with a date, reason and who agreed it.",
       },
       {
@@ -5562,8 +5577,8 @@ Your capstone is complete when it reaches proficient or better on every rubric c
       },
       {
         name: "Check pilot time against the budget",
-        steps: "Compare the pilot's median completion time, and the slowest learner's time, with the time learners actually have.",
-        expected: "The median fits the available time, or the report records the change made to fit it.",
+        steps: "Compare the pilot's median completion time, and the slowest learner's time, with the minutes budgeted for the pilot module. Then use the difference to check the estimate for the whole course against the time learners actually have.",
+        expected: "The median fits the module's budget and the whole course still fits the available time, or the report records the change made to fit.",
       },
     ],
     rubric: [
@@ -5588,7 +5603,7 @@ Your capstone is complete when it reaches proficient or better on every rubric c
         levels: {
           excellent: "The design document records each decision with rationale and evidence, sign-off is clear, and the change log explains every later change.",
           proficient: "Most decisions have a rationale and evidence; sign-off and the change log exist with minor gaps.",
-          developing: "Decisions are stated without reasons, or the built course differs from the design without explanation.",
+          developing: "Decisions are stated without reasons, or what was built differs from the design without explanation.",
         },
       },
       {
@@ -5602,9 +5617,9 @@ Your capstone is complete when it reaches proficient or better on every rubric c
       {
         criterion: "Content and media quality",
         levels: {
-          excellent: "Content is consistent with the style guide, fits its time budget, and uses purposeful media produced with consent; practice and feedback teach.",
-          proficient: "Content is clear and mostly consistent; media is purposeful, with a few lapses in style or timing.",
-          developing: "Content is inconsistent, over time, or relies on information without practice; media is decorative or lacks consent.",
+          excellent: "The pilot module is consistent with the style guide, fits its time budget, and uses purposeful media produced with consent; practice and feedback teach; someone else could build the remaining lessons from the outline.",
+          proficient: "The pilot module is clear and mostly consistent; media is purposeful, with a few lapses in style or timing; every remaining lesson has an outline entry, though some need more detail.",
+          developing: "The pilot module is incomplete, inconsistent, over time, or relies on information without practice; media is decorative or lacks consent; or remaining lessons have no outline.",
         },
       },
       {
@@ -5618,7 +5633,7 @@ Your capstone is complete when it reaches proficient or better on every rubric c
       {
         criterion: "Accessibility and inclusion",
         levels: {
-          excellent: "The course meets its stated standard on every spot check, reflects the range in the learner profile, and was piloted with learners who use assistive technology or alternative devices.",
+          excellent: "The pilot module meets its stated standard on every spot check, reflects the range in the learner profile, and was piloted with learners who use assistive technology or alternative devices.",
           proficient: "Spot checks were run and significant barriers fixed; minor issues are logged and scheduled.",
           developing: "Accessibility checks were skipped or incomplete, or known barriers remained in the pilot.",
         },
@@ -5626,7 +5641,7 @@ Your capstone is complete when it reaches proficient or better on every rubric c
       {
         criterion: "Evaluation and launch planning",
         levels: {
-          excellent: "The evaluation report is honest about results and limits, the recommendation follows criteria agreed in advance, and the launch and maintenance plans are specific and owned.",
+          excellent: "The evaluation report is honest about results and limits, the recommendation follows criteria agreed in advance and claims no more than one module's pilot can show, and the launch and maintenance plans are specific and owned.",
           proficient: "The report and plans are sound, with some vagueness in limits, criteria or ownership.",
           developing: "The report overclaims or omits problems, criteria were set after the results, or launch and maintenance are not planned.",
         },
@@ -5642,6 +5657,7 @@ Your capstone is complete when it reaches proficient or better on every rubric c
     ],
     estimatedMinutes: 2400,
     stretch: [
+      "Build the remaining lessons from your outline and pilot the complete course",
       "Run a second pilot round after making your changes, and compare item-level results between the two rounds",
       "Collect the behaviour data from your evaluation plan a month after launch and add it to your case study",
       "Commission a review of your course from an assistive technology user and act on their findings",

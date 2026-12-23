@@ -2983,7 +2983,7 @@ The function has three bugs. Use the method from this lesson: run the tests, pic
               prompt: "Put the debugging method in order.",
               items: [
                 "Reproduce the bug with a specific, small input",
-                "Write down the expected and the actual result",
+                "Write down the result you just saw and the one you expected",
                 "Form a specific hypothesis about the cause",
                 "Gather evidence to test the hypothesis",
                 "Fix the cause, one change at a time",

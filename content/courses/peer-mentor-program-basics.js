@@ -996,7 +996,7 @@ Some schemes pair older students with younger ones, or include mentors who are t
 - **Checks before matching.** Adults in one-to-one roles with children may need vetting or background checks under local law or your organisation's policy. The coordinator confirms these are complete before any match is made.
 - **No private one-to-one contact** online or in person unless the policy explicitly allows it. Meet in supervised or shared spaces where another responsible adult can see you.
 - **Consent from parents or carers** before the pairing starts, where the policy requires it.
-- **Mentors under 18 never hold a disclosure alone.** A young mentor passes every concern straight to a supervising adult or the designated contact, and is then supported. They don't decide what happens next. If neither can be reached, they tell another adult they trust, such as a parent, carer or teacher, at once. If anyone is in danger, they call emergency services first, without waiting for an adult.
+- **Mentors under 18 never hold a disclosure alone.** A young mentor passes every concern straight to a supervising adult or the designated contact, and is then supported. They don't decide what happens next. If neither can be reached, they tell the named back-up, or another adult they trust, such as a parent, carer or teacher, at once. If anyone is in danger, they call emergency services themselves first, without waiting for an adult.
 - **An adult as the designated contact.** The person who receives concerns about children is a responsible adult named in the policy.
 
 ## Recognising a concern
@@ -1011,20 +1011,20 @@ If anyone is in immediate danger, call emergency services. Do it as soon as you 
 2. **Take it seriously.** Tell them they were right to tell you.
 3. **Be honest about what happens next.** You can't keep it secret, but you will tell only the people who need to know.
 4. **If what you hear shows that anyone is in immediate danger, call emergency services now**, before you tell the designated contact. If you are online, ask where they are right now, stay in contact if you can, and know how to reach emergency services for the mentee's location.
-5. **Tell the designated contact as soon as possible**, the same day.
+5. **Tell the designated contact as soon as possible**, the same day. If you are under 18, tell them or a supervising adult straight away.
 6. **Write a short, factual note**: the date and time, what was said in their words, and what you did. Give it to the designated contact and follow their instructions about keeping it.
 7. **Don't investigate.** Don't question other people, confront anyone or look for evidence. Investigating can put people at greater risk and get in the way of those whose job it is to act.
 8. **Look after yourself.** Hearing a disclosure can be upsetting. Talk it through with the designated contact or coordinator, not with friends or other members.
 
 ## If a mentee mentions self-harm or suicide
 
-If the person is in danger now, or you think they might be, call emergency services first, whatever your age. If you are under 18, don't wait for an adult before you call.
+If the person is in immediate danger, or you think they could be, call emergency services first, whatever your age. If you are under 18, don't wait for an adult before you call.
 
 **If you are under 18, get a supervising adult or the designated contact straight away.** The adult asks the questions and stays with the person. Until the adult takes over:
 
-- Call the adult to you, if you can do so safely, or keep the chat or call open. Don't promise secrecy.
-- If you can't reach either of them, tell another adult you trust at once.
-- If you can't reach any adult and you aren't sure the person is safe, call emergency services.
+- Stay in contact, in person or in the chat or call, if you can do so safely, and get the adult to join you. Don't promise secrecy.
+- If you can't reach either of them, tell the back-up on your escalation card, or another adult you trust, at once.
+- If you can't reach any adult, don't handle it alone: call emergency services.
 
 **If you are an adult**, follow your organisation's policy and local law as you:
 
@@ -1067,15 +1067,19 @@ While listening        Stay calm. Let them speak. Don't press for details.
 Afterwards             Write a short factual note: date, time, their words, what I did.
                        Give it to the designated contact. Keep no other copies.
 Never                  Investigate, question others or confront anyone myself.
-Self-harm or suicide   In danger now, or might be? Call emergency services first,
-                       whatever my age. I don't wait for an adult to do it.
+Self-harm or suicide   In immediate danger, or could be? Call emergency services
+                       first, whatever my age. I don't wait for an adult to do it.
   If I'm under 18      Get [supervising adult or designated contact] now. Stay in
                        contact until they take over. They do the adult steps.
-  If I'm an adult      Ask directly about their safety. Stay with them.
+                       Can't reach them? Tell my back-up, or another adult I trust.
+                       Can't reach any adult? Call emergency services myself.
+  If I'm an adult     Ask directly about their safety. Stay with them.
                        Give them [local crisis line]. Tell [designated contact] today.
 Any concern
   If I'm under 18      Tell [supervising adult or designated contact] straight away.
-                       Can't reach them, or it's about them? Tell another adult I trust.
+                       Someone in danger? Call emergency services myself, first.
+                       If not, and I can't reach them, or it's about them:
+                       tell my back-up, or another adult I trust, at once.
   If either of us is   Follow [child-safeguarding policy].
   under 18
 For me                 Debrief with [designated contact or coordinator].
@@ -1120,7 +1124,7 @@ Keep pairs in agreed places and channels, follow your organisation's policy and 
               prompt: "What is the best response?",
               options: [
                 "Agree, since it's easier for them and you already trust each other well",
-                "Explain that you'll keep to the agreed channel because it protects you both, and check with the coordinator if the platform isn't working for them",
+                "Explain that you'll keep to the agreed channel, and ask the coordinator if the platform isn't working for them",
                 "Agree, but delete the messages after each conversation",
                 "Agree for quick messages such as changing a time, and keep longer conversations on the platform",
               ],
@@ -1176,7 +1180,7 @@ Keep pairs in agreed places and channels, follow your organisation's policy and 
             "One-to-one mentoring involves a power difference and privacy, so clear safeguarding practices protect both mentee and mentor.",
             "Meet in agreed places, keep contact on agreed channels, keep money out of it and follow your organisation's extra rules for children and young people.",
             "When a concern arises, listen, don't promise secrecy, contact emergency services if anyone is in immediate danger, tell the designated contact the same day, write a factual note, and never investigate yourself.",
-            "If a mentee mentions self-harm and may be in danger, call emergency services first, whatever your age. After that, or if there is no immediate danger, adult mentors ask directly about their safety, stay with them, give a crisis line and tell the designated contact.",
+            "If a mentee mentions self-harm and is, or could be, in immediate danger, call emergency services first, whatever your age. On any mention of self-harm, adult mentors ask directly about safety, stay with the person, give a crisis line and tell the designated contact.",
             "If you are under 18, follow the child-safeguarding policy: pass every concern, including any mention of self-harm, straight to an adult and let them take over, but never wait for an adult before calling emergency services when someone is in danger.",
           ],
           resources: [
@@ -2474,7 +2478,7 @@ Keep your design in a format your community could actually use, such as a shared
       "The mentoring agreement fits on one page and covers starting goals, a term with start and end dates, frequency, agreed places and channels, reply times, roles, confidentiality with its one exception, boundaries on money, gifts and dual relationships, a no-blame early exit, the contacts and a review point",
       "The matching approach includes a form of no more than five questions, each linked to a matching decision, with a note on how answers are stored and deleted; criteria in priority order with availability first; and handling for conflicts of interest, unmet preferences, waiting lists and no-fault rematches",
       "The first-session guide has timings and covers introductions, what the mentor can and can't help with, the agreement, a plain-language confidentiality statement, shaping a starting goal on a mentee goal sheet, a first action chosen by the mentee and a close",
-      "The escalation flow puts contacting emergency services first if anyone is in immediate danger, names the designated contact and an independent backup (or states that they must be agreed before any pair meets), sets out how to respond to a disclosure without promising secrecy or investigating, and includes a factual note, a debrief for the mentor, a pointer to the organisation's safeguarding policy and safe practices for meeting places and channels; it includes a self-harm response (emergency services first if the person may be in danger, then an adult mentor asks directly about safety, stays with the person, gives a crisis line and tells the designated contact) and, where anyone under 18 may take part, the child-safeguarding rules that apply, including that mentors under 18 pass every concern to a supervising adult, that the adult, not the young mentor, does the asking and staying, and that a young mentor never waits for an adult before calling emergency services when someone is in danger",
+      "The escalation flow puts contacting emergency services first if anyone is in immediate danger, names the designated contact and an independent backup (or states that they must be agreed before any pair meets), sets out how to respond to a disclosure without promising secrecy or investigating, and includes a factual note, a debrief for the mentor, a pointer to the organisation's safeguarding policy and safe practices for meeting places and channels; it includes a self-harm response (emergency services first if the person is, or could be, in immediate danger, then an adult mentor asks directly about safety, stays with the person, gives a crisis line and tells the designated contact) and, where anyone under 18 may take part, the child-safeguarding rules that apply, including that mentors under 18 pass every concern to a supervising adult, that the adult, not the young mentor, does the asking and staying, and that a young mentor never waits for an adult before calling emergency services when someone is in danger",
       "The feedback plan includes three coordinator check-ins with mentor and mentee contacted separately, a planned final session, and separate, optional mentee and mentor forms of five to seven mostly open questions with an anonymous option, a stated purpose and retention period, and a plan to close the loop",
       "The design has been tested with at least three of the test cases as clearly labelled role-plays, and at least three specific revisions based on the tests are recorded",
     ],
@@ -2687,14 +2691,14 @@ Keep your design in a format your community could actually use, such as a shared
           "In a first session, an enthusiastic new mentor tells their mentee: \"Message me any time, day or night. I'm always here for you.\"",
         prompt: "What would be better?",
         options: [
-          "Nothing: unlimited availability is the most supportive offer a mentor can make",
+          "Keep the offer, but ask the mentee to use it only when it is urgent",
           "Say you'll reply when you can, and leave the channel and reply times open",
           "Offer contact by personal phone, since it is the quickest way to reply",
           "Agree realistic channels and reply times that the mentor can keep all term",
         ],
         answer: 3,
         feedback: [
-          "Unlimited availability rarely lasts, and it can leave the mentee feeling let down later.",
+          "The mentee has to guess what counts as urgent, and the mentor is still on call day and night, which rarely lasts.",
           "More realistic than 'any time', but the mentee still doesn't know where to write or when to expect an answer.",
           "Personal phones may be outside agreed channels and your organisation's policy.",
           "Correct: clear, realistic expectations protect the mentor's time and make the support reliable.",

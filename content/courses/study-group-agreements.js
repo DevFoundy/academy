@@ -956,7 +956,7 @@ Rotate a few clearly described roles so no one carries the group, and agree whic
               options: [
                 "The group discusses the messages openly in the chat so that everyone can give their view",
                 "The organiser quietly deletes the post to protect both people's privacy and says no more about it",
-                "The member is encouraged to tell the named contact privately, who follows the reporting path",
+                "The member is encouraged to privately tell the named contact, who follows the reporting path",
                 "Someone replies in the chat asking both members to sort it out between themselves",
               ],
               answer: 2,

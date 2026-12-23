@@ -1952,7 +1952,11 @@ function createInMemoryLoans() {
 }
 function borrowHandler(borrowTool) {
   return function (request) {
-    const result = borrowTool({ toolId: request.params.toolId, memberId: request.body.memberId });
+    const { memberId } = request.body;
+    if (typeof memberId !== "string" || memberId.trim() === "") { // check outside data at the edge
+      return { status: 400, body: { error: "memberId is required" } };
+    }
+    const result = borrowTool({ toolId: request.params.toolId, memberId });
     return result.ok
       ? { status: 201, body: { dueDay: result.dueDay } }
       : { status: 409, body: { error: result.error } };
@@ -2656,6 +2660,7 @@ Each is an invitation to pull the decision into a pure function that both shells
               { name: "items expiring today are kept", check: "planRestock([{ name: 'eggs', qty: 6, minQty: 2, expiresDay: 10 }], 10).length === 0" },
               { name: "keeps input order", check: "planRestock([{ name: 'b', qty: 0, minQty: 1, expiresDay: 99 }, { name: 'ok', qty: 5, minQty: 1, expiresDay: 99 }, { name: 'a', qty: 0, minQty: 1, expiresDay: 99 }], 1).join() === 'b,a'" },
               { name: "same input, same output", check: "(() => { const items = [{ name: 'oil', qty: 0, minQty: 1, expiresDay: 50 }]; return planRestock(items, 5).join() === planRestock(items, 5).join() && items.length === 1; })()" },
+              { name: "does not change the input", check: "(() => { const items = [{ name: 'oil', qty: 0, minQty: 1, expiresDay: 50 }, { name: 'milk', qty: 2, minQty: 1, expiresDay: 4 }]; const before = JSON.stringify(items); planRestock(items, 5); return JSON.stringify(items) === before; })()" },
             ],
             hints: ["`filter` then `map` keeps the order and creates new arrays.", "Strictly earlier means `expiresDay < todayDay`, not `<=`."],
           },
@@ -3233,8 +3238,10 @@ Then run the tools from the command line:
 # locally, before committing (often via a pre-commit hook)
 npx prettier --check .
 npx eslint . --max-warnings 0
-ruff format --check .
-ruff check .
+
+# in a Python project instead, with Ruff installed
+# ruff format --check .
+# ruff check .
 
 # the same commands run in CI on every pull request
 \`\`\`
@@ -3489,7 +3496,7 @@ With ESLint, limit the rule to the inner folders in \`eslint.config.mjs\`:
 export default [
   {
     // list every name your project uses for an inner folder
-    files: ["entities", "domain", "usecases", "app"].map((dir) => "src/**/" + dir + "/**/*.js"),
+    files: ["entities", "domain", "usecases", "app"].map((dir) => "src/**/" + dir + "/**/*.{js,mjs,cjs}"),
     rules: {
       "no-restricted-imports": ["error", { paths: ["pg"], patterns: ["**/adapters/**"] }],
     },
@@ -3497,7 +3504,7 @@ export default [
 ];
 \`\`\`
 
-Now \`npx eslint .\` reports both \`import pg from "pg"\` and \`import { sqlLoans } from "../adapters/sql-loans.js"\` in a use-case file as errors, and exits with a failure. The same imports in \`src/adapters/\` are allowed. So are imports in any folder the \`files\` patterns miss, so keep that list complete.
+Now \`npx eslint .\` reports both \`import pg from "pg"\` and \`import { sqlLoans } from "../adapters/sql-loans.js"\` in a use-case file as errors, and exits with a failure. The same imports in \`src/adapters/\` are allowed. So are imports in any folder the \`files\` patterns miss, so keep that list complete. The rule reads \`import\` statements, not \`require()\` calls.
 
 A list of forbidden names only catches what you thought to list. A check over the whole import graph is stricter, and the logic is simple enough to write yourself:
 
@@ -3540,7 +3547,7 @@ To check a project rather than a hand-written list, build \`modules\` from the s
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-const IMPORT = /\\b(?:from|import)\\s*\\(?\\s*["']([^"']+)["']/g;
+const IMPORT = /\\b(?:from|import|require)\\s*\\(?\\s*["']([^"']+)["']/g;
 const LAYER_ALIASES = { domain: "entities", app: "usecases" }; // folder names from Module 3
 
 function layerFor(name) {
@@ -3556,7 +3563,7 @@ function layerFor(name) {
 function readModules(srcDir) {
   return readdirSync(srcDir, { recursive: true })
     .map((file) => file.split(path.sep).join("/"))
-    .filter((file) => file.endsWith(".js"))
+    .filter((file) => /\\.[cm]?js$/.test(file))
     .map((name) => ({
       name, // such as "usecases/borrow-tool.js"
       layer: layerFor(name),
@@ -3571,7 +3578,9 @@ console.log(found.length ? "FAIL " + found.join(", ") : "ok");
 if (found.length) process.exitCode = 1;
 \`\`\`
 
-A use case that imports \`../adapters/sql-loans.js\` now prints \`FAIL usecases/borrow-tool.js -> adapters/sql-loans.js\`. A file in an unknown folder stops the check instead of passing silently; add your own folder names to \`LAYER_ALIASES\`. The non-zero exit code is what makes CI fail, once CI runs the script: add \`&& node tools/check-architecture.mjs\` to the end of the \`check\` script from the first lesson of this module. The pattern is a rough text match that a comment or string can fool, so use a real parser or dependency-cruiser when that matters.
+A use case that imports \`../adapters/sql-loans.js\` now prints \`FAIL usecases/borrow-tool.js -> adapters/sql-loans.js\`. A file in an unknown folder stops the check instead of passing silently; add your own folder names to \`LAYER_ALIASES\`. The non-zero exit code is what makes CI fail, once CI runs the script: add \`&& node tools/check-architecture.mjs\` to the end of the \`check\` script from the first lesson of this module.
+
+Keep tests outside \`src/\`, for example in \`test/\`. A use-case test imports a test runner and a fake, which this check would report as violations. Write the file extension in \`require()\` paths too, as \`import\` paths already need; a file named without it is not recognised. The pattern is a rough text match that a comment or string can fool, so use a real parser or dependency-cruiser when that matters.
 
 The cycle check from Module 3 can use the same list: pass it \`Object.fromEntries(modules.map((m) => [m.name, m.imports]))\`. Together the two checks keep the module graph honest without anyone having to remember.
 

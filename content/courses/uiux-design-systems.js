@@ -1919,7 +1919,7 @@ Flexbox is better when items have **different natural widths**, such as tags, bu
 .search-row > button { flex: 0 0 auto; }   /* keep its natural width */
 \`\`\`
 
-When there is room, the input and button share a line. When the input cannot have its 18rem, it wraps, and the input then fills its own line. No media query is involved, so it works the same in a sidebar as on a narrow phone.
+When there is room, the input and button share a line. When the input cannot have its 18rem beside the button, the button wraps to the next line and the input fills its own line. No media query is involved, so it works the same in a sidebar as on a narrow phone.
 
 :::warning Misconception: responsive means media queries
 Media queries respond to the **viewport**, but a component does not live in the viewport; it lives in a container. A card list inside a 300px sidebar on a 1400px screen gets the "desktop" media query and breaks. Intrinsic rules respond to the actual space, so they work wherever the component is placed. Reserve media queries for page-level decisions.
@@ -2173,6 +2173,16 @@ Key points:
 - **Container query units** such as \`cqi\` (1% of the container's inline size) let sizes scale with the container, as \`vw\` does with the viewport. The zoom advice for fluid type still applies: keep a rem part.
 
 Now the same card works in the full-width results list, in a narrow "saved journeys" sidebar and in a dialog, without the card knowing which.
+
+**Try it yourself.** Write the CSS that turns this rule into a container query, then compare it with the example above:
+
+\`\`\`css
+@media (min-width: 768px) {
+  .stop-card { grid-template-columns: 1fr auto; }
+}
+\`\`\`
+
+You need a wrapper with a \`container-type\`, and an \`@container\` rule with a width in rem. Choose the width from the card's content: 768px described the screen, not the card.
 
 :::note Version note
 Container size queries (\`@container\` with \`container-type\`) are Baseline Widely available: they have worked across the core browsers since February 2023, with MDN noting that some parts have varying support. Container *style* queries are a separate feature; check their MDN support before relying on them.
@@ -2452,7 +2462,7 @@ Rewrite it so that:
           },
           {
             type: "fill",
-            prompt: "To let descendants query an element's width with @container, set the element's container-type to ____.",
+            prompt: "To let descendants query an element's width with @container, without also containing its height, set the element's container-type to ____.",
             accept: ["inline-size"],
             explain: "container-type: inline-size makes the element a query container for its inline size (its width in horizontal writing).",
           },
@@ -2613,7 +2623,7 @@ export function ButtonExamples() {
 Details worth copying:
 
 - **\`type\` defaults to \`"button"\`.** A native \`<button>\` inside a form defaults to \`submit\`, which surprises people when a "Show details" button submits a form.
-- **Native attributes pass through** with \`...rest\`, so consumers can set \`form\`, \`name\` or \`aria-describedby\` without the library adding a prop for each. \`className\` is left out on purpose, so passing it is a type error: use the public CSS hooks instead.
+- **Native attributes pass through** with \`...rest\`, so consumers can set \`form\`, \`name\` or \`aria-describedby\` without the library adding a prop for each. \`aria-label\` is the exception: use \`label\` on icon-only buttons. TypeScript does not flag undeclared hyphenated attributes in JSX, and this component overwrites \`aria-label\`, so one passed directly is silently ignored. \`className\` is left out on purpose, so passing it is a type error: use the public CSS hooks instead.
 - **Loading keeps the button focusable.** It sets \`aria-disabled\` and ignores clicks, rather than using \`disabled\`, which would drop keyboard focus from a button the user just pressed. An \`aria-disabled\` passed by the consumer blocks clicks in the same way.
 - **The loading state is announced for icon-only buttons too.** \`aria-label\` replaces the button's content as its accessible name, so hidden text inside would never be read. The label itself has to change.
 
@@ -3772,7 +3782,7 @@ for (const colorScheme of ["light", "dark"]) {
 
 To use it:
 
-1. Install both packages, serve your documentation page, and run \`npx playwright test\`. The first run has nothing to compare with, so it saves the screenshots and reports the tests as failed. Look at the images, then commit them: they are your baselines.
+1. Install both packages, run \`npx playwright install\` to download the browsers, serve your documentation page, and run \`npx playwright test\`. The first run has nothing to compare with, so it saves the screenshots and reports the tests as failed. Look at the images, then commit them: they are your baselines.
 2. Later runs compare against them. \`toHaveScreenshot()\` stops CSS animations by default.
 3. When you change the design on purpose, review the diff, run \`npx playwright test --update-snapshots\`, and commit the new images with the change.
 
@@ -4285,7 +4295,7 @@ You can build components in plain HTML and CSS, or in a framework such as React.
       },
       {
         type: "single",
-        prompt: "Version 2.7.3 of the system removes the deprecated `elevated` prop from Card and adds a new `tone` prop. What is the correct next version?",
+        prompt: "The system is at version 2.7.3. The next release removes the deprecated `elevated` prop from Card and adds a new `tone` prop. What should its version be?",
         options: [
           "2.8.0",
           "2.7.4",

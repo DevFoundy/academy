@@ -163,6 +163,8 @@ Here are two of the bakery's risks as register rows:
 | Customer addresses exposed through the admin page | High | High | High | Developer | Reduce: add a login with MFA |
 | Site offline because of a traffic flood | Low | Medium | Low | Bakery owner | Accept: rely on the hosting provider's protections and review yearly |
 
+There is no single rule for combining the two ratings. Choose one, write it down and use it for every row. Here, two highs or a high and a medium give high, two mediums give medium, and a low with a medium gives low.
+
 Try the third row yourself, for the missing operating system updates, before reading on. A reasonable answer is likelihood medium (high if a missing fix is being actively exploited), impact high, rating high, owner developer, response "reduce: patch now and turn on automatic updates".
 
 You can rate assets too, by asking how bad it would be to lose each goal. For the bakery's customer addresses: confidentiality high, integrity medium, availability medium. The capstone asks you for both a register and an asset list rated this way.`,

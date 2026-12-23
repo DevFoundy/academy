@@ -1679,6 +1679,8 @@ The date comparison works because both values are ISO 8601 strings in the same f
 
 Getting these right matters for support. A learner who sees "not found" when the real problem is "not yet released" will assume the course is broken.
 
+HTTP also lets a server answer 404 instead of 403, to hide that something exists. Some systems do this for sensitive resources. In this course, the platform's convention is 403 when a signed-in user may not open an activity.
+
 :::warning Common mistake
 A common mistake is to record the "viewed" event, or mark completion, *before* checking authorisation and release conditions. Then a learner who opens a locked activity, or a user who is not enrolled, gets tracking records for content they never saw, and completion reports become untrustworthy. Track only after every check has passed.
 :::
@@ -2053,11 +2055,11 @@ function remindersToSend(activities, learners, completions, sent, nowIso) {
           {
             type: "scenario",
             scenario: "A learner who is not enrolled in Year 10 History pastes a link to one of its activities into the browser.",
-            prompt: "Which response should the platform give?",
+            prompt: "Under this course's convention, which response should the platform give?",
             options: ["404 Not Found", "403 Forbidden", "401 Unauthorized", "200 OK with the content"],
             answer: 1,
             feedback: [
-              "The activity exists; 404 would mislead support staff.",
+              "Some systems send 404 to hide that an activity exists. This course's convention is 403, so that support staff are not misled.",
               "Correct: the user is known but not allowed to view this activity.",
               "401 is for requests without valid authentication; this learner is signed in.",
               "Returning the content would bypass enrolment-based authorisation.",
@@ -3967,7 +3969,7 @@ Use synthetic data only, with ids such as \`learner-0042\` and invented names ma
         },
       },
     ],
-    estimatedMinutes: 480,
+    estimatedMinutes: 600,
     stretch: [
       "Add a remindersToSend background job with an idempotency key, and test that running it twice sends nothing new",
       "Add a guardian role with a relationship check so guardians can view only their linked learner's progress",
@@ -4074,13 +4076,13 @@ GROUP BY c.id, c.code;`,
       {
         type: "scenario",
         scenario: "A learner signed in this morning. They open an activity in a course they are not enrolled in.",
-        prompt: "Which HTTP status should the platform return?",
+        prompt: "Under this course's convention, which HTTP status should the platform return?",
         options: ["500 Internal Server Error", "403 Forbidden", "404 Not Found", "401 Unauthorized"],
         answer: 1,
         feedback: [
           "Nothing has gone wrong on the server; this is an expected refusal.",
           "Correct: the user is authenticated but not allowed.",
-          "The activity exists, so 404 would mislead.",
+          "The activity exists. Some systems hide that with 404, but this course's convention is 403.",
           "401 is for missing or invalid authentication.",
         ],
         explain: "403 means the server knows who the user is and refuses the action.",
@@ -4119,17 +4121,22 @@ GROUP BY c.id, c.code;`,
       },
       {
         type: "scenario",
-        scenario: "A course has 6 required activities and 3 optional ones. A learner has completed 3 required and all 3 optional activities.",
-        prompt: "What should the progress bar show?",
-        options: ["33%", "67%", "50%", "100%"],
+        scenario: "A course has 6 required activities and 3 optional ones. A learner has completed 3 required and all 3 optional activities. A new platform shows her progress as 67%.",
+        prompt: "Which counting rule is the platform using?",
+        options: [
+          "Required completions divided by all activities",
+          "Required completions divided by required activities",
+          "All completions divided by all activities",
+          "All completions divided by required activities",
+        ],
         answer: 2,
         feedback: [
-          "33% counts 3 completions against all 9 activities.",
-          "67% counts all 6 completions against 9 activities, including optional ones.",
-          "Correct: 3 of 6 required activities is 50%.",
-          "Optional work does not make up for missing required work.",
+          "That gives 3 / 9, or 33%.",
+          "That is the rule the course recommends, and it gives 3 / 6, or 50%.",
+          "Correct: 6 / 9 is 67%, so optional work is being counted.",
+          "That gives 6 / 6, or 100%, with half the required work still to do.",
         ],
-        explain: "Progress is completed required activities divided by required activities: 3 / 6 = 50%.",
+        explain: "6 completions out of 9 activities is 67%. Progress should count required activities only: 3 / 6 = 50%.",
       },
       {
         type: "single",

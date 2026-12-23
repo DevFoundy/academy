@@ -218,15 +218,15 @@ Preparing to explain work forces learners to recall, organise and evaluate it. A
               prompt: "Why might a \"What broke\" section in each talk help newcomers in the audience?",
               options: [
                 "It shows them that struggle is a normal part of the work, so the next step looks reachable",
-                "It gives the audience a break from the technical detail of each talk",
-                "It lets the audience judge which presenter made the fewest mistakes",
+                "It gives them a list of mistakes to avoid, so their own first projects should go smoothly",
+                "It lets the audience judge which presenter dealt with the hardest problems in their project",
                 "It means newcomers no longer need a separate welcome or induction session",
               ],
               answer: 0,
               feedback: [
                 "Correct: seeing the messy middle of others' work is evidence that newcomers could do it too.",
-                "A \"What broke\" section is not light relief; its value is showing newcomers that struggle is a normal part of the work.",
-                "The aim is to make learning visible, not to rank presenters by their mistakes.",
+                "They may pick up a tip, but their projects will still go wrong in places. The value is seeing that this is a normal part of the work.",
+                "The aim is to make learning visible, not to rank presenters by the problems they faced.",
                 "Showcases complement a welcome process for newcomers; they don't replace it.",
               ],
               explain: "Making struggle visible helps newcomers see that the work is achievable and that not knowing is normal.",
@@ -341,7 +341,7 @@ Recognition supports competence and relatedness when it is specific and reaches 
               { text: "A small award is judged against published criteria, and every presenter also gets a specific comment", category: "Likely to build belonging" },
             ],
             explain:
-              "Practices that reach everyone and name specific effort, growth or contribution support competence and relatedness. Single prizes, public rankings and polish-only rules concentrate recognition on a few people and turn learning into a contest. That includes a prize for improvement when nobody else is recognised. A small award does less harm when its criteria are published and everyone still gets specific recognition.",
+              "Practices that reach everyone and name specific effort, growth or contribution support competence and relatedness. Single prizes, public rankings and polish-only rules concentrate recognition on a few people and turn learning into a contest. That includes a prize for improvement when nobody else is recognised. In the item with a small award, it is the specific comment for every presenter that builds belonging. The award alone would not, although published criteria make it fairer.",
           },
           check: [
             {
@@ -593,7 +593,7 @@ Name who the event is mainly for and what it should do for them. Let that purpos
             prompt: "According to this lesson, what is the main risk of a single \"best project\" prize decided by audience vote at a learner showcase?",
             options: [
               "Audience votes are easy to swing by bringing friends along",
-              "It concentrates recognition on a few people and can make presenting feel like a contest, which deters others",
+              "It concentrates recognition on a few people and can make presenting feel like a contest",
               "Audiences aren't qualified to judge learners' work, so trained judges should decide awards",
               "A prize adds a cost that a small, volunteer-run community may struggle to cover",
             ],
@@ -1508,7 +1508,7 @@ Make room for everyone if you can. When you must choose, use published criteria 
               prompt: "What should you consider first?",
               options: [
                 "Adding a poster session in the extra space so that everyone can present in some form",
-                "Choosing the 10 most technically advanced projects for a high standard",
+                "Choosing the 10 most technically advanced projects, so that the audience sees a high standard",
                 "Choosing by lottery, so that polish counts for nothing",
                 "Asking applicants to resubmit with more detail so you can tell them apart",
               ],
@@ -1717,14 +1717,14 @@ Use rehearsal for timing, clarity, technology and familiarity. Ask what feedback
             prompt: "Which change would do most to widen who applies?",
             options: [
               "Use plain language, welcome work in progress, ask for a few sentences and offer rehearsal",
-              "Keep the call but extend the deadline by a day",
+              "Keep the call, but extend the deadline by a week and send two reminders to every member",
               "Add a prize for the best application to motivate more members to apply",
-              "Ask experienced members to apply on behalf of newer ones",
+              "Ask experienced members to apply on behalf of newer ones whose projects they know well",
             ],
             answer: 0,
             feedback: [
               "Correct: this removes the main barriers of jargon, effort, polish and uncertainty about support.",
-              "A short extension doesn't address the barriers in the call itself.",
+              "More time and reminders help people who already plan to apply. They don't address the barriers in the call itself.",
               "A prize raises the stakes and is likely to attract the confident rather than newer learners.",
               "This takes away newer learners' own voice and choice.",
             ],
@@ -1938,8 +1938,8 @@ Plan step-free routes, microphones, captions, seating, quiet space and online al
               options: [
                 "Nothing, since nobody said they couldn't hear",
                 "Ask the presenter to use the microphone anyway, since people who can't hear rarely say so",
-                "Ask anyone who can't hear to raise a hand and move closer",
-                "Ask the presenter to speak louder and face the back row",
+                "Ask anyone who can't hear to raise a hand, then offer them a seat nearer to the presenter",
+                "Let the presenter go on without it, but ask them to speak up and face the back row",
               ],
               answer: 1,
               feedback: [
@@ -2678,9 +2678,9 @@ A model notice might read: "Our photographer, Sam, will take photos only of peop
                 "After a showcase, a presenter asks for a group photo that includes her to be removed from the community website. She doesn't give a reason.",
               prompt: "What should you do?",
               options: [
-                "Ask her to explain why before deciding",
+                "Ask her to explain why, so that you can weigh her reason against the group's wishes",
                 "Ask the others in the photo first, and remove it if they all agree",
-                "Crop her out next month when you next update the website",
+                "Tell her you will crop her out next month, when you next update the website",
                 "Remove or edit the photo promptly, confirm it's done, and thank her for telling you",
               ],
               answer: 3,

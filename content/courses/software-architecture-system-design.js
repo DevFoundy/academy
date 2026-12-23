@@ -2364,7 +2364,7 @@ This small runner is synchronous and assumes that a step which throws did nothin
 
 Compensation runs in reverse order. Compensations are not invisible rollbacks: a refund appears on the customer's statement, and an email may already have gone out. Design them as real business actions, make them idempotent, and make them retryable, because a compensation can fail too.
 
-Order steps to reduce compensation pain. Put steps that are easy to undo, such as a stock reservation, before steps that are hard to undo, such as charging a card, and put steps that cannot be undone, such as dispatching a parcel, last.
+Order steps to reduce compensation pain. Put steps that are easy to undo, such as a stock reservation, before steps that are hard to undo, such as charging a card, and put steps that cannot be undone, such as dispatching a parcel, last. By this rule, a real shop might book the courier before charging the card, because a failed booking would then need no refund.
 
 ## Exactly once, really
 
@@ -2582,7 +2582,7 @@ The starter marks each row before publishing it. Think about what happens to an 
               "Release the stock reservation",
               "Mark the order as cancelled and notify the customer",
             ],
-            explain: "Forward steps run from easiest to hardest to undo. When the courier booking fails, compensations run in reverse order of completion: refund first, then release stock. Finally, the saga records its outcome and informs the customer.",
+            explain: "The forward steps run in the order the prompt gives. When the courier booking fails, compensations run in reverse order of completion: refund first, then release stock. Finally, the saga records its outcome and informs the customer.",
           },
         ],
       },
@@ -3494,7 +3494,7 @@ WHERE event_id = :event AND seat = :seat
 -- 0 rows: sold, or held by someone else.
 \`\`\`
 
-The database's row-level atomicity enforces the correctness scenario, and using the database's clock means all application servers agree on when a hold ends. A cache or eventually consistent store would not. A buyer who repeats a request renews their own hold, so a retry after a lost reply is safe. Here is the same logic as a small model with an injected clock, the kind of prototype that belongs in a design package:
+The database's row-level atomicity enforces the correctness scenario, and using the database's clock means all application servers agree on when a hold ends. A cache or eventually consistent store would not. A buyer who repeats a request renews their own hold, so a retry after a lost reply is safe. In production, also cap the total time one buyer can hold a seat, or repeated requests could keep it off sale for ever. Here is the same logic as a small model with an injected clock, the kind of prototype that belongs in a design package:
 
 \`\`\`javascript
 function makeSeats(clock, holdMs) {
@@ -3638,13 +3638,14 @@ In Stagedoor's review, an operations engineer asked what happens when a hold exp
           exercise: {
             type: "reflect",
             title: "Review the Stagedoor design",
-            prompt: "Act as a reviewer of the Stagedoor design. Write at least five questions you would raise, covering at least three different concerns (for example correctness, capacity, security, operations and cost). For the two questions you consider most important, propose a change to the design and say which ADR it would create or supersede.",
+            prompt: "Act as a reviewer of the Stagedoor design. Write at least five questions you would raise, covering at least three different concerns (for example correctness, capacity, security, operations and cost). For the two questions you consider most important, propose a change to the design and say which ADR it would create or supersede. Then choose two trust boundaries in the container diagram and state, for each, how callers are authenticated and authorised, which data is sensitive and which credentials are used.",
             guidance: `A strong review:
 
 - asks about assumptions and failure rather than naming or style, such as "How was the 20,000-arrivals figure derived?" or "What happens if the outbox relay is down during an on-sale?";
 - covers several concerns: correctness of seat ownership, capacity at peak, security of the offline ticket lists, operations and cost;
 - prioritises: the most important questions threaten the top scenario (never selling a seat twice) or the business;
 - proposes concrete changes, such as a "payment pending" state or per-event admission rates, and names the decision record that would capture them;
+- names two real boundaries, such as buyer to API and scanner to API, and gives the authentication, authorisation, sensitive data and credentials for each;
 - is written in a constructive tone that the author could act on.`,
           },
           check: [

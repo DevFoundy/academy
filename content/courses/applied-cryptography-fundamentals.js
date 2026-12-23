@@ -1069,7 +1069,7 @@ def verify_password(password, stored):
     iterations = int(parts[1])
     salt = bytes.fromhex(parts[2])
     expected = hash_password(password, salt, iterations).split("$")[3]
-    return hmac.compare_digest(expected, parts[3])
+    return hmac.compare_digest(expected.encode("ascii"), parts[3].encode("utf-8"))
 `,
             tests: [
               { name: "stored record has algorithm, cost, salt and hash", check: "hash_password('correct horse battery staple').split('$')[0:2] == ['pbkdf2_sha256', '1000'] and len(hash_password('x').split('$')[2]) == 32" },
@@ -1980,9 +1980,9 @@ print(is_valid(message, signature))              # True
 print(is_valid(b"firmware 2.4.2", signature))    # False
 \`\`\`
 
-The verifier needs only \`public_key\`. Now flip one byte of the signature, then verify with a different key pair's public key, and check that both are rejected.
+The verifier needs only \`public_key\`. Now flip one byte of the signature, then verify with a different key pair's public key, and check that both are rejected. For the second test, make \`public_key\` a parameter of \`is_valid\`. Both calls should print \`False\`.
 
-## Choosing between them
+## Choosing between a MAC and a signature
 
 The question to ask is: *who needs to verify, and should any verifier ever be able to create valid data?* If the answer to the second part is no, you need a signature.`,
           keyTerms: [
@@ -3439,6 +3439,7 @@ Everything runs on synthetic data on your own machine. Do not upload real person
           "Known-answer tests for SHA-256 and HMAC-SHA256 pass",
           "A file encrypts and decrypts back to the original bytes",
           "Tamper tests show modified manifests, modified ciphertexts, modified associated data and expired or altered links are rejected",
+          "A share link with a password opens with the right password and is refused with a wrong one",
           "Tokens and nonces come only from secrets or os.urandom, and any PBKDF2 parameters are labelled teaching-only",
           "No homemade cipher is present; file encryption uses a vetted library",
         ],

@@ -925,7 +925,7 @@ Every local derivative above used a value from the forward pass: \`x\`, \`a\`, \
             "Use the combined softmax and cross-entropy gradient P - Y",
             "Train a two-layer network from scratch and read its learning curve",
           ],
-          body: `The scalar chain rule from the last lesson becomes matrix algebra when you process a batch. Three results are all you need to write the backward pass for any MLP, and each one can be checked by shape alone.
+          body: `The scalar chain rule from the last lesson becomes matrix algebra when you process a batch. Three results are all you need to write the backward pass for any MLP. You can derive each one from the chain rule, then check its shape.
 
 ## The three rules
 
@@ -937,13 +937,26 @@ For a dense layer \`Z = X @ W + b\` with upstream gradient \`dZ\` (same shape as
 
 For an elementwise activation \`H = f(Z)\`, the backward rule is \`dZ = dH * f'(Z)\` (elementwise). For ReLU, \`f'(Z)\` is 1 where \`Z > 0\` and 0 elsewhere, so the code is \`dH * (Z > 0)\`.
 
-A useful habit: **if the shapes do not match the parameter, the formula is wrong.** You can rederive any of these rules by asking which product of the available arrays has the right shape.
+A useful habit: **if the shapes do not match the parameter, the formula is wrong.** But a matching shape is a check, not a proof. A missing ReLU mask or a missing \`1/n\` has the right shape and is still wrong.
+
+To derive the rules, write out one entry of the layer: \`Z[i, j] = sum_a X[i, a] * W[a, j] + b[j]\`. Then apply the chain rule to each input:
+
+- **\`dW\`:** \`W[a, j]\` affects \`Z[i, j]\` for every example \`i\`, with derivative \`X[i, a]\`. So \`dW[a, j] = sum_i X[i, a] * dZ[i, j]\`, which is entry \`(a, j)\` of \`X.T @ dZ\`.
+- **\`db\`:** \`b[j]\` affects \`Z[i, j]\` for every \`i\`, with derivative 1. So \`db[j] = sum_i dZ[i, j]\`.
+- **\`dX\`:** \`X[i, a]\` affects \`Z[i, j]\` for every output \`j\`, with derivative \`W[a, j]\`. So \`dX[i, a] = sum_j dZ[i, j] * W[a, j]\`, which is entry \`(i, a)\` of \`dZ @ W.T\`.
 
 ## Softmax and cross-entropy together
 
 Differentiating softmax on its own produces a full Jacobian matrix per example. Combining it with cross-entropy collapses everything to a single, memorable expression. With probabilities \`P\` and one-hot labels \`Y\`, both \`(n, classes)\`, and the loss averaged over \`n\` examples:
 
 \`dZ_out = (P - Y) / n\`
+
+To see why, take one example with logits \`z\` and true class \`t\`. Its loss is \`L = -log(p_t) = -z_t + log(sum_j exp(z_j))\`. Differentiate with respect to \`z_i\`:
+
+- The first term gives -1 if \`i = t\` and 0 otherwise, which is \`-y_i\`.
+- The second term gives \`exp(z_i) / sum_j exp(z_j)\`, which is \`p_i\`.
+
+Together, \`dL/dz_i = p_i - y_i\`. Averaging the loss over \`n\` examples divides this by \`n\`.
 
 It reads naturally: the gradient on each logit is how much probability the model gave that class, minus whether it was the right class. A confident correct prediction contributes almost nothing; a confident wrong one contributes nearly 1. This is also why frameworks fuse the two operations.
 
@@ -1291,7 +1304,7 @@ Momentum keeps a running **velocity**: \`v = beta * v + grad\`, then \`w = w - l
 
 ## Adam
 
-Adam keeps two running averages per parameter: \`m\`, of the gradient, and \`s\`, of the squared gradient. Its step is \`lr * m_hat / (sqrt(s_hat) + eps)\`, where the hats correct the bias from starting both averages at zero. Dividing by the root of \`s\` gives every parameter a step of roughly \`lr\` regardless of its gradient's scale, which is why Adam makes fast early progress on badly scaled problems without tuning. At step 100, though, Adam (2.20e-04) is behind momentum (7.43e-06), so fast early progress does not guarantee the lower loss at a given step. This bowl has exact gradients, so Adam would go on to converge if you ran it for longer. Real training uses noisy mini-batch gradients. There, a fixed learning rate leaves Adam hovering near a minimum instead of settling, because the noise does not shrink as it gets close. In practice you lower the learning rate over time with a **schedule**.
+Adam keeps two running averages per parameter: \`m\`, of the gradient, and \`s\`, of the squared gradient. Its step is \`lr * m_hat / (sqrt(s_hat) + eps)\`, where the hats correct the bias from starting both averages at zero. Dividing by the root of \`s\` gives every parameter a step of roughly \`lr\` regardless of its gradient's scale, which is why Adam makes fast early progress on badly scaled problems without tuning. At step 100, though, Adam (2.20e-04) is behind momentum (7.43e-06), so fast early progress does not guarantee the lower loss at a given step. This bowl has exact gradients, so Adam gets much closer if you run it for a few hundred more steps. Even here, a fixed learning rate brings occasional jumps in the loss after several thousand steps. Real training uses noisy mini-batch gradients. There, a fixed learning rate leaves Adam hovering near a minimum instead of settling, because the noise does not shrink as it gets close. In practice you lower the learning rate over time with a **schedule**.
 
 ## Misconception: "Adam is always best"
 
@@ -1439,20 +1452,20 @@ Adam is a strong default and much less sensitive to the initial learning rate. I
             prompt: "Your analytic and numerical gradients disagree. Which steps help you find out whether the backward pass is wrong? Select all that apply.",
             options: [
               "Compare relative errors separately for each parameter array",
-              "Disable dropout and fix all random seeds during the check",
+              "Leave dropout on, with new masks each time, to match training",
               "Switch the whole network to float16 precision for the check",
               "Train for more epochs and see whether the loss keeps falling",
               "Re-run with different random inputs to rule out ReLU kinks",
             ],
-            answers: [0, 1, 4],
+            answers: [0, 4],
             feedback: [
               "Correct: the first layer where errors appear points to the faulty part of the backward pass.",
-              "Correct: the check needs the same function evaluated at both nudged points.",
+              "New masks change the function between the two nudged points, so the estimate is meaningless. Disable dropout for the check.",
               "Lower precision makes finite differences far less accurate; checks need float64.",
               "A falling loss does not show that the gradients are correct.",
               "Correct: kink artefacts move with the data, while real bugs persist.",
             ],
-            explain: "Localise by parameter, remove randomness, and rule out kinks; precision and training length do not test correctness.",
+            explain: "Localise by parameter and rule out kinks. Randomness and low precision spoil the check, and longer training does not test correctness.",
           },
         ],
       },
@@ -1694,7 +1707,7 @@ Input scaling is preprocessing, and it must be fitted carefully. Normalisation l
               { name: "output has mean 0", check: "abs(sum(batch_norm([2.0, 4.0, 6.0, 8.0]))) < 1e-9" },
               { name: "output has unit variance", check: "abs(sum(v * v for v in batch_norm([2.0, 4.0, 6.0, 8.0])) / 4 - 1.0) < 1e-4" },
               { name: "gamma and beta rescale", check: "all(abs(a - b) < 1e-4 for a, b in zip(batch_norm([0.0, 2.0], gamma=3.0, beta=1.0), [-2.0, 4.0]))" },
-              { name: "uses training statistics only", check: "standardise([0.0, 2.0], [1.0, 5.0]) == [0.0, 4.0]" },
+              { name: "uses training statistics only", check: "len(standardise([0.0, 2.0], [1.0, 5.0])) == 2 and all(abs(a - b) < 1e-4 for a, b in zip(standardise([0.0, 2.0], [1.0, 5.0]), [0.0, 4.0]))" },
             ],
             hints: [
               "Population variance: the mean of (v - mean)**2.",
@@ -1966,7 +1979,7 @@ Changing only the seed moves validation accuracy across a range of 0.004 on this
 
 Cheap checks catch most training bugs:
 
-1. **Check the initial loss.** With \`k\` balanced classes and small initial logits, the first loss should be close to \`log(k)\`, about 2.30 for 10 classes. A He-initialised output layer starts a little higher, around 2.5 to 3 on the digits. Much higher suggests unscaled inputs, over-large initial weights, or a loss that is summed instead of averaged. This check cannot detect misaligned labels, because an untrained network is equally wrong either way; checks 3 and 4 help with those.
+1. **Check the initial loss.** With \`k\` balanced classes and small initial logits, the first loss should be close to \`log(k)\`, about 2.30 for 10 classes. A He-initialised output layer starts a little higher, around 2.5 to 3 on the digits, or up to about 4 with standardised inputs. Much higher suggests unscaled inputs, over-large initial weights, or a loss that is summed instead of averaged. This check cannot detect misaligned labels, because an untrained network is equally wrong either way; checks 3 and 4 help with those.
 2. **Overfit a tiny batch.** A model that cannot reach 100% training accuracy on 20 examples, as it does above, has a bug in its data pipeline, loss or gradients, or a learning rate far from workable.
 3. **Shuffle the labels.** The last line is a warning: with shuffled labels the network still reaches 0.718 training accuracy, while validation accuracy (0.128) is near the 10% chance level. A network can memorise noise, so **training accuracy alone proves nothing about learning**. If a real experiment's validation accuracy looks like this, check for misaligned labels first.
 4. **Look at the data after preprocessing.** Plot or print a few inputs exactly as the model receives them. Flipped images, wrong scaling and mismatched label orders are very common.
@@ -2066,15 +2079,15 @@ A seed covers only the randomness you routed through it. Data loaded in a differ
             options: [
               "Weight initialisation",
               "The order in which mini-batches are drawn",
-              "The number of output classes",
+              "The training and validation split",
               "Dropout masks",
               "The formula used for cross-entropy loss",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 1, 2, 3],
             feedback: [
               "Correct: different initial weights lead to different final models.",
               "Correct: shuffling order changes the sequence of updates.",
-              "The number of classes is a fixed property of the task, not a random draw.",
+              "Correct: a different split trains and scores the model on different examples.",
               "Correct: masks are drawn afresh every step.",
               "The loss formula is deterministic code, not a random choice.",
             ],
@@ -2302,6 +2315,8 @@ Convolution is shift-**equivariant**: the features move with the input. Whether 
 ## Backward through a convolution
 
 Once the input is unrolled into windows, a convolution is a matrix product: windows \`(n, 36, 9)\` times kernels \`(9, 8)\`. So its backward pass follows the dense-layer rules from Module 2. The kernel gradient is "windows transposed times upstream gradient", summed over every position and every example. The code below writes that with \`np.einsum("npk,npf->kf", ...)\`: for each kernel weight \`k\` and filter \`f\`, sum over examples \`n\` and positions \`p\`. Weight sharing shows up exactly here: each kernel weight collects gradient from all 36 positions.
+
+The code skips the gradient for the convolution's input, because this convolution is the first layer. To stack convolutions you also need it. Each window's gradient is \`dZ @ K.T\`, where \`K\` holds the kernels, and overlapping windows add their contributions into the pixels they share.
 
 ## The experiment
 
@@ -2827,7 +2842,7 @@ The code is whatever minimises reconstruction error. It may mix up properties pe
           },
           {
             type: "single",
-            prompt: "A 4-layer causal 1D CNN uses kernel size 3 with dilations 1, 2, 4 and 8. How far back can it see?",
+            prompt: "A 4-layer causal 1D CNN uses kernel size 3 with dilations 1, 2, 4 and 8. How many time steps does each output see, counting the current one?",
             options: ["9 steps, the undilated figure", "31 steps", "16 steps", "13 steps"],
             answer: 1,
             feedback: [
@@ -3670,7 +3685,7 @@ Everything uses bundled or synthetic data. No personal data is needed or allowed
       "Input scaling statistics, if any, are computed from the training split only",
       "Every source of randomness is seeded, and rerunning the script reproduces the reported numbers exactly",
       "The ablation study varies one component at a time and reports the mean and standard deviation over at least three seeds",
-      "The model card reports test accuracy with its spread, per-class accuracy (a confusion matrix is optional), accuracy on one-pixel-shifted test digits and under at least one FGSM eps value, and the documented limitations",
+      "The model card reports test accuracy with its spread, per-class accuracy (a confusion matrix is optional), accuracy on one-pixel-shifted test digits and under at least one FGSM eps value, and the documented limitations. State eps as a fraction of the pixel range; if you standardise inputs, apply FGSM to the 0-to-1 pixels before standardising",
     ],
     milestones: [
       {
@@ -3689,7 +3704,7 @@ Everything uses bundled or synthetic data. No personal data is needed or allowed
         description: "Implement the MLP's forward pass, softmax cross-entropy and backward pass, and confirm the gradients with a finite-difference gradient check before training.",
         checks: [
           "The gradient check prints a relative error below 1e-5 for each weight and bias array, after ruling out any ReLU kink with a different batch",
-          "The initial loss is roughly log(10): about 2.3 with a small-weight output layer, and up to about 3.3 with a He-initialised one. A value far above that is investigated",
+          "The initial loss is roughly log(10): about 2.3 with a small-weight output layer. With a He-initialised one it can reach about 3.3 for pixels divided by 16, or about 4 for standardised inputs. A value far above that is investigated",
           "The network reaches 100% training accuracy on 20 examples (the overfit-a-tiny-batch test)",
         ],
       },
@@ -3718,7 +3733,7 @@ Everything uses bundled or synthetic data. No personal data is needed or allowed
         description: "After all choices are final, evaluate the final configuration on the test set once per seed, test it on shifted digits and with a simple FGSM perturbation, and write the model card.",
         checks: [
           "The model card reports test accuracy with its spread across seeds and per-class accuracy",
-          "Shifted-digit accuracy and accuracy under at least one FGSM eps value are reported",
+          "Shifted-digit accuracy and accuracy under at least one FGSM eps value are reported, with eps given as a fraction of the pixel range",
           "Limitations, intended use, out-of-scope uses and untested conditions are stated plainly",
         ],
       },
@@ -3931,8 +3946,7 @@ Everything uses bundled or synthetic data. No personal data is needed or allowed
         type: "order",
         prompt: "Order these steps for an honest comparison of a network with simpler models on a tabular dataset.",
         items: [
-          "Fix the cross-validation folds and seeds for every model",
-          "Put scaling inside a pipeline fitted on training folds only",
+          "Fix the folds and seeds, and put scaling inside a pipeline fitted on training folds only",
           "Fit a linear model and a tree ensemble as baselines",
           "Fit the network with the same folds",
           "Compare means and spreads, then weigh cost and explainability",

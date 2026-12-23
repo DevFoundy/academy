@@ -1240,7 +1240,7 @@ tally has no configuration file. All options are command-line flags.
 
 - Reads UTF-8 text only.
 - Counts only the letters A to Z and apostrophes as parts of words, so
-  "e-mail" is counted as "e" and "mail", and "café" as "caf".
+  "e-mail" is counted as "e" and "mail".
 - Loads the whole file into memory, so very large files may be slow.
 
 ## Contributing
@@ -3167,6 +3167,8 @@ if __name__ == "__main__":
 \`\`\`
 
 Run it with \`python3 tally.py yourfile.txt --top 5\`. Explore its behaviour before you write: try an empty file, \`--top 0\`, a missing file, and text with hyphens and accented letters. Some of what you find belongs in the reference, and some in the README's limitations.
+
+The \`tally\` README and changelog shown in the lessons are models, not submissions. Write your own from what you find by running the tool, and note in your plan what you changed and why.
 
 Your documentation set has five parts, stored as Markdown files in a Git repository: \`README.md\`, a tutorial, a how-to guide, a reference page and \`CHANGELOG.md\`. Then you'll have one person review it and a different person follow your tutorial cold, and you'll revise it based on what you learn.
 

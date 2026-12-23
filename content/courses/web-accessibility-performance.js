@@ -613,6 +613,12 @@ Accessibility law is outside the scope of this course and varies by country, but
                 text: "skip",
               },
               {
+                description: "No link to #main comes after another link, the navigation or the header",
+                selector: "a ~ a[href=\"#main\"], nav ~ a[href=\"#main\"], header ~ a[href=\"#main\"], header ~ * a[href=\"#main\"]",
+                min: 0,
+                max: 0,
+              },
+              {
                 description: "The header contains a nav named Primary",
                 selector: "header nav[aria-label=\"Primary\"]",
               },
@@ -1990,9 +1996,9 @@ export function Tabs({ label, tabs }: { label: string; tabs: Tab[] }) {
   const base = useId();
 
   function onKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault(); // stop Home and End scrolling the page
     const next = nextIndex(selected, event.key, tabs.length);
-    if (next === selected) return;
-    event.preventDefault();
     setSelected(next);
     refs.current[next]?.focus();
   }
@@ -2038,7 +2044,7 @@ Points to notice. The key logic lives in a pure function, \`nextIndex\`, which y
 
 ## Combobox caveats
 
-The combobox (a text input with a popup list of suggestions) is the hardest common pattern. Its ARIA has changed significantly between ARIA 1.0, 1.1 and 1.2, and support varies across screen readers. If you need one, follow the current APG combobox pattern exactly, use a well-tested library where possible, and budget time for screen reader testing on several platforms. Often a native \`<input>\` with \`<datalist>\`, or a plain \`<select>\`, is good enough.
+The combobox (a text input with a popup list of suggestions) is the hardest common pattern. Its ARIA has changed significantly between ARIA 1.0, 1.1 and 1.2, and support varies across screen readers. If you need one, follow the current APG combobox pattern exactly, use a well-tested library where possible, and budget time for screen reader testing on several platforms. Often a plain \`<select>\`, or a text input with a search button and a list of results, is good enough. A native \`<input>\` with \`<datalist>\` is simpler to build than a combobox, but test it before you rely on it. MDN warns that its options do not grow with page zoom, and that some screen reader and browser pairs, including NVDA with Firefox, do not announce them.
 
 Building component libraries with these patterns is covered further in [UI/UX and Design Systems](#/course/uiux-design-systems) and, for React state, [Advanced React and State Management](#/course/advanced-react-state-management).
 `,
@@ -4788,7 +4794,7 @@ An events site sends \`Cache-Control: max-age=86400\` on HTML and \`no-cache\` o
           keyTerms: [
             {
               term: "WCAG-EM",
-              definition: "W3C's Website Accessibility Conformance Evaluation Methodology for scoping and running audits.",
+              definition: "W3C's WCAG Evaluation Methodology for scoping and running audits.",
             },
             {
               term: "Impact",
@@ -4920,7 +4926,7 @@ Before testing anything, write down:
 - **Environment**: browsers, assistive technology and versions, device profiles, throttling settings.
 - **Method**: which checks are automated, which manual, and whether people with disabilities take part.
 
-The W3C's Website Accessibility Conformance Evaluation Methodology (WCAG-EM) describes this scoping in detail.
+The W3C's WCAG Evaluation Methodology (WCAG-EM) describes this scoping in detail. Version 2, published in July 2026, also covers apps and other digital products.
 
 ## 2. Collect evidence in layers
 
@@ -5218,7 +5224,7 @@ The booking flow has a second page (\`booking-confirm.html\`) that asks for the 
 Deliver a public repository containing: the original page tagged \`before\`, your fixed page, an audit report, test scripts, metrics, a performance budget and a CI configuration. This is a portfolio piece: write the report for a non-specialist committee as well as for developers.`,
     requirements: [
       "An audit report listing every finding with location, WCAG 2.2 success criterion (or metric), severity by user impact, evidence and the fix applied",
-      "Findings cover at least these criteria where applicable: 1.1.1, 1.3.1, 1.4.3, 1.4.11, 2.1.1, 2.2.2, 2.4.7, 2.4.11, 2.5.8, 3.1.1 (Language of Page), 3.2.6, 3.3.7, 4.1.2 and 4.1.3",
+      "Findings cover at least these criteria where applicable: 1.1.1, 1.3.1, 1.3.5, 1.4.3, 1.4.4, 1.4.11, 1.4.12, 2.1.1, 2.2.2, 2.4.1, 2.4.7, 2.4.11, 2.5.8, 3.1.1 (Language of Page), 3.2.6, 3.3.7, 4.1.2 and 4.1.3",
       "Keyboard and screen reader test scripts with numbered steps and observable expected results, run before and after the fixes on at least one desktop and one mobile screen reader",
       "Before and after lab metrics (LCP with its four sub-parts, CLS and TBT) from at least three runs each on a fixed throttled mobile profile, reported as medians",
       "A field-measurement plan using the web-vitals library with attribution, stating segments, p75 reporting and how results will be compared by release",

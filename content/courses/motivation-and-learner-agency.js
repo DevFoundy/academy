@@ -736,17 +736,23 @@ Two pieces of advice in this lesson are reasoned design advice, not tested findi
             explain: "Bandura's four sources are mastery experiences, vicarious experience, verbal persuasion and physiological or emotional states.",
           },
           {
-            type: "order",
-            prompt: "Order these kinds of motivation from least to most self-determined, as described in self-determination theory.",
-            items: [
-              "Amotivation",
+            type: "scenario",
+            scenario: "Imagine an adult learning Spanish with an app who says: \"Nobody checks whether I practise, and I don't enjoy it. But I'd be ashamed of myself if I missed a day.\"",
+            prompt: "Which kind of motivation does this reason show?",
+            options: [
               "External regulation",
-              "Introjected regulation",
               "Identified regulation",
-              "Integrated regulation",
+              "Introjected regulation",
               "Intrinsic motivation",
             ],
-            explain: "The continuum runs from no motivation, through controlled forms (external, introjected) to autonomous forms (identified, integrated), ending with intrinsic motivation.",
+            answer: 2,
+            feedback: [
+              "Nobody else is checking, rewarding or punishing. The pressure comes from inside.",
+              "The learner does not say that Spanish matters for something they care about, only that missing a day would bring shame.",
+              "Correct: the learner acts to avoid shame, which is pressure from inside rather than a reason they endorse.",
+              "The learner says they do not enjoy the practice.",
+            ],
+            explain: "Introjected regulation is driven by feelings such as guilt or shame. It is still a controlled form of motivation, even though nobody else is applying the pressure.",
           },
           {
             type: "single",

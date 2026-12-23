@@ -125,7 +125,7 @@ export const PATHWAYS = [
     title: "Defend Software and Systems",
     tagline: "Defensive security: threat models, cryptography, secure code and incident response.",
     outcome: "You can assess risk, choose cryptography sensibly, find and fix common weaknesses in code, and investigate an incident methodically.",
-    courses: ["cybersecurity-fundamentals", "python-for-beginners", "applied-cryptography-fundamentals", "programming-fundamentals", "javascript-fundamentals", "secure-software-development", "digital-forensics-incident-response"],
+    courses: ["cybersecurity-fundamentals", "python-for-beginners", "programming-fundamentals", "javascript-fundamentals", "applied-cryptography-fundamentals", "secure-software-development", "digital-forensics-incident-response"],
   },
 ];
 export const PATHWAY_BY_ID = new Map(PATHWAYS.map((p) => [p.id, p]));

@@ -2609,7 +2609,7 @@ The same logic applies to within-subject designs, where each learner experiences
 
 ## Analysing the results
 
-For each group, compute the **mean** and **standard deviation** of near and far scores separately. Then compute a standardised effect size such as **Cohen's d**: the difference between group means divided by the pooled standard deviation. Cohen (1992) suggested 0.2, 0.5 and 0.8 as rough conventions for small, medium and large effects, and intended them as defaults, not universal benchmarks. Kraft (2020) argued that, for causal studies of education interventions with standardised achievement outcomes, much smaller effects matter: roughly under 0.05 is small, 0.05 to 0.20 medium, and over 0.20 large. Interpret d in light of the design, the measure and the cost, not against a single table.
+For each group, compute the **mean** and **standard deviation** of near and far scores separately. Then compute a standardised effect size such as **Cohen's d**: the difference between group means divided by the pooled standard deviation. Cohen (1992) suggested 0.2, 0.5 and 0.8 as rough conventions for small, medium and large effects, and intended them as defaults, not universal benchmarks. Kraft (2020) argued that, for causal studies of education interventions with standardised achievement outcomes, much smaller effects matter: roughly under 0.05 is small, 0.05 to under 0.20 medium, and 0.20 or more large. Interpret d in light of the design, the measure and the cost, not against a single table.
 
 ## Worked example
 
@@ -2918,7 +2918,7 @@ Imagine a fictional report from a training company: "Our negotiation workshop pr
               prompt: "Which changes would reduce construct-validity threats in a transfer study? Select all that apply.",
               options: [
                 "Profiling each item on the context dimensions and publishing the blueprint",
-                "Checking that no far item shares wording or numbers with practice items",
+                "Checking that no far item shares wording, numbers, cover story or layout with practice",
                 "Having an independent person write the far items, blind to the training materials",
                 "Increasing the sample size so that the far-transfer estimate is more precise",
                 "Adding a no-training control group to the same study",
@@ -3188,7 +3188,7 @@ console.log("unweighted " + unweighted.toFixed(2) + ", weighted " + weighted.toF
           ],
           takeaways: [
             "Meta-analyses combine weighted effect sizes and test moderators, but inherit the biases of the studies they include.",
-            "For transfer, moderators such as feedback, overlap and material type are often the most useful findings.",
+            "For transfer, moderators such as response congruency, success during practice and type of material are often the most useful findings.",
             "Broad far transfer from general cognitive training is unsupported; how to define 'far' remains contested.",
           ],
         },

@@ -1942,7 +1942,7 @@ Imagine Hana's adult numeracy class from Module 3, now three lessons into percen
             type: "reflect",
             title: "Write a backward-faded sequence",
             prompt: "Choose a three-step procedure that beginners in your field need to learn. Write a backward-faded sequence of four examples, each on a new case, and show which steps are worked and which are left blank. Then write one first-step check, and say what answer would let a learner skip ahead and what you would do if they could not give it.",
-            guidance: "A strong answer covers these points.\n\n- Example 1 shows all three steps. Example 2 leaves step 3 blank. Example 3 leaves steps 2 and 3 blank. Example 4 leaves all three.\n- Each example uses a new case but the same method, so learners cannot copy the earlier answer.\n- The first-step check asks for the first step only, on a case they have not seen.\n- The decision depends on what the learner does, not on a fixed date or on how confident they feel.\n\nFor example, scaling a recipe has three steps: divide the new number of servings by the old one, multiply each quantity by the result, then round to an amount you can measure. Example 1 works all three steps for going from 4 servings to 6, starting with 6 ÷ 4 = 1.5. Example 2 goes from 2 to 5 and leaves the rounding. Example 3 goes from 6 to 9 and leaves the multiplying and rounding. Example 4 goes from 8 to 6 with nothing worked.\n\nThe check could be: \"A recipe serves 5 and you need 8. What do you work out first?\" A learner who quickly writes 8 ÷ 5 can go to example 4. A learner who writes 5 ÷ 8, or is not sure, works through examples 2 and 3 with support.",
+            guidance: "A strong answer covers these points.\n\n- Example 1 shows all three steps. Example 2 leaves step 3 blank. Example 3 leaves steps 2 and 3 blank. Example 4 leaves all three.\n- Each example uses a new case but the same method, so learners cannot copy the earlier answer.\n- The first-step check asks for the first step only, on a case they have not seen.\n- The decision depends on what the learner does, not on a fixed date or on how confident they feel.\n\nFor example, scaling a recipe has three steps: divide the new number of servings by the old one, multiply each quantity by the result, then round to an amount you can measure. Example 1 works all three steps for going from 4 servings to 6, starting with 6 ÷ 4 = 1.5. Example 2 goes from 2 to 5 and leaves the rounding. Example 3 goes from 5 to 6 and leaves the multiplying and rounding. Example 4 goes from 8 to 6 with nothing worked.\n\nThe check could be: \"A recipe serves 5 and you need 8. What do you work out first?\" A learner who quickly writes 8 ÷ 5 can go to example 4. A learner who writes 5 ÷ 8, or is not sure, works through examples 2 and 3 with support.",
           },
           check: [
             {
@@ -2555,16 +2555,16 @@ Finish with a short write-up that labels the main claims you relied on as **Esta
         prompt: "Which advice is best supported by this course?",
         options: [
           "Keep the phone in view but silenced, which research shows removes the cost of distraction",
-          "Add short background trivia videos between topics, so she stays alert and interested for longer",
-          "Batch messages into planned breaks; moving the phone away may also help, but that is contested",
-          "Keep her habits, since people who grew up with phones learn to multitask at little cost",
+          "Answer each message at once, so that unread ones stop taking up her working memory",
+          "Batch messages into planned breaks; moving the phone away may help, but that is contested",
+          "Keep the apps open but answer only short messages, since brief replies carry no switch cost",
         ],
         answer: 2,
         feedback: [
           "The mere-presence effect is contested, and nothing removes all switch costs.",
-          "Extra irrelevant material competes for attention.",
+          "Each reply is another switch away from revision, so this keeps the cost she needs to cut.",
           "Correct: switch costs are established, and the advice is honest about the contested phone finding.",
-          "There is no good evidence that any group multitasks without cost.",
+          "The cost comes from switching tasks, so even a brief reply carries one.",
         ],
         explain: "Task switching has established costs (Monsell, 2003). Batching messages reduces switches; the phone-presence finding (Ward et al., 2017) should be presented as contested.",
       },

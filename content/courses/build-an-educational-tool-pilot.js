@@ -1426,14 +1426,14 @@ function scoreRisks(risks) {
             options: [
               "A pilot is time-boxed and designed to answer specific questions that lead to a decision",
               "A pilot is a launch to a smaller number of schools",
-              "A pilot does not need to follow privacy law",
+              "A pilot can leave its privacy checks until the full launch, because few pupils take part",
               "A pilot is for free tools, while a launch is for paid ones",
             ],
             answer: 0,
             feedback: [
               "Correct: the defined end, the questions and the decision are what make it a pilot.",
               "A small launch is still a launch; a pilot is defined by its questions and its decision.",
-              "Privacy law applies to any processing of real people's data.",
+              "Privacy law applies to any processing of real people's data, however few people are involved.",
               "Paid and free tools can both be piloted.",
             ],
             explain: "A pilot is a bounded learning exercise that ends in a decision, not just a small launch.",
@@ -2280,7 +2280,8 @@ The exercise also uses a synchronous \`send\`. A real send is asynchronous: make
 A class code identifies a class. It must never, on its own, give access to results.
 
 - Teachers sign in before they see any summary.
-- Pupils sign in with the class code plus a private **joining code**, or with the school's single sign-on. The teacher gives each pupil a printed card with their joining code.
+- Pupils sign in with the class code plus a private **joining code**. The teacher gives each pupil a printed card with their joining code.
+- A school's single sign-on is another route, but it sends the server an account identifier for each pupil. If you use it, map that identifier to the \`learnerId\` on the server, and add it to your data inventory, DPIA and data model.
 - The server works out the pseudonymous \`learnerId\` from that sign-in. It never trusts a \`learnerId\` sent by the browser, so a pupil can write only their own answers.
 - On every request, the server checks which class the caller may write to or read.
 - Limit repeated attempts, so that codes cannot be guessed.
@@ -3045,6 +3046,25 @@ function summarise(attempts, items) {
             prompt: "A server that stores an event once no matter how many times the same event id is received is said to be ____.",
             accept: ["idempotent", "idempotence"],
             explain: "Idempotent processing makes client retries safe.",
+          },
+          {
+            type: "scenario",
+            scenario: "A teacher of class 7A is signed in. She edits the address in her browser so that it asks for the summary of class 7B, which she does not teach.",
+            prompt: "What should happen?",
+            options: [
+              "The server returns the summary, because the class code in the address is valid",
+              "The server checks which classes she teaches and refuses the request",
+              "The browser compares the class codes and hides the summary if they differ",
+              "The server returns the summary, because she has signed in as a teacher",
+            ],
+            answer: 1,
+            feedback: [
+              "A class code identifies a class. It must never give access to results on its own.",
+              "Correct: the server checks on every request which class the caller may read.",
+              "By then the data has already reached her browser. The check belongs on the server.",
+              "Signing in shows who she is, not which classes she may see.",
+            ],
+            explain: "The server decides access on every request, from the signed-in user, not from anything the browser sends.",
           },
           {
             type: "multi",
@@ -6464,10 +6484,10 @@ Use synthetic identifiers such as \`learner-0042\` everywhere. Never collect rea
         scenario: "A founder asks you to \"pilot our AI essay-feedback tool in three schools to prove it raises grades\".",
         prompt: "Which response reflects the course?",
         options: [
-          "Agree, and choose the three schools most excited about AI",
+          "Agree, and choose the three schools most excited about AI, so that the tool is well used",
           "Decline, because AI tools are too risky to pilot with pupils",
-          "Start with discovery to confirm the problem, frame pilot questions about feasibility and early promise, and explain that a small pilot cannot prove an effect on grades",
-          "Agree, and measure grades before and after in the three schools",
+          "Confirm the problem first, and test feasibility and early promise, not proof of impact",
+          "Agree, and measure grades before and after in the three schools to show the effect",
         ],
         answer: 2,
         feedback: [
@@ -6639,10 +6659,10 @@ Use synthetic identifiers such as \`learner-0042\` everywhere. Never collect rea
         scenario: "The pilot decision is no-go. The tool's hosting is still running and its database still holds pseudonymous records from three schools.",
         prompt: "What should the team do?",
         options: [
-          "Carry out the exit plan: tell participants, return or delete data as the contracts require, close access and hosting, and confirm in writing",
-          "Keep the database in case the project restarts",
-          "Delete the code repository but leave the database",
-          "Wait for the school to request deletion",
+          "Carry out the exit plan: tell participants, return or delete data, and close hosting",
+          "Keep the database on secure hosting, in case the project restarts with the same schools",
+          "Delete the code repository and close pupil sign-in, but leave the database in place",
+          "Wait for each school to request deletion, since the schools decide what happens to data",
         ],
         answer: 0,
         feedback: [

@@ -2220,7 +2220,7 @@ Worked example (shortened): writing FAQ entries (thanks line on the entry); revi
               prompt: "What is the main risk, and what would you suggest instead?",
               options: [
                 "Little risk: public rankings motivate members to contribute more, and many communities use them",
-                "It rewards many small edits over careful work and ranks people; use specific thanks lines, change notes and a contributors page that includes reviewers and testers",
+                "It rewards many small edits over careful work; thank specific contributions instead",
                 "It leaves out reviewers; count review comments as edits too",
                 "It should count words written rather than edits",
               ],
@@ -4173,7 +4173,7 @@ Use the templates from the lessons as starting points, but adapt everything to y
           "Correct: the last-reviewed date shows when someone confirmed the whole page.",
           "An edit can change one line and leave the rest out of date.",
           "The dates mean different things. For the guide edited yesterday, the last full check was 18 months ago.",
-          "Small edits don't undo a review. The guide reviewed last month was checked in full, and after its spring edit.",
+          "Small edits don't automatically undo a review. The guide reviewed last month had its whole page checked recently.",
         ],
         explain: "A last-reviewed date tells readers how far to trust a page; a last-edited date does not.",
       },

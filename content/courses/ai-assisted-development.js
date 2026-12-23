@@ -347,7 +347,7 @@ function load() {
               scenario: "An assistant suggests `import { useFormStatus } from \"some-ui-lib\"` and says it is \"the standard way\" to track form submission. Your project already has some-ui-lib installed.",
               prompt: "What is the most reliable next step?",
               options: [
-                "Check the installed version of some-ui-lib and its documentation for that function",
+                "Check the documentation for your installed version of some-ui-lib",
                 "Accept it: the assistant called it standard",
                 "Ask the assistant whether it is sure, and accept it if it says yes",
                 "Search for a blog post that uses the same import",
@@ -507,7 +507,7 @@ Knowing when to stop and verify is a core development skill. It doesn't mean the
             scenario: "A teammate pastes a 400-line generated module into the project. It compiles and the main page loads. They ask you to approve it today.",
             prompt: "What is the most responsible response?",
             options: [
-              "Ask for smaller changes, each with a requirement and test notes, then review them",
+              "Ask for smaller changes, each with a requirement and test notes",
               "Approve it because it compiles",
               "Reject all AI-generated code on principle",
               "Approve it and plan to fix problems if users report them",
@@ -705,7 +705,7 @@ Assistants are good at spotting missing cases in requirements you have written. 
               type: "single",
               prompt: "Which is the most useful acceptance criterion for the story \"As a student, I want to mark a task complete so that my list shows only what is left\"?",
               options: [
-                "Given an incomplete task, when I tick its checkbox, then it shows as complete and leaves the \"Remaining\" filter",
+                "Given an incomplete task, when I tick its checkbox, then it leaves the \"Remaining\" filter",
                 "Completing tasks should feel quick and work well on phones",
                 "Use a checkbox element styled with the brand colours",
                 "The complete feature is implemented with a change event listener on each checkbox",
@@ -1315,7 +1315,7 @@ Weak answers say "it's broken" or ask for a full rewrite.`,
               type: "single",
               prompt: "A generated fix didn't work. You have no new information. What is the best next step?",
               options: [
-                "Gather evidence first: run it, read errors and narrow down the failing input",
+                "Run it, read the errors and narrow down the failing input",
                 "Press regenerate until a version seems to work",
                 "Ask for the whole file to be rewritten from scratch",
                 "Paste the whole file again and ask for a different approach",
@@ -1571,7 +1571,7 @@ Revisit when: users need their tasks on more than one device.
               scenario: "For a single-user habit tracker with no secrets, an assistant recommends a framework with a build pipeline, a separate API server, a container setup and a managed database.",
               prompt: "What is the best response?",
               options: [
-                "Ask for the simplest stack that meets the requirements, and what would justify each extra layer",
+                "Ask for the simplest stack that meets the actual requirements",
                 "Accept it, since a bigger stack is more professional",
                 "Accept it but skip the database to save time",
                 "Ask for an even more scalable architecture in case the app becomes popular",
@@ -1831,15 +1831,18 @@ Here is a sketch of a server endpoint using Express, a popular Node.js framework
 \`\`\`javascript
 app.post("/api/tasks", async (req, res) => {
   const title = String(req.body?.title ?? "").trim();
-  if (title === "" || title.length > 100) {
-    return res.status(400).json({ error: "Title must be 1 to 100 characters" });
+  if (title === "") {
+    return res.status(400).json({ error: "Title is required" });
+  }
+  if (title.length > 100) {
+    return res.status(400).json({ error: "Title must be 100 characters or fewer" });
   }
   const task = await tasksDb.create({ title, ownerId: req.user.id });
   res.status(201).json(task);
 });
 \`\`\`
 
-Two details matter. The server repeats the validation rules from the spec. And the owner comes from the authenticated session (\`req.user.id\`), never from a value in the request body that a user could change.
+Two details matter. The server repeats the validation rules and messages from the spec. And the owner comes from the authenticated session (\`req.user.id\`), never from a value in the request body that a user could change.
 
 ## Calling the API from the browser
 
@@ -2085,7 +2088,7 @@ Use a well-maintained library or a hosted identity provider, and follow its docu
             scenario: "TaskFlow users now ask to share a list with a flatmate, so both can add and complete tasks from their own phones.",
             prompt: "What does this requirement change about the stack?",
             options: [
-              "It needs shared storage on a server or hosted service, plus authentication and authorization",
+              "It needs hosted shared storage, plus authentication and authorization",
               "Nothing; localStorage can be shared with a link",
               "Just the CSS needs to change, so the layout works on phones",
               "It needs a front-end framework, but no server",
@@ -2367,7 +2370,7 @@ console.log(results.join(","), tasks.length, tasks[0]);`,
               type: "single",
               prompt: "Why does the generated handler call `event.preventDefault()` on the form's submit event?",
               options: [
-                "To stop the browser's default form submission, which would reload the page",
+                "To stop the form submission from reloading the page",
                 "To prevent users from typing invalid titles",
                 "To stop other scripts from reading the input",
                 "To make the button keyboard accessible",
@@ -2569,7 +2572,7 @@ When a diff contains unexpected changes, you don't have to accept or reject the 
               scenario: "A generated change renames the localStorage key the app uses. You test in a private browser window and everything works.",
               prompt: "What will existing users most likely experience after the update?",
               options: [
-                "Their saved tasks seem to vanish, because the app now reads a different, empty key",
+                "Their saved tasks seem to vanish, as the app reads a new key",
                 "Nothing; browsers migrate renamed keys automatically",
                 "Their tasks are duplicated",
                 "The app refuses to load",
@@ -3053,7 +3056,7 @@ Before changing anything, write down a hypothesis that explains **both** symptom
               type: "single",
               prompt: "A user reports \"the app is broken\". What is the most useful first step?",
               options: [
-                "Find exact steps that reproduce the problem, with expected and actual results",
+                "Find steps that reproduce it, with expected and actual results",
                 "Ask the assistant to rewrite the app",
                 "Wrap the main function in try/catch so errors stop appearing",
                 "Redeploy and see if it happens again",
@@ -4134,7 +4137,7 @@ Vague plans ("learn more", "use AI less") are hard to act on. Specific ones get 
               scenario: "Your assistant is unavailable for the afternoon, and a bug appears in TaskFlow's filter feature.",
               prompt: "What does an independent developer do?",
               options: [
-                "Reproduce the bug, read the code and stack trace, test a hypothesis, check the docs",
+                "Reproduce the bug, read the stack trace and test a hypothesis",
                 "Ask a different AI tool to rewrite the filter function",
                 "Revert the commits from the past week until the bug disappears",
                 "Wrap the filter code in a try/catch that hides the error",

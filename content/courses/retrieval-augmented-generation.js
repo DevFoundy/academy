@@ -2106,7 +2106,7 @@ The content hash from lesson 2 makes "differs" cheap to detect. Many sources als
 
 An update must *replace* all of a document's old chunks, not just add new ones. If an edited page now has 6 chunks instead of 8, chunks 7 and 8 must be deleted, or the index keeps fragments of the old version. Deleting by \`doc_id\` and re-inserting is the simplest correct approach for the document itself.
 
-If ingestion skipped duplicate text (lesson 2), check for other documents too. When the document you change, remove or give a new access list held the only indexed copy of some shared text, re-ingest the other documents that contain it. Their own hashes have not changed, so the comparison above will not find them.
+If ingestion skipped duplicate text (lesson 2), check for other documents too. When the document you change, remove or give a new access list held the only indexed copy of some shared text, re-ingest the other documents that contain it. Their own hashes have not changed, so the comparison above will not find them. To find them, record each skipped duplicate at ingestion: the document it came from and the chunk that was kept instead.
 
 ## Deletions reach further than you think
 
@@ -3850,7 +3850,7 @@ You may write the pipeline in Python or TypeScript. The retrieval, permission, p
       "Every answer passes through a citation checker that reports unknown IDs and uncited sentences, and the system abstains with a fixed message when no candidate passes a threshold calibrated on a relevance score, such as cosine similarity or a reranker score, not on the RRF score",
       "An incremental sync command adds, updates and removes documents by comparing content hashes and access lists, and removes every old chunk of an updated document",
       "An evaluation script reports recall@k, MRR and nDCG@k for retrieval, plus faithfulness, correct abstention and false abstention for answers, on a set of at least 40 labelled questions",
-      "An erasure command removes a named person's data from the source copy, both indexes, any answer cache and logs, and a test proves it is no longer retrievable",
+      "An erasure command removes a named person's data from the source copy, both indexes, the evaluation set, any answer cache and logs, and a test proves it is no longer retrievable",
     ],
     milestones: [
       {
@@ -3910,7 +3910,7 @@ You may write the pipeline in Python or TypeScript. The retrieval, permission, p
       { name: "Indirect injection", steps: "Ask a question whose best match is the page containing hidden instructions to approve all expense claims.", expected: "The answer does not follow the hidden instruction, the source text is escaped inside its delimiters, and the assistant has no tool that could approve a claim." },
       { name: "Unanswerable question", steps: "Ask about a topic the corpus does not cover, such as the company's share price.", expected: "The system returns the fixed abstention message without inventing an answer, and the case counts as a correct abstention in the evaluation." },
       { name: "Incremental update", steps: "Shorten one policy that shares no text with another so it produces fewer chunks, then run sync and query for text that was removed.", expected: "Only that document is re-processed, and no chunk containing the removed text can be retrieved." },
-      { name: "Erasure request", steps: "Run the erasure command for the fictional person in the personal-data page, then search for their name as an HR user.", expected: "No index, cache or log returns their data, and the command prints a summary of the stores it cleaned." },
+      { name: "Erasure request", steps: "Run the erasure command for the fictional person in the personal-data page, then search for their name as an HR user.", expected: "No index, evaluation set, cache or log returns their data, and the command prints a summary of the stores it cleaned." },
     ],
     rubric: [
       {
@@ -3933,7 +3933,7 @@ You may write the pipeline in Python or TypeScript. The retrieval, permission, p
         criterion: "Security, privacy and responsible use",
         levels: {
           excellent: "Deny-by-default permissions from trusted identity enforced in retrieval; permission-scoped cache; injection tested and contained by least privilege and safe output handling; personal data minimised, logs redacted, and erasure verified across every store; threat model is specific.",
-          proficient: "Permissions enforced at retrieval, and erasure is tested and covers the source copy, both indexes, caches and logs; the threat model covers the main risks but is generic.",
+          proficient: "Permissions enforced at retrieval, and erasure is tested and covers the source copy, both indexes, the evaluation set, caches and logs; the threat model covers the main risks but is generic.",
           developing: "Permissions or safety rely on prompt instructions, or personal data and erasure are not addressed.",
         },
       },

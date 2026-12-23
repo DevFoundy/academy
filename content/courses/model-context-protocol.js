@@ -932,6 +932,8 @@ When the Inspector shows your tools and calls one, three things happen:
 
 In the exercise you will write a small version of this dispatcher yourself, as pure functions, and follow the specification for unknown tools. Knowing what the SDK does makes its behaviour, and its error messages, much easier to reason about.
 
+Try it on your own machine: start the server with the Inspector and call \`add\`. Then give \`b\` a default of 0, restart the server and list the tools again. Check that \`b\` has left the \`required\` list.
+
 :::warning stdout belongs to the protocol
 A stdio server speaks JSON-RPC on standard output. Never \`print()\` debugging output in a stdio server; log with the standard \`logging\` module, which writes to standard error by default. The current Python SDK diverts most stray prints while it is serving, but some can still reach the protocol stream, and other servers have no such safety net.
 :::`,
@@ -4267,9 +4269,9 @@ Treat ticket text as untrusted: customers can write anything, including instruct
       },
       {
         type: "fill",
-        prompt: "A server implements only 2026-07-28. A tools/call arrives with MCP-Protocol-Version: 2027-01-01, and Mcp-Method and Mcp-Name that match the body. Its _meta has the same version, 2027-01-01, and empty clientCapabilities. The tool needs no client capability. The server returns HTTP 400 with JSON-RPC error code ____.",
-        accept: ["-32022", "32022"],
-        explain: "The headers agree with the body, so this is not HeaderMismatch (-32020), and no capability is missing (-32021). The server doesn't implement the requested version: -32022, UnsupportedProtocolVersion.",
+        prompt: "A server implements only 2026-07-28. A tools/call arrives with MCP-Protocol-Version: 2026-07-28, and Mcp-Method and Mcp-Name that match the body. Its _meta has the same version and empty clientCapabilities. The tool must ask the user a question through elicitation. The server returns HTTP 400 with JSON-RPC error code ____.",
+        accept: ["-32021", "32021"],
+        explain: "The headers agree with the body, so this is not HeaderMismatch (-32020), and the version is supported, so it is not -32022. The client did not declare the elicitation capability that the tool needs: -32021, MissingRequiredClientCapability.",
       },
       {
         type: "multi",

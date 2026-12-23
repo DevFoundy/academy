@@ -1316,7 +1316,7 @@ Training repeatedly changes the weights. Once training stops, the weights are fr
             lab: "neural",
             title: "Train a tiny neural network",
             prompt: "This lab trains a small neural network to separate two classes of 2D points, live in your browser. Watch the error fall and the decision boundary bend as gradient descent adjusts the weights. Then use the trained network for inference on new points.",
-            task: "1. Keep the Circle dataset, press Train, and watch the loss in the stats list and the loss line: note how quickly it falls at first and how it levels off. Press Pause to stop.\n2. Add a few test points, by clicking the plot or by typing x and y values and pressing \"Add test point\", and confirm that the boundary and the epoch count don't change, because inference does not change the weights.\n3. Choose the XOR dataset. Reset the weights and train with 2 hidden neurons, then with 8, and compare the final accuracy.\n4. Set the learning rate to 4, reset the weights, train, and describe the loss line.\n5. Every network in this lab has a hidden layer. Minsky and Papert's point (Lessons 1.3 and 3.1) is about networks with none, which draw one straight boundary and cannot solve XOR. Each hidden neuron adds one edge that the boundary can use. Two edges allow more than a single straight line, but they are still too few to separate the four quadrants of points here. Use this to explain in your own words why the 2-neuron network fell short in step 3, why 8 neurons did better, and why a network with no hidden layer would be more limited than either.",
+            task: "1. Keep the Circle dataset, press Train, and watch the loss in the stats list and the loss line: note how quickly it falls at first and how it levels off. Press Pause to stop.\n2. Add a few test points, by clicking the plot or by typing x and y values and pressing \"Add test point\", and confirm that the boundary and the epoch count don't change, because inference does not change the weights.\n3. Choose the XOR dataset. Reset the weights and train with 2 hidden neurons, then with 8, and compare the final accuracy.\n4. Set the learning rate to 4, reset the weights, train, and describe the loss line.\n5. Every network in this lab has a hidden layer. Minsky and Papert's point (Lessons 1.3 and 3.1) is about networks with none, which draw one straight boundary and cannot solve XOR. Each hidden neuron adds one edge that the boundary can use. Two edges would be enough to outline the four quadrants, but the output neuron can only add up the hidden neurons' signals. Adding two signals cannot express \"on the same side of both edges, or on opposite sides\". More neurons give it more pieces to add up. Use this to explain in your own words why the 2-neuron network fell short in step 3, why 8 neurons did better, and why a network with no hidden layer would be more limited than either.",
           },
           check: [
             {
@@ -2243,7 +2243,7 @@ Generated text has no single label to match, so you can't score it automatically
 
 :::example Worked example: a staff handbook assistant
 1. **Choose the sample.** Collect 50 real staff questions. Include common ones, rare ones and some the handbook doesn't answer. Keep them apart from any questions used to write or adjust the instructions.
-2. **Write the criteria first.** An output passes only if it is correct, the cited passage supports it, and it says so when the handbook has no answer.
+2. **Write the criteria first.** A question the handbook answers passes only if the output is correct and the cited passage supports it. A question it doesn't answer passes only if the output says so.
 3. **Judge and count.** A named person who knows the handbook marks each output pass or fail. If 43 of 50 pass, the share judged correct is 43 ÷ 50 = 86%.
 4. **Compare.** Set that against the target you chose beforehand and against the current process judged in the same way.
 5. **Read the failures.** Sort the 7 failures into retrieval misses, bad sources and unfaithful answers, because each needs a different fix.
@@ -2374,14 +2374,14 @@ Frameworks such as the [NIST AI Risk Management Framework](https://www.nist.gov/
                 "Other features, such as job title or shopping patterns, can act as proxies for gender",
                 "The labels come from past decisions, which may themselves have been biased",
                 "Women may be under-represented in the historical data, so the model is less accurate for them",
-                "With one feature fewer, the model makes more errors for men and women alike",
+                "With one feature fewer, the model leans on chance patterns that happen to differ by gender",
               ],
               answers: [0, 1, 2],
               feedback: [
                 "Yes: correlated features can carry the same information indirectly.",
                 "Yes: imitating biased past decisions reproduces them.",
                 "Yes: less data usually means higher error rates for that group.",
-                "No: extra errors shared equally would not explain a difference between men and women. The difference comes from proxies, biased labels and under-representation.",
+                "No: chance patterns would come and go between samples, not produce a lasting difference. That comes from proxies, biased labels and under-representation.",
               ],
               explain: "Bias can flow through proxies, biased labels and under-representation, so removing a sensitive column is not enough. Measure outcomes per group.",
             },

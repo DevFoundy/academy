@@ -3647,8 +3647,8 @@ You are writing for two readers: the workshop lead, who will approve the design,
       {
         criterion: "Practice design",
         levels: {
-          excellent: "Every outcome's last practice matches the summative conditions; spaced retrieval appears for at least one outcome; every formative check names who acts on the result and what they do.",
-          proficient: "Every outcome's last practice matches the summative conditions, but spaced retrieval is missing or one or two formative checks do not name who acts.",
+          excellent: "Every outcome's last practice matches the summative conditions; fading is planned for at least two outcomes; spaced retrieval appears for at least one outcome; every formative check names who acts on the result and what they do.",
+          proficient: "Every outcome's last practice matches the summative conditions, but fading is planned for fewer than two outcomes, spaced retrieval is missing, or one or two formative checks do not name who acts.",
           developing: "Practice is mostly watching or recall, an outcome's last practice does not match the summative conditions, a formative check is missing, or three or more checks do not name who acts.",
         },
       },

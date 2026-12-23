@@ -659,16 +659,16 @@ Standard SQL and PostgreSQL reject a \`SELECT\` alias in \`WHERE\`, because \`WH
             type: "code",
             language: "sql",
             dataset: "shop",
-            title: "Fix the writing-gifts filter",
-            prompt: `The shop wants a list of low-cost writing gifts: products in the **Pens** or **Notebooks** category that cost **less than 20**.
+            title: "Fix the reorder filter",
+            prompt: `The shop wants a reorder list: products in the **Notebooks** or **Accessories** category with **fewer than 40 in stock**.
 
-The starter query runs, but it returns an item that breaks the price limit. Fix it so it returns the \`name\` and \`price\` of exactly the right products.`,
-            starter: "SELECT name, price\nFROM products\nWHERE category = 'Pens' OR category = 'Notebooks' AND price < 20;",
-            solution: "SELECT name, price FROM products WHERE (category = 'Pens' OR category = 'Notebooks') AND price < 20;",
+The starter query runs, but it returns an item that breaks the stock limit. Fix it so it returns the \`name\` and \`stock\` of exactly the right products.`,
+            starter: "SELECT name, stock\nFROM products\nWHERE category = 'Notebooks' OR category = 'Accessories' AND stock < 40;",
+            solution: "SELECT name, stock FROM products WHERE (category = 'Notebooks' OR category = 'Accessories') AND stock < 40;",
             hints: [
               "Run the starter and find the row that should not be there. Why did it qualify?",
               "AND is applied before OR. Which conditions should be grouped together?",
-              "Wrap the two category tests in parentheses, or use category IN ('Pens', 'Notebooks').",
+              "Wrap the two category tests in parentheses, or use category IN ('Notebooks', 'Accessories').",
             ],
           },
           check: [

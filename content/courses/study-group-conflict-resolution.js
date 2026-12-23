@@ -2380,7 +2380,11 @@ The rung you start on depends on three things:
 - **Repetition.** Is this the first time, or a pattern after earlier nudges and warnings?
 - **Impact.** Who was affected and how much? A comment that drove a newcomer away has more impact than one that two old friends laughed off.
 
-Most cases start at the bottom. But a ladder is not a staircase that everyone must climb step by step. Some behaviour goes straight to removal: threats, hate speech, sharing someone's private information, or anything else that puts another person at risk of harm. Pass the concern to your designated contact at the same time. A member who seems to be at risk themselves is not a moderation case: go straight to your designated contact.
+Most cases start at the bottom. But a ladder is not a staircase that everyone must climb step by step. Some behaviour goes straight to removal: threats, hate speech, sharing someone's private information on purpose or in a way that puts them in danger, or anything else that puts another person at risk of harm. Hide the content and pause the person's posting at once, while two people confirm the removal, and pass the concern to your designated contact at the same time.
+
+A careless or minor breach of privacy is different, such as pasting a sign-up list that shows a member's email address. Still hide it at once and tell the person affected. Then choose the rung by severity, repetition and impact, often a nudge or a warning.
+
+A member who seems to be at risk themselves is not a moderation case. If they are in immediate danger, call emergency services first. Then go straight to your designated contact.
 
 ## Moderating content and moderating people
 
@@ -2401,7 +2405,7 @@ Keep it short and avoid lecturing. The aim is that the member understands, not t
 :::example Illustrative scenario: the beginners' forum
 A fictional open-source project runs a discussion forum where beginners ask questions about contributing. Moderators Paulo and Nadia use a written ladder.
 
-A new member, Jae-won, replies to a beginner's question with "Read the docs before wasting everyone's time." Paulo sends a nudge: "Hi Jae-won, thanks for helping out. Our guidelines ask for patient answers, especially for beginners. A link to the right page of the docs would be really helpful." Jae-won apologises. Two weeks later a different member, Lars, posts the same kind of reply for the third time after two nudges. Nadia sends a warning naming the guideline and explaining that a further instance will mean a one-week timeout. In the same month, someone posts another member's home address. Nadia hides the post immediately, a content action any moderator can take, and passes the incident to the project's designated contact. Within the hour she and Paulo agree together to remove the poster, without working up the ladder.
+A new member, Jae-won, replies to a beginner's question with "Read the docs before wasting everyone's time." Paulo sends a nudge: "Hi Jae-won, thanks for helping out. Our guidelines ask for patient answers, especially for beginners. A link to the right page of the docs would be really helpful." Jae-won apologises. Two weeks later a different member, Lars, posts the same kind of reply for the third time after two nudges. Nadia sends a warning naming the guideline and explaining that a further instance will mean a one-week timeout. In the same month, someone posts another member's home address to frighten them. Nadia hides the post immediately, a content action any moderator can take, and passes the incident to the project's designated contact. Within the hour she and Paulo agree together to remove the poster, without working up the ladder.
 :::
 
 ## Template: moderation ladder and message
@@ -2415,8 +2419,13 @@ Warning   | Repeated minor issue, or one serious issue | Any moderator     | Inc
 Timeout   | Continues after warning, or needs a pause  | Two moderators    | Incident note
 Removal   | Serious harm, or continues after timeout   | [Lead + one other]| Incident note
 Straight to removal, and tell [designated contact]: threats, hate speech,
-sharing private information, anything else that puts another person at risk.
-Member at risk themselves: no rung. Tell [designated contact].
+sharing private information on purpose or in a way that puts someone in
+danger, anything else that puts another person at risk. Hide the content and
+pause their posting while two people confirm.
+Careless or minor privacy breach: hide it, tell the person affected, then
+choose the rung by severity, repetition and impact.
+Member at risk themselves: no rung. Immediate danger: call [emergency number]
+first. Then tell [designated contact].
 
 Message template:
 "Hi [name]. On [date], [observation]. Our guidelines ask [guideline].
@@ -2445,13 +2454,13 @@ Use a written ladder of nudge, warning, timeout and removal. Start where severit
               { text: "A member posts a meme in the channel reserved for exam questions", category: "Nudge" },
               { text: "A member calls another member \"an idiot\" in a heated thread, for the first time", category: "Warning" },
               { text: "A member continues posting insults the day after receiving a warning for the same thing", category: "Timeout" },
-              { text: "A member posts another member's phone number and home address", category: "Removal and escalate" },
+              { text: "A member posts another member's phone number and home address to get back at them", category: "Removal and escalate" },
               { text: "A new member shares a full answer to an assessed assignment, apparently unaware of the rule (the moderator has already hidden the post)", category: "Nudge" },
               { text: "A member sends threatening messages to another member", category: "Removal and escalate" },
               { text: "A member who has had two nudges about sarcastic replies to beginners does it again", category: "Warning" },
             ],
             explain:
-              "Minor first slips get a nudge; repeated minor problems or a single more serious one get a warning; continuing after a warning leads to a timeout. Threats and sharing private information go straight to removal, with the designated contact informed. Where content keeps causing harm, such as a shared answer others could copy, pair the people action with a content action: hide the post, then nudge.",
+              "Minor first slips get a nudge; repeated minor problems or a single more serious one get a warning; continuing after a warning leads to a timeout. Threats, and sharing private information on purpose or in a way that puts someone in danger, go straight to removal, with the designated contact informed. A careless or minor privacy breach is hidden at once, then judged by severity, repetition and impact. Where content keeps causing harm, such as a shared answer others could copy, pair the people action with a content action: hide the post, then nudge.",
           },
           check: [
             {
@@ -2485,17 +2494,17 @@ Use a written ladder of nudge, warning, timeout and removal. Start where severit
               ],
               answer: 2,
               feedback: [
-                "Sharing private information is serious. A nudge leaves the information visible and underreacts.",
+                "Sharing private information to mock someone is serious. A nudge leaves the information visible and underreacts.",
                 "Waiting leaves the private information exposed and puts the member at risk.",
                 "Correct: use a content tool to stop the immediate harm, then act on the behaviour and escalate, because this can put someone at risk.",
                 "A public reply leaves the information visible and adds an audience.",
               ],
-              explain: "Stop immediate harm with content tools first, then respond to the behaviour. Sharing private information goes straight to removal.",
+              explain: "Stop immediate harm with content tools first, then respond to the behaviour. The sarcastic comment suggests this was deliberate, and deliberate sharing goes straight to removal. A careless or minor slip would still be hidden at once, then given a proportionate rung.",
             },
           ],
           takeaways: [
             "A moderation ladder of nudge, warning, timeout and removal makes responses proportionate and predictable.",
-            "Choose the starting rung by severity, repetition and impact; threats and doxxing go straight to removal, with the designated contact told.",
+            "Choose the starting rung by severity, repetition and impact; threats and deliberate or dangerous sharing of private information go straight to removal, with the designated contact told. A careless or minor breach gets a proportionate rung.",
             "Communicate actions privately where possible, naming the behaviour, guideline, action, next steps and how to appeal.",
           ],
           resources: [
@@ -2819,7 +2828,7 @@ Counter the bystander effect with easy reporting, named responsibility and simpl
               "Correct: a repeated problem after a nudge, now including a personal insult, calls for a clear, recorded warning.",
               "Repeating the lightest rung is too little: a nudge has already been tried, and this time the comment is a personal insult. A second nudge tells him nothing has changed.",
               "This skips a rung. A timeout is for behaviour that continues after a warning, or for a serious incident, and he has not yet had a warning.",
-              "Agreeing it in pairs doesn't make it proportionate. A rude remark is not the serious harm, such as threats or sharing private information, that justifies going straight to removal.",
+              "Agreeing it in pairs doesn't make it proportionate. A rude remark is not the serious harm, such as threats or deliberately sharing private information, that justifies going straight to removal.",
             ],
             explain: "Choose the rung by severity, repetition and impact. A repeated problem after a nudge, or a personal insult, gets a warning; a timeout follows if it continues.",
           },

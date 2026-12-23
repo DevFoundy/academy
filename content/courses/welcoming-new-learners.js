@@ -2777,7 +2777,7 @@ Keep your kit in a format your community can actually use, such as a shared docu
       {
         type: "scenario",
         scenario:
-          "Late one evening, a member posts in your community's public group chat: \"Honestly, I don't see the point any more. Nobody would notice if I just disappeared.\" A few people react with an emoji, but nobody replies. You are one of the community's buddies.",
+          "Your community is for adults only. Late one evening, a member posts in its public group chat: \"Honestly, I don't see the point any more. Nobody would notice if I just disappeared.\" A few people react with an emoji, but nobody replies. You are one of the community's buddies.",
         prompt: "What should you do?",
         options: [
           "Reply in the public chat so that everyone can see the community cares, then wait to see whether they answer there",

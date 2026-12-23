@@ -1700,7 +1700,7 @@ In the first call the work is 2 days, 10 hours and 1 minute late, which rounds u
 \`Math.floor\` on the deduction means a 25-point item one day late loses 1 point (5% of 25 is 1.25, rounded down), which resolves the ambiguity in the learner's favour. Rounding the deduction up would cost 2 points. Neither is wrong, but the choice must be deliberate, documented and the same for everyone. Doing the arithmetic in integers (\`maxPoints * percent / 100\` with whole-number percentages, rounded once) keeps the result reproducible.
 
 :::warning Common mistake
-Applying the penalty to the *displayed* percentage after weighting, or applying it twice: once when the mark is entered and again in the course calculation. Late penalties belong at exactly one point in the pipeline, on the item's points, before categories are calculated. Store both the raw mark and the penalised mark, so a successful appeal or extension can remove the penalty without re-marking.
+Applying the penalty to the *displayed* percentage after weighting, or applying it twice: once when the mark is entered and again in the course calculation. Late penalties belong at exactly one point in the pipeline, on the item's points, before categories are calculated. Store both the raw mark and the penalised mark, so a successful appeal or extension can remove the penalty without re-marking. In the \`grade_entries\` table, that means adding \`raw_points\`, \`submitted_at\` and \`extension_days\`, while \`points\` holds the penalised mark.
 :::
 
 ## Penalties and statuses
@@ -2596,7 +2596,7 @@ function applyTransition(record, action, actor, reason) {
 | \`at\` | When the change happened, in UTC |
 | \`actor\` | Who made it: a staff id, or a system id for automated changes such as a late-penalty recalculation |
 | \`itemId\`, \`learnerId\` | What it applied to |
-| \`oldValue\`, \`newValue\` | The value before and after, so the change can be understood without replaying everything |
+| \`oldValue\`, \`newValue\` | The mark before and after, or the status when there is no mark, such as \`excused\`, so the change can be understood without replaying everything |
 | \`reason\` | Why: required for every change to an existing mark |
 
 **Append-only** means entries are only ever added. No entry is edited or deleted, ever, including by administrators. A correction to a wrong correction is simply another entry.
@@ -2627,6 +2627,8 @@ function appendChange(log, change) {
 \`\`\`
 
 The first mark for \`learner-0042\` on Essay 1 (58) needs no reason, because there was nothing before it. Changing it to 63 requires one, and the entry stores 58 as \`oldValue\` automatically, so the caller cannot misreport the previous value. The function returns a new array, so even the in-memory log is never edited.
+
+A status change is logged the same way. If a learner's lab is excused and the approval is later withdrawn, the call passes \`"missing"\` as \`newValue\` with a reason, and the entry stores \`"excused"\` as \`oldValue\`.
 :::
 
 ## Enforcing it in the database
@@ -2640,10 +2642,14 @@ CREATE TABLE grade_changes (
   actor_id TEXT NOT NULL,
   item_id TEXT NOT NULL,
   learner_id TEXT NOT NULL,
+  old_status TEXT NOT NULL CHECK (old_status IN ('ungraded', 'graded', 'missing', 'excused', 'exempt')),
+  new_status TEXT NOT NULL CHECK (new_status IN ('ungraded', 'graded', 'missing', 'excused', 'exempt')),
   old_points INTEGER,
   new_points INTEGER,
   reason TEXT NOT NULL DEFAULT '',
-  CHECK (old_points IS NULL OR length(trim(reason)) > 0)
+  CHECK ((old_status = 'graded') = (old_points IS NOT NULL)),
+  CHECK ((new_status = 'graded') = (new_points IS NOT NULL)),
+  CHECK (old_status = 'ungraded' OR length(trim(reason)) > 0)
 ) STRICT;
 CREATE TRIGGER grade_changes_no_update BEFORE UPDATE ON grade_changes
 BEGIN
@@ -2662,9 +2668,9 @@ END;
 
 The third trigger matters because \`INSERT OR REPLACE\` with an existing \`seq\` removes the old row and writes a new one. By default, SQLite does not fire delete triggers for that removal, so the first two triggers would miss it.
 
-The table's CHECK mirrors \`appendChange\`: a first mark, where \`old_points\` is \`NULL\`, may have an empty reason, but a change to an existing mark is refused without one.
+The table keeps status and points in separate columns, so a change from excused to missing is recorded even though both \`old_points\` and \`new_points\` are \`NULL\`. The last CHECK mirrors \`appendChange\`: a first result, where \`old_status\` is \`ungraded\`, may have an empty reason, but a change to an existing mark or status is refused without one. To log workflow steps such as release in the same table, add \`old_state\` and \`new_state\` columns, and let that CHECK accept an empty reason when neither mark nor status changes.
 
-The current mark is then the \`new_points\` of the latest entry: \`SELECT new_points FROM grade_changes WHERE item_id = ? AND learner_id = ? ORDER BY seq DESC LIMIT 1\`. Many systems also keep a \`grade_entries\` table with the current value for fast reads, updated in the same transaction as the log insert, so the two can never disagree.
+The current result is then the \`new_status\` and \`new_points\` of the latest entry: \`SELECT new_status, new_points FROM grade_changes WHERE item_id = ? AND learner_id = ? ORDER BY seq DESC LIMIT 1\`. Many systems also keep a \`grade_entries\` table with the current value for fast reads, updated in the same transaction as the log insert, so the two can never disagree.
 
 :::warning Common mistake
 Logging only the new value. "Set to 63 by staff-017" tells you nothing about what was overwritten, and reconstructing it means replaying every earlier entry, assuming none are missing. Store old and new values in every entry.
@@ -2792,7 +2798,7 @@ function appendChange(log, change) {
             },
           ],
           takeaways: [
-            "Log every change with who, when, what, old value, new value and reason.",
+            "Log every change to a mark or status with who, when, what, old value, new value and reason.",
             "Never edit or delete log entries; correct mistakes by appending new ones.",
             "Enforce append-only in the database as well as in code, and protect the log with need-to-know access.",
           ],
@@ -5012,16 +5018,16 @@ Rereading your notes and mistaking familiarity for understanding. Recognising an
     title: "Gradebook prototype with a tested engine, workflow and audit log",
     brief: `A small (synthetic) college is replacing a spreadsheet gradebook for its course **CS101 Introduction to Programming**. Last term the spreadsheet treated an excused lab as zero for one learner, two tutors overwrote each other's marks, and a note containing a comma corrupted the registry upload. You have been asked to build a working prototype that shows how a gradebook should behave, and a grading policy that learners can check their grades against.
 
-The course has three weighted categories: **Quizzes 20%** (six 10-point quizzes, lowest one dropped), **Labs 40%** (five 20-point labs, late penalty 5% of the maximum per day or part day, capped at 30%) and **Final project 40%** (one 100-point item). Labs also has one optional 5-point extra-credit lab. It adds to earned points only, never to possible points, and a category is capped at 100%. In code, a \`categoryResult\` function returns \`{ earned, possible }\` for each category, with \`earned = Math.min(earned, possible)\`, ready to pass to \`weightedTenths\`. Final grades are rounded half up to one decimal place, then mapped to A (90.0 and above), B (80.0), C (70.0), D (60.0) and F.
+The course has three weighted categories: **Quizzes 20%** (six 10-point quizzes, lowest one dropped), **Labs 40%** (five 20-point labs, late penalty 5% of the maximum per day or part day, capped at 30%) and **Final project 40%** (one 100-point item). Labs also has one optional 5-point extra-credit lab. It adds to earned points only, never to possible points, and a category is capped at 100%. In code, a \`categoryResult\` function returns \`{ earned, possible }\` for each category, with \`earned = Math.min(earned, possible)\`, to which you add the category's \`weight\` before calling \`weightedTenths\`. Final grades are rounded half up to one decimal place, then mapped to A (90.0 and above), B (80.0), C (70.0), D (60.0) and F.
 
 Build the prototype in JavaScript (Node.js, using \`node:test\` or plain assertions) with a SQLite schema. You do not need a user interface. Keep everything in one folder: \`schema.sql\`, \`data/\` (synthetic fixtures), \`src/\` (engine, workflow, log, export), \`test/\`, \`POLICY.md\` (written for learners) and \`README.md\`. Use **synthetic data only**: invented learner ids such as \`learner-0042\` and staff ids such as \`staff-017\`, never real people.`,
     requirements: [
-      "schema.sql defines categories, grade_items, grade_entries and grade_changes; grade_entries has a composite primary key, a status CHECK (ungraded, graded, missing, excused, exempt) and a CHECK that points are present exactly when the status is graded; grade_changes is append-only, enforced by triggers that also block INSERT OR REPLACE on an existing row",
+      "schema.sql defines categories, grade_items, grade_entries and grade_changes; grade_entries has a composite primary key, a status CHECK (ungraded, graded, missing, excused, exempt) and a CHECK that points are present exactly when the status is graded; it also stores raw points before any late penalty, the submission time and extension days, so that a penalty can be recalculated from the item's due date; grade_changes is append-only, enforced by triggers that also block INSERT OR REPLACE on an existing row",
       "Fixtures contain at least 12 synthetic learners and every item in the brief, including the optional extra-credit lab, and include at least one excused, one exempt, one missing, one ungraded, one late and one extra-credit case",
       "The calculation engine supports weighted categories with renormalisation of categories that have nothing to count, drop-lowest by percentage (keeping at least one item and never dropping extra credit), capped late penalties that never go below zero and respect extensions, and excused, exempt, missing and ungraded semantics",
       "Final percentages are computed with integer arithmetic (the exact-fraction method in the lesson \"Rounding, floating point and grade boundaries\") and rounded once, half up, to one decimal place; letters are assigned with >= comparisons against the boundary table",
       "Grade entries follow a state machine (draft, graded, released, amended) implemented as a declarative transition table with role guards; amend requires a non-blank reason; transitions return new records with an incremented version",
-      "Every change to a mark is appended to a log with sequence number, time, actor, item, learner, old value, new value and reason; saves use an expected version and are rejected when stale",
+      "Every change to a mark or status and every workflow transition is appended to a log with sequence number, time, actor, item, learner, old and new points, old and new status, old and new workflow state, and reason (required when an existing mark or status changes, and for every amend); saves use an expected version and are rejected when stale",
       "exportCsv produces an RFC 4180 file with a header and CRLF line endings, exports only released or amended final grades, rejects invalid ids, off-scale grades and missing learners, quotes fields containing commas, quotes or line breaks, and neutralises cells starting with =, +, -, @, their full-width forms, tab, carriage return or line feed",
       "POLICY.md explains every rule above to learners in plain language, with at least one worked example per rule, and each worked example also exists as an automated test",
       "The test suite has at least 25 tests, including every test case listed for this project, and runs with a single command documented in README.md",
@@ -5052,12 +5058,12 @@ Build the prototype in JavaScript (Node.js, using \`node:test\` or plain asserti
       {
         id: "workflow-and-audit",
         title: "Workflow state machine and audit log",
-        description: "Implement the transition table, the guarded transition function, the append-only log and optimistic version checks. Connect them so that every successful transition or mark change appends a log entry.",
+        description: "Implement the transition table, the guarded transition function, the append-only log and optimistic version checks. Connect them so that every successful transition, mark change or status change appends a log entry.",
         checks: [
           "A marker cannot release a grade, and the attempt throws a clear error",
           "Amending a released grade without a reason is rejected",
           "A save based on a stale version is rejected and the stored mark is unchanged",
-          "Replaying the log reproduces every current mark",
+          "Replaying the log reproduces every current mark, status and workflow state",
         ],
       },
       {
@@ -5084,8 +5090,8 @@ Build the prototype in JavaScript (Node.js, using \`node:test\` or plain asserti
     testCases: [
       {
         name: "Excused is not zero",
-        steps: "Give learner-0042 66 of 80 points on four labs, with no extra credit, and mark the fifth 20-point lab excused; then change it to missing.",
-        expected: "The Labs category is 82.5% when the lab is excused and 66.0% when it is missing.",
+        steps: "Give learner-0042 66 of 80 points on four labs, with no extra credit, and mark the fifth 20-point lab excused; then change it to missing, giving a reason.",
+        expected: "The Labs category is 82.5% when the lab is excused and 66.0% when it is missing. The log entry for the change shows the old status excused and the new status missing.",
       },
       {
         name: "Empty category is renormalised",
@@ -5100,7 +5106,7 @@ Build the prototype in JavaScript (Node.js, using \`node:test\` or plain asserti
       {
         name: "Late penalty is capped and clamped",
         steps: "Submit a lab that earned 5 of 20 points 10 days late under a 5% per day policy capped at 30%.",
-        expected: "The penalised mark is 0, not -1 (the deduction is 6), and the log entry's reason records the raw mark, days late and deduction.",
+        expected: "The penalised mark is 0, not -1 (the deduction is 6), and the entry stores raw points 5, points 0, the submission time and extension days 0. Recalculating from those fields and the lab's due date gives 10 days late and the same mark.",
       },
       {
         name: "Boundary rounding",
@@ -5232,22 +5238,18 @@ GROUP BY course_id;`,
         explain: "Divide by the weights of categories that have something to count.",
       },
       {
-        type: "multi",
-        prompt: "Which are correct for a drop-lowest rule? Select all that apply.",
-        options: [
-          "Count excused items as zero so they are dropped first",
-          "Compare items by raw points, since points carry the weight",
-          "Keep at least one item even if the drop count is larger",
-          "Never drop extra-credit items",
-        ],
-        answers: [2, 3],
+        type: "scenario",
+        scenario: "A category has six 10-point quizzes and drops the lowest one by percentage. A learner scored 8, 7 and 6. One quiz is excused, and two are missing under a missing-as-zero policy.",
+        prompt: "What is the learner's category percentage?",
+        options: ["75.0%", "42.0%", "52.5%", "70.0%"],
+        answer: 2,
         feedback: [
-          "Excused items have already left the calculation, so they are never counted as zero.",
-          "Maximums differ between items, so raw points would unfairly drop a small quiz; compare percentages.",
-          "Correct: dropping everything leaves no evidence.",
-          "Correct: dropping a bonus can only lower the grade.",
+          "That leaves out both missing quizzes and then drops the 6: 15 / 20. Missing quizzes count as zero, so one of them is the lowest.",
+          "That counts the excused quiz as a third zero, then drops one zero: 21 / 50.",
+          "Correct: the excused quiz leaves the calculation, one missing zero is dropped, and the other still counts: 21 / 40.",
+          "That leaves out both missing quizzes: 21 / 30. Only one of them can be dropped.",
         ],
-        explain: "Drop by percentage among regular counting items, keep at least one and leave extra credit alone.",
+        explain: "Resolve statuses first: excused leaves and missing becomes zero. Then drop the lowest percentage from what still counts.",
       },
       {
         type: "debug",
