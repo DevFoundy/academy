@@ -3,6 +3,7 @@ import { esc, icon } from "../core/dom.js";
 import { CATALOG, PUBLISHED } from "../data/loader.js";
 import { filterCatalog, sortResults } from "../core/search.js";
 import { DEFAULT_GOAL, MAX_REST } from "../core/activity.js";
+import { ABOUT_ANCHOR } from "../data/professional-notice.js";
 import { INTERVALS } from "../core/review.js";
 import { breadcrumbs, arrow } from "../components/ui.js";
 import { bloom } from "../components/bloom.js";
@@ -19,6 +20,9 @@ export default function about({ main }) {
       <p>Hours are worked out from each course's actual content: words to read, code to study, questions, exercises and the project.</p>
       <p>Courses are written with AI and checked by automated tests and AI review, not by human experts in each subject. If something looks wrong, trust the primary sources a lesson links to.</p>
       <p>There are <strong>${PUBLISHED.length} published courses</strong>.${drafts ? ` Another ${drafts} are listed as “in development” with their outlines only; we don't publish placeholder lessons.` : ""}</p>`],
+    [ABOUT_ANCHOR, "Professional Development courses", `
+      <p>DevFoundy Academy is an independent educational initiative created by a student developer who is still learning software engineering. Its founder is <strong>not currently a professional software engineer or an accredited career advisor</strong>.</p>
+      <p>These courses share researched concepts, practical learning experiences and general guidance. They don't replace professional qualifications, industry experience or individual career advice.</p>`],
     ...(accounts
       ? [["access", "What's open without an account", `
       <p>Everything you need to learn: every lab, and every published course from the first lesson to the capstone and final assessment. Progress is saved in this browser and shown in <a href="#/dashboard">My learning</a>.</p>

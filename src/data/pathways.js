@@ -29,7 +29,7 @@ export const PATHWAYS = [
     title: "Learn Full-Stack Web Development",
     tagline: "Front end, back end, data and deployment — the whole web stack.",
     outcome: "You can build a web application with a database-backed API and deploy it.",
-    courses: ["html-css-foundations", "programming-fundamentals", "javascript-fundamentals", "git-and-github", "databases-sql", "typescript-professional-development", "advanced-react-state-management", "backend-apis", "cybersecurity-fundamentals", "cloud-deployment"],
+    courses: ["html-css-foundations", "programming-fundamentals", "javascript-fundamentals", "git-and-github", "databases-sql", "typescript-professional-development", "advanced-react-state-management", "backend-apis", "cybersecurity-fundamentals", "linux-command-line", "docker-containerisation", "cicd-github-actions", "cloud-deployment"],
   },
   {
     id: "cs-foundations",
@@ -37,6 +37,14 @@ export const PATHWAYS = [
     tagline: "The durable ideas that make you a stronger engineer in any language.",
     outcome: "You can reason about efficiency, data and security from first principles.",
     courses: ["programming-fundamentals", "python-for-beginners", "cs-fundamentals", "algorithms-data-structures", "databases-sql", "cybersecurity-fundamentals", "computer-networks"],
+    courses: ["programming-fundamentals", "python-for-beginners", "algorithms-data-structures", "databases-sql", "cybersecurity-fundamentals", "cs-fundamentals", "operating-systems-fundamentals", "computer-networks", "compilers-interpreters", "advanced-algorithms-data-structures"],
+  },
+  {
+    id: "devops-engineer",
+    title: "Become a DevOps Engineer",
+    tagline: "The command line, containers, automated pipelines and open-source collaboration.",
+    outcome: "You can build reproducible environments, containerise an app, ship it through a secure CI/CD pipeline and collaborate on a shared codebase.",
+    courses: ["linux-command-line", "git-and-github", "docker-containerisation", "cicd-github-actions", "open-source-collaboration", "cloud-deployment"],
   },
   {
     id: "educational-technology",
@@ -126,6 +134,22 @@ export const PATHWAYS = [
     tagline: "Defensive security: threat models, cryptography, secure code and incident response.",
     outcome: "You can assess risk, choose cryptography sensibly, find and fix common weaknesses in code, and investigate an incident methodically.",
     courses: ["cybersecurity-fundamentals", "python-for-beginners", "applied-cryptography-fundamentals", "programming-fundamentals", "javascript-fundamentals", "secure-software-development", "digital-forensics-incident-response"],
+    id: "teaching-facilitation",
+    title: "Teach and Facilitate Learning",
+    tagline: "Clear explanations, good questions, well-run workshops and inclusive, safe groups, through to leading project-based learning.",
+    outcome: "You can plan, facilitate and evaluate inclusive learning sessions in person and online, train other facilitators, and lead a complete project-based learning session.",
+    courses: [
+      "explaining-concepts-with-examples",
+      "asking-better-teaching-questions",
+      "running-a-beginner-workshop",
+      "peer-instruction-techniques",
+      "supporting-struggling-learners",
+      "online-classroom-facilitation",
+      "inclusive-group-learning",
+      "mentor-feedback-calibration",
+      "facilitator-training-program-design",
+      "lead-a-project-based-learning-session",
+    ],
   },
 ];
 export const PATHWAY_BY_ID = new Map(PATHWAYS.map((p) => [p.id, p]));

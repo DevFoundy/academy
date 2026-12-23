@@ -1,0 +1,10 @@
+{
+  "name": "edge-shortener",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "vars": { "PUBLIC_BASE": "http://127.0.0.1:8812" },
+  "kv_namespaces": [{ "binding": "LINK_CACHE", "id": "local-link-cache" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "shortener-db", "database_id": "00000000-0000-0000-0000-000000000001" }],
+  "ratelimits": [{ "name": "CREATE_LIMITER", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }],
+  "triggers": { "crons": ["0 4 * * *"] }
+}

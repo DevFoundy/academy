@@ -8,6 +8,8 @@ import { $, $$, esc, icon, toast } from "./core/dom.js";
 import { CATALOG_BY_ID, loadCourse } from "./data/loader.js";
 import { flatLessons } from "./core/progress.js";
 import { openPalette } from "./components/palette.js";
+import { offerFounderNote, withdrawFounderNote } from "./components/founder-note.js";
+import { needsFounderNote } from "./data/professional-notice.js";
 import { reviewSummary } from "./core/review.js";
 import * as account from "./services/account.js";
 import { startOffline } from "./services/offline.js";
@@ -225,6 +227,14 @@ export function setTitle(t) {
   document.title = t ? `${t} — DevFoundy Academy` : "DevFoundy Academy — Learn the technology. Build the future.";
 }
 
+function focusHeading() {
+  const h1 = $("h1", main);
+  if (h1) {
+    h1.setAttribute("tabindex", "-1");
+    h1.focus({ preventScroll: true });
+  } else main.focus({ preventScroll: true });
+}
+
 /** `background`: redraw the same page because data arrived, without moving focus or scroll. */
 async function route({ background = false } = {}) {
   const token = ++renderToken;
@@ -249,6 +259,7 @@ async function route({ background = false } = {}) {
   const samePage = lastPath === cleanPath;
   lastPath = cleanPath;
   const hadFocus = main.contains(document.activeElement);
+  let founderNote = false;
   const slow = setTimeout(() => {
     if (token === renderToken && !background) main.innerHTML = `<div class="loading-state" role="status">${loaderFigure()}<p>Loading…</p></div>`;
   }, 180);
@@ -269,6 +280,7 @@ async function route({ background = false } = {}) {
       const done = typeof result === "function" ? result : null;
       if (!isCurrent()) return done?.();
       cleanup = done;
+      founderNote = needsFounderNote({ pattern: match.route.pattern, params: match.params, query }, CATALOG_BY_ID);
     }
   } catch (err) {
     console.error(err);
@@ -289,6 +301,8 @@ async function route({ background = false } = {}) {
     clearTimeout(slow);
   }
   if (token !== renderToken) return;
+  // Before focus moves: nothing behind an open modal can take it.
+  if (!founderNote) withdrawFounderNote();
 
   if (background && samePage) {
     window.scrollTo({ top: scrollTop });
@@ -301,15 +315,10 @@ async function route({ background = false } = {}) {
     main.classList.add("view-enter");
     if (anchor) document.getElementById(anchor)?.scrollIntoView();
     else window.scrollTo({ top: 0 });
-    if (!firstRender) {
-      const h1 = $("h1", main);
-      if (h1) {
-        h1.setAttribute("tabindex", "-1");
-        h1.focus({ preventScroll: true });
-      } else main.focus({ preventScroll: true });
-    }
-  }
+    if (!firstRender) focusHeading();
+  } else if (!firstRender && document.activeElement === document.body) focusHeading(); // the control in use was redrawn away
   firstRender = false;
+  if (founderNote) offerFounderNote();
 }
 
 /* ------------------------------------------------------------------ boot */

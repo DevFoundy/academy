@@ -15,7 +15,7 @@
  * 4. Hygiene: no option named by letter/position in feedback (covered by lint), no
  *    fetch_ or openml network downloads in demonstrated code.
  */
-import { spawnSync } from "node:child_process";
+import { sandboxedSpawn } from "../../../scripts/sandboxed-spawn.mjs";
 import { writeFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -74,7 +74,7 @@ for (const m of course.modules) {
         if (/fetch_|openml|urlopen|requests\.get|read_csv\(\s*["']https?:/.test(code)) problems.push(`${where}: demonstrated code must not download data`);
         if (noRun) { entry.ok = null; report.python.push(entry); continue; }
         if (!PY) { problems.push(`${where}: set DS_PYTHON to run demonstrated code`); report.python.push(entry); continue; }
-        const res = spawnSync(PY, ["-I", "-c", code], { cwd: work, encoding: "utf8", timeout: 120000, env: { ...process.env, MPLBACKEND: "Agg", PYTHONHASHSEED: "0" } });
+        const res = sandboxedSpawn(PY, ["-I", "-c", code], { cwd: work, encoding: "utf8", timeout: 120000, env: { ...process.env, MPLBACKEND: "Agg", PYTHONHASHSEED: "0" } });
         if (res.status !== 0) problems.push(`${where}: exited ${res.status}: ${(res.stderr || res.error?.message || "").trim().split("\n").slice(-3).join(" | ")}`);
         else if (shown !== undefined && norm(res.stdout) !== norm(shown)) {
           problems.push(`${where}: shown output differs from the real output.\n--- real ---\n${norm(res.stdout)}\n--- shown ---\n${norm(shown)}`);
@@ -82,7 +82,7 @@ for (const m of course.modules) {
         entry.stdout = norm(res.stdout);
       } else if (first.startsWith("# Illustrative")) {
         entry.kind = "illustrative";
-        const res = spawnSync(PY || "python3", ["-I", "-c", "import ast,sys; ast.parse(sys.stdin.read())"], { input: code, encoding: "utf8" });
+        const res = sandboxedSpawn(PY || "python3", ["-I", "-c", "import ast,sys; ast.parse(sys.stdin.read())"], { input: code, encoding: "utf8" });
         if (res.status !== 0) problems.push(`${where}: illustrative block does not parse: ${res.stderr.trim().split("\n").pop()}`);
         else entry.ok = true;
       } else problems.push(`${where}: first line must start with "# Demonstrated" or "# Illustrative"`);

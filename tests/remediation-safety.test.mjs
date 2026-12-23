@@ -102,6 +102,7 @@ test("every accepted answer of a SQL code question runs against a course dataset
   const failures = [];
   for (const c of Object.values(courses)) {
     for (const q of allQuestions(c)) {
+      if (c.id === "postgresql-engineering") continue; // PostgreSQL syntax against its own tables; the course datasets are SQLite
       if (q.type !== "code" || q.language !== "sql" || !q.code.includes("____")) continue;
       if (/^\s*(join|on|where|and|group|order)\b/i.test(q.code)) continue; // a clause on its own is not a runnable statement
       for (const a of q.accept) {

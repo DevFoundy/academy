@@ -120,7 +120,7 @@ function learnerHero(active, state) {
 
 /** The method and the progress figure are one story: how a course goes from an empty flower to a full one. */
 const STAGES = [
-  [0, "Open any course", "No account needed for the first module. Nothing is timed, and nothing is lost if you stop."],
+  [0, "Open any course", "No account needed. Nothing is timed, and nothing is lost if you stop."],
   [3, "Read, try, check", "Each lesson explains one idea with a worked example, gives you something to do with it, then asks you about it and says why each answer is right or wrong."],
   [6, "Prove it to yourself", "Modules end with an assessment. Retry as often as you like. Optional review brings questions back later, so the answers stick."],
   [8, "Build something", "A full flower means every lesson is done. Pass the assessments and finish the project, and you can print a certificate of completion."],

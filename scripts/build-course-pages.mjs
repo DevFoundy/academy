@@ -14,6 +14,7 @@ import { mkdir, readdir, readFile, rm, rmdir, writeFile } from "node:fs/promises
 import { pathToFileURL, fileURLToPath } from "node:url";
 import path from "node:path";
 import { CATALOG } from "../src/data/catalog.generated.js";
+import { professionalNotice } from "../src/data/professional-notice.js";
 import { SCHOOL_BY_ID, LEVEL_LABEL } from "../src/data/schools.js";
 import { coverSvg } from "../src/data/covers.js";
 import { esc, formatHours, plural } from "../src/core/dom.js";
@@ -50,6 +51,7 @@ export function renderCoursePage(course, { byId, published, footer }) {
   const url = courseUrl(course.id);
   const prereqs = course.prerequisites.map((id) => byId.get(id)).filter(Boolean);
   const more = moreInSchool(course, published);
+  const notice = professionalNotice(course.school, { up: UP });
   const link = (c) =>
     c.status === "published"
       ? `<li><a href="../${c.id}/">${esc(c.title)}</a></li>`
@@ -125,7 +127,8 @@ export function renderCoursePage(course, { byId, published, footer }) {
           </div>
         </div>
         <div class="course-cover">${coverSvg({ id: course.id, school: course.school, title: course.title, label: level }).replace(/>\s+</g, "><")}</div>
-      </div>
+      </div>${notice ? `
+      <div class="wrap">${notice}</div>` : ""}
       <div class="course-make">
         <div class="wrap">${
           course.projectTitle

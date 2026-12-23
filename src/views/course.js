@@ -8,6 +8,7 @@ import { courseProgress, courseFinished, noteCompletion } from "../core/progress
 import { nextStep, certificateCriteria, finalUnlocked } from "../core/roadmap.js";
 import { courseStats, lessonMinutes, assessmentMinutes } from "../core/schema.js";
 import { markdown } from "../core/markdown.js";
+import { professionalNotice } from "../data/professional-notice.js";
 import { bloom } from "../components/bloom.js";
 import { breadcrumbs, schoolChip, levelChip, arrow, courseCard } from "../components/ui.js";
 
@@ -19,6 +20,11 @@ function prereqLinks(ids) {
     })
     .join("");
 }
+
+const noticeRow = (school) => {
+  const notice = professionalNotice(school);
+  return notice && `<div class="wrap">${notice}</div>`;
+};
 
 /** Plain words for guests: everything is open; only the certificate needs an account. */
 const GUEST_NOTE = `<p class="access-note"><strong>The whole course is open: no account needed.</strong> Your progress is saved in this browser. Sign in, free, only when you want to claim your certificate or carry on from another device.</p>`;
@@ -117,6 +123,7 @@ function draftPage(entry, main, state) {
     </div>
     <div class="course-cover">${coverSvg({ id: entry.id, school: entry.school, title: entry.title, label: entry.hours ? formatHours(entry.hours) : LEVEL_LABEL[entry.level] })}</div>
   </div>
+  ${noticeRow(entry.school)}
   <div class="wrap course-body">
     <section aria-labelledby="outline-h">
       <h2 id="outline-h">Planned syllabus</h2>
@@ -168,7 +175,7 @@ export default async function coursePage({ main, params, store, setTitle, guest,
     </div>
     <div class="course-cover">${coverSvg({ id: course.id, school: course.school, title: course.title, label: formatHours(entry.hours) })}</div>
   </div>
-
+  ${noticeRow(course.school)}
   <div class="course-make">
     <div class="wrap">
       <section aria-labelledby="make-h">

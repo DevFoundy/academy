@@ -39,6 +39,10 @@ Reading text is at least 17px with a line length of 60 to 72 characters. Nothing
 
 One meaningful movement per event: a petal filling, an answer settling. 120 to 500 ms, `--ease`. Everything collapses under `prefers-reduced-motion`. Nothing loops except a loader and the mascot.
 
+## Dialogs
+
+Use a native `<dialog>` with `showModal()`: it keeps focus inside, closes on Escape and gives focus back. When the content is a message, put focus on its title, not on the first button, so that phones and screen readers start at the top. Let the whole dialog scroll on short screens. Animate with transitions and `@starting-style`, never by delaying `close()`. See `dialog.founder-note` in `components.css`.
+
 ## Words
 
 Plain, specific, sentence case. Buttons say what happens ("Resume lesson 8", not "Go"). Errors say what happened and what to do. Progress language is never punitive: no "you lost your streak", no countdowns, no guilt.
