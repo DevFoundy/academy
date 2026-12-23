@@ -115,6 +115,21 @@ In the capstone you **audit an existing session** (your own, or a detailed sessi
       note: "A real-world code of conduct for volunteer-run workshops, with reporting guidance",
     },
     {
+      title: "Achievement of Learners Receiving UDL Instruction: A Meta-Analysis (King-Sears and others, 2023)",
+      url: "https://doi.org/10.1016/j.tate.2022.103956",
+      note: "A research review of 20 studies of UDL and achievement",
+    },
+    {
+      title: "Keeping Children Safe in Education (Department for Education, England)",
+      url: "https://www.gov.uk/government/publications/keeping-children-safe-in-education--2",
+      note: "Statutory safeguarding guidance for schools and colleges in England; other countries have their own rules",
+    },
+    {
+      title: "Harassment Related to Protected Characteristics (Acas)",
+      url: "https://www.acas.org.uk/harassment-at-work/harassment-related-to-protected-characteristics",
+      note: "Workplace guidance for Great Britain on what counts as harassment, including one-off incidents",
+    },
+    {
       title: "Universal Design for Learning (Wikipedia)",
       url: "https://en.wikipedia.org/wiki/Universal_Design_for_Learning",
       note: "General background on UDL, its history and the discussion of its evidence base",
@@ -251,7 +266,7 @@ It helps to think of inclusion in three layers. Each depends on the one below it
 | Level | The question it asks | What it looks like when it is missing |
 |---|---|---|
 | Access | Can this person get in and perceive the material? | The room has steps; the video has no captions; the slides arrive as an image-only file |
-| Participation | Can this person do the activities and contribute? | Only fast speakers get the floor; the task assumes software some people do not have |
+| Participation | Can this person do the activities and contribute? | Only fast speakers get a turn; the task assumes software some people do not have |
 | Belonging | Does this person feel expected to succeed here? | A learner stops asking questions after a joke about "basic" questions |
 
 Access is often the easiest to fix and the easiest to check. Belonging is the hardest to see. **Belonging** is a learner's sense that they are accepted, valued and expected to succeed in the group. When it is weak, learners protect themselves: they stop asking questions, pick safe tasks, and leave early. From the front of the room, that looks like a quiet, "fine" learner.
@@ -434,7 +449,7 @@ Because the options were offered to everyone, nobody had to reveal a reason to u
 ## Common mistakes
 
 - **Assuming fairness always means identical treatment.** Identical treatment is fair only when learners face similar barriers.
-- **Treating every adjustment as lowering the bar.** Ask what is being measured. Removing an irrelevant barrier makes the measurement *more* accurate, not less.
+- **Treating every adjustment as lowering the standard.** Ask what is being measured. Removing an irrelevant barrier makes the measurement *more* accurate, not less.
 - **Making adjustments visible and individual when they could be universal.** If an option would help many people, offer it to everyone, so nobody is singled out.
 - **Overriding formal adjustments with your own judgement.** If a learner has an agreed adjustment through your organisation, follow it. Follow your organisation's policy and the law where you work. Teachers notice and adjust; they do not diagnose.
 
@@ -557,10 +572,10 @@ Jess runs a Saturday coding club for eleven- to fourteen-year-olds at a public l
 
 She reviews the plan line by line with one question: *what must be true for this to work?*
 
-1. **"Log into their account."** Assumes everyone remembers a password and has an email address to reset it. Several children use a parent's email; two do not have one. *Change:* she brings printed login cards, kept by the club, and a spare offline activity for the first ten minutes.
+1. **"Log into their account."** Assumes everyone remembers a password and has an email address to reset it. Several children use a parent's email; two do not have one. *Change:* with the library's and parents' agreement, she sets up club-only accounts that hold no personal details. She brings printed login cards, which are locked away between sessions, handed to each child individually and collected at the end. She also has a spare offline activity for the first ten minutes.
 2. **"Recap last week's homework."** Assumes a home computer and someone to help. *Change:* the "homework" becomes an optional extension; the recap covers what was done *in* the club.
 3. **"Favourite holiday."** Assumes everyone has a holiday they want to share, and that families take holidays. *Change:* the quiz topic becomes "something you know a lot about", with examples ranging from animals to a game to a football club.
-4. **Unwritten rule: it is fine to be stuck.** She adds one line to her opening: "Everyone gets stuck. When you do, put your red cup on top of the green one and a helper will come."
+4. **Unwritten rule: it is fine to be stuck.** She adds one line to her opening: "Everyone gets stuck. When you do, put the cup with the question mark on top and a helper will come."
 
 None of these changes takes much time. Together they remove several reasons a child might quietly decide the club is not for them.
 
@@ -580,7 +595,7 @@ You do not have to remove every assumption. Some are reasonable, such as expecti
 ## Common mistakes
 
 - **Designing for yourself and calling it "normal".** Your own path into the subject is one path. Ask who would struggle with each step.
-- **Asking people to disclose their circumstances to get help.** "Tell me if you don't have a computer" makes learners announce a difference. Build the alternative into the plan for everyone.
+- **Asking people to disclose their circumstances to get help.** "Tell me if you don't have a computer" makes learners announce a difference. Build the alternative into the plan for everyone. An open, private question to the whole group about what would help is different, and Module 3 shows how to ask it.
 - **Replacing one narrow assumption with another.** Swapping a sports analogy for a different pop-culture reference just changes who is left out. Use examples from shared experience in the room, or several varied examples.
 - **Believing a checklist removes every assumption.** You will always miss some. That is why Module 6 asks learners directly.
 
@@ -761,7 +776,7 @@ Coding clubs, bootcamps, university modules and workplace onboarding all carry h
           {
             type: "fill",
             prompt: "The unwritten rules about how to succeed in a learning setting, which some learners already know and others must guess, are often called the hidden ____.",
-            accept: ["curriculum", "curricula"],
+            accept: ["curriculum"],
             explain: "The hidden curriculum includes unwritten rules such as whether questions are welcome, what \"optional\" really means and who office hours are for. Making these rules explicit is an inclusion practice.",
           },
           {
@@ -813,7 +828,7 @@ A central UDL habit is to separate the **goal** (what everyone must learn) from 
 
 ## A note on evidence
 
-UDL is a design framework rather than a single teaching technique, and it draws on research about learning and accessibility. CAST publishes the research it draws on. Independent reviews of UDL as a whole generally describe the evidence for its overall effects as still developing, partly because "applying UDL" can mean very different things in different studies. Treat it as a well-reasoned planning tool, and check its effects in your own setting with the methods in Module 6.
+UDL is a design framework rather than a single teaching technique, and it draws on research about learning and accessibility. CAST publishes the research it draws on. The evidence for its overall effects is promising but still developing. A [2023 meta-analysis of 20 studies](https://doi.org/10.1016/j.tate.2022.103956) found a moderate positive average effect on achievement (g = 0.43). That is a small number of studies, and "applying UDL" can mean very different things in different settings. Treat it as a well-reasoned planning tool, and check its effects in your own setting with the methods in Module 6.
 
 ## Worked example: an adult numeracy class
 
@@ -958,7 +973,7 @@ Kwame teaches a 90-minute session in a part-time data bootcamp. His cohort of tw
 | Segment (original) | Likely barriers | UDL change | Principle |
 |---|---|---|---|
 | 15-minute lecture with slides of Venn diagrams | Fast speech and new vocabulary; diagrams not readable by a screen reader; Venn diagrams can mislead about how joins work | Short explanation in two chunks; a glossary of five terms; two small example tables shown as real rows, with alt text and a text description | Representation |
-| Live coding demo | Typing too fast to follow; code too small to read | Larger font; pause after each clause to say what it does; code shared in a text file afterwards | Representation |
+| Live coding demo | Typing too fast to follow; code too small to read | Larger font; pause after each clause to say what it does; code shared as a text file before the demo, and each change read aloud as it is typed | Representation |
 | 40-minute worksheet of ten queries | Learners at very different levels; some stall on query 1, others finish in ten minutes | Three tiers of the same business question (completion problem, guided, open); everyone must finish at least the guided version | Action and expression; engagement |
 | Whole-group answer check: "Who got question 5?" | Fast volunteers dominate; wrong answers are public | Learners compare in pairs, then each pair posts its trickiest query anonymously to a shared document | Engagement |
 | Exit task: write one query from memory in five minutes | Time pressure tests typing speed, not understanding | A short query plus one sentence explaining the join choice; untimed within the last ten minutes | Action and expression |
@@ -1049,7 +1064,7 @@ The same process works for a school lesson, a university seminar, a two-hour wor
               answer: 2,
               feedback: [
                 "Skipping the content removes the means and possibly the learning. Learners may pass the quiz by guessing and still not know how to report a breach.",
-                "Asking for disclosure puts the burden on learners and is not needed to design flexible options. Many will not disclose, and the design stays the same.",
+                "Asking who has a learning difficulty asks for a label, not for what would help, and many will not say. An open invitation to ask for support is useful, but it does not tell her what the session is for, so the goal still comes first.",
                 "This is the necessary first step. With the goal stated as a skill, she can judge which options still meet it: the video is a means, so she can choose options that remove real barriers (captions, transcript, a worked scenario) and keep a fair check of the skill.",
                 "These may turn out to be useful, but without a clear goal she cannot tell whether they help. She may add a lot of work that does not address the real barriers.",
               ],
@@ -1060,7 +1075,7 @@ The same process works for a school lesson, a university seminar, a two-hour wor
               prompt: "Put the steps for applying UDL to an existing session in order.",
               items: [
                 "Rewrite the goal as an observable skill, separate from the activities",
-                "Picture the realistic range of learners in terms of barriers",
+                "Picture the learners who must reach that goal, in terms of barriers",
                 "Walk through the plan segment by segment, noting barriers",
                 "Choose targeted changes, each tied to a barrier and a principle",
                 "Check that every option leads to the same goal and criteria",
@@ -1100,10 +1115,10 @@ Novices often lack the knowledge to judge which route will help them most. That 
 
 A simple pattern is **default plus options**:
 
-1. Design a clear default route that works for most of the group.
-2. Add a small number of alternatives, each tied to a barrier you can name.
-3. Signpost them briefly and in the same way every time ("If reading the code is hard, the narrated version is in folder B").
-4. Keep the success criteria identical across routes.
+1. Name what learners must show, and write one set of success criteria for it. Every route will use them.
+2. Design a clear default route that works for most of the group.
+3. Add a small number of alternatives, each tied to a barrier you can name.
+4. Signpost them briefly and in the same way every time ("If reading the code is hard, the narrated version is in folder B").
 5. Watch which options are used and drop the ones nobody needs.
 
 ## Firm goals in assessment
@@ -1124,11 +1139,11 @@ Write one set of criteria and apply it to every format. If you find yourself wri
 Mr Haddad teaches a class of thirty fourteen-year-olds. The end-of-unit task: "Explain how your program uses a loop and a condition, and why." Last year every pupil wrote a two-page report. Several pupils whose programs worked well wrote very little, and their marks did not reflect what they could do.
 
 1. **He names the construct.** He is assessing understanding of loops and conditions in their own program, not extended writing. (Extended writing is assessed in English and elsewhere.)
-2. **He sets a default.** A one-page annotated printout of their code, with a sentence-starter sheet.
-3. **He adds two alternatives, each tied to a barrier.** A two-minute screen recording talking through the code, for pupils whose writing does not show what they know; and a five-minute conversation with him during the lesson, for pupils without a recording device.
-4. **He keeps one rubric.** Identifies the loop; identifies the condition; explains what would change if the condition changed; uses correct vocabulary.
+2. **He writes one rubric.** Identifies the loop; identifies the condition; explains what would change if the condition changed; uses correct vocabulary.
+3. **He sets a default.** A one-page annotated printout of their code, with a sentence-starter sheet.
+4. **He adds two alternatives, each tied to a barrier.** A two-minute screen recording talking through the code, for pupils whose writing does not show what they know; and a five-minute conversation with him during the lesson, for pupils without a recording device. He first checks the school's rules on recording pupils and on where the files are kept.
 5. **He keeps choice simple.** The three routes are shown on one slide. Pupils who do not choose get the default.
-6. **He reviews the results.** Most pupils used the default. A handful used recordings and showed understanding their reports had hidden. One pupil said the sentence starters made writing possible at all, so they become part of the default for everyone.
+6. **He reviews the results.** Most pupils used the default. A handful used recordings and showed clear understanding, although they usually write very little. One pupil said the sentence starters made writing possible at all, so they become part of the default for everyone.
 
 ## Common mistakes
 
@@ -1231,8 +1246,8 @@ Default-plus-options works for homework formats in schools, project deliverables
             feedback: [
               "Skipping the check means nobody knows whether these starters understood critical safety information. It lowers the standard where the risk is highest.",
               "A printed manual removes the dependence on sound but adds another barrier: it depends heavily on reading, which is exactly the difficulty for some starters.",
-              "This removes barriers for many people at once: captions and the transcript help the deaf starter and second-language readers, photos of the actual site make hazards concrete, and a short spoken walk-around with a supervisor, using the same questions, checks the same knowledge. Everyone reaches the same safety goal.",
-              "An interpreter may well be an appropriate individual adjustment, but it leaves the other barriers in place. Second-language readers still face an uncaptioned video and a written-only quiz.",
+              "This removes barriers for many people at once: captions and the transcript help the deaf starter and second-language readers, photos of the actual site make hazards concrete, and a short spoken walk-around with a supervisor, using the same questions, checks the same knowledge. Ask the deaf starter what works for them. If they use sign language, captions may not be enough, so arrange an interpreter or a signed version as well. Everyone reaches the same safety goal.",
+              "An interpreter may well be needed, so ask the deaf starter, but it leaves the other barriers in place. Second-language readers still face an uncaptioned video and a written-only quiz.",
             ],
             explain: "UDL builds multiple representations and response routes into the design for everyone, while keeping the goal (safe working) and the check firm. Individual adjustments may still be needed alongside.",
           },
@@ -1294,16 +1309,16 @@ Default-plus-options works for homework formats in schools, project deliverables
           {
             type: "fill",
             prompt: "A core UDL habit is summarised as \"firm goals, flexible ____\".",
-            accept: ["means", "methods"],
+            accept: ["means", "methods", "routes", "paths"],
             explain: "Keeping the goal firm and the means flexible lets you offer different routes without lowering the standard.",
           },
           {
             type: "short",
             prompt: "A manager asks you whether research proves that UDL improves results. Give an accurate, balanced answer in three or four sentences.",
-            modelAnswer: "UDL is a design framework rather than a single technique, and it draws on research about learning and accessibility that CAST publishes. Reviews of UDL as a whole generally describe the evidence for its overall effects as still developing, partly because \"using UDL\" means different things in different studies. Many specific practices it recommends, such as captions and clear goals, remove obvious barriers. The sensible approach is to use it as a planning tool and check its effects in our own sessions with participation data and learner feedback.",
+            modelAnswer: "UDL is a design framework rather than a single technique, and it draws on research about learning and accessibility that CAST publishes. A 2023 meta-analysis of 20 studies found a moderate positive average effect on achievement, but that is a small number of studies and \"using UDL\" can mean different things in each, so it is not proof for every setting. Many specific practices it recommends, such as captions and clear goals, remove obvious barriers. The sensible approach is to use it as a planning tool and check its effects in our own sessions with participation data and learner feedback.",
             keyPoints: [
               "Describes UDL as a design framework, not one technique",
-              "Does not claim it is proven to improve results, and describes the evidence as still developing",
+              "Gives both sides: some positive results, but evidence that is still developing and not proof for every setting",
               "Notes that some specific practices remove clear barriers",
               "Recommends checking effects locally with evidence",
             ],
@@ -1314,7 +1329,7 @@ Default-plus-options works for homework formats in schools, project deliverables
     {
       id: "inclusive-communication",
       title: "Inclusive communication",
-      summary: "Speak and write so that everyone can follow: plain language for international and second-language groups, learning names and offering optional pronoun sharing, and producing accessible materials.",
+      summary: "Speak and write so that everyone can follow: plain language for international and second-language groups, learning names, offering optional pronoun sharing in adult groups, and producing accessible materials.",
       lessons: [
         {
           id: "plain-language-international-groups",
@@ -1342,7 +1357,7 @@ Humour is not banned. But humour based on wordplay, sarcasm or national referenc
 ## Spoken techniques
 
 - **Slow down, especially for key instructions.** Pause between sentences rather than stretching words.
-- **Say it and show it.** Put instructions, key terms and numbers in writing on a slide, the chat or a handout.
+- **Say it and show it.** Put instructions, key terms and numbers in writing on a slide, the chat or a handout. Describe aloud anything that is only shown, such as a diagram.
 - **Signpost.** "There are three steps. Step one…" Numbered structure helps everyone track where they are.
 - **Use the same term for the same thing.** If you call it a "repository" on one slide and a "repo", "project" and "codebase" on others, learners may think these are four things.
 - **Check the instruction, not the person.** Ask "What is the first thing you will do?" rather than "Did everyone understand?".
@@ -1469,16 +1484,16 @@ International teams, university classes with many international students, adult-
           title: "Names, pronouns and how you address the group",
           objectives: [
             "Use a routine for learning and pronouncing every learner's name correctly",
-            "Offer optional pronoun sharing without pressuring anyone",
+            "Offer optional pronoun sharing in an adult group without pressuring anyone, and know what to ask a school first",
             "Correct your own mistakes with names or pronouns briefly and without making it about you",
           ],
-          body: `Being called by your name, said correctly, is one of the simplest signals that you belong in a group. Being renamed, mispronounced week after week, or skipped because the teacher is unsure how to say your name sends the opposite signal. Pronouns and the way you address the group work in similar ways. None of this takes much time; it takes a routine.
+          body: `Being called by your name, said correctly, is one of the simplest signals that you belong in a group. Being renamed, mispronounced week after week, or skipped because the teacher is unsure how to say your name sends the opposite signal. How you address the group matters in the same way.
 
 ## Learning names
 
 A reliable routine for a new group:
 
-1. **Ask, don't guess.** "How do you say your name?" and "What would you like me to call you?" are two different questions. Ask both.
+1. **Ask, don't guess.** "How do you say your name?" and "What would you like me to call you?" are two different questions. Ask adults both. With school pupils, start with the first.
 2. **Repeat it back and check.** Say it, then ask "Did I get that right?" Accept a correction without fuss and try again.
 3. **Write it down your way.** Note the pronunciation for yourself in whatever form works, such as rhymes or stress marks, next to the written name.
 4. **Use names early and often** in the first sessions, in a natural way, for example when thanking someone for a contribution.
@@ -1492,16 +1507,25 @@ It is fine to say "Remind me how you say your name?" a second time. It is much w
 
 ## Pronouns: optional, never required
 
-Some people want others to know their pronouns (for example she/her, he/him, they/them) because others might otherwise guess wrongly. Others do not want to share them, for any number of reasons, and that is equally fine. A respectful approach:
+Some people want others to know their pronouns (for example she/her, he/him, they/them) because others might otherwise guess wrongly. Others do not want to share them, for any number of reasons, and that is equally fine. A respectful approach for a group of adults:
 
-- **Offer, do not require.** You can model it in your own introduction ("I'm Sam, and I use she/her. You're welcome to share yours if you'd like") and leave a pronoun field optional on name cards or sign-in forms.
+- **Offer, do not require.** You can model it in your own introduction ("I'm Sam, and I use she/her. You're welcome to share yours if you'd like") and leave a pronoun field optional on name cards or sign-in forms. Say that everyone in the room can read the cards.
 - **Do not go round the room asking everyone** to state pronouns. A required round can put some learners in an uncomfortable position.
-- **Use what people tell you**, and when you do not know, use the person's name or "they".
+- **Use what people share with the group**, and when you do not know, use the person's name or "they".
+- **Keep private what you are told privately.** Ask where, and with whom, the person wants you to use it. Do not pass it on.
 - **If you make a mistake, correct it briefly and move on**: "She, sorry, he said…" A long apology draws more attention to the person than the mistake did.
+
+:::warning With school pupils and other under-18s, ask first
+Say every pupil's name correctly. The pronoun routine above is for adults. For pupils, the rules on changing names or pronouns differ by country and by school. Ask the school about its policy before the first session, and follow it. In a club, ask the organisation. If a pupil asks for a different name or pronouns, say that you will take the request to the person the policy names, and tell nobody else.
+
+For example, [Keeping children safe in education](https://www.gov.uk/government/publications/keeping-children-safe-in-education--2) is statutory guidance for schools and colleges in England. Its 2026 edition covers requests for support with "social transition", its term for changes that help a child present as the opposite biological sex. When it [proposed this section](https://www.gov.uk/government/publications/including-guidance-on-children-who-are-questioning-their-gender-in-kcsie/including-guidance-on-children-who-are-questioning-their-gender-in-keeping-children-safe-in-education-kcsie) in February 2026, the Department for Education included requests to change names or pronouns. The guidance says schools and colleges should not initiate this, and that staff should not adopt changes until the school or college has decided and parents or carers have been involved. In the rare cases where involving them would be the greater risk to the child, it says the safeguarding lead should be involved first. Check the current edition.
+
+If a pupil tells you something about themselves but asks for no change, keep it private unless you have a safeguarding concern. Never tell classmates, and never make anyone share it. If you are worried about a child's safety, follow the safeguarding procedure, and never promise to keep that secret.
+:::
 
 ## Addressing the group
 
-How you speak to the whole group matters too. Phrases such as "Hey guys" or "ladies and gentlemen" leave some people out, even when not intended. Neutral alternatives work just as well: "everyone", "folks", "team", "all".
+Phrases such as "Hey guys" or "ladies and gentlemen" leave some people out, even when not intended. Neutral alternatives work just as well: "everyone", "folks", "team", "all".
 
 ## Worked example: a coding bootcamp's first morning
 
@@ -1509,22 +1533,17 @@ Priyanka is the lead instructor for a cohort of twenty-four. On day one:
 
 1. **Name cards.** Each learner writes the name they want to be called. A small optional line says "pronouns (optional)". About half fill it in.
 2. **Introductions in pairs, not a round.** Learners introduce themselves to a partner first. Then Priyanka goes round the room asking each person: "How do you say your name?" She repeats each one and writes a pronunciation note on her seating plan.
-3. **A difficult name for her.** She mispronounces Nguyen twice. She says, "Let me try once more," listens, gets it right, and thanks him. The whole exchange takes fifteen seconds.
-4. **Using names in feedback.** During practice she makes sure to use each name at least once while giving feedback.
-5. **A pronoun slip.** On day three she uses the wrong pronoun for a learner whose card says they/them. She corrects herself mid-sentence ("…and she, sorry, they found a neat fix") and continues. Later, in passing, the learner thanks her for the quick correction.
-
-By the end of the first week, learners call each other by name in pair work, which makes asking a neighbour for help much easier.
+3. **A difficult name for her.** She mispronounces Nguyen twice. She says, "Let me try once more," listens, gets it right, and thanks him.
+4. **A pronoun slip.** On day three she uses the wrong pronoun for a learner whose card says they/them. She corrects herself mid-sentence ("…and she, sorry, they found a neat fix") and continues.
 
 ## Common mistakes
 
-- **Avoiding names you find hard.** If you never say someone's name, you are less likely to call on them, praise them or remember their work.
-- **Making pronoun sharing compulsory.** Required rounds can pressure people to disclose something they would rather not.
-- **Over-apologising.** A long apology for a mistaken name or pronoun puts the person on the spot and makes the moment about your feelings.
+- **Making pronoun sharing compulsory.** Required rounds can pressure people to share something they would rather not.
 - **Joking about names.** Even friendly jokes about how a name sounds tell the learner their name is something odd.
 
 ## Where this applies
 
-These routines matter in a school register, a university tutorial, a workplace course and an online community where names appear in writing. In online spaces, encourage people to set the display name they want and do not tease usernames.`,
+The name routine works in a school class, a university tutorial, a workplace course and an online community. The pronoun routine is for adult groups; with school pupils, ask the school first and follow its policy. In online spaces, encourage people to set the display name they want and do not tease usernames.`,
           keyTerms: [
             {
               term: "Name routine",
@@ -1532,7 +1551,7 @@ These routines matter in a school register, a university tutorial, a workplace c
             },
             {
               term: "Optional pronoun sharing",
-              definition: "Inviting, but never requiring, learners to tell others the pronouns they use.",
+              definition: "In an adult group, inviting, but never requiring, people to tell others the pronouns they use. With school pupils, the school's policy comes first.",
             },
             {
               term: "Inclusive address",
@@ -1547,14 +1566,14 @@ These routines matter in a school register, a university tutorial, a workplace c
 1. Describe the group (size, setting, in person or online).
 2. Write the exact words you will use to ask about names and preferred forms.
 3. Describe how you will record pronunciation for yourself and how you will help learners learn each other's names.
-4. Write how you will offer pronoun sharing as optional, including the exact sentence you will use, or explain why you will offer it only through name cards or forms in this setting.
+4. Write how you will offer pronoun sharing as optional, including the exact sentence you will use, or explain why you will offer it only through name cards or forms in this setting. If your learners are school pupils or under 18, do not plan pronoun sharing. Write what you will ask the school or organisation about its policy on names and pronouns before the first session.
 5. Write the brief correction you will use if you get a name or pronoun wrong.
 6. List two phrases you habitually use to address groups and a neutral alternative for each.`,
             guidance: `**What a strong answer contains**
 
 - Exact wording for asking both how to say a name and what the person wants to be called.
 - A practical method for recording pronunciation and for helping peers learn names (cards, display names, pair introductions).
-- Pronoun sharing that is clearly optional, with no required round, and an honest reason for the method chosen.
+- For adults, pronoun sharing that is clearly optional, with no required round, and an honest reason for the method chosen. For under-18s, a clear question to the school or organisation about its policy, and nothing started before the answer.
 - A short correction script of one sentence or less.
 - Self-awareness about your own habitual phrases.
 
@@ -1562,8 +1581,8 @@ These routines matter in a school register, a university tutorial, a workplace c
 
 | Level | Description |
 |---|---|
-| Strong | Specific scripts for names and corrections; optional pronoun sharing with a reasoned method; peer name-learning built in; two habitual phrases replaced |
-| Developing | General intentions ("I'll learn names") without scripts, or pronoun sharing that is effectively compulsory |
+| Strong | Specific scripts for names and corrections; optional pronoun sharing with a reasoned method (adults) or a question about policy to the school or organisation (under-18s); peer name-learning built in; two habitual phrases replaced |
+| Developing | General intentions ("I'll learn names") without scripts, or pronoun sharing that is effectively compulsory, or no mention of policy when the learners are under 18 |
 | Not yet | No routine, or a plan that relies on shortening names or avoiding hard ones |
 
 **Sample answer outline (an evening class of 16 adults, in person)**
@@ -1608,14 +1627,14 @@ These routines matter in a school register, a university tutorial, a workplace c
                 "Singling out people you are \"unsure\" about is based on guesses about appearance and can feel like being investigated.",
                 "Asking everyone avoids singling people out, but a required round can pressure people to disclose something they would rather keep private.",
                 "Correct. This makes sharing easy for those who want to and leaves others free not to.",
-                "Some learners benefit from being able to share, and saying nothing gives them no easy way to do so.",
+                "In an adult group, some people want to share, and saying nothing gives them no easy way to do so.",
               ],
-              explain: "Pronoun sharing should be invited and modelled, never required, and nobody should be singled out based on how they look.",
+              explain: "In an adult group, pronoun sharing should be invited and modelled, never required, and nobody should be singled out based on how they look. With school pupils, ask the school first and follow its policy.",
             },
           ],
           takeaways: [
             "Ask how to say each name and what the person wants to be called; repeat, note and use it.",
-            "Offer pronoun sharing as optional and model it; never require a round.",
+            "In adult groups, offer pronoun sharing as optional; never require a round. With school pupils, ask the school first and follow its policy.",
             "Correct mistakes briefly and move on; address groups with neutral words such as \"everyone\".",
           ],
         },
@@ -1626,6 +1645,7 @@ These routines matter in a school register, a university tutorial, a workplace c
             "Check slides and handouts for contrast, text size, structure, colour use and alt text",
             "Write useful alt text and decide when an image is decorative",
             "Plan captions, transcripts and advance sharing for session media and materials",
+            "Invite access requests privately and respond well when a learner tells you what they need",
           ],
           body: `Accessible materials are the most concrete part of inclusion. Either a learner can perceive and use your slides, handouts and videos, or they cannot. The good news is that most problems are caused by a few common habits and can be fixed in minutes. The World Wide Web Consortium's Web Accessibility Initiative (W3C WAI) publishes detailed guidance; this lesson covers the checks that matter most for teaching materials.
 
@@ -1639,7 +1659,7 @@ These routines matter in a school register, a university tutorial, a workplace c
 | **Structure** | Real headings, lists and slide titles, not just big bold text | Screen readers and document navigation rely on structure |
 | **Alt text** | Each meaningful image has a text alternative; decorative images are marked as decorative | People who cannot see the image get its content |
 | **Link text** | "Download the setup guide", not "click here" | Links make sense when read on their own |
-| **Media** | Videos have accurate captions; audio has a transcript | Deaf and hard-of-hearing learners, second-language speakers and anyone in a noisy place |
+| **Media** | Videos have accurate captions; audio has a transcript; anything important that is only shown is also said aloud or described in the transcript | Helps deaf and hard-of-hearing learners, blind learners, second-language speakers and anyone in a noisy place |
 | **Format** | Shared in advance, in an editable or accessible format, not only as an image or a locked file | Learners can zoom, use a screen reader, translate or print |
 
 Contrast-checking tools are built into many presentation and design programs, and free checkers exist online. Run one rather than trusting your eyes on your own screen.
@@ -1665,8 +1685,19 @@ Grace is preparing a half-day training on a new expense system for forty staff a
 2. **Colour alone.** A slide says "Green fields are required." She adds an asterisk and the word "required" to each field label in her screenshots.
 3. **Screenshots.** She adds alt text to each, focused on the step: "The Submit claim button is greyed out until a receipt is attached."
 4. **Video.** The vendor's demo video has auto-captions that turn "VAT" into "vat" and "Concur" into "conquer". She asks the vendor for corrected captions and provides a step-by-step transcript.
-5. **Advance sharing.** She sends the slides and transcript two days before, as an accessible document, and mentions that anyone can ask for another format.
+5. **Advance sharing.** She sends the slides and transcript two days before, as an accessible document, and asks everyone: "Is there anything that would help you take part? You do not need to tell me why. Reply only to me."
 6. **Result.** One colleague who uses screen magnification follows the whole session on her own laptop. Several people mention that the transcript was the most useful thing they took away.
+
+## Invite access requests
+
+Good defaults do not cover everything, so ask as well. Before the session, send everyone the same open question, as Grace does, with a private way to reply. This is different from asking who has a disability or asking for a diagnosis. You are asking what helps.
+
+If a learner tells you about a disability:
+
+1. Thank them and ask what helps. Do not ask for proof or medical details.
+2. Explain what your organisation's process is, and agree with them who needs to know and what will be said.
+3. Follow that process for formal adjustments, and make the change before the session, or as soon as you can. Tell the learner what will happen and when. If you cannot do what they ask, look for another way with them.
+4. Check with them privately afterwards that it worked.
 
 ## Common mistakes
 
@@ -1775,7 +1806,7 @@ These checks apply to school worksheets, university slides, workshop handouts, o
           takeaways: [
             "Check contrast, text size, structure, colour use, alt text, link text and captions every time you prepare materials.",
             "Alt text conveys what an image is for in context; decorative images should be marked as such.",
-            "Share materials in advance in accessible formats, and treat auto-captions as a draft to correct.",
+            "Share materials in advance in accessible formats, treat auto-captions as a draft to correct, and ask everyone privately what would help them take part.",
           ],
         },
       ],
@@ -1808,17 +1839,17 @@ These checks apply to school worksheets, university slides, workshop handouts, o
             options: [
               "Leave it, because the pupil agreed to be called Sam",
               "Announce to the group that everyone must use full names at all times, starting from today",
-              "Ask the pupil quietly what they would like to be called, and talk to the volunteer later",
+              "Ask the pupil quietly how to say their name, use it, and talk to the volunteer later",
               "Correct the volunteer firmly in front of the pupil and the group, so the standard is clear to everyone",
             ],
             answer: 2,
             feedback: [
               "A shrug in front of an adult who has just suggested a new name is not a free choice. The pupil may feel their name is a problem in this club.",
               "A blanket rule overrides pupils who genuinely prefer a shorter name, and does not address the volunteer's habit.",
-              "Asking at a natural moment, without fuss, how they say their name and what they would like to be called gives the pupil a genuine choice rather than a shrug under pressure, and models a respectful routine. A later private conversation about name routines helps the volunteer without embarrassing them, so they are likely to change their habit.",
+              "Asking at a natural moment, without fuss, how to say the name on the card gives the pupil a genuine chance to keep it, rather than a shrug under pressure, and models a respectful routine. A later private conversation about name routines helps the volunteer without embarrassing them, so they are likely to change their habit.",
               "A public correction may embarrass both the volunteer and the pupil, and turns the pupil's name into a scene.",
             ],
-            explain: "People should be called what they want to be called, with the name said correctly. Ask the person directly, and coach colleagues privately.",
+            explain: "Never push a new name on someone because theirs is hard for you to say. Ask how to say it, and coach colleagues privately. If a pupil asks to use a name that is not on the register, follow the club's or school's policy.",
           },
           {
             type: "multi",
@@ -1874,6 +1905,25 @@ These checks apply to school worksheets, university slides, workshop handouts, o
             ],
             explain: "Structure is easiest to build in from the start. The checks on contrast and colour, alt text and captions can be done in any order, but they all need the content to exist first. Sharing in advance is the final step, once everything is fixed.",
           },
+          {
+            type: "scenario",
+            scenario: "You asked everyone on a course what would help them take part. An hour before session two, a learner replies privately: \"I have a hearing loss. Could I have a transcript of today's video?\" You have no transcript, and you cannot finish one in an hour.",
+            prompt: "What is the best response?",
+            options: [
+              "Ask for a letter that confirms the hearing loss, then start on the transcript once you have it",
+              "Tell the group about the hearing loss at the start, so that everyone speaks more clearly",
+              "Apologise, and explain that requests need to reach you before the day of the session",
+              "Thank them, say when the transcript will be ready, and agree another way to follow today",
+            ],
+            answer: 3,
+            feedback: [
+              "You do not need proof to share a transcript. Asking for medical details delays the help. If a formal adjustment is needed, your organisation's process covers it.",
+              "The learner told you privately. Agree with them who needs to know and what will be said before you tell anyone.",
+              "You asked what would help, so a late reply still needs an answer. A refusal leaves the learner without the content.",
+              "This answers the request honestly and does not leave the learner out today. For example, you could share the script or key points in writing, and ask whether that works for them.",
+            ],
+            explain: "Thank the learner, ask what helps, act as soon as you can and say when. If you cannot do what they ask in time, find another way with them, and keep what they told you private.",
+          },
         ],
       },
     },
@@ -1884,13 +1934,13 @@ These checks apply to school worksheets, university slides, workshop handouts, o
       lessons: [
         {
           id: "structured-participation",
-          title: "Structures that share the floor",
+          title: "Structures that give everyone a turn",
           objectives: [
             "Explain why open, unstructured discussion tends to favour the fastest and most confident speakers",
             "Choose structured turn-taking, think time and alternative contribution routes for a given purpose",
             "Plan a discussion segment that gives every learner at least one way to contribute",
           ],
-          body: `"Any thoughts?" followed by whoever speaks first is the default structure of most group discussions. It feels open and natural. In practice, it hands the floor to the people who think fastest out loud, are most confident in the language, hold the most status in the room, or simply like talking. Everyone else learns to wait. **Structured participation** replaces the free-for-all with a planned way of deciding who contributes and how.
+          body: `"Any thoughts?" followed by whoever speaks first is the default structure of most group discussions. It feels open and natural. In practice, it gives the turns to the people who think fastest out loud, are most confident in the language, hold the most status in the room, or simply like talking. Everyone else learns to wait. **Structured participation** replaces the free-for-all with a planned way of deciding who contributes and how.
 
 ## Three levers
 
@@ -1910,7 +1960,7 @@ Decide in advance how turns are allocated:
 | "Three before me" | A speaker who has contributed waits until three others have | Gently balancing frequent speakers |
 | Pair first, then share | Learners discuss with one partner before the whole group | Lowering the risk of speaking (see [Peer Instruction Techniques](#/course/peer-instruction-techniques) for structured peer formats) |
 
-Allowing "pass" matters. Structure should open the floor, not force anyone to perform.
+Allowing "pass" matters. Structure should give everyone a chance to speak, not force anyone to perform.
 
 ### 3. More than one way to contribute
 
@@ -1936,7 +1986,7 @@ Dr Lindqvist runs a weekly seminar for twenty-two second-year students on softwa
 2. **Pairs.** Students compare answers with a neighbour for two minutes and agree on their strongest reason.
 3. **Written collection.** Each pair adds its reason to a shared document. Within three minutes there are eleven reasons, including several from students who rarely speak.
 4. **Structured reporting.** She picks four reasons from the document and asks the pairs who wrote them to explain, choosing pairs that have not reported recently. She keeps a quick note of who has reported.
-5. **Open discussion last.** Only then does she open the floor. The usual fast speakers join in, but now they are responding to ideas from the whole room.
+5. **Open discussion last.** Only then does she invite anyone to speak. The usual fast speakers join in, but now they are responding to ideas from the whole room.
 
 The seminar takes about five minutes longer than before. She now hears reasoning from most of the group instead of a few, which also tells her much more about what the class understands.
 
@@ -2013,14 +2063,14 @@ Team retrospectives, staff meetings, university seminars, school classes and onl
               type: "single",
               prompt: "Why should a round usually allow learners to say \"pass\"?",
               options: [
-                "Because learners who pass do not need to learn the material",
-                "Because structure should open the floor without forcing anyone to perform",
+                "Because learners who pass have usually understood the material already",
+                "Because structure should give everyone a chance without forcing anyone to perform",
                 "Because rounds take too long if everyone speaks",
                 "Because it lets the facilitator move past learners they find difficult to draw out",
               ],
               answer: 1,
               feedback: [
-                "Passing on one turn does not remove the learning expectation. You can still check understanding in other ways.",
+                "A pass does not tell you whether someone has understood. They may be unsure, tired or still thinking, so check understanding in other ways.",
                 "Correct. A pass keeps the round safe, and you can return to the person and invite them again once they have heard others.",
                 "Time is a consideration, but it is not the main reason for a pass option.",
                 "The pass belongs to the learner, not to the facilitator.",
@@ -2030,7 +2080,7 @@ Team retrospectives, staff meetings, university seminars, school classes and onl
           ],
           takeaways: [
             "Unstructured discussion favours the fastest, most confident and highest-status speakers.",
-            "Use think time, structured turn-taking and written or anonymous routes to share the floor.",
+            "Use think time, structured turn-taking and written or anonymous routes so that more people contribute.",
             "Choose the structure to fit the purpose, and allow learners to pass.",
           ],
         },
@@ -2212,7 +2262,7 @@ No method is always right. A common pattern is random for short tasks, assigned 
 
 ### Avoid the "picked last" moment
 
-Asking learners to "get into groups of four" in a public scramble predictably leaves the same people standing. If you use self-selection, have learners submit preferences privately (for example, three people they would like to work with), then form groups yourself so that everyone has at least one person they chose.
+Asking learners to "get into groups of four" in a public scramble predictably leaves the same people standing. If you use self-selection, have learners submit preferences privately (for example, three people they would like to work with), then form groups yourself so that as many people as possible have someone they chose. This will not always work for everyone. If it does not, speak privately to that learner before you announce the groups.
 
 ### Avoid isolating one learner
 
@@ -2233,7 +2283,7 @@ Changing groups regularly builds wider relationships and prevents cliques harden
 Ben runs a coding club for thirty teenagers. For a four-week game project he used to say, "Find a team of three." Each time, a few pupils were left over, and one group was always a tight friendship group that excluded newcomers.
 
 1. **Private preferences.** He asks each pupil to write, privately, two people they would like to work with and any game theme they are interested in.
-2. **He forms teams himself.** Every pupil is in a team with at least one person they named. He spreads the most experienced coders across teams, and he places the club's two newest members together with a friendly, experienced pupil.
+2. **He forms teams himself.** Almost every pupil is in a team with someone they named. He speaks privately to the two who are not before he announces anything. He spreads the most experienced coders across teams, and he places the club's two newest members together with a friendly, experienced pupil.
 3. **No visible logic.** He announces teams by game theme, not by ability, so no team looks like the "beginner group".
 4. **Roles inside teams.** Each team has a designer, a coder and a tester, rotating weekly.
 5. **Review.** Halfway through, he asks every pupil privately how the team is going on a scale of three faces. One team has a conflict; he moves one pupil to another team with their agreement.
@@ -2291,11 +2341,11 @@ Group formation matters in school lessons, university project modules, workplace
                 category: "Self-selected with private preferences",
               },
               {
-                text: "A month-long club project where comfort with teammates matters and some newcomers know nobody",
+                text: "A month-long club project where members know each other a little and comfort with teammates matters",
                 category: "Self-selected with private preferences",
               },
             ],
-            explain: "Random grouping suits short, low-stakes tasks and mixing. Assigned grouping suits long tasks that need balance or where known tensions exist. Private preferences keep the comfort of self-selection while preventing anyone from being picked last; the facilitator still forms the final groups and can make sure newcomers have someone they chose.",
+            explain: "Random grouping suits short, low-stakes tasks and mixing. Assigned grouping suits long tasks that need balance or where known tensions exist. Private preferences keep the comfort of self-selection while preventing anyone from being picked last; the facilitator still forms the final groups, and places anyone who knows nobody and cannot name a partner.",
           },
           check: [
             {
@@ -2330,7 +2380,7 @@ Group formation matters in school lessons, university project modules, workplace
               feedback: [
                 "This is the classic \"picked last\" format, which exposes the same learners every time, however balanced the teams end up.",
                 "Placing leftovers still makes visible who was not chosen.",
-                "Correct. If the facilitator makes sure everyone has at least one person they chose, it keeps the benefit of choice without any public selection.",
+                "Correct. The facilitator can give as many people as possible someone they chose, which keeps the benefit of choice without any public selection.",
                 "Public movement to friends leaves those with fewer friends in the group visibly alone.",
               ],
               explain: "Private preferences plus facilitator forming combines choice with protection from public rejection.",
@@ -2361,7 +2411,7 @@ Group formation matters in school lessons, university project modules, workplace
               "Silent writing gives everyone a way to get ideas onto the table, and rotating roles (reporter, recorder, checker) mean administrative staff will sometimes speak for their table with the group's ideas behind them, rather than reporters being volunteers. The mixed tables keep the value of hearing across levels.",
               "Separate tables reduce pressure but split the learning, and administrative staff may read it as being sorted by rank.",
               "Calling out managers publicly may cause defensiveness, and the status pattern is likely to return because the structure has not changed.",
-              "Putting them on the spot in front of the managers is exactly the situation they told you felt uncomfortable.",
+              "Making them speak first in front of the managers is exactly the situation they told you felt uncomfortable.",
             ],
             explain: "Status differences are best addressed through structure: silent writing, mixed groups and roles that rotate the speaking.",
           },
@@ -2435,7 +2485,7 @@ Group formation matters in school lessons, university project modules, workplace
               "Pairs compare answers and agree on their strongest reason",
               "Pairs add their reasons to a shared board",
               "The facilitator invites selected pairs to explain, spreading reporting across the group",
-              "Open the floor for wider discussion",
+              "Invite anyone to join a wider discussion",
             ],
             explain: "Each step lowers the risk of contributing before the next: individual thinking, then writing, then one partner, then a shared board, then structured reporting. Open discussion comes last, when everyone already has something to build on.",
           },
@@ -2466,7 +2516,7 @@ Group formation matters in school lessons, university project modules, workplace
 | Can the group change it? | No | Yes, by agreement |
 | Example | "Harassment of any kind is not tolerated. Report concerns to…" | "We ask questions about ideas, not about people's backgrounds." |
 
-The code of conduct sets the floor and the formal process. The agreement describes everyday behaviour in the group's own words, which makes it easier to refer to in the moment. Introducing a code of conduct at the start of a workshop is covered in [Running a Beginner Workshop](#/course/running-a-beginner-workshop).
+The code of conduct sets the minimum standards and the formal process. The agreement describes everyday behaviour in the group's own words, which makes it easier to refer to in the moment. Introducing a code of conduct at the start of a workshop is covered in [Running a Beginner Workshop](#/course/running-a-beginner-workshop).
 
 ## What makes an agreement useful
 
@@ -2485,10 +2535,8 @@ Useful agreements are:
 1. **Individual reflection (3 minutes).** "Think of a group where you learned well. What did people do that helped? Think of one where you didn't. What did people do?" Learners write privately.
 2. **Pairs or threes (5 minutes).** Share and turn ideas into behaviours: "What would we see or hear?"
 3. **Collect (5 minutes).** Each group adds two or three behaviours to a shared board, anonymously if you prefer.
-4. **Cluster and phrase (5 minutes).** You group similar items and propose wording. Ask: "Is this specific enough that we would notice if it was not happening?"
+4. **Cluster and phrase (5 minutes).** You group similar items and propose wording. Ask: "Is this specific enough that we would notice if it was not happening?" Then add anything essential the group missed, and say why: "I'd like to add one: we don't comment on people's accents or appearance, because that stops people speaking."
 5. **Check consent (2 minutes).** "Can everyone work with these? Is anything missing that matters to you?" Offer a private route for additions, such as a note or a message.
-
-Add anything essential the group missed, and say why: "I'd like to add one: we don't comment on people's accents or appearance. Can we agree that?"
 
 ## Worked example: an adult evening study group
 
@@ -2504,7 +2552,7 @@ Nadia facilitates a ten-week evening study group for adults learning data analys
 
 - **Writing the agreement yourself and calling it shared.** If learners had no real input, it has little authority when you refer to it.
 - **Vague values only.** "Respect" and "inclusion" are good aims but hard to apply. Ask what they look like.
-- **Laminating and forgetting.** An agreement never mentioned after session one will not help in session six.
+- **Writing it once and forgetting it.** An agreement never mentioned after session one will not help in session six.
 - **Using the agreement to replace formal processes.** Serious behaviour, such as harassment or threats, goes through your organisation's code of conduct and reporting route. Follow your organisation's policy and the law where you work.
 
 ## Where this applies
@@ -2604,8 +2652,8 @@ The key distinction is **intent and impact**. Intent is what the speaker meant. 
 
 ## A five-step response
 
-1. **Interrupt.** Pause the activity briefly. Silence is read as approval, by the person affected and by everyone else.
-2. **Name the behaviour, not the person.** "That comment assigns tasks by gender" rather than "You're sexist". Describing what was said is more accurate and makes it easier for the speaker to change.
+1. **Interrupt.** Pause the activity briefly. Silence can be read as approval, by the person affected and by everyone else.
+2. **Name the behaviour, not the person.** "That comment assigns tasks by gender" rather than "You're sexist". Describing what was said is more accurate, and it gives the speaker something specific to change.
 3. **Restate the agreement.** "In this group we agreed to judge work, not people's backgrounds." This makes the standard the group's, not your personal opinion.
 4. **Redirect.** Return to the task in a way that removes the harm, for example by allocating roles by rotation.
 5. **Follow up privately.** Later, talk briefly with the speaker (explain the impact; set the expectation) and check in with the person affected (offer support; ask what, if anything, they want).
@@ -2628,14 +2676,14 @@ Twelve learners are forming project teams. Lucas says, loudly enough for his tab
 
 ## Using questions
 
-When a remark is ambiguous, a question can open reflection without accusation: "What did you mean by that?" or "How might that land for people in the room?" This draws on Socratic questioning (see [Asking Better Teaching Questions](#/course/asking-better-teaching-questions)). Use it when you have time and the remark is not clearly harmful. For a clearly harmful remark, name it first.
+When a remark is ambiguous, a question can open reflection without accusation: "What did you mean by that?" or "How might people in the room feel about that?" This draws on Socratic questioning (see [Asking Better Teaching Questions](#/course/asking-better-teaching-questions)). Use it when you have time and the remark is not clearly harmful. For a clearly harmful remark, name it first.
 
 ## Common mistakes
 
-- **Waiting until afterwards.** Saying nothing in the room tells everyone the remark was acceptable, even if you follow up later.
+- **Waiting until afterwards.** Saying nothing in the room can suggest that the remark was acceptable, even if you follow up later.
 - **A long lecture.** A five-minute speech puts the affected person in the spotlight and makes the speaker defensive.
 - **Accepting "it was only a joke" as the end of the matter.** Acknowledge the intent and restate the impact and the expectation.
-- **Handling serious incidents only in the room.** Harassment, threats or repeated targeting go through your organisation's code of conduct and reporting route. Follow your organisation's policy and the law where you work, and with under-18s, your safeguarding procedures.
+- **Handling serious incidents only in the room.** Harassment (which can be a single remark), threats, serious discriminatory remarks and repeated targeting go through your organisation's code of conduct and reporting route. Follow your organisation's policy and the law where you work, and with under-18s, your safeguarding procedures.
 
 ## Where this applies
 
@@ -2672,7 +2720,7 @@ The same steps work in a school class, a workplace training, a university semina
 - A redirect that changes the task structure, not just the subject.
 - Private follow-up that explains impact, acknowledges intent where appropriate, and states a clear expectation.
 - A check-in with the person affected that offers support without pressure and respects a wish not to discuss it.
-- A clear threshold for escalation (harassment, threats, repetition, under-18s) linked to your organisation's policy.
+- A clear threshold for escalation (harassment, threats, any serious discriminatory remark, repetition, under-18s) linked to your organisation's policy.
 
 **Mini-rubric**
 
@@ -2686,12 +2734,12 @@ The same steps work in a school class, a workplace training, a university semina
 
 - Remark: a participant says to a colleague with a strong accent, "Can someone else read it out? I can't follow her."
 - Interrupt: "Let me pause there."
-- Name: "That comment shuts a colleague out because of her accent."
+- Name: "That comment leaves out a colleague because of her accent."
 - Agreement: "We agreed everyone gets a turn to explain their work."
-- Redirect: "Amaka, please carry on. Everyone, the steps are on the slide if you want to follow along."
+- Redirect: "We'll carry on as we were. The steps are on the slide if you want to follow along."
 - Follow-up with speaker: "I don't think you meant to embarrass her, but in front of the group it did. If you can't follow, ask for the slide or a repeat, not for someone else."
 - Check-in: "I wanted to check you were OK after that. Is there anything you'd like me to do?" If not, thank her and leave it there.
-- Escalation: if repeated or targeted, I report to the training manager through the code of conduct process.
+- Escalation: I tell the training manager the same day and ask whether it needs the code of conduct process, because one remark can be enough. If it is repeated or targeted, I report it formally.
 - Timing: 20 seconds; I stumbled on "shuts out" and changed it to "leaves out".`,
           },
           check: [
@@ -2707,7 +2755,7 @@ The same steps work in a school class, a workplace training, a university semina
               ],
               answer: 3,
               feedback: [
-                "Silence tells the whole class, including the pupil targeted, that mocking is acceptable here. Later follow-up does not undo that message.",
+                "Silence can tell the whole class, including the pupil targeted, that mocking is acceptable here. Later follow-up does not undo that message.",
                 "This puts the burden on the targeted pupil to explain their own harm in front of the people who laughed.",
                 "A long talk turns the moment into a spotlight on the targeted pupil and can feel like a punishment for everyone. A brief response now and targeted follow-up work better.",
                 "A short, immediate response (\"That's mocking someone's hearing aid, and it's not OK here\") shows that the agreement holds and that the pupil is protected, without making them the centre of attention. Return the class to the task, then follow up privately. Because the remark is a name-calling insult towards a child, following the school's behaviour and anti-bullying procedures is also necessary.",
@@ -2747,7 +2795,7 @@ The same steps work in a school class, a workplace training, a university semina
             "Support repair between learners after a harmful incident without forcing reconciliation",
             "Decide when an incident needs escalation beyond the group",
           ],
-          body: `Every facilitator makes mistakes: a clumsy example, a wrong assumption, mixing up two learners' names, a joke that lands badly. How you handle your own mistakes is one of the strongest signals you send. If you can acknowledge and fix them calmly, you show learners that the agreement applies to everyone, including you, and that mistakes can be repaired.
+          body: `Every facilitator makes mistakes: a clumsy example, a wrong assumption, mixing up two learners' names, a joke that hurts someone. How you handle your own mistakes is one of the strongest signals you send. If you can acknowledge and fix them calmly, you show learners that the agreement applies to everyone, including you, and that mistakes can be repaired.
 
 **Repair** means the steps taken after harm or a mistake to acknowledge it, correct it and restore trust so that the person affected can keep participating.
 
@@ -2779,7 +2827,9 @@ After a harmful incident between learners, the goal is that the person affected 
 
 ## When to escalate
 
-Some situations are not yours to handle alone. Escalate through your organisation's code of conduct, behaviour or safeguarding procedures when there is harassment, threats, discrimination that is repeated or targeted, any concern about a child's or vulnerable adult's safety, or when the person affected asks for formal action. Follow your organisation's policy and the law where you work. Your role is to notice, respond, record and refer; you are not expected to investigate alone.
+Some situations are not yours to handle alone. Escalate through your organisation's code of conduct, behaviour or safeguarding procedures when there is harassment, a threat, any serious discriminatory remark, even once, any repeated or targeted behaviour, any concern about a child's or vulnerable adult's safety, or when the person affected asks for formal action.
+
+Do not wait for a second incident. In many places one remark can count as harassment. For workplaces in Great Britain, for example, [Acas](https://www.acas.org.uk/harassment-at-work/harassment-related-to-protected-characteristics) says that a one-off incident can be harassment. If you are unsure, ask the person responsible for the policy the same day. Follow your organisation's policy and the law where you work. Your role is to notice, respond, record and refer; you are not expected to investigate alone.
 
 ## Worked example: the facilitator's mistake
 
@@ -2802,7 +2852,7 @@ The mistake was real and it mattered, because being confused with someone else o
 
 ## Where this applies
 
-Repair happens in every setting: a teacher who mixes up two pupils, a workplace trainer who makes an assumption about family arrangements, an open-source maintainer whose curt review drives off a newcomer. The same short pattern applies: acknowledge, apologise, correct, change.`,
+Repair happens in every setting: a teacher who mixes up two pupils, a workplace trainer who makes an assumption about family arrangements, an open-source maintainer whose very short, cold review makes a newcomer leave. The same short pattern applies: acknowledge, apologise, correct, change.`,
           keyTerms: [
             {
               term: "Repair",
@@ -2822,33 +2872,34 @@ Repair happens in every setting: a teacher who mixes up two pupils, a workplace 
             title: "Facilitation simulation debrief: plan your repair",
             prompt: `This exercise accompanies the facilitation simulation in this module's assessment, in which a remark about a learner's accent unfolds over one session. You can complete it before or after the assessment.
 
-1. Imagine you are the facilitator in that session and that, in the moment, you froze and said nothing. Write the exact words you would use at the start of the next session to acknowledge and repair this, in under 40 words.
-2. Write what you would say in a private check-in with the learner who was affected, and how you would respond if they say they would rather not talk about it.
+1. Imagine you are the facilitator in that session and that, in the moment, you froze and said nothing. Write what you would say first, in a private check-in with the learner who was affected. Include how you would ask whether they are comfortable with you mentioning it to the group, and how you would respond if they would rather not talk about it.
+2. Write the exact words you would then use with the group at the start of the next session, in under 40 words. Only refer to what happened if the affected learner is comfortable with it. Write a second version for when they are not, which restates the agreement in general terms and does not mention last week.
 3. Write the opening of a private conversation with the learner who made the remark, using at least two of the repair questions from this lesson.
 4. List the conditions under which you would escalate the incident, and to whom in your own organisation.
 5. Reflect: what makes it hard for you personally to respond in the moment, and what one thing will you practise?`,
             guidance: `**What a strong answer contains**
 
-- A public repair that is short, owns the failure to respond, restates the agreement and does not name or expose the affected learner.
-- A private check-in that offers support and choice, and accepts "no thanks" without pressure.
+- A private check-in that comes first, offers support and choice, asks before anything is said to the group, and accepts "no thanks" without pressure.
+- Two short public versions. One owns the failure to respond, for use only with the affected learner's agreement. The other restates the agreement without pointing to the incident.
 - A conversation with the speaker that uses questions about what happened and who was affected, and ends with a clear expectation.
-- Specific escalation conditions (repetition, targeting, harassment, under-18s, the affected person's request) and a named role in your organisation.
+- Specific escalation conditions (any serious discriminatory remark, repetition, targeting, harassment, under-18s, the affected person's request) and a named role in your organisation.
 - An honest personal reflection and a concrete practice plan, such as rehearsing a script aloud.
 
 **Mini-rubric**
 
 | Level | Description |
 |---|---|
-| Strong | Brief, owned public repair; supportive check-in that respects choice; questions that build understanding; clear escalation route; honest reflection with a practice plan |
+| Strong | Supportive check-in first, which respects choice; brief public words that depend on that choice; questions that build understanding; clear escalation route; honest reflection with a practice plan |
 | Developing | Repair is long or self-focused, or the check-in pushes the learner to talk, or escalation is vague |
-| Not yet | No acknowledgement of the missed response, or a plan that names the affected learner publicly or forces a joint apology |
+| Not yet | No acknowledgement of the missed response, or a plan that identifies the affected learner publicly or forces a joint apology |
 
 **Sample answer outline**
 
-- Public repair: "Last week a comment about someone's accent went unchallenged, and I should have stopped it. In this group we don't comment on accents. That applies to all of us."
-- Check-in: "I wanted to apologise for not stepping in last week. Is there anything you'd like me to do?" If no: "OK. If that changes, you can tell me any time."
+- Check-in, before the session: "I'm sorry I didn't step in last week. Is there anything you'd like me to do? I'd like to remind the group of our agreement. Are you comfortable with me saying I missed something, or shall I keep it general?" If she would rather not talk: "OK. I'll keep it general. You can tell me any time if that changes."
+- To the group, if she is comfortable: "Last week I heard a comment that broke our agreement, and I should have stopped it. I'm sorry. We don't comment on accents or appearance. That applies to all of us."
+- To the group, if she is not: "Before we start, here is our agreement again. Which items are working, and is there anything to add?"
 - Speaker: "What happened in the pair work last week? Who do you think was affected? What would make it right?" Then: "From now on, if you can't follow someone, ask them to repeat or check the slide."
-- Escalation: repeated or targeted remarks, or a request from the affected learner, go to the course manager under the code of conduct.
+- Escalation: any serious discriminatory remark, even once, repeated or targeted remarks, or a request from the affected learner, go to the course manager under the code of conduct. If I am unsure, I ask the same day.
 - Reflection: I freeze because I fear making it worse. I will practise my 20-second script aloud before each course.`,
           },
           check: [
@@ -2893,7 +2944,7 @@ Repair happens in every setting: a teacher who mixes up two pupils, a workplace 
           takeaways: [
             "Repair your own mistakes briefly: acknowledge, apologise once, correct, move on, and change your practice.",
             "In repair between learners, talk separately first, ask what the affected person wants, and never force reconciliation.",
-            "Escalate harassment, threats, repeated targeting and safeguarding concerns through your organisation's procedures.",
+            "Escalate harassment, threats, serious discriminatory remarks (even one), repeated targeting and safeguarding concerns through your organisation's procedures.",
           ],
         },
       ],
@@ -2905,34 +2956,34 @@ Repair happens in every setting: a teacher who mixes up two pupils, a workplace 
             scenario: "**Facilitation simulation, part 1 of 3.** You are teaching session four of an eight-week evening web-development course for adults at a public library. In session one the group agreed, among other things: \"We don't comment on people's accents or appearance\" and \"Everyone gets a turn to explain their work.\" During pair work, Helen says loudly to you: \"Can I swap partners? I honestly can't understand her accent.\" Her partner, Ji-woo, hears this, as do the two nearby pairs.",
             prompt: "What do you do in the moment?",
             options: [
-              "Stop her calmly, refer to the agreement on accents, and keep the pairs as they are",
+              "Stop her calmly, refer to the agreement, carry on for now, and check quietly with Ji-woo soon",
               "Agree to swap partners quietly to avoid a scene, and give Ji-woo a new partner",
               "Say nothing now and plan to talk to Helen at the end of the session",
               "Ask Ji-woo, in front of the nearby pairs, whether she is OK and how the comment made her feel",
             ],
             answer: 0,
             feedback: [
-              "Saying calmly, \"Let me stop you there. We agreed not to comment on accents. Pairs stay as they are tonight. If you need something repeated, ask your partner or check the written steps on the screen,\" interrupts, names the behaviour by referring to the agreement, keeps Ji-woo's place in the activity and gives Helen a practical route if she genuinely misses something. The nearby pairs see the agreement upheld. Ji-woo is not made the focus, and the activity continues within a minute.",
-              "Swapping partners rewards the remark and tells Ji-woo, and everyone who heard, that her accent is a reason to be moved. She is likely to feel she does not belong in the group.",
-              "Silence in the room signals that the remark was acceptable. Ji-woo and the others who heard may conclude that the agreement does not protect them.",
+              "Saying calmly, \"Let me stop you there. We agreed not to comment on accents. Let's carry on for now. If you miss something, ask for it again or check the written steps on the screen,\" interrupts, names the behaviour by referring to the agreement and gives Helen a practical route. The nearby pairs see the agreement upheld, and Ji-woo is not made the focus. Within a few minutes, ask Ji-woo, where others cannot hear, whether she wants to carry on with this partner. If she wants a change, make it without announcing why.",
+              "Swapping at Helen's request, without a word about the remark, tells Ji-woo and everyone who heard that her accent is a reason to be moved. A change of partner should follow from what Ji-woo wants, asked privately.",
+              "Silence in the room can signal that the remark was acceptable. Ji-woo and the others who heard may conclude that the agreement does not protect them.",
               "Your concern is genuine, but asking her to describe her feelings in front of others puts her on display and makes her responsible for the moment.",
             ],
-            explain: "Interrupt, name the behaviour, restate the agreement and redirect, all briefly. Do not reward the remark and do not put the affected learner on the spot.",
+            explain: "Interrupt, name the behaviour, restate the agreement and redirect, all briefly. Do not reward the remark, and do not question the affected learner in front of others. Ask her privately, and soon, what she wants.",
           },
           {
             type: "scenario",
-            scenario: "**Facilitation simulation, part 2 of 3.** You responded to Helen's remark in the moment and the pairs carried on. At the break, Helen comes up to you and says, with some irritation: \"I wasn't being racist or anything. I genuinely can't understand her. People are so sensitive these days.\"",
+            scenario: "**Facilitation simulation, part 2 of 3.** You responded to Helen's remark in the moment. A few minutes later you asked Ji-woo, out of others' hearing, whether she wanted a different partner, and she chose to carry on. At the break, Helen comes up to you and says, with some irritation: \"I wasn't being racist or anything. I genuinely can't understand her. People are so sensitive these days.\"",
             prompt: "How do you respond?",
             options: [
-              "\"I don't think you meant it unkindly, but it left her out. Please stay paired and ask her to repeat.\"",
-              "\"That comment was racist and if it happens again you will be removed from the course.\"",
+              "\"You may not have meant harm, but it left her out. Don't comment on accents; ask her to repeat.\"",
+              "\"That comment was racist, and if it happens again you will be removed from the course immediately.\"",
               "\"You're right, it was probably an overreaction on my part. Don't worry about it.\"",
               "\"Let's ask Ji-woo if she was upset, and if she wasn't, we can forget about it.\"",
             ],
             answer: 0,
             feedback: [
-              "This separates intent from impact, avoids labelling her, and gives a clear expectation (stay with your partner) and a practical alternative (ask her to repeat, or check the written steps). Helen is more likely to accept a description of the impact than an accusation, and she leaves knowing what to do differently.",
-              "Labelling her and jumping to a threat is likely to make her defensive and does not explain the impact. Whether consequences apply depends on your organisation's code of conduct, which you would follow if the behaviour continued.",
+              "This separates intent from impact, avoids labelling her, and gives a clear expectation (no comments on accents) and a practical alternative (ask her to repeat, or check the written steps). You have already checked with Ji-woo, so the pair can carry on. Helen is more likely to accept a description of the impact than an accusation, and she leaves knowing what to do differently.",
+              "Labelling her and jumping to a threat is likely to make her defensive and does not explain the impact. Whether consequences apply depends on your organisation's code of conduct. Check it the same day, because one remark can be enough for a formal process.",
               "Backing down tells Helen that the agreement can be negotiated away and undermines the response the group saw. Ji-woo may hear that you retracted it.",
               "This puts Ji-woo in the position of judging the remark for Helen's benefit. It makes the outcome depend on her saying she is fine, which she may say just to end the situation.",
             ],
@@ -2962,8 +3013,8 @@ Repair happens in every setting: a teacher who mixes up two pupils, a workplace 
             prompt: "Which statements about responding to harmful remarks are accurate? Select all that apply.",
             options: [
               "Serious or repeated incidents should go through your organisation's formal procedures",
-              "Silence in the moment is usually read as acceptance by the group",
-              "Naming the behaviour rather than labelling the person makes change more likely",
+              "Silence in the moment can be read by the group as acceptance of the remark",
+              "Naming the behaviour keeps to what was said and avoids judging someone's character",
               "The person affected should explain to the group why the remark was harmful",
             ],
             answers: [0, 1, 2],
@@ -2990,12 +3041,12 @@ Repair happens in every setting: a teacher who mixes up two pupils, a workplace 
           {
             type: "short",
             prompt: "You made a mistake as a facilitator: you assumed aloud that a learner's \"husband\" would be picking them up, and they quietly said they have a wife. Write what you would say in the moment, and explain in one or two sentences why you chose those words.",
-            modelAnswer: "In the moment: \"Sorry, my mistake, I shouldn't have assumed. Your wife, then.\" Then I would continue with the session as normal. I chose a short, specific apology that owns the assumption and corrects it, without a long explanation that would keep attention on the learner or turn the moment into my feelings.",
+            modelAnswer: "In the moment, quietly, to the learner: \"Sorry, my mistake, I shouldn't have assumed. Thank you.\" Then I would continue with the session as normal. I chose a short apology that owns the assumption, without a long explanation about my feelings. I did not repeat what they told me, because they said it quietly and it is theirs to share.",
             keyPoints: [
               "Gives a brief, specific apology that owns the assumption",
-              "Corrects the mistake and returns to the session",
+              "Accepts the correction and returns to the session",
               "Avoids lengthy explanations or excuses that centre the facilitator",
-              "Does not draw further attention to the learner's personal life",
+              "Does not repeat what the learner said quietly, or draw attention to their personal life",
             ],
           },
         ],
@@ -3038,9 +3089,9 @@ You cannot teach and tally at the same time, so either ask a colleague to observ
 - **Use a seating plan** with initials or seat numbers, not full names.
 - **Record a few categories**, for example: volunteered an answer (V), called on by the facilitator (C), received a follow-up question or praise (F), interrupted (I).
 - **Tally for one segment** of 20 to 30 minutes. That is enough to see a pattern.
-- **Look at patterns, not individuals**: front versus back, one side of the room, learners new to the subject versus experienced ones, people working in a second language.
+- **Look at patterns, not individuals**: front versus back, one side of the room, one table versus another, the start of the segment versus the end.
 
-Be careful with data about people. Record only what you need, keep it private, and do not guess or record personal characteristics such as ethnicity, disability or religion. If your organisation analyses participation by demographic group, follow its policy on consent and data protection. For most purposes, patterns you can see from the seating plan and the session are enough.
+Be careful with data about people. Tell the group beforehand that a colleague is noting how you share out questions, and destroy the seating key afterwards. Record only what you need, keep it private, and do not guess or record personal characteristics such as ethnicity, disability or religion. If your organisation analyses participation by demographic group, follow its policy on consent and data protection. For most purposes, patterns you can see from the seating plan and the session are enough.
 
 :::note Follow-up is where bias hides
 Who you call on is only half of the picture. Who gets a probing follow-up question ("Say more about why"), and who gets a quick "thanks" and a move on, often matters more, because follow-up questions stretch thinking.
@@ -3050,9 +3101,9 @@ Who you call on is only half of the picture. Who gets a probing follow-up questi
 
 Ms Adeyemi, a secondary teacher, asks a colleague to tally a 25-minute whole-class segment with her class of twenty-eight fourteen-year-olds.
 
-1. **Data.** Of nineteen contributions, fourteen come from pupils in the front two rows. Eight pupils, all at the back, contribute nothing. She asks follow-up questions eleven times; nine go to the same four pupils.
+1. **Data.** Of nineteen contributions, fourteen come from pupils in the front two rows. Sixteen pupils, most of them at the back, contribute nothing. She asks follow-up questions eleven times; nine go to the same four pupils.
 2. **Interpretation.** She does not conclude that the back rows are less able. Their written work is similar. The pattern follows *where she looks and whom she has learned to expect good answers from*.
-3. **Changes.** She introduces a randomised name picker after think time for some questions, and she sets herself a goal: at least one follow-up question to someone who has not had one that lesson.
+3. **Changes.** She introduces a randomised name picker after think time for some questions, and anyone may pass or answer with a partner. She sets herself a goal: at least one follow-up question to someone who has not had one that lesson.
 4. **Re-check.** Three weeks later, the colleague tallies again. Contributions are spread across the room, and follow-up questions go to twelve different pupils.
 
 She chose two changes, not ten, and checked whether they worked.
@@ -3148,14 +3199,14 @@ Tallies work in school classes, university seminars, workplace meetings and onli
               options: [
                 "Sharing the tally with the class so everyone can see who talks least and try harder",
                 "Using seat numbers or initials and recording only the participation categories you need",
-                "Recording each learner's full name, ethnicity and disability status next to their contributions",
+                "Noting each learner's name and first language, then deleting the names before you file it",
                 "Posting the results in the staff room so facilitators can compare their sessions",
               ],
               answer: 1,
               feedback: [
                 "Publicly showing who talks least embarrasses learners and is more likely to discourage them than to motivate them.",
                 "Correct. It collects what you need for the purpose and nothing more.",
-                "Recording sensitive characteristics you have no reason to hold is a privacy risk and likely breaches your organisation's rules.",
+                "You do not need these details to see the pattern, and a first language can still identify someone in a small group after the names are gone.",
                 "The tally is for improving your own practice, not for public comparison.",
               ],
               explain: "Collect the minimum data needed, keep it private and follow your organisation's data rules.",
@@ -3181,9 +3232,9 @@ Tallies work in school classes, university seminars, workplace meetings and onli
 
 Learners are more honest when they cannot be identified, especially about the facilitator. Practical methods include:
 
-- **anonymous online forms** with three to five questions;
+- **anonymous online forms** with three to five questions, after you have checked the settings;
 - **paper exit slips** dropped in a box;
-- **sticky notes** on a "keep, change, add" board while you are out of the room;
+- **sticky notes** on a "keep, change, add" board while you are out of the room (low-risk feedback, not anonymous: neighbours can see who writes what);
 - **a colleague** collecting feedback without you present.
 
 ### Write specific questions
@@ -3194,6 +3245,12 @@ Learners are more honest when they cannot be identified, especially about the fa
 | "Did you enjoy it?" | Measures mood, not access or learning | "Which part was hardest to follow, and why?" |
 | "Rate the trainer 1–10." | Hard to act on | "What one change would make it easier for you to take part?" |
 | "Any comments?" | Usually left blank | "Did you have any problems with the materials (reading them, hearing the video, using the software)?" |
+
+### Check the tool, and plan for a worrying comment
+
+A form is not anonymous because you call it that. Turn off the collection of names, email addresses and sign-ins, send a test response, and look at what you can see. Microsoft Forms, for example, has a "Record name" setting on work and school accounts.
+
+Tell people in advance what you will do if a comment suggests that someone is at risk. Pass such a comment to your safeguarding contact, or the person responsible in your organisation, the same day.
 
 ### Protect anonymity in small groups
 
@@ -3330,7 +3387,7 @@ These methods suit school classes, university modules, workplace training and on
           ],
           takeaways: [
             "Gather learner voice anonymously with specific questions about the learner's own experience.",
-            "Protect anonymity in small groups, and close the loop by telling learners what changed.",
+            "Check what your form records, protect anonymity in small groups, and close the loop by telling learners what changed.",
             "Reduce assessment bias with criteria first, anonymous marking, separating language from content, and re-marking a sample.",
           ],
         },
@@ -3350,8 +3407,8 @@ These methods suit school classes, university modules, workplace training and on
 |---|---|---|
 | 1. What inclusion means | Access, participation, belonging; equality versus equity; the default learner; the hidden curriculum | Who can take part fully here, and what am I assuming about them? |
 | 2. UDL in practice | Three principles (engagement, representation, action and expression); firm goals, flexible means; barrier walks; default plus options | Where are the barriers in my design, and what option removes each one without moving the goal? |
-| 3. Inclusive communication | Plain language; no idioms or culture-specific references; names and optional pronouns; contrast, alt text, captions, advance sharing | Can everyone understand, be addressed correctly and use my materials? |
-| 4. Equitable participation | Think time; structured turns; written and anonymous routes; status; multiple-ability tasks; assigning competence; deliberate grouping | Who gets the floor, whose ideas count, and who is isolated? |
+| 3. Inclusive communication | Plain language; no idioms or culture-specific references; names, and optional pronouns in adult groups; contrast, alt text, captions, advance sharing | Can everyone understand, be addressed correctly and use my materials? |
+| 4. Equitable participation | Think time; structured turns; written and anonymous routes; status; multiple-ability tasks; assigning competence; deliberate grouping | Who gets a turn, whose ideas count, and who is isolated? |
 | 5. Responding to harm | Community agreements; interrupt, name, restate, redirect, follow up; intent and impact; repair, including your own mistakes; escalation | Will the agreement hold when it is tested, and how will I repair harm? |
 | 6. Auditing and improving | Design and delivery audits; participation tallies; anonymous learner voice; assessment bias; plan, try, check, adjust | What does the evidence say, and what one change will I test next? |
 
@@ -3383,7 +3440,7 @@ You are ready to move on if you can:
 - find the default learner and hidden curriculum in a session plan;
 - name the three UDL principles and apply firm goals, flexible means;
 - rewrite instructions in plain language and check materials for contrast, alt text and captions;
-- run a name routine and offer optional pronoun sharing;
+- run a name routine, offer optional pronoun sharing to adults, and check the policy first with under-18s;
 - choose participation structures, roles and grouping methods for a purpose;
 - assign competence specifically and publicly;
 - build a community agreement and respond to a harmful remark in five steps;
@@ -3436,7 +3493,7 @@ Your next step is the capstone: audit an existing session, redesign it with UDL-
 
 - A specific session and a skill-based goal, not a topic.
 - A reasoned prediction of where the main barriers are, drawing on at least two modules.
-- A realistic delivery plan: a real group, or a rehearsal with at least three peers, friends or colleagues briefed to take part honestly.
+- A realistic delivery plan: a real group, or a rehearsal with at least three peers, friends or colleagues who take part as themselves.
 - A practical data plan, such as a colleague tallying one 20-minute segment using seat numbers.
 - Learner-voice questions that are specific and about the learner's own experience.
 - A consent and privacy plan: explain the purpose, keep responses anonymous, avoid identifying demographic questions in small groups, and follow your organisation's rules for under-18s.
@@ -3482,16 +3539,16 @@ Your next step is the capstone: audit an existing session, redesign it with UDL-
               type: "single",
               prompt: "Which pairing of a problem and a tool from this course is correct?",
               options: [
-                "Slides are hard to read from the back of the room → a community agreement",
-                "A learner's ideas are ignored by their group → anonymous marking of their work",
-                "A remark about someone's accent → a colour contrast checker",
+                "Learners leave feedback comments blank → a second satisfaction rating",
+                "A learner's ideas are ignored by their group → longer think time",
+                "A loud remark about someone's accent → only a private word next week",
                 "The same few learners always answer → think time and paired discussion",
               ],
               answer: 3,
               feedback: [
-                "Readability is a materials problem: check text size and contrast.",
-                "Ignored ideas are a status problem: use multiple-ability tasks and assign competence.",
-                "A harmful remark needs the five-step response and the group agreement.",
+                "Another rating gives no more detail. Ask specific questions about the learner's own experience.",
+                "The learner already has ideas; the group is not listening. This is a status problem: use multiple-ability tasks and assign competence.",
+                "Private follow-up is one step, but a remark the group heard needs a brief response in the room first, using the agreement.",
                 "Correct. Participation structures such as think time, pairs and structured turn-taking address concentrated participation.",
               ],
               explain: "Each tool in the course targets a different kind of barrier. Matching the tool to the problem is the core skill.",
@@ -3560,10 +3617,10 @@ Your next step is the capstone: audit an existing session, redesign it with UDL-
               "No. This is a design check on materials, which can be done before anyone attends.",
               "Yes. A tally records what actually happened in the session.",
               "No. This is a design check that can be done before any delivery.",
-              "No. Reviewing the plan for hidden assumptions is part of a design audit, done before delivery.",
+              "No. Reviewing the plan for hidden assumptions is part of a design audit, because it looks at the plan and not at what happened.",
                 "Yes. These comments describe how a real session felt to the people in it, so they are evidence about delivery.",
             ],
-            explain: "A design audit reviews plans and materials before delivery; a delivery audit gathers evidence from what actually happened, such as a tally, a colleague's observation notes or anonymous learner feedback.",
+            explain: "A design audit reviews the plan and materials themselves, before or after the session; a delivery audit gathers evidence from what actually happened, such as a tally, a colleague's observation notes or anonymous learner feedback.",
           },
           {
             type: "order",
@@ -3586,7 +3643,7 @@ Your next step is the capstone: audit an existing session, redesign it with UDL-
           {
             type: "short",
             prompt: "Your participation tally shows that you asked follow-up questions almost only to learners in the front rows. Describe two changes you would make and how you would check whether they worked.",
-            modelAnswer: "First, after think time I would use a random method, such as a name picker, for some questions, so that I call on learners from across the room. Second, I would set myself a specific target, such as asking at least one follow-up question to each table, and keep a small note on my plan to track it. To check, I would ask a colleague to tally the same kind of segment again in two or three weeks and compare who answered and who received follow-up with the first tally.",
+            modelAnswer: "First, after think time I would use a random method, such as a name picker, for some questions, so that I call on learners from across the room. Anyone may pass or answer with their partner. Second, I would set myself a specific target, such as asking at least one follow-up question to each table, and keep a small note on my plan to track it. To check, I would ask a colleague to tally the same kind of segment again in two or three weeks and compare who answered and who received follow-up with the first tally.",
             keyPoints: [
               "Names a structural change to who is called on, such as random selection after think time",
               "Names a specific change to follow-up questions, not only to calling on people",
@@ -3600,21 +3657,21 @@ Your next step is the capstone: audit an existing session, redesign it with UDL-
   ],
   project: {
     title: "Inclusion audit and redesign of a group session",
-    brief: `You are going to take an existing group session and make it measurably more inclusive. You will **audit** it, **redesign** it with UDL-informed changes, **run or rehearse** the redesigned version, **collect anonymous learner voice**, and write a **reflective evaluation** of what changed and what you would do next.
+    brief: `You are going to take an existing group session and make it more inclusive, using evidence. You will **audit** it, **redesign** it with UDL-informed changes, **run or rehearse** the redesigned version, **collect anonymous learner voice**, and write a **reflective evaluation** of what changed and what you would do next.
 
-Choose a session of 45 to 90 minutes that you have run or will run: a class, a workshop, a training module, a club session, a seminar or a mentoring group. If you do not have one, use the provided session plan below.
+Choose a session of 45 to 60 minutes (or a part of that length from a longer one) that you have run or will run: a class, a workshop, a training module, a club session, a seminar or a mentoring group. If you do not have one, use the provided session plan below.
 
 Your submission has five parts:
 
-1. **Inclusion audit.** A design audit across assumptions, UDL, communication and materials, participation, agreements and response, and assessment, with each finding tied to the learners it affects.
+1. **Inclusion audit.** A design audit across assumptions, UDL, communication and materials, participation, agreements and response, and assessment, with each finding tied to the learners it affects. If you can, also collect a **baseline**: a tally of the original session, using the same kind of segment and the same categories you will use later.
 2. **Redesigned session plan.** The session goal as an observable skill, the revised plan, and a change log linking each change to an audit finding and a UDL principle or another course tool.
 3. **Delivery evidence.** Notes from running the redesigned session (or a rehearsal), including a participation tally of at least one 20-minute segment.
 4. **Learner voice.** Anonymous responses to at least three specific questions, summarised, with the actions you take in response.
-5. **Reflective evaluation.** What the evidence shows, what worked, what did not, what surprised you, and your next improvement cycle.
+5. **Reflective evaluation.** What the evidence suggests and what it cannot show, what worked, what did not, what surprised you, and your next improvement cycle.
 
 ### Who to run it with
 
-The best evidence comes from **running the redesigned session with a real group**. If no group is available, **rehearse it with at least three peers, friends or colleagues**, briefed on the realistic range of learners (for example, one acting as a second-language speaker, one as a newcomer to the subject, one as a confident expert), and ask them to give anonymous feedback honestly. If neither is possible, complete parts 1 and 2 on the provided plan, and in place of parts 3 and 4 analyse the provided delivery notes below.
+The best evidence comes from **running the redesigned session with a real group**. If no group is available, **rehearse it with at least three peers, friends or colleagues**, who take part as themselves. Do not ask anyone to act as a disabled learner or a second-language speaker: acting invites stereotypes and does not show what those learners experience. Test for barriers with checks that need no acting. Go through the slides with a screen reader, watch the video without sound, and follow only the written instructions. If you can, invite someone with direct experience, and pay or thank them. Call the feedback from a rehearsal peer feedback, not learner voice. If neither is possible, complete parts 1 and 2 on the provided plan, and in place of parts 3 and 4 analyse the provided delivery notes below.
 
 ### The provided session plan
 
@@ -3629,29 +3686,29 @@ The best evidence comes from **running the redesigned session with a real group*
 
 **Provided delivery notes (for the provided-case route).** A colleague's tally of the 45–55 minute debrief: eleven contributions, nine from the same three senior developers; no contributions from the interns or the technical writer; the trainer asked follow-up questions only to the senior developers. During group work, one participant said, "Let the interns take notes, we'll drive," and the trainer said nothing. Anonymous comments afterwards included: "Couldn't read the slides"; "The video subtitles were nonsense for the command names"; "I didn't want to ask a basic question in front of my manager"; "Didn't have Git on my laptop so I watched"; "I didn't know what 'piece of cake' meant but I understood it was supposed to be easy, so I felt bad."
 
-If you use the provided case, audit and redesign this plan, and use these notes and comments as the evidence for parts 3 to 5.
+If you use the provided case, audit and redesign this plan, and use these notes and comments in place of parts 3 and 4. They describe the original session, so they cannot show whether your redesign works. In part 5, use them to confirm or correct your audit, then predict the effect of your changes and say what evidence would test each prediction.
 
 ### Consent and privacy
 
-You are collecting information about real people. Before the session, tell learners that you are evaluating your own teaching (not them), how their feedback will be used, and that it is anonymous and optional. Record the participation tally with seat numbers or initials, not full names, and do not record or guess personal characteristics such as ethnicity, disability or religion. In small groups, do not ask demographic questions that would make responses identifiable. Do not make audio or video recordings without everyone's agreement and your organisation's permission. If any learners are under 18 or are considered vulnerable by your organisation, follow your organisation's policy and the law where you work, and collect feedback only with the permission that policy requires. If in doubt, use the rehearsal or provided-case route.
+You are collecting information about real people. Before the session, tell learners that you are evaluating your own teaching (not them), how their feedback will be used, that it is anonymous and optional, that a colleague will note how you share out questions, and what you will do if a comment suggests that someone is at risk. Check that your form does not record names, email addresses or sign-ins. Record the participation tally with seat numbers or initials, not full names, destroy the seating key afterwards, and do not record or guess personal characteristics such as ethnicity, disability or religion. In small groups, do not ask demographic questions that would make responses identifiable. Do not make audio or video recordings without everyone's agreement and your organisation's permission. If any learners are under 18 or are considered vulnerable by your organisation, follow your organisation's policy and the law where you work, and collect feedback only with the permission that policy requires. If in doubt, use the rehearsal or provided-case route.
 
 ### Time
 
-Plan for about **300 minutes** in total: inclusion audit about 60 minutes; redesign and change log about 75 minutes; preparing materials (accessibility fixes, agreement process, learner-voice form) about 30 minutes; running or rehearsing the session about 60 minutes, including setup; collecting and analysing the tally and learner voice about 30 minutes; and writing the reflective evaluation about 45 minutes.`,
+Plan for about **330 minutes** in total: inclusion audit about 60 minutes; redesign and change log about 75 minutes; preparing materials (accessibility fixes, agreement process, learner-voice form) about 45 minutes; running or rehearsing the session about 75 minutes, including setup; collecting and analysing the tally and learner voice about 30 minutes; and writing the reflective evaluation about 45 minutes.`,
     requirements: [
       "The audit covers all six areas (assumptions, UDL, communication and materials, participation, agreements and response, assessment) and records at least eight specific findings, each linked to the learners it would affect",
       "The redesigned plan states the session goal as an observable skill and includes a change log in which every change is linked to an audit finding and to a named UDL principle or other course tool",
       "The redesign includes at least one change under each of the three UDL principles, keeps the goal and success criteria the same for every route, and fixes all materials issues found (contrast, colour alone, alt text, captions, advance sharing)",
-      "The plan includes a structured participation method, a deliberate grouping method, a process for building a community agreement and a scripted response for a harmful remark",
+      "The plan includes a structured participation method, a deliberate grouping method, a process for building a community agreement, a scripted response for a harmful remark, and a private invitation to everyone to say what would help them take part",
       "Delivery evidence includes a participation tally of at least one 20-minute segment recorded with seat numbers or initials (on the provided-case route, an analysis of the provided tally)",
       "Learner voice is collected anonymously with consent using at least three specific questions about learners' experience, and each theme in the responses is linked to an action (on the provided-case route, an analysis of the provided comments)",
-      "The reflective evaluation compares evidence with the original audit, names at least two changes that worked and one that did not or is uncertain, and plans one specific next improvement cycle",
+      "The reflective evaluation compares evidence with the original audit (and with the baseline tally, if you have one), names at least two changes the evidence supports and one that did not work or is uncertain, says what the evidence cannot show, and plans one specific next improvement cycle. On the provided-case route, it uses the notes to confirm or correct the audit, predicts the effect of two changes and of one you are unsure about, and says what evidence would show whether each worked",
     ],
     milestones: [
       {
         id: "audit",
         title: "Audit the existing session",
-        description: "Choose the session (or the provided plan), describe the realistic range of learners, and audit the design across all six areas.",
+        description: "Choose the session (or the provided plan), describe the realistic range of learners, and audit the design across all six areas. If you can, collect a baseline tally of the original session before you redesign it.",
         checks: [
           "You have written the session goal as an observable skill and listed anything in the original plan that was really a means",
           "You have at least eight findings across all six audit areas, each linked to who it affects",
@@ -3671,7 +3728,7 @@ Plan for about **300 minutes** in total: inclusion audit about 60 minutes; redes
       {
         id: "prepare-evidence",
         title: "Prepare the agreement, response script and evidence tools",
-        description: "Prepare the community agreement process, your harmful-remark response script, the participation tally sheet and the anonymous learner-voice form.",
+        description: "Prepare the community agreement process, your harmful-remark response script, the participation tally sheet, the anonymous learner-voice form and the message that asks everyone what would help them take part.",
         checks: [
           "Your harmful-remark script covers all five steps and the in-room part takes under 30 seconds when said aloud",
           "Your tally sheet uses seat numbers or initials and records who answers and who gets follow-up",
@@ -3681,20 +3738,20 @@ Plan for about **300 minutes** in total: inclusion audit about 60 minutes; redes
       {
         id: "run-and-collect",
         title: "Run or rehearse the redesigned session and collect evidence",
-        description: "Run the session with a real group or rehearse it with at least three people, tally one segment, and collect anonymous learner voice. On the provided-case route, analyse the provided notes and comments instead.",
+        description: "Run the session with a real group or rehearse it with at least three people, tally one segment, and collect anonymous learner voice (peer feedback, if it is a rehearsal). On the provided-case route, analyse the provided notes and comments instead.",
         checks: [
           "You have informed learners of the purpose and obtained consent (not applicable on the provided-case route)",
-          "You have a completed tally for at least one 20-minute segment",
+          "You have a completed tally for at least one 20-minute segment (on the provided-case route, you have analysed the provided tally)",
           "You have summarised the learner-voice responses into themes, each linked to an action",
         ],
       },
       {
         id: "evaluate",
         title: "Write the reflective evaluation",
-        description: "Compare the evidence with your audit, decide what worked, and plan your next cycle.",
+        description: "Compare the evidence with your audit, decide what it supports, and plan your next cycle. On the provided-case route, make predictions instead of claims about what worked.",
         checks: [
-          "Each claim about what worked is supported by tally data or learner voice",
-          "You name at least one change that did not work or where the evidence is unclear, and say why",
+          "Each claim about what worked is supported by tally data or learner voice (on the provided-case route, each prediction names the note or comment behind it and the evidence that would test it)",
+          "You name at least one change that did not work or that you are unsure about, and say why",
           "Your next cycle names one specific change, how you will run it and how you will check it",
         ],
       },
@@ -3717,13 +3774,13 @@ Plan for about **300 minutes** in total: inclusion audit about 60 minutes; redes
       },
       {
         name: "Response script rehearsal",
-        steps: "Ask a colleague to say the harmful remark you prepared for, without warning, while you are presenting. Respond using your script and time it.",
+        steps: "Do this only in a private rehearsal with no learners present. Tell everyone there beforehand, and let anyone say no. Ask a colleague to say a mild version of the remark, never a slur, at a moment they choose. Respond using your script and time it. Never stage a remark in a real session.",
         expected: "You interrupt, name the behaviour, restate the agreement and redirect within about 30 seconds, without labelling the person or asking anyone affected to explain the harm.",
       },
       {
         name: "Anonymity test",
-        steps: "Give your learner-voice form to a colleague who knows the group and ask whether they could identify any respondent from the questions asked.",
-        expected: "No combination of questions allows an individual to be identified in a group of your size.",
+        steps: "Give your learner-voice form to a colleague who knows the group and ask whether they could identify any respondent from the questions asked. Then check that the form does not collect names, email addresses or sign-ins, send a test response, and look at what you can see. With fewer than about eight people, tell them you may be able to guess who wrote a comment, and let a colleague collect and summarise the answers.",
+        expected: "The questions do not ask for anything that identifies a person, and the test response does not show who sent it. In a small group, people know the limits of anonymity and a colleague summarises the answers.",
       },
     ],
     rubric: [
@@ -3770,15 +3827,15 @@ Plan for about **300 minutes** in total: inclusion audit about 60 minutes; redes
       {
         criterion: "Reflective evaluation",
         levels: {
-          excellent: "Claims grounded in evidence; honest about what did not work; a specific, testable next cycle",
+          excellent: "Claims or predictions tied to evidence; clear about what the evidence cannot show and what did not work; a specific, testable next cycle",
           proficient: "Mostly evidence-based, with a reasonable next step",
-          developing: "Claims of success without evidence, or no next step",
+          developing: "Claims of success without evidence, predictions presented as results, or no next step",
         },
       },
     ],
-    estimatedMinutes: 300,
+    estimatedMinutes: 330,
     stretch: [
-      "Ask a colleague to observe both the original and the redesigned session and compare two participation tallies",
+      "Ask two colleagues to tally the same segment separately, compare their records, and explain any differences",
       "Run a second improvement cycle on the same session and report what changed between cycles",
       "Turn your audit into a one-page checklist that colleagues in your organisation could use, and pilot it with one of them",
     ],
@@ -3825,22 +3882,22 @@ Plan for about **300 minutes** in total: inclusion audit about 60 minutes; redes
       },
       {
         type: "scenario",
-        scenario: "A colleague redesigning a university lab with UDL says: \"I've added a podcast, a comic, a video, an infographic and a slide deck for the same content, and learners can submit their lab report in any of six formats, each with its own marking guide.\"",
-        prompt: "What is the most helpful response?",
+        scenario: "You train volunteer guides at a museum. The goal is \"lead a group safely through Gallery 2\". The plan is a 40-minute talk in the noisy entrance hall, then a practice walk. Last time, several volunteers missed the safety steps. You have time to make one change.",
+        prompt: "Which change best applies UDL?",
         options: [
-          "Suggest tying each option to a barrier and keeping a clear default with one set of criteria",
-          "Suggest dropping all the options and returning to the original lab, which was simpler to mark",
-          "Praise the redesign, since more options always means more inclusion",
-          "Suggest asking learners which learning style they have, so that each one gets only the matching format",
+          "Give out the safety steps in writing, as the noise makes the talk hard to hear",
+          "Add a podcast version and a poster, so that volunteers have more formats to pick from",
+          "Change the goal to knowing the gallery's history, which is easier to teach in a noisy hall",
+          "Ask who learns best by listening, and give the written steps only to the others",
         ],
         answer: 0,
         feedback: [
-          "This keeps the benefits of UDL while avoiding overload and uneven standards. Learners can start on a clear route, those facing a barrier have an alternative, and marks remain comparable.",
-          "The original lab may have been simpler to mark, but this throws away useful options and brings back the barriers the colleague was trying to remove.",
-          "Options without barriers in mind add work and choice overload, and six marking guides create an uneven standard.",
-          "Matching formats to learning styles is a myth; UDL offers multiple representations to everyone.",
+          "This starts from a barrier you can name (speech lost in noise) and removes it for everyone. The goal stays the same, and the volunteers can use the steps again on the practice walk.",
+          "More formats do not help unless they remove a barrier. A podcast depends on hearing again, and choosing between formats takes time.",
+          "This makes the goal fit the room. The volunteers would still not be able to lead a group safely, which is what they need to do.",
+          "This sorts people by learning style, which is a myth. Everyone was in the same noisy hall, so everyone should get the written steps.",
         ],
-        explain: "UDL means targeted options with a clear default and firm goals and criteria, not as many formats as possible.",
+        explain: "Start from a named barrier, choose the change that removes it, offer it to everyone and keep the goal firm.",
       },
       {
         type: "multi",
@@ -3881,40 +3938,40 @@ Plan for about **300 minutes** in total: inclusion audit about 60 minutes; redes
       },
       {
         type: "single",
-        prompt: "A slide shows passed tests in green and failed tests in red, with no other marker. What is the main accessibility problem?",
+        prompt: "A training video shows a technician pressing four switches in order. Music plays, nobody speaks, and the captions say only \"[music]\". What is the main accessibility problem?",
         options: [
-          "The slide has too many words for learners to read in the time",
-          "Meaning is conveyed by colour alone, so some learners lose the information",
-          "The slide should have been shared after the session instead of before, to avoid distraction",
-          "Green and red clash with the organisation's brand colours",
+          "The captions are incomplete, because captions should describe what is on the screen",
+          "The order is only shown, so learners who cannot see the screen miss the steps",
+          "The music has no transcript, so deaf learners miss the content of the lesson",
+          "There is no speech, so deaf learners cannot tell which switch to press first",
         ],
         answer: 1,
         feedback: [
-          "Word count is not the issue described.",
-          "Correct. Learners who cannot distinguish red and green lose the information. Add labels, symbols or patterns so that the meaning does not depend on colour.",
-          "Sharing in advance is good practice, not a problem.",
-          "Brand colours do not affect accessibility. The problem is relying on colour at all.",
+          "Captions give speech and important sounds as text. They are accurate here. Learners who cannot see the screen need the actions said aloud or described.",
+          "Correct. The key information is only visual. Say each step aloud, or add audio description or a transcript that describes the actions.",
+          "The music carries none of the content, and the caption already says that it is playing.",
+          "Deaf learners can see the order of the switches. The people who miss it are those who cannot see the screen.",
         ],
-        explain: "Never use colour as the only way of conveying meaning; add text or symbols.",
+        explain: "Check media in both directions: what is only heard needs text, and what is only shown needs to be said or described.",
       },
       {
         type: "scenario",
-        scenario: "On the first day of a workplace course, the trainer asks everyone to go round the circle stating their name and pronouns. One participant hesitates, says their name and \"pass\", and looks uncomfortable for the rest of the morning.",
-        prompt: "What should the trainer do differently next time?",
+        scenario: "You run a workplace course for adults. In the break, a participant called Alex tells you privately: \"I use they/them, but my team here doesn't know yet.\" After the break you will introduce the project groups by name.",
+        prompt: "What should you do?",
         options: [
-          "Keep the round, but first explain clearly why sharing pronouns matters to many people",
-          "Stop mentioning pronouns entirely, so nobody is put in that position again",
-          "Ask anyone who passes to explain their reasons privately afterwards, so the trainer can understand",
-          "Model sharing their own pronouns and offer an optional name-card field, with no required round",
+          "Use they/them for Alex when you introduce the groups, as that is what Alex told you",
+          "Tell the other trainer and the course manager, so that all the staff use the same words",
+          "Suggest that Alex tells the team after the break, so that nobody gets it wrong by mistake",
+          "Ask Alex where, if anywhere, they want you to use it, and tell nobody else",
         ],
         answer: 3,
         feedback: [
-          "A clearer explanation does not remove the pressure of a required round.",
-          "This removes an easy way for people who want to share to do so.",
-          "Asking for reasons turns a personal choice into something that needs justifying.",
-          "This makes sharing easy for those who want to and avoids putting anyone on the spot. Participants can start the course without pressure to disclose anything.",
+          "Alex told you privately and said the team does not know. Using it in front of the team would share something that is Alex's to share.",
+          "The other trainer and the manager may work with Alex's team. Alex has not agreed to them knowing, so passing it on breaks a confidence.",
+          "When and whether to tell the team is Alex's decision. Pushing for it now adds pressure.",
+          "This leaves the decision with Alex. Until you have an answer, you can introduce everyone by name and avoid pronouns altogether.",
         ],
-        explain: "Pronoun sharing should be invited and modelled, never required.",
+        explain: "In an adult group, use what people share with the group, and keep private what they tell you privately. Ask where and with whom they want you to use it. With school pupils, follow the school's policy.",
       },
       {
         type: "scenario",
@@ -3937,7 +3994,7 @@ Plan for about **300 minutes** in total: inclusion audit about 60 minutes; redes
       },
       {
         type: "multi",
-        prompt: "Which practices help share the floor in whole-group discussion? Select all that apply.",
+        prompt: "Which practices help more people contribute in whole-group discussion? Select all that apply.",
         options: [
           "Silent think time before taking answers",
           "Calling on the most confident learners first",
@@ -3968,7 +4025,7 @@ Plan for about **300 minutes** in total: inclusion audit about 60 minutes; redes
           "A long talk spotlights the older learner and may feel like a punishment for the group, while a brief response would have been more effective.",
           "Saying \"That's a comment about age, not about the code, and we agreed to review the work, not the person,\" then asking for a specific comment on the code, interrupts, names the behaviour, restates the agreement and redirects in seconds. The older learner's work gets a fair review, and private follow-up with both learners afterwards addresses impact and support.",
           "Laughing along signals approval to everyone, including the person targeted, and the agreement loses its meaning.",
-          "Asking publicly puts the targeted learner on the spot and makes them responsible for judging the remark.",
+          "Asking publicly puts the targeted learner under pressure and makes them responsible for judging the remark.",
         ],
         explain: "Interrupt, name the behaviour, restate the agreement, redirect and follow up privately, without making the targeted person the centre of attention.",
       },

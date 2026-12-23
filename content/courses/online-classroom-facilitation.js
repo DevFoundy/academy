@@ -110,6 +110,16 @@ In the capstone you **design, facilitate and evaluate a 60-minute live online se
       url: "https://en.wikipedia.org/wiki/Blended_learning",
       note: "Overview of combining online and in-person learning, including hybrid models",
     },
+    {
+      title: "Virtual Youth Programming (University of Washington)",
+      url: "https://www.washington.edu/youth/youth-at-uw/protecting-youth-at-uw-aps-10-13/requirements-of-youth-activity-leaders/managing-risk-in-youth-activities/virtual-youth-programming/",
+      note: "One university's rules for online sessions with under-18s, including adult supervision of breakout rooms",
+    },
+    {
+      title: "Communicating with Young Members Online Procedure (Girlguiding)",
+      url: "https://www.girlguiding.org.uk/information-for-volunteers/policies/safeguarding-policy/communicating-young-members-onlineprocedure/",
+      note: "One youth organisation's rules for online meetings, including adults in breakout rooms",
+    },
   ],
   glossary: [
     {
@@ -142,7 +152,7 @@ In the capstone you **design, facilitate and evaluate a 60-minute live online se
     },
     {
       term: "Co-host",
-      definition: "A participant given some host powers, such as admitting people, managing breakout rooms or muting, so that work can be shared.",
+      definition: "A participant given some host powers, such as admitting people, managing breakout rooms or muting, so that work can be shared. On some platforms, certain controls stay with the host.",
     },
     {
       term: "Producer",
@@ -194,7 +204,7 @@ In the capstone you **design, facilitate and evaluate a 60-minute live online se
     },
     {
       term: "Recording consent",
-      definition: "Telling participants in advance that a session will be recorded, explaining how the recording will be used, stored and deleted, and offering alternatives.",
+      definition: "Active agreement to be recorded, given after people have been told in advance how the recording will be used, stored and deleted, and with a genuine alternative if they say no.",
     },
     {
       term: "Safeguarding",
@@ -401,7 +411,7 @@ Kwame tutors a group of 16 first-year students online. In week 1, he greets a gr
 For week 2 he changes five things.
 
 1. **He arrives ten minutes early** and greets each person by name as they join: "Hi Lina, hi Josh, we'll start at five past."
-2. **He opens with a chat prompt that everyone can answer**: "From this week's lecture, name one idea you could explain to a friend and one you couldn't yet." He reads out a few answers with names: "Lina and Josh both say confidence intervals are the hard one, so let's start there."
+2. **He opens with a chat prompt that everyone can answer**: "From this week's lecture, name one idea you could explain to a friend and one you couldn't yet." He describes the pattern without naming anyone: "Several of you say confidence intervals are the hard one, so let's start there." Then he asks, "Lina, you said you could explain sampling. May I read out what you wrote?"
 3. **He shows a three-part agenda with times**, so students know what is coming and when they will be asked to do something.
 4. **He sets a problem for pairs** in breakout rooms, then asks each pair to post its answer and one sentence of reasoning in the chat. He responds to the reasoning, not just the answer: "Amira's pair used the sample size here. Why does that matter?"
 5. **After the session he posts a short summary** in the course forum, naming two student explanations that helped.
@@ -835,6 +845,7 @@ Afterwards, more newcomers than in previous months open a pull request within th
 
 - **Doing both jobs alone without simplifying.** If you must work solo, cut the technical load: build polls and rooms in advance, plan fixed points to read the chat, and post all links in one pinned message or document.
 - **Making everyone co-host.** It feels generous, but any co-host may be able to remove people, share their screen or close rooms. In public sessions or sessions with young people, it is a safety risk (Module 6).
+- **Assuming host and co-host are the same.** On some platforms, only the host can add or remove co-hosts, end the meeting for everyone or receive help requests from breakout rooms. Agree in advance who holds the host role.
 - **Coordinating in the public chat.** A message meant for your co-facilitator can easily go to everyone.
 - **Never rehearsing the handover.** If the facilitator's connection drops, the producer needs to know what to say and do. Agree it in advance.
 
@@ -973,20 +984,20 @@ Many access needs can be met only if you prepare. The principle behind **Univers
 - **Make slides readable**: large text, strong contrast, little text per slide, and no meaning carried by colour alone.
 - **Describe visuals aloud**: "This chart shows sign-ups rising each month until June, then falling."
 - **Check keyboard access** to any tool you ask learners to use, such as a whiteboard or form.
-- **Offer low-bandwidth options**: audio only, phone dial-in, cameras optional and materials to download.
-- **If a sign language interpreter is joining**, brief them with materials and make sure their video can be pinned or spotlighted.
+- **Offer low-bandwidth options**: audio only, phone dial-in, cameras optional and materials to download. Someone who dials in by ordinary phone cannot see the chat, polls, slides or captions, so agree beforehand how they will answer (Module 3). Check whether other participants can see callers' numbers and whether the call costs money, and tell people both.
+- **If a sign language interpreter is joining**, brief them with materials and make sure their video can be pinned or spotlighted. Book early, and ask whether the session's length calls for two interpreters or extra breaks.
 
 ## Worked example: a volunteer coding club goes online
 
 Ruth coordinates a coding club for 11- to 14-year-olds, run by volunteers. The club is moving online for the winter.
 
-1. **One week before**, she emails parents and carers: the link, the browser-based block-coding tool the children will use, a dial-in number, the club's online-session rules and a question about anything that would help their child take part.
+1. **Three weeks before**, she emails parents and carers: the link, the browser-based block-coding tool the children will use, a free dial-in number that hides callers' numbers, the club's online-session rules and a question about anything that would help their child take part.
 2. **Two replies change the plan.** One parent says their child, Sam, is deaf, lip-reads and uses captions. Another says their child will join on a shared family tablet with weak wifi.
-3. **For Sam**, Ruth asks volunteers to keep their faces well lit and facing the camera, switches on captions, and sends a key-words list (sprite, loop, broadcast, variable) to all families. Instructions for each project are written in a shared document, not only spoken.
-4. **For the tablet user**, she sends the starter project as a file to open offline, and confirms audio-only joining is fine.
-5. **Two days before**, she runs a 15-minute optional drop-in check with parents present, following the club's safeguarding policy for online sessions with under-18s (Module 6).
+3. **For Sam**, Ruth asks him and his parent whether automatic captions would be enough. They say no, so she books a human captioner. She sends a key-words list (sprite, loop, broadcast, variable) to the captioner and all families, and asks volunteers to keep their faces well lit and facing the camera. Instructions for each project are written in a shared document, not only spoken.
+4. **For the tablet user**, she checks that the tool has an offline app for their tablet, helps the family install it, and sends the starter project as a file. She confirms that keeping video off is fine.
+5. **Two days before**, she runs a 15-minute optional drop-in check with parents present, following the club's safeguarding policy for online sessions with under-18s (Module 6). In the check, the automatic captions repeatedly turn "sprite" into another word.
 
-In the first session, the automatic captions repeatedly turn "sprite" into another word. Because Sam has the key-words list and the written instructions, he keeps up, and a volunteer types each new term into the chat as she says it.
+In the first session, the captioner, who has the key-words list, gets "sprite" right. A volunteer also types each new term into the chat as she says it. Afterwards, Ruth asks Sam and his parent privately whether anything should change.
 
 ## Misconception: "automatic captions make a session accessible"
 
@@ -1174,10 +1185,12 @@ Run sheets are standard in webinars and broadcast production. They work just as 
 
 **Sample answer outline (a 20-minute segment of a workplace data-protection refresher)**
 
-- 14.00 (3 min): facilitator introduces the scenario; producer posts the case link (chat bank 3).
-- 14.03 (4 min): poll on cue "What would you do?"; contingency: chat waterfall if the poll fails.
-- 14.07 (10 min): breakouts in threes; facilitator reads the written task aloud; producer opens rooms and broadcasts a warning at 14.14 and 14.16.
-- 14.17 (3 min, cuttable to 1): each room adds its decision to the shared document; facilitator names two contrasting answers.
+- 14.00 (2 min): facilitator introduces the scenario; producer posts the case link (chat bank 3).
+- 14.02 (3 min): poll on cue "What would you do?"; contingency: chat waterfall if the poll fails.
+- 14.05 (2 min): facilitator reads the written task aloud; everyone opens the shared document; producer opens rooms on cue "Off you go".
+- 14.07 (8 min): breakouts in threes; each room writes its decision in the shared document; producer broadcasts warnings at 14.12 and 14.14; contingency: whole-group discussion if rooms fail.
+- 14.15 (3 min, cuttable to 1): rooms close; facilitator names two contrasting answers.
+- 14.18 (2 min): buffer.
 - Rehearsal question: "Can we pre-assign rooms so the three managers are in different groups?"`,
           },
           check: [
@@ -1232,7 +1245,7 @@ Run sheets are standard in webinars and broadcast production. They work just as 
         questions: [
           {
             type: "scenario",
-            scenario: "You are running a public online workshop for 60 people with a colleague as producer. Ten minutes in, your colleague realises that every attendee was accidentally made a co-host when the meeting was set up.",
+            scenario: "You are running a public online workshop for 60 people with a colleague as producer. Your colleague holds the host role. Ten minutes in, they realise that every attendee was accidentally made a co-host when the meeting was set up.",
             prompt: "What should happen next?",
             options: [
               "Post a polite message in the chat asking attendees not to use any of the co-host buttons",
@@ -1243,11 +1256,11 @@ Run sheets are standard in webinars and broadcast production. They work just as 
             answer: 2,
             feedback: [
               "This advertises the permissions to 60 people without removing them. Most will comply, but it only takes one to cause disruption.",
-              "In a public session, one person could remove others, share unwanted content or close the meeting. Waiting for misuse before acting is too late.",
+              "In a public session, one person could remove others, share unwanted content or close the breakout rooms. Waiting for misuse before acting is too late.",
               "The risk is removed quickly and quietly, leaving co-host rights only with the two of you, and the session carries on. Splitting the work this way is exactly what the producer role is for.",
               "Announcing that everyone has extra powers draws attention to them, and stopping costs time. In a public session, someone may test what they can now do.",
             ],
-            explain: "Give co-host permissions only to people with a defined role. When a permission mistake is found, the producer fixes it quietly while the facilitator continues.",
+            explain: "Give co-host permissions only to people with a defined role. When a permission mistake is found, the producer fixes it quietly while the facilitator continues. On some platforms only the host can remove co-hosts, so agree in advance who holds the host role.",
           },
           {
             type: "scenario",
@@ -1292,7 +1305,7 @@ Run sheets are standard in webinars and broadcast production. They work just as 
             items: [
               "Agree the division of work between facilitator and producer",
               "Write the run sheet with cues, a chat bank and contingencies",
-              "Build polls and breakout rooms in the meeting itself",
+              "Build the polls and breakout rooms that the run sheet calls for",
               "Rehearse the session together from a participant's view",
               "Fix the problems the rehearsal reveals and share the final run sheet",
             ],
@@ -1338,7 +1351,7 @@ Run sheets are standard in webinars and broadcast production. They work just as 
             "Read and respond to chat in a way that credits contributions and moves learning on",
             "Explain why the amount of chat activity is not reliable evidence of understanding",
           ],
-          body: `The chat is the one channel in a live online session where every learner can contribute at the same moment. In a room, only one person speaks at a time. In the chat, thirty people can answer a question in ten seconds. Used deliberately, it gives you evidence from the whole group. Used carelessly, it becomes a noisy side room that distracts from the session or that nobody reads.
+          body: `The chat is the one channel in a live online session where most learners can contribute at the same moment. In a room, only one person speaks at a time. In the chat, thirty people can answer a question in ten seconds. Used deliberately, it gives you evidence from the whole group. Used carelessly, it becomes a noisy side room that distracts from the session or that nobody reads.
 
 ## Ways to use the chat on purpose
 
@@ -1354,6 +1367,8 @@ Respond to the chat at planned points, not continuously, and say what you are do
 
 Give people time. A pause after a question, often called **wait time** after the work of Mary Budd Rowe, matters even more online, where typing takes longer than speaking. People typing in a second language, on a phone, or with assistive technology need longer still.
 
+**Include anyone who has dialled in.** A phone caller cannot see the chat, polls or slides. Before the session, agree how they will answer: by voice when you invite them, by text to the producer, or on a worksheet sent in advance. Read questions and options aloud.
+
 ## Worked example: a bootcamp lesson on joins
 
 Dana teaches an online coding bootcamp cohort of 28. In earlier weeks she asked, "Any questions about joins?" and the chat stayed silent, until half the class failed a join exercise the next day.
@@ -1363,7 +1378,7 @@ This time she works differently.
 1. **She shows two small tables** on screen: customers, and orders in which one customer appears twice. Below them is a join query.
 2. **She asks the waterfall question**: "How many rows will this query return? Type your number, but don't press Enter until I say go." She waits about fifteen seconds, then says, "Three, two, one, go."
 3. **Answers arrive together**: a mix of 3, 4 and 6. She describes the spread aloud, so that people who cannot see the chat clearly also hear it.
-4. **She invites reasoning**: "Rahul, you put 6. Would you tell us how you got there, or shall I pick another answer?" Rahul explains that he multiplied the row counts. Dana thanks him, because his reasoning shows a common misconception about how joins match rows.
+4. **She invites reasoning**: "Several people put 6. Would someone who did like to say how they got there, or shall I explain it?" Rahul offers, and explains that he multiplied the row counts. Dana thanks him, because his reasoning shows a common misconception about how joins match rows.
 5. **She runs the query** and walks through the matches. Then she runs a second waterfall with different tables. This time nearly every answer is correct.
 
 Meanwhile her teaching assistant, acting as producer, copies the first set of answers into the session notes so Dana can see who may need another example later.
@@ -1449,7 +1464,7 @@ Chat techniques work in bootcamps, university seminars, workplace webinars and v
             },
           ],
           takeaways: [
-            "The chat lets everyone answer at once; use specific all-response prompts and waterfalls.",
+            "The chat lets most people answer at once; use specific all-response prompts and waterfalls, and agree another route for phone callers.",
             "Respond at planned points: describe the pattern, credit contributions and respond to reasoning.",
             "Chat volume and silence are not evidence of understanding; specific answers are.",
           ],
@@ -1905,7 +1920,7 @@ An open floor feels democratic, but online it rewards confidence and a good conn
 - **Answering your own question** after three seconds of silence.
 - **Evaluating each answer** with "good" or "not quite" and moving to the next person, which turns a discussion into a quiz.
 - **Talking while people are unmuting**, which forces them to start again.
-- **Using whole-group discussion when you need many voices.** If everyone should talk, use breakout rooms.
+- **Using whole-group discussion when you need many voices.** If everyone should talk, use breakout rooms. With under-18s, do so only if an approved adult can supervise every room (Module 6).
 
 ## Where this applies
 
@@ -2032,7 +2047,7 @@ Ask what groups will do in a room that they cannot do in the main session. Good 
 | Roles | Who does what, rotating if the activity repeats | Speaker, listener, observer; or facilitator, scribe, reporter |
 | Time and signal | How long, and what warnings you will send | Twelve minutes; a broadcast message at halfway and one minute before closing |
 | Product | What each group brings back | One decision and one reason, written in the group's section of a shared document |
-| Visible instructions | Where the instructions live while people are in rooms | At the top of the shared document, with the link posted in the chat |
+| Visible instructions | Where the instructions live while people are in rooms | At the top of the shared document, which everyone opens before the rooms open |
 
 **Instructions must stay visible.** Spoken instructions vanish the moment rooms open. Broadcast messages appear briefly. On some platforms, learners in rooms cannot see the main chat or the shared screen. Check what your platform does, and put instructions somewhere every group can return to, such as the top of a shared document.
 
@@ -2044,6 +2059,8 @@ Pairs and threes give everyone more talking time and suit practice. Somewhat lar
 - **Pre-assigned groups** let you plan mixes, keep a learner with their sign language interpreter or language partner, and avoid leaving someone alone with people who have excluded them before.
 - **Self-selected rooms** suit choice between topics.
 
+With under-18s, plan no more rooms than you have approved adults to supervise, and never leave one adult alone with one child (Module 6).
+
 Check accessibility inside rooms: captions may need switching on in each room, and an interpreter must be placed in the same room as the person they work with.
 
 ## Worked example: practising feedback conversations
@@ -2054,7 +2071,7 @@ Her redesign:
 
 1. **Task**: each room gets a written scenario about a team member who keeps missing deadlines, and a feedback structure to try.
 2. **Roles**: in threes, one person gives feedback, one receives it, one observes using a three-question checklist. Roles rotate every six minutes.
-3. **Time and signal**: eighteen minutes in total. Her producer broadcasts "Swap roles now" at six and twelve minutes, and "One minute left: write your phrase" at seventeen.
+3. **Time and signal**: twenty-two minutes in total: two to settle and read, three turns of six, and two to write. Her producer broadcasts "Swap roles now" at eight and fourteen minutes, and "Two minutes left: write your phrase" at twenty.
 4. **Product**: each room writes one phrase that worked well in its section of a shared document.
 5. **Visible instructions**: everything is at the top of the document. Lucia reads it aloud while it is on screen, then asks everyone to type 1 in the chat once they know their first role.
 
@@ -2095,13 +2112,13 @@ These principles apply to workplace training, bootcamps, university seminars and
             items: [
               "Before the session, write the task, roles, timing and product at the top of a shared document",
               "In the main room, read the written instructions aloud while they are on screen",
-              "Ask everyone to signal in the chat that they know their first step",
-              "Open the rooms and post the link to the instructions in the chat",
+              "Post the link, ask everyone to open the document, and have them signal that they know their first step",
+              "Open the rooms",
               "Visit rooms briefly, announcing yourself as you arrive",
               "Broadcast a warning before the rooms close",
               "Close the rooms and begin the debrief from the groups' products",
             ],
-            explain: "Written instructions come first, so the spoken version matches them. A quick check before opening the rooms catches confusion while everyone is still together. The link goes out as rooms open so it is available inside them. Visits happen while groups work, the warning comes before closing, and the debrief builds on the products.",
+            explain: "Written instructions come first, so the spoken version matches them. A quick check before opening the rooms catches confusion while everyone is still together. The link goes out, and is opened, before the rooms open, because main-room chat may not reach people inside them. Visits happen while groups work, the warning comes before closing, and the debrief builds on the products.",
           },
           check: [
             {
@@ -2117,7 +2134,7 @@ These principles apply to workplace training, bootcamps, university seminars and
               answer: 1,
               feedback: [
                 "Larger groups make it easier for people to stay silent, and depending on a confident volunteer does not fix the unclear task.",
-                "This addresses the cause: the groups did not know what to do or what to bring back. With written, visible instructions, read aloud before the rooms open and linked in the chat, and a clear product, groups can start immediately and come back with something to debrief.",
+                "This addresses the cause: the groups did not know what to do or what to bring back. With written, visible instructions, read aloud and opened by everyone before the rooms open, and a clear product, groups can start immediately and come back with something to debrief.",
                 "More time with an unclear task produces a longer unclear discussion. Groups may still return with nothing.",
                 "Visiting every room takes most of the time, and groups wait for you instead of starting. Clear instructions before the rooms open are far more efficient.",
               ],
@@ -2161,10 +2178,10 @@ These principles apply to workplace training, bootcamps, university seminars and
 ## Watching without hovering
 
 - **Use the shared document as a window.** If each group writes in its own section, you can see which groups are making progress without entering any room. An empty section after several minutes is a signal worth checking.
-- **Split the visits.** Facilitator and producer can each take half the rooms.
+- **Split the visits.** Facilitator and producer can each take half the rooms. With under-18s, visits are not enough: every room needs adult supervision, and no adult should be alone in a room with one child (Module 6).
 - **Announce yourself.** "Hi, it's Ravi, just listening in. Carry on." Arriving silently with your camera off can feel like surveillance.
 - **Listen before speaking.** Ask a question that moves the group on rather than solving the task for them.
-- **Know how learners ask for help.** Many platforms have a help-request button; otherwise agree a message in the main chat.
+- **Know how learners ask for help.** Many platforms have a help-request button; otherwise agree a signal that works outside the room, such as typing HELP in the group's section of the shared document. Main chat may not be visible from a room. Check who receives help requests, as on some platforms only the host does.
 
 ## Common problems inside rooms
 
@@ -2200,7 +2217,7 @@ The debrief takes eight minutes, and every room's work is visible in the documen
 
 ## Misconception: "visiting a room means checking up on people"
 
-Visits are for support and for evidence, not supervision. If you announce yourself, ask useful questions and leave, learners usually welcome them. If you take over the task, the group stops thinking and waits for you.
+With adult learners, visits are for support and for evidence, not supervision. If you announce yourself, ask useful questions and leave, learners usually welcome them. If you take over the task, the group stops thinking and waits for you.
 
 ## Common mistakes
 
@@ -2223,7 +2240,7 @@ This applies wherever groups work out of sight: bootcamp pair programming, unive
             },
             {
               term: "Help request",
-              definition: "A way for a breakout group to call the facilitator, such as a platform button or an agreed chat message.",
+              definition: "A way for a breakout group to call the facilitator, such as a platform button or HELP typed in the shared document.",
             },
           ],
           exercise: {
@@ -2331,20 +2348,20 @@ This applies wherever groups work out of sight: bootcamp pair programming, unive
           },
           {
             type: "scenario",
-            scenario: "**Facilitation simulation, part 2.** In the same workshop, eight minutes into the breakout round, the shared document shows rooms 1 to 5 filling their sections. Room 6's section is empty. Mei tells you on the backchannel that one member of room 6 lost their connection; the other two are still there, one with their camera off.",
+            scenario: "**Facilitation simulation, part 2.** In the same workshop, eight minutes into the breakout round, the shared document shows rooms 1 to 5 filling their sections. Room 6's section is empty. Mei tells you on the backchannel that one member of room 6 lost their connection; the other three are still there, one with their camera off.",
             prompt: "What is the best response?",
             options: [
               "Close all the rooms early and run the task as a whole group so that room 6 does not fall behind",
-              "Visit room 6 and get the pair started while Mei re-sends the link to the missing member and moves them back",
+              "Visit room 6 and get the group started while Mei re-sends the link to the missing member and moves them back",
               "Broadcast to all rooms: \"Remember to fill in the shared document as you go!\"",
               "Leave room 6 alone for now; they are adults and will sort it out once their member reconnects",
             ],
             answer: 1,
             feedback: [
               "Five working groups lose their time because of one group's problem, and the debrief will have less material.",
-              "You and Mei split the work: you announce yourself, ask the first question from the task and check both can open the document, while Mei reconnects the missing member. Room 6 is likely to produce something for the debrief, and the camera-off participant is drawn in through the task rather than singled out.",
+              "You and Mei split the work: you announce yourself, ask the first question from the task and check everyone can open the document, while Mei reconnects the missing member. Room 6 is likely to produce something for the debrief, and the camera-off participant is drawn in through the task rather than singled out.",
               "Five groups are interrupted unnecessarily, and room 6's real problem, a missing member and a slow start, is not addressed.",
-              "The pair may be waiting for their missing member or unsure how to start without them. Without help, room 6 is likely to contribute nothing.",
+              "The group may be waiting for their missing member or unsure how to start without them. Without help, room 6 is likely to contribute nothing.",
             ],
             explain: "Use the shared document to spot trouble, visit the room yourself, and let the producer handle the technical recovery at the same time.",
           },
@@ -2988,68 +3005,82 @@ Hybrid sessions are common in universities, workplace meetings and training, com
           id: "recording-privacy-and-safeguarding",
           title: "Recording consent, privacy and online safeguarding",
           objectives: [
-            "Write a recording-consent statement that tells, explains, offers alternatives and covers storage and deletion",
-            "Apply online safeguarding boundaries for one-to-one video and private messages",
+            "Write a recording-consent statement that tells, explains, asks for agreement, offers alternatives and covers storage and deletion",
+            "Apply online safeguarding boundaries for one-to-one video, private messages and breakout rooms",
             "Respond appropriately when a learner discloses a concern online",
           ],
           body: `Online sessions create records and private channels that a physical room does not: recordings, chat logs, transcripts, direct messages, and a camera pointed into someone's home. Each brings responsibilities. Rules on recording, data and safeguarding differ between countries, sectors and organisations, so this lesson teaches principles. In every case, **follow your organisation's policy and the law where you work**.
 
-## Recording: tell, explain, offer, store, delete
+## Recording: tell, explain, ask, offer, store, delete
 
-First ask whether you need to record at all. Often a recording of the explanation alone, or no recording, is enough. If you do record:
+First ask whether you need to record at all. Often a recording of the explanation alone, made without learners present, is enough. If you do record:
 
-- **Tell people before.** In the invitation, in the joining instructions, and again aloud as recording starts. Do not rely on the platform's recording indicator alone.
-- **Explain** why you are recording, what will be captured (video, audio, names on screen, and possibly chat and transcripts), who will be able to watch it, where it will be stored and when it will be deleted.
-- **Offer alternatives**: keeping cameras off, renaming to a first name or initials, asking questions privately through the producer, or pausing the recording for discussion. Do not record breakout rooms unless there is a strong reason and everyone in them has agreed.
-- **Store it according to policy**: on organisational systems with access controls, never on personal devices, and never behind a public link.
-- **Delete it** when the agreed retention period ends.
+- **Tell people before**, in the invitation and joining instructions, and again aloud as recording starts.
+- **Explain** why you are recording, what will be captured (video, audio, names, and possibly chat and transcripts), who can watch it, where it will be stored and when it will be deleted.
+- **Ask for a clear yes**, for example on the registration form. Staying on the call is not a yes.
+- **Offer genuine alternatives** to anyone who says no, such as an unrecorded session. Do not record breakout rooms unless there is a strong reason and everyone in them has agreed.
+- **Store it according to policy**, with access controls, never on personal devices or behind a public link.
+- **Delete it** when the agreed retention period ends. Treat chat logs and transcripts in the same way.
 
-Chat logs and transcripts are records too. Treat them in the same way.
+**Other people's recordings count too.** Say whether participants may record. Check whether transcription or AI summaries are on, and do not admit note-taking bots your organisation has not approved. If someone uses one for access, agree an approved alternative privately.
 
-For young people, get the permission your organisation requires before any recording. Many organisations simply do not record sessions with children.
+For young people, get the permission your organisation requires before any recording. Many organisations do not record sessions with children.
+
+:::warning When being recorded could put someone at risk
+Do not rely on settings. Turning a camera off, changing a name or messaging privately does not guarantee that someone stays out of the record. Some platforms do not allow renaming, transcripts and attendance reports can keep the original name, and saved chat can include private messages.
+
+There are two safer routes: **do not record the session**, or **let the person take part without joining the recorded call**, for example in a separate unrecorded session. Keep transcription, AI notes, automatic chat saving and attendance reports off too, or ask who can see them and how soon they can be deleted. Other participants can still see or hear someone in a live call, so ask privately what would help, without pressing for details, and involve your safeguarding person.
+:::
 
 ## Online safeguarding boundaries
 
-**Safeguarding** means protecting learners, especially children and adults at risk, from harm. The standards that apply in a room also apply online, and some risks are greater online because contact can be private and invisible.
+**Safeguarding** means protecting learners, especially children and adults at risk, from harm. The standards that apply in a room also apply online, where contact can be private and invisible.
 
 - **Use organisational accounts and platforms**, not personal phones or social media, to contact learners.
-- **No one-to-one private video with a child** outside what your organisation's policy allows. Policies commonly require a second adult, a recorded or visible channel, or a parent or carer present.
-- **Private chat has boundaries.** Keep messages with young learners in channels your organisation can see. Where policy requires it, switch off private chat between participants in sessions for children.
-- **What you see on camera is not yours to investigate.** If something worries you, note what you saw and heard and report it.
+- **No one-to-one private video with a child** outside what your organisation's policy allows. Policies commonly require a second adult, a visible channel, or a parent or carer present.
+- **Breakout rooms count.** With under-18s, have at least two approved adults in the meeting and an approved adult supervising every room throughout. No adult should be alone in a room with one child. If you cannot staff the rooms, stay in the main session. Some organisations require two adults in every room; follow the stricter rule.
+- **Private chat has boundaries.** Keep messages with young learners in channels your organisation can see. Where policy requires it, switch off private chat between participants.
+- **What you see on camera is not yours to investigate.** Note what worried you and report it.
 
 ## If a learner discloses something
 
-If a learner tells you something that suggests they or someone else is at risk: stay calm, listen, do not promise to keep it secret, do not investigate or question them in detail, write down what was said in their words as soon as you can, and report it promptly to your organisation's designated safeguarding person. If someone is in immediate danger, contact the emergency services.
+If a learner tells you something that suggests they or someone else is at risk: stay calm, listen, do not promise to keep it secret, do not investigate or question them in detail, write down what was said in their words as soon as you can, and report it promptly to your organisation's designated safeguarding person.
+
+Online, prepare for three more things:
+
+- **Location.** Before the course, find out how to reach the safeguarding person during a session, and where learners' locations and emergency contacts are held. If someone is in immediate danger, contact the emergency services for the place where they are. If you do not know where that is, ask. Stay in contact with them if you can.
+- **Public chat or a recording.** Pause the recording and offer a channel your policy allows. Do not delete the message or recording. Limit who can open it, and tell the safeguarding person it exists. If the whole group can see the message, hide it if the platform can do that without destroying it. If not, note the words and ask the safeguarding person.
+- **Written messages.** Keep the original, not only your summary. The exception is a sexual image of a child: do not copy, save, forward or delete it. Leave it where it is and report it at once.
 
 ## Worked example: a volunteer coding club
 
-Kofi volunteers at an online coding club for 11- to 14-year-olds. After a session, a 12-year-old messages him through the club platform: "Can you do a video call with just me to help with my game? My mum's at work."
+Kofi volunteers at an online coding club for 11- to 14-year-olds. A 12-year-old messages him through the club platform: "Can you do a video call with just me to help with my game? My mum's at work."
 
-1. **He replies warmly, inside the club platform**: "Thanks for asking. I can't do one-to-one calls, but bring your game on Thursday and we'll look at it in the help room with another volunteer."
-2. **He tells the club coordinator**, as the club's policy asks volunteers to report any request for private contact. There is nothing to suggest harm; the policy exists so that patterns are noticed and volunteers are protected.
-3. **The coordinator reviews the settings** and confirms that private chat between participants is off for under-18 sessions, as the policy requires.
-4. **On Thursday**, Kofi and a second volunteer help the learner in a breakout room with both volunteers present.
+1. **He replies warmly, inside the club platform**: "Thanks for asking. I can't do one-to-one calls, but bring your game on Thursday and we'll look at it with another volunteer."
+2. **He tells the club coordinator**, as the policy asks. Reporting lets patterns be noticed and protects volunteers.
+3. **On Thursday**, Kofi and a second volunteer help the learner in a breakout room, both present throughout.
 
-The club does not record its sessions with children. The volunteers record their short demonstrations separately, beforehand, with no learners present.
+The club does not record sessions with children. Volunteers record short demonstrations beforehand, with no learners present.
 
 ## Misconception: "joining a recorded session means you have consented"
 
-A notice in small print, or the platform's recording indicator, does not tell people what will happen to the recording or give them a real choice. Consent means people know in advance, understand what is captured and how it is used, and have a genuine alternative.
+Telling people is notice, not consent. Consent means people are told in advance, understand what is captured and how it is used, have a genuine alternative, and then actively agree. Your organisation may record on another legal basis; ask which applies, and still give notice and alternatives.
 
 ## Common mistakes
 
 - **Recording breakout rooms** by default.
 - **Sharing a recording through a public link** or keeping it indefinitely.
+- **Promising that a setting will hide someone** from a recording.
 - **Messaging young learners from a personal account**, even with good intentions.
-- **Promising to keep a disclosure secret.** You cannot keep that promise, and breaking it later damages trust.
+- **Promising to keep a disclosure secret.** Breaking that promise later damages trust.
 
 ## Where this applies
 
-Every online facilitator records, stores or receives messages at some point: university lecturers, bootcamp instructors, workplace trainers, mentors and volunteers. Read your organisation's policies on recording, data and safeguarding before your first online session, and know who your designated safeguarding person is.`,
+Read your organisation's policies on recording, data and safeguarding before your first online session, and know who your designated safeguarding person is.`,
           keyTerms: [
             {
               term: "Recording consent",
-              definition: "Telling participants in advance about a recording, explaining its use, storage and deletion, and offering genuine alternatives.",
+              definition: "Active agreement to be recorded, given after being told in advance about its use, storage and deletion, with a genuine alternative for anyone who says no.",
             },
             {
               term: "Designated safeguarding person",
@@ -3066,15 +3097,15 @@ Every online facilitator records, stores or receives messages at some point: uni
             prompt: `Prepare the privacy and safety notes for an online session you will run.
 
 1. Decide whether you need to record it, and justify your decision.
-2. If you will record, write the recording-consent statement you will include in the invitation and say aloud at the start. It must cover: why, what is captured, who can see it, where it is stored, when it is deleted, and the alternatives on offer.
-3. List the settings you will use for private chat, screen sharing and recording of breakout rooms, and why.
+2. If you will record, write the recording-consent statement you will include in the invitation and say aloud at the start. It must cover: why, what is captured, who can see it, where it is stored, when it is deleted, how people say yes or no, and the alternatives on offer.
+3. List the settings you will use for private chat, screen sharing, transcription and AI notes, participants' own recordings, and recording of breakout rooms, and why. If any learner is under 18, say how breakout rooms will be supervised.
 4. Write down who your designated safeguarding person is (or how you would find out) and the three things you would do if a learner disclosed a concern during or after the session.`,
             guidance: `**What a strong answer contains**
 
 - A considered decision about recording, including the option of recording less (for example, only the explanation).
-- A consent statement in plain language that covers all six elements and offers alternatives people can actually use.
-- Settings chosen for this audience, with reasons, including no recording of breakout rooms by default.
-- A named safeguarding contact or a concrete way to identify one, and a disclosure response that includes listening without promising secrecy, recording what was said and reporting promptly.
+- A consent statement in plain language that covers all seven elements, asks for an active yes and offers alternatives people can actually use. It does not promise that a setting will keep someone out of the recording.
+- Settings chosen for this audience, with reasons, including no recording of breakout rooms by default and, for under-18s, an approved adult supervising every room.
+- A named safeguarding contact or a concrete way to identify one, and a disclosure response that includes listening without promising secrecy, writing down what was said and reporting promptly.
 - A reference to following the organisation's policy and the law where you work, without claiming one country's rules apply everywhere.
 
 **Mini-rubric**
@@ -3082,14 +3113,14 @@ Every online facilitator records, stores or receives messages at some point: uni
 | Level | Description |
 |---|---|
 | Strong | Justified recording decision; complete, plain-language statement; audience-appropriate settings with reasons; a clear disclosure response and named contact |
-| Developing | Statement missing storage or deletion, alternatives that are not real choices, or a vague safeguarding response ("deal with it sensitively") |
+| Developing | Statement missing storage or deletion, no way to say yes or no, alternatives that are not real choices, or a vague safeguarding response ("deal with it sensitively") |
 | Not yet | Assumes joining equals consent, or has no plan for disclosures |
 
 **Sample answer outline (a bootcamp evening lecture)**
 
-- Decision: record the 20-minute explanation only, not the practice or discussion.
-- Statement: "We'll record the first 20 minutes, the explanation, so you can rewatch it. It captures the slides, my voice and video, and any names on screen. Only this cohort can watch it, on the course platform. We delete it 30 days after the course ends. If you'd rather not appear, keep your camera off and rename yourself with initials, or send questions to the producer privately. We stop recording before the practice."
-- Settings: breakout rooms never recorded; participant screen sharing on only for the clinic segment.
+- Decision: record the 20-minute explanation only, and only if everyone agrees.
+- Statement: "We'll record the first 20 minutes, the explanation, so you can rewatch it. It captures the slides, my voice and video, and any names on screen. We will share it only with this cohort, on the course platform, with downloads turned off where we can, and we ask everyone not to copy or pass it on. We delete it 30 days after the course ends. Please answer yes or no on the sign-up form; you don't need to give a reason. If anyone says no, we won't record the session, and I'll record the explanation on my own afterwards. We stop recording before the practice."
+- Settings: breakout rooms never recorded; transcription and AI notes off; participants asked not to record; participant screen sharing on only for the clinic segment.
 - Safeguarding: the programme's student support lead; listen, do not promise secrecy, write down what was said, report the same day.`,
           },
           check: [
@@ -3099,18 +3130,18 @@ Every online facilitator records, stores or receives messages at some point: uni
               prompt: "What is the best response?",
               options: [
                 "Tell them that recording is standard practice and that by attending they accept it",
-                "Suggest they watch the recordings instead of attending live, so they are never captured",
-                "Let them keep their camera off and rename themselves, route questions via the producer, and record only explanations",
-                "Stop recording all sessions for the whole cohort straight away, without discussing it with anyone",
+                "Tell them to leave the live sessions and watch the recordings instead, so that they are never captured",
+                "Leave the sessions they attend unrecorded, and ask privately what else would help them take part safely",
+                "Keep recording, but have them switch their camera off, use initials and message the producer privately",
               ],
               answer: 2,
               feedback: [
                 "This treats attendance as consent and dismisses a safety concern. The learner may stop attending, and you may be acting against your organisation's policy.",
-                "The learner loses live practice and questions, the most valuable part of the course, because of a problem that can be solved.",
-                "The learner keeps full live access, and their voice, face and name are kept out of the recording. Recording only the explanation segments reduces what is captured for everyone. Thanked and reassured, the learner is likely to keep attending and trust that their concern was taken seriously.",
-                "This may remove something other learners rely on and bypasses your organisation's policy. Targeted alternatives usually solve the problem without affecting everyone.",
+                "This keeps them out of the recording, but it takes away the live practice they asked to keep. Not recording solves the problem without that loss.",
+                "The learner keeps live access, and you make no recording. Turn off transcription, AI notes, automatic chat saving and attendance reports too, or ask who can see them and how soon they can be deleted. Ask participants not to record, and tell your organisation why. You can record the explanation separately, with no learners present, for anyone who wants to rewatch it. Other participants can still see or hear the learner in the live call, so ask privately about that as well. Another safe route is to offer a way to take part outside the recorded call.",
+                "These steps may reduce what is captured, but they cannot guarantee that the learner stays out. Some platforms do not allow renaming, transcripts and attendance reports can keep the original name, saved chat can include private messages, and their voice is recorded if they speak.",
               ],
-              explain: "Recording consent means offering genuine alternatives. Reducing what you record and giving individuals ways to take part without being captured usually meets everyone's needs.",
+              explain: "When being recorded could put someone at risk, do not rely on settings to hide them. Either leave the session unrecorded or let them take part outside the recorded call, and ask privately what else they need.",
             },
             {
               type: "single",
@@ -3132,9 +3163,10 @@ Every online facilitator records, stores or receives messages at some point: uni
             },
           ],
           takeaways: [
-            "Before recording, tell, explain, offer alternatives, and store and delete according to policy.",
-            "Use organisational channels, avoid one-to-one private video with children outside policy, and keep private chat within boundaries.",
-            "On disclosure: listen, do not promise secrecy, record and report promptly.",
+            "Before recording, tell, explain, ask for a clear yes and offer alternatives; store and delete according to policy.",
+            "If being recorded could put someone at risk, do not record the session, or let them take part outside the recorded call.",
+            "Use organisational channels, avoid one-to-one private video with children outside policy, and have an approved adult supervising every children's breakout room.",
+            "On disclosure: listen, do not promise secrecy, write down what was said and report promptly.",
             "Follow your organisation's policy and the law where you work; rules differ between places.",
           ],
         },
@@ -3156,7 +3188,7 @@ Choose settings that fit the audience and the risk. A closed workshop for twelve
 - **Use a waiting room** so that someone admits each person.
 - **Limit screen sharing to hosts** by default, and enable participants only when needed.
 - **Switch participant annotation off** until you use it.
-- **Lock the meeting** once everyone has arrived, if your platform allows, with the producer watching for genuine latecomers.
+- **Lock the meeting** once everyone has arrived, if your platform allows, with the producer watching for genuine latecomers. A lock can also keep out people who drop, including the facilitator. Unlock it as soon as someone drops, or rely on the waiting room instead.
 - **Restrict chat** in large public sessions if needed, for example to messages to hosts only.
 
 Locking everything down has a cost: participants with no chat and no way to share lose ways to take part. Settings should be proportionate.
@@ -3167,17 +3199,17 @@ When someone shares offensive content, shouts or floods the chat:
 
 - **The producer acts**: removes the person, switches off the misused feature, and locks the meeting if necessary. Check in advance what your platform does when someone is removed, including whether they can rejoin.
 - **The facilitator holds the room**: a brief, calm acknowledgement without repeating the content, an apology that people saw it, and either a short pause or a return to the session.
-- **Afterwards**: write down what happened, report it according to your organisation's policy, follow up with anyone affected, and review your settings.
+- **Afterwards**: write down what happened, report it according to your organisation's policy, follow up with anyone affected, and review your settings. Describe what happened in words. Do not save, screenshot or forward images that may be illegal, such as sexual images of children. If the session was being recorded, stop the recording. Do not open, copy, share or delete the file. Tell the police or your national reporting hotline that it exists, and ask them what to do with it.
 
 ## Technical failure
 
 | If… | Who | Does what |
 |---|---|---|
-| The facilitator's connection drops | Producer (already co-host) | Says the agreed holding line, starts the planned holding activity, messages the facilitator on the backchannel |
+| The facilitator's connection drops | Producer (already co-host) | Unlocks the meeting if it is locked, says the agreed holding line, starts the planned holding activity, messages the facilitator on the backchannel |
 | The meeting itself fails | Both | Move to the backup link sent in advance; post an update in the course forum or by email |
 | Screen sharing fails | Facilitator | Send the slides or handout as a file or link and talk learners through it |
 | Audio fails | Facilitator | Rejoin by phone dial-in; producer runs the chat meanwhile |
-| A learner drops | Producer | Re-send the link; point them to the written instructions |
+| A learner drops | Producer | Unlock the meeting if it is locked; re-send the link; point them to the written instructions |
 
 Make sure a co-host is in place from the start. On some platforms, if the only host leaves, the meeting may end or controls may be lost.
 
@@ -3227,14 +3259,13 @@ Every live session needs some version of this playbook. For a small internal ses
             title: "Respond to a disruption",
             prompt: "A participant in a live online workshop shares offensive content on screen. Put the response steps in a sensible order.",
             items: [
-              "The producer removes the participant",
-              "The producer switches off the misused feature, such as participant screen sharing",
+              "The producer stops the screen share, removes the participant and switches off participant sharing",
               "The facilitator briefly and calmly acknowledges what happened, without repeating the content",
               "The facilitator resumes the session or offers a short pause",
               "After the session, record what happened and report it according to your organisation's policy",
               "Review settings and update the playbook before the next session",
             ],
-            explain: "Stop the harm first, then prevent an immediate repeat. The facilitator then steadies the group and moves on. Recording, reporting and reviewing happen afterwards, so that the response does not take over the session.",
+            explain: "Stop the harm and prevent an immediate repeat first. The facilitator then steadies the group and moves on. Recording, reporting and reviewing happen afterwards, so that the response does not take over the session.",
           },
           check: [
             {
@@ -3300,7 +3331,7 @@ Every live session needs some version of this playbook. For a small internal ses
 | 3. Engagement | All-response chat prompts and waterfalls; polls built from misconceptions; reactions for pace; annotation with alternatives; cameras-optional norms | What evidence of every learner's thinking will I see, and when? |
 | 4. Discussion and breakouts | Think, type, talk; warm calling; task, roles, time signal, product and visible instructions; debriefs without round-robins | Could a group start without asking me anything, and what will they bring back? |
 | 5. Asynchronous and hybrid | Decision prompts and reply moves; short videos with tasks; room advocate, own devices muted, remote first | Do remote and asynchronous learners take part as fully as anyone else? |
-| 6. Safety and troubleshooting | Tell, explain, offer, store, delete; safeguarding boundaries; proportionate settings; producer acts, facilitator holds the room; backup link | If something goes wrong, does everyone know what to do? |
+| 6. Safety and troubleshooting | Tell, explain, ask, offer, store, delete; safeguarding boundaries; proportionate settings; producer acts, facilitator holds the room; backup link | If something goes wrong, does everyone know what to do? |
 
 ## Worked example: putting it together
 
@@ -3311,8 +3342,22 @@ Niamh runs workplace training on data protection and must deliver it online for 
 3. **Engagement.** She opens with a cameras-optional statement and a chat waterfall: "Is this email a breach: yes, no or depends?"
 4. **Breakouts.** Threes work on a case with written instructions at the top of a shared document. The debrief picks two contrasting decisions.
 5. **Follow-up.** A forum prompt asks each person to find one process in their own team that the session made them question, and to reply to a colleague from the other site.
-6. **Safety.** She records only the opening explanation, with a statement covering storage and deletion.
+6. **Safety.** She records only the opening explanation, after everyone has agreed to a statement covering storage and deletion.
 7. **Evaluation.** She reviews quiz results, the breakout products and a short feedback form, then writes down two changes for next time.
+
+## Evaluating a session
+
+Satisfaction ratings tell you whether people enjoyed a session, not what they learned. Ask about specifics, and compare feedback with other evidence.
+
+**Three useful feedback questions**: "What can you now do that you could not do before?" "Where did you get stuck or lost?" "What one change would have helped you most?" Use a form that does not collect names, and tell a small group that you may still recognise their answers.
+
+Then set out each piece of evidence in a table. Here is one row from Niamh's evaluation.
+
+| Evidence | What it suggests | What else could explain it | Change to make |
+|---|---|---|---|
+| 7 of 20 people chose "not a breach" for an email sent to the wrong colleague; two forms say "I wasn't sure what counts" | The definition of a breach was not clear enough | The question wording may have been confusing | Add two contrasting examples to video 1, and reword the question |
+
+Look for at least two sources that agree before you make a large change. Name the part of the plan that each change affects, so that you can check next time whether it worked.
 
 ## Common mistakes when you apply this course
 
@@ -3333,7 +3378,8 @@ You are ready to move on if you can:
 - write breakout instructions and debrief without a round-robin;
 - design a forum prompt with reply moves and an asynchronous video with a task;
 - set up a hybrid room with an advocate and safe audio;
-- write a recording-consent statement and a failure playbook.
+- write a recording-consent statement and a failure playbook;
+- evaluate a session by linking evidence to specific changes.
 
 ## Spaced revision plan
 
@@ -3398,7 +3444,7 @@ Your next step is the capstone: a 60-minute live online session with an asynchro
 - Asynchronous: a 5-minute video on the report template before the session; afterwards, each person rewrites one real report and comments on a colleague's.
 - Producer: a fellow maintainer runs rooms, chat and captions.
 - Techniques: a waterfall on "What's missing from this report?"; a poll on which of three reports is reproducible; breakouts in threes rewriting a weak report into the shared document.
-- Access: materials in advance, captions with a key-terms list, cameras optional. Record the 8-minute explanation only.
+- Access: materials in advance, captions with a key-terms list, cameras optional. Record the 8-minute explanation only, if everyone agrees.
 - Evaluation: a three-question feedback form, plus checking whether the rewritten reports can be reproduced.`,
           },
           check: [
@@ -3443,6 +3489,7 @@ Your next step is the capstone: a 60-minute live online session with an asynchro
           takeaways: [
             "Online facilitation combines learning design with operations: roles, run sheets, access and playbooks.",
             "Use the recap questions to check any online session plan.",
+            "Evaluate with specific feedback questions and at least one other source of evidence, then link each change to evidence.",
             "Revise in short, spaced sessions, and use the capstone to put the whole toolkit into practice.",
           ],
         },
@@ -3502,10 +3549,10 @@ Your next step is the capstone: a 60-minute live online session with an asynchro
             feedback: [
               "A vague notice at enrolment does not explain what is recorded, who sees it or for how long, and it offers no alternatives. Students' discussion is publicly available without real consent.",
               "Students should not have to choose between privacy and taking part. Genuine alternatives keep them in the seminar.",
-              "This addresses the biggest problems: private small-group discussion being recorded, public access, and consent without explanation or choice. The statement should also say who can see the recordings and when they are deleted. It brings the practice back within institutional policy.",
+              "This addresses the biggest problems: private small-group discussion being recorded, public access, and consent without explanation or choice. The statement should also say who can see the recordings and when they are deleted. From now on, students should also be asked for a clear yes. The lecturer should take down the recordings already posted and ask the institution what to do with them.",
               "Captions improve access, but the recordings are still public and include breakout discussions recorded without real consent.",
             ],
-            explain: "Recording consent means telling people what is recorded and why, storing and sharing recordings according to policy, deleting them on schedule and offering real alternatives.",
+            explain: "Recording consent means telling people what is recorded and why, getting their active agreement, storing and sharing recordings according to policy, deleting them on schedule and offering real alternatives.",
           },
           {
             type: "multi",
@@ -3523,7 +3570,7 @@ Your next step is the capstone: a 60-minute live online session with an asynchro
               "Yes. Access and storage are central to whether people are comfortable.",
               "Yes. Retention and deletion should be stated, according to your organisation's policy.",
             ],
-            explain: "A consent statement explains what is captured, why, who sees it, where it is stored and when it is deleted, and offers alternatives.",
+            explain: "A consent statement explains what is captured, why, who sees it, where it is stored and when it is deleted. It asks for a clear yes or no and offers alternatives.",
           },
           {
             type: "order",
@@ -3558,7 +3605,7 @@ Your submission is a **facilitation pack** with ten parts:
 3. **Slides and materials.** Slides, handouts and the shared document learners will use.
 4. **Breakout instructions.** Written in full: task, roles, time and signal, product and where it goes, plus your debrief plan.
 5. **Engagement plan.** The planned points where every learner responds (chat waterfall, poll, annotation or breakout product), the evidence each gives you and what you will do with it.
-6. **Accessibility plan.** Your access-needs question, materials sent in advance, captions and key terms, spoken descriptions, low-bandwidth options, cameras-optional and communication norms, and alternatives to any mouse-only tool.
+6. **Accessibility plan.** Your access-needs question, materials sent in advance, captions and key terms, spoken descriptions, low-bandwidth options, cameras-optional and communication norms, and alternatives to any mouse-only tool and, for phone callers, to chat and polls.
 7. **Recording-consent statement**, or a justified decision not to record, plus your safeguarding notes.
 8. **Failure playbook.** Who does what if the facilitator drops, someone causes disruption, the meeting fails, or screen sharing fails, including the exact holding line.
 9. **Asynchronous follow-up.** A forum prompt with deadlines and a reply move, or a short video with a task and a check.
@@ -3566,7 +3613,7 @@ Your submission is a **facilitation pack** with ten parts:
 
 ### Who to run it with
 
-The best evidence comes from **a real group**: learners, colleagues, volunteers or students you already work with. If no group is available, **rehearse with at least three peers, friends or colleagues** playing learners. Give each a short brief: for example, one keeps their camera off and contributes only in the chat, one relies on captions, and one joins on a phone. Ideally, ask a fourth person to act as your producer. If you cannot run a live session at all, use the **provided case** below: build parts 1 to 9 for the same session, then write part 10 by evaluating the case log as if it were your own delivery.
+The best evidence comes from **a real group**: learners, colleagues, volunteers or students you already work with. If no group is available, **rehearse with at least three peers, friends or colleagues** playing learners. Give each a short brief: for example, one keeps their camera off and contributes only in the chat, one relies on captions, and one dials in by phone. With only three learners, have each write their own product, or run the breakout task twice, so that you have products to contrast. Ideally, ask a fourth person to act as your producer. If you cannot run a live session at all, use the **provided case** below: build parts 1 to 9 for the same session, then write part 10 by evaluating the case log as if it were your own delivery. Where a check asks for something only a live session can produce, use the provided-case alternative written beside it.
 
 ### The provided case (fictional)
 
@@ -3581,7 +3628,7 @@ This case is invented for practice. Its numbers describe one imaginary session, 
 - **10.12.** Chat waterfall: "Rewrite this comment to be more useful." 14 of 16 answered. Several rewrites were specific but harsh in tone.
 - **10.20.** Breakouts for the 14 people still present, as two had been called away (four rooms of three and one pair). The producer took three minutes to create rooms because they had not been built in advance. Instructions were spoken and then broadcast; one room asked, "What do we put in the document?"
 - **10.24.** One learner dropped and rejoined to find their room gone; the producer moved them into another room.
-- **10.35.** Debrief: each room reported in turn. The fourth and fifth rooms were rushed; the session finished four minutes late.
+- **10.48.** Debrief: each room reported in turn. The first three took eleven minutes, so the fourth and fifth were rushed; the session finished at 11.04, four minutes late.
 - **Throughout.** Automatic captions repeatedly turned "linter" into another word. One participant who uses captions asked in the chat what the word was.
 
 **Breakout products (from the shared document).** Room A: three strong comments. Room B: two comments, one with no reason. Room C: section empty except a heading. Room D: three comments, all specific, one harsh. Room E (the pair): one comment and the note "ran out of time".
@@ -3592,17 +3639,19 @@ This case is invented for practice. Its numbers describe one imaginary session, 
 
 ### Consent and privacy
 
-You are collecting information about real people. Tell participants in advance that this is a practice session for a course and how you will use their feedback. Collect feedback anonymously and report it without names or identifying details. Record the session only if every participant explicitly agrees, store any recording according to your organisation's policy (or privately, if you have no organisation), and delete it once your evaluation is written. Never record breakout rooms. If any participant is under 18, or is someone your organisation considers an adult at risk, follow your organisation's policy and the law where you work: do not record, and do not collect data, without the permission that policy requires. If in doubt, use the peer or provided-case route.
+You are collecting information about real people. Tell participants in advance that this is a practice session for a course and how you will use their feedback, chat and poll answers and breakout work, and let them opt out. Collect feedback anonymously and report it without names or identifying details. With a very small group, tell people you may recognise their answers. Record the session only if every participant explicitly agrees. If anyone says that being recorded could put them at risk, do not record. Store any recording according to your organisation's policy (if you have no organisation, use an access-controlled account that only you can open, not a shared or public folder), and delete it once your evaluation is written. Never record breakout rooms. If any participant is under 18, or is someone your organisation considers an adult at risk, follow your organisation's policy and the law where you work: do not record, and do not collect data, without the permission that policy requires. If in doubt, use the peer or provided-case route.
 
 ### Time
 
-Plan for about **300 minutes** in total: session design and planning about 60 minutes; run sheet, slides and materials about 50 minutes; accessibility plan, consent statement and failure playbook about 30 minutes; technical rehearsal with your producer about 20 minutes; setting up and running the live session about 75 minutes; preparing the asynchronous follow-up about 20 minutes; and collecting feedback, analysing evidence and writing the evaluation about 45 minutes.`,
+Plan for about **540 minutes** (nine hours) of work in total: session design about 60 minutes; run sheet and chat bank about 75 minutes; slides, handouts and shared document about 75 minutes; engagement plan and breakout instructions about 60 minutes; accessibility plan, consent statement and failure playbook about 45 minutes; technical rehearsal about 45 minutes; setting up and running the live session about 75 minutes; the asynchronous follow-up about 45 minutes; and collecting feedback, analysing evidence and writing the evaluation about 60 minutes.
+
+Allow at least two calendar weeks, because participants need notice and a forum needs time for posts and replies.`,
     requirements: [
       "The run sheet covers 60 minutes with clock times that add up, separate facilitator and producer columns, at least four explicit producer cues, a chat bank, a contingency for every segment that depends on technology, and at least one segment marked as cuttable",
       "The engagement plan names at least three points where every learner responds, the evidence each gives, and the decision you will make from it; at least one poll has options built from named misconceptions",
       "The breakout instructions state the task, roles, time and signal, the product and where it goes, are written where they stay visible inside rooms, and are followed by a debrief plan that is not a round-robin",
-      "The accessibility plan includes a private access-needs question, materials sent in advance, a captions plan with key terms, spoken descriptions of visuals, a low-bandwidth option, cameras-optional and communication norms, and an alternative to every mouse-only tool",
-      "The recording-consent statement covers what is captured, why, who can see it, where it is stored, when it is deleted and the alternatives (or a justified decision not to record), and the failure playbook names an owner, an action and exact words for a dropped facilitator, disruption, meeting failure and screen-sharing failure",
+      "The accessibility plan includes a private access-needs question, materials sent in advance, a captions plan with key terms, spoken descriptions of visuals, a low-bandwidth option, cameras-optional and communication norms, and an alternative to every mouse-only tool and, for phone callers, to chat and polls",
+      "The recording-consent statement covers what is captured, why, who can see it, where it is stored, when it is deleted, how each person says yes or no, and the alternatives (or a justified decision not to record), and the failure playbook names an owner, an action and exact words for a dropped facilitator, disruption, meeting failure and screen-sharing failure",
       "The asynchronous follow-up is either a forum prompt with two deadlines and a specific reply move, or a short video with a task and a way to check it, with captions and a transcript",
       "The evaluation uses anonymised feedback gathered with consent (or the provided case) plus at least one other source of evidence, and proposes at least three specific changes, each linked to a piece of evidence",
     ],
@@ -3642,9 +3691,9 @@ Plan for about **300 minutes** in total: session design and planning about 60 mi
         title: "Prepare for safety and failure, then rehearse",
         description: "Write the consent statement and failure playbook, send joining information with a backup link, and rehearse with your producer.",
         checks: [
-          "Joining instructions, including the backup link and access question, went to participants before the session",
-          "You rehearsed at least one failure, such as the facilitator dropping, and the producer used the holding line",
-          "Problems found in rehearsal are listed with the change you made",
+          "Joining instructions, including the backup link and access question, went to participants before the session (provided-case route: you have written the message in full)",
+          "You rehearsed at least one failure, such as the facilitator dropping, and the producer used the holding line (provided-case route: you talked the drill through with another person, or wrote it as a step-by-step walkthrough)",
+          "Problems found in the rehearsal or walkthrough are listed with the change you made",
         ],
       },
       {
@@ -3652,9 +3701,9 @@ Plan for about **300 minutes** in total: session design and planning about 60 mi
         title: "Deliver the session and launch the follow-up",
         description: "Run the live session (or use the provided case), then launch the asynchronous follow-up.",
         checks: [
-          "Your session notes record planned and actual times for each segment",
-          "Breakout products and poll or chat results are saved, without names",
-          "The asynchronous follow-up was posted with its deadlines and reply move or task",
+          "Your session notes record planned and actual times for each segment (provided-case route: compare your run sheet with the times in the case log)",
+          "Breakout products and poll or chat results are saved, without names (provided-case route: use the products and results in the case)",
+          "The asynchronous follow-up was posted with its deadlines and reply move or task (provided-case route: it is written in full, ready to post)",
         ],
       },
       {
@@ -3677,7 +3726,7 @@ Plan for about **300 minutes** in total: session design and planning about 60 mi
       {
         name: "Facilitator-drop drill",
         steps: "In rehearsal, leave the meeting without warning. Time how long it takes your producer to say the holding line and start the holding activity, then rejoin using your backup route.",
-        expected: "The producer speaks within about 30 seconds using the playbook's words, the group has a task while you are away, and you rejoin without anyone being lost.",
+        expected: "The producer speaks within about 30 seconds using the playbook's words, the group has a task while you are away, and you rejoin without anyone being lost. On the provided-case route, your walkthrough states who speaks, the exact words, the holding task and how you rejoin.",
       },
       {
         name: "Run-sheet arithmetic check",
@@ -3686,13 +3735,13 @@ Plan for about **300 minutes** in total: session design and planning about 60 mi
       },
       {
         name: "Access walkthrough",
-        steps: "Join your rehearsal as a participant using only the keyboard, with captions on and your camera off. Try every activity in the session.",
+        steps: "Join your rehearsal, or a test meeting on the provided-case route, as a participant using only the keyboard, with captions on and your camera off. Try every activity in the session.",
         expected: "You can complete or take part in every activity by keyboard or through a stated alternative, and the captions plan covers the key terms that came up.",
       },
       {
         name: "Consent statement check",
-        steps: "Ask someone to read your recording-consent statement once, then answer: What is recorded? Why? Who can see it? When is it deleted? What can I do if I don't want to appear?",
-        expected: "They answer all five questions correctly from the statement alone.",
+        steps: "Ask someone to read your recording-consent statement once, then answer: What is recorded? Why? Who can see it? When is it deleted? How do I say yes or no? What happens if I say no?",
+        expected: "They answer all six questions correctly from the statement alone.",
       },
     ],
     rubric: [
@@ -3723,8 +3772,8 @@ Plan for about **300 minutes** in total: session design and planning about 60 mi
       {
         criterion: "Safety, privacy and failure readiness",
         levels: {
-          excellent: "A complete, plain-language consent statement or a justified decision not to record; safeguarding notes that follow organisational policy; a rehearsed playbook with owners, actions and exact words for each failure",
-          proficient: "Consent and playbook are present, but one element (deletion, a named owner, or rehearsal) is missing",
+          excellent: "A complete, plain-language consent statement that asks for active agreement, or a justified decision not to record; safeguarding notes that follow organisational policy; a rehearsed playbook (or, on the provided-case route, one tested by walkthrough) with owners, actions and exact words for each failure",
+          proficient: "Consent and playbook are present, but one element (deletion, how agreement is given, a named owner, or rehearsal) is missing",
           developing: "Joining is treated as consent, or no plan exists for disruption or a dropped facilitator",
         },
       },
@@ -3745,7 +3794,7 @@ Plan for about **300 minutes** in total: session design and planning about 60 mi
         },
       },
     ],
-    estimatedMinutes: 300,
+    estimatedMinutes: 540,
     stretch: [
       "Run the session again in a hybrid format with a room advocate, and compare contributions from remote and in-room participants",
       "Ask a colleague to observe the live session using your engagement plan as a checklist, and compare their notes with your own evaluation",
@@ -3881,7 +3930,7 @@ Plan for about **300 minutes** in total: session design and planning about 60 mi
           "Give silent thinking time",
           "Ask everyone to type an answer in the chat",
           "Describe the pattern of answers aloud",
-          "Warn two people that you will invite them to expand, with an option to pass",
+          "Choose two people from that pattern and warn them that you will invite them to expand, with an option to pass",
           "Connect a speaker's point to another learner's answer",
         ],
         explain: "Everyone thinks and commits in writing before anyone speaks. The pattern then guides whom you invite, with notice and a pass, and you build discussion by linking learners' ideas.",

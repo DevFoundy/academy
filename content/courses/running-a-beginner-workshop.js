@@ -106,6 +106,16 @@ In the capstone you **plan, run (or rehearse with at least three people) and eva
       note: "Quick in-session feedback techniques, including the minute paper",
     },
     {
+      title: "Recommended adult to child ratios for working with children (NSPCC Learning)",
+      url: "https://learning.nspcc.org.uk/research-resources/briefings/recommended-adult-child-ratios-working-with-children",
+      note: "UK best-practice guidance on supervising groups; your organisation's or local authority's own ratios come first",
+    },
+    {
+      title: "Providing food at community and charity events (Food Standards Agency)",
+      url: "https://www.gov.uk/government/publications/providing-food-at-community-and-charity-events/providing-food-at-community-and-charity-events",
+      note: "UK guidance on allergen information and food safety for volunteer-run events",
+    },
+    {
       title: "Code of conduct (Wikipedia)",
       url: "https://en.wikipedia.org/wiki/Code_of_conduct",
       note: "General background on what codes of conduct are and how they are used",
@@ -154,7 +164,7 @@ In the capstone you **plan, run (or rehearse with at least three people) and eva
     },
     {
       term: "Stuck signal",
-      definition: "A visible, low-effort way for participants to show they need help or have finished, such as a coloured sticky note on their laptop.",
+      definition: "A visible, low-effort way for participants to show they need help or have finished, such as a sticky note on their laptop.",
     },
     {
       term: "Helper",
@@ -174,7 +184,11 @@ In the capstone you **plan, run (or rehearse with at least three people) and eva
     },
     {
       term: "Enforcement ladder",
-      definition: "A calm, escalating set of responses to conduct problems, from a quiet reminder to asking someone to leave, used proportionately.",
+      definition: "A calm, escalating set of responses to conduct problems, from a quiet reminder to asking an adult to leave, used proportionately. Under-18s are never sent out: they stay with a checked adult until a parent, carer or adult the parent has named in advance collects them.",
+    },
+    {
+      term: "Checked adult",
+      definition: "An adult who has passed the checks and done the training your organisation requires before anyone supervises children.",
     },
     {
       term: "Professional boundaries",
@@ -257,7 +271,7 @@ Marisol is a librarian. Her manager asks for "a spreadsheet workshop" for librar
 
 1. **She gathers the profile.** The booking form already asks name and contact details. She adds two questions: "What would you like to be able to do with a spreadsheet?" and "Is there anything that would make it easier for you to take part?" Eleven of fourteen answers mention budgets or bills. Two people ask for large print.
 2. **She drafts an outcome.** Her first draft is "Learn the basics of spreadsheets." She asks herself: what would I see on a screen at 3:30 if this worked? She rewrites it: "Each participant leaves with a monthly budget sheet that totals spending by category, saved where they can find it again."
-3. **She cuts scope.** Charts, sorting and conditional formatting all go on a "next session" list. Saving and reopening a file stays in, because several people mentioned losing files before.
+3. **She cuts scope.** Charts, sorting and conditional formatting all go on a "next session" list. Saving and reopening a file stays in, because several people mentioned losing files before. Everyone will practise with made-up figures, so nobody has to show their own spending.
 4. **She checks it against the time.** Entering ten rows, two SUM formulas and saving would take her five minutes. She allows about forty minutes of practice for beginners, plus explanation time.
 
 The session she runs is smaller than her manager imagined, and almost everyone leaves with a working file.
@@ -403,21 +417,22 @@ Aisha leads a volunteer coding club for 11 to 14-year-olds in a community centre
 | Time | Activity | Lead | How we know it worked |
 |---|---|---|---|
 | 0:00 | Welcome, club agreement, check everyone can open the editor | Aisha | Every screen shows the editor |
-| 0:08 | Demo: what a tag is; type one heading together | Aisha | Heading visible in each browser |
-| 0:15 | Practice: add a heading and a paragraph about your hobby | Helpers circulate | Two elements on every page |
-| 0:30 | Demo: lists | Aisha | — |
-| 0:35 | Practice: add a list of three things | Helpers | List renders with bullets |
-| 0:47 | Break: stand up, water, screens down | All | — |
-| 0:55 | Demo: adding an image, and what a broken image looks like | Aisha | — |
-| 1:00 | Practice: add an image; extension: change the colours | Helpers | Image shows; fast finishers styling |
+| 0:05 | Demo: what a tag is; type one heading together | Aisha | Heading visible in each browser |
+| 0:10 | Practice: add a heading and a paragraph about your hobby | Helpers circulate | Two elements on every page |
+| 0:25 | Demo: lists | Aisha | — |
+| 0:30 | Practice: add a list of three things | Helpers | List renders with bullets |
+| 0:45 | Break: stand up, water, screens down | All | — |
+| 0:50 | Demo: adding an image, and what a broken image looks like | Aisha | — |
+| 0:55 | Practice: add an image; extension: change the colours | Helpers | Image shows; fast finishers styling |
+| 1:10 | Buffer: unplanned time for anything that overran | — | — |
 | 1:15 | Catch-up point: everyone saves; helpers share a finished file with anyone stuck | Helpers | All files saved |
 | 1:20 | Show and tell in pairs, recap, feedback slips | Aisha | Each member names one thing they made |
 
-Notice three things. Demonstrations total 17 minutes; practice is 42. Each row has a check. And there is a **catch-up point** near the end, so a member who fell behind still leaves with a complete page (Module 3 covers this).
+Notice three things. Demonstrations total 15 minutes; practice is 45, half of the session. Each practice row has a check. And there is a **catch-up point** near the end, so a member who fell behind still leaves with a complete page (Module 3 covers this).
 
 ## Buffer and cut list
 
-Things take longer with beginners than you expect. Leave roughly a tenth of the time unplanned, and write a **cut list**: the parts you will drop, in order, if you are running late. Aisha's cut list is "colour extension, then the list section (fold into image practice)". Her plan has little slack beyond the catch-up point, which makes the cut list matter more. Deciding this in advance stops you rushing the most important part at the end.
+Things take longer with beginners than you expect. Leave roughly a tenth of the time unplanned, and write a **cut list**: the parts you will drop, in order, if you are running late. Aisha has only five minutes of buffer, so her cut list matters: "First the colour extension. Then the list demo and practice: give the list as a ready-made snippet on the step sheet, so every page still has one." Her cuts save time without dropping any part of the outcome. Deciding this in advance stops you rushing the most important part at the end.
 
 ## Common mistakes
 
@@ -448,21 +463,50 @@ The same arc works for a 60-minute internal session on a new tool, a university 
             },
           ],
           exercise: {
-            type: "order",
-            title: "Sequence a git basics lunch-and-learn",
-            prompt: "Bea, a junior engineer, is planning a 75-minute session to teach new colleagues to make their first commit and push it to a shared practice repository. Put her session plan in a sensible order.",
-            items: [
-              "Welcome, outcome of the session, and how to signal for help",
-              "Quick setup check: everyone runs one command that prints their git version",
-              "Demo: clone the practice repository and look at its files",
-              "Practice: clone it yourself and open one file",
-              "Demo: edit a file, stage it and commit with a message",
-              "Practice: make your own commit, then check the log shows it",
-              "Demo and practice: push your commit and find it on the shared repository page",
-              "Catch-up point: helpers pair with anyone whose push has not appeared",
-              "Recap, where to get help next week, and minute cards",
-            ],
-            explain: "The plan opens with expectations and a setup check, so that problems surface before teaching starts. Each demo is followed by practice of the same step, and each step depends on the one before (you cannot commit before cloning, or push before committing). The catch-up point comes before the close so that everyone can leave with a pushed commit, and feedback is collected while people are still in the room.",
+            type: "reflect",
+            title: "Write a 90-minute session plan",
+            prompt: `Plan a 90-minute beginner workshop on something you know well.
+
+1. Write one outcome statement that you could check by looking at people's work at the end.
+2. Write the session plan as a table with four columns: time, activity, lead, and how you know it worked. Include an opening, at least two cycles of demonstration and practice, a break, a catch-up point, some buffer and a close.
+3. Add up the minutes of demonstration and the minutes of practice. If practice is less than half the session, revise the plan.
+4. Write a cut list: at least two things you will drop, in order, if you run late. Check that everyone can still reach the outcome after each cut.`,
+            guidance: `**What a strong answer contains**
+
+- One outcome that names something each person will have made or done, not a list of topics.
+- Times that add up to 90 minutes, with a lead for every block.
+- Each demonstration followed straight away by a longer practice of the same step.
+- A check you can see for every practice block, such as "the title shows on the screen", not "they understand titles".
+- A break, a catch-up point near the end, and roughly a tenth of the time left as buffer.
+- A cut list that removes extras first and never removes part of the outcome.
+
+**Mini-rubric**
+
+| Level | Description |
+|---|---|
+| Strong | One observable outcome; times add up; at least half the session is practice; every practice block has a visible check; break, catch-up point, buffer and a cut list that protects the outcome |
+| Developing | A workable shape, but one or two checks are missing or vague, there is no buffer, or a cut would remove part of the outcome |
+| Not yet | A list of topics, mostly explanation, or no checks |
+
+**Sample answer (phone video editing for adults)**
+
+Outcome: "Each participant has a video of about 30 seconds, with a title, saved on their phone."
+
+| Time | Activity | Lead | How we know it worked |
+|---|---|---|---|
+| 0:00 | Welcome, outcome, help signal, code of conduct; everyone opens the app | Me | App open on every phone |
+| 0:07 | Demo: trim a clip | Me | — |
+| 0:10 | Practice: trim two sample clips | Helper | Two short clips on the timeline |
+| 0:25 | Demo: put clips in order | Me | — |
+| 0:30 | Practice: build a sequence from the sample clips | Helper | The clips play one after another |
+| 0:45 | Break | All | — |
+| 0:50 | Demo: add a title | Me | — |
+| 0:55 | Practice: add a title; extension: add music | Helper | Title shows when the video plays |
+| 1:10 | Catch-up point: finished project available to open; everyone saves the video | Helper | Video in each phone's gallery |
+| 1:15 | Buffer | — | — |
+| 1:22 | Close: show a neighbour, recap, next step, minute cards | Me | Count of saved videos |
+
+Demonstrations take 13 minutes and practice takes 45, half of the session. Cut list: the music extension; then the ordering demo, by giving out a project with the clips already in order.`,
           },
           check: [
             {
@@ -528,7 +572,7 @@ If participants need software, send instructions in advance, ideally a week befo
 - offer a drop-in slot (for example 20 minutes before the start) for anyone who got stuck;
 - say clearly that it is fine to arrive without it working.
 
-Some installs will still fail on the day. Have a **browser-based fallback**: a tool that runs in a web browser with no installation, such as an online code editor, a web version of the spreadsheet software, or the in-browser editor that many code-hosting platforms provide. Check that it works on the venue's network, and that it does not ask participants to create accounts they did not expect.
+Some installs will still fail on the day. Have a **browser-based fallback**: a tool that runs in a web browser with no installation, such as an online code editor, a web version of the spreadsheet software, or the in-browser editor that many code-hosting platforms provide. Check that it works on the venue's network, and that it does not ask participants to create accounts they did not expect. Read the age rules of any site that needs an account: GitHub, for example, [does not allow users under 13](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), and some countries set a higher age.
 
 ## Accessibility is part of setup
 
@@ -537,10 +581,13 @@ Plan access from the start, not as an afterthought. Use what people told you on 
 | Area | What to check or prepare |
 |---|---|
 | Getting in | Step-free access, accessible toilets, signage from the entrance, a named contact for arrival |
-| Seeing and hearing | Large font on screen (test from the back row), high-contrast slides, large-print handouts on request, a microphone if the room is big, captions for any video |
+| Seeing | Large font on screen (test from the back row), high-contrast slides, large-print handouts on request |
+| Hearing | A microphone whenever anyone needs one, even in a small room, connected to a hearing loop if there is one; captions for any video; live captions or a sign language interpreter if requested (book early) |
+| The tool you teach | Works with a keyboard alone, with zoom and with a screen reader, or you have an alternative ready |
 | Materials | Handouts and links shared in advance in an accessible digital format, so people can zoom or use a screen reader |
-| Food and drink | Ask about dietary requirements; label food; have water available |
-| Rest | A quiet space or a quieter corner, clear break times, permission to step out at any time |
+| Food and drink | Ask about allergies as well as dietary requirements; keep packaging or ingredient lists so people can check; keep allergen-free food separate; never guess whether something is safe; have water available |
+| Rest | A quiet space or a quieter corner, clear break times, permission to step out at any time (under-18s tell a checked adult and stay supervised; see Module 3) |
+| Emergencies | First-aider and kit, evacuation route and assembly point, a sign-in list for a head count, an agreed way out for anyone who cannot use stairs |
 
 The W3C Web Accessibility Initiative publishes a checklist for making events accessible, listed in the resources.
 
@@ -551,7 +598,7 @@ Tomasz helps maintain a small open-source documentation project. He is running a
 | When | Item | Owner | Done? |
 |---|---|---|---|
 | 10 days before | Confirm room, step-free entrance and Wi-Fi details with the venue host | Tomasz | |
-| 10 days before | Ask registrants about access and dietary needs | Co-organiser | |
+| 10 days before | Ask registrants about access, allergies and dietary needs | Co-organiser | |
 | 7 days before | Send install guide (git, a text editor, a free account on the hosting platform) with a one-line test | Tomasz | |
 | 5 days before | Label 20 easy "good first issue" tasks in the repository | Maintainers | |
 | 2 days before | Reminder email with install guide again and the browser-editor fallback link | Co-organiser | |
@@ -566,11 +613,11 @@ On the day, he uses a separate **run sheet**. It covers operations, not teaching
 | 17:45 | Greet at the door, point out toilets, quiet corner and fire exits | Co-organiser |
 | 17:45 | Install drop-in at the back table | Two helpers |
 | 18:00 | Start; timekeeper gives a five-minute warning before each practice block ends | Co-organiser |
-| 18:50 | Pizza arrives; labelled vegetarian, vegan and gluten-free boxes | Co-organiser |
+| 18:50 | Pizza arrives; boxes labelled with contents and allergens, allergen-free orders kept separate | Co-organiser |
 | 19:55 | Collect minute cards; helpers stay for unfinished pull requests | Helpers |
 | 20:15 | Room cleared, keys returned | Tomasz |
 
-He also writes one line of **contingency plan** for each likely failure: "No Wi-Fi: phone hotspot plus offline step sheet; projector fails: everyone follows the printed step sheet and he narrates from his laptop at the front table."
+He also writes one line of **contingency plan** for each likely failure: "No Wi-Fi: everyone edits and commits on their own laptop from the printed step sheet, browser-editor users pair with someone who has git, and we push in small groups over a phone hotspot I have tested; projector fails: everyone follows the printed step sheet and I narrate from my laptop at the front table."
 
 ## Common mistakes
 
@@ -605,14 +652,14 @@ Every in-person workshop needs these three documents: a setup checklist, a run s
             title: "Draft your setup checklist and contingency plan",
             prompt: `Choose a beginner workshop you might run (or the one you plan for the capstone).
 
-1. Write a setup checklist with at least eight items, each with a time before the event and an owner. Include software, venue, accessibility, materials and food.
+1. Write a setup checklist with at least eight items, each with a time before the event and an owner. Include software, venue, accessibility, materials and food (with allergies).
 2. Write the install message you will send to participants, including one simple test that proves the install worked.
 3. Name your browser-based or no-install fallback, and how you will check it works at the venue.
 4. Write a one-line contingency for each of: no Wi-Fi, projector failure, and fewer helpers than expected.`,
             guidance: `**What a strong answer contains**
 
 - Checklist items spread across time (well before, a few days before, the day before, the day itself), each with a named owner, even if the owner is you.
-- Accessibility items drawn from your audience profile, plus sensible defaults: step-free access, large on-screen font, materials shared in advance, a quiet space and break times.
+- Accessibility items drawn from your audience profile, plus sensible defaults: step-free access, large on-screen font, materials shared in advance, a quiet space and break times. If there is food, a question about allergies and a way to check ingredients.
 - An install message with exact steps, a single test ("you should see…"), a reassurance that arriving without a working setup is fine, and a drop-in time.
 - A fallback that genuinely needs no installation and has been tested on the venue's network, not just at home.
 - Contingencies that are actions, not hopes ("I will…", not "hopefully it will be fine").
@@ -627,9 +674,9 @@ Every in-person workshop needs these three documents: a setup checklist, a run s
 
 **Sample answer outline (spreadsheet workshop at a community centre)**
 
-- Checklist: confirm room and step-free entrance (14 days, me); registration access question (14 days, host); send install-free instructions, since we use the web version, with a login test (7 days, me); book four spare laptops (7 days, host); print large-print step sheets (2 days, me); ask about dietary needs and order biscuits and fruit (5 days, host); test web version on the centre Wi-Fi (2 days, me); arrange a quiet corner (day before, host).
+- Checklist: confirm room and step-free entrance (14 days, me); registration access question (14 days, host); send install-free instructions, since we use the web version, with a login test (7 days, me); book four spare laptops (7 days, host); print large-print step sheets (2 days, me); ask about allergies and dietary needs, then order biscuits and fruit and keep all the packaging (5 days, host); confirm the first-aider and evacuation route (5 days, host); test web version on the centre Wi-Fi (2 days, me); arrange a quiet corner (day before, host).
 - Install message: "Open the link and sign in. You should see a blank sheet with the title 'Untitled'. If not, come at 1:40 and we will sort it out together."
-- Fallback: centre laptops already signed in to a shared practice account.
+- Fallback: the same task in the spreadsheet program already installed on the centre laptops, with made-up figures. I will open the practice file on each laptop two days before. People save to their own USB stick or email the file to themselves, and we delete the files from the laptops afterwards.
 - Contingencies: no Wi-Fi, use printed sheets and the offline desktop version on centre laptops; projector fails, pass round my tablet and use the step sheets; one helper missing, pair participants and use the catch-up file earlier.`,
           },
           check: [
@@ -740,7 +787,7 @@ Every in-person workshop needs these three documents: a setup checklist, a run s
               "Yes. Advance digital copies let people zoom, use a screen reader or preview the material.",
               "No. Grouping by learning style rests on a myth and does not improve learning. It also takes time away from arrangements that do help.",
               "Yes. Physical access affects whether people can attend at all, and advance information lets them plan.",
-              "No. This forces people to disclose private information in front of others. Arrangements that help many people, such as announced breaks and permission to step out, should simply be offered to everyone.",
+              "No. This forces people to disclose private information in front of others. Arrangements that help many people, such as announced breaks and a quiet space, should simply be offered to everyone.",
               "Yes. If the back row cannot read the code or the cell references, those participants are excluded from every demonstration.",
             ],
             explain: "Some access arrangements help almost everyone and cost little, so they belong in every plan, and nobody should have to explain a condition to receive them. Responding to specific requests from registration then builds on that base.",
@@ -750,12 +797,11 @@ Every in-person workshop needs these three documents: a setup checklist, a run s
             prompt: "Put these planning steps in the order a first-time workshop leader should usually take them.",
             items: [
               "Gather information about who is coming",
-              "Write one observable outcome statement",
-              "Cut the scope to what the outcome needs",
+              "Write one observable outcome and cut the scope to fit it",
               "Draft the minute-by-minute session plan",
               "Write the setup checklist, run sheet and contingency plan, and send install instructions",
             ],
-            explain: "The audience shapes the outcome, the outcome decides scope, and scope shapes the session plan. The setup checklist, run sheet and contingencies come last because they organise the day around everything already decided, including what the plan needs people to install.",
+            explain: "The audience shapes the outcome, the outcome decides the scope, and both shape the session plan. The setup checklist, run sheet and contingencies come last because they organise the day around everything already decided, including what the plan needs people to install.",
           },
           {
             type: "single",
@@ -892,7 +938,7 @@ The same opening works for a school club, a meetup, a university skills session 
 - Timings and the break, so people can manage their energy and plans.
 - A named, visible way to get help, presented as normal.
 - A code of conduct statement that names the expected behaviour, gives examples of what is not acceptable, names at least one person or route for reporting, and says the concern will be taken seriously.
-- Practical matters that include access: toilets, the quiet space, permission to step out, and a clear statement about photos with a way to opt out.
+- Practical matters that include access: toilets, the quiet space, permission to step out (under-18s tell a checked adult and stay supervised), and a clear statement about photos with a way to opt out.
 - A setup check that takes under three minutes, with a plan (helper or fallback) for failures that does not hold up the room.
 - Evidence of revising after reading aloud, for example removing "just" or "easy".
 
@@ -907,7 +953,7 @@ The same opening works for a school club, a meetup, a university skills session 
 **Sample answer outline (library spreadsheet session)**
 
 - Welcome: "I'm Ade, I work on the information desk. Lin is helping today."
-- Outcome and shape: "By four o'clock you'll each have a budget sheet that adds up your spending. Three short rounds of watching and doing, with a tea break at quarter past three."
+- Outcome and shape: "By four o'clock you'll each have a budget sheet that adds up a month of spending. We'll use made-up figures today. Three short rounds of watching and doing, with a tea break at quarter past three."
 - Help: "If you get stuck, put the pink card on your screen. That's what it's for."
 - Conduct: "Everyone here is learning, so please be patient and kind. Comments that put people down are not OK. If anything upsets you, tell me or Lin, or speak to the library manager at the front desk."
 - Practical: toilets, the quiet reading room, no photos.
@@ -974,6 +1020,7 @@ The same opening works for a school club, a meetup, a university skills session 
 - **Type it; do not paste it.** Pasting a block makes it appear faster than anyone can follow. Typing slows you down to roughly the learners' speed.
 - **Narrate what and why.** Say what you are typing and the reason for it: "I'm putting the file name in quotes because it is text, not a variable."
 - **Keep it visible.** Use a large font, test it from the back row, use a plain high-contrast theme, and keep the code near the top of the screen where heads do not block it. Do not scroll away while people are still typing.
+- **Say what is on the screen.** Name the button or menu and where it is, not "click here" or "this one", so people who cannot see the screen can follow.
 - **Avoid unexplained shortcuts.** If you use a keyboard shortcut, say what it does, or use the menu instead.
 - **Go one step at a time, then pause.** After each step, ask people to signal when their screen matches yours.
 - **Make mistakes, and fix them in view.** You will make some naturally. When it happens, slow down: read the error aloud, say what you think it means, fix it, and run again.
@@ -989,7 +1036,7 @@ Nadia is a PhD student who leads a two-hour "Python for data analysis" workshop 
 
 1. **She sets up the screen.** Before people arrive, she sets the editor font large and checks it from the back row. The notes page, listing each command, is open on the second screen.
 2. **She types slowly and narrates.** "I'm going to make a variable called \`scores\`. The name is my choice. Then an equals sign, which here means 'store this', not 'is equal to'."
-3. **She pauses for the room.** "When your screen shows the same output as mine, put your green note up." She waits until most notes are up, while the helpers go to people without one.
+3. **She pauses for the room.** "When your screen shows the same output as mine, put your done note up." She waits until most notes are up, while the helpers go to people without one.
 4. **A mistake happens.** She types \`print(totl)\` instead of \`print(total)\` and gets a NameError. She stops and says: "Good, an error. Let's read it. The last line says name 'totl' is not defined. So Python doesn't know that name. Ah, I misspelled total." She fixes it and runs it again.
 5. **She checks understanding.** "Hands up if you've seen this exact error already today." Several hands go up, and people laugh. She adds the error and its fix to the notes page.
 
@@ -1024,45 +1071,39 @@ Participatory live coding works in bootcamps, coding clubs, research-skills work
             },
           ],
           exercise: {
-            type: "classify",
-            title: "Does it help learners follow?",
-            prompt: "Sort these live-demonstration choices by their likely effect on beginners following along.",
-            categories: ["Helps learners follow", "Makes it harder to follow"],
-            items: [
-              {
-                text: "Typing each line while saying what it does",
-                category: "Helps learners follow",
-              },
-              {
-                text: "Pasting a prepared block of twenty lines and running it",
-                category: "Makes it harder to follow",
-              },
-              {
-                text: "Reading an error message aloud before fixing it",
-                category: "Helps learners follow",
-              },
-              {
-                text: "Pressing an unexplained keyboard shortcut to move a line",
-                category: "Makes it harder to follow",
-              },
-              {
-                text: "Waiting until most green notes are up before the next step",
-                category: "Helps learners follow",
-              },
-              {
-                text: "Scrolling quickly between three files to show how they connect",
-                category: "Makes it harder to follow",
-              },
-              {
-                text: "Keeping a shared notes page of every command used so far",
-                category: "Helps learners follow",
-              },
-              {
-                text: "Using a small font so more code fits on the screen",
-                category: "Makes it harder to follow",
-              },
-            ],
-            explain: "Choices that slow you to the learners' pace, explain your decisions, check that everyone is with you and keep the work visible all help. Pasting, unexplained shortcuts, rapid scrolling and small fonts move faster than beginners can follow, or hide what you did.",
+            type: "reflect",
+            title: "Demonstrate for five minutes and score yourself",
+            prompt: `Choose a task a beginner could copy in about five minutes, such as writing a SUM formula, making a heading on a web page or changing a phone camera setting.
+
+1. Write the steps, and mark where you will pause for people to catch up.
+2. Demonstrate it live to one person who follows along on their own device. If nobody is available, record your screen and voice, then follow the recording yourself. Ask before you record anyone.
+3. Score yourself 0 (missed), 1 (partly) or 2 (did it) on each of the eight core practices in this lesson. Give one piece of evidence for each score.
+4. Write what you will change, then demonstrate the task again and score the practices you changed.`,
+            guidance: `**What a strong answer contains**
+
+- A task small enough to finish, with a pause after each step rather than one at the end.
+- A score for all eight practices: doing it live, narrating what and why, keeping it visible, saying what is on the screen, explaining shortcuts, one step at a time, fixing mistakes in view, and keeping a record visible.
+- Evidence that somebody could check, such as "she asked which menu I meant at step 2", not "it went well".
+- An honest low score somewhere. Most first demonstrations go too fast or skip the reasons.
+- One or two changes, tried in a second attempt.
+
+If nothing went wrong, score "fixing mistakes in view" by adding a small, common mistake to the second attempt.
+
+**Mini-rubric**
+
+| Level | Description |
+|---|---|
+| Strong | All eight practices scored with specific evidence; one or two changes tried in a second attempt, with the difference described |
+| Developing | Scores given, but the evidence is thin, or the changes were not tried |
+| Not yet | The steps are described but never demonstrated, or there is no scoring |
+
+**Sample answer outline (a SUM formula, shown to a colleague)**
+
+- Steps: click the empty cell (pause); type =SUM( with its opening bracket (pause); select the amounts (pause); type the closing bracket, press Enter and compare totals.
+- Did it live 2: I typed every character. Narrated 1: I said what I typed but not why the formula starts with an equals sign. Visible 2: he could read it from three metres.
+- Said what is on the screen 0: I said "click here" three times. Shortcuts 2: I used the menus only. One step at a time 1: I forgot the third pause, and he was still selecting cells when I pressed Enter.
+- Mistakes in view 2: I selected one row too few, read the total aloud, saw it was too low and fixed it. Record 1: the steps were on paper, but only I could see them.
+- Changes: name each cell ("B12, under the last amount") and wait for "done" after each step. Second attempt: "said what is on the screen" went from 0 to 2, and he finished at the same time as me.`,
           },
           check: [
             {
@@ -1133,6 +1174,8 @@ While people practise, your explanation is gone. The task must stand on its own:
 
 A **stuck signal** is a visible, low-effort way for people to show they need help or have finished. A common practice in volunteer-run workshops, including those run by The Carpentries, is to give everyone sticky notes in two colours: one colour means "I need help", the other means "I'm done". Participants stick one on their laptop lid. The leader can see the state of the room at a glance, and nobody has to call out.
 
+Do not rely on colour alone. The Carpentries [advises against red and green](https://carpentries.github.io/instructor-training/21-management.html), which some people with colour blindness cannot tell apart; blue and yellow is a safer pair. Make the notes differ in another way too, such as a large ? and a tick. Offer another signal, such as a quiet word with a helper, to anyone who cannot see or place a note.
+
 Signals only work if you respond to them. Acknowledge a note quickly, even if only with "I'll be with you in a minute", and say in the opening that using it is normal.
 
 ## Helpers
@@ -1161,7 +1204,7 @@ Rosa runs a Saturday session in which children aged 8 to 12 and their parents ma
 
 ## Common mistakes
 
-- **Helpers typing the fix.** It is faster, but the learner leaves unable to do it themselves, and often feels less capable. Guide the learner's hands, not your own.
+- **Helpers typing the fix.** It is faster, but the learner leaves unable to do it themselves, and often feels less capable. Point and ask questions, and let the learner do the typing.
 - **Responding only to notes.** The people most in need are often the ones who do not signal.
 - **Spoken-only instructions.** Once practice starts, people who missed a detail have nothing to look at.
 - **One helper stuck on one problem for twenty minutes.** Use the fallback and move on.
@@ -1188,32 +1231,38 @@ These practices suit any hands-on session: a school club, a bootcamp lab, a work
             },
           ],
           exercise: {
-            type: "match",
-            title: "Match the moment to the response",
-            prompt: "Match each moment during a practice block to the most useful response from the leader or a helper.",
-            pairs: [
-              [
-                "A helper is about to type the fix on a learner's laptop",
-                "Ask the learner to type while the helper points to where the problem is",
-              ],
-              [
-                "Three learners show the same error within a few minutes",
-                "Pause the room briefly and address it once at the front",
-              ],
-              [
-                "No notes are up, but one learner has not touched the keyboard for several minutes",
-                "Go over and ask what they have got so far",
-              ],
-              [
-                "A help note has been up for a while and a helper is busy elsewhere",
-                "Acknowledge it straight away and say you will be there in a minute",
-              ],
-              [
-                "An install problem has taken a helper more than a few minutes",
-                "Switch the learner to the browser fallback and note the problem for the break",
-              ],
-            ],
-            explain: "Guiding instead of typing keeps learning with the learner. Repeated errors are cheaper to fix once for everyone. Silence is not the same as success, so go to quiet people. Acknowledging a signal quickly keeps it trustworthy. Long troubleshooting should give way to the fallback so the learner keeps learning.",
+            type: "reflect",
+            title: "Write a task card and a helper briefing",
+            prompt: `Choose one practice block from a workshop you might run.
+
+1. Write the task card participants will see: the steps, a target, a check they can do themselves, an extension and a time.
+2. Write a helper briefing of no more than half a page: the outcome and where this block fits, the two or three errors you expect most, how to help without taking over, when to stop and use the fallback, and what to report to you.
+3. Describe your stuck signal, and how someone who cannot see or place a note can ask for help.
+4. Ask someone to read the task card without any explanation from you. Note one thing they misunderstood and how you changed the card.`,
+            guidance: `**What a strong answer contains**
+
+- A task card that works without you: numbered steps, one target and a check the learner can see for themselves.
+- An extension that builds on the same task, not a new topic.
+- A briefing with specific expected errors ("the formula has no equals sign"), not "they may get stuck".
+- Clear helper rules: ask first, point and question, let the learner type, and ask before touching anyone's device.
+- A time limit for one problem, and what to do when it is reached.
+- A signal that does not depend on colour alone, with an alternative.
+- One change that came from the reader's misunderstanding.
+
+**Mini-rubric**
+
+| Level | Description |
+|---|---|
+| Strong | The card has steps, target, check, extension and time; the briefing names likely errors, guiding rules, a time limit and what to report; the signal has an alternative; the card was tested and changed |
+| Developing | One or two of these are missing, or the errors and rules are too general to act on |
+| Not yet | Spoken-only instructions, or a briefing that tells helpers to fix problems themselves |
+
+**Sample answer outline (web page workshop, second practice block)**
+
+- Task card: "Add a list of three things you like. 1. Under your paragraph, type the opening list tag from the step sheet. 2. Add three items. 3. Close the list, save and refresh. Target: a list under your paragraph. Check: you see three bullets. Finished? Turn it into a numbered list. Time: 12 minutes."
+- Helper briefing: "Outcome: a page with a heading, paragraph, list and image. This is block two of three. Expect missing closing tags and unsaved files. Ask 'What did you expect to see?', then point to the line; they type. After four minutes on one problem, open the save-point file with them. Tell me if two people have the same problem."
+- Signal: a yellow note with a large ? for help and a blue one with a tick for done. Anyone can also raise a hand or ask the helper as they pass.
+- Test: my reader did not know what "refresh" meant, so the card now says "press the reload button next to the address bar".`,
           },
           check: [
             {
@@ -1256,7 +1305,7 @@ These practices suit any hands-on session: a school club, a bootcamp lab, a work
           ],
           takeaways: [
             "Write practice tasks with visible instructions, a target, a check, an extension and a time.",
-            "Use a two-colour stuck signal, respond quickly, and circulate to reach people who do not signal.",
+            "Use a stuck signal that does not rely on colour alone, respond quickly, and circulate to reach people who do not signal.",
             "Brief helpers to guide rather than take over, to time-box problems and to report patterns.",
           ],
         },
@@ -1285,13 +1334,13 @@ These practices suit any hands-on session: a school club, a bootcamp lab, a work
           },
           {
             type: "scenario",
-            scenario: "Lena is live coding in a first-year university programming tutorial. She notices that she has finished two steps while most students are still looking for the menu she used for the first one. Only three green notes are up.",
+            scenario: "Lena is live coding in a first-year university programming tutorial. She notices that she has finished two steps while most students are still looking for the menu she used for the first one. Only three done notes are up.",
             prompt: "What should Lena do?",
             options: [
               "Carry on as planned, and point students to the slides and the recording to catch up afterwards",
               "Speed up the rest of the demonstration to leave more practice time at the end",
-              "Go back to the first step, show it again slowly while narrating, and wait for most green notes to go up",
-              "Ask the three students with green notes to walk the others through the steps while she carries on",
+              "Go back to the first step, show it again slowly while narrating, and wait for most done notes to go up",
+              "Ask the three students with done notes to walk the others through the steps while she carries on",
             ],
             answer: 2,
             feedback: [
@@ -1560,7 +1609,7 @@ Your contingency plan from Module 1 is for this moment. Common failures and resp
 
 | Failure | Response |
 |---|---|
-| Wi-Fi drops | Switch to the offline step sheet and pre-downloaded files; use a phone hotspot for your machine only if needed |
+| Wi-Fi drops | Switch to the offline step sheet and pre-downloaded files; keep a tested phone hotspot for the few steps that must be online |
 | Projector fails | Use printed step sheets, a large monitor, or gather small groups round your laptop |
 | One participant's laptop dies | A spare device, or pair them with a neighbour |
 | A cloud tool goes down | Move to the offline alternative, or switch the order of the plan to a block that does not need it |
@@ -1682,36 +1731,48 @@ These moments come up in meetups, university tutorials, workplace training and s
             "Respond to a disclosure of harm by listening, not promising secrecy, recording and reporting",
             "Identify the designated safeguarding contact and policy before working with minors or adults at risk",
           ],
-          body: `This lesson covers the moments that matter most for people's safety. It teaches principles, not law. **Follow your organisation's policy and the law where you work.** Rules differ between countries, organisations and settings, and your organisation's policy tells you what applies to you.
+          body: `This lesson teaches principles, not law. **Follow your organisation's policy and the law where you work.**
 
 ## Enforcing a code of conduct
 
-Most conduct problems are minor and can be handled with a quiet word. Use an **enforcement ladder**: start with the lowest step that will work.
+Most conduct problems are minor. Use an **enforcement ladder**: start with the lowest step that will work.
 
 1. **Quiet reminder.** Privately: "Let's keep comments about the code, not the person."
 2. **Clear request.** "That comment broke our code of conduct. Please stop."
 3. **Involve the host or organiser** and, if needed, separate the people involved.
-4. **Ask the person to leave.**
-5. **Record and report** what happened, using your organisation's process.
+4. **Ask the person to leave.** This step is for adults only. If the person may be an adult at risk, involve the host or safeguarding contact first, so that they leave safely.
 
-Two rules override the ladder. First, **look after the person who was harmed**: check privately that they are all right and ask what they need. Second, **serious incidents skip steps**: threats, physical harm or sexual harassment call for immediate action, and contacting emergency services if anyone is in danger.
+From step 2 onwards, write down what happened and report it through your organisation's process.
+
+:::warning Never send a child out
+Anyone under 18 is never sent out or left unsupervised, however serious the incident. They stop the activity and stay with a **checked adult**, in view of others, until a parent, carer or adult the parent has named in advance collects them. A checked adult has passed the checks and done the training your organisation requires. The host or club lead contacts the parent or carer.
+:::
+
+Two rules override the ladder. First, **look after the person who was harmed**: check privately that they are all right and ask what they need. Second, **serious incidents skip steps**: threats, physical harm or sexual harassment call for immediate action, including calling emergency services if anyone is in danger.
 
 ## Professional boundaries
 
-**Professional boundaries** keep the relationship between you and participants safe and appropriate. Common expectations, which your organisation may set out in detail:
+**Professional boundaries** keep the relationship between you and participants safe. Common expectations:
 
-- **One-to-one contact.** Avoid being alone and out of sight with a participant, especially a young person. Help in the open room, with others nearby.
+- **One-to-one contact.** Help in the open room, with others nearby. Never be alone and out of sight with a young person.
 - **Private messages.** Use official, group channels for follow-up. Do not exchange private messages with young people.
-- **Photos.** Ask before taking photos, offer an easy opt-out such as a coloured lanyard, and do not photograph children without the permission your organisation requires.
-- **Personal details.** Do not share participants' contact details. Be careful with your own: an organisational email address is safer than a personal phone number.
+- **Photos.** Ask adults first and offer an easy opt-out. Photograph a child only if the child agrees and their parent or carer has consented in writing. Take no photos at all of anyone else, even with the face hidden.
+- **Personal details.** Do not share participants' contact details. Use an organisational email address, not your personal number.
 
 ## Working with minors or adults at risk
 
 If your workshop includes children or adults at risk of harm, check before the session:
 
 - your organisation's **safeguarding policy**, and any checks or training it requires of volunteers;
-- who the **designated safeguarding contact** is (job titles vary) and how to reach them on the day;
-- supervision, drop-off and pick-up arrangements.
+- who the **designated safeguarding contact** and their deputy are (job titles vary), and how to reach them on the day.
+
+For children, also arrange:
+
+- **Enough adults.** Use the staffing ratio your organisation or local authority sets, and have at least two adults present throughout. If neither sets one, ask your safeguarding contact. As a guide, the UK charity NSPCC [recommends at least](https://learning.nspcc.org.uk/research-resources/briefings/recommended-adult-child-ratios-working-with-children) one adult to six children aged 4 to 8, one to eight aged 9 to 12, and one to ten aged 13 to 18. Some groups need more.
+- **A register** with emergency contacts, allergies and medical needs, plus the parental consent your organisation requires.
+- **Collection.** A child leaves with their parent, carer or another adult the parent has named in advance. They leave alone only if the parent has agreed in writing and your organisation's policy allows it. If nobody comes, the child stays with checked adults, ideally two, while you phone the parent or carer, then the emergency contacts, then follow your organisation's procedure. Never take a child home yourself.
+- **Breaks.** A child who needs to step out tells a checked adult and stays supervised.
+- **Privacy.** Keep full names, schools, addresses, contact details and photos of themselves out of children's work. Check the minimum age for any account.
 
 ## If someone discloses harm
 
@@ -1723,32 +1784,36 @@ A **disclosure** is when someone tells you that they, or someone else, are being
 4. **Record** what was said, in their words, with date and time, as soon as you can.
 5. **Report** promptly to the designated safeguarding contact, or to emergency services if someone is in immediate danger.
 
+If you cannot reach the contact, or the concern is about them, do not wait: go to the deputy or a senior manager, or to the local child or adult protection service or the police. If a child may be going home to the risk, get advice **before they leave**, and keep them with a checked adult meanwhile. Do not alert the person the concern is about.
+
+With an adult, also ask what they would like to happen, and explain who you need to tell and why. Your safeguarding contact decides what happens if they do not agree.
+
 ## Worked example: a teen coding club at a library
 
-Jun volunteers at a library coding club for 13 to 16-year-olds. Before his first session, he reads the library's safeguarding policy and saves the number of Ms Okafor, the designated safeguarding contact.
+Jun volunteers at a library coding club for 13 to 16-year-olds. He has read the library's safeguarding policy and saved the number of Ms Okafor, the designated safeguarding contact.
 
 During practice, Leah, 14, quietly says that someone she met in an online game has been asking her for photos and told her to keep it secret. She asks Jun not to tell anyone.
 
 1. Jun stays calm and listens, in the open room. "Thank you for telling me. You've done the right thing."
 2. He does not promise secrecy. "I can't keep this just between us, because I need to make sure you're safe. I'll talk to Ms Okafor, who knows how to help."
 3. He does not ask for details or look at her messages.
-4. As soon as he can step away, he writes down what Leah said, in her words, with the time.
-5. He phones Ms Okafor before Leah leaves the building, and follows her instructions.
+4. Another checked adult stays with Leah and the group while he writes down what she said, in her words, with the time.
+5. He phones Ms Okafor before Leah leaves the building, and follows her instructions, including what to tell Leah's parents.
 
 ## Common mistakes
 
-- **Promising to keep a secret.** It feels kind, but you will either break the promise or leave someone at risk.
-- **Playing detective.** Questioning the young person or confronting the other person can harm them and any later investigation.
+- **Promising secrecy.** You will either break the promise or leave someone at risk.
+- **Playing detective.** Questioning or confronting people can cause harm and damage a later investigation.
 - **Waiting to be sure.** You do not need proof to pass on a concern; the designated contact decides what happens next.
 - **Treating one country's rules as universal.** Check what applies where you work.
 
 ## Where this applies
 
-Every workshop leader needs the enforcement ladder and boundaries. If you work with young people or adults at risk, safeguarding training from your organisation comes first; this lesson is an introduction. Safeguarding is covered further in [Supporting Struggling Learners](#/course/supporting-struggling-learners) and, for online sessions, [Online Classroom Facilitation](#/course/online-classroom-facilitation).`,
+If you work with young people or adults at risk, your organisation's safeguarding training comes first; this lesson is an introduction. See also [Supporting Struggling Learners](#/course/supporting-struggling-learners) and, for online sessions, [Online Classroom Facilitation](#/course/online-classroom-facilitation).`,
           keyTerms: [
             {
               term: "Enforcement ladder",
-              definition: "A calm, escalating set of responses to conduct problems, from a quiet reminder to asking someone to leave.",
+              definition: "A calm, escalating set of responses to conduct problems, from a quiet reminder to asking an adult to leave. Under-18s are never sent out.",
             },
             {
               term: "Professional boundaries",
@@ -1768,16 +1833,17 @@ Every workshop leader needs the enforcement ladder and boundaries. If you work w
             title: "Map your conduct and safeguarding routes",
             prompt: `Think about a workshop you will run (or your capstone workshop) and the organisation or venue that hosts it.
 
-1. Find the code of conduct you will use, and write your enforcement ladder for this setting: who you would involve at step 3, and how.
+1. Find the code of conduct you will use, and write your enforcement ladder for this setting: who you would involve at step 3, and how. If anyone under 18 may attend, write what replaces step 4 for them.
 2. Write your boundary rules for this workshop on photos, follow-up contact and sharing contact details.
-3. Find out whether any participants could be under 18 or adults at risk. If so, name the designated safeguarding contact (by role), how you would reach them on the day, and where the safeguarding policy is.
+3. Find out whether any participants could be under 18 or adults at risk. If so, name the designated safeguarding contact and a deputy (by role), how you would reach them on the day, and where the safeguarding policy is. For children, add the staffing ratio you must follow and who set it, and your collection arrangements.
 4. Write, in your own words, what you would say if a participant asked you to keep a worrying disclosure secret.`,
             guidance: `**What a strong answer contains**
 
 - A real code of conduct (your host's, or an adapted published one), not an imagined one.
 - An enforcement ladder with named roles at each step, plus a note that serious incidents skip steps and that the harmed person is supported first.
-- Boundary rules that are specific: how photos are consented to and how opt-out works; which channel is used for follow-up; that participants' details are not shared.
-- For sessions with minors or adults at risk: the safeguarding contact's role and how to reach them on the day, the location of the policy, and any training or checks the organisation requires. Where you are unsure, a note of who you will ask.
+- For under-18s, a clear statement that nobody is sent out or left unsupervised: they stay with a checked adult until a parent, carer or adult the parent has named in advance collects them.
+- Boundary rules that are specific: how consent for photos is given and recorded, with no photos of anyone who has not consented; which channel is used for follow-up; that participants' details are not shared.
+- For sessions with minors or adults at risk: the safeguarding contact's role, a deputy, how to reach both on the day, the location of the policy, the staffing ratio and its source, collection arrangements, and any training or checks the organisation requires. Where you are unsure, a note of who you will ask.
 - A response to a secrecy request that is warm, honest and does not promise confidentiality.
 - No legal claims presented as universal: references to "my organisation's policy" and "the law where I work".
 
@@ -1785,16 +1851,17 @@ Every workshop leader needs the enforcement ladder and boundaries. If you work w
 
 | Level | Description |
 |---|---|
-| Strong | Specific ladder with roles; concrete boundary rules; safeguarding contact and policy identified (or a clear plan to find them before the session); a kind, honest response to a secrecy request |
+| Strong | Specific ladder with roles, and under-18s kept with a checked adult until collected; concrete boundary rules; safeguarding contact, deputy, policy, staffing and collection identified (or a clear plan to find them before the session); a kind, honest response to a secrecy request |
 | Developing | Generic ladder ("I'd deal with it"); vague boundaries; safeguarding contact not identified for a session that may include minors |
-| Not yet | No reporting route, a promise of secrecy, or a plan to investigate concerns personally |
+| Not yet | No reporting route, a promise of secrecy, a child sent out or left unsupervised, or a plan to investigate concerns personally |
 
 **Sample answer outline (Saturday coding club at a community centre, ages 10 to 15)**
 
 - Code of conduct: the centre's code, summarised on a poster.
-- Ladder: quiet word; clear request; involve the centre duty manager; ask the person to leave or call a parent; write an incident note for the duty manager. Serious incidents go straight to the duty manager, and emergency services if anyone is in danger.
-- Boundaries: photos only with parental consent forms collected by the centre, and no faces for those who opt out; follow-up only by the club's group email to parents; no personal numbers.
-- Safeguarding: the centre's designated safeguarding lead, phone number saved, policy in the volunteer handbook; I complete the centre's safeguarding training before my first session.
+- Ladder: quiet word; clear request; involve the centre duty manager, who phones the parent or carer. We never send a child out: they stop the activity and stay with a checked adult, in view of others, until their parent, carer or an adult the parent has named in advance collects them. I write an incident note from the clear request onwards. Serious incidents go straight to the duty manager, and to emergency services if anyone is in danger; the child still stays supervised.
+- Boundaries: photos only of children who are happy to be photographed and whose parent or carer has signed the centre's consent form; no photos at all of anyone else, and the photographer has a discreet way to know who that is; follow-up only by the club's group email to parents; no personal numbers.
+- Safeguarding: the centre's designated safeguarding lead and deputy, both numbers saved, policy in the volunteer handbook; I complete the centre's checks and safeguarding training before my first session.
+- Children's arrangements: the centre sets the staffing ratio, so I confirm it with the duty manager a week before, and at least two checked adults are present throughout. The register has emergency contacts, allergies and medical needs. A parent, carer or adult the parent has named in advance signs each child out; a child leaves alone only with the parent's written agreement and if the centre's policy allows it. If nobody comes, two of us stay with the child while the duty manager phones the parent or carer, then the emergency contacts, then follows the centre's procedure.
 - Secrecy response: "I'm really glad you told me. I can't keep it just between us, because I want to make sure you're safe, but I'll only tell the person whose job is to help."`,
           },
           check: [
@@ -1824,17 +1891,17 @@ Every workshop leader needs the enforcement ladder and boundaries. If you work w
               options: [
                 "Contact the relative yourself to hear their side of the story before deciding whether to report",
                 "Promise to keep it secret to hold on to their trust, and keep a close eye on them at future sessions",
-                "Listen, explain you cannot keep it secret, note their words, and tell the designated safeguarding contact promptly",
+                "Listen, say you cannot keep it secret, note their words, and tell the safeguarding contact before they go",
                 "Ask detailed questions about what happened until you are sure of the facts, and then report it",
               ],
               answer: 2,
               feedback: [
                 "Contacting the alleged person could put the child at greater risk and interfere with any investigation. This is never the workshop leader's role.",
                 "You would either break the promise later, damaging trust, or keep it and leave the child at risk. Future sessions may be weeks away or may not happen.",
-                "Listening calmly and explaining kindly that you need to make sure they are safe treats the child honestly, and the concern reaches someone with the training and authority to act. Your record in their words helps the designated contact decide the next steps.",
+                "Listening calmly and explaining kindly that you need to make sure they are safe treats the child honestly, and the concern reaches someone with the training and authority to act. Your record in their words helps the designated contact decide the next steps. Make the call before the child leaves, especially if a relative is collecting them, and keep them with a checked adult until you have advice.",
                 "Questioning is not your role. Leading questions can distress the child and affect any later investigation, and you do not need certainty to pass on a concern.",
               ],
-              explain: "Listen, do not promise secrecy, do not investigate, record and report. Follow your organisation's policy and the law where you work.",
+              explain: "Listen, do not promise secrecy, do not investigate, record and report before the child goes home. If you cannot reach the contact, go to the deputy, a senior manager, or the local child protection service or police. Follow your organisation's policy and the law where you work.",
             },
             {
               type: "multi",
@@ -1843,23 +1910,24 @@ Every workshop leader needs the enforcement ladder and boundaries. If you work w
                 "Using the organisation's group channel for follow-up rather than private messages",
                 "Giving a struggling participant your personal phone number for help between sessions",
                 "Taking a struggling participant to a quiet side room alone, so you can help without distractions",
-                "Taking photos only with the permission the organisation requires, and honouring opt-outs",
+                "Taking photos only of children who agree and whose parent or carer has consented in writing",
               ],
               answers: [0, 3],
               feedback: [
                 "Yes. Group channels are visible and accountable, which protects participants and you.",
                 "No. It is well meant, but private one-to-one contact with a young person crosses a boundary many organisations forbid. Point them to an official route for help instead.",
                 "No. It is well meant, but being alone and out of sight with a young person removes the visibility that protects them and you. Help participants in the open room, in view of others.",
-                "Yes. Consent and opt-outs respect participants and families, and organisations often have specific rules for photographing children.",
+                "Yes. The child and their parent or carer must both say yes, and nobody else is photographed. Your organisation may have further rules.",
               ],
               explain: "Boundaries keep contact visible, consensual and through official channels. Kind intentions do not change the risk of private one-to-one contact, whether by phone or in a room out of sight.",
             },
           ],
           takeaways: [
             "Use a calm enforcement ladder, support the person harmed first, and skip steps for serious incidents.",
+            "Never send a child out or leave them unsupervised: they stay with a checked adult until a parent, carer or adult the parent has named in advance collects them.",
             "Keep contact visible and official: no private messages with young people, photos only with consent, no sharing of personal details.",
             "If someone discloses harm: listen, do not promise secrecy, do not investigate, record and report.",
-            "Know your designated safeguarding contact and policy before the session; follow your organisation's policy and the law where you work.",
+            "Before the session, know your safeguarding contact, their deputy, the policy and the staffing ratio you must follow; follow your organisation's policy and the law where you work.",
           ],
         },
       ],
@@ -1925,15 +1993,14 @@ Every workshop leader needs the enforcement ladder and boundaries. If you work w
           },
           {
             type: "order",
-            prompt: "Put the steps of a calm enforcement ladder for a code of conduct, used for a minor incident that continues, in order from first to last.",
+            prompt: "At a workshop for adults, a minor conduct incident continues. Put the steps of a calm enforcement ladder in order from first to last.",
             items: [
               "A quiet, private reminder",
               "A clear request to stop, referring to the code of conduct",
               "Involve the host or organiser",
               "Ask the person to leave",
-              "Record and report what happened through the organisation's process",
             ],
-            explain: "The ladder starts with the gentlest response and escalates only if needed. Recording and reporting follow any significant incident. Serious incidents, such as threats or physical harm, skip straight to immediate action.",
+            explain: "The ladder starts with the gentlest response and escalates only if needed. From the clear request onwards, note what happened and report it. Serious incidents, such as threats or physical harm, skip straight to immediate action. The last step is for adults only: anyone under 18 is never sent out, and stays with a checked adult until a parent, carer or adult the parent has named in advance collects them.",
           },
           {
             type: "multi",
@@ -1953,7 +2020,7 @@ Every workshop leader needs the enforcement ladder and boundaries. If you work w
               "Yes. Calm listening helps them feel heard and keeps their account in their own words.",
               "Yes. The designated contact has the training and authority to act.",
             ],
-            explain: "Listen, do not promise secrecy, do not investigate, record and report. Follow your organisation's policy and the law where you work.",
+            explain: "Listen, do not promise secrecy, do not investigate, record and report. Report before the young person goes home, and if you cannot reach the contact, go to the deputy, a senior manager, or the local child protection service or police. Follow your organisation's policy and the law where you work.",
           },
           {
             type: "single",
@@ -1996,12 +2063,12 @@ Every workshop leader needs the enforcement ladder and boundaries. If you work w
 Plan about ten minutes, and protect them. A good close has five parts:
 
 1. **A clear stop.** Give a five-minute warning, then ask everyone to save their work and look up.
-2. **What people made.** Ask participants to show a neighbour, or invite two or three volunteers to share their screen. Seeing other people's work reinforces the outcome and shows variety.
+2. **What people made.** Ask participants to show a neighbour, or invite two or three volunteers to share their screen. Seeing other people's work reinforces the outcome and shows variety. Make it optional if the work could contain personal details, such as real spending.
 3. **Recap in three points.** Not a summary of every slide: the three ideas or steps people should keep, connected back to the outcome. "Today you wrote a formula, copied it down a column, and saved the file where you can find it again."
 4. **One concrete next step.** Give a specific thing to do in the next week, and somewhere to go for help: a practice task, a free resource, a follow-up session, a community channel or a drop-in.
 5. **Feedback and thanks.** Collect minute cards or a quick plus/delta before anyone leaves (the next lesson covers this), answer what is left on the parking lot, and thank helpers by name.
 
-End on time. People who have to leave early for buses, childcare or work miss the close entirely if it runs over.
+End on time. People who have to leave early for buses, childcare or work miss the close entirely if it runs over. If children attended, checked adults stay until every child has left with a parent, carer or adult the parent has named in advance. A child leaves alone only if the parent has agreed in writing and your organisation's policy allows it.
 
 ## Worked example: closing the first-contribution sprint
 
@@ -2210,7 +2277,7 @@ The same approach works for a school club term, a bootcamp taster series or a wo
 
 **Sample answer outline (makerspace 3D-printing induction)**
 
-- Outcome check: during the close, count how many participants have a printed keyring with their initials.
+- Outcome check: during the close, count how many participants have a keyring file with their initials in the print queue.
 - Minute card: "What helped you most today?" and "What should we change for next time?"
 - Follow-up survey, five days later, sent only to those who ticked the consent box: "Have you printed anything since? What stopped you? What would you like to learn next? Anything else?"
 - Method: tally card themes; compare with the outcome count and the helper debrief; act on themes that appear in at least two sources; note single comments for the next run.`,
@@ -2283,13 +2350,13 @@ The same approach works for a school club term, a bootcamp taster series or a wo
 
 Ngozi volunteers at a community makerspace. She is asked to run a 90-minute "first 3D print" session for members, including some teenagers with their parents.
 
-1. **Audience and outcome.** The sign-up form shows most people have never used design software. Her outcome: "Each participant leaves with a printed keyring showing their initials, designed by them."
-2. **Session plan.** Three cycles: a demo of placing a shape, then practice; a demo of adding text, then practice; a demo of sending a file to the printer, then practice in turns. There is a catch-up point with a save-point file, and a ten-minute close.
+1. **Audience and outcome.** The sign-up form shows most people have never used design software. Her outcome: "Each participant has designed a keyring with their initials and sent a print-ready file to the queue." With three printers and eighteen people, there is no time to print them all in the session, so members collect their keyrings later that week.
+2. **Session plan.** Three cycles: a demo of placing a shape, then practice; a demo of adding text, then practice; a demo of checking and sending a file, then practice. During that demo she starts one print, so everyone sees the machine work. There is a catch-up point with a save-point file, and a ten-minute close.
 3. **Setup.** The design tool runs in the browser, so there is nothing to install. She checks the printers the day before, confirms step-free access, arranges a quieter room for waiting, and writes a run sheet: who loads filament, who greets and who keeps time.
-4. **Opening.** Outcome, timings, the stuck signal, a short conduct statement, the makerspace safety rules (hot nozzles), and photos only with consent.
+4. **Opening.** Outcome, timings, the stuck signal, a short conduct statement, the makerspace safety rules (hot nozzles and moving parts, ventilation on, only trained members touch the printers), and photos only with consent.
 5. **Teaching.** She projects her screen at a large size, narrates each click, and lets a text box land upside down so that she can show how to fix it.
-6. **Safety and boundaries.** Because teenagers are attending, she checks the makerspace's safeguarding policy and who its designated contact is. Parents stay with their children, and follow-up goes through the makerspace's group mailing list.
-7. **Close and evaluation.** Seventeen of eighteen keyrings print; one finishes after the session. Minute cards ask for more time on text. She writes three changes for next month.
+6. **Safety and boundaries.** Because teenagers are attending, she checks the makerspace's safeguarding policy and who its designated contact is. Teenagers stay with their parents throughout, she confirms how many checked adults the makerspace requires, and follow-up goes through the makerspace's group mailing list.
+7. **Close and evaluation.** Seventeen of eighteen files are in the queue by the close; a helper and the last member finish theirs straight afterwards. Minute cards ask for more time on text. She writes three changes for next month.
 
 ## Common mistakes when you apply this course
 
@@ -2357,7 +2424,7 @@ Your next step is the capstone: plan, run (or rehearse) and evaluate a 90 to 120
 - A draft outcome that names something observable each participant will have or do.
 - A concrete delivery plan: real group or rehearsal with at least three people, with a date and place.
 - A justified choice of the two hardest areas, linked to the audience (for example, mixed pace in an open meetup, or safeguarding in a youth club).
-- A safety check: the code of conduct you will use, whether minors or adults at risk may attend, and who you will ask about the organisation's policy.
+- A safety check: the code of conduct you will use, whether minors or adults at risk may attend, and who you will ask about the organisation's policy. For children, that includes staffing ratios, a register and collection.
 - A feedback plan with an outcome check and at least one instrument.
 
 **Mini-rubric**
@@ -2404,12 +2471,11 @@ Your next step is the capstone: plan, run (or rehearse) and evaluate a 90 to 120
                 "Profile the audience and write one outcome",
                 "Draft the session plan, setup checklist and run sheet",
                 "Open with expectations and a code of conduct",
-                "Demonstrate live and run hands-on practice",
-                "Handle mixed pace and difficult moments as they arise",
+                "Demonstrate and run practice, handling mixed pace and difficult moments as they arise",
                 "Close with a recap and next step",
                 "Evaluate against the outcome and choose changes",
               ],
-              explain: "Each stage depends on the one before: the outcome shapes the plan, the plan shapes the opening and teaching, and the evaluation looks back at the outcome to start the next cycle.",
+              explain: "The outcome shapes the plan, and the plan shapes the opening and the teaching. The close comes while everyone is still in the room, and the evaluation looks back at the outcome to start the next cycle.",
             },
           ],
           takeaways: [
@@ -2522,7 +2588,7 @@ Your next step is the capstone: plan, run (or rehearse) and evaluate a 90 to 120
   ],
   project: {
     title: "Plan, run and evaluate a beginner workshop",
-    brief: `You are going to **plan, run (or rehearse) and evaluate a 90 to 120 minute workshop** for people who are new to a topic. Choose something you know well and that beginners can make progress with in one session, such as "your first web page", "intro to spreadsheets for household budgets", "git basics: your first commit and pull request", "edit your first short video on a phone", or "your first 3D print". Keep the outcome narrow enough that most participants can reach it in the time.
+    brief: `You are going to **plan, run (or rehearse) and evaluate a 90 to 120 minute workshop** for people who are new to a topic. Choose something you know well and that beginners can make progress with in one session, such as "your first web page", "intro to spreadsheets for household budgets", "git basics: your first commit and pull request", "edit your first short video on a phone", or "design a keyring ready for 3D printing". Keep the outcome narrow enough that most participants can reach it in the time.
 
 Your workshop pack has nine parts:
 
@@ -2531,7 +2597,7 @@ Your workshop pack has nine parts:
 3. **Session plan**: minute by minute, with who leads each block, a check for each practice block, a catch-up point, a cut list and a protected close.
 4. **Setup checklist and run sheet**: dated, owned items covering software, venue, accessibility, materials and food, plus an operational run sheet for the day.
 5. **Materials**: a step sheet or handout, layered practice tasks, save-point files and a one-page helper briefing (if you have helpers).
-6. **Opening script with a code of conduct**: your first two minutes word for word, a spoken code of conduct with a reporting route, and your enforcement ladder, boundaries and, if relevant, safeguarding contact.
+6. **Opening script with a code of conduct**: your first two minutes word for word, a spoken code of conduct with a reporting route, and your enforcement ladder, boundaries and, if relevant, safeguarding contact and arrangements for children.
 7. **Contingency plan**: one line each for at least three likely failures.
 8. **Feedback instrument**: your outcome check, minute-card questions and a short follow-up survey.
 9. **Evaluation report**: what happened against the plan, how many people reached the outcome, what the feedback showed, and **three changes**, each linked to evidence.
@@ -2554,17 +2620,17 @@ A volunteer ran a 100-minute Saturday session at a community centre called "Spre
 
 ### Consent and privacy
 
-You will be working with, observing and collecting feedback from real people. Ask participants' permission before collecting feedback, and keep minute cards anonymous. In your evaluation report, refer to people as "Participant A" or "a helper", never by name. Do not take photos or make audio or video recordings unless everyone shown has agreed and has an easy way to opt out. Only collect contact details you need for the follow-up survey, with consent, and follow the data protection rules where you work. If any participant is under 18, or is someone your organisation considers an adult at risk, follow your organisation's policy and the law where you work, find out who the designated safeguarding contact is before the session, and do not photograph, record or collect feedback from them without the permission that policy requires.
+You will be working with, observing and collecting feedback from real people. Ask participants' permission before collecting feedback, and keep minute cards anonymous. In your evaluation report, refer to people as "Participant A" or "a helper", never by name. Do not take photos or make audio or video recordings unless everyone shown has agreed and has an easy way to opt out. Only collect contact details you need for the follow-up survey, with consent, and follow the data protection rules where you work. If any participant is under 18, or is someone your organisation considers an adult at risk, follow your organisation's policy and the law where you work, find out who the designated safeguarding contact is before the session, and do not photograph, record or collect feedback from them without the permission that policy requires. Photograph a child only if the child agrees and their parent or carer has consented in writing. For children, follow the staffing ratio your organisation or local authority sets, keep a register, and agree collection arrangements. Never send a child out or leave them unsupervised: they stay with a checked adult until a parent, carer or adult the parent has named in advance collects them.
 
 ### Time
 
-Plan for about **300 minutes** in total: audience profile and outcome about 20 minutes; session plan about 45 minutes; materials, save points and helper briefing about 45 minutes; setup checklist, run sheet and contingency plan about 20 minutes; opening script and conduct and safety arrangements about 20 minutes; running the workshop or rehearsal about 120 minutes, including setting up and clearing away; and analysing feedback and writing the evaluation report about 30 minutes. If you use the provided case instead of running a session, the total is closer to 200 minutes.`,
+Plan for up to about **375 minutes** in total: audience profile and outcome about 20 minutes; session plan about 45 minutes; materials, save points and helper briefing about 75 minutes; setup checklist, run sheet and contingency plan about 20 minutes; opening script and conduct and safety arrangements about 20 minutes; running the workshop or rehearsal 90 to 120 minutes, plus about 45 minutes to set up and clear away; and analysing feedback and writing the evaluation report about 30 minutes. If you use the provided case instead of running a session, the total is closer to 210 minutes.`,
     requirements: [
       "The outcome statement names one thing each participant will have made or be able to do, observable at the end, and the audience profile covers prior skills, reasons for coming, equipment and access needs, based on evidence such as registration answers or a conversation with the host",
       "The session plan covers 90 to 120 minutes minute by minute, gives at least half the time to hands-on practice, has a lead and a check for every practice block, and includes a catch-up point with a save point, a cut list and a close of at least eight minutes",
-      "The setup checklist has at least eight dated items with owners, including install instructions with a test, a tested no-install fallback, venue access and accessibility arrangements (step-free access, readable screen and materials, dietary needs and a quiet space); a separate run sheet assigns operational tasks; and the contingency plan covers at least three likely failures",
+      "The setup checklist has at least eight dated items with owners, including install instructions with a test, a tested no-install fallback, venue access and accessibility arrangements (step-free access, readable screen and materials, sound for people who need it, allergies and dietary needs, and a quiet space); a separate run sheet assigns operational tasks; and the contingency plan covers at least three likely failures",
       "The materials include visible step-by-step instructions, practice tasks in layers (core and at least one extension), and save-point files; if helpers are involved, a one-page helper briefing that includes guiding rather than taking over",
-      "The opening script states the outcome, timings, a help signal and a spoken code of conduct with a reporting route, and is accompanied by an enforcement ladder, boundary rules for photos and contact and, where minors or adults at risk may attend, the designated safeguarding contact and policy",
+      "The opening script states the outcome, timings, a help signal and a spoken code of conduct with a reporting route, and is accompanied by an enforcement ladder, boundary rules for photos and contact and, where minors or adults at risk may attend, the designated safeguarding contact, a deputy and the policy; for children, it also gives the staffing ratio and who set it, a register with emergency contacts, allergies and medical needs, parental consent, collection arrangements, and the rule that no child is sent out or left unsupervised",
       "The workshop is delivered to real participants or rehearsed in full with at least three people (or, on the provided-case route, the provided account is used), and a short run log records actual timings and deviations from the plan",
       "The evaluation report states how many participants reached the outcome, uses at least two sources of evidence collected with consent and anonymised, and proposes exactly three changes, each linked to specific evidence",
     ],
@@ -2596,17 +2662,17 @@ Plan for about **300 minutes** in total: audience profile and outcome about 20 m
         checks: [
           "You have read the opening aloud and it takes under eight minutes",
           "The code of conduct statement names a person or route for reporting concerns",
-          "If anyone under 18 or any adult at risk may attend, you have named the designated safeguarding contact and located the policy",
+          "If anyone under 18 or any adult at risk may attend, you have named the designated safeguarding contact and a deputy and located the policy; for children, you have also confirmed the staffing ratio, register, consent and collection arrangements",
         ],
       },
       {
         id: "run-the-workshop",
         title: "Run or rehearse the workshop",
-        description: "Deliver the workshop to a real group, or rehearse it in full with at least three people, collecting feedback in the room and keeping a run log.",
+        description: "Deliver the workshop to a real group, or rehearse it in full with at least three people, collecting feedback in the room and keeping a run log. On the provided-case route, take the run log, outcome count and feedback from the case instead.",
         checks: [
-          "You collected minute cards (or plus/delta) before people left",
-          "Your run log records actual start and end times for each block",
-          "You counted how many participants reached the outcome during the close",
+          "You collected minute cards (or plus/delta) before people left or, on the provided-case route, tallied the case's 14 cards by theme",
+          "Your run log records actual start and end times for each block or, on the provided-case route, lists every timing change the case reports",
+          "You counted how many participants reached the outcome during the close or, on the provided-case route, worked out the count from the case's outcome check",
         ],
       },
       {
@@ -2675,9 +2741,9 @@ Plan for about **300 minutes** in total: audience profile and outcome about 20 m
       {
         criterion: "Opening, conduct and safety",
         levels: {
-          excellent: "A welcoming opening under eight minutes, free of \"just\" and \"easy\"; a specific code of conduct with a reporting route; a clear enforcement ladder and boundaries; safeguarding contact and policy identified where relevant",
+          excellent: "A welcoming opening under eight minutes, free of \"just\" and \"easy\"; a specific code of conduct with a reporting route; a clear enforcement ladder and boundaries; safeguarding contact, policy and arrangements for children identified where relevant, with no child ever sent out or left unsupervised",
           proficient: "Opening covers the essentials and states a code of conduct, but the reporting route, ladder or boundaries are vague",
-          developing: "No code of conduct or reporting route, or safeguarding not considered for a session that may include minors",
+          developing: "No code of conduct or reporting route, or safeguarding not considered for a session that may include minors, or a child could be sent out or left unsupervised",
         },
       },
       {
@@ -2689,7 +2755,7 @@ Plan for about **300 minutes** in total: audience profile and outcome about 20 m
         },
       },
     ],
-    estimatedMinutes: 300,
+    estimatedMinutes: 375,
     stretch: [
       "Run the workshop a second time with your three changes and compare the outcome counts",
       "Recruit and brief a new helper, observe them during practice, and give them one piece of specific feedback",
@@ -2842,19 +2908,19 @@ Plan for about **300 minutes** in total: audience profile and outcome about 20 m
         scenario: "The day after a library coding club for 13 to 16-year-olds, a volunteer finds a friend request on her personal social media account from one of the participants.",
         prompt: "What should she do?",
         options: [
-          "Decline it, follow the library's policy, and point them to the club's official channels",
+          "Decline it, tell the club lead, and point them to the club's official channels",
           "Message the young person privately to explain kindly why she cannot accept the request",
           "Accept it, because it shows the young person enjoyed the club and refusing might hurt them",
           "Accept it, but never post anything on her profile or message them through the platform",
         ],
         answer: 0,
         feedback: [
-          "The boundary stays clear, she follows her organisation's rules on contact with young people, and the young person still has an appropriate route to the club. If the policy says to, she mentions it to the club lead or designated safeguarding contact, so that if there is anything worrying behind the request, the right person knows.",
+          "The boundary stays clear, she follows her organisation's rules on contact with young people, and the young person still has an appropriate route to the club. Telling the club lead or designated safeguarding contact means there is a record, and the right person can follow up if there is anything worrying behind the request.",
           "A private message is itself the kind of one-to-one contact the boundary is meant to avoid. Use official channels instead.",
           "Kind intentions do not remove the risk. Private, personal contact with a young person crosses a boundary many organisations forbid, and could leave both of them vulnerable.",
           "Accepting still creates a private channel of contact, which is the boundary problem, whatever she posts.",
         ],
-        explain: "Keep contact with young people visible and through official channels, and follow your organisation's policy and the law where you work.",
+        explain: "Keep contact with young people visible and through official channels, tell the club lead when a young person contacts you privately, and follow your organisation's policy and the law where you work.",
       },
       {
         type: "order",
@@ -2865,7 +2931,7 @@ Plan for about **300 minutes** in total: audience profile and outcome about 20 m
           "Write down what they said, in their words, with the date and time",
           "Report promptly to the designated safeguarding contact",
         ],
-        explain: "Listening comes first, so the young person is heard. Honesty about secrecy protects their trust. A prompt, accurate record helps the designated contact, who decides what happens next. You do not investigate at any point. If they are in immediate danger, contact emergency services first.",
+        explain: "Listening comes first, so the young person is heard. Honesty about secrecy protects their trust. A prompt, accurate record helps the designated contact, who decides what happens next. You do not investigate at any point. Report before the young person goes home, and if you cannot reach the contact, go to the deputy or a senior manager, or the local child protection service or police. If they are in immediate danger, contact emergency services first.",
       },
       {
         type: "single",
@@ -2883,7 +2949,7 @@ Plan for about **300 minutes** in total: audience profile and outcome about 20 m
           "Whether you know someone does not change how serious their behaviour is.",
           "A quiet reminder is the right start for minor incidents, but serious incidents need immediate action.",
         ],
-        explain: "Use the lowest step that will work for minor incidents, and act immediately for serious ones. Always support the person harmed.",
+        explain: "Use the lowest step that will work for minor incidents, and act immediately for serious ones. Always support the person harmed. Even in a serious incident, anyone under 18 stays with a checked adult until a parent, carer or adult the parent has named in advance collects them.",
       },
       {
         type: "scenario",

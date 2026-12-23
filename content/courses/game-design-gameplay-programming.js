@@ -43,7 +43,7 @@ This is an intermediate course. The planned beginner course, Game Development Fu
   ],
   prerequisites: {
     courses: ["javascript-fundamentals"],
-    knowledge: ["Have built a small game or interactive program with a loop, input and collision (in any engine or in the browser)"],
+    knowledge: ["Have built a small game or interactive program with a loop, input and collision (in any engine or in the browser)", "For the capstone: basic HTML and browser scripting, such as adding a script to a page and handling an event (starter code is provided)"],
   },
   resources: [
     { title: "Game Accessibility Guidelines", url: "https://gameaccessibilityguidelines.com/full-list/", note: "Public, practical guideline list grouped by motor, cognitive, vision, hearing, speech and general, in basic, intermediate and advanced tiers" },
@@ -402,10 +402,12 @@ Feel questions cannot be answered on paper, because feel lives in timing and mot
 The *Lantern Drift* team asks: "Does a lantern that drifts with momentum feel calm and controllable, or sluggish?" They build a grey square that moves on a black canvas, plus two circles for wisps. No menus, no sound, no score. The important part is that the feel numbers are **exposed and changeable while playing**:
 
 \`\`\`javascript
-const tuning = { accel: 900, maxSpeed: 220, drag: 4.0 };
+const tuning = { accel: 1200, maxSpeed: 220, drag: 4.0 };
 function updateLantern(l, input, dt) {
-  l.vx += input.x * tuning.accel * dt;
-  l.vy += input.y * tuning.accel * dt;
+  // Holding two directions must not push harder than holding one.
+  const len = Math.max(1, Math.hypot(input.x, input.y));
+  l.vx += (input.x / len) * tuning.accel * dt;
+  l.vy += (input.y / len) * tuning.accel * dt;
   const damp = Math.max(0, 1 - tuning.drag * dt);
   l.vx *= damp;
   l.vy *= damp;
@@ -419,7 +421,9 @@ function updateLantern(l, input, dt) {
 }
 \`\`\`
 
-Number keys nudge \`drag\` up and down during play. Four testers each try three drag values. With drag 2 they overshoot sparks and describe the lantern as "slippery"; at drag 8 it stops instantly and feels "twitchy", which breaks the calm pillar. Around drag 4 to 5, testers say it feels like "carrying something". The question is answered; the team writes down the range and **throws the prototype away**.
+Number keys nudge \`drag\` up and down during play. Four testers each try three drag values. With drag 2 they overshoot sparks and describe the lantern as "slippery"; at drag 8 it stops in about a third of a second and feels "twitchy", which breaks the calm pillar. Around drag 4 to 5, testers say it feels like "carrying something". The question is answered; the team writes down the range and **throws the prototype away**.
+
+They also note a flaw in the test. Drag changes top speed as well as momentum: at drag 8 this lantern tops out at 130, not 220. To test momentum alone, they would raise \`accel\` along with drag.
 :::
 
 ## Keep it honest
@@ -462,13 +466,12 @@ Prototype code is usually rewritten for production. It was built for speed, it h
             prompt: "Put the steps of a single prototype cycle in the order a disciplined team would follow them.",
             items: [
               "Write one specific design question the prototype must answer",
-              "Decide the observable sign that would count as a yes",
-              "Pick the cheapest fidelity that can answer the question",
+              "Decide the sign that would count as a yes and the cheapest fidelity that can show it",
               "Build only what the question needs, with tunable numbers exposed",
               "Watch testers play without explaining the mechanic",
               "Record a keep, change or discard decision with the values and reasons",
             ],
-            explain: "The question and its success sign come first so the build stays small and the result is judged honestly. Fidelity follows from the question. The cycle ends with a written decision, because the knowledge is what survives, not the code.",
+            explain: "The question and its success sign come first so the build stays small and the result is judged honestly. The sign and the fidelity both follow from the question. The cycle ends with a written decision, because the knowledge is what survives, not the code.",
           },
           check: [
             {
@@ -492,7 +495,7 @@ Prototype code is usually rewritten for production. It was built for speed, it h
             {
               type: "fill",
               prompt: "A prototype's code is usually rewritten for production; what you carry forward is the ____ it produced (tuned values, rejected ideas, open questions).",
-              accept: ["knowledge", "findings", "learning", "learnings", "answers"],
+              accept: ["knowledge", "findings", "learning", "learnings", "answers", "evidence", "insight", "insights", "lessons", "information"],
               explain: "Prototype code is built for speed. The valuable output is what you learned: values, decisions and new questions.",
             },
           ],
@@ -644,7 +647,7 @@ A simple way to keep weights consistent is a table of feedback presets that code
 \`\`\`javascript
 const feedback = {
   sparkCollected: { sound: "chime", shake: 0.0, flash: false, pop: 0.2 },
-  wispTouched:    { sound: "thud",  shake: 0.35, flash: false, pop: 0.6 },
+  wispTouched:    { sound: "thud",  shake: 0.35, flash: true, pop: 0.6 },
   lanternLow:     { sound: "pulse", shake: 0.0, flash: false, pop: 0.0, hud: "light-warning" },
 };
 function playFeedback(eventName, effects) {
@@ -653,6 +656,8 @@ function playFeedback(eventName, effects) {
   effects.sound(preset.sound);
   if (preset.shake > 0) effects.addTrauma(preset.shake);
   if (preset.pop > 0) effects.pop(preset.pop);
+  if (preset.flash) effects.flash();
+  if (preset.hud) effects.hud(preset.hud);
 }
 \`\`\`
 
@@ -748,7 +753,7 @@ A naive shake picks a random offset of fixed size for a fixed number of frames. 
 - Trauma **decays** linearly over time, for example 1.5 per second.
 - The actual shake magnitude is **trauma squared** times a maximum offset.
 
-Squaring is the trick. Small amounts of trauma produce very little shake (0.3 squared is 0.09), while big events still reach full strength. Stacked light hits stay gentle; one heavy hit is clearly heavy.
+Squaring is the trick. Small amounts of trauma produce very little shake (0.3 squared is 0.09), while big events still reach full strength. A single light hit stays gentle, while repeated hits build up: three quick light hits (0.6) shake harder than one heavy hit (0.5). If minor events should never build up, cap the trauma they can add.
 
 \`\`\`javascript
 const settings = { shakeScale: 1, reducedMotion: false };
@@ -770,7 +775,7 @@ function updateShake(dt, noiseX, noiseY) {
 
 ## Hit-stop
 
-**Hit-stop** freezes or slows the simulation for a few frames when a hit lands, so the impact registers. Implement it as a timer that scales the simulation's time, not as a loop that blocks:
+**Hit-stop** freezes or slows the simulation for a few frames when a hit lands, so the impact registers. Implement it as a timer that scales how fast simulation time passes, not as a loop that blocks (Module 5 shows where to apply the scale in a fixed-step loop):
 
 \`\`\`javascript
 let hitStop = 0;
@@ -800,7 +805,7 @@ UI and effects that move at constant speed look mechanical. **Easing functions**
 }
 \`\`\`
 
-The settings menu offers **Screen shake** (0 to 100 percent), **Reduce flashing** (on or off) and **Reduced motion**, which defaults to on when the browser reports \`prefers-reduced-motion: reduce\`. With reduced flashing on, the \`flash\` effect becomes a soft outline pulse on the lantern instead of a full-screen white frame. With reduced motion on, shake is zero and hit-stop is replaced by a short sound. The **information** is never removed; only the intensity of its presentation changes. A player who turns shake off still knows they were hit.
+The settings menu offers **Screen shake** (0 to 100 percent), **Reduce flashing** (on or off) and **Reduced motion**, which defaults to on when the browser reports \`prefers-reduced-motion: reduce\`. With reduced flashing on, the \`flash\` effect becomes a soft outline pulse on the lantern instead of a full-screen white frame. With reduced motion on, shake is zero and hit-stop is replaced by a short sound and an outline pulse. The **information** is never removed; only the intensity of its presentation changes. A player who turns shake off still knows they were hit.
 :::
 
 ## Tune with numbers, not feelings alone
@@ -810,7 +815,7 @@ Keep a short log when tuning: the value, what testers said, and what you changed
 ## Common mistakes
 
 - **Shaking the world instead of the camera.** Moving collision positions makes physics inconsistent and can cause bugs that only happen during shake.
-- **Linear shake magnitude.** Without squaring (or a similar curve), stacked minor events shake as hard as major ones.
+- **Linear shake magnitude.** Without squaring (or a similar curve), a single minor event shakes too much.
 - **Removing information with the effect.** Turning off flashes should not hide that damage happened; swap to a calmer cue.
 - **Hit-stop that eats input.** A press during the freeze must still count, or players feel the game ignored them.
 - **No player control.** Shake and flashing must be adjustable; some players need them off entirely.`,
@@ -892,7 +897,7 @@ function shakeOffset(trauma, settings, noiseX, noiseY) {
                 "Decay is a separate rule applied to trauma itself.",
                 "Offsets are meant to be negative half the time; the noise provides that.",
               ],
-              explain: "The curve suppresses small values and preserves large ones, so stacked minor events stay gentle and major events stay impactful.",
+              explain: "The curve suppresses small values and preserves large ones, so one minor event stays subtle and a major event keeps its impact.",
             },
             {
               type: "scenario",
@@ -1064,6 +1069,10 @@ function withinCoyote(now, lastGroundedTime, coyoteSeconds) {
               { name: "a press is consumed only once", check: "(() => { const b = createInputBuffer(0.15); b.press('jump', 1); b.consume('jump', 1.1); return b.consume('jump', 1.11) === false; })()" },
               { name: "an expired press does not fire", check: "(() => { const b = createInputBuffer(0.15); b.press('jump', 1); return b.consume('jump', 1.2) === false; })()" },
               { name: "a different action does not fire", check: "(() => { const b = createInputBuffer(0.15); b.press('dash', 1); return b.consume('jump', 1.05) === false; })()" },
+              { name: "consuming one action keeps the others", check: "(() => { const b = createInputBuffer(0.15); b.press('jump', 1); b.press('dash', 1); return b.consume('jump', 1.05) === true && b.consume('dash', 1.05) === true; })()" },
+              { name: "a press exactly as old as the window still fires", check: "(() => { const b = createInputBuffer(0.5); b.press('jump', 1); return b.consume('jump', 1.5) === true; })()" },
+              { name: "being grounded at time 0 counts", check: "withinCoyote(0.05, 0, 0.1) === true" },
+              { name: "the coyote limit is inclusive", check: "withinCoyote(1.5, 1, 0.5) === true" },
               { name: "coyote allows a slightly late jump", check: "withinCoyote(1.05, 1.0, 0.1) === true" },
               { name: "coyote expires", check: "withinCoyote(1.2, 1.0, 0.1) === false" },
               { name: "no coyote after a jump reset it", check: "withinCoyote(1.05, null, 0.1) === false" },
@@ -1097,14 +1106,14 @@ function withinCoyote(now, lastGroundedTime, coyoteSeconds) {
     now - player.lastGroundedTime <= tuning.coyote;
   if (player.grounded || coyote) {
     player.vy = -tuning.jumpSpeed;
-    player.lastGroundedTime = player.lastGroundedTime;
+    player.lastGroundedTime = now;
     return true;
   }
   return false;
 }`,
               answerLine: 6,
               fix: "    player.lastGroundedTime = null;",
-              explain: "The coyote window must end when the jump starts. Line 6 keeps the old grounded time, so a second press within the window passes the coyote check in mid-air.",
+              explain: "The coyote window must end when the jump starts. Line 6 restarts the window at the moment of the jump, so a second press shortly after passes the coyote check in mid-air.",
             },
           ],
         },
@@ -1140,7 +1149,7 @@ function withinCoyote(now, lastGroundedTime, coyoteSeconds) {
           },
           {
             type: "scenario",
-            scenario: "During hit-stop the simulation runs at 5% speed for 0.1 s. Testers report that dash presses made during the freeze are ignored. The dash buffer window is 0.12 s, measured with the operating system clock.",
+            scenario: "During a long hit-stop the simulation runs at 5% speed for 0.3 s, and no dash can start until it ends. Testers report that dash presses made early in the freeze are ignored. The dash buffer window is 0.12 s, measured with the operating system clock.",
             prompt: "What is the most likely cause?",
             options: [
               "The dash buffer window of 0.12 s is far too short for almost every player to hit",
@@ -1152,23 +1161,23 @@ function withinCoyote(now, lastGroundedTime, coyoteSeconds) {
             feedback: [
               "0.12 s is a common starting window; the problem is which clock measures it.",
               "Changing the speed does not fix the clock mismatch.",
-              "Correct: the operating system clock keeps running during the freeze, so presses expire before the simulation can use them.",
+              "Correct: the operating system clock keeps running during the freeze, so a press made early in the freeze is more than 0.12 s old when it ends.",
               "Ignoring input during impacts is exactly what players are complaining about.",
             ],
-            explain: "Timestamp inputs with the simulation clock, which slows and pauses with the game, so buffers behave consistently.",
+            explain: "Timestamp inputs with the simulation clock, which slows and pauses with the game. At 5% speed, a 0.3 s freeze ages a press by only 0.015 s.",
           },
           {
             type: "multi",
             prompt: "Which changes respect a player's reduced-motion setting while keeping them informed? Select all that apply.",
             options: [
-              "Set screen shake to zero and play a short impact sound instead",
+              "Set screen shake to zero and show an outline pulse with a short impact sound",
               "Remove the damage indicator entirely",
               "Replace a camera zoom punch with a brief outline highlight",
               "Keep the shake but make it shorter",
             ],
             answers: [0, 2],
             feedback: [
-              "Yes: motion is removed and the information arrives by sound.",
+              "Yes: motion is removed and the information arrives by sight and sound.",
               "This removes information the player needs.",
               "Yes: a static highlight carries the message without camera motion.",
               "A shorter shake is still motion the player asked to reduce.",
@@ -1243,7 +1252,7 @@ Constants that are true by definition (the number of sides on a hexagon, the siz
 
 \`\`\`json
 {
-  "lantern": { "accel": 900, "maxSpeed": 220, "drag": 4.5, "startLight": 100 },
+  "lantern": { "accel": 1200, "maxSpeed": 220, "drag": 4.5, "startLight": 100 },
   "wisp":    { "wanderSpeed": 60, "chaseSpeed": 150, "senseRadius": 140, "lightDrain": 18 },
   "input":   { "dashBuffer": 0.12, "dashCooldown": 0.6 },
   "spark":   { "value": 6, "spawnEvery": 1.8, "maxOnField": 8 }
@@ -1274,11 +1283,12 @@ Ranges are not only safety rails. Writing them forces a useful design conversati
 
 ## Cross-value rules
 
-Some problems only appear when values are compared. These **invariants** express design intent:
+Some problems only appear when values are compared. These **invariants** express design intent.
 
 - \`wisp.chaseSpeed < lantern.maxSpeed\` - the player must be able to outrun a chasing wisp, or the "calm tension" pillar breaks.
 - \`input.dashBuffer < input.dashCooldown\` - otherwise a press made right after a dash is still waiting when the cooldown ends, and it fires a dash the player no longer expects.
 - \`spark.value * spark.maxOnField > wisp.lightDrain\` - the field must hold enough light to recover from one touch.
+- \`lantern.accel * (1 / lantern.drag - 1 / 60) >= lantern.maxSpeed\` - the left side is the top speed that drag allows at 60 steps per second. If it is below \`maxSpeed\`, the lantern never reaches its cap, and the first rule compares the wisp with a speed the player never has.
 
 Write invariants next to the schema and check them in the same validation pass. Each one documents a design decision in a form the computer can enforce.
 
@@ -1355,7 +1365,9 @@ A valid table returns an empty array. Use \`Number.isFinite\` for the number che
               { name: "reports a missing key", check: "JSON.stringify(validateTuning({ drag: 4 }, { chaseSpeed: { min: 20, max: 400 }, drag: { min: 0.5, max: 12 } })) === JSON.stringify(['missing: chaseSpeed'])" },
               { name: "reports a string value as not a number", check: "JSON.stringify(validateTuning({ chaseSpeed: '150' }, { chaseSpeed: { min: 20, max: 400 } })) === JSON.stringify(['not a number: chaseSpeed'])" },
               { name: "reports NaN as not a number", check: "validateTuning({ drag: NaN }, { drag: { min: 0.5, max: 12 } })[0] === 'not a number: drag'" },
-              { name: "reports out-of-range values", check: "JSON.stringify(validateTuning({ drag: -4 }, { drag: { min: 0.5, max: 12 } })) === JSON.stringify(['out of range: drag'])" },
+              { name: "reports a value below the minimum", check: "JSON.stringify(validateTuning({ drag: -4 }, { drag: { min: 0.5, max: 12 } })) === JSON.stringify(['out of range: drag'])" },
+              { name: "reports a value above the maximum", check: "JSON.stringify(validateTuning({ chaseSpeed: 401 }, { chaseSpeed: { min: 20, max: 400 } })) === JSON.stringify(['out of range: chaseSpeed'])" },
+              { name: "reports Infinity as not a number", check: "JSON.stringify(validateTuning({ drag: Infinity }, { drag: { min: 0.5, max: 12 } })) === JSON.stringify(['not a number: drag'])" },
               { name: "range limits are inclusive", check: "validateTuning({ drag: 12 }, { drag: { min: 0.5, max: 12 } }).length === 0" },
               { name: "reports unknown keys after schema errors", check: "JSON.stringify(validateTuning({ chaseSpeeed: 150 }, { chaseSpeed: { min: 20, max: 400 } })) === JSON.stringify(['missing: chaseSpeed', 'unknown: chaseSpeeed'])" },
             ],
@@ -1465,7 +1477,7 @@ function pick(table, r) {
 Passing \`r\` in as a parameter, instead of calling \`Math.random()\` inside, makes the function **testable and deterministic**: the same \`r\` always gives the same result. Module 6 shows how a seeded generator supplies \`r\` so whole sessions can be replayed.
 
 :::example Worked example: making rare drops feel fair
-In an invented dungeon game, the rare "ember core" has weight 5 out of 100, a 5 percent chance per drop. Pure randomness means some players will go a very long time without one; in testing, a few testers never saw one in a whole session and assumed it did not exist. The team adds a **pity counter**: each drop without an ember core adds 1 to the core's weight, and receiving one resets it. The average rate rises a little, so they lower the base weight to 4 and re-check the expected number of drops per session with a quick simulation. Long droughts disappear, and the drop still feels special.
+In an invented dungeon game, the rare "ember core" has weight 5 out of 100, a 5 percent chance per drop. Pure randomness means some players will go a very long time without one; in testing, a few testers never saw one in a whole session and assumed it did not exist. The team adds a **pity counter**: each drop without an ember core adds 0.25 to the core's weight, and receiving one resets it. That alone would push the average rate well above 5 percent, so they cut the base weight to 2 and check the average with a quick simulation. It comes out near 5 percent, with far fewer long droughts, and the drop still feels special.
 :::
 
 Whatever you choose, be honest with players. If odds are shown, show the real odds, and if you add a pity counter, say so. Hidden manipulation erodes trust, and paid random rewards raise extra legal and ethical questions that you should check for every market you release in.
@@ -1528,8 +1540,9 @@ function xpForLevel(level, base, growth) {
               { name: "roll just past the first weight picks the second", check: "weightedPick([{ id: 'a', weight: 70 }, { id: 'b', weight: 25 }, { id: 'c', weight: 5 }], 0.7) === 'b'" },
               { name: "highest rolls reach the rare entry", check: "weightedPick([{ id: 'a', weight: 70 }, { id: 'b', weight: 25 }, { id: 'c', weight: 5 }], 0.97) === 'c'" },
               { name: "zero-weight entries are never picked", check: "weightedPick([{ id: 'none', weight: 0 }, { id: 'x', weight: 1 }], 0) === 'x'" },
-              { name: "weights need not sum to 100", check: "weightedPick([{ id: 'p', weight: 1 }, { id: 'q', weight: 3 }], 0.3) === 'q'" },
+              { name: "weights need not sum to 100", check: "weightedPick([{ id: 'p', weight: 1 }, { id: 'q', weight: 3 }], 0.2) === 'p' && weightedPick([{ id: 'p', weight: 1 }, { id: 'q', weight: 3 }], 0.3) === 'q'" },
               { name: "level 1 costs the base", check: "xpForLevel(1, 100, 1.15) === 100" },
+              { name: "level 3 is rounded to the nearest whole number", check: "xpForLevel(3, 100, 1.15) === 132" },
               { name: "level 5 grows exponentially", check: "xpForLevel(5, 100, 1.15) === 175" },
             ],
             hints: [
@@ -1611,7 +1624,7 @@ function successRate(results) {
 The thresholds, window and step all belong in the tuning table. A small window reacts quickly but overreacts to luck; a large window is stable but slow.
 
 :::example Worked example: calm tension that adapts
-*Lantern Drift* measures success per arena attempt: did the player bank at least 30 light? Difficulty levels 1 to 5 scale wisp chase speed from 110 to 190 (always below the lantern's 220 maximum, as the invariant requires).
+*Lantern Drift* measures success per arena attempt: did the player bank at least 30 light? Difficulty levels 1 to 5 scale wisp chase speed from 110 to 190 (always below the lantern's 220 maximum, which the invariants also check it can reach).
 
 A tester's last five results are success, success, fail, success, success: a rate of 0.8. That meets the upper threshold, so the next arena runs at level 4. Two failures follow; the window is now fail, success, success, fail, fail, a rate of 0.4, which meets the lower threshold, so level drops back to 3. The tester never noticed the change, but described the session as "tense but fair". That matches the experience goal.
 
@@ -1684,6 +1697,7 @@ The starter raises difficulty after any success and never clamps.`,
             tests: [
               { name: "too few samples leaves level unchanged", check: "adjustDifficulty(3, [true, true], { window: 5, minSamples: 3, upper: 0.8, lower: 0.4, step: 1, min: 1, max: 5 }) === 3" },
               { name: "high success raises level", check: "adjustDifficulty(3, [true, true, false, true, true], { window: 5, minSamples: 3, upper: 0.8, lower: 0.4, step: 1, min: 1, max: 5 }) === 4" },
+              { name: "the step size comes from the table", check: "adjustDifficulty(3, [true, true, true], { window: 5, minSamples: 3, upper: 0.8, lower: 0.4, step: 2, min: 1, max: 10 }) === 5 && adjustDifficulty(5, [false, false, false], { window: 5, minSamples: 3, upper: 0.8, lower: 0.4, step: 2, min: 1, max: 10 }) === 3" },
               { name: "low success lowers level", check: "adjustDifficulty(3, [false, true, true, false, false], { window: 5, minSamples: 3, upper: 0.8, lower: 0.4, step: 1, min: 1, max: 5 }) === 2" },
               { name: "dead band leaves level unchanged", check: "adjustDifficulty(3, [true, false, true, false, true], { window: 5, minSamples: 3, upper: 0.8, lower: 0.4, step: 1, min: 1, max: 5 }) === 3" },
               { name: "only the last window results count", check: "adjustDifficulty(3, [false, false, false, true, true, true], { window: 3, minSamples: 3, upper: 0.8, lower: 0.4, step: 1, min: 1, max: 5 }) === 4" },
@@ -1839,7 +1853,7 @@ The starter raises difficulty after any success and never clamps.`,
           objectives: [
             "Plan a level's pacing as a sequence of intensity and rest",
             "Teach a mechanic through layout instead of text",
-            "Check gating in a level graph so players cannot get stuck",
+            "Check a level graph for keys locked behind their own doors",
           ],
           body: `A level is not just a space; it is a sequence of experiences in a particular order. Good level design controls what the player sees, learns and feels at each moment, mostly without words. Three tools do most of the work: **pacing**, **teaching through layout** and **gating**, all held together by **readability**.
 
@@ -1868,17 +1882,19 @@ Each step should be readable before it is dangerous. If players fail a "test" ro
 - **Soft gates:** a route that is possible but much easier once you have learned something, such as a narrow corridor that is far safer after you understand the wisp's flee behaviour.
 - **Knowledge gates:** a puzzle that needs an understanding rather than an item.
 
-The biggest risk with hard gates is the **softlock**: the player is in a state where they can never progress, for example a key placed behind the door it opens. You can catch these by modelling the level as a **graph**: rooms are nodes, connections are edges, and some edges require an item. Then search: start in the first room, collect every item you can reach, unlock what those items open, and repeat until nothing changes. If the goal is not reached, the level can softlock.
+The biggest risk with hard gates is the **softlock**: the player is in a state where they can never progress, for example a key placed behind the door it opens. You can catch these by modelling the level as a **graph**: rooms are nodes, connections are edges, and some edges require an item. Then search: start in the first room, collect every item you can reach, unlock what those items open, and repeat until nothing changes. If the goal is not reached, the level cannot be completed.
 
 \`\`\`javascript
 const level = {
   hall:   { item: null,       exits: [{ to: "garden" }, { to: "vault", requires: "silver-key" }] },
   garden: { item: "silver-key", exits: [{ to: "hall" }] },
-  vault:  { item: null,       exits: [{ to: "hall" }] },
+  vault:  { item: null,       exits: [{ to: "hall", requires: "silver-key" }] },
 };
 \`\`\`
 
-Checking this automatically on every level change is cheap and saves embarrassing bugs. Keep levels as **data** (like this object, or a text grid) so tools can read them.
+Passing this check is necessary, not sufficient. It assumes the player can walk back through every exit and that keys are never used up. With one-way drops or single-use keys, a player can still get stuck in a level that passes. For those levels, search over **states** (the current room plus the items held) and check that the goal can still be reached from every state the player can get into.
+
+Checking this automatically on every level change is cheap. Keep levels as **data** (like this object, or a text grid) so tools can read them.
 
 :::example Worked example: an arena as a text grid
 *Lantern Drift* defines arenas as grids of characters so designers can edit them in a text editor and tests can read them:
@@ -1910,7 +1926,7 @@ Players must be able to read a space quickly: where they can go, what is dangero
           takeaways: [
             "Pace levels as a rhythm of rising intensity and rest, and annotate greyboxes with intensity numbers.",
             "Teach mechanics through layout: introduce safely, test, combine, then twist.",
-            "Model gating as a graph and check reachability automatically to prevent softlocks.",
+            "Model gating as a graph and check reachability automatically to catch keys locked behind their own doors.",
           ],
           keyTerms: [
             { term: "Gating", definition: "Controlling progress with keys, abilities or understanding." },
@@ -1920,10 +1936,10 @@ Players must be able to read a space quickly: where they can go, what is dangero
           exercise: {
             type: "code",
             language: "javascript",
-            title: "Check a level for softlocks",
-            prompt: `Write \`canReach(level, start, goal)\`. \`level\` maps room ids to \`{ item, exits }\`, where \`item\` is a string or \`null\`, and each exit is \`{ to, requires }\` (\`requires\` may be missing). An exit can be used only if the player has already collected the required item. Collect the item in every room you can reach.
+            title: "Check that a level can be completed",
+            prompt: `Write \`canReach(level, start, goal)\`. \`level\` maps room ids to \`{ item, exits }\`, where \`item\` is a string or \`null\`, and each exit is \`{ to, requires }\` (\`requires\` may be missing). An exit can be used only if the player has already collected the required item. Collect the item in every room you can reach. Follow exits only as they are listed: every way back is its own exit, and a locked door needs its key from both sides. Keys are never used up.
 
-Repeat the search until no new room or item is found, then return \`true\` if \`goal\` was reached. The starter ignores locks completely, so it misses softlocks.`,
+Repeat the search until no new room or item is found, then return \`true\` if \`goal\` was reached. The starter ignores locks completely, so it passes levels that nobody can finish.`,
             starter: `function canReach(level, start, goal) {
   const seen = new Set([start]);
   const queue = [start];
@@ -1962,10 +1978,11 @@ Repeat the search until no new room or item is found, then return \`true\` if \`
   return seen.has(goal);
 }`,
             tests: [
-              { name: "reaches a vault when the key is in an open room", check: "canReach({ hall: { item: null, exits: [{ to: 'garden' }, { to: 'vault', requires: 'key' }] }, garden: { item: 'key', exits: [{ to: 'hall' }] }, vault: { item: null, exits: [] } }, 'hall', 'vault') === true" },
-              { name: "detects a key locked behind its own door", check: "canReach({ hall: { item: null, exits: [{ to: 'vault', requires: 'key' }] }, vault: { item: 'key', exits: [{ to: 'hall' }] } }, 'hall', 'vault') === false" },
-              { name: "handles keys that open the way to other keys", check: "canReach({ a: { item: 'red', exits: [{ to: 'b', requires: 'red' }] }, b: { item: 'blue', exits: [{ to: 'c', requires: 'blue' }] }, c: { item: null, exits: [] } }, 'a', 'c') === true" },
-              { name: "a key found later still opens an earlier door", check: "canReach({ a: { item: null, exits: [{ to: 'goal', requires: 'k' }, { to: 'b' }] }, b: { item: null, exits: [{ to: 'c' }] }, c: { item: 'k', exits: [] }, goal: { item: null, exits: [] } }, 'a', 'goal') === true" },
+              { name: "reaches a vault when the key is in an open room", check: "canReach({ hall: { item: null, exits: [{ to: 'garden' }, { to: 'vault', requires: 'key' }] }, garden: { item: 'key', exits: [{ to: 'hall' }] }, vault: { item: null, exits: [{ to: 'hall', requires: 'key' }] } }, 'hall', 'vault') === true" },
+              { name: "detects a key locked behind its own door", check: "canReach({ hall: { item: null, exits: [{ to: 'vault', requires: 'key' }] }, vault: { item: 'key', exits: [{ to: 'hall', requires: 'key' }] } }, 'hall', 'vault') === false" },
+              { name: "the wrong key does not open a door", check: "canReach({ a: { item: 'red', exits: [{ to: 'b' }, { to: 'goal', requires: 'blue' }] }, b: { item: null, exits: [{ to: 'a' }] }, goal: { item: 'blue', exits: [{ to: 'a', requires: 'blue' }] } }, 'a', 'goal') === false" },
+              { name: "handles keys that open the way to other keys", check: "canReach({ a: { item: 'red', exits: [{ to: 'b', requires: 'red' }] }, b: { item: 'blue', exits: [{ to: 'a', requires: 'red' }, { to: 'c', requires: 'blue' }] }, c: { item: null, exits: [{ to: 'b', requires: 'blue' }] } }, 'a', 'c') === true" },
+              { name: "a key found later still opens an earlier door", check: "canReach({ a: { item: null, exits: [{ to: 'goal', requires: 'k' }, { to: 'b' }] }, b: { item: null, exits: [{ to: 'a' }, { to: 'c' }] }, c: { item: 'k', exits: [{ to: 'b' }] }, goal: { item: null, exits: [{ to: 'a', requires: 'k' }] } }, 'a', 'goal') === true" },
               { name: "an unconnected room is unreachable", check: "canReach({ a: { item: null, exits: [] }, z: { item: null, exits: [] } }, 'a', 'z') === false" },
             ],
             hints: [
@@ -2020,7 +2037,7 @@ Start with the question: **what does the player need to know, and how often?**
 - **Occasionally needed:** show it when it changes, then fade it. A score counter can pop briefly when a spark is banked.
 - **Rarely needed:** put it in the pause menu. Total sparks collected this session does not need to be on screen.
 
-Information shown inside the game world (a glow radius, a health bar on a character) is called **diegetic** or in-world UI. Information drawn as an overlay (a score in the corner) is **non-diegetic**. In-world UI keeps eyes on the action but can be hard to read; overlays are precise but pull attention away. Many games combine both: the lantern's glow shows light at a glance, and a small numeric value in a corner gives precision for those who want it.
+Information that exists inside the game world (a glow radius, a fuel gauge on a vehicle) is called **diegetic** UI. A health bar floating above a character sits in the scene, but the characters cannot see it; that is **spatial** UI. Information drawn as an overlay (a score in the corner) is **non-diegetic**. In-world UI keeps eyes on the action but can be hard to read; overlays are precise but pull attention away. Many games combine both: the lantern's glow shows light at a glance, and a small numeric value in a corner gives precision for those who want it.
 
 ## Placement and hierarchy
 
@@ -2055,7 +2072,7 @@ const pauseMenu = [
 \`\`\`
 
 :::example Worked example: the Lantern Drift settings menu
-The settings menu has six rows: Screen shake (slider), Reduce flashing (toggle), Reduced motion (toggle), High contrast (toggle), Game speed (50 to 100 percent), and Controls (opens remapping). Left and right change the focused value; up and down move focus; Escape goes back.
+The settings menu has nine rows: Sound (toggle), Volume (slider), Captions (toggle), Screen shake (slider), Reduce flashing (toggle), Reduced motion (toggle), High contrast (toggle), Game speed (50 to 100 percent), and Controls (opens remapping). Left and right change the focused value; up and down move focus; Escape goes back.
 
 Two problems appeared in testing. First, a tester using only the keyboard could not tell which row was focused, because focus was shown only by a slightly lighter colour. The fix was a thick outline plus a small marker to the left of the row, which works in high-contrast mode too. Second, when a tester turned off sound, the "Volume" row stayed in the list but did nothing; it was confusing. It is now shown as disabled and the focus skips it, with a short note explaining why.
 :::
@@ -2270,9 +2287,11 @@ function findConflicts(bindings) {
               { name: "five flashes inside one second fail", check: "exceedsFlashLimit([2.0, 2.2, 2.35, 2.5, 2.9], 3) === true" },
               { name: "three flashes per second pass", check: "exceedsFlashLimit([0, 0.4, 0.8, 1.2, 1.6, 2.0], 3) === false" },
               { name: "four spread just over one second pass", check: "exceedsFlashLimit([0, 0.34, 0.67, 1.0], 3) === false" },
+              { name: "a burst across a second boundary fails", check: "exceedsFlashLimit([2.6, 2.8, 3.1, 3.3], 3) === true" },
               { name: "empty log passes", check: "exceedsFlashLimit([], 3) === false" },
               { name: "finds a key bound to two actions", check: "JSON.stringify(findConflicts({ dash: ['Space'], pulse: ['KeyE', 'Space'], pause: ['Escape'] })) === JSON.stringify(['Space'])" },
               { name: "no conflicts gives an empty array", check: "findConflicts({ dash: ['Space'], pulse: ['KeyE'] }).length === 0" },
+              { name: "a key listed twice for one action is not a conflict", check: "findConflicts({ dash: ['Space', 'Space'] }).length === 0" },
               { name: "conflicts are sorted and listed once", check: "JSON.stringify(findConflicts({ a: ['KeyQ', 'KeyE'], b: ['KeyE', 'KeyQ'], c: ['KeyE'] })) === JSON.stringify(['KeyE', 'KeyQ'])" },
             ],
             hints: [
@@ -2334,7 +2353,7 @@ function findConflicts(bindings) {
           {
             type: "debug",
             language: "javascript",
-            prompt: "This softlock checker reports levels as completable even when the key is behind its own door. Click the faulty line.",
+            prompt: "This level checker reports levels as completable even when the key is behind its own door. Click the faulty line.",
             code: `function canReach(level, start, goal) {
   const seen = new Set([start]);
   const items = new Set();
@@ -2489,6 +2508,10 @@ const drawX = prev.x + (curr.x - prev.x) * alpha;
 
 This changes only what is drawn. The simulation stays exact.
 
+## Hit-stop with a fixed step
+
+Hit-stop (Module 2) still works here. Scale the **frame time** before it goes into the accumulator, or count frozen steps inside the simulation. Never scale \`STEP\` itself, or you are back to a variable timestep.
+
 ## Determinism
 
 A **deterministic** simulation always produces the same result from the same starting state and the same sequence of inputs. A fixed timestep is the foundation, but you also need:
@@ -2501,7 +2524,7 @@ A **deterministic** simulation always produces the same result from the same sta
 Floating-point arithmetic is deterministic on the same machine and build for the same operations in the same order. Across different machines or browsers, results can occasionally differ in rare edge cases involving some maths functions, so networked lockstep games need extra care. For replays and tests on one machine, a fixed step with seeded randomness is usually enough.
 
 :::example Worked example: the same run on two displays
-*Lantern Drift* uses a 1/60 s step. On a 60 Hz display, each frame usually runs one step. On a 144 Hz display, most frames run zero steps and every second or third frame runs one. On a slow laptop at 30 frames per second, each frame runs two steps. In all three cases, after 10 seconds of real time the simulation has advanced 600 steps, and a recorded input sequence produces the same final score and lantern position. The team's automated test relies on exactly this: it feeds 600 steps of recorded input and checks the final state, without any display at all.
+*Lantern Drift* uses a 1/60 s step. On a 60 Hz display, each frame usually runs one step. On a 144 Hz display, most frames run zero steps and every second or third frame runs one. On a slow laptop at 30 frames per second, each frame runs two steps. In all three cases, after 10 seconds of real time the simulation has advanced about 600 steps (rounding can leave the last step waiting in the accumulator), and the state after step 600 is the same everywhere for the same recorded input. The team's automated test relies on exactly this: it feeds 600 steps of recorded input and checks the final state, without any display at all.
 :::
 
 ## Common mistakes
@@ -2558,6 +2581,7 @@ The starter runs exactly one update per frame with the frame's own time, which i
               { name: "a short frame runs zero steps", check: "(() => { const adv = createStepper(0.125, 1); return adv(0.1, () => {}).steps === 0; })()" },
               { name: "leftover time carries into the next frame", check: "(() => { const adv = createStepper(0.125, 1); adv(0.1, () => {}); return adv(0.1, () => {}).steps === 1; })()" },
               { name: "long frames are clamped", check: "(() => { const adv = createStepper(0.125, 0.25); return adv(5, () => {}).steps === 2; })()" },
+              { name: "the clamp applies to the frame time, not the accumulator", check: "(() => { const adv = createStepper(0.125, 0.25); adv(0.1, () => {}); const r = adv(5, () => {}); return r.steps === 2 && Math.abs(r.alpha - 0.8) < 1e-9; })()" },
               { name: "same total time gives the same steps at any frame rate", check: "(() => { let a = 0, b = 0; const fast = createStepper(0.125, 1); const slow = createStepper(0.125, 1); for (let i = 0; i < 16; i++) fast(0.0625, () => a++); for (let i = 0; i < 4; i++) slow(0.25, () => b++); return a === 8 && b === 8; })()" },
             ],
             hints: [
@@ -2890,7 +2914,7 @@ The *Lantern Drift* team wants an achievement, "Bank 10 sparks without being tou
             title: "A safe event bus",
             prompt: `Write \`createEventBus()\`, returning \`{ on, emit }\`.
 
-- \`on(type, handler)\` subscribes a handler and returns a function that unsubscribes **that** handler only.
+- \`on(type, handler)\` subscribes a handler and returns a function that removes **that** subscription only. Calling the returned function a second time does nothing, even if the same handler was subscribed twice.
 - \`emit(type, payload)\` calls every handler for \`type\` in subscription order, passing \`payload\`. It must call each handler that was subscribed when the emit started, even if an earlier handler unsubscribes itself or another one during the emit. Emitting a type with no handlers does nothing.
 
 The starter iterates the live array and its unsubscribe removes the wrong entry.`,
@@ -2913,17 +2937,18 @@ The starter iterates the live array and its unsubscribe removes the wrong entry.
   return {
     on(type, handler) {
       if (!handlers[type]) handlers[type] = [];
-      handlers[type].push(handler);
+      const entry = { handler };
+      handlers[type].push(entry);
       return () => {
         const list = handlers[type];
-        const i = list.indexOf(handler);
+        const i = list.indexOf(entry);
         if (i !== -1) list.splice(i, 1);
       };
     },
     emit(type, payload) {
       const list = handlers[type];
       if (!list) return;
-      for (const h of list.slice()) h(payload);
+      for (const entry of list.slice()) entry.handler(payload);
     },
   };
 }`,
@@ -2932,10 +2957,12 @@ The starter iterates the live array and its unsubscribe removes the wrong entry.
               { name: "emitting an unknown type does nothing", check: "(() => { const bus = createEventBus(); bus.emit('nothing', 1); return true; })()" },
               { name: "unsubscribe removes only that handler", check: "(() => { const bus = createEventBus(); const seen = []; const offA = bus.on('t', () => seen.push('a')); bus.on('t', () => seen.push('b')); offA(); bus.emit('t'); return JSON.stringify(seen) === JSON.stringify(['b']); })()" },
               { name: "self-unsubscribe during emit does not skip the next handler", check: "(() => { const bus = createEventBus(); const seen = []; let off; off = bus.on('t', () => { seen.push('a'); off(); }); bus.on('t', () => seen.push('b')); bus.emit('t'); bus.emit('t'); return JSON.stringify(seen) === JSON.stringify(['a', 'b', 'b']); })()" },
+              { name: "a handler removed by another during emit still runs once", check: "(() => { const bus = createEventBus(); const seen = []; let offB; bus.on('t', () => { seen.push('a'); offB(); }); offB = bus.on('t', () => seen.push('b')); bus.emit('t'); bus.emit('t'); return JSON.stringify(seen) === JSON.stringify(['a', 'b', 'a']); })()" },
+              { name: "unsubscribing twice removes one subscription", check: "(() => { const bus = createEventBus(); let n = 0; const h = () => n++; const off = bus.on('t', h); bus.on('t', h); off(); off(); bus.emit('t'); return n === 1; })()" },
               { name: "types are independent", check: "(() => { const bus = createEventBus(); let n = 0; bus.on('x', () => n++); bus.emit('y'); return n === 0; })()" },
             ],
             hints: [
-              "Use indexOf(handler) and splice to remove exactly one handler.",
+              "Store a small object per subscription, such as { handler }, so indexOf finds that exact entry and splice removes it.",
               "Iterate over list.slice() so changes during the emit do not affect this loop.",
               "Return early from emit when there is no list for the type.",
             ],
@@ -3042,10 +3069,22 @@ function frame(now) {
             explain: "An FSM makes invalid combinations unrepresentable, which is stronger than patching each case.",
           },
           {
-            type: "order",
-            prompt: "The player is playing, opens pause, then opens settings, then presses Back twice. Order the stacks from first to last.",
-            items: ["[title, playing]", "[title, playing, paused]", "[title, playing, paused, settings]", "[title, playing, paused] after one Back", "[title, playing] after the second Back"],
-            explain: "Each menu is pushed on top and each Back pops one level, returning to the exact state underneath.",
+            type: "single",
+            prompt: "The stack is [title, playing]. The player opens pause, opens settings, presses Back once, then opens a quit confirmation. What is the stack now?",
+            options: [
+              "[title, playing, paused, confirm]",
+              "[title, playing, paused, settings, confirm]",
+              "[title, playing, confirm]",
+              "[title, confirm]",
+            ],
+            answer: 0,
+            feedback: [
+              "Correct: Back popped settings, and the confirmation was pushed on top of paused.",
+              "Back pops the top screen, so settings is no longer on the stack.",
+              "One Back pops one screen. Paused is still underneath the confirmation.",
+              "Opening a screen pushes it on top. It does not replace the screens below.",
+            ],
+            explain: "Each opened screen is pushed on top and each Back pops exactly one, so the game and the pause menu both survive underneath.",
           },
           {
             type: "code",
@@ -3233,6 +3272,8 @@ This is only the broad phase: pairs may not actually overlap. The starter return
               { name: "objects in one cell form a pair", check: "JSON.stringify(broadPhasePairs([{ id: 2, x: 10, y: 10, r: 5 }, { id: 1, x: 30, y: 20, r: 5 }], 50)) === JSON.stringify([[1, 2]])" },
               { name: "a circle spanning a boundary pairs with both sides", check: "JSON.stringify(broadPhasePairs([{ id: 1, x: 45, y: 10, r: 2 }, { id: 2, x: 50, y: 10, r: 6 }, { id: 3, x: 60, y: 10, r: 2 }], 50)) === JSON.stringify([[1, 2], [2, 3]])" },
               { name: "pairs sharing several cells appear once", check: "broadPhasePairs([{ id: 1, x: 50, y: 50, r: 10 }, { id: 2, x: 52, y: 52, r: 10 }], 50).length === 1" },
+              { name: "ids are sorted as numbers", check: "JSON.stringify(broadPhasePairs([{ id: 11, x: 5, y: 5, r: 1 }, { id: 2, x: 6, y: 6, r: 1 }, { id: 10, x: 7, y: 7, r: 1 }], 50)) === JSON.stringify([[2, 10], [2, 11], [10, 11]])" },
+              { name: "cells on either side of zero are separate", check: "broadPhasePairs([{ id: 1, x: -10, y: 10, r: 2 }, { id: 2, x: 10, y: 10, r: 2 }], 50).length === 0" },
               { name: "result is sorted", check: "JSON.stringify(broadPhasePairs([{ id: 3, x: 5, y: 5, r: 1 }, { id: 1, x: 6, y: 6, r: 1 }, { id: 2, x: 7, y: 7, r: 1 }], 50)) === JSON.stringify([[1, 2], [1, 3], [2, 3]])" },
             ],
             hints: [
@@ -3479,7 +3520,7 @@ function firstBadStep(n, isBad) {
             "Collect local-only telemetry that players can see and clear",
             "Turn findings into prioritised changes and prepare the capstone",
           ],
-          body: `Everything in this course comes together in the playtest. Experience goals, prototypes, tuning tables, accessibility options and replays all exist so you can watch real people play and change the game based on what you see. A playtest is not a demo and not a request for praise. It is a structured observation with a question.
+          body: `Everything in this course comes together in the playtest. Experience goals, prototypes, tuning tables, accessibility options and replays all exist so you can watch real people play and change the game based on what you see. A playtest is not a demo. It is a structured observation with a question.
 
 ## Planning a session
 
@@ -3487,7 +3528,7 @@ A useful session plan, for a single tester, looks like this:
 
 1. **Write the questions.** Use the experience goals and their signs from Module 1: "Do players take deliberate risks near wisps?" "Can players read a charging wisp before it hits?"
 2. **Prepare the build and data.** A known build, a known tuning version, telemetry on and empty, replay recording on.
-3. **Get informed consent.** Explain what you will observe and record, how long it takes, that they can stop at any time, and that you are testing the game, not them.
+3. **Get informed consent.** Explain what you will observe and record, how long it takes, that they can stop at any time, and that you are testing the game, not them. Warn about flashing and strong camera motion before play starts. If the tester is a child, get permission from a parent or guardian as well as the child's own agreement.
 4. **Give a neutral brief.** "Play as you normally would. Please think aloud." Do not explain the mechanics you are testing.
 5. **Observe silently.** Take timestamped notes of what they do and say. Resist helping unless they are completely stuck, and note when you did.
 6. **Debrief with open questions.** "What was going through your mind when...?" rather than "Did you like the dash?"
@@ -3513,7 +3554,7 @@ Questions shape answers. "Was the wisp telegraph clear?" invites yes. "Tell me a
 const entry = { t: 1234, type: "wisp:touched", arena: "arena-2", light: 54 };
 \`\`\`
 
-This approach is also what the capstone requires: a telemetry log stored locally that the player can open, read and clear.
+The capstone requires this approach too.
 
 :::example Worked example: from findings to changes
 After six sessions, the *Lantern Drift* team has notes and local logs. They list each finding with how many testers showed it and how badly it affected the experience goals:
@@ -3530,7 +3571,14 @@ The first fix is a longer telegraph plus a directional sound; the replay of each
 
 ## Preparing your capstone
 
-The capstone, **Lantern Drift**, asks you to bring the course together in one small, original browser game. Before you start, sketch your one-page design document (experience goal, pillars, core loop, controls, the three arenas and the tuning table), then build in this order: fixed-step simulation, wisp state machine, arenas as data, tuning validation, input buffering, menus and settings, accessibility options, telemetry, and finally a playtest. Keep pure logic modules free of DOM access so you can test them with Node.
+The capstone, **Lantern Drift**, asks you to bring the course together in one small, original browser game. First sketch your one-page design document. Then build in this order: fixed-step simulation, wisp state machine, arenas as data, tuning validation, input buffering, menus and settings, accessibility options, telemetry, and finally a playtest.
+
+If you built your earlier games in an engine, start from the **browser starter** on the project page. Four browser rules explain most of it:
+
+- **Canvas remembers nothing.** Clear it and redraw everything from the state each frame.
+- **Sound needs a key press or click.** Create or resume the \`AudioContext\` inside that event, or the game [stays silent](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices).
+- **\`localStorage\` holds only text.** Save settings with \`JSON.stringify\` and read them with \`JSON.parse\`.
+- **Screen readers cannot see a canvas.** Write short messages, such as a changed key binding, into an element with \`role="status"\`, a **live region** that is read aloud when its text changes.
 
 ## Where to go next
 
@@ -3710,14 +3758,221 @@ The ideas here transfer to any engine. To apply them with a specific engine's ow
 
 In Lantern Drift, the player carries a lantern through dark arenas, gathering drifting sparks to keep the light alive. Light is everything: it is the score, the health and the cost of the one special ability, a light pulse that makes nearby shadow wisps flee. Wisps wander, sense the lantern, telegraph a charge and chase, and flee when pulsed or after touching the lantern. Each arena has a spark goal; reach it to clear the arena, or let the light run out and lose.
 
-You may change names, art and details as long as the game stays your own invention and meets the requirements. Build it with HTML, Canvas 2D and plain JavaScript modules, with no libraries and no downloaded assets: draw with shapes and generate sound with the Web Audio API. Serve the folder with a local web server while you work, because module scripts do not load from \`file://\` addresses.
+You may change names, art and details as long as the game stays your own invention and meets the requirements. Build it with HTML, Canvas 2D and plain JavaScript modules, with no libraries and no downloaded assets: draw with shapes and generate sound with the Web Audio API. Serve the folder with a local web server while you work, because module scripts do not load from \`file://\` addresses. If you have not written browser code before, begin with the starter at the end of this brief.
 
 Keep gameplay logic separate from the browser:
 
 - **Pure modules** (no DOM): the fixed-step simulation, the wisp state machine, the input buffer, the tuning table and its validation, collision helpers, arena data, and a seeded random number generator. Test these with Node's built-in test runner (\`node --test\`).
 - **Browser modules**: input and remapping, menus, rendering, audio, the game loop and local storage.
 
-Alongside the game, write a **one-page design document** (experience goal, three pillars, core loop, mechanics table with tuned values, wisp state diagram, the three arenas and their teaching purpose, accessibility features, and what telemetry you record) and a **playtest report** from at least two sessions with people who have not seen the game, using the method from Module 6.`,
+Alongside the game, write a **one-page design document** (experience goal, three pillars, core loop, mechanics table with tuned values, wisp state diagram, the three arenas and their teaching purpose, accessibility features, and what telemetry you record) and a **playtest report** from at least two sessions with people who have not seen the game, using the method from Module 6.
+
+### Browser starter
+
+These five files run as they are: a lantern you can move, a dash key that beeps, and a reduced-motion setting on M that is saved and announced. Copy them, check that they work, then replace the parts one by one.
+
+**\`index.html\`**: the page, with a canvas and a live region (\`role="status"\`)
+
+\`\`\`html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Lantern Drift</title>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <canvas id="game" width="640" height="360" role="img" aria-label="Lantern Drift arena"></canvas>
+  <p id="status" role="status"></p>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
+\`\`\`
+
+**\`package.json\`**: tells Node that the \`.js\` files are modules
+
+\`\`\`json
+{ "private": true, "type": "module", "scripts": { "test": "node --test" } }
+\`\`\`
+
+**\`src/actions.js\`**: a pure module
+
+\`\`\`javascript
+// Pure module: no DOM, so Node can test it.
+export function actionFor(bindings, code) {
+  for (const action of Object.keys(bindings)) {
+    if (bindings[action].includes(code)) return action;
+  }
+  return null;
+}
+export function isHeld(bindings, heldCodes, action) {
+  return bindings[action].some((code) => heldCodes.has(code));
+}
+\`\`\`
+
+**\`test/actions.test.js\`**: its tests; run \`node --test\` in the project folder
+
+\`\`\`javascript
+import test from "node:test";
+import assert from "node:assert/strict";
+import { actionFor, isHeld } from "../src/actions.js";
+
+const bindings = { left: ["ArrowLeft", "KeyA"], dash: ["Space"] };
+
+test("a key code finds its action", () => {
+  assert.equal(actionFor(bindings, "Space"), "dash");
+  assert.equal(actionFor(bindings, "KeyZ"), null);
+});
+test("either bound key counts as held", () => {
+  assert.equal(isHeld(bindings, new Set(["KeyA"]), "left"), true);
+  assert.equal(isHeld(bindings, new Set(), "left"), false);
+});
+\`\`\`
+
+**\`src/main.js\`**: settings, sound, input, drawing and the loop
+
+\`\`\`javascript
+import { actionFor, isHeld } from "./actions.js";
+
+// Settings: defaults first, then whatever the player saved last time.
+const SAVE_KEY = "lantern-drift-settings";
+const defaults = {
+  reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
+  volume: 0.5,
+  bindings: {
+    left: ["ArrowLeft", "KeyA"], right: ["ArrowRight", "KeyD"],
+    up: ["ArrowUp", "KeyW"], down: ["ArrowDown", "KeyS"],
+    dash: ["Space"], toggleMotion: ["KeyM"],
+  },
+};
+function loadSettings() {
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem(SAVE_KEY));
+  } catch {
+    // The save is damaged, so the defaults below are used.
+  }
+  const result = { ...defaults, bindings: { ...defaults.bindings } };
+  for (const key of Object.keys(defaults)) {
+    if (key !== "bindings" && typeof saved?.[key] === typeof defaults[key]) result[key] = saved[key];
+  }
+  // Merge action by action, so an old save cannot hide an action you add later.
+  for (const action of Object.keys(defaults.bindings)) {
+    const codes = saved?.bindings?.[action];
+    if (Array.isArray(codes)) result.bindings[action] = codes;
+  }
+  return result;
+}
+const settings = loadSettings();
+function saveSettings() {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(settings));
+  } catch {
+    announce("Settings could not be saved");
+  }
+}
+
+// Live region: screen readers read out new text in a role="status" element.
+const statusLine = document.getElementById("status");
+function announce(text) {
+  statusLine.textContent = text;
+}
+
+// Sound: browsers keep audio silent until the player presses a key or clicks.
+let audio = null;
+function startAudio() {
+  if (!audio) audio = new AudioContext();
+  if (audio.state === "suspended") audio.resume();
+}
+function beep(frequency, seconds) {
+  if (!audio) return;
+  const osc = audio.createOscillator();
+  const gain = audio.createGain();
+  osc.frequency.value = frequency;
+  gain.gain.setValueAtTime(settings.volume * 0.2, audio.currentTime);
+  gain.gain.linearRampToValueAtTime(0, audio.currentTime + seconds);
+  osc.connect(gain).connect(audio.destination);
+  osc.start();
+  osc.stop(audio.currentTime + seconds);
+}
+
+// Input: key events only record what happened. The simulation reads it per step.
+const heldCodes = new Set();
+let presses = [];
+window.addEventListener("keydown", (event) => {
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  const action = actionFor(settings.bindings, event.code);
+  if (!action) return;
+  event.preventDefault(); // stops Space and the arrow keys scrolling the page
+  startAudio();
+  if (event.repeat) return; // holding a key sends repeated keydown events
+  heldCodes.add(event.code);
+  presses.push(action);
+});
+window.addEventListener("keyup", (event) => heldCodes.delete(event.code));
+window.addEventListener("blur", () => heldCodes.clear());
+
+// Simulation: replace this with your own pure module.
+const STEP = 1 / 60;
+const state = { x: 320, y: 180, stepCount: 0 };
+function update(dt) {
+  const held = (action) => (isHeld(settings.bindings, heldCodes, action) ? 1 : 0);
+  const dx = held("right") - held("left");
+  const dy = held("down") - held("up");
+  const len = Math.max(1, Math.hypot(dx, dy)); // diagonal is no faster than straight
+  state.x = Math.min(630, Math.max(10, state.x + (dx / len) * 160 * dt));
+  state.y = Math.min(350, Math.max(10, state.y + (dy / len) * 160 * dt));
+  state.stepCount += 1;
+  for (const action of presses) {
+    if (action === "dash") {
+      beep(440, 0.12);
+      announce("Dash pressed");
+    }
+    if (action === "toggleMotion") {
+      settings.reducedMotion = !settings.reducedMotion;
+      saveSettings();
+      announce("Reduced motion " + (settings.reducedMotion ? "on" : "off"));
+    }
+  }
+  presses = [];
+}
+
+// Drawing: clear the canvas, then draw everything again from the state.
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+function render() {
+  ctx.fillStyle = "#10131f";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  const flicker = settings.reducedMotion ? 0 : Math.sin(state.stepCount / 12) * 4;
+  ctx.fillStyle = "rgba(255, 210, 120, 0.25)";
+  ctx.beginPath();
+  ctx.arc(state.x, state.y, 60 + flicker, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#ffd278";
+  ctx.beginPath();
+  ctx.arc(state.x, state.y, 10, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+let last = null;
+let accumulator = 0;
+function frame(now) {
+  if (last !== null) accumulator += Math.min((now - last) / 1000, 0.25);
+  last = now;
+  while (accumulator >= STEP) {
+    update(STEP);
+    accumulator -= STEP;
+  }
+  render();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+\`\`\`
+
+To serve the folder, you can run \`python3 -m http.server 8000\` in it and visit \`http://localhost:8000\`. Two things to know as you extend it:
+
+- \`matchMedia("(prefers-reduced-motion: reduce)")\` supplies only the default. Once the player has saved a setting, the saved value wins. If you change a default and see no effect, run \`localStorage.clear()\` in the browser console.
+- Build menus from HTML buttons and inputs placed over the canvas. They get keyboard focus and screen reader support from the browser. While a menu is open, stop the game's \`keydown\` handler from acting on keys, or Space will dash instead of pressing the focused button.`,
     requirements: [
       "The simulation runs on a fixed timestep with an accumulator and a frame-time clamp; gameplay code never uses the frame's elapsed time, Math.random or wall-clock time.",
       "A seeded PRNG drives all gameplay randomness, and the same seed with the same per-step inputs reproduces a run exactly (shown by a test or a replay).",
@@ -3726,7 +3981,7 @@ Alongside the game, write a **one-page design document** (experience goal, three
       "All tunable values live in a tuning table that is validated at load against a schema of ranges and at least three cross-value invariants, applied to the merged base and arena layers.",
       "Dash (or an equivalent action) uses an input buffer with expiry and consumption, so a press slightly before the cooldown ends still fires exactly once.",
       "Screens use a pushdown stack: pause freezes the simulation, Settings opens from pause and Back returns to exactly where the player was; destructive actions ask for confirmation with the safe choice focused.",
-      "Accessibility settings include remappable controls with conflict handling, reduced motion, reduced flashing (full-screen flashes otherwise limited to three per second), adjustable screen shake, high contrast, captions for informative sounds and an assist mode that slows game speed; essential information never relies on colour alone.",
+      "Accessibility settings include remappable controls with conflict handling, reduced motion, reduced flashing (full-screen flashes otherwise limited to three per second), adjustable screen shake, high contrast, sound volume, captions for informative sounds and an assist mode that slows game speed; essential information never relies on colour alone.",
       "Menus are fully keyboard operable with a clearly visible focus indicator, and settings apply immediately and are saved locally.",
       "Local-only telemetry records a minimal set of events, can be switched off, and is shown on a screen where the player can read and clear it.",
       "Pure logic modules have automated tests that pass with node --test, and the game loads in a browser with no console errors.",
@@ -3747,7 +4002,7 @@ Alongside the game, write a **one-page design document** (experience goal, three
         description: "Move the prototype into a pure simulation module with a fixed-step accumulator, seeded randomness, sparks, light drain and the win and lose conditions.",
         checks: [
           "A Node test runs the simulation twice with the same seed and inputs and gets identical snapshots",
-          "Changing the display refresh rate or throttling the tab does not change how far the lantern moves in one second",
+          "Changing the display refresh rate does not change how far the lantern moves in one second, and after a long stall the game slows rather than jumping",
         ],
       },
       {
@@ -3765,7 +4020,7 @@ Alongside the game, write a **one-page design document** (experience goal, three
         title: "Tuning table, buffering and juice",
         description: "Move every gameplay number into a validated tuning table with invariants, add the buffered dash and the pulse, and add trauma-based shake and impact feedback driven by settings.",
         checks: [
-          "Setting the wisp chase speed above the lantern's maximum speed makes validation fail loudly",
+          "Validation fails loudly when the wisp chase speed is above the lantern's maximum speed, and when drag stops the lantern reaching that maximum",
           "A dash pressed shortly before the cooldown ends fires once when it ends; a much earlier press does not",
           "Shake magnitude uses trauma squared and drops to zero with reduced motion",
         ],
@@ -3786,7 +4041,7 @@ Alongside the game, write a **one-page design document** (experience goal, three
         description: "Add the local telemetry log and its viewing screen, run at least two playtests with the session plan from Module 6, and write the playtest report with prioritised findings and the changes you made.",
         checks: [
           "The telemetry screen lists recent entries and Clear log empties it after confirmation",
-          "The playtest report records consent, observations, open debrief answers and at least three prioritised findings",
+          "The playtest report records consent (including a parent's or guardian's for any child), observations, open debrief answers and at least three prioritised findings",
           "At least one tuning or design change is traced from a finding to a value in the tuning table",
         ],
       },
@@ -3888,7 +4143,7 @@ Alongside the game, write a **one-page design document** (experience goal, three
         },
       },
     ],
-    estimatedMinutes: 600,
+    estimatedMinutes: 1800,
     stretch: [
       "Add an interpolated renderer that draws between the previous and current simulation states using the accumulator's alpha.",
       "Save the seed and per-step inputs of every run so a failed arena can be replayed exactly from the results screen.",
@@ -3920,11 +4175,11 @@ Alongside the game, write a **one-page design document** (experience goal, three
       },
       {
         type: "single",
-        prompt: "Which MDA layer does \"players begin planning landings before take-off\" describe?",
+        prompt: "Which MDA layer does \"players start saving their light pulses for the last arena\" describe?",
         options: ["Mechanics", "Dynamics", "Aesthetics", "Tuning"],
         answer: 1,
         feedback: [
-          "A mechanic would be a rule, such as a height-loss rate.",
+          "A mechanic would be a rule, such as how much light a pulse costs.",
           "Correct: it is behaviour that emerges when the rules meet player choices.",
           "Aesthetics would be the feeling, such as tension or relief.",
           "Tuning is the values of mechanics, not a layer of MDA.",
@@ -3985,17 +4240,17 @@ Alongside the game, write a **one-page design document** (experience goal, three
       },
       {
         type: "scenario",
-        scenario: "A designer edits the hard-difficulty override so wisps chase at 240 while the lantern's maximum speed is 220. Each table passes its own schema check.",
+        scenario: "An assist preset raises the dash buffer to 0.7 s, while the base table's dash cooldown is 0.6 s. Each table passes its own schema check, but a second press just after a dash now fires another dash that nobody wanted.",
         prompt: "What should catch this before a playtest?",
         options: [
-          "A rule that each value must be a whole number of pixels per second",
-          "An invariant checked on the merged tables: chase speed below lantern speed",
-          "A warning sentence in the hard difficulty's description text",
-          "Running a playtest early with hard mode turned on by default",
+          "A rule that each value must be a positive number of seconds",
+          "An invariant checked on the merged tables: dash buffer below dash cooldown",
+          "A warning sentence in the assist preset's description text",
+          "Running a playtest early with the assist preset turned on by default",
         ],
         answer: 1,
         feedback: [
-          "Integer checks do not compare values with each other.",
+          "Both values are positive already; a per-value check does not compare them.",
           "Correct: cross-value rules on the final merged values encode the design intent.",
           "Text does not prevent an invalid configuration.",
           "A playtest would find it eventually, but more expensively than an automatic check.",
@@ -4030,9 +4285,14 @@ Alongside the game, write a **one-page design document** (experience goal, three
       },
       {
         type: "order",
-        prompt: "Order the four-step layout pattern that the level design lesson gives for teaching a new mechanic.",
-        items: ["Introduce", "Test", "Combine", "Twist"],
-        explain: "Meet it safely, use it where it matters, mix it with known ideas, then show a variation.",
+        prompt: "A new level teaches wind gusts with the introduce, test, combine, twist pattern. Order its rooms.",
+        items: [
+          "A gust pushes the lantern across an empty, walled room",
+          "A gust blows across the path to a spark, with no other threat",
+          "Gusts cross the patrol of a wisp the player already knows how to dodge",
+          "A gust now carries the lantern over a gap it could not cross before",
+        ],
+        explain: "The empty room introduces gusts safely, the spark tests them where they matter a little, the familiar wisp combines them with a known idea, and the gap twists a hazard into a tool.",
       },
       {
         type: "multi",
