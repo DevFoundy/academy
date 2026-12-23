@@ -134,6 +134,8 @@ export const PATHWAYS = [
     tagline: "Defensive security: threat models, cryptography, secure code and incident response.",
     outcome: "You can assess risk, choose cryptography sensibly, find and fix common weaknesses in code, and investigate an incident methodically.",
     courses: ["cybersecurity-fundamentals", "python-for-beginners", "applied-cryptography-fundamentals", "programming-fundamentals", "javascript-fundamentals", "secure-software-development", "digital-forensics-incident-response"],
+  },
+  {
     id: "teaching-facilitation",
     title: "Teach and Facilitate Learning",
     tagline: "Clear explanations, good questions, well-run workshops and inclusive, safe groups, through to leading project-based learning.",

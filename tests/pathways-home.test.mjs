@@ -1,6 +1,7 @@
 // Audit items A-09 (pathways that promise unpublished steps).
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { PATHWAYS } from "../src/data/pathways.js";
 import { CATALOG_BY_ID } from "../src/data/loader.js";
 import { pathwayProgress, pathwayAvailability } from "../src/core/progress.js";
@@ -30,6 +31,13 @@ test("every pathway with an unpublished step shows a Partial badge, list and det
     }
   }
   assert.equal((list.innerHTML.match(/data-partial/g) || []).length, partials);
+});
+
+test("every pathway written in the file is one the app can load", () => {
+  // A merge once dropped the "}, {" between two entries. The file still parsed, and the second entry replaced the first.
+  const source = readFileSync(new URL("../src/data/pathways.js", import.meta.url), "utf8");
+  const written = [...source.matchAll(/^\s+id: "([^"]+)"/gm)].map((m) => m[1]);
+  assert.deepEqual(PATHWAYS.map((p) => p.id), written);
 });
 
 test("pathways meet each course's prerequisite courses before it (published or not)", () => {
