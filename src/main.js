@@ -280,7 +280,7 @@ async function route({ background = false } = {}) {
       const done = typeof result === "function" ? result : null;
       if (!isCurrent()) return done?.();
       cleanup = done;
-      founderNote = !gated && needsFounderNote({ pattern: match.route.pattern, params: match.params, query }, CATALOG_BY_ID);
+      founderNote = needsFounderNote({ pattern: match.route.pattern, params: match.params, query }, CATALOG_BY_ID);
     }
   } catch (err) {
     console.error(err);

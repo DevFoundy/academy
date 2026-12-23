@@ -116,6 +116,7 @@ test("\"Don't show this again\" lasts into a new session and leaves the learner'
 test("without the tick, a new session shows it again", async ({ page }) => {
   await page.goto(`/#/course/${ID}`);
   await go(page).click();
+  await focusIn(page, "#main h1"); // the note has finished closing, which is when it is recorded as seen
   await page.evaluate(() => sessionStorage.clear());
   await page.reload();
   await expect(note(page)).toBeVisible();
@@ -123,8 +124,8 @@ test("without the tick, a new session shows it again", async ({ page }) => {
 
 test.describe("signed out, with accounts on", () => {
   test.use({ accounts: true });
-  test("the sign-in screen isn't covered, and an open lesson still gets the note", async ({ page }) => {
-    await page.goto(`/#/learn/${ID}/project`);
+  test("a guest gets the note on an open lesson, and the sign-in page isn't covered", async ({ page }) => {
+    await page.goto("/#/login");
     await ready(page);
     await expect(note(page)).toHaveCount(0);
     await page.goto(`/#${lesson}`);

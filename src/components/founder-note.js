@@ -62,7 +62,8 @@ function build() {
     if (el.open || el.dataset.left) return; // the page went away underneath; nobody answered
     rememberFounderNote({ forever: again.checked });
     // Opened with the page, there was no control to give the keyboard back to.
-    if (document.activeElement === document.body) {
+    // Some browsers still report the focus inside the closed dialog at this point.
+    if (document.activeElement === document.body || el.contains(document.activeElement)) {
       const h1 = document.querySelector("#main h1");
       h1?.setAttribute("tabindex", "-1");
       h1?.focus({ preventScroll: true });
