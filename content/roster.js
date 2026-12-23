@@ -21,6 +21,8 @@ export const ROSTER = [
   "secure-software-development", "applied-cryptography-fundamentals", "digital-forensics-incident-response",
   // Core Computer Science expansion (draft courses)
   "operating-systems-fundamentals", "compilers-interpreters", "advanced-algorithms-data-structures",
+  // DevOps track (courses/devops-expansion)
+  "linux-command-line", "docker-containerisation", "cicd-github-actions",
   // School D — Creative Technology
   "uiux-fundamentals", "websites-from-scratch", "game-dev-fundamentals", "digital-product-design",
   // School E — Professional Development

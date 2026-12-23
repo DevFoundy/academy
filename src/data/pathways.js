@@ -40,6 +40,13 @@ export const PATHWAYS = [
     courses: ["programming-fundamentals", "python-for-beginners", "algorithms-data-structures", "databases-sql", "cybersecurity-fundamentals", "cs-fundamentals", "operating-systems-fundamentals", "computer-networks", "compilers-interpreters", "advanced-algorithms-data-structures"],
   },
   {
+    id: "devops-engineer",
+    title: "Become a DevOps Engineer",
+    tagline: "The command line, containers, automated pipelines and open-source collaboration.",
+    outcome: "You can build reproducible environments, containerise an app, ship it through a secure CI/CD pipeline and collaborate on a shared codebase.",
+    courses: ["linux-command-line", "git-and-github", "docker-containerisation", "cicd-github-actions", "open-source-collaboration", "cloud-deployment"],
+  },
+  {
     id: "educational-technology",
     title: "Build Educational Technology",
     tagline: "Learning platforms, accessible content, learning data, standards and responsible adaptive tools.",
