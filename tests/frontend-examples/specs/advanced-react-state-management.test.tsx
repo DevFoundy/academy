@@ -11,7 +11,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { StrictMode, useState } from "react";
+import { StrictMode, Suspense, use, useState } from "react";
 
 import { TicketPanel } from "../generated/advanced-react-state-management/render-commit-identity/TicketPanel";
 import { Board } from "../generated/advanced-react-state-management/render-commit-identity/NestedDefinition";
@@ -44,6 +44,9 @@ import { createQueryClient } from "../generated/advanced-react-state-management/
 import type { QueryKey } from "../generated/advanced-react-state-management/server-state-cache/queryCache";
 import { SlotCount } from "../generated/advanced-react-state-management/server-state-cache/SlotCount";
 import { SlotsPanel } from "../generated/advanced-react-state-management/suspense-use-errors/SlotsPanel";
+import { CachedSlots } from "../generated/advanced-react-state-management/suspense-use-errors/CachedSlots";
+import { ErrorBoundary } from "../generated/advanced-react-state-management/suspense-use-errors/ErrorBoundary";
+import { createPromiseCache } from "../generated/advanced-react-state-management/suspense-use-errors/promiseCache";
 import type { SlotSummary } from "../generated/advanced-react-state-management/suspense-use-errors/SlotList";
 import { IntakeForm } from "../generated/advanced-react-state-management/actions-forms/IntakeForm";
 import { validate } from "../generated/advanced-react-state-management/actions-forms/intake";
@@ -311,6 +314,18 @@ describe("might-not-need-effect", () => {
     await act(async () => request.resolve());
     expect(screen.getByRole("status").textContent).toBe("Booked. We have emailed your confirmation.");
   });
+
+  it("a failed booking is announced, and the button is disabled only while the request runs", async () => {
+    const user = userEvent.setup();
+    const request = deferred<void>();
+    render(<BookNowButton onBook={() => request.promise} />);
+    const button = screen.getByRole("button", { name: "Book this slot" }) as HTMLButtonElement;
+    await user.click(button);
+    expect(button.disabled).toBe(true);
+    await act(async () => request.reject(new Error("full")));
+    expect(screen.getByRole("status").textContent).toBe("We could not book this slot. Please try again.");
+    expect(button.disabled).toBe(false);
+  });
 });
 
 describe("effects-cleanup-races", () => {
@@ -446,6 +461,20 @@ describe("server-state-cache", () => {
     render(<SlotCount client={client} day="bad" fetchCount={fetchCount} />);
     expect((await screen.findByRole("alert")).textContent).toBe("Could not load slots. Server unavailable");
   });
+
+  it("invalidating a failed key retries it, and isFetching shows the retry", async () => {
+    const requests: ReturnType<typeof deferred<number>>[] = [];
+    const fetchCount = () => { const d = deferred<number>(); requests.push(d); return d.promise; };
+    const client = createQueryClient();
+    render(<SlotCount client={client} day="sat" fetchCount={fetchCount} />);
+    await act(async () => requests[0]!.reject(new Error("offline")));
+    expect(screen.getByRole("alert").textContent).toBe("Could not load slots. offline");
+    act(() => client.invalidate(["slots", "sat"]));
+    expect(requests).toHaveLength(2);
+    expect(client.get(["slots", "sat"])).toMatchObject({ status: "error", isFetching: true });
+    await act(async () => requests[1]!.resolve(4));
+    expect(screen.getByText("4 free places")).toBeTruthy();
+  });
 });
 
 describe("suspense-use-errors", () => {
@@ -477,6 +506,65 @@ describe("suspense-use-errors", () => {
     expect((await screen.findByRole("list")).textContent).toBe("Bikes: 1 free");
     expect(screen.queryByRole("alert")).toBeNull();
     quiet.mockRestore();
+  });
+
+  /** Requests that stay open until the test settles them, so a loop shows as an extra request. */
+  function openRequests<T>() {
+    const requests: ReturnType<typeof deferred<T>>[] = [];
+    const load = () => { const d = deferred<T>(); requests.push(d); return d.promise; };
+    return { requests, load };
+  }
+
+  it("the promise cache sends one request, clears the fallback and never loops", async () => {
+    const { requests, load } = openRequests<SlotSummary[]>();
+    const cache = createPromiseCache<SlotSummary[]>(load);
+    const view = () => (
+      <StrictMode><Suspense fallback={<p role="status">Loading slots...</p>}><CachedSlots cache={cache} day="sat" /></Suspense></StrictMode>
+    );
+    const { rerender } = await act(async () => render(view()));
+    expect(screen.getByRole("status").textContent).toBe("Loading slots...");
+    expect(requests).toHaveLength(1);
+    await act(async () => requests[0]!.resolve([{ id: "s1", title: "Lamps", free: 2 }]));
+    expect(requests).toHaveLength(1);
+    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.getByRole("list", { name: "Repair slots" }).textContent).toBe("Lamps: 2 free");
+    await act(async () => rerender(view()));
+    expect(requests).toHaveLength(1);
+  });
+
+  it("the promise cache keeps a failure until it is cleared, then sends one new request", async () => {
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { requests, load } = openRequests<SlotSummary[]>();
+    const cache = createPromiseCache<SlotSummary[]>(load);
+    await act(async () => {
+      render(
+        <ErrorBoundary fallback={(error, reset) => <button onClick={() => { cache.clear("sat"); reset(); }}>Try again: {error.message}</button>}>
+          <Suspense fallback={<p role="status">Loading slots...</p>}><CachedSlots cache={cache} day="sat" /></Suspense>
+        </ErrorBoundary>,
+      );
+    });
+    await act(async () => requests[0]!.reject(new Error("timeout")));
+    expect(requests).toHaveLength(1);
+    const retry = screen.getByRole("button", { name: "Try again: timeout" });
+    await act(async () => retry.click());
+    expect(requests).toHaveLength(2);
+    expect(screen.getByRole("status")).toBeTruthy();
+    await act(async () => requests[1]!.resolve([]));
+    expect(requests).toHaveLength(2);
+    expect(screen.getByText(/No repair slots on this day yet/)).toBeTruthy();
+    quiet.mockRestore();
+  });
+
+  it("the lesson's warning holds: fetchQuery passed to use() requests again whenever a request settles", async () => {
+    const { requests, load } = openRequests<number>();
+    const client = createQueryClient();
+    function Looping() { return <p>{use(client.fetchQuery(["slots", "sat"], load))} free places</p>; }
+    await act(async () => { render(<Suspense fallback={<p role="status">Loading</p>}><Looping /></Suspense>); });
+    for (let settled = 1; settled <= 3; settled++) {
+      await act(async () => requests.at(-1)!.resolve(6));
+      expect(requests).toHaveLength(settled + 1);
+      expect(screen.getByRole("status").textContent).toBe("Loading");
+    }
   });
 });
 

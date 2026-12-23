@@ -80,3 +80,16 @@ jobs:
         run: npx playwright test html-exercises curriculum
         env:
           CURRICULUM_SWEEP: "1"
+
+  curriculum-frontend:
+    name: Curriculum (TypeScript and React examples)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Type-check and run the examples and the exercises' model answers
+        working-directory: tests/frontend-examples
+        run: npm install --no-audit --no-fund && npm test
