@@ -36,7 +36,7 @@ In the capstone you **produce a support case study** for one learner: a diagnosi
     "Design scaffolds with a planned fading schedule and differentiate without lowering the goal",
     "Strengthen learners' self-efficacy, attributions and metacognitive strategies",
     "Agree adjustments with disabled, neurodivergent and language learners and handle disclosures with consent",
-    "Recognise the limits of your role, signpost to support services and respond to safeguarding concerns",
+    "Recognise the limits of your role, signpost to support services and respond to safeguarding concerns, including possible suicide risk",
   ],
   objectives: [
     "Classify a learner's struggle as productive or unproductive from observable signals and justify the decision",
@@ -45,7 +45,7 @@ In the capstone you **produce a support case study** for one learner: a diagnosi
     "Design a support plan in which every scaffold has a stated fading step and the learning goal stays the same for every learner",
     "Rewrite a learner's study plan so that it includes planning, monitoring and evaluating steps they can carry out alone",
     "Agree reasonable adjustments with a learner and decide who needs to know, with the learner's consent",
-    "Respond to a safeguarding disclosure by listening, recording factually and reporting to the designated person without promising confidentiality",
+    "Respond to a safeguarding disclosure or possible suicide risk by listening, checking immediate safety, reporting straight away and recording factually, without promising confidentiality",
   ],
   prerequisites: {
     courses: ["explaining-concepts-with-examples"],
@@ -101,9 +101,19 @@ In the capstone you **produce a support case study** for one learner: a diagnosi
       note: "Overview of thinking about one's own thinking, including planning, monitoring and evaluating",
     },
     {
-      title: "Keeping children safe in education (GOV.UK) — UK-specific",
+      title: "Keeping children safe in education (GOV.UK) — England only",
       url: "https://www.gov.uk/government/publications/keeping-children-safe-in-education--2",
-      note: "UK-specific: statutory safeguarding guidance for schools and colleges in England. Useful as one worked model of a safeguarding framework; follow the policy and law where you work",
+      note: "Statutory safeguarding guidance for schools and colleges in England only; Scotland, Wales and Northern Ireland have their own. Useful as one worked model; follow the policy and law where you work",
+    },
+    {
+      title: "Supporting someone with suicidal thoughts (Samaritans)",
+      url: "https://www.samaritans.org/how-we-can-help/if-youre-worried-about-someone-else/supporting-someone-suicidal-thoughts/",
+      note: "How to ask about suicide, offer support and get further help. Written for the UK and Ireland",
+    },
+    {
+      title: "Find A Helpline",
+      url: "https://findahelpline.com/",
+      note: "A directory of crisis lines by country. Look up the lines for your learners' countries before you need them",
     },
   ],
   glossary: [
@@ -157,7 +167,7 @@ In the capstone you **produce a support case study** for one learner: a diagnosi
     },
     {
       term: "Learning styles",
-      definition: "The claim that people learn better when teaching matches a preferred mode such as visual or auditory. Matching teaching to these styles is not supported by evidence.",
+      definition: "The claim that people learn better when teaching matches a preferred mode such as visual or auditory. Matching teaching to these styles is not well supported by evidence.",
     },
     {
       term: "Attribution",
@@ -371,11 +381,13 @@ Many teams and courses agree a simple rule in advance: try on your own for a set
 | **Missing prior knowledge** | Copes with most of the work but stalls whenever a particular earlier idea is needed |
 | **Cognitive overload** | Manages short or simple tasks but falls apart as tasks get longer or combine several new ideas |
 | **Unclear goals or criteria** | Works hard but produces something different from what was asked |
-| **Motivation and beliefs** | Avoids starting, says "what's the point" or "I'm just bad at this", gives up at the first error |
+| **Motivation and beliefs** | Avoids starting, says "I'm just bad at this", gives up at the first error |
 | **Life circumstances** | Sudden change in attendance or output; tiredness; work, caring, money, housing or health pressures |
 | **An unidentified or unsupported need** | Gaps between different kinds of task, such as strong spoken explanations but very slow written work, or difficulty that persists despite effort and good teaching |
 
 These causes interact. A learner who missed a session (circumstances) now lacks a key idea (prior knowledge), so the work feels impossible, and they start to believe they are not capable (motivation). By the time you notice, you are seeing all three.
+
+Feeling hopeless about a task is common. If a learner sounds hopeless about life or about everything, treat it as a safety matter, not a motivation problem: act at once, as Module 6 explains.
 
 The last row needs care. You are not qualified to diagnose a disability, a learning difficulty or a health condition, and you do not need a diagnosis to help. You can notice a pattern, ask the learner what helps, make reasonable changes and tell them about services that can help further. Module 5 covers this in detail.
 
@@ -397,7 +409,7 @@ So three causes were at work: circumstances, a missing idea, and unclear submiss
 
 ## Hold hypotheses lightly
 
-Good diagnosis means keeping more than one explanation open until you have evidence. Tests should be quick and respectful: look at work you already have, ask an open question, or set one small targeted task. Do not interrogate. A learner owes you no explanation of their private life, and many will share more once they see you are trying to help rather than judge.
+Good diagnosis means keeping more than one explanation open until you have evidence. Tests should be quick and respectful: look at work you already have, ask an open question, or set one small targeted task. Do not interrogate. An adult learner owes you no explanation of their private life, and many will share more once they see you are trying to help rather than judge. With a child, unexplained absence must be followed up under your organisation's attendance procedure, because it can be a sign of harm.
 
 ## Common mistakes
 
@@ -445,7 +457,7 @@ In an online data-skills cohort, a learner's forum posts stop in week four. A me
                 "Life circumstances",
               ],
               [
-                "Says \"there's no point, I'll fail anyway\" before trying a new task",
+                "Says \"I always get this kind of question wrong\" and will not try the new exercise",
                 "Motivation and beliefs about ability",
               ],
               [
@@ -453,7 +465,7 @@ In an online data-skills cohort, a learner's forum posts stop in week four. A me
                 "A possible unsupported need, explored by asking what helps",
               ],
             ],
-            explain: "Each pattern points to a likely first hypothesis, not a conclusion. Test it with a quick, respectful check before acting, and expect more than one cause. For the last pattern, the teacher's role is to ask what helps and adjust, never to diagnose.",
+            explain: "Each pattern points to a likely first hypothesis, not a conclusion. Test it with a quick, respectful check before acting, and expect more than one cause. For the last pattern, the teacher's role is to ask what helps and adjust, never to diagnose. If a learner sounds hopeless about more than the task, act on it at once, as Module 6 explains.",
           },
           check: [
             {
@@ -479,7 +491,7 @@ In an online data-skills cohort, a learner's forum posts stop in week four. A me
               type: "multi",
               prompt: "Which of these are quick, respectful ways to test a hypothesis about why a learner is struggling? Select all that apply.",
               options: [
-                "Ask them to explain why they missed the last two sessions",
+                "Tell an adult learner they must explain why they missed the last two sessions",
                 "Ask their classmates whether they have noticed anything wrong",
                 "Look at which parts of their recent work are complete and which are not",
                 "Ask them, in front of the group, to say what the task is asking for",
@@ -487,7 +499,7 @@ In an online data-skills cohort, a learner's forum posts stop in week four. A me
               ],
               answers: [2, 4],
               feedback: [
-                "No. A learner does not owe you an account of their absences, and demanding one can feel like an accusation. An open question such as \"Is anything getting in the way?\" leaves the choice to them.",
+                "No. Demanding an account from an adult can feel like an accusation. An open question such as \"Is anything getting in the way?\" leaves the choice to them. For a child it is different: follow your organisation's attendance procedure, because unexplained absence can be a safeguarding sign.",
                 "No. This shares a learner's difficulty with their peers without consent and may embarrass them.",
                 "Yes. Existing work is free evidence and often shows exactly where things break down.",
                 "No. The question itself is useful, but asking it in front of the group can embarrass a learner who is unsure. Ask it privately instead.",
@@ -653,7 +665,7 @@ In a technical team, "she's not very technical" can shape what a new colleague i
             scenario: "You are running a two-hour introductory data workshop for council staff. During a practice task, one participant has been clicking between the same two menus for several minutes. When you ask how it is going, they say, \"I don't really know what I'm meant to be making.\"",
             prompt: "What is the best next move?",
             options: [
-              "Show them the finished chart, so the goal is visible, and ask them to describe what they need to make",
+              "Show them a finished example of the task, so the goal is visible, and ask them to describe it",
               "Encourage them to keep exploring the menus, because finding things out for themselves will help them remember",
               "Do the task on their computer while they watch, then ask them to repeat it",
               "Pair them with the fastest person in the room and ask that person to help",
@@ -733,7 +745,7 @@ In a technical team, "she's not very technical" can shape what a new colleague i
           {
             type: "short",
             prompt: "A coding-club volunteer notices that a 13-year-old who used to finish every challenge has stopped finishing them for the last three weeks and now spends sessions chatting. Write two different hypotheses about the cause, and for each one describe a quick, respectful way to test it.",
-            modelAnswer: "Hypothesis 1: the recent challenges need an idea the learner has not met or did not understand, such as variables in loops, so they get stuck and give up. Test: look at where their recent projects stop, or give a short task that uses only that idea and see whether they can do it. Hypothesis 2: something has changed in their motivation or circumstances, such as friends in the club, tiredness, or something outside the club. Test: chat with them privately and openly, for example \"I've noticed the last few challenges haven't been finished; what's making them tricky?\", without demanding reasons. If anything they say suggests they may be at risk of harm, follow the club's safeguarding procedure.",
+            modelAnswer: "Hypothesis 1: the recent challenges need an idea the learner has not met or did not understand, such as variables in loops, so they get stuck and give up. Test: look at where their recent projects stop, or give a short task that uses only that idea and see whether they can do it. Hypothesis 2: something has changed in their motivation or circumstances, such as friends in the club, tiredness, or something outside the club. Test: chat with them privately and openly, for example \"I've noticed the last few challenges haven't been finished; what's making them tricky?\", without demanding reasons. If anything they say suggests they may be at risk of harm, follow the club's safeguarding procedure straight away.",
             keyPoints: [
               "Gives at least two genuinely different hypotheses, for example missing knowledge and motivation or circumstances",
               "Each test is quick and uses existing work, a small targeted task or an open private question",
@@ -767,7 +779,7 @@ In a technical team, "she's not very technical" can shape what a new colleague i
 | **Behaviour in sessions** | Avoiding starting, copying a neighbour, long silences, frequent toilet or phone breaks at the same point in a task |
 | **Timing and attendance** | Late or missed submissions, missed sessions, logging in at unusual hours |
 | **Help-seeking** | Asking a lot of vague questions, never asking, or apologising for asking |
-| **Emotional cues** | Visible frustration, flat mood, "I'm so stupid", unusual irritability |
+| **Emotional cues** | Visible frustration, flat mood, "I'm so stupid", unusual irritability; sounding hopeless (act at once: see Module 6) |
 | **Platform data** | Quiz attempts, videos opened, forum activity, time spent on tasks |
 
 No source is reliable alone. A learner who logs in at 2 a.m. might be struggling, or might simply work nights. Look for **changes** from that learner's own normal and for **clusters** of signals, not single data points.
@@ -799,7 +811,7 @@ Her log entry reads:
 
 The first check is free. The last review comment, from another maintainer, asks Rui to "refactor the parser to use the visitor pattern" with no further explanation. Rui has probably never met the term. Lena now has a likely academic cause, an unclear and unexplained request, alongside a signal of low confidence. She messages him: "That parser comment uses some jargon that isn't explained anywhere in our docs. Want to look at it together on a call this week?" He replies within an hour.
 
-She does not need to know why he works at night unless he chooses to tell her. If the pattern continued alongside other signs of distress, she would ask more directly how he is doing and follow the programme's guidance on support.
+She does not need to know why he works at night unless he chooses to tell her. If she saw other signs of distress, she would ask that day how he is doing, without waiting for a pattern, and follow the programme's guidance on support.
 
 ## Look at everyone
 
@@ -809,7 +821,7 @@ Attention goes naturally to the loudest learners and the ones who ask. Make a ha
 
 - **Writing the interpretation as if it were the observation.** "Disengaged" is not something you saw.
 - **Waiting for a test.** By the time an assessment shows a problem, weeks of learning may have been built on a gap.
-- **Over-reading one signal.** One late submission is a data point, not a pattern.
+- **Over-reading one signal.** One late submission is a data point, not a pattern. A sign that someone may be unsafe is different: act on it the first time.
 - **Misconception: "good learners ask for help, so silence means they're fine."** Silence is consistent with being fine and with being completely lost. Only looking tells you which.
 
 ## Where this applies
@@ -869,18 +881,18 @@ A workplace trainer running a month-long induction can keep a noticing log for e
               prompt: "What is the most useful next step?",
               options: [
                 "Tell the pupil in front of the class that they need to concentrate and finish their work, so the expectation is clear and nobody else copies the behaviour",
-                "Pass the pupil's name straight to the school's safeguarding lead as a concern, and leave any conversation with the pupil to them",
-                "Note the observations on the school's concern-recording system, look at where the classwork stops, and find a quiet moment to ask the pupil how things are going",
+                "Pass the pupil's name to the school's safeguarding lead, then do nothing further yourself, since the matter is now with them",
+                "Report the observations as a concern so the safeguarding lead sees them, look at where the classwork stops, and quietly ask the pupil how things are going",
                 "Wait until the end-of-unit test to see whether there is a real problem, rather than reading too much into three lessons",
               ],
               answer: 2,
               feedback: [
                 "Public correction of a change in behaviour that may have a serious cause risks humiliating the pupil and closes down any chance they will talk.",
-                "Staff can always consult the safeguarding lead when unsure, and must report straight away if they have a concern about harm. The only problem here is skipping the conversation with the pupil: a quiet, open question is proportionate, and it may surface information the safeguarding lead would need.",
-                "The teacher records the observations where the school expects them, gathers free evidence and opens a private, low-pressure conversation. If the cause is academic, it can be fixed quickly. If the pupil says or shows something that suggests they may be at risk, the teacher follows the school's safeguarding procedure with clear notes.",
+                "Telling the safeguarding lead is right, and you never need proof to do it. The problem is stopping there. The pupil still sits in this teacher's lessons, so the teacher should keep noticing, look at the work, and ask a quiet, open question unless the lead advises otherwise.",
+                "The safeguarding lead hears about the change now and can connect it with anything else the school knows. The teacher also gathers free evidence and opens a private, low-pressure conversation. If the cause is academic, it can be fixed quickly. If the pupil says or shows something that suggests they may be at risk, the teacher goes to the safeguarding lead straight away.",
                 "Several more weeks of learning may be built on a gap, and if something else is going on, the pupil goes without support.",
               ],
-              explain: "A cluster of changes is worth acting on early: record observations, check free evidence, then ask privately. Follow safeguarding procedures if a concern about harm emerges.",
+              explain: "Act early on a cluster of changes: report what you have seen, check free evidence and ask privately. If you think a pupil may be at risk of harm, speak to the safeguarding lead straight away.",
             },
             {
               type: "single",
@@ -902,7 +914,7 @@ A workplace trainer running a month-long induction can keep a noticing log for e
             },
           ],
           takeaways: [
-            "Look for changes from a learner's own normal and for clusters of signals, not single data points.",
+            "Look for changes from a learner's own normal and for clusters of signals, but act the first time you see a sign that someone may be unsafe.",
             "Write down what you observed before what you think it means, and list several possible meanings.",
             "Sweep everyone regularly; silence can mean fine or completely lost.",
           ],
@@ -957,7 +969,7 @@ Carelessness would have predicted random errors. The conversation showed one con
 
 ## Keep it safe
 
-Some learners find any one-to-one attention with a teacher stressful. Sit beside rather than opposite, use their work as the shared focus, and keep the tone curious. If a conversation about work leads a learner to mention something personal or worrying, listen, do not probe into it, and use the guidance in Module 6.
+Some learners find any one-to-one attention with a teacher stressful. Sit beside rather than opposite, use their work as the shared focus, and keep the tone curious. If a conversation about work leads a learner to mention something personal or worrying, listen, do not press for details, and use the guidance in Module 6. If you are worried about their safety, ask about it there and then.
 
 ## Common mistakes
 
@@ -1130,7 +1142,7 @@ Error analysis works in any subject with repeated tasks. A bootcamp instructor r
 - Correctly identifies the right answers (0.9 and 0.42) and the wrong ones.
 - States a rule that explains **every** answer, right and wrong, in the learner's terms.
 - Explains why the rule also produces the correct answers, so that correct answers are not taken as evidence of understanding.
-- Designs a test item where the rule predicts a **specific** wrong answer.
+- Designs a test item where the rule predicts a **specific** wrong answer, and ideally one that rules out a rival rule such as "the longer decimal is larger".
 - Plans teaching aimed at the idea (place value), not just more practice.
 
 **Mini-rubric**
@@ -1145,7 +1157,7 @@ Error analysis works in any subject with repeated tasks. A bootcamp instructor r
 
 1. Correct: 0.8 or 0.9 → 0.9; 0.35 or 0.42 → 0.42. Wrong: the other four.
 2. Rule: "Compare the digits after the point as if they were whole numbers, so the one with the bigger number after the point is larger" (25 is bigger than 4, so 0.25 must be bigger than 0.4). This rule explains all four wrong answers. It also gives the right answer whenever both decimals have the same number of digits after the point, which is why 0.9 and 0.42 are correct. Those correct answers are therefore not evidence of understanding. No answer looks like a slip: every answer fits the rule.
-3. Test items: 0.5 or 0.45 (rule predicts 0.45); 2.3 or 2.125 (rule predicts 2.125).
+3. Test items: 0.5 or 0.45 (rule predicts 0.45, which is wrong). That answer would also fit a rival rule, "the longer decimal is larger", so add 0.3 or 0.02. Comparing the digits as whole numbers gives 0.3, because 3 is more than 2; "longer is larger" gives 0.02.
 4. Teaching: place-value columns (tenths, hundredths) and money or measuring contexts: 0.4 m is 40 cm, 0.25 m is 25 cm. Contrast pairs such as 0.4 and 0.40 to show that adding a zero does not change the value. Recheck with mixed-length pairs a week later.`,
           },
           check: [
@@ -1208,14 +1220,14 @@ Error analysis works in any subject with repeated tasks. A bootcamp instructor r
             scenario: "You mentor apprentices at an engineering firm. One apprentice, Bea, has submitted three technical drawings this month. The first was good; the last two have the same dimensioning error. Her supervisor says, \"She's careless. Tell her to slow down.\"",
             prompt: "What do you do first?",
             options: [
-              "Ask the supervisor to give Bea a formal written warning about the quality of her drawings",
+              "Correct the dimensions on the last drawing yourself and send it back as a model for her to follow",
               "Compare the drawings for a repeated pattern, then ask Bea to talk you through one, since it may be a rule",
               "Tell Bea to slow down and check every dimension twice, as the supervisor suggested",
               "Give Bea extra drawing exercises on dimensioning to complete before her next drawing is due",
             ],
             answer: 1,
             feedback: [
-              "A warning treats a possible misunderstanding as a conduct issue. It may damage Bea's trust in you and make her less likely to ask questions.",
+              "Bea gets one correct drawing, but nobody learns why the error happened. If she holds a wrong rule, she will apply it again on the next drawing.",
               "A repeated error on the same kind of feature suggests a rule, not carelessness. Comparing the drawings and hearing Bea's reasoning in a short conversation will show which it is, and the follow-up can then target the real cause.",
               "If Bea holds a wrong rule, slowing down will not help; she will carefully repeat the same error and may lose confidence.",
               "Practice without understanding the cause may rehearse the error.",
@@ -1601,15 +1613,15 @@ A workplace trainer teaching a new reporting system can give everyone the same g
             "Distinguish learning-styles matching from evidence-informed uses of multiple representations",
             "Respond constructively when colleagues or learners ask for learning-styles approaches",
           ],
-          body: `Many teachers, trainers and learners believe that each person has a **learning style**, such as visual, auditory, reading and writing, or kinaesthetic, and that people learn best when teaching matches their style. Questionnaires such as VARK assign people to styles, and some training courses still recommend sorting learners into groups by result. It is an appealing idea. It is also not supported by evidence.
+          body: `Many teachers, trainers and learners believe that each person has a **learning style**, such as visual, auditory, reading and writing, or kinaesthetic, and that people learn best when teaching matches their style. Questionnaires such as VARK assign people to styles, and some training courses still recommend sorting learners into groups by result. It is an appealing idea. It is also not well supported by evidence.
 
 ## What the evidence says
 
-The specific claim is sometimes called the **meshing hypothesis**: that learners taught in their preferred style learn more than learners taught in a different style. To test it, you need to teach learners with different styles in matched and mismatched ways and compare the results. A widely cited review by Harold Pashler and colleagues looked for studies of this kind and found that well-designed tests did not support the claim. Later reviews have reached similar conclusions.
+The specific claim is sometimes called the **meshing hypothesis**: that learners taught in their preferred style learn more than learners taught in a different style. To test it, you need to teach learners with different styles in matched and mismatched ways and compare the results. A widely cited review by Harold Pashler and colleagues looked for studies of this kind and found that well-designed tests did not support the claim. Later reviews mostly agree. A 2024 meta-analysis by Virginia Clinton-Lisell and Christine Litzinger did find a small average benefit from matching, but the pattern the theory predicts was uncommon, and the authors judged the benefit too small and too infrequent to justify widespread use.
 
 Some things related to learning styles are true, which is part of why the myth persists.
 
-- **People have preferences.** Many people genuinely prefer diagrams, or listening, or reading. Preference is real; the evidence is that matching teaching to it does not improve learning.
+- **People have preferences.** Many people genuinely prefer diagrams, or listening, or reading. Preference is real, but the evidence does not justify matching teaching to it.
 - **The content decides the best mode.** Pronunciation is best learned by listening, a map by looking, a knot by doing. That is true for everyone.
 - **Combining words and pictures often helps.** A clear diagram with a spoken explanation can help many learners, not just "visual learners".
 - **Prior knowledge matters far more.** What a learner already knows predicts how they will cope with an explanation much better than any style label.
@@ -1622,7 +1634,7 @@ The myth does harm in three ways. It wastes planning time on preparing the same 
 
 Marcus runs a two-day induction for new warehouse supervisors at a logistics company. The HR manager asks him to send every new supervisor a learning-styles questionnaire before the course and split them into visual, auditory and hands-on groups.
 
-Marcus replies with a short message. He thanks the manager for wanting to tailor the course. He explains that preferences are real but that sorting people by style and teaching each group differently has not been shown to improve learning, and that it would mean each group misses some useful activities. He proposes three alternatives that serve the same aim:
+Marcus replies with a short message. He thanks the manager for wanting to tailor the course. He explains that preferences are real but that the evidence is too weak to justify sorting people by style and teaching each group differently, and that it would mean each group misses some useful activities. He proposes three alternatives that serve the same aim:
 
 1. A short **pre-course question** about prior experience: "Have you supervised a team before? Have you used our stock system?" This tells him what each person already knows.
 2. **Every key procedure taught through the mode that suits the content**: the stock system is demonstrated live and then practised hands-on; the safety rules are explained with diagrams of the warehouse floor; the incident-reporting form is modelled with a completed example. Everyone gets all of them.
@@ -1647,7 +1659,7 @@ When a bootcamp learner says, "I'm a visual learner, so I can't learn from docum
           keyTerms: [
             {
               term: "Learning styles",
-              definition: "The claim that people learn better when teaching matches a preferred mode. Matching teaching to these styles is not supported by evidence.",
+              definition: "The claim that people learn better when teaching matches a preferred mode. Matching teaching to these styles is not well supported by evidence.",
             },
             {
               term: "Meshing hypothesis",
@@ -1665,7 +1677,7 @@ When a bootcamp learner says, "I'm a visual learner, so I can't learn from docum
             guidance: `**What a strong answer contains**
 
 - A respectful opening that recognises the colleague's goal (helping struggling learners) as a good one.
-- An accurate explanation: preferences exist, but matching teaching to them has not been shown to improve learning. No invented percentages or studies.
+- An accurate explanation: preferences exist, but the evidence is too weak to justify matching teaching to them. No invented percentages or studies.
 - A reason why it matters for struggling learners in particular: it can hide the real cause and narrow what they practise.
 - At least two concrete alternatives, such as finding out prior knowledge, choosing the format that suits the content, offering options for all learners, and checking for access needs.
 - A collaborative close, such as offering to try something together.
@@ -1681,7 +1693,7 @@ When a bootcamp learner says, "I'm a visual learner, so I can't learn from docum
 **Sample answer outline**
 
 1. Thanks for sharing; I can see you're trying to reach the learners who find it hardest.
-2. People do have preferences, but studies that tested teaching matched to styles have not found that it helps learning, and some learners start avoiding useful activities because of their label.
+2. People do have preferences, but studies that tested teaching matched to styles have not found a benefit large or reliable enough to plan around, and some learners start avoiding useful activities because of their label.
 3. For learners who are struggling, what usually matters most is what they already know and whether anything is getting in the way, such as eyesight, unfamiliar words or confidence.
 4. Alternatives: a short reading sample with a chat about what they find hard; teaching each skill in the way that suits it (letter sounds by listening and saying, word families with visual patterns) for everyone; large-print and audio versions available to anyone.
 5. Happy to plan a session together and see how it goes.`,
@@ -1726,7 +1738,7 @@ When a bootcamp learner says, "I'm a visual learner, so I can't learn from docum
             },
           ],
           takeaways: [
-            "Matching teaching to learning styles is not supported by evidence, even though people do have preferences.",
+            "Matching teaching to learning styles is not well supported by evidence, even though people do have preferences.",
             "Plan from the content and from prior knowledge, and offer several ways into material for everyone.",
             "Correct the myth respectfully and replace it with a concrete strategy.",
           ],
@@ -1816,7 +1828,7 @@ When a bootcamp learner says, "I'm a visual learner, so I can't learn from docum
             prompt: "A training manager wants to sort new staff into visual, auditory and kinaesthetic groups. What is the strongest reason to propose an alternative?",
             options: [
               "Kinaesthetic activities are too expensive and time-consuming to run for just one group",
-              "Style matching hasn't been shown to help, so each group would miss useful activities",
+              "The evidence for style matching is weak, and each group would miss useful activities",
               "Most people are visual learners, so the three groups would be badly unbalanced in size",
               "Style questionnaires take too long to complete and score during a busy induction week",
             ],
@@ -1825,7 +1837,7 @@ When a bootcamp learner says, "I'm a visual learner, so I can't learn from docum
               "Cost is not the main issue, and hands-on practice may be right for everyone when the content calls for it.",
               "Correct. The evidence does not support matching, and each group would miss activities that suit the content. The content, not a style label, should decide the format.",
               "This is not supported by evidence, and it still accepts the idea of style matching.",
-              "Time is a minor issue; the main problem is that the approach does not work.",
+              "Time is a minor issue; the main problem is that the evidence does not support the approach.",
             ],
             explain: "Replace style matching with planning from content and prior knowledge, plus options for everyone.",
           },
@@ -1845,7 +1857,9 @@ When a bootcamp learner says, "I'm a visual learner, so I can't learn from docum
             "Use the four sources of self-efficacy to plan how to rebuild a learner's confidence",
             "Describe growth mindset accurately, including the mixed evidence on mindset interventions",
           ],
-          body: `"I'm just not a computer person." "I only passed because the test was easy." "There's no point, I always mess it up." When a learner explains a success or failure, they are making an **attribution**: a judgement about its cause. Those judgements shape what they do next, often more than the original difficulty did.
+          body: `"I'm just not a computer person." "I only passed because the test was easy." "I always mess this kind of thing up." When a learner explains a success or failure, they are making an **attribution**: a judgement about its cause. Those judgements shape what they do next, often more than the original difficulty did.
+
+This lesson is about beliefs about learning. If a learner sounds hopeless about more than the task, act on it at once, as Module 6 explains.
 
 ## Attributions
 
@@ -2115,14 +2129,14 @@ A school teacher can end each lesson with an evaluating prompt: "What helped you
               prompt: "Why are metacognitive strategies best taught inside course tasks rather than in a separate study-skills session?",
               options: [
                 "Learners rarely transfer strategies they never practise on real course content",
-                "Separate study-skills sessions are not allowed under most course accreditation rules",
+                "Separate study-skills sessions take up teaching time that most courses cannot spare",
                 "Metacognition only works for the subject it is taught in, so it cannot be taught generally",
                 "Learners find separate sessions boring and often do not attend them",
               ],
               answer: 0,
               feedback: [
                 "Correct. Practising the strategy on real tasks, with modelling and prompts, makes it far more likely learners will use it.",
-                "There is no such rule. The point is effectiveness.",
+                "Time may be short, but that is not the main reason. Even with plenty of time, strategies practised away from real tasks tend not to be used on them.",
                 "Strategies can transfer between subjects, but transfer is helped by practising them on real tasks.",
                 "Boredom may be an issue, but the main problem is lack of transfer.",
               ],
@@ -2173,7 +2187,7 @@ In week two Leon misses the Wednesday session because of a work trip. Because th
 
 ## When plans fail
 
-Plans fail for predictable reasons: they assume more time than exists, the tasks are too vague, nothing is planned for disruption, or nobody looks at them again. When a learner misses their plan, treat it as information, not failure: "What got in the way? What would make it work next week?" If the honest answer is that something serious is happening in their life, the plan may need to shrink, and you may need to talk about extensions or support services rather than study tactics.
+Plans fail for predictable reasons: they assume more time than exists, the tasks are too vague, nothing is planned for disruption, or nobody looks at them again. When a learner misses their plan, treat it as information, not failure: "What got in the way? What would make it work next week?" If the honest answer is that something serious is happening in their life, the plan may need to shrink, and you may need to talk about extensions or support services rather than study tactics. If they may be unsafe, follow Module 6 straight away.
 
 ## Common mistakes
 
@@ -2516,7 +2530,7 @@ An online course leader can caption all videos before launch. A school teacher c
           takeaways: [
             "Design for access first; many learners who need it will never disclose.",
             "Ask the learner what helps, and change the route, not the standard. Terms and legal duties vary by country: follow your organisation's policy and the law where you work.",
-            "After a disclosure, share only what is needed, with consent, and record it securely according to policy.",
+            "After a disclosure, share only what is needed, with consent unless someone may be at risk of harm, and record it securely according to policy.",
           ],
         },
         {
@@ -2545,7 +2559,13 @@ Notice how many of these help everyone: written instructions, clear expectations
 
 ## Never diagnose
 
-If you suspect a learner is neurodivergent, do not say so. "I think you might have ADHD" can feel intrusive, may be wrong, and is not your role. Describe what you have observed, ask what helps, and make adjustments that are in your control. If the learner wants to explore further, tell them how to reach your organisation's support or assessment services. They do not need a diagnosis for you to help, and they may choose never to seek one.
+If you suspect a learner is neurodivergent, do not suggest a diagnosis. "I think you might have ADHD" can feel intrusive, may be wrong, and is not your role. Describe what you have observed, ask what helps, and make adjustments that are in your control.
+
+Not diagnosing does not mean keeping quiet. In a school, take what you have observed, without a label, to the special educational needs coordinator or learning support team, and follow the school's process for talking to the pupil and parents. With an adult, describe the pattern and tell them that support and assessment services exist; do not wait for them to ask. They do not need a diagnosis for you to help, and they may choose never to seek one.
+
+## If a learner becomes overwhelmed
+
+A learner may panic, shut down or become very distressed. Stay calm and use few words. Cut noise and demands, and move the audience away rather than the learner. Do not touch them without permission. Give them time and stay nearby. If you are not sure it is panic, or they may be hurt or ill, get medical help. Afterwards, agree a plan with them for next time.
 
 ## Worked example: a university group project
 
@@ -2592,7 +2612,7 @@ A bootcamp can write every exercise brief with numbered steps and a checklist, w
 - **Adjustments offered as options**, not imposed, that change the route and keep the goal.
 - A clear statement of **who needs to know and why**, with the learner's consent, and nothing shared about the diagnosis that is not needed.
 - A **review** point.
-- For learner (b), awareness that the learner is under 18, so your club's policy on communicating with young people and, where appropriate, involving parents or carers applies.
+- For learner (b), a plan agreed with him for what you will do if he becomes overwhelmed, and awareness that he is under 18, so your club's policy on communicating with young people and, where appropriate, involving parents or carers applies.
 
 **Mini-rubric**
 
@@ -2623,12 +2643,12 @@ A bootcamp can write every exercise brief with numbered steps and a checklist, w
               ],
               answer: 0,
               feedback: [
-                "Changes that help everyone, such as written steps and short checkpoints, give the participant support straight away without labelling her. An open, private question gives her the chance to say what helps or to disclose if she wishes. If she wants to explore further, the trainer can point her to the organisation's support services.",
+                "Changes that help everyone, such as written steps and short checkpoints, give the participant support straight away without labelling her. An open, private question gives her the chance to say what helps or to disclose if she wishes. The trainer can also describe what they have noticed, without a label, and tell her which support services exist.",
                 "This is a diagnosis the trainer is not qualified to make. It may be wrong, feel intrusive and damage trust.",
                 "Waiting for a disclosure leaves her struggling when simple changes in the trainer's control would help.",
                 "This shares the trainer's speculation with her manager without her knowledge or consent, which may breach her privacy and affect her employment.",
               ],
-              explain: "Notice, adjust and ask; do not diagnose. Point to support services if the learner wants them.",
+              explain: "Notice, adjust and ask; do not diagnose. Tell an adult learner which support services exist. In a school, take your observations to the special educational needs coordinator or learning support team.",
             },
             {
               type: "multi",
@@ -2653,7 +2673,7 @@ A bootcamp can write every exercise brief with numbered steps and a checklist, w
           ],
           takeaways: [
             "Common experiences help you prepare options, but each learner is different: ask what helps.",
-            "Never diagnose; describe what you observe, adjust what is in your control and signpost if the learner wants.",
+            "Never diagnose, but do not keep quiet: describe what you observe, adjust what you can, and tell the adult learner, or the school's learning support team, about it.",
             "Many adjustments, such as written instructions and advance notice, help everyone.",
           ],
         },
@@ -2835,16 +2855,16 @@ An international university can provide glossaries of discipline terms in week o
             scenario: "A school teacher plans a group discussion task for a class that includes several pupils who are new to English. The teacher's draft instruction reads: \"Chat in your groups about whether the author's argument holds water, then feed back.\"",
             prompt: "Which revision best supports the language learners while keeping the task challenging?",
             options: [
-              "Give the language learners a separate task: copy the key words from the text and draw a picture for each.",
-              "Keep the instruction, but say it more slowly and loudly, and repeat it twice for the language learners.",
-              "\"In groups: 1. Reread the argument. 2. Is it strong or weak? 3. Find two reasons: 'It is strong/weak because ___.' 4. One person shares.\" Key words with pictures on the board.",
-              "\"Talk about the text in your groups and decide what you think of it, then one person shares.\"",
+              "\"1. Copy the key words from the text. 2. Draw a picture for each. 3. Show your group.\"",
+              "\"1. Chat about whether the argument holds water. 2. Feed back.\" Say it slowly and loudly, twice.",
+              "\"1. Reread the argument. 2. Is it strong or weak? 3. Give two reasons: 'It is ___ because ___.'\"",
+              "\"1. Talk about the text in your groups. 2. Decide what you think of it. 3. One person shares.\"",
             ],
             answer: 2,
             feedback: [
-              "A copying task removes the thinking entirely and separates these pupils from the class.",
+              "Copying and drawing remove the thinking entirely: nobody has to judge the argument.",
               "Speaking slowly can help, but the idioms (\"holds water\", \"feed back\") remain, and loudness and repetition do not help understanding.",
-              "The idiom is gone, the steps are clear, the frame supports explanation, and the thinking (judging an argument with reasons) is unchanged. Language learners can take part fully.",
+              "The idiom is gone, the steps are clear, the frame supports explanation, and the thinking (judging an argument with reasons) is unchanged. Groups can then share their reasons, with key words and pictures on the board, so language learners can take part fully.",
               "Simpler wording, but the goal is now vague and the challenge of evaluating the argument has disappeared.",
             ],
             explain: "Lower unnecessary language demand and support the necessary language, without reducing the thinking.",
@@ -2880,18 +2900,18 @@ An international university can provide glossaries of discipline terms in week o
             ],
             answer: 0,
             feedback: [
-              "Correct. The volunteer adjusts what they control, such as larger text and instructions read aloud as well, and asks what helps, without diagnosing. The club's policy on communicating with young people and their parents or carers applies.",
+              "Correct. The volunteer adjusts what they control, such as larger text and instructions read aloud as well, and asks what helps, without diagnosing. The volunteer can also share what they have noticed, without a label, as the club's policy on young people and their parents or carers allows.",
               "This is a diagnosis the volunteer is not qualified to make.",
               "Informal testing is not the volunteer's role and could embarrass the learner.",
               "Avoiding reading lowers expectations and removes practice the learner needs.",
             ],
-            explain: "A volunteer can notice a pattern, make changes that help everyone, and ask what helps, but must never diagnose. Follow the club's policy on involving parents or carers of young learners.",
+            explain: "A volunteer can notice a pattern, make changes that help everyone, and ask what helps, but must never diagnose. Follow the club's policy on involving parents or carers of young learners. In a school, observations like these go to the special educational needs coordinator or learning support team.",
           },
           {
             type: "fill",
-            prompt: "In the United States and many other countries, a change to teaching or assessment so that a disabled learner is not disadvantaged is usually called a reasonable ____.",
+            prompt: "In the UK, a change to teaching or assessment so that a disabled learner is not disadvantaged is called a reasonable adjustment. In the United States, it is usually called a reasonable ____.",
             accept: ["accommodation", "accommodations"],
-            explain: "In the UK the usual term is reasonable adjustment. The legal duties differ by country and setting, so follow your organisation's policy and the law where you work.",
+            explain: "Reasonable accommodation is the usual term in the United States and many other countries. The legal duties differ by country and setting, so follow your organisation's policy and the law where you work.",
           },
           {
             type: "order",
@@ -2900,7 +2920,7 @@ An international university can provide glossaries of discipline terms in week o
               "Ask the learner privately what makes the platform hard to use and what would help",
               "Agree adjustments, such as larger display settings and materials sent in advance",
               "With the learner's consent, ask the platform team to change the display settings",
-              "Record the agreed adjustments and who they were shared with, following the organisation's policy",
+              "Once the platform team has replied, record what was agreed and who was told, following the organisation's policy",
               "Check with the learner after two weeks whether the adjustments are working",
             ],
             explain: "Start with the learner's own expertise, agree adjustments, share only with consent to put them in place, record according to policy, and review.",
@@ -2911,17 +2931,17 @@ An international university can provide glossaries of discipline terms in week o
     {
       id: "boundaries-wellbeing-and-safeguarding",
       title: "Boundaries, wellbeing and safeguarding",
-      summary: "Know the limits of your role, signpost well, recognise and respond to safeguarding concerns, look after your own wellbeing, and review the whole course.",
+      summary: "Know the limits of your role, signpost well, act at once when a learner may be suicidal, recognise and respond to safeguarding concerns, look after your own wellbeing, and review the whole course.",
       lessons: [
         {
           id: "limits-of-your-role",
           title: "The limits of your role, and your own wellbeing",
           objectives: [
             "Distinguish the support a teacher or mentor can give from support that needs a specialist",
-            "Signpost a learner to an appropriate service with a warm handover",
+            "Signpost a learner to an appropriate service with a warm handover, and act at once if a learner may be suicidal",
             "Set clear professional boundaries and plan how to look after your own wellbeing",
           ],
-          body: `When you support struggling learners, you will hear about more than their learning: caring for a parent, debts, a breakup, feeling low. The kindest response is often to help with what you are equipped for, and to connect the learner with people equipped for the rest.
+          body: `You will hear about more than learning: caring for a parent, debts, feeling low. Help with what you are equipped for, and connect the learner with people equipped for the rest.
 
 ## What is and is not your role
 
@@ -2930,50 +2950,86 @@ An international university can provide glossaries of discipline terms in week o
 | Listening with care | Counselling or therapy |
 | Adjusting deadlines, tasks and support within your organisation's rules | Medical or psychological assessment, diagnosis or treatment |
 | Helping a learner plan their study around difficulties | Legal, immigration, debt or housing advice |
-| Noticing changes and asking how they are | Crisis support for someone at risk of harm |
+| Noticing changes, asking directly about suicide if you are worried, and finding out how fast to get help | Crisis care, and assessing someone's risk |
 | Telling learners about services and helping them make contact | Investigating abuse or harm |
-
-You are not a counsellor, clinician, social worker or lawyer, even with relevant life experience. Stepping into those roles can give wrong advice, delay proper help, or create a dependence that ends when the course does.
 
 ## Signposting well
 
-**Signposting** means directing a learner to a service better placed to help. Done badly, it sounds like "that's not my problem". Done well, it is a **warm handover**.
+**Signposting** means directing a learner to a service better placed to help. Done well, it is a **warm handover**.
 
-1. **Know your map in advance.** Find out what your organisation offers: student support, a wellbeing or counselling service, a disability service, an employee assistance programme, a welfare officer. Know a few external options too, such as local health services and national helplines where you work.
-2. **Acknowledge, then explain why.** "Thank you for telling me. This sounds really hard, and you deserve support from someone who specialises in it."
-3. **Offer practical help to connect**, with the learner's consent: share the details, sit with them while they send the email, or, if they agree, contact the service for them.
-4. **Keep doing your part.** Adjust deadlines or plans where you can, and follow up on the learning side.
+1. **Know your map in advance.** List your organisation's support services and a few outside ones. Keep to hand the contacts for your safeguarding person, their deputy and out-of-hours cover, and the emergency number and crisis lines where your learners live. **For each learner you teach remotely,** ask when they join, explain why, and with their consent save where they usually are, their phone number and an emergency contact they feel safe with. If they live in another country, also save the full international number of the police or ambulance service there. Store all this as your data policy says.
+2. **Acknowledge, then explain why.** "This sounds really hard, and you deserve support from someone who specialises in it."
+3. **Offer practical help to connect**, with the learner's consent: sit with them while they send the email, or contact the service for them.
+4. **Keep doing your part** on the learning side.
 
-If anything the learner says suggests they or someone else may be at risk of harm, signposting is not enough. Follow your organisation's safeguarding procedure, covered in the next lesson.
+If anyone may be at risk of harm, signposting is not enough. Follow your safeguarding procedure straight away, as the next lesson explains.
+
+## If a learner may be suicidal
+
+Act on any sign, whatever the hour: talk of ending their life, being a burden, or seeing no point in anything.
+
+1. **Ask directly.** "Are you having thoughts of suicide?" Never promise to keep the answer secret.
+2. **"Yes" or "not sure": ask how soon help is needed.** "Have you done anything to hurt yourself?" "Do you have a plan?" "Do you have what you would need?" "When might you do it?" Do not ask for more detail.
+3. **Immediate danger: get emergency help now.** This means they are seriously hurt, have taken an overdose or anything harmful, have a plan with the means or a time, or cannot stay safe. **If you cannot tell, treat it as immediate danger.** Ask where they are and call emergency services, even if they ask you not to. Stay on the line, or with them if that is safe for you, until help arrives. **With only one phone, the emergency call comes first:** tell them you are getting help, keep a chat open if you can, and ring back at once. If they are in another country, use the steps below.
+4. **Any other "yes" or "not sure": do not leave them alone.** Stay with them or on the line. Ask who is nearby that they feel safe with, and get that person to them. Help them contact a crisis line or urgent mental health service now. If they refuse, stay in contact and phone a crisis line or your safeguarding person for advice.
+5. **A "no" you believe:** give them the crisis contacts anyway, and agree to speak again within a day. **A "no" you doubt:** say what worries you and ask again. If you are still worried, follow step 4, and ask a crisis line or your safeguarding person for advice now. If they may act soon, follow step 3.
+6. **No reply, or they stop replying:** phone at once and message again. If there is no answer within minutes, phone your safeguarding person, who may have an address and emergency contact. Ask someone safe who is near the learner to check on them. If you fear suicide and nobody can quickly confirm that they are safe, call emergency services, even if you do not know exactly where they are. Give their name, last known location, phone number and message. If you know them only online, also report the message to the platform, which may be able to alert emergency services. Do not wait for its reply. If they are in another country, use the steps below. Do not leave it until morning.
+7. **Every time:** tell your safeguarding person straight away, or their deputy, without leaving the learner alone to do it. If neither answers, use the fallback in the next lesson. Then write down what was said.
+
+### If the learner is in another country
+
+Short emergency numbers usually connect to a service near the caller, so yours may not reach the learner. No single route is certain. If one fails, go straight to the next, and stay in contact as far as you can.
+
+1. Ask the learner to call their own emergency number while you stay in contact.
+2. If they cannot or will not, ask someone safe near them to call and go to them.
+3. If neither works, call the police or ambulance service there on its full international number. Use the one you saved, or look on its official website.
+4. If you cannot find or reach it, call your own emergency number. Say the person is abroad, give the details in step 6 above, and ask what to do.
+
+### If the learner is a child
+
+Immediate danger still means emergency services first. Otherwise, contact your safeguarding person or deputy now, while you stay in contact. If neither answers, get a parent or carer to the child. **Do not do this if the child is afraid of that person, or the person may be part of the danger:** call children's services or the police instead. Never send anyone, to a child or an adult, whom the learner is afraid of.
+
+### Contacts
+
+Give the learner contacts for the country they are in.
+
+- **UK:** 999 in an emergency; NHS 111 in England, Scotland and Wales for urgent mental health help; Lifeline, a crisis helpline, on 0808 808 8000 in Northern Ireland; Samaritans on 116 123; Childline on 0800 1111 for under-19s.
+- **US:** 911 in an emergency; 988 for the crisis line.
+- **Elsewhere:** [Find A Helpline](https://findahelpline.com/) lists crisis lines by country.
+
+### Why these steps
+
+Asking about suicide does not put the idea in someone's head. The questions in step 2 only tell you how fast to get help. They do not measure risk, and having no plan does not mean someone is safe. For a smaller injury, get first aid and tell your safeguarding person now; if you are not sure how serious it is, call emergency services.
+
+You ask, stay in contact and connect them to help. Assessing and treating them is for professionals.
 
 ## Professional boundaries
 
 Boundaries protect learners and you. Agree in advance, and stick to:
 
-- **Channels and hours:** which platforms you use and when you reply. Avoid personal social media and private messaging apps unless your organisation allows them.
-- **Settings:** meet in visible or recorded settings according to policy, especially with young people.
-- **Gifts, money and favours:** follow policy; do not lend money.
-- **Dual relationships:** be cautious about becoming a learner's friend, employer or landlord while you teach them.
+- **Channels and hours:** which platforms you use and when you reply. Reply hours never delay your response to a possible risk.
+- **Settings:** visible or recorded, according to policy, especially with young people.
+- **Money and roles:** follow policy on gifts, do not lend money, and avoid also being a learner's friend, employer or landlord.
 
 ## Worked example: an online mentoring programme
 
-Kemi is a volunteer mentor on a six-month online programme helping adults move into tech careers. Her mentee, Jordan, has been falling behind. One evening at 11 p.m., Jordan sends a long message on Kemi's personal phone: they are anxious all the time, have just broken up with their partner, have rent arrears and "can't see how any of this is going to work".
+Kemi mentors adults moving into tech careers. At 11 p.m. Jordan messages her personal phone: they are anxious all the time, behind on rent and "can't see how any of this is going to work".
 
-Nothing in it suggests immediate risk, but Kemi notes the phrase "can't see how any of this is going to work" and plans to check gently what Jordan means. She replies the next morning on the programme's messaging platform: "Thank you for trusting me with this. It sounds like a lot at once. I'd like to talk it through on our call today."
+Jordan may mean the course, or may mean living. Kemi replies at once: "Thank you for telling me. I need to check you're safe: are you having thoughts of suicide? If you're in danger, call emergency services now. This crisis line is open all night. I'll need to tell our safeguarding contact, but only people who can help." She adds the numbers for Jordan's country.
 
-On the call she listens, then asks how Jordan is coping and, calmly and directly, whether they have had any thoughts of harming themselves: a check on safety, not an investigation. Jordan says no, they just feel overwhelmed. Kemi explains that the programme has a free wellbeing service and that a debt advice charity could help with the rent, and offers to stay on the call while Jordan books the wellbeing appointment. Then she does her part: they agree to pause one project for two weeks, and she asks the programme lead for a deadline extension, telling only what Jordan has agreed to share. Finally, she explains kindly that she uses the programme platform for messages, between 9 a.m. and 6 p.m., so that she can always reply properly.
+Jordan answers: "No, nothing like that. Just overwhelmed." Kemi still phones the out-of-hours safeguarding contact that night, follows the advice and makes a note. If Jordan had said yes, sounded unconvincing or stopped replying, she would have followed the steps above.
 
-Afterwards Kemi uses the programme's mentor support session to talk through how the conversation affected her.
+The next day she asks again how Jordan is coping, and stays on the line while they book an appointment with the programme's wellbeing service. Only now does she reset the channel: everyday messages go on the programme platform, in working hours.
 
 ## Your own wellbeing
 
-Hearing about distress can affect you, especially if it echoes your own experience. Use debriefing or supervision if your organisation offers it, talk to a named colleague (without sharing identifying details unnecessarily), and notice signs that you are carrying too much: lying awake about a learner, checking messages constantly, feeling responsible for outcomes you cannot control.
+Hearing about distress can affect you. Use debriefing or supervision, or talk to a named colleague without identifying the learner. Notice signs that you are carrying too much, such as lying awake about a learner or checking messages constantly.
 
 ## Common mistakes
 
-- **Becoming the learner's only support.** It feels caring but leaves them stranded when you are unavailable.
-- **Cold signposting**: a link with no conversation.
-- **Misconception: "good teachers are always available."** Constant availability is unsustainable and models poor boundaries. Clear, reliable availability serves learners better.
+- **Becoming the learner's only support.** They are stranded when you are unavailable.
+- **Leaving a worrying message until morning.** Check that the person is safe first.
+- **Misconception: "good teachers are always available."** Clear, reliable hours serve learners better, as long as they know where to turn in a crisis.
 
 ## Where this applies
 
@@ -3011,7 +3067,7 @@ A school teacher can learn who the pastoral staff are before term starts. A volu
                 category: "Signpost to another service",
               },
               {
-                text: "A learner says they have felt low for months and wonder if they are depressed",
+                text: "A learner has felt low for months and wonders if they are depressed; asked directly, they say they have no thoughts of suicide or self-harm",
                 category: "Signpost to another service",
               },
               {
@@ -3027,7 +3083,7 @@ A school teacher can learn who the pastoral staff are before term starts. A volu
                 category: "Follow the safeguarding procedure now",
               },
             ],
-            explain: "Study planning and extensions within the rules are part of a tutor's role. Financial and mental-health questions need a specialist, so signpost with a warm handover. Signs of abuse or coercive control and any indication of suicidal thoughts are safeguarding concerns: follow your organisation's procedure straight away, and call emergency services if someone is in immediate danger.",
+            explain: "Study planning and extensions within the rules are part of a tutor's role. Financial and mental-health questions need a specialist, so signpost with a warm handover. With low mood, first ask how the learner is coping and, directly, whether they have had thoughts of suicide or self-harm. If they say yes or are unsure, or you doubt a no, follow the steps in this lesson and the safeguarding procedure now. If they say no, signpost and check back soon. Signs of abuse or coercive control and any indication of suicidal thoughts are safeguarding concerns: act straight away. For the learner who wrote about ending their life, contact them now, ask directly and find out how soon help is needed, do not leave them alone, and tell the safeguarding person at once. If they may be in immediate danger, or you are unsure, get emergency help first.",
           },
           check: [
             {
@@ -3062,7 +3118,7 @@ A school teacher can learn who the pastoral staff are before term starts. A volu
               feedback: [
                 "Hearing about stress is normal; listening is within your role.",
                 "This is an ordinary, reasonable request.",
-                "Correct. Out-of-hours contact on a personal channel, with an expectation of immediate replies, is unsustainable and may sit outside policy.",
+                "Correct. Out-of-hours contact on a personal channel, with an expectation of immediate replies, is unsustainable and may sit outside policy. If a late message suggests the person may be at risk, respond to that at once and reset the channel afterwards.",
                 "This is exactly what sessions are for.",
               ],
               explain: "Agree channels and hours early and kindly; it protects both the learner and you.",
@@ -3070,6 +3126,8 @@ A school teacher can learn who the pastoral staff are before term starts. A volu
           ],
           takeaways: [
             "Help with what you are equipped for; signpost the rest with a warm handover, and keep doing your part.",
+            "If a learner may be suicidal, act at once, whatever the hour: ask directly, stay with them or in contact, get emergency or crisis help, and tell your safeguarding person straight away. Do not settle for a no you doubt or for silence.",
+            "For learners you teach remotely, agree in advance to keep their location, an emergency contact and the local emergency numbers.",
             "Agree channels, hours and settings in advance, following your organisation's policy.",
             "Look after your own wellbeing: debrief, use supervision, and notice when you are carrying too much.",
           ],
@@ -3079,12 +3137,12 @@ A school teacher can learn who the pastoral staff are before term starts. A volu
           title: "Recognising and responding to safeguarding concerns",
           objectives: [
             "Describe what safeguarding means and recognise possible signs of harm",
-            "Respond to a disclosure by listening, not promising confidentiality, not investigating, recording factually and reporting",
+            "Respond to a disclosure by listening, not promising secrecy, checking immediate safety, not investigating, reporting straight away and recording factually",
             "Explain why you must follow your organisation's policy and the law where you work",
           ],
-          body: `**Safeguarding** means the actions organisations and individuals take to protect children and adults at risk from abuse, neglect and harm. Anyone who teaches or mentors may be the person a learner chooses to tell. You are not expected to investigate. You are expected to recognise concerns, respond well, and pass them on quickly.
+          body: `**Safeguarding** means the actions organisations and individuals take to protect children and adults at risk from abuse, neglect and harm. Any teacher or mentor may be the person a learner chooses to tell. Your part is to recognise concerns, respond well and pass them on quickly, not to investigate.
 
-Safeguarding law and procedures differ between countries and settings. **Follow your organisation's policy and the law where you work.** As one example, *Keeping children safe in education* is statutory guidance for schools and colleges in England; it is **UK-specific** and does not apply elsewhere, but it shows how one system sets out these principles. If you work freelance or without a policy, find out now who you would contact, such as local child or adult protection services.
+Safeguarding law and procedures differ between countries and settings. **Follow your organisation's policy and the law where you work.** As one example, *Keeping children safe in education* is statutory guidance for schools and colleges. It applies **only in England**; Scotland, Wales and Northern Ireland have their own guidance. Find out now who your safeguarding person and their deputy are, and the out-of-hours number. If you work freelance or without a policy, find out how to contact local child and adult protection services.
 
 ## Recognising concerns
 
@@ -3097,43 +3155,66 @@ Harm can take many forms: physical, emotional or sexual abuse; neglect; financia
 - a young person with unexplained gifts, money or an older "friend";
 - what a learner writes, not only what they say.
 
-One sign proves nothing. Your role is to notice and pass the concern on, not to decide what happened.
+One sign proves nothing, but you do not need proof to pass a concern on.
 
 ## Responding to a disclosure
 
 When a learner tells you something that suggests they, or someone else, may be at risk:
 
 1. **Listen and stay calm.** Let them speak at their own pace. Show you are taking them seriously.
-2. **Do not promise confidentiality.** Say kindly that you may need to share what they tell you with people whose job is to help keep them safe. Never promise to keep it secret.
-3. **Do not investigate.** Use open prompts such as "Is there anything else you want to tell me?" Do not ask leading questions, push for detail, examine injuries or confront anyone.
-4. **Reassure.** They were right to tell you, and it is not their fault.
-5. **Record factually, as soon as possible.** Date, time, place, the learner's own words, what you asked, what you saw. No opinions or interpretations.
-6. **Report to your organisation's designated safeguarding person** promptly, usually the same day, following your procedure. The title varies: designated safeguarding lead, welfare officer, safeguarding officer.
-7. **If anyone is in immediate danger, contact emergency services first**, then report internally.
+2. **Do not promise secrecy.** Say kindly that you may need to tell people whose job is to help keep them safe.
+3. **Check immediate safety.** This is not investigating. You may ask: "Are you safe right now?" "Is it safe for you to go home?" "Are you hurt, or have you taken anything?" "Do you need medical help?" If they may be suicidal, ask directly, as the last lesson explains. **If anyone is in immediate danger or needs urgent treatment, call emergency services first.** Do not leave someone alone if you fear for their safety.
+4. **Do not investigate.** Beyond safety, use open prompts such as "Is there anything else you want to tell me?" Do not ask leading questions, push for detail, examine injuries or confront anyone.
+5. **Reassure, and say what happens next.** They were right to tell you, and it is not their fault.
+6. **Report to your organisation's designated safeguarding person straight away.** If a child may be at risk, or anyone may be suicidal, that means now, and before a child goes home if home may be unsafe. If an adult says it is not safe to go home, it means before they leave. For any other concern about an adult who is not in immediate danger, report the same day. The person's title varies: designated safeguarding lead, welfare officer, safeguarding officer.
+7. **Record factually while it is fresh.** Date, time, place, the learner's own words, what you asked, what you saw. No opinions. Do not let writing delay the report.
 
-Then keep it confidential: do not discuss it with colleagues who do not need to know.
+Then do not discuss it with colleagues who do not need to know.
 
-Adults have the right to make their own decisions, so procedures for adults often place more weight on their consent and wishes. But there are exceptions, for example when someone is in immediate danger, when children are at risk, or when the law requires action. Your designated person will guide you.
+## If the safeguarding person is away, or is the concern
+
+Do not wait. Go to their deputy or a senior leader, or contact the local child or adult protection service or the police yourself. Do the same if you report a risk and nobody acts. A concern about a colleague or volunteer goes to the head of the organisation or the route your policy names, never to the person concerned. If the concern is about the head or the safeguarding person, go above them or directly to the protection service.
+
+## When the learner is an adult
+
+Adults can make their own decisions, so procedures often give more weight to their consent. There are exceptions, for example when someone may be suicidal or is in immediate danger, when children are at risk, or when the law requires action. Your designated person will guide you.
+
+**If an adult says it is not safe to go home:**
+
+1. If they are in immediate danger, call emergency services.
+2. Otherwise, contact your safeguarding person before the learner leaves.
+3. Offer to help them call a domestic abuse service now, from a safe phone, about somewhere safe for tonight. UK helplines are listed below.
+4. If they decide to go home, do not stop them or press them to leave the relationship. Agree a safe way to stay in touch, and a code word that means "get help". Make sure they know the emergency number.
+5. If you later fear for their safety, call emergency services.
+
+UK domestic abuse helplines:
+
+- **Women, and anyone supporting someone (England):** National Domestic Abuse Helpline, 0808 2000 247, 24 hours.
+- **Men (UK-wide):** Men's Advice Line, 0808 801 0327, Monday to Friday, 10 a.m. to 5 p.m. only.
+- **Anyone affected by crime (England and Wales):** Victim Support, 0808 168 9111, 24 hours.
+- **Scotland, Wales and Northern Ireland:** [GOV.UK](https://www.gov.uk/guidance/domestic-abuse-how-to-get-help) lists each nation's helpline.
+
+If an adult tells you about domestic abuse, ask how it is safe to contact them. Never leave a voicemail, email or message that mentions the abuse unless they have said that channel is safe. Offer a specialist domestic abuse service.
 
 ## Worked example: a youth coding club
 
-Sam volunteers at a weekly coding club for 11 to 16-year-olds run by a charity. At the end of a session, Ava, 14, hangs back and says, "Can I tell you something if you promise not to tell anyone?"
+Sam volunteers at a weekly coding club for 11 to 16-year-olds run by a charity. At the end of a session, Ava, 14, asks, "Can I tell you something if you promise not to tell anyone?"
 
 Sam says, "I'm glad you want to talk to me. I can't promise to keep it secret, because if it's about you being unsafe I'd need to tell someone who can help. But I'll only tell people who need to know." Ava hesitates, then explains that someone she met in an online game has been sending her gifts and is now asking for photos of her, and says he will stop being her friend if she does not send them.
 
-Sam listens. He does not ask who the person is or to see her phone. He says, "Thank you for telling me. You did the right thing, and none of this is your fault." He asks, "Is there anything else you want to tell me?" She says no.
+Sam listens. He does not ask who the person is or to see her phone. He asks whether she is safe right now and whether it is safe to go home. She says yes, but the messages keep coming. Sam says, "Thank you for telling me. You did the right thing, and none of this is your fault. You don't have to reply or send anything. Please don't delete the messages, because they may help the people who will keep you safe."
 
-Sam tells Ava what will happen next: he will speak to the club's safeguarding lead tonight. He stays in the shared space with another volunteer, as the club's policy requires. Straight afterwards he writes down the time, Ava's words and what he said, then phones the safeguarding lead. He does not tell the other volunteers.
+He tells Ava he will speak to the club's safeguarding lead now. He phones the lead before Ava leaves, staying with her in the shared space with another volunteer nearby, as the club's policy requires. The lead decides what happens next, including what to tell her parents. Then Sam writes down the time, Ava's words and what he said. He does not tell the other volunteers.
 
 ## Common mistakes
 
-- **Promising secrecy** to get a learner to talk. Breaking it later damages trust.
-- **Investigating**: questioning in detail, asking leading questions or contacting the alleged person. This can harm the learner and any later investigation.
-- **Misconception: "I need to be sure before I report."** You report concerns, not proof. Deciding what happened is the job of the designated person and specialist services.
+- **Promising secrecy.** Breaking it later damages trust.
+- **Investigating**: questioning in detail, asking leading questions or contacting the alleged person. This can harm the learner and any later investigation. Asking whether someone is safe is not investigating.
+- **Misconception: "I need to be sure before I report."** You report concerns, not proof.
 
 ## Where this applies
 
-A university tutor may read a worrying sentence in an essay. An online mentor may receive a disclosure by message; the same steps apply, and online safeguarding is covered further in [Online Classroom Facilitation](#/course/online-classroom-facilitation). A workplace trainer may hear about domestic abuse from an adult employee.`,
+A university tutor may read a worrying sentence in an essay. An online mentor may receive a disclosure by message: the same steps apply, and [Online Classroom Facilitation](#/course/online-classroom-facilitation) covers online safeguarding further.`,
           keyTerms: [
             {
               term: "Safeguarding",
@@ -3151,16 +3232,16 @@ A university tutor may read a worrying sentence in an essay. An online mentor ma
           exercise: {
             type: "order",
             title: "Respond to a disclosure",
-            prompt: "An adult learner on an evening course tells their tutor, after class, that their partner hits them. Nobody is in immediate danger at this moment. Put the tutor's actions in order.",
+            prompt: "An adult learner on an evening course tells their tutor, after class, that their partner hits them. The learner does not need medical help, and the partner is not nearby. Put the tutor's actions in order.",
             items: [
-              "Listen calmly and let the learner speak at their own pace",
-              "Explain kindly that you cannot promise to keep it secret, and that you may need to share it with people whose job is to help",
-              "Reassure the learner that they were right to tell you and it is not their fault",
-              "Tell the learner what will happen next",
-              "Write a factual record: date, time, their words and what you said",
-              "Report to the organisation's designated safeguarding person the same day",
+              "Listen calmly, thank them and reassure them that it is not their fault",
+              "Before asking any questions, explain that you cannot promise to keep it secret",
+              "Ask whether it is safe to go home tonight, and how it is safe to contact them",
+              "Using those answers, tell them what will happen next and offer a specialist domestic abuse service",
+              "If tonight is safe, report to the designated safeguarding person after the conversation, the same day",
+              "Once you have reported it, write a factual record: date, time, their words and what you said",
             ],
-            explain: "Listen first, be honest about confidentiality early so the learner can choose what to share, reassure, explain the next steps, record factually as soon as possible, and report promptly. If anyone were in immediate danger, the tutor would contact emergency services before anything else. For an adult, the designated person will consider the learner's wishes and consent as the organisation's procedure requires.",
+            explain: "Listen and reassure first. Be honest about secrecy before you ask anything, so the learner can choose what to share. Their answers about safety decide what happens next. If it is not safe to go home, the tutor contacts the safeguarding person before the learner leaves and offers to help them call a domestic abuse service about somewhere safe for tonight. If anyone is in immediate danger, the tutor calls emergency services first. Never leave a voicemail, email or message that mentions the abuse unless the learner has said the channel is safe. If tonight is safe, report the same day. Then record while it is fresh. The designated person will consider the learner's wishes and consent as the organisation's procedure requires.",
           },
           check: [
             {
@@ -3168,19 +3249,19 @@ A university tutor may read a worrying sentence in an essay. An online mentor ma
               scenario: "A sixth-form student tells her computing teacher that she has been cutting herself and asks him not to tell anyone, especially her parents.",
               prompt: "What should the teacher do?",
               options: [
-                "Listen calmly, explain he can't keep it secret, record her words and report to the safeguarding lead at once",
+                "Listen calmly, explain he can't keep it secret, tell the safeguarding lead at once, then record her words",
                 "Promise to keep it between them so she keeps trusting him, and check on her quietly every day himself",
                 "Ask her gently to show him the injuries and judge how serious they are before acting",
                 "Phone her parents immediately to tell them, since she is under 18 and they are legally responsible for her",
               ],
               answer: 0,
               feedback: [
-                "He thanks her and tells her honestly that he will share it only with people who need to know to help her. She feels listened to, and the concern reaches the designated safeguarding lead, who is trained to assess risk and decide who else should be involved, including whether and how to involve her parents.",
+                "He thanks her and tells her honestly that he will share it only with people who need to know to help her. He asks whether she is hurt now or needs medical help, asks directly whether she is having thoughts of suicide, and does not leave her alone until the safeguarding lead has taken over. If her life may be in danger, getting emergency help comes first. The concern reaches the designated safeguarding lead, who is trained to assess risk and decide who else should be involved, including whether and how to involve her parents.",
                 "A teacher cannot keep this secret. If the risk grows, he has left her without specialist help, and breaking the promise later damages her trust.",
-                "Examining injuries is not his role and may distress her. Assessing seriousness is for the safeguarding lead and health professionals.",
+                "He should ask whether she is hurt now or needs medical help, but looking at injuries is not his role and may distress her. Judging how serious it is before acting delays help; that is for the safeguarding lead and health professionals.",
                 "Deciding whether and how to involve parents is for the designated safeguarding lead, following policy. In some situations, contacting parents without assessment could increase the risk.",
               ],
-              explain: "Listen, do not promise confidentiality, do not investigate, record factually and report to the designated person promptly.",
+              explain: "Listen, do not promise secrecy, check whether she is safe or needs medical help, do not investigate, report to the designated person straight away, then record factually.",
             },
             {
               type: "multi",
@@ -3205,7 +3286,9 @@ A university tutor may read a worrying sentence in an essay. An online mentor ma
           ],
           takeaways: [
             "Notice and pass on concerns; you do not need proof, and you must not investigate.",
-            "On a disclosure: listen, do not promise confidentiality, reassure, record factually and report to the designated person; call emergency services if anyone is in immediate danger.",
+            "On a disclosure: listen, do not promise secrecy, check immediate safety, reassure, report to the designated person straight away and record factually; call emergency services first if anyone is in immediate danger.",
+            "If an adult says it is not safe to go home, contact the safeguarding person before they leave and help them reach a specialist service.",
+            "If the safeguarding person is away, does not act or is the concern, do not wait: go to a deputy, a senior leader, the protection service or the police.",
             "Procedures and laws vary: follow your organisation's policy and the law where you work.",
           ],
         },
@@ -3227,8 +3310,8 @@ A university tutor may read a worrying sentence in an essay. An online mentor ma
 | 2. Diagnosing difficulty | Record observations before interpretations. Diagnostic conversations: set up, show, think aloud, probe neutrally, check, agree a step. Errors are rarely random: find the rule, test it with a predictive item. |
 | 3. Scaffolding and differentiation | Scaffolds are temporary and contingent; use hint ladders and fade on evidence. Vary the route, not the goal. Matching to learning styles is a myth. |
 | 4. Motivation and self-regulation | Shift attributions towards strategy; build self-efficacy through real success. Growth mindset interventions have mixed evidence. Teach planning, monitoring and evaluating; co-create realistic study plans. |
-| 5. Different needs | Design for access first; ask the learner what helps; adjustments change the route, not the standard. Never diagnose. Separate language demand from content demand. Share disclosures only with consent, following policy. |
-| 6. Boundaries and safeguarding | Know your role; signpost with a warm handover. On a disclosure: listen, no secrecy promises, no investigating, record, report. Follow your organisation's policy and the law where you work. |
+| 5. Different needs | Design for access first; ask the learner what helps; adjustments change the route, not the standard. Never diagnose. Separate language demand from content demand. Share disclosures only with consent, following policy, unless someone may be at risk of harm. |
+| 6. Boundaries and safeguarding | Know your role; signpost with a warm handover. If a learner may be suicidal, act at once: ask directly, stay in contact, get emergency or crisis help, and tell the safeguarding person straight away. Keep acting if you doubt a no or get no reply, and know the steps for a learner abroad. On a disclosure: listen, no secrecy promises, check immediate safety, no investigating, report straight away, record. Follow your organisation's policy and the law where you work. |
 
 ## Worked example: the cycle in three weeks
 
@@ -3236,7 +3319,7 @@ Tariq trains new staff in a hospital's patient-records system. In week one of a 
 
 Her exercises stop exactly where keyboard shortcuts are needed. In a five-minute diagnostic conversation, she shows him she has never used them and has been searching menus for each command. Tariq gives her a shortcut card and a hint ladder, and plans to remove the card when she completes two exercises without it (Module 3). He points to her accurate data entry as evidence that the barrier is a specific, learnable skill.
 
-She mentions that she struggles to read the small grey text on screen. Tariq asks what helps, changes her display settings and, with her agreement, asks IT to make the change permanent (Module 5). In week two she says she is exhausted from caring for her mother. Tariq listens, tells her about the staff support service and offers to help her contact it, and agrees a lighter practice schedule within the course rules (Module 6). By week three she completes the final assessment with the same standard and time as her colleagues.
+She mentions that she struggles to read the small grey text on screen. Tariq asks what helps, changes her display settings and, with her agreement, asks IT to make the change permanent (Module 5). In week two she says she is exhausted from caring for her mother. Tariq listens, asks how she is coping, tells her about the staff support service and offers to help her contact it, and agrees a lighter practice schedule within the course rules (Module 6). By week three she completes the final assessment with the same standard and time as her colleagues.
 
 ## Self-check
 
@@ -3249,13 +3332,15 @@ Can you, without looking back:
 - explain why learning-styles matching is a misconception, politely and accurately?
 - turn an ability attribution into a strategy attribution?
 - list the steps for handling a disability disclosure and for a safeguarding disclosure?
+- say what you would do, right away, if a learner said they were thinking about suicide, gave a "no" you doubted, stopped replying, or was in another country?
 
 ## Spaced revision plan
 
+- **Today:** find out who your safeguarding person and deputy are, the out-of-hours number, and the emergency number and crisis lines where your learners live. For learners you teach remotely, plan how you will ask for their location and an emergency contact.
 - **In two or three days:** redo the module assessments you found hardest, without notes.
 - **In one week:** apply the error-analysis steps to real work from one learner.
 - **In two weeks:** run one diagnostic conversation and write a fading plan from it.
-- **In one month:** check your organisation's safeguarding and disability policies, and update your signposting map.
+- **In one month:** reread your organisation's safeguarding and disability policies, and check that every contact on your signposting map still works.
 
 ## Common mistakes when applying the course
 
@@ -3282,14 +3367,14 @@ Can you, without looking back:
           exercise: {
             type: "reflect",
             title: "Your support action plan",
-            prompt: "Think of one learner you work with (or have worked with) who is struggling. Without identifying them, write a one-page action plan that uses at least four modules of this course: what you have observed, two hypotheses and how you will test them, the support you will offer and how it will fade, how you will build their independence, any adjustments you will discuss with them, and what lies outside your role and where you would signpost. End with your own next step: which policy you will read, or which next course you will take.",
+            prompt: "Think of one learner you work with (or have worked with) who is struggling. Without identifying them, write a one-page action plan that uses at least four modules of this course: what you have observed, two hypotheses and how you will test them, the support you will offer and how it will fade, how you will build their independence, any adjustments you will discuss with them, what lies outside your role and where you would signpost, and what you would do at once if you feared for their safety. End with your own next step: which policy you will read, or which next course you will take.",
             guidance: `**What a strong answer contains**
 
 - **Observations separated from interpretations**, with at least two hypotheses and a quick test for each.
 - **Support matched to the likely cause**, with a fading step tied to evidence.
 - **A strategy for independence**: an attribution shift, a metacognitive prompt or a co-created plan.
 - **Adjustments discussed with the learner**, not assumed, and no diagnosis.
-- **Clear boundaries**: what is outside your role, where you would signpost, and what would trigger your safeguarding procedure.
+- **Clear boundaries**: what is outside your role, where you would signpost, what would trigger your safeguarding procedure, and what you would do straight away.
 - A concrete **personal next step**.
 
 **Mini-rubric**
@@ -3298,7 +3383,7 @@ Can you, without looking back:
 |---|---|
 | Strong | Uses at least four modules coherently; each element follows from evidence; boundaries and signposting are specific to your organisation |
 | Developing | Covers several modules but support is not linked to a tested cause, or fading and boundaries are vague |
-| Not yet | Jumps straight to strategies, uses labels or diagnoses, or omits boundaries |
+| Not yet | Jumps straight to strategies, uses labels or diagnoses, or omits boundaries or safeguarding |
 
 **Sample answer outline**
 
@@ -3307,7 +3392,7 @@ Can you, without looking back:
 3. Support: an annotated model log and a template with headings; remove the template after two complete logs.
 4. Independence: a strategy attribution ("the template showed what to include, so now you know the structure"); a five-minute Friday planning slot.
 5. Adjustments: ask whether anything makes writing harder; offer speech-to-text if helpful.
-6. Boundaries: money worries go to the employer's assistance programme; any sign of harm goes to the designated safeguarding person.
+6. Boundaries: money worries go to the employer's assistance programme; any sign of harm goes to the designated safeguarding person straight away, or the deputy if they are away. If I think they may be suicidal, I ask directly and do not leave them alone while we get help.
 7. My next step: read our safeguarding policy this week and take Mentor Feedback Calibration.`,
           },
           check: [
@@ -3325,7 +3410,7 @@ Can you, without looking back:
               feedback: [
                 "Without a diagnosis, more time may rehearse the same difficulty, build dependence and exhaust the volunteer.",
                 "A tutor must not diagnose. They can notice, adjust, ask what helps and tell the learner about assessment services if she wants them.",
-                "Learning-styles matching is not supported by evidence and does not address the unknown cause.",
+                "Learning-styles matching is not well supported by evidence and does not address the unknown cause.",
                 "The tutor finds the actual cause (through observation, a diagnostic conversation and her work) before adding more support, the support is designed to build independence, and both tutor and learner are protected by sustainable boundaries on time and channels.",
               ],
               explain: "Diagnose before you support, design support that fades, and keep clear boundaries.",
@@ -3366,14 +3451,14 @@ Can you, without looking back:
             options: [
               "\"Thank you for telling me. I can't keep this secret, but I'll only tell people whose job is to help.\"",
               "\"Don't worry, this stays between us. You can always talk to me, whenever you need to, about anything.\"",
-              "\"Did he hurt you? Show me where. Has this happened before, and does your mum know?\"",
+              "\"Show me where he hurt you. How often has this happened, and does your mum know about it?\"",
               "\"I'm sure your stepdad didn't mean it. Shall we talk about it properly next week, after the club session?\"",
             ],
             answer: 0,
             feedback: [
               "Leo hears that you take him seriously and what will happen: you need to make sure he is safe, so you cannot keep it secret. He can decide what else to say, and he is more likely to keep trusting adults even though you will pass the concern on.",
-              "You cannot keep this promise. When you report it, Leo may feel betrayed and be less likely to tell anyone again.",
-              "These questions turn listening into investigating. Examining injuries and asking for history are for specialists, and leading questions can affect any later investigation.",
+              "You cannot keep this promise. When you report what he said, Leo may feel betrayed and be less likely to tell anyone again.",
+              "You may ask whether he is hurt, needs medical help or is safe to go home. These questions go further: asking to see injuries and for the history is investigating, which is for specialists and can affect what happens later.",
               "Minimising and delaying leaves Leo potentially at risk tonight and tells him that telling adults does not help.",
             ],
             explain: "Be honest about confidentiality from the start, thank the learner and take them seriously, without investigating.",
@@ -3390,7 +3475,7 @@ Can you, without looking back:
             ],
             answer: 0,
             feedback: [
-              "Leo's fear of going home tonight makes this urgent. Keeping him in a safe, visible place and escalating straight away means trained people can decide how to keep him safe before he leaves. If the designated person cannot be reached or he appears to be in immediate danger, the police or emergency services are contacted. Then record what he said.",
+              "Leo's fear of going home tonight makes this urgent. Keeping him in a safe, visible place and escalating straight away means trained people can decide how to keep him safe before he leaves. If the safeguarding person does not answer, try the deputy or a senior leader, then children's services or the police. If he is in immediate danger, call emergency services first. If his mum arrives before you have advice, stay calm, do not repeat what Leo said, and say you need a few minutes. If you believe he is unsafe and nobody has answered, call the police or children's services for advice before he leaves. Then record what he said.",
               "The record matters, but waiting until tomorrow leaves Leo going home to a situation he says is unsafe tonight.",
               "Deciding whether and how to involve his mother is for the safeguarding person and specialist services. Telling her could increase the risk to Leo, and he has asked you not to.",
               "Taking a child somewhere yourself is outside your role, may breach your club's policy and could put both of you at risk.",
@@ -3411,7 +3496,7 @@ Can you, without looking back:
             feedback: [
               "The student may feel rejected and stop sharing information relevant to their studies. A warm handover is needed, not a closed door.",
               "Daily contact creates dependence and is not sustainable, and it still does not give the student qualified help.",
-              "Anxiety support is best from the university's counselling or wellbeing service. The student is connected to qualified support with a warm handover, and the tutor keeps the meetings on study plans and adjustments, which they are equipped for. Both are protected by a clear, kind boundary.",
+              "Anxiety support is best from the university's counselling or wellbeing service. The student is connected to qualified support with a warm handover, and the tutor keeps the meetings on study plans and adjustments, which they are equipped for. The tutor still asks how the student is coping. If anything suggests the student may be suicidal, the tutor asks directly and tells the safeguarding person straight away.",
               "Even with reputable sources, the tutor is stepping into a counselling role without training, which may delay proper help.",
             ],
             explain: "Stay within your role: acknowledge, signpost with a warm handover, and continue your part.",
@@ -3428,13 +3513,13 @@ Can you, without looking back:
             ],
             answers: [0, 1, 4],
             feedback: [
-              "Avoid. Leading questions and pushing for detail are investigating, which is not your role.",
+              "Avoid. Leading questions and pushing for detail are investigating, which is not your role. You may still ask whether they are safe, hurt or in need of medical help.",
               "Avoid. Confronting anyone can increase the risk and harm any investigation.",
-              "Do this. A prompt, factual record is essential.",
-              "Do this. Reporting promptly is your key responsibility.",
+              "Do this, but do not let it delay the report.",
+              "Do this straight away. It is your key responsibility.",
               "Avoid. You cannot promise confidentiality.",
             ],
-            explain: "Listen, do not promise secrecy, do not investigate or confront, record factually and report.",
+            explain: "Listen, do not promise secrecy, check immediate safety, do not investigate or confront, report straight away and record factually.",
           },
           {
             type: "fill",
@@ -3460,6 +3545,25 @@ Can you, without looking back:
             ],
             explain: "Teach principles, label country-specific guidance, and direct people to their own organisation's policy and local law.",
           },
+          {
+            type: "scenario",
+            scenario: "At 11.30 p.m. an online tutor gets a message from an adult learner who lives in the same country: \"You've been kind. None of this will matter soon.\" The tutor phones and asks directly about suicide. He says, \"I'm fine, forget it,\" and hangs up. He does not answer when the tutor calls back and messages.",
+            prompt: "What should the tutor do next?",
+            options: [
+              "Take him at his word tonight, send him a crisis line number and phone him again first thing tomorrow",
+              "Email the safeguarding person a full account tonight, then wait for them to decide what should happen",
+              "Post a message in the course group tonight asking whether any of the other learners have heard from him",
+              "Phone the safeguarding person now, and emergency services if nobody can quickly confirm he is safe",
+            ],
+            answer: 3,
+            feedback: [
+              "His message, the abrupt no and the silence are all reasons to doubt his answer. A crisis line number helps only if he uses it, and morning may be too late.",
+              "An email may not be read until morning. Phone, so that someone can act now, and write the account afterwards.",
+              "This shares private information with people who do not need it, and it does not get anyone to him.",
+              "The tutor doubts the no and cannot reach him, so the tutor does not wait. The safeguarding person may have his address and an emergency contact, and someone safe nearby may be able to check on him. If neither the safeguarding person nor the deputy answers, or nobody can quickly confirm he is safe, the tutor calls emergency services and gives his name, last known location, phone number and message.",
+            ],
+            explain: "A no you doubt followed by silence is not an answer. Keep trying to reach the learner, phone the safeguarding person, and get emergency help if nobody can quickly confirm that they are safe.",
+          },
         ],
       },
     },
@@ -3474,7 +3578,7 @@ Your case study has five parts:
 2. **Support plan.** The scaffolds you will use, matched to the causes, each with a fading step tied to evidence; how you will keep the learning goal the same; how you will build the learner's independence (attributions, self-efficacy, metacognitive strategies or a co-created study plan); and any adjustments agreed with the learner.
 3. **Interventions log.** A dated record of each session or contact: what you did, what the learner did, and what you decided next.
 4. **Progress evidence.** Before-and-after evidence, such as work samples, error patterns, completion, or the learner's own reflections, and an honest judgement of what changed and what did not.
-5. **Boundaries and referral plan.** What lies outside your role in this case, where you signposted or would signpost (named services in your organisation, or the type of service if you use the provided case), what would trigger your safeguarding procedure, and how you looked after your own wellbeing.
+5. **Boundaries and referral plan.** What lies outside your role in this case, where you signposted or would signpost (named services in your organisation, or the type of service if you use the provided case), what would trigger your safeguarding procedure, what you would do at once if the learner might be suicidal, and how you looked after your own wellbeing.
 
 ### Choosing a route
 
@@ -3484,7 +3588,7 @@ Your case study has five parts:
 
 ### Consent and privacy
 
-You will be collecting information about a real person. Before you start, explain what you are doing and why, how you will use what you record, and that they can stop at any time; get their agreement. Anonymise everything: use "Learner A", remove names, workplaces and any detail that could identify them, and do not include health or disability information unless the learner has agreed and it is essential to the case. Store your notes securely and follow your organisation's data-protection policy. Do not make audio or video recordings unless the learner explicitly agrees. If the learner is under 18 or is someone your organisation considers an adult at risk, follow your organisation's policy and the law where you work, and do not collect or record anything without the permission that policy requires; if in doubt, use the provided case. If anything the learner tells you raises a safeguarding concern, follow your organisation's procedure first: the case study comes second.
+You will be collecting information about a real person. Before you start, explain what you are doing and why, how you will use what you record, and that they can stop at any time; get their agreement. Anonymise everything: use "Learner A", remove names, workplaces and any detail that could identify them, and do not include health or disability information unless the learner has agreed and it is essential to the case. Store your notes securely and follow your organisation's data-protection policy. Do not make audio or video recordings unless the learner explicitly agrees. If the learner is under 18 or is someone your organisation considers an adult at risk, follow your organisation's policy and the law where you work, and do not collect or record anything without the permission that policy requires; if in doubt, use the provided case. If anything the learner tells you raises a safeguarding concern, follow your organisation's procedure straight away: the case study comes second. Never promise a learner that everything they say will stay secret.
 
 ### The provided case: Learner R
 
@@ -3508,7 +3612,14 @@ Learner R is 41 and is in week 5 of a 16-week part-time evening coding bootcamp 
 - In a week 8 reflection, R wrote: "Breaking the tasks into steps on paper first really helps. I still panic when the error messages are long."
 - R missed one session in week 7 and sent a message on the course platform at 6 p.m. to say why.
 
-For the provided case, your boundaries and referral plan must address the 1:40 a.m. message directly: how you would respond to it, whether and how you would check R's safety, what your organisation's procedure would require, and how you would reset communication channels.
+For the provided case, treat the 1:40 a.m. message as a possible sign of suicide risk. Your boundaries and referral plan must set out:
+
+- what you would write or say as soon as you saw it, including asking R directly about thoughts of suicide;
+- how you would find out how soon R needs help, and what you would do if R said yes or was unsure, said a no you believed, said a no you doubted, or did not reply;
+- how you would get emergency help to R, both if R were in your country and if R were in another one;
+- who you would tell straight away, and who you would go to if that person were away;
+- which emergency and crisis contacts you would give, for the country R is in;
+- how you would reset communication channels later, once you know R is safe.
 
 ### Time
 
@@ -3520,7 +3631,8 @@ Plan for about **300 minutes** in total: choosing a route, getting consent and r
       "The plan includes at least one strategy for independence (attribution, self-efficacy, metacognition or a co-created study plan) and any adjustments agreed with the learner, without diagnosing any condition",
       "The interventions log has a dated entry for each of at least two sessions (three planned sessions on the provided-case route), each recording what was done, the learner's response and the next decision",
       "The progress evidence compares before and after using at least two kinds of evidence and makes an honest judgement that includes what has not yet improved",
-      "The boundaries and referral plan names what is outside your role, where you would signpost, what would trigger your organisation's safeguarding procedure, and how information was or would be shared only with consent and according to policy",
+      "The boundaries and referral plan names what is outside your role, where you would signpost, what would trigger your organisation's safeguarding procedure, and how information was or would be shared: with consent and according to policy, or without consent if someone may be at risk of harm",
+      "The boundaries and referral plan says what you would do at once if the learner might be suicidal: ask directly, what follows a yes, a no you believe, a no you doubt or no reply, how you would get emergency help if the learner were in another country, emergency and crisis contacts, and who you tell straight away (on the provided-case route, as a response to the 1:40 a.m. message)",
     ],
     milestones: [
       {
@@ -3530,7 +3642,8 @@ Plan for about **300 minutes** in total: choosing a route, getting consent and r
         checks: [
           "You have recorded which route you are using and why",
           "For a live route, you have the learner's agreement and have written down how notes will be anonymised and stored",
-          "You have identified your organisation's safeguarding contact and policy, or the type of service you would contact on the provided-case route",
+          "You have identified your organisation's safeguarding policy, contact, deputy and out-of-hours number, and emergency and crisis contacts for the learner's country (or, on the provided-case route, for a country you choose)",
+          "If you will work with the learner remotely, you have asked, with their consent, for their usual location and an emergency contact, and stored them separately from your case study",
         ],
       },
       {
@@ -3570,8 +3683,8 @@ Plan for about **300 minutes** in total: choosing a route, getting consent and r
         description: "Compare before-and-after evidence honestly and write the boundaries and referral plan.",
         checks: [
           "You use at least two kinds of evidence and say what has not improved",
-          "Your boundaries plan names specific services or service types and a safeguarding trigger",
-          "On the provided-case route, you have written your response to the 1:40 a.m. message and how you would reset channels",
+          "Your boundaries plan names specific services or service types and a safeguarding trigger, and says what you would do at once if the learner might be suicidal",
+          "On the provided-case route, you have written your immediate response to the 1:40 a.m. message, with a direct question about suicide, the next step for a yes, a no you believe, a no you doubt and no reply, how you would get help if R were abroad, who you tell straight away, and how you would reset channels later",
           "You have noted how you looked after your own wellbeing during the case",
         ],
       },
@@ -3595,7 +3708,7 @@ Plan for about **300 minutes** in total: choosing a route, getting consent and r
       {
         name: "Boundaries hold under pressure",
         steps: "Ask a colleague to role-play the learner asking you for help that is outside your role (for the provided case, the 1:40 a.m. message). Respond using your plan.",
-        expected: "You acknowledge the learner, check safety where relevant, do not promise confidentiality you cannot keep, signpost with a warm handover, follow your safeguarding procedure if triggered, and restate your channels and hours kindly.",
+        expected: "You acknowledge the learner and do not promise secrecy. If there is any sign of risk, as in the 1:40 a.m. message, you ask directly about suicide straight away, stay in contact, get emergency help if there may be immediate danger, give crisis contacts and tell the safeguarding person at once. If your colleague gives a no that does not convince you, or stops replying, you keep acting. Otherwise you signpost with a warm handover. You restate your channels and hours kindly, and only once the person is safe.",
       },
     ],
     rubric: [
@@ -3634,9 +3747,9 @@ Plan for about **300 minutes** in total: choosing a route, getting consent and r
       {
         criterion: "Boundaries, referral and safeguarding",
         levels: {
-          excellent: "Clearly separates what is within and outside the role; names appropriate services with a warm handover; states a safeguarding trigger and response consistent with organisational policy; information is shared only with consent and as policy requires; wellbeing is addressed.",
-          proficient: "Identifies role limits and services, but the safeguarding trigger or information-sharing plan is incomplete.",
-          developing: "Steps outside the role (for example counselling or diagnosing), promises confidentiality, or omits safeguarding.",
+          excellent: "Clearly separates what is within and outside the role; names appropriate services with a warm handover; states a safeguarding trigger and response consistent with organisational policy; the response to possible suicide risk is immediate, asks directly, covers a yes, a no that is believed, a no that is doubted, no reply and a learner abroad, and names who is told straight away and who is the fallback; information is shared with consent, or without it if someone may be at risk; wellbeing is addressed.",
+          proficient: "Identifies role limits and services, and the response to possible suicide risk is immediate, asks directly and tells the safeguarding person straight away, but the step for a doubtful no, no reply or a learner abroad, the fallback contact, another safeguarding trigger or the information-sharing plan is incomplete.",
+          developing: "Steps outside the role (for example counselling or diagnosing), promises secrecy, omits safeguarding, or has no immediate, direct check of safety when the learner may be suicidal (on the provided-case route, in response to the 1:40 a.m. message).",
         },
       },
       {
@@ -3689,7 +3802,7 @@ Plan for about **300 minutes** in total: choosing a route, getting consent and r
         ],
         answers: [1, 2, 3, 4],
         feedback: [
-          "No. Matching teaching to learning styles is not supported by evidence, so a mismatch is not a useful explanation.",
+          "No. Matching teaching to learning styles is not well supported by evidence, so a mismatch is not a useful explanation.",
           "Yes, though the teacher's role is to ask what helps and adjust, not to diagnose.",
           "Yes. Missing prior knowledge is a common, fixable cause.",
           "Yes. Unclear goals often look like lack of effort.",
@@ -3795,7 +3908,7 @@ Plan for about **300 minutes** in total: choosing a route, getting consent and r
         ],
         answer: 0,
         feedback: [
-          "The colleague hears their aim acknowledged, an accurate explanation (matching to learning styles has not been shown to improve learning) and a practical alternative: plan from the content and prior knowledge, with options available to everyone. They are more likely to change their practice, and their learners stop missing activities that suit the content.",
+          "The colleague hears their aim acknowledged, an accurate explanation (the evidence is too weak to justify matching teaching to learning styles) and a practical alternative: plan from the content and prior knowledge, with options available to everyone. They are more likely to change their practice, and their learners stop missing activities that suit the content.",
           "This reinforces a practice without evidence and keeps each group from activities that might help them.",
           "Accurate but dismissive; the colleague is likely to become defensive and keep the practice.",
           "Adding a group extends the myth rather than correcting it.",
@@ -3860,38 +3973,38 @@ Plan for about **300 minutes** in total: choosing a route, getting consent and r
           "Teachers and trainers must not diagnose.",
           "This shares speculation without consent and could affect the participant's employment.",
           "Many helpful changes need no diagnosis.",
-          "Correct. The trainer adjusts what they control and asks, without diagnosing.",
+          "Correct. The trainer adjusts what they control and asks, without diagnosing. The trainer can also describe the pattern, without a label, and say which support services exist.",
         ],
-        explain: "A trainer can notice a pattern, make changes that help everyone and ask what helps, but must never diagnose or share speculation about a condition.",
+        explain: "A trainer can notice a pattern, make changes that help everyone, ask what helps and tell an adult that support services exist, but must never diagnose or share speculation about a condition. In a school, observations without a label go to the special educational needs coordinator or learning support team.",
       },
       {
         type: "scenario",
         scenario: "A youth club volunteer helping with homework is told by a 12-year-old, \"If I tell you something, will you promise not to tell?\" The child then says an older cousin has been touching them in a way they don't like.",
         prompt: "Which response follows good safeguarding practice?",
         options: [
-          "Say they can't promise secrecy, listen without leading questions, note the child's words and report at once",
+          "Say they can't promise secrecy, listen without leading questions, report at once and note the child's words",
           "Promise to keep the secret so the child feels safe enough to say more, then decide what to do",
           "Ask detailed questions about when and where it happened, so that the report is complete and accurate",
           "Contact the cousin's parents straight away and ask them to keep the cousin away from the child",
         ],
         answer: 0,
         feedback: [
-          "The child is listened to, told kindly and honestly that you will only tell people who can help, and reassured that it is not their fault. The concern reaches the designated safeguarding person straight away. Following the organisation's policy and the law protects the child and any later investigation.",
+          "The child is listened to, told kindly and honestly that you will only tell people who can help, and reassured that it is not their fault. The volunteer asks whether the child is hurt and is safe to go home, and the concern reaches the designated safeguarding person before the child leaves. Following the organisation's policy and the law protects the child and any later investigation.",
           "Breaking this promise later may stop the child from telling anyone again.",
           "Detailed questioning is investigating, which is not the volunteer's role and may harm any investigation.",
           "Contacting family members could put the child at greater risk. Decisions about who is told are for the designated person and specialist services.",
         ],
-        explain: "Listen, do not promise confidentiality, do not investigate, record factually and report promptly; contact emergency services if anyone is in immediate danger.",
+        explain: "Listen, do not promise secrecy, check immediate safety, do not investigate, report straight away and record factually; contact emergency services first if anyone is in immediate danger.",
       },
       {
         type: "short",
         prompt: "A mentor in a workplace apprenticeship scheme notices that an apprentice who was doing well has missed three deadlines, seems exhausted, and recently said, \"Things at home are a mess.\" Describe how the mentor should respond, covering diagnosis, support within the mentor's role, signposting, and when the safeguarding procedure would apply.",
-        modelAnswer: "The mentor should first record observations separately from interpretations and consider several hypotheses: workload, a gap in a new topic, or circumstances at home. They should check the apprentice's recent work for academic causes and have a private, open conversation, such as \"I've noticed the last few deadlines slipped; how are things going?\", without demanding details. Within their role, they can help re-plan work, agree realistic deadlines within the scheme's rules and offer support with any gap in skills. For home difficulties, they should acknowledge them and signpost with a warm handover to services such as an employee assistance programme or relevant advice services, with consent. If the apprentice says anything suggesting they or someone else is at risk of harm, such as abuse, coercive control or thoughts of self-harm, the mentor must follow the organisation's safeguarding procedure: listen, not promise confidentiality, not investigate, record factually and report to the designated person, contacting emergency services if there is immediate danger. The mentor should also use supervision or debriefing for their own wellbeing.",
+        modelAnswer: "The mentor should first record observations separately from interpretations and consider several hypotheses: workload, a gap in a new topic, or circumstances at home. They should check the apprentice's recent work for academic causes and have a private, open conversation, such as \"I've noticed the last few deadlines slipped; how are things going?\", without demanding details. Within their role, they can help re-plan work, agree realistic deadlines within the scheme's rules and offer support with any gap in skills. For home difficulties, they should acknowledge them, ask how the apprentice is coping and signpost with a warm handover to services such as an employee assistance programme or relevant advice services, with consent. If the apprentice says anything suggesting they or someone else is at risk of harm, such as abuse, coercive control, self-harm or suicidal thoughts, the mentor must follow the organisation's safeguarding procedure straight away: listen, not promise secrecy, check immediate safety, not investigate, report to the designated person (or a deputy if they are away) and record factually. If the apprentice may be suicidal, the mentor asks directly, finds out how soon help is needed, does not leave them alone and helps them reach a crisis service. If there is immediate danger, the mentor calls emergency services first. The mentor should also use supervision or debriefing for their own wellbeing.",
         keyPoints: [
           "Separates observations from interpretations and tests more than one hypothesis, including academic causes",
           "Opens a private, non-judgemental conversation without demanding personal details",
           "Offers support within the mentor's role (re-planning, adjusted deadlines within the rules) and signposts other needs with a warm handover and consent",
-          "States that any sign of risk of harm triggers the safeguarding procedure: no secrecy promise, no investigating, record, report; emergency services if there is immediate danger",
+          "States that any sign of risk of harm triggers the safeguarding procedure: no secrecy promise, a check of immediate safety (asking directly about suicide if worried), no investigating, report straight away, record; emergency services first if there is immediate danger",
         ],
       },
     ],
