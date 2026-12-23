@@ -3,6 +3,7 @@ import { $, $$, esc, icon, toast } from "../../core/dom.js";
 import { CATALOG_BY_ID, loadCourse, CourseNotFound } from "../../data/loader.js";
 import { courseProgress, certificateStatus, guestCanOpen, noteCompletion } from "../../core/progress.js";
 import { sequenceAround, finalUnlocked } from "../../core/roadmap.js";
+import { professionalNotice } from "../../data/professional-notice.js";
 import { bloom } from "../../components/bloom.js";
 import { loadReader, saveReader, perFrame, readerPanelHtml } from "./reader.js";
 import * as account from "../../services/account.js";
@@ -119,7 +120,7 @@ export function shell(main, course, cstate, current, centre, side, guest = false
     </div>
     <div class="learn-grid">
       <aside class="learn-nav" id="learn-contents" aria-label="Course curriculum"><div class="dock"><div class="drawer-head"><strong>Contents</strong><button class="icon-btn" type="button" data-close aria-label="Close contents">${icon.close}</button></div><div id="learn-nav">${curriculum(course, cstate, current, guest)}</div></div></aside>
-      <article class="learn-main">${centre}</article>
+      <article class="learn-main">${centre}${professionalNotice(course.school)}</article>
       ${side ? `<div class="learn-rail" data-rail></div><aside class="learn-side" id="learn-side" aria-label="Lesson tools"><div class="dock"><div class="drawer-head"><strong>Notes and resources</strong><button class="icon-btn" type="button" data-close aria-label="Close notes and resources">${icon.close}</button></div>${side}</div></aside>` : ""}
     </div>
     <nav class="learn-foot" aria-label="Lesson controls">

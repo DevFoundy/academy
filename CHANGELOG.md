@@ -23,6 +23,7 @@ Existing progress, notes, bookmarks and certificates carry over. No lesson, cour
 - The mascot companion and profile customisation. Photos stay on the device.
 - Certificates list each requirement and what was observed.
 - Headless browser tests in `tests/e2e`.
+- A note from the founder on entering Professional Development, once per browsing session, with a "Don't show this again" choice. A short permanent notice stays on those courses' pages and lessons, and the About page explains it.
 
 ### Fixed
 
