@@ -248,7 +248,7 @@ integrationCount(5, 8, true);  // 13
 
 Interoperability is also not the same as integration. Integration is making two particular systems work together. Interoperability is designing them so that *any* conforming partner works, which is a stronger and more valuable property.
 
-## Real-world application
+## Where you will meet this: an LMS migration
 
 The moment interoperability is tested is usually a migration. An institution moving from one LMS to another discovers which courses were built with standard packages (they import), which used proprietary quiz formats (they need conversion), and which third-party tools used a standard launch (they reconnect with a new registration) or a bespoke plug-in (they must be rebuilt). Teams who asked interoperability questions at procurement time find migrations far cheaper. Module 7 turns those questions into a checklist.
 
@@ -333,17 +333,17 @@ Standards are not only an IT concern. When a learner transfers between programme
               scenario: "A vendor's datasheet says \"Fully LTI compliant\". Your college needs the tool to send grades back to the LMS gradebook.",
               prompt: "What is the best next step?",
               options: [
-                "Accept the claim, because LTI compliance includes grade passback",
-                "Ask which LTI version and which services the tool supports, and ask for certification evidence or a test launch",
-                "Reject the tool, because datasheet claims are always false",
-                "Build a custom grade connector to be safe",
+                "Accept the claim, because grade passback is part of LTI compliance",
+                "Ask which LTI version and services it supports, and ask for evidence or a test launch",
+                "Reject the tool, because a datasheet claim is not evidence of anything",
+                "Build a custom grade connector first, so the project does not depend on the vendor's LTI support",
               ],
               answer: 1,
               feedback: [
-                "Grade passback is a separate service (Assignment and Grade Services) that a tool may not implement.",
-                "Correct: compliance claims need a version, the specific services and evidence.",
-                "Claims are often true but incomplete; verify rather than dismiss.",
-                "Building custom code before checking the standard route throws away the benefit of the standard.",
+                "Grade passback is a separate service (Assignment and Grade Services) that a tool may not implement, so \"LTI compliant\" does not promise it.",
+                "Correct: compliance claims need a version, the specific services and evidence such as certification or a test launch.",
+                "Claims are often true but incomplete; the right response is to verify the version and services, not to dismiss the tool.",
+                "Building custom code before checking the standard route throws away the benefit of the standard and adds a connector you must maintain.",
               ],
               explain: "Standards have versions and optional parts. Always ask which ones, and test.",
             },
@@ -399,7 +399,7 @@ Amara (synthetic, \`learner-0042\`) is enrolled in Biology 101. Her enrolment ar
 
 xAPI and Caliper both describe learning activity as JSON. They come from different organisations and use different models: xAPI statements are built around actor, verb and object, while Caliper events are typed by profile (such as Assessment or Media) and serialised as JSON-LD. A platform may support one, both or neither. This course's sibling, [Learning Event Data Models](#/course/learning-event-data-models), covers both models in depth; here you only need to know where they sit on the map.
 
-:::warning Common mistake
+:::warning One standard does not replace another
 xAPI does not replace LTI, and LTI does not replace SCORM. They solve different problems. xAPI records *what happened*; it does not launch a tool securely or package content. LTI launches a tool and passes identity; it does not package content for offline import. Choosing one standard "instead of" another usually means you have misread which arrow you are trying to draw.
 :::
 
@@ -545,7 +545,7 @@ const needs = [
 
 The LMS "supports SCORM", yet the package you need is SCORM 2004 4th Edition. It "supports QTI", but you never asked for QTI. And it does not mention OneRoster at all. Writing needs as standard–version pairs exposes both kinds of gap.
 
-:::warning Common mistake
+:::warning Versions are not minimums
 Treating a version as a minimum ("supports 1.2, so it supports later versions") is wrong for most learning standards. A SCORM 1.2 runtime does not expose the SCORM 2004 API at all, and a QTI 2.1 importer cannot read QTI 3 XML. Unless a specification promises backward compatibility, compare versions exactly.
 :::
 
@@ -624,17 +624,17 @@ Interoperability requirements in a procurement document should name the standard
               type: "single",
               prompt: "An LMS supports SCORM 1.2 only. What happens when you upload a SCORM 2004 package that looks for API_1484_11?",
               options: [
-                "The LMS automatically translates the calls to SCORM 1.2",
-                "It works, because 2004 is backward compatible with 1.2",
+                "The LMS automatically translates the 2004 calls into their SCORM 1.2 equivalents",
+                "It works, because SCORM 2004 is backward compatible with 1.2",
                 "The package is rejected because SCORM 2004 has no manifest",
-                "The content cannot find the 2004 API, so tracking fails even if the pages display",
+                "The content cannot find the 2004 API, so nothing is tracked",
               ],
               answer: 3,
               feedback: [
                 "Some products add translation layers, but the standard does not require one; you cannot assume it.",
-                "Versions of SCORM are not backward compatible at the API level.",
-                "Both SCORM 1.2 and 2004 packages have an imsmanifest.xml.",
-                "Correct: the versions use different API objects and functions, so the content finds nothing to talk to.",
+                "Versions of SCORM are not backward compatible at the API level: 2004 uses a different object and different function names.",
+                "Both SCORM 1.2 and 2004 packages have an imsmanifest.xml, so a missing manifest is not the issue.",
+                "Correct: the versions use different API objects and functions, so the content finds nothing to talk to, even if its pages display.",
               ],
               explain: "SCORM 1.2 and 2004 expose different API objects, so version mismatches break tracking.",
             },
@@ -660,17 +660,17 @@ Interoperability requirements in a procurement document should name the standard
             type: "single",
             prompt: "Which statement best describes interoperability, as distinct from integration?",
             options: [
-              "Designing systems so that any conforming partner works, not only one specific pair",
-              "Exporting data to a spreadsheet",
-              "Writing a custom connector between two systems",
-              "Buying all products from one vendor so they work together",
+              "Any conforming partner works, not only one specific pair",
+              "Exporting data to a spreadsheet that every system can open",
+              "Writing a custom connector so that two specific systems exchange data",
+              "Buying all products from one vendor's suite so that they work together",
             ],
             answer: 0,
             feedback: [
               "Correct: interoperability is a property that holds for any conforming partner.",
-              "A spreadsheet export may help portability but is not a shared standard.",
-              "That is integration of one specific pair.",
-              "Single-vendor suites can work together without being interoperable with anything else.",
+              "A spreadsheet export may help portability, but nothing standard defines what its columns mean, so each import is still custom work.",
+              "That is integration: it connects one specific pair and must be rebuilt for every new partner.",
+              "Single-vendor suites can work together without being interoperable with anything outside the suite.",
             ],
             explain: "Interoperability means any conforming partner works; integration connects one pair.",
           },
@@ -687,14 +687,16 @@ Interoperability requirements in a procurement document should name the standard
               "Which conformance level or certification does it hold?",
               "Can it import, export, author or deliver, or only some of these?",
               "Which QTI version?",
-              "What colour is the product's logo?",
+              "Does it store items as XML files?",
+              "Is QTI listed on the product's datasheet?",
             ],
             answers: [0, 1, 2],
             feedback: [
-              "Yes: QTI 3 conformance has Basic and Advanced levels.",
+              "Yes: QTI 3 conformance has Basic and Advanced levels, and certification is independent evidence.",
               "Yes: support for one role does not imply the others.",
               "Yes: QTI 2.x and 3.0 use different XML element names.",
-              "No: branding has nothing to do with interoperability.",
+              "No: every QTI version is XML, so the answer tells you nothing about which version, role or level is supported.",
+              "No: the datasheet is the claim you are checking, so it cannot also be the evidence.",
             ],
             explain: "Version, role and conformance level together define what support really means.",
           },
@@ -702,10 +704,15 @@ Interoperability requirements in a procurement document should name the standard
             type: "scenario",
             scenario: "A school district wants every learning tool to know which pupils are in which class, using data from the student information system, without teachers typing lists.",
             prompt: "Which standard addresses this most directly?",
-            options: ["QTI", "OneRoster", "SCORM", "xAPI"],
+            options: [
+              "Common Cartridge",
+              "OneRoster",
+              "SCORM",
+              "xAPI",
+            ],
             answer: 1,
             feedback: [
-              "QTI exchanges assessment items and tests.",
+              "Common Cartridge packages course content for import; it carries no class membership.",
               "Correct: OneRoster exchanges rosters between a SIS and learning platforms.",
               "SCORM packages and tracks content; it does not deliver rosters.",
               "xAPI records activity; it does not define class membership.",
@@ -714,7 +721,7 @@ Interoperability requirements in a procurement document should name the standard
           },
           {
             type: "order",
-            prompt: "Put the layers of a typical specification in order, from the most abstract to the most concrete use.",
+            prompt: "Put the layers of a specification in the order a specification typically defines them, from the most abstract to the most concrete.",
             items: [
               "Information or data model (what things exist and what fields mean)",
               "Binding (how the model is written: XML, JSON, CSV)",
@@ -754,7 +761,7 @@ Interoperability requirements in a procurement document should name the standard
 
 ## The package
 
-A SCORM package is a zip file, which the specification calls a Package Interchange File (PIF). At its root sits one file that the LMS reads first: **\`imsmanifest.xml\`**. If the manifest is not at the root, the LMS will not find it. Everything else (HTML, JavaScript, images, media) can live in folders.
+A SCORM package is a zip file, which the specification calls a Package Interchange File (PIF). At its root sits one file that the LMS reads first: the manifest, \`imsmanifest.xml\`. If the manifest is not at the root, the LMS will not find it. Everything else (HTML, JavaScript, images, media) can live in folders.
 
 The manifest has two halves that you must keep apart in your head:
 
@@ -815,7 +822,7 @@ The SCORM type attribute says whether a resource is a **SCO** (Sharable Content 
 
 The attribute's spelling changed between versions: SCORM 1.2 uses \`adlcp:scormtype\` (all lower case) and SCORM 2004 uses \`adlcp:scormType\`. A parser that only looks for one spelling will misread the other version's packages.
 
-:::warning Common mistake
+:::warning Not everything is a SCO
 Marking every resource as a SCO "to be safe" causes problems. The LMS will wait for a SCO to call the API, and if the page never does, the learner's attempt can sit at "not attempted" or "incomplete" for ever. Mark static content as an asset.
 :::
 
@@ -834,7 +841,7 @@ In production you parse the XML with a proper parser. Once parsed, the useful st
 }
 \`\`\`
 
-## Real-world application
+## Reading an import error
 
 LMS import errors are often manifest errors: an \`identifierref\` that points at a resource that does not exist, a \`default\` organization that is misspelled, or an \`href\` to a file that is not in the zip. Checking these before upload, in a build pipeline or a pre-flight script, saves a support ticket for every course you publish. The exercise below builds the core of such a check.`,
           keyTerms: [
@@ -925,12 +932,12 @@ LMS import errors are often manifest errors: an \`identifierref\` that points at
               options: [
                 "The item's title matches the file name",
                 "The organization's default attribute names the launch file",
-                "The item's identifierref matches a resource's identifier, and the resource's href is the launch file",
+                "The item's identifierref matches a resource's identifier, whose href is the launch file",
                 "The order of items matches the order of files in the zip",
               ],
               answer: 2,
               feedback: [
-                "Titles are for display; they are never used to find files.",
+                "Titles are for display; the LMS does not use them to find files.",
                 "The default attribute names an organization, not a file.",
                 "Correct: identifierref points to a resource, and the resource names its launch file in href.",
                 "Zip order is irrelevant; the manifest defines all relationships.",
@@ -945,6 +952,7 @@ LMS import errors are often manifest errors: an \`identifierref\` that points at
                 "A shared stylesheet used by every page",
                 "A static glossary page that never calls the API",
                 "An interactive quiz page that reports a score to the LMS",
+                "A reading page that saves the learner's place with lesson_location",
               ],
               answers: [0, 1, 2],
               feedback: [
@@ -952,6 +960,7 @@ LMS import errors are often manifest errors: an \`identifierref\` that points at
                 "Yes: shared support files are assets, often referenced through dependency elements.",
                 "Yes: content that never calls the API is an asset.",
                 "No: a page that reports a score communicates with the LMS, so it is a SCO.",
+                "No: saving a bookmark means calling LMSSetValue, so the page communicates with the LMS and is a SCO.",
               ],
               explain: "Only resources that communicate with the LMS through the runtime API are SCOs.",
             },
@@ -1036,11 +1045,11 @@ The classic code above would miss this: it checks \`F.opener\`, and an iframe ha
 
 Browsers apply the **same-origin policy**: a script can only read properties of another window if both share the same scheme, host and port. If the LMS is on \`lms.college.example\` and the content is served from \`cdn.publisher.example\`, reading \`window.parent.API_1484_11\` throws a security error, even though the frames are nested correctly.
 
-:::warning Common mistake
+:::warning CORS will not fix this
 Teams sometimes try to fix this with CORS headers. CORS controls HTTP requests made with \`fetch\` or \`XMLHttpRequest\`; it does not allow scripts to reach into another origin's window objects. The usual remedies are to host the content on the LMS's origin, or to use a proxy or bridge approach that relays calls with \`postMessage\`. Both are outside the SCORM specification, so test them carefully.
 :::
 
-## Real-world application
+## When a course plays but does not track
 
 When a SCORM course "plays but does not track", work through the discovery chain: is the content launched in a frame or a pop-up? Is the content on the same origin as the LMS? Is it looking for the right object name for its version? Most tracking failures are found in those three questions, long before you need to read the data model.`,
           keyTerms: [
@@ -1118,14 +1127,14 @@ When a SCORM course "plays but does not track", work through the discovery chain
               prompt: "What is the most likely cause?",
               options: [
                 "The manifest is missing, so the LMS cannot display the course",
-                "The content should be using the 1.2 object name API",
+                "The content should search for the 1.2 object named API rather than API_1484_11",
                 "SCORM 2004 does not support frames",
-                "The same-origin policy stops the content from reading the API object on the LMS window",
+                "The same-origin policy stops the content reading the LMS window's API object",
               ],
               answer: 3,
               feedback: [
                 "The course displays, so the LMS read the manifest and launched it.",
-                "A 2004 course must use API_1484_11; switching names would not help.",
+                "A 2004 course must use API_1484_11; switching to the 1.2 name would not get past the origin problem either.",
                 "SCORM content is commonly launched in frames.",
                 "Correct: scripts cannot access another origin's window properties, so discovery fails.",
               ],
@@ -1301,14 +1310,14 @@ function createScorm12Api(data) {
     },
     LMSGetValue: function (el) {
       if (state !== "running") return fail("301", "");
-      const access = ACCESS[el];
+      const access = Object.hasOwn(ACCESS, el) ? ACCESS[el] : undefined;
       if (!access) return fail("201", "");
       if (access === "w") return fail("404", "");
       return ok(values[el] === undefined ? "" : String(values[el]));
     },
     LMSSetValue: function (el, v) {
       if (state !== "running") return fail("301", "false");
-      const access = ACCESS[el];
+      const access = Object.hasOwn(ACCESS, el) ? ACCESS[el] : undefined;
       if (!access) return fail("201", "false");
       if (access === "r") return fail("403", "false");
       if (el === "cmi.core.lesson_status" && STATUSES.indexOf(String(v)) === -1) return fail("405", "false");
@@ -1339,6 +1348,10 @@ function createScorm12Api(data) {
               {
                 name: "double initialise gives 101 and calls after finish give 301",
                 check: "(function(){ const a=createScorm12Api({}); a.LMSInitialize(''); const d=a.LMSInitialize(''); const e=a.LMSGetLastError(); a.LMSFinish(''); const s=a.LMSSetValue('cmi.core.lesson_location','p1'); return d==='false' && e==='101' && s==='false' && a.LMSGetLastError()==='301'; })()",
+              },
+              {
+                name: "inherited names such as constructor are unknown elements (201), not data",
+                check: "(function(){ const a=createScorm12Api({}); a.LMSInitialize(''); const g=a.LMSGetValue('constructor'); const e1=a.LMSGetLastError(); const s=a.LMSSetValue('__proto__','x'); const e2=a.LMSGetLastError(); return g==='' && e1==='201' && s==='false' && e2==='201'; })()",
               },
               {
                 name: "access rules: 403 read-only, 404 write-only, 201 unknown",
@@ -1374,17 +1387,17 @@ api.LMSFinish("");`,
               type: "single",
               prompt: "A SCORM 1.2 learner finished every page but failed the final quiz. Which single lesson_status value can record both facts?",
               options: [
-                "None: 1.2 has one status field, so \"failed\" records mastery but cannot also record completion separately",
-                "\"completed\"",
-                "\"browsed\"",
-                "\"incomplete\"",
+                "None: one 1.2 status field cannot record both facts",
+                "\"failed\", because a failure implies the learner finished",
+                "\"completed\", because completion matters more than the score",
+                "\"incomplete\", because the quiz was not passed",
               ],
               answer: 0,
               feedback: [
                 "Correct: SCORM 1.2 merges completion and success into one field, which is why 2004 splits them.",
-                "\"completed\" hides the failure.",
-                "\"browsed\" describes browse mode, not a failed attempt.",
-                "\"incomplete\" is untrue: the learner finished every page.",
+                "\"failed\" records the mastery result, but a learner can fail without finishing, so it does not also record completion.",
+                "\"completed\" hides the failure, which the LMS then cannot report.",
+                "\"incomplete\" is untrue: the learner finished every page, and incomplete describes progress, not the quiz result.",
               ],
               explain: "SCORM 1.2's single lesson_status cannot express completion and success independently.",
             },
@@ -1469,16 +1482,16 @@ api.LMSFinish("");`,
             scenario: "A SCORM package imports successfully, but one menu item shows \"not attempted\" for ever. The item's resource is a static HTML page that never calls the API, and it is marked adlcp:scormType=\"sco\".",
             prompt: "What is the best fix?",
             options: [
-              "Rename the item's title",
-              "Move the manifest into the page's folder",
-              "Mark the resource as an asset, because it does not communicate with the LMS",
+              "Rename the item's title so the LMS matches it to the page",
+              "Move the manifest into the page's folder so the LMS can find the page",
+              "Mark the resource as an asset, since it never calls the API",
               "Add more files to the resource",
             ],
             answer: 2,
             feedback: [
-              "Titles are only for display.",
-              "The manifest must stay at the root.",
-              "Correct: content that never calls the API should be an asset.",
+              "Titles are only for display; the LMS links items to resources by identifier.",
+              "The manifest must stay at the root of the package, and the LMS already found the page.",
+              "Correct: the LMS waits for a SCO to report status, so content that never calls the API should be an asset.",
               "Extra files do not make the page call the API.",
             ],
             explain: "SCOs are expected to communicate. A static page should be an asset.",
@@ -1489,12 +1502,11 @@ api.LMSFinish("");`,
             items: [
               "Find the API object by searching parent windows, then the opener",
               "LMSInitialize(\"\")",
-              "LMSGetValue(\"cmi.core.lesson_location\") to resume",
-              "LMSSetValue(\"cmi.core.lesson_status\", \"passed\")",
+              "Read and write data model values, such as the resume point and lesson_status",
               "LMSCommit(\"\")",
               "LMSFinish(\"\")",
             ],
-            explain: "Discovery comes first, then initialise, read and write during the session, commit, and finish once.",
+            explain: "Discovery comes first, then initialise, read and write values during the session, commit, and finish once. Reads and writes can happen in any order among themselves, so they are one step here.",
           },
         ],
       },
@@ -1600,7 +1612,7 @@ The code checks for the API and for a successful \`Initialize\`, and it reads \`
 Calling \`Terminate\` from the page's \`unload\` handler and also from a "Finish" button produces error 113 on the second call. Worse, some content calls \`Initialize\` again after reloading a page inside the same launch and gets 104. Keep one flag in your content for "already terminated", and call \`Terminate\` exactly once.
 :::
 
-## Real-world application
+## Reading an API call log
 
 LMS support teams triage tracking problems from logs of API calls. A log that shows \`SetValue\` returning \`"false"\` with error 132 tells you the content wrote data before initialising, which is a content bug. Error 406 on \`cmi.completion_status\` tells you the content used a 1.2 value such as \`"passed"\` in a 2004 element, which is a version mix-up. Your mock in the exercise produces the same codes, so you can write tests that catch these bugs before release.`,
           keyTerms: [
@@ -1692,7 +1704,7 @@ function createScorm2004Api(data) {
     GetValue: function (el) {
       if (state === "not-initialized") return fail("122", "");
       if (state === "terminated") return fail("123", "");
-      const access = ACCESS[el];
+      const access = Object.hasOwn(ACCESS, el) ? ACCESS[el] : undefined;
       if (!access) return fail("401", "");
       if (access === "w") return fail("405", "");
       if (values[el] === undefined) return fail("403", "");
@@ -1701,7 +1713,7 @@ function createScorm2004Api(data) {
     SetValue: function (el, v) {
       if (state === "not-initialized") return fail("132", "false");
       if (state === "terminated") return fail("133", "false");
-      const access = ACCESS[el];
+      const access = Object.hasOwn(ACCESS, el) ? ACCESS[el] : undefined;
       if (!access) return fail("401", "false");
       if (access === "r") return fail("404", "false");
       const value = String(v);
@@ -1740,6 +1752,10 @@ function createScorm2004Api(data) {
                 check: "(function(){ const a=createScorm2004Api({'cmi.learner_id':'learner-0042'}); return a.Initialize('')==='true' && a.GetValue('cmi.learner_id')==='learner-0042' && a.GetValue('cmi.completion_status')==='unknown' && a.SetValue('cmi.score.scaled',0.85)==='true' && a.GetValue('cmi.score.scaled')==='0.85' && a.SetValue('cmi.success_status','passed')==='true' && a.Commit('')==='true' && a.Terminate('')==='true' && a.GetLastError()==='0'; })()",
               },
               {
+                name: "inherited names such as toString are undefined elements (401), not data",
+                check: "(function(){ const a=createScorm2004Api({}); a.Initialize(''); const g=a.GetValue('toString'); const e1=a.GetLastError(); const s=a.SetValue('constructor','x'); const e2=a.GetLastError(); return g==='' && e1==='401' && s==='false' && e2==='401'; })()",
+              },
+              {
                 name: "data model errors: 401, 403, 404, 405",
                 check: "(function(){ const a=createScorm2004Api({}); a.Initialize(''); const codes=[]; a.GetValue('cmi.completionstatus'); codes.push(a.GetLastError()); const loc=a.GetValue('cmi.location'); codes.push(a.GetLastError()); a.SetValue('cmi.learner_id','x'); codes.push(a.GetLastError()); a.GetValue('cmi.exit'); codes.push(a.GetLastError()); return codes.join(',')==='401,403,404,405' && loc===''; })()",
               },
@@ -1761,14 +1777,14 @@ function createScorm2004Api(data) {
               options: [
                 "\"false\", with error \"112\" (Termination Before Initialization)",
                 "\"false\", with error \"104\" (Content Instance Terminated)",
-                "\"true\", because Terminate can be repeated",
-                "\"false\", with GetLastError() returning \"113\" (Termination After Termination)",
+                "\"true\", because a repeated Terminate is ignored once data is saved",
+                "\"false\", with error \"113\" (Termination After Termination)",
               ],
               answer: 3,
               feedback: [
                 "112 is for terminating before Initialize was ever called.",
                 "104 is returned when Initialize is called after termination.",
-                "The state machine does not allow terminating twice.",
+                "The state machine does not allow terminating twice, whether or not data was saved.",
                 "Correct: a second Terminate after termination gives 113.",
               ],
               explain: "SCORM 2004 distinguishes terminating before initialisation (112) from terminating twice (113).",
@@ -1779,14 +1795,14 @@ function createScorm2004Api(data) {
               options: [
                 "406 Data Model Element Type Mismatch",
                 "401 Undefined Data Model Element",
-                "0 No Error",
+                "407 Data Model Element Value Out Of Range",
                 "404 Data Model Element Is Read Only",
               ],
               answer: 0,
               feedback: [
                 "Correct: \"passed\" is not in completion_status's vocabulary; in 2004 it belongs in success_status.",
                 "The element exists, so it is not undefined.",
-                "The value is invalid, so the call fails.",
+                "407 is for a number outside an element's allowed range; a word outside the vocabulary is a type mismatch.",
                 "completion_status is read/write.",
               ],
               explain: "Vocabulary violations are type mismatches (406).",
@@ -1863,6 +1879,15 @@ The \`browsed\` row has no direct equivalent: SCORM 2004 handles browsing throug
 :::example Worked example: one migrated record
 A synthetic 1.2 record for \`learner-0107\` has \`lesson_status = "failed"\`, \`raw = "54"\`, \`min = "0"\`, \`max = "90"\`. Applying the table and the scaling rule gives \`completion_status = "completed"\`, \`success_status = "failed"\` and \`scaled = 0.6\`. A report that previously showed "failed" can now also say the learner finished the module, which is the information an instructor needs to plan support.
 :::
+
+## Interactions and objectives
+
+Status and score summarise a whole SCO. Two indexed collections hold the detail, and both change between versions.
+
+- **Interactions** record individual responses, such as one quiz question. Each entry is written at an index, for example \`cmi.interactions.0.id\` and \`cmi.interactions.0.type\`. Content reads \`cmi.interactions._count\` to find the next free index. In SCORM 1.2 the entries are write-only (only \`_count\` can be read), the response is \`cmi.interactions.n.student_response\`, the time is a time of day in \`cmi.interactions.n.time\`, and a wrong answer has the result \`wrong\`. SCORM 2004 makes the entries readable, renames the response to \`learner_response\`, records a full date and time in \`timestamp\`, and uses \`incorrect\` instead of \`wrong\`.
+- **Objectives** record progress on named objectives inside the SCO: \`cmi.objectives.n.id\` with a score and a status. SCORM 1.2 has one \`cmi.objectives.n.status\` with the same mixed vocabulary as \`lesson_status\`. SCORM 2004 splits it into \`cmi.objectives.n.success_status\` and \`cmi.objectives.n.completion_status\`, just as it does for the SCO as a whole.
+
+A migration therefore renames fields, converts \`wrong\` to \`incorrect\`, and maps each objective's status with the same kind of table as above. If you move interaction data to xAPI, the xAPI specification defines interaction activities (activity type \`http://adlnet.gov/expapi/activities/cmi.interaction\`) whose \`interactionType\` and \`correctResponsesPattern\` were based on the SCORM 2004 data model, so the mapping is close but still needs testing.
 
 :::warning Common mistake
 Mapping \`failed\` to \`incomplete\` "because they did not finish successfully" mixes the two dimensions SCORM 2004 was designed to separate. Completion is about progress, success about mastery. Keep them independent.
@@ -1954,18 +1979,36 @@ function map12to2004(record) {
               prompt: "Where should the mastery requirement go in the 2004 manifest?",
               options: [
                 "Nowhere: SCORM 2004 cannot express a pass mark",
-                "On the primary objective, as a minimum normalised measure with satisfiedByMeasure=\"true\"",
-                "In the completion threshold",
-                "In cmi.suspend_data",
+                "On the primary objective, satisfied by a minimum normalised measure",
+                "In the completion threshold, because masteryscore marked completion in 1.2",
+                "In cmi.suspend_data, where the content can read it at launch",
               ],
               answer: 1,
               feedback: [
                 "SCORM 2004 expresses pass marks through objectives and the scaled passing score.",
-                "Correct: mastery maps to the primary objective's minNormalizedMeasure, on the scaled range.",
-                "The completion threshold is about progress, not mastery.",
-                "suspend_data is content state, not a manifest setting.",
+                "Correct: mastery maps to the primary objective's minNormalizedMeasure with satisfiedByMeasure=\"true\", on the scaled range.",
+                "masteryscore decided passed or failed, which is mastery; the completion threshold is about progress.",
+                "suspend_data is content state written at runtime, not a manifest setting the LMS can evaluate.",
               ],
               explain: "1.2 masteryscore corresponds to a 2004 primary objective satisfied by measure.",
+            },
+            {
+              type: "single",
+              prompt: "A migration script copies SCORM 1.2 interaction records into SCORM 2004. Which change must it make to each interaction?",
+              options: [
+                "Rename student_response to learner_response and convert a wrong result to incorrect",
+                "None: interaction element names and result values are the same in both versions",
+                "Drop the interactions, because SCORM 2004 keeps only one score per SCO",
+                "Move each interaction into cmi.objectives, because SCORM 2004 removed cmi.interactions",
+              ],
+              answer: 0,
+              feedback: [
+                "Correct: 2004 renamed the response element and replaced the result value wrong with incorrect.",
+                "The response element and the wrong/incorrect result value both changed, so a straight copy produces invalid 2004 data.",
+                "SCORM 2004 still has cmi.interactions, so the per-question detail can be kept.",
+                "cmi.interactions still exists in 2004; objectives record progress on named objectives, not individual responses.",
+              ],
+              explain: "SCORM 2004 keeps cmi.interactions but renames student_response to learner_response, uses timestamp instead of time, and uses incorrect instead of wrong.",
             },
           ],
           takeaways: [
@@ -2047,11 +2090,11 @@ Whatever the version, content saves its own state for the next session in \`cmi.
 
 To resume properly in 2004, the content should also set \`cmi.exit\` to \`suspend\` when the learner leaves part-way, so the LMS knows to resume the attempt rather than start a new one.
 
-:::warning Common mistake
+:::warning Suspend data fills up
 Storing a full JSON object of every answer, with long keys, in suspend data works in testing and then fails for learners who answer many questions. Keep suspend data compact (short keys, delimiters), check its length before saving, and decide what to drop if it would overflow. Silent truncation by an LMS corrupts JSON, and the learner loses everything.
 :::
 
-## Real-world application
+## Test sequencing before you buy
 
 Before buying an authoring tool or an LMS, test sequencing with your real courses: does the LMS respect flow-only navigation? Does it honour attempt limits? Many products advertise "SCORM 2004 support" while implementing only the runtime, not the sequencing engine. And for every package, check the version you publish against the suspend data your content needs.`,
           keyTerms: [
@@ -2122,10 +2165,10 @@ function checkSuspendData(data, version) {
               type: "single",
               prompt: "Under SCORM 2004 sequencing, how should a SCO ask to move to the next activity?",
               options: [
-                "Change window.location to the next SCO's file",
-                "Set cmi.location to the next item's identifier",
+                "Change window.location to the next SCO's launch file in the manifest",
+                "Set cmi.location to the identifier of the next item in the organization",
                 "Set adl.nav.request to \"continue\" and then call Terminate",
-                "Call Initialize on the next SCO",
+                "Call Initialize on the next SCO once the current one has committed",
               ],
               answer: 2,
               feedback: [
@@ -2169,11 +2212,17 @@ function checkSuspendData(data, version) {
           {
             type: "multi",
             prompt: "Which values can cmi.success_status hold? Select all that apply.",
-            options: ["failed", "passed", "unknown", "incomplete", "completed"],
+            options: [
+              "failed",
+              "passed",
+              "unknown",
+              "incomplete",
+              "completed",
+            ],
             answers: [0, 1, 2],
             feedback: [
-              "Yes.",
-              "Yes.",
+              "Yes: failed records that the learner did not reach the passing score.",
+              "Yes: passed records that the learner reached the passing score.",
               "Yes: the default when mastery has not been judged.",
               "No: incomplete belongs to cmi.completion_status.",
               "No: completed belongs to cmi.completion_status.",
@@ -2185,17 +2234,17 @@ function checkSuspendData(data, version) {
             scenario: "During a migration, a teammate converts 1.2 records with raw = \"36\" and no min or max to scaled = 0.36, assuming a range of 0 to 100. The original course was scored out of 40.",
             prompt: "What is the problem, and what should the converter do?",
             options: [
-              "The assumption turns 90% into 36%; with no known range the converter should record scaled as unknown",
-              "The converter should divide by 36",
-              "The converter should set scaled to 1 for every passed learner",
-              "Nothing: SCORM 1.2 raw scores are always out of 100",
+              "The guess turns 90% into 36%; with no known range, record scaled as unknown",
+              "Nothing: SCORM 1.2 raw scores are percentages, so dividing by 100 is the standard mapping",
+              "Set scaled to 1 for each passed learner, as only pass or fail transfers",
+              "Use the highest raw score in the data set as the maximum and divide by it",
             ],
             answer: 0,
             feedback: [
               "Correct: 36 out of 40 is 0.9, so the guess is badly wrong; unknown is safer than a wrong number.",
-              "Dividing by the score itself makes no sense.",
-              "That would discard the real score information.",
               "SCORM 1.2 types raw as a decimal relative to min and max; there is no guaranteed range.",
+              "That would discard the real score information that 2004 can hold.",
+              "The best score in a sample is not the maximum possible score, so this still invents a range.",
             ],
             explain: "Scaling requires the range. Without min and max, record the scaled score as unknown.",
           },
@@ -2216,17 +2265,17 @@ api.Terminate("");`,
             type: "single",
             prompt: "A SCORM 2004 3rd Edition course stores 10000 characters of suspend data. What happens if the same content is published as SCORM 1.2?",
             options: [
-              "SCORM 1.2 compresses suspend data automatically",
-              "It exceeds the 1.2 limit of 4096 characters, so the LMS may reject or truncate the data",
-              "Nothing: all SCORM versions allow 64000 characters",
-              "SCORM 1.2 has no suspend_data element",
+              "The LMS compresses suspend data automatically when it passes the 1.2 limit",
+              "It exceeds SCORM 1.2's limit of 4096 characters, so data may be lost",
+              "Nothing: suspend_data has allowed 64000 characters since SCORM 1.2",
+              "SCORM 1.2 has no suspend_data element, so the state is not saved at all",
             ],
             answer: 1,
             feedback: [
               "There is no automatic compression in the specification.",
-              "Correct: 1.2 allows 4096 characters.",
-              "Only the 2004 3rd and 4th Editions allow 64000.",
-              "SCORM 1.2 has cmi.suspend_data.",
+              "Correct: 1.2 allows 4096 characters, so the LMS may reject or truncate the data.",
+              "Only the 2004 3rd and 4th Editions allow 64000 characters.",
+              "SCORM 1.2 has cmi.suspend_data, so state can be saved up to its smaller limit.",
             ],
             explain: "suspend_data limits differ by version; 1.2 is much smaller.",
           },
@@ -2322,7 +2371,7 @@ fetch("https://lrs.example.edu/xapi/statements", {
 });
 \`\`\`
 
-:::warning Common mistake
+:::warning Credentials in the browser
 Teams sometimes put long-lived LRS credentials inside the content's JavaScript so that every learner's browser can post statements. Anyone can read those credentials and write (or read) statements for any learner. Use short-lived credentials issued per launch, which is exactly the problem cmi5's launch process solves in the next lesson, or send statements from your server.
 :::
 
@@ -2462,14 +2511,14 @@ function buildCompletionStatement(input) {
               options: [
                 "SCORM is fine as long as the tablets use a desktop browser",
                 "Neither works; offline learning cannot be recorded",
-                "SCORM needs a live browser page inside the LMS calling a JavaScript API; xAPI statements can be queued offline and sent to an LRS later",
+                "SCORM needs a live LMS page with its JavaScript API; xAPI statements can be queued and sent later",
                 "SCORM cannot store scores, so xAPI is required",
               ],
               answer: 2,
               feedback: [
-                "The tablets are offline, so there is no LMS session to talk to.",
+                "The tablets are offline, so there is no LMS session to talk to, whatever the browser.",
                 "Offline recording followed by upload is a classic xAPI pattern.",
-                "Correct: xAPI decouples recording from the LMS window, so offline capture and later upload work.",
+                "Correct: xAPI decouples recording from the LMS window, so offline capture and later upload to an LRS work.",
                 "SCORM stores scores; the problem is where the content must run.",
               ],
               explain: "xAPI lets any software send statements over HTTP when it can, which suits offline apps.",
@@ -2543,7 +2592,7 @@ The fetch URL is the answer to the credential problem from the previous lesson. 
 
 The fetch URL is **one-time use**: the LMS must not return the token a second time, and a second request should get an error response. So the AU must fetch once and keep the token in memory for the session.
 
-:::warning Common mistake
+:::warning The fetch URL is single-use
 Calling the fetch URL again after a page reload inside the AU fails, because the token has already been issued. Store the token for the session (in memory or session storage within the AU's own origin) rather than re-fetching, and never log it or put it into statements.
 :::
 
@@ -2551,7 +2600,7 @@ Calling the fetch URL again after a page reload inside the AU fails, because the
 
 The course structure gives each AU a publisher id. The \`activityId\` launch parameter is a *different* IRI that the LMS generates, and the specification says it must not equal the publisher's id. This lets the same published AU be imported into several courses or LMSs, each with its own activity IRI, without their statements colliding in a shared LRS.
 
-## Real-world application
+## When a cmi5 launch fails
 
 A cmi5 launch failing in production usually comes down to one of three things: the AU did not decode the parameters (so \`actor\` is still a percent-encoded string), it fetched the token twice, or it used the publisher id instead of \`activityId\` in its statements. The parser you write next catches the first class of bug at the start of a session, with a clear error message.`,
           keyTerms: [
@@ -2643,27 +2692,33 @@ A cmi5 launch failing in production usually comes down to one of three things: t
               type: "single",
               prompt: "An AU reloads its page mid-session and calls the fetch URL again. What should it expect?",
               options: [
-                "A redirect to the LMS login page",
-                "The same token again",
-                "A new token with a new registration",
-                "An error, because the fetch URL is one-time use and must not issue the token twice",
+                "A redirect to the LMS login page, because the session has expired",
+                "The same token again, because the registration has not changed",
+                "A new token tied to a new registration for the reloaded page",
+                "An error: the fetch URL issues the token only once",
               ],
               answer: 3,
               feedback: [
                 "The fetch URL responds with JSON, not a login redirect.",
-                "Reissuing the token is exactly what the one-time rule prevents.",
+                "Reissuing the token is exactly what the one-time rule prevents, even within one registration.",
                 "Registrations are created by the LMS at enrolment, not by the fetch URL.",
-                "Correct: the token is issued once per launch; the AU must keep it.",
+                "Correct: the token is issued once per launch, so the AU must keep it for the session.",
               ],
               explain: "The fetch URL is single-use, so the AU must store the token for the session.",
             },
             {
               type: "multi",
               prompt: "Which of these are cmi5 launch query parameters? Select all that apply.",
-              options: ["endpoint", "activityId", "fetch", "registration", "masteryScore"],
-              answers: [0, 1, 2, 3],
+              options: [
+                "returnURL",
+                "activityId",
+                "fetch",
+                "registration",
+                "masteryScore",
+              ],
+              answers: [1, 2, 3],
               feedback: [
-                "Yes: the xAPI endpoint.",
+                "No: returnURL is in the LMS.LaunchData state document, not the query string.",
                 "Yes: the LMS-generated activity IRI.",
                 "Yes: the one-time token URL.",
                 "Yes: the learner's registration UUID.",
@@ -2716,7 +2771,9 @@ The split is deliberate: the AU reports what happened *inside* the content, and 
 Within one **session** (one launch):
 
 - **Initialized** must be the first statement and **Terminated** the last.
-- A verb may not be repeated, and at most one of Passed or Failed may be sent.
+- No cmi5 defined verb may be repeated, and at most one of Passed or Failed may be sent.
+
+These uniqueness rules apply to **cmi5 defined statements**: statements that use the cmi5 verbs and carry the cmi5 category in their context. An AU may also send **cmi5 allowed statements**, such as one per answered question, with any verb and the context template but without that category; those are not subject to the uniqueness rules. Initialized must still come before them and Terminated after them.
 
 Across a **registration** (all of a learner's sessions in the course):
 
@@ -2747,7 +2804,7 @@ If the learner closes the browser and the AU never sends Terminated, the LMS eve
 Content that sends Passed "to be safe" every time a learner finishes, or sends Completed on every launch, produces statements the LMS must reject or ignore. Track in the AU whether Completed and Passed have already been sent in this registration (the LMS's state or your own records can tell you), and send each once.
 :::
 
-## Real-world application
+## When an AU looks stuck
 
 When an LMS shows an AU as stuck at "in progress", look at the statement stream for the registration. Missing Terminated means abandoned sessions. A Passed with a score below the mastery score means the AU's own pass logic disagrees with the course structure. A checker like the one in the exercise turns those manual investigations into automated tests that run before content is released.`,
           keyTerms: [
@@ -2769,6 +2826,8 @@ When an LMS shows an AU as stuck at "in progress", look at the statement stream 
             language: "javascript",
             title: "Check an AU session against cmi5 rules",
             prompt: `Write \`checkSession(statements, ctx)\`. \`statements\` is an array of \`{ verb, scaled }\` in session order, where \`verb\` is a lower-case name such as \`"initialized"\` and \`scaled\` may be undefined. \`ctx\` is \`{ masteryScore, alreadyCompleted, alreadyPassed }\` describing earlier sessions in the registration (\`masteryScore\` may be undefined).
+
+Every statement in the input is a cmi5 defined statement, so the uniqueness rules apply to all of them.
 
 Return an array of violation codes (an empty array if the session is valid). Check in this order and include each code at most once:
 1. \`"LMS_ONLY_VERB"\` if the AU sent launched, abandoned, waived or satisfied
@@ -2848,7 +2907,7 @@ Return an array of violation codes (an empty array if the session is valid). Che
               prompt: "Is the second session's Passed statement valid under cmi5's rules?",
               options: [
                 "No: Passed requires a scaled score of 1",
-                "Yes: Failed may occur in earlier sessions, and 0.72 is at least the mastery score",
+                "Yes: Failed may come in earlier sessions, and 0.72 meets the mastery score",
                 "Yes, but only if the AU also re-sends Failed",
                 "No: once Failed has been sent, Passed is not allowed in the registration",
               ],
@@ -2876,16 +2935,16 @@ Return an array of violation codes (an empty array if the session is valid). Che
             type: "single",
             prompt: "What does xAPI remove that SCORM depends on?",
             options: [
-              "The need for any identifier for the learner",
+              "The need to identify the learner, since statements can be anonymous",
               "HTTP",
-              "A browser window hierarchy containing an LMS-provided JavaScript API object",
-              "Scores",
+              "The LMS window and its JavaScript API object",
+              "Scores, which xAPI replaces with completion verbs only",
             ],
             answer: 2,
             feedback: [
               "xAPI statements always identify an actor.",
-              "xAPI is built on HTTP.",
-              "Correct: xAPI content sends HTTP requests to an LRS from anywhere.",
+              "xAPI is built on HTTP: statements are sent to an LRS as HTTP requests.",
+              "Correct: xAPI content sends HTTP requests to an LRS from anywhere, so it needs no LMS window or API object.",
               "xAPI results can include scores.",
             ],
             explain: "xAPI decouples tracking from the LMS window by using HTTP requests to an LRS.",
@@ -2901,24 +2960,30 @@ Return an array of violation codes (an empty array if the session is valid). Che
             prompt: "Put the cmi5 launch steps in order.",
             items: [
               "The LMS creates or reuses the learner's registration",
-              "The LMS writes the LMS.LaunchData state document",
-              "The LMS records a Launched statement and opens the AU URL with launch parameters",
+              "Before launch, the LMS writes LMS.LaunchData and records a Launched statement",
+              "The LMS opens the AU URL with launch parameters",
               "The AU POSTs to the fetch URL to get its authorisation token",
               "The AU sends an Initialized statement",
             ],
-            explain: "The LMS prepares registration and launch data, records Launched and opens the AU; the AU then obtains its token and initialises.",
+            explain: "The registration comes first because LaunchData and Launched refer to it. The cmi5 specification requires both LaunchData and the Launched statement before the AU is launched, without ordering them, so they are one step. The AU then obtains its token and initialises.",
           },
           {
             type: "multi",
             prompt: "Which verbs does a cmi5 AU send itself? Select all that apply.",
-            options: ["Initialized", "Satisfied", "Completed", "Launched", "Terminated"],
+            options: [
+              "Initialized",
+              "Satisfied",
+              "Completed",
+              "Launched",
+              "Terminated",
+            ],
             answers: [0, 2, 4],
             feedback: [
-              "Yes.",
+              "Yes: the AU sends Initialized as its first statement in a session.",
               "No: the LMS sends Satisfied when moveOn criteria are met.",
-              "Yes.",
+              "Yes: the AU decides when the learner has completed its content.",
               "No: the LMS sends Launched.",
-              "Yes.",
+              "Yes: the AU sends Terminated as its last statement in a session.",
             ],
             explain: "The AU sends Initialized, Completed, Passed, Failed and Terminated; the LMS sends the rest.",
           },
@@ -2927,17 +2992,17 @@ Return an array of violation codes (an empty array if the session is valid). Che
             scenario: "A vendor's AU sends statements using its own publisher AU id as the object, ignoring the activityId launch parameter. The same AU is used in two courses on one LMS.",
             prompt: "What problem does this create?",
             options: [
-              "The LMS rejects the course structure on import",
-              "None: the publisher id is the correct object",
-              "The fetch token stops working",
-              "Statements from the two courses share one activity IRI, so the LMS cannot tell them apart",
+              "The LMS rejects the course structure on import, because the ids differ",
+              "None: the publisher's AU id is the object cmi5 expects in its statements",
+              "The fetch token stops working, because it is bound to the activityId",
+              "Both courses' statements share one activity IRI",
             ],
             answer: 3,
             feedback: [
               "Import succeeds; the problem appears in tracking.",
               "cmi5 requires the activityId from the launch, which must differ from the publisher id.",
               "The token is unaffected by which object id is used.",
-              "Correct: the LMS-generated activityId keeps each course's statements distinct.",
+              "Correct: with one shared IRI the LMS cannot tell the two courses' statements apart; the LMS-generated activityId keeps them distinct.",
             ],
             explain: "cmi5 statements must use the LMS-generated activityId so the same AU can live in several courses.",
           },
@@ -3007,11 +3072,19 @@ Without step 3, the platform could simply POST a signed token to the tool. But t
 
 The parameters in steps 2 and 3 are **hints**, not facts. \`login_hint\` and \`lti_message_hint\` are opaque values the platform uses to remember what the user clicked. They are not signed by anything the tool can trust, so the tool must never treat them as the user's identity. The only trusted data is inside the id_token after its signature is verified.
 
+## Migrating LTI 1.1 links
+
+LTI 1.1 tools are not upgraded in place. LTI 1.1 signed launches with an OAuth 1.0a consumer key and shared secret; LTI 1.3 needs a new registration for each tool, with a client ID, deployment ID, keys and endpoints. Plan one re-registration per tool. The hard part is continuity: after the switch, the tool may see new identifiers for the same users, courses and links, and it must still find their existing records and grades.
+
+1EdTech's LTI 1.3 Migration Guide defines the **LTI 1.1 migration claim**, \`https://purl.imsglobal.org/spec/lti/claim/lti1p1\`. A platform that supports it sends the old LTI 1.1 values wherever they differ from their 1.3 equivalents, such as \`user_id\` (compare with \`sub\`), \`context_id\` and \`resource_link_id\`, together with the old \`oauth_consumer_key\`. That key is not secret, so the platform can add \`oauth_consumer_key_sign\`, a signature made with the old shared secret. A tool that verifies it knows the launch comes from the same installation and can link the new deployment to the existing account automatically.
+
+Registering many tools by hand is slow and error-prone. **LTI Dynamic Registration** automates it: the platform opens the tool's registration URL with the platform's OpenID configuration and a registration token, and the tool posts its configuration to the platform's client registration endpoint. 1EdTech published version 1.0 as a candidate final specification in 2020, so check which platforms and tools support it. For each 1.1 tool, record whether the vendor supports the migration claim and dynamic registration before you schedule the move.
+
 :::warning Common mistake
 Tools launched inside an iframe in the LMS can lose their state cookie when browsers block third-party cookies, so the state check in step 5 fails. The fix is not to skip the state check. Test launches both in an iframe and in a new window, and follow your platform's and 1EdTech's current guidance for storing state when cookies are unavailable.
 :::
 
-## Real-world application
+## Where launches fail in production
 
 Most launch failures in production happen in this flow, not in your application code: an unregistered redirect URI, a deployment ID the tool has not been told about, a clock difference that makes tokens look expired, or a blocked cookie. Logging each step (without logging tokens themselves) lets you see exactly where a launch stopped.`,
           keyTerms: [
@@ -3051,17 +3124,17 @@ Most launch failures in production happen in this flow, not in your application 
               type: "single",
               prompt: "In LTI 1.3, why does the tool send the browser back to the platform instead of accepting a token directly?",
               options: [
-                "So the tool can bind the response to this browser with state and to this request with a nonce",
-                "Because the platform cannot sign tokens until the tool asks",
-                "Because LTI 1.3 forbids HTTP POST",
-                "To let the user choose a password for the tool",
+                "So the tool can tie the token to this browser and request with state and nonce",
+                "Because the platform can sign an id_token only after the tool sends its client secret",
+                "Because LTI 1.3 does not allow the platform to POST directly to a tool",
+                "So the tool can check the user's password with the platform before it accepts a launch",
               ],
               answer: 0,
               feedback: [
                 "Correct: state and nonce, created by the tool, protect against forged and replayed launches.",
-                "The platform can sign at any time; the issue is that the tool must have asked for this token.",
-                "The id_token is delivered with a form POST.",
-                "LTI launches do not involve tool passwords.",
+                "LTI 1.3 uses signed JWTs and public keys, not a shared client secret; the issue is that the tool must have asked for this token.",
+                "The platform does POST to the tool: the id_token arrives as a form POST after the round trip.",
+                "LTI launches do not involve passwords; the platform authenticates the user itself.",
               ],
               explain: "The tool-initiated round trip lets the tool create the state and nonce that tie the token to its request.",
             },
@@ -3091,6 +3164,16 @@ Most launch failures in production happen in this flow, not in your application 
               title: "1EdTech Security Framework 1.0",
               url: "https://www.imsglobal.org/spec/security/v1p0/",
               note: "Section 5 describes the OIDC third-party-initiated login and id_token validation",
+            },
+            {
+              title: "LTI 1.3 Migration Guide (1EdTech)",
+              url: "https://www.imsglobal.org/spec/lti/v1p3/migr",
+              note: "Section 6 defines the lti1p1 migration claim and oauth_consumer_key_sign",
+            },
+            {
+              title: "LTI Dynamic Registration 1.0 (1EdTech)",
+              url: "https://www.imsglobal.org/spec/lti-dr/v1p0",
+              note: "How a tool registers itself with a platform using a registration token",
             },
           ],
         },
@@ -3167,11 +3250,11 @@ const problems = validateLaunchClaims(claims, {
 
 Passing \`now\` in, rather than calling \`Date.now()\` inside, makes the function deterministic: you can test expiry without waiting. The small clock skew allowance handles servers whose clocks differ by a few seconds.
 
-:::warning Common mistake
+:::warning aud can be an array
 Checking that \`aud === clientId\` fails when the platform sends \`aud\` as an array, which the specification allows. Checking that the client ID merely *appears somewhere* in the token is worse. Normalise \`aud\` to an array, then test membership, and apply the \`azp\` rule when there is more than one audience.
 :::
 
-## Real-world application
+## Deployments and licensing
 
 The deployment check is where business rules meet security. A tool licensed to the biology department should reject a launch whose \`deployment_id\` it does not recognise, even though the issuer and signature are valid, because it might be the same LMS launching from a department that has not paid. Returning a clear message ("This tool has not been enabled for this course") is far better than a generic error.`,
           keyTerms: [
@@ -3265,30 +3348,35 @@ function validateLaunchClaims(claims, cfg, now, usedNonces) {
               type: "single",
               prompt: "A tool decodes an id_token's payload, sees the right iss and aud, and grants access, but never verifies the signature. What can an attacker do?",
               options: [
-                "Nothing, because the claims were checked",
-                "Forge any claims, such as an Instructor role, because unsigned-checked data is just text anyone can write",
-                "Only read the token, not change it",
-                "Only attack the platform, not the tool",
+                "Nothing, because a token with the right iss and aud must come from the platform",
+                "Forge any claims, such as an Instructor role",
+                "Only read the token, because base64url encoding stops anyone changing it",
+                "Only replay this user's token, since it cannot invent a new one",
               ],
               answer: 1,
               feedback: [
-                "Claim checks on unverified data prove nothing about who created it.",
-                "Correct: without signature verification, anyone can create a token with any claims.",
+                "Claim checks on unverified data prove nothing about who created it; anyone can type the right iss and aud.",
+                "Correct: without signature verification, the payload is just text, so anyone can create a token with any claims.",
                 "Base64url is an encoding, not protection; anyone can create a new payload.",
-                "The tool is the one trusting forged data.",
+                "Without signature checks the attacker is not limited to replay: a new token with any claims is accepted too.",
               ],
               explain: "Signature verification must come before claim validation; otherwise the claims are attacker-controlled.",
             },
             {
               type: "single",
               prompt: "Which value is correct for the version claim of an LTI 1.3 launch?",
-              options: ["\"LTI-1p3\"", "1.3", "\"1.3.0\"", "\"1.3\""],
+              options: [
+                "\"LTI-1p3\"",
+                "1.3",
+                "\"1.3.0\"",
+                "\"1.3\"",
+              ],
               answer: 2,
               feedback: [
                 "That format is not used in the version claim.",
                 "The value is a string, not a number.",
-                "Correct.",
-                "The claim value is the three-part string \"1.3.0\".",
+                "Correct: the version claim is the three-part string \"1.3.0\".",
+                "The claim value is the three-part string \"1.3.0\", not \"1.3\".",
               ],
               explain: "The https://purl.imsglobal.org/spec/lti/claim/version claim is the string \"1.3.0\".",
             },
@@ -3334,7 +3422,7 @@ The platform signs the id_token with its **private** key. It publishes the match
 }
 \`\`\`
 
-:::warning Common mistake
+:::warning Never let the token pick the algorithm
 Letting the token's header choose the algorithm is a classic JWT vulnerability. A header claiming \`"alg": "none"\` must be rejected, and a header claiming \`HS256\` (a shared-secret algorithm) must not cause your code to use the platform's *public* key as an HMAC secret. Fix the allowed algorithms in your configuration, and never accept the algorithm from the token alone.
 :::
 
@@ -3438,17 +3526,17 @@ Security reviews of LTI tools focus on these exact points. Write automated tests
               scenario: "A tool's launch handler uses the custom parameter role=admin from the query string to show an administration panel. The id_token's roles claim says Learner.",
               prompt: "What is wrong?",
               options: [
-                "The tool should trust whichever role is higher",
-                "Query parameters are signed in LTI 1.3",
-                "Nothing, as long as the id_token signature is valid",
-                "The query string is unsigned and attacker-controlled; authorisation must use the signed roles claim",
+                "The tool should use the higher of the two roles, since a user can hold several",
+                "Nothing: LTI 1.3 signs the launch URL's query parameters too",
+                "Nothing, as long as the id_token signature is valid and unexpired",
+                "The query string is unsigned; authorisation must use the signed roles claim",
               ],
               answer: 3,
               feedback: [
-                "Choosing the higher role lets any user escalate.",
+                "Users can hold several roles, but only the signed roles claim says which; choosing the higher of a signed and an unsigned value lets any user escalate.",
                 "LTI 1.3 signs the id_token, not the URL.",
                 "A valid token does not make other, unsigned inputs trustworthy.",
-                "Correct: only data inside the verified id_token is trustworthy.",
+                "Correct: only data inside the verified id_token is trustworthy, and the query string is attacker-controlled.",
               ],
               explain: "Never trust unsigned data for identity or authorisation.",
             },
@@ -3627,9 +3715,9 @@ function buildScore(input) {
               prompt: "Who signs the Deep Linking response that returns the teacher's chosen content to the platform?",
               options: [
                 "The tool, with its own private key",
-                "The platform, with its private key",
-                "The teacher's browser",
-                "Nobody: it is a plain form post",
+                "The platform, with the private key it uses for launches",
+                "The teacher's browser, which submits the form",
+                "Nobody: it is a plain form post to the platform",
               ],
               answer: 0,
               feedback: [
@@ -3725,17 +3813,19 @@ if (problems.length === 0) startSession(claims.iss, claims.sub, role);`,
             type: "multi",
             prompt: "Which checks protect against a captured id_token being replayed? Select all that apply.",
             options: [
-              "Checking that the title is not empty",
+              "Checking that aud contains the tool's client_id",
               "Rejecting a nonce that has been used before",
               "Rejecting tokens after exp",
               "Comparing state with the value stored for this browser",
+              "Checking that the deployment_id is one the tool knows",
             ],
             answers: [1, 2, 3],
             feedback: [
-              "No: the title has no security meaning.",
+              "No: the aud check stops a token meant for another tool, but a replayed token was issued to this tool, so it passes.",
               "Yes: each nonce is accepted once.",
               "Yes: old tokens expire.",
               "Yes: a different browser has no matching state.",
+              "No: a replayed token carries the same, valid deployment_id, so this check does not catch it.",
             ],
             explain: "Nonce, state and expiry each limit replay in a different way.",
           },
@@ -3744,17 +3834,17 @@ if (problems.length === 0) startSession(claims.iss, claims.sub, role);`,
             scenario: "A tool posts {\"userId\": \"u-42\", \"scoreGiven\": 8, \"activityProgress\": \"Completed\", \"gradingProgress\": \"FullyGraded\", \"timestamp\": \"2026-11-03T10:20:00.000Z\"} to the scores endpoint.",
             prompt: "What is wrong with this score?",
             options: [
-              "timestamp must be a number",
-              "activityProgress must be Submitted for graded work",
-              "scoreMaximum is missing, and it is required whenever scoreGiven is sent",
-              "Nothing; this is a complete score",
+              "timestamp must be a Unix epoch number rather than an ISO 8601 string",
+              "activityProgress must be Submitted, because the work is FullyGraded",
+              "scoreMaximum is missing; it is required with scoreGiven",
+              "Nothing; userId, scoreGiven and the two progress values are all it needs",
             ],
             answer: 2,
             feedback: [
-              "timestamp is an ISO 8601 string.",
-              "Completed is a valid activityProgress for finished work.",
+              "timestamp is an ISO 8601 string, which is what was sent.",
+              "Completed is a valid activityProgress for finished work, whatever the grading progress.",
               "Correct: without scoreMaximum, 8 means nothing to the gradebook.",
-              "The score is incomplete.",
+              "The score is incomplete: AGS requires scoreMaximum whenever scoreGiven is sent.",
             ],
             explain: "AGS requires scoreMaximum with scoreGiven.",
           },
@@ -3846,9 +3936,9 @@ The left column is what conformance testing checks most heavily. The right colum
 
 ## Accessibility and certification
 
-QTI 3 brings accessibility into the standard. Items can carry **catalogs** of alternative content (such as glossaries or spoken text) that are shown according to the candidate's **Personal Needs and Preferences (PNP)** profile, and a shared vocabulary of CSS classes gives consistent presentation. 1EdTech certifies QTI 3 at **Basic** and **Advanced** levels, with an optional **Elevated Accessibility** add-on, and for application types including authoring, import, export and delivery.
+QTI 3 brings accessibility into the standard. Items can carry **catalogs** of alternative content (such as glossaries or spoken text) that are shown according to the candidate's **Personal Needs and Preferences (PNP)** profile, and a shared vocabulary of CSS classes gives consistent presentation. 1EdTech certifies QTI 3 at **Basic** and **Advanced** levels, and for application types including authoring, import, export and delivery.
 
-## Real-world application
+## Audit a bank before you move it
 
 Before migrating a bank, run an automated audit: count interaction types, flag custom response processing, and check that every media file is in the package. The audit tells you how much will move automatically and how much needs manual repair, which is exactly what the exercise builds.`,
           keyTerms: [
@@ -3931,14 +4021,14 @@ Return \`{ portable, issues }\`: \`portable\` lists the ids of items with no pro
               options: [
                 "It imports normally, because all QTI versions share element names",
                 "The vendor has sent SCORM, not QTI",
-                "It imports, but only the images are lost",
+                "It imports, but only the images are lost, because QTI 3 stores media differently",
                 "The import fails or needs conversion, because QTI 3 renamed the elements",
               ],
               answer: 3,
               feedback: [
                 "QTI 3 changed element names to prefixed kebab-case.",
                 "qti-assessment-item is a QTI element.",
-                "The problem is the XML vocabulary, not just media.",
+                "The problem is the XML vocabulary itself, not just media: a 2.1 system does not recognise the root element.",
                 "Correct: qti-assessment-item is QTI 3 naming; QTI 2.1 uses assessmentItem.",
               ],
               explain: "QTI 2.x and 3.0 use different element names, so versions must match or be converted.",
@@ -4019,7 +4109,7 @@ A biology teacher exports their course from one LMS as a cartridge and imports i
 
 That boundary is by design. A cartridge moves *course content*, not *learner records*. Records move through other standards (for example OneRoster for grades or xAPI for activity), or through a governed data migration.
 
-:::warning Common mistake
+:::warning Cartridge LTI links need a registered tool
 Assuming that LTI links inside a cartridge will "just work" after import. Each link needs the tool to be registered and deployed in the new platform, with its own client ID and deployment ID. Import the cartridge, then check every LTI link before learners arrive.
 :::
 
@@ -4166,7 +4256,7 @@ Synthetic data for one class:
 Joining enrollments to users by \`userSourcedId\`, and to classes by \`classSourcedId\`, gives: Biology 101, teacher Novak, students Mensah and Okafor. That join is exactly what an LMS does on every roster sync, and what you implement in the exercise.
 :::
 
-:::warning Common mistake
+:::warning Match people by sourcedId
 Matching users across systems by name or email instead of by sourcedId. Names change and collide, and emails are reused. Use the sourcedId from the source system as the key, and treat names as display data only.
 :::
 
@@ -4180,7 +4270,7 @@ Rostering feeds carry personal data about children and adults. Send each tool on
 
 Caliper and xAPI overlap in purpose: both describe learning activity. They differ in model (typed events in profiles versus open actor–verb–object statements) and in community. Some platforms emit both. For the details of both models, see [Learning Event Data Models](#/course/learning-event-data-models). For this course, the important point is that analytics data is another arrow in your integration diagram, and it deserves the same version and conformance questions as any other.
 
-## Real-world application
+## Before roster sync goes live
 
 Roster sync is often the first integration a school sets up and the one that causes the most daily friction. Before go-live, run a delta exchange on synthetic data that adds, moves and removes pupils, and check each tool's class lists afterwards.`,
           keyTerms: [
@@ -4262,17 +4352,17 @@ Return an object keyed by class sourcedId. Each value is \`{ title, teachers, st
               scenario: "A district sends a bulk OneRoster CSV exchange in which some enrollment rows have status \"tobedeleted\" to remove pupils who left.",
               prompt: "What is the problem?",
               options: [
-                "Nothing; this is the correct way to remove pupils in bulk mode",
-                "The status column is for delta exchanges; in a bulk exchange, leavers are removed by leaving them out",
+                "Nothing; tobedeleted rows are the documented way to remove pupils in a bulk exchange",
+                "Status belongs to delta exchanges; in bulk, leavers are simply left out",
                 "tobedeleted is not a OneRoster value",
-                "Bulk exchanges cannot contain enrollments",
+                "Bulk exchanges cannot contain enrollments; those come in a separate roster feed",
               ],
               answer: 1,
               feedback: [
                 "In bulk mode the status column must not be used.",
                 "Correct: bulk mode replaces everything, so absent rows are removed; status must not be used.",
                 "tobedeleted is valid, but only in delta mode.",
-                "Bulk exchanges include enrollments.csv.",
+                "Bulk exchanges include enrollments.csv; there is no separate feed for them.",
               ],
               explain: "Bulk replaces the whole data set; delta uses status to mark changes.",
             },
@@ -4304,17 +4394,17 @@ Return an object keyed by class sourcedId. Each value is \`{ title, teachers, st
             type: "single",
             prompt: "What is the difference between a QTI assessment item and an assessment test?",
             options: [
-              "Items are QTI 2 and tests are QTI 3",
-              "An item is for practice and a test is for exams",
-              "An item is one question with its scoring; a test groups items into sections with ordering, selection and test-level rules",
-              "There is no difference; the terms are synonyms",
+              "Items use the older QTI 2 format, and tests use the QTI 3 format that replaced it",
+              "An item is used for practice and a test is used for graded exams",
+              "An item is one question and its scoring; a test groups items and adds test rules",
+              "There is no structural difference; test is the QTI 3 name for an item",
             ],
             answer: 2,
             feedback: [
-              "Both exist in QTI 2 and QTI 3.",
-              "Purpose does not define the structure.",
-              "Correct.",
-              "They are distinct structures.",
+              "Both items and tests exist in QTI 2 and QTI 3.",
+              "Purpose does not define the structure: a practice quiz and an exam can both be tests.",
+              "Correct: a test groups items into sections with ordering, selection and test-level rules.",
+              "They are distinct structures in every QTI version.",
             ],
             explain: "Items hold a single question and its processing; tests organise items and add test-level rules.",
           },
@@ -4327,12 +4417,17 @@ Return an object keyed by class sourcedId. Each value is \`{ title, teachers, st
           {
             type: "multi",
             prompt: "Which of these can a Common Cartridge contain? Select all that apply.",
-            options: ["Discussion topic prompts", "QTI-based quizzes", "LTI links", "Learners' grades"],
-            answers: [0, 1, 2],
+            options: [
+              "Discussion topic prompts",
+              "Learners' discussion replies",
+              "LTI links",
+              "Learners' grades",
+            ],
+            answers: [0, 2],
             feedback: [
-              "Yes: the prompt, not learners' replies.",
-              "Yes: using the cartridge's QTI profile.",
-              "Yes.",
+              "Yes: the cartridge can create the discussion topic and its prompt.",
+              "No: replies are learner records, which a cartridge does not carry.",
+              "Yes: cartridges can contain LTI links to external tools.",
               "No: cartridges carry content, never learner records.",
             ],
             explain: "Cartridges carry content, links and assessments, not learner data.",
@@ -4342,17 +4437,17 @@ Return an object keyed by class sourcedId. Each value is \`{ title, teachers, st
             scenario: "A school's maths tool needs pupils' names and class membership. The SIS team proposes sending every OneRoster file, including demographics, \"in case the tool needs it later\".",
             prompt: "What should you recommend?",
             options: [
-              "Send everything, because OneRoster is a standard",
-              "Send nothing and type the lists by hand",
+              "Send every file, because OneRoster data is already standardised and safe to share",
+              "Send nothing and have teachers type class lists, to avoid sharing any data",
               "Send demographics only",
-              "Send only the files and columns the tool needs, such as users, classes and enrollments, and not demographics",
+              "Send only users, classes and enrollments, without demographics",
             ],
             answer: 3,
             feedback: [
               "Being standard does not make sharing unnecessary personal data acceptable.",
-              "That loses the benefit of the standard and adds errors.",
+              "That loses the benefit of the standard, adds errors and still shares names with the tool.",
               "Demographics are exactly what the tool does not need.",
-              "Correct: data minimisation means sharing only what the purpose requires.",
+              "Correct: data minimisation means sharing only the files and columns the purpose requires.",
             ],
             explain: "Use OneRoster's modular files to share the minimum data needed.",
           },
@@ -4416,7 +4511,7 @@ Certification is strong evidence, but it is a snapshot of one version of a produ
 | LTI 1.3 | 1EdTech's LTI reference implementation; saLTIre | The reference implementation offers a test platform and tool (some features for members only). saLTIre can also send deliberately invalid messages to test error handling |
 | QTI 3 | Open-source players such as amp-up.io's QTI 3 item player | Useful for checking how items render; not an official 1EdTech reference implementation |
 
-:::warning Common mistake
+:::warning Test the failures, not just the happy path
 Testing only the "happy path". The most useful tests send invalid input: an LTI token with an unknown key ID, a SCORM call before initialisation, a cmi5 Passed below the mastery score, a OneRoster delta with a deleted pupil. Interoperability failures in production are almost always edge cases that nobody tried.
 :::
 
@@ -4439,7 +4534,7 @@ A compliance course is published as cmi5, SCORM 2004 4th Edition and SCORM 1.2. 
 If the course had not been exported as 1.2, the partner LMS would be a gap to escalate.
 :::
 
-## Real-world application
+## Build a test pack
 
 Build a small, repeatable **interoperability test pack**: a synthetic SCORM package that exercises status, score and suspend data; a cmi5 AU; an LTI test tool registration; a short QTI bank with each interaction type you use; and a OneRoster delta file with adds, moves and removals. Run it on every new product and every major upgrade. The pack turns "does it support the standard?" into evidence.`,
           keyTerms: [
@@ -4695,16 +4790,16 @@ Return an array of \`{ name, total, eligible, failed }\`:
               prompt: "What is the problem, and what should they do?",
               options: [
                 "Nothing; weights should be adjusted until the matrix agrees with the team",
-                "They should remove the decision matrix and decide by discussion only",
-                "Changing weights after scoring biases the decision; weights and minimums should be agreed before scoring and recorded",
-                "They should give every criterion the same weight",
+                "They should drop the matrix, since any numbers can be bent, and decide by discussion",
+                "Weights changed after scoring bias the result; agree them before scoring",
+                "They should reset every criterion to the same weight so that no single one dominates",
               ],
               answer: 2,
               feedback: [
                 "That turns the matrix into a justification for a decision already made.",
-                "Discussion is valuable, but an explicit matrix makes reasoning transparent.",
-                "Correct: agreeing weights up front is what makes the matrix fair and defensible.",
-                "Equal weights ignore real differences in importance.",
+                "Discussion is valuable, but an explicit matrix with weights agreed up front makes reasoning transparent.",
+                "Correct: agreeing weights and minimums up front is what makes the matrix fair and defensible.",
+                "Equal weights ignore real differences in importance, and resetting them after scoring is still changing weights after the fact.",
               ],
               explain: "Agree criteria, weights and minimums before scoring, and keep the evidence.",
             },
@@ -4805,16 +4900,16 @@ Answer these aloud or in writing without looking back, then check against the le
                 "Common Cartridge: moving learners' grades between platforms",
                 "LTI Advantage AGS: posting scores from a tool to the platform's gradebook",
                 "OneRoster: exchanging rosters between a SIS and learning platforms",
-                "cmi5: launching xAPI content from an LMS with defined completion rules",
+                "QTI: launching an external tool with the learner's identity and role",
               ],
-              answers: [1, 2, 3],
+              answers: [1, 2],
               feedback: [
                 "Incorrect: cartridges carry content, never learner data.",
-                "Correct.",
-                "Correct.",
-                "Correct.",
+                "Correct: Assignment and Grade Services posts scores to line items in the gradebook.",
+                "Correct: OneRoster moves rosters, and in 1.2 gradebook and resource data too.",
+                "Incorrect: launching tools with identity and role is LTI; QTI moves assessment items and tests.",
               ],
-              explain: "Common Cartridge moves course content; grades move through AGS, OneRoster Gradebook or a governed migration.",
+              explain: "Common Cartridge moves course content, QTI moves assessments and LTI launches tools; grades move through AGS, OneRoster Gradebook or a governed migration.",
             },
           ],
           takeaways: [
@@ -4831,17 +4926,17 @@ Answer these aloud or in writing without looking back, then check against the le
             type: "single",
             prompt: "What does 1EdTech certification add beyond a vendor's conformance claim?",
             options: [
-              "Permission to use the standard at all",
+              "Permission to implement the standard, which uncertified vendors lack",
               "Automatic support for every future version",
-              "A guarantee that the product will work with every other product in your institution",
-              "Independent testing of a specific product version against the specification, recorded publicly",
+              "Proof that the product works with the other certified products you already run",
+              "Independent, public testing of one product version against the specification",
             ],
             answer: 3,
             feedback: [
               "Standards can be implemented without certification.",
               "Certification applies to the version tested.",
-              "Certification is strong evidence, but you still need to test your configuration.",
-              "Correct.",
+              "Certification is strong evidence, but your configuration and other products can still differ, so you still test.",
+              "Correct: certification is independent, version-specific evidence, recorded publicly.",
             ],
             explain: "Certification is independent, version-specific evidence of conformance.",
           },
@@ -4850,16 +4945,16 @@ Answer these aloud or in writing without looking back, then check against the le
             scenario: "A course is exported as SCORM 2004 4th Edition and SCORM 1.2. A partner organisation's LMS supports only SCORM 1.2.",
             prompt: "What should the integration plan say?",
             options: [
-              "Deliver the SCORM 1.2 export to the partner and record that separate success status, scaled scores and large suspend data are lost",
-              "Deliver the 2004 package; the LMS will adapt",
-              "Refuse to deliver the course",
-              "Convert the course to a Common Cartridge",
+              "Deliver the 1.2 export and record what is lost, such as separate success status",
+              "Deliver the 2004 package, since many 1.2 LMSs fall back to the 1.2 API",
+              "Refuse to deliver until the partner upgrades its LMS to SCORM 2004",
+              "Convert the course to a Common Cartridge so the partner's LMS can track it",
             ],
             answer: 0,
             feedback: [
-              "Correct: choose the best common version and document the loss.",
-              "A 1.2-only LMS cannot provide the 2004 API.",
-              "A documented fallback exists.",
+              "Correct: choose the best common version and document the loss: separate success status, scaled scores and large suspend data.",
+              "A 1.2-only LMS cannot provide the 2004 API, and 2004 content does not look for the 1.2 one.",
+              "A documented fallback exists, so refusing delays the partner for no gain.",
               "A cartridge does not provide SCORM-style runtime tracking.",
             ],
             explain: "Use the preferred common version and record what the fallback loses.",
@@ -4872,13 +4967,15 @@ Answer these aloud or in writing without looking back, then check against the le
               "The platform MUST import SCORM 2004 4th Edition packages and record completion_status and success_status separately",
               "The supplier MUST provide a complete export of content and learner records in documented standard formats at contract exit, at no extra charge",
               "The platform must be modern and support standards",
+              "The LMS MUST support all relevant current and future 1EdTech standards at no extra cost",
             ],
             answers: [0, 1, 2],
             feedback: [
-              "Yes: names versions and evidence.",
+              "Yes: names the versions and the evidence.",
               "Yes: standard, version and observable behaviour.",
               "Yes: specific scope, format and terms.",
               "No: \"modern\" and \"standards\" cannot be tested.",
+              "No: \"relevant\" and \"future\" standards cannot be listed or tested at award, so nobody can check compliance.",
             ],
             explain: "Testable requirements name the standard, version, role and evidence.",
           },
@@ -4990,6 +5087,7 @@ Build the prototype in JavaScript as plain functions with automated tests (any t
           "Every arrow in the system diagram has a standard, version and role",
           "The decision matrix shows weights, minimums, scores, totals and evidence for at least three options",
           "The plan includes an exit plan and data minimisation for roster and grade flows",
+          "The plan lists each LTI 1.1 tool with its 1.3 migration path: re-registration, whether the platform sends the lti1p1 migration claim, and how existing users and grades are linked",
         ],
       },
     ],
@@ -5092,12 +5190,12 @@ Build the prototype in JavaScript as plain functions with automated tests (any t
         options: [
           "Standards remove the need to test integrations",
           "Standards make every product work with every other product automatically",
-          "Each system implements the standard once, so 19 implementations replace 84 custom connectors",
+          "Each system implements it once: 19 implementations instead of 84 connectors",
           "Standards reduce the number of tools an institution needs",
         ],
         answer: 2,
         feedback: [
-          "Testing is still essential.",
+          "Testing is still essential: versions, roles and configuration differ.",
           "Versions, roles and optional features still matter.",
           "Correct: m + n = 19 versus m × n = 84.",
           "Standards do not change how many tools you use.",
@@ -5110,23 +5208,35 @@ Build the prototype in JavaScript as plain functions with automated tests (any t
         options: [
           "The role, such as import, export, launch or delivery",
           "The standard and its version",
-          "The vendor's marketing slogan",
+          "Whether the vendor calls it \"standards-based\"",
           "Required services or profiles",
+          "The vendor's market share among similar institutions",
         ],
         answers: [0, 1, 3],
-        feedback: ["Yes.", "Yes.", "No.", "Yes: for example AGS or a QTI conformance level."],
+        feedback: [
+          "Yes: support for one role does not imply the others.",
+          "Yes: versions of a standard are usually not interchangeable.",
+          "No: a label in marketing material cannot be tested.",
+          "Yes: for example AGS or a QTI conformance level.",
+          "No: popularity is not evidence that a product does what you need.",
+        ],
         explain: "Standard, version, role and services make a requirement testable.",
       },
       {
         type: "single",
         prompt: "In a SCORM manifest, which attribute value marks a resource that never calls the runtime API?",
-        options: ["sco", "webcontent", "organization", "asset"],
+        options: [
+          "sco",
+          "webcontent",
+          "organization",
+          "asset",
+        ],
         answer: 3,
         feedback: [
           "SCOs communicate with the LMS.",
           "webcontent is the resource type attribute value for both SCOs and assets.",
           "organization is an element, not a SCORM type.",
-          "Correct.",
+          "Correct: adlcp:scormType=\"asset\" marks a resource that does not use the API.",
         ],
         explain: "The SCORM type attribute is sco or asset; assets do not use the API.",
       },
@@ -5135,16 +5245,16 @@ Build the prototype in JavaScript as plain functions with automated tests (any t
         scenario: "A SCORM 1.2 course launched in a pop-up window cannot find the API. The content sits in an iframe inside the pop-up, and its discovery code only checks window.parent and then window.opener of the iframe.",
         prompt: "What should the discovery code do?",
         options: [
-          "Check the opener of the top window where the parent search stopped, because the iframe has no opener",
-          "Increase the search limit to 5000",
-          "Look for API_1484_11 instead",
-          "Use fetch to call the LMS API",
+          "Check the opener of the top window reached by the parent search",
+          "Increase the search limit, because the parent chain is deeper than expected",
+          "Look for API_1484_11 instead, because pop-ups expose only the 2004 object",
+          "Use fetch to call the LMS API, because window references fail across pop-ups",
         ],
         answer: 0,
         feedback: [
-          "Correct: the pop-up window, not the iframe, has the opener.",
+          "Correct: the pop-up window, not the iframe, has the opener, so the opener step must start from the top window.",
           "The limit is not the problem; the opener step starts in the wrong place.",
-          "A 1.2 course must use API.",
+          "A 1.2 course must use API, whatever kind of window it is launched in.",
           "SCORM's runtime is a JavaScript object, not an HTTP API.",
         ],
         explain: "Search parents to the top, then search from that top window's opener.",
@@ -5172,14 +5282,14 @@ api.Terminate("");`,
         type: "single",
         prompt: "A SCORM 1.2 record has lesson_status \"passed\" and raw \"18\" with no min or max. What should a careful converter produce for SCORM 2004?",
         options: [
-          "completion_status incomplete and success_status unknown",
+          "completion_status incomplete and success_status unknown, because raw has no range",
           "completion_status completed, success_status passed, and an unknown scaled score",
-          "completion_status passed and scaled 0.18",
+          "completion_status passed and scaled 0.18, treating the raw score as a percentage",
           "success_status passed and scaled 1",
         ],
         answer: 1,
         feedback: [
-          "That contradicts the recorded pass.",
+          "That contradicts the recorded pass; a missing range affects the score, not the status.",
           "Correct: map the status, and do not guess a range.",
           "passed is not a completion_status value, and 0.18 assumes a 0–100 range.",
           "Setting 1 invents a perfect score.",
@@ -5189,9 +5299,19 @@ api.Terminate("");`,
       {
         type: "multi",
         prompt: "Which are cmi5 launch parameters? Select all that apply.",
-        options: ["returnURL", "fetch", "registration", "actor"],
-        answers: [1, 2, 3],
-        feedback: ["No: returnURL is in the LMS.LaunchData state document.", "Yes.", "Yes.", "Yes."],
+        options: [
+          "returnURL",
+          "fetch",
+          "registration",
+          "masteryScore",
+        ],
+        answers: [1, 2],
+        feedback: [
+          "No: returnURL is in the LMS.LaunchData state document.",
+          "Yes: the one-time URL the AU calls to get its token.",
+          "Yes: the registration UUID for this learner and course.",
+          "No: masteryScore is in the course structure and LMS.LaunchData, not the launch URL.",
+        ],
         explain: "The five launch parameters are endpoint, fetch, actor, registration and activityId.",
       },
       {
@@ -5200,7 +5320,7 @@ api.Terminate("");`,
         prompt: "Which cmi5 rule does this break?",
         options: [
           "Passed requires a scaled score of exactly 1",
-          "The AU must send Launched before Initialized",
+          "The AU must send Launched itself before it sends Initialized",
           "A session may contain at most one of Passed or Failed",
           "Terminated must be the first statement",
         ],
@@ -5208,7 +5328,7 @@ api.Terminate("");`,
         feedback: [
           "Passed requires a score at or above the mastery score.",
           "The LMS, not the AU, sends Launched.",
-          "Correct.",
+          "Correct: a session may hold Passed or Failed but not both, and Failed must never follow Passed.",
           "Initialized is first and Terminated is last.",
         ],
         explain: "cmi5 allows at most one of Passed or Failed per session, and Failed must never follow Passed in a registration.",
@@ -5217,13 +5337,13 @@ api.Terminate("");`,
         type: "order",
         prompt: "Put a tool's handling of an incoming LTI 1.3 id_token in a safe order.",
         items: [
-          "Check the state against the value stored for this browser",
-          "Select the platform key by kid from the JWKS, with the algorithm fixed in configuration",
+          "Read the kid from the token header, without trusting anything else in the token yet",
+          "Select the platform key by that kid from the JWKS, with the algorithm fixed in configuration",
           "Verify the signature",
           "Validate iss, aud, exp, nonce, message type, version and deployment ID",
           "Start the session using iss plus sub and the signed roles",
         ],
-        explain: "Bind the response to the browser, verify the signature, then validate claims and only then trust the identity and roles.",
+        explain: "You need the kid to choose the key, the key to verify the signature, and a verified signature before any claim means anything; only then trust the identity and roles. The state check is separate: it compares the response with this browser and is done alongside these steps, so it is left out of this sequence.",
       },
       {
         type: "code",
@@ -5253,14 +5373,14 @@ api.Terminate("");`,
           "The status column is required in bulk exchanges",
           "Its services are Rostering, Gradebook and Resource",
           "Its REST binding uses OAuth 2.0 client credentials",
-          "A CSV exchange must include manifest.csv",
+          "Its REST binding signs each request with OAuth 1.0a signatures",
         ],
-        answers: [1, 2, 3],
+        answers: [1, 2],
         feedback: [
           "False: status is for delta exchanges and must not be used in bulk mode.",
-          "True.",
-          "True: OAuth 1.0a signing was removed.",
-          "True.",
+          "True: OneRoster 1.2 defines these three services.",
+          "True: OAuth 2.0 client credentials replaced OAuth 1.0a signing.",
+          "False: OAuth 1.0a signing was removed in OneRoster 1.2 in favour of OAuth 2.0.",
         ],
         explain: "OneRoster 1.2 has three services, requires manifest.csv, uses OAuth 2.0 for REST and uses status only in delta mode.",
       },
@@ -5271,15 +5391,15 @@ api.Terminate("");`,
         options: [
           "Platform Y, because X fails a must-have and is excluded",
           "Whichever is cheaper",
-          "Platform X, because its total is higher",
-          "Neither; the matrix is inconclusive",
+          "Platform X, because its higher total outweighs one missed minimum",
+          "Neither; the matrix is inconclusive when the rankings disagree",
         ],
         answer: 0,
         feedback: [
           "Correct: must-have minimums are gates applied before totals.",
           "Cost is one weighted criterion, not the decision rule.",
           "A high total cannot compensate for failing a must-have.",
-          "The matrix gives a clear answer.",
+          "The matrix gives a clear answer once the gate is applied: only Y remains.",
         ],
         explain: "Options failing a must-have are excluded regardless of total.",
       },

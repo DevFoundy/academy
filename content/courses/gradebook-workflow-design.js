@@ -344,16 +344,16 @@ When institutions move between learning platforms, the hardest part of migrating
               type: "single",
               prompt: "Why should a gradebook store individual grade entries rather than only each learner's running total?",
               options: [
-                "Databases cannot store totals",
-                "Entries are the evidence; without them a total cannot be explained, corrected or audited",
-                "Learners are not allowed to see totals",
-                "Running totals take more storage space than entries",
+                "Totals change with every mark, so storing them would slow the database down",
+                "Learners are not allowed to see totals, only the individual entries",
+                "Without entries, a total cannot be explained, corrected or audited",
+                "Running totals take more storage, because they are rewritten on every new mark",
               ],
               answer: 1,
               feedback: [
-                "Databases can store totals. The question is whether they should be the only thing stored.",
-                "Correct: the total is a derived view. Keep the evidence and you can always recompute and explain it.",
+                "Databases store totals easily; the issue is whether a total alone can be explained.",
                 "Learners normally can see totals. This is about explainability and audit.",
+                "Correct: the total is a derived view. Keep the evidence and you can always recompute and explain it.",
                 "Storage is not the issue: a total is one number. The issue is lost evidence.",
               ],
               explain: "Derived values such as totals should be computed from stored evidence, so any grade can be recomputed, explained and audited.",
@@ -464,14 +464,14 @@ You will turn these needs into code in later modules: role-based guards on workf
               prompt: "What is the underlying design problem?",
               options: [
                 "Spreadsheets cannot store grades accurately",
-                "Teachers should not be allowed to correct grades",
-                "The same fact is stored in two places, so a correction in one does not reach the other",
-                "The exams office should export on Mondays instead of Fridays",
+                "Teachers should not be allowed to correct grades once the week has ended",
+                "The same fact is stored twice, so the correction never reaches the copy",
+                "The exams office should export on Mondays, after teachers make corrections",
               ],
               answer: 2,
               feedback: [
                 "Spreadsheets store numbers fine. The issue is two unsynchronised copies.",
-                "Corrections are legitimate. The problem is that they do not propagate.",
+                "Corrections are legitimate whenever they happen. The problem is that they do not propagate.",
                 "Correct: duplicated data drifts. Derive the exams office's view from the same store, or make corrections flow through a controlled amendment process.",
                 "Changing the copy schedule only moves the gap; any correction after the copy is still lost.",
               ],
@@ -481,10 +481,11 @@ You will turn these needs into code in later modules: role-based guards on workf
               type: "multi",
               prompt: "Which statements about parental access to grades are sound design principles? Select all that apply.",
               options: [
-                "Every parent can always see every grade for their child, at any age",
+                "Parental access should match the learner's own access exactly, at any age",
                 "Parental access should be configurable and driven by policy",
                 "Under US FERPA, parents' rights transfer to the student once the student becomes an eligible student",
                 "Whether parents may see grades can depend on the learner's age and the jurisdiction",
+                "Parents should be able to see draft marks before the learner does",
               ],
               answers: [1, 2, 3],
               feedback: [
@@ -492,6 +493,7 @@ You will turn these needs into code in later modules: role-based guards on workf
                 "Correct: rules differ between institutions and countries, so access must be configurable.",
                 "Correct: FERPA defines an eligible student as one who has reached 18 or attends a postsecondary institution.",
                 "Correct: age and law both matter.",
+                "Draft marks are not released to anyone outside marking; parents see at most what the policy releases.",
               ],
               explain: "Model parental access as a policy-driven relationship, not a fixed rule, because age and law change who may see grades.",
             },
@@ -549,9 +551,9 @@ You will turn these needs into code in later modules: role-based guards on workf
             scenario: "A moderator must check a sample of essays before results go to learners, but instructors want to finish marking early.",
             prompt: "Which design best satisfies both needs?",
             options: [
-              "Separate 'marking finished' from 'released', so marking can complete while release waits for moderation",
+              "Separate 'marking finished' from 'released', so release can wait for moderation",
               "Let the moderator mark everything instead",
-              "Prevent instructors from marking until the moderator has finished",
+              "Prevent instructors from marking until the moderator has finished sampling",
               "Release each grade as soon as it is entered and let the moderator correct it afterwards",
             ],
             answer: 0,
@@ -643,7 +645,7 @@ You will turn these needs into code in later modules: role-based guards on workf
 
 **Store points and maximum points, not percentages.** "17 out of 20" can always be turned into 85%, but 85% cannot be turned back into points. Points-based calculations, drop-lowest rules and audits all need the raw numbers.
 
-**Store weights as integers.** \`weightBp\` means *basis points*: hundredths of a percent, so 2000 means 20.00%. Integers add up exactly. Three weights of 0.2, 0.4 and 0.4 stored as floating-point numbers may not sum to exactly 1, as you will see in the calculation module.
+**Store weights as integers.** \`weightBp\` means *basis points*: hundredths of a percent, so 2000 means 20.00%. Integers add up exactly. Weights of 0.7, 0.2 and 0.1 stored as floating-point numbers and added in that order give 0.9999999999999999 in JavaScript, not 1. The lesson on rounding and floating point shows why.
 
 **Use stable ids, not names.** Learners change names, items get renamed, and two learners can share a name. An id like \`learner-0042\` never changes, so entries keep pointing at the right person.
 
@@ -774,17 +776,17 @@ Report codes in that order.`,
               type: "single",
               prompt: "Why does the model store 17 points out of a maximum of 20 rather than 85%?",
               options: [
-                "Percentages take more storage space",
-                "Learners prefer to see points",
-                "Points can always be converted to a percentage, but a percentage cannot be converted back to points",
-                "Databases cannot store decimal numbers",
+                "Percentages need decimal places, which make each entry larger to store",
+                "Learners prefer to see points, and the stored value is what they see",
+                "Points can be converted to a percentage, but not the other way round",
+                "Percentages cannot represent extra credit above 100%",
               ],
               answer: 2,
               feedback: [
                 "Storage size is not the concern here.",
                 "Learner preference is a presentation choice; the stored model should keep the most information.",
                 "Correct: the raw numbers keep every option open, including points-based totals and audits.",
-                "Databases store decimals easily. The issue is information loss.",
+                "Percentages above 100% are just numbers; the real issue is that 85% on its own loses the maximum.",
               ],
               explain: "Store the most informative form of the data and derive percentages when needed.",
             },
@@ -794,14 +796,14 @@ Report codes in that order.`,
               prompt: "What risk does copying maxPoints into each entry create?",
               options: [
                 "The learner id becomes ambiguous",
-                "Entries can no longer have a primary key",
-                "None: duplicating data always makes reports faster and safer",
-                "When the item's maximum is corrected, existing entries keep the old value and calculations disagree",
+                "Entries become larger, so the gradebook needs more disk space for each learner",
+                "None: copying the maximum makes each report faster and has no downside",
+                "Correcting the item's maximum leaves old values in entries, so totals disagree",
               ],
               answer: 3,
               feedback: [
                 "The learner id is unaffected.",
-                "The composite key (item_id, learner_id) still works.",
+                "The extra space is trivial; the real cost is contradictory copies after a correction.",
                 "Duplication may speed up a report, but it creates contradictory copies.",
                 "Correct: the maximum is a fact about the item. Store it once, on the item.",
               ],
@@ -974,7 +976,7 @@ Gradebook products use different words for these ideas: "excluded", "exempt", "d
             },
             {
               type: "multi",
-              prompt: "Which should be modelled as separate flags rather than values of the single status field? Select all that apply.",
+              prompt: "Which should be stored outside the single status field? Select all that apply.",
               options: ["Number of days late", "Excused", "Missing", "Late"],
               answers: [0, 3],
               feedback: [
@@ -1203,6 +1205,7 @@ WHERE grade ____;`,
               "Storing weights as integer basis points",
               "Storing only each learner's percentage for each item",
               "Storing maximum points on the item rather than copying them into each entry",
+              "Rounding each entry's percentage before adding it to the total",
             ],
             answers: [0, 1, 3],
             feedback: [
@@ -1210,6 +1213,7 @@ WHERE grade ____;`,
               "Correct: integers add exactly.",
               "Percentages lose the raw points needed for points-based totals and audits.",
               "Correct: one fact, one place.",
+              "Rounding early compounds errors; round once, at the end.",
             ],
             explain: "Exact integer storage, single sources of truth and database constraints prevent whole classes of calculation errors.",
           },
@@ -1230,17 +1234,17 @@ GROUP BY course_id;`,
             type: "single",
             prompt: "Why is it a mistake to record a missing assignment as 'graded' with 0 points?",
             options: [
-              "It makes the learner's total higher than it should be",
-              "Zero is not a valid number of points",
-              "SQL cannot store zero in an INTEGER column",
-              "You can no longer tell 'never submitted' from 'submitted and scored zero', so follow-up and late replacement break",
+              "Graded entries cannot be changed later, so a late submission could not replace it",
+              "Zero is not a valid score for work that has been graded",
+              "The total would be lower than under missing-as-zero",
+              "It erases the difference between 'never submitted' and 'scored zero'",
             ],
             answer: 3,
             feedback: [
-              "The total is the same as missing-as-zero; the problem is meaning, not the number.",
+              "Graded entries can be amended; the problem is that the record no longer says the work was never submitted.",
               "Zero is a perfectly valid score for submitted work.",
-              "SQL stores zero without any problem.",
-              "Correct: the totals may match, but the meaning is lost.",
+              "The total is identical to missing-as-zero; the difference is what the record means.",
+              "Correct: the totals may match, but the meaning is lost, so follow-up and late replacement break.",
             ],
             explain: "Status carries meaning that points alone cannot.",
           },
@@ -1623,6 +1627,7 @@ Drop-lowest interacts with fairness in subtle ways. A learner with an approved a
                 "Never drop extra-credit items",
                 "Drop excused items first",
                 "Use a documented tie-breaker",
+                "Drop the item with the fewest points earned",
               ],
               answers: [0, 1, 3],
               feedback: [
@@ -1630,6 +1635,7 @@ Drop-lowest interacts with fairness in subtle ways. A learner with an approved a
                 "Correct: dropping a bonus item can only lower the grade.",
                 "Excused items have already left the calculation, so there is nothing to drop.",
                 "Correct: ties must resolve the same way every time.",
+                "Items have different maximums, so compare percentages, not points earned.",
               ],
               explain: "Drop rules apply to counting, regular items, keep at least one, and resolve ties deterministically.",
             },
@@ -1791,10 +1797,10 @@ function latePoints(points, maxPoints, submittedAt, dueAt, policy) {
               scenario: "A learner is granted a 3-day extension after submitting 2 days late. Their mark already shows a late penalty.",
               prompt: "What should the gradebook do?",
               options: [
-                "Recalculate from the stored raw mark with the new deadline, removing the penalty, and log the change",
-                "Leave the penalty, because the extension came after submission",
-                "Ask the marker to re-mark the work from scratch",
-                "Add 10% to the penalised mark to compensate",
+                "Recalculate from the stored raw mark with the new deadline, and log it",
+                "Leave the penalty, because the extension was approved after the work was submitted",
+                "Ask the marker to re-mark the work from scratch under the new deadline",
+                "Add 10% to the penalised mark to compensate for the earlier penalty",
               ],
               answer: 0,
               feedback: [
@@ -1864,7 +1870,48 @@ toTenths(201, 400); // 503 (50.25% rounds up to 50.3%)
 
 The trick is that rounding \`x\` half up equals \`floor(x + 0.5)\`, and \`(2a + b) / 2b\` is \`a / b + 0.5\` with both parts kept as integers. The naive \`Math.round(201 / 400 * 1000)\` returns 502, because the float sits just below 502.5.
 
-For weighted categories with fractional category percentages, the same idea extends to exact fractions: keep a numerator and denominator as integers, reduce them with a greatest common divisor, and round once at the end. You will meet this in the capstone.
+## Exact weighted percentages
+
+For weighted categories, the same idea extends to exact fractions. A weighted final is the sum of weight × earned ÷ possible over the categories, divided by the total weight. Give every category the same denominator, the least common multiple (lcm) of the possible totals, and the whole sum becomes one integer numerator over one integer denominator. Reduce them with a greatest common divisor (gcd), then round once with \`toTenths\`. Weights are whole numbers, such as 20, 40 and 40, and a category with nothing to count is left out, which renormalises the others.
+
+\`\`\`javascript
+function gcd(a, b) {
+  while (b !== 0) [a, b] = [b, a % b];
+  return a;
+}
+function lcm(a, b) {
+  return (a / gcd(a, b)) * b;
+}
+function weightedTenths(categories) {
+  const counted = categories.filter((c) => c.possible > 0);
+  if (counted.length === 0) return null;
+  const common = counted.reduce((m, c) => lcm(m, c.possible), 1);
+  let numerator = 0;
+  let weightSum = 0;
+  for (const c of counted) {
+    numerator += c.weight * c.earned * (common / c.possible);
+    weightSum += c.weight;
+  }
+  const denominator = common * weightSum;
+  const g = gcd(numerator, denominator);
+  return toTenths(numerator / g, denominator / g);
+}
+
+// learner-0077 from the weighted-categories lesson
+const learner0077 = [
+  { weight: 20, earned: 24, possible: 30 },
+  { weight: 40, earned: 70, possible: 80 },
+  { weight: 40, earned: 81, possible: 100 },
+];
+weightedTenths(learner0077); // 834 (83.4%)
+
+// week three: the final project has nothing to count yet, so it is left out
+weightedTenths([learner0077[0], learner0077[1], { weight: 40, earned: 0, possible: 0 }]); // 850 (85.0%)
+\`\`\`
+
+For learner-0077 the common denominator is lcm(30, 80, 100) = 1200. The numerator is 20 × 24 × 40 + 40 × 70 × 15 + 40 × 81 × 12 = 100080, the denominator is 1200 × 100 = 120000, and 100080 / 120000 is exactly 83.4%. The 10%, 20% and 70% example above gives exactly 905 tenths (90.5%), where floating point gave 90.49999999999999.
+
+Test it like any other rule: \`weightedTenths(learner0077) === 834\`, the renormalised case \`=== 850\`, and a case that lands exactly on a half, such as the 90.5% example, which must round up. The capstone's integer-arithmetic requirement asks for exactly this technique.
 
 :::example Worked example: boundaries with >=
 Boundaries are lower limits, so compare with \`>=\` against the *rounded* value, checking from the highest band down:
@@ -1988,10 +2035,10 @@ function letterFor(tenths, scale) {
               type: "single",
               prompt: "Why can Math.round(75 * 0.1 + 79 * 0.2 + 96 * 0.7) give 90 when the true weighted grade is 90.5?",
               options: [
-                "JavaScript cannot multiply decimals",
-                "Floating-point arithmetic makes the sum 90.49999999999999, which rounds down",
-                "Math.round always rounds halves down",
-                "The weights do not add up to 1",
+                "JavaScript cannot multiply decimals, so it truncates each product",
+                "Floating-point error makes the sum 90.49999999999999",
+                "Math.round rounds halves down when the number is positive",
+                "The weights do not add up to exactly 1, so the total is short",
               ],
               answer: 1,
               feedback: [
@@ -2021,6 +2068,24 @@ function letterFor(tenths, scale) {
               ],
               explain: "Apply the policy exactly as written: round, then compare with >=.",
             },
+            {
+              type: "single",
+              prompt: "In the exact weighted calculation, why is each category's earned score multiplied by common ÷ possible?",
+              options: [
+                "So that categories with more possible points receive proportionally more of the weight",
+                "So the result is already rounded half up before toTenths is called",
+                "To give every category the same denominator, so the sum stays an exact integer",
+                "So JavaScript switches from floating-point to integer arithmetic for the whole sum",
+              ],
+              answer: 2,
+              feedback: [
+                "That describes points-based grading; here the weights alone decide each category's share.",
+                "No rounding happens until toTenths, which rounds once at the end.",
+                "Correct: with one shared denominator, every term is a whole number, so the numerator is exact.",
+                "JavaScript has one number type; the values stay exact only because every operation is on whole numbers.",
+              ],
+              explain: "Scaling each category to the lcm of the possible totals turns the weighted sum into one integer fraction, which toTenths rounds once.",
+            },
           ],
           takeaways: [
             "Floating-point errors are tiny but can move a learner across a boundary.",
@@ -2048,12 +2113,17 @@ function letterFor(tenths, scale) {
             type: "scenario",
             scenario: "Weights: Homework 30%, Exams 70%. A learner has 90% on homework. No exam has been sat yet.",
             prompt: "What current grade should a renormalising engine show?",
-            options: ["63%", "27%", "0%", "90%"],
+            options: [
+              "63%",
+              "27%",
+              "No grade yet",
+              "90%",
+            ],
             answer: 3,
             feedback: [
               "That applies the 70% weight to the homework score, which is not any standard method.",
               "That treats the empty exam category as 0%.",
-              "There is evidence, so a current grade exists.",
+              "There is evidence from homework, so a current grade exists.",
               "Correct: the empty Exams category is excluded, so 0.3 × 90 / 0.3 = 90%.",
             ],
             explain: "Renormalisation divides by the weights of categories that contain counting items.",
@@ -2099,16 +2169,16 @@ function letterFor(tenths, scale) {
               "Round once at the end using a rule named in the policy",
               "Round each category, then round the total again",
               "Compare the rounded value to each boundary with >=",
-              "Store weights as integer basis points",
+              "Let markers adjust marks that land within 0.5 of a boundary",
             ],
-            answers: [0, 2, 3],
+            answers: [0, 2],
             feedback: [
               "Correct: one rounding step, documented, applied the same way for everyone.",
               "Double rounding compounds errors and can disagree with the policy.",
               "Correct: boundaries are lower limits.",
-              "Correct: integer arithmetic is exact.",
+              "Discretion at the boundary is exactly what makes decisions differ between markers and learners.",
             ],
-            explain: "Exact arithmetic, a single named rounding step and >= comparisons make boundaries predictable.",
+            explain: "A single named rounding step and >= comparisons make boundaries predictable; per-category rounding and ad hoc adjustment do not.",
           },
           {
             type: "fill",
@@ -2121,7 +2191,7 @@ function letterFor(tenths, scale) {
             prompt: "Put these calculation steps in the order a well-structured engine runs them.",
             items: [
               "Resolve each entry's status into a contribution",
-              "Apply late penalties to graded items' points",
+              "Apply late penalties to the points of entries resolved as graded",
               "Apply drop-lowest and extra credit within each category",
               "Combine categories with renormalised weights",
               "Round the final value once and map it to a letter",
@@ -2252,17 +2322,17 @@ A transition table is also a communication tool. Put it in front of an instructo
               type: "single",
               prompt: "Why does the lifecycle have no transition from released back to draft?",
               options: [
-                "Because released marks can never be corrected",
-                "So a mark the learner has seen can only change through a recorded, visible amendment",
-                "To make the state table shorter",
-                "Because databases cannot change a value once it is written",
+                "Because released marks are final and the policy forbids correcting them",
+                "So a released mark changes only through a recorded amendment",
+                "To keep the state table shorter and simpler for developers to test",
+                "Because the audit log has no way to record a released mark moving back to draft",
               ],
               answer: 1,
               feedback: [
                 "Released marks can be corrected, through amend.",
                 "Correct: amendments carry a reason and a notification; a silent return to draft would not.",
                 "Brevity is not the reason; preventing silent changes is.",
-                "Databases change values all the time; this is a policy choice.",
+                "The log could record such a move; the point is that a return to draft would bypass the amendment reason and notification.",
               ],
               explain: "Removing the backwards transition forces every post-release change through the amend path.",
             },
@@ -2272,16 +2342,16 @@ A transition table is also a communication tool. Put it in front of an instructo
               prompt: "What does replacing the booleans with a single state field achieve?",
               options: [
                 "It makes the database faster",
-                "It lets markers release marks",
-                "Impossible combinations, such as visible but still a draft, can no longer be represented",
-                "It removes the need for any guards",
+                "It lets markers release marks without needing an instructor to approve them",
+                "Contradictory combinations, such as visible but draft, cannot be stored",
+                "It removes the need for guards, since a single field cannot be set wrongly",
               ],
               answer: 2,
               feedback: [
                 "Performance is not the benefit.",
                 "Roles are a separate decision, enforced by guards.",
                 "Correct: one field with a fixed set of values cannot hold contradictory combinations.",
-                "Guards are still needed to control who can move between states.",
+                "Guards are still needed to control who can move between states and when.",
               ],
               explain: "Explicit states make invalid combinations unrepresentable, which removes a whole class of bugs.",
             },
@@ -2392,7 +2462,7 @@ Bulk actions such as "release all marks for Essay 1" are just loops over the sam
             title: "Enforce the transition table",
             prompt: `Complete \`applyTransition(record, action, actor, reason)\` using the \`TRANSITIONS\` table. Check guards in this order and \`throw new Error(...)\` at the first failure:
 
-1. the action exists in the table;
+1. the action exists in the table as its own entry (check with \`Object.hasOwn(TRANSITIONS, action)\`, because a plain lookup also finds inherited names such as \`constructor\`);
 2. \`record.state\` is in the rule's \`from\` list;
 3. \`actor.role\` is in the rule's \`roles\` list;
 4. if \`needsReason\` is set, \`reason\` is a string that is not blank.
@@ -2418,7 +2488,7 @@ function applyTransition(record, action, actor, reason) {
 };
 
 function applyTransition(record, action, actor, reason) {
-  const rule = TRANSITIONS[action];
+  const rule = Object.hasOwn(TRANSITIONS, action) ? TRANSITIONS[action] : undefined;
   if (!rule) throw new Error("Unknown action: " + action);
   if (!rule.from.includes(record.state)) throw new Error("Cannot " + action + " from " + record.state);
   if (!rule.roles.includes(actor.role)) throw new Error(actor.role + " may not " + action);
@@ -2429,6 +2499,10 @@ function applyTransition(record, action, actor, reason) {
               {
                 name: "a marker can submit a draft, producing a new record",
                 check: "(() => { const r = { id: \"x\", state: \"draft\", version: 1 }; const n = applyTransition(r, \"submit\", { role: \"marker\" }); return n.state === \"graded\" && n.version === 2 && r.state === \"draft\" && r.version === 1; })()",
+              },
+              {
+                name: "an inherited name such as constructor is an unknown action",
+                check: "(() => { try { applyTransition({ state: \"draft\", version: 1 }, \"constructor\", { role: \"instructor\" }); return false; } catch (e) { return e.message.startsWith(\"Unknown action\"); } })()",
               },
               {
                 name: "a marker cannot release",
@@ -2458,7 +2532,7 @@ function applyTransition(record, action, actor, reason) {
               type: "single",
               prompt: "An instructor calls applyTransition on a graded record with action 'amend' and a valid reason. What happens?",
               options: [
-                "It succeeds, because instructors may amend",
+                "It succeeds, because instructors may amend marks in their course",
                 "It succeeds, because a reason was given",
                 "It silently does nothing",
                 "It throws, because amend is only allowed from released or amended",
@@ -2480,6 +2554,7 @@ function applyTransition(record, action, actor, reason) {
                 "A failed transition leaves no partial changes",
                 "The caller can log both the old and the new state",
                 "The version number can be compared to detect concurrent edits",
+                "Code still holding the old record sees the new state at once",
               ],
               answers: [1, 2, 3],
               feedback: [
@@ -2487,6 +2562,7 @@ function applyTransition(record, action, actor, reason) {
                 "Correct: the function throws before anything is built.",
                 "Correct: both versions are available for the audit log.",
                 "Correct: an incrementing version supports optimistic concurrency.",
+                "The old object is untouched, so code holding it still sees the old state; that is what lets you log both.",
               ],
               explain: "Immutability preserves history, prevents half-applied changes and supports version checks.",
             },
@@ -2561,7 +2637,8 @@ CREATE TABLE grade_changes (
   learner_id TEXT NOT NULL,
   old_points INTEGER,
   new_points INTEGER,
-  reason TEXT NOT NULL CHECK (length(trim(reason)) > 0)
+  reason TEXT NOT NULL DEFAULT '',
+  CHECK (old_points IS NULL OR length(trim(reason)) > 0)
 );
 CREATE TRIGGER grade_changes_no_update BEFORE UPDATE ON grade_changes
 BEGIN
@@ -2572,6 +2649,8 @@ BEGIN
   SELECT RAISE(ABORT, 'grade_changes is append-only');
 END;
 \`\`\`
+
+The table's CHECK mirrors \`appendChange\`: a first mark, where \`old_points\` is \`NULL\`, may have an empty reason, but a change to an existing mark is refused without one.
 
 The current mark is then the \`new_points\` of the latest entry: \`SELECT new_points FROM grade_changes WHERE item_id = ? AND learner_id = ? ORDER BY seq DESC LIMIT 1\`. Many systems also keep a \`grade_entries\` table with the current value for fast reads, updated in the same transaction as the log insert, so the two can never disagree.
 
@@ -2685,10 +2764,10 @@ function appendChange(log, change) {
               scenario: "An administrator wants to delete an audit entry because it records a mistaken mark that was later corrected.",
               prompt: "What should the system do?",
               options: [
-                "Allow it, because administrators are trusted",
-                "Refuse; the correction is already recorded as a later entry, and history must stay intact",
+                "Allow it, because administrators are trusted to tidy the log",
+                "Refuse: the correction is already a later entry, and history stays intact",
                 "Allow it if the learner agrees",
-                "Edit the entry to show the correct mark instead",
+                "Edit the entry to show the correct mark, so the log agrees with the gradebook",
               ],
               answer: 1,
               feedback: [
@@ -2845,7 +2924,7 @@ SELECT learner_id, points, version FROM grade_entries;`,
                 "The database raises a syntax error",
                 "The version is reset to 4",
                 "No rows change, and the application should tell B to reload",
-                "B's change overwrites the newer one",
+                "B's change overwrites the newer one, because it arrived last",
               ],
               answer: 2,
               feedback: [
@@ -2862,16 +2941,16 @@ SELECT learner_id, points, version FROM grade_entries;`,
               prompt: "What is wrong with this approach?",
               options: [
                 "JavaScript cannot compare integers reliably",
-                "Nothing, it is equivalent to a guarded UPDATE",
-                "It will lock the row for too long",
-                "Another save can happen between the check and the write, so updates can still be lost",
+                "Nothing: checking the version in JavaScript is equivalent to a guarded UPDATE",
+                "It locks the row while JavaScript compares, so other markers must wait",
+                "Another save can land between the check and the write",
               ],
               answer: 3,
               feedback: [
                 "Integer comparison is exact; the problem is timing.",
                 "It is not equivalent: there is a gap between check and write.",
                 "There is no lock in this approach, which is part of the problem.",
-                "Correct: the check and the write must be one atomic statement.",
+                "Correct: the check and the write must be one atomic statement, or updates can still be lost.",
               ],
               explain: "Put the version condition in the UPDATE's WHERE clause so the database checks and writes atomically.",
             },
@@ -2903,10 +2982,10 @@ SELECT learner_id, points, version FROM grade_entries;`,
             scenario: "A released mark contains a typo: 85 should be 58. The instructor wants to fix it quickly by moving it back to draft.",
             prompt: "What should the workflow require instead?",
             options: [
-              "An amend transition with a reason, which notifies the learner and is logged",
-              "Leave it, because released marks cannot change",
-              "Edit the value directly in the database",
-              "Reopen to draft, fix it and release again",
+              "An amend transition with a reason, logged and notified",
+              "Leave it, because released marks cannot change once learners see them",
+              "Edit the value directly in the database, since it is only a typo",
+              "Reopen it to draft, fix the typo and release it again straight away",
             ],
             answer: 0,
             feedback: [
@@ -2922,7 +3001,7 @@ SELECT learner_id, points, version FROM grade_entries;`,
             language: "javascript",
             prompt: "This transition function lets markers release grades. Click the line with the bug.",
             code: `function applyTransition(record, action, actor, reason) {
-  const rule = TRANSITIONS[action];
+  const rule = Object.hasOwn(TRANSITIONS, action) ? TRANSITIONS[action] : undefined;
   if (!rule) throw new Error("Unknown action");
   if (!rule.from.includes(record.state)) throw new Error("Bad state");
   if (rule.roles.includes(actor.id)) throw new Error("Role not allowed");
@@ -2936,19 +3015,19 @@ SELECT learner_id, points, version FROM grade_entries;`,
             type: "multi",
             prompt: "Which are properties of a well-designed grade audit log? Select all that apply.",
             options: [
-              "Changing an existing mark requires a reason",
+              "Administrators can edit entries to fix typos",
               "Only changes made by administrators are logged",
               "Entries are never edited or deleted",
               "Each entry stores both the old and the new value",
             ],
-            answers: [0, 2, 3],
+            answers: [2, 3],
             feedback: [
-              "Correct: this prevents silent, unexplained changes.",
+              "Even administrators append corrections; editing an entry would destroy the evidence it holds.",
               "Every change, by anyone or any automated process, must be logged.",
               "Correct: append-only.",
               "Correct: each entry explains itself.",
             ],
-            explain: "Append-only, self-describing entries with mandatory reasons make every change accountable.",
+            explain: "Append-only, self-describing entries make every change accountable; corrections are new entries, whoever makes them.",
           },
           {
             type: "fill",
@@ -2962,7 +3041,7 @@ SELECT learner_id, points, version FROM grade_entries;`,
             options: [
               "Delete the line item",
               "Not update the result with it",
-              "Always apply it, because the tool is authoritative",
+              "Apply it, because the tool is the authority on its own scores",
               "Average the old and new scores",
             ],
             answer: 1,
@@ -3147,15 +3226,15 @@ Publish the rubric with the assignment brief, not with the marks. Learners use i
               type: "single",
               prompt: "Which descriptor is most useful for the 'Use of evidence' criterion at the top level?",
               options: [
-                "Evidence is better than at the level below",
-                "Uses lots of sources",
-                "Supports every main claim with a relevant, cited source and explains how the source supports it",
+                "Uses evidence more effectively than at the level below, with fewer gaps in support",
+                "Uses at least eight sources, including three peer-reviewed articles",
+                "Supports every main claim with a relevant, cited source and explains how",
                 "Excellent use of evidence",
               ],
               answer: 2,
               feedback: [
                 "Relative wording cannot be applied without already knowing the level below.",
-                "Quantity is not quality; many irrelevant sources would satisfy it.",
+                "Counting sources is not quality; many irrelevant sources would satisfy it.",
                 "Correct: it describes observable features that a learner can aim for and a marker can check.",
                 "This repeats the level name and gives nothing to look for.",
               ],
@@ -3345,17 +3424,17 @@ Moderation data is also a quality signal. If one marker's marks are consistently
               options: [
                 "It can reveal ambiguous rubric descriptors",
                 "It replaces the need for any moderation afterwards",
-                "It happens before main marking begins",
+                "Each marker calibrates alone against the published rubric",
                 "Markers independently mark the same samples, then discuss differences",
               ],
-              answers: [0, 2, 3],
+              answers: [0, 3],
               feedback: [
                 "Correct: descriptors that markers read differently show up quickly.",
                 "Calibration reduces inconsistency but does not remove the need for checks afterwards.",
-                "Correct: calibration aligns interpretations up front.",
+                "Calibration needs markers to compare judgements on the same samples; working alone cannot reveal differences.",
                 "Correct: independent marking first, then discussion.",
               ],
-              explain: "Calibration aligns markers early; moderation still checks the outcome.",
+              explain: "Calibration aligns markers early by comparing judgements on shared samples; moderation still checks the outcome.",
             },
           ],
           takeaways: [
@@ -3492,17 +3571,17 @@ Anonymous marking reduces one source of bias. It does not fix ambiguous rubrics,
               scenario: "Candidate numbers are assigned in class-list order: the first learner alphabetically is candidate-7001, the second candidate-7002, and so on.",
               prompt: "What is the problem?",
               options: [
-                "There is no problem as long as names are hidden",
-                "Anyone with the class list can reverse the mapping, so marking is not really anonymous",
-                "Sequential numbers make the database slower",
-                "Candidate numbers must start at 1",
+                "There is no problem as long as names are hidden from markers",
+                "Anyone with the class list can reverse the mapping",
+                "Sequential numbers slow the database down when scripts are sorted",
+                "Candidate numbers must start at 1 for the SIS to accept them",
               ],
               answer: 1,
               feedback: [
                 "Hiding names is pointless if the number reveals them.",
                 "Correct: a predictable mapping is not anonymous. Shuffle with an unpredictable source.",
                 "Performance is not the issue.",
-                "The starting number is irrelevant.",
+                "The starting number is irrelevant to anonymity.",
               ],
               explain: "Candidate numbers must not be derivable from information markers can obtain.",
             },
@@ -3510,15 +3589,15 @@ Anonymous marking reduces one source of bias. It does not fix ambiguous rubrics,
               type: "single",
               prompt: "When should identities be revealed in an anonymous marking workflow?",
               options: [
-                "As soon as each first mark is entered",
-                "Never, even to administrators",
-                "After marking and moderation are complete, as a logged transition by a named role",
-                "Before second marking, so the second marker has context",
+                "As soon as each first mark is entered, so records stay complete",
+                "Not until learners have been told their marks, so no marker can be biased",
+                "After marking and moderation, as a logged step by a named role",
+                "Before second marking, so the second marker can see the first marker's context",
               ],
               answer: 2,
               feedback: [
                 "Revealing early exposes second marking and moderation to bias.",
-                "Marks must eventually be attached to learners for release and records.",
+                "Marks must be attached to learners before release; anonymity protects marking, not release.",
                 "Correct: the reveal comes after the stages anonymity protects.",
                 "Second marking benefits most from anonymity.",
               ],
@@ -3561,8 +3640,8 @@ Anonymous marking reduces one source of bias. It does not fix ambiguous rubrics,
             prompt: "What should the system do?",
             options: [
               "Escalate for discussion or third marking",
-              "Agree at 59",
-              "Agree at 55",
+              "Agree at 59, the average of the two marks",
+              "Agree at 55, since the first marker decides",
               "Agree at 63",
             ],
             answer: 0,
@@ -3582,6 +3661,7 @@ Anonymous marking reduces one source of bias. It does not fix ambiguous rubrics,
               "A shuffled candidate number",
               "A submission file named with the learner's full name",
               "An extension reason visible on the marking screen",
+              "A rubric score shown next to the candidate number",
             ],
             answers: [0, 2, 3],
             feedback: [
@@ -3589,6 +3669,7 @@ Anonymous marking reduces one source of bias. It does not fix ambiguous rubrics,
               "A shuffled pseudonym is the intended identifier.",
               "Correct: file names are a common side channel.",
               "Correct: it reveals personal circumstances and can identify the learner.",
+              "A score attached to a candidate number reveals nothing about who the learner is.",
             ],
             explain: "Anonymity must hold across files, notifications and every screen markers use.",
           },
@@ -3798,16 +3879,16 @@ Test the learner view with a screen reader and with colour removed (most operati
               type: "single",
               prompt: "Why do many courses release an item's marks to all learners at one scheduled time?",
               options: [
-                "Databases can only update once a day",
-                "It is required by LTI",
-                "Marks can be moderated first, everyone hears at once, and support can be available",
-                "It hides the marks from instructors until release",
+                "It lets the gradebook recalculate every total overnight before learners look",
+                "It is required by LTI so that tools can sync scores",
+                "Marks can be moderated first and everyone hears at once",
+                "It hides the marks from instructors until the release time",
               ],
               answer: 2,
               feedback: [
-                "Databases update continuously; this is a policy choice.",
+                "Totals can be recalculated at any time; scheduled release is a decision about people, not computation.",
                 "LTI does not set release policy.",
-                "Correct: scheduled release supports fairness, moderation and learner wellbeing.",
+                "Correct: scheduled release supports fairness, moderation and learner wellbeing, and support can be ready.",
                 "Instructors see marks throughout; release controls learner visibility.",
               ],
               explain: "Scheduled release decouples finishing marking from publishing results.",
@@ -3989,10 +4070,10 @@ function receiveScore(current, score) {
               type: "single",
               prompt: "A tool posts a score with gradingProgress 'PendingManual' and no scoreGiven. How should the gradebook record it?",
               options: [
-                "It should reject the message as invalid",
+                "Reject the message, because a score must include scoreGiven",
                 "As excused",
-                "As a zero until the marker updates it",
-                "As submitted and awaiting a human marker (ungraded), not as zero",
+                "As a zero until the marker updates it with the real score",
+                "As submitted and awaiting a human marker, not as zero",
               ],
               answer: 3,
               feedback: [
@@ -4207,6 +4288,7 @@ function exportCsv(records) {
                 "Every enrolled learner appears exactly once",
                 "Every exported grade is in a final, released state",
                 "Every rubric comment is included in case the registry needs it",
+                "Every learner's email address is included for matching",
               ],
               answers: [0, 1, 2],
               feedback: [
@@ -4214,6 +4296,7 @@ function exportCsv(records) {
                 "Correct: compare against the SIS enrolment list for missing or duplicate learners.",
                 "Correct: drafts and ungraded entries are exceptions, not exports.",
                 "Export only what the SIS needs; comments are unnecessary personal data in this context.",
+                "Match on the SIS learner id; email addresses are extra personal data the SIS does not need.",
               ],
               explain: "Validate completeness, state and format, and minimise the data that leaves the gradebook.",
             },
@@ -4262,13 +4345,20 @@ function exportCsv(records) {
           {
             type: "multi",
             prompt: "Which are AGS 2.0 services? Select all that apply.",
-            options: ["Line item service", "Result service", "Transcript service", "Score service"],
+            options: [
+              "Line item service",
+              "Result service",
+              "Transcript service",
+              "Score service",
+              "Membership service",
+            ],
             answers: [0, 1, 3],
             feedback: [
               "Correct: it manages gradebook columns.",
               "Correct: tools read results through it.",
               "AGS has no transcript service; transcripts belong to the SIS.",
               "Correct: tools post scores through it.",
+              "Course membership comes from Names and Role Provisioning Services, a separate LTI Advantage service, not AGS.",
             ],
             explain: "AGS 2.0 defines line item, score and result services.",
           },
@@ -4403,10 +4493,10 @@ Many grade complaints are not about marking judgement at all. They are about a r
               type: "single",
               prompt: "What is the most useful test of whether a grading policy is transparent enough?",
               options: [
-                "It cites the institution's regulations",
-                "It uses precise mathematical notation throughout",
+                "It cites the institution's regulations for every rule it contains",
+                "It states every rule in precise mathematical notation so nothing is ambiguous",
                 "It is shorter than one page",
-                "A learner can calculate their own grade from their marks and get the same answer as the system",
+                "A learner can reproduce their own grade from their marks and the policy",
               ],
               answer: 3,
               feedback: [
@@ -4422,10 +4512,10 @@ Many grade complaints are not about marking judgement at all. They are about a r
               scenario: "Halfway through term, a course team decides to change the late penalty from 5% per day to 10% per day.",
               prompt: "What is the fairest way to handle the change?",
               options: [
-                "Apply it only to work due after a stated future date, announce it, and record the policy version with each calculation",
-                "Change the code quietly and update the policy at the end of term",
-                "Apply it only to learners who have been late before",
-                "Apply it to all work submitted this term, including work already marked",
+                "Apply it only to work due after a stated date, announce it and version it",
+                "Change the code now and update the written policy document at the end of term",
+                "Apply it only to learners who have already been late this term, as a deterrent",
+                "Apply it to all work submitted this term, so every learner is treated the same",
               ],
               answer: 0,
               feedback: [
@@ -4626,10 +4716,10 @@ function sectionAverage(records, sectionId, minGroup) {
               type: "single",
               prompt: "A new 'teaching assistant' role is added to the system, but the grade filter has no case for it. What should the filter return for that role?",
               options: [
-                "Only aggregate statistics",
+                "Only aggregate statistics, which are safe to share",
                 "Nothing, until access is explicitly configured",
                 "Everything, so the assistant can help",
-                "The same as an instructor",
+                "The same as an instructor, since assistants help teach",
               ],
               answer: 1,
               feedback: [
@@ -4645,10 +4735,10 @@ function sectionAverage(records, sectionId, minGroup) {
               scenario: "A tutor wants to motivate a class of 12 by projecting a leaderboard of everyone's quiz scores at the start of each lesson.",
               prompt: "What is the best alternative?",
               options: [
-                "Show the leaderboard but only the top five names",
-                "Email the leaderboard instead of projecting it",
-                "Show each learner their own progress against the rubric privately, and share only suppressed aggregate statistics with the class",
-                "Show the leaderboard with learner ids instead of names",
+                "Show the leaderboard but only the top five names, so nobody is shamed",
+                "Email the leaderboard privately to each learner instead of projecting it",
+                "Give each learner private progress feedback and share only suppressed aggregates",
+                "Show the leaderboard with learner ids instead of names, so it is anonymous",
               ],
               answer: 2,
               feedback: [
@@ -4801,14 +4891,14 @@ Rereading your notes and mistaking familiarity for understanding. Recognising an
             prompt: "Which belong in a learner-facing grading policy? Select all that apply.",
             options: [
               "Category weights and how empty categories are handled",
-              "The names of learners with the highest marks last year",
+              "The markers' private notes on last year's scripts",
               "The rounding rule and boundary table",
               "What missing, excused and exempt mean for the grade",
             ],
             answers: [0, 2, 3],
             feedback: [
               "Correct: learners need these to reproduce their grade.",
-              "Publishing other learners' results is a privacy breach and irrelevant to the rules.",
+              "Markers' notes on individual scripts are personal data about past learners, not rules for calculating a grade.",
               "Correct: boundaries decide letters.",
               "Correct: status meanings change the arithmetic.",
             ],
@@ -4820,9 +4910,9 @@ Rereading your notes and mistaking familiarity for understanding. Recognising an
             prompt: "What is the need-to-know response?",
             options: [
               "Refuse to provide any information",
-              "Provide named grades but only for failing learners",
-              "Export all named grades, since the head is senior staff",
-              "Provide aggregates such as pass rates and distributions with small groups suppressed, and named data only for a specific, justified case",
+              "Provide named grades only for failing learners, since they need support",
+              "Export all named grades, since senior staff are entitled to see every record",
+              "Give aggregates with small groups suppressed, and named data only when justified",
             ],
             answer: 3,
             feedback: [
@@ -4838,9 +4928,9 @@ Rereading your notes and mistaking familiarity for understanding. Recognising an
             prompt: "Under US FERPA, what condition allows teachers and other school officials to access a learner's education records without consent?",
             options: [
               "The institution has determined they have a legitimate educational interest",
-              "The records are older than one year",
+              "The records are older than one year and no longer sensitive",
               "They work at the same institution",
-              "The learner is under 18",
+              "The learner is under 18, so the school acts for the parents",
             ],
             answer: 0,
             feedback: [
@@ -4898,7 +4988,7 @@ Build the prototype in JavaScript (Node.js, using \`node:test\` or plain asserti
       "schema.sql defines categories, grade_items, grade_entries and grade_changes; grade_entries has a composite primary key, a status CHECK (ungraded, graded, missing, excused, exempt) and a CHECK that points are present exactly when the status is graded; grade_changes is append-only, enforced by triggers",
       "Fixtures contain at least 12 synthetic learners and every item in the brief, and include at least one excused, one exempt, one missing, one ungraded, one late and one extra-credit case",
       "The calculation engine supports weighted categories with renormalisation of categories that have nothing to count, drop-lowest by percentage (keeping at least one item and never dropping extra credit), capped late penalties that never go below zero and respect extensions, and excused, exempt, missing and ungraded semantics",
-      "Final percentages are computed with integer arithmetic and rounded once, half up, to one decimal place; letters are assigned with >= comparisons against the boundary table",
+      "Final percentages are computed with integer arithmetic (the exact-fraction method in the lesson \"Rounding, floating point and grade boundaries\") and rounded once, half up, to one decimal place; letters are assigned with >= comparisons against the boundary table",
       "Grade entries follow a state machine (draft, graded, released, amended) implemented as a declarative transition table with role guards; amend requires a non-blank reason; transitions return new records with an incremented version",
       "Every change to a mark is appended to a log with sequence number, time, actor, item, learner, old value, new value and reason; saves use an expected version and are rejected when stale",
       "exportCsv produces an RFC 4180 file with a header and CRLF line endings, exports only released or amended final grades, rejects invalid ids, off-scale grades and missing learners, quotes fields containing commas, quotes or line breaks, and neutralises cells starting with =, +, -, @, tab or carriage return",
@@ -5115,14 +5205,14 @@ GROUP BY course_id;`,
         prompt: "Which are correct for a drop-lowest rule? Select all that apply.",
         options: [
           "Drop excused items first",
-          "Compare items by percentage, not raw points",
+          "Compare items by raw points, since points carry the weight",
           "Keep at least one item even if the drop count is larger",
           "Never drop extra-credit items",
         ],
-        answers: [1, 2, 3],
+        answers: [2, 3],
         feedback: [
           "Excused items have already left the calculation.",
-          "Correct: maximums differ between items.",
+          "Maximums differ between items, so raw points would unfairly drop a small quiz; compare percentages.",
           "Correct: dropping everything leaves no evidence.",
           "Correct: dropping a bonus can only lower the grade.",
         ],
@@ -5146,17 +5236,17 @@ GROUP BY course_id;`,
         type: "single",
         prompt: "Why does the course recommend computing grades with integers and rounding once at the end?",
         options: [
-          "Floating-point sums such as 75 × 0.1 + 79 × 0.2 + 96 × 0.7 can land just below a half and round the wrong way",
-          "Integers use less memory",
-          "Rounding is not allowed by most policies",
-          "JavaScript cannot represent decimals at all",
+          "Float sums can land just below a half and round the wrong way",
+          "Integers use less memory, which matters for large gradebooks",
+          "Rounding is not allowed by most policies until the end of the year",
+          "JavaScript stores decimals as text, so arithmetic on them is slow",
         ],
         answer: 0,
         feedback: [
-          "Correct: tiny representation errors can move a learner across a boundary.",
+          "Correct: sums such as 75 × 0.1 + 79 × 0.2 + 96 × 0.7 carry tiny representation errors that can move a learner across a boundary.",
           "Memory is not the concern.",
           "Policies almost always define rounding; the point is to do it once, exactly.",
-          "JavaScript represents decimals approximately, which is the problem.",
+          "JavaScript stores decimals as binary approximations, not text; the approximation is the problem.",
         ],
         explain: "Exact integer arithmetic and a single, named rounding step make boundary outcomes predictable.",
       },
@@ -5172,9 +5262,9 @@ GROUP BY course_id;`,
         prompt: "What happens, and what should the application do?",
         options: [
           "The database locks the row until A logs out",
-          "No rows change; the application tells B the mark changed and asks them to reload",
-          "Both marks are averaged automatically",
-          "B's save overwrites A's change",
+          "No rows change, and the app asks B to reload",
+          "Both marks are kept and averaged automatically by the database",
+          "B's save overwrites A's change, because B saved last",
         ],
         answer: 1,
         feedback: [
@@ -5190,14 +5280,14 @@ GROUP BY course_id;`,
         prompt: "Which fields should every grade-change log entry contain? Select all that apply.",
         options: [
           "The old and new values",
-          "The learner's home address",
+          "The learner's current course percentage",
           "The reason",
           "Who made the change",
         ],
         answers: [0, 2, 3],
         feedback: [
           "Correct: each entry should explain itself.",
-          "Unnecessary personal data has no place in a grade log.",
+          "A derived total can be recomputed from the entries and would go stale in the log; it is not part of the change.",
           "Correct: reasons are required for changes to existing marks.",
           "Correct: accountability needs an actor.",
         ],
@@ -5210,8 +5300,8 @@ GROUP BY course_id;`,
         options: [
           "Agree at 41",
           "Agree at 37",
-          "Escalate, because the marks straddle the pass mark",
-          "Agree at 39",
+          "Escalate: the marks straddle the pass mark",
+          "Agree at 39, the average, since the gap is within 8",
         ],
         answer: 2,
         feedback: [
@@ -5226,10 +5316,10 @@ GROUP BY course_id;`,
         type: "single",
         prompt: "In an anonymous marking workflow, when should learner identities be revealed?",
         options: [
-          "Only if a learner asks",
+          "When a learner asks, so they can query their mark",
           "Before second marking",
           "When the first marker finishes",
-          "After marking and moderation are complete, as a logged step by a named role",
+          "After marking and moderation, as a logged step",
         ],
         answer: 3,
         feedback: [

@@ -215,7 +215,7 @@ Experienced review leads agree the purpose statement with the sponsor before any
               prompt: "Which response best applies the idea of fitness for purpose?",
               options: [
                 "Agree, because complete coverage of the policy is the main test of quality for a compliance course like this.",
-                "Ask what staff must do on calls, and check whether the course prepares and tests them for that.",
+                "Ask what staff must do on calls; check the course prepares and tests it.",
                 "Ask the expert to add the clauses that are missing, so coverage is beyond question.",
                 "Disagree, because the course should be judged mainly by how polished it looks.",
               ],
@@ -347,7 +347,7 @@ Review teams use the dimensions in three ways. They structure review rubrics aro
               options: [
                 "Agree, because a high satisfaction score from learners is strong evidence that the module is effective.",
                 "Ask for the survey to be repeated with a larger group of learners before concluding anything at all.",
-                "Explain that enjoyment is evidence about experience, and effectiveness needs evidence of learning and performance.",
+                "Enjoyment is evidence about experience; effectiveness needs learning and performance.",
                 "Recommend dropping the survey entirely, because satisfaction data has no value in a quality review.",
               ],
               answer: 2,
@@ -405,7 +405,7 @@ An **internal review** is carried out by people inside the team or organisation 
 | Peer design review | Another designer | Independent view of design decisions | May lack subject knowledge |
 | Subject expert review | An expert in the content | Catches errors of fact, practice and currency | Not usually trained to judge design; may push for more coverage |
 | Stakeholder review | Sponsor, managers, process owners | Checks fit with the organisation's purpose | May focus on messages rather than learning |
-| Learner testing | Representative learners | The only direct evidence of how real learners use it | Small samples; needs careful planning |
+| Learner testing | Representative learners | The most direct evidence of where and why real learners struggle | Small samples; needs careful planning |
 | External review | An independent body or reviewer | Independence, credibility and a benchmark | Costly; less knowledge of local context |
 
 Two forces trade against each other. **Independence** grows as you move from self-review to external review: outsiders notice what insiders have stopped seeing. **Context** shrinks in the same direction: outsiders know less about the learners, the job and the constraints. Good review plans use both.
@@ -487,8 +487,8 @@ Organisations scale review to risk. A safety-critical or regulated course with a
               type: "single",
               prompt: "Which statement best describes the trade-off between internal and external review?",
               options: [
-                "Internal reviewers are always more accurate because they wrote the content.",
-                "External reviewers are more independent but usually know less about the local learners and context.",
+                "Internal reviewers are more accurate because they wrote the content.",
+                "External reviewers are more independent but know less about local learners.",
                 "External review is only needed when internal reviewers disagree with each other about a rating.",
                 "Internal and external reviews tend to find the same problems, so one of them is enough for most products.",
               ],
@@ -575,10 +575,10 @@ Organisations scale review to risk. A safety-critical or regulated course with a
               "A fictional bank, Harlow & Pike, is launching an anti-money-laundering refresher for 4,000 staff. An external auditor will inspect it, and errors could lead to regulatory action. The project has a tight deadline.",
             prompt: "Which review plan best fits the risk?",
             options: [
-              "Rely on the external audit alone, because it is the most independent review.",
-              "Ask the author to self-review carefully, then launch, because the deadline is tight.",
-              "Run a stakeholder review with senior managers, then launch, because they know the regulations and risks best.",
-              "Combine self-review, subject expert and peer review, and a small learner test before the external audit.",
+              "Skip internal reviews and leave all checking to the external auditor's inspection.",
+              "Have the author self-review the whole course carefully, then launch it on schedule.",
+              "Run one stakeholder review with senior managers, then launch.",
+              "Combine self-, expert and peer review and a small learner test before the audit.",
             ],
             answer: 3,
             feedback: [
@@ -688,7 +688,7 @@ ADDIE's main strength is clarity. Everyone recognises the phases, each phase pro
                 "A team builds all six modules of a compliance course and then shows them to the subject expert for the first time. The expert finds that the central procedure changed last year, and four modules need rebuilding.",
               prompt: "Which change to the team's ADDIE process would most reduce this risk next time?",
               options: [
-                "Add a subject expert review of the design document and storyboards before development starts.",
+                "Have the subject expert review the design and storyboards before building.",
                 "Add a longer subject expert review at the end of development, with more time for fixes.",
                 "Skip the design phase so that development starts sooner and leaves more time for rework.",
                 "Ask learners to report any out-of-date content after the course has been launched.",
@@ -812,17 +812,17 @@ SAM suits projects where requirements are uncertain, where stakeholders find it 
                 "In a SAM project, reviewers of the alpha log twenty-two problems, from wrong terms to a confusing activity. The sponsor is alarmed and asks whether the project is failing.",
               prompt: "What is the best response?",
               options: [
-                "Explain that finding problems is the alpha's purpose; the team will fix them and produce a beta for validation.",
+                "Finding problems is the alpha's purpose; fix them and validate a beta.",
                 "Agree that the project is failing, and restart the iterative design phase from the beginning with new prototypes.",
                 "Skip the beta and fix the problems directly in the gold release to save time.",
-                "Ask the reviewers to log only the most serious problems so the numbers look better.",
+                "Ask the reviewers to merge related problems so the alpha log is easier to read.",
               ],
               answer: 0,
               feedback: [
                 "Correct: the alpha is built for review; the beta should show that the problems have been fixed.",
                 "An alpha with problems is normal; restarting design would waste the work already validated.",
                 "Skipping the beta removes the check that fixes worked and that few problems remain.",
-                "Hiding problems defeats the purpose of the alpha review.",
+                "Grouping can help reading, but the sponsor's worry is answered by explaining what an alpha is for, not by making the list look shorter.",
               ],
               explain: "In SAM, the alpha exists to surface problems, and the beta validates the corrected version before gold.",
             },
@@ -831,7 +831,7 @@ SAM suits projects where requirements are uncertain, where stakeholders find it 
               prompt: "What is the main purpose of the Savvy Start in SAM?",
               options: [
                 "To approve a detailed design document before any prototype is made",
-                "To train subject experts in how to write content for the developers",
+                "To train subject experts in how to write content and storyboards for the developers",
                 "To launch the finished product to a small pilot group of learners and collect their feedback",
                 "To bring decision makers and learners together early to test ideas on rough prototypes",
               ],
@@ -1070,7 +1070,7 @@ Choose the model for the project, not out of habit. Write the review points into
             prompt: "Which change to the plan would most reduce this risk?",
             options: [
               "Move the full-draft gate closer to launch, so reviewers see a more finished product",
-              "Add a design gate where activities and assessments are reviewed against the outcomes before development",
+              "Add a design gate reviewing activities and assessments against outcomes first",
               "Remove the analysis gate to give the team more time for redesign",
               "Ask the sponsor to sign the full-draft gate without a detailed review, so that the launch deadline is protected",
             ],
@@ -1192,7 +1192,7 @@ Experienced review leads draft descriptors from real products, not from imaginat
                 "Average the two ratings and record Partly met as the agreed result for the module.",
                 "Ask a third reviewer to look at the module and break the tie with a deciding vote.",
                 "Ask the more senior of the two reviewers to make the final decision on the rating.",
-                "Agree what evidence would show adequate support, and rewrite the descriptor in those terms.",
+                "Agree what evidence shows adequate support; rewrite the descriptor.",
               ],
               answer: 3,
               feedback: [
@@ -1356,7 +1356,7 @@ The Fenmoor Council example from the lesson is \`weightedScore([4, 3, 2, 3, 2], 
               options: [
                 "Pass it, because the weighted total is well above the pass threshold that the team agreed at the start.",
                 "Pass it with a note asking the team to fix accessibility in next year's update.",
-                "It cannot pass while a critical criterion is below Met; fix the quizzes and re-review that criterion.",
+                "A critical criterion is below Met, so it cannot pass; fix and re-review.",
                 "Remove accessibility from the rubric for this one module so that it is able to pass.",
               ],
               answer: 2,
@@ -1433,7 +1433,7 @@ You do not need statistics software to see whether calibration is working. Two s
 
 Suppose two reviewers rate ten criteria. They agree exactly on seven, are one level apart on two, and are two levels apart on one. Exact agreement is 7 out of 10, or 70 per cent; adjacent agreement is 9 out of 10, or 90 per cent. A gap of two or more levels usually means the descriptor is unclear or the reviewers saw different evidence, so look at those first.
 
-Researchers often use measures such as Cohen's kappa, which adjust for agreement that would happen by chance. They are worth knowing about if your organisation reports reliability formally. For day-to-day calibration, simple agreement plus a discussion of every large gap gives you what you need to act.
+Simple agreement has a weakness: some agreement happens by chance. Cohen's kappa (Cohen, 1960) corrects for it. Suppose two reviewers rate 20 criteria as Met or Not met. Both say Met on 12 and Not met on 3, and they split on 5. Observed agreement is 15 out of 20, or 0.75. Reviewer A says Met on 15 of 20 (0.75) and reviewer B on 14 (0.70), so the agreement expected by chance is 0.75 × 0.70 + 0.25 × 0.30 = 0.60. Kappa is (0.75 − 0.60) ÷ (1 − 0.60) = 0.375: 75 per cent agreement, but only modest agreement beyond chance. Adjacent agreement on a four-level scale is even more lenient, because many ratings land one level apart by chance. On ordered scales, statisticians use weighted kappa; with more than two reviewers, Krippendorff's alpha. For day-to-day calibration, simple agreement plus a discussion of every large gap is usually enough to act on, as long as you remember that it flatters the reviewers.
 
 ## Worked example: three reviewers, one criterion
 
@@ -1511,6 +1511,12 @@ Run calibration before every large review and whenever a rubric changes or a new
                 "Two criteria have different ratings, so agreement cannot be complete.",
               ],
               explain: "Exact agreement counts only identical ratings: 6 out of 8 is 75 per cent. Adjacent agreement would be 7 out of 8.",
+            },
+            {
+              type: "fill",
+              prompt: "Two reviewers rate 10 criteria as Met or Not met. Both say Met on 4 and Not met on 4; on the other 2 they split, one each way. Each reviewer says Met on 5 of the 10. What is Cohen's kappa, to one decimal place?",
+              accept: ["0.6", ".6", "0.60"],
+              explain: "Observed agreement is 8 out of 10, or 0.8. Chance agreement is 0.5 × 0.5 + 0.5 × 0.5 = 0.5. Kappa is (0.8 − 0.5) ÷ (1 − 0.5) = 0.6.",
             },
           ],
           takeaways: [
@@ -1611,7 +1617,7 @@ Teams keep a master template and a short record of each adaptation. Over time, t
                 "Agree, because the deadline matters more than one criterion on one module.",
                 "Agree, but only for this module, and restore the flag afterwards.",
                 "Lower the accessibility weight to 1 so the module passes but accessibility stays on the rubric.",
-                "Keep the flag, explain the harm it guards against, and agree a plan and date for fixing the barrier.",
+                "Keep the flag, explain its purpose, and agree a dated fix plan.",
               ],
               answer: 3,
               feedback: [
@@ -1629,14 +1635,14 @@ Teams keep a master template and a short record of each adaptation. Over time, t
                 "Keep every row and weight exactly as they are, so results are comparable with long courses",
                 "Make every criterion critical, because near misses relate to safety",
                 "Reword descriptors around the unit's real use, such as completing it on a phone within five minutes",
-                "Delete the accuracy row, because the unit is too short to contain errors",
+                "Drop the accessibility rows, because the unit has no video or audio",
               ],
               answer: 2,
               feedback: [
                 "Unchanged rows judge the unit against a long course's purpose.",
                 "If everything is critical, nothing is prioritised and almost every review fails.",
                 "Correct: descriptors should name the evidence that matters for this product's purpose and conditions.",
-                "Short content can still be wrong; accuracy matters for safety reporting.",
+                "Accessibility covers far more than media, such as keyboard use, contrast and reading order on a phone.",
               ],
               explain: "Adapting a template means tying its descriptors, weights and critical criteria to the product's actual purpose.",
             },
@@ -1659,7 +1665,7 @@ Teams keep a master template and a short record of each adaptation. Over time, t
               "Media is used well throughout and clearly adds to the overall learning experience",
               "The course makes appropriate and engaging use of video, images and animation",
               "All media is high quality and consistent with the organisation's visual brand",
-              "Each video or image shows something the text alone cannot, and none is decorative only",
+              "Each image or video shows what text alone cannot; none is decoration",
             ],
             answer: 3,
             feedback: [
@@ -1677,14 +1683,14 @@ Teams keep a master template and a short record of each adaptation. Over time, t
               "How well scenarios reflect learners' real decisions",
               "Every video has captions",
               "A next review date is recorded",
-              "Links to external policies all work",
+              "How clear the feedback is",
             ],
-            answers: [1, 2, 3],
+            answers: [1, 2],
             feedback: [
               "No: realism varies by degree and needs expert judgement.",
               "Yes: captions are either present on every video or not. Their accuracy could be a rubric row.",
               "Yes: the date is recorded or it is not.",
-              "Yes: each link works or it does not.",
+              "No: how clear feedback is varies by degree, so it belongs in a rubric row.",
             ],
             explain: "Checklist items suit binary, mechanical checks. Qualities that vary by degree need rubric rows with levels.",
           },
@@ -1817,22 +1823,45 @@ Reviewers build an audit table even when the design team supplied a matrix, beca
             { term: "Orphan", definition: "Content, an activity or an assessment item that serves no stated outcome." },
           ],
           exercise: {
-            type: "classify",
-            title: "What kind of alignment finding?",
-            prompt: "Sort each finding from an alignment audit by its type.",
-            categories: ["Outcome not practised", "Outcome not assessed", "Performance, level or conditions mismatch", "Orphan content or item"],
-            items: [
-              { text: "Outcome 4 is explained in a video, but learners never try it before the final test", category: "Outcome not practised" },
-              { text: "Outcome 1 is taught and assessed, but there is no activity where learners attempt it with feedback", category: "Outcome not practised" },
-              { text: "Learners practise outcome 2 in three activities, but no assessment item targets it", category: "Outcome not assessed" },
-              { text: "The module ends without any check on outcome 3, although learners practise it twice", category: "Outcome not assessed" },
-              { text: "The outcome says \"diagnose a boiler fault\", but the test asks learners to label the boiler's parts", category: "Performance, level or conditions mismatch" },
-              { text: "The outcome requires using the live system, but all practice uses static screenshots", category: "Performance, level or conditions mismatch" },
-              { text: "Ten quiz questions test the company's founding history, which no outcome mentions", category: "Orphan content or item" },
-              { text: "A long animation about the history of the regulation links to no outcome", category: "Orphan content or item" },
-            ],
-            explain:
-              "A forward trace finds outcomes that are not practised or not assessed. Comparing linked items finds mismatches in performance, level or conditions. A backward trace finds orphans that serve no outcome.",
+            type: "reflect",
+            title: "Audit the sample lesson",
+            prompt: `This is the **sample lesson** used in several exercises in this course and as the fallback product for the capstone. It is a short induction lesson from Harbrook Distribution, a fictional warehouse company.
+
+            > **Reporting a near miss**
+            >
+            > **Outcomes.** By the end, you will be able to: **O1** recognise a near miss from a description of a workplace event; **O2** complete a near-miss report in the SafeLog app within 24 hours of the event; **O3** explain why reporting near misses reduces injuries.
+            >
+            > **Section A: What is a close call?** A near miss is an event that could have caused injury or damage but did not. The rest of the section calls it a "close call".
+            >
+            > **Section B: Our Safety Award.** Three paragraphs on the depot's 2019 regional safety award.
+            >
+            > **Section C: How to report.** "Report every near miss within 48 hours." A screenshot of the SafeLog form, with no alt text. A two-minute video of the site manager, with automatic captions that nobody has checked. (The depot's safety procedure, updated in 2025, says 24 hours.)
+            >
+            > **Practice 1.** Drag eight event cards into "Near miss" or "Incident". The cards can be moved only by pressing and dragging.
+            >
+            > **Practice 2.** Download a paper near-miss form and fill it in for a sample event.
+            >
+            > **Quiz.** Q1: Is this event a near miss or an incident? Q2: Name the three sections of a SafeLog report. Q3: In which year did the depot win its regional safety award? Right and wrong answers are shown only by green and red borders.
+
+            Complete the audit table from this lesson for O1 to O3, then list any orphan content or orphan items. For each problem, write the finding and a suggested fix.`,
+            guidance: `A strong answer finds the planted alignment defects:
+
+            - **O1** is practised (Practice 1) and assessed (Q1). Performance, level and conditions match; Practice 1's accessibility is a separate finding for module 5.
+            - **O2: conditions mismatch in practice.** Practice 2 uses a paper form, but the outcome says SafeLog.
+            - **O2: performance mismatch in assessment.** Q2 asks learners to name report sections; the outcome asks them to complete a report.
+            - **O3 is neither practised nor assessed.**
+            - **Orphan content:** Section B serves no outcome. **Orphan item:** Q3 tests Section B.
+
+            Suggested fixes are specific, such as "replace Practice 2 with a SafeLog training-mode task". The 48 versus 24 hours conflict and the two terms are accuracy and consistency findings (lesson 4.3); credit them if noted separately.`,
+            modelAnswer: `| Outcome | Practice found | Assessment found | Match? | Finding and suggested fix |
+            |---|---|---|---|---|
+            | O1 recognise a near miss | Practice 1 card sort | Q1 | Yes | No alignment finding |
+            | O2 complete a SafeLog report | Practice 2, paper form | Q2, name the sections | No: conditions (paper, not SafeLog) and performance (naming, not completing) | Practise and assess in SafeLog training mode: learners complete a report for a sample event |
+            | O3 explain why reporting matters | None | None | Not practised or assessed | Add a short scenario in which learners explain the risk of an unreported near miss, and a matching quiz item, or drop O3 |
+
+            **Orphans:** Section B (the safety award) serves no outcome; Q3 tests it. Cut both, or move the award to the welcome page.
+
+            **Noted for other checks:** 48 hours versus the procedure's 24 hours (accuracy and currency); "near miss" and "close call" used for the same thing (consistency).`
           },
           check: [
             {
@@ -1843,7 +1872,7 @@ Reviewers build an audit table even when the design team supplied a matrix, beca
               options: [
                 "Aligned, because the outcome already has an assessment item that is clearly linked to it in the map.",
                 "An orphan, because this assessment item does not belong anywhere in the course.",
-                "A performance and level mismatch; suggest a task comparing real quotes and justifying a choice.",
+                "A performance and level mismatch; suggest a real quote-comparison task.",
                 "A gap, because the outcome is not assessed anywhere in the course at all.",
               ],
               answer: 2,
@@ -1973,7 +2002,7 @@ Many teams keep a **source register** alongside each course: one row per claim a
                 "You sent a module to a subject expert with the message \"Please review\". They return forty comments, all about wording and commas. You know that one procedure in the module changed last month, and they did not mention it.",
               prompt: "What is the best next step?",
               options: [
-                "Send a written brief asking them to check each procedure against the current version of the named source.",
+                "Send a written brief asking them to check each procedure against its source.",
                 "Accept the review, because the expert has signed it off and that is enough to confirm the module is accurate.",
                 "Fix the commas, publish the module, and ask learners to report any errors they notice in the procedures.",
                 "Find a different expert, because this one has not reviewed properly.",
@@ -2093,7 +2122,7 @@ Start the term list at design and keep it with the source register. Most authori
             categories: ["Accuracy", "Currency", "Consistency"],
             items: [
               { text: "The module says refunds are allowed within 30 days; the policy says 14 days and always has", category: "Accuracy" },
-              { text: "A step in the procedure appears in a different order from the manual", category: "Accuracy" },
+              { text: "A step in the procedure appears in a different order from the manual, which has not changed since the course was written", category: "Accuracy" },
               { text: "The claim that \"most complaints come from new customers\" has no source, and the data team cannot confirm it", category: "Accuracy" },
               { text: "Screenshots show last year's version of the booking system", category: "Currency" },
               { text: "The course cites version 2 of the policy; version 3 was issued in January", category: "Currency" },
@@ -2133,7 +2162,7 @@ Start the term list at design and keep it with the source register. Most authori
                 "Practice and assessment match each outcome's performance, level and conditions",
                 "Every claim learners might act on has a named source",
                 "Screenshots and examples match the current system or practice",
-                "Units, dates and number formats follow the house style",
+                "Units, dates and number formats follow the organisation's house style",
               ],
               answer: 2,
               feedback: [
@@ -2167,7 +2196,7 @@ Start the term list at design and keep it with the source register. Most authori
             options: [
               "Aligned, because every part of the outcome is covered by practice and assessment.",
               "An orphan, because the annotated screenshots serve no stated outcome in the course.",
-              "A mismatch: practice and assessment should use the live system or a training copy of it.",
+              "A mismatch: practice and assessment should use the live system or a copy.",
               "A gap, because the outcome has no practice activity of any kind in the course.",
             ],
             answer: 2,
@@ -2238,10 +2267,10 @@ Start the term list at design and keep it with the source register. Most authori
               "A museum's volunteer course uses \"guide\" and \"steward\" interchangeably. At the museum, guides lead tours and stewards supervise galleries. Several volunteers now believe they must lead tours.",
             prompt: "How should the reviewer classify and prioritise this finding?",
             options: [
-              "A low-priority style issue for the copy-editor, because it only concerns word choice.",
-              "A currency issue, because the roles must have changed at some point since the course was first written.",
-              "An alignment issue, because the outcomes do not mention tours.",
-              "A consistency issue that is also an accuracy problem, with the same priority as other accuracy errors.",
+              "A low-priority style issue for the copy-editor's next round of light corrections.",
+              "A currency issue where the museum's roles changed after the course was written.",
+              "An alignment issue between the outcomes and the assessment.",
+              "A consistency issue that is also an accuracy problem, prioritised as such.",
             ],
             answer: 3,
             feedback: [
@@ -2291,7 +2320,7 @@ Criteria 2.5.7 and 2.5.8 are new in WCAG 2.2, and both often catch drag-and-drop
 
 ## What automated checkers can find
 
-Automated checkers, such as browser extensions, authoring tool checkers and platform scanners, test the code of a page against rules. They are fast, repeatable and good at problems visible in the markup:
+Automated checkers, such as browser extensions, authoring tool checkers and platform scanners, test the code of a page against rules. Free examples include the WAVE browser extension from WebAIM, Deque's axe DevTools extension and the accessibility audit in Chrome's Lighthouse. They are fast, repeatable and good at problems visible in the markup:
 
 - an image with no alt attribute at all;
 - text whose colour and plain background colour, set in the code, give too little contrast;
@@ -2357,14 +2386,14 @@ Run the automated scan on every build, because it is cheap and catches regressio
               options: [
                 "Agree, because a clean automated scan is the standard evidence of AA conformance.",
                 "Agree, as long as the scan is repeated on a second automated tool from a different supplier for confirmation.",
-                "Disagree, and recommend removing all images and video so there is less to check.",
-                "Explain that a clean scan rules out only detectable errors, and plan manual checks before any claim.",
+                "Agree, provided the scan used the WCAG 2.2 AA ruleset rather than the older 2.1 one.",
+                "A clean scan rules out only detectable errors; plan manual checks first.",
               ],
               answer: 3,
               feedback: [
                 "Many success criteria need human judgement that no scan can make.",
                 "A second tool checks the same kind of thing and still cannot judge meaning or experience.",
-                "Removing useful media lowers quality; the answer is to check it properly.",
+                "The ruleset matters, but no ruleset lets a scan judge alt text quality, reading order or meaning.",
                 "Correct: manual checks cover the criteria a tool cannot judge, such as alt text quality and reading order.",
               ],
               explain: "Automated checks are necessary but not sufficient. Conformance claims need manual checks as well.",
@@ -2415,11 +2444,21 @@ Run the automated scan on every build, because it is cheap and catches regressio
 | Check | How to do it | What to look for | Related criteria |
 |---|---|---|---|
 | Keyboard walk-through | Put the mouse aside; use Tab, Shift+Tab, Enter, Space and the arrow keys | Every control can be reached and used; focus is visible and moves in a logical order; focus never gets stuck | 2.1.1, 2.1.2, 2.4.3, 2.4.7 |
-| Screen reader spot check | Use a screen reader, such as NVDA on Windows or VoiceOver on Apple devices, on key pages: list the headings, fill in a form, complete an activity | Controls announce a sensible name and role; images are described; feedback is announced | 1.1.1, 1.3.1, 4.1.2 |
+| Screen reader spot check | Use a screen reader, such as NVDA on Windows or VoiceOver on Apple devices, on key pages: list the headings, fill in a form, complete an activity | Controls announce a sensible name and role; images are described; feedback is announced | 1.1.1, 1.3.1, 4.1.2, 4.1.3 (AA) |
 | Captions and transcripts | Watch with the sound off, reading only the captions; read the transcript on its own | Captions match the speech and are in sync; the transcript includes important visual information | 1.2.2 |
-| Contrast | Use a contrast checker on text over images, gradients and coloured panels | At least 4.5:1 for normal text and 3:1 for large text | 1.4.3 |
+| Contrast | Use a contrast checker, such as the WebAIM Contrast Checker or TPGi's Colour Contrast Analyser, on text over images, gradients and coloured panels | At least 4.5:1 for normal text and 3:1 for large text | 1.4.3 |
 | Zoom and reflow | Zoom to 400 per cent, or narrow the window to phone width | Nothing is cut off, and text does not need scrolling in two directions | 1.4.10 |
 | Reading order | Listen with a screen reader or view the page without styles | The order matches the visual and logical order | 1.3.2 |
+
+If you have not used a screen reader before, these commands are enough for a spot check in a web browser:
+
+| Task | NVDA (Windows) | VoiceOver (Mac) |
+|---|---|---|
+| Start and stop | Ctrl+Alt+N to start; NVDA+Q to quit | Command+F5 to turn on or off |
+| Read the next item | Down arrow | VO+Right arrow (VO is Control+Option) |
+| List the headings | NVDA+F7 (elements list) | VO+U (the rotor), then choose Headings |
+| Next heading or form field | H or F | VO+Command+H or VO+Command+J |
+| Stop speech | Ctrl | Control |
 
 You cannot screen-read every page of a large course. Sample sensibly: every page template, every type of interaction, every type of media and every page with complex content such as tables or diagrams.
 
@@ -2430,10 +2469,10 @@ A finding such as "the quiz is not accessible" is true and useless. The develope
 | Field | Example |
 |---|---|
 | Location | Module 3, lesson 2, the "build an email" activity |
-| Success criterion | 2.5.7 Dragging Movements (AA) |
+| Success criterion | 2.5.7 Dragging Movements (AA) and 2.1.1 Keyboard (A) |
 | What happens | Ordering the parts of the email needs dragging; there is no other way to move them |
-| Who is affected | Learners who cannot drag precisely, including some keyboard, switch and voice control users |
-| Steps to reproduce | Open the activity, Tab to the first card, press Enter, Space and the arrow keys: nothing moves |
+| Who is affected | People who cannot drag precisely, such as some users of head pointers, eye gaze, trackballs or a mouse with a tremor (2.5.7), and keyboard and switch users (2.1.1) |
+| Steps to reproduce | With a mouse, click a card and then click a target position: nothing happens, only press-and-drag works (2.5.7). With the keyboard, Tab to the first card and press Enter, Space and the arrow keys: nothing moves (2.1.1) |
 | Expected | Each card can be moved with single clicks or taps, for example with "Move up" and "Move down" buttons |
 | Evidence | Screenshot, browser, device and any assistive technology used, with versions |
 
@@ -2462,29 +2501,34 @@ Vague findings cost developers time, and they often lead to the wrong fix or non
 
 ## In practice
 
-Record the browser, device and assistive technology used for every check, because behaviour varies between them. Re-test each finding after it is fixed, using the original steps to reproduce. Over time, keep a short list of the problems your authoring tools and templates tend to create, and check those first.`,
+Re-test each finding after it is fixed, using the original steps to reproduce. Over time, keep a short list of the problems your authoring tools and templates tend to create, and check those first.`,
           keyTerms: [
             { term: "Keyboard walk-through", definition: "Using only the keyboard to move through and operate every part of a page, checking reach, order, visibility of focus and traps." },
             { term: "Screen reader spot check", definition: "Using a screen reader on a sample of pages to check that names, roles, images and feedback are announced sensibly." },
             { term: "Actionable finding", definition: "A finding with location, criterion, what happens, who is affected, steps to reproduce, expected behaviour and evidence." },
           ],
           exercise: {
-            type: "classify",
-            title: "Actionable or not yet?",
-            prompt: "Sort each accessibility finding by whether a developer or author could act on it as written.",
-            categories: ["Actionable as written", "Needs more detail"],
-            items: [
-              { text: "Lesson 2 video, 01:14 to 01:40: captions leave out the presenter's warning about expired medicines (1.2.2). Expected: captions include the full warning.", category: "Actionable as written" },
-              { text: "Quiz 3, question 4: right and wrong answers are shown only by green and red borders (1.4.1). Expected: add the words Correct or Incorrect with each colour.", category: "Actionable as written" },
-              { text: "Module 1 menu, Firefox, keyboard only: after Glossary, Tab moves focus to the address bar and skips the lesson list (2.4.3).", category: "Actionable as written" },
-              { text: "Lesson 5 booking diagram: alt text is \"diagram\". Expected: alt text summarising the four booking steps, or a text version beside it (1.1.1).", category: "Actionable as written" },
-              { text: "The quiz isn't accessible", category: "Needs more detail" },
-              { text: "Colours are bad on some pages", category: "Needs more detail" },
-              { text: "The screen reader doesn't work properly", category: "Needs more detail" },
-              { text: "Videos need fixing", category: "Needs more detail" },
-            ],
-            explain:
-              "Actionable findings say where the problem is, what happens, which criterion it fails and what is expected, so the right person can reproduce and fix it. The others state a concern without the detail needed to act.",
+            type: "reflect",
+            title: "Write two actionable findings for the sample lesson",
+            prompt: `Return to the **Reporting a near miss** sample lesson in the lesson 4.1 exercise. Two accessibility problems are:
+
+            - **Practice 1:** event cards can be moved only by pressing and dragging.
+            - **Quiz:** right and wrong answers are shown only by green and red borders.
+
+            Write each as a complete finding, using the fields in this lesson: location, success criterion, what happens, who is affected, steps to reproduce, expected result and evidence. Then name one other accessibility defect in the sample lesson and the success criterion it fails.`,
+            guidance: `A strong answer:
+
+            - **Names the location precisely**: the activity or question, not just "the lesson".
+            - **Cites the right criteria**: 2.5.7 Dragging Movements (AA) for the lack of a single-pointer alternative, plus 2.1.1 Keyboard (A) if the cards cannot be moved with the keyboard; 1.4.1 Use of Color (A) for the borders.
+            - **Steps can be repeated by someone else**, with the input method stated.
+            - **Says who is affected**, specifically, not "some users".
+            - **The expected result describes "fixed"** without prescribing code.
+            - **The other defect** is the screenshot with no alt text (1.1.1) or the unchecked automatic captions (1.2.2).`,
+            modelAnswer: `**Finding 1.** Location: Practice 1, event card sort. Criteria: 2.5.7 Dragging Movements (AA) and 2.1.1 Keyboard (A). What happens: cards move only by press-and-drag. Who is affected: people who cannot drag precisely, such as users of head pointers, eye gaze or trackballs, and keyboard and switch users. Steps: with a mouse, click a card, then click a target column: nothing happens. With the keyboard, Tab to the first card and press Enter, Space and the arrow keys: nothing moves. Expected: each card can be placed with single clicks or taps and with the keyboard, for example with a "Move to" menu. Evidence: screenshot, browser and version, keyboard only.
+
+            **Finding 2.** Location: Quiz, Q1 to Q3 feedback. Criterion: 1.4.1 Use of Color (A). What happens: correct and incorrect answers are shown only by green and red borders. Who is affected: learners with colour vision deficiency, and anyone using a monochrome or high-contrast display. Steps: answer Q1 wrongly, then view the page in greyscale. Expected: the words "Correct" or "Incorrect" appear with each colour. Evidence: two screenshots, colour and greyscale.
+
+            **Other defect:** the SafeLog screenshot has no alt text (1.1.1 Non-text Content, A).`
           },
           check: [
             {
@@ -2535,6 +2579,9 @@ Record the browser, device and assistive technology used for every check, becaus
             { title: "Understanding Keyboard (W3C WAI)", url: "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html", note: "The intent and examples for success criterion 2.1.1" },
             { title: "Captions and subtitles (W3C WAI)", url: "https://www.w3.org/WAI/media/av/captions/", note: "What good captions include" },
             { title: "Transcripts (W3C WAI)", url: "https://www.w3.org/WAI/media/av/transcripts/", note: "What a transcript should contain" },
+            { title: "Using NVDA to evaluate web accessibility (WebAIM)", url: "https://webaim.org/articles/nvda/", note: "Getting started with NVDA, with keyboard shortcuts" },
+            { title: "Using VoiceOver to evaluate web accessibility (WebAIM)", url: "https://webaim.org/articles/voiceover/", note: "Getting started with VoiceOver on a Mac" },
+            { title: "WebAIM Contrast Checker", url: "https://webaim.org/resources/contrastchecker/", note: "A free contrast ratio checker" },
           ],
         },
         {
@@ -2670,14 +2717,14 @@ Prioritise UDL recommendations by how many learners face the barrier and how clo
             type: "single",
             prompt: "A sequencing activity can be completed only by dragging items with a mouse or finger. Which WCAG 2.2 success criterion is most directly at issue?",
             options: [
-              "1.4.1 Use of Color",
+              "1.4.13 Content on Hover or Focus",
               "2.2.1 Timing Adjustable",
               "2.5.7 Dragging Movements",
               "1.2.2 Captions (Prerecorded)",
             ],
             answer: 2,
             feedback: [
-              "Use of Color concerns meaning shown only by colour.",
+              "Content on Hover or Focus concerns pop-up content that appears on hover or focus, not dragging.",
               "Timing Adjustable concerns time limits.",
               "Correct: 2.5.7, new in WCAG 2.2, requires a single-pointer alternative to dragging.",
               "Captions concern audio content in video.",
@@ -2691,7 +2738,7 @@ Prioritise UDL recommendations by how many learners face the barrier and how clo
               "Alt text that exists but does not describe what the image is for",
               "A form field with no programmatic label",
               "A button with no accessible name",
-              "Captions that do not match what the speaker says",
+              "Captions that do not match the speech",
             ],
             answers: [1, 2],
             feedback: [
@@ -2734,7 +2781,7 @@ Prioritise UDL recommendations by how many learners face the barrier and how clo
               "An online induction for new warehouse staff explains the stock rotation process only in a narrated animation. Many staff speak English as an additional language, and several told testers they could not follow it.",
             prompt: "Which UDL-based recommendation fits best?",
             options: [
-              "Add a step-by-step text and diagram version of the process, with key terms defined, alongside the animation.",
+              "Add a step-by-step text and diagram version, with key terms defined.",
               "Remove the animation, because animations are unsuitable for staff who speak English as an additional language.",
               "Make the animation longer, so the narrator can speak more slowly throughout.",
               "Ask staff to identify their learning style and send each person a matching version.",
@@ -2849,15 +2896,13 @@ Review leads put learner testing in the review plan from the start, because recr
             title: "Plan a learner test",
             prompt: "Put these steps for planning and running a usability test of a course in a sensible order.",
             items: [
-              "Agree the purpose statement and the questions the test must answer",
-              "Get the course owner's permission to test the product",
-              "Write the tasks and the test script",
+              "Get the owner's permission, then agree the purpose statement and the questions the test must answer",
+              "Write the tasks and the test script, and pilot them with a colleague",
               "Recruit representative learners and get their informed consent",
-              "Run a practice session with a colleague and fix confusing wording",
               "Run the sessions, one learner at a time",
               "Analyse the observations and log the findings",
             ],
-            explain: "The purpose decides what to test, and permission comes before any work with the product. Tasks come before recruitment so you know which learners you need, and a practice run catches problems with the script before real participants see it.",
+            explain: "Permission comes before any work with the product, and the purpose decides what to test. The piloted tasks come before recruitment so you know which learners you need, and every session uses the final script."
           },
           check: [
             {
@@ -2869,14 +2914,14 @@ Review leads put learner testing in the review plan from the start, because recr
                 "Five people are too few to find any usability problems in a course.",
                 "Experts know the content and terms, so they will miss where new staff struggle.",
                 "Clicking through is fine, but the experts should do it on a large screen.",
-                "Subject experts are not allowed to see a course before it is launched.",
+                "The experts will not have seen the test tasks in advance, so cannot prepare.",
               ],
               answer: 1,
               feedback: [
                 "A handful of representative learners per round finds many problems; the issue is who, not how many.",
                 "Correct: the testers should match the learners in the purpose statement, not the authors.",
                 "The device should match what care staff really use, and the testers are still the wrong people.",
-                "Experts should review content for accuracy; the problem is using them as stand-in learners.",
+                "Preparation makes the session even less like a new learner's first attempt, and the testers are still the authors.",
               ],
               explain: "Usability testing needs participants who resemble the real learners. Experts' knowledge hides the difficulties newcomers face.",
             },
@@ -3008,14 +3053,14 @@ Reviewers keep the welcome, the tasks and the prompts the same for every partici
               prompt: "How should you run this part of the session?",
               options: [
                 "Ask them to think aloud throughout the quiz, and remind them to keep talking.",
-                "Skip the quiz, because assessments should never be included in usability tests.",
-                "Let them take it silently, then replay their screen and ask them to explain each choice.",
+                "Leave the quiz out and test it later, once the content screens are fixed.",
+                "Let them take it silently, then replay it and ask about each choice.",
                 "Pause the timer after each question and ask whether they found it difficult.",
               ],
               answer: 2,
               feedback: [
                 "Talking aloud during a timed, scored task can change how people perform, which distorts the results.",
-                "Assessments are often where learners struggle most, so they are worth testing.",
+                "Assessments are often where learners struggle most, so leaving them out misses the problems you most need to see.",
                 "Correct: retrospective think-aloud keeps the timed task realistic and still reveals the reasoning.",
                 "Pausing changes the timed conditions, and a yes-or-no question about difficulty explains little.",
               ],
@@ -3363,7 +3408,7 @@ Evaluation leads label every piece of evidence with its level in reports, so tha
                 "A sponsor presents a new leadership course to the board as a success because participants rated it 4.7 out of 5 and every comment was positive. No other evidence has been collected.",
               prompt: "What is the most accurate way to describe this evidence?",
               options: [
-                "Level 1 evidence: participants valued it, but it says nothing yet about learning or behaviour.",
+                "Level 1: participants valued it; it shows nothing yet on learning or behaviour.",
                 "Level 2 evidence: high ratings show that participants learned the content well.",
                 "Level 3 evidence: positive comments show that the leaders are now managing their teams differently.",
                 "Level 4 evidence: the ratings show the course has improved the organisation.",
@@ -3381,7 +3426,7 @@ Evaluation leads label every piece of evidence with its level in reports, so tha
               type: "single",
               prompt: "Which is level 3 evidence for a course on safe manual handling for nursery staff?",
               options: [
-                "Staff say the course was relevant and well presented",
+                "Staff say the course was relevant, practical and well presented",
                 "Staff correctly demonstrate a safe lift at the end of the session",
                 "Staff injury reports fall over the following year",
                 "Room leaders see staff lifting safely at work weeks later",
@@ -3495,7 +3540,7 @@ Evaluation leads agree the plan with the sponsor and the data owners before deve
               options: [
                 "Write the end-of-course satisfaction survey, because it is quickest to prepare.",
                 "Wait until after launch and then decide what to measure based on what changed.",
-                "Agree the level 4 indicator and its data owner, and start collecting a baseline now.",
+                "Agree the level 4 indicator and its owner, and start a baseline now.",
                 "Design a final quiz and treat high quiz scores as proof that errors will fall.",
               ],
               answer: 2,
@@ -3694,7 +3739,7 @@ Evaluation leads involve the people who will act on the findings when they write
               "The course has reduced missed appointments, because both the survey and quiz scores are high.",
               "Nothing useful has been learned, so the evaluation should start again.",
               "The quiz proves staff now confirm appointments correctly at work.",
-              "Staff liked it and passed the quiz; missed appointments have not been measured yet.",
+              "They liked it and passed; missed appointments aren't measured yet.",
             ],
             answer: 3,
             feedback: [
@@ -3860,8 +3905,8 @@ Review leads hold a short kick-off meeting to walk through the plan, the rubric 
               options: [
                 "The legal expert should not review accuracy, because lawyers are not learning specialists.",
                 "The author would be the only reviewer of her own design, accessibility and writing.",
-                "Editing should never be done by the same person as the design review.",
-                "Accessibility reviews must always be done by an external organisation.",
+                "Editing and design review need two separate people, whatever the team size.",
+                "Accessibility reviews need an external organisation, not an internal reviewer.",
               ],
               answer: 1,
               feedback: [
@@ -3877,7 +3922,7 @@ Review leads hold a short kick-off meeting to walk through the plan, the rubric 
               prompt: "Which item belongs in the out-of-scope section of a review plan?",
               options: [
                 "The purpose statement that the product will be judged against",
-                "The devices and assistive technologies in the sample",
+                "The devices and assistive technologies included in the test sample",
                 "The criteria that must be met for sign-off",
                 "The platform's own login pages, owned by another supplier",
               ],
@@ -3966,20 +4011,19 @@ Review leads check the severity of every finding before the log goes to authors,
           ],
           exercise: {
             type: "classify",
-            title: "Rate the severity",
-            prompt: "These findings come from a review of an online induction for new grounds staff at a golf club. Using the four-level scale in this lesson, sort each one by severity.",
+            title: "Rate the sample lesson's findings",
+            prompt: "These findings come from a review of the **Reporting a near miss** sample lesson in the lesson 4.1 exercise. Using the four-level scale in this lesson, sort each one by severity.",
             categories: ["Critical", "Major", "Minor", "Cosmetic"],
             items: [
-              { text: "The procedure for refuelling a ride-on mower leaves out the step of switching off the engine", category: "Critical" },
-              { text: "The final assessment cannot be submitted on the phones grounds staff are given", category: "Critical" },
-              { text: "One outcome, completing a daily machinery check, has no practice activity", category: "Major" },
-              { text: "Most test learners took several attempts to find the course-care module from the home page", category: "Major" },
-              { text: "The ride-on mower is called a tractor on two screens and a mower on the rest", category: "Minor" },
-              { text: "A link in the further reading list goes to an archived version of the page", category: "Minor" },
-              { text: "Some headings use title case and others use sentence case", category: "Cosmetic" },
-              { text: "The icons on the summary screen are slightly different sizes", category: "Cosmetic" },
+              { text: "Section C tells learners to report near misses within 48 hours, but the depot's procedure requires 24 hours", category: "Critical" },
+              { text: "Outcome 3, explaining why reporting reduces injuries, is neither practised nor assessed", category: "Major" },
+              { text: "Practice 2 uses a paper form, although the outcome is to complete a report in the SafeLog app", category: "Major" },
+              { text: "Quiz feedback is shown only by green and red borders, so some learners cannot tell whether they were right", category: "Major" },
+              { text: "The lesson uses both \"near miss\" and \"close call\" for the same thing", category: "Minor" },
+              { text: "The video's automatic captions spell SafeLog as \"safe log\" twice", category: "Minor" },
+              { text: "The Section B heading uses title case, while the other headings use sentence case", category: "Cosmetic" },
             ],
-            explain: "Critical findings risk harm or stop learners finishing. Major findings make a key task much harder or weaken an outcome. Minor findings cause small inconsistencies or errors, and cosmetic findings have no effect on learning or access.",
+            explain: "Teaching the wrong reporting deadline breaches a safety procedure, so it blocks sign-off. A missing outcome, practice in the wrong conditions and colour-only feedback weaken or obstruct an outcome, but learners can still reach it. Two names for one thing and small caption errors cause small inconsistencies, and heading case has no effect on learning or access.",
           },
           check: [
             {
@@ -3990,15 +4034,15 @@ Review leads check the severity of every finding before the log goes to authors,
               options: [
                 "Agree, because the rating should reflect how hard the fix is.",
                 "Agree, and add a note to the log that the rating will be raised again after the release date.",
-                "Keep it Major and ask the sign-off owner to accept the risk in writing, with a fix date.",
-                "Delete the finding from the log and raise it informally with the designer.",
+                "Keep it Major; the sign-off owner accepts the risk in writing, with a fix date.",
+                "Ask the designer and reviewer to agree a severity halfway between their two views.",
               ],
               answer: 2,
               feedback: [
                 "Severity reflects harm to learners, not the effort of fixing.",
                 "Changing the rating to suit a date hides the real risk from the sign-off owner.",
                 "Correct: severity stays honest, and the priority decision is made openly by the person accountable.",
-                "Removing findings from the log means nobody can track or verify them.",
+                "Severity is a judgement of harm against the scale, not a negotiation; a compromise hides the real risk.",
               ],
               explain: "Severity is about harm and does not change with effort. Priority decisions, such as accepting a risk until a fix date, are made openly by the sign-off owner.",
             },
@@ -4116,14 +4160,14 @@ Many teams treat review as a form of peer review between professionals: reviewer
                 "Side with the design reviewer, because learner test evidence always outranks an expert's view.",
                 "Check both positions against the purpose statement, get evidence, and escalate if still unresolved.",
                 "Side with the expert, because subject experts are responsible for all decisions about content.",
-                "Delete the finding, because disagreements between reviewers slow the review down.",
+                "Ask the expert and the design reviewer to agree a shorter history section between them.",
               ],
               answer: 1,
               feedback: [
                 "Evidence matters, but the expert may know something the reviewer does not, such as a legal need.",
                 "Correct: return to the purpose, gather evidence and, if needed, let the sign-off owner decide and record it.",
                 "Experts own accuracy, not every design decision; the purpose decides what the module needs.",
-                "Deleting findings to avoid conflict hides a real problem and the reasons for the decision.",
+                "A private compromise may satisfy both people without checking it against the purpose or fixing the lost steps.",
               ],
               explain: "Use the escalation route: clarify, return to the purpose and rubric, get evidence, escalate to the sign-off owner and record the decision.",
             },
@@ -4186,7 +4230,7 @@ Sixty findings are not sixty recommendations. Group related findings: nine image
 
 Agree sign-off criteria in the review plan, before any findings exist. A typical set:
 
-- No Critical finding is open.
+- Every Critical finding is Verified. A status of Fixed is not enough: a reviewer must confirm the fix.
 - Every Major finding is Verified or accepted in writing by the sign-off owner, with a reason and a fix date.
 - Minor and Cosmetic findings are scheduled or closed with a reason.
 
@@ -4219,7 +4263,7 @@ Sending the sponsor a spreadsheet of sixty rows hands them the review lead's job
 Many teams sort and filter the issue log automatically before writing the report. The optional exercise below asks you to write a small function that does exactly that.`,
           keyTerms: [
             { term: "Review report", definition: "A document giving a judgement against the purpose, prioritised recommendations, accepted risks and next steps, with the issue log as an appendix." },
-            { term: "Sign-off criteria", definition: "Conditions agreed in advance that must be true before a product can be released, such as no open Critical findings." },
+            { term: "Sign-off criteria", definition: "Conditions agreed in advance that must be true before a product can be released, such as every Critical finding verified." },
             { term: "Re-review", definition: "A proportionate check that verifies fixes against the original evidence and looks for problems the fixes introduced." },
             { term: "Accepted risk", definition: "A known finding the sign-off owner agrees in writing to release with, with a reason and a fix date." },
           ],
@@ -4282,7 +4326,7 @@ function triage(issues) {
                 "Nothing more: with no Critical findings open, the product can be signed off.",
                 "Both Major findings must be fixed and verified, however long that takes.",
                 "The whole product must be re-reviewed from the beginning first.",
-                "The owner accepts the unverified Major findings in writing, with fix dates.",
+                "The owner accepts both open Majors in writing, with fix dates.",
               ],
               answer: 3,
               feedback: [
@@ -4291,7 +4335,7 @@ function triage(issues) {
                 "A proportionate re-review checks fixes and changed areas, not everything.",
                 "Correct: open Major findings need either verification or a documented acceptance of the risk by the sign-off owner.",
               ],
-              explain: "Typical sign-off criteria require no open Critical findings and every Major finding verified or accepted in writing by the sign-off owner.",
+              explain: "Typical sign-off criteria require every Critical finding to be verified and every Major finding verified or accepted in writing by the sign-off owner.",
             },
             {
               type: "single",
@@ -4315,7 +4359,7 @@ function triage(issues) {
           takeaways: [
             "A review report gives a judgement, prioritised recommendations, accepted risks and next steps; the issue log is its appendix.",
             "Group related findings into recommendations and order them by severity and reach.",
-            "Agree sign-off criteria in advance: no open Critical findings, and every Major finding verified or accepted in writing.",
+            "Agree sign-off criteria in advance: every Critical finding verified, and every Major finding verified or accepted in writing.",
             "Re-review proportionately: verify each fix with the original evidence and check what the fixes changed.",
           ],
         },
@@ -4493,14 +4537,14 @@ The review lead's report led with the two Critical findings and a one-paragraph 
             type: "classify",
             title: "Before relaunch or later?",
             prompt: "A review of an online induction for new boatyard engineers produced these recommendations. Using this course's severity scale and sign-off criteria, sort them by when they should be done.",
-            categories: ["Before relaunch", "Next scheduled update", "Optional suggestion"],
+            categories: ["Before relaunch", "Next scheduled update or when convenient", "Optional suggestion"],
             items: [
               { text: "Correct the lock-off procedure, which leaves out isolating the battery", category: "Before relaunch" },
               { text: "Make the final assessment work with a keyboard, which it currently does not", category: "Before relaunch" },
               { text: "Fix the torque values table, which gives figures for an older model of outboard engine", category: "Before relaunch" },
-              { text: "Use one name for the boat hoist throughout instead of two", category: "Next scheduled update" },
-              { text: "Replace a further reading link that now goes to an archived page", category: "Next scheduled update" },
-              { text: "Align the capitalisation of headings across the modules", category: "Next scheduled update" },
+              { text: "Use one name for the boat hoist throughout instead of two", category: "Next scheduled update or when convenient" },
+              { text: "Replace a further reading link that now goes to an archived page", category: "Next scheduled update or when convenient" },
+              { text: "Align the capitalisation of headings across the modules", category: "Next scheduled update or when convenient" },
               { text: "A reviewer would prefer a blue colour scheme to the current green one", category: "Optional suggestion" },
               { text: "A reviewer would like the narrator to have a different accent", category: "Optional suggestion" },
             ],
@@ -4514,14 +4558,14 @@ The review lead's report led with the two Critical findings and a one-paragraph 
               prompt: "What is the best first response?",
               options: [
                 "Yes: a rise in any safety-related figure means the course has failed.",
-                "No: figures always rise after a launch, so they can be ignored for a year.",
+                "No: early figures are unreliable, so wait a year before looking at any of the data.",
                 "Withdraw the course until the cause of the rise is fully understood.",
                 "Check if reporting is a target behaviour; more reports may mean better spotting.",
               ],
               answer: 3,
               feedback: [
                 "Reporting hazards is often exactly what the course is meant to encourage.",
-                "Ignoring the data is not an evaluation; the rise needs interpreting.",
+                "Waiting leaves a possible problem unexamined; the rise needs interpreting now, against what the course set out to change.",
                 "Withdrawing a course over an expected effect would remove a working safeguard.",
                 "Correct: whether an increase counts as success depends on what the indicator measures, which should be agreed in the evaluation plan.",
               ],
@@ -4756,16 +4800,16 @@ Teams start small: one checklist, one template fix and an inventory of the highe
                 "Every accessibility review of a team's courses finds missing focus outlines on buttons. Each time, developers fix the affected course, and the next course has the same problem.",
               prompt: "What is the most effective change?",
               options: [
-                "Fix the shared template, and add a focus check to the authors' checklist.",
+                "Fix the shared template; add a focus check to the authors' checklist.",
                 "Ask reviewers to check focus outlines more carefully in future reviews.",
-                "Rate the finding as Cosmetic, since it keeps happening and is always fixed.",
+                "Lower it to Minor, since developers always fix it within a day of it being reported.",
                 "Hold a meeting to remind developers that accessibility matters.",
               ],
               answer: 0,
               feedback: [
                 "Correct: fixing the template removes the cause, and the checklist catches anything the template misses.",
                 "Reviewers already find it; the problem is that it keeps being created.",
-                "Frequency does not reduce harm; keyboard users still cannot see where they are.",
+                "Speed of fixing does not reduce harm: keyboard users cannot see where they are until each fix, and the problem keeps returning.",
                 "Reminders rarely change outcomes when the cause is built into a shared component.",
               ],
               explain: "Recurring findings point to a cause in shared templates or standards. Fix the cause once, and add a checklist item.",
@@ -4850,7 +4894,7 @@ Teams start small: one checklist, one template fix and an inventory of the highe
 2. **Review.** The subject expert finds that the lesson omits proving the tester before and after use. The rubric's accuracy criterion is critical, so the finding is Critical.
 3. **Log.** It is logged with location, criterion, the current standard as evidence, a recommendation and an owner.
 4. **Fix and re-review.** The author adds the step. The reviewer verifies it against the standard and checks the quiz, which shared the same text.
-5. **Sign-off.** With no Critical findings open, the sign-off owner signs off the new version.
+5. **Sign-off.** With every Critical finding verified, the sign-off owner signs off the new version.
 6. **Evaluation.** Supervisors observe isolations in apprentices' first month (level 3).
 :::
 
@@ -4953,14 +4997,14 @@ Use the course evaluation rubric, issue log and evaluation plan templates in you
             options: [
               "Review the modules showing changed screens before each software update.",
               "Move the scheduled review from every two years to every year.",
-              "Remove all screenshots from the training so that it cannot go out of date.",
+              "Replace the screenshots with written descriptions of each step instead.",
               "Ask staff to report any old screens they notice after each update.",
             ],
             answer: 0,
             feedback: [
               "Correct: a trigger tied to software updates, with an inventory of affected screens, catches changes before staff see them.",
               "A shorter fixed interval still misses updates that happen between reviews.",
-              "Learners need to see the real screens; removing them makes the training less useful.",
+              "Descriptions go out of date too, and learners need to see the real screens; the review trigger is the real gap.",
               "Relying on complaints means staff are misled before anything is fixed.",
             ],
             explain: "When content depends on something that changes often, tie reviews to that change with a trigger and an inventory.",
@@ -4969,17 +5013,17 @@ Use the course evaluation rubric, issue log and evaluation plan templates in you
             type: "multi",
             prompt: "Which routines help prevent the same findings from recurring across a team's courses? Select all that apply.",
             options: [
-              "Rating recurring findings as Cosmetic so they do not slow releases",
+              "Downgrading recurring findings to Cosmetic severity",
               "Adding a check to the authors' pre-review checklist",
               "Fixing the cause in a shared template",
-              "Holding a retrospective after each review and acting on the result",
+              "Asking reviewers to look harder next time",
             ],
-            answers: [1, 2, 3],
+            answers: [1, 2],
             feedback: [
               "No: lowering severity hides the problem instead of preventing it.",
               "Yes: authors catch the problem before review.",
               "Yes: fixing a shared template fixes every course built from it.",
-              "Yes: retrospectives turn lessons into changes, if someone acts on them.",
+              "No: looking harder still catches the problem after it is built; the cause stays in place.",
             ],
             explain: "Checklists, template fixes and retrospectives prevent recurring problems. Changing ratings only hides them.",
           },
@@ -5015,7 +5059,7 @@ Use the course evaluation rubric, issue log and evaluation plan templates in you
             options: [
               "The induction is working well, because completion and satisfaction are both high.",
               "The induction is too long, because learners finish it so quickly.",
-              "Learners are clicking through; it is not changing behaviour and needs investigating.",
+              "Learners are clicking through; behaviour hasn't changed. Investigate.",
               "Supervisors are not observing properly, because learners clearly liked the course and rated it highly.",
             ],
             answer: 2,
@@ -5063,6 +5107,8 @@ Choose a product you can access in full and that takes learners somewhere betwee
 
 Your audience is the product's owner, who will act on your findings, and a sign-off owner, real or role-played by a colleague, who needs a clear judgement and priorities.
 
+**If you have no product or testers.** You may instead review the **Reporting a near miss** sample lesson from the lesson 4.1 exercise as a **practice capstone**. Write down any details you assume, such as how the lesson is delivered, and role-play the owner and sign-off owner with a colleague. For the learner test, ask two or three people who are new to warehouse work, such as friends or colleagues. If nobody is available, role-play the testers yourself and label every observation as simulated. Put "Practice capstone" on the cover of your report, and say in it that simulated observations are not evidence about real learners.
+
 You will produce:
 
 1. A review scope and plan, including a purpose statement.
@@ -5080,12 +5126,12 @@ You will produce:
 - Anonymise your findings. Refer to learners as P1, P2 and P3, do not name authors in findings, remove personal data from screenshots, and delete recordings when the review is finished.
 :::`,
     requirements: [
-      "Written permission from the owner, or a note that the product is your own or openly licensed, and informed consent from each learner tester are recorded before the review and the tests take place.",
+      "Written permission from the owner, or a note that the product is your own, openly licensed or the practice capstone sample, and informed consent from each learner tester are recorded before the review and the tests take place.",
       "The review plan states the product and version, the purpose statement, the dimensions, the sample, the methods, what is out of scope, the roles, the timeline, the deliverables and the sign-off criteria.",
       "The rubric is adapted from the module 3 template, with at least one row added, removed or marked N/A, product-specific descriptors, and every weight and critical criterion justified in one sentence.",
       "The alignment and accuracy review traces every outcome to practice and assessment, and checks at least five factual claims against named, current sources.",
       "The accessibility and UDL review includes an automated check, a keyboard walk-through, a screen reader spot check, a captions and transcripts check where media exists, and at least one observation for each UDL principle.",
-      "The learner test uses a written script of three to six tasks, two or three representative learners, neutral prompts and an observation log that uses participant codes only.",
+      "The learner test uses a written script of three to six tasks, two or three representative learners (or, in a practice capstone, clearly labelled simulated testers), neutral prompts and an observation log that uses participant codes only.",
       "Every finding is in one issue log with the columns id, location, criterion, finding, evidence, severity, recommendation, owner and status, and a severity from the four-level scale; preferences are listed separately without a severity.",
       "The report has a one-page summary with an overall judgement against the purpose and a release recommendation, prioritised recommendations linked to issue ids, strengths, and the review's limitations.",
       "The evaluation plan covers all four Kirkpatrick levels, written from level 4 down, with an indicator, source, timing and owner for each level and a plan for collecting a baseline.",
@@ -5331,7 +5377,7 @@ You will produce:
           "Average the two sets of ratings and report the result.",
           "Ask a third reviewer to rate the course and use the majority rating for each criterion.",
           "Replace the rubric with a yes-or-no checklist for every criterion.",
-          "Rewrite the vague descriptors and run a calibration session on shared samples.",
+          "Rewrite the vague descriptors and calibrate on shared samples.",
         ],
         answer: 3,
         feedback: [
@@ -5348,14 +5394,14 @@ You will produce:
           "An outcome says learners will \"configure a firewall rule to block a given port\". The only assessment of it is a multiple-choice question asking which menu contains firewall settings.",
         prompt: "What kind of alignment finding is this?",
         options: [
-          "No finding, because the outcome is assessed by at least one question.",
+          "A coverage finding that the outcome needs two or three more questions.",
           "The assessment tests recall, below the level of the outcome's verb.",
-          "An accuracy finding, because the menu name may be out of date.",
-          "A usability finding, because multiple-choice questions are hard to use.",
+          "An accuracy finding about a menu name that may now be out of date.",
+          "A usability finding about the format of the multiple-choice question.",
         ],
         answer: 1,
         feedback: [
-          "Being assessed is not enough; the assessment must match the performance the outcome describes.",
+          "More questions of the same kind would not help; the assessment must match the performance the outcome describes.",
           "Correct: the outcome requires learners to configure a rule, but the question only checks recall of a menu.",
           "Currency may matter too, but the main problem is the mismatch in level.",
           "Nothing suggests learners struggle to use the question.",
@@ -5511,7 +5557,7 @@ You will produce:
           "No: a Minor finding closed with a reason does not block sign-off.",
           "Yes: Major findings must be verified or accepted in writing by the sign-off owner.",
         ],
-        explain: "Typical criteria need no open Critical findings, and every Major finding verified or accepted in writing.",
+        explain: "Typical criteria need every Critical finding verified (Fixed is not enough), and every Major finding verified or accepted in writing.",
       },
       {
         type: "scenario",
@@ -5540,8 +5586,8 @@ You will produce:
         prompt: "Which plan meets the ethical requirements of a review?",
         options: [
           "Start reviewing now, and ask the learners for their consent later, if you decide to quote them.",
-          "Review the course, but test it with friends so no consent is needed.",
-          "Get written permission and agree who sees the report; get consent; use participant codes.",
+          "Review the course, but test it with friends instead so that no consent is needed.",
+          "Get written permission, agree who sees the report, get consent, use codes.",
           "Publish the report openly, because transparency improves quality.",
         ],
         answer: 2,

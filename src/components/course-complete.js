@@ -48,5 +48,9 @@ export function wireCourseComplete(root, course) {
     wireSignIn(host, { before: () => location.hash !== target && (location.hash = target) });
   };
   draw();
-  return account.onChange(draw);
+  const off = account.onChange(draw);
+  return () => {
+    off();
+    account.clearAuthError();
+  };
 }

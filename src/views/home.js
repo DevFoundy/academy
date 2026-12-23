@@ -1,17 +1,20 @@
-/* Home page. */
-import { $, esc } from "../core/dom.js";
+/* Home page. New visitors get the exercise first; learners get their next lesson first. */
+import { $, esc, formatHours, plural } from "../core/dom.js";
 import { PUBLISHED, CATALOG, CATALOG_BY_ID } from "../data/loader.js";
 import { SCHOOLS } from "../data/schools.js";
 import { PATHWAYS, PATHWAY_BY_ID } from "../data/pathways.js";
 import { QUESTIONS, recommendStart } from "../data/start-guide.js";
+import { coverSvg } from "../data/covers.js";
 import { RECOMMENDED_ORDER } from "../core/search.js";
-import { courseCard, progressBar, arrow } from "../components/ui.js";
+import { arrow } from "../components/ui.js";
+import { bloom } from "../components/bloom.js";
 import { tryExerciseHtml, mountTryExercise } from "../components/try-exercise.js";
-import { courseProgress, resumeLesson, pathwayProgress } from "../core/progress.js";
-import { pathAvailability } from "./paths.js";
+import { mountWelcomeCompanion } from "../components/study-helper.js";
+import { courseProgress, findLesson, lessonNeighbours, pathwayProgress, recommendCourses, resumeLesson } from "../core/progress.js";
+import { pathAvailability, routeLine, routeStops } from "./paths.js";
 
 /** Three pathways with different goals; the rest are one click away. */
-const HOME_PATHWAYS = ["first-app", "software-developer", "understand-ai"];
+const HOME_PATHWAYS = ["first-app", "ai-engineer", "instructional-designer"];
 
 /** Where the hero exercise leads: it uses JavaScript, and so does this course, from zero. */
 const NEXT_COURSE = "programming-fundamentals";
@@ -41,7 +44,7 @@ function guideResult(state) {
   if (!main) return `<p>You have finished everything we would suggest here. <a class="text-link" href="#/courses">Browse all courses</a></p>`;
   const pick = (r, label, primary) => `
     <article class="guide-pick${primary ? " is-main" : ""}">
-      <p class="label">${label}</p>
+      <p class="guide-label">${label}</p>
       <h3>${esc(r.course.title)}</h3>
       ${r.course.projectTitle ? `<p class="small"><strong>Final project:</strong> ${esc(r.course.projectTitle)}</p>` : ""}
       <ul class="plain-list">${r.reasons.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
@@ -51,106 +54,147 @@ function guideResult(state) {
   return `<h3 class="sr-only" tabindex="-1" data-guide-heading>Our suggestion</h3>${pick(main, "Start here", true)}${backup ? pick(backup, "Or try this", false) : ""}`;
 }
 
+const cover = (c) => coverSvg({ id: c.id, school: c.school });
+
+const newVisitorHero = () => `
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Learn by doing. Start with line 4.</h1>
+      <p class="lead">${PUBLISHED.length} free courses in AI, software, security, design and teaching. In each one you read an idea, try it in the page, and finish by building something of your own.</p>
+      <div class="actions"><a class="btn" href="#/courses">Browse the courses</a><a class="text-link" href="#/#start">Help me choose</a></div>
+      <p class="hero-note">Every course is open from start to finish, without an account.</p>
+    </div>
+    ${tryExerciseHtml()}
+  </section>`;
+
+/**
+ * What a learner should open next, as { title, detail, href, action, percent, entry }.
+ * With every lesson done, that is the course page, where assessments and the project are.
+ */
+export function nextStep(entry, cstate) {
+  const p = courseProgress(entry, cstate);
+  const base = { entry, percent: p.lessonPercent, progress: p };
+  if (p.lessonsDone === p.lessonsTotal)
+    return { ...base, title: `Finish ${entry.title}`, detail: "Every lesson is done. What is left is on the course page: assessments, then your project.", href: `#/course/${entry.id}`, action: "See what is left" };
+  const id = resumeLesson(entry, cstate);
+  const { position } = lessonNeighbours(entry, id);
+  return {
+    ...base,
+    title: findLesson(entry, id).lesson.title,
+    detail: `Lesson ${position} of ${p.lessonsTotal} in ${entry.title}.`,
+    href: `#/learn/${entry.id}/${id}`,
+    action: `${p.lessonsDone ? "Resume" : "Start"} lesson ${position}`,
+  };
+}
+
+function learnerHero(active, state) {
+  if (active.length) {
+    const [first, ...others] = active.map(({ entry, c }) => nextStep(entry, c));
+    return `
+  <section class="resume-up">
+    <div class="resume-main">
+      <div>
+        <h1>${esc(first.title)}</h1>
+        <p class="lead">${esc(first.detail)}</p>
+        <div class="actions"><a class="btn btn-primary" href="${first.href}">${esc(first.action)} ${arrow}</a><a class="text-link" href="#/dashboard">My learning</a></div>
+      </div>
+      <div class="resume-bloom">${bloom({ percent: first.percent, size: 300 })}<p>${first.progress.lessonsDone} of ${plural(first.progress.lessonsTotal, "lesson")} finished</p></div>
+    </div>
+    ${others.length ? `<h2 class="resume-also">Also open</h2><ul class="resume-others">${others.map((o) => `<li>${bloom({ percent: o.percent, size: 44 })}<span><a href="${o.href}">${esc(o.title)}</a><span class="muted">${esc(o.entry.title)}, ${o.progress.lessonsDone} of ${o.progress.lessonsTotal} lessons</span></span></li>`).join("")}</ul>` : ""}
+  </section>`;
+  }
+  const [next] = recommendCourses(CATALOG, state, 1);
+  const finished = Object.values(state.courses).filter((c) => c.completedAt).length;
+  return `
+  <section class="resume-up">
+    <div class="resume-main">
+      <div>
+        <h1>${next ? `Next, ${esc(next.title)}?` : "You have finished every course."}</h1>
+        <p class="lead">${next ? `You have finished ${plural(finished, "course")}. This one follows on from what you know${next.projectTitle ? `, and you make: ${esc(next.projectTitle)}` : ""}.` : "Your projects, notes and certificates are in My learning."}</p>
+        <div class="actions">${next ? `<a class="btn btn-primary" href="#/course/${next.id}">See the course ${arrow}</a><a class="text-link" href="#/courses">Browse the courses</a>` : `<a class="btn btn-primary" href="#/dashboard">My learning ${arrow}</a>`}</div>
+      </div>
+      <div class="resume-bloom">${next ? `<div class="resume-cover">${cover(next)}</div>` : bloom({ percent: 100, size: 300 })}</div>
+    </div>
+  </section>`;
+}
+
+/** The method and the progress figure are one story: how a course goes from an empty flower to a full one. */
+const STAGES = [
+  [0, "Open any course", "No account needed for the first module. Nothing is timed, and nothing is lost if you stop."],
+  [3, "Read, try, check", "Each lesson explains one idea with a worked example, gives you something to do with it, then asks you about it and says why each answer is right or wrong."],
+  [6, "Prove it to yourself", "Modules end with an assessment. Retry as often as you like. Optional review brings questions back later, so the answers stick."],
+  [8, "Build something", "A full flower means every lesson is done. Pass the assessments and finish the project, and you can print a certificate of completion."],
+];
+const howItWorks = () => `
+  <section class="grow" aria-labelledby="grow-h">
+    <div class="wrap">
+      <div class="grow-head"><h2 id="grow-h">Every course is a flower with eight petals</h2><p>Petals fill as you finish lessons. They never empty, however long you are away.</p></div>
+      <ol class="grow-stages">${STAGES.map(([n, title, text]) => `<li>${bloom({ percent: (n / 8) * 100, size: 112, label: `${n} of 8 petals filled` })}<h3>${title}</h3><p>${text}</p></li>`).join("")}</ol>
+    </div>
+  </section>`;
+
+function projects(state, returning) {
+  const picks = RECOMMENDED_ORDER.map((id) => CATALOG_BY_ID.get(id)).filter((c) => c?.status === "published" && !state.courses[c.id]);
+  const [lead, ...rest] = picks.length > 2 ? picks : RECOMMENDED_ORDER.map((id) => CATALOG_BY_ID.get(id)).filter((c) => c?.status === "published");
+  if (!lead) return "";
+  return `
+  <section class="home-sec wrap" aria-labelledby="make-h">
+    <h2 id="make-h">${returning ? "More things you could build" : "Things you could build first"}</h2>
+    <div class="make">
+      <a class="make-lead" href="#/course/${lead.id}"><span class="make-cover" aria-hidden="true">${cover(lead)}</span><strong>${esc(lead.projectTitle)}</strong><span>${esc(lead.title)}, ${formatHours(lead.hours)}</span></a>
+      <ul class="make-list">${rest.map((c) => `<li><a href="#/course/${c.id}"><span class="make-cover" aria-hidden="true">${cover(c)}</span><span><strong>${esc(c.projectTitle)}</strong><span>${esc(c.title)}, ${formatHours(c.hours)}</span></span></a></li>`).join("")}</ul>
+    </div>
+    <nav class="home-subjects" aria-label="Courses by subject">${SCHOOLS.map((s) => {
+      const n = PUBLISHED.filter((c) => c.school === s.id).length;
+      return `<a href="#/courses?school=${s.id}"><span class="subject-swatch" style="background:${s.color}" aria-hidden="true"></span>${esc(s.short)} <span class="subject-count">${n}<span class="sr-only"> course${n === 1 ? "" : "s"}</span></span></a>`;
+    }).join("")}</nav>
+  </section>`;
+}
+
+const pathways = (state) => `
+  <section class="home-sec wrap" aria-labelledby="paths-h">
+    <div class="home-head"><h2 id="paths-h">Or follow a route</h2><p>Pathways put courses in the order that makes them easiest. <a class="text-link" href="#/paths">See all ${PATHWAYS.length}</a></p></div>
+    <ul class="route-list">${HOME_PATHWAYS.map((id) => PATHWAY_BY_ID.get(id)).filter(Boolean).map((p) => {
+      const prog = pathwayProgress(p, CATALOG_BY_ID, state);
+      return `<li class="route-row"><div><h3><a href="#/paths/${p.id}">${esc(p.title)}</a></h3><p>${esc(p.tagline)}</p></div><div>${routeLine(routeStops(prog))}<p class="small muted">${pathAvailability(prog)}${prog.done ? `, ${prog.done} finished` : ""}</p></div></li>`;
+    }).join("")}</ul>
+  </section>`;
+
 export default function home({ main, store, setTitle }) {
   setTitle(null);
   const state = store.get();
-  const featured = RECOMMENDED_ORDER.map((id) => CATALOG_BY_ID.get(id)).filter((c) => c?.status === "published");
-  const active = Object.entries(state.courses)
+  const known = Object.entries(state.courses)
     .map(([id, c]) => ({ entry: CATALOG_BY_ID.get(id), c }))
-    .filter((x) => x.entry && x.entry.status === "published" && !x.c.completedAt)
+    .filter((x) => x.entry?.status === "published");
+  const active = known
+    .filter((x) => !x.c.completedAt)
     .sort((a, b) => (b.c.lastAt || 0) - (a.c.lastAt || 0))
     .slice(0, 3);
-  const totalHours = Math.round(PUBLISHED.reduce((s, c) => s + (c.hours || 0), 0));
-  const lessonCount = PUBLISHED.reduce((s, c) => s + c.lessons, 0);
+  const returning = known.length > 0;
 
   main.innerHTML = `
-  <section class="hero wrap">
-    <div class="hero-copy">
-      <p class="label"><span class="star" aria-hidden="true"></span>DevFoundy Academy · Free and open to everyone</p>
-      <h1>Learn the technology. <em>Build the future.</em></h1>
-      <p class="lead">Free, practical courses in AI, software, computer science and creative technology. Learn an idea, practise it in your browser, then build something with it.</p>
-      <div class="actions">
-        ${active.length ? `<a class="btn" href="#/learn/${active[0].entry.id}">Continue learning ${arrow}</a>` : `<button class="btn" type="button" data-try-start>Try a quick exercise ${arrow}</button>`}
-        <a class="text-link" href="#/courses">Browse all ${PUBLISHED.length} courses</a>
-      </div>
-      <dl class="hero-facts">
-        <div><dt>${PUBLISHED.length}</dt><dd>courses</dd></div>
-        <div><dt>${lessonCount.toLocaleString("en")}</dt><dd>lessons</dd></div>
-        <div><dt>${totalHours.toLocaleString("en")}</dt><dd>hours, estimated</dd></div>
-      </dl>
+  <div class="wrap">${returning ? learnerHero(active, state) : newVisitorHero()}</div>
+  ${returning ? "" : howItWorks()}
+  <section class="home-sec wrap start" id="start" aria-labelledby="start-h">
+    <div class="start-head"><h2 id="start-h">${returning ? "Looking for something else?" : "Where should I start?"}</h2><p>Answer as many of these as you like. You get one course, one backup, and the reasons for both.</p></div>
+    <div>
+      ${guideForm()}
+      <div class="guide-result" data-guide-result></div>
     </div>
-    ${tryExerciseHtml()}
   </section>
-
-  <nav class="studio-band" aria-label="Courses by subject">
-    <div class="band-inner">${SCHOOLS.map((s) => {
-      const n = PUBLISHED.filter((c) => c.school === s.id).length;
-      return `<a href="#/courses?school=${s.id}">${esc(s.short)} <span class="band-count">${n}<span class="sr-only"> course${n === 1 ? "" : "s"}</span></span></a>`;
-    }).join("")}</div>
-  </nav>
-
-  ${
-    active.length
-      ? `<section class="section wrap" aria-labelledby="continue-h">
-    <div class="section-head"><div><p class="label">Your learning</p><h2 id="continue-h">Continue learning<span class="dot">.</span></h2></div><a class="text-link" href="#/dashboard">Open dashboard</a></div>
-    <div class="grid grid-3">${active
-      .map(({ entry, c }) => {
-        const p = courseProgress(entry, c);
-        const next = resumeLesson(entry, c);
-        const lessonTitle = entry.modules.flatMap((m) => m.lessons).find((l) => l.id === next)?.title || "";
-        return `<article class="card continue-card"><h3>${esc(entry.title)}</h3><p class="muted small">Next: ${esc(lessonTitle)}</p><div class="row">${progressBar(p.lessonPercent, entry.title)}<span class="small">${p.lessonPercent}%</span></div><a class="btn btn-sm" href="#/learn/${entry.id}/${next}">Resume ${arrow}</a></article>`;
-      })
-      .join("")}</div>
-  </section>`
-      : ""
-  }
-
-  <section class="section wrap" id="start" aria-labelledby="start-h">
-    <div class="section-head"><div><p class="label"><span class="star" aria-hidden="true"></span>Three quick questions</p><h2 id="start-h">Where should I start<span class="dot">?</span></h2></div><p>Answer as many as you like. You get one course, one backup and the reasons for both.</p></div>
-    ${guideForm()}
-    <div class="guide-result" data-guide-result></div>
-  </section>
-
-  <section class="section wrap" aria-labelledby="featured-h">
-    <div class="section-head"><div><p class="label">Good first courses</p><h2 id="featured-h">What will you make<span class="dot">?</span></h2></div><p>Every course ends with a project you build yourself.</p></div>
-    <div class="grid grid-3">${featured.map((c) => courseCard(c, state)).join("")}</div>
-    <p class="section-more"><a class="text-link" href="#/courses">See all ${PUBLISHED.length} courses</a></p>
-  </section>
-
-  <section class="section wrap" aria-labelledby="paths-h">
-    <div class="section-head"><div><p class="label">Structured routes</p><h2 id="paths-h">Learning pathways<span class="dot">.</span></h2></div><p>Follow a set of courses towards one clear goal.</p></div>
-    <div class="path-list">${HOME_PATHWAYS.map((id) => PATHWAY_BY_ID.get(id)).filter(Boolean).map((p, i) => {
-      const prog = pathwayProgress(p, CATALOG_BY_ID, state);
-      return `<a class="path-row" href="#/paths/${p.id}"><span class="path-num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><span class="path-main"><strong>${esc(p.title)}</strong><span class="muted small">${esc(p.tagline)}</span></span><span class="path-meta small">${pathAvailability(prog)}${prog.done ? ` · ${prog.done} done` : ""}</span><span aria-hidden="true">→</span></a>`;
-    }).join("")}</div>
-    <p class="section-more"><a class="text-link" href="#/paths">See all ${PATHWAYS.length} pathways, including routes for teachers and course designers</a></p>
-  </section>
-
-  <section class="section wrap how" aria-labelledby="how-h">
-    <div class="section-head"><div><p class="label">The method</p><h2 id="how-h">How learning works<span class="dot">.</span></h2></div><p>Understanding comes from doing, checking and explaining, not from watching.</p></div>
-    <ol class="how-grid">
-      <li><span class="how-num">01</span><h3>Learn the reasoning</h3><p>Lessons explain why things work, with worked examples and the common misconceptions corrected.</p></li>
-      <li><span class="how-num">02</span><h3>Practise immediately</h3><p>Runnable code exercises, ordering and classification tasks, and interactive labs, all inside your browser.</p></li>
-      <li><span class="how-num">03</span><h3>Check understanding</h3><p>Knowledge checks and module assessments explain why each answer is right or wrong. Retry whenever you like.</p></li>
-      <li><span class="how-num">04</span><h3>Build something real</h3><p>Every course ends with a capstone project with requirements, milestones, test cases and a rubric.</p></li>
-    </ol>
-  </section>
-
-  <section class="section wrap" aria-labelledby="about-h">
-    <div class="about-panel">
-      <div><p class="label"><span class="star" aria-hidden="true"></span>About DevFoundy</p><h2 id="about-h">An independent studio, teaching what it builds<span class="dot">.</span></h2></div>
-      <div>
-        <p>DevFoundy is an independent developer studio that builds software, websites and tools. The Academy is its free education project: courses written to be accurate, practical and honest about what they are.</p>
-        <p class="muted">Every course and every lab is open without an account, from the first lesson to the final assessment. You only need a free account to claim a certificate. <a class="text-link" href="#/about">Read about our approach</a></p>
-        <div class="actions"><a class="btn btn-outline" href="https://devfoundy.devfoundy.workers.dev/">Visit DevFoundy ↗</a></div>
-      </div>
+  ${projects(state, returning)}
+  ${pathways(state)}
+  ${returning ? howItWorks() : ""}
+  <section class="home-sec wrap who" aria-labelledby="about-h">
+    <img src="assets/mascot/outfit-student.svg" alt="" width="220" height="220" loading="lazy" />
+    <div>
+      <h2 id="about-h">Made by DevFoundy</h2>
+      <p>DevFoundy is an independent developer studio that builds software, websites and tools. The Academy is its free education project. Courses are written with AI and checked by automated tests and AI review, not by a human expert in each subject, so lessons link to primary sources you can check.</p>
+      <p>Every course and every lab is open without an account, from the first lesson to the final assessment. You only need a free account to claim a certificate; it also keeps your progress in step across devices.</p>
+      <p><a class="text-link" href="#/about">How courses are made and checked</a></p>
     </div>
   </section>`;
-  const exercise = mountTryExercise(main, { next: nextLesson() });
-  $("[data-try-start]", main)?.addEventListener("click", () => {
-    $("[data-try]", main).scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    exercise?.focus();
-  });
+  if (!returning) mountTryExercise(main, { next: nextLesson() });
 
   const form = $("[data-guide]", main);
   const result = $("[data-guide-result]", main);
@@ -164,4 +208,5 @@ export default function home({ main, store, setTitle }) {
     result.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
   showResult();
+  return mountWelcomeCompanion(store);
 }

@@ -47,19 +47,19 @@ function sorting(host) {
     <label class="field inline"><span>Algorithm</span><select data-algo>${Object.entries(ALGOS).map(([k, v]) => `<option value="${k}"${k === algo ? " selected" : ""}>${v}</option>`).join("")}</select></label>
     <label class="field inline"><span>Size</span><select data-size>${[8, 16, 32, 64].map((n) => `<option${n === 16 ? " selected" : ""}>${n}</option>`).join("")}</select></label>
     <label class="field inline"><span>Starting order</span><select data-order><option value="random">Random</option><option value="nearly">Nearly sorted</option><option value="sorted">Already sorted</option><option value="reversed">Reversed</option></select></label>
-    <button class="btn btn-ghost btn-sm" type="button" data-new>New list</button>
+    <button class="btn btn-ghost" type="button" data-new>New list</button>
   </div>
   <div class="bars-viz" data-viz aria-hidden="true"></div>
   <p class="algo-note" data-note aria-live="polite"></p>
   <div class="algo-controls">
-    <button class="btn btn-sm btn-outline" type="button" data-back aria-label="Step back">${icon.arrowLeft}</button>
-    <button class="btn btn-sm btn-primary" type="button" data-play>${icon.play} Play</button>
-    <button class="btn btn-sm btn-outline" type="button" data-fwd aria-label="Step forward">${icon.arrowRight}</button>
+    <button class="btn btn-outline" type="button" data-back aria-label="Step back">${icon.arrowLeft}</button>
+    <button class="btn btn-primary" type="button" data-play>${icon.play} Play</button>
+    <button class="btn btn-outline" type="button" data-fwd aria-label="Step forward">${icon.arrowRight}</button>
     <label class="field inline"><span>Speed</span><input type="range" min="1" max="60" value="12" data-speed></label>
     <span class="spacer"></span>
     <dl class="nn-stats" data-stats></dl>
   </div>
-  <div class="card-flat small"><strong data-cname></strong><p class="muted" data-cx></p><p data-compare></p></div>`;
+  <div class="algo-facts small"><strong data-cname></strong><p class="muted" data-cx></p><p data-compare></p></div>`;
   const build = () => {
     rec = recordSort(algo, base);
     i = 0;
@@ -80,12 +80,14 @@ function sorting(host) {
   const pause = () => {
     clearInterval(timer);
     timer = null;
+    $("[data-note]", host).setAttribute("aria-live", "polite");
     $("[data-play]", host).innerHTML = `${icon.play} Play`;
   };
   const play = () => {
     if (timer) return pause();
     if (i >= rec.frames.length - 1) i = 0;
     $("[data-play]", host).textContent = "Pause";
+    $("[data-note]", host).setAttribute("aria-live", "off"); // too fast to read out
     timer = setInterval(() => {
       if (i >= rec.frames.length - 1) return pause();
       i++;
@@ -112,13 +114,14 @@ function searching(host) {
   <p class="muted">Binary search only works on <strong>sorted</strong> data, but each check halves what's left. Linear search works on anything, but may check every item.</p>
   <div class="algo-controls">
     <label class="field inline"><span>List size</span><select data-n>${[16, 32, 64, 128, 256, 512, 1024].map((n) => `<option${n === 64 ? " selected" : ""}>${n}</option>`).join("")}</select></label>
-    <label class="field inline"><span>Target</span><input type="number" data-target style="width:6rem"></label>
-    <button class="btn btn-sm" type="button" data-go>Search</button>
-    <button class="btn btn-ghost btn-sm" type="button" data-regen>New list</button>
+    <label class="field inline"><span>Target</span><input type="number" data-target></label>
+    <button class="btn" type="button" data-go>Search</button>
+    <button class="btn btn-ghost" type="button" data-regen>New list</button>
   </div>
-  <div class="grid grid-2">
-    <section class="card-flat"><h2 class="aside-h">Linear search</h2><div class="search-strip" data-lin></div><p class="small" data-lin-note aria-live="polite"></p></section>
-    <section class="card-flat"><h2 class="aside-h">Binary search</h2><div class="search-strip" data-bin></div><p class="small" data-bin-note aria-live="polite"></p></section>
+  <p class="sr-only" role="status" data-say></p>
+  <div class="search-pair">
+    <section><h2 class="aside-h">Linear search</h2><div class="search-strip" data-lin></div><p class="small" data-lin-note></p></section>
+    <section><h2 class="aside-h">Binary search</h2><div class="search-strip" data-bin></div><p class="small" data-bin-note></p></section>
   </div>
   <p class="small muted">Worst case for n items: linear search makes n checks; binary search makes about log₂(n) + 1 checks. For 1,024 items that's 1,024 versus 11.</p>`;
   const regen = () => {
@@ -143,6 +146,7 @@ function searching(host) {
     target = Number($("[data-target]", host).value);
     const lin = recordSearch("linear", arr, target);
     const bin = recordSearch("binary", arr, target);
+    $("[data-say]", host).textContent = `Searching for ${target}: linear search took ${lin.frames.at(-1).checks} checks, binary search ${bin.frames.at(-1).checks}.`;
     const animate = (rec, el, note, delay) =>
       rec.frames.forEach((_, k) =>
         timers.push(

@@ -11,11 +11,13 @@ Live site: <https://devfoundyacadamy.is-cool.dev/>
 | | |
 |---|---|
 | **Courses** | Published courses across six schools, plus planned courses shown as syllabus outlines. See `content/`. |
-| **Learning interface** | A three-pane lesson reader (curriculum, lesson, notes and tools) with bookmarks, notes, resume, recently viewed lessons, practice history and a dashboard |
+| **Learning interface** | A lesson reader with a focus mode, contents, notes and bookmarks; a roadmap for every course; and a dashboard that shows the next step, learning days, notes and practice history |
+| **Review** | Optional spaced repetition: questions from completed lessons come back at growing intervals. It can be switched off. |
 | **Assessments** | Eight question types: multiple choice, multi-select, scenario, fill in the blank, code completion, find-the-bug, ordering, and self-assessed short answers. Every wrong option gets feedback, and retries are unlimited. |
 | **Labs** | Code (JS, Python, web), Prompt, AI Concepts (tokens, context, temperature, neural networks, RAG), SQL, Algorithms, Debugging and Architecture |
 | **Certificates** | Claimed by signed-in learners once all completion criteria are met, and recorded in their account under Firestore rules. They are clearly labelled as not independently verified (see the docs) |
 | **Accounts** | Optional Google sign-in with Firestore sync. Every course can be finished as a guest. Guest progress moves into the account at sign-in, and you can export, import or delete your data. Accounts are inactive until a Firebase project is configured. |
+| **Offline** | Pages you have opened, and courses you choose to save, work without a connection |
 
 ## Run locally
 
@@ -42,6 +44,14 @@ This runs four things, the same as CI (`.github/workflows/ci.yml`):
 3. `node scripts/validate-content.mjs` validates every course against the schema and **executes every code exercise**. JavaScript runs in `vm`, Python in `python3` and SQL in `node:sqlite`, so it fails if any solution doesn't pass its own tests.
 4. `node --test "tests/*.test.mjs"` runs unit tests for routing, scoring, progress, persistence, legacy migration, cross-device merge, Markdown safety, search, certificates and the lab algorithms.
 
+Browser tests are separate, because they need a browser. They run headless and open the app with accounts switched off, so they never reach the live Firebase project:
+
+```bash
+cd tests/e2e && npm install && npx playwright install chromium && npm test
+```
+
+They cover every main page at desktop and phone size (fit and serious accessibility problems), the learning flows, a save made by version 2.0, and offline use. To use an installed Chrome instead of the download, set `PW_CHANNEL=chrome`.
+
 After adding or editing a course, run `npm run build:catalog`. It rebuilds the catalogue, then the static course pages and sitemap.
 
 ## Course pages and share image
@@ -65,21 +75,26 @@ index.html                 app shell (header/footer render before JS)
 assets/css/                tokens · base · components · views · learn · labs · print
 src/main.js                bootstrap, routes, theme, header, migration
 src/core/                  pure logic: schema, markdown, highlight, harness, state, store,
-                           progress, scoring, search, router, certificate, dom helpers
+                           progress, scoring, search, router, certificate, dom helpers,
+                           activity (learning days), review (spaced repetition), roadmap,
+                           sync-engine, backup
 src/data/                  catalog.generated.js, schools, pathways, covers, sql-datasets, loader
-src/components/            editor, questions, exercises, palette, ui fragments
-src/views/                 home, catalog, course, learn, dashboard, paths, labs, account,
-                           certificate, about
+src/components/            editor, questions, exercises, palette, bloom, companion, ui
+src/views/                 home, catalog, course, dashboard, review, profile, paths, labs,
+                           account, login, certificate, about; learn/ has the lesson,
+                           assessment and capstone pages
 src/labs/                  lab UIs + pure lab algorithms (ai-concepts, algorithms, prompt-analysis)
 src/runners/               sandboxed JS worker, Pyodide worker, sql.js worker, web preview
-src/services/account.js    optional Firebase Auth + Firestore sync
+src/services/              account (optional Firebase Auth + Firestore sync), offline copies,
+                           profile photos (kept on the device)
+sw.js                      service worker for offline copies
 course/<id>/index.html     generated static page per published course (don't edit by hand)
 assets/og/                 share image and its HTML source
 content/courses/*.js       one file per published course (pure data)
 content/drafts.js          outlines of planned courses
 content/roster.js          every planned course id
 scripts/                   build-catalog, build-course-pages, validate-content
-tests/                     node --test suites
+tests/                     node --test suites; e2e/ (browser) and rules/ (Firestore)
 firestore.rules            per-user security rules
 docs/                      architecture, content schema, accounts & certificates
 ```
@@ -89,6 +104,10 @@ docs/                      architecture, content schema, accounts & certificates
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): design decisions, data flow, security model and performance
 - [docs/CONTENT_SCHEMA.md](docs/CONTENT_SCHEMA.md): how to write a course, plus the full schema and quality bar
 - [docs/ACCOUNTS_AND_CERTIFICATES.md](docs/ACCOUNTS_AND_CERTIFICATES.md): enabling Google sign-in, the Firestore rules, and the certificate trust model
+
+- [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md): type, colour, components and page patterns
+- [docs/MASCOT_AND_PROFILES.md](docs/MASCOT_AND_PROFILES.md): where the mascot appears, and profile fields
+- [CHANGELOG.md](CHANGELOG.md): what changed in each version
 
 ## Honesty commitments
 

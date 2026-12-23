@@ -1,0 +1,5 @@
+{
+  "note": "Course/check pairs failing when each check was introduced. Entries may only be removed. The length and multi-select checks started at 193 entries on 2026-12-09 and reached 0 the same day. The justification check was added later on 2026-12-09 with 14 failing courses; baselineSize was reset to that number, and to 0 once all 14 passed the same day. See docs/academy-remediation/ASSESSMENT_OVERHAUL_REPORT.md. Three more checks (reasonGap, reasonTestWise, multiExclusion) were added later on 2026-12-09 with 19 failing course/check pairs; baselineSize was reset to 19.",
+  "baselineSize": 19,
+  "courses": {}
+}

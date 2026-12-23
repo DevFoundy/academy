@@ -38,14 +38,22 @@ export async function loadCourses(files) {
   return out;
 }
 
+/** A solution gets 2 s of processor time. Wall-clock time also counts whatever else a busy machine is doing. */
+const CPU_LIMIT_MS = 2000;
+const WALL_LIMIT_MS = 30_000;
+
 function runJs(code, tests) {
   let result = null;
   const context = vm.createContext({ __report: (r) => (result = r) });
+  const before = process.cpuUsage();
   try {
-    new vm.Script(buildJsProgram(code, tests), { filename: "exercise.js" }).runInContext(context, { timeout: 2000 });
+    new vm.Script(buildJsProgram(code, tests), { filename: "exercise.js" }).runInContext(context, { timeout: WALL_LIMIT_MS });
   } catch (e) {
     return { output: "", error: `${e.name}: ${e.message}`, results: [] };
   }
+  const used = process.cpuUsage(before);
+  const cpuMs = (used.user + used.system) / 1000;
+  if (cpuMs > CPU_LIMIT_MS) return { output: "", error: `Used ${Math.round(cpuMs)} ms of processor time (limit ${CPU_LIMIT_MS} ms)`, results: [] };
   return result || { output: "", error: "No result reported", results: [] };
 }
 
@@ -53,11 +61,13 @@ let pythonAvailable = null;
 function runPython(code, tests) {
   if (pythonAvailable === false) return null;
   const script = `${PYTHON_HARNESS}\nimport sys, json\n_payload = json.loads(sys.stdin.read())\nprint(__df_run(_payload["code"], json.dumps(_payload["tests"])))\n`;
-  const res = spawnSync("python3", ["-I", "-c", script], { input: JSON.stringify({ code, tests: tests.map((t) => t.check) }), encoding: "utf8", timeout: 5000 });
-  if (res.error) {
+  const res = spawnSync("python3", ["-I", "-c", script], { input: JSON.stringify({ code, tests: tests.map((t) => t.check) }), encoding: "utf8", timeout: WALL_LIMIT_MS });
+  if (res.error?.code === "ENOENT") {
     pythonAvailable = false;
     return null;
   }
+  // Slow isn't the same as missing: say which exercise it was, and keep checking the others.
+  if (res.error) return { output: "", error: `Python didn't finish: ${res.error.message}`, results: [] };
   pythonAvailable = true;
   try {
     return JSON.parse(res.stdout.trim().split("\n").pop());

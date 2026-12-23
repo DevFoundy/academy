@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Adaptive Learning Prototype Design: free advanced course — DevFoundy Academy</title>
     <meta name="description" content="Design and prototype an adaptive practice engine: domain models, Bayesian Knowledge Tracing, Elo and IRT, scheduling, offline simulation with synthetic learners, and responsible-AI safeguards." />
-    <meta name="theme-color" content="#faf8f1" />
+    <meta name="theme-color" content="#f7f6f4" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href="https://devfoundyacadamy.is-cool.dev/course/adaptive-learning-prototype-design/" />
@@ -33,13 +33,13 @@
         try { t = localStorage.getItem("devfoundy-theme"); } catch (e) {}
         if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.dataset.theme = t;
-        if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#1a191e";
+        if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#161419";
       })();
     </script>
     <link rel="stylesheet" href="../../assets/css/tokens.css" />
     <link rel="stylesheet" href="../../assets/css/base.css" />
     <link rel="stylesheet" href="../../assets/css/components.css" />
-    <link rel="stylesheet" href="../../assets/css/views.css" />
+    <link rel="stylesheet" href="../../assets/css/course.css" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -59,90 +59,87 @@
       </div>
       <div class="wrap course-hero">
         <div>
-          <div class="chips"><span class="chip"><span class="chip-swatch" style="background:var(--school-education)" aria-hidden="true"></span>Education &amp; Learning Design</span><span class="chip">Advanced</span></div>
           <h1>Adaptive Learning Prototype Design</h1>
           <p class="lead">Model learners, choose next items and test adaptive policies honestly</p>
+          <p class="course-line">Education &amp; Learning Design · Advanced · about 22 h · 9 modules, 28 lessons · free</p>
           <div class="actions">
             <a class="btn btn-primary" href="../../#/course/adaptive-learning-prototype-design">Open this course <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-outline" href="#syllabus">View syllabus</a>
+            <a class="btn btn-outline" href="#syllabus">See the path</a>
           </div>
         </div>
-        <div class="course-cover"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art for Adaptive Learning Prototype Design" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#7fd1b9"/><g opacity="0.16" stroke="#212023" stroke-width="0.6"><line x1="0" y1="0" x2="320" y2="0"/><line x1="0" y1="30" x2="320" y2="30"/><line x1="0" y1="60" x2="320" y2="60"/><line x1="0" y1="90" x2="320" y2="90"/><line x1="0" y1="120" x2="320" y2="120"/><line x1="0" y1="150" x2="320" y2="150"/><line x1="0" y1="180" x2="320" y2="180"/></g><line x1="148.2566768862307" y1="110.87518332526088" x2="105.70527320727706" y2="93.27082816511393" stroke="#212023" stroke-width="1.4"/><line x1="148.2566768862307" y1="110.87518332526088" x2="167.15938599780202" y2="126.81715244427323" stroke="#212023" stroke-width="1.4"/><line x1="148.2566768862307" y1="110.87518332526088" x2="163.67287749424577" y2="36.53371145948768" stroke="#212023" stroke-width="1.4"/><line x1="148.2566768862307" y1="110.87518332526088" x2="188.7905209325254" y2="149.25576265901327" stroke="#212023" stroke-width="1.4"/><line x1="148.2566768862307" y1="110.87518332526088" x2="253.33630161359906" y2="102.04984473064542" stroke="#212023" stroke-width="1.4"/><line x1="148.2566768862307" y1="110.87518332526088" x2="192.2568686120212" y2="140.4413690418005" stroke="#212023" stroke-width="1.4"/><line x1="148.2566768862307" y1="110.87518332526088" x2="56.26491943374276" y2="140.83838207647204" stroke="#212023" stroke-width="1.4"/><line x1="105.70527320727706" y1="93.27082816511393" x2="167.15938599780202" y2="126.81715244427323" stroke="#212023" stroke-width="1.4"/><line x1="105.70527320727706" y1="93.27082816511393" x2="163.67287749424577" y2="36.53371145948768" stroke="#212023" stroke-width="1.4"/><line x1="105.70527320727706" y1="93.27082816511393" x2="188.7905209325254" y2="149.25576265901327" stroke="#212023" stroke-width="1.4"/><line x1="105.70527320727706" y1="93.27082816511393" x2="192.2568686120212" y2="140.4413690418005" stroke="#212023" stroke-width="1.4"/><line x1="105.70527320727706" y1="93.27082816511393" x2="56.26491943374276" y2="140.83838207647204" stroke="#212023" stroke-width="1.4"/><line x1="167.15938599780202" y1="126.81715244427323" x2="163.67287749424577" y2="36.53371145948768" stroke="#212023" stroke-width="1.4"/><line x1="167.15938599780202" y1="126.81715244427323" x2="188.7905209325254" y2="149.25576265901327" stroke="#212023" stroke-width="1.4"/><line x1="167.15938599780202" y1="126.81715244427323" x2="253.33630161359906" y2="102.04984473064542" stroke="#212023" stroke-width="1.4"/><line x1="167.15938599780202" y1="126.81715244427323" x2="192.2568686120212" y2="140.4413690418005" stroke="#212023" stroke-width="1.4"/><line x1="278.00092129036784" y1="100.08358150720596" x2="188.7905209325254" y2="149.25576265901327" stroke="#212023" stroke-width="1.4"/><line x1="278.00092129036784" y1="100.08358150720596" x2="253.33630161359906" y2="102.04984473064542" stroke="#212023" stroke-width="1.4"/><line x1="278.00092129036784" y1="100.08358150720596" x2="192.2568686120212" y2="140.4413690418005" stroke="#212023" stroke-width="1.4"/><line x1="163.67287749424577" y1="36.53371145948768" x2="192.2568686120212" y2="140.4413690418005" stroke="#212023" stroke-width="1.4"/><line x1="188.7905209325254" y1="149.25576265901327" x2="253.33630161359906" y2="102.04984473064542" stroke="#212023" stroke-width="1.4"/><line x1="188.7905209325254" y1="149.25576265901327" x2="192.2568686120212" y2="140.4413690418005" stroke="#212023" stroke-width="1.4"/><line x1="253.33630161359906" y1="102.04984473064542" x2="192.2568686120212" y2="140.4413690418005" stroke="#212023" stroke-width="1.4"/><circle cx="148.2566768862307" cy="110.87518332526088" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="105.70527320727706" cy="93.27082816511393" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="167.15938599780202" cy="126.81715244427323" r="9" fill="#fb633e" stroke="#212023" stroke-width="1.6"/><circle cx="278.00092129036784" cy="100.08358150720596" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="163.67287749424577" cy="36.53371145948768" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="188.7905209325254" cy="149.25576265901327" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="253.33630161359906" cy="102.04984473064542" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="192.2568686120212" cy="140.4413690418005" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="56.26491943374276" cy="140.83838207647204" r="5.5" fill="#fffdf6" stroke="#212023" stroke-width="1.6"/><circle cx="251.56349909259006" cy="120" r="14" fill="none" stroke="#212023" stroke-width="1" stroke-dasharray="0"/><circle cx="251.56349909259006" cy="120" r="28" fill="none" stroke="#212023" stroke-width="1" stroke-dasharray="3 4"/><circle cx="251.56349909259006" cy="120" r="42" fill="none" stroke="#212023" stroke-width="1" stroke-dasharray="0"/><g><rect x="10" y="150" width="80" height="20" fill="#212023"/><text x="18" y="164" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#fffdf6" letter-spacing="1">ADVANCED</text></g></svg></div>
+        <div class="course-cover"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art for Adaptive Learning Prototype Design" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#7fd1b9"/><g fill="#212023" opacity="0.09"><circle cx="160" cy="90" r="104"/></g><g fill="#fffdf6" stroke="#212023" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M58 90h46M126 80c30-34 44-34 70-34M126 90h70M126 100c30 34 44 34 70 34" fill="none" stroke-width="4"/><path d="M116 68l22 22-22 22-22-22z" fill="#fb633e"/><rect x="198" y="33" width="26" height="26" rx="7" /><rect x="198" y="77" width="42" height="26" rx="7" fill="#212023"/><rect x="198" y="121" width="58" height="26" rx="7" /></g><g><rect x="10" y="150" width="80" height="20" rx="10" fill="#212023"/><text x="18" y="164" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#fffdf6">Advanced</text></g></svg></div>
       </div>
-      <div class="wrap">
-        <dl class="course-facts">
-          <div><dt>Estimated time</dt><dd>22 h</dd></div>
-          <div><dt>Structure</dt><dd>9 modules · 28 lessons</dd></div>
-          <div><dt>Level</dt><dd>Advanced</dd></div>
-          <div><dt>Price</dt><dd>Free</dd></div>
-        </dl>
-      </div>
-      <div class="wrap course-body">
-        <div class="course-main">
+      <div class="course-make">
+        <div class="wrap">
+          <section aria-labelledby="make-h">
+            <h2 id="make-h">You'll make</h2>
+            <p class="make-title">Adaptive practice engine for a small skill domain</p>
+            <p>The capstone project: you build it yourself, one milestone at a time.</p>
+          </section>
           <section aria-labelledby="about-h">
             <h2 id="about-h">About this course</h2>
             <p>Design and prototype an adaptive practice engine: domain models, Bayesian Knowledge Tracing, Elo and IRT, scheduling, offline simulation with synthetic learners, and responsible-AI safeguards.</p>
           </section>
+        </div>
+      </div>
+      <div class="wrap course-body">
+        <div class="course-main">
           <section id="syllabus" aria-labelledby="syl-h">
-            <h2 id="syl-h">Syllabus</h2>
-            <ol class="syllabus">
-              <li class="syl-module"><details open>
-                <summary><span class="syl-num">01</span><span class="syl-title"><strong>What adaptive learning is, and what it is not</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>What &quot;adaptive&quot; actually means</li><li>The four components of an adaptive system</li><li>Personalisation hype and what the evidence supports</li></ul>
+            <div class="road-top"><h2 id="syl-h">The path</h2></div>
+            <ol class="road">
+              <li class="road-stop"><details open>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>1. What adaptive learning is, and what it is not</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">What &quot;adaptive&quot; actually means</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">The four components of an adaptive system</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Personalisation hype and what the evidence supports</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">02</span><span class="syl-title"><strong>Domain modelling: skills, prerequisites and the Q-matrix</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Knowledge components and grain size</li><li>Prerequisite graphs and topological ordering</li><li>The Q-matrix: mapping items to skills</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>2. Domain modelling: skills, prerequisites and the Q-matrix</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Knowledge components and grain size</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Prerequisite graphs and topological ordering</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">The Q-matrix: mapping items to skills</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">03</span><span class="syl-title"><strong>Learner modelling 1: simple mastery rules</strong></span><span class="syl-meta small">2 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>N-in-a-row and rolling accuracy</li><li>Measuring failure modes with seeded simulation</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>3. Learner modelling 1: simple mastery rules</strong><span class="road-meta">2 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">N-in-a-row and rolling accuracy</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Measuring failure modes with seeded simulation</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">04</span><span class="syl-title"><strong>Learner modelling 2: Bayesian Knowledge Tracing</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>The BKT model and its four parameters</li><li>Updating BKT after each answer</li><li>Mastery thresholds, identifiability and plausible parameters</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>4. Learner modelling 2: Bayesian Knowledge Tracing</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">The BKT model and its four parameters</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Updating BKT after each answer</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Mastery thresholds, identifiability and plausible parameters</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">05</span><span class="syl-title"><strong>Elo ratings and item response theory</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Elo ratings for learners and items</li><li>Item response theory: 1PL, 2PL and the link to Elo</li><li>Item information and choosing items near ability</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>5. Elo ratings and item response theory</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Elo ratings for learners and items</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Item response theory: 1PL, 2PL and the link to Elo</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Item information and choosing items near ability</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">06</span><span class="syl-title"><strong>Sequencing and scheduling</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Spaced repetition and the Leitner system</li><li>The SM-2 interval update</li><li>Interleaving and next-item policies</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>6. Sequencing and scheduling</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Spaced repetition and the Leitner system</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">The SM-2 interval update</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Interleaving and next-item policies</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">07</span><span class="syl-title"><strong>Exploration, experimentation and cold start</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Exploration versus exploitation</li><li>The ethics of experimenting on learners</li><li>Cold start for new learners, items and skills</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>7. Exploration, experimentation and cold start</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Exploration versus exploitation</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">The ethics of experimenting on learners</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Cold start for new learners, items and skills</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">08</span><span class="syl-title"><strong>Evaluating adaptive systems offline</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Simulating synthetic learners</li><li>Measuring learner-model predictions</li><li>Comparing policies by simulation, and its limits</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>8. Evaluating adaptive systems offline</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Simulating synthetic learners</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Measuring learner-model predictions</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Comparing policies by simulation, and its limits</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">09</span><span class="syl-title"><strong>Responsible AI and prototype architecture</strong></span><span class="syl-meta small">5 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Fairness across groups and feedback loops</li><li>Transparency, teacher override, learner agency and data minimisation</li><li>LLM-generated hints with guardrails</li><li>Prototype architecture: events, state, decisions and audit</li><li>Course summary and revision</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>9. Responsible AI and prototype architecture</strong><span class="road-meta">5 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Fairness across groups and feedback loops</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Transparency, teacher override, learner agency and data minimisation</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">LLM-generated hints with guardrails</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Prototype architecture: events, state, decisions and audit</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Course summary and revision</span></span></li></ul>
               </details></li>
             </ol>
           </section>
-          <section aria-labelledby="proj-h">
-            <h2 id="proj-h">Capstone project</h2>
-            <p>Adaptive practice engine for a small skill domain</p>
-          </section>
-          <p><a class="btn btn-primary" href="../../#/course/adaptive-learning-prototype-design">Open this course <span class="arrow" aria-hidden="true">→</span></a></p>
+          <p><a class="btn" href="../../#/course/adaptive-learning-prototype-design">Open this course <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
         <aside class="course-aside" aria-label="Course details">
-          <div class="card-flat">
-            <h2 class="aside-h">Prerequisites</h2>
+          <section>
+            <h2 class="aside-h">Before you start</h2>
             <ul class="link-list"><li><a href="../interactive-quiz-authoring/">Interactive Quiz Authoring</a></li><li><a href="../learning-event-data-models/">Learning Event Data Models</a></li></ul>
-          </div>
-          <div class="card-flat">
+          </section>
+          <section>
             <h2 class="aside-h">Skills you'll practise</h2>
             <div class="chips"><span class="chip">Model a skill domain with knowledge components, a prerequisite graph and a Q-matrix</span><span class="chip">Implement and test Bayesian Knowledge Tracing with plausible parameters</span><span class="chip">Implement Elo-style ratings and 1PL/2PL item response functions</span><span class="chip">Select items and schedule review with information, mastery and spacing rules</span><span class="chip">Compare adaptive policies offline with seeded synthetic learners and proper metrics</span><span class="chip">Audit an adaptive system for fairness, transparency, teacher control and data minimisation</span><span class="chip">Design a decision service with auditable logs and explanations</span></div>
-          </div>
-          <div class="card-flat">
+          </section>
+          <section>
             <h2 class="aside-h">More in Education</h2>
             <ul class="link-list"><li><a href="../aligning-practice-and-assessment/">Aligning Practice and Assessment</a></li><li><a href="../attention-and-cognitive-load/">Attention and Cognitive Load</a></li><li><a href="../blended-learning-journeys/">Blended Learning Journeys</a></li></ul>
-          </div>
+          </section>
         </aside>
       </div>
     </main>
@@ -150,7 +147,7 @@
       <div class="wrap">
         <div class="footer-grid">
           <div>
-            <a class="brand" href="../../#/"><span>DevFoundy<span class="dot">.</span></span><small>Academy</small></a>
+            <a class="brand" href="../../#/"><span>DevFoundy<span class="dot" aria-hidden="true">.</span></span> <small>Academy</small></a>
             <p class="muted small" style="margin-top:1rem;max-width:36ch">Free, practical technology education from DevFoundy. Learn concepts, practise skills, build real projects.</p>
           </div>
           <div>
@@ -160,6 +157,7 @@
               <li><a href="../../#/paths">Learning pathways</a></li>
               <li><a href="../../#/labs">Interactive labs</a></li>
               <li><a href="../../#/dashboard">My learning</a></li>
+              <li><a href="../../#/review">Review</a></li>
             </ul>
           </div>
           <div>

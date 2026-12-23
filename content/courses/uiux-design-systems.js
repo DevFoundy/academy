@@ -1232,7 +1232,7 @@ Three habits keep fluid type safe:
 
 - **Always include a rem part in the preferred value** (\`0.8333rem + 0.8333vw\`), and keep minimum and maximum in rem. The rem part grows with zoom and with the user's default font size.
 - **Keep the range modest.** The more of the size that comes from vw, the less zoom affects it. Use fluid sizing mainly for large headings, and keep body text at a fixed rem size.
-- **Test it.** Zoom to 200% at a few viewport widths and check that text really doubles. Also check WCAG 1.4.10 Reflow: content should work at a 320 CSS pixel wide viewport without scrolling in two directions.
+- **Test it.** Zoom to 200% at a few viewport widths and check that text can reach at least 200% of its original size by zooming further if needed: the vw part does not grow, so fluid text grows by less than the zoom level. Also check WCAG 1.4.10 Reflow: content should work at a 320 CSS pixel wide viewport without scrolling in two directions.
 
 Never set the root font size in pixels (\`html { font-size: 16px }\`). It overrides the user's chosen default size in browser settings, and rem then stops respecting that choice.
 
@@ -1515,7 +1515,7 @@ A token is a JSON object with a \`$value\` (the only required property). Optiona
 
 Things to notice:
 
-- **Type inheritance.** \`color.blue.600\` has no \`$type\` of its own; it inherits \`color\` from the closest parent group that declares one. A token whose type cannot be determined is invalid.
+- **Type inheritance.** \`color.blue.600\` has no \`$type\` of its own; it inherits \`color\` from the closest parent group that declares one. An alias is different: without its own \`$type\`, it takes the type of the token it references, even inside a group that declares another type. A token whose type cannot be determined is invalid.
 - **Aliases.** \`"{color.blue.600}"\` is a reference: dot-separated path, wrapped in curly braces. A curly-brace reference must point at a complete token, and it resolves to that token's \`$value\`. The format also defines JSON Pointer references with a \`$ref\` property.
 - **Value shapes.** A dimension is \`{ "value": 0.75, "unit": "rem" }\` with \`px\` or \`rem\` as units. A duration uses \`ms\` or \`s\`. A colour is an object with a \`colorSpace\` (such as \`srgb\` or \`oklch\`), \`components\`, and optional \`alpha\` and \`hex\` fallback, defined in the Color module.
 - **Names.** Token and group names must not start with \`$\` and must not contain \`{\`, \`}\` or \`.\`, because those characters have meaning in references.
@@ -1590,7 +1590,7 @@ Generate CSS (and design-tool variables, and native code) from the token file. I
 - Walk the tree along the path. If the path does not reach an object with \`$value\`, throw an \`Error\` whose message includes the path.
 - If \`$value\` is an alias (a string that starts with \`{\` and ends with \`}\`), resolve the referenced path instead, and keep going until you reach a non-alias value.
 - If a chain revisits a token, throw an \`Error\` whose message starts with \`"Circular reference"\`.
-- \`type\` is the token's own \`$type\` if present; otherwise the \`$type\` of the closest group above it; otherwise (for an alias) the type of the token it resolves to.`,
+- \`type\` is the token's own \`$type\` if present; otherwise, for an alias, the type of the token it resolves to; otherwise the \`$type\` of the closest group above it.`,
             starter: `function resolveDtcg(tree, path) {
   let node = tree;
   for (const key of path.split(".")) node = node[key];
@@ -1613,25 +1613,26 @@ Generate CSS (and design-tool variables, and native code) from the token file. I
   if (!node || typeof node !== "object" || !("$value" in node)) {
     throw new Error("Unknown token: " + path);
   }
-  const ownType = typeof node.$type === "string" ? node.$type : inherited;
+  const ownType = typeof node.$type === "string" ? node.$type : undefined;
   const v = node.$value;
   if (typeof v === "string" && v.startsWith("{") && v.endsWith("}")) {
     const target = resolveDtcg(tree, v.slice(1, -1), [...seen, path]);
     return { type: ownType || target.type, value: target.value };
   }
-  return { type: ownType, value: v };
+  return { type: ownType || inherited, value: v };
 }`,
             tests: [
               { name: "reads a token with its own type", check: `JSON.stringify(resolveDtcg({ opacity: { disabled: { $type: "number", $value: 0.4 } } }, "opacity.disabled")) === JSON.stringify({ type: "number", value: 0.4 })` },
               { name: "inherits $type from the closest group", check: `resolveDtcg({ space: { $type: "dimension", "3": { $value: { value: 0.75, unit: "rem" } } } }, "space.3").type === "dimension"` },
               { name: "follows an alias chain", check: `resolveDtcg({ color: { $type: "color", blue: { "600": { $value: "#1a5fb4" } }, action: { $value: "{color.blue.600}" } }, button: { bg: { $value: "{color.action}" } } }, "button.bg").value === "#1a5fb4"` },
               { name: "an alias outside the group takes the target's type", check: `resolveDtcg({ color: { $type: "color", blue: { $value: "#1a5fb4" } }, button: { bg: { $value: "{color.blue}" } } }, "button.bg").type === "color"` },
+              { name: "an alias ignores a different $type on its own group", check: `resolveDtcg({ color: { $type: "color", blue: { $value: "#1a5fb4" } }, border: { $type: "dimension", tint: { $value: "{color.blue}" } } }, "border.tint").type === "color"` },
               { name: "reports a missing token by path", check: `(() => { try { resolveDtcg({ color: {} }, "color.red"); return false; } catch (e) { return e.message.includes("color.red"); } })()` },
               { name: "detects a circular reference", check: `(() => { try { resolveDtcg({ a: { $value: "{b}" }, b: { $value: "{a}" } }, "a"); return false; } catch (e) { return e.message.startsWith("Circular reference"); } })()` },
             ],
             hints: [
               "Pass the list of paths already visited as a third parameter, and check it first.",
-              "While walking down the path, remember the latest $type you passed through: that is the inherited type.",
+              "While walking down the path, remember the latest $type you passed through: that is the inherited type, used only when the value is not an alias.",
               "Guard each step: if a key is missing, node becomes undefined and you should throw the 'Unknown token' error.",
             ],
           },
@@ -2141,7 +2142,7 @@ Many systems combine them: a few shared tokens for page-level layout, and contai
             items: [
               "Wrap the card in an element that will act as its container",
               "Give the wrapper container-type: inline-size and a container-name",
-              "Find the content width at which the wide layout starts to work",
+              "Resize the new container to find the width at which the wide layout starts to work",
               "Rewrite the media query as @container with that width in rem",
               "Test the card in the results list, the sidebar and a dialog",
             ],
@@ -3875,7 +3876,7 @@ You can build components in plain HTML and CSS, or in a framework such as React.
           "Components reference only semantic or component tokens",
           "The build script fails on a missing or circular reference",
           "The contrast script lists every approved pair with its ratio in both themes, and all pass their targets",
-          "Fluid type uses clamp() with a rem part, and text doubles at 200% zoom",
+          "Fluid type uses clamp() with a rem part, and all text can reach 200% of its size through browser zoom",
         ],
       },
       {
@@ -3931,7 +3932,7 @@ You can build components in plain HTML and CSS, or in a framework such as React.
       {
         name: "Zoom and narrow container",
         steps: "Zoom the documentation site to 200%, then view the catalogue results page at a 320px viewport width.",
-        expected: "Text grows to roughly twice its size, nothing overlaps or is cut off, and content reflows without horizontal scrolling.",
+        expected: "Body text doubles in size and fluid headings clearly grow, nothing overlaps or is cut off, and content reflows without horizontal scrolling.",
       },
       {
         name: "Breaking change drill",

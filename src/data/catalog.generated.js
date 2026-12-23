@@ -40,7 +40,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 22,
-  "minutes": 1315,
+  "minutes": 1322,
   "lessons": 28,
   "modules": [
    {
@@ -556,11 +556,14 @@ export const CATALOG = [
    "Prevent common security flaws such as XSS, injection and leaked secrets",
    "Ship with Git, pull requests, CI, semantic versioning and clear documentation"
   ],
-  "prerequisites": [],
+  "prerequisites": [
+   "javascript-fundamentals",
+   "git-and-github"
+  ],
   "updated": "2026-12",
-  "hours": 16,
-  "minutes": 954,
-  "lessons": 22,
+  "hours": 22.5,
+  "minutes": 1343,
+  "lessons": 23,
   "modules": [
    {
     "id": "foundations",
@@ -643,6 +646,10 @@ export const CATALOG = [
      {
       "id": "developing-incrementally",
       "title": "Developing incrementally"
+     },
+     {
+      "id": "working-with-coding-agents",
+      "title": "Working with coding agents"
      }
     ]
    },
@@ -724,9 +731,9 @@ export const CATALOG = [
    "python-for-beginners"
   ],
   "updated": "2026-12",
-  "hours": 11,
-  "minutes": 645,
-  "lessons": 18,
+  "hours": 11.5,
+  "minutes": 689,
+  "lessons": 20,
   "modules": [
    {
     "id": "thinking-about-efficiency",
@@ -743,6 +750,10 @@ export const CATALOG = [
      {
       "id": "cases-and-space",
       "title": "Best, worst and average case, and space complexity"
+     },
+     {
+      "id": "measuring-fairly",
+      "title": "Measuring running time fairly"
      }
     ]
    },
@@ -815,6 +826,10 @@ export const CATALOG = [
      {
       "id": "binary-search-trees",
       "title": "Binary search trees, traversals and balance"
+     },
+     {
+      "id": "heaps-and-priority-queues",
+      "title": "Heaps and priority queues"
      }
     ]
    },
@@ -879,8 +894,8 @@ export const CATALOG = [
    "writing-measurable-learning-outcomes"
   ],
   "updated": "2026-12",
-  "hours": 7.5,
-  "minutes": 456,
+  "hours": 8,
+  "minutes": 492,
   "lessons": 16,
   "modules": [
    {
@@ -1293,8 +1308,8 @@ export const CATALOG = [
    "aligning-practice-and-assessment"
   ],
   "updated": "2026-12",
-  "hours": 13,
-  "minutes": 787,
+  "hours": 13.5,
+  "minutes": 795,
   "lessons": 22,
   "modules": [
    {
@@ -1473,8 +1488,8 @@ export const CATALOG = [
    "educational-app-usability-testing"
   ],
   "updated": "2026-12",
-  "hours": 27.5,
-  "minutes": 1638,
+  "hours": 34.5,
+  "minutes": 2067,
   "lessons": 28,
   "modules": [
    {
@@ -1841,8 +1856,8 @@ export const CATALOG = [
    "welcoming-new-learners"
   ],
   "updated": "2026-12",
-  "hours": 12,
-  "minutes": 731,
+  "hours": 12.5,
+  "minutes": 746,
   "lessons": 18,
   "modules": [
    {
@@ -1997,8 +2012,8 @@ export const CATALOG = [
    "welcoming-new-learners"
   ],
   "updated": "2026-12",
-  "hours": 12,
-  "minutes": 719,
+  "hours": 13.5,
+  "minutes": 795,
   "lessons": 18,
   "modules": [
    {
@@ -2158,8 +2173,8 @@ export const CATALOG = [
    "instructional-quality-reviews"
   ],
   "updated": "2026-12",
-  "hours": 27.5,
-  "minutes": 1649,
+  "hours": 47.5,
+  "minutes": 2854,
   "lessons": 32,
   "modules": [
    {
@@ -2394,7 +2409,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 22.5,
-  "minutes": 1346,
+  "minutes": 1351,
   "lessons": 29,
   "modules": [
    {
@@ -3073,9 +3088,9 @@ export const CATALOG = [
   ],
   "prerequisites": [],
   "updated": "2026-12",
-  "hours": 11.5,
-  "minutes": 689,
-  "lessons": 16,
+  "hours": 12,
+  "minutes": 711,
+  "lessons": 17,
   "modules": [
    {
     "id": "foundations",
@@ -3132,6 +3147,10 @@ export const CATALOG = [
      {
       "id": "left-joins",
       "title": "LEFT JOIN, missing matches and duplicated rows"
+     },
+     {
+      "id": "subqueries-and-case",
+      "title": "Subqueries, NOT EXISTS, CTEs and CASE"
      }
     ]
    },
@@ -3180,7 +3199,7 @@ export const CATALOG = [
   "status": "published",
   "code": "DFA-0760",
   "track": "Learning Science",
-  "title": "Design an Evidence Informed Lesson",
+  "title": "Design an Evidence-Informed Lesson",
   "subtitle": "Plan, teach and evaluate one lesson using the best evidence you have",
   "summary": "The capstone of the Learning Science track: design one lesson from learner analysis to evaluation, justify every choice with labelled evidence, teach it to real learners and find out what they actually learned.",
   "school": "education",
@@ -3407,7 +3426,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 10.5,
-  "minutes": 634,
+  "minutes": 635,
   "lessons": 18,
   "modules": [
    {
@@ -3558,7 +3577,7 @@ export const CATALOG = [
   "prerequisites": [],
   "updated": "2026-12",
   "hours": 7.5,
-  "minutes": 454,
+  "minutes": 456,
   "lessons": 15,
   "modules": [
    {
@@ -4367,7 +4386,7 @@ export const CATALOG = [
   "prerequisites": [],
   "updated": "2026-12",
   "hours": 8,
-  "minutes": 474,
+  "minutes": 489,
   "lessons": 15,
   "modules": [
    {
@@ -4505,7 +4524,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 13.5,
-  "minutes": 808,
+  "minutes": 812,
   "lessons": 22,
   "modules": [
    {
@@ -4687,7 +4706,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 22.5,
-  "minutes": 1351,
+  "minutes": 1361,
   "lessons": 27,
   "modules": [
    {
@@ -4890,7 +4909,7 @@ export const CATALOG = [
   "prerequisites": [],
   "updated": "2026-12",
   "hours": 12,
-  "minutes": 705,
+  "minutes": 724,
   "lessons": 15,
   "modules": [
    {
@@ -5034,7 +5053,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 23,
-  "minutes": 1378,
+  "minutes": 1386,
   "lessons": 30,
   "modules": [
    {
@@ -5253,8 +5272,8 @@ export const CATALOG = [
   ],
   "prerequisites": [],
   "updated": "2026-12",
-  "hours": 7.5,
-  "minutes": 461,
+  "hours": 13,
+  "minutes": 781,
   "lessons": 15,
   "modules": [
    {
@@ -5393,9 +5412,9 @@ export const CATALOG = [
    "lesson-storyboarding"
   ],
   "updated": "2026-12",
-  "hours": 13.5,
-  "minutes": 815,
-  "lessons": 22,
+  "hours": 16.5,
+  "minutes": 995,
+  "lessons": 23,
   "modules": [
    {
     "id": "interactivity-with-a-purpose",
@@ -5484,6 +5503,10 @@ export const CATALOG = [
      {
       "id": "attempts-and-branching",
       "title": "Attempt counts and branching"
+     },
+     {
+      "id": "worked-build-accessible-question",
+      "title": "Worked build: one accessible question with an attempt ladder"
      }
     ]
    },
@@ -5563,7 +5586,7 @@ export const CATALOG = [
   "prerequisites": [],
   "updated": "2026-12",
   "hours": 9.5,
-  "minutes": 566,
+  "minutes": 573,
   "lessons": 15,
   "modules": [
    {
@@ -5696,7 +5719,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 13,
-  "minutes": 765,
+  "minutes": 774,
   "lessons": 16,
   "modules": [
    {
@@ -5841,8 +5864,8 @@ export const CATALOG = [
    "peer-mentor-program-basics"
   ],
   "updated": "2026-12",
-  "hours": 25,
-  "minutes": 1503,
+  "hours": 42.5,
+  "minutes": 2541,
   "lessons": 27,
   "modules": [
    {
@@ -6051,7 +6074,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 12,
-  "minutes": 705,
+  "minutes": 724,
   "lessons": 18,
   "modules": [
    {
@@ -6206,7 +6229,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 13.5,
-  "minutes": 804,
+  "minutes": 808,
   "lessons": 22,
   "modules": [
    {
@@ -6380,8 +6403,8 @@ export const CATALOG = [
    "learning-platform-basics"
   ],
   "updated": "2026-12",
-  "hours": 13.5,
-  "minutes": 822,
+  "hours": 14,
+  "minutes": 825,
   "lessons": 22,
   "modules": [
    {
@@ -6553,8 +6576,8 @@ export const CATALOG = [
   ],
   "prerequisites": [],
   "updated": "2026-12",
-  "hours": 8,
-  "minutes": 468,
+  "hours": 13,
+  "minutes": 789,
   "lessons": 15,
   "modules": [
    {
@@ -6879,7 +6902,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 7.5,
-  "minutes": 440,
+  "minutes": 452,
   "lessons": 16,
   "modules": [
    {
@@ -7174,9 +7197,9 @@ export const CATALOG = [
    "intro-to-ai"
   ],
   "updated": "2026-12",
-  "hours": 10,
-  "minutes": 596,
-  "lessons": 16,
+  "hours": 10.5,
+  "minutes": 621,
+  "lessons": 17,
   "modules": [
    {
     "id": "text-as-numbers",
@@ -7269,6 +7292,10 @@ export const CATALOG = [
      {
       "id": "evaluating-llm-systems",
       "title": "Evaluating LLM systems"
+     },
+     {
+      "id": "tool-use-and-agents",
+      "title": "Tool use and agents"
      }
     ]
    }
@@ -7466,7 +7493,7 @@ export const CATALOG = [
   "prerequisites": [],
   "updated": "2026-12",
   "hours": 6,
-  "minutes": 370,
+  "minutes": 371,
   "lessons": 12,
   "modules": [
    {
@@ -7588,7 +7615,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 12,
-  "minutes": 712,
+  "minutes": 733,
   "lessons": 21,
   "modules": [
    {
@@ -8065,7 +8092,7 @@ export const CATALOG = [
   "prerequisites": [],
   "updated": "2026-12",
   "hours": 6,
-  "minutes": 372,
+  "minutes": 373,
   "lessons": 12,
   "modules": [
    {
@@ -8486,7 +8513,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 6.5,
-  "minutes": 376,
+  "minutes": 387,
   "lessons": 12,
   "modules": [
    {
@@ -8609,8 +8636,8 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 21.5,
-  "minutes": 1276,
-  "lessons": 28,
+  "minutes": 1297,
+  "lessons": 29,
   "modules": [
    {
     "id": "purposes-and-harms",
@@ -8753,6 +8780,10 @@ export const CATALOG = [
      {
       "id": "vendors-and-incidents",
       "title": "Vendor assessment and incident response"
+     },
+     {
+      "id": "access-function-and-audit-entries",
+      "title": "Coding an access check that logs every decision"
      }
     ]
    },
@@ -8816,8 +8847,8 @@ export const CATALOG = [
   ],
   "prerequisites": [],
   "updated": "2026-12",
-  "hours": 9.5,
-  "minutes": 584,
+  "hours": 10,
+  "minutes": 585,
   "lessons": 16,
   "modules": [
    {
@@ -8953,9 +8984,9 @@ export const CATALOG = [
    "intro-to-ai"
   ],
   "updated": "2026-12",
-  "hours": 9,
-  "minutes": 541,
-  "lessons": 15,
+  "hours": 9.5,
+  "minutes": 565,
+  "lessons": 16,
   "modules": [
    {
     "id": "how-models-read-prompts",
@@ -9044,6 +9075,10 @@ export const CATALOG = [
      {
       "id": "verify-before-you-act",
       "title": "Verify before you act"
+     },
+     {
+      "id": "prompting-with-tools",
+      "title": "Prompting a model that can use tools"
      }
     ]
    }
@@ -9532,8 +9567,8 @@ export const CATALOG = [
    "peer-mentor-program-basics"
   ],
   "updated": "2026-12",
-  "hours": 22,
-  "minutes": 1322,
+  "hours": 22.5,
+  "minutes": 1351,
   "lessons": 27,
   "modules": [
    {
@@ -9740,8 +9775,8 @@ export const CATALOG = [
    "aligning-practice-and-assessment"
   ],
   "updated": "2026-12",
-  "hours": 13.5,
-  "minutes": 812,
+  "hours": 18,
+  "minutes": 1092,
   "lessons": 22,
   "modules": [
    {
@@ -10239,7 +10274,7 @@ export const CATALOG = [
   ],
   "updated": "2026-12",
   "hours": 11,
-  "minutes": 667,
+  "minutes": 669,
   "lessons": 18,
   "modules": [
    {
@@ -10394,8 +10429,8 @@ export const CATALOG = [
    "welcoming-new-learners"
   ],
   "updated": "2026-12",
-  "hours": 6.5,
-  "minutes": 378,
+  "hours": 11.5,
+  "minutes": 690,
   "lessons": 12,
   "modules": [
    {
@@ -10512,8 +10547,8 @@ export const CATALOG = [
    "study-group-agreements"
   ],
   "updated": "2026-12",
-  "hours": 11.5,
-  "minutes": 701,
+  "hours": 12,
+  "minutes": 715,
   "lessons": 18,
   "modules": [
    {
@@ -10663,7 +10698,7 @@ export const CATALOG = [
   "prerequisites": [],
   "updated": "2026-12",
   "hours": 12,
-  "minutes": 705,
+  "minutes": 712,
   "lessons": 15,
   "modules": [
    {
@@ -11119,7 +11154,7 @@ export const CATALOG = [
   "prerequisites": [],
   "updated": "2026-12",
   "hours": 19,
-  "minutes": 1134,
+  "minutes": 1137,
   "lessons": 15,
   "modules": [
    {
@@ -11412,7 +11447,7 @@ export const CATALOG = [
   "prerequisites": [],
   "updated": "2026-12",
   "hours": 6.5,
-  "minutes": 376,
+  "minutes": 391,
   "lessons": 12,
   "modules": [
    {
@@ -11525,7 +11560,7 @@ export const CATALOG = [
   "prerequisites": [],
   "updated": "2026-12",
   "hours": 7,
-  "minutes": 423,
+  "minutes": 432,
   "lessons": 16,
   "modules": [
    {

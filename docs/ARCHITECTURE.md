@@ -52,6 +52,18 @@ index.html ─► src/main.js ─► router (hash) ─► views/* (lazy) ─► 
 
   This means a stale device can't erase newer progress, and syncing is safe to repeat.
 
+- **Learning days and review:** kept inside `labs.activity` and `labs.review`, because the Firestore rules fix the top-level keys. A run of learning days allows two rest days, and nothing is taken away when it ends.
+- **Imported and synced saves are not trusted:** `normalizeState` drops text found in fields that only hold numbers, and pages escape those values too.
+- **Completing a course:** `noteCompletion` runs on the course, certificate and learning pages, so a course finished by merging two devices is recorded.
+
+## Offline copies
+
+`sw.js` asks the network first and uses a saved copy only when that fails, so a deploy reaches learners at once. `src/services/offline.js` registers it and saves whole courses on request. It is off at localhost unless the address has `?sw=1`. To withdraw it, set `ENABLED = false` in `sw.js` and deploy: each browser then removes the worker and its caches on the next visit.
+
+## Slow pages
+
+A view that waits for a course must check `isCurrent()` before it draws, saves or navigates. Otherwise a page that loads late replaces the one the learner has moved to. `getCourse` in `views/learn/shell.js` does this for the learning pages.
+
 ## Sandboxing learner code
 
 No learner code ever runs on a server.
@@ -88,6 +100,7 @@ When you change shared modules, you don't need to bump anything. Keep `core/stal
 - **Course:** follow `docs/CONTENT_SCHEMA.md`, add the ID to `content/roster.js`, remove its outline from `content/drafts.js`, then run `npm run build:catalog` and `npm run check`.
 - **Lab:** add an entry to `src/labs/registry.js` and a module exporting `mount(root, ctx)` to `MODULES` in `src/views/labs.js`.
 - **Pathway:** edit `src/data/pathways.js`. The tests verify that every course ID exists.
+- **Mascot reaction or profile field:** see `docs/MASCOT_AND_PROFILES.md`. New profile fields go inside the existing `profile`/`prefs` maps (the Firestore rules fix the top-level keys) and must be whitelisted in `src/core/profile.js`.
 
 ## Known limitations
 

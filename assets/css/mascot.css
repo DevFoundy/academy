@@ -1,0 +1,85 @@
+/*
+ * Mascot companion, avatars, student profile and profile editor.
+ * Uses the existing tokens (tokens.css).
+ * Motion is short and transform/opacity-only; everything stops under reduced motion.
+ */
+
+/* ---------- avatars (header chip, profile, pickers) */
+.avatar, .profile-avatar { --accent: var(--orange); --accent-ink: var(--ink); border-radius: 50%; flex: none; object-fit: cover; }
+.account-chip .avatar.is-initial, .profile-avatar.is-initial { background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 750; font-family: var(--font-display); }
+.avatar.is-mascot, .profile-avatar.is-mascot { display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 22%, var(--surface)); overflow: hidden; }
+.avatar.is-mascot img, .profile-avatar.is-mascot img { width: 92%; height: 92%; transform: translateY(4%); }
+.account-chip .avatar.is-mascot { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
+.avatar.is-photo { background: var(--panel); }
+
+/* ---------- loading */
+.mascot-loader { width: 72px; height: 72px; display: block; margin: 0 auto 0.5rem; }
+
+/* ---------- companion dock */
+.companion { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 75; display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; pointer-events: none; }
+.companion > * { pointer-events: auto; }
+.companion-face { display: grid; place-items: center; width: 72px; height: 72px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); box-shadow: var(--shadow); cursor: pointer; transition: transform 0.2s var(--ease), border-color 0.2s, box-shadow 0.2s; }
+.companion-face:hover, .companion-face[aria-expanded="true"] { border-color: var(--orange); box-shadow: var(--shadow-lift); transform: translateY(-2px); }
+.companion-face:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.companion-figure { width: 68px; height: 68px; display: block; }
+.companion-figure svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.companion-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Mascot hidden: a plain text button keeps the helper reachable. */
+.companion[data-mode="off"] .companion-face { width: auto; height: 44px; border-radius: 999px; padding: 0 1rem; }
+.companion[data-mode="off"] .companion-figure { display: none; }
+.companion[data-mode="off"] .companion-label { position: static; width: auto; height: auto; clip: auto; font-weight: 650; font-size: 0.9rem; }
+
+.companion-bubble { position: relative; max-width: min(300px, calc(100vw - 32px)); padding: 0.7rem 2.1rem 0.7rem 0.9rem; background: var(--ink); color: var(--paper); border-radius: 14px 14px 4px 14px; box-shadow: var(--shadow-lift); font-size: 0.9rem; line-height: 1.4; }
+.companion-bubble p { margin: 0; }
+.companion-bubble.is-in { animation: bubble-in 0.28s var(--ease) both; }
+.companion-bubble-x { position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: inherit; opacity: 0.75; cursor: pointer; }
+.companion-bubble-x:hover, .companion-bubble-x:focus-visible { opacity: 1; background: #ffffff1f; }
+.companion-bubble-x svg { width: 14px; height: 14px; }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(6px) scale(0.97); } }
+
+.companion-panel { width: min(360px, calc(100vw - 32px)); max-height: min(70vh, 560px); overflow: auto; box-shadow: var(--shadow-lift); padding: 1rem 1.1rem; animation: panel-in 0.22s var(--ease) both; overscroll-behavior: contain; }
+.companion-panel[hidden] { display: none; }
+@keyframes panel-in { from { opacity: 0; transform: translateY(8px); } }
+.companion-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
+.companion-panel-head .aside-h { margin: 0; }
+.companion-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
+.chip-btn { font: 600 0.8rem/1.2 var(--font-body); padding: 0.42rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.chip-btn:hover { border-color: var(--line-strong); }
+.chip-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.companion-content { font-size: 0.92rem; }
+.companion-content:focus { outline: none; }
+.companion-content .label { margin: 0.9rem 0 0.3rem; }
+.companion-content .label:first-child { margin-top: 0; }
+.companion-content .question { margin: 0; padding: 0; border: 0; }
+.helper-list { margin: 0.2rem 0 0.6rem; padding-left: 1.1rem; display: grid; gap: 0.35rem; }
+.helper-source { margin-top: 0.8rem; padding-top: 0.6rem; border-top: 1px dashed var(--line); }
+.helper-hint .notice, .helper-hint { margin-bottom: 0.6rem; }
+.helper-links { max-height: 260px; overflow: auto; }
+.companion-foot { margin: 0.8rem 0 0; }
+.companion-latest { margin: 0 0 0.8rem; padding: 0.6rem 0.85rem; border-radius: 14px 14px 14px 4px; background: var(--panel); font-size: 0.92rem; }
+/* Keep the dock from covering the end of the page. */
+body.has-companion main > .wrap:last-child { padding-bottom: 6.5rem; }
+
+/* In lessons and assessments the companion sits in the page's own bar and only
+   ever opens when asked (components/companion.js, views/learn/shell.js). */
+.companion.is-docked { position: static; display: block; }
+.is-docked .companion-face { width: 44px; height: 44px; border-color: transparent; background: none; box-shadow: none; }
+.is-docked .companion-face:hover, .is-docked .companion-face[aria-expanded="true"] { background: var(--panel); border-color: transparent; box-shadow: none; transform: none; }
+.is-docked .companion-figure { width: 42px; height: 42px; }
+.is-docked .companion-panel { position: absolute; inset: calc(100% + 8px) clamp(0.6rem, 1.6vw, 1.2rem) auto auto; width: min(370px, calc(100vw - 1.2rem)); max-height: min(70vh, 600px); }
+
+@media print { .companion { display: none; } }
+
+/* ---------- reduced motion: no entrance animations or hover motion */
+@media (prefers-reduced-motion: reduce) {
+  .companion-bubble.is-in, .companion-panel, .ach, dialog.profile-editor[open] { animation: none; }
+  .companion-face, .ach-medal, .swatch span, .pick-face { transition: none; }
+  .companion-face:hover, .ach.is-got:hover .ach-medal { transform: none; }
+}
+
+/* On small screens a floating figure would sit on top of the text. Lessons keep it, docked in their bar. */
+@media (max-width: 860px) {
+  .companion:not(.is-docked) { display: none; }
+  body.has-companion main > .wrap:last-child { padding-bottom: 0; }
+}

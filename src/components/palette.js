@@ -1,7 +1,7 @@
 /* Command-palette search (Ctrl/⌘+K or "/"): instant results across courses, lessons, labs and pages. */
 import { esc, icon } from "../core/dom.js";
 import { CATALOG } from "../data/loader.js";
-import { filterCatalog, sortResults, searchLessons, highlightTerms } from "../core/search.js";
+import { filterCatalog, sortResults, searchLessons, suggestQuery, highlightTerms } from "../core/search.js";
 import { LABS } from "../labs/registry.js";
 import { PATHWAYS } from "../data/pathways.js";
 
@@ -49,13 +49,15 @@ export function openPalette() {
     let active = 0;
     const draw = () => {
       const q = input.value.trim();
-      const items = results(q);
+      let items = results(q);
+      const better = items.length ? "" : suggestQuery(CATALOG, q);
+      if (better) items = results(better);
       active = Math.min(active, Math.max(0, items.length - 1));
       list.innerHTML = items.length
-        ? items
+        ? (better ? `<p class="muted" role="presentation" style="margin:0;padding:0.6rem 0.75rem">Nothing for “${esc(q)}”. Showing results for “${esc(better)}”.</p>` : "") + items
             .map(
               (it, i) =>
-                `<a href="${esc(it.href)}" role="option" id="pal-${i}" aria-selected="${i === active}"><span class="kind">${esc(it.kind)}</span><span><strong>${highlightTerms(esc(it.title), q)}</strong><small>${esc(it.hint || "")}</small></span><span aria-hidden="true">→</span></a>`,
+                `<a href="${esc(it.href)}" role="option" id="pal-${i}" aria-selected="${i === active}"><span class="kind">${esc(it.kind)}</span><span><strong>${highlightTerms(esc(it.title), better || q)}</strong><small>${esc(it.hint || "")}</small></span><span aria-hidden="true">→</span></a>`,
             )
             .join("")
         : `<p class="muted" style="padding:1rem">No results for “${esc(q)}”. Try a broader word such as “python”, “security” or “design”.</p>`;

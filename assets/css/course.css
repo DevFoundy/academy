@@ -1,0 +1,132 @@
+/* ---------- course page (views/course.js; course/<id>/ pages use the same parts) */
+.course-hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; padding-bottom: clamp(2rem, 4vw, 3.5rem); }
+.course-hero .chips { margin-bottom: 1rem; }
+.course-hero h1 { margin: 0 0 0.9rem; font-size: clamp(2.5rem, 1.5rem + 4.2vw, 5rem); line-height: 1; }
+.course-hero .lead { font-size: var(--step-2); line-height: 1.4; color: var(--ink-soft); max-width: 34ch; margin-bottom: 0.9rem; text-wrap: balance; }
+.course-hero .actions { margin: 1.5rem 0; }
+.course-line { color: var(--muted); }
+.course-go { display: flex; align-items: center; gap: 1.4rem; margin-top: 1.8rem; }
+.course-go .btn { min-height: 56px; padding-inline: 1.7rem; font-size: 1.05rem; }
+.course-next { margin: 0.7rem 0 0; font-size: 0.95rem; color: var(--ink-soft); }
+.course-cover { border: 1px solid var(--line-strong); border-radius: var(--radius-lg); overflow: hidden; }
+.course-cover svg { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+
+/* what the course is for, before what is in it */
+.course-make { background: var(--ink); color: #f7f2ee; }
+[data-theme="dark"] .course-make { background: var(--panel); color: var(--ink); }
+.course-make > .wrap { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 2rem clamp(2rem, 6vw, 6rem); padding-block: clamp(2.4rem, 5vw, 4rem); }
+.course-make h2 { font: 650 1.05rem/1.3 var(--font-body); letter-spacing: 0; margin-bottom: 0.9rem; color: var(--band-accent); }
+.course-make p { max-width: 44ch; }
+.course-make .make-title { font: 780 clamp(1.8rem, 1.2rem + 2.2vw, 3rem)/1.06 var(--font-display); font-stretch: var(--wide); letter-spacing: -0.025em; margin-bottom: 1rem; text-wrap: balance; }
+.course-make .text-link:hover { color: var(--band-accent); }
+.course-can { list-style: none; margin: 0; padding: 0; }
+.course-can li { padding: 0.7rem 0; border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent); line-height: 1.45; }
+.course-can li:first-child { border-top: 0; padding-top: 0; }
+
+.course-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(2rem, 6vw, 5.5rem); align-items: start; padding-top: clamp(2.4rem, 5vw, 4.5rem); }
+.course-body > *, .course-main { min-width: 0; }
+.course-main h2, .course-more h2 { font-size: var(--step-3); }
+/* related courses on an unwritten course page need the full width, not the sidebar */
+.course-body > section[aria-labelledby="rel-h"] { grid-column: 1 / -1; }
+.course-aside { display: grid; grid-template-columns: minmax(0, 1fr); font-size: 0.95rem; }
+.course-aside section { padding-block: 1.2rem; border-top: 1px solid var(--line); }
+.course-aside section:first-child { border-top: 0; padding-top: 0.4rem; }
+.course-aside p { margin: 0; }
+.course-aside p + ul, .course-aside .link-list + .plain-list, .course-tags p { margin-top: 0.6rem; }
+.course-aside .chip { white-space: normal; }
+.course-aside .aside-h { font-size: 1rem; color: var(--ink); margin-bottom: 0.45rem; }
+.course-more { display: grid; gap: clamp(2.2rem, 4vw, 3.2rem); padding-block: clamp(2.5rem, 5vw, 4.5rem) 2rem; }
+.course-more > section { min-width: 0; padding-top: 2rem; border-top: 1px solid var(--line); }
+@media (min-width: 1001px) { .course-more { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); column-gap: clamp(2rem, 6vw, 5.5rem); } .course-more > section:nth-child(3) { grid-column: 1 / -1; } }
+.fold summary { width: fit-content; padding: 0.6rem 0; font-weight: 650; cursor: pointer; }
+
+/* ---------- the path: modules are flowers on a stem, lessons are buds beside it */
+.road-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.6rem; }
+.road-top h2 { margin: 0; }
+.road-top .btn { min-height: 44px; }
+.road { --stem: 28px; list-style: none; margin: 0; padding: 0; }
+.road-stop { position: relative; }
+.road-stop::before { content: ""; position: absolute; left: calc(var(--stem) - 2.5px); top: 78px; bottom: -14px; width: 5px; border-radius: var(--pill); background: var(--panel-2); }
+.road-stop.is-done::before { background: var(--orange); }
+.road-stop:last-child::before { display: none; }
+.road-stop summary, .road-end > a { display: grid; grid-template-columns: 56px minmax(0, 1fr) 24px; gap: 1.2rem; align-items: start; padding: 1.1rem 0.6rem 1.1rem 0; border-radius: var(--radius-lg); cursor: pointer; list-style: none; text-decoration: none; }
+.road-stop summary::-webkit-details-marker { display: none; }
+.road-stop summary:hover strong, .road-end > a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.road-head { display: grid; gap: 0.25rem; padding-top: 0.35rem; }
+.road-head strong { font: 720 1.3rem/1.2 var(--font-display); font-stretch: var(--wide); letter-spacing: -0.015em; }
+.road-sum { color: var(--ink-soft); max-width: 58ch; }
+.road-meta { color: var(--muted); font-size: 0.9rem; }
+.road-meta b { font-weight: 650; color: var(--ink); }
+.road-caret { padding-top: 0.6rem; color: var(--muted); }
+.road-caret svg { width: 22px; height: 22px; transition: transform 0.2s var(--ease); }
+details[open] > summary .road-caret svg { transform: rotate(180deg); }
+
+.road-steps { list-style: none; margin: 0; padding: 0 0 1.4rem; }
+.road-step > :is(a, span) { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 1.2rem; align-items: center; min-height: 48px; padding: 0.45rem 0.9rem 0.45rem 0; border-radius: var(--pill); text-decoration: none; }
+.road-step > a:hover .road-step-title { text-decoration: underline; text-underline-offset: 3px; }
+.road-step-title { font-weight: 550; line-height: 1.35; }
+.road-step-meta { color: var(--muted); font-size: 0.88rem; white-space: nowrap; }
+.road-word { display: inline-block; margin-left: 0.5rem; font-size: 0.84rem; font-weight: 600; color: var(--muted); }
+/* a node says its state by shape: hollow, ringed, ticked or locked */
+.node { justify-self: center; display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--line-strong); border-radius: 50%; background: var(--paper); color: var(--ink); }
+.node svg { width: 14px; height: 14px; stroke-width: 2.6; }
+.node-lg { width: 48px; height: 48px; margin-top: 4px; }
+.node-lg svg { width: 22px; height: 22px; stroke-width: 2; }
+.is-done > a > .node, .is-met > .node { background: var(--orange); border-color: var(--orange); color: #1d1a1f; }
+.road-step.is-done .road-step-title { color: var(--ink-soft); font-weight: 450; }
+.road-step.is-current > a { background: var(--orange-soft); }
+.road-step.is-current .node { border: 7px solid var(--orange); }
+.road-step.is-current .road-step-title { font-weight: 700; }
+.road-step.is-current .road-word { color: var(--orange-text); font-weight: 700; }
+.is-locked > a > .node { border-color: var(--line); color: var(--muted); }
+.road-end.is-here > a { background: var(--orange-soft); }
+
+/* ---------- certificate requirements */
+.cert-needs { margin-top: clamp(2.5rem, 5vw, 4rem); padding: clamp(1.4rem, 3vw, 2.2rem); border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--line); }
+.needs { list-style: none; margin: 1.4rem 0; padding: 0; }
+.need { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+.need h3 { display: flex; justify-content: space-between; gap: 1rem; font-size: 1.08rem; line-height: 1.35; margin: 0 0 0.3rem; }
+.need p { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 60ch; }
+.need .need-todo { margin-top: 0.5rem; color: var(--ink-soft); }
+.need-count { font: 650 0.9rem/1.6 var(--font-body); font-stretch: 100%; letter-spacing: 0; color: var(--muted); white-space: nowrap; }
+.need.is-met .need-count { color: var(--ink); }
+.cert-needs > .small { margin: 0; }
+
+/* ---------- shared lists (also used in lessons, labs, the profile and sign-in) */
+.aside-h { font: 650 0.9rem/1.35 var(--font-body); letter-spacing: 0; color: var(--muted); margin: 0 0 0.7rem; }
+.link-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+.plain-list { padding-left: 1.1rem; margin: 0.6rem 0 0; display: grid; gap: 0.3rem; }
+.resource-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.7rem; }
+.resource-list li { display: grid; gap: 0.1rem; }
+.glossary { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 0.8rem 1.5rem; margin: 0; }
+.glossary dt { font-weight: 700; }
+.glossary dd { margin: 0.15rem 0 0; color: var(--muted); }
+.outline-list { padding-left: 1.3rem; display: grid; gap: 0.5rem; font-size: 1.05rem; }
+.narrow { max-width: 760px; }
+.tick { width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 1.5px solid var(--line-strong); display: inline-grid; place-items: center; flex: none; }
+.tick svg { width: 0.8rem; height: 0.8rem; stroke-width: 2.6; }
+.tick.is-done { background: var(--orange); border-color: var(--orange); color: #1d1a1f; }
+
+@media (max-width: 1000px) {
+  .course-body { grid-template-columns: minmax(0, 1fr); }
+  .course-aside { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); column-gap: 2.5rem; border-top: 1px solid var(--line); }
+  .course-aside section, .course-aside section:first-child { padding-block: 1.2rem 0; border-top: 0; }
+}
+@media (max-width: 860px) {
+  .course-hero { grid-template-columns: minmax(0, 1fr); }
+  .course-cover { max-width: 460px; }
+  .course-make > .wrap { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .road { --stem: 22px; }
+  .road-stop::before { top: 68px; }
+  .road-stop summary, .road-end > a { grid-template-columns: 44px minmax(0, 1fr) 20px; gap: 0.8rem; padding-right: 0.2rem; }
+  .road .bloom { width: 44px; height: 44px; }
+  .node-lg { width: 40px; height: 40px; }
+  .road-head strong { font-size: 1.12rem; }
+  .road-step > :is(a, span) { grid-template-columns: 44px minmax(0, 1fr); gap: 0 0.8rem; border-radius: 16px; }
+  .road-step .node { grid-row: 1 / 3; }
+  .road-step-meta { grid-column: 2; white-space: normal; }
+  .course-go { gap: 1rem; }
+  .course-go .btn { white-space: normal; }
+}

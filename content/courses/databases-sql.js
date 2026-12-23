@@ -29,12 +29,12 @@ The course uses SQLite because it needs no server, but the SQL you learn is stan
     "Explain why applications use databases instead of files or spreadsheets, including ACID guarantees",
     "Read and describe a relational schema: tables, columns, types, primary keys and foreign keys",
     "Write correct SELECT queries using WHERE, ORDER BY, LIMIT, DISTINCT, LIKE and IS NULL",
-    "Summarise and combine data with aggregate functions, GROUP BY, HAVING and joins",
+    "Summarise and combine data with aggregate functions, GROUP BY, HAVING, joins, subqueries and CASE",
     "Change data with INSERT, UPDATE and DELETE without damaging unrelated rows",
     "Design a small normalised schema with constraints that protect data quality",
     "Use indexes, transactions and parameterised queries appropriately",
   ],
-  prerequisites: { courses: [], knowledge: ["Comfortable using a web browser and typing text", "Basic arithmetic, such as averages and percentages"] },
+  prerequisites: { courses: [], knowledge: ["Comfortable using a web browser and typing text", "Basic arithmetic, such as averages and percentages", "For lesson 5.3 and the capstone README: reading and adapting a few lines of JavaScript or Python (Programming Fundamentals or Python for Beginners covers this)"] },
   resources: [
     { title: "SQL As Understood By SQLite", url: "https://www.sqlite.org/lang.html", note: "Official reference for every SQL statement SQLite supports" },
     { title: "Datatypes In SQLite", url: "https://www.sqlite.org/datatype3.html", note: "How SQLite's flexible typing and type affinity work" },
@@ -119,7 +119,7 @@ A **transaction** is a group of changes that belong together, such as "record th
 |---|---|---|
 | **Atomicity** | All of the changes happen, or none do | A crash mid-order never leaves an order recorded without its stock reduced |
 | **Consistency** | Every change leaves the data obeying the declared rules | An update that would make stock negative is rejected |
-| **Isolation** | Transactions running at the same time do not see each other's half-finished work | Two staff selling the last fountain pen at once cannot both succeed |
+| **Isolation** | Transactions running at the same time do not see each other's half-finished work | A report running during checkout never sees an order without its items |
 | **Durability** | Once the database confirms a change, it survives a crash or power cut | A confirmed order is still there after a restart |
 
 :::key Why this matters
@@ -143,7 +143,7 @@ You will see each ACID property again later, when you change data and use transa
               { text: "An update that would set a product's stock below zero is rejected", category: "Consistency" },
               { text: "A grade of 140 is refused because the column only allows 0 to 100", category: "Consistency" },
               { text: "A report running while orders are placed never sees an order without its items", category: "Isolation" },
-              { text: "Two cashiers selling the last fountain pen at the same moment cannot both succeed", category: "Isolation" },
+              { text: "A report started before a sale does not see that sale's half-written rows", category: "Isolation" },
               { text: "After the app says \"Order confirmed\", the order is still there when the server restarts", category: "Durability" },
               { text: "A committed change is safely written to storage, not just held in memory", category: "Durability" },
             ],
@@ -158,7 +158,7 @@ You will see each ACID property again later, when you change data and use transa
                 "SQL is a language; SQLite is one database system that understands it",
                 "SQL and SQLite are two names for the same product",
                 "SQLite is a language and SQL is the file format it uses",
-                "SQL only works with server databases such as PostgreSQL",
+                "SQL works with server databases such as PostgreSQL, not embedded ones",
               ],
               answer: 0,
               feedback: [
@@ -174,17 +174,17 @@ You will see each ACID property again later, when you change data and use transa
               scenario: "A team keeps customer details on every row of an orders spreadsheet. After a customer changes their email, some rows show the old address and some show the new one.",
               prompt: "What is the root cause of this problem?",
               options: [
-                "The same fact is stored in many places, so copies can drift apart",
-                "The spreadsheet has too many rows",
-                "Email addresses should never be stored",
-                "The team used the wrong font",
+                "One fact is stored in many places",
+                "The spreadsheet has grown too long for anyone to keep up to date",
+                "Spreadsheets do not support editing many rows at once",
+                "The orders were not sorted by customer before editing",
               ],
               answer: 0,
               feedback: [
                 "Correct: duplicated facts must all be updated together, and in practice they rarely are.",
-                "Row count is not the issue. Even a short sheet with repeated facts can contradict itself.",
-                "Storing emails is fine. Storing the same email in many places is the problem.",
-                "Formatting has nothing to do with data that contradicts itself.",
+                "Length is not the issue. Even a short sheet with repeated facts can contradict itself.",
+                "Find-and-replace can edit many rows. The trouble is that every copy has to be found and changed.",
+                "Sorting makes the copies easier to spot, but each one still has to change. The repetition is the cause.",
               ],
               explain: "When one fact is stored many times, every copy must change together. Databases avoid this by storing each fact once, as you will see in schema design.",
             },
@@ -276,7 +276,7 @@ student_id INTEGER NOT NULL REFERENCES students(id)
 \`student_id\` is a **foreign key**. It says "this value must be the \`id\` of an existing student". Storing the name once in \`students\` and pointing to it everywhere else means a name change happens in exactly one place.
 
 :::warning SQLite dialect note
-SQLite only enforces foreign keys after \`PRAGMA foreign_keys = ON;\` is run on each connection. PostgreSQL, and MySQL's default InnoDB engine, enforce them automatically.
+SQLite only enforces foreign keys after \`PRAGMA foreign_keys = ON;\` is run on each connection. PostgreSQL, and MySQL's default InnoDB engine, enforce them automatically. The course's SQL lab turns this on for you.
 :::`,
           keyTerms: [
             { term: "Relational model", definition: "A way of organising data as tables of rows and columns, linked by keys." },
@@ -303,15 +303,15 @@ SQLite only enforces foreign keys after \`PRAGMA foreign_keys = ON;\` is run on 
               type: "single",
               prompt: "Why is students.id a better primary key than students.email?",
               options: [
-                "An id never needs to change, while an email address can change",
-                "Emails are too long to store in a database",
+                "An id never changes; an email address can",
+                "Emails are too long to be used efficiently as a key",
                 "Text columns cannot be unique",
                 "The id column is listed first in the table",
               ],
               answer: 0,
               feedback: [
                 "Correct: keys are copied into other tables as foreign keys, so a key that changes would need updating everywhere.",
-                "Databases store long text easily. Length is not the problem.",
+                "Databases store and index long text easily. Length is not the problem.",
                 "Text columns can be UNIQUE: email is declared UNIQUE in this very table.",
                 "Column order has no effect on which column makes a good key.",
               ],
@@ -324,14 +324,14 @@ SQLite only enforces foreign keys after \`PRAGMA foreign_keys = ON;\` is run on 
                 "Rows have no guaranteed order unless you ask for one",
                 "Each row is identified by its primary key",
                 "Row 1 is always the first row inserted",
-                "Each cell should hold a single value",
+                "Each cell can hold a list of values if you separate them with commas",
               ],
-              answers: [0, 1, 3],
+              answers: [0, 1],
               feedback: [
                 "Correct: without ORDER BY the database may return rows in any order.",
                 "Correct: identity comes from the key, not the position.",
                 "Position is not identity, and results are not guaranteed to come back in insertion order.",
-                "Correct: one value per cell keeps data queryable.",
+                "A packed list breaks first normal form: you cannot reliably filter or join on part of a cell.",
               ],
               explain: "Relational tables are unordered sets of rows identified by keys, with one value per cell.",
             },
@@ -417,7 +417,7 @@ In SQLite and PostgreSQL, dividing one integer by another discards the remainder
 
 ## The order a query is evaluated
 
-You *write* \`SELECT\` first, but the database logically starts with \`FROM\`: it finds the table, then works out the columns for each row. This explains a rule you will meet later. An alias defined in \`SELECT\` cannot be used in \`WHERE\`, because \`WHERE\` is evaluated before \`SELECT\` has produced the alias. Keeping that logical order in mind will help with every clause that follows: \`FROM\`, then \`WHERE\`, then \`GROUP BY\`, then \`HAVING\`, then \`SELECT\`, then \`ORDER BY\` and \`LIMIT\`.
+You *write* \`SELECT\` first, but the database logically starts with \`FROM\`: it finds the table, then works out the columns for each row. This explains a rule you will meet later. In standard SQL, an alias defined in \`SELECT\` cannot be used in \`WHERE\`, because \`WHERE\` is evaluated before \`SELECT\` has produced the alias. (SQLite bends this rule; lesson 2.1 explains.) Keeping that logical order in mind will help with every clause that follows: \`FROM\`, then \`WHERE\`, then \`GROUP BY\`, then \`HAVING\`, then \`SELECT\`, then \`ORDER BY\` and \`LIMIT\`.
 
 ## Practise in the SQL lab
 
@@ -432,7 +432,7 @@ The best way to learn SQL is to run queries and look at the results. The exercis
             title: "Explore the shop database",
             prompt: "Use the SQL lab to explore the shop dataset and see how the column list shapes a result.",
             lab: "sql",
-            task: "Choose the shop dataset. Run SELECT * FROM products; and note the columns. Then run SELECT name, price, price * 1.2 AS price_with_tax FROM products; and confirm the stored prices did not change by running the first query again. Finally, try SELECT 7 / 2, 7 / 2.0; and explain the difference in the two results.",
+            task: "Choose the shop dataset. Run SELECT * FROM products; and note the columns. Then run SELECT name, price, price * 1.2 AS price_with_tax FROM products; and look at the new column. Then run SELECT name, price, price * 1.2 AS price_with_tax FROM products; SELECT name, price FROM products; together in one run (the lab shows the last result, and each run starts from a fresh copy of the database) and confirm the second query still shows the original prices. Finally, try SELECT 7 / 2, 7 / 2.0; and explain the difference in the two results.",
           },
           check: [
             {
@@ -650,7 +650,7 @@ A query that runs is not necessarily a query that is right. Two quick checks cat
 1. **Look for a row that should not be there.** If the fountain pen at 42 appears in a list of items under 20, the filter is wrong.
 2. **Count the rows** you expect before running the query, using what you know about the data, then compare.
 
-You also cannot use a \`SELECT\` alias in \`WHERE\`. Because \`WHERE\` is evaluated before \`SELECT\`, \`WHERE price_with_tax < 20\` fails with "no such column". Repeat the expression instead: \`WHERE price * 1.2 < 20\`.`,
+Standard SQL and PostgreSQL reject a \`SELECT\` alias in \`WHERE\`, because \`WHERE\` is evaluated first. SQLite accepts it as a non-standard extension, so \`WHERE price_with_tax < 20\` happens to work here, but the same query fails in PostgreSQL and other databases. Repeat the expression instead: \`WHERE price * 1.2 < 20\`. It works everywhere.`,
           keyTerms: [
             { term: "Predicate", definition: "A condition that is true or false for each row, such as price < 10." },
             { term: "Operator precedence", definition: "The rule deciding which operator is applied first; in SQL, AND is applied before OR." },
@@ -994,14 +994,14 @@ Whenever a column can be NULL, ask of every condition that uses it: "what happen
               "AND is evaluated before OR, so the stock test only applies to pens",
               "OR is evaluated before AND, so the stock test is ignored",
               "SQLite cannot compare stock with 0",
-              "The lined notebook's stock is actually NULL",
+              "The lined notebook's stock is NULL, and NULL > 0 counts as true in SQLite",
             ],
             answer: 0,
             feedback: [
               "Correct: the condition is read as category = 'Notebooks' OR (category = 'Pens' AND stock > 0).",
               "It is the other way round: AND binds more tightly than OR.",
               "Comparing integers works fine. The grouping of conditions is the problem.",
-              "The stock is 0, a known value. A NULL would not explain the row appearing.",
+              "The stock is 0, a known value. And NULL > 0 is unknown, which WHERE treats like false.",
             ],
             explain: "AND has higher precedence than OR. Use parentheses: (category = 'Notebooks' OR category = 'Pens') AND stock > 0.",
           },
@@ -1011,14 +1011,14 @@ Whenever a column can be NULL, ask of every condition that uses it: "what happen
             options: [
               "SELECT id, ordered_on FROM orders ORDER BY ordered_on DESC LIMIT 2;",
               "SELECT id, ordered_on FROM orders LIMIT 2;",
-              "SELECT id, ordered_on FROM orders LIMIT 2 ORDER BY ordered_on DESC;",
+              "SELECT TOP 2 id, ordered_on FROM orders ORDER BY ordered_on DESC;",
               "SELECT DISTINCT id, ordered_on FROM orders LIMIT 2;",
             ],
             answer: 0,
             feedback: [
               "Correct: sort newest first, then keep two rows.",
               "Without ORDER BY, which two rows you get is not defined.",
-              "LIMIT must come after ORDER BY; this is a syntax error.",
+              "TOP is SQL Server syntax. SQLite does not support it; it uses ORDER BY followed by LIMIT.",
               "DISTINCT does not sort, so the two rows are still arbitrary.",
             ],
             explain: "Top-N queries need ORDER BY to define 'top', followed by LIMIT.",
@@ -1043,7 +1043,7 @@ Whenever a column can be NULL, ask of every condition that uses it: "what happen
           },
           {
             type: "fill",
-            prompt: "To match product names that start with 'Desk', you would write: WHERE name LIKE 'Desk____'. Fill in the single wildcard character.",
+            prompt: "You want WHERE name LIKE to match every product name that starts with 'Desk'. Which single wildcard character goes straight after Desk inside the quotes?",
             accept: ["%"],
             explain: "% matches any sequence of characters, so 'Desk%' matches anything beginning with Desk.",
           },
@@ -1073,7 +1073,7 @@ Whenever a column can be NULL, ask of every condition that uses it: "what happen
     {
       id: "summarising-and-joining",
       title: "Summarising and combining tables",
-      summary: "Turn many rows into summaries with aggregate functions and GROUP BY, then combine related tables with inner and left joins without double counting.",
+      summary: "Turn many rows into summaries with aggregate functions and GROUP BY, then combine related tables with inner and left joins without double counting, and nest queries with subqueries, NOT EXISTS, WITH and CASE.",
       lessons: [
         {
           id: "aggregate-functions",
@@ -1294,7 +1294,7 @@ WHERE COUNT(*) >= 2
 GROUP BY customer_id;
 \`\`\`
 
-SQLite stops with *misuse of aggregate function COUNT()*. When \`WHERE\` runs, the groups do not exist yet, so there is nothing to count. Conditions on aggregates belong in \`HAVING\`. Conditions on individual rows belong in \`WHERE\`, where they also make the query faster, because fewer rows need grouping.
+SQLite stops with *misuse of aggregate: COUNT()*. When \`WHERE\` runs, the groups do not exist yet, so there is nothing to count. Conditions on aggregates belong in \`HAVING\`. Conditions on individual rows belong in \`WHERE\`, where they also make the query faster, because fewer rows need grouping.
 
 | Question | Clause |
 |---|---|
@@ -1393,6 +1393,18 @@ JOIN enrollments ON enrollments.student_id = students.id;
 \`\`\`
 
 A useful mental model: the database considers every pairing of a \`students\` row with an \`enrollments\` row, and keeps the pairs where the \`ON\` condition is true. Each enrollment matches exactly one student, the one whose \`id\` equals its \`student_id\`. The result has one row per enrollment, with the student's name alongside. Real databases use much faster methods, but the result is the same as this model.
+
+Here is the pairing for three students. Amara has three enrollments, Ben has two and Farah has none:
+
+| students.name | enrollments.id | term | grade |
+|---|---|---|---|
+| Amara Okafor | 1 | 2025-autumn | 88 |
+| Amara Okafor | 2 | 2025-autumn | 74 |
+| Amara Okafor | 16 | 2026-spring | NULL |
+| Ben Carter | 3 | 2025-autumn | 65 |
+| Ben Carter | 17 | 2026-spring | NULL |
+
+Amara's one row in \`students\` becomes three rows in the result, one per matching enrollment, and Farah has no row. The grade NULLs are stored values (spring grades are not in yet), not gaps made by the join.
 
 \`JOIN\` on its own means \`INNER JOIN\`. "Inner" means only rows with a match on **both** sides appear. Farah has no enrollments, so she does not appear in this result at all. The next lesson deals with that.
 
@@ -1499,8 +1511,8 @@ Return two columns: the student's \`name\` and the enrollment's \`term\`. Filter
               language: "sql",
               prompt: "Complete the join condition so each enrollment is paired with its course.",
               code: "SELECT c.title, e.grade\nFROM enrollments AS e\nJOIN courses AS c ON ____;",
-              accept: ["c.id = e.course_id", "e.course_id = c.id", "courses.id = enrollments.course_id", "enrollments.course_id = courses.id"],
-              explain: "Join the foreign key enrollments.course_id to the primary key courses.id it references.",
+              accept: ["c.id = e.course_id", "e.course_id = c.id"],
+              explain: "Join the foreign key enrollments.course_id to the primary key courses.id it references. Once a table has an alias, refer to it by the alias: here c.id and e.course_id, because courses.id would fail with \"no such column\".",
             },
           ],
           takeaways: [
@@ -1529,6 +1541,19 @@ LEFT JOIN enrollments AS e ON e.student_id = s.id;
 \`\`\`
 
 \`LEFT JOIN\` returns every row from the **left** table (the one written first, \`students\`). Where a student has matching enrollments, you get one row per match, as with an inner join. Where a student has none, you still get one row, and every column from the right table is **NULL**. Farah appears once, with \`course_id\` NULL.
+
+Select \`e.id\`, \`e.term\` and \`e.grade\` as well, and the same three students as in the previous lesson look like this. The left join adds one row for Farah:
+
+| students.name | enrollments.id | term | grade |
+|---|---|---|---|
+| Amara Okafor | 1 | 2025-autumn | 88 |
+| Amara Okafor | 2 | 2025-autumn | 74 |
+| Amara Okafor | 16 | 2026-spring | NULL |
+| Ben Carter | 3 | 2025-autumn | 65 |
+| Ben Carter | 17 | 2026-spring | NULL |
+| Farah Haddad | NULL | NULL | NULL |
+
+In Farah's row every enrollments column is NULL, including \`enrollments.id\`, which is never NULL in a stored enrollment. That is how you tell a row the join filled in from a real one.
 
 ## Finding rows with no match
 
@@ -1626,15 +1651,15 @@ Return two columns: the student's \`name\` and their enrollment count.`,
               type: "single",
               prompt: "In a LEFT JOIN from customers to orders, what does a customer with no orders look like in the result?",
               options: [
-                "One row with the customer's columns filled in and every orders column NULL",
-                "No row at all",
-                "One row per order in the table",
-                "One row with the orders columns set to 0",
+                "One row, with every orders column NULL",
+                "No row, because the customer has nothing to join to",
+                "One row per order in the table, each paired with the customer",
+                "One row with every orders column set to 0",
               ],
               answer: 0,
               feedback: [
                 "Correct: LEFT JOIN keeps the left row and fills the right side with NULL.",
-                "That is what an INNER JOIN does with unmatched rows.",
+                "That is what an INNER JOIN does with unmatched rows. A LEFT JOIN keeps them.",
                 "Unmatched rows are not paired with every order; that would be a cross join.",
                 "Missing values are NULL, not 0.",
               ],
@@ -1645,17 +1670,17 @@ Return two columns: the student's \`name\` and their enrollment count.`,
               scenario: "A report joins customers, orders and order_items, then uses SUM to total a column stored on orders. The totals are higher than the accounts team expects.",
               prompt: "What is the most likely explanation?",
               options: [
-                "Each order appears once per item, so its value is added several times",
+                "Each order appears once per item, so it is counted repeatedly",
                 "SUM ignores NULL values",
-                "Joins round decimal numbers up",
-                "The orders table has no primary key",
+                "Joining three tables converts decimal amounts to integers, rounding up",
+                "The orders table has no primary key, so the join matches extra rows",
               ],
               answer: 0,
               feedback: [
                 "Correct: joining to order_items changes the grain to one row per item, which repeats each order's values.",
                 "Ignoring NULLs would make totals smaller, not larger.",
-                "Joins do not change numeric values.",
-                "orders does have a primary key, and a key would not prevent this anyway.",
+                "Joins do not change numeric values or their types.",
+                "orders does have a primary key, and a key would not stop the one-to-many repetition anyway.",
               ],
               explain: "One-to-many joins repeat the 'one' side. Aggregate at the right grain, or leave out tables you do not need.",
             },
@@ -1668,6 +1693,170 @@ Return two columns: the student's \`name\` and their enrollment count.`,
             "One-to-many joins repeat rows: know the grain before you COUNT or SUM.",
           ],
           resources: [{ title: "SQLite SELECT: joins", url: "https://www.sqlite.org/lang_select.html", note: "Join operators supported by SQLite" }],
+        },
+        {
+          id: "subqueries-and-case",
+          title: "Subqueries, NOT EXISTS, CTEs and CASE",
+          objectives: [
+            "Use a scalar subquery and an IN subquery inside WHERE",
+            "Find rows with no match using NOT EXISTS, and explain why NOT IN fails when the list holds a NULL",
+            "Name an intermediate result with WITH, and label values with CASE",
+          ],
+          body: `Joins combine tables side by side. Sometimes you need something different: the answer to one query used inside another. A **subquery** is a \`SELECT\` in brackets placed where a value or a list would go. This lesson uses the school dataset.
+
+## A subquery that returns one value
+
+Which enrollments have a grade above the average? You could run two queries and copy the number across, but a **scalar subquery** does it in one:
+
+\`\`\`sql
+SELECT student_id, grade
+FROM enrollments
+WHERE grade > (SELECT AVG(grade) FROM enrollments);
+\`\`\`
+
+The inner query returns a single value, about 81.8, and the outer query compares each row with it. Seven enrollments qualify. Notice that this is how you filter on an aggregate of the *whole table* inside \`WHERE\`: the aggregate lives in its own query.
+
+## A subquery that returns a list
+
+\`IN\` accepts a subquery that returns one column. Who is taking Databases (course 6)?
+
+\`\`\`sql
+SELECT name
+FROM students
+WHERE id IN (SELECT student_id FROM enrollments WHERE course_id = 6);
+\`\`\`
+
+This returns Chen Wei, Dara Murphy, Gabriel Silva and Isaac Mensah. Each student appears once, even if they had enrolled twice, because \`IN\` only asks whether the id is in the list.
+
+## NOT EXISTS, the safe way to find "no match"
+
+Lesson 2.3 warned that \`NOT IN\` returns nothing when its list contains a NULL. With a subquery that is easy to trigger by accident. Farah's city is NULL, and she is a Year 1 student, so this query returns **no rows at all**:
+
+\`\`\`sql
+SELECT name
+FROM students
+WHERE city NOT IN (SELECT city FROM students WHERE year = 1);
+\`\`\`
+
+For each student, \`city NOT IN ('Leeds', NULL, 'Brno')\` is either false or unknown, never true.
+
+\`NOT EXISTS\` asks a different question: "is there no matching row?" It never compares with the NULL directly, so it does not have this trap. Here it finds the student with no enrollments:
+
+\`\`\`sql
+SELECT s.name
+FROM students AS s
+WHERE NOT EXISTS (
+  SELECT 1 FROM enrollments AS e WHERE e.student_id = s.id
+);
+\`\`\`
+
+The inner query mentions \`s.id\` from the outer query, so it is a **correlated subquery**: conceptually it runs once for each student. The result is Farah Haddad, the same answer as the \`LEFT JOIN ... WHERE e.id IS NULL\` anti-join from the previous lesson. Use whichever reads more clearly, but prefer \`NOT EXISTS\` to \`NOT IN\` whenever the column might contain NULL.
+
+## Naming a step with WITH
+
+A **common table expression** (CTE) gives a subquery a name, so a long query reads top to bottom:
+
+\`\`\`sql
+WITH per_student AS (
+  SELECT student_id, AVG(grade) AS avg_grade
+  FROM enrollments
+  GROUP BY student_id
+)
+SELECT s.name, p.avg_grade
+FROM per_student AS p
+JOIN students AS s ON s.id = p.student_id
+WHERE p.avg_grade >= 85;
+\`\`\`
+
+\`per_student\` exists only for this statement. The result lists Chen Wei (87.5), Dara Murphy (87) and Isaac Mensah (93). SQLite, PostgreSQL and MySQL 8 all support \`WITH\`.
+
+## Labelling values with CASE
+
+\`CASE\` turns values into categories inside a query:
+
+\`\`\`sql
+SELECT id, grade,
+  CASE
+    WHEN grade IS NULL THEN 'pending'
+    WHEN grade >= 85 THEN 'high'
+    WHEN grade >= 60 THEN 'pass'
+    ELSE 'below pass'
+  END AS band
+FROM enrollments;
+\`\`\`
+
+The database checks the \`WHEN\` branches in order and uses the first one that is true, so the order matters: put \`grade >= 85\` after \`grade >= 60\` and no row would ever be labelled high. Handle NULL first, because \`NULL >= 60\` is unknown and would otherwise fall through to \`ELSE\`. A \`CASE\` without \`ELSE\` returns NULL when nothing matches.`,
+          keyTerms: [
+            { term: "Subquery", definition: "A SELECT in brackets used inside another statement, where a value, a list or a table would go." },
+            { term: "Correlated subquery", definition: "A subquery that refers to a column of the outer query, so it is evaluated for each outer row." },
+            { term: "NOT EXISTS", definition: "A condition that is true when its subquery returns no rows; the NULL-safe way to find rows with no match." },
+            { term: "Common table expression (CTE)", definition: "A named subquery introduced with WITH and used by the statement that follows it." },
+            { term: "CASE", definition: "An expression that returns the result of the first WHEN condition that is true, or the ELSE value." },
+          ],
+          exercise: {
+            type: "code",
+            language: "sql",
+            dataset: "school",
+            title: "Courses nobody takes in spring",
+            prompt: `The timetable team wants every course that has **no** enrollment in the \`2026-spring\` term.
+
+Return two columns, the course \`code\` and \`title\`. Use \`NOT EXISTS\` with a subquery that looks for a spring enrollment of the same course.`,
+            starter: "SELECT c.code, c.title\nFROM courses AS c\nWHERE NOT EXISTS (\n  -- look for a 2026-spring enrollment of course c\n);",
+            solution: "SELECT c.code, c.title FROM courses AS c WHERE NOT EXISTS (SELECT 1 FROM enrollments AS e WHERE e.course_id = c.id AND e.term = '2026-spring');",
+            hints: [
+              "Inside the brackets, write SELECT 1 FROM enrollments AS e WHERE ... so it returns a row when a match exists.",
+              "The subquery needs two conditions: the enrollment is for course c (e.course_id = c.id) and it is in the 2026-spring term.",
+            ],
+          },
+          check: [
+            {
+              type: "single",
+              prompt: "SELECT name FROM students WHERE city NOT IN (SELECT city FROM students WHERE year = 1); returns no rows. Why?",
+              options: [
+                "A Year 1 student has no city, so each NOT IN test is unknown or false",
+                "NOT IN cannot be used with a subquery, only with a written list",
+                "Each student lives in the same city as some Year 1 student",
+                "The subquery runs once per row and gives up on larger tables",
+              ],
+              answer: 0,
+              feedback: [
+                "Correct: Farah's NULL city is in the list, so city NOT IN (...) is never true. Use NOT EXISTS instead.",
+                "NOT IN accepts a one-column subquery. The problem is the NULL inside the list it returns.",
+                "Most students live in cities no Year 1 student lives in, so they should appear. The NULL hides them.",
+                "This subquery does not refer to the outer query, so it runs once, and size has nothing to do with the empty result.",
+              ],
+              explain: "If a NOT IN list contains NULL, the condition can only be false or unknown. NOT EXISTS avoids the trap.",
+            },
+            {
+              type: "multi",
+              prompt: "Each option completes SELECT s.name FROM students AS s ... Which ones list exactly the students with no enrollments? Select all that apply.",
+              options: [
+                "WHERE NOT EXISTS (SELECT 1 FROM enrollments AS e WHERE e.student_id = s.id)",
+                "LEFT JOIN enrollments AS e ON e.student_id = s.id WHERE e.id IS NULL",
+                "WHERE NOT EXISTS (SELECT 1 FROM enrollments)",
+                "JOIN enrollments AS e ON e.student_id = s.id WHERE e.id IS NULL",
+              ],
+              answers: [0, 1],
+              feedback: [
+                "Correct: the correlated subquery looks for this student's enrollments, and NOT EXISTS keeps students with none.",
+                "Correct: the LEFT JOIN anti-join keeps unmatched students with NULLs, then WHERE keeps only those.",
+                "This subquery is not linked to s, so it asks whether the whole table is empty. It is not, so no rows come back.",
+                "An inner join keeps only matched pairs, so e.id is never NULL and no rows come back.",
+              ],
+              explain: "Both NOT EXISTS with a correlated subquery and a LEFT JOIN with WHERE ... IS NULL find rows without a match. The subquery must be linked to the outer row.",
+            },
+          ],
+          takeaways: [
+            "A scalar subquery supplies one value, such as an overall average, to the outer query.",
+            "IN (subquery) tests membership in a one-column list.",
+            "Prefer NOT EXISTS to NOT IN when the column might contain NULL; NOT IN returns nothing if the list holds a NULL.",
+            "WITH names an intermediate result so long queries read top to bottom.",
+            "CASE returns the first WHEN that is true, so order the branches carefully and handle NULL first.",
+          ],
+          resources: [
+            { title: "SQLite: the WITH clause", url: "https://www.sqlite.org/lang_with.html", note: "Common table expressions in SQLite" },
+            { title: "SQLite: SQL expressions", url: "https://www.sqlite.org/lang_expr.html", note: "Subqueries, EXISTS, IN and CASE" },
+          ],
         },
       ],
       assessment: {
@@ -1826,7 +2015,7 @@ WHERE id = 7;
 
 \`\`\`sql
 UPDATE products SET price = 0;      -- every product is now free
-DELETE FROM orders;                 -- every order is gone
+DELETE FROM orders;                 -- every order is gone (or, with foreign keys on, refused because order_items depend on them)
 \`\`\`
 
 Both are valid SQL, both run instantly, and neither can be undone unless you are inside a transaction you have not yet committed. The same damage happens with a WHERE that is too broad, such as \`WHERE category = 'Pens' OR price > 0\`, or one that accidentally compares a column with itself.
@@ -1835,17 +2024,11 @@ Both are valid SQL, both run instantly, and neither can be undone unless you are
 
 Professionals follow a routine like this for any change to important data:
 
-1. **Write the SELECT first.** Use the exact \`WHERE\` you intend to use, and look at the rows it returns.
-   \`\`\`sql
-   SELECT id, name, price FROM products WHERE category = 'Pens';
-   \`\`\`
+1. **Write the SELECT first.** Use the exact \`WHERE\` you intend to use, for example \`SELECT id, name, price FROM products WHERE category = 'Pens';\`, and look at the rows it returns.
 2. **Check the count.** Two rows here. If you expected two, continue. If it says 2,000, stop.
-3. **Turn it into the change**, keeping the \`WHERE\` identical.
-   \`\`\`sql
-   UPDATE products SET price = price * 1.1 WHERE category = 'Pens';
-   \`\`\`
-4. **Check the reported number of changed rows** matches step 2.
-5. **Use a transaction** for anything important, so you can \`ROLLBACK\` if the result looks wrong. You will learn transactions in the final module.
+3. **Turn it into the change inside a transaction**, keeping the \`WHERE\` identical: run \`BEGIN;\`, then \`UPDATE products SET price = price * 1.1 WHERE category = 'Pens';\`. You will learn transactions properly in the final module; for now, know that until you commit, the change can still be undone.
+4. **Check the reported number of changed rows** matches the count from step 2.
+5. **Finish the transaction**: \`COMMIT;\` if the counts match, or \`ROLLBACK;\` if anything looks wrong.
 
 Prefer precise conditions on keys (\`WHERE id = 7\`) over descriptive ones (\`WHERE name = 'Tomás Rivera'\`), which may match more rows than you think.
 
@@ -1903,13 +2086,13 @@ The starter statement has a serious problem. Fix it. Your result is checked by r
               type: "order",
               prompt: "Put the safe routine for an important UPDATE in order.",
               items: [
-                "Write a SELECT with the exact WHERE you plan to use",
-                "Check the rows and the row count it returns",
-                "Begin a transaction",
-                "Run the UPDATE with the identical WHERE",
-                "Confirm the number of changed rows, then commit",
+                "Preview with a SELECT using the exact WHERE you plan to use",
+                "Check the rows and the row count the preview returns",
+                "Run the UPDATE with the identical WHERE inside a transaction",
+                "Confirm the changed-row count matches the preview count",
+                "COMMIT if the counts match, or ROLLBACK if they do not",
               ],
-              explain: "Preview with SELECT, confirm the scope, then make the change inside a transaction so a surprise can still be rolled back.",
+              explain: "Preview with SELECT and confirm the scope first. Then make the change inside a transaction, compare the changed-row count with the preview, and only then COMMIT; a surprise can still be rolled back.",
             },
           ],
           takeaways: [
@@ -2039,15 +2222,15 @@ The checker reads the reviews back and inspects your table definition for NOT NU
               scenario: "The students table declares email TEXT UNIQUE NOT NULL. A new student is inserted with the email 'BEN@example.edu'. A student with 'ben@example.edu' already exists.",
               prompt: "What happens in SQLite with the default collation?",
               options: [
-                "The insert succeeds, because the two texts differ in case",
-                "The insert fails with a UNIQUE constraint error",
-                "SQLite converts the email to lower case and then fails",
-                "The insert succeeds but the email is set to NULL",
+                "It succeeds: the two texts differ in case",
+                "It fails with a UNIQUE constraint error, as emails ignore case",
+                "SQLite lowers the case of the new email, then the insert fails",
+                "The insert succeeds but the email column is set to NULL",
               ],
               answer: 0,
               feedback: [
                 "Correct: the default comparison is case-sensitive, so these are different values. Use COLLATE NOCASE or normalise case to prevent this.",
-                "That only happens with a case-insensitive collation such as NOCASE.",
+                "Text comparison is case-sensitive by default. The insert would fail only with a case-insensitive collation such as NOCASE.",
                 "SQLite does not change the case of stored text.",
                 "Constraints never silently replace values; they either pass or fail.",
               ],
@@ -2215,9 +2398,9 @@ Return two columns: the product \`name\` and the **total quantity** sold. Do **n
             scenario: "A developer means to mark order 5 as shipped and runs: UPDATE orders SET status = 'shipped'; The database reports 8 rows changed.",
             prompt: "What went wrong, and what habit would have caught it?",
             options: [
-              "The WHERE clause is missing; previewing with SELECT and checking the row count first would have shown 8 rows instead of 1",
+              "The WHERE clause is missing; a preview SELECT would have shown 8 rows, not 1",
               "The status value needs double quotes",
-              "UPDATE always reports the size of the table, so nothing went wrong",
+              "UPDATE reports the size of the table, so nothing went wrong",
               "The orders table needs an index on status",
             ],
             answer: 0,
@@ -2242,17 +2425,17 @@ Return two columns: the product \`name\` and the **total quantity** sold. Do **n
             type: "single",
             prompt: "Foreign keys are declared in a SQLite database, yet inserting an enrollment for student 999 succeeds. What is the most likely reason?",
             options: [
-              "Foreign key enforcement was not switched on with PRAGMA foreign_keys = ON for that connection",
-              "Student 999 exists in another database file",
-              "Foreign keys only apply to DELETE, not INSERT",
-              "The enrollment's grade was NULL",
+              "PRAGMA foreign_keys = ON was not run on that connection",
+              "Student 999 exists in another database file attached to the connection",
+              "Foreign keys are checked when rows are deleted, not when inserted",
+              "The enrollment's grade was NULL, so SQLite skipped the foreign key check",
             ],
             answer: 0,
             feedback: [
               "Correct: SQLite only enforces foreign keys when the pragma is on for the current connection.",
-              "References are checked within the same database.",
+              "Foreign keys are checked within one database, and only once the pragma turns checking on.",
               "Foreign keys are checked on inserts and updates too.",
-              "The grade column has no bearing on the foreign key.",
+              "A NULL in the foreign key column itself skips the check, but grade is not that column.",
             ],
             explain: "SQLite leaves foreign key enforcement off unless each connection runs PRAGMA foreign_keys = ON.",
           },
@@ -2375,6 +2558,16 @@ Add an index when you have a frequent, slow query that filters, joins or sorts o
 
 An index can cover several columns, as in \`CREATE INDEX idx_orders_customer_date ON orders (customer_id, ordered_on);\`. Order matters, like a phone book sorted by surname and then first name. This index helps queries filtering on \`customer_id\`, or on \`customer_id\` and \`ordered_on\` together, but not on \`ordered_on\` alone.
 
+## Unique and partial indexes
+
+\`CREATE UNIQUE INDEX\` builds an index that also refuses duplicate values, just like a \`UNIQUE\` constraint. Adding a \`WHERE\` clause makes it a **partial index**: it holds only the rows that match the condition. Together they can enforce rules that a plain constraint cannot, such as "a library copy can have at most one open loan":
+
+\`\`\`sql
+CREATE UNIQUE INDEX one_open_loan ON loans (copy_id) WHERE returned_on IS NULL;
+\`\`\`
+
+Only loans that have not been returned are in this index, so each \`copy_id\` can appear there once. A second open loan for the same copy fails with *UNIQUE constraint failed: loans.copy_id*, while any number of returned loans for that copy are still allowed. SQLite and PostgreSQL both support partial indexes.
+
 :::tip Measure, don't guess
 Find the slow query, read its plan, add one index, then read the plan again. An index that the plan doesn't use is pure cost.
 :::`,
@@ -2391,7 +2584,7 @@ Find the slow query, read its plan, add one index, then read the plan again. An 
             title: "Index the enrollments foreign key",
             prompt: `The school's app constantly looks up enrollments by student, and joins \`enrollments\` to \`students\`. Create an index named \`idx_enrollments_student\` on the \`student_id\` column of \`enrollments\`.
 
-The checker confirms that the index exists on the right table and column. Afterwards, try \`EXPLAIN QUERY PLAN SELECT * FROM enrollments WHERE student_id = 3;\` in the SQL lab to compare the plan with and without the index.`,
+The checker confirms that the index exists on the right table and column. Afterwards, try \`EXPLAIN QUERY PLAN SELECT * FROM enrollments WHERE student_id = 3;\` in the SQL lab to compare the plan with and without the index. Put the \`CREATE INDEX\` and the \`EXPLAIN QUERY PLAN\` in the same run, because each run starts from a fresh copy of the database.`,
             starter: "-- Create the index here\n",
             solution: "CREATE INDEX idx_enrollments_student ON enrollments (student_id);",
             verify: "SELECT name, tbl_name FROM sqlite_master WHERE type = 'index' AND name = 'idx_enrollments_student' AND sql LIKE '%student_id%'",
@@ -2423,19 +2616,37 @@ The checker confirms that the index exists on the right table and column. Afterw
               type: "single",
               prompt: "Why not add an index to every column of every table?",
               options: [
-                "Each index slows down writes and uses storage, and many would never be used",
-                "SQLite allows only one index per table",
+                "Each index slows writes and takes space, and many go unused",
+                "SQLite allows one index per table in addition to the primary key",
                 "Indexes change the results queries return",
-                "Indexes only work on primary keys",
+                "Indexes can be created on key columns but not on other columns",
               ],
               answer: 0,
               feedback: [
                 "Correct: indexes trade write speed and space for faster reads, so add them where reads need it.",
                 "A table can have many indexes.",
                 "Indexes never change results, only how fast they are found.",
-                "Any column, or combination of columns, can be indexed.",
+                "Any column, or combination of columns, can be indexed and used by the planner.",
               ],
               explain: "Indexes have ongoing costs. Add them for frequent, slow queries and confirm they are used.",
+            },
+            {
+              type: "single",
+              prompt: "A library has CREATE UNIQUE INDEX one_open_loan ON loans (copy_id) WHERE returned_on IS NULL. Copy 7 has one returned loan and one open loan. Which new row does the index refuse?",
+              options: [
+                "A new loan of copy 7 with returned_on left NULL",
+                "A loan of copy 7 recorded with a returned_on date",
+                "A first open loan of copy 8, a different copy",
+                "Any further loan of copy 7, whether returned or not",
+              ],
+              answer: 0,
+              feedback: [
+                "Correct: copy 7 already has an open loan in the index, so a second one would be a duplicate copy_id there.",
+                "Returned loans have a returned_on date, so they are not in the partial index and are allowed.",
+                "Copy 8 has no open loan yet, so its first open loan is not a duplicate.",
+                "The WHERE clause limits the rule to open loans. Returned loans of copy 7 are still allowed.",
+              ],
+              explain: "A partial unique index enforces uniqueness only among the rows that match its WHERE clause: here, one open loan per copy.",
             },
           ],
           takeaways: [
@@ -2479,7 +2690,7 @@ COMMIT;
 - \`COMMIT\` makes every change since \`BEGIN\` permanent and visible to others.
 - \`ROLLBACK\` instead discards every change since \`BEGIN\`, as if none had happened.
 
-If a statement fails in between, for example on a constraint violation, or your own check finds a problem, the application issues \`ROLLBACK\`. If the program or machine crashes before \`COMMIT\`, the database rolls the unfinished transaction back automatically the next time it opens. This is **atomicity**, the A in ACID, in action.
+If a statement fails in between, for example on a constraint violation, or your own check finds a problem, the application issues \`ROLLBACK\`. A failed statement does not end the transaction by itself: if a script carries on to \`COMMIT\`, the statements that did succeed are committed. When you run scripts in the sqlite3 shell, start them with \`.bail on\` so an error stops the script before \`COMMIT\` (the capstone setup shows this). If the program or machine crashes before \`COMMIT\`, the database rolls the unfinished transaction back automatically the next time it opens. This is **atomicity**, the A in ACID, in action.
 
 ## Autocommit
 
@@ -2518,7 +2729,7 @@ WHERE id = 4 AND stock >= 1;
 
 A single statement is atomic. If it reports **0 rows changed**, the pen was already gone and the application tells the customer. The same approach works in every database.
 
-Databases differ in how strictly they isolate concurrent transactions. SQLite allows only one writer at a time, which makes its transactions fully isolated (serializable) but limits concurrent writing. PostgreSQL's default level, *Read Committed*, allows more concurrency, so a transaction can see changes that others commit while it runs. Stricter levels can be requested when needed.
+Databases differ in how strictly they isolate concurrent transactions. SQLite allows only one writer at a time, which makes its transactions fully isolated (serializable) but limits concurrent writing. PostgreSQL's default level, *Read Committed*, allows more concurrency, so a transaction can see changes that others commit while it runs. Stricter levels can be requested when needed. This is why lesson 1.1's isolation guarantee depends on the isolation level: at weaker levels, the read-then-write pattern above can still lose an update, so prefer the single-statement check.
 
 ## Keep transactions short
 
@@ -2560,10 +2771,10 @@ then commit. The checker reads the order back with its item and the product's re
               scenario: "Inside a transaction, an INSERT into orders succeeds, then the INSERT into order_items fails a CHECK constraint. The application then runs ROLLBACK.",
               prompt: "What state is the database in afterwards?",
               options: [
-                "As it was before BEGIN: the new order is gone too",
-                "The order exists without any items",
-                "The order and the failed item both exist",
-                "The whole orders table has been emptied",
+                "As before BEGIN: the new order is gone too",
+                "The order exists, but without any of its items",
+                "The order and the item that failed the CHECK both exist",
+                "The rollback has emptied the whole orders table",
               ],
               answer: 0,
               feedback: [
@@ -2715,15 +2926,15 @@ Never build SQL by concatenating or formatting untrusted input. Pass values as p
               type: "single",
               prompt: "Why does a parameterised query prevent SQL injection?",
               options: [
-                "The SQL is parsed before the value is supplied, so the value is only ever treated as data",
-                "The database removes all quote characters from the input",
+                "The SQL is parsed before the value arrives, so the value stays data",
+                "The database driver escapes any quote characters in the input before running it",
                 "Placeholders encrypt the value before sending it",
                 "It rejects any input longer than a set limit",
               ],
               answer: 0,
               feedback: [
                 "Correct: the query's structure is fixed first; the parameter cannot change it.",
-                "Nothing is stripped; the value is stored exactly as given, quotes included.",
+                "Nothing is escaped into the SQL text. The value is sent separately and stored exactly as given, quotes included.",
                 "Parameters are about separation from the SQL text, not encryption.",
                 "Length limits are not what makes parameters safe.",
               ],
@@ -2810,9 +3021,9 @@ Never build SQL by concatenating or formatting untrusted input. Pass values as p
             type: "single",
             prompt: "A user chooses a sort column from a dropdown. Which approach is safe?",
             options: [
-              "Look the choice up in a fixed allowlist of column names, falling back to a default",
-              "Pass the column name as a ? parameter",
-              "Insert the value directly, because dropdowns only send listed options",
+              "Map the choice through a fixed allowlist of column names",
+              "Pass the column name as a ? parameter so it is treated as data",
+              "Insert the value directly, because a dropdown sends a listed option",
               "Remove spaces from the value before inserting it",
             ],
             answer: 0,
@@ -2845,7 +3056,16 @@ Never build SQL by concatenating or formatting untrusted input. Pass values as p
 
 The library has **members**, **books** (titles, with an ISBN), **authors** (a book can have several authors, and an author several books) and physical **copies** of each book. A **loan** records that a member borrowed a copy on a date, when it is due, and when it was returned, which stays empty until it comes back.
 
-Work in any SQLite tool, such as the sqlite3 command-line shell or DB Browser for SQLite. Keep everything in three script files: \`schema.sql\` (tables, constraints and indexes), \`data.sql\` (sample data) and \`queries.sql\` (numbered queries, each with a one-line comment saying what question it answers). Run \`PRAGMA foreign_keys = ON;\` at the top of each session. Treat **2026-03-01** as "today" so your results are reproducible.`,
+Work in any SQLite tool, such as the sqlite3 command-line shell or DB Browser for SQLite. Keep everything in three script files: \`schema.sql\` (tables, constraints and indexes), \`data.sql\` (sample data) and \`queries.sql\` (numbered queries, each with a one-line comment saying what question it answers). Run \`PRAGMA foreign_keys = ON;\` at the top of each session. Treat **2026-03-01** as "today" so your results are reproducible.
+
+## Setup
+
+The in-browser SQL lab starts every run from a fresh copy of its own datasets, so build the capstone in a local tool instead:
+
+- **Get the sqlite3 shell.** macOS includes \`sqlite3\`. On Debian or Ubuntu Linux, run \`sudo apt install sqlite3\`. On Windows, download the "Command-line tools for Windows" bundle from the SQLite download page (sqlite.org/download.html) and unzip it. DB Browser for SQLite is a graphical alternative.
+- **Build the database from your scripts:** \`sqlite3 library.db < schema.sql\`, then \`sqlite3 library.db < data.sql\`. Inside an open shell, \`.read queries.sql\` runs a script file.
+- **Make results readable** with \`.headers on\` and \`.mode table\`.
+- **Stop on the first error.** By default the shell reports an error and carries on with the next statement, so a script of \`BEGIN;\`, a good \`INSERT\`, a failing \`INSERT\` and \`COMMIT;\` still commits the good row. Start every script with \`.bail on\`: the shell then stops at the error, before \`COMMIT\`, and the open transaction is rolled back. In application code, catch the error and run \`ROLLBACK\`.`,
     requirements: [
       "schema.sql creates at least six tables: members, authors, books, book_authors (junction table), copies and loans, each with a primary key",
       "Every relationship is a declared foreign key, and foreign keys are enforced with PRAGMA foreign_keys = ON",
@@ -2995,15 +3215,15 @@ Work in any SQLite tool, such as the sqlite3 command-line shell or DB Browser fo
         prompt: "Which is the best primary key for a customers table?",
         options: [
           "An integer id with no meaning outside the database",
-          "The customer's email address",
-          "The customer's full name",
+          "The customer's email address, since it is unique and required",
+          "The customer's full name combined with their date of birth",
           "The customer's country",
         ],
         answer: 0,
         feedback: [
           "Correct: a surrogate id is unique, always present and never needs to change.",
           "Emails are unique but can change, and every foreign key holding the old value would need updating.",
-          "Names are not unique and can change.",
+          "Two customers can share a name and birth date, and names change, so this is neither unique nor stable.",
           "Many customers share a country, so it cannot identify a row.",
         ],
         explain: "Primary keys should be unique, present and stable; a surrogate integer id satisfies all three.",
@@ -3023,14 +3243,14 @@ Work in any SQLite tool, such as the sqlite3 command-line shell or DB Browser fo
         options: [
           "NULL <> 'Dublin' is unknown rather than true, so WHERE drops the row",
           "<> is not a valid operator in SQLite",
-          "Students with NULL values are hidden from all queries",
+          "Rows with a NULL in any selected column are left out of query results",
           "The comparison is case-sensitive",
         ],
         answer: 0,
         feedback: [
           "Correct: comparisons with NULL are unknown, and WHERE keeps only true rows. Add OR city IS NULL.",
           "<> is the standard not-equal operator and works in SQLite.",
-          "NULLs only disappear when a condition involving them is not true.",
+          "SELECT returns rows containing NULLs. They only disappear when a WHERE condition involving them is not true.",
           "Case does not matter here: the student's city is missing, not spelled differently.",
         ],
         explain: "Three-valued logic: any ordinary comparison with NULL is unknown, so the row is filtered out.",
@@ -3068,17 +3288,17 @@ Work in any SQLite tool, such as the sqlite3 command-line shell or DB Browser fo
         scenario: "An analyst joins orders to order_items to find each customer's number of orders and gets 4 for a customer who placed 2 orders containing 4 items in total.",
         prompt: "What is the best fix?",
         options: [
-          "Count COUNT(DISTINCT o.id), or remove the join to order_items",
-          "Use LEFT JOIN instead of JOIN",
-          "Add ORDER BY customer_id",
-          "Divide the result by 2",
+          "Use COUNT(DISTINCT o.id), or drop the join to order_items",
+          "Use LEFT JOIN instead of JOIN so each customer is counted once",
+          "Add ORDER BY customer_id so that repeated rows are grouped",
+          "Group by order instead of by customer, then count the rows",
         ],
         answer: 0,
         feedback: [
           "Correct: the join changed the grain to one row per item, so count distinct orders or avoid the extra table.",
           "LEFT JOIN keeps unmatched rows; it does not remove duplication from items.",
-          "Sorting does not change counts.",
-          "Dividing only happens to work for this customer; others have different numbers of items per order.",
+          "Sorting changes the order of rows, not how many there are.",
+          "Grouping by order gives one row per order, not each customer's number of orders.",
         ],
         explain: "One-to-many joins multiply rows. Count at the right grain or leave out tables you do not need.",
       },
@@ -3126,25 +3346,25 @@ Work in any SQLite tool, such as the sqlite3 command-line shell or DB Browser fo
         type: "single",
         prompt: "A query filters with WHERE lower(email) = 'ben@example.edu'. There is an ordinary index on email. Why is the query still slow on a large table?",
         options: [
-          "The index stores email values, not lower(email), so it cannot be used for this condition",
-          "Indexes only work on numeric columns",
-          "The index is only used for INSERT statements",
-          "The planner always ignores indexes on text columns",
+          "The index stores email, not lower(email), so it cannot match",
+          "Text indexes are used for sorting, not for equality filters on text",
+          "The index is used to check uniqueness on writes, not to speed up reads",
+          "The planner skips indexes on text columns because comparisons are slow",
         ],
         answer: 0,
         feedback: [
           "Correct: wrapping the column in a function hides it from the index. Use an expression index or store emails in lower case.",
-          "Text columns are indexed all the time; the UNIQUE email column already has one.",
-          "Indexes speed up reads; writes must maintain them.",
+          "Text indexes support equality lookups; a plain email = '...' condition would use this one.",
+          "A UNIQUE index does check writes, but the planner also uses it for reads on email itself.",
           "The planner uses text indexes for matching conditions such as email = '...'.",
         ],
         explain: "An index on a column helps conditions on that column, not on a function of it.",
       },
       {
         type: "fill",
-        prompt: "In SQLite's Python and Node.js libraries, a parameter placeholder in the SQL text is written as ____.",
+        prompt: "In SQLite's Python and Node.js libraries, the unnamed positional placeholder, which takes values in the order you pass them, is written in the SQL text as ____.",
         accept: ["?", "a question mark", "question mark"],
-        explain: "SQLite libraries use ? (and also support named forms such as :name). PostgreSQL libraries commonly use $1 or %s.",
+        explain: "The unnamed positional placeholder is ?. SQLite also supports numbered (?1) and named forms (:name, @name, $name), which are not unnamed positional placeholders. PostgreSQL libraries commonly use $1 or %s.",
       },
       {
         type: "short",

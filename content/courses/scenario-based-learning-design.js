@@ -212,6 +212,10 @@ Jean Lave and Etienne Wenger described learning as **situated**: bound up with t
 
 Scenarios borrow the cues of the real setting: who is asking, what they say, what else is going on. Learners practise noticing those cues and connecting them to action. They also practise in safety. A poor choice in a scenario costs a moment of discomfort; the same choice at work might cost a customer, a fine or someone's health.
 
+## How strong is the evidence?
+
+Treat scenario-based learning as a well-supported practice, not a guaranteed fix. Ruth Colvin Clark's book *Scenario-based e-Learning* is the main practitioner model for workplace scenarios, and much of the research behind it comes from problem-based learning. A meta-synthesis of meta-analyses by Strobel and van Barneveld (2009) found that problem-based approaches did better on long-term retention and skill development, while conventional teaching did better on short-term retention measured by standardised exams. How much guidance novices need is contested. Kirschner, Sweller and Clark (2006, a different Clark) argued that minimal guidance works poorly for novices; Hmelo-Silver, Duncan and Chinn (2007) replied that well-scaffolded problem-based learning is not minimal guidance. Both sides agree that novices need support, which is why this course pairs scenarios with coaching, debriefs and worked examples.
+
 ## Worked example: turning a quiz question into a decision
 
 :::example A hotel induction question
@@ -295,7 +299,7 @@ Scenarios appear wherever judgement matters more than recall: customer service, 
               prompt: "What is the most useful feedback?",
               options: [
                 "It is a scenario because it includes a named character.",
-                "It is a scenario, but it needs a photo of Mei and the ward before it will feel realistic enough to count.",
+                "It is a scenario, but it needs a photo of Mei to feel realistic.",
                 "It should be deleted, because facts like bin colours should never be assessed in training.",
                 "It still tests recall: the answer doesn't depend on the situation, so Mei needs a real decision.",
               ],
@@ -324,7 +328,7 @@ Scenarios appear wherever judgement matters more than recall: customer service, 
                 "Learners still need the information; scenarios make them use it.",
                 "Scenarios usually take longer to build than quiz items.",
               ],
-              explain: "Scenarios practise the link between noticing a situation and acting on it, which is what transfers to work.",
+              explain: "Scenarios practise the link between noticing a situation and acting on it, which is what is most likely to transfer to work.",
             },
           ],
           takeaways: [
@@ -337,6 +341,26 @@ Scenarios appear wherever judgement matters more than recall: customer service, 
               title: "Situated learning (Wikipedia)",
               url: "https://en.wikipedia.org/wiki/Situated_learning",
               note: "Lave and Wenger's theory and its link to communities of practice",
+            },
+            {
+              title: "Strobel and van Barneveld (2009), When is PBL more effective? A meta-synthesis of meta-analyses",
+              url: "https://doi.org/10.7771/1541-5015.1046",
+              note: "Open access; compares problem-based learning with conventional teaching across earlier meta-analyses",
+            },
+            {
+              title: "Kirschner, Sweller and Clark (2006), Why minimal guidance during instruction does not work",
+              url: "https://doi.org/10.1207/s15326985ep4102_1",
+              note: "One side of the guidance debate; read it with the reply below",
+            },
+            {
+              title: "Hmelo-Silver, Duncan and Chinn (2007), Scaffolding and achievement in problem-based and inquiry learning",
+              url: "https://doi.org/10.1080/00461520701263368",
+              note: "A response to Kirschner, Sweller and Clark (2006)",
+            },
+            {
+              title: "Scenario-based e-Learning: Evidence-Based Guidelines for Online Workforce Learning (Wiley)",
+              url: "https://www.wiley.com/en-us/Scenario-based+e-Learning%3A+Evidence-Based+Guidelines+for+Online+Workforce+Learning-p-9781118127254",
+              note: "Ruth Colvin Clark's practitioner model for workplace scenarios",
             },
           ],
         },
@@ -480,14 +504,14 @@ Designers usually run this check at the start of a project, in the conversation 
               type: "multi",
               prompt: "Which features of a task strengthen the case for a scenario? Select all that apply.",
               options: [
-                "People make predictable mistakes in real life",
+                "The main problem is that staff have never been told the rule",
                 "The task is a fixed sequence of steps that never varies",
                 "The best action depends on details of the situation",
                 "The real situation is rare or risky to practise on the job",
               ],
-              answers: [0, 2, 3],
+              answers: [2, 3],
               feedback: [
-                "Yes: real mistakes become realistic options and consequences.",
+                "No: if people simply do not know the rule, telling them is quicker; a scenario practises judgement, not first exposure to a rule.",
                 "No: fixed procedures suit demonstration, practice and a job aid.",
                 "Yes: context-dependent decisions are what scenarios practise.",
                 "Yes: scenarios give safe practice for situations learners rarely meet.",
@@ -877,7 +901,7 @@ Scenario designers commonly run interviews of under an hour, record them with pe
                 "Write the scenario around the policy headings, adding a character to each one.",
                 "Ask a second expert the same questions to check that the headings are complete.",
                 "Turn the regulations into a quiz instead, since that is what the expert explicitly asked for.",
-                "Return with a rough sketch and ask for specific occasions when new staff got it wrong.",
+                "Return with a rough sketch and ask for times new staff got it wrong.",
               ],
               answer: 3,
               feedback: [
@@ -1014,7 +1038,7 @@ CIT can be run as one-to-one interviews, small group sessions or written forms t
               options: [
                 "\"Can you think of one particular time that happened? Talk me through it.\"",
                 "\"Is that what the policy says, or is it something your team agreed locally?\"",
-                "\"Why is reassurance so important when you are dealing with families?\"",
+                "\"Why is reassurance so important when you are dealing with worried families?\"",
                 "\"How often does that happen in a typical week, would you say?\"",
               ],
               answer: 0,
@@ -1205,7 +1229,7 @@ Many teams keep the inventory as a shared spreadsheet and ask subject experts to
               "\"Which of these policies is the most important one for new officers to follow on a visit?\"",
               "\"Could you send me the policies so I can summarise them for the course?\"",
               "\"Do new officers usually follow the policies, or do they find them hard?\"",
-              "\"Tell me about a visit where a new officer missed something you'd have spotted.\"",
+              "\"Tell me about a visit where a new officer missed something.\"",
             ],
             answer: 3,
             feedback: [
@@ -1267,7 +1291,7 @@ Many teams keep the inventory as a shared spreadsheet and ask subject experts to
           {
             type: "fill",
             prompt: "The critical incident technique was developed by the psychologist John ____.",
-            accept: ["Flanagan", "John Flanagan", "J. C. Flanagan", "JC Flanagan"],
+            accept: ["Flanagan", "John Flanagan", "J. C. Flanagan", "J.C. Flanagan", "JC Flanagan"],
             explain: "John Flanagan developed the technique from studies of aircrew and described it in a 1954 paper.",
           },
           {
@@ -1359,49 +1383,33 @@ Mini-scenarios are widely used to replace recall items in end-of-module quizzes,
             },
           ],
           exercise: {
-            type: "classify",
-            title: "Diagnose the mini-scenario drafts",
-            prompt: "Each draft was written for new staff at a dental practice. Sort it by its main strength or weakness.",
-            categories: [
-              "Works as a mini-scenario",
-              "Context does not affect the answer",
-              "Asks for a fact, not an action",
-            ],
-            items: [
-              {
-                text: "A patient arrives 20 minutes late for a 30-minute appointment and the next patient is already waiting. What do you say?",
-                category: "Works as a mini-scenario",
-              },
-              {
-                text: "A parent phones to say their child has knocked out a front tooth playing football ten minutes ago. What do you do first?",
-                category: "Works as a mini-scenario",
-              },
-              {
-                text: "A patient at the desk says they can't afford the treatment plan the dentist proposed and starts to cry. What do you say?",
-                category: "Works as a mini-scenario",
-              },
-              {
-                text: "Kofi, a patient, is at reception on a busy Monday. How many days' notice must patients give to cancel?",
-                category: "Context does not affect the answer",
-              },
-              {
-                text: "It is raining and the waiting room is full. Which form records a patient's medical history?",
-                category: "Context does not affect the answer",
-              },
-              {
-                text: "What is the practice's cancellation policy?",
-                category: "Asks for a fact, not an action",
-              },
-              {
-                text: "Which software is used for booking?",
-                category: "Asks for a fact, not an action",
-              },
-              {
-                text: "Name the three types of appointment the practice offers.",
-                category: "Asks for a fact, not an action",
-              },
-            ],
-            explain: "Working mini-scenarios ask for an action whose best form depends on the situation. Some drafts add a setting that has no bearing on the answer, so they still test recall. Others ask for a fact outright and are recall questions.",
+            type: "reflect",
+            title: "Write a mini-scenario and two variations",
+            prompt: `Write a mini-scenario for new staff at a dental practice, then turn it into a small variation set. Use a decision from your own decision inventory, or this one: a caller asks the receptionist to move a child's appointment. The practice's rule is that only contacts listed on a child's record can change their bookings.
+
+            1. Write the mini-scenario in no more than 120 words: a named character, only the details that matter, the target decision and four options written as what the receptionist would say or do.
+            2. Mark the best option and write one sentence on the cue that makes it best.
+            3. Write two variations. In each, change one detail of the situation (who is calling, what they ask for or when) so that a different option becomes best, or the same option is best for a different reason.
+            4. For each variation, name the detail you changed and say how it changes the best choice.`,
+            guidance: `A strong answer:
+
+            - **The decision depends on the situation.** Someone who skipped the context could not pick the best option.
+            - **Context is lean.** Every detail either affects the choice or makes the moment believable; there is no backstory.
+            - **Options are words or actions** of similar length and tone, and each wrong option is a mistake real staff make for a reason, such as wanting to help or saving time.
+            - **Each variation changes one detail**, and that detail changes the best choice or the reason for it, so the set practises noticing cues rather than remembering one answer.
+            - **The rationale names the cue** the learner had to notice.`,
+            modelAnswer: `**Mini-scenario.** It is 8.15 a.m. at Brookside Dental. A caller says: "Hi, I need to move Leo Grant's check-up to next week. I'm his stepdad, Mark." Leo's record lists only his mother as a contact. What do you say?
+
+            - "No problem, Mark. How does Tuesday at 4 look?"
+            - "Sorry, I can only change it with someone on Leo's record. Could his mum call us, or add you?" (best)
+            - "Can you confirm Leo's date of birth? Then I'll move it."
+            - "I'll move it, and I'll text his mum so she knows."
+
+            **Why it is best:** the cue is the record. Mark is not on it, so the booking stays as it is, and the receptionist gives him a way forward.
+
+            **Variation 1:** Mark is listed on Leo's record. Moving the appointment straight away is now best; the relationship never mattered, the record did.
+
+            **Variation 2:** the caller is Leo's mother, but she also asks you to send his treatment notes to a new email address. Moving the appointment is fine, but the notes request now needs the practice's identity check first, because it involves personal data.`
           },
           check: [
             {
@@ -1410,8 +1418,8 @@ Mini-scenarios are widely used to replace recall items in end-of-module quizzes,
               prompt: "What would you recommend?",
               options: [
                 "Keep the branching story, because longer scenarios are more realistic and memorable.",
-                "Remove scenarios entirely and list the gift policy.",
-                "Use a variation set of mini-scenarios that change the gift, supplier and timing.",
+                "Remove scenarios entirely and give staff the gift policy to read.",
+                "Use mini-scenarios that vary the gift, supplier and timing.",
                 "Use a single mini-scenario with a long backstory about the supplier.",
               ],
               answer: 2,
@@ -1487,7 +1495,7 @@ Ask: **does a choice early on change what the learner should do later?** If not,
 :::example Choosing structures for a store induction
 A clothing retailer has two scenario needs for new sales associates.
 
-**Opening the store.** Associates make several judgement calls in a fixed order: whether a damaged delivery can go on the shop floor, whether the fitting rooms are safe to open after a leak, and whether to start with fewer staff when someone is late. Each choice is independent. **Structure: linear with choices.** Five decision points, each with consequence feedback, then the story moves to the next task.
+**Opening the store.** Associates make several judgement calls in a fixed order: whether a damaged delivery can go on the shop floor, whether the fitting rooms are safe to open after a leak, and whether to start with fewer staff when someone is late. Each choice is independent. **Structure: linear with choices.** Three decision points, each with consequence feedback, then the story moves to the next task.
 
 **A return without a receipt.** A customer, Ms Lindqvist, wants to return a worn jacket without a receipt. How the associate opens the conversation shapes how she reacts to later decisions: a defensive start makes her angrier when the associate offers store credit; a calm, curious start makes her more willing to accept it. **Structure: branching**, with a short early branch that rejoins the main path before the final decision, so the build cost stays modest.
 
@@ -1608,16 +1616,18 @@ General principles of feedback that teaches, such as timing, specificity and exp
 | "Incorrect. You should ask about the customer's needs before promising anything." | "Ms Osei looks at the bus that has just pulled in. 'There's no ramp,' she says quietly. The driver shrugs. The next bus is in 70 minutes." |
 | "Good choice! Asking open questions builds rapport." | "Mr Petrov pauses. 'Honestly? We barely use the reporting module.' It is the first time he has told you anything useful." |
 
-The consequence-driven version keeps the learner inside the situation, mirrors real life (where nobody says "incorrect"), and asks the learner to work out why it went wrong. People tend to remember a conclusion they reached themselves better than one they were handed.
+The consequence-driven version keeps the learner inside the situation, mirrors real life (where nobody says "incorrect"), and asks the learner to work out why it went wrong. Research on the generation effect (Slamecka and Graf, 1978) found that people often remember material they produce themselves better than material they simply read; how far this carries over to complex workplace judgements is less certain.
 
 ## Layers of feedback
 
 Consequence-driven feedback works in layers. You decide which layers to use and when.
 
 1. **Immediate consequence.** The character's reaction or the direct result, shown in the story.
-2. **Later consequence.** In branching scenarios, effects that show up further down the path.
-3. **Coaching.** A brief, explicit note on the reasoning, offered after the consequence, sometimes as an optional "Why did this happen?" link.
+2. **Coaching (optional).** A brief, explicit note on the reasoning, sometimes offered as a "Why did this happen?" link.
+3. **Later consequence.** In branching scenarios, effects that show up further down the path.
 4. **Debrief.** Reflection at the end on the whole path (covered in module 5).
+
+If you use coaching, it comes straight after the consequence it explains, before the story moves on.
 
 How much coaching to give depends on the learners. Novices need explanation sooner, or they may draw the wrong lesson from a consequence. Experienced practitioners can be trusted to infer more, with the reasoning saved for the debrief.
 
@@ -1659,45 +1669,32 @@ Designers usually draft consequences straight from the decision inventory, then 
             },
           ],
           exercise: {
-            type: "classify",
-            title: "Showing or telling?",
-            prompt: "Each line is feedback from a scenario for charity shop volunteers. Sort it by type.",
-            categories: ["Shows a consequence", "Tells the learner"],
-            items: [
-              {
-                text: "The donor's smile fades. \"Oh. I thought you'd want them,\" she says, picking the bags back up.",
-                category: "Shows a consequence",
-              },
-              {
-                text: "Your manager finds the electrical items on the shelf the next morning and removes them before opening, sighing.",
-                category: "Shows a consequence",
-              },
-              {
-                text: "The customer counts her change, then looks at you. \"I gave you a twenty.\"",
-                category: "Shows a consequence",
-              },
-              {
-                text: "Ahmed, the new volunteer, watches how you greet the next donor and copies your words exactly.",
-                category: "Shows a consequence",
-              },
-              {
-                text: "Incorrect. Electrical items must be safety tested before sale.",
-                category: "Tells the learner",
-              },
-              {
-                text: "Well done! That was the best option.",
-                category: "Tells the learner",
-              },
-              {
-                text: "Remember: always count change back to the customer.",
-                category: "Tells the learner",
-              },
-              {
-                text: "Not quite. Think about how the donor might feel.",
-                category: "Tells the learner",
-              },
-            ],
-            explain: "Consequence feedback shows what happens in the story: a reaction, a result or an effect on others. Telling feedback states a verdict, a rule or a hint directly. Telling still has a place as coaching, but it should come after the consequence.",
+            type: "reflect",
+            title: "Rewrite telling feedback as consequences",
+            prompt: `These three feedback lines come from a draft scenario for charity shop volunteers. The shop's rules are that electrical donations are not priced until they have a safety-test sticker, and that volunteers do not handle cash refunds without the manager.
+
+            - "Incorrect. Electrical items must be safety-tested before they are priced."
+            - "Wrong! You should never give a refund yourself."
+            - "Well done! Being polite to customers is important."
+
+            For each line:
+
+            1. Rewrite it as a proportionate in-story consequence: what the character says or does next, or what happens in the shop.
+            2. Add a coaching note of one or two sentences where a new volunteer might misread the consequence, or say why you would leave the reasoning for the debrief.
+            3. Note one later consequence that could appear further down the path in a branching version.`,
+            guidance: `A strong answer:
+
+            - **Each consequence is shown, not told.** It uses a character's words or a visible result, with no "correct" or "wrong".
+            - **Consequences are proportionate.** A small slip leads to a small, realistic result, not a disaster.
+            - **Coaching comes straight after the consequence it explains**, is brief, and names the reasoning rather than repeating the rule.
+            - **The decision to coach or wait is justified** by the learners: new volunteers need reasons sooner.
+            - **Later consequences follow from the choice**, such as a manager's question at close of day or a returning customer.
+            - **The positive line shows the effect of politeness** on the customer, rather than praising the learner.`,
+            modelAnswer: `**Line 1.** You price the hairdryer at £4. Ten minutes later, Pat, the shop manager, picks it up from the shelf: "Has this been tested? There's no sticker." She takes it back to the stockroom. *Coaching:* untested electricals stay off the shop floor until they have a sticker, because the shop is responsible if one fails in a customer's home. *Later:* at close, Pat asks you to check the other electrical items you priced today.
+
+            **Line 2.** You hand the customer £6 from the till. She thanks you and leaves. At cashing up, the till is £6 short of the receipts and Pat asks who took money out. *Coaching:* refunds go through the manager so the till balances and the reason is recorded. *Later:* the next day, the same customer returns another item and asks for you by name.
+
+            **Line 3.** The customer smiles: "Thanks, love. I'll drop the rest of my mum's books in on Saturday." No coaching needed; I would name the effect of the greeting in the debrief.`
           },
           check: [
             {
@@ -1706,7 +1703,7 @@ Designers usually draft consequences straight from the decision inventory, then 
               prompt: "What is the best revision?",
               options: [
                 "Keep it: a dramatic consequence makes the point memorable and shows the stakes.",
-                "Replace it with \"Incorrect. Always discuss rota changes with your team before you announce them.\"",
+                "Replace it with \"Incorrect. Discuss rota changes with your team first.\"",
                 "Remove the feedback and let the learner continue to the next decision.",
                 "Show a proportionate consequence, such as two objections by reply-all, then add brief coaching.",
               ],
@@ -1812,7 +1809,7 @@ Designers usually draft consequences straight from the decision inventory, then 
               "Later consequences further down the path",
               "The debrief at the end of the scenario",
             ],
-            explain: "The immediate consequence comes first, any coaching follows it, later effects appear further down the path, and the debrief reflects on the whole journey.",
+            explain: "The immediate consequence comes first. Coaching is optional, but when you use it, it comes straight after the consequence it explains, before the story moves on. Later effects appear further down the path, and the debrief reflects on the whole journey.",
           },
           {
             type: "fill",
@@ -2082,45 +2079,31 @@ Many designers ask a subject expert, or better, a frontline practitioner, to rea
             },
           ],
           exercise: {
-            type: "classify",
-            title: "Natural or stilted?",
-            prompt: "Each line comes from a draft scenario script for hotel front-desk staff. Sort it by how it reads.",
-            categories: ["Natural dialogue", "Stilted or expository"],
-            items: [
-              {
-                text: "\"Hi, we've just got in. The taxi took ages. Is the room ready? My daughter's asleep on her feet.\"",
-                category: "Natural dialogue",
-              },
-              {
-                text: "\"Sorry, did you say the booking's under Okonkwo? Let me have another look.\"",
-                category: "Natural dialogue",
-              },
-              {
-                text: "\"I booked a quiet room. I'm not being funny, but that's a lift shaft.\"",
-                category: "Natural dialogue",
-              },
-              {
-                text: "\"Honestly? I'd rather pay for an upgrade than move rooms twice.\"",
-                category: "Natural dialogue",
-              },
-              {
-                text: "\"I wish to express my dissatisfaction regarding the allocation of my room.\"",
-                category: "Stilted or expository",
-              },
-              {
-                text: "\"As you know, I am your duty manager and we have had four complaints about noise this week.\"",
-                category: "Stilted or expository",
-              },
-              {
-                text: "\"I understand your frustration and I acknowledge the inconvenience caused to you.\"",
-                category: "Stilted or expository",
-              },
-              {
-                text: "\"Option B: Demonstrate excellent customer service skills.\"",
-                category: "Stilted or expository",
-              },
-            ],
-            explain: "Natural lines are short, use contractions and reveal details as people really would. Stilted lines use policy language, explain background the listener already knows, or describe a strategy instead of giving the words.",
+            type: "reflect",
+            title: "Rewrite a stilted script as natural dialogue",
+            prompt: `This draft exchange is for a scenario that trains hotel front-desk staff to handle a room complaint. Rewrite it as natural dialogue, moving it to a context you know, such as a library, a GP surgery or a gym reception, if you prefer.
+
+            > Guest: "I wish to express my dissatisfaction regarding the allocation of my room, which is adjacent to the lift shaft."
+            > Receptionist: "I understand your frustration and I acknowledge the inconvenience caused to you."
+            > Guest: "As you are aware, I specifically requested a quiet room when I made my booking three weeks ago."
+
+            1. Rewrite the three lines so that each sounds like something a real person would say when tired or annoyed.
+            2. Hide one detail the learner must notice inside the guest's words, instead of stating it in the setting.
+            3. Write the decision prompt and one sentence on what the learner has to notice.`,
+            guidance: `A strong answer:
+
+            - **Lines are short** and use contractions, hesitations or interruptions where a real person would.
+            - **No line explains what both speakers already know.** "As you are aware" style exposition has gone.
+            - **Emotion shows through word choice and detail**, not labels such as "I am frustrated".
+            - **One cue is embedded naturally**, for example the booking note, a child, or a medical need, and it affects the best response.
+            - **The receptionist's line is a real choice point**, not scripted empathy that answers the question for the learner.
+            - **The rewrite keeps the same situation and decision**, so the scenario still practises what it set out to.`,
+            modelAnswer: `> Guest: "Hi, sorry, room 214? It's right by the lift. It's been clanking since we got in."
+            > Guest (before you can reply): "I put a note on the booking. Quiet room. My son's got exams tomorrow."
+
+            **Decision prompt:** What do you say?
+
+            **What the learner must notice:** the booking note and the exam. A quiet room was requested and the stakes are tomorrow morning, so offering a move tonight, and checking the note on the system, matters more than a general apology.`
           },
           check: [
             {
@@ -2129,7 +2112,7 @@ Many designers ask a subject expert, or better, a frontline practitioner, to rea
               prompt: "What is the main problem, and how would you fix it?",
               options: [
                 "There are too many options; cut them to two so the choice is clearer for new officers.",
-                "They are strategy labels; rewrite each as the words the officer would say.",
+                "They are strategy labels; rewrite them as the officer's words.",
                 "The options are too realistic; make them shorter and more general.",
                 "There is no problem; labels are clearer than speech for new officers.",
               ],
@@ -2239,6 +2222,16 @@ All four are things a reasonable tutor might do, and each leads to a different, 
 | No keywords | Could a learner find the best option by spotting course vocabulary? |
 | Number | Three or four options, unless the real decision is binary |
 
+## A workflow for writing options
+
+Work in this order, because each step uses the output of the one before:
+
+1. Pull the real mistakes and the expert move for the decision from your decision inventory.
+2. Draft each option from that material as the words or action a real person would use.
+3. Balance the drafted options for length, tone and detail, using the checklist above.
+4. Ask a subject expert to rank the balanced options without seeing your answer.
+5. Once the expert's ranking matches yours, write the consequence for each option. Writing consequences last means you never write them for options that later change.
+
 ## Misconception: "Tricky wording makes a scenario rigorous"
 
 Some writers make options hard by using double negatives, near-identical wording or hidden qualifiers. That tests careful reading, not judgement. Rigour should come from the situation: options that are all plausible, with the best one depending on details the learner must notice. A related myth is that there must be one perfect answer. Many real decisions have a best option and one or two acceptable ones; module 6 shows how to score that.
@@ -2261,45 +2254,27 @@ Designers often ask a subject expert to rank every option from best to worst wit
             },
           ],
           exercise: {
-            type: "classify",
-            title: "Plausible or implausible?",
-            prompt: "A parcel delivery driver arrives with a parcel that needs a signature. A child of about ten answers the door and says their mum is in the shower. Sort each draft option for the decision point \"What do you do?\"",
-            categories: ["Plausible option", "Implausible distractor"],
-            items: [
-              {
-                text: "Ask the child to sign, since the parcel is for someone in the house",
-                category: "Plausible option",
-              },
-              {
-                text: "Leave the parcel on the doorstep and photograph it",
-                category: "Plausible option",
-              },
-              {
-                text: "Ask the child to fetch an adult; if nobody comes in a minute or two, leave a card and take the parcel back",
-                category: "Plausible option",
-              },
-              {
-                text: "Leave it with the neighbour next door without telling the customer",
-                category: "Plausible option",
-              },
-              {
-                text: "Open the parcel to check whether it is important",
-                category: "Implausible distractor",
-              },
-              {
-                text: "Shout through the house for the mother to come down",
-                category: "Implausible distractor",
-              },
-              {
-                text: "Throw it over the side gate into the garden",
-                category: "Implausible distractor",
-              },
-              {
-                text: "Drive off without leaving a card or any record of the attempt",
-                category: "Implausible distractor",
-              },
-            ],
-            explain: "Plausible options are things real drivers do under time pressure, each with a motive: getting the delivery done, avoiding a return trip, being helpful. Implausible distractors are actions almost no one would take, so learners can eliminate them without thinking about the situation.",
+            type: "reflect",
+            title: "Write options with motives for a decision point",
+            prompt: `A parcel delivery driver arrives with a parcel that needs a signature. A child of about ten answers the door and says their mum is in the shower. The company's rule is that only an adult can sign for a parcel.
+
+            1. Write four options for the decision point "What do you do?": the expert move and three tempting mistakes.
+            2. For each mistake, write the motive that makes it tempting to a real driver.
+            3. Balance the four options for length, tone and detail, and check that none names a policy or course term.
+            4. Say which option is best and why, in two or three sentences, as you would in a debrief.`,
+            guidance: `A strong answer:
+
+            - **Every option is something a real driver might do.** None is absurd, rude or obviously against the rules.
+            - **Each mistake has a believable motive**, such as finishing the round on time, avoiding a return trip or being helpful to the customer.
+            - **Options are parallel**: similar length, similar politeness and the same level of detail, so the best one cannot be spotted by its form.
+            - **No option repeats a keyword** from the policy or the course.
+            - **The rationale explains the trade-off**: why the expert move protects the customer and the driver even though it costs time.`,
+            modelAnswer: `- "Could you ask your mum to come down? I can wait a minute." If nobody comes, leave a card and take the parcel back. (best)
+            - "Can you sign here for me? It's for your house anyway." (motive: the parcel is for that address and the round is behind)
+            - Leave the parcel on the step, photograph it and mark it delivered. (motive: avoids a return trip, and many parcels are left like this)
+            - Knock next door and leave it with the neighbour. (motive: feels helpful and keeps the parcel safe)
+
+            **Debrief rationale:** a signature parcel needs an adult to take responsibility for it. Waiting briefly gives the customer the best chance of getting it today; leaving a card protects you if it goes missing. The other options all get the parcel off the van, but each leaves you, not the customer, answerable for it.`
           },
           check: [
             {
@@ -2380,14 +2355,14 @@ Designers often ask a subject expert to rank every option from best to worst wit
             prompt: "Which are giveaway cues that let learners find the best option without thinking? Select all that apply.",
             options: [
               "All options are similar in length and tone",
-              "The best option repeats a model name from the course",
+              "Each option is written as the words a character would say",
               "Wrong options include actions nobody would take",
               "The best option is the only polite one",
             ],
-            answers: [1, 2, 3],
+            answers: [2, 3],
             feedback: [
               "No: parallel options are the goal, not a giveaway.",
-              "Yes: keywords let learners match rather than judge.",
+              "No: writing options as speech is good practice; it hides the strategy label rather than revealing it.",
               "Yes: absurd distractors can be eliminated without thought.",
               "Yes: tone alone reveals the answer.",
             ],
@@ -2417,17 +2392,17 @@ Designers often ask a subject expert to rank every option from best to worst wit
             prompt: "Put these steps for writing the options at a decision point in a sensible order.",
             items: [
               "Pull the real mistakes and the expert move for this decision from the decision inventory",
-              "Write each option as the words or action a real person would use",
-              "Balance the options for length, tone and detail",
-              "Ask a subject expert to rank the options without seeing your answer",
-              "Write the consequence for each option",
+              "Draft each option from that material as the words or action a real person would use",
+              "Balance the drafted options for length, tone and detail",
+              "Ask a subject expert to rank the balanced options without seeing your answer",
+              "Once the expert's ranking matches yours, write the consequence for each option",
             ],
-            explain: "Start from real material, draft natural options, remove giveaways, check them blind with an expert, then write the consequences.",
+            explain: "Each step uses the output of the one before: real material, then natural drafts, then balancing to remove giveaways, then a blind check of the balanced set, and only then consequences, so you never write consequences for options that later change.",
           },
           {
             type: "fill",
             prompt: "A wrong or weaker option at a decision point, ideally based on a real mistake, is called a ____.",
-            accept: ["distractor", "distracter"],
+            accept: ["distractor", "distracter", "foil"],
             explain: "Distractors in scenarios should be plausible mistakes with believable motives.",
           },
           {
@@ -2675,8 +2650,8 @@ function nextNode(graph, currentId, choiceIndex) {
               options: [
                 "Shorter dialogue on each screen so testers read more carefully.",
                 "More options at each decision point, so nobody runs out of choices.",
-                "A larger font and clearer buttons in the prototype.",
-                "Mapping it as nodes and edges and checking every link and ending.",
+                "A larger font and clearer buttons so testers can see every choice.",
+                "Mapping nodes and edges, then checking every link and ending.",
               ],
               answer: 3,
               feedback: [
@@ -2694,7 +2669,7 @@ function nextNode(graph, currentId, choiceIndex) {
                 "A choice linking one node to another",
                 "The text shown on one screen",
                 "An ending where the learner's path finishes",
-                "A character the learner talks to",
+                "A character the learner talks to in the story",
               ],
               answer: 0,
               feedback: [
@@ -2791,7 +2766,15 @@ Designers sometimes worry that if paths rejoin, learners will feel their choices
 
 ## In practice
 
-Teams usually agree a node budget at the design stage, for example "no more than twenty nodes", and check the map against it before scripting. When stakeholders ask for "one more branch", the budget makes the cost visible: every new branch is writing, review, testing and accessibility work.`,
+Teams usually agree a node budget at the design stage, for example "no more than twenty nodes", and check the map against it before scripting. When stakeholders ask for "one more branch", the budget makes the cost visible: every new branch is writing, review, testing and accessibility work.
+
+Structure work usually runs in this order:
+
+1. Choose the decisions to include from the decision inventory, and agree a node budget.
+2. Sketch nodes and edges for those decisions with subject experts.
+3. Trim the sketch with convergence points until it fits the budget.
+4. Record the trimmed structure in a node table, including state changes.
+5. Build a rough prototype from the node table and check it for dead ends and broken links.`,
           keyTerms: [
             {
               term: "Branch explosion",
@@ -2840,7 +2823,7 @@ Teams usually agree a node budget at the design stage, for example "no more than
               scenario: "A stakeholder wants a scenario with four decision points, four options each, and a unique branch for every option. The team has two weeks.",
               prompt: "What should you do first?",
               options: [
-                "Start writing straight away, since four options at every decision gives the most realism.",
+                "Start writing now: four options everywhere gives the most realism.",
                 "Reduce every decision to two options and keep the full branching.",
                 "Show the arithmetic (341 nodes), then propose convergence and a node budget.",
                 "Drop branching entirely and use a recall quiz to save time.",
@@ -2930,6 +2913,16 @@ Endings: renewal at full price with a usage plan (trust 3 or more), renewal with
 
 The debrief lists the learner's three choices with the customer's reaction to each, explains why exploring value before price builds trust, asks "When did you last discount before understanding what a customer valued?", and links to the team's renewal checklist.
 :::
+
+## Building state in a tool
+
+Twine is a free tool for branching stories, and its default story format, Harlowe, holds state in variables. A six-passage prototype of the renewal call needs three commands (Harlowe 3 syntax):
+
+- In the first passage, \`(set: $trust to 2)\` sets the starting value, and links such as \`[[Ask about their goals->Goals]]\` lead to the next passages.
+- In each choice passage, \`(set: $trust to it + 1)\` or \`(set: $trust to it - 1)\` changes the value.
+- In the passage where paths converge, \`(if: $trust >= 3)[We'd like to stay.](else:)[The price needs to work.]\` shows the line that matches the state, followed by links to the endings.
+
+Play every path and check that each ending appears for the values you planned. Then test with the keyboard only: Tab must reach every choice link and show where focus is. With a screen reader, check where reading starts after each choice; if it is not the new passage's text, fix it or record it as a known issue.
 
 ## Checking for dead ends
 
@@ -3083,8 +3076,8 @@ function findDeadEnds(graph) {
               options: [
                 "The learner's final score and how it compares with others",
                 "A congratulations message to finish on a positive note",
-                "The expert reasoning, linked to the learner's own path",
-                "A list of every node in the scenario",
+                "Expert reasoning linked to the learner's own path",
+                "A list of every node and edge in the scenario's map",
               ],
               answer: 2,
               feedback: [
@@ -3136,7 +3129,7 @@ function findDeadEnds(graph) {
             scenario: "A playtester reaches a screen showing the text \"Your manager thanks you for flagging the issue\" with no buttons and no debrief. The designer meant it to be the strong ending.",
             prompt: "What has gone wrong, and what is the fix?",
             options: [
-              "It is a dead end; mark the node as an ending that leads to the debrief.",
+              "A dead end: make the node an ending that leads to the debrief.",
               "It is a convergence point; add more paths into it so that it gets some buttons.",
               "The state variable is too high, which hides the buttons; reset it.",
               "The node has too many edges for the screen; remove some of them.",
@@ -3154,13 +3147,13 @@ function findDeadEnds(graph) {
             type: "order",
             prompt: "Put these steps for building the structure of a branching scenario in order.",
             items: [
-              "Choose the decisions to include from the decision inventory",
-              "Sketch nodes and edges with subject experts",
-              "Apply convergence points and a node budget",
-              "Record the structure in a node table, including state changes",
-              "Build a rough prototype and check it for dead ends and broken links",
+              "Choose the decisions to include from the decision inventory, and agree a node budget",
+              "Sketch nodes and edges for those decisions with subject experts",
+              "Trim the sketch with convergence points until it fits the budget",
+              "Record the trimmed structure in a node table, including state changes",
+              "Build a rough prototype from the node table and check it for dead ends and broken links",
             ],
-            explain: "Decisions come first, then a sketch, then techniques to control growth, then the node table, then a checked prototype.",
+            explain: "The budget is agreed at the design stage with the decisions. You need a sketch before you can trim it with convergence, the trimmed structure goes into the node table, and the prototype is built from the table.",
           },
           {
             type: "single",
@@ -3314,7 +3307,7 @@ Teams often pilot an assessment scenario with experienced staff and new starters
               options: [
                 "Compare raw totals, since both learners faced the same scenario.",
                 "Ignore the extra decision on the longer path.",
-                "Give everyone the same score to keep it simple.",
+                "Give both learners the same score so neither path is disadvantaged.",
                 "Use each learner's percentage of the maximum on their own path.",
               ],
               answer: 3,
@@ -3456,7 +3449,7 @@ Teams usually test a rubric by having two or three assessors mark the same handf
                 "Average the two marks and record that as the final result.",
                 "Use only one assessor in future so the marks are consistent.",
                 "Rewrite the descriptors so each level states what to look for, then re-mark.",
-                "Remove the criterion, since reasoning is too subjective for two assessors to mark reliably.",
+                "Remove the criterion, since reasoning is too subjective to mark.",
               ],
               answer: 2,
               feedback: [
@@ -3472,7 +3465,7 @@ Teams usually test a rubric by having two or three assessors mark the same handf
               prompt: "A learner in a scenario breaks the procedure, but the problem happens to resolve itself. How should a decision-quality rubric treat this?",
               options: [
                 "Judge the decision on what was known at the time, not the result.",
-                "Give full marks, because the result was good for everyone.",
+                "Give full marks, because the result was good for everyone involved.",
                 "Ignore the decision, because in the end nothing went wrong.",
                 "Give half marks as a fair compromise between the process and the result.",
               ],
@@ -3595,7 +3588,7 @@ Many teams treat assessment scenarios as products to maintain: they review optio
               prompt: "What does this most likely indicate?",
               options: [
                 "The learners are very well prepared, so nothing needs changing.",
-                "The options probably have giveaway cues or straw men; review and pilot them.",
+                "Giveaway cues or straw men; review the options and pilot them.",
                 "The decision should be made a critical gate so it counts for more.",
                 "The scenario should be made longer so that weaker learners stand out more clearly.",
               ],
@@ -3613,7 +3606,7 @@ Many teams treat assessment scenarios as products to maintain: they review optio
               prompt: "Why might a high-stakes assessment delay the full expert debrief until the assessment window closes?",
               options: [
                 "Because debriefs are not useful once an assessment is over.",
-                "To save the assessor time during the busy assessment window.",
+                "To save assessors from answering learners' questions during the window.",
                 "To stop learners from finding the path more difficult if they retake it next time.",
                 "To stop the best path spreading to learners who have not yet sat it.",
               ],
@@ -3651,7 +3644,7 @@ Many teams treat assessment scenarios as products to maintain: they review optio
             options: [
               "Score each decision and make the temperature check a critical gate.",
               "Award extra marks for noticing and binning the spoiled stock.",
-              "Remove the temperature check, since it did not affect the ending in this case.",
+              "Remove the temperature check, since it did not affect the ending.",
               "Keep outcome scoring; no harm was done, so the learner passes.",
             ],
             answer: 0,
@@ -3670,14 +3663,14 @@ Many teams treat assessment scenarios as products to maintain: they review optio
               "Learners can use the back button to try every option",
               "Each scored decision has realistic options based on interviews",
               "Long, complex text means learners with less fluent reading score lower regardless of their judgement",
-              "The best option is always the longest",
+              "Some learners choose a different path from the experts",
             ],
-            answers: [0, 2, 3],
+            answers: [0, 2],
             feedback: [
               "Yes: retrying lets learners game the path.",
               "No: options based on real mistakes support validity.",
               "Yes: the scores partly measure reading, not decision-making.",
-              "Yes: a giveaway cue lets learners score without judgement.",
+              "No: learners who choose differently from experts are what the assessment is meant to detect, so this is not a threat to validity.",
             ],
             explain: "Gaming, giveaway cues and irrelevant reading load all weaken what scores mean.",
           },
@@ -3844,7 +3837,7 @@ Designers usually playtest at least twice: a rough prototype to test the decisio
                 category: "Learning design",
               },
               {
-                text: "Learners skip the coaching notes because they appear in a long block of text",
+                text: "Learners read the coaching note but conclude the wrong rule from it",
                 category: "Learning design",
               },
             ],
@@ -3859,7 +3852,7 @@ Designers usually playtest at least twice: a rough prototype to test the decisio
                 "The designer should have explained it more clearly and earlier.",
                 "Nothing; helping the learner keeps the session moving and keeps the atmosphere friendly.",
                 "The designer should have ended the session and fixed the wording.",
-                "It hides the confusion the test should reveal; stay neutral and note it.",
+                "It hides the confusion the test should reveal; stay neutral.",
               ],
               answer: 3,
               feedback: [
@@ -4030,14 +4023,14 @@ Teams typically run a keyboard-only check and a screen reader check on each buil
               type: "multi",
               prompt: "Which design choices support UDL in a branching scenario? Select all that apply.",
               options: [
-                "A replay option after the debrief",
+                "Hiding the debrief until learners reach the best ending",
                 "Automatic advance to the next screen after five seconds",
                 "Text with optional audio narration",
                 "A history panel showing the path so far",
               ],
-              answers: [0, 2, 3],
+              answers: [2, 3],
               feedback: [
-                "Yes: replay supports exploration and review.",
+                "No: every learner needs the debrief; hiding it behind the best ending removes support from those who need it most.",
                 "No: automatic advance removes control of pace.",
                 "Yes: more than one means of representation.",
                 "Yes: it lets learners revisit and review.",
@@ -4337,7 +4330,7 @@ Scenarios age. Policies change, new mistakes appear, answers spread between coll
               options: [
                 "Celebrate: the scenario has clearly succeeded in teaching the decisions.",
                 "Remove the scenario from the course now that the answers are known.",
-                "Build new variations, draw them at random and review option statistics.",
+                "Build new variations, draw them at random, review statistics.",
                 "Add a timer so learners have less time to look up the answers.",
               ],
               answer: 2,
@@ -4382,7 +4375,7 @@ Scenarios age. Policies change, new mistakes appear, answers spread between coll
             type: "single",
             prompt: "In a think-aloud playtest, a participant asks you, \"Is this the right answer?\" What should you say?",
             options: [
-              "\"Yes, that's the best option, well spotted.\"",
+              "\"Yes, that's the best option. Well spotted, keep going.\"",
               "\"I can't say during the session. What are you thinking?\"",
               "\"Let me explain how the scenario works first, then you can decide.\"",
               "\"Most people get this one wrong, so take your time.\"",
@@ -4448,7 +4441,7 @@ Scenarios age. Policies change, new mistakes appear, answers spread between coll
           {
             type: "fill",
             prompt: "A short notice before a scenario telling learners which difficult topics it covers is called a content ____.",
-            accept: ["note", "warning", "notice"],
+            accept: ["note", "warning", "notice", "advisory"],
             explain: "Content notes prepare learners for difficult material and, with choice and support, make it safer to include.",
           },
           {
@@ -4478,7 +4471,7 @@ Your job is to design, script, prototype and playtest it. You will produce:
 1. A **design document**: the need analysis and format decision, target decisions and measurable outcomes, the decision inventory, and the structure rationale.
 2. A **flowchart and node table**, including state variables and a node budget.
 3. The **full script**: characters, dialogue, options, consequences, coaching notes, endings and debrief.
-4. A **playable prototype**, in Twine or any tool you can share, even a linked slide deck.
+4. A **playable prototype**, in Twine or any tool you can share that can hold a state variable. A linked slide deck can work only if you simulate state with a duplicate slide for each state value.
 5. A **scoring approach and decision-quality rubric** for the assessment version.
 6. **Playtest notes from at least two practitioners**, plus an accessibility check, a sensitivity review and a revision log.
 
@@ -4498,7 +4491,7 @@ If you cannot reach anyone with housing or contact-centre experience for intervi
       {
         id: "analyse-and-interview",
         title: "Analyse the need and interview practitioners",
-        description: "About 75 minutes. Check the fit of a scenario against the brief and decide what belongs in a job aid or outside training. Then interview at least two practitioners using story-based questions or the critical incident technique, collecting both effective and ineffective incidents.",
+        description: "About 180 minutes, including two interviews of up to an hour each. Check the fit of a scenario against the brief and decide what belongs in a job aid or outside training. Then interview at least two practitioners using story-based questions or the critical incident technique, collecting both effective and ineffective incidents.",
         checks: [
           "A format-fit table lists each part of the need with the chosen response and a one-sentence reason",
           "Interview notes contain at least four specific incidents, each with situation, action and result",
@@ -4538,7 +4531,7 @@ If you cannot reach anyone with housing or contact-centre experience for intervi
       {
         id: "build-prototype",
         title: "Build the playable prototype",
-        description: "About 60 minutes. Build the scenario in Twine or another tool you can share, then check every path, run your structure check for dead ends and broken links, and test the whole prototype using only the keyboard.",
+        description: "About 120 minutes. Build the scenario in Twine or another tool you can share, then check every path, run your structure check for dead ends and broken links, and test the whole prototype using only the keyboard.",
         checks: [
           "Every ending can be reached from the start, and no node leaves the player stuck",
           "All choices are reachable and usable from the keyboard and are labelled with their full words",
@@ -4558,7 +4551,7 @@ If you cannot reach anyone with housing or contact-centre experience for intervi
       {
         id: "playtest-and-revise",
         title: "Playtest, review and revise",
-        description: "About 75 minutes. Run think-aloud playtests with at least two practitioners, and ideally one person new to the role. Carry out a sensitivity review of characters, norms and language. Log every finding by type and severity, fix the most serious and record each change in a revision log.",
+        description: "About 180 minutes, including two playtests of 45 to 55 minutes each and the sensitivity review. Run think-aloud playtests with at least two practitioners, and ideally one person new to the role. Carry out a sensitivity review of characters, norms and language. Log every finding by type and severity, fix the most serious and record each change in a revision log.",
         checks: [
           "Playtest notes record what each participant noticed, missed and chose, not only their opinions",
           "The sensitivity review covers characters, names, norms, language, settings, consequences and distressing content",
@@ -4648,7 +4641,7 @@ If you cannot reach anyone with housing or contact-centre experience for intervi
         },
       },
     ],
-    estimatedMinutes: 495,
+    estimatedMinutes: 765,
     stretch: [
       "Write a variation set of three mini-scenarios on the vulnerability decision, for spaced practice in the weeks after induction",
       "Extend your findDeadEnds function to also report choices whose next node does not exist, and run it on your scenario",
@@ -4666,7 +4659,7 @@ If you cannot reach anyone with housing or contact-centre experience for intervi
         options: [
           "A branching scenario in which managers approve or reject expense claims",
           "A recall quiz on the limits, repeated every quarter until every manager passes it",
-          "Show the limits on the form and in a job aid; save scenarios for judgement calls",
+          "Put the limits on the form and a job aid; keep scenarios for judgement",
           "A short video explaining why the limits were set at those amounts",
         ],
         answer: 2,
@@ -4735,7 +4728,7 @@ If you cannot reach anyone with housing or contact-centre experience for intervi
           "A variation set of mini-scenarios on opening conversations",
           "A linear scenario with the same decisions in the same order",
           "A single mini-scenario about the moment he reveals the second debt",
-          "A branching scenario, with state carrying the opening forward",
+          "Branching, with state carrying the opening forward",
         ],
         answer: 3,
         feedback: [
@@ -4752,7 +4745,7 @@ If you cannot reach anyone with housing or contact-centre experience for intervi
         prompt: "Which revision applies consequence-driven feedback?",
         options: [
           "\"Wrong answer. Please try again, and think about what the customer told you.\"",
-          "\"Remember the allergy policy: always check the ingredients with the kitchen before you answer a customer.\"",
+          "\"Remember the allergy policy: check ingredients with the kitchen first.\"",
           "\"Ten minutes later, her partner waves you over: 'She says her lips feel tingly.'\" Then brief coaching.",
           "\"Incorrect, and in a real restaurant you would probably be dismissed for this.\"",
         ],
@@ -4773,7 +4766,7 @@ If you cannot reach anyone with housing or contact-centre experience for intervi
           "It is too short compared with the other options at that point.",
           "It names a course model, so learners can spot the keyword; write it as speech.",
           "It should be marked as a poor option, because models are too formal.",
-          "There is no problem; naming the model reminds learners of what the course taught them.",
+          "There is no problem; naming the model reminds learners of it.",
         ],
         answer: 1,
         feedback: [
@@ -4832,7 +4825,7 @@ If you cannot reach anyone with housing or contact-centre experience for intervi
         scenario: "In an assessment scenario for warehouse team leaders, two learners both score 7 out of 10. One of them let a forklift operator without a valid licence carry on working to meet a deadline.",
         prompt: "How should the scoring handle this?",
         options: [
-          "Make the licence check a critical gate, so that learner does not pass.",
+          "Make the licence check a critical gate, so that learner fails.",
           "Both pass, because their totals are equal and the scoring treats them the same.",
           "Average the two learners' scores and apply that to both of them.",
           "Score only the ending in future, since that is what matters most.",
@@ -4890,7 +4883,7 @@ If you cannot reach anyone with housing or contact-centre experience for intervi
         options: [
           "Keep the option as the only best answer, because it is the head office norm.",
           "Remove the decision from the scenario, since norms differ too much.",
-          "Make raising the concern before the decision the standard, by any route.",
+          "Reward raising it before the decision, by any route.",
           "Make every option equally correct to avoid offending anyone.",
         ],
         answer: 2,

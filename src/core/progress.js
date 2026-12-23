@@ -108,6 +108,12 @@ export function recommendCourses(catalog, state, limit = 3) {
 }
 
 /** Pathway progress using catalogue entries. */
+/** Audit item A-09: say plainly when a pathway's promise depends on unpublished courses. */
+export function pathwayAvailability(prog) {
+  const partial = prog.available < prog.total;
+  return { partial, label: partial ? `Partial: ${prog.available} of ${prog.total} courses published` : `All ${prog.total} courses published`, outcomeLabel: partial ? "When complete, this pathway aims for this outcome" : "Outcome" };
+}
+
 export function pathwayProgress(path, catalogById, state) {
   const steps = path.courses.map((id) => {
     const course = catalogById.get(id);
@@ -117,4 +123,16 @@ export function pathwayProgress(path, catalogById, state) {
   });
   const available = steps.filter((s) => s.published);
   return { steps, done: steps.filter((s) => s.done).length, total: steps.length, available: available.length, percent: available.length ? Math.round(available.reduce((s, x) => s + (x.done ? 100 : x.percent), 0) / available.length) : 0 };
+}
+
+/**
+ * Record a course as complete once every requirement is met. Finishing on one
+ * device what was started on another, or importing a backup, can meet the last
+ * requirement away from any page that checks, so course pages check too.
+ */
+export function noteCompletion(course, store) {
+  const c = store.get().courses[course.id];
+  if (c?.completedAt || !certificateStatus(course, c).eligible) return false;
+  store.markCourseComplete(course.id);
+  return true;
 }

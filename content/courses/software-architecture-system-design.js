@@ -3391,7 +3391,7 @@ WHERE event_id = :event AND seat = :seat
 -- 1 row updated: hold granted. 0 rows: someone else has it.
 \`\`\`
 
-The database's row-level atomicity enforces the correctness scenario. A cache or eventually consistent store would not. Here is the same logic as a small model with an injected clock, the kind of prototype that belongs in a design package:
+The database's row-level atomicity enforces the correctness scenario. A cache or eventually consistent store would not. Here is similar logic as a small model with an injected clock (the model also lets a buyer renew their own hold, which the SQL above refuses), the kind of prototype that belongs in a design package:
 
 \`\`\`javascript
 function makeSeats(clock, holdMs) {
@@ -3895,7 +3895,7 @@ Work through the course modules in order: the milestones line up with them. Keep
         prompt: "Complete the saga so compensations run in reverse order of the completed steps.",
         language: "javascript",
         code: "const log = [];\nconst done = [\n  { name: \"reserve\", compensate: () => log.push(\"release\") },\n  { name: \"charge\", compensate: () => log.push(\"refund\") },\n];\nfor (const step of done.____()) step.compensate();\nconsole.log(log.join(\", \"));",
-        accept: ["reverse", "slice().reverse"],
+        accept: ["reverse", "slice().reverse", "toReversed"],
         explain: "Undo the most recent step first: refund the charge, then release the reservation.",
       },
       {

@@ -13,6 +13,7 @@
  *     different" converges and cannot loop.
  *   - Unsynced changes are flagged in localStorage (per account) so they survive
  *     reloads, and are retried with backoff, on reconnect and on tab focus.
+ *   - A live listener that fails is restarted after the next successful sync.
  *
  * Backend interface (all async except subscribe):
  *   transact(uid, fn)        fn(remote|null) → { state } to write, or null to skip; resolves { rev, state, wrote }
@@ -38,11 +39,23 @@ export function hasNestedArray(v, inArray = false) {
 
 export const dirtyKey = (uid) => `${accountKey(uid)}:dirty`;
 export const linkedKey = (uid) => `${accountKey(uid)}:guest-linked`;
+/** When this device last finished a sync, so "Synced 2 h ago" survives a reload. */
+export const syncedAtKey = (uid) => `${accountKey(uid)}:synced-at`;
+
+const kb = (n) => `${Math.max(1, Math.round(n / 1000)).toLocaleString("en")} KB`;
+/** Why an account copy is too big, in terms a learner can act on. Notes are the only part that can be shortened. */
+export function tooLargeMessage(state) {
+  const total = byteLength(canonicalJSON(state));
+  const notes = byteLength(canonicalJSON(state.notes || {}));
+  const cards = byteLength(canonicalJSON(state.labs?.review?.cards || {}));
+  const parts = [`notes ${kb(notes)}`, cards > 20_000 ? `review questions ${kb(cards)}` : "", `everything else ${kb(total - notes - (cards > 20_000 ? cards : 0))}`].filter(Boolean).join(", ");
+  return `Your learning data is too large to sync: ${kb(total)}, and an account holds ${kb(MAX_DOC_BYTES)} (${parts}). Nothing is lost: it's all saved on this device. Export a copy, then shorten your longest notes to start syncing again.`;
+}
 
 /**
  * status: signed-out | loading | saving | synced | offline | error
  */
-export function createSyncEngine({ store, backend, storage = globalThis.localStorage, debounceMs = 1500, setTimer = setTimeout, clearTimer = clearTimeout, now = Date.now } = {}) {
+export function createSyncEngine({ store, backend, storage = globalThis.localStorage, debounceMs = 1500, setTimer = setTimeout, clearTimer = clearTimeout, now = Date.now, timeoutMs = 25_000 } = {}) {
   let uid = null;
   let status = "signed-out";
   let lastError = null;
@@ -53,7 +66,11 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
   let retryTimer = null;
   let retryDelay = 2000;
   let inflight = null;
+  let inflightUid = null;
   let again = false;
+  let wantLive = false; // the first load is done, so a listener should be running
+  let live = false;
+  let liveFailures = 0;
   let stopping = null; // the stop() in progress, shared by everyone who asks
   let localSeq = 0; // bumps on every local (non-sync) write
   const listeners = new Set();
@@ -79,7 +96,8 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
     if (!uid || store.isSyncWrite()) return;
     localSeq++;
     markDirty();
-    if (status !== "offline" && status !== "loading") status = "saving";
+    // A known problem stays on screen until a sync succeeds, instead of flickering on every edit.
+    if (status === "synced") status = "saving";
     schedulePush();
     emit();
   });
@@ -96,21 +114,57 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
     retryDelay = Math.min(retryDelay * 2, 60_000);
   }
 
+  /**
+   * A network that accepts a request and never answers must not leave "Syncing…"
+   * or "Signing out…" on screen for good. If the write does land later that is
+   * harmless: it was a merge, and the retry finds nothing left to send.
+   */
+  function withTimeout(promise) {
+    let timer;
+    const late = new Promise((_, reject) => (timer = setTimer(() => reject(Object.assign(new Error("Sync timed out"), { code: "deadline-exceeded" })), timeoutMs)));
+    return Promise.race([promise, late]).finally(() => clearTimer(timer));
+  }
+
+  function markSynced() {
+    status = "synced";
+    lastError = null;
+    lastSyncedAt = now();
+    set(syncedAtKey(uid), lastSyncedAt);
+  }
+
+  /** Follow the account's live updates. A listener that fails is dead, so it is replaced after the next good sync. */
+  function listen() {
+    const forUid = uid;
+    unsub?.();
+    live = true;
+    unsub = backend.subscribe(forUid, onRemote, (e) => {
+      if (uid !== forUid) return;
+      live = false;
+      status = isOfflineError(e) ? "offline" : "error";
+      lastError = status === "error" ? "Updates from your other devices stopped arriving. Your progress is saved on this device." : null;
+      retryDelay = Math.min(2000 * 2 ** liveFailures++, 60_000);
+      scheduleRetry();
+      emit();
+    });
+  }
+
   /** Push local changes (merged with the account copy). Safe to call any time. */
   function flush() {
     if (!uid) return Promise.resolve(info());
+    // Another account's sync is still finishing: this account's comes after it.
+    if (inflight && inflightUid !== uid) return inflight.then(flush, flush);
     if (inflight) {
       again = true;
       return inflight;
     }
     clearTimer(pushTimer);
-    const forUid = uid;
+    const forUid = (inflightUid = uid);
     inflight = (async () => {
       const seqAtStart = localSeq;
       const atStart = normalizeState(store.get());
       try {
         let deletedRemotely = false;
-        const result = await backend.transact(forUid, (remote) => {
+        const result = await withTimeout(backend.transact(forUid, (remote) => {
           if (!remote && lastRev > 0) {
             deletedRemotely = true;
             return null;
@@ -122,12 +176,10 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
           if (remote && sameState(merged, remote.state)) return null; // nothing new to write
           if (hasNestedArray(merged)) throw Object.assign(new Error("Some saved data can't be stored in your account (unsupported format). It's still saved on this device."), { code: "invalid-data" });
           if (byteLength(canonicalJSON(merged)) > MAX_DOC_BYTES) {
-            const err = new Error("Your learning data is too large to sync (notes over the 1 MB account limit). It's still saved on this device; export it to keep a copy.");
-            err.code = "too-large";
-            throw err;
+            throw Object.assign(new Error(tooLargeMessage(merged)), { code: "too-large" });
           }
           return { state: merged };
-        });
+        }));
         if (uid !== forUid) return info(); // signed out / switched meanwhile
         if (deletedRemotely) {
           handleRemoteDeletion();
@@ -139,11 +191,10 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
         if (!sameState(next, store.get())) store.replace(next, { fromSync: true });
         if (localSeq === seqAtStart) set(dirtyKey(forUid), null);
         else again = true;
-        status = "synced";
-        lastError = null;
-        lastSyncedAt = now();
+        markSynced();
         retryDelay = 2000;
         clearTimer(retryTimer);
+        if (wantLive && !live) listen();
       } catch (e) {
         if (uid !== forUid) return info();
         markDirty();
@@ -152,9 +203,9 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
           lastError = null;
         } else {
           status = "error";
-          lastError = e.code === "too-large" || e.code === "invalid-data" ? e.message : "Sync failed. Your progress is saved on this device. Retry to try again.";
+          lastError = e.code === "too-large" || e.code === "invalid-data" ? e.message : e.code === "permission-denied" || e.code === "unauthenticated" ? "Your account didn't accept the update. Your progress is saved on this device. Sign out and in again to reconnect." : "The sync didn't finish. Your progress is saved on this device, and we'll keep trying.";
         }
-        if (!["too-large", "invalid-data", "permission-denied"].includes(e.code)) scheduleRetry();
+        if (!["too-large", "invalid-data", "permission-denied", "unauthenticated"].includes(e.code)) scheduleRetry();
       } finally {
         inflight = null;
         emit();
@@ -172,6 +223,7 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
 
   function onRemote(doc, meta = {}) {
     if (!uid || meta.pending) return;
+    liveFailures = 0;
     if (!doc) {
       // The account document existed and is now gone: the account was deleted on
       // another device. Stop immediately and never write it back.
@@ -188,22 +240,24 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
       // This device holds something the account doesn't (e.g. offline edits): send it.
       markDirty();
       schedulePush(300);
-    } else if (!isDirty()) {
-      status = "synced";
-      lastSyncedAt = now();
-      lastError = null;
-    }
+    } else if (!isDirty()) markSynced();
     emit();
   }
 
-  function handleRemoteDeletion() {
-    const old = uid;
-    if (unsub) unsub();
+  /** Stop listening and cancel anything scheduled. */
+  function quiet() {
+    unsub?.();
     unsub = null;
+    live = wantLive = false;
     clearTimer(pushTimer);
     clearTimer(retryTimer);
-    set(dirtyKey(old), null);
-    set(linkedKey(old), null);
+  }
+  const forget = (old) => [dirtyKey, linkedKey, syncedAtKey].forEach((key) => set(key(old), null));
+
+  function handleRemoteDeletion() {
+    const old = uid;
+    quiet();
+    forget(old);
     uid = null;
     status = "signed-out";
     lastError = null;
@@ -219,6 +273,8 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
     onRemoteDeleted: (fn) => (onRemoteDeleted = fn),
     onChange: (fn) => (listeners.add(fn), () => listeners.delete(fn)),
     isDirty,
+    /** True when returning to the tab should trigger a sync: unsent changes, a failure, or a dead listener. */
+    needsRetry: () => !!uid && (isDirty() || status === "offline" || status === "error" || (wantLive && !live)),
 
     /**
      * Does this browser's guest bucket hold progress to move into `forUid`?
@@ -246,6 +302,9 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
       lastRev = 0;
       status = "loading";
       lastError = null;
+      lastSyncedAt = Number(get(syncedAtKey(forUid))) || 0;
+      live = wantLive = false;
+      liveFailures = 0;
       store.useBucket(accountKey(forUid));
       const guest = store.peekBucket(STORAGE_KEY);
       if (guest && hasProgress(guest)) {
@@ -262,19 +321,20 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
       markDirty(); // initial reconcile always runs
       await flush();
       if (uid !== forUid) return info();
-      unsub = backend.subscribe(forUid, onRemote, (e) => {
-        if (uid !== forUid) return;
-        status = isOfflineError(e) ? "offline" : "error";
-        lastError = status === "error" ? "Live updates stopped. Use Sync now to retry." : null;
-        emit();
-      });
+      wantLive = true;
+      listen();
       return info();
     },
 
     flush,
-    /** Manual "Sync now" / reconnect / tab focus. */
+    /** Manual "Retry now" / reconnect / tab focus. */
     retry() {
       retryDelay = 2000;
+      liveFailures = 0;
+      if (uid && status !== "loading" && status !== "saving") {
+        status = "saving";
+        emit();
+      }
       return flush();
     },
 
@@ -292,15 +352,15 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
       const old = uid;
       if (isDirty()) await flush();
       const unsynced = !!get(dirtyKey(old));
-      if (unsub) unsub();
-      unsub = null;
-      clearTimer(pushTimer);
-      clearTimer(retryTimer);
+      quiet();
       uid = null;
       status = "signed-out";
       lastError = null;
       store.useBucket(STORAGE_KEY);
-      if (clearCache && !unsynced) store.removeBucket(accountKey(old));
+      if (clearCache && !unsynced) {
+        store.removeBucket(accountKey(old));
+        set(syncedAtKey(old), null);
+      }
       emit();
       return { unsynced };
     },
@@ -309,13 +369,17 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
     async deleteRemote() {
       if (!uid) return;
       const old = uid;
-      if (unsub) unsub();
-      unsub = null;
-      clearTimer(pushTimer);
-      clearTimer(retryTimer);
-      await backend.remove(old);
-      set(dirtyKey(old), null);
-      set(linkedKey(old), null);
+      quiet();
+      try {
+        await backend.remove(old);
+      } catch (e) {
+        // Nothing was deleted, so carry on syncing as before.
+        wantLive = true;
+        listen();
+        if (isDirty()) schedulePush();
+        throw e;
+      }
+      forget(old);
       uid = null;
       status = "signed-out";
       store.useBucket(STORAGE_KEY);

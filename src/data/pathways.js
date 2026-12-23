@@ -1,6 +1,6 @@
 /*
  * Structured learning pathways. Courses that are still in development appear
- * in a pathway as "coming soon" steps; progress counts published steps only.
+ * in a pathway as stops you cannot take yet; progress counts published steps only.
  */
 export const PATHWAYS = [
   {
@@ -8,35 +8,35 @@ export const PATHWAYS = [
     title: "Become a Software Developer",
     tagline: "Programming foundations through to shipping tested, version-controlled software.",
     outcome: "You can design, build, test and publish small applications, and work in a team codebase.",
-    courses: ["programming-fundamentals", "javascript-fundamentals", "html-css-foundations", "git-and-github", "testing-debugging", "ai-assisted-development", "technical-documentation"],
+    courses: ["programming-fundamentals", "html-css-foundations", "javascript-fundamentals", "git-and-github", "testing-debugging", "ai-assisted-development", "technical-documentation"],
   },
   {
     id: "understand-ai",
     title: "Understand Artificial Intelligence",
     tagline: "What AI is, how language models work, and how to use them critically.",
     outcome: "You can explain how modern AI systems are built and evaluated, and use them with judgement.",
-    courses: ["intro-to-ai", "llms-explained", "prompt-engineering-fundamentals", "ai-safety-ethics", "generative-ai-fundamentals"],
+    courses: ["python-for-beginners", "intro-to-ai", "prompt-engineering-fundamentals", "llms-explained", "ai-safety-ethics", "generative-ai-fundamentals"],
   },
   {
     id: "first-app",
     title: "Build Your First App",
     tagline: "The shortest path from zero to a working, published web app.",
     outcome: "You have built and published a small interactive web application you understand.",
-    courses: ["html-css-foundations", "javascript-fundamentals", "git-and-github", "ai-assisted-development"],
+    courses: ["html-css-foundations", "programming-fundamentals", "javascript-fundamentals", "git-and-github", "ai-assisted-development"],
   },
   {
     id: "full-stack-web",
     title: "Learn Full-Stack Web Development",
     tagline: "Front end, back end, data and deployment — the whole web stack.",
     outcome: "You can build a web application with a database-backed API and deploy it.",
-    courses: ["html-css-foundations", "javascript-fundamentals", "databases-sql", "typescript-professional-development", "advanced-react-state-management", "backend-apis", "cybersecurity-fundamentals", "cloud-deployment"],
+    courses: ["html-css-foundations", "programming-fundamentals", "javascript-fundamentals", "git-and-github", "databases-sql", "typescript-professional-development", "advanced-react-state-management", "backend-apis", "cybersecurity-fundamentals", "cloud-deployment"],
   },
   {
     id: "cs-foundations",
     title: "Foundations of Computer Science",
     tagline: "The durable ideas that make you a stronger engineer in any language.",
     outcome: "You can reason about efficiency, data and security from first principles.",
-    courses: ["programming-fundamentals", "python-for-beginners", "algorithms-data-structures", "databases-sql", "cybersecurity-fundamentals", "cs-fundamentals", "computer-networks"],
+    courses: ["programming-fundamentals", "python-for-beginners", "cs-fundamentals", "algorithms-data-structures", "databases-sql", "cybersecurity-fundamentals", "computer-networks"],
   },
   {
     id: "educational-technology",
@@ -104,7 +104,28 @@ export const PATHWAYS = [
     title: "Become a Frontend Engineer",
     tagline: "Typed, accessible, fast interfaces built on a design system and well-placed state.",
     outcome: "You can design, build and audit a typed React application on a token-based design system that meets WCAG 2.2 AA and Core Web Vitals targets.",
-    courses: ["html-css-foundations", "javascript-fundamentals", "uiux-fundamentals", "typescript-professional-development", "uiux-design-systems", "advanced-react-state-management", "web-accessibility-performance"],
+    courses: ["html-css-foundations", "programming-fundamentals", "javascript-fundamentals", "uiux-fundamentals", "typescript-professional-development", "uiux-design-systems", "advanced-react-state-management", "web-accessibility-performance"],
+  },
+  {
+    id: "ai-engineer",
+    title: "Engineer AI Applications",
+    tagline: "From how language models work to retrieval, tools, agents and measuring whether any of it is right.",
+    outcome: "You can build an AI feature that retrieves its own evidence, calls tools safely, and is tested and monitored before anyone relies on it.",
+    courses: ["programming-fundamentals", "python-for-beginners", "intro-to-ai", "prompt-engineering-fundamentals", "llms-explained", "retrieval-augmented-generation", "model-context-protocol", "ai-agents-automation", "llm-evaluation-observability"],
+  },
+  {
+    id: "data-machine-learning",
+    title: "Work with Data and Machine Learning",
+    tagline: "Query it, explore it, move it reliably, then train models on it.",
+    outcome: "You can take a dataset from raw tables to an explored, well-engineered pipeline, and train and evaluate a model on it.",
+    courses: ["python-for-beginners", "databases-sql", "data-visualisation-eda", "data-engineering-fundamentals", "intro-to-ai", "machine-learning-engineering", "neural-networks-deep-learning"],
+  },
+  {
+    id: "security-practitioner",
+    title: "Defend Software and Systems",
+    tagline: "Defensive security: threat models, cryptography, secure code and incident response.",
+    outcome: "You can assess risk, choose cryptography sensibly, find and fix common weaknesses in code, and investigate an incident methodically.",
+    courses: ["cybersecurity-fundamentals", "python-for-beginners", "applied-cryptography-fundamentals", "programming-fundamentals", "javascript-fundamentals", "secure-software-development", "digital-forensics-incident-response"],
   },
 ];
 export const PATHWAY_BY_ID = new Map(PATHWAYS.map((p) => [p.id, p]));

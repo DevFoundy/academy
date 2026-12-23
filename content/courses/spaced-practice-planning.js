@@ -72,7 +72,22 @@ The capstone asks you to design, run and evaluate a spaced revision plan for a r
     {
       title: "Karpicke & Roediger (2007), Expanding retrieval practice promotes short-term retention",
       url: "https://doi.org/10.1037/0278-7393.33.4.704",
-      note: "Why the popular preference for expanding schedules is contested",
+      note: "A within-session study: expanding practice did better at a 10-minute test, equal spacing at a 2-day test",
+    },
+    {
+      title: "Latimier, Peyre & Ramus (2021), A meta-analytic review of the benefit of spacing out retrieval practice episodes on retention",
+      url: "https://doi.org/10.1007/s10648-020-09572-8",
+      note: "29 studies: spaced retrieval beat massed retrieval (g = 0.74), but expanding and uniform schedules did not reliably differ (g = 0.034)",
+    },
+    {
+      title: "Lindsey, Shroyer, Pashler & Mozer (2014), Improving students' long-term knowledge retention through personalized review",
+      url: "https://doi.org/10.1177/0956797613504302",
+      note: "A semester-long classroom test of personalised review against generic spaced and massed review",
+    },
+    {
+      title: "Anki manual: FSRS and desired retention",
+      url: "https://docs.ankiweb.net/deck-options.html#fsrs",
+      note: "Official documentation for a memory-model scheduler: describes software, not research on learning outcomes",
     },
     {
       title: "Kornell (2009), Optimising learning using flashcards: spacing is more effective than cramming",
@@ -277,16 +292,16 @@ Imagine Leon, a trainee pharmacy technician. He must learn 60 drug names and the
               prompt: "Which prediction best fits the evidence?",
               options: [
                 "Group A may match or beat Group B on the next-day test, but Group B should remember more a month later",
-                "There should be no difference on either test, because both groups studied for the same total time",
-                "Group B should do better on both tests, because spacing helps immediately as well as later",
-                "Group A should do better on both tests, because one long period of uninterrupted focus encodes the facts more deeply",
+                "Both groups should score about the same on both tests, the next-day test and the month-later one",
+                "Group B should do better on both tests, the next-day test as well as the one a month later",
+                "Group A should do better on both tests, the next-day test and the one a month later, after its single long session",
               ],
               answer: 0,
               feedback: [
                 "Correct: massing can look fine on an immediate test, and the advantage of spacing appears on delayed tests.",
-                "Equal total time is exactly the comparison in which spacing still wins on long-term retention.",
+                "Equal total time is exactly the comparison in which spacing still wins on long-term retention; the groups should differ a month later.",
                 "Spacing's advantage shows mainly on delayed tests. On an immediate test, massing can match or beat it.",
-                "Focus during a single session does not protect against forgetting over the following weeks.",
+                "A single long session can do well the next day, but focus in one session does not protect against forgetting over the following weeks.",
               ],
               explain: "The spacing effect concerns long-term retention with total time held equal. Immediate tests often hide it, which is why delayed tests are needed to see it.",
             },
@@ -425,17 +440,17 @@ Imagine Sofia, a first-year nursing student working through 50 anatomy flashcard
               scenario: "At a staff meeting, a teacher says: \"I've read that researchers still argue about why spacing works. Until they agree, I'll keep revising each topic only in the week it's taught.\"",
               prompt: "What is the best reply?",
               options: [
-                "She should choose the account of spacing she finds most convincing and design her revision only for that one",
+                "She should choose the account of spacing she finds most convincing, so her revision fits the true mechanism",
                 "The effect is well established even though its mechanism is debated, so she can plan spaced revisits now",
                 "Spacing is only established for adult learners, so whether it helps school revision is still an open question",
-                "She is right to wait, because an effect that researchers cannot yet explain may well disappear on closer study",
+                "She is right to wait until researchers can explain the effect, which may well disappear under closer study",
               ],
               answer: 1,
               feedback: [
-                "The accounts mostly point the same way. Designing for only one would throw away useful options.",
+                "The accounts mostly point the same way, and the mechanism is still debated. Designing for only one would throw away useful options.",
                 "Correct: whether spacing works and why it works are separate questions. The first is well answered.",
                 "Nothing in the evidence reviewed here limits the effect to adults.",
-                "Many robust effects were used long before they were explained. The spacing effect has been replicated many times.",
+                "Whether spacing works and why it works are separate questions. The effect has been replicated many times, even though its mechanism is debated.",
               ],
               explain: "The spacing effect is Established. Its mechanism is Contested. Planning decisions can rest on the effect while the explanation is debated.",
             },
@@ -564,9 +579,9 @@ Imagine Dev, a part-time student with two deadlines on the same statistics conte
               scenario: "Maya has a certification exam in six months. Her plan is to review every topic daily for the first week after learning it, then stop until the final week before the exam.",
               prompt: "Which change best fits the evidence on gaps and retention intervals?",
               options: [
-                "Move all the reviews into the final week, where they are closest to the exam and will be freshest on the day",
-                "Keep the plan, because the first week of daily review will hold everything for six months",
-                "Review every topic every day for the whole six months, so that no gap is ever long enough to forget",
+                "Move all the reviews into the final week, so every topic is close to the exam and will be freshest on the day",
+                "The first week of daily review will hold everything Maya needs for the full six months",
+                "Review every topic every day for the whole six months, so no gap is ever long enough to forget",
                 "Spread reviews across the six months with gaps of weeks, so no topic goes untouched for most of the period",
               ],
               answer: 3,
@@ -633,6 +648,7 @@ Imagine Dev, a part-time student with two deadlines on the same statistics conte
               "Deficient processing of massed repetitions",
               "Matching each session to the learner's preferred learning style",
               "Encoding variability",
+              "Spaced learners simply spend more total time studying",
             ],
             answers: [0, 1, 3],
             feedback: [
@@ -640,6 +656,7 @@ Imagine Dev, a part-time student with two deadlines on the same statistics conte
               "Correct: back-to-back repetitions get less attention.",
               "Learning-style matching is not an account of spacing, and the meshing hypothesis behind it is unsupported.",
               "Correct: varied contexts add more retrieval cues.",
+              "The spacing effect holds with total time held equal, so extra time is not an account of it.",
             ],
             explain: "Study-phase retrieval, encoding variability and deficient processing, along with consolidation, are the main candidate mechanisms. None has clearly won.",
           },
@@ -649,9 +666,9 @@ Imagine Dev, a part-time student with two deadlines on the same statistics conte
             prompt: "What is the most accurate response?",
             options: [
               "Monday's quiz measured short-term access; a test weeks later would show whether cramming worked for retention",
-              "He should cram more often, because cramming new material every week is the same thing as spacing it",
-              "His score is too high to be genuine after one evening, so the quiz result should be ignored",
-              "He is right, because a near-perfect score the next day is strong evidence that the dates have been learned",
+              "Cramming a new set of dates once every week is the same thing as spacing out his study",
+              "His score is too high to be genuine after one evening, so his quiz result should be ignored",
+              "He is right, so his near-perfect score the next day shows that the dates have been learned",
             ],
             answer: 0,
             feedback: [
@@ -737,11 +754,15 @@ There is also a practical reason. If you are learning thousands of items, you ca
 
 ## What a direct comparison found
 
-Karpicke and Roediger (2007) compared expanding and equally spaced retrieval practice directly. The title of their paper summarises the result: expanding retrieval practice promoted short-term retention, but equally spaced retrieval enhanced long-term retention.
+Karpicke and Roediger (2007) compared the two directly with vocabulary word pairs, all within one learning session: expanding items were tested after 1, 5 and 9 other trials, equally spaced items after 5, 5 and 5. Expanding did better on a final test 10 minutes later; equal spacing did better two days later. So "long-term" in the paper's title means two days, and the gaps were a few items, not days.
 
 One plausible reading, consistent with the study-phase retrieval account from Module 1, is that the first review in an expanding schedule comes very soon, when retrieval is easy and adds little. In a uniform schedule the first retrieval comes later and takes more effort.
 
-That does not prove uniform schedules are always better. Results like this depend on details such as the length of the first gap and when retention is measured. What it does show is that the popular belief that expanding schedules are clearly superior did not hold up in a direct test. The question is therefore **contested**.
+## What a meta-analysis found
+
+Latimier, Peyre and Ramus (2021) pooled 29 studies. Spacing retrieval out beat massing it by a large margin (effect size g = 0.74), but expanding and uniform schedules did not differ significantly (g = 0.034, close to zero). Expanding did relatively better when items were tested more times.
+
+So neither shape is shown to be better, and few studies use the day- and week-scale gaps of real revision plans. The popular belief that expanding schedules are clearly superior has not held up: the question is **contested**.
 
 ## What matters more than the shape
 
@@ -763,25 +784,25 @@ Imagine Hana, a law student who needs to retain 120 case names for exams 70 days
 
 1. **Same horizon.** Both plans finish with a review a couple of weeks before the exam, which suits a retention interval of weeks.
 2. **Cost.** The expanding plan uses one extra review per card, 120 extra retrievals, mostly in the first days, when recall is easiest.
-3. **Evidence.** Hana cannot claim either shape is proven better for long-term retention. Given Karpicke and Roediger (2007), the uniform plan is at least as defensible.
-4. **Decision.** She chooses the uniform plan because it spreads the work evenly and avoids a day-1 review that would be very easy. Any card she misses goes on a short list that she reviews again a few days later, whatever the plan says.
+3. **Evidence.** Neither shape is shown to be better at the scale of her plan. Karpicke and Roediger's (2007) gaps were within one session, and a meta-analysis found no reliable overall difference (Latimier et al., 2021).
+4. **Decision.** She chooses the uniform plan for workload reasons: it spreads the work evenly and avoids a day-1 review that would be very easy. Any card she misses goes on a short list that she reviews again a few days later, whatever the plan says.
 
 ## Real-world applications
 
 - **Large flashcard decks:** Software uses growing intervals mainly to keep daily reviews manageable.
-- **Classroom revisits:** A teacher who returns to each unit every three weeks has a uniform schedule that is easy to timetable and is well supported.
+- **Classroom revisits:** A teacher who returns to each unit every three weeks has a uniform schedule that is easy to timetable and keeps the benefit of spacing.
 - **Workplace refreshers:** Quarterly refreshers on the same procedures form a simple uniform plan.
 
 ## Common misconceptions
 
-- **"Expanding schedules are proven best."** A direct comparison found equal spacing better for long-term retention.
-- **"So expanding schedules are useless."** They helped short-term retention and are efficient for big collections. The research does not condemn them.
+- **"Expanding schedules are proven best."** A direct comparison favoured equal spacing at a two-day test, and a meta-analysis found no reliable overall difference.
+- **"So expanding schedules are useless."** They did better at a 10-minute test, may do relatively better when items are tested many times, and are efficient for big collections. The research does not condemn them.
 - **"The shape is the most important decision."** The scale of the gaps, retrieval and feedback matter at least as much.
 
 ## How strong is the evidence?
 
-- **Established**: Spaced practice beats massed practice, whichever shape you use (Cepeda et al., 2006).
-- **Contested**: Whether expanding schedules beat uniform ones. Karpicke and Roediger (2007) found that expanding practice helped short-term retention and equal spacing helped long-term retention, and the answer may depend on details.
+- **Established**: Spaced practice beats massed practice, whichever shape you use (Cepeda et al., 2006), and this holds for spaced retrieval practice (Latimier et al., 2021).
+- **Contested**: Whether expanding schedules beat uniform ones. Within one session, Karpicke and Roediger (2007) found expanding practice better at 10 minutes and equal spacing better at two days. A meta-analysis of 29 studies found no significant overall difference (Latimier et al., 2021).
 - **Unsupported**: The claim that one particular sequence, such as 1, 3, 7 and 14 days, is scientifically optimal for everyone.`,
           keyTerms: [
             {
@@ -832,16 +853,16 @@ Imagine Hana, a law student who needs to retain 120 case names for exams 70 days
               scenario: "A colleague designing a revision programme says: \"Expanding intervals are scientifically proven to be best for long-term memory, so every student will use 1, 3, 7 and 14 days.\"",
               prompt: "What is the most accurate reply?",
               options: [
-                "The shape is contested: a direct comparison favoured equal gaps for long-term retention, so no sequence should be imposed as proven",
-                "Neither schedule matters, because spacing has no reliable effect on long-term retention once total time is equal",
+                "The shape is contested: the evidence does not show expanding gaps are better, so no sequence should be imposed as proven",
+                "Once total time is held equal, spacing has no reliable effect on retention, so neither schedule matters",
                 "He is right; expanding schedules have been shown to beat uniform ones for long-term retention, so 1, 3, 7 and 14 days is sound",
                 "He is wrong; uniform schedules are proven best in all situations, so every student should use equal gaps instead",
               ],
               answer: 0,
               feedback: [
-                "Correct: Karpicke and Roediger (2007) found expanding better short-term and equal spacing better long-term, so the claim of proven superiority fails.",
-                "The spacing effect is well established. Only the shape of the schedule is in doubt.",
-                "This is the claim the direct comparison did not support for long-term retention.",
+                "Correct: a within-session comparison favoured equal gaps at two days (Karpicke & Roediger, 2007), and a meta-analysis found no reliable overall difference (Latimier et al., 2021), so the claim of proven superiority fails.",
+                "The spacing effect is well established with total time held equal. Only the shape of the schedule is in doubt.",
+                "Neither the direct comparison nor the meta-analysis supports this claim.",
                 "One study does not prove uniform schedules best everywhere. The honest label is contested.",
               ],
               explain: "The expanding-versus-uniform question is Contested. Choose gaps that fit the retention interval, make every review a retrieval, and don't oversell any one sequence.",
@@ -867,7 +888,7 @@ Imagine Hana, a law student who needs to retain 120 case names for exams 70 days
           ],
           takeaways: [
             "Uniform and expanding schedules both beat massing; which shape is better is contested.",
-            "A direct comparison found expanding better short-term and equal spacing better long-term.",
+            "Within one session, expanding did better at 10 minutes and equal spacing at two days; a meta-analysis found no reliable overall difference.",
             "Growing gaps are a good way to manage workload in large collections.",
           ],
         },
@@ -952,7 +973,7 @@ The exercise asks you to turn the rules into a function.
 ## How strong is the evidence?
 
 - **Established**: Retrieval with feedback, spaced over time, improves long-term retention (Cepeda et al., 2006; Rowland, 2014). The Leitner system is built from these ingredients.
-- **Contested**: Whether its growing gaps are better than equal ones. The box gaps are conventions, not research results, and the expanding shape is contested (Karpicke & Roediger, 2007).
+- **Contested**: Whether its growing gaps are better than equal ones. The box gaps are conventions, not research results, and the expanding shape is contested (Karpicke & Roediger, 2007; Latimier et al., 2021).
 - **Unsupported**: Claims that the Leitner system is proven to be the best way to schedule flashcards. Its box gaps are conventions, and the expanding shape it uses is itself contested.`,
           keyTerms: [
             {
@@ -1050,14 +1071,14 @@ Example: \`reviewCard({ box: 3 }, true, 10)\` returns \`{ box: 4, nextReview: 18
               scenario: "A learner using Leitner boxes moves a card up whenever the answer \"looks right\" after she turns it over, even if she could not say it beforehand.",
               prompt: "What is the most likely consequence?",
               options: [
-                "Her cards will all end up in box 1, because the rules send back any card that was not answered first time",
-                "Cards will come back far too often, wasting review time on items she can already answer from memory",
+                "Most of her cards will soon pile up in box 1, and she will end up reviewing them every single day",
+                "Cards will come back far too often, so she will waste review time on items she can already answer",
                 "Cards reach long gaps before she can truly recall them, so many are forgotten between reviews",
-                "Nothing changes, because seeing the answer and judging it correct is as good as recalling it unaided",
+                "Her results will be the same as if she had recalled every answer unaided before turning the card",
               ],
               answer: 2,
               feedback: [
-                "Cards only return to box 1 when marked wrong, and she is marking them right.",
+                "Cards only return to box 1 when marked wrong, and she is marking them right, so they move up too fast, not down.",
                 "The opposite happens: cards are promoted too readily, so they come back too rarely.",
                 "Correct: counting recognition as recall promotes cards too fast, so they reach gaps their memory can't survive.",
                 "Recognising an answer is much easier than producing it, and it builds less durable memory.",
@@ -1096,6 +1117,12 @@ Growth is usually by multiplication, so intervals stretch quickly for items you 
 
 [SuperMemo](https://en.wikipedia.org/wiki/SuperMemo), an early spaced repetition program, used an algorithm known as SM-2 in which each item also has its own **ease** value. Your ratings nudge it up or down over time, so an item you often find hard grows its interval more slowly than one you find easy. Many later tools have built on this style of rule. The details vary between programs, and this course does not rely on any program's actual settings.
 
+## Memory-model schedulers: FSRS and desired retention
+
+Newer schedulers model memory more directly. The best known is **FSRS** (Free Spaced Repetition Scheduler), an alternative to the SM-2-style scheduler in the flashcard program Anki, described in the [Anki manual's FSRS section](https://docs.ankiweb.net/deck-options.html#fsrs). For each card it estimates **retrievability** (the chance you could recall it now), **stability** (roughly how many days until that chance falls to 90%) and **difficulty**.
+
+You choose a **desired retention**, and the scheduler brings each card back when predicted recall falls to that level. Anki's default is 90%. Raising it gives shorter intervals and more reviews, steeply so near 100%; lowering it means fewer reviews and more forgetting. This describes software, not a research finding about learning.
+
 ## The rules for this lesson
 
 To see the logic, the exercise uses simplified rules invented for teaching. They are **not** SM-2's real rules, and there is no ease value.
@@ -1133,24 +1160,19 @@ Software scales to thousands of items, focuses time on hard ones, and takes sche
 - **It depends on your ratings.** Bjork, Dunlosky and Kornell (2013) describe how learners often misjudge their own learning, for example by mistaking fluency for memory.
 - **New items create future work.** Adding many cards a day builds a review load that keeps growing for weeks.
 
-## Real-world applications
-
-- **Self-study:** Medical and language students use large decks where software decides what comes up each day.
-- **Workplace:** Microlearning tools send staff short questions, bringing back the ones they miss sooner.
-- **Classroom:** A teacher's quiz bank brings back sooner the questions most of the class got wrong.
-
 ## Common misconceptions
 
 - **"The algorithm knows what I remember."** It estimates from your answers and ratings. Inaccurate ratings give inaccurate schedules.
-- **"Adaptive must beat a simple plan."** That depends on the material and the learner. A well-spaced fixed plan with honest retrieval is a strong baseline.
+- **"Adaptive must beat a simple plan."** It can: in one classroom study, personalised review beat a generic spaced schedule (Lindsey et al., 2014). But such tests are few, and the result depends on the model, the material and the learner. A well-spaced fixed plan with honest retrieval is a strong baseline.
 - **"More cards means more learning."** Every new card adds future reviews, and an overloaded plan tends to be abandoned.
 
 ## How strong is the evidence?
 
 - **Established**: Spaced retrieval with feedback improves long-term retention (Cepeda et al., 2006; Rowland, 2014; Dunlosky et al., 2013).
 - **Established**: Learners' judgements of their own learning are often inaccurate (Bjork et al., 2013), which limits any schedule driven by self-ratings.
-- **Contested**: Whether the expanding intervals most algorithms produce beat equal spacing; a direct comparison found equal spacing better for long-term retention (Karpicke & Roediger, 2007).
-- Whether a particular algorithm beats a simple, well-spaced fixed schedule for a given learner hasn't been tested directly. Treating a fixed plan with honest retrieval as a strong baseline is reasoned advice, not a tested finding.`,
+- **Contested**: Whether the expanding intervals most algorithms produce beat equal spacing. A within-session study favoured equal spacing at a two-day test (Karpicke & Roediger, 2007), and a meta-analysis found no significant overall difference (Latimier et al., 2021).
+- **Contested**: How much adaptive scheduling adds over a good fixed spaced plan. In a semester-long middle-school language course, personalised review beat a generic spaced schedule by about 10% and massed review by about 16.5% on a cumulative exam (Lindsey et al., 2014). Such classroom tests are few and depend on the model and the learners.
+- FSRS and desired retention describe how one family of software schedules reviews. They are design choices, not research findings about learning.`,
           keyTerms: [
             {
               term: "Spaced repetition software",
@@ -1264,6 +1286,24 @@ Examples: \`nextInterval(10, "hard")\` returns 12. \`nextInterval(0, "easy")\` r
               ],
               explain: "Algorithmic schedules respond to the cards you add. Controlling the intake of new items is the main lever on future workload.",
             },
+            {
+              type: "single",
+              prompt: "A learner using an FSRS scheduler raises her desired retention from 90% to 97%. What should she expect?",
+              options: [
+                "Longer intervals between reviews and a lighter daily load",
+                "Shorter intervals and many more reviews each day",
+                "Roughly the same daily workload as at a 90% target",
+                "Fewer reviews and early retirement of well-known cards",
+              ],
+              answer: 1,
+              feedback: [
+                "A higher target means reviewing before predicted recall drops far, so intervals get shorter and the daily load rises.",
+                "Correct: a higher target means shorter intervals, and the workload climbs steeply as it nears 100%.",
+                "The target sets the intervals, so changing it changes how many reviews fall due each day.",
+                "Desired retention doesn't retire cards. A higher target brings every card back sooner.",
+              ],
+              explain: "Desired retention is a workload trade-off: a higher target means shorter intervals and more reviews, a lower one means fewer reviews and more forgetting. It is a software setting, not a research finding about learning.",
+            },
           ],
           takeaways: [
             "Spaced repetition software grows each item's interval by multiplying it, faster for easier ratings, and resets it after a miss.",
@@ -1277,21 +1317,21 @@ Examples: \`nextInterval(10, "hard")\` returns 12. \`nextInterval(0, "easy")\` r
         questions: [
           {
             type: "single",
-            prompt: "What did Karpicke and Roediger (2007) find when they compared expanding and equally spaced retrieval practice?",
+            prompt: "What did Karpicke and Roediger (2007) find when they compared expanding and equally spaced retrieval practice within one session?",
             options: [
-              "Equal spacing was better at every retention interval, both shortly after practice and much later on",
-              "There was no difference at any retention interval, so the schedule's shape did not matter",
-              "Expanding practice was better at every retention interval, short-term and long-term alike",
-              "Expanding practice helped short-term retention, while equal spacing helped long-term retention",
+              "Equal spacing did better on both the 10-minute and the two-day final tests",
+              "There was no difference between the schedules on either of the final tests",
+              "Expanding practice did better on both the 10-minute and the two-day final tests",
+              "Expanding did better at the 10-minute test, equal spacing at the two-day test",
             ],
             answer: 3,
             feedback: [
-              "The study found an advantage for expanding practice in the short term, so 'every interval' is too strong.",
-              "The study did find differences, in opposite directions at different retention intervals.",
-              "That is the popular belief the study did not support for long-term retention.",
-              "Correct: this is the result summarised in the paper's title, and why the expanding-versus-uniform question is contested.",
+              "Expanding practice did better on the 10-minute test, so 'both tests' is too strong.",
+              "The study did find differences, in opposite directions on the two tests.",
+              "That is the popular belief. The study did not support it at two days.",
+              "Correct: this is the result in the paper's title. 'Long-term' there means two days, with gaps of a few items.",
             ],
-            explain: "The finding reverses the popular assumption for long-term retention, which is why the shape of a schedule is labelled contested.",
+            explain: "The study reversed the popular assumption at a two-day test. Its gaps were within one session, so it cannot settle day- or week-scale plans, and a later meta-analysis found no significant overall difference (Latimier et al., 2021). The shape of a schedule is therefore labelled contested.",
           },
           {
             type: "scenario",
@@ -1353,15 +1393,15 @@ Examples: \`nextInterval(10, "hard")\` returns 12. \`nextInterval(0, "easy")\` r
             scenario: "A head of department wants every class to revisit each unit every three weeks. A colleague objects that \"research shows expanding schedules are better, so equal gaps are wrong\".",
             prompt: "Which response is most accurate?",
             options: [
-              "The colleague is right: research shows expanding gaps beat equal ones, so the department should switch to expanding revisits",
+              "The colleague is right that research shows expanding gaps beat equal ones, so every class should switch over to them",
               "Equal gaps have now been proven best for every kind of material, so expanding schedules should be banned across the department",
-              "Equal gaps are well supported; expanding versus uniform is contested, and a direct comparison favoured equal gaps long-term",
-              "It doesn't matter, because only the total teaching time given to each unit affects how much is retained",
+              "Equal gaps are well supported; expanding versus uniform is contested, with no reliable overall difference found",
+              "Only total teaching time per unit affects retention, so a three-week gap makes no difference",
             ],
             answer: 2,
             feedback: [
-              "The research does not show expanding schedules are better for long-term retention.",
-              "One comparison favouring equal spacing does not make expanding schedules wrong. The honest label is contested.",
+              "The research does not show expanding schedules are better; a meta-analysis found no reliable overall difference.",
+              "One comparison favouring equal spacing at two days does not make expanding schedules wrong. The honest label is contested.",
               "Correct: a three-week uniform cycle is easy to timetable and has good support.",
               "Timing matters with total time held equal; that is the spacing effect.",
             ],
@@ -1532,14 +1572,14 @@ Examples:
               scenario: "Omar counts back from an exam using the gaps he planned and finds that his two earliest reviews would fall before today.",
               prompt: "What does this tell him, and what is a sensible response?",
               options: [
-                "Spacing is now pointless because the plan cannot fit, so he should cram everything on the night before the exam",
-                "He should do all the missing reviews today to catch up, so that the rest of the plan can stay exactly as it was",
-                "The calculation must be wrong, because a plan counted back from the exam always fits between today and the test",
+                "Spacing is now pointless for him, so he should abandon the plan and cram every topic on the night before the exam",
+                "He should do every missing review today in one long sitting and then carry on with the rest of the plan unchanged",
+                "He has made an arithmetic slip somewhere and should recount until the full plan fits between today and the exam",
                 "He started too late for that plan; he should drop a review or shorten some gaps, accepting a smaller benefit",
               ],
               answer: 3,
               feedback: [
-                "A few well-spaced retrieval sessions still beat a single cram.",
+                "A few well-spaced retrieval sessions still beat a single cram, even when the full plan cannot fit.",
                 "Several reviews on one day is massing, which wastes most of their value.",
                 "Plans can easily fail to fit when the start is late; that is useful information, not an error.",
                 "Correct: the arithmetic reveals the trade-off. Fewer or tighter reviews are a reasonable, honest adjustment.",
@@ -1656,9 +1696,9 @@ console.log("Over budget on day(s): " + overBudget.join(", "));`,
               scenario: "Ella plans each evening as a mix: 15 minutes of Spanish vocabulary, 15 of chemistry calculations, 15 of history essay planning, then round again. She tells a friend this is interleaving and will boost her results.",
               prompt: "What is the most accurate evaluation?",
               options: [
-                "She should do each subject in one long block per week instead, because blocking is always better for building skills",
+                "She should do each subject in one long block per week instead, with no switching between subjects in an evening",
                 "She is right: any mixing of material produces the interleaving benefit, whether or not the subjects are related",
-                "Mixing subjects in one evening is harmful, because spacing only works across months and short gaps cause confusion",
+                "Switching between subjects in one evening will confuse her and weaken her memory of each of the three subjects",
                 "The rotation spaces each subject, but interleaving research mixed similar categories within one subject, not unrelated subjects",
               ],
               answer: 3,
@@ -1674,10 +1714,10 @@ console.log("Over budget on day(s): " + overBudget.join(", "));`,
               type: "single",
               prompt: "Your budget is three sessions a day, and Thursday now has five reviews. Which fix best fits the evidence?",
               options: [
-                "Do all five on Thursday and skip Friday, so the week's number of sessions is unchanged",
-                "Delete the two hardest reviews, since those are the ones most likely to be failed on the day anyway",
+                "Do all five on Thursday as planned and then take the whole of Friday off",
+                "Delete the two hardest of Thursday's reviews and leave the other three exactly where they are",
                 "Move two reviews to Friday or Saturday, shifting those topics' later reviews along with them",
-                "Move two reviews to Tuesday, so they are done early and those topics are covered before Thursday arrives",
+                "Move two of Thursday's reviews forward to Tuesday and keep the other three on Thursday as planned",
               ],
               answer: 2,
               feedback: [
@@ -1811,7 +1851,7 @@ She plans three sessions a week apart for all three kinds of material. Only the 
               options: [
                 "Ask new explain-and-apply questions at each revisit, such as how a plant responds to changes in light or carbon dioxide",
                 "Ask the same definition question more often, every week instead of every two weeks, until the wording is automatic",
-                "Give students the definition on a card to reread before each lesson, so the key terms stay in front of them",
+                "Give students the definition on a card and have them reread it at the start of every lesson",
                 "Stop spacing photosynthesis and reteach it as a single block just before the exam, when it will be freshest in their minds",
               ],
               answer: 0,
@@ -1867,13 +1907,13 @@ She plans three sessions a week apart for all three kinds of material. Only the 
           },
           {
             type: "scenario",
-            scenario: "Sam's revision plan has six reviews on Wednesday, but his budget is three a day. Tuesday is empty and Thursday has two.",
+            scenario: "Sam's revision plan has six reviews on Wednesday, but his budget is three a day. Tuesday is empty, Thursday has two and Friday has one.",
             prompt: "Which adjustment best fits the evidence?",
             options: [
-              "Move three reviews to Tuesday, so they are done early and Wednesday drops back within budget",
-              "Keep all six on Wednesday, since total time is what matters and the gaps all stay as planned",
-              "Move one review to Thursday and two to Friday, shifting those topics' later reviews along with them",
-              "Delete three reviews from Wednesday, so the day fits the budget without moving anything else",
+              "Move three of Wednesday's reviews forward to Tuesday and do them one day earlier than planned",
+              "Keep all six reviews on Wednesday and leave every gap in the plan just the way it was set",
+              "Move one review to Thursday and two to Friday, and shift their later reviews to match",
+              "Delete three of Wednesday's reviews and leave the rest of the plan just the way it stands",
             ],
             answer: 2,
             feedback: [
@@ -1892,6 +1932,7 @@ She plans three sessions a week apart for all three kinds of material. Only the 
               "Applying the idea to a new case, such as why booster doses are given",
               "Comparing vaccination with natural infection in a short written answer",
               "Rereading the same textbook paragraph at each revisit until it feels clear and familiar",
+              "Answering the same five recall questions, word for word, at every revisit",
             ],
             answers: [0, 1, 2],
             feedback: [
@@ -1899,6 +1940,7 @@ She plans three sessions a week apart for all three kinds of material. Only the 
               "Correct: applying the idea to a new case builds understanding beyond one answer's wording.",
               "Correct: comparison requires retrieving and relating ideas.",
               "Rereading involves no retrieval and tends to create a feeling of familiarity rather than understanding.",
+              "Identical questions can be learned as answers to those questions. Fresh questions each time test the concept itself.",
             ],
             explain: "Spaced revisits to concepts should demand explanation, application or comparison, with fresh questions each time.",
           },
@@ -1927,14 +1969,14 @@ She plans three sessions a week apart for all three kinds of material. Only the 
             options: [
               "The leaflet is right: research shows that mixing any subjects improves learning, however unrelated they are to each other",
               "The studies mixed similar problem types within one subject, and benefits varied; they did not test unrelated subjects",
-              "The leaflet is wrong because spacing only works for vocabulary, so swapping between maths, French and geography cannot help",
-              "The leaflet is wrong because interleaving has never been shown to work, in maths or in any other subject",
+              "Spacing and interleaving only help with learning vocabulary, so swapping between maths, French and geography cannot help",
+              "Interleaving has never been shown to work in any subject, so this leaflet's advice cannot be right",
             ],
             answer: 1,
             feedback: [
               "The research does not show that; Brunmair and Richter (2019) found the benefit depends on the material.",
               "Correct: the leaflet stretches findings about mixing similar maths problems to unrelated subjects.",
-              "Spacing applies beyond vocabulary, and the issue here is interleaving, not spacing.",
+              "Spacing applies well beyond vocabulary, and interleaving has been shown to help with similar types of maths problems.",
               "Interleaving has been shown to help with similar, confusable categories, such as types of maths problems.",
             ],
             explain: "Rotate subjects across days for spacing; save interleaving for similar problem types within a subject.",
@@ -2057,14 +2099,14 @@ He keeps a bank of questions for each unit, with several versions of each. When 
                 "Make the end-of-unit tests harder and higher-stakes, so students study more thoroughly before each one",
                 "Reteach all six units in the final fortnight before the summer exam, so every unit is fresh on the day",
                 "Add earlier-unit questions to regular low-stakes quizzes, so each unit is retrieved weeks and months after teaching",
-                "Move each end-of-unit test to the day after the unit finishes, while the material is at its freshest and easiest to recall",
+                "Move each end-of-unit test to the day after the unit finishes, so students sit it while the material is at its freshest",
               ],
               answer: 2,
               feedback: [
                 "Harder unit tests may increase cramming before them but do not bring units back later.",
                 "Reteaching everything at the end is massed, and it is rereading rather than retrieval.",
                 "Correct: cumulative low-stakes quizzes turn a block design into spaced retrieval.",
-                "Testing even sooner measures performance at its peak and adds no spacing.",
+                "A test straight after the unit is easy because the material is fresh, but it adds no spaced retrieval weeks or months later.",
               ],
               explain: "The block design never brings units back. Cumulative quizzes add spaced retrieval of earlier units within normal lesson time.",
             },
@@ -2199,7 +2241,7 @@ Weaker answers draw every question from last lesson, use the same wording each t
                 "Draw the starter questions from several points in time, such as last lesson, last week, last month and last term",
                 "Add more questions on the previous lesson, so pupils practise it more thoroughly before the class moves on to new work",
                 "Stop the starters and use the time saved for one longer revision lesson at the end of term, covering all the work",
-                "Let pupils use their notes during the starter, so that scores stay high and their confidence keeps building",
+                "Let pupils use their notes during the starter and praise every correct answer they give",
               ],
               answer: 0,
               feedback: [
@@ -2361,8 +2403,8 @@ The total is about 125 minutes, less than the original three hours. Staff who mi
               prompt: "What can Baldwin and Ford (1988) and Blume et al. (2010) tell you about spaced workplace training?",
               options: [
                 "That satisfaction surveys are the best measure of transfer, so trainees' reactions at the end of the day are what to track",
-                "That spacing does not work outside schools, because transfer at work depends on the environment rather than on timing",
-                "That spaced training doubles transfer to the workplace compared with delivering the same content in one full-day block",
+                "That transfer at work depends on the environment rather than on timing, so spacing training does not work outside schools",
+                "That spaced training doubles transfer to the workplace, so a one-day block of the same content wastes half its value",
                 "That transfer depends on trainee characteristics, design and the work environment; they are not studies of spacing",
               ],
               answer: 3,
@@ -2390,9 +2432,9 @@ The total is about 125 minutes, less than the original three hours. Staff who mi
             scenario: "A primary school describes its maths curriculum as spiral. Each topic returns once a year and is retaught from the start, with no quizzes on it in between.",
             prompt: "What is the strongest improvement?",
             options: [
-              "Reteach each topic from the start twice a year instead of once, so the gaps are halved and pupils meet each topic more often",
+              "Reteach each topic in full from the very start twice a year instead of once, using the same lessons and notes each time",
               "Add short retrieval quizzes on each topic every few weeks, and start each yearly return by asking what pupils remember",
-              "Drop the spiral and teach each topic only once, in real depth, so that pupils build a thorough understanding first time round",
+              "Drop the spiral and teach each topic only once, in real depth, over one long and thorough block of lessons in a single term",
               "Keep the design: returning to each topic once a year already gives pupils the full benefit of spacing",
             ],
             answer: 1,
@@ -2409,8 +2451,8 @@ The total is about 125 minutes, less than the original three hours. Staff who mi
             prompt: "Which weekly quiz design best uses spacing?",
             options: [
               "Questions on earlier topics only, never the current one, so every question is spaced retrieval of older work",
-              "All questions on this week's topic, so the quiz matches what was just taught and scores stay encouraging",
-              "The same ten questions every week, so learners can track their improvement on an identical measure",
+              "All questions on this week's topic, matched closely to what was just taught in class",
+              "The same ten questions every week, covering the whole course in identical form each time",
               "About half the questions on this week's topic and half drawn from last week, last month and last term, in new versions",
             ],
             answer: 3,
@@ -2426,10 +2468,11 @@ The total is about 125 minutes, less than the original three hours. Staff who mi
             type: "multi",
             prompt: "Which features make a lesson starter good spaced retrieval? Select all that apply.",
             options: [
-              "Every question taken from the previous lesson",
+              "Questions drawn from the lesson just before",
               "Answers shown straight away, so learners get feedback",
               "Questions drawn from several points in time, such as last week and last term",
               "Answered from memory, without notes",
+              "Scores recorded in the gradebook so the starter counts",
             ],
             answers: [1, 2, 3],
             feedback: [
@@ -2437,6 +2480,7 @@ The total is about 125 minutes, less than the original three hours. Staff who mi
               "Correct: feedback corrects errors and strengthens the benefit of retrieval.",
               "Correct: different distances in time give retrieval across several gaps.",
               "Correct: using notes would remove the retrieval.",
+              "Recording scores is optional. The value comes from retrieval and feedback, and raising the stakes can make learners anxious about a starter.",
             ],
             explain: "Good starters are spread across time, answered from memory and followed by immediate feedback.",
           },
@@ -2594,7 +2638,7 @@ One small comparison proves little on its own, as Module 6 explains, but it give
               prompt: "What does the research suggest about her impression?",
               options: [
                 "Her impression proves that she has a cramming learning style, so massed practice is the right method for someone like her",
-                "Her impression is accurate, because knowing all the cards at the end of a session is the best measure of what was learned",
+                "Her impression is accurate, so knowing every card by the end of each massed session shows exactly how much she has learned",
                 "Common but unreliable: in Kornell (2009) spacing worked better for most participants, yet most believed massing had",
                 "Her impression shows that cramming suits her best, so she should keep cramming and give up spacing out her flashcards",
               ],
@@ -2613,15 +2657,15 @@ One small comparison proves little on its own, as Module 6 explains, but it give
               options: [
                 "Forgetting between sessions makes recall effortful, which feels like failure, while massed repetition feels fluent",
                 "Spacing only works when learners are told about it, so uninformed learners feel no benefit from it",
-                "Spaced sessions are always shorter, so learners feel they have done less, even with the same total time",
-                "Spaced sessions don't involve retrieval, so they feel passive and learners have no real sense of anything being learned",
+                "Spaced sessions are usually shorter, so many learners feel they have done less with the same total time",
+                "Spaced sessions consist of passive rereading without retrieval, unlike massed sessions, which are full of self-testing",
               ],
               answer: 0,
               feedback: [
                 "Correct: effortful recall is part of what makes spacing work, but learners read effort as a bad sign.",
                 "The spacing effect does not depend on learners believing in it.",
-                "Spaced sessions need not be shorter. Total time can be the same.",
-                "Spaced sessions in this course always involve retrieval.",
+                "Spaced sessions need not be shorter. Total time can be the same, and the feeling comes from effortful recall.",
+                "Spaced sessions in this course always involve retrieval; spacing is about timing, not about rereading.",
               ],
               explain: "Desirable difficulties feel harder during practice. Fluency during massed practice feels like learning but fades.",
             },
@@ -2740,7 +2784,7 @@ Weaker answers keep vague goals, plan for an ideal week, or treat a missed sessi
               prompt: "Which rewrite best follows this lesson?",
               options: [
                 "\"Weekdays after dinner: 15 minutes self-testing on this week's and last month's topics; at least five questions; log reviewed Sundays\"",
-                "\"Try really hard to be consistent this time, and stop leaving revision until the last minute before exams\"",
+                "\"Try really hard to be consistent this time, so revision stops being left until the last minute before exams\"",
                 "\"Do all revision in the final two weeks, but start earlier than last year and make each session much longer\"",
                 "\"Revise as much as possible every day until the exams, and push on through even on the days when I feel tired\"",
               ],
@@ -2873,7 +2917,7 @@ Lena loses some ground on words she has to relearn, but she keeps going, which m
               options: [
                 "Do all three this afternoon, back to back, because the total time spent on the module is what counts",
                 "Start the whole plan again from the first session, so every review happens in the order he originally intended",
-                "Skip the missed sessions entirely, then wait until the week before the exam and review the whole module again in that final week",
+                "Skip the missed sessions and review the whole module again in the final week, because reviews count most just before the exam",
                 "Do one good retrieval session now, then spread the remaining reviews so the last one still falls a few days before the exam",
               ],
               answer: 3,
@@ -2890,8 +2934,8 @@ Lena loses some ground on words she has to relearn, but she keeps going, which m
               prompt: "Why is a single missed session usually a modest cost?",
               options: [
                 "It lengthens a gap, and gaps somewhat too long cost less than gaps that are too short",
-                "Memory improves when you don't practise, because a rest lets what you studied settle in",
-                "Missed sessions have no effect at all on memory, as long as the remaining ones go ahead",
+                "Memory keeps on getting stronger all by itself on any of the days when you are not practising",
+                "Missed sessions have no effect at all on memory provided the remaining sessions go ahead",
                 "The next session will automatically be twice as effective, making up for the one that was lost",
               ],
               answer: 0,
@@ -2939,14 +2983,14 @@ Lena loses some ground on words she has to relearn, but she keeps going, which m
             options: [
               "They have a visual learning style, so rereading suits them, and the feeling of familiarity shows it is working",
               "They are ready: familiarity is a reliable sign of learning, so stopping once the notes look familiar is sensible",
-              "They need to reread more times, until the notes look very familiar, because familiarity builds lasting memory",
+              "They need to reread more times, until the notes look very familiar, so their memory of them lasts",
               "They are mistaking fluency for learning; have them recall from memory after a delay, and show them their cold-start scores",
             ],
             answer: 3,
             feedback: [
               "Learning-style matching is unsupported, and it doesn't explain the illusion.",
               "Familiarity is the classic misleading signal (Bjork et al., 2013).",
-              "More rereading deepens the illusion without building retrievable memory.",
+              "Familiarity is not lasting memory. More rereading deepens the illusion without building retrievable memory.",
               "Correct: familiarity is a fluency cue. Delayed recall gives honest evidence.",
             ],
             explain: "Fluency is misread as learning. Delayed retrieval reveals what has actually been retained.",
@@ -2959,6 +3003,7 @@ Lena loses some ground on words she has to relearn, but she keeps going, which m
               "A specific goal naming the activity, amount and days",
               "An if-then backup for the most likely disruption",
               "A rule that a missed session means restarting the plan",
+              "Moving the week's reviews to one long weekend session",
             ],
             answers: [0, 1, 2],
             feedback: [
@@ -2966,6 +3011,7 @@ Lena loses some ground on words she has to relearn, but she keeps going, which m
               "Correct: specific goals usually beat vague ones (Locke & Latham, 2002).",
               "Correct: a planned backup turns a disruption into a smaller session rather than a missed one.",
               "Restarting after a miss is unnecessary and discouraging; pick up where you are.",
+              "This masses the reviews into one sitting, which loses the spacing and makes the plan depend on a single block of time.",
             ],
             explain: "Specific, scheduled plans with minimums and backups bend rather than break.",
           },
@@ -2986,14 +3032,14 @@ Lena loses some ground on words she has to relearn, but she keeps going, which m
             scenario: "After a two-week holiday, Ade opens his flashcard app to find 350 overdue reviews. His budget is about 50 reviews a day, about 25 reviews fall due each day anyway, and he usually adds 20 new cards a day.",
             prompt: "Which plan is most sensible?",
             options: [
-              "Delete the overdue cards and start a fresh deck, because cards left unreviewed this long have been forgotten and must be relearned anyway",
+              "Delete all 350 overdue cards and start again from scratch with a brand-new deck, adding 20 new cards a day just as he did before the holiday",
               "Pause new cards, do the most needed cards first, and spread the backlog over about two weeks using his roughly 25 spare reviews a day",
               "Clear all 350 overdue reviews this weekend in one long sitting, then carry on as before with 20 new cards a day",
-              "Keep adding 20 new cards a day and do whatever overdue reviews he can fit in, so that progress through the deck never stalls",
+              "Keep adding 20 new cards a day and do whatever overdue reviews he can fit in around them each day",
             ],
             answer: 1,
             feedback: [
-              "Deleting cards throws away learning that a few relearning reviews could restore.",
+              "Deleting cards throws away learning that a few relearning reviews could restore, and the old intake rate caused the backlog.",
               "Correct: with about 25 spare reviews a day, 350 overdue reviews take about 14 days; pausing, prioritising and spreading keep within budget and avoid massing.",
               "A 350-review marathon is massed and likely to be exhausting, and 'as before' ignores the cause.",
               "Adding new cards during a backlog makes it grow.",
@@ -3105,9 +3151,9 @@ console.log("Spaced " + pct(results.spaced.twoWeeksLater) + "%, massed " + pct(r
               prompt: "What is the main problem with his comparison?",
               options: [
                 "A quiz straight after studying measures current access; rankings can reverse on a delayed test",
-                "He should have used the same chapter for both methods, so that the material was identical in each case",
-                "He should have studied for longer in each session, so that both methods had enough time to show an effect",
-                "Quizzes are never a valid way to measure learning, because they only test what can be recalled on the day",
+                "He should have used the same chapter for both methods, so each method was tested on identical material",
+                "He should have studied for much longer in each session before trying to compare the two methods at all",
+                "Quizzes only test what can be recalled on the day, so no quiz is ever a valid measure of learning",
               ],
               answer: 0,
               feedback: [
@@ -3243,10 +3289,10 @@ A common flaw to avoid is massing early and spacing later, which gives the masse
               scenario: "Lily masses Set A on day 1. She studies Set B on days 1, 5 and 9 with the same total number of retrievals. She tests both sets on day 16 and finds Set B is much better.",
               prompt: "What is the main flaw, and how should she fix it?",
               options: [
-                "She should have given Set A more practice time, because a single massed session needs longer to match three spaced sessions",
-                "She should have tested Set A on day 2, while it was still fresh, so that each set was tested at its own best moment",
+                "She should have given Set A's single massed session more total practice time than Set B's three spaced sessions got",
+                "She should have tested Set A on day 2 while it was still fresh, so each set was tested at its own best possible moment",
                 "Set A had a 15-day retention interval and Set B 7; she should mass Set A on day 9, the day of Set B's last session",
-                "There is no flaw: the result proves spacing works, because both sets had the same number of retrievals",
+                "The result is a flawless proof that spacing works for her with these word sets",
               ],
               answer: 2,
               feedback: [
@@ -3261,7 +3307,7 @@ A common flaw to avoid is massing early and spacing later, which gives the masse
               type: "single",
               prompt: "Why should you split your items into the two sets at random rather than choosing them?",
               options: [
-                "Random splits make spacing itself more effective, so the spaced set gains more from each session",
+                "Random splits make spacing itself more effective, so each spaced item gains more from every session",
                 "Choosing may make one set easier without your noticing, which would bias the result",
                 "Random splits always produce exactly equal difficulty in the two sets you compare",
                 "Choosing items one by one is too slow when there are dozens of them to sort",
@@ -3299,7 +3345,7 @@ The course rests on one established finding and a chain of planning decisions th
 
 **The gap.** The best gap depends on the retention interval and grows with it, and too-short gaps cost more than somewhat-too-long ones (Cepeda et al., 2008). So the first planning question is always how long you need to remember.
 
-**The shape.** Uniform and expanding schedules both beat massing. Which is better is contested: Karpicke and Roediger (2007) found expanding better in the short term and equal spacing better in the long term. Leitner boxes and spaced repetition software adapt gaps to each item, which is efficient for large collections but only as good as your ratings and your intake of new items.
+**The shape.** Uniform and expanding schedules both beat massing. Which is better is contested: within one session, Karpicke and Roediger (2007) found expanding better at 10 minutes and equal spacing better at two days, and a meta-analysis found no reliable overall difference (Latimier et al., 2021). Leitner boxes and spaced repetition software adapt gaps to each item, which is efficient for large collections but only as good as your ratings and your intake of new items.
 
 **The plan.** Working back from a test date fixes the final gap on purpose. A daily budget keeps several subjects workable, with reviews moved later, not earlier, when days overflow. Facts suit flashcards and successive relearning; concepts need new explain-and-apply questions; skills need fresh problems.
 
@@ -3352,9 +3398,9 @@ Continue the Learning Science track:
 - [Misconception Diagnosis](#/course/misconception-diagnosis) shows how to find and fix the wrong ideas that spaced retrieval can reveal.
 - [Learning Transfer Research](#/course/learning-transfer-research) goes deeper into when learning carries over to new problems and settings.
 - [Evaluating Learning Interventions](#/course/evaluating-learning-interventions) extends Module 6 into proper study design and effect sizes.
-- [Design an Evidence Informed Lesson](#/course/design-an-evidence-informed-lesson) brings spacing, retrieval and feedback together in a complete lesson.
+- [Design an Evidence-Informed Lesson](#/course/design-an-evidence-informed-lesson) brings spacing, retrieval and feedback together in a complete lesson.
 
-If you design or deliver learning, the [Instructional Design track](#/courses?track=Instructional%20Design), [Teaching & Facilitation](#/courses?track=Teaching%20%26%20Facilitation) and [Educational Technology](#/courses?track=Educational%20Technology) apply these ideas to courses, sessions and tools.`,
+If you design or deliver learning, the [Instructional Design track](#/courses?track=Instructional%20Design), [Education & Learning Design](#/courses?school=education) and [Educational Technology](#/courses?track=Educational%20Technology) apply these ideas to courses, sessions and tools.`,
           keyTerms: [
             {
               term: "Revision guide",
@@ -3398,14 +3444,14 @@ If you design or deliver learning, the [Instructional Design track](#/courses?tr
               prompt: "Which advice best reflects the whole course?",
               options: [
                 "Do all the revision in the final week, when it will be freshest, and spend the earlier weeks making thorough notes",
-                "Use an expanding schedule of 1, 3, 7 and 14 days for every topic, because that exact sequence has been proven best for memory",
+                "Use exactly the same expanding schedule of 1, 3, 7 and 14 days for every topic and every exam",
                 "Count back from the exam, space retrieval on each topic a week or more apart, keep a daily budget, and check with a delayed self-test",
-                "Review every topic every day for the whole eight weeks, so that no topic is ever left long enough to be forgotten",
+                "Review every topic every day for the whole eight weeks, keeping each gap as short as possible",
               ],
               answer: 2,
               feedback: [
                 "Massing in the final week wastes the long lead time.",
-                "The expanding-versus-uniform question is contested; no single sequence is proven best.",
+                "No single sequence is proven best, and gaps this short don't suit every horizon; an eight-week exam calls for gaps of a week or more.",
                 "Correct: it combines backward planning, gaps fitted to the horizon, a budget and honest measurement.",
                 "Daily review spends many sessions on gaps that are too short for an eight-week horizon.",
               ],
@@ -3423,7 +3469,7 @@ If you design or deliver learning, the [Instructional Design track](#/courses?tr
               answer: 3,
               feedback: [
                 "There is no good evidence for a fixed habit-formation period; it is Unsupported.",
-                "A direct comparison favoured equal spacing for long-term retention, so this is Contested.",
+                "The evidence does not show expanding schedules are better, so this is Contested.",
                 "This reverses the labels.",
                 "Correct: the effect is well replicated, while the competing accounts of why it works remain debated.",
               ],
@@ -3463,15 +3509,15 @@ If you design or deliver learning, the [Instructional Design track](#/courses?tr
             scenario: "Ravi tests spacing on himself. He masses Set A in one session on day 2. He spaces Set B on days 2, 6 and 10. He gives Set B more total practice and tests both sets on day 20.",
             prompt: "Which statement best describes the design?",
             options: [
-              "It is fair, because spacing always needs more total practice than massing to show its benefit, so Set B's extra practice is justified",
-              "It is fair, because both sets are tested on the same day, so they have had the same time to be forgotten",
+              "Spacing always needs extra total practice to show its benefit, so giving the spaced set more practice is the standard and fair design",
+              "Both sets are tested together on day 20 and have had exactly the same time in which to be forgotten",
               "It has two confounds: Set A has a longer retention interval and Set B gets more practice, so a Set B win can't be pinned on spacing",
               "It has one confound: the sets should have been tested on different days rather than both together on day 20",
             ],
             answer: 2,
             feedback: [
               "A fair comparison holds total practice equal; that is what makes the spacing effect meaningful.",
-              "Testing on the same day is necessary but not enough, because the last practice days differ.",
+              "Testing on the same day is necessary but not enough. Set A's last practice was on day 2 and Set B's on day 10.",
               "Correct: equal practice and an equal retention interval are both needed for a fair comparison.",
               "Testing on different days would make the delays harder to match, not easier.",
             ],
@@ -3485,6 +3531,7 @@ If you design or deliver learning, the [Instructional Design track](#/courses?tr
               "Asks the knowledge in new forms rather than repeating practice questions",
               "Taken days or weeks after the last session, without restudy beforehand",
               "Written before practice starts and kept aside",
+              "Taken with the practice notes open, to reduce anxiety",
             ],
             answers: [1, 2, 3],
             feedback: [
@@ -3492,8 +3539,9 @@ If you design or deliver learning, the [Instructional Design track](#/courses?tr
               "Correct: new forms test the knowledge rather than memory for specific items.",
               "Correct: a cold test after a real delay measures retention.",
               "Correct: writing it in advance stops practice drifting towards it.",
+              "With notes open the test measures look-up, not what learners can retrieve from memory.",
             ],
-            explain: "Delayed, cold, unseen and fixed in advance: these features make a test measure retention.",
+            explain: "Delayed, cold, closed-book, unseen and fixed in advance: these features make a test measure retention.",
           },
           {
             type: "fill",
@@ -3518,16 +3566,16 @@ If you design or deliver learning, the [Instructional Design track](#/courses?tr
             scenario: "In a fair personal experiment with 16 items per set, Mia scores 9 of 16 on the spaced set and 8 of 16 on the massed set.",
             prompt: "What is the most honest interpretation?",
             options: [
-              "Spacing clearly works for her, because the spaced set scored higher in a fair experiment, which is all the evidence she needs",
+              "Spacing clearly works for her personally, so her spaced set's higher score in a fair experiment is all the evidence she needs",
               "The one-item difference could easily be chance or set difficulty; she should repeat the experiment with new material first",
-              "The experiment failed and should be ignored, because both scores were only around half, so neither set was learned properly",
-              "Spacing does not work for her, because a one-item difference is too small to count as a real benefit",
+              "Scores of about half marks on both sets show that the experiment failed and that neither set of words was ever learned properly",
+              "A one-item difference is too small to count as a real benefit, so spacing does not work for her",
             ],
             answer: 1,
             feedback: [
               "A one-item difference is too small to support a confident conclusion.",
               "Correct: with 16 items, one item is about 6 percentage points, well within chance.",
-              "The experiment was fair and gives information; it just can't settle the question alone.",
+              "Scores near half are not a failure. The experiment was fair and gives information; it just can't settle the question alone.",
               "A small difference in one small experiment cannot show that spacing doesn't work.",
             ],
             explain: "Small personal experiments are suggestive. Small differences need repeating before they mean much.",
@@ -3705,8 +3753,8 @@ The Academy cannot see your work, so you check each milestone yourself against i
         scenario: "Two parallel classes learn the same vocabulary for the same total time. Class A has one long lesson; Class B has three short lessons a few days apart. On a test the next day, the classes score about the same, and the teacher concludes that spacing made no difference.",
         prompt: "What is the best response?",
         options: [
-          "Class B should have done better, so the test itself must be faulty and its results should be set aside entirely",
-          "The classes should be compared on how confident they feel instead, since confidence reflects how much was learned",
+          "The next-day test must be badly written, so its results should be set aside before anyone draws a conclusion",
+          "The classes should be compared on confidence instead, which shows better than test scores how much was learned",
           "A next-day test can hide the spacing effect; test both classes again after several weeks without warning",
           "The teacher is right: equal scores on a fair test the next day show that spacing has no benefit for vocabulary",
         ],
@@ -3723,7 +3771,7 @@ The Academy cannot see your work, so you check each milestone yourself against i
         type: "single",
         prompt: "According to Cepeda et al. (2008), what happens to the best gap between sessions as the retention interval grows?",
         options: [
-          "It shrinks, because longer horizons need more frequent review to stop forgetting",
+          "It shrinks steadily, getting shorter and shorter as the retention interval grows longer",
           "It stays fixed at about one day, whatever the retention interval",
           "It grows in length but shrinks as a proportion of the retention interval",
           "It grows in exact proportion to the retention interval, so doubling one doubles the other",
@@ -3793,14 +3841,14 @@ The Academy cannot see your work, so you check each milestone yourself against i
         prompt: "Which response is most accurate?",
         options: [
           "Spacing is well supported, but whether expanding schedules beat uniform ones is contested, and no algorithm is proven optimal for everyone",
-          "The claim is accurate, because expanding schedules have been shown to beat uniform ones for long-term retention",
-          "The claim is false, because spacing does not work for flashcards, only for longer study sessions on whole topics",
-          "The claim is accurate, because spaced repetition is established, so any schedule built on it is the best available",
+          "Expanding schedules like the app's have been shown to beat uniform ones for long-term retention",
+          "Spacing does not work for flashcards at all, only for longer study sessions on whole topics",
+          "Any schedule built on the established spacing effect, including this app's, is the best available",
         ],
         answer: 0,
         feedback: [
           "Correct: the app borrows the authority of the spacing effect for a much stronger claim.",
-          "Karpicke and Roediger (2007) found equal spacing better for long-term retention.",
+          "The evidence does not show expanding schedules are better: a meta-analysis found no reliable overall difference (Latimier et al., 2021).",
           "Flashcard spacing has good support, for example Kornell (2009).",
           "The spacing effect being established doesn't make any particular schedule optimal.",
         ],
@@ -3864,7 +3912,7 @@ The Academy cannot see your work, so you check each milestone yourself against i
           "Repeat the full day every two months, so staff go through the whole course again before the mistakes can return",
           "Make the day longer and more engaging, with more activities and discussion, so satisfaction rises further and staff remember what they enjoyed",
           "Shorten the day, add scenario quizzes at one, four and eight weeks, have managers coach staff on real cases, and test retention after a delay",
-          "Replace the course with a printed manual staff can reread, since reading at their own pace is what makes content stick",
+          "Replace the course with a printed manual that staff can reread at their own pace whenever they like",
         ],
         answer: 2,
         feedback: [
@@ -3886,9 +3934,9 @@ The Academy cannot see your work, so you check each milestone yourself against i
         scenario: "Two weeks before an exam, Leah missed four planned sessions through illness. She plans to do all four tomorrow and then nothing more until the exam.",
         prompt: "What is the best advice?",
         options: [
-          "Restart the whole plan from its first session tomorrow, so the sessions she missed are covered again in the original order",
-          "Her plan is fine, because the total practice time is what matters, not how the four sessions are spread across the days",
-          "Give up on spacing now and cram on the night before the exam, since by then the material will be freshest in her memory",
+          "Restart the whole plan from its very first session tomorrow and work through the missed sessions in their original order",
+          "Doing all four of her sessions on a single day gives exactly the same benefit as spreading them out across the fortnight",
+          "Give up on spacing for this exam and cram all of the material in one long session on the night before the exam instead",
           "Do one session tomorrow, spread the rest over the fortnight, and keep a retrieval session a few days before the exam",
         ],
         answer: 3,
@@ -3906,7 +3954,7 @@ The Academy cannot see your work, so you check each milestone yourself against i
         options: [
           "Massed study feels fluent and effective, and most people misjudge which method worked better",
           "Spacing only works for people with a particular learning style, so many learners are right to ignore it",
-          "Cramming produces better long-term retention for most people, so the advice to space does not apply to them",
+          "Cramming produces better long-term retention for most people, so spacing advice does not apply to them",
           "Learners are unable to plan more than one day ahead, so spaced schedules are beyond them",
         ],
         answer: 0,
@@ -3934,14 +3982,14 @@ The Academy cannot see your work, so you check each milestone yourself against i
         scenario: "Jun compares spacing and massing on 30 matched terms. He masses Set A on day 1, spaces Set B on days 1, 4 and 8 with the same number of retrievals, and tests both on day 15. Set B scores higher.",
         prompt: "What is the main problem with concluding that spacing caused the difference?",
         options: [
-          "He should have tested the two sets on different days rather than both on day 15",
+          "He should have tested the two sets on different days, because a shared test day hides the effect",
           "There is no problem: the design is fair, because both sets had the same number of retrievals",
           "Set A had a longer retention interval (14 days against 7), so the delay is confounded with spacing",
           "He used matched terms, which makes the comparison unfair because the sets are too alike",
         ],
         answer: 2,
         feedback: [
-          "Testing on different days would make the delays harder to match.",
+          "Testing on different days would make the delays harder to match. The real problem is the unequal retention interval.",
           "The unequal delay means Set A had more time to be forgotten.",
           "Correct: massing Set A on day 8, the same day as Set B's last session, would equalise the retention interval.",
           "Matched terms are what a fair comparison needs.",

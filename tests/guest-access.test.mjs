@@ -402,7 +402,7 @@ test("signed out then in again while an upload is running: still in the account,
   assert.equal(account.access(), "member");
   assert.equal(store.key(), accountKey("ana"));
   let heard = 0;
-  account.onChange(() => heard++);
+  account.onSync(() => heard++);
   store.setLessonComplete("c1", "after");
   await account.syncNow();
   assert.ok(heard > 0, "the page is told about changes again");

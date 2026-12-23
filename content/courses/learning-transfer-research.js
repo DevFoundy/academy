@@ -56,6 +56,7 @@ The capstone asks you to write a transfer study proposal for a skill you care ab
     knowledge: [
       "Comfortable reading research summaries and basic descriptive statistics (means, standard deviations, percentages)",
       "Some experience of teaching, training or designing learning activities, formally or informally",
+      "For the three coding exercises (two in JavaScript, one in Python): writing short functions with loops, arrays or lists, and objects or dictionaries, as taught in Programming Fundamentals. If you don't code, use the hints and the Show a solution button, and do the same calculations by hand or in a spreadsheet",
     ],
   },
   resources: [
@@ -93,6 +94,21 @@ The capstone asks you to write a transfer study proposal for a skill you care ab
       title: "Cheung & Slavin (2016), How methodological features affect effect sizes in education",
       url: "https://doi.org/10.3102/0013189X16656615",
       note: "Shows which study features tend to inflate reported effects, a vital lens for reading transfer research",
+    },
+    {
+      title: "Scherer, Siddiq & Sánchez Viveros (2019), The cognitive benefits of learning computer programming: a meta-analysis of transfer effects",
+      url: "https://doi.org/10.1037/edu0000314",
+      note: "The most direct evidence on programming transfer: positive near and far effects on average, smaller against active controls and in unpublished studies",
+    },
+    {
+      title: "Bediou et al. (2018), Meta-analysis of action video game impact on perceptual, attentional, and cognitive skills",
+      url: "https://doi.org/10.1037/bul0000130",
+      note: "Reports positive intervention effects of action video games on attention and spatial skills; read alongside Sala, Tatlidil and Gobet (2018)",
+    },
+    {
+      title: "Sala, Tatlidil & Gobet (2018), Video game training does not enhance cognitive ability: a comprehensive meta-analytic investigation",
+      url: "https://doi.org/10.1037/bul0000139",
+      note: "The sceptical meta-analysis on video-game training and far transfer",
     },
     {
       title: "Wikipedia: Transfer of learning",
@@ -310,7 +326,7 @@ Amara concludes that she can honestly claim retention and near transfer, but not
               options: [
                 "Far transfer, because graduates solved exam problems they had never seen before during the course",
                 "No learning at all, because a pass rate on a course's own exam cannot measure skill",
-                "Retention and near transfer within coding, not transfer to problem solving in any job",
+                "Retention and near transfer within coding, since the exam problems resemble the weekly exercises",
                 "High-road transfer, because programming requires abstract thinking that carries over to any job",
               ],
               answer: 2,
@@ -451,7 +467,7 @@ The profile shows one moderately far dimension and five near ones. A fair summar
               prompt: "Using the taxonomy, what is the most accurate description of this transfer?",
               options: [
                 "Impossible to describe without knowing the effect size, because distance depends on how large the gain was",
-                "Near on physical, functional and social context and modality; at most modestly far on the task itself",
+                "Near on the physical, functional, social and modality dimensions, since only the task itself changed",
                 "Far transfer, because the test game had not been trained and so measures a different ability",
                 "Far on the temporal dimension, because training lasted four weeks before the test was given",
               ],
@@ -472,6 +488,7 @@ The profile shows one moderately far dimension and five near ones. A fair summar
                 "Assessing a real conversation with a supplier rather than a role-play",
                 "Using the same role-play script with the names changed",
                 "Testing three months later rather than the same day",
+                "Giving trainees more time to complete the same written plan",
               ],
               answers: [0, 1, 3],
               feedback: [
@@ -479,8 +496,9 @@ The profile shows one moderately far dimension and five near ones. A fair summar
                 "Correct: a real supplier changes the functional and social context.",
                 "Changing names alters a surface detail only. Every dimension stays near.",
                 "Correct: a longer delay moves the temporal dimension farther away.",
+                "Extra time changes the conditions of the same task, not its context. The test stays near on every dimension.",
               ],
-              explain: "Distance increases when you change the time, purpose, setting, social arrangement or response form. Cosmetic changes to the same script leave the test near.",
+              explain: "Distance increases when you change the time, purpose, setting, social arrangement or response form. Cosmetic changes to the same script, or more time on the same task, leave the test near.",
             },
           ],
           takeaways: [
@@ -626,7 +644,7 @@ The notice, retrieve and apply model is a useful simplification for diagnosis. R
               prompt: "Which teaching change is most likely to reduce inert knowledge of a statistical principle?",
               options: [
                 "Testing it only with items in the textbook's wording, so learners are never confused by phrasing",
-                "Teaching it with several examples from different settings, asking learners what they share",
+                "Using varied examples and asking what they share, so learners recognise it in new settings",
                 "Using one highly detailed, memorable example that learners can easily picture",
                 "Drilling the definition until learners can recite it word for word whenever asked",
               ],
@@ -696,6 +714,7 @@ The notice, retrieve and apply model is a useful simplification for diagnosis. R
               "Modality",
               "Functional context",
               "Social context",
+              "Task difficulty",
             ],
             answers: [1, 2, 3, 4],
             feedback: [
@@ -704,8 +723,9 @@ The notice, retrieve and apply model is a useful simplification for diagnosis. R
               "Correct: the form of the response, such as written or spoken.",
               "Correct: the purpose the task serves, such as academic or everyday.",
               "Correct: whether the learner works alone or with others, as during learning.",
+              "Difficulty describes how demanding the task is, not the context it is tested in, so it is not one of the six context dimensions.",
             ],
-            explain: "The six context dimensions are knowledge domain, physical, temporal, functional and social context, and modality. They describe the situation, not the learner.",
+            explain: "The six context dimensions are knowledge domain, physical, temporal, functional and social context, and modality. They describe the situation, not the learner or how hard the task is.",
           },
           {
             type: "order",
@@ -902,7 +922,7 @@ The same question returned with commercial brain-training games, working-memory 
 
 - **Simons et al. (2016)** reviewed the evidence on brain-training programmes. They found that training improves performance on the **trained tasks**, gives **less evidence for near transfer** to similar tasks, and **little evidence for far transfer** to everyday cognition.
 - **Sala and Gobet (2017)** examined chess, music and working-memory training. Once **study quality** was taken into account, they found little evidence that these trainings transfer to general cognitive or academic abilities.
-- **Sala, Tatlidil and Gobet (2018)**, in a meta-analysis whose title states its conclusion, reported that video-game training does not enhance cognitive ability.
+- **Sala, Tatlidil and Gobet (2018)**, in a meta-analysis whose title states its conclusion, reported that video-game training does not enhance cognitive ability. For action video games, Bediou et al. (2018) disagreed: intervention studies showed a modest benefit, mainly for attention and spatial skills, though publication bias inflated published effects. This disagreement is live.
 
 The repeated pattern is a gradient: strong gains on the trained task, smaller gains on close variants, and little or nothing at a distance, especially in the better-designed studies.
 
@@ -920,12 +940,6 @@ Imagine an advert for a fictional app, "NeuroBoost": "Ten minutes a day sharpens
 4. **What would convince him?** An independent randomised trial with an active control group, testing school outcomes after a delay. "Proven in clinical studies" without that detail is not enough.
 5. **Advice:** If the child enjoys the games, fine; but don't expect better grades. Time spent on retrieval practice in actual school subjects has much better support.
 
-## Real-world applications
-
-- **Schools:** When a supplier offers a thinking-skills or working-memory programme, ask for evidence of far transfer from independent studies with active controls.
-- **Parents and learners:** Judge music or chess lessons on their own merits, as music and chess, rather than as routes to higher maths grades.
-- **Workplace:** Be wary of generic "cognitive fitness" training for staff; train the specific skills the job needs.
-
 ## Common misconceptions
 
 - **"Getting better at the game means my brain is better."** Improvement on a trained task is expected and tells you little about other tasks.
@@ -935,7 +949,8 @@ Imagine an advert for a fictional app, "NeuroBoost": "Ten minutes a day sharpens
 ## How strong is the evidence?
 
 - **Established**: Brain-training improves performance on the trained tasks, with weaker evidence for near transfer (Simons et al., 2016).
-- **Unsupported**: Claims that brain-training games, chess, music or video games produce broad improvements in general cognitive ability or academic achievement. Reviews that take study quality into account find little evidence for them (Sala & Gobet, 2017; Sala, Tatlidil & Gobet, 2018).
+- **Unsupported**: Claims that brain-training games, chess or music produce broad improvements in general cognitive ability or academic achievement. Reviews that take study quality into account find little evidence for them (Sala & Gobet, 2017; Simons et al., 2016).
+- **Contested**: Whether action video games improve specific skills such as attention and spatial cognition. Bediou et al. (2018) reported positive effects; Sala, Tatlidil and Gobet (2018) found no evidence that video-game training enhances cognitive ability.
 - **Contested**: Whether any specific training regime or population might show modest far transfer. The debate continues, but current reviews put the burden of proof firmly on the claimant.`,
           keyTerms: [
             {
@@ -966,7 +981,7 @@ Imagine an advert for a fictional app, "NeuroBoost": "Ten minutes a day sharpens
                 category: "Unsupported",
               },
               {
-                text: "Playing action video games enhances general cognitive ability",
+                text: "Commercial brain-training games raise general intelligence and school grades",
                 category: "Unsupported",
               },
               {
@@ -982,7 +997,7 @@ Imagine an advert for a fictional app, "NeuroBoost": "Ten minutes a day sharpens
                 category: "Unsupported",
               },
             ],
-            explain: "Trained-task gains and their shrinking with distance are well documented. Broad claims about chess, video games, brain training or Latin improving general ability lack good support. Whether narrower effects exist for particular programmes remains debated.",
+            explain: "Trained-task gains and their shrinking with distance are well documented. Broad claims about chess, brain training or Latin improving general ability lack good support. Whether narrower effects exist for particular programmes remains debated.",
           },
           check: [
             {
@@ -990,7 +1005,7 @@ Imagine an advert for a fictional app, "NeuroBoost": "Ten minutes a day sharpens
               scenario: "A working-memory training study reports large gains on an untrained memory test for the trained group, compared with a control group that did nothing. A second study by different researchers uses a control group that plays engaging quiz games and finds a much smaller difference.",
               prompt: "Which explanation fits the reviews discussed in this lesson best?",
               options: [
-                "The no-contact control could not rule out expectation and engagement effects, which the active control matched",
+                "A do-nothing control lets expectation and engagement inflate the gain, so the active control gave a fairer test",
                 "The difference shows that the second study was badly run, since a well-run replication should reproduce the effect",
                 "Working-memory training only works when run by the original researchers, who know how to deliver it properly",
                 "The quiz games also trained working memory, so the second study proves far transfer from both kinds of activity",
@@ -1026,7 +1041,7 @@ Imagine an advert for a fictional app, "NeuroBoost": "Ten minutes a day sharpens
           takeaways: [
             "Formal discipline claimed that hard subjects train general faculties; the identical-elements view challenged it.",
             "Reviews find brain training improves trained tasks, with little far transfer (Simons et al., 2016).",
-            "Accounting for study quality, chess, music, working-memory and video-game training show little far transfer (Sala & Gobet, 2017; Sala, Tatlidil & Gobet, 2018).",
+            "Accounting for study quality, chess, music and working-memory training show little far transfer (Sala & Gobet, 2017); for action video games the meta-analyses disagree.",
           ],
         },
         {
@@ -1212,6 +1227,7 @@ She asks thirty students to sort the problems into groups that "would be solved 
               "Chess lessons are a proven way to raise pupils' mathematics grades across the school years",
               "Evidence for transfer weakens as test tasks become less similar to training",
               "Accounting for study quality leaves little evidence of far transfer to general cognitive or academic abilities",
+              "Action video-game training raises pupils' grades across their school subjects",
             ],
             answers: [0, 2, 3],
             feedback: [
@@ -1219,8 +1235,9 @@ She asks thirty students to sort the problems into groups that "would be solved 
               "This is a far-transfer claim that the reviews do not support.",
               "Correct: the gradient from trained to near to far is a repeated pattern.",
               "Correct: this was Sala and Gobet's (2017) conclusion for chess, music and working-memory training.",
+              "This is a far-transfer claim to academic achievement. Even Bediou et al. (2018) reported benefits only for specific skills such as attention and spatial cognition.",
             ],
-            explain: "Simons et al. (2016) and Sala and Gobet (2017) describe strong trained-task gains, weaker near transfer and little far transfer once study quality is considered.",
+            explain: "Simons et al. (2016) and Sala and Gobet (2017) describe strong trained-task gains, weaker near transfer and little far transfer once study quality is considered. For action video games, the meta-analyses disagree.",
           },
           {
             type: "order",
@@ -1241,7 +1258,7 @@ She asks thirty students to sort the problems into groups that "would be solved 
               "The second pupil has memorised the worked answers, which is why their groups match the solution methods",
               "Both pupils are equally likely to transfer, because both made consistent, clearly labelled groups",
               "The first pupil is more creative and will transfer better, because everyday labels show real-world thinking",
-              "The second pupil represents problems by structure and is more likely to recognise them in new contexts",
+              "The second pupil sorts by structure, so they are more likely to recognise the problems in new contexts",
             ],
             answer: 3,
             feedback: [
@@ -1376,17 +1393,17 @@ Imagine Hannah, a university writing tutor, teaching first-year students how an 
               scenario: "Two groups of trainee managers study the same two case studies about resolving a conflict over shared resources. Group A reads each case and answers questions about it. Group B reads both cases and writes down what the solutions have in common. A week later, both groups face a new conflict scenario from a different industry.",
               prompt: "Based on Gentner, Loewenstein and Thompson (2003), what do you predict?",
               options: [
-                "Group A performs better, because answering questions is retrieval practice",
+                "Group A is more likely to apply the shared principle to the new conflict scenario",
                 "Group B is more likely to apply the shared principle to the new conflict scenario",
-                "Both groups perform the same, because they studied exactly the same two cases",
-                "Group B performs worse, because comparing two cases at once is confusing",
+                "Both groups apply the shared principle about equally well to the new conflict",
+                "Group B recalls more details of the two cases but transfers no better than Group A",
               ],
               answer: 1,
               feedback: [
-                "Questions about each case focus attention on that case. The finding favoured comparison for transfer.",
+                "Questions about each case keep attention on that case. Gentner, Loewenstein and Thompson found that comparing the cases, not studying each separately, improved transfer.",
                 "Correct: explicit comparison during study improved transfer compared with studying the same cases separately.",
                 "The cases were the same, but the processing was not. Comparison changed what was learned.",
-                "Comparison is more effortful, but that effort is what produces the abstraction.",
+                "Comparison targets the shared structure, not case details, and the finding was better transfer to new cases.",
               ],
               explain: "The key manipulation in analogical encoding is comparing cases during study. Same material, different processing, better transfer.",
             },
@@ -1706,7 +1723,7 @@ console.log("high " + benefit("high") + ", low " + benefit("low"));`,
               "Group B does worse, because writing a rule takes time from the cases",
               "No difference, because both groups saw the same cases for the same time",
               "Group A transfers better, because answering questions is retrieval practice",
-              "Group B transfers the shared principle to the new dispute better",
+              "Group B does better, since comparing makes the shared rule explicit",
             ],
             answer: 3,
             feedback: [
@@ -1769,15 +1786,15 @@ console.log("high " + benefit("high") + ", low " + benefit("low"));`,
             scenario: "Two maths teaching approaches give identical scores on an unaided end-of-term test. In the following term, pupils taught with approach X learn much more from a new textbook chapter than pupils taught with approach Y.",
             prompt: "Which conclusion is best supported?",
             options: [
-              "Approach Y was better, because its pupils needed less help from the new chapter",
-              "The approaches were equally effective, because their unaided test scores were identical",
+              "Approach Y left its pupils less dependent on new resources such as the textbook chapter",
+              "The two approaches prepared pupils equally well for learning from new material later on",
               "Approach X prepared pupils better for future learning, which the unaided test did not capture",
-              "The textbook chapter caused the difference, because it suited approach X's style",
+              "The textbook chapter itself, not the earlier teaching approach, caused the difference",
             ],
             answer: 2,
             feedback: [
-              "Pupils from approach Y learned less from the same chapter, not needed less.",
-              "Equal unaided scores can hide differences in readiness to learn.",
+              "Pupils from approach Y learned less from the same chapter. That is weaker preparation for future learning, not independence.",
+              "Equal unaided scores can hide differences in readiness to learn, and the later chapter revealed one.",
               "Correct: this is the kind of benefit preparation-for-future-learning measures are designed to reveal.",
               "Both groups had the same chapter, so it cannot explain the difference between them.",
             ],
@@ -1915,7 +1932,7 @@ Imagine Daniel, who teaches a GCSE maths group revising for exams. Pupils can so
                 "Keep interleaving but stop all testing for a term, so that pupils' confidence is protected while they adjust",
                 "Switch to varied practice within each problem type, because it gives the same benefit with less frustration",
                 "Return to blocked homework, because the drop in homework scores shows that interleaving is not working for this class",
-                "Explain that lower practice scores are expected, and judge interleaving by a delayed test on new mixed problems",
+                "Keep interleaving, since lower practice scores are expected, and judge it by a delayed test on new mixed problems",
               ],
               answer: 3,
               feedback: [
@@ -2076,6 +2093,7 @@ Bridging prompts follow from the high-road account: if high-road transfer depend
                 "Where else outside this lesson could you use this idea?",
                 "Write down the answer to question 4.",
                 "Which earlier problem has the same structure as this one, and why?",
+                "Copy the worked example into your notes.",
               ],
               answers: [0, 1, 3],
               feedback: [
@@ -2083,6 +2101,7 @@ Bridging prompts follow from the high-road account: if high-road transfer depend
                 "Correct: this is a bridging prompt that asks learners to connect the idea to new contexts.",
                 "This asks for an answer, not a connection or a principle.",
                 "Correct: this asks learners to recognise shared structure across problems.",
+                "Copying records the example but asks for no principle and no connection to other contexts.",
               ],
               explain: "Bridging and abstraction prompts push learners towards the principle and its range of application, which supports high-road transfer.",
             },
@@ -2298,6 +2317,7 @@ As design advice: authentic tasks plausibly help transfer to the specific target
               "Using two or three contexts that share the target structure",
               "Adding more realistic but irrelevant detail to increase engagement",
               "Prompting learners to state the shared principle after each task",
+              "Using one rich context throughout so learners know it deeply",
             ],
             answers: [0, 1, 3],
             feedback: [
@@ -2305,8 +2325,9 @@ As design advice: authentic tasks plausibly help transfer to the specific target
               "Correct: several contexts separate the structure from any one surface.",
               "Irrelevant detail can distract and reduce transfer (Mayer, Heiser & Lonn, 2001).",
               "Correct: explicit abstraction helps learners represent the structure.",
+              "A single rich context is exactly what can bind knowledge to that context. Varying contexts separates structure from surface.",
             ],
-            explain: "Several contexts, explicit abstraction and an unseen final context keep authenticity's benefits while limiting context binding.",
+            explain: "Several contexts, explicit abstraction and an unseen final context keep authenticity's benefits while limiting context binding. Irrelevant detail and a single context work against this.",
           },
           {
             type: "scenario",
@@ -2505,22 +2526,22 @@ function scoreTransfer(items, answers) {
           check: [
             {
               type: "scenario",
-              scenario: "A researcher writes a 'far-transfer' item by taking a practice problem about mixing paint, changing it to mixing concrete, and keeping the same numbers, wording and structure.",
+              scenario: "A researcher writes a 'far-transfer' item by taking a practice problem about mixing paint, changing it to mixing concrete with new quantities and new wording, but the same structure and method.",
               prompt: "How should this item be classified?",
               options: [
                 "A PFL item: it requires learning about the properties of concrete",
                 "Far transfer: it is about a different material in a different trade",
-                "Retention: it is the same problem, with the same numbers and wording",
+                "Retention: it is the same problem, just set in a different trade",
                 "Near transfer: it is an isomorph with a changed cover story",
               ],
               answer: 3,
               feedback: [
                 "Nothing new needs to be learned; no resource is embedded.",
                 "A different material is a surface change. Every context dimension stays near.",
-                "The cover story changed, so it is not quite the same problem, but it is very near.",
-                "Correct: only the surface changed; the structure, numbers, wording and format remain.",
+                "The numbers, wording and cover story all changed, so it is not the same problem, though its structure is.",
+                "Correct: the surface details changed while the structure and method stayed the same, which is what makes an isomorph.",
               ],
-              explain: "Swapping objects in an otherwise identical problem makes an isomorph, the standard near-transfer item.",
+              explain: "Changing the cover story, numbers and wording while keeping the structure and method makes an isomorph, the standard near-transfer item. Keeping the original numbers and wording would make it closer to retention.",
             },
             {
               type: "single",
@@ -2876,7 +2897,7 @@ Imagine a fictional report from a training company: "Our negotiation workshop pr
                 "Comprehension tests cannot measure transfer, so the spring scores must reflect something else entirely",
                 "The pupils were cheating in spring, because they knew the programme was being evaluated",
                 "The programme definitely worked, because scores rose markedly with no other change in teaching",
-                "Regression to the mean: pupils picked for extreme low scores tend to score higher next time anyway",
+                "Regression to the mean, since pupils picked for very low scores tend to score higher next time anyway",
               ],
               answer: 3,
               feedback: [
@@ -2895,6 +2916,7 @@ Imagine a fictional report from a training company: "Our negotiation workshop pr
                 "Checking that no far item shares wording or numbers with practice items",
                 "Having an independent person write the far items, blind to the training materials",
                 "Increasing the sample size so that the far-transfer estimate is more precise",
+                "Adding a no-training control group to the same study",
               ],
               answers: [0, 1, 2],
               feedback: [
@@ -2902,8 +2924,9 @@ Imagine a fictional report from a training company: "Our negotiation workshop pr
                 "Correct: removing overlap stops retention from masquerading as transfer.",
                 "Correct: independent items reduce alignment with the training.",
                 "A larger sample improves precision but doesn't change what the items measure.",
+                "A control group strengthens the causal claim, which is internal validity. It doesn't change whether the items measure transfer.",
               ],
-              explain: "Construct validity is about whether the measure captures transfer. Independent items, explicit profiles and removing overlap address that directly.",
+              explain: "Construct validity is about whether the measure captures transfer. Independent items, explicit profiles and removing overlap address that directly. Sample size and control groups address other threats.",
             },
           ],
           takeaways: [
@@ -2970,6 +2993,7 @@ const d = (meanA - meanB) / ____;`,
               "Far items that share wording with practice items",
               "Selecting participants because of very low scores and reporting their gains without a control",
               "Comparing a volunteer group with non-volunteers",
+              "Testing university students when the claim is about schools",
             ],
             answers: [0, 2, 3],
             feedback: [
@@ -2977,8 +3001,9 @@ const d = (meanA - meanB) / ____;`,
               "This mainly threatens construct validity: the measure may not capture transfer.",
               "Correct: regression to the mean threatens the causal claim.",
               "Correct: selection differences can explain the outcome.",
+              "This is a question of external validity: whether the result generalises to other people and settings.",
             ],
-            explain: "Internal validity concerns whether the intervention caused the difference. Overlap between items is mainly a construct-validity problem.",
+            explain: "Internal validity concerns whether the intervention caused the difference. Overlap between items is mainly a construct-validity problem, and testing an unrepresentative sample is an external-validity problem.",
           },
           {
             type: "order",
@@ -3123,17 +3148,17 @@ console.log("unweighted " + unweighted.toFixed(2) + ", weighted " + weighted.toF
               scenario: "A meta-analysis of 'critical-thinking games' reports a medium average effect on 'transfer'. Most included studies were small, used tests written by the game designers, and tested immediately after play.",
               prompt: "What is the most appropriate reading?",
               options: [
-                "The games reliably improve critical thinking in general, since the effect is a pooled average",
-                "The meta-analysis must be wrong, because games cannot teach anything that lasts beyond play",
+                "The games reliably improve general critical thinking across subjects, settings and ages",
+                "The games teach nothing that lasts beyond play, whatever the meta-analysis may report",
                 "The average is likely inflated by features linked to larger effects, and the 'transfer' may be mostly near",
-                "The average is reliable because it combines many studies, so the biases of each cancel out",
+                "The biases of the individual studies cancel each other out in a pooled average like this",
               ],
               answer: 2,
               feedback: [
-                "That leap ignores study quality and the distance of the outcomes.",
-                "The games may teach something; the question is what and how far.",
+                "That leap ignores study quality and how close the outcomes were to the games themselves.",
+                "The games may teach something; the question is what, and how far it carries.",
                 "Correct: small samples and researcher-made measures are associated with larger effects (Cheung & Slavin, 2016), and immediate, designer-written tests are likely near.",
-                "Combining many biased studies yields a precise estimate of a biased quantity.",
+                "Combining many biased studies yields a precise estimate of a biased quantity. Biases that run the same way do not cancel.",
               ],
               explain: "Check the quality and distance of what was combined before trusting an average.",
             },
@@ -3272,7 +3297,7 @@ Also note an **alternative explanation**: an enthusiastic specialist, novelty, a
               options: [
                 "Forty classes is too many for a transfer study, because differences between teachers will swamp any effect",
                 "Business as usual is never an acceptable control, because the programme group always gets extra attention",
-                "Pupils in a class share a teacher and setting, so treating them as independent overstates precision",
+                "Classmates share a teacher and setting, which means treating them as independent overstates precision",
                 "Far transfer can't be measured in science lessons, because science tasks are always close to what was taught",
               ],
               answer: 2,
@@ -3288,17 +3313,17 @@ Also note an **alternative explanation**: an enthusiastic specialist, novelty, a
               type: "single",
               prompt: "Which is the best calibrated summary of a small, non-random study with a researcher-made, immediate transfer test showing d = 0.6?",
               options: [
-                "Proves a substantial transfer effect, since d = 0.6 is above the usual benchmark for a medium effect",
+                "Strong evidence of a substantial transfer effect, of medium size on Cohen's benchmarks",
                 "Consistent with a benefit on closely related tasks; broad transfer needs stronger designs",
-                "Shows a medium effect that will generalise to all learners, because the test measured transfer",
-                "Shows that the intervention doesn't work, since the design is too weak to show a benefit",
+                "Shows a medium transfer effect that will generalise to most other learners and settings",
+                "Counts as fair evidence that the intervention has no real effect on transfer to later tasks",
               ],
               answer: 1,
               feedback: [
-                "One weak study proves nothing; the design inflates effects.",
+                "This is not strong evidence. Small samples, non-random groups and researcher-made, immediate tests all tend to inflate effects, whatever benchmark the size is compared with.",
                 "Correct: it says what the study supports and what it doesn't.",
-                "Nothing in the design supports generalising to all learners.",
-                "The study is weak evidence for a benefit, not evidence of no benefit.",
+                "Nothing in a small, non-random study supports generalising to most learners or settings.",
+                "A weak design makes the study weak evidence for a benefit. It is not evidence of no benefit.",
               ],
               explain: "Calibration means matching the strength of the claim to the strength of the design.",
             },
@@ -3497,7 +3522,7 @@ def inflation(studies):
               type: "single",
               prompt: "How does preregistration help with the problems discussed in this lesson?",
               options: [
-                "It shows which outcomes and analyses were planned, limiting selective reporting",
+                "It shows which outcomes and analyses were planned, so it limits selective reporting",
                 "It removes the need for replication, because the plan is checked before data collection",
                 "It makes small samples as precise as large ones, because the analysis is fixed in advance",
                 "It guarantees significant results, because the hypotheses are fixed before any data are seen",
@@ -3641,7 +3666,7 @@ Claims about programming transfer vary enormously in distance. Profiling them is
 - **To general problem solving:** coding improves "computational thinking", described as decomposing problems, recognising patterns, abstracting and designing algorithms, which then improves problem solving in any field.
 - **To general cognitive ability or achievement:** coding raises intelligence, creativity or school grades across subjects.
 
-The first two are near or moderately far transfer. The last two are far-transfer claims of the kind that, for chess, music and brain training, have not held up well once study quality was considered (Sala & Gobet, 2017; Simons et al., 2016). Programming was not part of those reviews, so they can't settle the question. But they set a sensible prior: broad far-transfer claims need strong evidence.
+The first two are near or moderately far transfer. The last two are far-transfer claims of the kind that, for chess, music and brain training, have not held up well once study quality was considered (Sala & Gobet, 2017; Simons et al., 2016). Programming was not part of those reviews. The most direct evidence is a meta-analysis of 105 studies by Scherer, Siddiq and Sánchez Viveros (2019). It reported a large average effect of learning to program on near outcomes (g = 0.75) and a moderate one on far outcomes (g = 0.47), strongest for creative thinking, mathematical skills and metacognition and weakest for school achievement and literacy. Its own moderator analyses call for caution: effects were larger against untreated control groups than against active ones, and larger in published than in unpublished studies, both signs that weaker designs inflate the average. So moderately far transfer from programming is contested rather than ruled out, while broad claims about intelligence or achievement across all subjects still need strong evidence.
 
 ## Computational thinking as a target
 
@@ -3665,12 +3690,6 @@ Imagine Zara, a primary head teacher, who is asked to replace one maths lesson a
 
 A fair study of programming transfer would use random assignment to coding or an equally engaging active control, measure both near outcomes (a new programming task) and far outcomes (independent, unseen problem-solving tasks in other domains), include a delayed test, use independent measures, and preregister the outcomes. It should also report near and far effects separately, because a strong near effect could easily be mistaken for evidence of broad transfer.
 
-## Real-world applications
-
-- **School curriculum:** Justify programming by what it teaches directly, and treat any broader transfer as a bonus to be designed for and measured.
-- **Bootcamps and adult courses:** Check whether "problem-solving skills" in marketing means anything more than near transfer within coding.
-- **Teaching computing:** Add bridging prompts that connect programming concepts to other subjects, if broader transfer is a goal.
-
 ## Common misconceptions
 
 - **"Programmers are good problem solvers, so programming makes good problem solvers."** People who choose and persist with programming may already differ. Correlation isn't transfer.
@@ -3680,8 +3699,8 @@ A fair study of programming transfer would use random assignment to coding or an
 ## How strong is the evidence?
 
 - **Established**: Learning tends to transfer most readily to tasks that closely resemble what was practised, a pattern that recurs throughout transfer research. It is reasonable to expect near transfer within programming.
-- **Contested**: Whether programming instruction transfers to closely related reasoning tasks in maths or science. Studies report mixed results, so check the design of any study making this claim.
-- **Unsupported**: That learning to code broadly improves general thinking, intelligence or achievement across subjects. Adequate controlled evidence for this is lacking, and analogous claims for other kinds of cognitive training, such as chess, music and brain training, have not held up once study quality was considered (Sala & Gobet, 2017; Simons et al., 2016).`,
+- **Contested**: Whether programming instruction transfers to related reasoning, creativity or mathematics. A meta-analysis reported moderate average far-transfer effects (Scherer et al., 2019), but effects were smaller against active controls and in unpublished studies, so check the design of any study making this claim.
+- **Unsupported**: That learning to code raises general intelligence or achievement across all subjects. School achievement benefited least in the meta-analysis, and analogous claims for chess, music and brain training have not held up once study quality was considered (Sala & Gobet, 2017; Simons et al., 2016).`,
           keyTerms: [
             {
               term: "Computational thinking",
@@ -3771,7 +3790,7 @@ A fair study of programming transfer would use random assignment to coding or an
           takeaways: [
             "Profile programming claims: near transfer within computing is plausible; broad far transfer needs strong evidence.",
             "'Computational thinking' is not obviously a single general skill, and transfer is more likely when it is taught with bridging.",
-            "The broad claim that coding improves general thinking lacks adequate controlled evidence; test it with randomised, independent, delayed far measures.",
+            "Controlled evidence on programming transfer is positive on average but weaker against active controls; broad claims about intelligence or achievement remain unsupported. Test them with randomised, independent, delayed far measures.",
           ],
         },
         {
@@ -4092,14 +4111,14 @@ He redesigns it in five steps.
               "Computational thinking is a single, domain-general skill that programming strengthens directly",
               "Programming has no value unless it transfers to other subjects and to thinking in general",
               "Coding is proven to raise general intelligence, especially when it is taught from an early age",
-              "Near transfer within computing is plausible; broad transfer to general thinking lacks adequate controlled evidence",
+              "Near transfer within computing is plausible; claims of broad transfer to general thinking need much stronger evidence",
             ],
             answer: 3,
             feedback: [
               "Its components depend heavily on domain knowledge.",
               "Programming is valuable in its own right.",
-              "There is no adequate controlled evidence for that claim, and similar claims for other cognitive training have failed.",
-              "Correct: this distinguishes claims by distance and matches the evidence available.",
+              "No good evidence shows this: school achievement benefited least in the programming meta-analysis, and similar claims for other cognitive training have failed.",
+              "Correct: this distinguishes claims by distance. Moderately far effects are contested (Scherer et al., 2019), and broad claims are unsupported.",
             ],
             explain: "Profile the claim's distance. The broader the claim, the stronger the evidence it needs.",
           },
@@ -4530,9 +4549,9 @@ Answer each prompt from memory, then check the module.
 ## Recommended next courses
 
 - [Evaluating Learning Interventions](#/course/evaluating-learning-interventions) takes the design and analysis skills from modules 5 and 6 further, including effect sizes, power and implementation.
-- [Design an Evidence Informed Lesson](#/course/design-an-evidence-informed-lesson) asks you to combine transfer design with the rest of the track in a complete lesson.
+- [Design an Evidence-Informed Lesson](#/course/design-an-evidence-informed-lesson) asks you to combine transfer design with the rest of the track in a complete lesson.
 - The [Instructional Design track](#/courses?track=Instructional%20Design) applies these ideas to whole courses and programmes.
-- [Teaching & Facilitation](#/courses?track=Teaching%20%26%20Facilitation) focuses on putting comparison, bridging and retrieval into live teaching.`,
+- [Education & Learning Design](#/courses?school=education) focuses on putting comparison, bridging and retrieval into live teaching.`,
           keyTerms: [
             {
               term: "Transfer profile",
@@ -4645,7 +4664,7 @@ Answer each prompt from memory, then check the module.
           },
           {
             type: "order",
-            prompt: "Put these proposal sections in a logical order.",
+            prompt: "Put these proposal sections in the order used in this course's ten-section template.",
             items: [
               "Research question and transfer profile",
               "Instructional variants and mechanism",
@@ -4663,14 +4682,16 @@ Answer each prompt from memory, then check the module.
               "It reports near and far results separately",
               "It states the design, such as 'randomised with an active control'",
               "It names the distance of the transfer measured",
-              "It uses 'proves' to signal confidence in a clear, positive finding",
+              "It describes a single positive study as strong evidence of transfer",
+              "It leads with the far-transfer result and leaves out the near result",
             ],
             answers: [0, 1, 2],
             feedback: [
               "Correct: the contrast is often the key finding.",
               "Correct: the design determines how much weight the result can bear.",
               "Correct: 'transfer' alone hides how far it reached.",
-              "Single studies rarely 'prove' anything; this overclaims.",
+              "One study, however clear, is limited evidence. Calling it strong evidence overclaims.",
+              "Dropping the near result hides the contrast between near and far, which is often the key finding.",
             ],
             explain: "Calibration means stating distance, separating outcomes, naming the design and giving the main limitations.",
           },
@@ -4889,7 +4910,7 @@ The finished portfolio has five parts: the proposal (about 1,500–2,500 words),
           "Strong evidence of far transfer to everyday reasoning, because the test puzzles were ones users had never trained on",
           "High-road transfer, because reasoning is abstract and the game trains general reasoning principles",
           "No evidence of learning at all, because a do-nothing comparison group makes the result meaningless",
-          "Near transfer under very similar conditions, with a weak control; it says little about everyday reasoning",
+          "Near transfer under similar conditions with a weak control, so it says little about everyday reasoning",
         ],
         answer: 3,
         feedback: [
@@ -5004,7 +5025,7 @@ The finished portfolio has five parts: the proposal (about 1,500–2,500 words),
         type: "multi",
         prompt: "Which statements about interleaving are supported by the research evidence? Select all that apply.",
         options: [
-          "It reliably helps with every kind of material, including word lists",
+          "It tends to help as much with word lists as with similar categories",
           "Its benefit is strongest for similar, easily confused categories",
           "Learners often believe blocking helped them more",
           "It can look worse during practice but produce better delayed performance",
@@ -5077,7 +5098,7 @@ const sd = Math.sqrt(ss / (____));`,
         options: [
           "The true effect is exactly 0.6, because all six published studies were significant and agree with each other",
           "The intervention is harmful, because most of the unpublished studies found no benefit for pupils at all",
-          "Publication bias has probably inflated the published average; the true effect is likely smaller",
+          "The true effect is likely smaller, because publication bias has probably inflated the published average",
           "The unpublished studies should be ignored, because theses are not peer reviewed in the way journal articles are",
         ],
         answer: 2,
@@ -5096,7 +5117,7 @@ const sd = Math.sqrt(ss / (____));`,
         options: [
           "No difference, because the course and end-of-course scores were the same in both branches",
           "Neither branch will use the skills at work, because training never transfers",
-          "Staff in branch X are more likely to be using the coaching skills at work",
+          "Branch X staff are more likely to be coaching at work, thanks to their managers' support",
           "Branch Y will do better, because staff were left to apply the skills in their own way",
         ],
         answer: 2,

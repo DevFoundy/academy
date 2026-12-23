@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>DevFoundy Academy — Learn the technology. Build the future.</title>
     <meta name="description" content="Free, practical courses in artificial intelligence, software development, computer science and creative technology. Learn concepts, practise skills, and build real projects." />
-    <meta name="theme-color" content="#faf8f1" />
+    <meta name="theme-color" content="#f7f6f4" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href="https://devfoundyacadamy.is-cool.dev/" />
@@ -34,12 +34,22 @@
         document.documentElement.dataset.theme = t;
       })();
     </script>
+    <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/tokens.css" />
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/components.css" />
-    <link rel="stylesheet" href="assets/css/views.css" />
+    <link rel="stylesheet" href="assets/css/home.css" />
+    <link rel="stylesheet" href="assets/css/catalog.css" />
+    <link rel="stylesheet" href="assets/css/course.css" />
+    <link rel="stylesheet" href="assets/css/certificate.css" />
+    <link rel="stylesheet" href="assets/css/dashboard.css" />
+    <link rel="stylesheet" href="assets/css/review.css" />
+    <link rel="stylesheet" href="assets/css/account.css" />
     <link rel="stylesheet" href="assets/css/learn.css" />
+    <link rel="stylesheet" href="assets/css/practice.css" />
     <link rel="stylesheet" href="assets/css/labs.css" />
+    <link rel="stylesheet" href="assets/css/mascot.css" />
+    <link rel="stylesheet" href="assets/css/profile.css" />
     <link rel="stylesheet" href="assets/css/print.css" media="print" />
     <script>
       /* After a deploy, cached old modules can clash with fresh ones so that src/main.js
@@ -55,7 +65,23 @@
     </script>
     <link rel="modulepreload" href="src/main.js" />
     <link rel="modulepreload" href="src/data/catalog.generated.js" />
-    <script type="module" src="src/main.js"></script>
+    <script>
+      /* If src/main.js or a file it needs can't be fetched at all, say so instead of loading for ever. */
+      function appDidNotLoad() {
+        var show = function () {
+          var box = document.querySelector("#main .loading-state");
+          if (!box) return;
+          var offline = navigator.onLine === false;
+          box.setAttribute("role", "alert");
+          box.innerHTML = "<p><strong>The Academy didn't load.</strong> " + (offline ? "You're offline, and this device doesn't have a complete saved copy yet." : "Check your connection and try again.") + " Your progress is safe.</p><button class='btn btn-primary' type='button'>Try again</button>";
+          box.querySelector("button").onclick = function () { location.reload(); };
+          if (offline) addEventListener("online", function () { location.reload(); }, { once: true });
+        };
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", show);
+        else show();
+      }
+    </script>
+    <script type="module" src="src/main.js" onerror="appDidNotLoad()"></script>
   </head>
   <body>
     <a class="skip" href="#main" data-skip>Skip to content</a>
@@ -63,7 +89,7 @@
     <header class="site-header">
       <div class="wrap nav">
         <a class="brand" href="#/" aria-label="DevFoundy Academy home">
-          <span>DevFoundy<span class="dot">.</span></span><small>Academy</small>
+          <span>DevFoundy<span class="dot" aria-hidden="true">.</span></span> <small>Academy</small>
         </a>
         <nav class="nav-links" aria-label="Main">
           <a href="#/courses" data-nav="courses">Courses</a>
@@ -79,6 +105,8 @@
         <a href="#/paths">Pathways</a>
         <a href="#/labs">Labs</a>
         <a href="#/dashboard">My learning</a>
+        <a href="#/review">Review</a>
+        <a href="#/profile">Profile</a>
         <a href="#/account">Account</a>
         <a href="#/about">About</a>
       </nav>
@@ -92,11 +120,12 @@
         </div>
       </noscript>
     </main>
+    <nav class="tabbar" id="tabbar" aria-label="Quick navigation"></nav>
     <footer class="site-footer">
       <div class="wrap">
         <div class="footer-grid">
           <div>
-            <a class="brand" href="#/"><span>DevFoundy<span class="dot">.</span></span><small>Academy</small></a>
+            <a class="brand" href="#/"><span>DevFoundy<span class="dot" aria-hidden="true">.</span></span> <small>Academy</small></a>
             <p class="muted small" style="margin-top:1rem;max-width:36ch">Free, practical technology education from DevFoundy. Learn concepts, practise skills, build real projects.</p>
           </div>
           <div>
@@ -106,6 +135,7 @@
               <li><a href="#/paths">Learning pathways</a></li>
               <li><a href="#/labs">Interactive labs</a></li>
               <li><a href="#/dashboard">My learning</a></li>
+              <li><a href="#/review">Review</a></li>
             </ul>
           </div>
           <div>

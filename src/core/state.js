@@ -6,6 +6,10 @@
  * field-by-field without a stale device erasing newer progress.
  */
 
+import { mergeDay, trimDays } from "./activity.js";
+import { mergeCard } from "./review.js";
+import { emptyProfile, normalizeProfile, normalizePrefs } from "./profile.js";
+
 export const STATE_VERSION = 2;
 export const MAX_RECENT = 20;
 export const MAX_PRACTICE = 300;
@@ -14,7 +18,7 @@ export const MAX_VERSIONS = 20; // Prompt Lab
 export function emptyState() {
   return {
     version: STATE_VERSION,
-    profile: { displayName: "", updatedAt: 0 },
+    profile: emptyProfile(), // see core/profile.js (name, bio, accent, avatar choice, subjects, mascot outfit)
     courses: {},
     notes: {}, // "course/lesson" → { text, updatedAt }
     bookmarks: {}, // "course/lesson" → { on, at }
@@ -22,7 +26,7 @@ export function emptyState() {
     practice: [], // [{ id, kind, course, ref, label, passed, score, at }]
     certificates: {}, // courseId → { id, name, issuedAt, courseTitle, skills, hours, fingerprint }
     labs: {}, // labId → small saved state (e.g. prompt versions)
-    prefs: { theme: "", updatedAt: 0 }, // synced learning preferences
+    prefs: { theme: "", mascot: "full", updatedAt: 0 }, // synced learning preferences
     migratedFrom: null,
     updatedAt: 0,
   };
@@ -37,11 +41,39 @@ const obj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
 const arr = (v) => (Array.isArray(v) ? v : []);
 const num = (v) => (Number.isFinite(v) ? v : 0);
 
+/** Fields that only ever hold a number, wherever they appear in a save. */
+const NUMBERS = new Set([
+  "at", "completedAt", "updatedAt", "enrolledAt", "lastAt", "passedAt", "issuedAt", "goalAt", "onAt",
+  "score", "best", "attempts", "avg", "correct", "total",
+]);
+const isText = (v) => typeof v === "string" || Array.isArray(v);
+/**
+ * Pages print these numbers as they are, so text in their place (from an edited
+ * backup, say) could carry markup. Drop it, at any depth. Healthy data is
+ * returned as it came, not copied. An object under one of these names is kept:
+ * it can be an entry whose id happens to be "score".
+ */
+function numbersOnly(v) {
+  if (!v || typeof v !== "object") return v;
+  let out = v;
+  for (const [k, x] of Object.entries(v)) {
+    const bad = !Array.isArray(v) && NUMBERS.has(k) && isText(x);
+    const y = bad ? undefined : numbersOnly(x);
+    if (y === x) continue;
+    if (out === v) out = Array.isArray(v) ? [...v] : { ...v };
+    if (bad) delete out[k];
+    else out[k] = y;
+  }
+  return out;
+}
+const assessment = (a) => (Number.isFinite(obj(a).best) && Number.isFinite(obj(a).attempts) ? a : { ...obj(a), best: num(obj(a).best), attempts: num(obj(a).attempts) });
+
 /** Coerce anything (old saves, synced docs, imports) into a valid state. */
-export function normalizeState(input) {
+export function normalizeState(raw) {
+  const input = numbersOnly(raw);
   const base = emptyState();
   const s = obj(input);
-  base.profile = { displayName: String(obj(s.profile).displayName || "").slice(0, 80), updatedAt: num(obj(s.profile).updatedAt) };
+  base.profile = normalizeProfile(s.profile);
   for (const [id, c] of Object.entries(obj(s.courses))) {
     const e = emptyCourse();
     const src = obj(c);
@@ -54,7 +86,7 @@ export function normalizeState(input) {
       undone: obj(src.undone),
       checks: obj(src.checks),
       exercises: obj(src.exercises),
-      assessments: obj(src.assessments),
+      assessments: Object.fromEntries(Object.entries(obj(src.assessments)).map(([k, a]) => [k, assessment(a)])),
       project: { milestones: obj(obj(src.project).milestones) },
       completedAt: num(src.completedAt),
     };
@@ -65,8 +97,7 @@ export function normalizeState(input) {
   base.practice = arr(s.practice).filter((p) => p && p.id).slice(0, MAX_PRACTICE);
   base.certificates = obj(s.certificates);
   base.labs = obj(s.labs);
-  const prefs = obj(s.prefs);
-  base.prefs = { theme: prefs.theme === "dark" || prefs.theme === "light" ? prefs.theme : "", updatedAt: num(prefs.updatedAt) };
+  base.prefs = normalizePrefs(s.prefs);
   base.migratedFrom = s.migratedFrom || null;
   base.updatedAt = num(s.updatedAt);
   return base;
@@ -194,6 +225,14 @@ function mergeLab(a, b) {
   for (const f of ["solved", "fixed", "passed"]) {
     if (p[f] || q[f]) out[f] = mergeKeyed(p[f], q[f], (x, y) => (x && y ? tieBreak(x, y) : x || y));
   }
+  // Learning days and review cards are facts from different days and devices, so they are combined one by one.
+  if (p.days || q.days) out.days = trimDays(mergeKeyed(p.days, q.days, mergeDay));
+  if (p.cards || q.cards) out.cards = mergeKeyed(p.cards, q.cards, mergeCard);
+  // A chosen setting carries its own time: saving a card later mustn't undo a choice made on another device.
+  for (const f of ["goal", "on"]) {
+    const from = newer({ v: p[f] ?? null, at: p[`${f}At`] }, { v: q[f] ?? null, at: q[`${f}At`] }, "at");
+    if (p[`${f}At`] || q[`${f}At`]) [out[f], out[`${f}At`]] = [from.v, from.at];
+  }
   if (p.drafts || q.drafts) {
     const [tp, tq] = [draftTimes(p), draftTimes(q)];
     const timed = (lab, times) => Object.fromEntries(Object.entries(obj(lab.drafts)).map(([lang, text]) => [lang, { text, at: times[lang] }]));
@@ -201,6 +240,10 @@ function mergeLab(a, b) {
     out.drafts = Object.fromEntries(Object.entries(best).map(([lang, d]) => [lang, d.text]));
     out.draftAt = Object.fromEntries(Object.entries(best).map(([lang, d]) => [lang, d.at]));
   }
+  // A tab still running the previous version keeps whichever lab is newer, whole. Date the combined one after
+  // both, so that tab can't replace it with a copy that is missing days or cards. Merging it again adds nothing.
+  const facts = (lab) => canonicalJSON(["days", "cards", "goal", "goalAt", "on", "onAt"].map((f) => lab[f]));
+  if (facts(out) !== facts(newer(p, q, "updatedAt"))) out.updatedAt = Math.max(num(p.updatedAt), num(q.updatedAt)) + 1;
   return out;
 }
 

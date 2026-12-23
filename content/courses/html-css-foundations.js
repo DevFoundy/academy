@@ -159,7 +159,7 @@ You can see the DOM the browser actually built by opening your browser's develop
           check: [
             {
               type: "single",
-              prompt: "A designer makes a line of text look like a heading using only CSS: large, bold, on its own line. Which of these would still NOT treat it as a heading?",
+              prompt: "A designer makes a line of text look like a heading using only CSS: large, bold, on its own line. Which of these relies on the HTML element, not the styling, to decide what is a heading, and so would miss this one?",
               options: [
                 "A screen reader listing the headings on the page",
                 "A sighted visitor reading the page in a normal browser",
@@ -168,10 +168,10 @@ You can see the DOM the browser actually built by opening your browser's develop
               ],
               answer: 0,
               feedback: [
-                "Correct: screen readers use the HTML element's role, not its appearance. Styled text in a paragraph is still a paragraph.",
-                "A sighted visitor sees the visual styling, so it looks like a heading to them. That is exactly why the problem goes unnoticed.",
-                "Painting only draws what the styles say. It has no concept of meaning, so this isn't where the difference shows up.",
-                "Layout sizes boxes from styles; it doesn't decide what an element means.",
+                "Correct: screen readers build their list of headings from the HTML elements, not from appearance. Styled text in a paragraph is still a paragraph.",
+                "A sighted visitor goes by the visual styling, so it looks like a heading to them. That is exactly why the problem goes unnoticed.",
+                "Painting only draws what the styles say. It works from the styling and never decides what counts as a heading.",
+                "Layout sizes boxes from the styles. It works from the styling and never decides what an element means.",
               ],
               explain: "Meaning comes from the HTML element. CSS changes appearance only, so tools that rely on structure, such as screen readers, ignore the styling.",
             },
@@ -179,10 +179,10 @@ You can see the DOM the browser actually built by opening your browser's develop
               type: "single",
               prompt: "You forget a closing tag, but the page still looks correct. What is the most accurate conclusion?",
               options: [
-                "The browser's parser repaired the error, so the DOM may differ from what you intended",
-                "Closing tags are optional in HTML, so nothing is wrong",
+                "The parser repaired it, so the DOM may differ from what you meant",
+                "Closing tags are optional in HTML, so nothing is wrong with the page",
                 "The CSS file fixed the missing tag",
-                "The error will only matter once you add JavaScript",
+                "The error will only matter once you add JavaScript that reads the DOM",
               ],
               answer: 0,
               feedback: [
@@ -366,7 +366,7 @@ Keep "Serves 8" on the page, but as a paragraph, not a heading.`,
               scenario: "A news site's design shows article section titles in small grey capitals. The developer used `<h5>` for them, directly under the article's `<h1>`, because h5 is small by default.",
               prompt: "What should the developer change?",
               options: [
-                "Use h2 for the section titles and set their size with CSS",
+                "Use h2, since the sections sit right under the h1, and size them in CSS",
                 "Keep h5, because the visual design matches the default size",
                 "Replace the headings with bold paragraphs so the size is easier to control",
                 "Use h1 for every section title so they are all equally important",
@@ -1178,7 +1178,7 @@ You may keep or remove the \`placeholder\` attributes, but labels must be visibl
             {
               type: "debug",
               language: "html",
-              prompt: "Clicking the label \"Phone number\" doesn't focus the field, and screen readers don't announce the label. Click the line with the bug.",
+              prompt: "Clicking the label \"Phone number\" doesn't focus the field, and screen readers don't announce the label. The site's script also finds this field with getElementById(\"phone\"). Click the line with the bug.",
               code: `<form>
   <label for="phone">Phone number</label>
   <input id="telephone" name="phone" type="tel" autocomplete="tel">
@@ -1186,7 +1186,7 @@ You may keep or remove the \`placeholder\` attributes, but labels must be visibl
 </form>`,
               answerLine: 3,
               fix: "  <input id=\"phone\" name=\"phone\" type=\"tel\" autocomplete=\"tel\">",
-              explain: "The label's for attribute must match the input's id. The label says \"phone\" but the id is \"telephone\", so the two aren't connected. The name attribute doesn't take part in the label connection.",
+              explain: "The label's for attribute must match the input's id. The label and the script both use \"phone\", but the input's id is \"telephone\", so the input is the line that is out of step. The name attribute doesn't take part in the label connection.",
             },
             {
               type: "single",
@@ -1227,7 +1227,7 @@ You may keep or remove the \`placeholder\` attributes, but labels must be visibl
             prompt: "Which alt text is most useful?",
             options: [
               "\"Golden lemon cake, cut to show a pale yellow sponge with thick white icing\"",
-              "An empty alt, because the title already names the dish",
+              "An empty alt, because the recipe title just above the photo already names the dish",
               "\"Photo of cake\"",
               "\"lemon-cake-final-v2.jpg\"",
             ],
@@ -1255,16 +1255,16 @@ You may keep or remove the \`placeholder\` attributes, but labels must be visibl
               "Adding a visible label connected with for and id",
               "Using autocomplete=\"email\" on an email field",
               "Replacing the label with grey hint text inside the field",
-              "Linking the error message to the field with aria-describedby",
+              "Adding title=\"Email\" to the input instead of a visible label",
             ],
-            answers: [0, 1, 3],
+            answers: [0,1],
             feedback: [
               "Yes: the label names the field for everyone, including screen reader and voice control users.",
               "Yes: autocomplete lets the browser fill known details, which reduces typing and errors.",
               "No: in-field hint text disappears when typing starts and is often too faint to read.",
-              "Yes: the message is then announced when the field is focused.",
+              "No: a title only appears as a tooltip on mouse hover, so keyboard and touch users never see it, and it is not a reliable name. Use a visible label.",
             ],
-            explain: "Labels, autocomplete and connected messages all help users complete the form; hint text inside the field cannot replace a label.",
+            explain: "Visible labels and autocomplete help everyone complete the form. Hint text inside the field and title tooltips cannot replace a visible label.",
           },
           {
             type: "debug",
@@ -1285,15 +1285,15 @@ You may keep or remove the \`placeholder\` attributes, but labels must be visibl
             type: "single",
             prompt: "Why should a data table have th elements instead of a bold first row?",
             options: [
-              "Screen readers announce header cells as context when moving between data cells",
-              "th elements make the table load faster",
+              "Screen readers announce header cells as context for each data cell",
+              "th only adds default bold, centred styling, which a bold first row already gives",
               "Bold text is not allowed inside tables",
               "Browsers can only sort tables that use th",
             ],
             answer: 0,
             feedback: [
               "Correct: headers give each cell its meaning, such as \"Saturday, Closes, 16:00\".",
-              "Header cells have no effect on loading speed.",
+              "The default styling is the least important part: th creates the header relationship that screen readers announce, and bold text doesn't.",
               "Bold text is allowed; it just doesn't create header semantics.",
               "Browsers don't sort tables by themselves; that needs scripting either way.",
             ],
@@ -1425,17 +1425,17 @@ p      { color: green; }`,
               scenario: "A stylesheet contains `#sidebar a { color: navy; }` near the top. A developer adds `.link-danger { color: red; }` at the very bottom and applies class=\"link-danger\" to a link in the sidebar. The link stays navy.",
               prompt: "Why?",
               options: [
-                "The ID selector is more specific than the class selector, so source order is never considered",
+                "The ID selector is more specific, so source order never comes into it",
                 "Rules at the bottom of a file are ignored",
-                "Class selectors cannot change colour",
-                "The browser caches the first colour it applies",
+                "A class rule must appear before any ID rule in the file, or it is skipped",
+                "Class selectors can only change colour when no other rule matches the link",
               ],
               answer: 0,
               feedback: [
-                "Correct: #sidebar a includes an ID, which outweighs a single class, so it wins at the specificity step.",
+                "Correct: #sidebar a includes an ID, which outweighs a single class, so it wins at the specificity step before source order is considered.",
                 "Rules at the bottom are applied normally; they just lose if a matching rule is more specific.",
-                "Class selectors can set any property.",
-                "The browser recalculates styles from the cascade; there is no \"first colour wins\" caching.",
+                "Order in the file only breaks ties between rules of equal specificity; nothing is skipped because of its position.",
+                "Class selectors can set colour whenever they win the cascade; here they lose on specificity, not because another rule exists.",
               ],
               explain: "Specificity is checked before source order. A later rule only wins when specificity is equal.",
             },
@@ -1569,17 +1569,17 @@ button, input, select, textarea {
               type: "single",
               prompt: "You set `color: white` on `.banner`, but the link inside the banner stays blue. Why?",
               options: [
-                "The browser's default styles target a elements directly, and a direct rule beats an inherited value",
-                "color is not an inherited property",
-                "Links can only be coloured with an ID selector",
-                "White is ignored when the background is dark",
+                "A browser rule targets the link directly, so it beats the inherited white",
+                "color is not an inherited property, so the link never receives white from the banner",
+                "Links can only be recoloured by an ID selector, because browser link styles are so specific",
+                "The link inherits from body, not .banner, because a elements skip their parent",
               ],
               answer: 0,
               feedback: [
                 "Correct: inherited values have no specificity, so any rule matching the link directly, including the browser's default, wins. Add a rule such as .banner a { color: inherit; }.",
                 "color does inherit; the paragraph text in the banner turns white.",
-                "Any selector that matches the link will work, such as .banner a.",
-                "Browsers don't ignore colours based on contrast.",
+                "Any selector that matches the link will work, such as .banner a. Browser defaults have the lowest priority of all.",
+                "Elements inherit from their parent, so the link would inherit white from .banner if no rule targeted it directly.",
               ],
               explain: "Inheritance only supplies a value when nothing targets the element directly. Browser defaults for links are direct rules.",
             },
@@ -1616,7 +1616,7 @@ button, input, select, textarea {
 | \`rem\` | The font size of the root (\`html\`) element | Font sizes, spacing |
 | \`em\` | The element's own font size (for \`font-size\` itself: the parent's) | Spacing that should grow with the element's text |
 | \`%\` | Usually the parent (containing block); depends on the property | Widths in fluid layouts |
-| \`vw\` / \`vh\` | 1% of the viewport's width / height | Large display headings, full-height sections |
+| \`vw\` / \`vh\` | 1% of the viewport's width / height | Sizes that should track the window, combined with rem for text |
 
 ## Why rem for font sizes
 
@@ -1646,6 +1646,8 @@ The padding is calculated from the card's own 20px font size. This is useful: a 
 \`em\` compounds when you nest elements. If list items have \`font-size: 0.8em\`, a list inside a list gets 0.8 × 0.8 = 0.64 of the original size, and a third level gets about 0.51. \`rem\` always refers back to the root, so it doesn't compound. A sensible default: \`rem\` for font sizes, \`em\` for padding that should track the element's own text.
 :::
 
+Viewport units need care with text and height. A font size in \`vw\` alone ignores the reader's text-size setting, so mix it with rem inside \`clamp()\`, which keeps a value between a minimum and a maximum: \`font-size: clamp(1.75rem, 1rem + 2vw, 3rem)\` grows with the window but never drops below 1.75rem. For a section that fills the screen, use \`min-height: 100dvh\` rather than \`100vh\`: on phones, \`vh\` is measured as if the browser's toolbars were hidden, so a 100vh section can be cut off, while \`dvh\` (dynamic viewport height) follows the space actually visible.
+
 Two traps with the other units: percentage padding and margin are calculated from the **width** of the containing block, even for top and bottom. And \`width: 100vw\` includes the vertical scrollbar on many desktop browsers, so it can be slightly wider than the page and cause sideways scrolling. \`width: 100%\` is usually what you want.
 
 ## Colour
@@ -1663,7 +1665,7 @@ Use whichever your team prefers, but define your palette once, for example as cu
 
 ## Contrast
 
-The **contrast ratio** measures the difference in brightness between text and its background, from 1:1 (identical) to 21:1 (black on white). WCAG level AA, the level most laws and policies refer to, requires:
+The **contrast ratio** measures the difference in brightness between text and its background, from 1:1 (identical) to 21:1 (black on white). WCAG level AA requires:
 
 - **4.5:1** for normal text
 - **3:1** for large text, which WCAG defines as at least 18 point (about 24px) or 14 point bold (about 18.7px)
@@ -1679,7 +1681,9 @@ Grey text on white shows how fine the line is:
 
 You don't calculate ratios by hand. Use a contrast checker: most browsers' developer tools show the ratio in their colour picker or accessibility panel. Check every text colour against every background it appears on, including text on buttons, links, hover states and text over images.
 
-Colour must also never be the only way information is conveyed. A required field marked only in red, or a chart that distinguishes lines only by colour, fails people who can't tell those colours apart. Add text, patterns or icons alongside the colour.`,
+Colour must also never be the only way information is conveyed. A required field marked only in red, or a chart that distinguishes lines only by colour, fails people who can't tell those colours apart. Add text, patterns or icons alongside the colour.
+
+Text isn't the only thing that needs contrast. WCAG 2.2 success criterion **1.4.11 Non-text Contrast** (level AA) asks for at least **3:1** against the adjacent colours for the parts people need to see to use a control: input borders, icons that carry meaning, and the focus indicator. A pale grey border at \`#cccccc\` on white is only about 1.6:1, so the field almost disappears; \`#767676\` passes.`,
           keyTerms: [
             { term: "rem", definition: "A unit equal to the root element's font size; respects the user's browser font setting." },
             { term: "em", definition: "A unit equal to the element's own font size (or the parent's, when used in font-size)." },
@@ -1687,14 +1691,62 @@ Colour must also never be the only way information is conveyed. A required field
             { term: "WCAG AA contrast", definition: "At least 4.5:1 for normal text and 3:1 for large text." },
           ],
           exercise: {
-            type: "predict",
-            title: "Calculate the padding",
-            language: "css",
-            code: `html  { font-size: 16px; }
-.card { font-size: 1.25rem; padding: 1.5em; }`,
-            prompt: "How many pixels of padding does `.card` have on each side? Answer with a number and the unit, such as 12px.",
-            accept: ["30px", "30", "30 px"],
-            explain: "1.25rem is 1.25 × 16 = 20px, which becomes the card's own font size. em in the padding refers to that, so 1.5em = 1.5 × 20 = 30px. If you answered 24px, you calculated em from the root, which is what rem does.",
+            type: "code",
+            language: "html",
+            title: "Make a notice readable for everyone",
+            prompt: `This allotment notice uses fixed pixel font sizes and pale grey text (#949494 is only about 3:1 on white). Edit the CSS so that:
+
+- the body text size is \`1rem\`, so it follows the reader's own browser setting
+- the heading size uses rem too, such as \`1.75rem\`
+- the text colour is dark enough for at least 4.5:1 on white, such as \`#767676\` or darker
+
+Write each declaration with a space after the colon, as in the lesson, so the automatic checks can read it. The checks confirm the units and that the pale grey has gone. Confirm your new colour's ratio yourself with a contrast checker.`,
+            starter: `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Allotment open day</title>
+  <style>
+    body { font-family: system-ui, sans-serif; font-size: 14px; color: #949494; background: #ffffff; }
+    h1 { font-size: 28px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Allotment open day</h1>
+    <p>Join us on Saturday from 10:00 to 15:00. Bring gloves if you want to help with the planting.</p>
+  </main>
+</body>
+</html>`,
+            solution: `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Allotment open day</title>
+  <style>
+    body { font-family: system-ui, sans-serif; font-size: 1rem; color: #333333; background: #ffffff; }
+    h1 { font-size: 1.75rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Allotment open day</h1>
+    <p>Join us on Saturday from 10:00 to 15:00. Bring gloves if you want to help with the planting.</p>
+  </main>
+</body>
+</html>`,
+            checks: [
+              { description: "The body no longer uses a fixed 14px font size", selector: "style", text: "font-size: 14px", min: 0, max: 0 },
+              { description: "The heading no longer uses a fixed 28px font size", selector: "style", text: "font-size: 28px", min: 0, max: 0 },
+              { description: "Font sizes use rem", selector: "style", text: "rem" },
+              { description: "The pale grey #949494 has been replaced", selector: "style", text: "#949494", min: 0, max: 0 },
+              { description: "The heading and paragraph are still there", selector: "main h1 + p" },
+            ],
+            hints: [
+              "1rem equals the reader's default font size, which is 16px unless they have changed it.",
+              "The heading was twice the body size, so 1.75rem or 2rem keeps a clear difference.",
+              "#767676 is about 4.5:1 on white; any darker grey, such as #595959 or #333333, has more contrast.",
+            ],
           },
           check: [
             {
@@ -1702,10 +1754,10 @@ Colour must also never be the only way information is conveyed. A required field
               scenario: "A design uses light grey `#949494` for 16px body text on a white background. The contrast ratio is 3.0:1.",
               prompt: "Does this meet WCAG AA, and what should change?",
               options: [
-                "No: normal-size text needs 4.5:1, so darken the grey (for example to #767676 or darker)",
-                "Yes: 3:1 is the requirement for all text",
+                "No: normal text needs 4.5:1, so darken it (#767676 or darker)",
+                "Yes: 3:1 is the AA requirement for all text, whatever its size",
                 "Yes: grey is a neutral colour, so contrast rules don't apply",
-                "No: but making the text bold at 16px is enough to fix it",
+                "No, but making the 16px text bold is enough to count as large text",
               ],
               answer: 0,
               feedback: [
@@ -1719,7 +1771,12 @@ Colour must also never be the only way information is conveyed. A required field
             {
               type: "single",
               prompt: "A user has set their browser's default font size to 24px because of low vision. Which rule will make your paragraph text follow that setting?",
-              options: ["p { font-size: 1rem; }", "p { font-size: 16px; }", "p { font-size: 1vw; }", "p { font-size: 12pt; }"],
+              options: [
+                "p { font-size: 1rem; }",
+                "p { font-size: 16px; }",
+                "p { font-size: 1.2vw; }",
+                "p { font-size: 12pt; }",
+              ],
               answer: 0,
               feedback: [
                 "Correct: rem is based on the root font size, which comes from the user's setting, so the text becomes 24px.",
@@ -1781,15 +1838,20 @@ Colour must also never be the only way information is conveyed. A required field
           {
             type: "multi",
             prompt: "You set these declarations on a section element. Which will its paragraphs inherit by default? Select all that apply.",
-            options: ["color: #1a1a1a", "font-family: Georgia, serif", "padding: 2rem", "border: 1px solid #ccc"],
-            answers: [0, 1],
+            options: [
+              "color: #1a1a1a",
+              "margin: 1rem 0",
+              "padding: 2rem",
+              "border: 1px solid #ccc",
+            ],
+            answers: [0],
             feedback: [
               "Yes: color is inherited.",
-              "Yes: font-family is inherited.",
+              "No: margin isn't inherited; each paragraph keeps its own default margins.",
               "No: padding isn't inherited, or every nested element would get 2rem of padding.",
               "No: border isn't inherited, or every paragraph would get a border.",
             ],
-            explain: "Text properties such as color and font-family inherit; box properties such as padding and border don't.",
+            explain: "Text properties such as color and font-family inherit; box properties such as margin, padding and border don't.",
           },
           {
             type: "scenario",
@@ -1797,14 +1859,14 @@ Colour must also never be the only way information is conveyed. A required field
             prompt: "What is happening, and what is the simplest fix?",
             options: [
               "em compounds through each level (0.8 × 0.8 × 0.8); use 0.8rem instead",
-              "Browsers limit lists to two levels; flatten the list",
-              "The em unit is relative to the viewport; use px instead",
+              "Nested ul elements reset text to a small default size; set it on each ul",
+              "The em unit is relative to the viewport width, so it shrinks; use px instead",
               "li elements can't have a font size; set it on the ul",
             ],
             answer: 0,
             feedback: [
               "Correct: each level's font size is 0.8 of its parent's. rem refers to the root, so every level gets the same size.",
-              "Browsers support deeply nested lists; the shrinking comes from the CSS.",
+              "Lists don't reset font size; each li inherits its parent's size, and 0.8em then shrinks it again.",
               "em is relative to font size, not the viewport. px would also ignore the user's settings.",
               "li elements can have a font size; that is exactly why it compounds.",
             ],
@@ -2062,31 +2124,96 @@ Flexbox can change the visual order of items with \`flex-direction: row-reverse\
             { term: "gap", definition: "A property that sets space between flex or grid items without adding space at the outer edges." },
           ],
           exercise: {
-            type: "match",
-            title: "Match each Flexbox declaration to its effect",
-            prompt: "Match each declaration to what it does.",
-            pairs: [
-              ["display: flex", "Makes the element's direct children into flex items"],
-              ["flex-direction: column", "Makes the main axis run from top to bottom"],
-              ["justify-content: space-between", "Spreads items along the main axis, with free space between them"],
-              ["align-items: center", "Centres items on the cross axis"],
-              ["flex-wrap: wrap", "Lets items move onto a new line when they run out of room"],
-              ["flex: 1", "Lets an item grow to fill the available free space"],
+            type: "code",
+            language: "html",
+            title: "Lay out a navigation bar with Flexbox",
+            prompt: `The navigation links below sit in a plain vertical list. Use Flexbox so that they:
+
+- sit in a row: make the list a flex container
+- have space between them, using \`gap\`
+- move onto a new line on narrow screens instead of overflowing
+- line up along their centres on the cross axis
+
+Keep the links in the same order in the HTML, so keyboard and screen reader order matches what people see. Write each declaration with a space after the colon, as in the lesson, so the automatic checks can read it.`,
+            starter: `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Riverside Climbing Club</title>
+  <style>
+    .site-nav ul { list-style: none; margin: 0; padding: 0; }
+    .site-nav a { display: block; padding: 0.5rem 0.75rem; }
+    /* Add your Flexbox rules here */
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/sessions">Sessions</a></li>
+        <li><a href="/prices">Prices</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+</body>
+</html>`,
+            solution: `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Riverside Climbing Club</title>
+  <style>
+    .site-nav ul { list-style: none; margin: 0; padding: 0; }
+    .site-nav a { display: block; padding: 0.5rem 0.75rem; }
+    .site-nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/sessions">Sessions</a></li>
+        <li><a href="/prices">Prices</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+</body>
+</html>`,
+            checks: [
+              { description: "The stylesheet creates a flex container", selector: "style", text: "display: flex" },
+              { description: "Items are spaced with gap", selector: "style", text: "gap:" },
+              { description: "Items can wrap onto a new line", selector: "style", text: "flex-wrap: wrap" },
+              { description: "Items are centred on the cross axis", selector: "style", text: "align-items: center" },
+              { description: "All four links are still in the list", selector: ".site-nav ul li a", min: 4 },
+              { description: "Home is still the first link in the HTML", selector: ".site-nav li:first-child a[href=\"/\"]" },
             ],
-            explain: "justify-content works on the main axis and align-items on the cross axis; which way those run depends on flex-direction. flex-wrap stops items being squeezed onto one line, and flex: 1 shares out free space.",
+            hints: [
+              "Flexbox goes on the parent of the items you want in a row. Here the items are the li elements, so the rule goes on the ul.",
+              "flex-wrap: wrap lets items move to a new line; gap adds space between items without margins on each one.",
+              "In a row, the cross axis is vertical, so align-items: center lines the items up along their middles.",
+            ],
           },
           check: [
             {
               type: "scenario",
               scenario: "A container has `display: flex; flex-direction: column; justify-content: center;`. The developer expected the items to be centred horizontally, but they are centred vertically instead.",
               prompt: "Which property should they use to centre the items horizontally?",
-              options: ["align-items: center", "text-align: center", "justify-content: center (it is already correct)", "flex-wrap: center"],
+              options: [
+                "align-items: center",
+                "text-align: center",
+                "justify-content: center (it is already correct)",
+                "margin: 0 auto on the flex container",
+              ],
               answer: 0,
               feedback: [
                 "Correct: in a column, the cross axis is horizontal, and align-items works on the cross axis.",
                 "text-align centres inline text inside each item, not the items themselves.",
                 "In a column, justify-content works vertically, which is the behaviour they saw.",
-                "flex-wrap has no center value; it controls wrapping only.",
+                "Auto margins on the container centre the container inside its parent (when it has a width), not the items inside it.",
               ],
               explain: "justify-content follows the main axis and align-items the cross axis. A column turns the main axis vertical.",
             },
@@ -2094,17 +2221,17 @@ Flexbox can change the visual order of items with \`flex-direction: row-reverse\
               type: "single",
               prompt: "Why is using `order` to move the last link to the front of a navigation bar risky?",
               options: [
-                "Keyboard focus and screen readers still follow the HTML order, so the visual and actual orders disagree",
-                "The order property only works in Grid, not Flexbox",
-                "It hides the link from screen readers",
-                "Browsers ignore order on links",
+                "Tab order and screen readers still follow the HTML order",
+                "order also moves the link in the tab order, so keyboard users skip the first link",
+                "The order property only works in Grid containers, not in Flexbox containers",
+                "It hides the moved link from screen readers until the page is reloaded",
               ],
               answer: 0,
               feedback: [
-                "Correct: tabbing would start with the visually second link and jump to the first one later, which is confusing.",
+                "Correct: the visual order changes but focus and reading order don't, so tabbing would start with the visually second link and jump to the first one later.",
+                "order changes only the visual position; the tab order still follows the HTML, which is exactly why the two disagree.",
                 "order works in both Flexbox and Grid.",
                 "The link is still exposed to screen readers; only its visual position changes.",
-                "order applies to any flex item, including links.",
               ],
               explain: "Reordering with CSS changes only the visual order. Change the HTML when the logical order should change.",
             },
@@ -2268,14 +2395,14 @@ When you catch yourself fighting Flexbox to make wrapped items line up into colu
             type: "single",
             prompt: "Two side-by-side columns each have `width: 50%; padding: 1rem;` and the default box-sizing. What happens?",
             options: [
-              "Together they are wider than the container, so the second column wraps or overflows",
-              "They fit exactly, because padding is inside the width",
+              "Together they exceed the container, so the second column wraps",
+              "They fit exactly, because padding is inside the width by default",
               "The padding is ignored because the width is a percentage",
-              "The browser shrinks the padding automatically to make them fit",
+              "The browser shrinks the padding automatically so that both columns fit",
             ],
             answer: 0,
             feedback: [
-              "Correct: under content-box, each column is 50% plus 2rem of padding, so together they exceed 100%.",
+              "Correct: under content-box, each column is 50% plus 2rem of padding, so together they exceed 100% and the second column wraps or overflows.",
               "That is how border-box behaves, not the default content-box.",
               "Padding is applied regardless of how width is expressed.",
               "Browsers don't adjust padding to make boxes fit.",
@@ -2313,14 +2440,14 @@ When you catch yourself fighting Flexbox to make wrapped items line up into colu
             prompt: "Which combination fits best?",
             options: [
               "Grid for the page skeleton, Flexbox for the items inside the header",
-              "Flexbox for everything, because it is newer",
+              "Flexbox for everything, because one layout system is easier to maintain",
               "A table for the page skeleton, Flexbox for the header",
               "Grid for everything, including the logo and buttons",
             ],
             answer: 0,
             feedback: [
               "Correct: the page is a two-dimensional structure (Grid), and the header contents are a single row of items (Flexbox).",
-              "Flexbox can approximate a page layout, but aligning a sidebar and main area across rows is what Grid is built for. Which tool is newer is not a reason to choose it.",
+              "Flexbox can approximate a page layout, but aligning a sidebar and main area across rows is what Grid is built for. Using both is normal and not harder to maintain.",
               "Tables are for data. A layout table gives screen readers false structure.",
               "Grid could do the header, but a single row of content-sized items is simpler with Flexbox.",
             ],
@@ -2435,6 +2562,14 @@ To test, open your browser's developer tools and use the responsive or device mo
 
 Common causes are fixed widths in pixels, \`width: 100vw\`, long unbroken strings such as URLs (fix with \`overflow-wrap: anywhere\` on the text), and images without \`max-width: 100%\`.
 
+## Targets big enough to tap
+
+On touch screens, small links and buttons are easy to miss. WCAG 2.2 added success criterion **2.5.8 Target Size (Minimum)** (level AA): anything people click or tap should be at least **24 by 24 CSS pixels**. Smaller targets pass only under listed exceptions, for example when they are spaced so that a 24-pixel circle centred on each one doesn't overlap another target, or when the link sits inside a sentence. Padding is the easiest fix, because it enlarges the clickable area without changing the text:
+
+\`\`\`css
+.site-nav a { display: inline-block; padding: 0.5rem 0.75rem; }
+\`\`\`
+
 ## Responsive images
 
 \`max-width: 100%\` makes an image fit, but a phone may still download a huge file. The \`srcset\` and \`sizes\` attributes let you list several versions of the image and let the browser choose an appropriate one for the screen. That is an optimisation you can add later; fitting the layout comes first.`,
@@ -2455,7 +2590,7 @@ Common causes are fixed widths in pixels, \`width: 100vw\`, long unbroken string
 - rewrite the media query mobile-first: base styles for one column, and a \`min-width\` media query that adds the second column
 - keep the image's meaningful alt text
 
-The checks look for the viewport tag, a \`@media\` rule using \`min-width\` inside your \`<style>\` element and the alt text.`,
+The checks look for the viewport tag without zoom disabled, the fluid image rule with the fixed \`width: 600px\` gone, a \`min-width\` media query in place of the \`max-width: 700px\` one, and the alt text. Write each declaration with a space after the colon so the checks can read it.`,
             starter: `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2505,9 +2640,12 @@ The checks look for the viewport tag, a \`@media\` rule using \`min-width\` insi
 </html>`,
             checks: [
               { description: "A viewport meta tag sets width=device-width", selector: "meta[name=\"viewport\"][content*=\"width=device-width\"]" },
-              { description: "Zoom is not disabled", selector: "meta[name=\"viewport\"][content*=\"user-scalable=no\"], meta[name=\"viewport\"][content*=\"maximum-scale=1\"]", min: 0, max: 0 },
+              { description: "Zoom is not disabled", selector: "meta[name=\"viewport\"][content*=\"user-scalable=no\"], meta[name=\"viewport\"][content*=\"user-scalable=0\"], meta[name=\"viewport\"][content*=\"maximum-scale=1\"]", min: 0, max: 0 },
+              { description: "The fixed 600px image width has been removed", selector: "style", text: "width: 600px", min: 0, max: 0 },
+              { description: "Images are fluid (max-width: 100%)", selector: "style", text: "max-width: 100%" },
               { description: "The style element contains a media query", selector: "style", text: "@media" },
               { description: "The media query is mobile-first (uses min-width)", selector: "style", text: "min-width" },
+              { description: "The desktop-first max-width: 700px query has been removed", selector: "style", text: "max-width: 700px", min: 0, max: 0 },
               { description: "The image keeps non-empty alt text", selector: "img", attr: { name: "alt", nonEmpty: true } },
             ],
             hints: [
@@ -2539,18 +2677,18 @@ The checks look for the viewport tag, a \`@media\` rule using \`min-width\` insi
               prompt: "Which of these commonly cause horizontal scrolling at 320 pixels wide? Select all that apply.",
               options: [
                 "An image with width: 600px",
-                "An element with width: 100vw on a desktop browser with a visible scrollbar",
+                "An image with max-width: 100%",
                 "A long unbroken URL in a paragraph",
                 "A paragraph with max-width: 40rem",
               ],
-              answers: [0, 1, 2],
+              answers: [0,2],
               feedback: [
                 "Yes: a fixed 600px image is wider than the screen.",
-                "Yes: 100vw includes the scrollbar width, so the element is wider than the space available.",
+                "No: max-width: 100% stops the image growing wider than its container, which is the usual fix for overflowing images.",
                 "Yes: the browser can't break it, so it pushes past the edge. overflow-wrap: anywhere fixes it.",
                 "No: max-width only limits growth; the paragraph can still shrink to fit.",
               ],
-              explain: "Fixed widths, 100vw and unbreakable strings cause overflow; max-width lets elements shrink.",
+              explain: "Fixed widths and unbreakable strings cause overflow; max-width lets elements shrink to fit.",
             },
           ],
           takeaways: [
@@ -2905,7 +3043,7 @@ When you find a problem, fix it at its source. If a heading looks wrong, fix the
               type: "single",
               prompt: "You are about to test a new page. Which check is most worth doing first, and why?",
               options: [
-                "Validate the HTML, because parser repairs of broken markup can distort the results of every later check",
+                "Validate the HTML, because parser repairs can distort every later check",
                 "Spot check with a screen reader, because it is the most realistic test",
                 "Run an automated accessibility check, because a clean report means the page is accessible",
                 "Check contrast, because colours are the hardest thing to change later",
@@ -2960,14 +3098,14 @@ button { font: inherit; }`,
             scenario: "A developer writes desktop styles first, then adds `@media (max-width: 600px)` rules to undo the sidebar, shrink fonts and hide several elements for phones. The CSS is becoming hard to maintain.",
             prompt: "What approach would make this easier?",
             options: [
-              "Write the one-column layout as the base styles and add the sidebar with a min-width media query",
-              "Add more max-width breakpoints for each popular phone size",
-              "Build a separate mobile site",
-              "Use fixed pixel widths so the layout never changes",
+              "Start with the one-column layout and add the sidebar with min-width",
+              "Add more max-width breakpoints, one for each popular phone screen size",
+              "Build a separate mobile site so each version has simpler stylesheets",
+              "Use fixed pixel widths so the layout never changes between screen sizes",
             ],
             answer: 0,
             feedback: [
-              "Correct: mobile-first adds complexity as space grows, instead of undoing it as space shrinks.",
+              "Correct: mobile-first base styles plus a min-width media query add complexity as space grows, instead of undoing it as space shrinks.",
               "Device-specific breakpoints multiply the problem and go out of date as devices change.",
               "Two sites double the maintenance and often give mobile users less content.",
               "Fixed widths break on screens narrower than the layout and fail the 320-pixel reflow test.",
@@ -2978,17 +3116,17 @@ button { font: inherit; }`,
             type: "single",
             prompt: "Why should a skip link be hidden off-screen until focused, rather than with display: none?",
             options: [
-              "display: none removes it from the keyboard tab order and from screen readers entirely",
-              "display: none makes the link open in a new tab",
-              "Off-screen positioning makes the page load faster",
+              "display: none makes it unfocusable and hidden from screen readers",
+              "Off-screen positioning makes the page load faster than display: none does",
               "Browsers don't allow display: none on links",
+              "Either works, but off-screen positioning is the newer and preferred convention",
             ],
             answer: 0,
             feedback: [
               "Correct: an element with display: none can't receive focus, so the skip link would never appear or work.",
-              "display has nothing to do with how links open.",
               "There is no meaningful performance difference.",
-              "display: none works on any element; that is exactly why it would hide the link from everyone.",
+              "display: none works on any element, including links; that is exactly why it would hide the link from everyone.",
+              "They don't both work: with display: none the link can never be focused, so keyboard users can't use it at all.",
             ],
             explain: "Positioning the link off-screen keeps it focusable; the :focus rule then brings it into view for keyboard users.",
           },
@@ -2998,17 +3136,17 @@ button { font: inherit; }`,
             options: [
               "Grey text with a contrast ratio of 2.5:1",
               "A heading outline that jumps from h1 to h4",
-              "Tab order that jumps around the page confusingly",
+              "An img element with no alt attribute",
               "Two elements with the same id",
             ],
-            answers: [0, 1, 2],
+            answers: [0,1],
             feedback: [
               "Yes: the validator doesn't check colours.",
               "Yes: skipped heading levels are valid HTML, even though they make navigation harder.",
-              "Yes: validity says nothing about whether the order makes sense.",
+              "No: alt is required on img, so the validator reports a missing alt as an error; a page with zero errors doesn't have one.",
               "No: duplicate IDs are a validation error, so a page with zero errors doesn't have them.",
             ],
-            explain: "Validation checks that HTML follows the standard. Contrast, outline quality and usability need other tests.",
+            explain: "Validation checks that HTML follows the standard, including required attributes and unique IDs. Contrast and outline quality need other tests.",
           },
           {
             type: "short",
@@ -3115,7 +3253,7 @@ Publish the finished page on any static hosting service; GitHub Pages is a free 
       {
         name: "Colour contrast",
         steps: "Use a contrast checker, such as the one in your browser's developer tools, on every text colour against every background it appears on, including links, buttons, hover states and the focus indicator.",
-        expected: "Normal text is at least 4.5:1, large text (at least 24px, or about 18.7px bold) is at least 3:1, and the focus indicator is clearly distinguishable from its surroundings.",
+        expected: "Normal text is at least 4.5:1, large text (at least 24px, or about 18.7px bold) is at least 3:1, and input borders and the focus indicator are at least 3:1 against the colours next to them (WCAG 1.4.11 Non-text Contrast).",
       },
       {
         name: "HTML validation",
@@ -3228,17 +3366,17 @@ Publish the finished page on any static hosting service; GitHub Pages is a free 
         scenario: "A designer wants a two-column layout with a photo on the left and text on the right, and suggests building it with a table because \"tables make columns easily\".",
         prompt: "What should you recommend?",
         options: [
-          "Use CSS Grid or Flexbox for the columns; tables are for data with row and column headings",
-          "Use a table, but add a caption so it is accessible",
-          "Use a table with role attributes on every cell",
-          "Use two iframes side by side",
+          "Use CSS Grid or Flexbox; keep tables for data with row and column headings",
+          "Use a table, but add a caption so that screen readers know what the table is for",
+          "Use a table, since a two-column split is too simple to need CSS Grid or Flexbox",
+          "Put the photo and the text in one paragraph and let them wrap naturally",
         ],
         answer: 0,
         feedback: [
           "Correct: a layout table misleads screen readers and stays rigid on small screens, while CSS layout adapts.",
           "A caption doesn't change the fact that this isn't tabular data; the screen reader would still announce rows and columns.",
-          "Patching roles onto a layout table adds complexity to fix a problem you didn't need to create.",
-          "Iframes embed separate documents; they aren't a layout tool for content on one page.",
+          "Simple layouts are exactly what Grid and Flexbox make easy, and a table would still give screen readers false structure.",
+          "Inline wrapping gives no control over the two columns, and a photo with a block of text is not one paragraph of content.",
         ],
         explain: "Tables are for two-dimensional data. Use CSS Grid or Flexbox to arrange content visually.",
       },
@@ -3278,17 +3416,17 @@ Publish the finished page on any static hosting service; GitHub Pages is a free 
         scenario: "A page heading is set in 24px regular-weight text. Its colour against the background has a contrast ratio of 3.4:1.",
         prompt: "Does it meet WCAG AA?",
         options: [
-          "Yes: 24px regular text counts as large text, which needs 3:1",
+          "Yes, because 24px regular text counts as large text, which needs 3:1",
           "No: all text needs 4.5:1",
           "No: headings need 7:1",
-          "Yes: contrast rules don't apply to headings",
+          "Yes: headings are exempt from contrast rules because they are decorative",
         ],
         answer: 0,
         feedback: [
           "Correct: large text is at least 18pt (about 24px), or 14pt bold, and needs 3:1 at level AA.",
           "4.5:1 applies to normal-size text. Large text has a lower threshold because it is easier to read.",
           "7:1 is the stricter level AAA requirement for normal text, not the AA rule for headings.",
-          "Contrast requirements apply to all text, including headings.",
+          "Headings are content, not decoration, and contrast requirements apply to all text, including headings.",
         ],
         explain: "WCAG AA: 4.5:1 for normal text, 3:1 for large text (at least 18pt, or 14pt bold).",
       },
@@ -3324,14 +3462,14 @@ Publish the finished page on any static hosting service; GitHub Pages is a free 
         scenario: "A product list uses Flexbox with flex-wrap. The client wants the cards to line up in both rows and columns, but the cards on the last row stretch wider than the rest.",
         prompt: "What is the best change?",
         options: [
-          "Switch the container to Grid, for example repeat(auto-fit, minmax(min(15rem, 100%), 1fr))",
-          "Give every card a fixed width of 300px",
-          "Add more media queries for each screen size",
-          "Use a table so the cards line up",
+          "Switch the container to CSS Grid with shared column tracks",
+          "Give every card a fixed width of 300px so the rows can't stretch",
+          "Add more media queries so each screen size gets its own card width",
+          "Use a table so the cards line up in rows and columns automatically",
         ],
         answer: 0,
         feedback: [
-          "Correct: Grid columns are shared by every row, so cards align, and auto-fit adapts the number of columns.",
+          "Correct: Grid columns are shared by every row, so cards align. For example, repeat(auto-fit, minmax(min(15rem, 100%), 1fr)) also adapts the number of columns.",
           "Fixed widths overflow on narrow screens and leave uneven gaps on wide ones.",
           "Media queries can adjust the layout but don't make wrapped flex lines align with each other.",
           "Product cards aren't tabular data; a table would mislead screen readers and stay rigid.",
@@ -3344,17 +3482,17 @@ Publish the finished page on any static hosting service; GitHub Pages is a free 
         options: [
           "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
           "img { max-width: 100%; height: auto; }",
-          ":focus-visible { outline: 3px solid #0066cc; }",
+          "html { font-size: 12px; }",
           "<meta name=\"viewport\" content=\"width=device-width, user-scalable=no\">",
         ],
-        answers: [0, 1, 2],
+        answers: [0,1],
         feedback: [
           "Yes: it makes mobile browsers lay out the page at the device width.",
           "Yes: images shrink to fit their container and keep their proportions.",
-          "Yes: keyboard users need a clear focus indicator.",
+          "No: a fixed pixel root size overrides the user's own default font size, so rem-based text no longer follows their setting.",
           "No: user-scalable=no blocks zooming, which many low-vision users rely on.",
         ],
-        explain: "Set the viewport correctly, keep images fluid, keep focus visible, and never disable zoom.",
+        explain: "Set the viewport correctly, keep images fluid, let text follow the user's font size, and never disable zoom.",
       },
       {
         type: "short",

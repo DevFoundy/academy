@@ -2757,7 +2757,7 @@ Write a notification decision record (200–300 words) covering: the facts known
 - **Timing and record:** awareness time, notification deadline, record kept under Art. 33(5) regardless of the decision.
 - **Approval:** data protection officer or privacy lead, legal counsel and an executive.
 
-**Example answer (abridged):** "Facts: 830 learner records, including 40 minors, exposed 1–9 November; two downloads from unknown addresses. Unknown: identity of downloaders. Assessment: risk of targeted phishing; heightened for minors. Recommendation: notify the supervisory authority by 14 November 10:00 UTC (72 hours from awareness), with updates as the investigation continues. Recommend informing all learners, and parents or guardians of minors, with phishing guidance, subject to counsel's assessment of high risk. Folder secured 11 November 10:20 UTC. Approval: DPO, counsel, CEO. This record is retained under Art. 33(5)."`,
+**Example answer (abridged):** "Facts: 830 learner records, including 40 minors, exposed 3–11 November; two downloads from unknown addresses. Unknown: identity of downloaders. Assessment: risk of targeted phishing; heightened for minors. Recommendation: notify the supervisory authority by 14 November 10:00 UTC (72 hours from awareness), with updates as the investigation continues. Recommend informing all learners, and parents or guardians of minors, with phishing guidance, subject to counsel's assessment of high risk. Folder secured 11 November 10:20 UTC. Approval: DPO, counsel, CEO. This record is retained under Art. 33(5)."`,
           },
           check: [
             {

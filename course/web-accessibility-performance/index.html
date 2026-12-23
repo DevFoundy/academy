@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Web Accessibility and Performance Engineering: free advanced course — DevFoundy Academy</title>
     <meta name="description" content="An engineering course in WCAG 2.2 AA accessibility and Core Web Vitals: the accessibility tree, focus management, live regions, inclusive visual design, rendering, measurement and optimisation, ending in a full audit and remediation." />
-    <meta name="theme-color" content="#faf8f1" />
+    <meta name="theme-color" content="#f7f6f4" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href="https://devfoundyacadamy.is-cool.dev/course/web-accessibility-performance/" />
@@ -33,13 +33,13 @@
         try { t = localStorage.getItem("devfoundy-theme"); } catch (e) {}
         if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.dataset.theme = t;
-        if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#1a191e";
+        if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#161419";
       })();
     </script>
     <link rel="stylesheet" href="../../assets/css/tokens.css" />
     <link rel="stylesheet" href="../../assets/css/base.css" />
     <link rel="stylesheet" href="../../assets/css/components.css" />
-    <link rel="stylesheet" href="../../assets/css/views.css" />
+    <link rel="stylesheet" href="../../assets/css/course.css" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -59,74 +59,71 @@
       </div>
       <div class="wrap course-hero">
         <div>
-          <div class="chips"><span class="chip"><span class="chip-swatch" style="background:var(--school-programming)" aria-hidden="true"></span>Programming &amp; Software Development</span><span class="chip">Advanced</span></div>
           <h1>Web Accessibility and Performance Engineering</h1>
           <p class="lead">Build interfaces that everyone can use and every device can run fast</p>
+          <p class="course-line">Programming &amp; Software Development · Advanced · about 22 h · 5 modules, 21 lessons · free</p>
           <div class="actions">
             <a class="btn btn-primary" href="../../#/course/web-accessibility-performance">Open this course <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-outline" href="#syllabus">View syllabus</a>
+            <a class="btn btn-outline" href="#syllabus">See the path</a>
           </div>
         </div>
-        <div class="course-cover"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art for Web Accessibility and Performance Engineering" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#c7db7b"/><g opacity="0.16" stroke="#212023" stroke-width="0.6"><line x1="0" y1="0" x2="320" y2="0"/><line x1="0" y1="30" x2="320" y2="30"/><line x1="0" y1="60" x2="320" y2="60"/><line x1="0" y1="90" x2="320" y2="90"/><line x1="0" y1="120" x2="320" y2="120"/><line x1="0" y1="150" x2="320" y2="150"/><line x1="0" y1="180" x2="320" y2="180"/></g><rect x="46" y="34" width="74.41561532672495" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="60" y="51" width="127.51191276824102" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="74" y="68" width="92.0107523072511" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="46" y="85" width="172.89442305685952" height="7" rx="3.5" fill="#fb633e" opacity="1"/><rect x="60" y="102" width="114.948915024288" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="74" y="119" width="168.19099890766665" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="46" y="136" width="97.8669797629118" height="7" rx="3.5" fill="#212023" opacity="0.85"/><rect x="30" y="20" width="230" height="140" rx="8" fill="none" stroke="#212023" stroke-width="1.6"/><text x="248" y="132" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="800" font-size="74" fill="#fffdf6" stroke="#212023" stroke-width="2" letter-spacing="-6">{}</text><g><rect x="10" y="150" width="80" height="20" fill="#212023"/><text x="18" y="164" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#fffdf6" letter-spacing="1">ADVANCED</text></g></svg></div>
+        <div class="course-cover"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art for Web Accessibility and Performance Engineering" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#c7db7b"/><g fill="#212023" opacity="0.09"><path d="M0 180V104L320 58V180z"/></g><g fill="#fffdf6" stroke="#212023" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="96" y="60" width="128" height="46" rx="23" fill="#212023"/><rect x="126" y="80" width="68" height="7" rx="3.5" fill="#fffdf6" stroke="none"/><rect x="84" y="48" width="152" height="70" rx="35" fill="none" stroke="#fb633e" stroke-width="6"/><rect x="74" y="134" width="172" height="10" rx="5" /><rect x="74" y="134" width="132" height="10" rx="5" fill="#212023"/></g><g><rect x="10" y="150" width="80" height="20" rx="10" fill="#212023"/><text x="18" y="164" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#fffdf6">Advanced</text></g></svg></div>
       </div>
-      <div class="wrap">
-        <dl class="course-facts">
-          <div><dt>Estimated time</dt><dd>22 h</dd></div>
-          <div><dt>Structure</dt><dd>5 modules · 21 lessons</dd></div>
-          <div><dt>Level</dt><dd>Advanced</dd></div>
-          <div><dt>Price</dt><dd>Free</dd></div>
-        </dl>
-      </div>
-      <div class="wrap course-body">
-        <div class="course-main">
+      <div class="course-make">
+        <div class="wrap">
+          <section aria-labelledby="make-h">
+            <h2 id="make-h">You'll make</h2>
+            <p class="make-title">Audit and remediate a community events listing</p>
+            <p>The capstone project: you build it yourself, one milestone at a time.</p>
+          </section>
           <section aria-labelledby="about-h">
             <h2 id="about-h">About this course</h2>
             <p>An engineering course in WCAG 2.2 AA accessibility and Core Web Vitals: the accessibility tree, focus management, live regions, inclusive visual design, rendering, measurement and optimisation, ending in a full audit and remediation.</p>
           </section>
+        </div>
+      </div>
+      <div class="wrap course-body">
+        <div class="course-main">
           <section id="syllabus" aria-labelledby="syl-h">
-            <h2 id="syl-h">Syllabus</h2>
-            <ol class="syllabus">
-              <li class="syl-module"><details open>
-                <summary><span class="syl-num">01</span><span class="syl-title"><strong>Accessibility engineering foundations</strong></span><span class="syl-meta small">4 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Disability, assistive technology and the accessibility tree</li><li>WCAG 2.2: structure, levels and what changed</li><li>Semantic HTML first, ARIA second</li><li>An honest accessibility testing strategy</li></ul>
+            <div class="road-top"><h2 id="syl-h">The path</h2></div>
+            <ol class="road">
+              <li class="road-stop"><details open>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>1. Accessibility engineering foundations</strong><span class="road-meta">4 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Disability, assistive technology and the accessibility tree</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">WCAG 2.2: structure, levels and what changed</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Semantic HTML first, ARIA second</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">An honest accessibility testing strategy</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">02</span><span class="syl-title"><strong>Accessible interaction</strong></span><span class="syl-meta small">4 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Keyboard operability and focus management</li><li>Forms, errors and accessible authentication</li><li>Live regions, status messages and loading states</li><li>Custom widgets with APG patterns</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>2. Accessible interaction</strong><span class="road-meta">4 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Keyboard operability and focus management</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Forms, errors and accessible authentication</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Live regions, status messages and loading states</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Custom widgets with APG patterns</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">03</span><span class="syl-title"><strong>Inclusive visual and content design</strong></span><span class="syl-meta small">4 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Contrast, non-text contrast and colour independence</li><li>Resize, reflow at 320 CSS pixels and text spacing</li><li>Motion, target size and dragging alternatives</li><li>Media alternatives, cognitive accessibility and consistent help</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>3. Inclusive visual and content design</strong><span class="road-meta">4 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Contrast, non-text contrast and colour independence</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Resize, reflow at 320 CSS pixels and text spacing</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Motion, target size and dragging alternatives</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Media alternatives, cognitive accessibility and consistent help</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">04</span><span class="syl-title"><strong>Performance fundamentals</strong></span><span class="syl-meta small">4 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>How browsers load and render a page</li><li>Core Web Vitals and the 75th percentile</li><li>Lab data, field data and real-user monitoring</li><li>Performance budgets that hold</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>4. Performance fundamentals</strong><span class="road-meta">4 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">How browsers load and render a page</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Core Web Vitals and the 75th percentile</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Lab data, field data and real-user monitoring</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Performance budgets that hold</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">05</span><span class="syl-title"><strong>Optimisation engineering</strong></span><span class="syl-meta small">5 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Images, fonts and resource hints for fast LCP</li><li>JavaScript cost, long tasks and INP</li><li>Layout shift, layout thrashing and content-visibility</li><li>Caching, compression and delivery</li><li>A combined audit workflow and CI gate</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>5. Optimisation engineering</strong><span class="road-meta">5 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Images, fonts and resource hints for fast LCP</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">JavaScript cost, long tasks and INP</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Layout shift, layout thrashing and content-visibility</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Caching, compression and delivery</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">A combined audit workflow and CI gate</span></span></li></ul>
               </details></li>
             </ol>
           </section>
-          <section aria-labelledby="proj-h">
-            <h2 id="proj-h">Capstone project</h2>
-            <p>Audit and remediate a community events listing</p>
-          </section>
-          <p><a class="btn btn-primary" href="../../#/course/web-accessibility-performance">Open this course <span class="arrow" aria-hidden="true">→</span></a></p>
+          <p><a class="btn" href="../../#/course/web-accessibility-performance">Open this course <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
         <aside class="course-aside" aria-label="Course details">
-          <div class="card-flat">
-            <h2 class="aside-h">Prerequisites</h2>
+          <section>
+            <h2 class="aside-h">Before you start</h2>
             <ul class="link-list"><li><a href="../html-css-foundations/">HTML and CSS Foundations</a></li><li><a href="../javascript-fundamentals/">JavaScript Fundamentals</a></li></ul>
-          </div>
-          <div class="card-flat">
+          </section>
+          <section>
             <h2 class="aside-h">Skills you'll practise</h2>
             <div class="chips"><span class="chip">Audit an interface against WCAG 2.2 Level AA and record evidence-based findings</span><span class="chip">Build keyboard-operable dialogs, forms, live regions and APG widget patterns</span><span class="chip">Design for contrast, reflow, reduced motion and target size</span><span class="chip">Measure LCP, INP and CLS in the lab and the field and interpret p75 data</span><span class="chip">Diagnose and fix slow loading, long tasks and layout shifts</span><span class="chip">Set performance budgets and enforce accessibility and performance checks in CI</span></div>
-          </div>
-          <div class="card-flat">
+          </section>
+          <section>
             <h2 class="aside-h">More in Programming</h2>
             <ul class="link-list"><li><a href="../advanced-react-state-management/">Advanced React and State Management</a></li><li><a href="../clean-architecture-maintainable-code/">Clean Architecture and Maintainable Code</a></li><li><a href="../git-and-github/">Git and GitHub</a></li></ul>
-          </div>
+          </section>
         </aside>
       </div>
     </main>
@@ -134,7 +131,7 @@
       <div class="wrap">
         <div class="footer-grid">
           <div>
-            <a class="brand" href="../../#/"><span>DevFoundy<span class="dot">.</span></span><small>Academy</small></a>
+            <a class="brand" href="../../#/"><span>DevFoundy<span class="dot" aria-hidden="true">.</span></span> <small>Academy</small></a>
             <p class="muted small" style="margin-top:1rem;max-width:36ch">Free, practical technology education from DevFoundy. Learn concepts, practise skills, build real projects.</p>
           </div>
           <div>
@@ -144,6 +141,7 @@
               <li><a href="../../#/paths">Learning pathways</a></li>
               <li><a href="../../#/labs">Interactive labs</a></li>
               <li><a href="../../#/dashboard">My learning</a></li>
+              <li><a href="../../#/review">Review</a></li>
             </ul>
           </div>
           <div>

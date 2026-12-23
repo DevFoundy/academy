@@ -224,17 +224,17 @@ Experienced designers run a similar check when a request first arrives, often in
                 "A retail operations director asks you for \"a customer service excellence course for all store staff\". You want to turn this into a studio mini-course.",
               prompt: "What is the best first step?",
               options: [
-                "Start drafting content on customer service principles straight away, since the sponsor has named the topic clearly.",
+                "Start drafting content on customer service principles straight away, using the director's topic as the course title.",
                 "Ask what prompted the request and what staff should do differently, then narrow it to about an hour.",
-                "Accept the request as written, because a broad course for every store will reach and help the most people.",
-                "Decline the request politely, because sponsors should only ask for courses phrased in performance terms.",
+                "Accept the request as written and plan a broad course on customer service for every member of store staff.",
+                "Decline the request politely and ask the director to resubmit it phrased as a performance outcome.",
               ],
               answer: 1,
               feedback: [
                 "Drafting before you know the performance problem risks building a course that changes nothing.",
                 "Correct: find the performance behind the topic, then narrow it until it fits a mini-course.",
                 "A course for all staff on all of customer service fails the size test and cannot be finished or piloted well.",
-                "Sponsors rarely phrase requests in performance terms. Reframing them is part of the designer's job.",
+                "Sponsors rarely phrase requests in performance terms. Reframing them is part of the designer's job, not the sponsor's.",
               ],
               explain: "Reframe a topic request as a performance, then narrow it by audience, task or context so that it fits the size of a mini-course.",
             },
@@ -382,7 +382,7 @@ Project teams use scope statements, project charters or terms of reference to ag
               type: "single",
               prompt: "Which line from a project description is an assumption rather than a constraint?",
               options: [
-                "The subject expert is available for one hour a week.",
+                "The subject expert is available for one hour each week until launch.",
                 "The course must meet WCAG 2.2 level AA under the organisation's policy.",
                 "There is no budget for external video production.",
                 "Volunteers will be given accounts on the learning platform by week 6.",
@@ -560,7 +560,7 @@ Learning teams in companies, agencies and universities all use some version of t
             type: "single",
             prompt: "Which project idea best meets the criteria for a studio mini-course?",
             options: [
-              "A one-hour course on the daily brake check for a bike-share company's new mechanics, three of whom can test it",
+              "A one-hour course on the daily brake check for new bike-share mechanics, three of whom can test it",
               "A complete onboarding programme for every new employee at a hospital trust, with HR ready to review it",
               "A course on the history of typography for anyone who might be interested, written by a typography expert",
               "A course to fix late timesheets at a recruitment agency, which happen because the timesheet system crashes every Friday",
@@ -601,7 +601,7 @@ Learning teams in companies, agencies and universities all use some version of t
             prompt: "What should you do?",
             options: [
               "Agree immediately and start on the team-leader content, because the sponsor has final authority over the project.",
-              "Show what a second audience would cost, using the scope statement, and let the sponsor choose: swap, extend or defer.",
+              "Show the cost of a second audience from the scope statement, and let the sponsor choose: swap, extend or defer.",
               "Ignore the request, because team leaders are already listed as out of scope and the scope is agreed.",
               "Add a short team-leader section to the end of every lesson, keeping the schedule, budget and pilot date the same as planned.",
             ],
@@ -620,12 +620,11 @@ Learning teams in companies, agencies and universities all use some version of t
             items: [
               "Test the request against the criteria for a finishable mini-course",
               "Narrow the audience, task or context",
-              "Write the scope statement with in-scope and out-of-scope lists",
-              "Record constraints and assumptions",
+              "Write the scope statement, with in-scope and out-of-scope lists, constraints and assumptions",
               "Build the schedule backwards from the pilot date",
               "Log risks with mitigations, owners and review points",
             ],
-            explain: "You check and narrow the idea before writing the scope. Constraints and assumptions complete the scope statement and feed the schedule, and assumptions become risks in the log.",
+            explain: "You check and narrow the idea before writing the scope. The scope statement, with its constraints and assumptions, feeds the schedule, and its assumptions become risks in the log.",
           },
           {
             type: "fill",
@@ -772,7 +771,7 @@ Learning teams often run a short needs analysis before agreeing to build anythin
               type: "single",
               prompt: "Which statement describes current performance rather than guessing at a cause?",
               options: [
-                "Staff leave completed customer forms on the counter after customers leave",
+                "Staff leave completed customer forms on the counter",
                 "Staff lack awareness of data protection law and why it matters to customers",
                 "Staff do not know the privacy policy well enough to follow it at work",
                 "Staff need more confidence with technology and with the forms system",
@@ -875,7 +874,7 @@ Workplace designers often have days for learner analysis, not weeks. They lean o
                 "A learner analysis for warehouse night-shift staff finds that they can study only during 10-minute breaks, on their own phones, in a noisy canteen.",
               prompt: "Which design implication follows from this finding?",
               options: [
-                "Hour-long video lectures that staff watch at home before their shift.",
+                "Hour-long video lectures that staff can watch at home before each night shift.",
                 "Short lessons that save progress, work on a phone and do not depend on sound.",
                 "A questionnaire to find out each worker's learning style.",
                 "A detailed simulation that runs only on desktop computers in the training room.",
@@ -895,8 +894,8 @@ Workplace designers often have days for learner analysis, not weeks. They lean o
               options: [
                 "Convert every lesson into diagrams and remove most of the text, so the course matches what learners said.",
                 "Build separate visual, auditory and hands-on versions of every lesson, and let learners pick their own style.",
-                "Ignore the finding and all other learner preferences, since preferences never affect how people learn.",
-                "Treat it as a preference, not a basis for design; use visuals where content needs them, with alternatives.",
+                "Ignore the finding and all other learner preferences, since preferences do not affect learning.",
+                "Treat it as a preference, not a design basis; use visuals where content needs them.",
               ],
               answer: 3,
               feedback: [
@@ -1244,16 +1243,16 @@ Task analysis is used wherever performance matters: safety-critical work, custom
               "You want to record interviews with charity volunteers so that you do not have to take notes. One volunteer hesitates when you mention recording.",
             prompt: "What should you do?",
             options: [
-              "Record anyway, because the consent form the volunteer signed earlier already mentions recording.",
-              "Record quietly on your phone so that the volunteer is not put off, and delete the file afterwards.",
-              "Cancel the interview and find another volunteer, since a recording is essential for accurate interview notes.",
+              "Treat the consent form they signed earlier as their agreement and record the interview anyway.",
+              "Record quietly on your phone without mentioning it again, and delete the file once your notes are written.",
+              "Cancel the interview and find another volunteer who is happy to be recorded for the notes.",
               "Explain that recording is optional, offer to take notes instead, and go on only if they agree.",
             ],
             answer: 3,
             feedback: [
               "Hesitation means consent is not freely given; a form does not override that.",
               "Secret recording breaks consent and trust, and may break data protection law.",
-              "Notes work perfectly well; cancelling loses a useful voice unnecessarily.",
+              "Notes work perfectly well without a recording; cancelling loses a useful voice unnecessarily.",
               "Correct: consent must be voluntary, and a notes-only interview still gives you what you need.",
             ],
             explain: "Consent covers each part of the interview, including recording, and the person can decline any part.",
@@ -1380,14 +1379,14 @@ Designers usually draft the outcome set alone from the task analysis, then revie
               prompt: "What is the best advice?",
               options: [
                 "Go back to the task analysis, keep outcomes for difficult or critical steps, and move policy details to a job aid.",
-                "Keep all 24, because a complete list shows reviewers that the course is thorough and covers the policy.",
-                "Keep the list but shorten the wording of each outcome so that the whole set fits on one page.",
-                "Remove the course and module outcomes, so that only the 24 lesson outcomes remain to be assessed.",
+                "Keep all 24 lesson outcomes, and add a one-page policy summary to the end of each of the four modules.",
+                "Keep all 24 outcomes but shorten each one to a single line of no more than ten words.",
+                "Remove the course and module outcomes and assess each of the 24 lesson outcomes in the final quiz.",
               ],
               answer: 0,
               feedback: [
                 "Correct: an hour supports roughly six to ten lesson outcomes, and look-up details belong in a job aid.",
-                "Twenty-four outcomes in an hour leaves a couple of minutes each, too little for practice and feedback.",
+                "Twenty-four outcomes in an hour leaves a couple of minutes each, too little for practice and feedback, and summaries add more.",
                 "Shorter wording does not reduce the number of promises the course makes.",
                 "The hierarchy is useful; the problem is the number of lesson outcomes.",
               ],
@@ -1506,7 +1505,7 @@ Many organisations ask for an alignment matrix, sometimes called an assessment m
                 "The summative evidence is at a higher Bloom level than the stated outcome, so it is unfair to the learners.",
                 "The outcome should be classified at Remember, because it is really about knowing a policy.",
                 "Nothing; reading about why guiding matters is enough preparation for the scenario decisions.",
-                "Learners are assessed on responding but never practise it; practice should be decisions with feedback.",
+                "Learners are assessed on responding but never practise it; add decisions with feedback.",
               ],
               answer: 3,
               feedback: [
@@ -1691,7 +1690,7 @@ Trace tables are common in regulated and safety-critical training, where auditor
             type: "single",
             prompt: "Which is the best lesson outcome for a mini-course that helps bike-share mechanics carry out the daily brake check?",
             options: [
-              "Understand the importance of brake safety for riders and the company\'s reputation",
+              "Understand the importance of brake safety for riders, staff and the company's reputation",
               "Watch the brake-check demonstration video and then discuss it with an experienced workshop mechanic",
               "Carry out the daily brake check on a bike using the checklist card, recording every item",
               "Brake systems, their components and the daily checks the company requires",
@@ -1990,10 +1989,10 @@ Larger projects often keep a separate decision log, but on a mini-course the des
                 "Four months after launch, a new manager proposes replacing the end-of-course scenario with a 20-question multiple-choice test, because the scores would be easier to report. The design document records that scenario decisions were chosen because the outcomes are at Apply and Analyse.",
               prompt: "What should the designer do?",
               options: [
-                "Make the change at once, because the manager now owns the course and reporting matters most.",
-                "Refuse to discuss it, because the design document was signed off and so cannot now be changed.",
-                "Delete the old rationale from the design document so that the new manager is not confused by out-of-date reasons.",
-                "Share the recorded rationale, explain what recall questions cannot show, and log any change that is agreed.",
+                "Make the change at once and replace the scenario with the manager's 20-question test this week.",
+                "Refuse to discuss the change and keep the signed-off end-of-course scenario in place, unaltered.",
+                "Delete the old rationale from the design document and write a new one that supports the multiple-choice test.",
+                "Share the recorded rationale, explain what recall questions cannot show, and log agreed changes.",
               ],
               answer: 3,
               feedback: [
@@ -2247,7 +2246,7 @@ Many teams keep the design document in a shared, version-controlled space so tha
               "A designer's evaluation plan compares the number of customer complaints in the three months before and after a course launches. In the week of launch, she realises nobody has extracted the complaints for the three months before.",
             prompt: "What does this show about evaluation planning?",
             options: [
-              "Some evaluation data must be gathered before launch, so the plan belongs in the design document.",
+              "Some evaluation data must be gathered before launch, so plan it in the design.",
               "Complaint figures are never useful evidence, so the plan should simply drop them altogether.",
               "Evaluation should only begin once the pilot has ended and the course has been fully launched to all staff.",
               "Evaluation plans belong in the final evaluation report, not in the design document.",
@@ -2268,10 +2267,10 @@ Many teams keep the design document in a shared, version-controlled space so tha
               "Send the document with specific questions a few days before the meeting",
               "Hold the review meeting and focus it on decisions",
               "Record each decision and change in the change log",
-              "Update the document and its version number",
+              "Apply the logged changes to the document and raise its version number",
               "Get written confirmation from the sponsor",
             ],
-            explain: "Reviewers need the document and focused questions in advance; the meeting produces decisions; changes are logged and applied; written confirmation fixes the baseline.",
+            explain: "Reviewers need the document and focused questions in advance; the meeting produces decisions; you log the changes, then apply what you logged; written confirmation of the new version fixes the baseline.",
           },
           {
             type: "fill",
@@ -2408,7 +2407,7 @@ Teams using iterative models such as SAM build prototypes early and repeatedly, 
               type: "single",
               prompt: "Which part of a prototype lesson should be closest to final?",
               options: [
-                "The colour scheme, fonts and organisation's logo",
+                "The colour scheme, fonts and the organisation's logo and brand",
                 "The illustrations and photographs on each screen",
                 "The words, interactions and feedback learners will use",
                 "The certificate learners receive when they finish the course",
@@ -2488,22 +2487,32 @@ Usability testing with a handful of people is standard practice in software and 
             { term: "Test plan", definition: "The questions, tasks, setting, script, notes template and roles for a test session." },
           ],
           exercise: {
-            type: "classify",
-            title: "Neutral prompt or leading?",
-            prompt: "These are things a facilitator might say during a think-aloud session. Sort each one.",
-            categories: ["Neutral prompt", "Leading or helping"],
-            items: [
-              { text: "What are you thinking now?", category: "Neutral prompt" },
-              { text: "What would you do if I weren't here?", category: "Neutral prompt" },
-              { text: "Tell me what you expect to happen when you choose that.", category: "Neutral prompt" },
-              { text: "What are you looking for on this screen?", category: "Neutral prompt" },
-              { text: "The feedback is just below, if you scroll down.", category: "Leading or helping" },
-              { text: "You'd probably pick the second option, wouldn't you?", category: "Leading or helping" },
-              { text: "Great, that's the right answer!", category: "Leading or helping" },
-              { text: "Don't worry, everyone finds that part confusing.", category: "Leading or helping" },
-            ],
-            explain:
-              "Neutral prompts keep the tester talking without hinting at what to do or how they are doing. Pointing to the feedback, suggesting an option, praising an answer or telling them others struggle all change their behaviour and hide the problems you are trying to find.",
+            type: "reflect",
+            title: "Write the test plan for your prototype",
+            prompt: `Write the test plan for the prototype of your own mini-course, using the six parts of the test plan table in this lesson. If you have not chosen a project yet, plan a test of Amara's lesson 2.1 instead.
+
+            1. Write two or three **questions** the test must answer, each about a decision you could still change.
+            2. Describe the **testers**: who they are, how they cover the range in your learner profile, and how you will recruit them.
+            3. Write the **tasks**, the **setting** and the **roles**.
+            4. Write the **script**: the welcome, the consent wording, how you will explain thinking aloud, three neutral prompts you will use when a tester goes quiet, and three debrief questions.
+            5. Sketch the **notes** template as its column headings.`,
+            guidance: `A strong answer:
+
+            - **Questions are decisions**, such as "Do learners accept the guiding approach?", not "Do they like it?".
+            - **Testers cover the range** in the learner profile, such as experience, device and access needs, and none were involved in designing the course.
+            - **The setting is the real device and conditions**, as far as possible.
+            - **Consent wording** says the test evaluates the course, not the tester, that they can stop at any time, and how notes are kept.
+            - **Prompts are neutral**: "What are you thinking now?", not "Did you see the button?".
+            - **The notes template separates** what the tester did or said from your interpretation.`,
+            modelAnswer: `**Questions:** Do new help-point staff accept guiding rather than taking over? Can they finish lesson 2.1 on a phone in 15 minutes? Do they understand the decision in scenario 2 without help?
+
+            **Testers:** three people who did not take part in interviews: a new volunteer on a phone, an experienced library assistant on the back-office computer, and an assistant who uses text-to-speech. Recruited through branch managers, with a short description of what is involved.
+
+            **Tasks, setting and roles:** work through lesson 2.1 as a learner would, in a quiet room at the branch, on each tester's usual device. I facilitate; a colleague takes notes and agrees not to explain the content.
+
+            **Script:** "Thanks for helping. We're testing the lesson, not you; anything that confuses you is a problem with the lesson. You can stop at any time, and the notes won't include your name." Thinking aloud: "Please say what you're looking at and thinking as you go; I'll mostly stay quiet." Prompts: "What are you thinking now?", "What did you expect to happen?", "Keep going as you would on your own." Debrief: "What was confusing?", "What felt unrealistic?", "What would you change?"
+
+            **Notes template:** time · screen · what the tester did or said · initial interpretation (filled in afterwards).`
           },
           check: [
             {
@@ -2645,7 +2654,7 @@ Teams usually hold a short triage meeting after testing, where findings are grou
               options: [
                 "Rate it critical and fix it before building more, because it blocks a learner in a repeated format.",
                 "Rate it minor, because only one of the three testers was affected and the other two finished easily.",
-                "Watch it in the pilot, to see whether more learners are affected before spending time on a fix.",
+                "Watch it in the pilot, to see whether more learners are affected before spending any time on a fix.",
                 "Make no change, because most learners on the course do not use screen readers at all.",
               ],
               answer: 0,
@@ -2948,7 +2957,7 @@ Anyone who appears in your media must agree to it, using the same principles of 
 
 ## Accessible media
 
-Every meaningful image needs alt text that says what the learner should notice, not what the file is. The [W3C images tutorial](https://www.w3.org/WAI/tutorials/images/) shows how to write it for different kinds of image. Every recording needs captions, and a transcript that also describes important on-screen actions; the [W3C guidance on captions](https://www.w3.org/WAI/media/av/captions/) and [transcripts](https://www.w3.org/WAI/media/av/transcripts/) explains both. Test each recording with the sound off: if it no longer makes sense, the captions or transcript are not doing their job.
+Every meaningful image needs alt text that says what the learner should notice, not what the file is. The [W3C images tutorial](https://www.w3.org/WAI/tutorials/images/) shows how to write it for different kinds of image. Every recording needs captions, and a transcript that also describes important on-screen actions; the [W3C guidance on captions](https://www.w3.org/WAI/media/av/captions/) and [transcripts](https://www.w3.org/WAI/media/av/transcripts/) explains both. Test each recording with the sound off: if it no longer makes sense, the captions or transcript are not doing their job. For WCAG 2.2 level AA, important visual information must also be in the audio: narrate each on-screen action by name ("select Continue, at the bottom right"), or add audio description. A transcript alone meets level A (1.2.3) but not AA (1.2.5).
 
 ## Worked example: Larkfield's media in week 6
 
@@ -2996,7 +3005,7 @@ Small teams produce most of their own media with phones, built-in screen recorde
                 "A designer is producing a photo sequence for a care home's medication-round training. Two staff members have signed consent forms. Checking the photos, she notices that a resident who has not been asked is clearly recognisable in the background of three of them.",
               prompt: "What should she do?",
               options: [
-                "Use the photos, because the staff in the foreground have given their consent.",
+                "Use the photos, because the staff in the foreground have given written consent.",
                 "Use the photos, but leave the resident out of the alt text so no one is identified.",
                 "Crop or reshoot those three photos so that the resident cannot be identified.",
                 "Ask the resident's family for consent after the course has gone live.",
@@ -3140,7 +3149,7 @@ Teams building in learning platforms often follow version habits borrowed from s
               options: [
                 "Changing the assessment from drag-and-drop to a button pair per sample",
                 "Correcting the misspelling \"recieve\" to \"receive\" on one screen of a lesson",
-                "Replacing one photo with a sharper copy of the same shot",
+                "Replacing one photo with a sharper copy of the same shot, taken the same day",
                 "Fixing a broken link to the council policy page",
               ],
               answer: 0,
@@ -3327,22 +3336,34 @@ Assessment developers in professional bodies and awarding organisations work fro
             { term: "Transfer", definition: "Applying what was learned to a new situation that differs from the practice." },
           ],
           exercise: {
-            type: "classify",
-            title: "Keep or revise the draft items?",
-            prompt: "These draft items were written for mini-courses whose outcomes are at Apply or Analyse. Decide what each one needs.",
-            categories: ["Keep: aligned with the outcome", "Revise: tests recall, not the performance", "Revise: trick or unrealistic"],
-            items: [
-              { text: "A customer asks you to type her password because her hands are shaking. What do you say?", category: "Keep: aligned with the outcome" },
-              { text: "Sort five unseen messages into likely scam or likely genuine, choosing a warning sign for each scam", category: "Keep: aligned with the outcome" },
-              { text: "A customer reaches a form field he does not understand. Choose your next words to him.", category: "Keep: aligned with the outcome" },
-              { text: "Which section of the password policy covers customer logins?", category: "Revise: tests recall, not the performance" },
-              { text: "In what year did the council introduce its help points?", category: "Revise: tests recall, not the performance" },
-              { text: "List the five warning signs of a scam named in lesson 3.1.", category: "Revise: tests recall, not the performance" },
-              { text: "Which is NOT the least appropriate response to a customer who does not want help?", category: "Revise: trick or unrealistic" },
-              { text: "A customer speaks only in rhyming couplets and asks for help with a form. What do you do?", category: "Revise: trick or unrealistic" },
-            ],
-            explain:
-              "Aligned items put learners in a realistic situation and ask them to do what the outcome says. Recall items can be answered without the skill. Double negatives and implausible situations test reading or imagination rather than the performance.",
+            type: "reflect",
+            title: "Write an item specification and one item",
+            prompt: `Take one summative outcome from your alignment matrix. If you do not have one yet, use this one, based on Amara's course: **"Guide a customer through an online form without taking over the keyboard"** (Apply).
+
+            1. Write the item specification, using the six fields in this lesson's table.
+            2. Write one scenario item from it: a situation stem, four options and the key.
+            3. Note where each wrong option comes from.
+            4. Check the item against its outcome, level, conditions and criterion, and write one sentence on each.`,
+            guidance: `A strong answer:
+
+            - **The specification copies the outcome, level and criterion** from the matrix rather than rewording them.
+            - **Conditions differ from the practice**, so the item tests transfer.
+            - **The stem is a situation** that asks what to do, not a question about the course.
+            - **Every wrong option comes from a real or plausible error**, such as something observed, an interview story or a known misconception, and a hurried or kind person might choose it.
+            - **Options are parallel** in length and tone, and the key cannot be spotted by its form.
+            - **The check is honest**: if the item tests recall, or uses the practice situation, it is revised.`,
+            modelAnswer: `**Specification.** Outcome and level: guide a customer through an online form without taking over, at Apply. Conditions: a form not used in practice (a council parking permit), with a customer who asks the assistant to "just do it". Number of items: three scenario decisions. Criterion: chooses the guiding response in at least two of three. Distractor sources: observed takeovers, interview stories about rushing at busy times, the belief that typing for someone is kinder. Constraints: invented names only; stems under 60 words.
+
+            **Item.** Mr Adeyemi is renewing his parking permit at the help point. He sighs, pushes the keyboard towards you and says, "You'll be quicker, just do it." There is a queue behind him. What do you do?
+
+            - Type the details for him, reading each one aloud so he can check them.
+            - Point to the next box and ask what he would like to enter there. (key)
+            - Fill in the form for him now and show him how next time.
+            - Ask him to come back when the help point is less busy.
+
+            **Sources:** typing while reading aloud and "next time" were both observed; asking him to return came from an interview about busy Saturdays.
+
+            **Check:** outcome, guiding without taking over, yes; level, a decision in a new situation, so Apply; conditions, a form and pressure not used in practice; criterion, one of the three decisions counted toward "two of three".`
           },
           check: [
             {
@@ -3353,7 +3374,7 @@ Assessment developers in professional bodies and awarding organisations work fro
               options: [
                 "Present several described calls and ask learners to decide which to deal with first, and why.",
                 "Keep the definitions, but add five more terms so that the assessment covers the whole urgency guide.",
-                "Replace the definitions with true-or-false statements about the guide's urgency categories.",
+                "Replace the definitions with true-or-false statements about each of the guide's urgency categories.",
                 "Ask learners to write an essay about why prioritising calls matters to animal welfare.",
               ],
               answer: 0,
@@ -3600,7 +3621,7 @@ Awarding bodies and universities publish policies on reasonable adjustments buil
               options: [
                 "The item works, because the tester chose the correct answer.",
                 "The item is too hard, so a hint should be added to the stem.",
-                "The item has a giveaway cue, so the wording of the options should be balanced.",
+                "A giveaway cue: balance the wording of the options.",
                 "The tester was not paying proper attention, so their result should simply be ignored.",
               ],
               answer: 2,
@@ -3651,16 +3672,16 @@ Awarding bodies and universities publish policies on reasonable adjustments buil
               "A railway station's mini-course has the outcome \"Deploy a boarding ramp for a wheelchair user following the station's procedure\" (Apply). The draft summative assessment is ten multiple-choice questions on the ramp's specification, such as its maximum weight.",
             prompt: "What should the designer change?",
             options: [
-              "Assess ramp deployment directly, for example with an observed practical or a step-by-step decision scenario.",
-              "Add ten more questions on the ramp's specification, so that the assessment covers the ramp in much more depth.",
-              "Make the questions harder by using double negatives, so that only careful learners pass.",
-              "Keep the questions but raise the pass mark, so that only learners who know the ramp well pass.",
+              "Assess ramp deployment directly, with an observed practical or a decision scenario.",
+              "Add ten more questions on the ramp's specification, such as its length, angle and the surfaces it can be used on.",
+              "Wrap each question in a short station scenario, but keep each answer a fact about the ramp's specification.",
+              "Keep the ten questions but raise the pass mark from seven to ten correct.",
             ],
             answer: 0,
             feedback: [
               "Correct: the items must ask learners to do what the outcome says.",
               "More recall questions widen the wrong test.",
-              "Trick wording tests reading, not ramp deployment.",
+              "A scenario wrapped around a specification fact is still a recall item; learners never deploy the ramp.",
               "A higher pass mark on recall items still says nothing about deploying the ramp.",
             ],
             explain: "Write items from the matrix row so that they test the outcome's behaviour, at its level, in realistic conditions.",
@@ -3690,9 +3711,9 @@ Awarding bodies and universities publish policies on reasonable adjustments buil
             prompt: "In an item try-out, two of three testers argue convincingly for an option that is keyed as wrong. What should the designer do first?",
             options: [
               "Keep the item, because the subject expert wrote the key",
-              "Revise the item so that only one option is defensible",
+              "Revise it so that only one option is defensible",
               "Accept both options as correct and move on",
-              "Remove the testers' results from the try-out",
+              "Remove those testers' results from the try-out data",
             ],
             answer: 1,
             feedback: [
@@ -3840,7 +3861,7 @@ Many organisations require a documented quality review before any course is publ
               prompt: "What is the most useful change to her plan?",
               options: [
                 "Ask the subject expert to do the self-review instead, because the designer is too close to it.",
-                "Wait a day, then review as a learner on the target device, answering every question.",
+                "Wait a day, then review as a learner on the target device.",
                 "Skip the self-review, since the reviewers will find any problems tomorrow anyway.",
                 "Review faster by checking only the criteria she thinks are most likely to fail.",
               ],
@@ -3860,7 +3881,7 @@ Many organisations require a documented quality review before any course is publ
                 "Whether each lesson fits its time budget",
                 "Whether terms match the term list in the style guide",
                 "Whether policy wording and contacts are accurate",
-                "Whether each outcome has practice with feedback",
+                "Whether each outcome has matching practice with feedback",
               ],
               answer: 2,
               feedback: [
@@ -3901,7 +3922,7 @@ Every earlier course in this track has a lesson on UDL and WCAG from a different
 | Keyboard only | Put the mouse away. Use Tab, Shift and Tab, Enter, Space and arrow keys through every screen | Controls you cannot reach or operate, keyboard traps, invisible focus | Keyboard; No Keyboard Trap; Focus Visible |
 | Screen reader | Use NVDA on Windows, VoiceOver on Apple devices or TalkBack on Android for one lesson and the assessment | Missing or useless alt text, unlabelled buttons, feedback that is never announced, headings that are not marked as headings | Non-text Content; Info and Relationships; Name, Role, Value |
 | Phone and zoom | Use a small phone, then zoom a computer browser to 200% and 400% | Content that needs sideways scrolling, text cut off, buttons too small to tap | Reflow; Resize Text; Target Size (Minimum) |
-| Sound off | Watch every recording muted | Missing or inaccurate captions, transcripts that skip on-screen actions | Captions (Prerecorded) |
+| Sound off and eyes off | Watch every recording muted, then listen to it without watching | Missing or inaccurate captions, transcripts that skip on-screen actions, narration that says "click here" without naming the control | Captions (Prerecorded); Audio Description (Prerecorded) |
 | Colour and contrast | Check text and feedback with a contrast checker; ask "would this still work in greyscale?" | Low-contrast text; right and wrong shown by colour alone | Contrast (Minimum); Use of Color |
 
 Record each result as pass or issue, with the screen and what happened. An issue is a finding for the issue log, rated with the same severity scale you used for prototype findings: critical, serious, minor or preference.
@@ -3963,14 +3984,14 @@ Many public bodies are required by law or policy to meet WCAG and publish an acc
               prompt: "What does this show?",
               options: [
                 "The alt text is present but useless; automated checks cannot judge if it is meaningful.",
-                "The course is accessible, because an automated checker found no errors.",
-                "The screen reader is set up wrongly, because the checker found no problems.",
-                "The photos are decorative, so they should all be hidden from screen readers to reduce noise.",
+                "The course is accessible, and the screen reader output is what learners should expect.",
+                "The screen reader is set up wrongly and should be reset before the run is repeated.",
+                "The photos are decorative and should all be hidden from screen readers with empty alt text.",
               ],
               answer: 0,
               feedback: [
                 "Correct: an alt attribute exists, so the checker is satisfied, but a file name tells learners nothing.",
-                "Passing an automated check is not the same as being usable.",
+                "Passing an automated check is not the same as being usable; a file name tells learners nothing about the animal.",
                 "The screen reader is reporting exactly what the content provides.",
                 "Photos that show what guides need to recognise carry meaning, so they need real alt text.",
               ],
@@ -4150,7 +4171,7 @@ Issue logs, sometimes called defect or review logs, are standard in quality assu
             options: [
               "The rubric has too few criteria, so it should be extended before the pilot.",
               "The self-review was done too slowly, so it should be repeated more quickly.",
-              "Accuracy has been judged by the designer alone; a subject expert should review it.",
+              "Only the designer has judged accuracy; ask a subject expert.",
               "The pilot is too soon, so it should be delayed until the course has been fully launched.",
             ],
             answer: 2,
@@ -4169,14 +4190,14 @@ Issue logs, sometimes called defect or review logs, are standard in quality assu
             prompt: "What should she record and do?",
             options: [
               "Pass: the captions accurately match what the narrator says.",
-              "An issue: the transcript should describe the on-screen action and name the button.",
+              "An issue: the narration and transcript should name the button and describe the action.",
               "An issue: the recording should be replaced with a longer, slower one that repeats each step.",
-              "Pass: learners without sound can guess the button from the video.",
+              "Pass: learners without sound can work out which button it is from the video itself.",
             ],
             answer: 1,
             feedback: [
               "Accurate captions are necessary but not enough when the meaning depends on what is shown.",
-              "Correct: learners without sound or sight need the action described, so the transcript must name it.",
+              "Correct: naming the action in the narration serves learners who cannot see the screen (needed for WCAG 2.2 AA), and the transcript serves those without sound.",
               "The length of the recording is not the problem; the missing description is.",
               "Guessing is not access; the meaning must be available in text.",
             ],
@@ -4333,7 +4354,7 @@ Pilots of this kind are standard before rolling out training across an organisat
               options: [
                 "Agree, because experienced carers will finish quickly and give useful expert comments on the content.",
                 "Agree, but add a sixth person who is new to fostering for some balance.",
-                "Recruit across the range, including new and less confident carers and each main device.",
+                "Recruit across the range, including new carers and each main device.",
                 "Skip the pilot and launch to all carers, using their questions as feedback.",
               ],
               answer: 2,
@@ -4351,7 +4372,7 @@ Pilots of this kind are standard before rolling out training across an organisat
               options: [
                 "So that the pilot can be shorter, with fewer data sources to analyse",
                 "So that results are judged against a standard set before anyone saw them",
-                "So that the sponsor does not need to see the pilot results afterwards",
+                "So that the sponsor does not need to see the pilot results afterwards at all",
                 "So that participants know what score they need to achieve to help the course",
               ],
               answer: 1,
@@ -4461,7 +4482,7 @@ Evaluators often stress that baselines and instruments must be in place before a
                 "Correct: the baseline must be captured before launch, with definitions that will be reused afterwards.",
                 "Extracting later risks lost records and definitions shaped by what happened after launch.",
                 "Other causes are a reason to read the data carefully, not to give it up.",
-                "Reaction scores answer a different question from complaint numbers.",
+                "Reaction scores address a different question from complaint numbers.",
               ],
               explain: "Secure before-launch data, with fixed definitions, before the course goes live.",
             },
@@ -4511,6 +4532,10 @@ Evaluators often stress that baselines and instruments must be in place before a
 - **Look at items, not just totals.** For each assessment item, how many got it wrong first time? An item most people miss is either a flawed item or a real learning gap; your observation notes and the subject expert tell you which.
 - **Group comments into themes,** and count how many people raised each one.
 - **Report what did not work** as prominently as what did.
+
+## If your pilot is very small
+
+With three to five people, treat the results as qualitative. Set decision criteria as named observations, such as "every participant completes within the time" and "no participant is blocked", rather than rates. Report each person's result by code, P1 to P5, and do not treat an item that two of three people missed as evidence of a bad item without your observation notes of why they missed it.
 
 ## The evaluation report
 
@@ -4738,13 +4763,12 @@ Do not change the order of the \`results\` array you are given.`,
             prompt: "Put these pilot and evaluation steps in order.",
             items: [
               "Agree the launch decision criteria with the sponsor",
-              "Run the pilot and collect reaction, assessment, observation and time data",
-              "Secure the before-launch baseline with written definitions",
-              "Analyse results item by item and theme the comments",
+              "Run the pilot and, in the same weeks, secure the before-launch baseline with written definitions",
+              "Analyse the pilot data item by item and theme the comments",
               "Write the evaluation report with a recommendation",
               "The sponsor makes the launch decision",
             ],
-            explain: "Criteria are agreed first; the pilot runs and the baseline is secured before launch; analysis leads to a report; the sponsor decides.",
+            explain: "Criteria are agreed first; the pilot runs while the baseline is secured; analysis of the pilot data leads to a report; the sponsor decides against the agreed criteria.",
           },
           {
             type: "fill",
@@ -4989,9 +5013,9 @@ Organisations that manage many courses often keep a register with each course's 
               type: "single",
               prompt: "Which belongs in a mini-course maintenance plan?",
               options: [
-                "A list of every learner's assessment score",
+                "A list of every learner's assessment score and attempt",
                 "The full storyboard for every lesson",
-                "A promise that the course will never need updating",
+                "A promise that the course will not need updating",
                 "The owner, review dates and currency triggers",
               ],
               answer: 3,
@@ -5125,7 +5149,7 @@ Instructional design portfolios usually contain two to four case studies, each r
               options: [
                 "I followed the ADDIE model carefully, step by step, from the analysis phase through to evaluation.",
                 "I used a job aid for referral contacts, as staff knew when to refer but not who to call.",
-                "The course used a modern design with engaging scenarios and photos.",
+                "The course used a modern visual design with engaging scenarios and high-quality photos.",
                 "Learners really enjoyed the course and gave it great feedback.",
               ],
               answer: 1,
@@ -5272,7 +5296,7 @@ Instructional design portfolios usually contain two to four case studies, each r
             prompt: "What was most likely missing from the launch?",
             options: [
               "A longer and more detailed launch email sent to all staff.",
-              "A manager briefing and a communication plan with a message for each audience.",
+              "A manager briefing and a message for each audience.",
               "A more polished and modern visual design that would attract more staff to the course.",
               "A compulsory deadline for completing the course in the first week.",
             ],
@@ -5291,9 +5315,9 @@ Instructional design portfolios usually contain two to four case studies, each r
               "A sports club's safeguarding mini-course for volunteer coaches launched a year ago. The national governing body has now changed the reporting procedure the course teaches, and the club's course owner left six months ago without a handover.",
             prompt: "What does this situation show was missing, and what should happen now?",
             options: [
-              "A maintenance plan with a named owner and handover; appoint an owner and update the course now.",
+              "A maintenance plan with a named owner; appoint an owner and update the course now.",
               "A better pilot; run a new pilot of the current course with more coaches before making any changes.",
-              "A stronger launch; send a new launch email reminding coaches about the course.",
+              "A stronger launch; send a new launch email reminding coaches about the course and its rules.",
               "Nothing was missing; wait for the yearly review before deciding what to do.",
             ],
             answer: 0,
@@ -5349,12 +5373,12 @@ Instructional design portfolios usually contain two to four case studies, each r
             items: [
               "Find every lesson, item, job aid and transcript the change affects",
               "Update the affected content",
-              "Ask the policy owner and subject expert to re-review it",
-              "Re-run the accessibility checks on the changed screens",
+              "Ask the policy owner and subject expert to re-review the updated content",
+              "Re-run the accessibility checks on the screens they approved",
               "Log the change and publish a new version number",
               "Tell learners who have already finished what has changed",
             ],
-            explain: "Find everything affected, update it, have the owners of the content re-review it, check access, record and version the change, then communicate it.",
+            explain: "Find everything affected and update it. The experts re-review the update, and accessibility is checked on the approved version so that any expert changes are checked too. Then record and version the change, and tell learners.",
           },
           {
             type: "fill",
@@ -5388,7 +5412,11 @@ You will work with real people throughout, so treat them as you would in profess
 
 ## Time
 
-The estimated time covers focused design and production work only: about 20 hours across the ten milestones. Real projects take longer once you include waiting for reviewers, arranging sessions with learners and fitting work around other commitments; 25 to 40 hours over several weeks is common. Plan your schedule with that in mind, and use your risk log.`,
+Plan for about 40 hours of focused work across the ten milestones, spread over 6 to 10 weeks of elapsed time, because interviews, reviews and the pilot depend on other people's availability. Building and testing every lesson, its media and its assessment is the biggest single block, at about 15 hours. Plan your schedule with that in mind, and use your risk log.
+
+## Completion standard
+
+Your capstone is complete when it reaches proficient or better on every rubric criterion. Ethics and professional communication is must-pass: a capstone that falls short on it is not complete, however strong the rest is.`,
     requirements: [
       "The mini-course contains about 45 to 90 minutes of learning in two or three modules, for a defined audience you can reach, and its time estimate is checked against a timed run-through",
       "A one-page project plan includes a scope statement with in-scope and out-of-scope lists, constraints and assumptions, a schedule and a risk log with owners and mitigations",
@@ -5397,7 +5425,7 @@ The estimated time covers focused design and production work only: about 20 hour
       "A design document records structure, modality, assessment, accessibility, media and evaluation decisions with rationale and evidence, is signed off by a sponsor or a named stand-in reviewer, and has a change log",
       "A prototype lesson is tested with two or three representative learners using think-aloud, and each finding has a severity rating and a recorded decision",
       "All content and assessment follow a style guide; every summative item has a specification, and pass rules are justified from the matrix criteria",
-      "Every meaningful image has alt text, every recording has captions and a transcript, and every interaction works with a keyboard and on a phone",
+      "For online components, every meaningful image has alt text, every recording has captions and a transcript, and every interaction works with a keyboard and on a phone; printed materials use real text of at least 12 point, with headings and an accessible digital copy, and live sessions have their materials available in advance",
       "A quality review against a rubric and the five accessibility spot checks are recorded in one issue log, and all issues that would block or mislead learners are fixed before the pilot",
       "A pilot with at least three learners from the audience is run with informed consent, and an evaluation report gives findings, limitations, what is not yet known and a go, go with changes or stop recommendation",
       "A launch and maintenance plan names an owner, audiences and messages, review dates and currency triggers",
@@ -5416,7 +5444,7 @@ The estimated time covers focused design and production work only: about 20 hour
       {
         id: "needs-and-learner-analysis",
         title: "Needs and learner analysis",
-        description: "Interview or observe members of the audience and a subject expert with consent, then write the needs summary, learner profile and task analysis. Takes about 120 minutes.",
+        description: "Interview or observe members of the audience and a subject expert with consent, then write the needs summary, learner profile and task analysis. Takes about 240 minutes.",
         checks: [
           "The needs summary separates what training will address from non-training solutions and out-of-scope problems",
           "The learner profile and task analysis cite evidence from named sources, recorded anonymously",
@@ -5434,7 +5462,7 @@ The estimated time covers focused design and production work only: about 20 hour
       {
         id: "design-document",
         title: "Design document and sign-off",
-        description: "Complete the design document with decisions, rationale and evidence, send it with specific questions, and record sign-off and the first change-log entries. Takes about 120 minutes.",
+        description: "Complete the design document with decisions, rationale and evidence, send it with specific questions, and record sign-off and the first change-log entries. Takes about 180 minutes.",
         checks: [
           "Each decision has a rationale and named evidence, and the evaluation plan flags anything to collect before launch",
           "Written confirmation of sign-off is filed, and the change log exists",
@@ -5443,7 +5471,7 @@ The estimated time covers focused design and production work only: about 20 hour
       {
         id: "prototype-and-test",
         title: "Prototype and early test",
-        description: "Build the riskiest lesson in the real tool, test it with two or three representative learners using think-aloud, and decide what to change. Takes about 150 minutes.",
+        description: "Build the riskiest lesson in the real tool, test it with two or three representative learners using think-aloud, and decide what to change. Takes about 240 minutes.",
         checks: [
           "Test notes separate observations from interpretations, and every finding has a severity rating",
           "Every finding has a decision (fix now, fix during development, watch in the pilot or no change), and pattern-level fixes are made before further building",
@@ -5452,7 +5480,7 @@ The estimated time covers focused design and production work only: about 20 hour
       {
         id: "content-and-assessment",
         title: "Full content and assessment",
-        description: "Write the style guide and production checklist, produce the media, build every lesson, write item specifications and pass rules, and try the items out. Takes about 285 minutes.",
+        description: "Write the style guide and production checklist, produce the media, build every lesson, write item specifications and pass rules, and try the items out. Takes about 900 minutes.",
         checks: [
           "Every lesson has passed the production checklist, including a timed run-through and keyboard and phone checks",
           "Every summative item has a specification, and item try-out findings have been acted on",
@@ -5461,7 +5489,7 @@ The estimated time covers focused design and production work only: about 20 hour
       {
         id: "quality-review",
         title: "Quality and accessibility review",
-        description: "Self-review against a rubric, run the five accessibility spot checks, send risk-based samples to reviewers, and build the issue log. Takes about 120 minutes.",
+        description: "Self-review against a rubric, run the five accessibility spot checks, send risk-based samples to reviewers, and build the issue log. Takes about 240 minutes.",
         checks: [
           "The issue log records every finding with source, severity, decision, owner and status",
           "No critical or serious issue that would block or mislead learners is open at the start of the pilot",
@@ -5470,7 +5498,7 @@ The estimated time covers focused design and production work only: about 20 hour
       {
         id: "pilot-and-evaluation",
         title: "Pilot and evaluation report",
-        description: "Plan and run the pilot with consent, secure any baseline, analyse the results and write the evaluation report with a recommendation. Takes about 150 minutes.",
+        description: "Plan and run the pilot with consent, secure any baseline, analyse the results and write the evaluation report with a recommendation. Takes about 300 minutes.",
         checks: [
           "Decision criteria were agreed before the pilot, and the recommendation is judged against them",
           "The report gives counts rather than percentages, includes item-level findings, and has a \"not yet known\" section",
@@ -5479,7 +5507,7 @@ The estimated time covers focused design and production work only: about 20 hour
       {
         id: "launch-and-maintenance",
         title: "Launch and maintenance plan",
-        description: "Write the launch-readiness checklist, the communication plan, help routes and the maintenance plan. Takes about 45 minutes.",
+        description: "Write the launch-readiness checklist, the communication plan, help routes and the maintenance plan. Takes about 90 minutes.",
         checks: [
           "Each audience has a message, channel, timing and owner, and managers are briefed before learners",
           "The maintenance plan names an owner, review dates and at least three currency triggers",
@@ -5492,6 +5520,7 @@ The estimated time covers focused design and production work only: about 20 hour
         checks: [
           "At least two decisions are shown with alternatives and evidence, including one before-and-after pair",
           "No person, result or internal document can be identified, and permissions are recorded",
+          "A peer or mentor has scored the design document and evaluation report against the rubric, and their scores and your responses are recorded in the change log",
         ],
       },
     ],
@@ -5502,7 +5531,7 @@ The estimated time covers focused design and production work only: about 20 hour
         expected: "Every link exists and matches what the built course actually contains.",
       },
       {
-        name: "Complete the assessment with a keyboard only",
+        name: "For online components: complete the assessment with a keyboard only",
         steps: "Put the mouse away and complete the whole summative assessment, including any sorting or matching, using only the keyboard.",
         expected: "Every item can be reached, answered and submitted, and you can always see where the focus is.",
       },
@@ -5606,7 +5635,7 @@ The estimated time covers focused design and production work only: about 20 hour
         },
       },
     ],
-    estimatedMinutes: 1200,
+    estimatedMinutes: 2400,
     stretch: [
       "Run a second pilot round after making your changes, and compare item-level results between the two rounds",
       "Collect the behaviour data from your evaluation plan a month after launch and add it to your case study",
@@ -5626,7 +5655,7 @@ The estimated time covers focused design and production work only: about 20 hour
         options: [
           "Start writing modules for each volunteer role straight away, so that the whole course is ready in three weeks.",
           "Ask each manager to send their induction materials, then turn them into one long course.",
-          "Agree a narrower scope with the sponsor, such as one role's hardest situations, plus an out-of-scope list.",
+          "Agree a narrower scope, such as one role's hardest situations, plus an out-of-scope list.",
           "Decline the request, because volunteer induction cannot be taught online.",
         ],
         answer: 2,
@@ -5687,7 +5716,7 @@ The estimated time covers focused design and production work only: about 20 hour
           "Add the module quietly, because the prototype test clearly showed that learners would benefit from it.",
           "Log the change and mention it in the next weekly update to the sponsor.",
           "Refuse the change, because a signed-off design document cannot change.",
-          "Take it to the sponsor for a decision, because it changes scope, outcomes and schedule.",
+          "Take it to the sponsor: it changes scope, outcomes and schedule.",
         ],
         answer: 3,
         feedback: [
@@ -5762,9 +5791,9 @@ The estimated time covers focused design and production work only: about 20 hour
           "A translation agency's mini-course is due for its pilot on Monday. The issue log has: an example that gives the wrong data-retention period (critical); a narrated recording whose captions are missing (serious); two inconsistently capitalised headings (minor); and a reviewer's wish for a different colour scheme (preference).",
         prompt: "Which issues must be fixed before the pilot?",
         options: [
-          "All four, because the pilot should only start with an empty issue log.",
-          "Only the headings and colour scheme, because they are quick to fix.",
-          "None, because pilot learners will report anything that really matters.",
+          "All four, including the colour scheme, before any pilot learner starts.",
+          "Only the headings and the colour scheme.",
+          "Fix nothing yet and collect every issue from the pilot learners' reports.",
           "The wrong retention period and the missing captions.",
         ],
         answer: 3,
@@ -5868,10 +5897,10 @@ The estimated time covers focused design and production work only: about 20 hour
           "Amara drafts her portfolio case study. Her draft includes the council's name, a photo of the two assistants from lesson 2.1, the pilot spreadsheet with participants' first names, and a before-and-after pair of the prototype feedback screen.",
         prompt: "Which part can she use without further changes or permissions, once Graham has agreed to the case study?",
         options: [
-          "The council's name, because Graham has agreed to the case study.",
-          "The photo, because both assistants consented to appear in the course.",
+          "The council's name, in the opening line of the case study.",
+          "The photo of the two assistants taken for lesson 2.1.",
           "The before-and-after pair, if it contains no real names or data.",
-          "The pilot spreadsheet, because the participants consented to the pilot.",
+          "The pilot spreadsheet, with the participants' first names left in place.",
         ],
         answer: 2,
         feedback: [

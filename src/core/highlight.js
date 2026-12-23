@@ -28,6 +28,21 @@ const ALIASES = { js: "javascript", ts: "javascript", typescript: "javascript", 
 
 const span = (cls, text) => `<span class="tok-${cls}">${escapeHtml(text)}</span>`;
 
+/** One tag, "<" to ">". Walks every character, so nothing reaches the output unescaped. */
+function highlightTag(tag) {
+  const open = /^<\/?[\w!-]*/.exec(tag)[0];
+  const name = open.replace(/^<\/?/, "");
+  let out = escapeHtml(open.slice(0, open.length - name.length)) + (name ? span("tag", name) : "");
+  const token = /("[^"]*"|'[^']*')|(\s)([\w:@.-]+)|[^]/g;
+  token.lastIndex = open.length;
+  for (let m; (m = token.exec(tag)); ) {
+    if (m[1] !== undefined) out += span("string", m[1]);
+    else if (m[3] !== undefined) out += m[2] + span("attr", m[3]);
+    else out += escapeHtml(m[0]);
+  }
+  return out;
+}
+
 function highlightHtml(src) {
   // Tags, attribute names, attribute values and comments.
   let out = "";
@@ -41,14 +56,7 @@ function highlightHtml(src) {
     } else if (src[i] === "<" && /[a-zA-Z!/]/.test(src[i + 1] || "")) {
       const end = src.indexOf(">", i);
       const stop = end === -1 ? src.length : end + 1;
-      const tag = src.slice(i, stop);
-      out += tag.replace(/^(<\/?)([\w!-]+)|(\s)([\w:-]+)(=)?|("[^"]*"|'[^']*')|(\/?>)$/g, (m, open, name, ws, attr, eq, val, close) => {
-        if (open !== undefined) return escapeHtml(open) + span("tag", name);
-        if (attr !== undefined) return ws + span("attr", attr) + (eq || "");
-        if (val !== undefined) return span("string", val);
-        if (close !== undefined) return escapeHtml(close);
-        return escapeHtml(m);
-      });
+      out += highlightTag(src.slice(i, stop));
       i = stop;
     } else {
       const next = src.indexOf("<", i + 1);
@@ -111,6 +119,12 @@ export function highlight(source, language = "") {
     }
     // css: selectors/properties
     if (def.css) {
+      const hex = /^#[0-9a-f]{3,8}\b(?=\s*[;,)}!])/i.exec(src.slice(i, i + 24));
+      if (hex) {
+        out += span("number", hex[0]);
+        i += hex[0].length;
+        continue;
+      }
       const m = /^([a-z-]+)(\s*:)/i.exec(src.slice(i));
       if (m && /[{;\s]/.test(src[i - 1] || "{")) {
         out += span("attr", m[1]) + escapeHtml(m[2]);

@@ -61,7 +61,9 @@ test("time estimates come from content", () => {
   assert.ok(lessonMinutes({ body: "word ".repeat(400), check: [{}, {}], exercise: { type: "code" } }) >= 2 + 2 + 12);
   for (const c of courses) {
     const s = courseStats(c);
-    assert.ok(s.hours > 1 && s.hours < 40, `${c.id}: ${s.hours} h is implausible`);
+    // Upper bound catches formula errors. It was 40 h until 2026-12-09; raised to 60 h because
+    // create-a-complete-mini-course has a deliberate 40-hour capstone (audit item create-a-complete-mini-course-01).
+    assert.ok(s.hours > 1 && s.hours < 60, `${c.id}: ${s.hours} h is implausible`);
   }
 });
 

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Algorithms and Data Structures: free intermediate course — DevFoundy Academy</title>
     <meta name="description" content="Learn to measure how code scales, choose between lists, linked lists, stacks, queues, hash tables, trees and graphs, and implement classic searching, sorting and graph algorithms in Python." />
-    <meta name="theme-color" content="#faf8f1" />
+    <meta name="theme-color" content="#f7f6f4" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href="https://devfoundyacadamy.is-cool.dev/course/algorithms-data-structures/" />
@@ -33,13 +33,13 @@
         try { t = localStorage.getItem("devfoundy-theme"); } catch (e) {}
         if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.dataset.theme = t;
-        if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#1a191e";
+        if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#161419";
       })();
     </script>
     <link rel="stylesheet" href="../../assets/css/tokens.css" />
     <link rel="stylesheet" href="../../assets/css/base.css" />
     <link rel="stylesheet" href="../../assets/css/components.css" />
-    <link rel="stylesheet" href="../../assets/css/views.css" />
+    <link rel="stylesheet" href="../../assets/css/course.css" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -59,78 +59,75 @@
       </div>
       <div class="wrap course-hero">
         <div>
-          <div class="chips"><span class="chip"><span class="chip-swatch" style="background:var(--school-cs)" aria-hidden="true"></span>Computer Science &amp; Engineering</span><span class="chip">Intermediate</span></div>
           <h1>Algorithms and Data Structures</h1>
           <p class="lead">Reason about efficiency and choose the right structure for the job</p>
+          <p class="course-line">Computer Science &amp; Engineering · Intermediate · about 11.5 h · 6 modules, 20 lessons · free</p>
           <div class="actions">
             <a class="btn btn-primary" href="../../#/course/algorithms-data-structures">Open this course <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-outline" href="#syllabus">View syllabus</a>
+            <a class="btn btn-outline" href="#syllabus">See the path</a>
           </div>
         </div>
-        <div class="course-cover"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art for Algorithms and Data Structures" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#8fb7ef"/><g opacity="0.16" stroke="#212023" stroke-width="0.6"><line x1="0" y1="0" x2="320" y2="0"/><line x1="0" y1="30" x2="320" y2="30"/><line x1="0" y1="60" x2="320" y2="60"/><line x1="0" y1="90" x2="320" y2="90"/><line x1="0" y1="120" x2="320" y2="120"/><line x1="0" y1="150" x2="320" y2="150"/><line x1="0" y1="180" x2="320" y2="180"/></g><rect x="46" y="28" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="64" y="28" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="82" y="28" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="100" y="28" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="118" y="28" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="130" y="22" width="16" height="16" fill="#212023"/><rect x="148" y="22" width="16" height="16" fill="#212023"/><rect x="166" y="22" width="16" height="16" fill="#212023"/><rect x="190" y="28" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="208" y="28" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="220" y="22" width="16" height="16" fill="#212023"/><rect x="244" y="28" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="256" y="22" width="16" height="16" fill="#212023"/><rect x="280" y="28" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="40" y="40" width="16" height="16" fill="#212023"/><rect x="64" y="46" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="76" y="40" width="16" height="16" fill="#212023"/><rect x="100" y="46" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="112" y="40" width="16" height="16" fill="#212023"/><rect x="130" y="40" width="16" height="16" fill="#212023"/><rect x="154" y="46" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="172" y="46" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="190" y="46" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="202" y="40" width="16" height="16" fill="#212023"/><rect x="220" y="40" width="16" height="16" fill="#212023"/><rect x="238" y="40" width="16" height="16" fill="#212023"/><rect x="262" y="46" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="274" y="40" width="16" height="16" fill="#212023"/><rect x="46" y="64" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="58" y="58" width="16" height="16" fill="#212023"/><rect x="76" y="58" width="16" height="16" fill="#212023"/><rect x="100" y="64" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="112" y="58" width="16" height="16" fill="#212023"/><rect x="130" y="58" width="16" height="16" fill="#212023"/><rect x="154" y="64" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="172" y="64" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="190" y="64" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="202" y="58" width="16" height="16" fill="#212023"/><rect x="226" y="64" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="238" y="58" width="16" height="16" fill="#fb633e"/><rect x="262" y="64" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="280" y="64" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="40" y="76" width="16" height="16" fill="#fb633e"/><rect x="64" y="82" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="76" y="76" width="16" height="16" fill="#212023"/><rect x="100" y="82" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="118" y="82" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="130" y="76" width="16" height="16" fill="#212023"/><rect x="154" y="82" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="166" y="76" width="16" height="16" fill="#212023"/><rect x="184" y="76" width="16" height="16" fill="#212023"/><rect x="202" y="76" width="16" height="16" fill="#212023"/><rect x="220" y="76" width="16" height="16" fill="#fb633e"/><rect x="244" y="82" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="256" y="76" width="16" height="16" fill="#212023"/><rect x="280" y="82" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="46" y="100" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="58" y="94" width="16" height="16" fill="#212023"/><rect x="82" y="100" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="100" y="100" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="112" y="94" width="16" height="16" fill="#212023"/><rect x="136" y="100" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="148" y="94" width="16" height="16" fill="#212023"/><rect x="172" y="100" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="190" y="100" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="202" y="94" width="16" height="16" fill="#212023"/><rect x="220" y="94" width="16" height="16" fill="#212023"/><rect x="244" y="100" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="262" y="100" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="280" y="100" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="46" y="118" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="58" y="112" width="16" height="16" fill="#212023"/><rect x="82" y="118" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="100" y="118" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="118" y="118" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="136" y="118" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="154" y="118" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="172" y="118" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="184" y="112" width="16" height="16" fill="#212023"/><rect x="202" y="112" width="16" height="16" fill="#212023"/><rect x="226" y="118" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="244" y="118" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="256" y="112" width="16" height="16" fill="#212023"/><rect x="280" y="118" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="46" y="136" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="58" y="130" width="16" height="16" fill="#212023"/><rect x="82" y="136" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="100" y="136" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="112" y="130" width="16" height="16" fill="#212023"/><rect x="136" y="136" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="148" y="130" width="16" height="16" fill="#212023"/><rect x="166" y="130" width="16" height="16" fill="#212023"/><rect x="190" y="136" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="202" y="130" width="16" height="16" fill="#212023"/><rect x="226" y="136" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="244" y="136" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="262" y="136" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="274" y="130" width="16" height="16" fill="#212023"/><rect x="46" y="154" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="64" y="154" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="82" y="154" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="94" y="148" width="16" height="16" fill="#212023"/><rect x="112" y="148" width="16" height="16" fill="#212023"/><rect x="136" y="154" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="154" y="154" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="166" y="148" width="16" height="16" fill="#212023"/><rect x="184" y="148" width="16" height="16" fill="#212023"/><rect x="202" y="148" width="16" height="16" fill="#212023"/><rect x="220" y="148" width="16" height="16" fill="#212023"/><rect x="244" y="154" width="4" height="4" fill="#212023" opacity="0.45"/><rect x="256" y="148" width="16" height="16" fill="#212023"/><rect x="280" y="154" width="4" height="4" fill="#212023" opacity="0.45"/><g><rect x="10" y="150" width="112" height="20" fill="#212023"/><text x="18" y="164" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#fffdf6" letter-spacing="1">INTERMEDIATE</text></g></svg></div>
+        <div class="course-cover"><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art for Algorithms and Data Structures" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#8fb7ef"/><g fill="#212023" opacity="0.09"><path d="M200 0H320V180H258z"/></g><g fill="#fffdf6" stroke="#212023" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="86" y="118" width="18" height="28" rx="4" /><rect x="112" y="100" width="18" height="46" rx="4" fill="#212023"/><rect x="138" y="86" width="18" height="60" rx="4" /><rect x="164" y="72" width="18" height="74" rx="4" fill="#fb633e"/><rect x="190" y="50" width="18" height="96" rx="4" /><rect x="216" y="34" width="18" height="112" rx="4" fill="#212023"/><path d="M92 60C120 26 170 24 206 30" fill="none" /><path d="M206 22l16 9-17 9z" fill="#212023"/></g><g><rect x="10" y="150" width="112" height="20" rx="10" fill="#212023"/><text x="18" y="164" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#fffdf6">Intermediate</text></g></svg></div>
       </div>
-      <div class="wrap">
-        <dl class="course-facts">
-          <div><dt>Estimated time</dt><dd>11 h</dd></div>
-          <div><dt>Structure</dt><dd>6 modules · 18 lessons</dd></div>
-          <div><dt>Level</dt><dd>Intermediate</dd></div>
-          <div><dt>Price</dt><dd>Free</dd></div>
-        </dl>
-      </div>
-      <div class="wrap course-body">
-        <div class="course-main">
+      <div class="course-make">
+        <div class="wrap">
+          <section aria-labelledby="make-h">
+            <h2 id="make-h">You'll make</h2>
+            <p class="make-title">Duplicate detective: two algorithms, measured and explained</p>
+            <p>The capstone project: you build it yourself, one milestone at a time.</p>
+          </section>
           <section aria-labelledby="about-h">
             <h2 id="about-h">About this course</h2>
             <p>Learn to measure how code scales, choose between lists, linked lists, stacks, queues, hash tables, trees and graphs, and implement classic searching, sorting and graph algorithms in Python.</p>
           </section>
+        </div>
+      </div>
+      <div class="wrap course-body">
+        <div class="course-main">
           <section id="syllabus" aria-labelledby="syl-h">
-            <h2 id="syl-h">Syllabus</h2>
-            <ol class="syllabus">
-              <li class="syl-module"><details open>
-                <summary><span class="syl-num">01</span><span class="syl-title"><strong>Thinking about efficiency</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Counting steps instead of timing code</li><li>Big-O notation and the common growth classes</li><li>Best, worst and average case, and space complexity</li></ul>
+            <div class="road-top"><h2 id="syl-h">The path</h2></div>
+            <ol class="road">
+              <li class="road-stop"><details open>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>1. Thinking about efficiency</strong><span class="road-meta">4 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Counting steps instead of timing code</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Big-O notation and the common growth classes</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Best, worst and average case, and space complexity</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Measuring running time fairly</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">02</span><span class="syl-title"><strong>Arrays, linked lists, stacks and queues</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Arrays and Python lists</li><li>Linked lists: nodes and references</li><li>Stacks and queues</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>2. Arrays, linked lists, stacks and queues</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Arrays and Python lists</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Linked lists: nodes and references</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Stacks and queues</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">03</span><span class="syl-title"><strong>Hash tables and searching</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Hash tables: how dict and set stay fast</li><li>Linear search and binary search</li><li>Binary search in code: invariants and off-by-one bugs</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>3. Hash tables and searching</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Hash tables: how dict and set stay fast</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Linear search and binary search</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Binary search in code: invariants and off-by-one bugs</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">04</span><span class="syl-title"><strong>Sorting</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Selection sort and insertion sort</li><li>Merge sort: divide and conquer</li><li>Quicksort, stability and Python&#39;s built-in sort</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>4. Sorting</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Selection sort and insertion sort</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Merge sort: divide and conquer</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Quicksort, stability and Python&#39;s built-in sort</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">05</span><span class="syl-title"><strong>Recursion and trees</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Recursion and the call stack</li><li>Memoisation: stop solving the same problem twice</li><li>Binary search trees, traversals and balance</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>5. Recursion and trees</strong><span class="road-meta">4 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Recursion and the call stack</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Memoisation: stop solving the same problem twice</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Binary search trees, traversals and balance</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Heaps and priority queues</span></span></li></ul>
               </details></li>
-              <li class="syl-module"><details>
-                <summary><span class="syl-num">06</span><span class="syl-title"><strong>Graphs</strong></span><span class="syl-meta small">3 lessons</span></summary>
-                <ul class="syl-lessons syl-outline"><li>Graphs and how to represent them</li><li>Breadth-first and depth-first search</li><li>Weighted graphs and Dijkstra&#39;s algorithm</li></ul>
+              <li class="road-stop"><details>
+                <summary><svg class="bloom" viewBox="-42 -42 84 84" width="56" height="56" aria-hidden="true"><g transform="rotate(0)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(45)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(90)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(135)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(180)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(225)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(270)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><g transform="rotate(315)"><rect class="bl-bed" x="-6.5" y="-38" width="13" height="25" rx="6.5"/></g><circle class="bl-core" r="8"/></svg><span class="road-head"><strong>6. Graphs</strong><span class="road-meta">3 lessons and an assessment</span></span></summary>
+                <ul class="road-steps"><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Graphs and how to represent them</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Breadth-first and depth-first search</span></span></li><li class="road-step"><span><span class="node" aria-hidden="true"></span><span class="road-step-title">Weighted graphs and Dijkstra&#39;s algorithm</span></span></li></ul>
               </details></li>
             </ol>
           </section>
-          <section aria-labelledby="proj-h">
-            <h2 id="proj-h">Capstone project</h2>
-            <p>Duplicate detective: two algorithms, measured and explained</p>
-          </section>
-          <p><a class="btn btn-primary" href="../../#/course/algorithms-data-structures">Open this course <span class="arrow" aria-hidden="true">→</span></a></p>
+          <p><a class="btn" href="../../#/course/algorithms-data-structures">Open this course <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
         <aside class="course-aside" aria-label="Course details">
-          <div class="card-flat">
-            <h2 class="aside-h">Prerequisites</h2>
+          <section>
+            <h2 class="aside-h">Before you start</h2>
             <ul class="link-list"><li><a href="../python-for-beginners/">Python for Beginners</a></li></ul>
-          </div>
-          <div class="card-flat">
+          </section>
+          <section>
             <h2 class="aside-h">Skills you'll practise</h2>
             <div class="chips"><span class="chip">Analyse the time and space complexity of code using Big-O notation</span><span class="chip">Choose appropriate data structures: lists, deques, dicts, sets, trees and graphs</span><span class="chip">Implement binary search, merge sort and breadth-first search correctly in Python</span><span class="chip">Write recursive functions with correct base cases and speed them up with memoisation</span><span class="chip">Benchmark two approaches fairly and explain the results</span></div>
-          </div>
-          <div class="card-flat">
+          </section>
+          <section>
             <h2 class="aside-h">More in Computer Science</h2>
             <ul class="link-list"><li><a href="../applied-cryptography-fundamentals/">Applied Cryptography Fundamentals</a></li><li><a href="../cybersecurity-fundamentals/">Cybersecurity Fundamentals</a></li><li><a href="../data-engineering-fundamentals/">Data Engineering Fundamentals</a></li></ul>
-          </div>
+          </section>
         </aside>
       </div>
     </main>
@@ -138,7 +135,7 @@
       <div class="wrap">
         <div class="footer-grid">
           <div>
-            <a class="brand" href="../../#/"><span>DevFoundy<span class="dot">.</span></span><small>Academy</small></a>
+            <a class="brand" href="../../#/"><span>DevFoundy<span class="dot" aria-hidden="true">.</span></span> <small>Academy</small></a>
             <p class="muted small" style="margin-top:1rem;max-width:36ch">Free, practical technology education from DevFoundy. Learn concepts, practise skills, build real projects.</p>
           </div>
           <div>
@@ -148,6 +145,7 @@
               <li><a href="../../#/paths">Learning pathways</a></li>
               <li><a href="../../#/labs">Interactive labs</a></li>
               <li><a href="../../#/dashboard">My learning</a></li>
+              <li><a href="../../#/review">Review</a></li>
             </ul>
           </div>
           <div>

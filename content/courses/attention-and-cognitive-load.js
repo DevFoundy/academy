@@ -56,6 +56,7 @@ The capstone asks you to audit a real piece of learning material, such as a tuto
     courses: [],
     knowledge: [
       "Comfortable reading short articles in English",
+      "For the one coding exercise (Lesson 1.2, calculating a switch cost): reading and writing a short JavaScript function with a loop and an array, as taught in Programming Fundamentals. If you don't code, use its hints and the Show a solution button, then check you can follow the calculation",
       "Access to some learning material you use, teach with or have written, such as a tutorial page, slide deck or worksheet",
     ],
   },
@@ -302,7 +303,7 @@ Imagine Dev, a new support-desk employee, watching a twelve-minute product demo 
               scenario: "A tutor shares a slide with a detailed circuit diagram. While she explains how current flows through one branch, an animated arrow keeps circling a different part of the slide.",
               prompt: "Based on this lesson, what is the most likely effect on beginners?",
               options: [
-                "The moving arrow will pull some of their attention away from the branch she is explaining",
+                "The moving arrow will pull some attention from her explanation, since movement captures it",
                 "No effect, because attention mainly filters what learners hear, so movement on a slide does not compete",
                 "No effect, because beginners can simply choose to ignore the arrow once they see it is irrelevant",
                 "A positive effect, because movement keeps learners alert, and alert learners take in more of what she says",
@@ -672,7 +673,7 @@ Her test of success is not whether the lesson felt lively. It is whether pupils 
             options: [
               "The only problem is that the video is too long for viewers to stay focused",
               "Viewers will deliberately read the emails because they find them more interesting than code",
-              "The previews capture attention involuntarily and compete with the explanation",
+              "The previews capture attention involuntarily, so they compete with the explanation",
               "There is no problem, because viewers know the emails are not part of the lesson",
             ],
             answer: 2,
@@ -744,7 +745,7 @@ Her test of success is not whether the lesson felt lively. It is whether pupils 
             options: [
               "Paper note-taking caused the lower score, because writing by hand is too slow to keep up with a lecture",
               "Only the students streaming sport can be affected, because the note-taker herself was not multitasking",
-              "The note-taker may also be affected: seeing multitaskers' screens lowered peers' comprehension",
+              "The note-taker may also be affected, since seeing multitaskers' screens lowered peers' comprehension",
               "The lower score proves the student was tired that week, since distraction cannot spread between people",
             ],
             answer: 2,
@@ -1267,6 +1268,7 @@ Imagine Sam, a learning designer, testing two versions of a spreadsheet tutorial
               "Several interacting ideas that must be understood together",
               "A diagram and its key printed on different pages",
               "The same paragraph repeated in a caption and in the main text",
+              "Effort a learner spends working out how the new ideas connect",
             ],
             answers: [0, 2, 3],
             feedback: [
@@ -1274,15 +1276,16 @@ Imagine Sam, a learning designer, testing two versions of a spreadsheet tutorial
               "Interacting ideas are the source of intrinsic load, not extraneous load.",
               "Correct: searching between pages spends working memory on presentation.",
               "Correct: duplicated information adds load without adding learning.",
+              "This is working memory devoted to the intrinsic load itself, which the 2019 reframing calls germane load. It is the learning, not waste to cut.",
             ],
-            explain: "Extraneous load comes from presentation. The interacting ideas themselves are intrinsic load, which should be sequenced rather than removed.",
+            explain: "Extraneous load comes from presentation. The interacting ideas themselves are intrinsic load, which should be sequenced rather than removed, and effort spent connecting them is productive rather than extraneous.",
           },
           {
             type: "single",
             prompt: "A teacher says: \"Element interactivity is a fixed property of each topic.\" What is the best correction?",
             options: [
               "It is fixed for mathematics topics, though it can vary with the learner in other subjects",
-              "It depends on prior knowledge: schemas let experienced learners treat clusters as one element",
+              "It depends on prior knowledge, since schemas let experts treat clusters as one element",
               "It depends only on how long the material is, since longer material always contains more elements",
               "It depends on whether the material is presented in the learner's preferred learning style",
             ],
@@ -2250,7 +2253,7 @@ This plan uses roughly equal weekly gaps. Whether gaps should expand or stay equ
 - [Motivation and Learner Agency](#/course/motivation-and-learner-agency): why learners choose to invest attention and effort in the first place.
 - [Designing Practice Activities](#/course/designing-practice-activities): turning worked examples and fading into full practice sequences.
 - [Spaced Practice Planning](#/course/spaced-practice-planning): building revision schedules like the one above.
-- [Design an Evidence Informed Lesson](#/course/design-an-evidence-informed-lesson): combining principles from across the track into one lesson.
+- [Design an Evidence-Informed Lesson](#/course/design-an-evidence-informed-lesson): combining principles from across the track into one lesson.
 
 For neighbouring topics, browse the [Instructional Design track](#/courses?track=Instructional%20Design) for course and materials design, and the [Educational Technology](#/courses?track=Educational%20Technology) track for designing digital learning that respects attention.`,
           keyTerms: [
@@ -2332,7 +2335,7 @@ Comparing your paragraph with the summary is itself retrieval practice with feed
             scenario: "An online maths course gives every learner the same fully worked examples for each new topic. A pre-test shows that a third of learners already solve these problems accurately. Those learners report that the step-by-step examples slow them down and confuse them, and they score lower than expected on the unit test.",
             prompt: "What change does this module suggest?",
             options: [
-              "Let learners who pass the pre-test move to faded examples and varied problems; others keep full ones",
+              "Fade the examples for pre-test passers, since full ones can hinder them, and keep full ones for others",
               "Ignore the pattern, because worked examples help every learner, and the low scores must have another cause",
               "Give everyone even more fully worked examples, so that the confused learners get the extra support they need",
               "Remove all worked examples for everyone, since some learners find them slow and confusing",
@@ -2666,7 +2669,7 @@ Finish with a short write-up that labels the main claims you relied on as **Esta
         prompt: "What is the most reasonable conclusion?",
         options: [
           "The redesign definitely reduced intrinsic load, because the learners reported much less effort overall",
-          "Similar scores with less effort are encouraging, but a small pilot cannot show which type of load fell",
+          "Similar scores with less effort are encouraging, but not proof, since ratings cannot show which load fell",
           "The redesign failed, because transfer scores did not rise even though learners found the new version easier",
           "Effort ratings prove the module is now perfect, so no further changes or evaluation are needed",
         ],

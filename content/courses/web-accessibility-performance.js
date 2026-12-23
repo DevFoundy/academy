@@ -274,7 +274,7 @@ The browser parses HTML into the DOM, applies CSS, and derives an **accessibilit
 - **Value**: its current value, for things like sliders and text fields.
 - **State**: changeable conditions such as expanded, checked, selected, disabled or invalid.
 
-The operating system then exposes the tree through a platform accessibility API (for example UI Automation on Windows, NSAccessibility on macOS and iOS, AT-SPI on Linux). The screen reader talks to that API, not to your DOM.
+The operating system then exposes the tree through a platform accessibility API (for example UI Automation on Windows, NSAccessibility on macOS, UIAccessibility on iOS, AT-SPI on Linux). The screen reader talks to that API, not to your DOM.
 
 Compare two "buttons":
 
@@ -2520,7 +2520,7 @@ p { margin-bottom: 2em !important; }
 
 ## A worked review
 
-A community events card has a fixed 280px width, a 40px-tall title box with \`overflow: hidden\`, an icon-only "Share" toolbar laid out with \`white-space: nowrap\`, and an event description in \`font-size: 12px\` set on \`html\`. Review it criterion by criterion:
+A community events card has a fixed 380px width, a 40px-tall title box with \`overflow: hidden\`, an icon-only "Share" toolbar laid out with \`white-space: nowrap\`, and an event description in \`font-size: 12px\` set on \`html\`. Review it criterion by criterion:
 
 1. **1.4.4**: the title is clipped at 200% zoom. Replace the height with \`min-height\`.
 2. **1.4.10**: the fixed width and non-wrapping toolbar force horizontal scrolling at 320px. Use \`max-width: 100%\` and \`flex-wrap: wrap\`.
@@ -2715,7 +2715,7 @@ New in WCAG 2.2. The size of the target for pointer inputs is at least 24 by 24 
 
 The Spacing exception is the one engineers must compute. An undersized target (smaller than 24 by 24) passes if, when a circle with a **24 CSS pixel diameter** is centred on the bounding box of each undersized target, the circles do not intersect another target or the circle for another undersized target. In plain terms: small targets are fine if there is enough empty space around them that a 24px "finger" on one cannot land on another.
 
-Worked example: a row of 16×16 icon buttons. Their centres are 20px apart. Each one's 24px circle has radius 12, so two neighbouring circles overlap (20 < 24). They fail. Increase the gap so the centres are at least 24px apart, or better, give each button 24×24 of padding so it is not undersized at all.
+Worked example: a row of 16×16 icon buttons. Their centres are 20px apart. Each one's 24px circle has radius 12, so two neighbouring circles overlap (20 < 24). They fail. Increase the gap so the centres are at least 24px apart, or better, pad each button out to at least 24×24 so it is not undersized at all.
 
 \`\`\`css
 .icon-button {
@@ -4342,13 +4342,13 @@ For an interaction, the order of work matters as much as the amount. Do the mini
 filterButton.addEventListener("click", async () => {
   filterButton.setAttribute("aria-pressed", "true"); // immediate feedback
   statusRegion.textContent = "Filtering events…";
-  await yieldToMain();                               // let the frame paint
+  await yieldToMain();                               // give the browser a chance to paint
   const results = filterEvents(allEvents, criteria); // heavy work afterwards
   renderResults(results);
 });
 \`\`\`
 
-The INP for this click now ends at the first frame, which shows the pressed state. The heavy work still happens, but the user sees an immediate response. In React, transitions (\`startTransition\`, \`useDeferredValue\`) give you a similar split between urgent and non-urgent updates; see [Advanced React and State Management](#/course/advanced-react-state-management).
+The latency of this click now runs to the next frame the browser paints, which normally shows the pressed state. Yielding gives the browser a chance to paint but does not guarantee it; when you must be certain, wait for \`requestAnimationFrame\` and then a \`setTimeout\` before starting the heavy work. The heavy work still happens, but the user sees an immediate response. In React, transitions (\`startTransition\`, \`useDeferredValue\`) give you a similar split between urgent and non-urgent updates; see [Advanced React and State Management](#/course/advanced-react-state-management).
 
 ## Debugging a slow interaction
 
@@ -4924,7 +4924,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 test("events page has no serious accessibility violations", async ({ page }) => {
   await page.goto("/events");
-  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
+  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
   const blocking = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(blocking).toEqual([]);
 });

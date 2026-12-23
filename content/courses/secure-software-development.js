@@ -1460,7 +1460,7 @@ Set-Cookie: __Host-sid=Q2hhbmdlTWU...; Path=/; Secure; HttpOnly; SameSite=Lax
 
 Some systems use **JSON Web Tokens** (JWTs, RFC 7519) instead of server-side sessions, especially between services. A JWT carries claims (such as user ID and expiry) and a signature. It is signed, **not encrypted**: anyone holding it can read the claims, so never put secrets or sensitive personal data in it.
 
-RFC 8725 (JWT Best Current Practices) lists the common pitfalls. When you validate a token:
+RFC 7519 defines the claims, and RFC 8725 (JWT Best Current Practices) lists the common pitfalls. When you validate a token:
 
 1. **Pin the algorithm.** Configure the one algorithm you expect; reject \`none\` and anything else. Never let the token's header choose the verification algorithm.
 2. **Verify the signature** with the expected key, using a maintained library.
@@ -1789,7 +1789,7 @@ A fictional team allowed link previews when \`url.includes("example.com")\`. The
           },
           {
             type: "multi",
-            prompt: "Which are recommended when validating a JWT, according to RFC 8725? Select all that apply.",
+            prompt: "Which are recommended when validating a JWT, following RFC 7519 and RFC 8725? Select all that apply.",
             options: [
               "Pin the accepted algorithm instead of trusting the header's alg value",
               "Check that iss and aud match the expected issuer and audience",
@@ -2338,7 +2338,7 @@ function can(user, action, note) {
           {
             type: "code",
             language: "javascript",
-            prompt: "Complete the lookup so that a user can only find their own notes.",
+            prompt: "The signed-in user is in the variable `user`. Complete the lookup so that a user can only find their own notes.",
             code: `const note = notes.find((n) => n.id === id && n.ownerId === ____);`,
             accept: ["user.id", "req.user.id", "currentUser.id"],
             explain: "Scoping the lookup by the authenticated user's ID ensures other users' notes are never returned.",
@@ -3523,9 +3523,9 @@ def triage_order(vulns):
               "Acknowledge the report and confirm it is within scope",
               "Reproduce the issue in your own environment and assess its risk",
               "Fix the root cause, search for variants and add regression tests",
-              "Agree a disclosure date with the reporter",
+              "With the fix ready, agree a disclosure date with the reporter",
               "Publish an advisory and release the fix",
-              "Credit the reporter, if they wish",
+              "After publication, check that the reporter is credited if they wish",
             ],
             explain: "Acknowledge quickly, verify and assess before fixing, fix thoroughly, coordinate timing with the reporter, then disclose and credit.",
           },
@@ -3822,7 +3822,7 @@ def get_note_for(db, user_id, note_id):
     ],
     testCases: [
       { name: "SQL metacharacters are data", steps: "Register ana@example.com with a password, then create a note titled O'Brien's plan and search or fetch it.", expected: "The note is saved and returned exactly as typed; no database error appears in the response or log." },
-      { name: "Cross-user access is refused", steps: "Create notes as ana@example.com and ben@example.com. As Ben, request Ana's note by its ID.", expected: "404 Not Found with no note data; an authorisation-denied event is logged with both user IDs and the note ID." },
+      { name: "Cross-user access is refused", steps: "Create notes as ana@example.com and ben@example.com. As Ben, request Ana's note by its ID.", expected: "404 Not Found with no note data; an authorisation-denied event is logged with Ben's user ID and the requested note ID." },
       { name: "Client-supplied identity is ignored", steps: "Log in as Ben and send a request to create a note with the header X-User-Id set to Ana's ID.", expected: "The note is owned by Ben; the header has no effect." },
       { name: "No account enumeration", steps: "Attempt login with an unregistered email, then with a registered email and a wrong password.", expected: "Both attempts return the same status code and message, with similar response times." },
       { name: "Session lifecycle", steps: "Record the session cookie before and after login, then log out and reuse the old cookie.", expected: "The session ID changes at login; after logout the old ID returns 401." },
@@ -3955,7 +3955,7 @@ def get_note_for(db, user_id, note_id):
       {
         type: "scenario",
         scenario: "An API accepts JWTs and lets the library pick the verification algorithm from the token header. Tokens live for 30 days and contain the user's email address and home address.",
-        prompt: "Which changes does RFC 8725 guidance point to?",
+        prompt: "Which changes best address these weaknesses?",
         options: [
           "Pin the algorithm, shorten token lifetimes, and remove personal data from the payload",
           "Accept the none algorithm for internal clients, and keep 30-day tokens so that users are not inconvenienced",
@@ -3969,7 +3969,7 @@ def get_note_for(db, user_id, note_id):
           "Base64 hides nothing, and query strings leak tokens into logs and history.",
           "Key length does not fix algorithm confusion, long lifetimes or exposed personal data.",
         ],
-        explain: "RFC 8725 recommends pinning algorithms and validating claims. Keep lifetimes short and keep sensitive data out of signed (not encrypted) tokens.",
+        explain: "RFC 8725 recommends pinning algorithms and validating the issuer and audience. Separately, keep lifetimes short and keep sensitive data out of signed (not encrypted) tokens.",
       },
       {
         type: "code",
@@ -4032,7 +4032,7 @@ def get_note_for(db, user_id, note_id):
       {
         type: "fill",
         prompt: "When an API key is found in a public repository, the first response step is to ____ the key so it stops working.",
-        accept: ["revoke", "rotate", "revoke or rotate", "invalidate", "disable"],
+        accept: ["revoke", "rotate", "revoke or rotate", "invalidate", "disable", "deactivate"],
         explain: "A leaked key is usable by anyone until it is revoked. Revoke or rotate first, then replace, investigate, clean up and prevent a repeat.",
       },
       {

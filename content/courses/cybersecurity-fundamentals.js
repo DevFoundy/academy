@@ -2546,7 +2546,7 @@ Spokes Co-op's repair booking form asks for name, email, phone, home address, da
 
 ## When things go wrong
 
-Under the GDPR, a personal data breach that is likely to put people at risk must normally be reported to the supervisory authority within 72 hours of becoming aware of it where feasible (Article 33), and people must be told directly when the risk to them is high (Article 34). That is one more reason to know what personal data you hold and where. [Digital Forensics and Incident Response](#/course/digital-forensics-incident-response) covers breach notification in more depth, and the [Privacy-Aware Learning Analytics](#/course/privacy-aware-learning-analytics) course applies these ideas to education data.`,
+Under the GDPR, a personal data breach must be reported to the supervisory authority within 72 hours of becoming aware of it where feasible, unless it is unlikely to put people at risk (Article 33), and people must be told directly when the risk to them is high (Article 34). That is one more reason to know what personal data you hold and where. [Digital Forensics and Incident Response](#/course/digital-forensics-incident-response) covers breach notification in more depth, and the [Privacy-Aware Learning Analytics](#/course/privacy-aware-learning-analytics) course applies these ideas to education data.`,
           keyTerms: [
             { term: "Personal data", definition: "Any information relating to an identified or identifiable living person, directly or indirectly." },
             { term: "Purpose limitation", definition: "Using personal data only for the specified purpose it was collected for." },
@@ -2702,12 +2702,12 @@ def make_reset_token():
             type: "order",
             prompt: "Order these from least to most protection for a stored bank account number that payroll staff must read.",
             items: [
-              "Stored as plain text in the database",
-              "Stored Base64-encoded",
-              "Encrypted, with the key in the same database table",
+              "Stored Base64-encoded in a table that every employee can read",
+              "Stored Base64-encoded in a table that only payroll staff can read",
+              "Encrypted in that payroll-only table, with the key in the same table",
               "Encrypted, with the key in a separate key management service and access logged",
             ],
-            explain: "Plain text and Base64 both expose the number; Base64 only looks different. Encryption helps, but not if the key sits next to the data. Keeping keys in a separate, access-controlled service is the strongest of these, because a database copy alone reveals nothing.",
+            explain: "Base64 hides nothing, so in the first two only the access rule protects the number. Encryption adds a little, but not much if the key sits next to the data. Keeping keys in a separate, access-controlled service is the strongest of these, because a database copy alone reveals nothing.",
           },
           {
             type: "short",
