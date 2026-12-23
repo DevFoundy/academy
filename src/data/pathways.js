@@ -29,7 +29,7 @@ export const PATHWAYS = [
     title: "Learn Full-Stack Web Development",
     tagline: "Front end, back end, data and deployment — the whole web stack.",
     outcome: "You can build a web application with a database-backed API and deploy it.",
-    courses: ["html-css-foundations", "programming-fundamentals", "javascript-fundamentals", "git-and-github", "databases-sql", "typescript-professional-development", "advanced-react-state-management", "backend-apis", "cybersecurity-fundamentals", "cloud-deployment"],
+    courses: ["html-css-foundations", "programming-fundamentals", "javascript-fundamentals", "git-and-github", "databases-sql", "typescript-professional-development", "advanced-react-state-management", "backend-apis", "cybersecurity-fundamentals", "linux-command-line", "docker-containerisation", "cicd-github-actions", "cloud-deployment"],
   },
   {
     id: "cs-foundations",

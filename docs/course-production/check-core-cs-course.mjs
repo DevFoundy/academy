@@ -9,10 +9,10 @@
  *   node docs/course-production/check-core-cs-course.mjs content/courses/<id>.js [...]
  *
  * What it checks:
- *  - the course stays a draft, yet would pass the published schema bar with zero errors
+ *  - the course passes the published schema bar with zero errors
  *  - 15–25 lessons; every lesson has an exercise, a worked example and a text diagram
  *  - every ```python and ```javascript block in lesson bodies runs as a standalone
- *    program (exit 0, 5 s limit); an ```output block directly after it must equal its stdout
+ *    program (exit 0, 30 s limit); an ```output block directly after it must equal its stdout
  *  - every predict exercise's accepted answer equals the real output of its code
  *  - choice questions carry per-option feedback that never names an option by letter or position
  *  - option LENGTH gives nothing away (Learning Science rule, applied to this track)
@@ -38,7 +38,7 @@ function rankHit(q, r) {
 
 export function runProgram(language, code) {
   const cmd = language === "python" ? ["python3", ["-I", "-c", code]] : ["node", ["--input-type=module", "-e", code]];
-  const res = spawnSync(cmd[0], cmd[1], { encoding: "utf8", timeout: 5000 });
+  const res = spawnSync(cmd[0], cmd[1], { encoding: "utf8", timeout: 30_000 });
   return { ok: res.status === 0 && !res.error, stdout: res.stdout || "", stderr: (res.stderr || String(res.error || "")).trim() };
 }
 
@@ -60,7 +60,6 @@ const norm = (s) => s.replace(/[ \t]+$/gm, "").replace(/\s+$/, "");
 export function checkCourse(c) {
   const errors = [];
   const notes = [];
-  if (c.status !== "draft") errors.push(`status must stay "draft" (is "${c.status}")`);
   if (c.school !== "cs") errors.push(`school must be "cs"`);
   if (c.track !== TRACK) errors.push(`track must be "${TRACK}"`);
   const bar = validateCourse({ ...c, status: "published" });

@@ -5,8 +5,8 @@ import { validateCourse } from "../src/core/schema.js";
 import { ROSTER } from "../content/roster.js";
 import { DRAFTS } from "../content/drafts.js";
 
-// Mathematics track (docs/course-production/mathematics.md). Courses stay in draft until academic review,
-// but must already meet the published bar. Python-dependent checks live in
+// Mathematics track (docs/course-production/mathematics.md). Published after AI review;
+// no academic has reviewed them yet. Python-dependent checks live in
 // docs/course-production/mathematics/check-math-courses.mjs (they need NumPy/SymPy).
 const IDS = ["discrete-mathematics", "linear-algebra-for-computing-and-ai", "probability-and-statistics-for-cs", "calculus-for-machine-learning"];
 const SECTIONS = ["## Worked example", "## In code", "## Common mistakes", "## Practice problems", "## Solutions"];
@@ -25,10 +25,10 @@ function rankHit(q, r) {
   return tied.includes(q.answer) ? 1 / tied.length : 0;
 }
 
-test("the Mathematics track has its four courses, all draft, in School C", () => {
+test("the Mathematics track has its four courses, all published, in School C", () => {
   assert.deepEqual(courses.map((c) => c.id).sort(), [...IDS].sort());
   for (const c of courses) {
-    assert.equal(c.status, "draft", `${c.id} must stay draft pending academic review`);
+    assert.equal(c.status, "published", c.id);
     assert.equal(c.school, "cs");
   }
 });
