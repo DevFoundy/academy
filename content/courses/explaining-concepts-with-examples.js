@@ -330,8 +330,8 @@ Peer mentors in a bootcamp, developers explaining a codebase, and teachers meeti
               prompt: "What is the most useful thing to do next?",
               options: [
                 "Ask them to use the word API to explain how their weather app gets the forecast",
-                "Repeat the definition more slowly and add the terms endpoint, request and response, so the picture is complete",
-                "Send them a link to the full API specification so they can read the details at their own pace later",
+                "Repeat the definition more slowly and add the terms endpoint, request and response to complete the picture",
+                "Send them a link to the full API specification to read in detail at their own pace later",
                 "Say \"Great, any questions?\" so they have a clear chance to raise anything, then move on",
               ],
               answer: 0,
@@ -347,7 +347,7 @@ Peer mentors in a bootcamp, developers explaining a codebase, and teachers meeti
               type: "single",
               prompt: "You are about to explain conditional formatting to a group of office staff. Which probe will tell you most about their starting point?",
               options: [
-                "\"This should be easy for everyone, so just shout out if you get lost along the way.\"",
+                "\"This should be easy for everyone, so just shout out if you get lost.\"",
                 "\"Hands up: who here would call themselves confident with spreadsheets?\"",
                 "\"Has anyone here used the conditional formatting feature before?\"",
                 "\"Show me how you would currently make overdue invoices stand out in this sheet.\"",
@@ -367,7 +367,7 @@ Peer mentors in a bootcamp, developers explaining a codebase, and teachers meeti
               options: [
                 "Saying \"you just\" before a step the learner has never done",
                 "Giving an example that only makes sense if you already understand the concept",
-                "Asking the learner what they already use before you begin",
+                "Asking the learner to show you what they already use before you begin",
                 "Spelling out an abbreviation the first time you use it",
               ],
               answers: [0, 1],
@@ -404,7 +404,7 @@ An **essential feature** is a property something must have to count as an instan
 | Concept | Essential features | Incidental features that often sneak into examples |
 |---|---|---|
 | A fraction | A whole split into **equal** parts; the bottom number says how many equal parts make the whole; the top number says how many of those parts you have | Pizzas and circles; the top number being smaller than the bottom; halves and quarters |
-| An HTTP request | A message from a client to a server; it has a method (such as GET or POST) and a target address; it follows HTTP's format of request line, headers and optional body | Sent by a web browser; typed into an address bar; returns a web page |
+| An HTTP request | A message from a client to a server; it has a method (such as GET or POST) and a target address; it follows HTTP's rules for its method, target, headers and optional body | Sent by a web browser; typed into an address bar; returns a web page |
 | A breaking change in a software library | Code or data that worked with the previous version stops working unless the user changes something | A big feature; a function being deleted; a version called 2.0 |
 
 When every example shares an incidental feature, learners treat it as essential. Children shown only pizzas may decide that a fraction is "a bit of a circle" and that 7/4 is impossible. A new developer who has only seen browsers make HTTP requests may not recognise one made by a script.
@@ -507,7 +507,7 @@ A maintainer explaining "breaking change" to new open-source contributors can us
                 "Give staff a printed list of thirty warning signs to memorise, so every red flag is in one place",
                 "Tell staff to check even more carefully for spelling mistakes and odd sender addresses",
                 "Restate the core (posing as someone trusted to get you to act) and add a polished example",
-                "Add three more examples with obvious spelling mistakes, so that the pattern staff should look for is clearer",
+                "Add three more examples with obvious spelling mistakes, to make the pattern staff should look for clearer",
               ],
               answer: 2,
               feedback: [
@@ -522,8 +522,8 @@ A maintainer explaining "breaking change" to new open-source contributors can us
               type: "single",
               prompt: "Which is the best core statement of \"fraction\" for eight-year-olds?",
               options: [
-                "The bottom number is how many equal parts one whole is split into, and the top number is how many of those equal-sized parts you have (you can have more than one whole's worth)",
-                "Written as a/b, with whole numbers a and b and b not zero, a fraction can be read as a division",
+                "The bottom says how many equal parts make one whole; the top says how many of those parts you have",
+                "Written as a/b, with whole numbers a and b and b not zero, a fraction can be read as the division a ÷ b",
                 "A fraction is a piece of something that has been cut up, like one slice of a pizza or one square of a chocolate bar",
                 "A fraction is a number smaller than one: the bottom number says how many parts the whole has, and the top says how many you have",
               ],
@@ -662,10 +662,10 @@ Load matters in every format: a coding-club helper leaning over a laptop, a lect
               scenario: "In an online cohort, a mentor explains how a web page loads. The diagram has numbered arrows (1 to 9) between the browser, a DNS server and a web server. The meaning of each number is in a separate document that learners open in another tab. Learners keep asking, \"What was step 4 again?\"",
               prompt: "What is the best change?",
               options: [
-                "Add caching and the encryption handshake to the diagram, so learners see the complete process in one place",
-                "Ask learners to copy the legend into their notes first, so it is beside them when they look at the diagram",
+                "Add caching and the encryption handshake to the diagram, to show learners the complete process in one place",
+                "Ask learners to copy the legend into their notes first, to keep beside them when they look at the diagram",
                 "Reassure learners that this topic is genuinely hard, then move on and come back to it next session",
-                "Put a short label on each arrow and show the labelled diagram on its own, so nothing needs matching up",
+                "Put a short label on each arrow and show the diagram on its own, so that nothing needs matching up",
               ],
               answer: 3,
               feedback: [
@@ -711,10 +711,10 @@ Load matters in every format: a coding-club helper leaning over a laptop, a lect
             scenario: "You maintain an open-source library. A first-time contributor asks how to submit a fix. You reply: \"Just fork it, branch off main, push and open a PR against upstream.\" A day later they ask whether they should email you their changed file instead.",
             prompt: "What is the best next step?",
             options: [
-              "Send the same instructions again with a link to the general git documentation, so they can look up each term",
+              "Send the same instructions again with a link to the general git documentation for looking up each term",
               "Ask what they have tried, then go step by step, defining fork, branch and pull request as each comes up",
               "Reply that these are standard steps and suggest they search online for any unfamiliar terms",
-              "Accept the emailed file this time so the fix is not lost, and point them to the contributing guide for next time",
+              "Accept the emailed file this time to save the fix, and point them to the contributing guide for next time",
             ],
             answer: 1,
             feedback: [
@@ -730,7 +730,7 @@ Load matters in every format: a coding-club helper leaning over a laptop, a lect
             scenario: "At a volunteer coding club, a helper explains \"algorithm\" to ten-year-olds using three examples: a program that sorts numbers, a program that finds the shortest route on a map, and a search engine. Later, a child insists that a recipe for pancakes \"can't be an algorithm because it's not on a computer\".",
             prompt: "What is the most useful response from the helper?",
             options: [
-              "Give a formal definition that mentions finiteness, definiteness, inputs and outputs, so the idea is precise",
+              "Give a formal definition that mentions finiteness, definiteness, inputs and outputs, to make the idea precise",
               "Agree for now, since the club is about computers, and keep to computer examples so the younger children are not confused",
               "Tell the child kindly that recipes are algorithms too, then carry on",
               "Restate the core (precise steps that get a result) and have the group test a recipe, a dance and a sort",
@@ -783,9 +783,9 @@ Load matters in every format: a coding-club helper leaning over a laptop, a lect
             type: "single",
             prompt: "A colleague says: \"Our onboarding videos must be under ten minutes, because that's the human attention span.\" What is the most accurate reply?",
             options: [
-              "That's right; research shows attention drops sharply at around ten minutes, so shorter videos are safer",
+              "That's right; research shows attention drops sharply at around ten minutes, and shorter videos are safer",
               "That's right for videos, but live sessions can run longer because people can ask questions and interact",
-              "The research actually points to about five minutes, so the videos should be even shorter",
+              "The research actually points to about five minutes, and the videos should be even shorter",
               "There is no fixed span like that; what matters is load, relevance and whether learners are active",
             ],
             answer: 3,
@@ -935,9 +935,9 @@ Every subject has near misses worth teaching. Similes are near misses for metaph
               scenario: "A secondary English teacher has explained metaphor with five examples, such as \"The classroom was a zoo\" and \"Time is a thief\". When learners annotate a poem, many of them label every simile (\"as brave as a lion\") as a metaphor.",
               prompt: "What is the most effective next step?",
               options: [
-                "Give five more metaphors, choosing clearer ones, so that learners see the pattern of a metaphor more firmly",
+                "Give five more metaphors, choosing clearer ones, to show learners the pattern of a metaphor more firmly",
                 "Ask learners whether \"The classroom was noisy\" is a metaphor",
-                "Tell learners that similes are comparisons too, so the label matters less than noticing the comparison",
+                "Tell learners that similes are comparisons too, and that the label matters less than noticing the comparison",
                 "Put \"The classroom was a zoo\" beside \"The classroom was like a zoo\" and ask what separates them",
               ],
               answer: 3,
@@ -1115,8 +1115,8 @@ Developers use analogies constantly in code review and onboarding ("a queue is l
               type: "single",
               prompt: "Why write an explicit mapping table for an analogy?",
               options: [
-                "It shows which parts of the familiar source match the new concept, and where the match breaks",
-                "It lets you skip most of the concept's technical vocabulary, because the familiar terms do the same job",
+                "It shows which parts of the familiar source match the concept, and where they do not",
+                "It lets you skip most of the concept's technical vocabulary and rely on the familiar terms to do the same job",
                 "It confirms that the analogy is accurate in every respect before you use it with learners",
                 "It makes the analogy longer and more detailed, and therefore more memorable for learners",
               ],
@@ -1243,7 +1243,7 @@ The same sequence works for fractions (strips, then a number line, then symbols)
                 "Good idea, as long as you also prepare a spoken version for the auditory learners",
                 "Learning-styles matching isn't supported; use blocks, diagrams and symbols with everyone, and link them",
                 "Use the blocks with everyone, but mainly because it saves you preparing two separate activities",
-                "Skip the blocks altogether, since adults should work with symbols",
+                "Skip the blocks altogether, and have adults work with symbols from the start",
               ],
               answer: 1,
               feedback: [
@@ -1271,9 +1271,9 @@ The same sequence works for fractions (strips, then a number line, then symbols)
             scenario: "A junior developer explains a database index to a new teammate: \"It's like the index at the back of a book. Instead of reading every page, you look up the word and jump straight to the right page.\" The teammate replies: \"Great, so we should add an index to every column.\"",
             prompt: "What is the best response?",
             options: [
-              "Say that it depends on the situation, and that it will make sense once they have more experience with databases",
-              "Set the analogy aside and explain how B-tree data structures work, so they see what an index really is",
-              "Agree, since more indexes mean faster lookups",
+              "Say that it depends on the situation, and will make sense with more database experience",
+              "Set the analogy aside and explain how B-tree data structures work, to show what an index really is",
+              "Agree: more indexes mean faster lookups",
               "Say this is where the book comparison breaks: each index must be updated when data changes, and uses storage",
             ],
             answer: 3,
@@ -1291,7 +1291,7 @@ The same sequence works for fractions (strips, then a number line, then symbols)
             prompt: "How should the instructor revise the example set for the next cohort?",
             options: [
               "Keep factorial and Fibonacci, but go through them more slowly, tracing every single call on the board",
-              "Add three harder mathematical examples so that learners get more practice",
+              "Add three harder mathematical examples to give learners more practice",
               "Drop the examples and have learners memorise a precise general definition of recursion instead",
               "Add non-maths examples (folder trees, nested comments) and a near miss that calls a different function",
             ],
@@ -1309,8 +1309,8 @@ The same sequence works for fractions (strips, then a number line, then symbols)
             scenario: "A primary teacher introduces area by having pupils cover rectangles with square tiles and count them. Pupils are confident. When asked for the area of a room 23 metres long and 14 metres wide, several start drawing hundreds of squares.",
             prompt: "What is the best next step?",
             options: [
-              "Show the tiles as a grid and link rows × columns to length × width, so counting turns into multiplying",
-              "Give pupils more tiles and larger rectangles to cover, so they build speed with a method they trust",
+              "Show the tiles as a grid and link rows × columns to length × width, so that counting turns into multiplying",
+              "Give pupils more tiles and larger rectangles to cover, to build their speed with a method they trust",
               "Write \"area = length × width\" on the board and set twenty practice questions to build fluency",
               "Tell pupils that big rooms are too hard for now and move on",
             ],
@@ -1330,7 +1330,7 @@ The same sequence works for fractions (strips, then a number line, then symbols)
               "It is placed next to the example it almost matches",
               "It is shown on its own, away from the examples, so learners judge it without hints",
               "It lacks exactly one essential feature of the concept",
-              "It differs from the examples in as many ways as possible",
+              "It differs from the examples in many ways",
             ],
             answers: [0, 2],
             feedback: [
@@ -1472,7 +1472,7 @@ Worked examples are not only for maths. An onboarding runbook can include one fu
               scenario: "At a coding club, a helper gives three complete beginners a short program with one bug and says: \"Find it yourselves; you learn more by struggling.\" Forty minutes later, two of them have changed lines at random and the third has copied a fix from a friend without understanding it.",
               prompt: "What would have worked better?",
               options: [
-                "Give hints only to the beginners who ask for help, so the others still get the full benefit of struggling",
+                "Give hints only to the beginners who ask for help, and leave the others the full benefit of struggling",
                 "Give the same task but allow more time, since persistence is the main thing beginners need",
                 "Model one bug fix first, saying each step and why, then give them a similar bug to solve",
                 "Fix the bug for them and explain the answer afterwards",
@@ -1600,12 +1600,12 @@ Fading works far beyond arithmetic. A team can onboard new engineers with a firs
             prompt: "An open-source project wants new contributors to write clear bug reports. Put these practice tasks in order, from the most support to the least.",
             items: [
               "Study a complete bug report in which each section is annotated with why it matters",
-              "Complete a report that already has its title, steps to reproduce and expected result; write the actual result",
+              "Complete a report that already has its title, environment, steps and expected result; write the actual result",
               "Complete a report that has only its title and environment; write the steps, expected result and actual result",
               "Write a report using a template that contains only the section headings",
               "Write a report for a real bug on a blank page",
             ],
-            explain: "The sequence starts with a full worked example, then hands over one more part at a time (backward fading), then removes the content but keeps the structure, and finally removes the structure too. Each step asks the learner to do a little more.",
+            explain: "The sequence starts with a full worked example, then hands over more of the parts each time, starting from the end (backward fading), then removes the content but keeps the structure, and finally removes the structure too. Each step asks the learner to do a little more.",
           },
           check: [
             {
@@ -1765,7 +1765,7 @@ A senior developer pairing with a junior, a tutor working through an essay plan,
               prompt: "What should she change next time?",
               options: [
                 "Write the commands into a checklist for the juniors to follow",
-                "Let the juniors set up the next service on their own, so that they learn by doing and build confidence",
+                "Let the juniors set up the next service on their own, learning by doing and building confidence",
                 "Go more slowly through exactly the same narration",
                 "Say why she makes each choice and how she checks it, then let the juniors direct the second setup",
               ],
@@ -1784,7 +1784,7 @@ A senior developer pairing with a junior, a tutor working through an essay plan,
               options: [
                 "\"I'll test a date that should fail in the same way, to check my guess.\"",
                 "\"Now I'm clicking Save.\"",
-                "\"Now I'm typing the file name into the search box.\"",
+                "\"Now I'm typing the file name into the search box, and next I'll click the second result.\"",
                 "\"I'm not changing the database yet, because the error happens before anything is saved.\"",
               ],
               answers: [0, 3],
@@ -1812,10 +1812,10 @@ A senior developer pairing with a junior, a tutor working through an essay plan,
             scenario: "A new trainer shows an adult class a worked example of calculating a 15% tip on a restaurant bill. Each step is shown, but there are no reasons. When the next problem asks for a 15% discount, many learners add 15% instead of subtracting it.",
             prompt: "What change to the worked example would most help?",
             options: [
-              "Show the same tip example twice, so learners can memorise each step more securely",
+              "Show the same tip example twice, giving learners time to memorise each step securely",
               "Set more discount problems until learners get them right by trial and error",
               "Give learners a reference list of percentage formulas for tips, discounts and other situations",
-              "Add the reason for each step, such as why a tip is added and a discount subtracted, so learners can adapt it",
+              "Add the reason for each step, so learners see why a tip is added and a discount subtracted",
             ],
             answer: 3,
             feedback: [
@@ -1831,7 +1831,7 @@ A senior developer pairing with a junior, a tutor working through an essay plan,
             scenario: "You are training a mixed group on your company's new incident-reporting process. Half the group are new graduates; half are experienced engineers who have used a similar process elsewhere. You have one fully worked example incident report prepared.",
             prompt: "How should you use it?",
             options: [
-              "Have everyone study the worked example together so that the whole group stays in step and nobody is left out",
+              "Have everyone study the worked example together, keeping the whole group in step with nobody left out",
               "Ask the experienced engineers to teach the graduates instead of you",
               "Walk the graduates through it while the engineers try a practice incident, then compare",
               "Skip the worked example for everyone, because half the group already knows how to do this",
@@ -1850,8 +1850,8 @@ A senior developer pairing with a junior, a tutor working through an essay plan,
             scenario: "An open-source maintainer thinks aloud while triaging a bug for new contributors. Every step goes perfectly, because she has rehearsed it twice. Afterwards, one contributor says: \"You make it look easy. I'd never know where to start.\"",
             prompt: "What should she do differently in the next session?",
             options: [
-              "Reassure the contributor that triage gets much easier with practice, and share her own early struggles",
-              "Rehearse even more so that the demonstration runs more smoothly",
+              "Reassure the contributor that triage gets easier with practice, and describe her own struggles",
+              "Rehearse even more for a smoother demonstration",
               "Work on an unfamiliar issue, voicing her doubts and dead ends, and hand the next decision over",
               "Skip the demonstration and give contributors a written triage checklist",
             ],
@@ -2023,7 +2023,7 @@ After explaining your deployment process to a new hire, ask them to talk you thr
               options: [
                 "Explain the difference again in more technical detail, so their understanding goes beyond your sentence",
                 "Ask: \"If you commit and your laptop dies before you push, is your work on the shared repository?\"",
-                "Accept the answer and move on, because it is accurate",
+                "Accept the answer as accurate and move on",
                 "Ask them to repeat it once more in a few minutes, to make sure the sentence sticks",
               ],
               answer: 1,
@@ -2187,9 +2187,9 @@ A team that onboards new engineers with "a branch is a copy of the project" may 
               prompt: "What is the best response?",
               options: [
                 "Show a new branch copies no files, recast it as a label on a commit, re-check, and fix the guide",
-                "Tell them that branches are cheap in git, and encourage them to create one freely for every task",
+                "Tell them that branches are cheap in git, and encourage them to create one freely for every small task",
                 "Remove the copy comparison from the guide, but say nothing to the current new hires to avoid confusion",
-                "Send them a link to documentation about git's internal data structures, so they can see how branches really work",
+                "Send them a link to documentation about git's internal data structures, showing how branches really work",
               ],
               answer: 0,
               feedback: [
@@ -2349,10 +2349,10 @@ Your next step is the capstone: an explanation pack for a concept from your fiel
               scenario: "A new trainer has 20 minutes to prepare an explanation of version history in a shared document editor for a team of volunteers. She plans to spend all 20 minutes making polished slides.",
               prompt: "What would you suggest she does with the time instead?",
               options: [
-                "Write a full script for the explanation, so that she does not forget anything once she is in front of them",
+                "Write a full script for the explanation, covering everything she might forget once she is in front of them",
                 "Skip preparation and answer questions as they come up",
                 "Spend the time making the slides more visually engaging, since first impressions matter",
-                "Spend most of it on a core statement, cases with a near miss, a worked example and an explain-back prompt, with simple slides",
+                "Focus on a core statement, cases with a near miss, a worked example and an explain-back prompt",
               ],
               answer: 3,
               feedback: [
@@ -2412,7 +2412,7 @@ Your next step is the capstone: an explanation pack for a concept from your fiel
             options: [
               "Repeat his original explanation more slowly for the two volunteers whose answers did not match",
               "Ignore the wrong answer, since the important thing is that people turn 2FA on",
-              "Quietly correct the one volunteer afterwards and move on, since most of the group understood",
+              "Quietly correct the one volunteer afterwards, and move on with the majority who understood",
               "Surface the \"encrypted twice\" idea, test it on a real login, correct it and re-check",
             ],
             answer: 3,
@@ -2431,14 +2431,14 @@ Your next step is the capstone: an explanation pack for a concept from your fiel
               "The learner explains their wrong answer with a reason that makes sense to them",
               "The error appears once, on a sheet where every similar question is right",
               "The learner corrects it immediately when you point to it",
-              "The learner says they are not sure and leaves the answer blank",
+              "The same kind of error appears on every question of that type",
             ],
-            answers: [0],
+            answers: [0, 3],
             feedback: [
               "Yes. A reasoned wrong answer comes from a coherent model.",
               "No. A one-off error among consistent correct answers is the pattern of a slip, not a wrong model.",
               "No. Immediate self-correction is the mark of a slip.",
-              "No. Not knowing what to do points to a gap: there is no model yet, right or wrong.",
+              "Yes. An error that keeps appearing on the same kind of question points to a wrong model, not a momentary lapse.",
             ],
             explain: "Misconceptions are consistent, reasoned and often shared: a learner who defends a wrong answer with a reason has a model behind it. One-off errors that the learner fixes at once are slips, and not knowing what to do is a gap.",
           },
@@ -2458,9 +2458,9 @@ Your next step is the capstone: an explanation pack for a concept from your fiel
             type: "single",
             prompt: "A learner answers your explain-back question with exactly the sentence you used in your explanation. What does this most likely tell you?",
             options: [
-              "They were not really paying attention, so they fell back on repeating your sentence",
+              "They were not really paying attention, and simply fell back on repeating your sentence",
               "They remember the words, but you do not yet know whether they can use the idea",
-              "They have understood the idea fully, since they stated it accurately",
+              "They have understood the idea fully, and the accurate wording is the proof of it",
               "They have a misconception",
             ],
             answer: 1,
@@ -2687,7 +2687,7 @@ Plan for about **180 minutes** in total: concept analysis about 25 minutes; exam
         scenario: "A developer explains a merge conflict to a new teammate who has just joined from a design role: \"It's simple: when two branches touch the same hunk, git can't auto-resolve, so you fix the markers and commit.\" The teammate says \"OK\" and later deletes a colleague's work while \"fixing the markers\".",
         prompt: "What should the developer have done differently?",
         options: [
-          "Sent the teammate the full git documentation on merging, so they had an authoritative reference",
+          "Sent the teammate the full git documentation on merging as an authoritative reference",
           "Told the teammate to ask a colleague for help whenever a conflict appears, rather than risk explaining it badly",
           "Found out what the teammate knew about shared edits, then introduced each term in turn, checking with a task",
           "Used the same explanation but spoken more slowly",
@@ -2726,8 +2726,8 @@ Plan for about **180 minutes** in total: concept analysis about 25 minutes; exam
         options: [
           "Ask pupils to memorise the eight numbered stages before looking at the diagram",
           "Give pupils more time to flip between the two sides of the sheet",
-          "Print a short label beside each stage on the diagram itself, so pupils never need to turn the sheet",
-          "Add the missing stages to the diagram so that the cycle is complete",
+          "Print a short label beside each stage on the diagram itself, so that pupils never need to turn the sheet",
+          "Add the missing stages to the diagram to complete the cycle",
         ],
         answer: 2,
         feedback: [
@@ -2792,7 +2792,7 @@ Plan for about **180 minutes** in total: concept analysis about 25 minutes; exam
         prompt: "What would have worked better for these novices?",
         options: [
           "Show the answer and move on to the next topic",
-          "Give each group a different problem so that they cannot copy each other or search for a method online",
+          "Give each group a different problem, with no chance to copy each other or search for a method online",
           "Study one worked example with reasons, then a completion problem, then a similar problem alone",
           "Give the same problem but double the time",
         ],
@@ -2809,10 +2809,10 @@ Plan for about **180 minutes** in total: concept analysis about 25 minutes; exam
         type: "single",
         prompt: "In a faded sequence, many learners succeed on the fully worked example and the first completion problem, but fail on the second completion problem at the same newly removed step. What should you do?",
         options: [
-          "Return to the very beginning and reteach the whole procedure so that it is secure",
-          "Remove all remaining support so that learners are forced to think harder",
+          "Return to the very beginning and reteach the whole procedure until every step is secure",
+          "Remove all remaining support to make learners think harder",
           "Move on to the independent problem, since learners have already completed most steps correctly",
-          "Revisit the reason for that step and give another completion problem with it left out, so fading slows where it failed",
+          "Revisit the reason for that step and give another completion problem with it left out",
         ],
         answer: 3,
         feedback: [
@@ -2828,9 +2828,9 @@ Plan for about **180 minutes** in total: concept analysis about 25 minutes; exam
         scenario: "A support team lead demonstrates how to investigate a customer's failed payment. He narrates each click (\"I open the logs, I search for the ID, I open this record\") and finds the cause in four minutes. The new starters can repeat the clicks for that case but are lost when the next failure looks different.",
         prompt: "What should he change?",
         options: [
-          "Record a video of the same demonstration so the new starters can replay it whenever they need",
+          "Record a video of the same demonstration for the new starters to replay whenever they need",
           "Write the clicks into a step-by-step checklist",
-          "Think aloud about where he looks, what he rules out and how he checks, then let them direct the next case",
+          "Think aloud about where he looks, what he rules out and how he checks, then hand over the next case",
           "Leave the new starters to investigate the next failure alone",
         ],
         answer: 2,
@@ -2872,8 +2872,8 @@ Plan for about **180 minutes** in total: concept analysis about 25 minutes; exam
         scenario: "A coding-club helper explained that \"a loop repeats code\". In explain-back, several children confidently say that a program with the same three blocks copied out five times \"is a loop because it repeats\".",
         prompt: "What is the best repair?",
         options: [
-          "Tell the children they are wrong and give them the correct definition of a loop to write down",
-          "Accept the answer, since both programs repeat",
+          "Tell the children kindly that they are wrong, and give them the correct definition of a loop to write down",
+          "Accept the answer: both programs repeat",
           "Move on to nested loops, where the difference between copying and looping will become clear",
           "Put the copied blocks beside a repeat block, ask what differs, restate the core and check with a new case",
         ],
@@ -2893,7 +2893,7 @@ Plan for about **180 minutes** in total: concept analysis about 25 minutes; exam
           "\"Explain to someone who missed today why the second year's interest is bigger than the first.\"",
           "\"Before I run this, predict what will be on main after you switch branches.\"",
           "\"Is this shape split into thirds? How do you know?\"",
-          "\"Does everyone follow?\"",
+          "\"Does everyone follow, or should I go through that part again?\"",
         ],
         answers: [0, 1, 2],
         feedback: [

@@ -323,8 +323,8 @@ Before your next session, label every question you plan to ask with its purpose.
               scenario: "You are about to teach a group of nursing-home care assistants how to complete a new digital handover form. You have planned to start by asking, \"Has everyone used a tablet before?\"",
               prompt: "Which change would give you the most useful information before you begin?",
               options: [
-                "Keep the question, but ask people to raise their hands so you can count the yeses",
-                "Skip the question, because asking might embarrass anyone who is less confident with technology",
+                "Keep the question, but ask people to raise their hands and count the yeses",
+                "Skip the question to avoid embarrassing anyone less confident with technology",
                 "Ask the most experienced assistant, who knows everyone, whether the group will be all right with tablets",
                 "Have everyone fill in one field on the practice form while you walk round and watch",
               ],
@@ -485,8 +485,8 @@ A technical trainer reviewing a cybersecurity awareness course found that every 
               options: [
                 "Ignore the note, because closed questions are quicker to answer and keep a Year 9 lesson moving",
                 "Keep closed questions that do a job, and check each question for the thinking it requires",
-                "Replace the closed questions with \"evaluate\" questions, since evaluation is the top of the taxonomy",
-                "Go ahead, because open questions are always higher-order and so make pupils think harder",
+                "Replace the closed questions with \"evaluate\" questions, from the top level of the taxonomy",
+                "Go ahead: open questions are always higher-order and make pupils think harder",
               ],
               answer: 1,
               feedback: [
@@ -726,19 +726,19 @@ These habits appear in school lessons, bootcamp demos and team briefings alike. 
             type: "multi",
             prompt: "Which of these are examples of the initiate–respond–evaluate loop being broken? Select all that apply.",
             options: [
-              "After a learner answers, the teacher says, \"Not quite,\" and asks the next learner",
+              "After a learner answers, the teacher asks the class, \"Who can add to that or challenge it?\"",
               "After a learner answers, the teacher says, \"Good,\" and asks the next question",
               "After a learner answers, the teacher asks, \"How did you work that out?\"",
               "After a learner answers, the teacher says, \"Excellent, exactly right,\" and gives a fuller version of the answer",
             ],
-            answers: [2],
+            answers: [0, 2],
             feedback: [
-              "No. \"Not quite\" is still the teacher's verdict, and passing to the next learner simply restarts the loop.",
+              "Yes. The answer goes to the group for more thinking, and the teacher holds back a verdict.",
               "No. This is the loop itself: ask, answer, judge, move on.",
               "Yes. Asking for reasoning keeps the conversation going and makes the answer something to examine.",
               "No. Warm praise and a fuller explanation from the teacher are still the evaluate step. The teacher's verdict ends the exchange, and no learner has to think any further.",
             ],
-            explain: "The loop breaks when the answer starts further thinking (such as explaining reasoning) instead of ending with the teacher's verdict, whether that verdict is praise, a correction or a fuller answer.",
+            explain: "The loop breaks when the answer starts further thinking (such as explaining reasoning or responding to one another) instead of ending with the teacher's verdict, whether that verdict is praise, a correction or a fuller answer.",
           },
           {
             type: "single",
@@ -884,7 +884,7 @@ In your next plan, write PAUSE next to two key questions and decide what learner
               scenario: "On a live online course for small-business owners, you ask, \"What is the difference between profit and cash flow?\" After two seconds of silence, one participant unmutes and gives a good answer.",
               prompt: "What is the best way to run this question next time?",
               options: [
-                "Ask the same way, but thank the participant who answered so that others feel encouraged to speak",
+                "Ask the same way, but thank the participant who answered, to encourage others to speak as well",
                 "Ask the question and then call on the participant who usually answers well, to keep the pace up",
                 "Ask everyone to type an answer in the chat without sending it, then say \"Send\" after a pause",
                 "Rephrase the question straight away if nobody answers, so that the silence does not become uncomfortable",
@@ -893,7 +893,7 @@ In your next plan, write PAUSE next to two key questions and decide what learner
               feedback: [
                 "Encouragement is kind, but the pattern does not change: the fastest person answers and everyone else waits. You still hear from one person.",
                 "This keeps the pace but guarantees the same voice every time. Other participants learn they do not need to think.",
-                "Everyone gets think time and commits to an answer. Because the answers arrive together, you can read several aloud and see the whole range of understanding, including people who confuse profit with cash, and the first answer does not anchor the others.",
+                "Everyone gets think time and commits to an answer. Because the answers arrive together, you can read several aloud and see the whole range of understanding, including people who confuse profit with cash, and nobody's early reply anchors the others.",
                 "Rephrasing quickly cuts the thinking time short and often makes the question harder to follow. Learners learn that if they stay quiet, you will make it easier.",
               ],
               explain: "Signalled think time, with everyone committing to an answer before anyone shares, turns one answer into evidence from the whole group.",
@@ -1047,7 +1047,7 @@ In a workplace induction, a facilitator can run a quick poll and then cold call 
               prompt: "What is the most appropriate response?",
               options: [
                 "Thank her, ask what would help her contribute, and agree an arrangement in line with your policy",
-                "Promise never to ask her anything by name, so that she can relax and still listen to the discussion",
+                "Promise never to ask her anything by name, and let her relax and listen to the discussion instead",
                 "Tell her kindly that being uncomfortable is part of learning and that she will get used to it in time",
                 "Stop cold calling for the whole group, since it is clearly causing harm to at least one student",
               ],
@@ -1066,7 +1066,7 @@ In a workplace induction, a facilitator can run a quick poll and then cold call 
               options: [
                 "Ask the question, give think time, then name a learner, who may pass and be returned to",
                 "Ask the question, then wait for a volunteer, and name someone only if nobody volunteers",
-                "Name a learner first, then ask the question, so they know it is their turn to think",
+                "Name a learner first, then ask the question, to let them know it is their turn to think",
                 "Ask the question and immediately name a learner who looks distracted",
               ],
               answer: 0,
@@ -1237,7 +1237,7 @@ Hinge questions suit any setting with a decision point. A workplace trainer teac
             scenario: "In a primary school class, a teacher asks, \"Why do you think the ice melted faster on the metal tray?\" and immediately calls on Leah, who answers, \"Because metal is hot.\" The teacher replies, \"Not quite. Anyone else?\"",
             prompt: "Which change would most improve this exchange?",
             options: [
-              "Tell the class the answer about heat conduction so that nobody keeps the wrong idea",
+              "Tell the class the answer about heat conduction before anyone keeps the wrong idea",
               "Ask the question to the whole class and take the first hand that goes up, to keep momentum",
               "Call on a pupil who is more likely to know the answer, so the class hears it sooner",
               "Give think time before naming anyone, and ask Leah what makes her think metal is hot",
@@ -1256,7 +1256,7 @@ Hinge questions suit any setting with a decision point. A workplace trainer teac
             scenario: "You lead a weekly training session for a team of hospital porters on a new job-allocation app. You decide to start cold calling. In the first session, one porter, Viktor, says \"pass\" twice and looks uncomfortable.",
             prompt: "What is the best way to handle this?",
             options: [
-              "Stop asking him questions for the rest of the course, so that he can settle in at his own pace",
+              "Stop asking him questions for the rest of the course, and let him settle in at his own pace",
               "Accept the pass warmly, come back to him later, and ask him privately afterwards what would help",
               "Explain to the group that anyone who passes will be asked an extra question in the next session",
               "Insist he answers, because allowing passes will soon encourage everyone in the group to pass",
@@ -1276,8 +1276,8 @@ Hinge questions suit any setting with a decision point. A workplace trainer teac
             prompt: "What should you do?",
             options: [
               "Move on to the next topic, since half of the group understood and the rest can ask on shift",
-              "Pause the plan, ask one volunteer from each group to explain their choice, then check again",
-              "Ask the volunteers who chose correctly to raise their hands so the others can see who to ask later",
+              "Pause the plan, have one volunteer from each group explain their choice, and then check again",
+              "Ask the volunteers who chose correctly to raise their hands, to show the others who to ask later",
               "Tell the group the correct answer and suggest they write it on the back of their induction sheet",
             ],
             answer: 1,
@@ -1300,7 +1300,7 @@ Hinge questions suit any setting with a decision point. A workplace trainer teac
             ],
             answers: [0, 3],
             feedback: [
-              "Yes. Fingers are a quick, silent way for everyone to answer a multiple choice question.",
+              "Yes. Fingers are a quick, silent way for everyone to respond to a multiple choice question.",
               "No. This is cold calling with think time. It is a good routine, but you still hear only one learner's answer.",
               "No. This hears from one volunteer, usually the fastest.",
               "Yes. This chat waterfall gives think time and shows every answer at once.",
@@ -1318,7 +1318,7 @@ Hinge questions suit any setting with a decision point. A workplace trainer teac
             prompt: "A teacher writes a multiple choice question where three wrong options are obviously silly. What is the main problem with it as a hinge question?",
             options: [
               "It will take too long to read and interpret everyone's answers during the lesson",
-              "It cannot be answered by everyone at once, so it shows only one learner's thinking",
+              "It cannot be answered by everyone at once, and shows only one learner's thinking",
               "It is too difficult for most learners, so nearly everyone will get it wrong",
               "Learners with the misconception can still find the right answer by elimination",
             ],
@@ -1782,7 +1782,7 @@ These moves work in a school debate, a university seminar, a workplace training 
               scenario: "During a Socratic dialogue in an adult numeracy class, a learner says that 0.25 is bigger than 0.5 \"because 25 is bigger than 5\". Two other learners laugh.",
               prompt: "What should the tutor do next?",
               options: [
-                "Ask the learners who laughed to explain why the answer is wrong, so that the class hears it from peers",
+                "Ask the learners who laughed to explain why the answer is wrong, and let the class hear it from peers",
                 "Ask the learner, \"So is 0.25 also bigger than 0.3, then? And 0.4?\" until they see the contradiction",
                 "Say calmly that this is a common way to read decimals, and have the learner shade both on a bar",
                 "Say, \"No, 0.5 is bigger,\" and move on quickly to spare the learner any further embarrassment",
@@ -1834,7 +1834,7 @@ These moves work in a school debate, a university seminar, a workplace training 
               "\"So you'd promote someone who's brilliant at the job but rude to everyone, would you, Marcus?\"",
               "\"Actually, that's often a mistake in practice. Let me explain why first, and then we can discuss it.\"",
               "\"Hands up who agrees with Marcus, and keep them up so we can see where the group stands.\"",
-              "\"Thanks, Marcus. What does 'best performer' mean in your team, and what does a leader do all day?\"",
+              "\"Thanks, Marcus. What does 'best performer' mean in your team, and what do leaders do?\"",
             ],
             answer: 3,
             feedback: [
@@ -1869,7 +1869,7 @@ These moves work in a school debate, a university seminar, a workplace training 
             scenario: "**Facilitation simulation, part 3 of 3.** Marcus describes a colleague who was promoted and became an excellent leader, \"because she was patient with new starters\". Another participant, Priya, adds that her best performer was promoted and struggled, because he kept doing the work himself. Marcus goes quiet. You have five minutes left.",
             prompt: "How do you close this part of the session?",
             options: [
-              "Move straight on to the next activity so that Marcus is not put on the spot again in front of everyone",
+              "Move straight on to the next activity, without putting Marcus on the spot again in front of everyone",
               "Summarise the reasoning, credit both examples, and ask Marcus what he would now say about who to promote",
               "Ask the group to vote on whether the best performer should be promoted, to see how many people changed their minds",
               "\"So Marcus, would you agree now that your first answer was wrong? It's fine if you do.\"",
@@ -2136,12 +2136,12 @@ Funmi is planning a 40-minute online session for staff at a small charity on rea
 | # | Purpose | Question | Method | Expected answers and decision |
 |---|---|---|---|---|
 | 1 | Diagnose | "This bar chart shows donations in two years. By roughly how much did donations grow?" | Poll with four options | Many may read the bar heights and say "tripled", because the axis starts well above zero. If so, spend more time on axes |
-| 2 | Understand | "In your own words, why can a chart make a small change look large?" | Chat waterfall | Look for "the axis doesn't start at zero" or "the scale is stretched" |
-| 3 | Hinge | Four versions of the same data. "Which one gives the most honest impression of the change?" | Poll | Each wrong option reflects one trick (cut axis, stretched scale, 3D effect). Mostly right: move on. Split: pairs compare, then repoll |
+| 2 | Diagnose | "In your own words, why can a chart make a small change look large?" | Chat waterfall | Look for "the axis doesn't start at zero" or "the scale is stretched" |
+| 3 | Diagnose (hinge) | Four versions of the same data. "Which one gives the most honest impression of the change?" | Poll | Each wrong option reflects one trick (cut axis, stretched scale, 3D effect). Mostly right: move on. Split: pairs compare, then repoll |
 | 4 | Deepen | "Is it ever reasonable for an axis not to start at zero?" | Cold call after think time | Follow-ups: "What would you lose by starting at zero here?" "Who is the reader, and what do they need?" |
 | 5 | Retrieve | "Write two things you'll check on the next chart you see in a report." | Written in chat | Collect and use to open the next session |
 
-**She checks the plan.** Five key questions across four purposes and several cognitive processes; every learner answers questions 1, 2, 3 and 5; think time is planned for question 4; and question 3 has a decision rule.
+**She checks the plan.** Five key questions across three purposes (diagnose, deepen and retrieve) and several cognitive processes; every learner answers questions 1, 2, 3 and 5; think time is planned for question 4; and question 3 has a decision rule.
 
 **In the session**, the opening poll shows most people reading the chart as "tripled". Funmi had expected this, so instead of being thrown, she follows the plan and spends the extra time on axes. By the hinge question, most choose the honest chart.
 
@@ -2190,7 +2190,7 @@ A school teacher can plan key questions alongside slides. A bootcamp instructor 
               scenario: "A new trainer plans a 30-minute session on a company's information security policy. Her plan lists twenty questions, all written in full, mostly starting with \"What is…\", and no expected answers.",
               prompt: "What advice would help her most?",
               options: [
-                "Keep all twenty questions, but add think time to each one so that everyone can answer",
+                "Keep all twenty questions, but add think time to each one for everyone to answer",
                 "Choose four to six key questions with different purposes, and write expected answers",
                 "Ask a colleague to sit in and count how many people answer each question, then adjust",
                 "Replace the plan with a single open question at the end: \"What did you learn today?\"",
@@ -2436,7 +2436,7 @@ Every setting in this course, from school classes to open-source mentoring, runs
             options: [
               "Make the hinge question easier so that more people will get it right first time",
               "Write a decision rule for each likely pattern of results, and allow time for it",
-              "Remove the hinge question so the workshop keeps to its 45-minute timings",
+              "Remove the hinge question to keep the workshop to its 45-minute timings",
               "Nothing more; she can decide on the day, based on how the room feels",
             ],
             answer: 1,
@@ -2703,7 +2703,7 @@ Plan for about **200 minutes** in total: writing the questioning plan about 40 m
         options: [
           "That is correct; the levels are a ladder and skipping a level confuses learners",
           "That is correct, but only for adult learners",
-          "The order should be reversed, so that every lesson starts with create and ends with remember",
+          "The order should be reversed: every lesson should start with create and end with remember",
           "It is a tool for checking the variety of thinking; a demanding question can come first",
         ],
         answer: 3,
@@ -2739,8 +2739,8 @@ Plan for about **200 minutes** in total: writing the questioning plan about 40 m
         scenario: "In an online cohort for career changers learning data analysis, you ask, \"Why might a dashboard's average hide a problem?\" and immediately call on Ade, who says, \"Um... I'm not sure.\"",
         prompt: "What should you change next time you ask a question like this?",
         options: [
-          "Ask, give signalled think time in the chat, and only then invite someone by name",
-          "Call on someone more confident first, so the group hears a good answer before Ade tries",
+          "Ask, give signalled think time in the chat, and only then invite someone by name to answer",
+          "Call on someone more confident first, to let the group hear a good answer before Ade tries",
           "Give Ade a hint straight away, so that he is not left alone in silence in front of everyone",
           "Ask the question and wait for a volunteer to unmute, however long that takes",
         ],

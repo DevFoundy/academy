@@ -334,7 +334,7 @@ The same two decisions shape a meetup talk-plus-practice, a school club session,
               prompt: "What is the most useful advice to give Dev?",
               options: [
                 "Choose one thing everyone will have made, such as a chart from their own code, and save the rest for later",
-                "Keep all four topics but speed up the explanations and trim the examples, so that everything still fits in two hours",
+                "Keep all four topics but speed up the explanations and trim the examples until the whole tour fits in two hours",
                 "Drop the fixed outcome and let the group's questions on the night decide which of the four topics to cover in depth",
                 "Keep the outcome as it is, because a broad tour of what is possible will help people decide what to learn next",
               ],
@@ -351,7 +351,7 @@ The same two decisions shape a meetup talk-plus-practice, a school club session,
               type: "single",
               prompt: "Which registration question is most useful for planning access arrangements?",
               options: [
-                "\"Which learning style suits you best: visual, auditory or kinaesthetic?\"",
+                "\"What is your learning style: visual, auditory or kinaesthetic?\"",
                 "\"Are you a fast or a slow learner?\"",
                 "\"Is there anything that would make it easier for you to take part?\"",
                 "\"Do you have a disability? Please give details.\"",
@@ -413,11 +413,11 @@ Aisha leads a volunteer coding club for 11 to 14-year-olds in a community centre
 | 1:15 | Catch-up point: everyone saves; helpers share a finished file with anyone stuck | Helpers | All files saved |
 | 1:20 | Show and tell in pairs, recap, feedback slips | Aisha | Each member names one thing they made |
 
-Notice three things. Demonstrations total about fifteen minutes; practice is about forty-five. Each row has a check. And there is a **catch-up point** near the end, so a member who fell behind still leaves with a complete page (Module 3 covers this).
+Notice three things. Demonstrations total 17 minutes; practice is 42. Each row has a check. And there is a **catch-up point** near the end, so a member who fell behind still leaves with a complete page (Module 3 covers this).
 
 ## Buffer and cut list
 
-Things take longer with beginners than you expect. Leave roughly a tenth of the time unplanned, and write a **cut list**: the parts you will drop, in order, if you are running late. Aisha's cut list is "colour extension, then the list section (fold into image practice)". Deciding this in advance stops you rushing the most important part at the end.
+Things take longer with beginners than you expect. Leave roughly a tenth of the time unplanned, and write a **cut list**: the parts you will drop, in order, if you are running late. Aisha's cut list is "colour extension, then the list section (fold into image practice)". Her plan has little slack beyond the catch-up point, which makes the cut list matter more. Deciding this in advance stops you rushing the most important part at the end.
 
 ## Common mistakes
 
@@ -470,8 +470,8 @@ The same arc works for a 60-minute internal session on a new tool, a university 
               scenario: "A university tutor shares her draft plan for a 120-minute workshop introducing postgraduate students to a reference manager: 0:00 to 1:10 slides on features, 1:10 to 1:50 practice, 1:50 to 2:00 questions.",
               prompt: "What change would most improve this plan?",
               options: [
-                "Replace the practice with a longer question-and-answer session, because postgraduates prefer discussion",
-                "Keep the structure but add more slides and a handout, so that the 70 minutes covers every feature they might need",
+                "Replace the practice with a longer question-and-answer session led by the postgraduates' own interests",
+                "Keep the structure but add more slides and a handout covering every feature the students might need",
                 "Move the practice to the start so students can explore the tool freely before seeing any demonstration",
                 "Run three or four cycles of a short demo followed by practice on their own references, then a catch-up point",
               ],
@@ -488,9 +488,9 @@ The same arc works for a 60-minute internal session on a new tool, a university 
               type: "multi",
               prompt: "Which of these belong in a beginner workshop's session plan? Select all that apply.",
               options: [
-                "A 20-minute opening talk on the tool's history, to give context before practice",
-                "A fixed ten-minute limit on every activity because of attention spans",
-                "A cut list of what to drop if you run late",
+                "A 20-minute opening talk on the tool's history",
+                "A fixed ten-minute limit on every activity, to match attention spans",
+                "A cut list of what to drop, in order, if you run late",
                 "A check for each practice block that tells you whether it worked",
               ],
               answers: [2, 3],
@@ -555,7 +555,7 @@ Tomasz helps maintain a small open-source documentation project. He is running a
 | 7 days before | Send install guide (git, a text editor, a free account on the hosting platform) with a one-line test | Tomasz | |
 | 5 days before | Label 20 easy "good first issue" tasks in the repository | Maintainers | |
 | 2 days before | Reminder email with install guide again and the browser-editor fallback link | Co-organiser | |
-| 2 days before | Test the browser fallback on the venue Wi-Fi details | Tomasz | |
+| 2 days before | Test the browser fallback on the venue Wi-Fi | Tomasz | |
 | Day before | Print large-print copies of the step sheet; charge spare adaptors | Helper | |
 
 On the day, he uses a separate **run sheet**. It covers operations, not teaching: who does what, and when.
@@ -640,7 +640,7 @@ Every in-person workshop needs these three documents: a setup checklist, a run s
               options: [
                 "Tell the six to watch today and come back next month, once their laptops have been properly sorted out at home",
                 "Start on time, point the six to the browser-editor fallback, and finish their installs later with a helper",
-                "Delay the start until all six installs are fixed, so that everyone begins together from the same point",
+                "Delay the start until all six installs are fixed and everyone can begin together from the same point",
                 "Fix each laptop himself before starting, since he knows git best and can solve the problems fastest",
               ],
               answer: 1,
@@ -658,7 +658,7 @@ Every in-person workshop needs these three documents: a setup checklist, a run s
               options: [
                 "18:20: practice, each participant creates a branch for their issue",
                 "17:45: co-organiser greets people at the door and shows them the fire exits",
-                "18:10: demonstration of forking the repository, with the leader narrating each click",
+                "18:10: demonstration of forking the repository, with each click narrated",
                 "19:40: catch-up point for anyone who does not yet have a pull request open",
               ],
               answer: 1,
@@ -695,7 +695,7 @@ Every in-person workshop needs these three documents: a setup checklist, a run s
               "Ask students at the start which of the five topics they most want, and teach that one well",
               "Rewrite the outcome as one game each student will have built, then cut any topic the game does not need",
               "Keep the outcome and add a slide for each topic, so nothing is missed and students can revisit them later",
-              "Remove debugging from the list, since four topics are easier to fit into the club session than five",
+              "Remove debugging from the list and keep the other four topics, which fit the club session better",
             ],
             answer: 1,
             feedback: [
@@ -712,9 +712,9 @@ Every in-person workshop needs these three documents: a setup checklist, a run s
             prompt: "Which revision is most likely to work on the day?",
             options: [
               "Keep the plan but ask participants to work faster during practice, so they finish before the close begins",
-              "Split the talk into short demos before each practice step and move the JavaScript section to the cut list",
+              "Put short demos before each practice step instead, and move the JavaScript section to the cut list",
               "Keep the plan and extend the session by 15 minutes on the day without telling anyone in advance",
-              "Cut the practice to 25 minutes so that the JavaScript section fits and the close still starts on time",
+              "Cut the practice to 25 minutes to make room for the JavaScript section and still start the close on time",
             ],
             answer: 1,
             feedback: [
@@ -761,10 +761,10 @@ Every in-person workshop needs these three documents: a setup checklist, a run s
             type: "single",
             prompt: "Which install message is most likely to reduce setup problems on the day?",
             options: [
-              "\"Install the editor from (official link) and check it opens. Stuck? Drop in at 9:40, or just come: we have a browser version.\"",
+              "\"Install the editor (official link) and check it opens. Stuck? Come at 9:40, or use our browser version.\"",
               "\"We will install everything together at the start of the session, so nobody needs to do anything beforehand.\"",
               "\"Please make sure your laptop is fully set up with everything you need before you arrive on the day.\"",
-              "\"Install the editor and any extensions you think you might need, so that you are ready to start straight away.\"",
+              "\"Install the editor and any extensions you think you might need, and arrive ready to start straight away.\"",
             ],
             answer: 0,
             feedback: [
@@ -923,7 +923,7 @@ The same opening works for a school club, a meetup, a university skills session 
                 "Her opening was fine; the silence shows people were coping, so next time she should add more content to keep them busy",
                 "People were not paying attention; next time she should open with a firmer reminder to stay focused and ask early",
                 "The group was an unusually quiet crowd; next time she should pick a livelier group or a different time of day",
-                "Calling it \"easy\" made being stuck embarrassing; next time she should drop \"easy\" and give a low-effort stuck signal",
+                "Calling it \"easy\" made being stuck embarrassing; next time she should drop it and offer a stuck signal",
               ],
               answer: 3,
               feedback: [
@@ -939,8 +939,8 @@ The same opening works for a school club, a meetup, a university skills session 
               prompt: "Which elements should a spoken code of conduct statement at a beginner workshop include? Select all that apply.",
               options: [
                 "Who to tell, or how to report a concern",
-                "A detailed list of every possible sanction",
-                "A request to keep any concerns until the end of the session",
+                "A full list of possible sanctions",
+                "A request to keep concerns until the end",
                 "The kind of behaviour expected",
               ],
               answers: [0, 3],
@@ -1071,8 +1071,8 @@ Participatory live coding works in bootcamps, coding clubs, research-skills work
               prompt: "What should Marcus do?",
               options: [
                 "Slow down, read the error aloud, say what it means, fix it and rerun, then ask who else has it",
-                "Say \"Ignore that, it's a weird glitch\", undo the change and move on quickly so the room keeps its momentum",
-                "Switch to his finished version of the code so the demonstration can continue smoothly and on time",
+                "Say \"Ignore that, it's a weird glitch\", undo the change and move on quickly to keep the momentum",
+                "Switch to his finished version of the code and continue the demonstration smoothly and on time",
                 "Apologise for the mistake and spend a few minutes explaining why this kind of error is unusual",
               ],
               answer: 0,
@@ -1221,9 +1221,9 @@ These practices suit any hands-on session: a school club, a bootcamp lab, a work
               scenario: "At a workplace spreadsheet training session, Ella, a volunteer helper, is fixing participants' formulas by taking their mouse and typing the correction. She is getting through problems quickly, and participants thank her.",
               prompt: "As the leader, what should you do?",
               options: [
-                "Leave it, because participants are getting unstuck quickly and seem happy with the help",
+                "Leave it, as long as participants are getting unstuck quickly and seem happy with the help",
                 "Ask Ella to stop helping and only hand out the catch-up file, so participants keep control",
-                "At a quiet moment, thank Ella and ask her to let participants type while she points and asks",
+                "Quietly thank Ella, then ask her to let participants type while she points and asks",
                 "Correct her in front of the participant she is helping, so that everyone hears the rule at once",
               ],
               answer: 2,
@@ -1271,8 +1271,8 @@ These practices suit any hands-on session: a school club, a bootcamp lab, a work
             options: [
               "Skip the code of conduct entirely, because reading rules aloud would set a negative tone with adults",
               "Keep the full code of conduct reading, since it matters, but drop the setup check to save time",
-              "Cut it to about six minutes, with the outcome, a stuck signal, a short conduct summary and a setup check",
-              "Keep the history of the web, as it gives beginners useful context, and move the outcome to the end as a reveal",
+              "Cut it to about six minutes: outcome, stuck signal, short conduct summary and setup check",
+              "Keep the history of the web as useful context for beginners, and save the outcome for the end as a reveal",
             ],
             answer: 2,
             feedback: [
@@ -1288,9 +1288,9 @@ These practices suit any hands-on session: a school club, a bootcamp lab, a work
             scenario: "Lena is live coding in a first-year university programming tutorial. She notices that she has finished two steps while most students are still looking for the menu she used for the first one. Only three green notes are up.",
             prompt: "What should Lena do?",
             options: [
-              "Carry on as planned, since students can catch up afterwards from the slides and the session recording",
-              "Speed up the rest of the demonstration so that there is more practice time at the end",
-              "Go back to the first step, show it again slowly while narrating, and wait for most notes to go up",
+              "Carry on as planned, and point students to the slides and the recording to catch up afterwards",
+              "Speed up the rest of the demonstration to leave more practice time at the end",
+              "Go back to the first step, show it again slowly while narrating, and wait for most green notes to go up",
               "Ask the three students with green notes to walk the others through the steps while she carries on",
             ],
             answer: 2,
@@ -1345,9 +1345,9 @@ These practices suit any hands-on session: a school club, a bootcamp lab, a work
             scenario: "At a phone photography workshop for older adults at a community centre, the leader demonstrates the exposure slider with her own phone held up at the front. Several people at the back say they cannot see what she is doing.",
             prompt: "What is the best fix?",
             options: [
-              "Mirror her phone screen on the projector and do one step at a time while people copy on theirs",
+              "Mirror her phone screen on the projector, and do one step at a time so that people can copy it on theirs",
               "Describe each step clearly in words and let people work it out on their own phones as she goes along",
-              "Ask people at the back to move forward to the front tables so that they can see her phone",
+              "Ask people at the back to move forward to the front tables, where they can see her phone",
               "Walk round the room showing her phone to each table in turn, and only then let everyone try it",
             ],
             answer: 0,
@@ -1488,7 +1488,7 @@ Mixed pace is a feature of every open-registration workshop, school club and wor
               scenario: "Fifteen minutes into a practice block at a school coding club, twelve of sixteen students have finished the core task. Four are still working on it, and two of the twelve are chatting and drifting off task.",
               prompt: "What should the club leader do?",
               options: [
-                "Wait for all four to finish before anyone does anything else, so that the group stays together",
+                "Wait for all four to finish before anyone does anything else, keeping the group together",
                 "Give finished students the extension card, send a helper to the four, and offer a save point",
                 "Move straight on to the next demonstration without mentioning the four, to avoid singling them out",
                 "Ask the twelve finished students to each go and help someone who is still working on the task",
@@ -1653,8 +1653,8 @@ These moments come up in meetups, university tutorials, workplace training and s
               prompt: "What makes a parking lot work?",
               options: [
                 "Using it for any question you would rather not answer in front of the whole group",
-                "Writing questions down but only answering the ones there turns out to be time for",
-                "Keeping the list private on your own notepad so that nobody feels judged",
+                "Writing questions down, then answering only the ones there turns out to be time for",
+                "Keeping the list private on your own notepad, where nobody feels judged",
                 "Writing the question up where all can see it, and returning to it as promised",
               ],
               answer: 3,
@@ -1805,8 +1805,8 @@ Every workshop leader needs the enforcement ladder and boundaries. If you work w
               options: [
                 "Ask the person who made the joke to leave the class immediately, so that everyone, including the classmate, sees the code of conduct is taken seriously",
                 "Let it pass so the lesson keeps its pace, since the joke was probably meant kindly, and mention respect in general terms to the whole class at the end",
-                "Calmly say in the moment, 'Let's keep comments respectful', then have a quiet private word with the person who made the joke, and check privately with the classmate that they are all right",
-                "Stop the class and give everyone a ten-minute talk on the code of conduct, so the whole group hears the same message about respect and nobody is singled out",
+                "Calmly say, 'Let's keep comments respectful', then have a quiet private word with the joker and check privately with the classmate",
+                "Stop the class and give everyone a ten-minute talk on the code of conduct, with the same message for all and nobody singled out",
               ],
               answer: 2,
               feedback: [
@@ -1823,9 +1823,9 @@ Every workshop leader needs the enforcement ladder and boundaries. If you work w
               prompt: "What should you do?",
               options: [
                 "Contact the relative yourself to hear their side of the story before deciding whether to report",
-                "Promise to keep it secret so that they keep trusting you, and keep a close eye on them at future sessions",
+                "Promise to keep it secret to hold on to their trust, and keep a close eye on them at future sessions",
                 "Listen, explain you cannot keep it secret, note their words, and tell the designated safeguarding contact promptly",
-                "Ask detailed questions about what happened, so that you can be sure of the facts before reporting it",
+                "Ask detailed questions about what happened until you are sure of the facts, and then report it",
               ],
               answer: 2,
               feedback: [
@@ -1841,7 +1841,7 @@ Every workshop leader needs the enforcement ladder and boundaries. If you work w
               prompt: "Which of these are sound professional boundaries for a volunteer running a workshop for young people? Select all that apply.",
               options: [
                 "Using the organisation's group channel for follow-up rather than private messages",
-                "Giving a struggling participant your personal phone number so they can message you for help",
+                "Giving a struggling participant your personal phone number for help between sessions",
                 "Taking a struggling participant to a quiet side room alone, so you can help without distractions",
                 "Taking photos only with the permission the organisation requires, and honouring opt-outs",
               ],
@@ -1871,9 +1871,9 @@ Every workshop leader needs the enforcement ladder and boundaries. If you work w
             scenario: "**Workshop simulation, part 1 of 3.** Priyanka is running a two-hour \"intro to web design\" session at a meetup for 20 people. In the first practice block, eight people finish the core task in five minutes. Six are still on step one after ten minutes.",
             prompt: "What should Priyanka do?",
             options: [
-              "Wait until all six have finished before showing anything else, so that nobody is left behind",
+              "Wait until all six have finished before showing anything else, however long the group needs",
               "Send the fast finishers to the extension card, helpers to the six, and offer the save point later",
-              "Ask the eight fast finishers to each take over one of the six laptops and fix the problem for them",
+              "Ask the fast finishers to take over the six laptops and fix the problems there",
               "Speed up the next demonstration so that the fast finishers do not get bored and drift off",
             ],
             answer: 1,
@@ -1892,7 +1892,7 @@ Every workshop leader needs the enforcement ladder and boundaries. If you work w
             options: [
               "Argue the point with Sam in front of the group until he accepts that today's approach is a sound one",
               "Change the session to use the approach Sam prefers, since he clearly has more experience of it",
-              "Ask Sam to leave the session so that the beginners can concentrate without any more interruptions",
+              "Ask Sam to leave the session and let the beginners concentrate without any more interruptions",
               "Thank him, park his point, take the next question from another table, and talk to him at the break",
             ],
             answer: 3,
@@ -1909,8 +1909,8 @@ Every workshop leader needs the enforcement ladder and boundaries. If you work w
             scenario: "**Workshop simulation, part 3 of 3.** After the break, Sam leans over to one of the beginners and says loudly, \"Honestly, people like you shouldn't bother with coding.\" She looks upset. Priyanka has already spoken to Sam privately once.",
             prompt: "What should Priyanka do now?",
             options: [
-              "Give Sam another quiet reminder at the break, as for a first incident, so that he can save face",
-              "Tell Sam clearly the comment breaks the code, involve the organiser, check on the beginner and record it",
+              "Give Sam another quiet reminder at the break, as for a first incident, and let him save face",
+              "Tell Sam the comment breaks the code, involve the organiser, support the beginner and record it",
               "Ignore it for now to avoid making a scene, and talk to the beginner privately afterwards to reassure her",
               "Quietly ask the beginner to move to another table, away from Sam, so that she can carry on in peace",
             ],
@@ -1959,10 +1959,10 @@ Every workshop leader needs the enforcement ladder and boundaries. If you work w
             type: "single",
             prompt: "The Wi-Fi fails ten minutes into a practice block that uses an online tool. What should the leader do first?",
             options: [
-              "Stop the session and troubleshoot the router while everyone waits, since the whole task needs it",
+              "Stop the session and troubleshoot the router while everyone waits",
               "End the session early and reschedule it for a day when the network is reliable",
               "Explain calmly, switch to the offline material from the contingency plan, and fix it later",
-              "Ask participants to switch to their own mobile data so that the practice can carry on",
+              "Ask participants to switch to their own mobile data and carry on with the practice",
             ],
             answer: 2,
             feedback: [
@@ -2013,7 +2013,7 @@ Tomasz's open-source sprint (from Module 1) is due to end at 20:00. At 19:45, he
 4. **Next step.** "Maintainers will review your pull requests this week. If someone asks for a change, that's normal; reply in the pull request. There's a monthly online office hour; the link is on your step sheet." He points to the parking lot and answers the one question left: how to keep a fork up to date. He gives a link rather than a demonstration.
 5. **Feedback and thanks.** Participants write on minute cards while he thanks the two helpers and the venue by name. Helpers stay for fifteen minutes for unfinished pull requests.
 
-The room is empty at 20:05, and the minute cards include two people asking when the next sprint is.
+The room is clear by 20:15, and the minute cards include two people asking when the next sprint is.
 
 ## When the session runs late
 
@@ -2069,9 +2069,9 @@ The same close works for a school club session (with a next step for parents), a
               prompt: "What should the leader do?",
               options: [
                 "Keep going with practice and run the whole plan, finishing about 25 minutes later than advertised",
-                "Run the final demonstration quickly so it is covered, and skip the close to save time",
-                "Drop the final demo (offer it as a handout), give a five-minute warning, and run a short close",
-                "Stop practice immediately and end the class with a quick thank-you so everyone leaves on time",
+                "Run the final demonstration quickly to cover it, and skip the close to save time",
+                "Offer the final demo as a handout, give a five-minute warning, and run a short close",
+                "Stop practice immediately and end the class on time with a quick thank-you to everyone",
               ],
               answer: 2,
               feedback: [
@@ -2089,7 +2089,7 @@ The same close works for a school club session (with a next step for parents), a
                 "\"Look up some tutorials online and work through whichever ones look most useful to you.\"",
                 "\"Keep practising with spreadsheets at home whenever you get a spare moment this month.\"",
                 "\"Next time we'll do pivot tables, so please read up on them online before the session.\"",
-                "\"This week, add a month of your spending to your sheet. Stuck? Come to Thursday's drop-in.\"",
+                "\"This week, add a month of spending to your sheet. Stuck? Come to Thursday's drop-in.\"",
               ],
               answer: 3,
               feedback: [
@@ -2148,8 +2148,8 @@ Evaluation is mostly about feedback *from* participants. During the workshop you
 Bea's outcome was "each new colleague has pushed a commit to the practice repository".
 
 1. **Outcome check.** The repository shows five commits from six attendees. The sixth person's push failed at the authentication step.
-2. **Minute cards.** Four of six mention that the live demonstration was easy to follow. Three say the step where you set up authentication was confusing. One asks for a printed command list.
-3. **Helper debrief.** Kwame says three people got stuck at authentication, and he fixed two by hand.
+2. **Minute cards.** Four of six mention that the live demonstration was easy to follow. Three say the step where you set up authentication was confusing. Two ask for a printed command list.
+3. **Helper debrief.** Kwame says three people got stuck at authentication, and he fixed two by hand. People also kept asking him to repeat commands, and two asked which branch to work on.
 4. **Follow-up survey (one week later).** Four reply. Three have committed to a real project; one has not, because they "weren't sure which branch to use".
 5. **Three changes.** (1) Send an authentication setup step with the install instructions and test it in the setup check. (2) Add a printed command sheet. (3) Add five minutes on choosing a branch, taken from the second demonstration, which ran short.
 
@@ -2222,7 +2222,7 @@ The same approach works for a school club term, a bootcamp taster series or a wo
               prompt: "What should the leader conclude?",
               options: [
                 "It only partly met its outcome; she should find where the other eleven got stuck and fix that",
-                "The participants were not trying hard enough, so the workshop itself does not need any changes",
+                "The participants were not trying hard enough, and the workshop itself needs no changes",
                 "The workshop was a success, because the feedback on the minute cards was entirely positive",
                 "Minute cards are unreliable, so she should ignore all the feedback and simply run it again",
               ],
@@ -2240,7 +2240,7 @@ The same approach works for a school club term, a bootcamp taster series or a wo
               prompt: "Which pair of minute-card questions is most useful for improving a beginner workshop?",
               options: [
                 "\"One thing that worked well for you\" and \"One thing we should change\"",
-                "\"Rate the workshop from 1 to 10\" and \"Rate the leader from 1 to 10\"",
+                "\"Rate the workshop from 1 to 10\" and \"Rate the workshop leader from 1 to 10\"",
                 "A list of fifteen questions covering every part of the session in detail",
                 "\"Did you enjoy the workshop?\" and \"Would you recommend it?\"",
               ],
@@ -2383,7 +2383,7 @@ Your next step is the capstone: plan, run (or rehearse) and evaluate a 90 to 120
               scenario: "A first-time leader shares her plan for a 2-hour \"intro to coding\" session at a youth club. It has a clear outcome and good practice blocks, but no code of conduct, no named safeguarding contact and no plan for collecting feedback. She says those are \"admin\" she will sort out on the day.",
               prompt: "What is the most useful advice?",
               options: [
-                "Suggest she writes her own simple safeguarding rules so that she does not have to bother the club",
+                "Suggest she writes her own simple safeguarding rules for the session instead of bothering the club with it",
                 "Before the day, find the club's policies and designated safeguarding contact, and add minute cards",
                 "Agree that teaching matters most, and suggest she adds the admin later if there is time left",
                 "Suggest she skips the code of conduct with young people, because it may make them nervous",
@@ -2428,7 +2428,7 @@ Your next step is the capstone: plan, run (or rehearse) and evaluate a 90 to 120
             prompt: "What should Kai do?",
             options: [
               "Do the music demonstration now and let people leave whenever they are ready to go",
-              "Run the full plan, including the music step, and finish about 20 minutes late",
+              "Run the full plan, including the music step, and finish about 20 minutes later than advertised",
               "Move the music demo to a handout, give a five-minute warning, then run a short close",
               "Let editing continue right up to the end, then say thanks and goodbye as people pack up",
             ],
@@ -2448,7 +2448,7 @@ Your next step is the capstone: plan, run (or rehearse) and evaluate a 90 to 120
             options: [
               "Redesign the second practice block with clearer steps, a demo of the tricky part and a save point",
               "Speed up the whole session, because one participant wrote that it felt too slow in places",
-              "Rewrite the whole workshop from scratch, since several parts of it clearly did not work for people",
+              "Rewrite the whole workshop from scratch, with new activities and a new running order",
               "Change nothing for now, since minute cards are subjective and each group is different",
             ],
             answer: 0,
@@ -2705,9 +2705,9 @@ Plan for about **300 minutes** in total: audience profile and outcome about 20 m
         prompt: "What should the trainer do first?",
         options: [
           "Write one observable outcome based on what staff most need, and plan core and extension tasks",
-          "Split the session into two separate workshops by experience, without checking with the manager",
+          "Split the session into two separate workshops by experience, without first checking with the manager",
           "Teach to the experienced users, since the beginners can catch up later from the user guide",
-          "Follow the manager's request and demonstrate every feature of the app in order, step by step",
+          "Follow the manager's request and demonstrate every feature of the app in order, one screen at a time",
         ],
         answer: 0,
         feedback: [
@@ -2740,7 +2740,7 @@ Plan for about **300 minutes** in total: audience profile and outcome about 20 m
         type: "multi",
         prompt: "Which items belong on a pre-workshop setup checklist for an in-person beginner session? Select all that apply.",
         options: [
-          "Prepare a slide on learning styles so that people can choose how to learn",
+          "Prepare a slide about the different learning styles",
           "Confirm step-free access and accessible toilets with the venue",
           "Plan a group install session for the first half-hour of the workshop",
           "Test the browser-based fallback on the venue's network",
@@ -2768,8 +2768,8 @@ Plan for about **300 minutes** in total: audience profile and outcome about 20 m
         prompt: "What should he change?",
         options: [
           "Ask the students who are keeping up to explain to the others while he carries on with the demo",
-          "Switch to slides showing the finished script, so that every block is clearly visible at once",
-          "Zoom in, add one block at a time while narrating, name any shortcut, and pause for students to catch up",
+          "Switch to slides showing the finished script, with every block clearly visible at once",
+          "Zoom in, add one block at a time while narrating, name any shortcut, and pause so that students can catch up",
           "Keep going at the same pace, then share the finished project file with everyone at the end of the lesson",
         ],
         answer: 2,
@@ -2786,10 +2786,10 @@ Plan for about **300 minutes** in total: audience profile and outcome about 20 m
         scenario: "During practice at a bootcamp community evening, six help-colour sticky notes are up. The two helpers are standing together at the front, chatting with the leader about the next demonstration.",
         prompt: "What should the leader do?",
         options: [
-          "Send the helpers to the notes now, oldest first, and remind them to guide rather than take over",
+          "Send the helpers to the notes now, oldest first, reminding them to guide, not take over",
           "Start the next demonstration so that the people who are stuck can see the answer",
           "Finish planning the next demonstration with the helpers first, since a good demo will help everyone",
-          "Ask the room whether anyone still needs help, so that nobody is missed before moving on",
+          "Ask the room whether anyone still needs help before moving on to the next demonstration",
         ],
         answer: 0,
         feedback: [
@@ -2805,7 +2805,7 @@ Plan for about **300 minutes** in total: audience profile and outcome about 20 m
         prompt: "Which spoken code of conduct statement is most suitable for opening a beginner workshop?",
         options: [
           "\"Anyone who breaks the rules will be removed immediately and reported to the organisers.\"",
-          "\"There's a code of conduct on our website; please read it in your own time if you want to.\"",
+          "\"There's a code of conduct on our website; please read it in your own time if you would like to know more.\"",
           "\"Be nice to each other, everyone. We're all friends here, so I'm sure there won't be any problems.\"",
           "\"Be kind and patient; put-downs or harassment aren't OK. If anything bothers you, tell me or Jo.\"",
         ],
@@ -2892,8 +2892,8 @@ Plan for about **300 minutes** in total: audience profile and outcome about 20 m
         options: [
           "The workshop failed, because most people say they have not edited a video since the session",
           "It met its outcome on the day, but the captions step did not stick; add practice for that step",
-          "The follow-up survey is unreliable, so the minute cards alone should decide what to change",
-          "The workshop was a complete success, because the minute cards collected in the room were positive",
+          "The follow-up survey is unreliable, and the minute cards alone should decide what to change",
+          "The workshop was a complete success, going by the minute cards collected in the room",
         ],
         answer: 1,
         feedback: [
