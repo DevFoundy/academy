@@ -1,7 +1,7 @@
 export default {
   id: "linear-algebra-for-computing-and-ai",
   version: 1,
-  status: "draft",
+  status: "published",
   title: "Linear Algebra for Computing and AI",
   subtitle: "Vectors, matrices, least squares and SVD, built up from first principles",
   summary:

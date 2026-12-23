@@ -1,7 +1,7 @@
 export default {
   id: "rest-api-design",
   version: 1,
-  status: "draft",
+  status: "published",
   title: "REST API Design and Development",
   subtitle: "Design HTTP API contracts that are safe, evolvable and fast",
   summary: "Go beyond HTTP basics: design resource models and contracts with OpenAPI 3.1, validate at the boundary, return Problem Details, secure APIs against BOLA and token pitfalls, and build reliable pagination, retries, concurrency, caching and rate limiting in Node.js.",

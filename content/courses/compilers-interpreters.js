@@ -1,7 +1,7 @@
 export default {
   id: "compilers-interpreters",
   version: 1,
-  status: "draft",
+  status: "published",
   title: "Compiler and Interpreter Fundamentals",
   subtitle: "Build a small language from lexer to virtual machine",
   summary: "Learn how source code becomes a running program: lexing, parsing, scope and type checking, interpreters, bytecode virtual machines, optimisation and garbage collection, by building one small language end to end in Python.",

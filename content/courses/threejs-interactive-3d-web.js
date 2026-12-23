@@ -1,7 +1,7 @@
 export default {
   id: "threejs-interactive-3d-web",
   version: 1,
-  status: "draft",
+  status: "published",
   title: "Three.js and Interactive 3D Web Development",
   subtitle: "Build playable 3D games for the browser with three.js r187",
   summary:

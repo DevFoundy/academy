@@ -1,7 +1,7 @@
 export default {
   id: "advanced-algorithms-data-structures",
   version: 1,
-  status: "draft",
+  status: "published",
   title: "Advanced Data Structures and Algorithms",
   subtitle: "Prove costs, engineer faster structures and design new algorithms",
   summary:

@@ -1,7 +1,7 @@
 export default {
   id: "open-source-collaboration",
   version: 1,
-  status: "draft",
+  status: "published",
   title: "Open-Source Development and Git Collaboration",
   subtitle: "Contribute to, and maintain, open-source projects with confidence",
   summary:

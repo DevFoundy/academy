@@ -1,7 +1,7 @@
 export default {
   "id": "godot-game-development",
   "version": 1,
-  "status": "draft",
+  "status": "published",
   "title": "Godot Game Development",
   "subtitle": "Build complete 2D games with Godot 4.8 and GDScript",
   "summary": "Learn Godot 4.8 the way you will use it: nodes and scenes, the game loop, input actions, physics bodies, animation, signals, UI, saving, tile-based levels, accessibility, debugging and export, ending with a 2D game of your own.",

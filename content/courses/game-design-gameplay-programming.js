@@ -1,7 +1,7 @@
 export default {
   id: "game-design-gameplay-programming",
   version: 1,
-  status: "draft",
+  status: "published",
   title: "Game Design and Gameplay Programming",
   subtitle: "Design play that feels good, then build it so it stays tunable",
   summary:

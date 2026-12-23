@@ -1,7 +1,7 @@
 export default {
   id: "operating-systems-fundamentals",
   version: 1,
-  status: "draft",
+  status: "published",
   title: "Operating Systems Fundamentals",
   subtitle: "How the kernel shares one machine safely among many programs",
   summary:

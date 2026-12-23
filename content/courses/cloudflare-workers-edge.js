@@ -1,7 +1,7 @@
 export default {
   id: "cloudflare-workers-edge",
   version: 1,
-  status: "draft",
+  status: "published",
   title: "Cloudflare Workers and Edge Computing",
   subtitle: "Build fast, secure HTTP services that run close to every user",
   summary:

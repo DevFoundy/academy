@@ -1,7 +1,7 @@
 export default {
   id: "calculus-for-machine-learning",
   version: 1,
-  status: "draft",
+  status: "published",
   title: "Calculus for Machine Learning",
   subtitle: "Derivatives, gradients and backpropagation, derived and checked",
   summary:

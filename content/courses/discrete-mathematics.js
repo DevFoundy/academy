@@ -1,7 +1,7 @@
 export default {
   id: "discrete-mathematics",
   version: 1,
-  status: "draft",
+  status: "published",
   title: "Discrete Mathematics",
   subtitle: "Logic, proof, counting, number theory and graphs for computing",
   summary: "Learn the mathematics underneath computer science: logic as a language for proof, sets and relations, induction and recurrences, formal asymptotics, counting, modular arithmetic with a toy RSA, and graph theory, each checked in Python.",

@@ -214,6 +214,160 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "advanced-algorithms-data-structures",
+  "status": "published",
+  "code": null,
+  "track": "Core Computer Science",
+  "title": "Advanced Data Structures and Algorithms",
+  "subtitle": "Prove costs, engineer faster structures and design new algorithms",
+  "summary": "Go beyond the classic toolkit: analyse recursive and amortised costs, build heaps, balanced trees, union-find, tries and range-query trees, and design greedy, dynamic-programming, flow and graph algorithms with proofs of their cost.",
+  "school": "cs",
+  "level": "advanced",
+  "tags": [
+   "algorithms",
+   "data structures",
+   "complexity analysis",
+   "dynamic programming",
+   "graph algorithms",
+   "heaps",
+   "balanced trees",
+   "python"
+  ],
+  "skills": [
+   "Solve divide-and-conquer recurrences and verify them by counting operations",
+   "Analyse amortised and expected running times",
+   "Implement heaps, union-find, tries, segment trees and Fenwick trees",
+   "Design greedy and dynamic-programming algorithms and argue their correctness",
+   "Apply topological sort, minimum spanning trees, Bellman-Ford, Floyd-Warshall and maximum flow",
+   "Recognise NP-hard problems and choose a practical coping strategy"
+  ],
+  "prerequisites": [
+   "algorithms-data-structures"
+  ],
+  "updated": "2026-12",
+  "hours": 20,
+  "minutes": 1199,
+  "lessons": 21,
+  "modules": [
+   {
+    "id": "analysis-toolkit",
+    "title": "The analysis toolkit",
+    "lessons": [
+     {
+      "id": "recurrences-master-theorem",
+      "title": "Recurrences, recursion trees and the master theorem"
+     },
+     {
+      "id": "amortised-analysis",
+      "title": "Amortised analysis: aggregate, accounting and potential"
+     },
+     {
+      "id": "randomised-algorithms",
+      "title": "Randomised algorithms and expected running time"
+     },
+     {
+      "id": "sorting-lower-bound",
+      "title": "Lower bounds: why comparison sorting needs n log n"
+     }
+    ]
+   },
+   {
+    "id": "advanced-data-structures",
+    "title": "Advanced data structures",
+    "lessons": [
+     {
+      "id": "binary-heaps",
+      "title": "Binary heaps and priority queues"
+     },
+     {
+      "id": "balanced-search-trees",
+      "title": "Self-balancing search trees: AVL and red-black"
+     },
+     {
+      "id": "b-trees",
+      "title": "B-trees and designing for disks and caches"
+     },
+     {
+      "id": "union-find",
+      "title": "Disjoint sets: union-find"
+     }
+    ]
+   },
+   {
+    "id": "strings-and-range-queries",
+    "title": "Strings and range queries",
+    "lessons": [
+     {
+      "id": "tries",
+      "title": "Tries and prefix search"
+     },
+     {
+      "id": "segment-trees",
+      "title": "Segment trees: range queries with point updates"
+     },
+     {
+      "id": "fenwick-trees",
+      "title": "Fenwick trees and the lowbit trick"
+     },
+     {
+      "id": "string-matching",
+      "title": "String matching: KMP and Rabin-Karp"
+     }
+    ]
+   },
+   {
+    "id": "design-paradigms",
+    "title": "Algorithm design paradigms",
+    "lessons": [
+     {
+      "id": "greedy-algorithms",
+      "title": "Greedy algorithms and exchange arguments"
+     },
+     {
+      "id": "dynamic-programming-method",
+      "title": "The dynamic programming method: LCS and edit distance"
+     },
+     {
+      "id": "knapsack",
+      "title": "Knapsack, pseudo-polynomial time and reconstruction"
+     },
+     {
+      "id": "divide-and-conquer",
+      "title": "Divide and conquer beyond sorting: Karatsuba multiplication"
+     }
+    ]
+   },
+   {
+    "id": "advanced-graphs-intractability",
+    "title": "Advanced graph algorithms and intractability",
+    "lessons": [
+     {
+      "id": "topological-sort-scc",
+      "title": "Topological sort and strongly connected components"
+     },
+     {
+      "id": "minimum-spanning-trees",
+      "title": "Minimum spanning trees: Kruskal and Prim"
+     },
+     {
+      "id": "shortest-paths-general",
+      "title": "Shortest paths beyond Dijkstra: Bellman-Ford and Floyd-Warshall"
+     },
+     {
+      "id": "maximum-flow",
+      "title": "Maximum flow and minimum cut"
+     },
+     {
+      "id": "p-np-and-coping",
+      "title": "P, NP, NP-completeness and how to cope"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Algorithm engineering portfolio: a depot logistics planner",
+  "outline": null
+ },
+ {
   "id": "advanced-react-state-management",
   "status": "published",
   "code": null,
@@ -1152,6 +1306,118 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "asking-better-teaching-questions",
+  "status": "published",
+  "code": "DFA-0772",
+  "track": "Teaching & Facilitation",
+  "title": "Asking Better Teaching Questions",
+  "subtitle": "Plan, ask and respond to questions that make every learner think",
+  "summary": "Learn to ask questions with a clear purpose: give everyone time to think, hear from more than the fastest hand, find misconceptions with hinge questions, run respectful Socratic dialogue, and respond well to wrong answers.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "questioning",
+   "socratic questioning",
+   "wait time",
+   "cold calling",
+   "hinge questions",
+   "formative assessment",
+   "bloom's taxonomy",
+   "classroom dialogue",
+   "teaching"
+  ],
+  "skills": [
+   "Match each teaching question to a clear purpose: diagnose, deepen, retrieve or manage",
+   "Plan questions at a deliberate level of cognitive demand using the revised Bloom's taxonomy",
+   "Use wait time, hands-down questioning, careful cold calling and all-response methods to include every learner",
+   "Write hinge questions whose wrong options each reveal a specific misconception",
+   "Run a respectful Socratic dialogue using clarifying, assumption, evidence, viewpoint, implication and meta questions",
+   "Respond to wrong and partial answers in ways that keep learners thinking and protect their dignity",
+   "Plan, log and analyse the questions asked in a real session"
+  ],
+  "prerequisites": [],
+  "updated": "2026-12",
+  "hours": 6.5,
+  "minutes": 394,
+  "lessons": 12,
+  "modules": [
+   {
+    "id": "what-questions-are-for",
+    "title": "What questions are for",
+    "lessons": [
+     {
+      "id": "four-purposes",
+      "title": "The four purposes of teaching questions"
+     },
+     {
+      "id": "open-closed-and-demand",
+      "title": "Open, closed and cognitive demand"
+     },
+     {
+      "id": "habits-that-backfire",
+      "title": "Questioning habits that backfire"
+     }
+    ]
+   },
+   {
+    "id": "techniques-that-include-everyone",
+    "title": "Techniques that include everyone",
+    "lessons": [
+     {
+      "id": "wait-time-and-think-time",
+      "title": "Wait time and think time"
+     },
+     {
+      "id": "hands-down-and-cold-calling",
+      "title": "Hands-down, cold calling with care and all-response methods"
+     },
+     {
+      "id": "hinge-questions",
+      "title": "Hinge questions and diagnostic multiple choice"
+     }
+    ]
+   },
+   {
+    "id": "socratic-questioning",
+    "title": "Socratic questioning",
+    "lessons": [
+     {
+      "id": "what-socratic-questioning-is",
+      "title": "What Socratic questioning is, and what it is not"
+     },
+     {
+      "id": "socratic-question-families",
+      "title": "The families of Socratic questions"
+     },
+     {
+      "id": "running-a-respectful-dialogue",
+      "title": "Running a respectful Socratic dialogue"
+     }
+    ]
+   },
+   {
+    "id": "responding-and-planning",
+    "title": "Responding and planning",
+    "lessons": [
+     {
+      "id": "responding-to-answers",
+      "title": "Responding to wrong and partial answers"
+     },
+     {
+      "id": "planning-question-sequences",
+      "title": "Planning question sequences"
+     },
+     {
+      "id": "summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A questioning plan, delivered and analysed",
+  "outline": null
+ },
+ {
   "id": "attention-and-cognitive-load",
   "status": "published",
   "code": "DFA-0752",
@@ -1663,6 +1929,318 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "calculus-for-machine-learning",
+  "status": "published",
+  "code": null,
+  "track": "Mathematics",
+  "title": "Calculus for Machine Learning",
+  "subtitle": "Derivatives, gradients and backpropagation, derived and checked",
+  "summary": "The calculus underneath model training: limits, derivative rules, gradients, Jacobians, convergence of gradient descent, the gradients of standard losses, backpropagation derived on a computational graph, and integrals as expectations.",
+  "school": "cs",
+  "level": "advanced",
+  "tags": [
+   "calculus",
+   "mathematics",
+   "derivatives",
+   "gradients",
+   "gradient descent",
+   "backpropagation",
+   "machine learning",
+   "optimisation",
+   "jacobian",
+   "integrals",
+   "python",
+   "numpy",
+   "sympy"
+  ],
+  "skills": [
+   "Differentiate functions from the limit definition and with the power, product and chain rules",
+   "Compute partial derivatives, gradients, Jacobians and Hessians of functions of many variables",
+   "Analyse when gradient descent converges and choose a stable step size",
+   "Derive the gradients of mean squared error, logistic regression and softmax with cross-entropy",
+   "Derive and implement backpropagation, and verify it with gradient checking",
+   "Interpret integrals as limits of Riemann sums and expectations as integrals"
+  ],
+  "prerequisites": [
+   "linear-algebra-for-computing-and-ai",
+   "probability-and-statistics-for-cs"
+  ],
+  "updated": "2026-12",
+  "hours": 14,
+  "minutes": 850,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "functions-and-limits",
+    "title": "Functions and limits",
+    "lessons": [
+     {
+      "id": "functions-in-ml",
+      "title": "Functions used in machine learning"
+     },
+     {
+      "id": "limits-and-continuity",
+      "title": "Limits and continuity"
+     },
+     {
+      "id": "derivative-as-a-limit",
+      "title": "The derivative as a limit"
+     }
+    ]
+   },
+   {
+    "id": "differentiation",
+    "title": "Differentiation",
+    "lessons": [
+     {
+      "id": "derivative-rules",
+      "title": "Derivative rules and why they hold"
+     },
+     {
+      "id": "chain-rule",
+      "title": "The chain rule"
+     },
+     {
+      "id": "exp-log-sigmoid-relu",
+      "title": "Derivatives of exp, log, sigmoid and ReLU"
+     },
+     {
+      "id": "optimisation-and-convexity",
+      "title": "Optimisation in one variable and convexity"
+     }
+    ]
+   },
+   {
+    "id": "multivariable-calculus",
+    "title": "Multivariable calculus",
+    "lessons": [
+     {
+      "id": "partial-derivatives",
+      "title": "Partial derivatives"
+     },
+     {
+      "id": "gradients-and-directional-derivatives",
+      "title": "Gradients and directional derivatives"
+     },
+     {
+      "id": "multivariable-chain-rule",
+      "title": "The multivariable chain rule"
+     },
+     {
+      "id": "jacobians-and-hessians",
+      "title": "Jacobians and Hessians"
+     }
+    ]
+   },
+   {
+    "id": "optimisation-for-learning",
+    "title": "Optimisation for learning",
+    "lessons": [
+     {
+      "id": "gradient-descent-and-step-size",
+      "title": "Gradient descent and step size"
+     },
+     {
+      "id": "mse-gradient-linear-regression",
+      "title": "Gradients of mean squared error for linear regression"
+     },
+     {
+      "id": "logistic-regression-cross-entropy",
+      "title": "Logistic regression and cross-entropy"
+     },
+     {
+      "id": "sgd-minibatch-momentum",
+      "title": "Stochastic and mini-batch gradient descent with momentum"
+     }
+    ]
+   },
+   {
+    "id": "backpropagation-and-integration",
+    "title": "Backpropagation and integration",
+    "lessons": [
+     {
+      "id": "computational-graphs-reverse-mode",
+      "title": "Computational graphs and reverse-mode differentiation"
+     },
+     {
+      "id": "backprop-and-gradient-checking",
+      "title": "Backpropagation in a small network and gradient checking"
+     },
+     {
+      "id": "integrals-and-expectations",
+      "title": "Integrals, Riemann sums and expectations"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A tiny automatic-differentiation engine, verified",
+  "outline": null
+ },
+ {
+  "id": "cicd-github-actions",
+  "status": "published",
+  "code": null,
+  "track": "DevOps",
+  "title": "CI/CD with GitHub Actions",
+  "subtitle": "Build, test, secure and ship software with automated pipelines",
+  "summary": "Design GitHub Actions pipelines that test every pull request, cache dependencies, run matrix builds, guard secrets, publish container images and deploy through approved environments, then debug them when they fail.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "ci/cd",
+   "continuous integration",
+   "continuous delivery",
+   "github actions",
+   "devops",
+   "workflows",
+   "yaml",
+   "matrix builds",
+   "caching",
+   "secrets",
+   "oidc",
+   "supply chain security",
+   "dependabot",
+   "containers",
+   "ghcr",
+   "deployment",
+   "environments",
+   "releases",
+   "github pages",
+   "troubleshooting"
+  ],
+  "skills": [
+   "Design CI/CD pipelines with fast, reliable feedback",
+   "Write GitHub Actions workflows with triggers, filters, matrices and caching",
+   "Structure workflows with job dependencies, outputs, reusable workflows and composite actions",
+   "Harden workflows with least-privilege tokens, pinned actions and safe handling of untrusted input",
+   "Manage secrets, variables and environments, including approvals",
+   "Publish container images and releases, and deploy to GitHub Pages",
+   "Diagnose failed, flaky and slow pipeline runs"
+  ],
+  "prerequisites": [
+   "git-and-github",
+   "docker-containerisation"
+  ],
+  "updated": "2026-12",
+  "hours": 22,
+  "minutes": 1307,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "cicd-foundations",
+    "title": "CI/CD foundations",
+    "lessons": [
+     {
+      "id": "what-ci-cd-means",
+      "title": "What CI, continuous delivery and continuous deployment mean"
+     },
+     {
+      "id": "pipeline-stages-and-feedback",
+      "title": "Pipeline stages and fast feedback"
+     },
+     {
+      "id": "branches-prs-and-required-checks",
+      "title": "Branching, pull requests and required status checks"
+     },
+     {
+      "id": "anatomy-of-a-workflow",
+      "title": "Anatomy of a workflow: events, jobs, steps and runners"
+     }
+    ]
+   },
+   {
+    "id": "building-and-testing",
+    "title": "Building and testing automatically",
+    "lessons": [
+     {
+      "id": "triggers-and-filters",
+      "title": "Triggers and filters: choosing when workflows run"
+     },
+     {
+      "id": "runtimes-and-lockfiles",
+      "title": "Reproducible installs: runtimes, lockfiles and hashes"
+     },
+     {
+      "id": "caching-dependencies",
+      "title": "Caching dependencies without caching bugs"
+     },
+     {
+      "id": "matrix-builds-and-artifacts",
+      "title": "Matrix builds, test reports and artifacts"
+     }
+    ]
+   },
+   {
+    "id": "workflow-design",
+    "title": "Workflow design",
+    "lessons": [
+     {
+      "id": "needs-outputs-and-conditions",
+      "title": "Job dependencies, outputs and conditions"
+     },
+     {
+      "id": "reusable-workflows-and-composite-actions",
+      "title": "Reusable workflows and composite actions"
+     },
+     {
+      "id": "concurrency-and-service-containers",
+      "title": "Concurrency groups and service containers"
+     },
+     {
+      "id": "dependabot-and-maintenance",
+      "title": "Keeping dependencies and actions current with Dependabot"
+     }
+    ]
+   },
+   {
+    "id": "security-and-secrets",
+    "title": "Security and secrets",
+    "lessons": [
+     {
+      "id": "github-token-and-permissions",
+      "title": "GITHUB_TOKEN and least-privilege permissions"
+     },
+     {
+      "id": "secrets-variables-and-environments",
+      "title": "Secrets, variables and environments"
+     },
+     {
+      "id": "untrusted-input-and-risky-triggers",
+      "title": "Script injection and risky triggers"
+     },
+     {
+      "id": "supply-chain-oidc-and-leaks",
+      "title": "Pinning actions, OIDC credentials and responding to leaks"
+     }
+    ]
+   },
+   {
+    "id": "delivery-and-troubleshooting",
+    "title": "Delivery, deployment and troubleshooting",
+    "lessons": [
+     {
+      "id": "publishing-container-images",
+      "title": "Building and publishing container images to GHCR"
+     },
+     {
+      "id": "environments-and-approvals",
+      "title": "Environments, protection rules and staged deployments"
+     },
+     {
+      "id": "releases-pages-and-rollback",
+      "title": "Release automation, GitHub Pages and rollback"
+     },
+     {
+      "id": "debugging-failed-runs",
+      "title": "Debugging failed, flaky and slow runs"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Ship it safely: a complete CI/CD pipeline for a small web service",
+  "outline": null
+ },
+ {
   "id": "clean-architecture-maintainable-code",
   "status": "published",
   "code": null,
@@ -1813,6 +2391,160 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "A clean application core for a small product",
+  "outline": null
+ },
+ {
+  "id": "cloudflare-workers-edge",
+  "status": "published",
+  "code": null,
+  "track": "Backend & Cloud",
+  "title": "Cloudflare Workers and Edge Computing",
+  "subtitle": "Build fast, secure HTTP services that run close to every user",
+  "summary": "Learn to build, secure, test and ship serverless HTTP services on Cloudflare Workers: the isolate runtime, routing and validation, KV, D1, R2 and Durable Objects, secrets and authentication, caching, cron, queues and safe deployments.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "cloudflare",
+   "workers",
+   "edge computing",
+   "serverless",
+   "wrangler",
+   "kv",
+   "d1",
+   "r2",
+   "durable objects",
+   "web crypto",
+   "caching",
+   "queues"
+  ],
+  "skills": [
+   "Build HTTP services with the Workers fetch handler and Web-standard APIs",
+   "Configure and run Workers locally with Wrangler, bindings and compatibility dates",
+   "Choose between KV, D1, R2 and Durable Objects from their consistency guarantees",
+   "Manage secrets and verify JWTs with the Web Crypto API",
+   "Apply CORS, security headers, input validation and rate limiting at the edge",
+   "Cache responses, test Workers and ship with gradual deployments and rollbacks"
+  ],
+  "prerequisites": [
+   "javascript-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 18.5,
+  "minutes": 1120,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "edge-fundamentals",
+    "title": "Edge fundamentals",
+    "lessons": [
+     {
+      "id": "what-edge-computing-is",
+      "title": "What edge computing is (and isn't)"
+     },
+     {
+      "id": "worker-request-lifecycle",
+      "title": "The Worker request lifecycle"
+     },
+     {
+      "id": "local-dev-and-config",
+      "title": "Local development, Wrangler and configuration"
+     },
+     {
+      "id": "limits-and-pricing",
+      "title": "Platform limits and the pricing model"
+     }
+    ]
+   },
+   {
+    "id": "http-services",
+    "title": "Building HTTP services",
+    "lessons": [
+     {
+      "id": "routing-request-response",
+      "title": "Routing with Request, Response, Headers and URL"
+     },
+     {
+      "id": "validation-and-errors",
+      "title": "Input validation and error responses"
+     },
+     {
+      "id": "cors-and-security-headers",
+      "title": "CORS and security headers"
+     },
+     {
+      "id": "logging-and-observability",
+      "title": "Logging and observability"
+     }
+    ]
+   },
+   {
+    "id": "edge-storage",
+    "title": "State and storage at the edge",
+    "lessons": [
+     {
+      "id": "workers-kv",
+      "title": "Workers KV: fast reads, eventual consistency"
+     },
+     {
+      "id": "d1-sql-at-the-edge",
+      "title": "D1: SQLite at the edge"
+     },
+     {
+      "id": "r2-object-storage",
+      "title": "R2: object storage"
+     },
+     {
+      "id": "durable-objects",
+      "title": "Durable Objects and choosing a store"
+     }
+    ]
+   },
+   {
+    "id": "edge-security",
+    "title": "Security at the edge",
+    "lessons": [
+     {
+      "id": "secrets-and-environment",
+      "title": "Secrets and environment configuration"
+     },
+     {
+      "id": "authentication-and-authorisation",
+      "title": "Authentication and authorisation"
+     },
+     {
+      "id": "rate-limiting-and-abuse",
+      "title": "Rate limiting and abuse protection"
+     },
+     {
+      "id": "privacy-and-data-locality",
+      "title": "Privacy and data locality"
+     }
+    ]
+   },
+   {
+    "id": "performance-and-delivery",
+    "title": "Performance, testing and delivery",
+    "lessons": [
+     {
+      "id": "caching-at-the-edge",
+      "title": "The Cache API and HTTP caching"
+     },
+     {
+      "id": "testing-workers",
+      "title": "Testing Workers"
+     },
+     {
+      "id": "deployments-and-rollbacks",
+      "title": "Environments, gradual deployments and rollbacks"
+     },
+     {
+      "id": "cron-and-queues",
+      "title": "Scheduled work with cron triggers and queues"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Edge link shortener API",
   "outline": null
  },
  {
@@ -2126,6 +2858,308 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "A community knowledge base plan with seed content",
+  "outline": null
+ },
+ {
+  "id": "compilers-interpreters",
+  "status": "published",
+  "code": null,
+  "track": "Core Computer Science",
+  "title": "Compiler and Interpreter Fundamentals",
+  "subtitle": "Build a small language from lexer to virtual machine",
+  "summary": "Learn how source code becomes a running program: lexing, parsing, scope and type checking, interpreters, bytecode virtual machines, optimisation and garbage collection, by building one small language end to end in Python.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "compilers",
+   "interpreters",
+   "parsing",
+   "lexing",
+   "bytecode",
+   "virtual machines",
+   "garbage collection",
+   "python"
+  ],
+  "skills": [
+   "Write a hand-built lexer and a recursive-descent parser for a small language",
+   "Design grammars that encode precedence and associativity without ambiguity",
+   "Implement scope resolution, static checks and a tree-walking interpreter with closures",
+   "Compile abstract syntax trees to stack bytecode and run it on a virtual machine",
+   "Apply constant folding, dead-code elimination and liveness analysis to simple IR",
+   "Explain how real engines such as CPython, V8 and HotSpot manage memory and use JIT compilation"
+  ],
+  "prerequisites": [
+   "programming-fundamentals",
+   "python-for-beginners"
+  ],
+  "updated": "2026-12",
+  "hours": 21,
+  "minutes": 1262,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "source-to-tokens",
+    "title": "From source to execution",
+    "lessons": [
+     {
+      "id": "source-to-execution",
+      "title": "From source code to a running program"
+     },
+     {
+      "id": "regular-languages",
+      "title": "Regular languages: the theory behind tokens"
+     },
+     {
+      "id": "finite-automata",
+      "title": "Finite automata: DFAs, NFAs and simulation"
+     },
+     {
+      "id": "hand-written-lexer",
+      "title": "Writing a lexer by hand"
+     }
+    ]
+   },
+   {
+    "id": "syntax-and-parsing",
+    "title": "Syntax: grammars and parsers",
+    "lessons": [
+     {
+      "id": "context-free-grammars",
+      "title": "Context-free grammars, BNF and parse trees"
+     },
+     {
+      "id": "ambiguity-precedence",
+      "title": "Ambiguity, precedence and associativity"
+     },
+     {
+      "id": "recursive-descent",
+      "title": "Recursive-descent parsing and error recovery"
+     },
+     {
+      "id": "pratt-parsing",
+      "title": "Shift-reduce intuition and Pratt parsing"
+     }
+    ]
+   },
+   {
+    "id": "meaning",
+    "title": "Meaning: trees, scope, types and interpretation",
+    "lessons": [
+     {
+      "id": "abstract-syntax-trees",
+      "title": "Abstract syntax trees"
+     },
+     {
+      "id": "scope-environments",
+      "title": "Scope, environments and symbol tables"
+     },
+     {
+      "id": "type-checking",
+      "title": "Static type checking"
+     },
+     {
+      "id": "tree-walking-interpreter",
+      "title": "A tree-walking interpreter with closures"
+     }
+    ]
+   },
+   {
+    "id": "code-generation",
+    "title": "Code generation: IR, bytecode and machines",
+    "lessons": [
+     {
+      "id": "intermediate-representations",
+      "title": "Intermediate representations: TAC, CFGs and SSA"
+     },
+     {
+      "id": "bytecode-vm",
+      "title": "Stack bytecode and a virtual machine"
+     },
+     {
+      "id": "stack-frames",
+      "title": "Stack frames, calls and recursion"
+     },
+     {
+      "id": "register-allocation",
+      "title": "Register machines and register allocation"
+     }
+    ]
+   },
+   {
+    "id": "optimisation-and-runtime",
+    "title": "Optimisation and runtime systems",
+    "lessons": [
+     {
+      "id": "local-optimisations",
+      "title": "Local optimisations: folding, propagation, CSE and DCE"
+     },
+     {
+      "id": "liveness-analysis",
+      "title": "Data-flow analysis: computing liveness"
+     },
+     {
+      "id": "garbage-collection",
+      "title": "Memory management and garbage collection"
+     },
+     {
+      "id": "jit-and-real-engines",
+      "title": "JIT compilation and real language engines"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Build a complete small language",
+  "outline": null
+ },
+ {
+  "id": "computer-networks",
+  "status": "published",
+  "code": null,
+  "track": "Core Computer Science",
+  "title": "Computer Networking",
+  "subtitle": "How data really moves from one program to another across the Internet",
+  "summary": "Follow a message down the protocol stack and across the Internet: delays and throughput, Ethernet and ARP, IP addressing and routing, UDP and TCP, DNS and HTTP, TLS, and a practical method for diagnosing network faults.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "networking",
+   "tcp/ip",
+   "routing",
+   "subnetting",
+   "tcp",
+   "dns",
+   "http",
+   "tls"
+  ],
+  "skills": [
+   "Calculate transmission, propagation and queuing delay, throughput and bandwidth-delay product",
+   "Subnet IPv4 networks and implement longest-prefix-match forwarding in Python",
+   "Explain how TCP achieves reliable, flow-controlled and congestion-controlled delivery",
+   "Build and parse protocol messages (checksums, DNS queries, HTTP requests) from raw bytes",
+   "Explain what TLS, firewalls and VPNs protect against and where they fall short",
+   "Diagnose network faults methodically with ping, traceroute, dig, curl and ss"
+  ],
+  "prerequisites": [
+   "programming-fundamentals",
+   "python-for-beginners"
+  ],
+  "updated": "2026-12",
+  "hours": 19,
+  "minutes": 1147,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "foundations",
+    "title": "Foundations: delay, layers and the link",
+    "lessons": [
+     {
+      "id": "packets-and-delay",
+      "title": "Packet switching and the four delays"
+     },
+     {
+      "id": "layering-and-encapsulation",
+      "title": "Layering and encapsulation"
+     },
+     {
+      "id": "framing-and-error-detection",
+      "title": "Framing and error detection"
+     },
+     {
+      "id": "ethernet-switches-arp",
+      "title": "Ethernet, switches and ARP"
+     }
+    ]
+   },
+   {
+    "id": "network-layer",
+    "title": "The network layer: addressing and routing",
+    "lessons": [
+     {
+      "id": "ipv4-and-cidr",
+      "title": "IPv4 addressing and CIDR subnetting"
+     },
+     {
+      "id": "longest-prefix-match",
+      "title": "Forwarding tables and longest-prefix match"
+     },
+     {
+      "id": "routing-algorithms",
+      "title": "Routing algorithms: link state and distance vector"
+     },
+     {
+      "id": "nat-icmp-ipv6",
+      "title": "NAT, ICMP and IPv6"
+     }
+    ]
+   },
+   {
+    "id": "transport-layer",
+    "title": "The transport layer: UDP and TCP",
+    "lessons": [
+     {
+      "id": "ports-sockets-udp",
+      "title": "Ports, sockets and UDP"
+     },
+     {
+      "id": "reliable-delivery",
+      "title": "Reliable delivery: stop-and-wait, Go-Back-N and selective repeat"
+     },
+     {
+      "id": "tcp-connections",
+      "title": "TCP: handshake, sequence numbers and flow control"
+     },
+     {
+      "id": "congestion-control",
+      "title": "TCP congestion control"
+     }
+    ]
+   },
+   {
+    "id": "application-layer",
+    "title": "The application layer: DNS, HTTP and sockets",
+    "lessons": [
+     {
+      "id": "dns",
+      "title": "DNS: names, resolvers and the message format"
+     },
+     {
+      "id": "http-versions",
+      "title": "HTTP/1.1, HTTP/2 and HTTP/3"
+     },
+     {
+      "id": "socket-programming",
+      "title": "Socket programming and message framing"
+     },
+     {
+      "id": "caching-cdns-performance",
+      "title": "Caching, CDNs and page-load performance"
+     }
+    ]
+   },
+   {
+    "id": "security-and-operations",
+    "title": "Security and operations",
+    "lessons": [
+     {
+      "id": "tls",
+      "title": "TLS: confidentiality, integrity and authentication"
+     },
+     {
+      "id": "network-attacks",
+      "title": "Common network attacks and their defences"
+     },
+     {
+      "id": "firewalls-vpns-segmentation",
+      "title": "Firewalls, VPNs and network segmentation"
+     },
+     {
+      "id": "troubleshooting",
+      "title": "A troubleshooting method and its tools"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Network diagnostics toolkit and fault report",
   "outline": null
  },
  {
@@ -3827,6 +4861,314 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "discrete-mathematics",
+  "status": "published",
+  "code": null,
+  "track": "Mathematics",
+  "title": "Discrete Mathematics",
+  "subtitle": "Logic, proof, counting, number theory and graphs for computing",
+  "summary": "Learn the mathematics underneath computer science: logic as a language for proof, sets and relations, induction and recurrences, formal asymptotics, counting, modular arithmetic with a toy RSA, and graph theory, each checked in Python.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "discrete mathematics",
+   "logic",
+   "proof",
+   "induction",
+   "sets",
+   "relations",
+   "recurrences",
+   "big-o",
+   "master theorem",
+   "counting",
+   "combinatorics",
+   "number theory",
+   "modular arithmetic",
+   "rsa",
+   "graph theory",
+   "python"
+  ],
+  "skills": [
+   "Write and check direct, contrapositive, contradiction and induction proofs",
+   "Translate between English, propositional logic and quantified statements",
+   "Prove asymptotic bounds with explicit witnesses and solve recurrences with the Master theorem",
+   "Count arrangements with permutations, combinations, the binomial theorem and inclusion–exclusion",
+   "Compute gcds, modular inverses and a toy RSA key pair, and explain why RSA decrypts correctly",
+   "Prove and apply core graph-theory results: the handshake lemma, tree edge counts, Euler trails, bipartiteness and Euler's formula",
+   "Use Python to test conjectures and verify identities without mistaking evidence for proof"
+  ],
+  "prerequisites": [
+   "python-for-beginners"
+  ],
+  "updated": "2026-12",
+  "hours": 13,
+  "minutes": 770,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "logic-and-proof",
+    "title": "Logic and proof",
+    "lessons": [
+     {
+      "id": "propositions-and-truth-tables",
+      "title": "Propositions and truth tables"
+     },
+     {
+      "id": "equivalence-and-conditionals",
+      "title": "Logical equivalence and conditionals"
+     },
+     {
+      "id": "predicates-and-quantifiers",
+      "title": "Predicates and quantifiers"
+     },
+     {
+      "id": "proof-techniques",
+      "title": "Proof techniques: direct, contrapositive, contradiction"
+     }
+    ]
+   },
+   {
+    "id": "sets-functions-relations",
+    "title": "Sets, functions and relations",
+    "lessons": [
+     {
+      "id": "sets-and-set-operations",
+      "title": "Sets and set operations"
+     },
+     {
+      "id": "functions-and-bijections",
+      "title": "Functions, injections, surjections and bijections"
+     },
+     {
+      "id": "relations-and-orders",
+      "title": "Relations, equivalence relations and partial orders"
+     }
+    ]
+   },
+   {
+    "id": "induction-recursion-growth",
+    "title": "Induction, recursion and growth",
+    "lessons": [
+     {
+      "id": "mathematical-induction",
+      "title": "Mathematical induction"
+     },
+     {
+      "id": "strong-induction-and-recursion",
+      "title": "Strong induction and recursive definitions"
+     },
+     {
+      "id": "recurrence-relations",
+      "title": "Recurrence relations"
+     },
+     {
+      "id": "asymptotics-and-master-theorem",
+      "title": "Asymptotic notation and the Master theorem"
+     }
+    ]
+   },
+   {
+    "id": "counting-and-number-theory",
+    "title": "Counting and number theory",
+    "lessons": [
+     {
+      "id": "counting-rules-permutations-combinations",
+      "title": "Counting rules, permutations and combinations"
+     },
+     {
+      "id": "binomial-pigeonhole-inclusion-exclusion",
+      "title": "The binomial theorem, pigeonhole principle and inclusion–exclusion"
+     },
+     {
+      "id": "divisibility-primes-euclid",
+      "title": "Divisibility, primes and Euclid's algorithm"
+     },
+     {
+      "id": "modular-arithmetic-and-rsa",
+      "title": "Modular arithmetic and a toy RSA"
+     }
+    ]
+   },
+   {
+    "id": "graph-theory",
+    "title": "Graph theory",
+    "lessons": [
+     {
+      "id": "graphs-and-handshake-lemma",
+      "title": "Graphs, degrees and the handshake lemma"
+     },
+     {
+      "id": "trees-and-euler-trails",
+      "title": "Trees and Euler trails"
+     },
+     {
+      "id": "bipartite-colouring-planarity",
+      "title": "Bipartite graphs, colouring and planarity"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Verify and analyse a toy cryptosystem and an exam-scheduling graph",
+  "outline": null
+ },
+ {
+  "id": "docker-containerisation",
+  "status": "published",
+  "code": null,
+  "track": "DevOps",
+  "title": "Docker and Containerisation",
+  "subtitle": "Build, run and ship reproducible containers with Docker and Compose",
+  "summary": "Learn how containers work, write small and secure Dockerfiles, run and connect containers, describe multi-service apps with Docker Compose, handle configuration and secrets safely, and troubleshoot containers with a repeatable method.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "docker",
+   "containers",
+   "dockerfile",
+   "docker compose",
+   "images",
+   "volumes",
+   "container networking",
+   "multi-stage builds",
+   "container security",
+   "secrets",
+   "registry",
+   "devops",
+   "troubleshooting"
+  ],
+  "skills": [
+   "Explain how containers use namespaces, cgroups and layered filesystems",
+   "Write multi-stage Dockerfiles that build small, cache-friendly, non-root images",
+   "Run, inspect, configure and connect containers with volumes and networks",
+   "Describe multi-service applications with Docker Compose, healthchecks and profiles",
+   "Keep secrets out of images and pin dependencies for reproducible builds",
+   "Tag and publish images to a registry with a clear versioning strategy",
+   "Troubleshoot container failures from exit codes, logs and inspection"
+  ],
+  "prerequisites": [
+   "linux-command-line",
+   "git-and-github"
+  ],
+  "updated": "2026-12",
+  "hours": 21.5,
+  "minutes": 1292,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "why-containers",
+    "title": "Why containers",
+    "lessons": [
+     {
+      "id": "reproducible-environments",
+      "title": "The reproducible environment problem"
+     },
+     {
+      "id": "containers-vs-vms",
+      "title": "Containers versus virtual machines"
+     },
+     {
+      "id": "images-containers-registries",
+      "title": "Images, containers, registries and OCI"
+     },
+     {
+      "id": "first-docker-run",
+      "title": "Installing Docker safely and your first docker run"
+     }
+    ]
+   },
+   {
+    "id": "building-images",
+    "title": "Building images",
+    "lessons": [
+     {
+      "id": "dockerfile-instructions",
+      "title": "Dockerfile instructions that matter"
+     },
+     {
+      "id": "build-context-and-dockerignore",
+      "title": "The build context and .dockerignore"
+     },
+     {
+      "id": "layer-caching",
+      "title": "Layer caching and instruction order"
+     },
+     {
+      "id": "multi-stage-and-base-images",
+      "title": "Multi-stage builds and choosing a base image"
+     }
+    ]
+   },
+   {
+    "id": "running-containers",
+    "title": "Running and managing containers",
+    "lessons": [
+     {
+      "id": "container-lifecycle",
+      "title": "Lifecycle, logs, exec and inspect"
+     },
+     {
+      "id": "configuration-and-environment",
+      "title": "Configuring containers from the environment"
+     },
+     {
+      "id": "volumes-and-bind-mounts",
+      "title": "Volumes, bind mounts and persistent data"
+     },
+     {
+      "id": "container-networking",
+      "title": "Container networking and port publishing"
+     }
+    ]
+   },
+   {
+    "id": "docker-compose",
+    "title": "Multi-container apps with Docker Compose",
+    "lessons": [
+     {
+      "id": "compose-fundamentals",
+      "title": "Compose fundamentals: services, networks and volumes"
+     },
+     {
+      "id": "healthchecks-and-startup-order",
+      "title": "Healthchecks and reliable start-up order"
+     },
+     {
+      "id": "dev-and-prod-overrides",
+      "title": "Development and production overrides"
+     },
+     {
+      "id": "secrets-config-and-dependencies",
+      "title": "Secrets, configuration and dependency pinning"
+     }
+    ]
+   },
+   {
+    "id": "production-and-troubleshooting",
+    "title": "Production-minded containers and troubleshooting",
+    "lessons": [
+     {
+      "id": "container-security",
+      "title": "Container security: least privilege by default"
+     },
+     {
+      "id": "health-restarts-and-resources",
+      "title": "Healthchecks, restart policies and resource limits"
+     },
+     {
+      "id": "publishing-to-a-registry",
+      "title": "Tagging and publishing images to a registry"
+     },
+     {
+      "id": "troubleshooting-and-cleanup",
+      "title": "A troubleshooting method and safe cleanup"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Containerise a multi-service orders platform",
+  "outline": null
+ },
+ {
   "id": "educational-app-usability-testing",
   "status": "published",
   "code": "DFA-0787",
@@ -4199,6 +5541,305 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "explaining-concepts-with-examples",
+  "status": "published",
+  "code": "DFA-0771",
+  "track": "Teaching & Facilitation",
+  "title": "Explaining Concepts with Examples",
+  "subtitle": "Make ideas land with well-chosen examples, analogies and models",
+  "summary": "Learn to explain a concept so that a newcomer can actually use it: find its core, choose examples and non-examples, build analogies with stated limits, write worked examples, and check understanding with explain-back.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "explaining",
+   "examples",
+   "analogies",
+   "worked examples",
+   "cognitive load",
+   "scaffolding",
+   "misconceptions",
+   "peer mentoring",
+   "teaching"
+  ],
+  "skills": [
+   "Analyse a concept into its essential and incidental features",
+   "Plan explanations that build on learners' prior knowledge and respect working memory",
+   "Build example sets with non-examples and near misses",
+   "Use analogies with stated limits and move from concrete to abstract",
+   "Write worked examples and faded completion problems, and model expert thinking aloud",
+   "Check understanding with explain-back and repair misconceptions your explanation caused"
+  ],
+  "prerequisites": [],
+  "updated": "2026-12",
+  "hours": 6.5,
+  "minutes": 376,
+  "lessons": 12,
+  "modules": [
+   {
+    "id": "how-explanations-work",
+    "title": "How explanations work",
+    "lessons": [
+     {
+      "id": "what-makes-explanations-land",
+      "title": "What makes an explanation land"
+     },
+     {
+      "id": "finding-the-core",
+      "title": "Finding the core of a concept"
+     },
+     {
+      "id": "cognitive-load-in-explanations",
+      "title": "Cognitive load in explanations"
+     }
+    ]
+   },
+   {
+    "id": "examples-and-analogies",
+    "title": "Examples, non-examples and analogies",
+    "lessons": [
+     {
+      "id": "examples-non-examples-near-misses",
+      "title": "Choosing examples, non-examples and near misses"
+     },
+     {
+      "id": "analogies-and-where-they-break",
+      "title": "Analogies and where they break"
+     },
+     {
+      "id": "concrete-to-abstract",
+      "title": "Moving from concrete to abstract"
+     }
+    ]
+   },
+   {
+    "id": "worked-examples-and-scaffolding",
+    "title": "Worked examples and scaffolding",
+    "lessons": [
+     {
+      "id": "why-worked-examples-help",
+      "title": "Why worked examples help novices"
+     },
+     {
+      "id": "fading-and-completion-problems",
+      "title": "Fading and completion problems"
+     },
+     {
+      "id": "thinking-aloud",
+      "title": "Modelling expert thinking aloud"
+     }
+    ]
+   },
+   {
+    "id": "checking-and-repairing-understanding",
+    "title": "Checking and repairing understanding",
+    "lessons": [
+     {
+      "id": "asking-learners-to-explain-back",
+      "title": "Asking learners to explain back"
+     },
+     {
+      "id": "repairing-misconceptions",
+      "title": "Diagnosing and repairing misconceptions"
+     },
+     {
+      "id": "course-summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "An explanation pack for a concept from your field",
+  "outline": null
+ },
+ {
+  "id": "facilitator-training-program-design",
+  "status": "published",
+  "code": "DFA-0779",
+  "track": "Teaching & Facilitation",
+  "title": "Facilitator Training Program Design",
+  "subtitle": "Design programmes that turn volunteers and experts into facilitators",
+  "summary": "Design, run and evaluate a programme that trains other people to facilitate: from needs analysis and a competency framework, through microteaching, observation and coaching, to readiness sign-off, ongoing support and evaluation across Kirkpatrick's four levels.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "facilitator training",
+   "train the trainer",
+   "competency framework",
+   "backward design",
+   "microteaching",
+   "observation and coaching",
+   "safeguarding",
+   "programme evaluation",
+   "Kirkpatrick",
+   "communities of practice"
+  ],
+  "skills": [
+   "Conduct a training needs analysis for a facilitator programme",
+   "Build a competency framework with observable behavioural indicators and levels",
+   "Design a facilitator training programme with backward design",
+   "Teach facilitation through modelling, microteaching, deliberate practice and rehearsal",
+   "Observe trainee facilitators with low-inference tools and coach them",
+   "Make and document fair readiness and sign-off decisions",
+   "Evaluate a training programme across reaction, learning, behaviour and results"
+  ],
+  "prerequisites": [
+   "running-a-beginner-workshop",
+   "inclusive-group-learning"
+  ],
+  "updated": "2026-12",
+  "hours": 19,
+  "minutes": 1129,
+  "lessons": 24,
+  "modules": [
+   {
+    "id": "needs-and-competencies",
+    "title": "Needs analysis and a facilitator competency framework",
+    "lessons": [
+     {
+      "id": "training-needs-analysis",
+      "title": "Starting with a training needs analysis"
+     },
+     {
+      "id": "competency-framework",
+      "title": "Building a facilitator competency framework"
+     },
+     {
+      "id": "levels-and-uses",
+      "title": "Levels, scope and putting the framework to work"
+     }
+    ]
+   },
+   {
+    "id": "outcomes-and-structure",
+    "title": "Outcomes and programme structure",
+    "lessons": [
+     {
+      "id": "backward-design",
+      "title": "Backward design for facilitator training"
+     },
+     {
+      "id": "outcomes-and-evidence",
+      "title": "Writing outcomes and planning the evidence"
+     },
+     {
+      "id": "programme-map",
+      "title": "Mapping the programme: sequence, spacing and format"
+     }
+    ]
+   },
+   {
+    "id": "teaching-facilitation-skills",
+    "title": "Teaching facilitation skills",
+    "lessons": [
+     {
+      "id": "modelling-with-commentary",
+      "title": "Modelling with commentary"
+     },
+     {
+      "id": "microteaching",
+      "title": "Microteaching and structured peer feedback"
+     },
+     {
+      "id": "deliberate-practice-and-rehearsal",
+      "title": "Deliberate practice and rehearsing difficult moments"
+     }
+    ]
+   },
+   {
+    "id": "observation-and-coaching",
+    "title": "Observation and coaching for trainee facilitators",
+    "lessons": [
+     {
+      "id": "observation-tools",
+      "title": "Observation tools: low-inference notes and look-fors"
+     },
+     {
+      "id": "coaching-cycles",
+      "title": "Running coaching cycles"
+     },
+     {
+      "id": "feedback-for-trainees",
+      "title": "Feedback that changes facilitation"
+     }
+    ]
+   },
+   {
+    "id": "safety-boundaries-inclusion",
+    "title": "Training facilitators on safety, boundaries and inclusion",
+    "lessons": [
+     {
+      "id": "conduct-and-escalation",
+      "title": "Codes of conduct, enforcement and escalation routes"
+     },
+     {
+      "id": "safeguarding-and-boundaries",
+      "title": "Safeguarding responsibilities and professional boundaries"
+     },
+     {
+      "id": "inclusive-facilitation",
+      "title": "Building inclusive facilitation into the programme"
+     }
+    ]
+   },
+   {
+    "id": "assessing-readiness",
+    "title": "Assessing readiness",
+    "lessons": [
+     {
+      "id": "readiness-criteria",
+      "title": "Readiness criteria and observed practice"
+     },
+     {
+      "id": "sign-off-decisions",
+      "title": "Making sign-off decisions"
+     },
+     {
+      "id": "not-yet-ready",
+      "title": "Supporting trainees who are not yet ready"
+     }
+    ]
+   },
+   {
+    "id": "ongoing-support",
+    "title": "Ongoing support after sign-off",
+    "lessons": [
+     {
+      "id": "shadowing-and-co-facilitation",
+      "title": "Shadowing and co-facilitation"
+     },
+     {
+      "id": "communities-of-practice",
+      "title": "Communities of practice"
+     },
+     {
+      "id": "refreshers",
+      "title": "Refreshers and keeping skills current"
+     }
+    ]
+   },
+   {
+    "id": "evaluating-the-programme",
+    "title": "Evaluating and improving the programme",
+    "lessons": [
+     {
+      "id": "kirkpatricks-four-levels",
+      "title": "Kirkpatrick's four levels, used critically"
+     },
+     {
+      "id": "collecting-data-and-iterating",
+      "title": "Collecting evaluation data and iterating the programme"
+     },
+     {
+      "id": "summary-and-next-steps",
+      "title": "Iterating the programme: course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Design and pilot a facilitator training programme",
+  "outline": null
+ },
+ {
   "id": "feedback-that-improves-learning",
   "status": "published",
   "code": "DFA-0755",
@@ -4353,6 +5994,313 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "firebase-app-development",
+  "status": "published",
+  "code": null,
+  "track": "Backend & Cloud",
+  "title": "Firebase Application Development",
+  "subtitle": "Build secure, real-time web apps on Firebase, tested locally",
+  "summary": "Build web apps on Firebase with the modular JavaScript SDK: Authentication and custom claims, Firestore data modelling, Security Rules you can test, Cloud Functions, Cloud Storage and Hosting, all runnable for free on the Local Emulator Suite.",
+  "school": "programming",
+  "level": "intermediate",
+  "tags": [
+   "firebase",
+   "firestore",
+   "security rules",
+   "firebase authentication",
+   "custom claims",
+   "cloud functions",
+   "cloud storage",
+   "emulator suite",
+   "app check",
+   "nosql",
+   "backend",
+   "javascript"
+  ],
+  "skills": [
+   "Set up Firebase web apps with the modular SDK and the Local Emulator Suite",
+   "Implement sign-in, verify ID tokens on servers and manage roles with custom claims",
+   "Model Firestore data within its limits, indexes and billing",
+   "Write Firestore and Storage Security Rules that authorise and validate data",
+   "Test Security Rules with @firebase/rules-unit-testing",
+   "Build idempotent Cloud Functions triggers, callables and HTTP functions with managed secrets",
+   "Plan environments, costs and user-data deletion for a Firebase project"
+  ],
+  "prerequisites": [
+   "javascript-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 18.5,
+  "minutes": 1106,
+  "lessons": 19,
+  "modules": [
+   {
+    "id": "platform-and-setup",
+    "title": "Platform and setup",
+    "lessons": [
+     {
+      "id": "what-firebase-provides",
+      "title": "What Firebase provides and when it fits"
+     },
+     {
+      "id": "projects-config-and-trust",
+      "title": "Projects, the web config and what protects data"
+     },
+     {
+      "id": "emulators-and-the-modular-sdk",
+      "title": "The Local Emulator Suite and the modular SDK"
+     }
+    ]
+   },
+   {
+    "id": "authentication",
+    "title": "Authentication and identity",
+    "lessons": [
+     {
+      "id": "sign-in-and-auth-state",
+      "title": "Sign-in flows and auth state"
+     },
+     {
+      "id": "id-tokens-on-the-server",
+      "title": "ID tokens and server-side verification"
+     },
+     {
+      "id": "custom-claims-and-roles",
+      "title": "Custom claims and role-based access"
+     },
+     {
+      "id": "account-security-and-app-check",
+      "title": "Account security and App Check"
+     }
+    ]
+   },
+   {
+    "id": "firestore-data-modelling",
+    "title": "Firestore data modelling",
+    "lessons": [
+     {
+      "id": "documents-and-collections",
+      "title": "Documents, collections and limits"
+     },
+     {
+      "id": "queries-and-indexes",
+      "title": "Queries and indexes"
+     },
+     {
+      "id": "denormalisation-and-atomic-writes",
+      "title": "Denormalisation, batches and transactions"
+     },
+     {
+      "id": "realtime-offline-and-cost",
+      "title": "Real-time listeners, offline data and cost"
+     }
+    ]
+   },
+   {
+    "id": "security-rules",
+    "title": "Security Rules",
+    "lessons": [
+     {
+      "id": "rules-language",
+      "title": "The Security Rules language"
+     },
+     {
+      "id": "authorization-patterns",
+      "title": "Authorisation patterns: owners, claims and memberships"
+     },
+     {
+      "id": "validating-data-in-rules",
+      "title": "Validating data, and why rules aren't filters"
+     },
+     {
+      "id": "testing-rules-with-the-emulator",
+      "title": "Testing rules with the emulator"
+     }
+    ]
+   },
+   {
+    "id": "server-storage-deployment",
+    "title": "Server code, storage and deployment",
+    "lessons": [
+     {
+      "id": "cloud-functions",
+      "title": "Cloud Functions: triggers, callables and HTTP"
+     },
+     {
+      "id": "secrets-and-configuration",
+      "title": "Secrets and configuration for functions"
+     },
+     {
+      "id": "cloud-storage-and-storage-rules",
+      "title": "Cloud Storage and Storage Rules"
+     },
+     {
+      "id": "hosting-environments-cost-privacy",
+      "title": "Hosting, environments, cost and privacy"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Team task board on Firebase",
+  "outline": null
+ },
+ {
+  "id": "game-design-gameplay-programming",
+  "status": "published",
+  "code": null,
+  "track": "Game Development",
+  "title": "Game Design and Gameplay Programming",
+  "subtitle": "Design play that feels good, then build it so it stays tunable",
+  "summary": "Learn the design side and the code side of gameplay together: core loops, game feel, balancing tables, level and HUD design, accessibility, playtesting, and the architecture that keeps a game tunable, deterministic and debuggable.",
+  "school": "creative",
+  "level": "intermediate",
+  "tags": [
+   "game design",
+   "gameplay programming",
+   "core loop",
+   "game feel",
+   "balancing",
+   "level design",
+   "accessibility",
+   "playtesting",
+   "state machine",
+   "fixed timestep",
+   "input buffering",
+   "event bus",
+   "object pooling",
+   "debugging",
+   "javascript"
+  ],
+  "skills": [
+   "Define core loops, mechanics and player-experience goals for a game",
+   "Add tunable feedback and game feel that respects accessibility settings",
+   "Balance progression and difficulty with validated tuning tables",
+   "Design levels, HUDs and menus that teach and stay readable",
+   "Structure gameplay code with fixed timesteps, state machines, event buses and components",
+   "Measure performance against a frame budget and debug with seeded replays",
+   "Plan and run playtests and collect ethical, local-only telemetry"
+  ],
+  "prerequisites": [
+   "javascript-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 16.5,
+  "minutes": 988,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "designing-play",
+    "title": "Designing play",
+    "lessons": [
+     {
+      "id": "core-loops-and-mechanics",
+      "title": "Core loops and mechanics"
+     },
+     {
+      "id": "player-experience-goals",
+      "title": "Player-experience goals and design pillars"
+     },
+     {
+      "id": "prototyping-to-answer-questions",
+      "title": "Prototyping to answer questions"
+     }
+    ]
+   },
+   {
+    "id": "feedback-and-game-feel",
+    "title": "Feedback and game feel",
+    "lessons": [
+     {
+      "id": "feedback-channels",
+      "title": "Feedback channels and readable responses"
+     },
+     {
+      "id": "tunable-juice",
+      "title": "Tunable juice: shake, hit-stop and easing"
+     },
+     {
+      "id": "input-buffering-and-coyote-time",
+      "title": "Input buffering and coyote time"
+     }
+    ]
+   },
+   {
+    "id": "balance-and-difficulty",
+    "title": "Balancing, progression and difficulty",
+    "lessons": [
+     {
+      "id": "tuning-tables",
+      "title": "Tuning tables and data-driven balance"
+     },
+     {
+      "id": "progression-and-rewards",
+      "title": "Progression curves and weighted rewards"
+     },
+     {
+      "id": "difficulty-and-assist",
+      "title": "Difficulty, adaptation and assist options"
+     }
+    ]
+   },
+   {
+    "id": "levels-ux-accessibility",
+    "title": "Levels, interfaces and accessibility",
+    "lessons": [
+     {
+      "id": "level-design-principles",
+      "title": "Level design: pacing, teaching and gating"
+     },
+     {
+      "id": "hud-and-menu-ux",
+      "title": "HUD and menu UX"
+     },
+     {
+      "id": "accessibility-in-games",
+      "title": "Accessibility principles for games"
+     }
+    ]
+   },
+   {
+    "id": "gameplay-architecture",
+    "title": "Gameplay architecture",
+    "lessons": [
+     {
+      "id": "fixed-timestep-and-determinism",
+      "title": "Fixed timesteps, accumulators and determinism"
+     },
+     {
+      "id": "state-machines",
+      "title": "Finite state machines and pushdown states"
+     },
+     {
+      "id": "events-components-and-data",
+      "title": "Event buses, components and data-driven design"
+     }
+    ]
+   },
+   {
+    "id": "performance-debugging-playtesting",
+    "title": "Performance, debugging and playtesting",
+    "lessons": [
+     {
+      "id": "performance-budgets",
+      "title": "Performance budgets, pooling and broad-phase collision"
+     },
+     {
+      "id": "debugging-gameplay",
+      "title": "Debugging gameplay: overlays, seeds, replays and bisecting"
+     },
+     {
+      "id": "playtesting-and-telemetry",
+      "title": "Playtesting, ethical telemetry and your capstone"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Lantern Drift: a tunable, accessible arena game",
+  "outline": null
+ },
+ {
   "id": "git-and-github",
   "status": "published",
   "code": null,
@@ -4481,6 +6429,158 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Version-controlled recipe site, published with GitHub Pages",
+  "outline": null
+ },
+ {
+  "id": "godot-game-development",
+  "status": "published",
+  "code": null,
+  "track": "Game Development",
+  "title": "Godot Game Development",
+  "subtitle": "Build complete 2D games with Godot 4.8 and GDScript",
+  "summary": "Learn Godot 4.8 the way you will use it: nodes and scenes, the game loop, input actions, physics bodies, animation, signals, UI, saving, tile-based levels, accessibility, debugging and export, ending with a 2D game of your own.",
+  "school": "creative",
+  "level": "beginner",
+  "tags": [
+   "godot",
+   "gdscript",
+   "game development",
+   "2d games",
+   "scenes",
+   "signals",
+   "tilemaplayer",
+   "game ui",
+   "game accessibility",
+   "export"
+  ],
+  "skills": [
+   "Structure a Godot 4.8 game from nodes, scenes and instances",
+   "Script gameplay in GDScript using the node lifecycle, _process and _physics_process",
+   "Handle input with the Input Map, InputEvent and runtime remapping",
+   "Build movement, collision and detection with CharacterBody2D, Area2D, layers, masks and RayCast2D",
+   "Animate with AnimatedSprite2D, AnimationPlayer, AnimationTree and Tween",
+   "Manage state, scenes and saved data with signals, Resources, autoloads, ConfigFile and JSON",
+   "Build accessible, navigable menus and HUDs with Control nodes and themes",
+   "Debug, profile and export a Godot project for desktop and the Web"
+  ],
+  "prerequisites": [
+   "programming-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 15.5,
+  "minutes": 942,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "editor-nodes-and-scenes",
+    "title": "The editor, nodes and scenes",
+    "lessons": [
+     {
+      "id": "editor-and-project-setup",
+      "title": "The Godot editor and project setup"
+     },
+     {
+      "id": "nodes-scenes-and-instancing",
+      "title": "Nodes, scenes and instancing"
+     },
+     {
+      "id": "scene-tree-and-node-lifecycle",
+      "title": "The SceneTree and the node lifecycle"
+     }
+    ]
+   },
+   {
+    "id": "gdscript-loop-and-input",
+    "title": "GDScript, the game loop and input",
+    "lessons": [
+     {
+      "id": "gdscript-for-gameplay",
+      "title": "GDScript essentials for gameplay code"
+     },
+     {
+      "id": "process-physics-and-delta",
+      "title": "The game loop: _process, _physics_process and delta"
+     },
+     {
+      "id": "input-actions-and-events",
+      "title": "Input actions, events and remapping"
+     }
+    ]
+   },
+   {
+    "id": "movement-collision-animation",
+    "title": "Movement, collision and animation",
+    "lessons": [
+     {
+      "id": "characterbody2d-movement",
+      "title": "Moving characters with CharacterBody2D"
+     },
+     {
+      "id": "areas-layers-and-raycasts",
+      "title": "Areas, collision layers and ray casts"
+     },
+     {
+      "id": "animation-in-godot",
+      "title": "Animation: sprites, AnimationPlayer, AnimationTree and Tween"
+     }
+    ]
+   },
+   {
+    "id": "signals-state-and-scenes",
+    "title": "Signals, state and scene flow",
+    "lessons": [
+     {
+      "id": "signals-and-custom-signals",
+      "title": "Signals and custom signals"
+     },
+     {
+      "id": "state-machines-and-resources",
+      "title": "State machines and custom Resources"
+     },
+     {
+      "id": "scene-management-and-autoloads",
+      "title": "Scene changes, autoloads and passing data"
+     }
+    ]
+   },
+   {
+    "id": "ui-saving-and-levels",
+    "title": "Interfaces, saving and levels",
+    "lessons": [
+     {
+      "id": "control-nodes-hud-and-menus",
+      "title": "Control nodes, HUDs and pause menus"
+     },
+     {
+      "id": "saving-settings-and-progress",
+      "title": "Saving settings and progress"
+     },
+     {
+      "id": "tilemaplayer-level-design",
+      "title": "Building levels with TileMapLayer"
+     }
+    ]
+   },
+   {
+    "id": "polish-debug-and-ship",
+    "title": "Accessibility, debugging and shipping",
+    "lessons": [
+     {
+      "id": "accessibility-in-godot",
+      "title": "Accessibility options in Godot"
+     },
+     {
+      "id": "debugging-and-performance",
+      "title": "Debugging and performance tools"
+     },
+     {
+      "id": "exporting-and-next-steps",
+      "title": "Exporting your game and planning the capstone"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Beacon Run: a three-level 2D platformer",
   "outline": null
  },
  {
@@ -5004,6 +7104,155 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Build and publish an accessible personal profile page",
+  "outline": null
+ },
+ {
+  "id": "inclusive-group-learning",
+  "status": "published",
+  "code": "DFA-0777",
+  "track": "Teaching & Facilitation",
+  "title": "Inclusive Group Learning",
+  "subtitle": "Design and run group sessions where every learner can take part",
+  "summary": "Learn practical ways to make group learning work for everyone: design with Universal Design for Learning, communicate inclusively, structure equitable participation, respond well when someone is excluded or harmed, and audit your own practice with evidence.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "inclusion",
+   "universal design for learning",
+   "accessibility",
+   "inclusive communication",
+   "equitable participation",
+   "group work",
+   "community agreements",
+   "facilitation",
+   "learner voice"
+  ],
+  "skills": [
+   "Explain inclusion, belonging, equality and equity in practical teaching terms",
+   "Apply the three UDL principles to redesign a session plan",
+   "Communicate in plain language and produce accessible session materials",
+   "Structure turn-taking, roles and groups so that participation is equitable",
+   "Respond to harmful or exclusionary remarks and repair after mistakes",
+   "Audit a session using participation data and anonymous learner voice"
+  ],
+  "prerequisites": [
+   "running-a-beginner-workshop"
+  ],
+  "updated": "2026-12",
+  "hours": 9.5,
+  "minutes": 565,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "what-inclusion-means",
+    "title": "What inclusion means",
+    "lessons": [
+     {
+      "id": "inclusion-and-belonging",
+      "title": "Inclusion, participation and belonging"
+     },
+     {
+      "id": "equality-and-equity",
+      "title": "Equality, equity and fairness"
+     },
+     {
+      "id": "assumptions-and-defaults",
+      "title": "Assumptions and the default learner"
+     }
+    ]
+   },
+   {
+    "id": "udl-in-practice",
+    "title": "Universal Design for Learning in practice",
+    "lessons": [
+     {
+      "id": "udl-framework",
+      "title": "The UDL framework: three principles"
+     },
+     {
+      "id": "udl-planning-a-session",
+      "title": "Applying UDL to a session plan"
+     },
+     {
+      "id": "choice-without-overload",
+      "title": "Options without overload, and UDL in assessment"
+     }
+    ]
+   },
+   {
+    "id": "inclusive-communication",
+    "title": "Inclusive communication",
+    "lessons": [
+     {
+      "id": "plain-language-international-groups",
+      "title": "Plain language for international and second-language groups"
+     },
+     {
+      "id": "names-and-pronouns",
+      "title": "Names, pronouns and how you address the group"
+     },
+     {
+      "id": "accessible-materials",
+      "title": "Accessible materials"
+     }
+    ]
+   },
+   {
+    "id": "equitable-participation",
+    "title": "Group dynamics and equitable participation",
+    "lessons": [
+     {
+      "id": "structured-participation",
+      "title": "Structures that share the floor"
+     },
+     {
+      "id": "status-and-roles",
+      "title": "Status, roles and multiple-ability tasks"
+     },
+     {
+      "id": "forming-groups",
+      "title": "Forming groups deliberately"
+     }
+    ]
+   },
+   {
+    "id": "responding-to-harm",
+    "title": "Responding to exclusion and harm",
+    "lessons": [
+     {
+      "id": "community-agreements",
+      "title": "Building community agreements with learners"
+     },
+     {
+      "id": "responding-in-the-moment",
+      "title": "Responding to harmful remarks in the moment"
+     },
+     {
+      "id": "repair-after-mistakes",
+      "title": "Repair after harm, including your own mistakes"
+     }
+    ]
+   },
+   {
+    "id": "auditing-and-improving",
+    "title": "Auditing and improving your practice",
+    "lessons": [
+     {
+      "id": "auditing-your-practice",
+      "title": "Auditing a session and tracking participation"
+     },
+     {
+      "id": "learner-voice-and-assessment-bias",
+      "title": "Learner voice, bias in assessment and continuous improvement"
+     },
+     {
+      "id": "course-summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Inclusion audit and redesign of a group session",
   "outline": null
  },
  {
@@ -6035,6 +8284,192 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "lead-a-project-based-learning-session",
+  "status": "published",
+  "code": "DFA-0780",
+  "track": "Teaching & Facilitation",
+  "title": "Lead a Project Based Learning Session",
+  "subtitle": "Plan, facilitate and evaluate a complete project-based session",
+  "summary": "Design a project around a driving question and an authentic product, plan its milestones, scaffolds and risks, launch it, coach teams through inquiry and critique, host a public showing, and evaluate what learners actually learned.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "project-based learning",
+   "PBL",
+   "driving question",
+   "facilitation",
+   "critique and revision",
+   "rubrics",
+   "team learning",
+   "evaluation",
+   "teaching"
+  ],
+  "skills": [
+   "Design a project around a driving question, an authentic product and explicit learning goals",
+   "Plan milestones, point-of-need scaffolds and a risk assessment for a project",
+   "Launch a project with an entry event, a need-to-know list and team agreements",
+   "Coach project teams through inquiry, including stuck and conflicted teams",
+   "Assess team projects fairly with checkpoints, critique protocols, rubrics and individual evidence",
+   "Evaluate a project-based session from evidence and redesign it"
+  ],
+  "prerequisites": [
+   "running-a-beginner-workshop",
+   "peer-instruction-techniques"
+  ],
+  "updated": "2026-12",
+  "hours": 21,
+  "minutes": 1246,
+  "lessons": 24,
+  "modules": [
+   {
+    "id": "what-pbl-is",
+    "title": "What project-based learning is",
+    "lessons": [
+     {
+      "id": "project-as-the-vehicle",
+      "title": "The project as the vehicle for learning"
+     },
+     {
+      "id": "pbl-and-its-relatives",
+      "title": "Project-based, problem-based and other relatives"
+     },
+     {
+      "id": "when-pbl-fits",
+      "title": "When project-based learning fits, and when it does not"
+     }
+    ]
+   },
+   {
+    "id": "designing-the-project",
+    "title": "Designing the project",
+    "lessons": [
+     {
+      "id": "writing-a-driving-question",
+      "title": "Writing a driving question"
+     },
+     {
+      "id": "authentic-products-and-audiences",
+      "title": "Authentic products and audiences"
+     },
+     {
+      "id": "goals-criteria-and-scope",
+      "title": "Learning goals, success criteria and scope"
+     }
+    ]
+   },
+   {
+    "id": "planning-the-project",
+    "title": "Planning the project",
+    "lessons": [
+     {
+      "id": "milestones-and-run-sheet",
+      "title": "Milestones and the project run sheet"
+     },
+     {
+      "id": "scaffolds-and-mini-lessons",
+      "title": "Scaffolds and mini-lessons at the point of need"
+     },
+     {
+      "id": "resources-and-risk-assessment",
+      "title": "Resources and risk assessment"
+     }
+    ]
+   },
+   {
+    "id": "launching-the-project",
+    "title": "Launching the project",
+    "lessons": [
+     {
+      "id": "entry-events",
+      "title": "Entry events that create a need to know"
+     },
+     {
+      "id": "need-to-know-list",
+      "title": "The need-to-know list"
+     },
+     {
+      "id": "teams-and-agreements",
+      "title": "Forming teams and writing team agreements"
+     }
+    ]
+   },
+   {
+    "id": "facilitating-inquiry",
+    "title": "Facilitating inquiry",
+    "lessons": [
+     {
+      "id": "facilitator-stance",
+      "title": "The facilitator's stance"
+     },
+     {
+      "id": "team-conferences",
+      "title": "Conferencing with teams"
+     },
+     {
+      "id": "stuck-and-conflicted-teams",
+      "title": "Stuck, stalled and conflicted teams"
+     }
+    ]
+   },
+   {
+    "id": "assessment-in-pbl",
+    "title": "Assessment in project-based learning",
+    "lessons": [
+     {
+      "id": "formative-checkpoints",
+      "title": "Formative checkpoints"
+     },
+     {
+      "id": "critique-protocols",
+      "title": "Critique protocols: kind, specific, helpful"
+     },
+     {
+      "id": "rubrics-and-individual-accountability",
+      "title": "Rubrics and individual accountability"
+     }
+    ]
+   },
+   {
+    "id": "public-product-and-reflection",
+    "title": "Public product and reflection",
+    "lessons": [
+     {
+      "id": "preparing-the-public-showing",
+      "title": "Preparing the public showing"
+     },
+     {
+      "id": "running-the-showing",
+      "title": "Running the exhibition or showing"
+     },
+     {
+      "id": "reflection",
+      "title": "Reflection that consolidates learning"
+     }
+    ]
+   },
+   {
+    "id": "evaluating-and-iterating",
+    "title": "Evaluating the session and iterating",
+    "lessons": [
+     {
+      "id": "evidence-of-learning",
+      "title": "Gathering evidence of learning"
+     },
+     {
+      "id": "feedback-and-evaluation-report",
+      "title": "Feedback, the evaluation report and redesign"
+     },
+     {
+      "id": "course-summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Plan, facilitate and evaluate a project-based learning session",
+  "outline": null
+ },
+ {
   "id": "learner-showcase-organization",
   "status": "published",
   "code": "DFA-0795",
@@ -7004,6 +9439,304 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "linear-algebra-for-computing-and-ai",
+  "status": "published",
+  "code": null,
+  "track": "Mathematics",
+  "title": "Linear Algebra for Computing and AI",
+  "subtitle": "Vectors, matrices, least squares and SVD, built up from first principles",
+  "summary": "Learn the linear algebra behind graphics, search, regression and machine learning: vectors and matrices, linear systems, projections and least squares, eigenvalues, the SVD and PCA, with proofs and Python throughout.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "linear algebra",
+   "mathematics",
+   "vectors",
+   "matrices",
+   "numpy",
+   "least squares",
+   "eigenvalues",
+   "svd",
+   "pca",
+   "machine learning",
+   "python"
+  ],
+  "skills": [
+   "Compute with vectors and matrices by hand and in NumPy",
+   "Solve linear systems with Gaussian elimination and describe their solution sets",
+   "Use rank, null space, bases and determinants to reason about linear maps",
+   "Fit models by least squares using projections, the normal equations and QR",
+   "Compute and interpret eigenvalues, eigenvectors and matrix powers",
+   "Apply the SVD and PCA to compress and analyse data"
+  ],
+  "prerequisites": [
+   "python-for-beginners"
+  ],
+  "updated": "2026-12",
+  "hours": 12.5,
+  "minutes": 764,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "vectors",
+    "title": "Vectors",
+    "lessons": [
+     {
+      "id": "vectors-as-data",
+      "title": "Vectors as data"
+     },
+     {
+      "id": "dot-products-norms-angles",
+      "title": "Dot products, norms and angles"
+     },
+     {
+      "id": "linear-combinations-span-independence",
+      "title": "Linear combinations, span and independence"
+     }
+    ]
+   },
+   {
+    "id": "matrices-and-linear-maps",
+    "title": "Matrices and linear maps",
+    "lessons": [
+     {
+      "id": "matrix-vector-products",
+      "title": "Matrix–vector products"
+     },
+     {
+      "id": "matrix-multiplication-composition",
+      "title": "Matrix multiplication as composition"
+     },
+     {
+      "id": "transpose-identity-inverse",
+      "title": "Transpose, identity and inverse"
+     },
+     {
+      "id": "geometric-transformations",
+      "title": "Geometric transformations"
+     }
+    ]
+   },
+   {
+    "id": "linear-systems",
+    "title": "Linear systems",
+    "lessons": [
+     {
+      "id": "gaussian-elimination",
+      "title": "Gaussian elimination"
+     },
+     {
+      "id": "rank-null-space-solution-sets",
+      "title": "Rank, null space and solution sets"
+     },
+     {
+      "id": "determinants",
+      "title": "Determinants"
+     }
+    ]
+   },
+   {
+    "id": "bases-orthogonality-least-squares",
+    "title": "Bases, orthogonality and least squares",
+    "lessons": [
+     {
+      "id": "basis-dimension-coordinates",
+      "title": "Basis, dimension and coordinates"
+     },
+     {
+      "id": "orthogonal-projections",
+      "title": "Orthogonal projections"
+     },
+     {
+      "id": "least-squares-linear-regression",
+      "title": "Least squares and linear regression"
+     },
+     {
+      "id": "gram-schmidt-and-qr",
+      "title": "Gram–Schmidt and QR"
+     }
+    ]
+   },
+   {
+    "id": "eigenvalues-and-decompositions",
+    "title": "Eigenvalues and decompositions",
+    "lessons": [
+     {
+      "id": "eigenvalues-and-eigenvectors",
+      "title": "Eigenvalues and eigenvectors"
+     },
+     {
+      "id": "diagonalisation-and-markov-chains",
+      "title": "Diagonalisation, matrix powers and Markov chains"
+     },
+     {
+      "id": "symmetric-matrices-spectral-theorem",
+      "title": "Symmetric matrices and the spectral theorem"
+     },
+     {
+      "id": "svd-and-pca",
+      "title": "The SVD and principal component analysis"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Compress, analyse and model a dataset with the SVD, PCA and least squares",
+  "outline": null
+ },
+ {
+  "id": "linux-command-line",
+  "status": "published",
+  "code": null,
+  "track": "DevOps",
+  "title": "Linux and Command-Line Engineering",
+  "subtitle": "Work confidently and safely in the shell, then automate it",
+  "summary": "Learn to navigate a Unix-like system, process text with pipelines, manage permissions and processes, write robust shell scripts, and troubleshoot environments, services and networks from the command line.",
+  "school": "cs",
+  "level": "beginner",
+  "tags": [
+   "linux",
+   "command line",
+   "bash",
+   "shell scripting",
+   "terminal",
+   "permissions",
+   "processes",
+   "pipelines",
+   "grep",
+   "awk",
+   "environment variables",
+   "troubleshooting",
+   "devops"
+  ],
+  "skills": [
+   "Navigate and manage files on Unix-like systems safely",
+   "Build text-processing pipelines with grep, sed, awk, sort and find",
+   "Diagnose and fix permission, ownership and process problems",
+   "Write robust, idempotent bash scripts with argument parsing and exit codes",
+   "Set up reproducible development environments and keep secrets out of history and Git",
+   "Troubleshoot services, logs and network connections from the command line"
+  ],
+  "prerequisites": [],
+  "updated": "2026-12",
+  "hours": 18,
+  "minutes": 1068,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "shell-and-filesystem",
+    "title": "The shell and the filesystem",
+    "lessons": [
+     {
+      "id": "terminal-shell-kernel",
+      "title": "Terminals, shells and the kernel"
+     },
+     {
+      "id": "paths-and-navigation",
+      "title": "Paths, navigation and the filesystem hierarchy"
+     },
+     {
+      "id": "files-safely",
+      "title": "Working with files safely: copy, move, delete and globbing"
+     },
+     {
+      "id": "getting-help",
+      "title": "Getting help: man pages, --help and command types"
+     }
+    ]
+   },
+   {
+    "id": "text-and-pipelines",
+    "title": "Text, streams and pipelines",
+    "lessons": [
+     {
+      "id": "streams-and-redirection",
+      "title": "Standard streams and redirection"
+     },
+     {
+      "id": "pipes-and-filters",
+      "title": "Pipes and filters: sort, uniq, cut, wc, head and tail"
+     },
+     {
+      "id": "grep-sed-awk",
+      "title": "Searching and transforming text with grep, sed and awk"
+     },
+     {
+      "id": "find-and-xargs",
+      "title": "Finding files and acting on them safely: find and xargs"
+     }
+    ]
+   },
+   {
+    "id": "users-permissions-processes",
+    "title": "Users, permissions and processes",
+    "lessons": [
+     {
+      "id": "users-groups-sudo",
+      "title": "Users, groups and least privilege"
+     },
+     {
+      "id": "file-permissions-umask",
+      "title": "File permissions, chmod and the umask"
+     },
+     {
+      "id": "processes-and-signals",
+      "title": "Processes, jobs and signals"
+     },
+     {
+      "id": "exit-codes-and-chaining",
+      "title": "Exit codes and chaining commands"
+     }
+    ]
+   },
+   {
+    "id": "shell-scripting",
+    "title": "Shell scripting for automation",
+    "lessons": [
+     {
+      "id": "scripts-variables-quoting",
+      "title": "Scripts, variables and quoting"
+     },
+     {
+      "id": "conditionals-and-loops",
+      "title": "Conditionals, tests and loops"
+     },
+     {
+      "id": "functions-and-arguments",
+      "title": "Functions, arguments and getopts"
+     },
+     {
+      "id": "strict-mode-and-idempotency",
+      "title": "Strict mode, cleanup and idempotent scripts"
+     }
+    ]
+   },
+   {
+    "id": "systems-and-troubleshooting",
+    "title": "Environments, services and troubleshooting",
+    "lessons": [
+     {
+      "id": "environment-and-path",
+      "title": "Environment variables, PATH and dotfiles"
+     },
+     {
+      "id": "reproducible-environments-and-secrets",
+      "title": "Reproducible development environments and secrets hygiene"
+     },
+     {
+      "id": "packages-and-services",
+      "title": "Package managers, dependency pinning and services"
+     },
+     {
+      "id": "network-troubleshooting",
+      "title": "Networking from the command line and a troubleshooting method"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "logkit: a tested log-analysis and backup toolkit",
+  "outline": null
+ },
+ {
   "id": "llm-evaluation-observability",
   "status": "published",
   "code": null,
@@ -7570,6 +10303,193 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "A two-week retrieval-based study plan, run and logged",
+  "outline": null
+ },
+ {
+  "id": "mentor-feedback-calibration",
+  "status": "published",
+  "code": "DFA-0778",
+  "track": "Teaching & Facilitation",
+  "title": "Mentor Feedback Calibration",
+  "subtitle": "Give feedback that helps, and score work the way your team does",
+  "summary": "Learn to write constructive, criteria-referenced feedback, build rubrics with anchor samples, recognise why mentors score the same work differently, and run calibration sessions that measure and improve agreement.",
+  "school": "education",
+  "level": "advanced",
+  "tags": [
+   "feedback",
+   "mentoring",
+   "calibration",
+   "rubrics",
+   "inter-rater reliability",
+   "assessment",
+   "feedback literacy",
+   "professional boundaries",
+   "quality assurance"
+  ],
+  "skills": [
+   "Write specific, criteria-referenced and forward-looking feedback",
+   "Design analytic and holistic rubrics with quality-based level descriptors",
+   "Select and annotate anchor samples for each level of a rubric",
+   "Recognise and reduce common rater effects in your own and others' judgements",
+   "Facilitate a calibration session and keep a calibration log",
+   "Calculate exact agreement, adjacent agreement and Cohen's kappa",
+   "Hold feedback conversations that build learners' feedback literacy",
+   "Maintain professional boundaries and respond appropriately to safeguarding concerns in mentoring"
+  ],
+  "prerequisites": [
+   "supporting-struggling-learners"
+  ],
+  "updated": "2026-12",
+  "hours": 18,
+  "minutes": 1081,
+  "lessons": 24,
+  "modules": [
+   {
+    "id": "what-feedback-is-for",
+    "title": "What feedback is for",
+    "lessons": [
+     {
+      "id": "feedback-grading-praise",
+      "title": "Feedback, grading and praise"
+     },
+     {
+      "id": "three-questions-four-levels",
+      "title": "Three questions and four levels"
+     },
+     {
+      "id": "feedback-that-gets-used",
+      "title": "Feedback that gets used: timing, quantity and the loop"
+     }
+    ]
+   },
+   {
+    "id": "constructive-feedback-craft",
+    "title": "Constructive feedback craft",
+    "lessons": [
+     {
+      "id": "specific-criteria-referenced-actionable",
+      "title": "Specific, criteria-referenced, actionable"
+     },
+     {
+      "id": "writing-feedforward",
+      "title": "Writing feedforward"
+     },
+     {
+      "id": "delivering-hard-messages",
+      "title": "Delivering hard messages"
+     }
+    ]
+   },
+   {
+    "id": "criteria-rubrics-anchors",
+    "title": "Criteria, rubrics and anchor examples",
+    "lessons": [
+     {
+      "id": "analytic-holistic-rubrics",
+      "title": "Analytic and holistic rubrics"
+     },
+     {
+      "id": "writing-level-descriptors",
+      "title": "Writing level descriptors that describe quality"
+     },
+     {
+      "id": "anchor-samples",
+      "title": "Anchor samples"
+     }
+    ]
+   },
+   {
+    "id": "why-mentors-disagree",
+    "title": "Why mentors disagree",
+    "lessons": [
+     {
+      "id": "severity-leniency-central-tendency",
+      "title": "Severity, leniency and central tendency"
+     },
+     {
+      "id": "halo-order-similarity",
+      "title": "Halo, order and contrast, and similarity bias"
+     },
+     {
+      "id": "rater-drift",
+      "title": "Drift over time"
+     }
+    ]
+   },
+   {
+    "id": "calibration-and-agreement",
+    "title": "Running calibration sessions and measuring agreement",
+    "lessons": [
+     {
+      "id": "calibration-protocol",
+      "title": "A calibration protocol"
+     },
+     {
+      "id": "exact-adjacent-agreement",
+      "title": "Exact and adjacent agreement"
+     },
+     {
+      "id": "cohens-kappa",
+      "title": "Cohen's kappa, conceptually"
+     }
+    ]
+   },
+   {
+    "id": "feedback-conversations",
+    "title": "Feedback conversations and feedback literacy",
+    "lessons": [
+     {
+      "id": "feedback-as-dialogue",
+      "title": "Feedback as dialogue"
+     },
+     {
+      "id": "pushback-and-emotion",
+      "title": "Handling pushback and emotion"
+     },
+     {
+      "id": "feedback-literacy",
+      "title": "Building learners' feedback literacy"
+     }
+    ]
+   },
+   {
+    "id": "boundaries-and-ethics",
+    "title": "Boundaries and ethics in mentoring",
+    "lessons": [
+     {
+      "id": "power-dual-relationships",
+      "title": "Power, dual relationships and conflicts of interest"
+     },
+     {
+      "id": "confidentiality-and-contact",
+      "title": "Confidentiality and contact boundaries"
+     },
+     {
+      "id": "safeguarding-and-wellbeing",
+      "title": "Safeguarding concerns and mentor wellbeing"
+     }
+    ]
+   },
+   {
+    "id": "calibration-programme",
+    "title": "Calibration as an ongoing programme",
+    "lessons": [
+     {
+      "id": "onboarding-and-recalibration",
+      "title": "Onboarding new mentors and recalibrating"
+     },
+     {
+      "id": "monitoring-and-quality-assurance",
+      "title": "Monitoring drift and quality-assurance sampling"
+     },
+     {
+      "id": "summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Run a calibration exercise with a mentor team",
   "outline": null
  },
  {
@@ -8475,6 +11395,621 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "online-classroom-facilitation",
+  "status": "published",
+  "code": "DFA-0776",
+  "track": "Teaching & Facilitation",
+  "title": "Online Classroom Facilitation",
+  "subtitle": "Run live, asynchronous and hybrid sessions that people take part in",
+  "summary": "Learn to plan and facilitate online learning that works: choose live, asynchronous or hybrid formats, prepare roles and run sheets, use chat, polls and breakout rooms with purpose, include everyone, and handle recording, safety and technical failure calmly.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "online teaching",
+   "facilitation",
+   "breakout rooms",
+   "hybrid learning",
+   "asynchronous learning",
+   "online accessibility",
+   "online safeguarding",
+   "engagement",
+   "run sheet"
+  ],
+  "skills": [
+   "Choose synchronous, asynchronous or hybrid formats to fit each learning activity",
+   "Plan an online session with a timed run sheet, producer cues and shared roles",
+   "Use chat, polls, reactions and annotation to make thinking visible",
+   "Design and facilitate breakout rooms with visible instructions, roles and products",
+   "Build accessible and inclusive online sessions, including cameras-optional norms",
+   "Design asynchronous discussion and video, and give remote participants equal standing in hybrid rooms",
+   "Handle recording consent, online safeguarding, disruption and technical failure"
+  ],
+  "prerequisites": [
+   "running-a-beginner-workshop"
+  ],
+  "updated": "2026-12",
+  "hours": 9.5,
+  "minutes": 566,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "what-changes-online",
+    "title": "What changes online",
+    "lessons": [
+     {
+      "id": "synchronous-asynchronous-hybrid",
+      "title": "Synchronous, asynchronous and hybrid learning"
+     },
+     {
+      "id": "building-presence-online",
+      "title": "Building presence when you cannot see the room"
+     },
+     {
+      "id": "fatigue-and-load-online",
+      "title": "Video-call fatigue and split attention"
+     }
+    ]
+   },
+   {
+    "id": "preparing-to-teach-online",
+    "title": "Preparing to teach online",
+    "lessons": [
+     {
+      "id": "platform-features-and-roles",
+      "title": "Platform features and facilitation roles"
+     },
+     {
+      "id": "tech-checks-and-access",
+      "title": "Technology checks and accessibility preparation"
+     },
+     {
+      "id": "online-run-sheet",
+      "title": "Writing an online run sheet"
+     }
+    ]
+   },
+   {
+    "id": "engagement-techniques",
+    "title": "Engagement techniques",
+    "lessons": [
+     {
+      "id": "chat-as-a-teaching-tool",
+      "title": "Chat as a teaching tool"
+     },
+     {
+      "id": "polls-reactions-annotation",
+      "title": "Polls, reactions and annotation"
+     },
+     {
+      "id": "cameras-and-inclusive-communication",
+      "title": "Cameras-optional norms and inclusive communication online"
+     }
+    ]
+   },
+   {
+    "id": "discussion-and-breakout-rooms",
+    "title": "Discussion and breakout rooms",
+    "lessons": [
+     {
+      "id": "whole-group-discussion-online",
+      "title": "Whole-group discussion online"
+     },
+     {
+      "id": "designing-breakout-rooms",
+      "title": "Designing breakout rooms"
+     },
+     {
+      "id": "running-and-debriefing-breakouts",
+      "title": "Running and debriefing breakout rooms"
+     }
+    ]
+   },
+   {
+    "id": "asynchronous-and-hybrid-learning",
+    "title": "Asynchronous and hybrid learning",
+    "lessons": [
+     {
+      "id": "designing-discussion-forums",
+      "title": "Designing asynchronous discussion forums"
+     },
+     {
+      "id": "asynchronous-video-and-tasks",
+      "title": "Asynchronous video and tasks"
+     },
+     {
+      "id": "hybrid-equity",
+      "title": "Hybrid sessions: making remote participants first-class"
+     }
+    ]
+   },
+   {
+    "id": "safety-privacy-and-troubleshooting",
+    "title": "Safety, privacy and troubleshooting",
+    "lessons": [
+     {
+      "id": "recording-privacy-and-safeguarding",
+      "title": "Recording consent, privacy and online safeguarding"
+     },
+     {
+      "id": "disruption-and-failure-playbook",
+      "title": "Disruption and technical failure: a playbook"
+     },
+     {
+      "id": "course-summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Design, facilitate and evaluate a live online session with an asynchronous follow-up",
+  "outline": null
+ },
+ {
+  "id": "open-source-collaboration",
+  "status": "published",
+  "code": null,
+  "track": "DevOps",
+  "title": "Open-Source Development and Git Collaboration",
+  "subtitle": "Contribute to, and maintain, open-source projects with confidence",
+  "summary": "Go beyond everyday Git: choose and combine licences, curate history with rebase, bisect regressions, contribute upstream with clean pull requests, and run a healthy project with releases, CODEOWNERS and a secure supply chain.",
+  "school": "professional",
+  "level": "intermediate",
+  "tags": [
+   "open source",
+   "git",
+   "github",
+   "licensing",
+   "spdx",
+   "rebase",
+   "bisect",
+   "cherry-pick",
+   "reflog",
+   "worktree",
+   "pull requests",
+   "code review",
+   "codeowners",
+   "semantic versioning",
+   "conventional commits",
+   "changelog",
+   "dependabot",
+   "supply chain",
+   "maintainers",
+   "contributing"
+  ],
+  "skills": [
+   "Compare open-source licences and check SPDX licence expressions against a policy",
+   "Curate a clean commit history with interactive rebase, fixup commits and autosquash",
+   "Find regressions with git bisect run and recover lost work with the reflog",
+   "Contribute upstream with a fork, a rebased topic branch and a reviewable pull request",
+   "Set up a project with CONTRIBUTING, SECURITY, CODEOWNERS, templates and branch rules",
+   "Release with semantic versioning, Conventional Commits, tags and a changelog",
+   "Diagnose and fix rejected pushes, diverged branches and leaked secrets safely"
+  ],
+  "prerequisites": [
+   "git-and-github"
+  ],
+  "updated": "2026-12",
+  "hours": 22,
+  "minutes": 1315,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "how-open-source-works",
+    "title": "How open source works",
+    "lessons": [
+     {
+      "id": "licences-in-depth",
+      "title": "Open-source licences in depth"
+     },
+     {
+      "id": "licence-expressions-and-contributor-terms",
+      "title": "Licence compatibility, SPDX expressions and contributor terms"
+     },
+     {
+      "id": "governance-and-project-health",
+      "title": "Governance, roles and healthy-project signals"
+     },
+     {
+      "id": "finding-a-first-contribution",
+      "title": "Finding and claiming a good first contribution"
+     }
+    ]
+   },
+   {
+    "id": "advanced-git",
+    "title": "Advanced Git for collaborators",
+    "lessons": [
+     {
+      "id": "rebase-versus-merge",
+      "title": "Rebase versus merge: choosing a history policy"
+     },
+     {
+      "id": "curating-commits",
+      "title": "Curating commits with interactive rebase and autosquash"
+     },
+     {
+      "id": "cherry-pick-and-reflog",
+      "title": "Cherry-picks, backports and recovering with the reflog"
+     },
+     {
+      "id": "bisect-and-worktrees",
+      "title": "Finding regressions with bisect, and parallel work with worktrees"
+     }
+    ]
+   },
+   {
+    "id": "contribution-workflow",
+    "title": "The contribution workflow",
+    "lessons": [
+     {
+      "id": "keeping-a-fork-current",
+      "title": "The triangular workflow: keeping a fork and topic branch current"
+     },
+     {
+      "id": "reading-an-unfamiliar-codebase",
+      "title": "Reading an unfamiliar codebase"
+     },
+     {
+      "id": "great-pull-requests",
+      "title": "Writing a pull request maintainers want to merge"
+     },
+     {
+      "id": "force-with-lease-and-sign-off",
+      "title": "Updating a PR safely: force-with-lease, sign-offs and signed commits"
+     }
+    ]
+   },
+   {
+    "id": "maintaining-a-project",
+    "title": "Maintaining a project",
+    "lessons": [
+     {
+      "id": "repository-scaffolding",
+      "title": "Scaffolding a welcoming repository"
+     },
+     {
+      "id": "codeowners-and-rulesets",
+      "title": "CODEOWNERS, branch protection and rulesets"
+     },
+     {
+      "id": "triage-and-saying-no",
+      "title": "Triage, labels and saying no kindly"
+     },
+     {
+      "id": "semver-changelogs-releases",
+      "title": "Semantic versioning, Conventional Commits, changelogs and releases"
+     }
+    ]
+   },
+   {
+    "id": "sustainable-collaboration",
+    "title": "Sustainable collaboration and troubleshooting",
+    "lessons": [
+     {
+      "id": "dependencies-and-supply-chain",
+      "title": "Dependencies, supply chain and vulnerability disclosure"
+     },
+     {
+      "id": "docs-as-code",
+      "title": "Documentation as a product: docs as code"
+     },
+     {
+      "id": "monorepos-and-submodules",
+      "title": "Repository structure: monorepos, polyrepos and submodules"
+     },
+     {
+      "id": "troubleshooting-collaboration",
+      "title": "Troubleshooting collaboration problems"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Launch and contribute: a governed open-source library with a documented upstream contribution",
+  "outline": null
+ },
+ {
+  "id": "operating-systems-fundamentals",
+  "status": "published",
+  "code": null,
+  "track": "Core Computer Science",
+  "title": "Operating Systems Fundamentals",
+  "subtitle": "How the kernel shares one machine safely among many programs",
+  "summary": "Learn how an operating system runs processes, schedules the CPU, coordinates threads, manages memory and stores files, by tracing each mechanism step by step and simulating it in Python.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "operating systems",
+   "processes",
+   "cpu scheduling",
+   "concurrency",
+   "deadlock",
+   "virtual memory",
+   "paging",
+   "file systems",
+   "linux"
+  ],
+  "skills": [
+   "Trace system calls, interrupts and process lifecycles through user and kernel mode",
+   "Simulate and compare CPU scheduling policies using turnaround, waiting and response time",
+   "Identify race conditions and apply locks, semaphores and condition variables",
+   "Detect and avoid deadlock, including running the banker's safety algorithm",
+   "Translate virtual addresses and size page tables, TLBs and effective access times",
+   "Compare page-replacement policies and explain thrashing and working sets",
+   "Explain how file systems store data and recover from crashes with journaling"
+  ],
+  "prerequisites": [
+   "programming-fundamentals",
+   "python-for-beginners"
+  ],
+  "updated": "2026-12",
+  "hours": 19,
+  "minutes": 1148,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "what-an-os-does",
+    "title": "What an operating system does",
+    "lessons": [
+     {
+      "id": "kernel-mode-and-system-calls",
+      "title": "Kernel mode, user mode and system calls"
+     },
+     {
+      "id": "interrupts-traps-exceptions",
+      "title": "Interrupts, traps and exceptions"
+     },
+     {
+      "id": "processes-and-address-spaces",
+      "title": "Processes and their address spaces"
+     },
+     {
+      "id": "process-lifecycle",
+      "title": "Process lifecycle: fork, exec, wait and exit"
+     }
+    ]
+   },
+   {
+    "id": "cpu-scheduling",
+    "title": "CPU scheduling",
+    "lessons": [
+     {
+      "id": "context-switches-and-metrics",
+      "title": "Context switches and scheduling metrics"
+     },
+     {
+      "id": "fcfs-sjf-srtf",
+      "title": "FCFS, SJF and SRTF"
+     },
+     {
+      "id": "round-robin",
+      "title": "Round robin and the quantum trade-off"
+     },
+     {
+      "id": "priority-mlfq-multicore",
+      "title": "Priority, MLFQ and multicore scheduling"
+     }
+    ]
+   },
+   {
+    "id": "concurrency",
+    "title": "Concurrency",
+    "lessons": [
+     {
+      "id": "threads-vs-processes",
+      "title": "Threads versus processes"
+     },
+     {
+      "id": "race-conditions",
+      "title": "Race conditions and critical sections"
+     },
+     {
+      "id": "locks-semaphores-condition-variables",
+      "title": "Locks, semaphores and condition variables"
+     },
+     {
+      "id": "deadlock",
+      "title": "Deadlock: conditions, prevention, avoidance and detection"
+     }
+    ]
+   },
+   {
+    "id": "memory-management",
+    "title": "Memory management",
+    "lessons": [
+     {
+      "id": "address-translation-segmentation",
+      "title": "Address translation, base and bounds, and segmentation"
+     },
+     {
+      "id": "paging-and-page-tables",
+      "title": "Paging and page tables"
+     },
+     {
+      "id": "tlbs-and-effective-access-time",
+      "title": "TLBs and effective access time"
+     },
+     {
+      "id": "virtual-memory-and-replacement",
+      "title": "Virtual memory, page replacement and thrashing"
+     }
+    ]
+   },
+   {
+    "id": "storage-files-protection",
+    "title": "Storage, files and protection",
+    "lessons": [
+     {
+      "id": "disks-ssds-and-io",
+      "title": "Disks, SSDs and I/O"
+     },
+     {
+      "id": "file-systems-and-inodes",
+      "title": "File systems: inodes, directories and path lookup"
+     },
+     {
+      "id": "crash-consistency-journaling",
+      "title": "Crash consistency: fsck and journaling"
+     },
+     {
+      "id": "protection-and-isolation",
+      "title": "Protection and isolation: permissions, VMs and containers"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "OS simulator lab: schedulers and page replacement",
+  "outline": null
+ },
+ {
+  "id": "peer-instruction-techniques",
+  "status": "published",
+  "code": "DFA-0774",
+  "track": "Teaching & Facilitation",
+  "title": "Peer Instruction Techniques",
+  "subtitle": "Use votes, ConcepTests and structured peer talk to surface thinking",
+  "summary": "Learn to run Peer Instruction and other structured peer formats well: write ConcepTests from real misconceptions, read vote distributions and decide what to do next, and design discussion so that reasoning, not confidence, wins.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "peer instruction",
+   "ConcepTests",
+   "misconceptions",
+   "think-pair-share",
+   "jigsaw",
+   "pair programming",
+   "group discussion",
+   "facilitation",
+   "formative assessment"
+  ],
+  "skills": [
+   "Run the Peer Instruction cycle of question, individual vote, discussion, revote and explanation",
+   "Read vote distributions and decide whether to reteach, discuss or move on",
+   "Write ConcepTests whose distractors map to known misconceptions, and revise them from pilot data",
+   "Choose and run structured peer formats: think-pair-share, jigsaw, criteria-based peer review and pair programming roles",
+   "Form groups, listen in on discussion and counter status effects so that more learners' reasoning is heard",
+   "Design individual accountability into peer activities to counter domination, social loafing and confident wrong answers"
+  ],
+  "prerequisites": [
+   "asking-better-teaching-questions"
+  ],
+  "updated": "2026-12",
+  "hours": 9.5,
+  "minutes": 571,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "why-peer-learning-works",
+    "title": "Why peer learning works and when it fails",
+    "lessons": [
+     {
+      "id": "what-peers-add",
+      "title": "What peers add to learning"
+     },
+     {
+      "id": "when-peer-learning-fails",
+      "title": "When peer learning fails"
+     },
+     {
+      "id": "choosing-peer-instruction",
+      "title": "Choosing when to use peer instruction"
+     }
+    ]
+   },
+   {
+    "id": "the-peer-instruction-cycle",
+    "title": "The Peer Instruction cycle",
+    "lessons": [
+     {
+      "id": "the-cycle-step-by-step",
+      "title": "The cycle step by step"
+     },
+     {
+      "id": "voting-methods",
+      "title": "Voting methods with and without technology"
+     },
+     {
+      "id": "reading-vote-distributions",
+      "title": "Reading vote distributions and deciding what to do next"
+     }
+    ]
+   },
+   {
+    "id": "writing-conceptests",
+    "title": "Writing ConcepTests from misconceptions",
+    "lessons": [
+     {
+      "id": "anatomy-of-a-conceptest",
+      "title": "The anatomy of a good ConcepTest"
+     },
+     {
+      "id": "distractors-from-misconceptions",
+      "title": "Building distractors from real misconceptions"
+     },
+     {
+      "id": "piloting-and-revising",
+      "title": "Piloting and revising questions"
+     }
+    ]
+   },
+   {
+    "id": "structured-peer-formats",
+    "title": "Structured peer formats",
+    "lessons": [
+     {
+      "id": "think-pair-share",
+      "title": "Think-pair-share and its variants"
+     },
+     {
+      "id": "jigsaw",
+      "title": "The jigsaw"
+     },
+     {
+      "id": "peer-review-and-pair-programming",
+      "title": "Peer review and pair programming roles"
+     }
+    ]
+   },
+   {
+    "id": "facilitating-peer-discussion",
+    "title": "Facilitating peer discussion",
+    "lessons": [
+     {
+      "id": "forming-groups",
+      "title": "Forming pairs and groups"
+     },
+     {
+      "id": "listening-in",
+      "title": "Listening in and intervening lightly"
+     },
+     {
+      "id": "status-and-equity",
+      "title": "Status and equity: whose reasoning gets heard"
+     }
+    ]
+   },
+   {
+    "id": "accountability-scaling-next-steps",
+    "title": "Accountability, scaling, summary and next steps",
+    "lessons": [
+     {
+      "id": "designing-for-accountability",
+      "title": "Designing for individual accountability"
+     },
+     {
+      "id": "scaling-large-and-online",
+      "title": "Scaling up: large rooms and online groups"
+     },
+     {
+      "id": "course-summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Design, run and analyse a peer instruction sequence",
+  "outline": null
+ },
+ {
   "id": "peer-mentor-program-basics",
   "status": "published",
   "code": "DFA-0793",
@@ -8590,6 +12125,154 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Design a small peer mentoring programme",
+  "outline": null
+ },
+ {
+  "id": "postgresql-engineering",
+  "status": "published",
+  "code": null,
+  "track": "Backend & Cloud",
+  "title": "PostgreSQL and Relational Database Engineering",
+  "subtitle": "Design, query, tune and secure PostgreSQL for production systems",
+  "summary": "Go beyond basic SQL: engineer PostgreSQL schemas with real constraints, change them safely, read query plans, handle concurrency correctly and lock data down with roles and row-level security.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "postgresql",
+   "sql",
+   "databases",
+   "indexing",
+   "explain",
+   "transactions",
+   "row-level security",
+   "backups",
+   "jsonb",
+   "performance"
+  ],
+  "skills": [
+   "Design PostgreSQL schemas with types and constraints that enforce business rules",
+   "Plan and run schema migrations without blocking production traffic",
+   "Write CTEs, recursive queries, window functions, upserts and full-text search",
+   "Diagnose slow queries with EXPLAIN (ANALYZE, BUFFERS) and design indexes",
+   "Handle concurrency with the right isolation level, row locks and retries",
+   "Secure PostgreSQL with least-privilege roles, row-level security, backups and TLS"
+  ],
+  "prerequisites": [
+   "databases-sql"
+  ],
+  "updated": "2026-12",
+  "hours": 17.5,
+  "minutes": 1058,
+  "lessons": 19,
+  "modules": [
+   {
+    "id": "postgres-in-practice",
+    "title": "PostgreSQL in practice",
+    "lessons": [
+     {
+      "id": "architecture",
+      "title": "Clusters, databases, schemas and the WAL"
+     },
+     {
+      "id": "psql-and-tooling",
+      "title": "psql, connection strings and a free local server"
+     },
+     {
+      "id": "data-types",
+      "title": "Data types that prevent bugs"
+     },
+     {
+      "id": "jsonb",
+      "title": "jsonb: flexible data without losing control"
+     }
+    ]
+   },
+   {
+    "id": "schema-engineering",
+    "title": "Schema engineering",
+    "lessons": [
+     {
+      "id": "constraints-advanced",
+      "title": "Constraints beyond the basics"
+     },
+     {
+      "id": "safe-migrations",
+      "title": "Migrations and safe schema changes"
+     },
+     {
+      "id": "modelling-patterns",
+      "title": "Modelling patterns: deletion, audit and multi-tenancy"
+     }
+    ]
+   },
+   {
+    "id": "advanced-querying",
+    "title": "Advanced querying",
+    "lessons": [
+     {
+      "id": "ctes-recursive",
+      "title": "CTEs and recursive queries"
+     },
+     {
+      "id": "window-functions",
+      "title": "Window functions: ranking, running totals and frames"
+     },
+     {
+      "id": "upsert-returning-lateral",
+      "title": "Upsert, RETURNING and LATERAL"
+     },
+     {
+      "id": "full-text-search",
+      "title": "Full-text search in PostgreSQL"
+     }
+    ]
+   },
+   {
+    "id": "performance",
+    "title": "Performance",
+    "lessons": [
+     {
+      "id": "explain-analyze",
+      "title": "Reading EXPLAIN (ANALYZE, BUFFERS)"
+     },
+     {
+      "id": "index-strategies",
+      "title": "Index types and strategies"
+     },
+     {
+      "id": "vacuum-statistics",
+      "title": "VACUUM, statistics and pg_stat_statements"
+     },
+     {
+      "id": "pooling-partitioning",
+      "title": "Connection pooling and partitioning"
+     }
+    ]
+   },
+   {
+    "id": "concurrency-security-operations",
+    "title": "Concurrency, security and operations",
+    "lessons": [
+     {
+      "id": "mvcc-isolation",
+      "title": "MVCC, isolation levels and retries"
+     },
+     {
+      "id": "row-locks-queues",
+      "title": "Row locks, SKIP LOCKED queues and deadlocks"
+     },
+     {
+      "id": "roles-rls",
+      "title": "Roles, least privilege and row-level security"
+     },
+     {
+      "id": "backups-privacy",
+      "title": "Backups, replication, privacy and secrets"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Multi-tenant appointment-booking database",
   "outline": null
  },
  {
@@ -8811,6 +12494,156 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Privacy-aware analytics dashboard for a fictional course",
+  "outline": null
+ },
+ {
+  "id": "probability-and-statistics-for-cs",
+  "status": "published",
+  "code": null,
+  "track": "Mathematics",
+  "title": "Probability and Statistics for Computer Science",
+  "subtitle": "Reason about randomness, simulate it, and draw honest conclusions",
+  "summary": "Build probability from its axioms to the central limit theorem, then use it to estimate, test and compare: hashing collisions, randomised algorithms, load models, Monte Carlo simulation and A/B tests, all checked in Python.",
+  "school": "cs",
+  "level": "intermediate",
+  "tags": [
+   "probability",
+   "statistics",
+   "bayes",
+   "random variables",
+   "expectation",
+   "variance",
+   "distributions",
+   "central limit theorem",
+   "monte carlo",
+   "confidence intervals",
+   "hypothesis testing",
+   "a/b testing",
+   "bootstrap",
+   "python",
+   "mathematics"
+  ],
+  "skills": [
+   "Compute probabilities exactly by counting and by conditioning, and check them by seeded simulation",
+   "Apply Bayes' theorem and build a naive Bayes classifier with smoothing",
+   "Use expectation, linearity and indicator variables to analyse randomised algorithms and hashing",
+   "Model counts, waiting times and measurements with the binomial, geometric, Poisson, exponential and normal distributions",
+   "Construct and correctly interpret confidence intervals and p-values",
+   "Analyse an A/B test with a two-proportion z-test, a permutation test and a bootstrap interval"
+  ],
+  "prerequisites": [
+   "discrete-mathematics",
+   "python-for-beginners"
+  ],
+  "updated": "2026-12",
+  "hours": 13.5,
+  "minutes": 823,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "probability-foundations",
+    "title": "Probability foundations",
+    "lessons": [
+     {
+      "id": "sample-spaces-events-axioms",
+      "title": "Sample spaces, events and axioms"
+     },
+     {
+      "id": "counting-based-probability",
+      "title": "Counting-based probability"
+     },
+     {
+      "id": "conditional-probability-independence",
+      "title": "Conditional probability and independence"
+     },
+     {
+      "id": "bayes-theorem-naive-bayes",
+      "title": "Bayes' theorem and naive Bayes"
+     }
+    ]
+   },
+   {
+    "id": "discrete-random-variables",
+    "title": "Discrete random variables",
+    "lessons": [
+     {
+      "id": "random-variables-pmfs-cdfs",
+      "title": "Random variables, PMFs and CDFs"
+     },
+     {
+      "id": "expectation-linearity-indicators",
+      "title": "Expectation, linearity and indicators"
+     },
+     {
+      "id": "variance-standard-deviation",
+      "title": "Variance and standard deviation"
+     },
+     {
+      "id": "bernoulli-binomial-geometric-poisson",
+      "title": "Bernoulli, binomial, geometric and Poisson"
+     }
+    ]
+   },
+   {
+    "id": "continuous-random-variables",
+    "title": "Continuous random variables",
+    "lessons": [
+     {
+      "id": "densities-uniform-exponential",
+      "title": "Densities as areas: uniform and exponential"
+     },
+     {
+      "id": "normal-distribution",
+      "title": "The normal distribution"
+     },
+     {
+      "id": "joint-distributions-covariance-correlation",
+      "title": "Joint distributions, covariance and correlation"
+     }
+    ]
+   },
+   {
+    "id": "limit-theorems-and-simulation",
+    "title": "Limit theorems and simulation",
+    "lessons": [
+     {
+      "id": "law-of-large-numbers-monte-carlo",
+      "title": "The law of large numbers and Monte Carlo"
+     },
+     {
+      "id": "markov-chebyshev-bounds",
+      "title": "Markov and Chebyshev bounds"
+     },
+     {
+      "id": "central-limit-theorem",
+      "title": "The central limit theorem"
+     }
+    ]
+   },
+   {
+    "id": "statistical-inference",
+    "title": "Statistical inference",
+    "lessons": [
+     {
+      "id": "estimators-bias-maximum-likelihood",
+      "title": "Estimators, bias and maximum likelihood"
+     },
+     {
+      "id": "confidence-intervals",
+      "title": "Confidence intervals"
+     },
+     {
+      "id": "hypothesis-tests-p-values",
+      "title": "Hypothesis tests and p-values"
+     },
+     {
+      "id": "ab-tests-permutation-bootstrap",
+      "title": "A/B tests with permutation tests and the bootstrap"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "End-to-end analysis of an A/B test and a server-load model",
   "outline": null
  },
  {
@@ -9372,6 +13205,163 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "rest-api-design",
+  "status": "published",
+  "code": null,
+  "track": "Backend & Cloud",
+  "title": "REST API Design and Development",
+  "subtitle": "Design HTTP API contracts that are safe, evolvable and fast",
+  "summary": "Go beyond HTTP basics: design resource models and contracts with OpenAPI 3.1, validate at the boundary, return Problem Details, secure APIs against BOLA and token pitfalls, and build reliable pagination, retries, concurrency, caching and rate limiting in Node.js.",
+  "school": "programming",
+  "level": "intermediate",
+  "tags": [
+   "rest",
+   "api design",
+   "http",
+   "openapi",
+   "problem details",
+   "oauth",
+   "jwt",
+   "owasp api security",
+   "pagination",
+   "idempotency",
+   "etag",
+   "caching",
+   "rate limiting",
+   "node.js"
+  ],
+  "skills": [
+   "Model resources and choose methods and status codes according to RFC 9110",
+   "Write OpenAPI 3.1 contracts and validate requests at the boundary",
+   "Return consistent RFC 9457 Problem Details errors",
+   "Validate JWT access tokens and enforce object- and function-level authorization",
+   "Implement cursor pagination, idempotency keys and ETag concurrency control",
+   "Apply HTTP caching, rate limiting and privacy-conscious logging",
+   "Test APIs with node:test and contract tests, and run them with health checks and graceful shutdown"
+  ],
+  "prerequisites": [
+   "javascript-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 20,
+  "minutes": 1205,
+  "lessons": 20,
+  "modules": [
+   {
+    "id": "resource-design",
+    "title": "Resource-oriented design",
+    "lessons": [
+     {
+      "id": "rest-constraints-in-practice",
+      "title": "REST constraints that matter in practice"
+     },
+     {
+      "id": "method-semantics",
+      "title": "Method semantics: safe, idempotent, cacheable"
+     },
+     {
+      "id": "resource-modelling",
+      "title": "Modelling resources and URLs"
+     },
+     {
+      "id": "status-codes",
+      "title": "Status codes that communicate"
+     }
+    ]
+   },
+   {
+    "id": "contracts-and-validation",
+    "title": "Contracts and validation",
+    "lessons": [
+     {
+      "id": "contract-first-openapi",
+      "title": "Contract-first design with OpenAPI"
+     },
+     {
+      "id": "boundary-validation",
+      "title": "Request validation at the boundary"
+     },
+     {
+      "id": "problem-details",
+      "title": "Error responses with Problem Details"
+     },
+     {
+      "id": "versioning-evolution",
+      "title": "Versioning, evolution and deprecation"
+     }
+    ]
+   },
+   {
+    "id": "authentication-authorization",
+    "title": "Authentication and authorization",
+    "lessons": [
+     {
+      "id": "choosing-credentials",
+      "title": "API keys, sessions and OAuth 2.0"
+     },
+     {
+      "id": "jwt-access-tokens",
+      "title": "JWT access tokens and their pitfalls"
+     },
+     {
+      "id": "object-level-authorization",
+      "title": "Object- and function-level authorization"
+     },
+     {
+      "id": "api-secrets",
+      "title": "Secrets, key storage and rotation"
+     }
+    ]
+   },
+   {
+    "id": "collections-and-reliability",
+    "title": "Collections and reliability",
+    "lessons": [
+     {
+      "id": "pagination-filtering",
+      "title": "Pagination, filtering and sorting"
+     },
+     {
+      "id": "idempotency-keys",
+      "title": "Idempotency keys for safe retries"
+     },
+     {
+      "id": "optimistic-concurrency",
+      "title": "Optimistic concurrency with ETags"
+     },
+     {
+      "id": "async-operations-webhooks",
+      "title": "Long-running operations and webhooks"
+     }
+    ]
+   },
+   {
+    "id": "performance-and-operations",
+    "title": "Performance and operations",
+    "lessons": [
+     {
+      "id": "http-caching",
+      "title": "HTTP caching for APIs"
+     },
+     {
+      "id": "rate-limiting-and-cost",
+      "title": "Rate limiting, payload size and N+1"
+     },
+     {
+      "id": "privacy-and-logging",
+      "title": "Privacy, data minimisation and logging"
+     },
+     {
+      "id": "testing-and-deploying",
+      "title": "Testing and deploying APIs"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Event-booking REST API",
+  "outline": null
+ },
+ {
   "id": "retrieval-augmented-generation",
   "status": "published",
   "code": null,
@@ -9524,6 +13514,120 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "A permission-aware policy assistant, built and evaluated",
+  "outline": null
+ },
+ {
+  "id": "running-a-beginner-workshop",
+  "status": "published",
+  "code": "DFA-0773",
+  "track": "Teaching & Facilitation",
+  "title": "Running a Beginner Workshop",
+  "subtitle": "Plan, run and improve a hands-on session for complete beginners",
+  "summary": "Plan and run a practical workshop for people who are new to a topic: set one clear outcome, build a session plan that is mostly practice, open with a code of conduct, demonstrate live, handle the room safely, and improve the session from feedback.",
+  "school": "education",
+  "level": "beginner",
+  "tags": [
+   "workshops",
+   "facilitation",
+   "session planning",
+   "live coding",
+   "code of conduct",
+   "safeguarding",
+   "accessibility",
+   "evaluation",
+   "volunteer teaching"
+  ],
+  "skills": [
+   "Write an observable outcome and audience profile for a beginner workshop",
+   "Build a minute-by-minute session plan weighted towards hands-on practice",
+   "Prepare a setup checklist, run sheet and contingency plan, including accessibility arrangements",
+   "Open a session with clear expectations and a code of conduct",
+   "Demonstrate live in a way beginners can follow, and run practice with helpers and stuck signals",
+   "Respond to mixed pace, difficult moments and conduct or safeguarding concerns within the limits of your role",
+   "Collect feedback and evaluate a workshop against its stated outcome"
+  ],
+  "prerequisites": [
+   "explaining-concepts-with-examples"
+  ],
+  "updated": "2026-12",
+  "hours": 8,
+  "minutes": 486,
+  "lessons": 12,
+  "modules": [
+   {
+    "id": "planning-the-workshop",
+    "title": "Planning the workshop",
+    "lessons": [
+     {
+      "id": "audience-and-outcome",
+      "title": "Audience and one clear outcome"
+     },
+     {
+      "id": "designing-the-session-arc",
+      "title": "Designing the session arc"
+     },
+     {
+      "id": "logistics-setup-and-accessibility",
+      "title": "Logistics, setup and accessibility"
+     }
+    ]
+   },
+   {
+    "id": "opening-and-teaching",
+    "title": "Opening and teaching",
+    "lessons": [
+     {
+      "id": "opening-the-workshop",
+      "title": "Opening with expectations and a code of conduct"
+     },
+     {
+      "id": "live-demonstration",
+      "title": "Live demonstration and participatory live coding"
+     },
+     {
+      "id": "running-hands-on-practice",
+      "title": "Running hands-on practice"
+     }
+    ]
+   },
+   {
+    "id": "handling-the-room-safely",
+    "title": "Handling the room safely",
+    "lessons": [
+     {
+      "id": "managing-mixed-pace",
+      "title": "Managing mixed pace"
+     },
+     {
+      "id": "difficult-moments",
+      "title": "Difficult moments"
+     },
+     {
+      "id": "conduct-boundaries-and-safeguarding",
+      "title": "Conduct, boundaries and safeguarding basics"
+     }
+    ]
+   },
+   {
+    "id": "closing-and-improving",
+    "title": "Closing and improving",
+    "lessons": [
+     {
+      "id": "closing-the-workshop",
+      "title": "Closing with recap and next steps"
+     },
+     {
+      "id": "feedback-and-evaluation",
+      "title": "Collecting feedback and evaluating"
+     },
+     {
+      "id": "course-summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Plan, run and evaluate a beginner workshop",
   "outline": null
  },
  {
@@ -10664,6 +14768,156 @@ export const CATALOG = [
   "outline": null
  },
  {
+  "id": "supporting-struggling-learners",
+  "status": "published",
+  "code": "DFA-0775",
+  "track": "Teaching & Facilitation",
+  "title": "Supporting Struggling Learners",
+  "subtitle": "Diagnose difficulty, scaffold and differentiate, and know your limits",
+  "summary": "Learn to tell productive struggle from unproductive struggle, find out why a learner is stuck, plan scaffolds that fade, differentiate without lowering expectations, support learners with different needs, and stay within the boundaries of your role.",
+  "school": "education",
+  "level": "intermediate",
+  "tags": [
+   "struggling learners",
+   "diagnosis",
+   "error analysis",
+   "scaffolding",
+   "differentiation",
+   "self-regulation",
+   "accessibility",
+   "neurodiversity",
+   "safeguarding",
+   "boundaries"
+  ],
+  "skills": [
+   "Distinguish productive from unproductive struggle and form hypotheses about its causes",
+   "Diagnose difficulty through observation, diagnostic conversations and error analysis",
+   "Design scaffolds with a planned fading schedule and differentiate without lowering the goal",
+   "Strengthen learners' self-efficacy, attributions and metacognitive strategies",
+   "Agree adjustments with disabled, neurodivergent and language learners and handle disclosures with consent",
+   "Recognise the limits of your role, signpost to support services and respond to safeguarding concerns"
+  ],
+  "prerequisites": [
+   "explaining-concepts-with-examples"
+  ],
+  "updated": "2026-12",
+  "hours": 9.5,
+  "minutes": 569,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "understanding-struggle",
+    "title": "Understanding struggle",
+    "lessons": [
+     {
+      "id": "productive-and-unproductive-struggle",
+      "title": "Productive and unproductive struggle"
+     },
+     {
+      "id": "why-learners-struggle",
+      "title": "Why learners struggle"
+     },
+     {
+      "id": "avoiding-labels",
+      "title": "Describing difficulty without labels"
+     }
+    ]
+   },
+   {
+    "id": "diagnosing-difficulty",
+    "title": "Diagnosing difficulty",
+    "lessons": [
+     {
+      "id": "noticing-signals",
+      "title": "Noticing the signals"
+     },
+     {
+      "id": "diagnostic-conversations",
+      "title": "Diagnostic conversations"
+     },
+     {
+      "id": "error-analysis",
+      "title": "Error analysis: systematic errors and slips"
+     }
+    ]
+   },
+   {
+    "id": "scaffolding-and-differentiation",
+    "title": "Scaffolding and differentiation",
+    "lessons": [
+     {
+      "id": "scaffolds-that-fade",
+      "title": "Scaffolds that fade"
+     },
+     {
+      "id": "one-goal-several-routes",
+      "title": "One goal, several routes"
+     },
+     {
+      "id": "learning-styles-myth",
+      "title": "The learning-styles myth and what to do instead"
+     }
+    ]
+   },
+   {
+    "id": "motivation-and-self-regulation",
+    "title": "Motivation and self-regulation",
+    "lessons": [
+     {
+      "id": "attributions-and-self-efficacy",
+      "title": "Attributions and self-efficacy"
+     },
+     {
+      "id": "metacognitive-strategies",
+      "title": "Teaching metacognitive strategies"
+     },
+     {
+      "id": "study-planning",
+      "title": "Co-creating a study plan"
+     }
+    ]
+   },
+   {
+    "id": "learners-with-different-needs",
+    "title": "Learners with different needs",
+    "lessons": [
+     {
+      "id": "accessibility-adjustments-and-disclosure",
+      "title": "Accessibility, adjustments and disclosure"
+     },
+     {
+      "id": "neurodivergent-learners",
+      "title": "Supporting neurodivergent learners"
+     },
+     {
+      "id": "language-learners",
+      "title": "Supporting language learners"
+     }
+    ]
+   },
+   {
+    "id": "boundaries-wellbeing-and-safeguarding",
+    "title": "Boundaries, wellbeing and safeguarding",
+    "lessons": [
+     {
+      "id": "limits-of-your-role",
+      "title": "The limits of your role, and your own wellbeing"
+     },
+     {
+      "id": "safeguarding-concerns-and-disclosures",
+      "title": "Recognising and responding to safeguarding concerns"
+     },
+     {
+      "id": "course-summary-and-next-steps",
+      "title": "Course summary, revision and next steps"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "A support case study for one struggling learner",
+  "outline": null
+ },
+ {
   "id": "technical-documentation",
   "status": "published",
   "code": null,
@@ -10793,6 +15047,161 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "A complete documentation set for a small open-source project",
+  "outline": null
+ },
+ {
+  "id": "threejs-interactive-3d-web",
+  "status": "published",
+  "code": null,
+  "track": "Game Development",
+  "title": "Three.js and Interactive 3D Web Development",
+  "subtitle": "Build playable 3D games for the browser with three.js r187",
+  "summary": "Learn three.js r187 by building interactive 3D games for the web: scenes and cameras, a fixed-step game loop, input, animation, hand-written collision, HTML HUDs, data-driven levels, accessibility, performance and debugging.",
+  "school": "creative",
+  "level": "intermediate",
+  "tags": [
+   "three.js",
+   "threejs",
+   "webgl",
+   "3d",
+   "game development",
+   "javascript",
+   "game loop",
+   "raycasting",
+   "collision",
+   "animation",
+   "instancing",
+   "accessibility",
+   "performance"
+  ],
+  "skills": [
+   "Set up a three.js r187 scene, camera and renderer that resizes correctly on any screen",
+   "Build object hierarchies and reason about local and world coordinates",
+   "Run gameplay on a fixed-step loop driven by renderer.setAnimationLoop and THREE.Timer",
+   "Map keyboard, pointer and gamepad input to game actions and pick objects with Raycaster",
+   "Animate with AnimationMixer, easing and frame-rate-independent damping",
+   "Detect and resolve collisions with Box3, Sphere and Ray maths you write yourself",
+   "Build accessible HTML HUDs and menus over a canvas, driven by a state machine and data-defined levels",
+   "Measure and improve rendering performance and debug three.js scenes"
+  ],
+  "prerequisites": [
+   "javascript-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 17,
+  "minutes": 1022,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "scenes-cameras-renderers",
+    "title": "Scenes, cameras and renderers",
+    "lessons": [
+     {
+      "id": "first-scene",
+      "title": "Your first scene: renderer, camera, meshes and lights"
+     },
+     {
+      "id": "object3d-hierarchy",
+      "title": "The Object3D hierarchy: local and world space"
+     },
+     {
+      "id": "resize-and-pixel-ratio",
+      "title": "Resizing and device pixel ratio"
+     }
+    ]
+   },
+   {
+    "id": "loop-timing-scenes",
+    "title": "The loop, time and scene management",
+    "lessons": [
+     {
+      "id": "render-loop-and-timer",
+      "title": "The render loop with setAnimationLoop and THREE.Timer"
+     },
+     {
+      "id": "fixed-step-gameplay",
+      "title": "A fixed-step accumulator for gameplay"
+     },
+     {
+      "id": "scenes-loading-disposal",
+      "title": "Scenes, loading screens and disposal"
+     }
+    ]
+   },
+   {
+    "id": "input-and-interaction",
+    "title": "Input and interaction",
+    "lessons": [
+     {
+      "id": "keyboard-pointer-actions",
+      "title": "Keyboard and pointer input mapped to actions"
+     },
+     {
+      "id": "gamepad-and-pointer-lock",
+      "title": "Gamepads, dead zones and Pointer Lock"
+     },
+     {
+      "id": "raycaster-picking",
+      "title": "Picking objects with Raycaster"
+     }
+    ]
+   },
+   {
+    "id": "animation-and-collision",
+    "title": "Animation and collision",
+    "lessons": [
+     {
+      "id": "animation-mixer",
+      "title": "Clips, actions and crossfades with AnimationMixer"
+     },
+     {
+      "id": "procedural-animation-easing",
+      "title": "Procedural animation, easing and damping"
+     },
+     {
+      "id": "collision-detection-response",
+      "title": "Collision detection and response you write yourself"
+     }
+    ]
+   },
+   {
+    "id": "ui-state-levels",
+    "title": "Interfaces, game state and levels",
+    "lessons": [
+     {
+      "id": "html-hud-and-css2d",
+      "title": "HTML HUDs, menus and CSS2DRenderer labels"
+     },
+     {
+      "id": "game-state-and-screens",
+      "title": "Game state stores and a state machine for screens"
+     },
+     {
+      "id": "levels-from-data",
+      "title": "Levels from text grids, rendered with InstancedMesh"
+     }
+    ]
+   },
+   {
+    "id": "accessibility-performance-debugging",
+    "title": "Accessibility, performance and debugging",
+    "lessons": [
+     {
+      "id": "accessible-3d-games",
+      "title": "Accessible 3D games in the browser"
+     },
+     {
+      "id": "performance-budgets",
+      "title": "Performance: draw calls, instancing, shadows and allocation"
+     },
+     {
+      "id": "debugging-and-shipping",
+      "title": "Debugging, context loss, WebGPU and your capstone"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Tilt Labyrinth: an original marble-board game in three.js",
   "outline": null
  },
  {
@@ -11249,6 +15658,163 @@ export const CATALOG = [
    }
   ],
   "projectTitle": "Design and test an accessible study-room booking service",
+  "outline": null
+ },
+ {
+  "id": "unity-game-development-csharp",
+  "status": "published",
+  "code": null,
+  "track": "Game Development",
+  "title": "Unity Game Development with C#",
+  "subtitle": "Build, tune and ship a complete 3D game in Unity 6.7 LTS",
+  "summary": "Learn Unity the way working teams use it: components and prefabs, the MonoBehaviour lifecycle, the Input System, physics, scenes, ScriptableObjects, Animator, UI Toolkit, accessibility, profiling, testing and builds, ending with an original 3D delivery game you build yourself.",
+  "school": "creative",
+  "level": "intermediate",
+  "tags": [
+   "unity",
+   "unity 6",
+   "c#",
+   "game development",
+   "input system",
+   "physics",
+   "rigidbody",
+   "prefabs",
+   "scriptableobject",
+   "ui toolkit",
+   "animator",
+   "accessibility",
+   "profiler",
+   "unity test framework",
+   "build profiles"
+  ],
+  "skills": [
+   "Assemble scenes from GameObjects, components, prefabs and prefab variants in the Unity editor",
+   "Write MonoBehaviour scripts that respect the Unity lifecycle, frame time and physics time",
+   "Handle player input with the Input System, including interactive rebinding saved between sessions",
+   "Build Rigidbody-based movement with colliders, triggers, layers and raycasts",
+   "Structure a game with additive scenes, ScriptableObject data, C# events and JSON save files",
+   "Create Animator-driven feedback and keyboard- and gamepad-friendly UI Toolkit menus",
+   "Add accessibility options such as text scaling, captions, reduced motion and difficulty settings",
+   "Profile, debug, test and build a Unity game for desktop and the web"
+  ],
+  "prerequisites": [
+   "programming-fundamentals"
+  ],
+  "updated": "2026-12",
+  "hours": 15.5,
+  "minutes": 935,
+  "lessons": 18,
+  "modules": [
+   {
+    "id": "unity-foundations",
+    "title": "Unity foundations: objects, lifecycle and C#",
+    "lessons": [
+     {
+      "id": "gameobjects-components-prefabs",
+      "title": "GameObjects, components, prefabs and variants"
+     },
+     {
+      "id": "monobehaviour-lifecycle",
+      "title": "The MonoBehaviour lifecycle and time"
+     },
+     {
+      "id": "csharp-for-unity",
+      "title": "C# for Unity: fields, properties, events and async"
+     }
+    ]
+   },
+   {
+    "id": "input-and-physics",
+    "title": "Input and physics",
+    "lessons": [
+     {
+      "id": "input-system-actions",
+      "title": "The Input System: actions, maps and bindings"
+     },
+     {
+      "id": "rigidbodies-and-colliders",
+      "title": "Rigidbodies, colliders, collisions and triggers"
+     },
+     {
+      "id": "layers-raycasts-character-controller",
+      "title": "Layers, raycasts and the CharacterController"
+     }
+    ]
+   },
+   {
+    "id": "scenes-state-and-data",
+    "title": "Scenes, state and data",
+    "lessons": [
+     {
+      "id": "scene-management",
+      "title": "Scene management and the bootstrap pattern"
+     },
+     {
+      "id": "scriptableobjects-events-state",
+      "title": "ScriptableObjects, events and a game state machine"
+     },
+     {
+      "id": "saving-and-loading",
+      "title": "Saving and loading with JSON"
+     }
+    ]
+   },
+   {
+    "id": "animation-and-ui",
+    "title": "Animation and UI",
+    "lessons": [
+     {
+      "id": "animator-controllers",
+      "title": "Animator Controllers, blend trees and tweens"
+     },
+     {
+      "id": "ui-toolkit-hud",
+      "title": "A UI Toolkit HUD that scales"
+     },
+     {
+      "id": "menus-pause-navigation",
+      "title": "Menus, pausing and keyboard and gamepad navigation"
+     }
+    ]
+   },
+   {
+    "id": "levels-and-accessibility",
+    "title": "Level building and accessibility",
+    "lessons": [
+     {
+      "id": "greyboxing-levels",
+      "title": "Greyboxing 3D levels and building 2D tilemaps"
+     },
+     {
+      "id": "interactive-rebinding",
+      "title": "Interactive control rebinding"
+     },
+     {
+      "id": "accessibility-options",
+      "title": "Accessibility options in Unity"
+     }
+    ]
+   },
+   {
+    "id": "performance-debugging-shipping",
+    "title": "Performance, debugging and shipping",
+    "lessons": [
+     {
+      "id": "profiling-and-optimisation",
+      "title": "Profiling and optimisation"
+     },
+     {
+      "id": "debugging-and-tests",
+      "title": "Debugging tools and Edit Mode tests"
+     },
+     {
+      "id": "building-and-capstone-prep",
+      "title": "Build Profiles, Web and desktop builds, and capstone preparation"
+     }
+    ]
+   }
+  ],
+  "projectTitle": "Parcel Drift: a hover-courier delivery game",
   "outline": null
  },
  {
@@ -11872,7 +16438,7 @@ export const CATALOG = [
   "track": null,
   "title": "Computer Science Fundamentals",
   "subtitle": "",
-  "summary": "Binary, logic, memory, operating systems and how a program becomes something a CPU runs.",
+  "summary": "Binary, logic, memory and the CPU: how information is represented and how a machine executes instructions.",
   "school": "cs",
   "level": "beginner",
   "tags": [],
@@ -11885,42 +16451,12 @@ export const CATALOG = [
   "minutes": null,
   "lessons": 0,
   "modules": [],
-  "projectTitle": "Trace a small program from source code to machine operations.",
+  "projectTitle": "Trace a small program's data and instructions through memory and the CPU, step by step.",
   "outline": [
    "Representing information",
    "Logic and circuits",
    "Memory and the CPU",
-   "Operating systems",
-   "Compilers and interpreters"
-  ]
- },
- {
-  "id": "computer-networks",
-  "status": "draft",
-  "code": null,
-  "track": null,
-  "title": "Computer Networks",
-  "subtitle": "",
-  "summary": "Packets, addressing, TCP/IP, DNS, HTTP and TLS — what really happens when you load a page.",
-  "school": "cs",
-  "level": "intermediate",
-  "tags": [],
-  "skills": [],
-  "prerequisites": [
-   "cs-fundamentals"
-  ],
-  "updated": null,
-  "hours": null,
-  "minutes": null,
-  "lessons": 0,
-  "modules": [],
-  "projectTitle": "Diagnose a set of simulated network faults with standard tools.",
-  "outline": [
-   "Layers and packets",
-   "Addressing and routing",
-   "TCP and UDP",
-   "DNS and HTTP",
-   "TLS and network security"
+   "Machine instructions and the fetch-decode-execute cycle"
   ]
  },
  {
@@ -11930,13 +16466,14 @@ export const CATALOG = [
   "track": null,
   "title": "Cloud Computing and Deployment",
   "subtitle": "",
-  "summary": "Static hosting, servers, containers, managed databases, CI/CD and the cost of running software.",
+  "summary": "Static hosting, servers, infrastructure as code, managed databases, monitoring and the cost of running software.",
   "school": "cs",
   "level": "intermediate",
   "tags": [],
   "skills": [],
   "prerequisites": [
-   "git-and-github"
+   "docker-containerisation",
+   "cicd-github-actions"
   ],
   "updated": null,
   "hours": null,
@@ -11946,9 +16483,9 @@ export const CATALOG = [
   "projectTitle": "Deploy a small web app with a CI pipeline and a rollback plan.",
   "outline": [
    "Hosting models compared",
-   "Containers",
-   "CI/CD pipelines",
-   "Configuration and secrets",
+   "Infrastructure as code",
+   "Managed databases and backups",
+   "Configuration and secrets in the cloud",
    "Monitoring and cost"
   ]
  },
@@ -12090,35 +16627,6 @@ export const CATALOG = [
    "Launch planning",
    "Feedback and analytics",
    "Maintenance and support"
-  ]
- },
- {
-  "id": "open-source-collaboration",
-  "status": "draft",
-  "code": null,
-  "track": null,
-  "title": "Open-Source Development and Collaboration",
-  "subtitle": "",
-  "summary": "Finding projects, reading unfamiliar code, contributing pull requests and maintaining communities.",
-  "school": "professional",
-  "level": "intermediate",
-  "tags": [],
-  "skills": [],
-  "prerequisites": [
-   "git-and-github"
-  ],
-  "updated": null,
-  "hours": null,
-  "minutes": null,
-  "lessons": 0,
-  "modules": [],
-  "projectTitle": "Make a documented contribution to an open-source project.",
-  "outline": [
-   "How open source works",
-   "Licences",
-   "Reading an unfamiliar codebase",
-   "Making a contribution",
-   "Maintaining a project"
   ]
  }
 ];

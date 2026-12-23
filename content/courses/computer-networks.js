@@ -1,7 +1,7 @@
 export default {
   id: "computer-networks",
   version: 1,
-  status: "draft",
+  status: "published",
   title: "Computer Networking",
   subtitle: "How data really moves from one program to another across the Internet",
   summary:

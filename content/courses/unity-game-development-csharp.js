@@ -1,7 +1,7 @@
 export default {
   id: "unity-game-development-csharp",
   version: 1,
-  status: "draft",
+  status: "published",
   title: "Unity Game Development with C#",
   subtitle: "Build, tune and ship a complete 3D game in Unity 6.7 LTS",
   summary: "Learn Unity the way working teams use it: components and prefabs, the MonoBehaviour lifecycle, the Input System, physics, scenes, ScriptableObjects, Animator, UI Toolkit, accessibility, profiling, testing and builds, ending with an original 3D delivery game you build yourself.",

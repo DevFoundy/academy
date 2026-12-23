@@ -1,7 +1,7 @@
 export default {
   id: "linux-command-line",
   version: 1,
-  status: "draft",
+  status: "published",
   title: "Linux and Command-Line Engineering",
   subtitle: "Work confidently and safely in the shell, then automate it",
   summary: "Learn to navigate a Unix-like system, process text with pipelines, manage permissions and processes, write robust shell scripts, and troubleshoot environments, services and networks from the command line.",

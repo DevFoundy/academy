@@ -1,7 +1,7 @@
 export default {
   id: "probability-and-statistics-for-cs",
   version: 1,
-  status: "draft",
+  status: "published",
   title: "Probability and Statistics for Computer Science",
   subtitle: "Reason about randomness, simulate it, and draw honest conclusions",
   summary: "Build probability from its axioms to the central limit theorem, then use it to estimate, test and compare: hashing collisions, randomised algorithms, load models, Monte Carlo simulation and A/B tests, all checked in Python.",

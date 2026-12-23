@@ -1,7 +1,7 @@
 export default {
   id: "docker-containerisation",
   version: 1,
-  status: "draft",
+  status: "published",
   title: "Docker and Containerisation",
   subtitle: "Build, run and ship reproducible containers with Docker and Compose",
   summary:

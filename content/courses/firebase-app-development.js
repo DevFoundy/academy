@@ -1,7 +1,7 @@
 export default {
   id: "firebase-app-development",
   version: 1,
-  status: "draft",
+  status: "published",
   title: "Firebase Application Development",
   subtitle: "Build secure, real-time web apps on Firebase, tested locally",
   summary: "Build web apps on Firebase with the modular JavaScript SDK: Authentication and custom claims, Firestore data modelling, Security Rules you can test, Cloud Functions, Cloud Storage and Hosting, all runnable for free on the Local Emulator Suite.",

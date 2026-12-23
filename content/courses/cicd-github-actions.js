@@ -1,7 +1,7 @@
 export default {
   id: "cicd-github-actions",
   version: 1,
-  status: "draft",
+  status: "published",
   title: "CI/CD with GitHub Actions",
   subtitle: "Build, test, secure and ship software with automated pipelines",
   summary: "Design GitHub Actions pipelines that test every pull request, cache dependencies, run matrix builds, guard secrets, publish container images and deploy through approved environments, then debug them when they fail.",

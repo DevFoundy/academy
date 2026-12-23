@@ -6,7 +6,7 @@
 export default {
   id: "postgresql-engineering",
   version: 1,
-  status: "draft",
+  status: "published",
   title: "PostgreSQL and Relational Database Engineering",
   subtitle: "Design, query, tune and secure PostgreSQL for production systems",
   summary: "Go beyond basic SQL: engineer PostgreSQL schemas with real constraints, change them safely, read query plans, handle concurrency correctly and lock data down with roles and row-level security.",
