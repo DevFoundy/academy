@@ -79,4 +79,9 @@ export const ROSTER = [
   "firebase-app-development",
   "postgresql-engineering",
   "rest-api-design",
+  // School D — Creative Technology: Game Development track (drafts; see docs/course-production/game-development.md)
+  "godot-game-development",
+  "unity-game-development-csharp",
+  "threejs-interactive-3d-web",
+  "game-design-gameplay-programming",
 ];

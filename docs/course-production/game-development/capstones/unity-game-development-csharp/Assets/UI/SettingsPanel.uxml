@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement class="panel settings">
+        <ui:Label text="Settings" class="panel__title" />
+        <ui:Slider name="ui-scale" label="Text size" low-value="1" high-value="1.75" />
+        <ui:Slider name="volume" label="Volume" low-value="0" high-value="1" />
+        <ui:Toggle name="subtitles" label="Captions" />
+        <ui:Toggle name="reduced-motion" label="Reduce motion" />
+        <ui:Toggle name="shape-cues" label="Shape cues on drop zones" />
+        <ui:DropdownField name="difficulty" label="Time limit" />
+        <ui:Label text="Controls (select a binding, then press the new key or button)" class="panel__subtitle" />
+        <ui:VisualElement name="rebind-list" />
+        <ui:Button name="settings-reset-controls" text="Reset controls" />
+        <ui:Button name="settings-close" text="Back" />
+    </ui:VisualElement>
+</ui:UXML>
