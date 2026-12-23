@@ -134,6 +134,22 @@ export const PATHWAYS = [
     tagline: "Defensive security: threat models, cryptography, secure code and incident response.",
     outcome: "You can assess risk, choose cryptography sensibly, find and fix common weaknesses in code, and investigate an incident methodically.",
     courses: ["cybersecurity-fundamentals", "python-for-beginners", "applied-cryptography-fundamentals", "programming-fundamentals", "javascript-fundamentals", "secure-software-development", "digital-forensics-incident-response"],
+    id: "teaching-facilitation",
+    title: "Teach and Facilitate Learning",
+    tagline: "Clear explanations, good questions, well-run workshops and inclusive, safe groups, through to leading project-based learning.",
+    outcome: "You can plan, facilitate and evaluate inclusive learning sessions in person and online, train other facilitators, and lead a complete project-based learning session.",
+    courses: [
+      "explaining-concepts-with-examples",
+      "asking-better-teaching-questions",
+      "running-a-beginner-workshop",
+      "peer-instruction-techniques",
+      "supporting-struggling-learners",
+      "online-classroom-facilitation",
+      "inclusive-group-learning",
+      "mentor-feedback-calibration",
+      "facilitator-training-program-design",
+      "lead-a-project-based-learning-session",
+    ],
   },
 ];
 export const PATHWAY_BY_ID = new Map(PATHWAYS.map((p) => [p.id, p]));
