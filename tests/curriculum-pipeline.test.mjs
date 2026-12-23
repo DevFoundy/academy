@@ -164,3 +164,13 @@ test("an example cannot write outside its temporary folder", async () => {
     assert.equal(escaped, false);
   }
 });
+
+test("fragments and transcripts are recognised, and broken ones still fail", async () => {
+  const blocks = [
+    ["python", 'elif kind == "A":\n    x = 1'], ["python", 'elif kind == "A"\n    x = 1'],
+    ["javascript", "async scheduled(event, env) {\n  await env.go();\n},"], ["javascript", "async scheduled(event env) {\n  await env.go();\n},"],
+    ["bash", "$ whoami\nana (uid 1)"], ["bash", "$ echo (\nana"],
+  ];
+  const { results } = await runExamples(collectExamples(withBody(blocks.map(([l, c]) => `\`\`\`${l}\n${c}\n\`\`\``).join("\n\n"))));
+  assert.deepEqual(results.map((r) => r.status), ["syntax-only", "failed", "syntax-only", "failed", "syntax-only", "failed"]);
+});

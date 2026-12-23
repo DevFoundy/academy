@@ -19,6 +19,7 @@ import { mkdtempSync, mkdirSync, realpathSync, rmSync, writeFileSync } from "nod
 import { stripTypeScriptTypes } from "node:module";
 import { availableParallelism, tmpdir } from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { SQL_DATASETS } from "../../src/data/sql-datasets.js";
 import { fencesOf, lessonsOf, questionsOf } from "./static-checks.mjs";
 
@@ -126,6 +127,25 @@ async function runSql(code) {
   return { ok: false, events: [], error: firstError };
 }
 
+/** PostgreSQL in WebAssembly, when CURRICULUM_PGLITE names the installed @electric-sql/pglite folder. */
+let pglite;
+async function runPostgres(ex) {
+  if (!process.env.CURRICULUM_PGLITE) return null;
+  pglite ||= await import(pathToFileURL(path.join(process.env.CURRICULUM_PGLITE, "dist/index.js")).href);
+  const attempt = async (setup) => {
+    const db = new pglite.PGlite();
+    try {
+      // An earlier block may be meant to fail, or belong to another session: carry on without it.
+      for (const block of setup) await db.exec(block).catch(() => db.exec("ROLLBACK").catch(() => {}));
+      await db.exec(ex.code);
+      return null;
+    } catch (e) { return e; } finally { await db.close(); }
+  };
+  let error = await attempt([]);
+  if (error && ex.before.length) error = await attempt(ex.before);
+  return { ok: !error, error: error?.message, code: error?.code };
+}
+
 /* ------------------------------------------------------------- stated output */
 
 const squash = (s) => String(s).replace(/\s+/g, " ").replace(/(["'`])/g, "'").replace(/([[{(]) | ([\]})])/g, "$1$2").trim();
@@ -165,7 +185,7 @@ const NEEDS = [
   [/\bfetch\s*\(|https?\.(get|request)|urllib|requests\.|client\.(messages|embed|get|post)|Anthropic\(|https?:\/\/localhost/, "the network"],
 ];
 
-const moduleMissing = (error) => /Cannot find (module|package)|ModuleNotFoundError|ERR_MODULE_NOT_FOUND|ERR_ACCESS_DENIED/.test(error || "");
+const moduleMissing = (error) => /ERR_UNSUPPORTED_ESM_URL_SCHEME|Cannot find (module|package)|ModuleNotFoundError|ERR_MODULE_NOT_FOUND|ERR_ACCESS_DENIED/.test(error || "");
 const nameMissing = (error) => /is not defined|NameError/.test(error || "");
 /** Text errors from deliberately incomplete code ("..." placeholders). */
 const elided = (code) => /(^|[\s({[,])(\.\.\.|…)\s*([)}\]]|$|\/\/|\/\*|;)/m.test(code);
@@ -205,11 +225,18 @@ async function checkRunnable(ex, dir) {
     const thrown = r.error?.match(/\b([A-Z]\w*(?:Error|Exception))\b/)?.[1];
     // Lessons about errors show code that throws on purpose, and name the error.
     if (thrown && (ex.context.includes(thrown) || /\/\/.*\bthrows\b|#.*\braises\b/.test(ex.code))) return { status: "executed", how: `throws ${thrown}, as the lesson says` };
-    if (/^\s*return\b/m.test(ex.code) && /outside function|Illegal return/.test(r.error)) return { status: "syntax-only", reason: "fragment of a function body" };
+    if (/\breturn\b/.test(ex.code) && /outside function|Illegal return/.test(r.error)) return { status: "syntax-only", reason: "fragment of a function body" };
     if (/<([A-Za-z][\w.]*[\s/>]|>)/.test(ex.code) && /Unexpected token/.test(r.error) && ex.lang === "javascript") return { status: "not-run", reason: "JSX: no compiler here" };
-    const bad = await syntaxOk(ex.lang, ex.code, dir);
+    let bad = await syntaxOk(ex.lang, ex.code, dir);
+    if (bad && ex.lang === "python" && /^(elif|else|except|finally)\b/.test(ex.code)) {
+      const opening = /^(elif|else)/.test(ex.code) ? "if x:" : "try:";
+      if (!await syntaxOk("python", `${opening}\n    pass\n${ex.code}`, dir)) return { status: "syntax-only", reason: "one branch of a longer statement" };
+    }
+    if (bad && ex.lang === "javascript" && !await syntaxOk("javascript", `({\n${ex.code}\n})`, dir)) return { status: "syntax-only", reason: "methods of an object" };
+    if (!bad && /await is only valid/.test(r.error)) return { status: "syntax-only", reason: "fragment of an async function" };
     if (bad && elided(ex.code)) return { status: "not-run", reason: `deliberately shortened with ...; ${bad.slice(0, 80)}` };
     if (bad) return { status: "failed", reason: `does not parse: ${bad}` };
+    if (/PermissionError.*Operation not permitted/.test(r.error) && /\bsocket\b/.test(ex.code)) return { status: "syntax-only", reason: "needs the network" };
     const need = NEEDS.find(([re]) => re.test(ex.code));
     if (moduleMissing(r.error)) return { status: "syntax-only", reason: `needs a package or file: ${r.error.slice(0, 110)}` };
     if (need && (nameMissing(r.error) || /fetch|network|connect|api_key|authentication|connection/i.test(r.error))) return { status: "syntax-only", reason: `needs ${need[1]}` };
@@ -252,11 +279,25 @@ async function checkExample(ex, dir) {
       return r;
     }
     case "sql": {
+      if (/postgres/.test(ex.course)) {
+        const pg = await runPostgres(ex);
+        if (pg?.ok) return { status: "executed", how: "PostgreSQL (PGlite)" };
+        // 42P01 table, 42703 column, 42883 function, 42704 object: the statement parsed, but its data is not in the lesson.
+        if (["42P01", "42703", "42883", "42704", "3F000"].includes(pg?.code)) return { status: "syntax-only", reason: `parsed by PostgreSQL; ${pg.error}` };
+        if (/extension ".*" is not available/.test(pg?.error)) return { status: "syntax-only", reason: `parsed by PostgreSQL; ${pg.error}` };
+        if (/role ".*" does not exist/.test(pg?.error)) return { status: "syntax-only", reason: `parsed by PostgreSQL; ${pg.error}` };
+        if (/at or near "\$"/.test(pg?.error) && /\$[a-z_]+/.test(ex.code)) return { status: "not-run", reason: "holds a $name placeholder" };
+        if (/cannot run inside a transaction block/.test(pg?.error)) return { status: "syntax-only", reason: "a maintenance command that must run on its own" };
+        // Class 23 is a broken constraint, 42501 a refused row, 428C9 a generated column: lessons show these on purpose, and say so.
+        if (/^23|^42501$|^428C9$/.test(pg?.code) && /--.*\b(error|fails?|refused|rejected|violat\w+|not allowed|denied|blocked)\b/i.test(ex.code)) return { status: "executed", how: `PostgreSQL raises "${pg.error.slice(0, 80)}", as the lesson says` };
+        if (pg) return { status: "failed", reason: `PostgreSQL: ${pg.error}` };
+      }
       const r = await runSql(ex.code);
       if (r.ok) return { status: "executed", how: `SQLite, ${r.dataset} dataset` };
       if (/^\s*(--[^\n]*\n\s*)*(FROM|WHERE|JOIN|LEFT|INNER|GROUP|HAVING|ORDER|ON|AND|FOREIGN|PRIMARY|[a-z_]+\s+(INTEGER|TEXT|REAL))\b/.test(ex.code)) return { status: "syntax-only", reason: "a clause on its own, not a whole statement" };
       if (/\b(ROLE|GRANT|REVOKE|INTERVAL|TIMESTAMPTZ|JSONB|BIGSERIAL|GENERATED ALWAYS AS IDENTITY|FILTER \(|DATE_TRUNC)\b/i.test(ex.code)) return { status: "not-run", reason: "server SQL (PostgreSQL style) that SQLite can't run" };
       if (/no such (table|column)/.test(r.error)) return { status: "syntax-only", reason: `parsed by SQLite; ${r.error}` };
+      if (/postgres/.test(ex.course)) return { status: "not-run", reason: "PostgreSQL that SQLite can't run; set CURRICULUM_PGLITE to run it" };
       return { status: "failed", reason: `SQLite: ${r.error}` };
     }
     case "json":
@@ -266,7 +307,9 @@ async function checkExample(ex, dir) {
         return { status: "failed", reason: `invalid JSON: ${e.message.slice(0, 110)}` };
       }
     case "bash": {
-      const r = await exec("bash", ["-n"], { cwd: dir, input: ex.code });
+      // In a transcript, only the lines after a "$ " prompt are commands.
+      const commands = ex.code.split("\n").filter((l) => /^\$ /.test(l)).map((l) => l.slice(2));
+      const r = await exec("bash", ["-n"], { cwd: dir, input: commands.length ? commands.join("\n") : ex.code });
       return r.ok ? { status: "syntax-only", reason: "bash -n" } : { status: "failed", reason: `bash -n: ${r.err.trim().split("\n")[0]}` };
     }
     default:
