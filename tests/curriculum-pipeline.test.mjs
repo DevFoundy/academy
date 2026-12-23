@@ -138,3 +138,18 @@ test("the blind export shuffles options, and grading maps an answer back to the 
   kit("grade", dir, id);
   assert.equal(JSON.parse(readFileSync(`${dir}/${id}.blind-result.json`, "utf8")).agreed, singles.length);
 });
+
+test("an example cannot write outside its temporary folder", async () => {
+  const { existsSync, rmSync } = await import("node:fs");
+  const { homedir } = await import("node:os");
+  const probe = `${homedir()}/.curriculum-sandbox-probe`;
+  const attempts = [`require("node:fs").writeFileSync(${JSON.stringify(probe)}, "x");`, `open(${JSON.stringify(probe)}, "w").write("x")`];
+  const { results: [js, py] } = await runExamples(collectExamples(withBody(`\`\`\`javascript\n${attempts[0]}\n\`\`\`\n\n\`\`\`python\n${attempts[1]}\n\`\`\``)));
+  const escaped = existsSync(probe);
+  rmSync(probe, { force: true });
+  assert.equal(js.status, "failed");
+  if (process.platform === "darwin") {
+    assert.equal(py.status, "failed");
+    assert.equal(escaped, false);
+  }
+});

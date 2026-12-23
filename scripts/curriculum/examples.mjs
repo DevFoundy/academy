@@ -33,8 +33,20 @@ export const codeHash = (code) => createHash("sha256").update(code).digest("hex"
 
 const mkdirp = (d) => (mkdirSync(d, { recursive: true }), d);
 
+/**
+ * Python has no permission model of its own. On macOS, where these checks run on
+ * someone's own computer, the system sandbox stops an example from writing outside
+ * its temporary folder or reaching the network. CI runs on a throwaway machine.
+ */
+function confined(cmd, args, dir) {
+  if (process.platform !== "darwin") return [cmd, args];
+  const rules = `(version 1)(allow default)(deny network*)(deny file-write*)(allow file-write* (subpath ${JSON.stringify(realpathSync(path.dirname(dir)))}) (literal "/dev/null"))`;
+  return ["/usr/bin/sandbox-exec", ["-p", rules, cmd, ...args]];
+}
+
 function exec(cmd, args, { cwd, input, timeout = TIMEOUT_MS }) {
   return new Promise((resolve) => {
+    if (cmd === PYTHON) [cmd, args] = confined(cmd, args, cwd);
     const child = spawn(cmd, args, { cwd, env: { PATH: process.env.PATH, HOME: cwd, MPLBACKEND: "Agg", MPLCONFIGDIR: path.join(path.dirname(cwd), "mpl"), TZ: "UTC", NO_COLOR: "1", OMP_NUM_THREADS: "1" } });
     let out = "";
     let err = "";
