@@ -819,6 +819,7 @@ type -t ls`,
               "Replacing ~ with your home directory path",
               "Checking whether you may read the files named",
               "Splitting the command line on unquoted spaces",
+              "Rejecting options the program does not have",
             ],
             answers: [0, 1, 3],
             feedback: [
@@ -826,6 +827,7 @@ type -t ls`,
               "Correct. Tilde expansion is done by the shell, which is why ~ inside quotes is not expanded.",
               "Not the shell. The kernel checks permissions when the program tries to open each file.",
               "Correct. Word splitting is how the shell turns one line into separate arguments.",
+              "Not the shell. Each program parses its own options after it has started.",
             ],
             explain: "Tilde expansion, word splitting and globbing are shell expansions. Permission checks happen in the kernel when the program opens files.",
           },
@@ -1603,6 +1605,7 @@ echo "backup finished" >> backup.log`,
               "sed 's/a/b/g' data.txt",
               "sort data.txt > data.txt",
               "grep -v '^#' data.txt | wc -l",
+              "sed -i.bak 's/a/b/g' data.txt",
             ],
             answers: [0, 1, 3],
             feedback: [
@@ -1610,6 +1613,7 @@ echo "backup finished" >> backup.log`,
               "Correct. Without -i, sed prints the result and does not touch the file.",
               "This truncates data.txt before sort reads it, leaving it empty.",
               "Correct. Both commands only read data.txt.",
+              "This edits data.txt in place. The untouched copy is the new file, data.txt.bak.",
             ],
             explain: "Only redirecting onto the input file (or using in-place options such as sed -i) changes data.txt.",
           },
@@ -1883,7 +1887,12 @@ Each group of three bits is a number from 0 to 7: read is 4, write is 2, execute
 chmod 600 .env                 # set all bits at once (octal)
 chmod u+x deploy.sh            # add execute for the owner (symbolic)
 chmod go-w shared.txt          # remove write from group and others
-chmod -R u+rwX,go-rwx private/ # recursive; capital X adds x only to directories
+\`\`\`
+
+With \`-R\`, \`chmod\` changes a directory and everything below it. A wrong path does wide damage, so this example is commented out. Check the path with \`ls\` before you use the form yourself:
+
+\`\`\`text
+# chmod -R u+rwX,go-rwx private/   (capital X adds x to directories and to files that already have an x)
 \`\`\`
 
 Symbolic mode is \`who\` (\`u\` user/owner, \`g\` group, \`o\` others, \`a\` all), an operator (\`+\`, \`-\`, \`=\`) and the bits. Ownership is changed with \`chown user:group file\`, which normally requires root.
@@ -1987,10 +1996,10 @@ function applyUmask(requested, umask) {
               type: "single",
               prompt: "A file is `-rw-r-----` and owned by `ana:devs`. User `ben`, a member of `devs`, runs `echo x >> file`. What happens?",
               options: [
-                "It succeeds, since ben is in the file's group",
+                "It succeeds: ben belongs to the file's group",
                 "It fails: the group may read but not write",
-                "It succeeds, since others have no restrictions",
-                "It fails, since only root may append to files",
+                "It succeeds: others have no restrictions",
+                "It fails: only root may append to files",
               ],
               answer: 1,
               feedback: [
@@ -2372,14 +2381,14 @@ Write \`runChain(chain)\` that returns \`{ ran: [...names of steps that ran], st
               "750",
               "755",
               "740",
-              "777, since directories ignore the umask",
+              "777",
             ],
             answer: 0,
             feedback: [
               "Correct. 7 & ~0 = 7, 7 & ~2 = 5, 7 & ~7 = 0.",
               "That would be the result of umask 022. 027 also removes all access for others.",
               "Removing 2 from the group's 7 leaves 5 (r-x), not 4.",
-              "The umask applies to newly created directories as well as files.",
+              "The umask applies to newly created directories as well as files, so some bits are cleared.",
             ],
             explain: "Each bit set in the umask is cleared from the request: 777 with 027 cleared gives 750.",
           },
@@ -2406,10 +2415,10 @@ Write \`runChain(chain)\` that returns \`{ ran: [...names of steps that ran], st
             type: "single",
             prompt: "A script ends with `echo \"Deploy failed\"` inside its error branch and no `exit` statement. What exit status does the script return after taking that branch?",
             options: [
-              "1, since the message reports a failure",
+              "1, the usual status for a failure",
               "0, the status of the successful echo",
-              "2, since the deploy step itself failed",
-              "127, since a command failed to run",
+              "2, the status of the failed deploy step",
+              "127, the status of a missing command",
             ],
             answer: 1,
             feedback: [
@@ -2437,17 +2446,19 @@ Write \`runChain(chain)\` that returns \`{ ran: [...names of steps that ran], st
             options: [
               "127 after running a script",
               "0 after running make",
-              "143 after a server process stops",
+              "137 after a nightly batch job",
               "1 from grep -q when nothing matched",
+              "143 after you stop a server with kill",
             ],
             answers: [0, 2],
             feedback: [
               "Correct. 127 means a command was not found, often a missing tool or a typo.",
               "0 is success.",
-              "Correct. 143 is 128 + 15: the process was terminated by SIGTERM, which may or may not be expected, but it did not finish on its own.",
+              "Correct. 137 is 128 + 9: something killed the job with SIGKILL, often for using too much memory, before it could finish.",
               "For grep, 1 simply means no match. It is an answer, not an error.",
+              "143 is 128 + 15, ended by SIGTERM. You asked the server to stop, and that is how a requested stop is reported.",
             ],
-            explain: "127 means not found and 128 + n means killed by a signal. 0 is success, and grep's 1 means no match, which is often the expected outcome.",
+            explain: "127 means not found, and 137 means killed by SIGKILL. 0 is success, grep's 1 means no match, and 143 is the normal result of a SIGTERM you sent yourself. A status needs its context.",
           },
           {
             type: "debug",
@@ -3198,6 +3209,7 @@ done`,
               "local v=$(false)",
               "cp missing.txt /tmp/",
               "if grep -q x missing.txt; then echo y; fi",
+              "grep -q x missing.txt",
             ],
             answers: [0, 1, 3],
             feedback: [
@@ -3205,6 +3217,7 @@ done`,
               "Correct. The status is that of local, which succeeds, masking the failed substitution.",
               "A plain failing command outside any condition stops the script under set -e.",
               "Correct. Commands tested by if never trigger errexit.",
+              "With no if, && or || around it, this is a plain failing command, so errexit stops the script.",
             ],
             explain: "errexit ignores failures in conditions and && / || lists, and local hides substitution failures. A plain failing command does stop the script.",
           },
@@ -3954,7 +3967,7 @@ Start the lab server above, then work through: a 200, a 404 with and without \`-
             type: "single",
             prompt: "`systemctl status app` shows `active (running)`, but users get errors. What should you check next?",
             options: [
-              "Nothing more, because active (running) confirms that the service is healthy",
+              "Nothing more; active (running) confirms that the service is healthy",
               "journalctl -u app for errors, and a curl request to the endpoint",
               "Reboot the server so that every service starts again from a clean state",
               "Reinstall the package so that its files are restored to defaults",

@@ -544,7 +544,7 @@ Each job gets its **own fresh runner**. Steps within a job share a filesystem an
 
 ## Actions versus run steps
 
-\`actions/checkout@v7\` means "the \`checkout\` action from the \`actions\` organisation on GitHub, at the ref \`v6\`". The ref is a tag that the maintainers move to the latest v6 release. Version tags shown in this course were the current major versions in the official docs and READMEs in December 2026; check each action's releases page when you start a project, and in module 4 you will pin to exact commit SHAs.
+\`actions/checkout@v7\` means "the \`checkout\` action from the \`actions\` organisation on GitHub, at the ref \`v7\`". The ref is a tag that the maintainers move to the latest v7 release. Version tags shown in this course were the current major versions in the official docs and READMEs in December 2026; check each action's releases page when you start a project, and in module 4 you will pin to exact commit SHAs.
 
 ## Misconception: "steps run in separate shells, but failures inside a pipe are caught"
 
@@ -740,7 +740,7 @@ on:
 - **push** runs for commits pushed to matching branches or tags.
 - **pull_request** runs for pull request activity. By default it reacts to the activity types \`opened\`, \`synchronize\` (new commits pushed to the PR) and \`reopened\`. Its \`branches\` filter matches the PR's **base** branch, the one you are merging into, not the head branch.
 - **workflow_dispatch** adds a "Run workflow" button and accepts typed inputs (\`string\`, \`boolean\`, \`choice\`, \`number\`, \`environment\`), read as \`inputs.environment\`.
-- **schedule** uses POSIX cron syntax in **UTC**. \`30 2 * * 1-5\` means 02:30 UTC Monday to Friday. Scheduled runs use the latest commit on the default branch, can start late when GitHub is busy, and the shortest interval allowed is every five minutes. In public repositories, scheduled workflows are disabled automatically after 60 days without repository activity.
+- **schedule** uses POSIX cron syntax, in **UTC** by default. \`30 2 * * 1-5\` means 02:30 UTC Monday to Friday. To use local time, add a \`timezone\` key beside \`cron\` with an IANA name, such as \`timezone: "Asia/Tokyo"\`. Where clocks change for daylight saving, a run set for a skipped hour moves to the next valid time. Scheduled runs use the latest commit on the default branch, can start late when GitHub is busy, and the shortest interval allowed is every five minutes. In public repositories, scheduled workflows are disabled automatically after 60 days without repository activity.
 
 ## How filters match
 
@@ -825,7 +825,7 @@ Feed that list through the filter rules by hand, or with the matcher you write i
             },
             {
               type: "single",
-              prompt: "A workflow has `schedule: - cron: \"0 9 * * *\"`. A teammate in Tokyo (UTC+9) expects it at 9:00 in the morning local time. When does it actually run?",
+              prompt: "A workflow has `schedule: - cron: \"0 9 * * *\"` and no `timezone` key. A teammate in Tokyo (UTC+9) expects it at 9:00 in the morning local time. When does it actually run?",
               options: [
                 "At 09:00 in the time zone configured in the repository owner's profile",
                 "At 09:00 in the time zone of the last person who edited the file",
@@ -834,16 +834,16 @@ Feed that list through the filter rules by hand, or with the matcher you write i
               ],
               answer: 2,
               feedback: [
-                "Schedules do not use the owner's time zone. Cron times are UTC.",
-                "Editor time zones play no role. Cron times are UTC.",
-                "Correct. Cron in Actions is UTC, and scheduled runs can be delayed during busy periods.",
+                "Schedules do not use the owner's time zone. Without a timezone key, cron times are UTC.",
+                "Editor time zones play no role. Without a timezone key, cron times are UTC.",
+                "Correct. Cron in Actions is UTC unless you set timezone, and scheduled runs can be delayed during busy periods.",
                 "The time zone is right, but GitHub does not guarantee exact start times for scheduled runs.",
               ],
-              explain: "Scheduled workflows use UTC and may start late under high load, so never rely on exact timing.",
+              explain: "Scheduled workflows use UTC by default and may start late under high load. Adding timezone: \"Asia/Tokyo\" beside cron gives 9:00 in Tokyo, but never rely on exact timing.",
             },
           ],
           takeaways: [
-            "pull_request branch filters match the base branch; schedule cron times are UTC.",
+            "pull_request branch filters match the base branch; schedule cron times are UTC unless you set timezone.",
             "Within a filter list, the last matching pattern decides; with branches and paths both set, both must pass.",
             "A workflow skipped by filters reports no checks, which can block required checks; prefer job-level if conditions there.",
           ],
@@ -1330,6 +1330,7 @@ Write the matrix above in a throwaway repository and predict the job list before
               "Installing with pip --require-hashes from a fully pinned file",
               "Running npm install so the lockfile picks up the newest releases",
               "Pinning the runtime with node-version-file or python-version-file",
+              "Caching node_modules under a key that never changes",
             ],
             answers: [0, 1, 3],
             feedback: [
@@ -1337,6 +1338,7 @@ Write the matrix above in a throwaway repository and predict the job list before
               "Correct. Hash-checking mode pins every version and verifies every download.",
               "This lets versions drift during the build, which is what you are trying to avoid.",
               "Correct. The runtime version is part of the environment and should be pinned too.",
+              "A fixed key keeps restoring whatever was saved first, even after the lockfile changes. A cache is for speed, not reproducibility.",
             ],
             explain: "Pin the runtime, pin dependencies in a lockfile, and use install commands that refuse to drift.",
           },
@@ -1950,7 +1952,7 @@ Both kinds are ordinary pull requests, so your CI runs on them. That is the whol
 The \`github-actions\` ecosystem updates \`uses:\` references in your workflows. If you pin actions to commit SHAs with a version comment, as module 4 recommends, Dependabot can update the SHA and the comment together:
 
 \`\`\`yaml
-- uses: actions/checkout@<full-40-character-commit-sha> # v6.0.0
+- uses: actions/checkout@<full-40-character-commit-sha> # v7.0.0
 \`\`\`
 
 (Copy real SHAs from the action's releases page; the placeholder above will not parse as a ref.) Pinning plus Dependabot gives you immutability without falling behind.
@@ -2099,6 +2101,7 @@ A syntax error would print a parse error with a line number instead. Any YAML pa
               "Their steps run on the caller's runner",
               "They can read secrets directly via the secrets context",
               "They are defined in an action.yml with runs.using: composite",
+              "They can define several jobs that run in parallel",
             ],
             answers: [0, 1, 3],
             feedback: [
@@ -2106,6 +2109,7 @@ A syntax error would print a parse error with a line number instead. Any YAML pa
               "Correct. They execute inside the calling job.",
               "Composite actions cannot use the secrets context; pass values in as inputs.",
               "Correct. That is how a composite action is declared.",
+              "A composite action holds only steps. To share whole jobs, use a reusable workflow.",
             ],
             explain: "Composite actions are step bundles: same runner, explicit shells, inputs instead of secrets.",
           },
@@ -2465,7 +2469,7 @@ The expression now sets an environment variable. The script refers to \`$TITLE\`
 ## Risky triggers
 
 - **pull_request** runs the PR's code with a read-only token and no secrets for forks. This is the safe default for CI.
-- **pull_request_target** runs in the context of the **base** repository, with a token that can have write access and with access to secrets. It exists for tasks such as labelling PRs that never execute the PR's code. If a \`pull_request_target\` workflow checks out the PR head and runs \`npm install\` or a test script, the attacker's code runs with your secrets. GitHub's guidance is to avoid it unless necessary and never to check out untrusted code in it.
+- **pull_request_target** runs in the context of the **base** repository, with a token that can have write access and with access to secrets. It exists for tasks such as labelling PRs that never execute the PR's code. If a \`pull_request_target\` workflow checks out the PR head and runs \`npm install\` or a test script, the attacker's code runs with your secrets. Since v7, \`actions/checkout\` refuses to check out a fork's pull request code under this trigger and under \`workflow_run\`, unless you set \`allow-unsafe-pr-checkout: true\`. Treat that input as a warning sign in review. The guard covers only this action: a \`run\` step that fetches the PR with \`git\` or \`gh\` is just as dangerous. GitHub's guidance is to avoid it unless necessary and never to check out untrusted code in it.
 - **workflow_run** starts a privileged workflow after another finishes. Artifacts it downloads from an untrusted run are untrusted input too.
 
 ## Misconception: "our repository is private, so injection can't happen"
@@ -2524,19 +2528,19 @@ The first command builds the script by text substitution, as \`\${{ }}\` does, a
             },
             {
               type: "scenario",
-              scenario: "To post test coverage on fork PRs, a maintainer switches a workflow to `pull_request_target`, adds `ref: ${{ github.event.pull_request.head.sha }}` to checkout, and runs `npm ci && npm test` with a secret available.",
+              scenario: "To post test coverage on fork PRs, a maintainer switches a workflow to `pull_request_target`, adds `ref: ${{ github.event.pull_request.head.sha }}` and `allow-unsafe-pr-checkout: true` to `actions/checkout@v7`, and runs `npm ci && npm test` with a secret available.",
               prompt: "What is the main risk?",
               options: [
                 "Coverage numbers will be calculated for the base branch instead",
                 "The fork's code runs with your secrets",
-                "pull_request_target cannot check out commits from forks at all",
+                "The checkout step will refuse the fork's commit and fail the run",
                 "Tests run twice, once for pull_request and once for the target",
               ],
               answer: 1,
               feedback: [
                 "Checking out the head SHA does test the PR's code; that is precisely the danger.",
                 "Correct. Install scripts and tests from the fork execute in a privileged context.",
-                "It can, which is why this pattern is dangerous.",
+                "Checkout v7 refuses by default, but allow-unsafe-pr-checkout: true turns that protection off.",
                 "Only the triggers you list run; nothing runs twice automatically.",
               ],
               explain: "Never run untrusted PR code under pull_request_target. Use pull_request for tests, and a separate, code-free privileged step if needed.",
@@ -2570,7 +2574,7 @@ A full-length (40-character) commit SHA is the only immutable reference:
 
 \`\`\`yaml
 steps:
-  - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567 # v6 (example SHA)
+  - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567 # v7 (example SHA)
   - uses: ./.github/actions/setup-project
 \`\`\`
 
@@ -2586,14 +2590,14 @@ The traditional way to deploy to a cloud provider is to store a long-lived acces
 \`\`\`json
 {
   "iss": "https://token.actions.githubusercontent.com",
-  "sub": "repo:example-org/todo-api:environment:production",
+  "sub": "repo:example-org@123456/todo-api@456789:environment:production",
   "aud": "https://cloud.example.com",
   "ref": "refs/heads/main",
   "repository": "example-org/todo-api"
 }
 \`\`\`
 
-3. You configure the cloud provider, once, to trust tokens from that issuer **only** when \`sub\` matches, for example this repository's \`production\` environment.
+3. You configure the cloud provider, once, to trust tokens from that issuer **only** when \`sub\` matches, for example this repository's \`production\` environment. The numbers in \`sub\` are the owner ID and the repository ID. Repositories on GitHub.com created after 15 July 2026 use this form by default, so that someone who later takes over an old name cannot match your rule. Older repositories may still send the form without IDs, \`repo:example-org/todo-api:environment:production\`. Write the rule for the form your repository really sends.
 4. The provider exchanges the token for credentials that expire within minutes to hours.
 
 Nothing long-lived is stored in GitHub. A stolen token is useless after it expires and only works for the role you allowed. The provider-specific login action and role names come from your cloud provider's documentation; the cloud deployment course goes deeper.
@@ -2727,6 +2731,7 @@ Branch references such as \`@main\` are the worst case: they change with every c
               "github.head_ref",
               "github.event.head_commit.message",
               "github.run_id",
+              "github.repository_id",
             ],
             answers: [0, 1, 2],
             feedback: [
@@ -2734,6 +2739,7 @@ Branch references such as \`@main\` are the worst case: they change with every c
               "Correct. Branch names are chosen by whoever creates the branch.",
               "Correct. Commit messages are written by the committer.",
               "The run ID is a number GitHub generates.",
+              "GitHub assigns this number. Nobody opening a PR can choose it.",
             ],
             explain: "Titles, bodies, branch names and commit messages are attacker-controllable; IDs generated by GitHub are not.",
           },
@@ -2759,10 +2765,10 @@ Branch references such as \`@main\` are the worst case: they change with every c
             type: "debug",
             prompt: "This workflow labels PRs and needs write access. Click the line that creates a serious vulnerability.",
             language: "text",
-            code: "on: pull_request_target\npermissions:\n  pull-requests: write\njobs:\n  label:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n        with:\n          ref: ${{ github.event.pull_request.head.sha }}\n      - run: npm ci && npm run label",
-            answerLine: 10,
-            fix: "      # Do not check out PR code here; label using event data only",
-            explain: "Checking out the PR head under pull_request_target and then running npm ci executes untrusted code with a write token. Labelling should use event data without running PR code.",
+            code: "on: pull_request_target\npermissions:\n  contents: read\n  pull-requests: write\njobs:\n  label:\n    runs-on: ubuntu-latest\n    env:\n      GH_TOKEN: ${{ github.token }}\n      PR: ${{ github.event.pull_request.number }}\n    steps:\n      - uses: actions/checkout@v7\n      - run: gh pr checkout \"$PR\" && npm ci && npm run label",
+            answerLine: 13,
+            fix: "      - run: gh pr edit \"$PR\" --add-label needs-triage",
+            explain: "The checkout step fetches the trusted base branch. The run step then switches to the PR's code, and npm ci executes it with a write token. The guard in checkout v7 does not cover commands in a run step. Label using event data, without running PR code.",
           },
           {
             type: "short",
@@ -3330,7 +3336,7 @@ The exercise makes this check strict enough to trust in a pipeline.`,
 | Date or time tests fail | Runners use UTC; your laptop does not |
 | Different behaviour than locally | Unpinned runtime or dependencies; a global tool installed only on your machine |
 | Secret is empty | Fork PR, Dependabot PR, or environment secret without the environment |
-| A workflow never started | YAML error, filters excluded it, or it was triggered by an event created with the GITHUB_TOKEN, which generally does not start new workflow runs (workflow_dispatch and repository_dispatch are exceptions) |
+| A workflow never started | YAML error, filters excluded it, or it was triggered by an event created with the GITHUB_TOKEN, which generally does not start new workflow runs. Exceptions: workflow_dispatch and repository_dispatch start normally, and a pull request that the token opens, updates or reopens creates runs that wait for someone with write access to approve them |
 | Job killed after hours | Default job timeout is 360 minutes; set \`timeout-minutes\` lower so hangs fail fast |
 
 ## Flaky tests and cache misses
@@ -3479,7 +3485,7 @@ The same instant is a different calendar date five hours west of UTC. A test tha
             answer: 1,
             feedback: [
               "The push succeeds; it just does not trigger workflows.",
-              "Correct. This prevents accidental recursive runs; workflow_dispatch and repository_dispatch are exceptions.",
+              "Correct. This prevents accidental recursive runs. The exceptions are workflow_dispatch, repository_dispatch and some pull_request events, which wait for approval; a tag push is not one.",
               "Permissions affect what a running job can do, not whether a workflow is triggered.",
               "Tag pushes from the command line trigger workflows normally when made with a user's credentials.",
             ],
@@ -3493,6 +3499,7 @@ The same instant is a different calendar date five hours west of UTC. A test tha
               "Set timeout-minutes so hung jobs fail early",
               "Retry every failed job three times automatically",
               "Cache dependency downloads keyed on the lockfile",
+              "Skip the integration tests whenever a run is taking too long",
             ],
             answers: [0, 1, 3],
             feedback: [
@@ -3500,6 +3507,7 @@ The same instant is a different calendar date five hours west of UTC. A test tha
               "Correct. A hang otherwise burns up to the default 360 minutes.",
               "Retries multiply minutes and hide flaky tests.",
               "Correct. Fewer downloads, same verification by npm ci or pip.",
+              "This saves minutes by dropping coverage, so a slow run on main could pass without being tested.",
             ],
             explain: "Cancel, cap and cache; do not hide failures with retries.",
           },
@@ -3733,6 +3741,7 @@ The result should be something you can show in a job interview: a repository whe
           "restore-keys are matched as prefixes, newest cache first",
           "An existing cache key is overwritten at the end of each job",
           "A feature branch can restore caches from the default branch",
+          "Caches saved by one pull request are visible to others",
         ],
         answers: [0, 1, 3],
         feedback: [
@@ -3740,6 +3749,7 @@ The result should be something you can show in a job interview: a repository whe
           "Correct. The most recently created match for a prefix wins.",
           "Caches are immutable; a new key is needed for new content.",
           "Correct. The default branch's caches are shared with other branches.",
+          "A cache saved by a pull request run is limited to that pull request, so others cannot restore it.",
         ],
         explain: "Exact keys hit, restore keys give older head starts, and keys must change when content changes.",
       },
@@ -3879,12 +3889,13 @@ The result should be something you can show in a job interview: a repository whe
       },
       {
         type: "multi",
-        prompt: "A test passes locally but fails on the Linux runner. Which are plausible causes? Select all that apply.",
+        prompt: "A test passes locally but fails on a GitHub-hosted Linux runner. Which are plausible causes? Select all that apply.",
         options: [
           "A file name differs only in letter case from an import",
           "The test formats today's date without a time zone",
           "The runner uses a different runtime version because none is pinned",
           "GitHub-hosted runners do not support automated tests",
+          "Files left on the runner by the previous job interfere",
         ],
         answers: [0, 1, 2],
         feedback: [
@@ -3892,6 +3903,7 @@ The result should be something you can show in a job interview: a repository whe
           "Correct. Runners use UTC.",
           "Correct. Unpinned runtimes drift.",
           "Runners run tests all the time; that is their main job.",
+          "Each GitHub-hosted job starts on a fresh virtual machine. Leftover files are a self-hosted runner problem.",
         ],
         explain: "Case sensitivity, time zones and unpinned versions are the usual works-on-my-machine causes.",
       },

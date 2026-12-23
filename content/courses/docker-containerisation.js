@@ -252,7 +252,7 @@ Namespaces control what a process can *see*. **Control groups** (cgroups) contro
 
 ## Layered filesystems: sharing without copying
 
-An image is a stack of read-only **layers**. When a container starts, Docker adds one thin **writable layer** on top and uses a union filesystem (on most Linux hosts, the \`overlay2\` storage driver) to present the stack as a single directory tree.
+An image is a stack of read-only **layers**. When a container starts, Docker adds one thin **writable layer** on top and uses a union filesystem (OverlayFS on most Linux hosts) to present the stack as a single directory tree. The component that manages this depends on your installation. A fresh installation of Docker Engine 29 or later uses the **containerd image store** with its \`overlayfs\` snapshotter. An engine upgraded from an earlier version keeps the older \`overlay2\` storage driver until you switch. The idea of layers is the same in both.
 
 \`\`\`text
 container A writable layer   container B writable layer
@@ -340,6 +340,7 @@ You should see that \`ps\` lists only itself, running as PID 1, and that the ker
                 "A VM's guest kernel gives a stronger isolation boundary than kernel namespaces alone",
                 "Removing a container keeps its writable layer so you can restart it later with the same data",
                 "Docker Desktop on macOS runs containers inside a Linux virtual machine",
+                "A container can boot a newer kernel than the host's if its image includes one",
               ],
               answers: [0, 1, 3],
               feedback: [
@@ -347,6 +348,7 @@ You should see that \`ps\` lists only itself, running as PID 1, and that the ker
                 "Correct: hardware virtualisation separates kernels; containers on one host share a kernel, so a kernel flaw can cross containers.",
                 "Stopping keeps the writable layer; removing (docker rm) deletes it. Use volumes for data that must survive.",
                 "Correct: containers need a Linux kernel, so Docker Desktop provides one in a lightweight VM.",
+                "An image supplies files and programs, not a running kernel. Every container uses the kernel of the host, or of the VM that runs Docker.",
               ],
               explain: "Containers share a kernel and isolate with namespaces and cgroups; VMs run separate kernels. Removal deletes a container's writable layer.",
             },
@@ -770,6 +772,7 @@ Defaults: \`hostIp\` is \`"0.0.0.0"\` (all interfaces), \`protocol\` is \`"tcp"\
               "localhost:5000/tools/linter",
               "example-org/api:2.0",
               "registry.example.com/team/web",
+              "docker-registry/team-api:2.0",
             ],
             answers: [0, 1, 3],
             feedback: [
@@ -777,6 +780,7 @@ Defaults: \`hostIp\` is \`"0.0.0.0"\` (all interfaces), \`protocol\` is \`"tcp"\
               "Correct: localhost (with or without a port) is treated as a registry host.",
               "example-org has no dot or colon and isn't localhost, so this is a Docker Hub namespace.",
               "Correct: registry.example.com contains dots.",
+              "docker-registry has no dot or colon and isn't localhost, so it is read as a Docker Hub namespace, whatever the name suggests.",
             ],
             explain: "A first component with a dot, a colon or the name localhost is a registry host; anything else means Docker Hub.",
           },
@@ -1550,13 +1554,14 @@ Expect the runtime image to be noticeably smaller than the build image, and \`do
           {
             type: "multi",
             prompt: "Which of these belong in a typical .dockerignore for a Node.js service? Select all that apply.",
-            options: [".git", "node_modules", ".env", "package-lock.json"],
+            options: [".git", "node_modules", ".env", "package-lock.json", "src/"],
             answers: [0, 1, 2],
             feedback: [
               "Correct: version history is large and may contain old secrets.",
               "Correct: dependencies are installed inside the image with npm ci.",
               "Correct: local secrets must never be sent to the builder.",
               "The lockfile is needed by npm ci for a reproducible install. Excluding it breaks the build.",
+              "The build needs the application's source. If it is excluded, COPY can't find it.",
             ],
             explain: "Exclude VCS data, local dependencies, build output and secrets; keep the manifests the build needs.",
           },
@@ -1946,6 +1951,7 @@ def container_env(image_env, text, host_env):
                 "Anyone with docker inspect access to a container started from it",
                 "Processes inside the container and their child processes",
                 "Nobody, because ENV values are encrypted at rest in the image",
+                "Any client that can connect to the container's published port",
               ],
               answers: [0, 1, 2],
               feedback: [
@@ -1953,6 +1959,7 @@ def container_env(image_env, text, host_env):
                 "Correct: .Config.Env lists every variable.",
                 "Correct: environment variables are inherited by child processes.",
                 "Docker doesn't encrypt ENV values. They are plain text in the image configuration.",
+                "A published port exposes only what the application answers. The variable leaks this way only if the app itself prints it.",
               ],
               explain: "Never bake secrets into images. Supply them at run time, preferably as files from a secrets mechanism.",
             },
@@ -1974,7 +1981,7 @@ def container_env(image_env, text, host_env):
             "Persist database data across container replacement and back it up safely",
             "Diagnose permission problems with mounted data",
           ],
-          body: `A container's writable layer disappears when the container is removed. For a stateless web API that's ideal. For a database it is a disaster waiting for the first \`docker rm\`. Docker gives you three ways to put data somewhere else.
+          body: `A container's writable layer disappears when the container is removed. For a stateless web API that's ideal. For data you need to keep, it is a disaster waiting for the first \`docker rm\`. Docker gives you three ways to put data somewhere else.
 
 ## Three kinds of mount
 
@@ -1994,7 +2001,9 @@ docker run -d --name db \\
   postgres:16
 \`\`\`
 
-Remove and recreate the \`db\` container, for example to upgrade a patch version, and the data survives, because it lives in \`pgdata\`, not in the container. \`docker volume ls\` lists volumes and \`docker volume inspect pgdata\` shows details.
+Remove and recreate the \`db\` container, for example to upgrade a patch version, and the data survives, because it lives in \`pgdata\`, not in the container. \`docker volume ls\` lists volumes and \`docker volume inspect pgdata\` shows details. The path above is the data directory for PostgreSQL 17 and earlier; check the image's page before you use a newer major version.
+
+What if you mount nothing? The official \`postgres\` image declares a volume at its data directory, so Docker creates an **anonymous volume**, one with a random ID instead of a name. A replacement container does not reuse it: it gets a new, empty one, and your database appears to have vanished. The old volume may still be on disk after a plain \`docker rm\`, but \`docker rm -v\`, \`docker run --rm\` and volume pruning delete it. A name is what lets the next container find the data.
 
 The equivalent long syntax is more explicit and is preferred in scripts:
 
@@ -2077,19 +2086,19 @@ Two separate containers, both removed after running, yet the second reads what t
               scenario: "A developer runs `docker run -d -e POSTGRES_PASSWORD=example-not-a-real-password postgres:16` with no mounts, loads test data, then later runs `docker rm -f` on it and starts a new one the same way. The data is gone.",
               prompt: "Why, and what prevents it?",
               options: [
-                "The data lived in the removed container; mount a named volume at the data directory",
+                "The new container got a new anonymous volume; mount a named volume at the data directory",
                 "Postgres deletes its data when it receives SIGKILL; use docker stop instead",
                 "The new container used a different password, so it can't see the old data",
                 "docker rm -f also deletes the image, so the data went with it",
               ],
               answer: 0,
               feedback: [
-                "Correct: without a mount, the data lived in a writable layer that the removal deleted. A named volume keeps it independent of the container.",
-                "SIGKILL can risk an unclean shutdown, but Postgres doesn't delete its data directory. The data was lost when the container was removed.",
+                "Correct: the postgres image declares a volume, so Docker made an anonymous one for each container. The new container does not reuse the old one. A named volume is found again by name.",
+                "SIGKILL can risk an unclean shutdown, but Postgres doesn't delete its data directory. The old files are in a volume that the new container doesn't use.",
                 "Passwords don't make data invisible. The new container started with an empty data directory.",
                 "docker rm removes containers, never images.",
               ],
-              explain: "Anything not in a volume or bind mount is deleted with the container.",
+              explain: "An anonymous volume is not reused when a container is recreated. After a plain docker rm it may still be on disk and recoverable, but only a named volume or a bind mount reliably connects the next container to the same data.",
             },
             {
               type: "single",
@@ -2335,6 +2344,7 @@ Return an array of \`[nameA, nameB]\` pairs, in input order (A appears before B 
               "-p 8080:80/udp",
               "-p 8080:80",
               "-p 127.0.0.1:8081:80",
+              "-p 0.0.0.0:8080:9000",
             ],
             answers: [0, 1, 3],
             feedback: [
@@ -2342,6 +2352,7 @@ Return an array of \`[nameA, nameB]\` pairs, in input order (A appears before B 
               "Correct: UDP and TCP on the same port don't conflict.",
               "Without an IP this binds 0.0.0.0, which overlaps 127.0.0.1 on TCP 8080.",
               "Correct: a different host port never conflicts.",
+              "0.0.0.0 includes 127.0.0.1. The container port differs, but the clash is on host port 8080.",
             ],
             explain: "Host bindings collide only when IP ranges overlap and port and protocol match.",
           },
@@ -3819,16 +3830,16 @@ docker ps -a --filter status=exited
 docker image ls --filter dangling=true
 \`\`\`
 
-Then remove the narrowest category that solves the problem:
+Then remove the narrowest category that solves the problem. Each of these commands acts on the whole Docker host, not on one project, so they are commented out here. Read the list from the previous step before you type one:
 
-\`\`\`bash
-docker container prune                  # stopped containers
-docker image prune                      # dangling (untagged) images
-docker builder prune --filter until=168h  # build cache older than a week
+\`\`\`text
+# docker container prune                    removes ALL stopped containers
+# docker image prune                        removes dangling (untagged) images
+# docker builder prune --filter until=168h  removes build cache older than a week
 \`\`\`
 
 :::warning Read before you prune
-\`docker system prune\` removes stopped containers, unused networks, dangling images and build cache, and warns which kinds of objects it will remove before asking you to confirm. Adding \`-a\` removes **every** image not used by a container, and \`--volumes\` removes unused volumes, which can include a stopped project's database. A common misconception is that prune only touches "junk". Unused is not the same as unwanted. Never add \`-f\` to skip the prompt in scripts you haven't reviewed, and never run it on a shared or production host without checking what it will remove.
+\`docker system prune\` removes stopped containers, unused networks, dangling images and build cache, and warns which kinds of objects it will remove before asking you to confirm. Adding \`-a\` removes **every** image not used by a container, and \`--volumes\` also removes **anonymous** volumes that no container uses. Named volumes survive it, but stopped containers are removed in the same run, so a database that was started without a named volume can lose its data. \`docker volume prune -a\` goes further and removes unused named volumes too. A common misconception is that prune only touches "junk". Unused is not the same as unwanted. Never add \`-f\` to skip the prompt in scripts you haven't reviewed, and never run it on a shared or production host without checking what it will remove.
 :::
 
 ## Try it
@@ -3925,7 +3936,7 @@ Run the exit-code snippet above in any terminal; it needs no Docker. If you have
             type: "fill",
             prompt: "A container killed by SIGTERM (signal 15) reports exit code ____.",
             accept: ["143"],
-            explain: "128 + 15 = 143.",
+            explain: "Death by signal is reported as 128 plus the signal number, and 128 + 15 is 143.",
           },
           {
             type: "scenario",
@@ -3949,13 +3960,14 @@ Run the exit-code snippet above in any terminal; it needs no Docker. If you have
           {
             type: "multi",
             prompt: "For release 3.2.1 at commit 9c41e0d..., which tags fit the course's tagging scheme? Select all that apply.",
-            options: ["3.2.1", "3.2", "sha-9c41e0d", "3.2.1-latest"],
+            options: ["3.2.1", "3.2", "sha-9c41e0d", "3.2.1-latest", "prod"],
             answers: [0, 1, 2],
             feedback: [
               "Correct: the immutable full version.",
               "Correct: the minor tag moves to the newest patch.",
               "Correct: traces the image to its commit.",
               "Mixing a version and latest in one tag is meaningless and not part of the scheme.",
+              "An environment name says where an image runs, not what it contains, and it moves with every deployment. It isn't part of the scheme.",
             ],
             explain: "Full version, moving minor/major tags, and an immutable SHA tag.",
           },
@@ -3982,7 +3994,7 @@ Run the exit-code snippet above in any terminal; it needs no Docker. If you have
             ],
             answer: 1,
             feedback: [
-              "This deletes every unused image and volume without asking, including stopped projects' databases.",
+              "This deletes stopped containers, every unused image and all unused anonymous volumes without asking. A database started without a named volume can be among them.",
               "Correct: measure first, then remove the narrowest category that frees enough space.",
               "Deleting Docker's internal files by hand can corrupt its state and lose all data.",
               "This deletes every volume not in use, including data you may need.",
@@ -4240,6 +4252,7 @@ Work only on your own machine or a throwaway VM, use example credentials such as
           "Listing .env and key files in .dockerignore",
           "Mounting run-time secrets as files with Compose secrets",
           "Deleting the secret file in a RUN step after COPY . .",
+          "Passing the token with --build-arg to an ARG line",
         ],
         answers: [0, 1, 2],
         feedback: [
@@ -4247,6 +4260,7 @@ Work only on your own machine or a throwaway VM, use example credentials such as
           "Correct: excluded files never reach the builder.",
           "Correct: run-time secrets are supplied when the container starts, not built in.",
           "The COPY layer still contains the file; later deletion only hides it.",
+          "Build argument values can be recorded in the image history or build metadata, so they aren't private.",
         ],
         explain: "Keep secrets out of the build context and layers; supply them at run time as files.",
       },
@@ -4341,6 +4355,7 @@ Work only on your own machine or a throwaway VM, use example credentials such as
           "-v /var/run/docker.sock:/var/run/docker.sock",
           "--cap-drop ALL",
           "--pid host",
+          "--read-only",
         ],
         answers: [0, 1, 3],
         feedback: [
@@ -4348,6 +4363,7 @@ Work only on your own machine or a throwaway VM, use example credentials such as
           "Correct: control of the daemon is equivalent to root on the host.",
           "Dropping capabilities strengthens isolation.",
           "Correct: the container sees and can signal host processes.",
+          "A read-only root filesystem limits what a compromised process can change. It strengthens the container.",
         ],
         explain: "Privileged mode, the Docker socket and host namespaces all remove isolation.",
       },
@@ -4367,9 +4383,9 @@ Work only on your own machine or a throwaway VM, use example credentials such as
         type: "short",
         prompt: "A teammate wants to free disk space with `docker system prune -a --volumes -f` on a shared development server. Explain the risk and a safer approach.",
         modelAnswer:
-          "That command deletes every image not used by a container and every unused volume, without asking for confirmation. On a shared server, unused volumes can include stopped projects' databases, and the deletion is permanent. A safer approach is to run docker system df to see where the space goes, list candidates, then prune the narrowest category (build cache, dangling images, stopped containers), keep the confirmation prompt, and back up or agree on any volume removal with the owners.",
+          "That command deletes all stopped containers, every image not used by a container, the build cache and every unused anonymous volume, without asking for confirmation. Named volumes are kept, but on a shared server a colleague's stopped database may have its data in an anonymous volume, and the deletion is permanent. A safer approach is to run docker system df to see where the space goes, list candidates, then prune the narrowest category (build cache, dangling images, stopped containers), keep the confirmation prompt, and back up or agree on any volume removal with the owners.",
         keyPoints: [
-          "-a removes all unused images and --volumes removes unused volumes, permanently",
+          "-a removes all unused images and --volumes removes unused anonymous volumes, permanently",
           "-f skips the confirmation prompt",
           "Measure first with docker system df",
           "Prune the narrowest category and coordinate volume deletion",
